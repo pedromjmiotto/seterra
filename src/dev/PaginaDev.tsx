@@ -20,7 +20,7 @@ export default function PaginaDev() {
   const [jogando, setJogando] = useState<{ modo: Modo; quizId: string } | null>(null)
 
   useEffect(() => {
-    Promise.all([carregarPaises(), carregarEstados()]).then(([paises, estados]) => setDados({ paises, estados }))
+    Promise.all([carregarPaises('pt'), carregarEstados()]).then(([paises, estados]) => setDados({ paises, estados }))
   }, [])
 
   if (!dados) return <p>Carregando dados…</p>

@@ -92,3 +92,12 @@ Pendências de dados do mundo (ver `REVISAO_MUNDO.md`):
 ## Parte 12 — PWA e ícones
 - vite-plugin-pwa (licença MIT), usado para manifesto e cache offline do build.
 - Ícones public/icon-192.png e public/icon-512.png: gerados em código sem fonte externa (círculo branco e faixa verde sobre azul). Sem licença de terceiros.
+
+## Parte 13 — Idiomas, estatísticas e publicação
+- **Nomes oficiais em inglês dos estados:** `src/data/estadosEua.json`, gerado por `scripts/build-estados-en.mjs` a partir de `data/raw/sub-est2024.csv` (US Census Bureau, Vintage 2024, domínio público). Uso em todos os idiomas.
+- **Nomes de países em en e es:** pacote i18n-iso-countries (MIT), arquivos `langs/en.json` e `langs/es.json`. Registrados em `src/data/nomesPaises.ts`.
+- **Textos da interface em en e es:** `src/i18n/en.ts` e `src/i18n/es.ts`, escritos neste projeto (sem fonte externa).
+- **Nomes de sub-regiões e continentes em en e es:** rótulos deste projeto, em `src/i18n/`.
+- **Capitais:** continuam só em português (sem fonte em inglês ou espanhol no projeto).
+- **Desafio diário e estatísticas:** lógica própria, sem dado externo.
+- **Ícones PWA:** gerados em código (ver Parte 12).

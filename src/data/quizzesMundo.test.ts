@@ -6,7 +6,7 @@ const todos: QuizMundo[] = [QUIZ_MUNDO, ...CONTINENTES.flatMap((c) => [c.quiz, .
 let comForma: Set<string>
 
 beforeAll(async () => {
-  comForma = new Set((await carregarPaises()).map((f) => f.id))
+  comForma = new Set((await carregarPaises('pt')).map((f) => f.id))
 })
 
 describe('quizzes do mundo', () => {

@@ -3,7 +3,6 @@
 import mundo from './world.json'
 import enquadramentos from './enquadramentos.json'
 import semGeometria from './semGeometria.json'
-import { TEXTOS } from '../textos'
 import type { Ponto } from '../components/GeoMap'
 
 export interface QuizMundo {
@@ -54,7 +53,7 @@ const quiz = (id: string, titulo: string, chave: string, itens: string[]): QuizM
 
 export const QUIZ_MUNDO = quiz(
   'mundo',
-  TEXTOS.mundoInteiro,
+  'Mundo inteiro',
   'Mundo inteiro',
   dados.flatMap((c) => c.subregioes.flatMap((s) => s.paises.map((p) => p.alpha2))),
 )
@@ -67,7 +66,7 @@ export const CONTINENTES: Continente[] = ORDEM_CONTINENTES.map((nome) => {
   })
   return {
     nome,
-    quiz: quiz(`cont:${nome}`, `${nome} · ${TEXTOS.continenteInteiro}`, nome, subregioes.flatMap((s) => s.itens)),
+    quiz: quiz(`cont:${nome}`, nome, nome, subregioes.flatMap((s) => s.itens)),
     subregioes,
   }
 })

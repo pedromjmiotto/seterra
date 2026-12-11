@@ -3,10 +3,9 @@ import { feature } from 'topojson-client'
 import { geoArea } from 'd3-geo'
 import type { Feature, FeatureCollection, Geometry } from 'geojson'
 import type { GeometryCollection, Topology } from 'topojson-specification'
-import countries from 'i18n-iso-countries'
-import ptLocale from 'i18n-iso-countries/langs/pt.json'
-
-countries.registerLocale(ptLocale)
+import estadosEn from './estadosEua.json'
+import { countries } from './nomesPaises'
+import type { Idioma } from '../i18n/idiomas'
 
 export interface Item extends Feature<Geometry, { name: string }> {
   id: string
@@ -14,6 +13,9 @@ export interface Item extends Feature<Geometry, { name: string }> {
 
 // Entidades sem código numérico ISO no world-atlas, casadas pelo nome presente no dado.
 const NOME_PARA_ID: Record<string, string> = { Kosovo: 'XK' }
+
+// Nome oficial em inglês dos 50 estados (Census), usado em todos os idiomas.
+export const ESTADOS_EN: Record<string, string> = estadosEn
 
 // Nomes em português dos 50 estados, pela chave FIPS (us-atlas).
 // Fonte: Wikidata (rótulo pt, P300 US-XX), exceto Arizona: rótulo pt ausente no Wikidata;
@@ -34,7 +36,7 @@ export const ESTADOS_PT: Record<string, string> = {
 // Países: id ISO alpha-2, nome em português pelo i18n-iso-countries.
 // Em caso de geometrias duplicadas para o mesmo id (ex.: Ilha Ashmore e Cartier e Austrália),
 // fica a de maior área.
-export async function carregarPaises(): Promise<Item[]> {
+export async function carregarPaises(idioma: Idioma): Promise<Item[]> {
   const topo = (await import('world-atlas/countries-50m.json')).default as unknown as Topology
   const fc = feature(topo, topo.objects.countries as GeometryCollection) as FeatureCollection<Geometry, { name: string }>
   const porId = new Map<string, Item>()
@@ -47,7 +49,7 @@ export async function carregarPaises(): Promise<Item[]> {
       type: 'Feature',
       id,
       geometry: f.geometry,
-      properties: { name: countries.getName(id, 'pt') ?? nome },
+      properties: { name: (idioma === 'pt' ? undefined : countries.getName(id, idioma)) ?? countries.getName(id, 'pt') ?? nome },
     }
     const atual = porId.get(id)
     if (!atual || geoArea(item) > geoArea(atual)) porId.set(id, item)
@@ -63,7 +65,7 @@ export async function carregarEstados(): Promise<Item[]> {
     .filter((f) => f.properties?.name !== 'District of Columbia')
     .map((f) => {
       const id = String(f.id)
-      return { type: 'Feature', id, geometry: f.geometry, properties: { name: ESTADOS_PT[id] ?? '' } }
+      return { type: 'Feature', id, geometry: f.geometry, properties: { name: ESTADOS_EN[id] ?? '' } }
     })
 }
 
@@ -75,6 +77,6 @@ export async function carregarEstadosLonLat(): Promise<Item[]> {
     .filter((f) => f.properties?.name !== 'District of Columbia')
     .map((f) => {
       const id = String(f.id)
-      return { type: 'Feature', id, geometry: f.geometry, properties: { name: ESTADOS_PT[id] ?? '' } }
+      return { type: 'Feature', id, geometry: f.geometry, properties: { name: ESTADOS_EN[id] ?? '' } }
     })
 }

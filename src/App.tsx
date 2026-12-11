@@ -7,13 +7,25 @@ import PaginaDev from './dev/PaginaDev'
 const DominioEua = lazy(() => import('./dominio/DominioEua').then((m) => ({ default: m.DominioEua })))
 const Perguntas = lazy(() => import('./perguntas/Perguntas').then((m) => ({ default: m.Perguntas })))
 const Estudo = lazy(() => import('./estudo/Estudo').then((m) => ({ default: m.Estudo })))
+const Diario = lazy(() => import('./diario/Diario').then((m) => ({ default: m.Diario })))
 import { ClickGame } from './game/ClickGame'
 import { TypeGame } from './game/TypeGame'
 import { lerRecorde, registrarRecorde, type Modo } from './game/recordes'
+import { registrarPartida } from './game/estatisticas'
+import { Estatisticas } from './estatisticas/Estatisticas'
 import { formatarTempo } from './game/tempo'
 import type { Dificuldade, Enquadramento, Ponto } from './components/GeoMap'
 import { TEXTOS } from './textos'
 import { aplicarConfig, lerConfig, salvarConfig, type Config, type Tema } from './config'
+import { ALIASES } from './data/aliases'
+import { ESTADOS_PT } from './data/geo'
+import { IDIOMAS, TEXTOS as T, type Idioma } from './i18n/idiomas'
+
+// Apelidos em português (chave: apelido, valor: id). Em en/es só valem os nomes do idioma atual.
+const ALIASES_ESTADOS: Record<string, string> = Object.fromEntries(Object.entries(ESTADOS_PT).map(([id, nome]) => [nome, id]))
+
+// Nome de continente ou sub-região no idioma atual (os dados guardam o nome em português).
+const tr = (nome: string) => T.regioes[nome] ?? nome
 
 const PROXIMO_TEMA: Record<Tema, Tema> = { automatico: 'claro', claro: 'escuro', escuro: 'automatico' }
 
@@ -23,20 +35,26 @@ type Tela =
   | { tipo: 'dominio' }
   | { tipo: 'perguntas' }
   | { tipo: 'estudo' }
+  | { tipo: 'diario' }
+  | { tipo: 'estatisticas' }
   | { tipo: 'continente'; nome: string }
   | { tipo: 'modo'; quizId: string; pai: Tela }
   | { tipo: 'jogo'; quizId: string; modo: Modo; pai: Tela }
 
 const DIFICULDADES: Dificuldade[] = ['fronteiras', 'sem-fronteiras', 'sem-pistas']
 
-const MODOS: { modo: Modo; rotulo: string }[] = [
+const modos = (): { modo: Modo; rotulo: string }[] => [
   { modo: 'clicar', rotulo: TEXTOS.modoClicar },
   { modo: 'digitar', rotulo: TEXTOS.modoDigitar },
 ]
 
 // Dados geográficos por tela: cada um vem do pacote local só quando a tela precisa.
 type Dados = { paises?: Item[]; estados?: Item[]; estadosLonLat?: Item[] }
-const CARGA: Record<keyof Dados, () => Promise<Item[]>> = { paises: carregarPaises, estados: carregarEstados, estadosLonLat: carregarEstadosLonLat }
+const CARGA: Record<keyof Dados, (idioma: Idioma) => Promise<Item[]>> = {
+  paises: carregarPaises,
+  estados: carregarEstados,
+  estadosLonLat: carregarEstadosLonLat,
+}
 
 function necessarios(t: Tela): (keyof Dados)[] {
   if (t.tipo === 'dominio') return ['estadosLonLat']
@@ -50,9 +68,11 @@ const QUIZZES_MUNDO: QuizMundo[] = [QUIZ_MUNDO, ...CONTINENTES.flatMap((c) => [c
 // Dados de um quiz, do quiz base (estados/países da Parte 1) ou de um quiz do mundo.
 function infoQuiz(quizId: string): { titulo: string; itens: string[]; estados: boolean; centro?: [number, number]; pontos: Ponto[] } {
   const base = QUIZZES.find((q) => q.id === quizId)
-  if (base) return { titulo: TEXTOS.quizzes[quizId], itens: base.itens, estados: quizId === 'estados-eua', pontos: [] }
+  if (base) return { titulo: T.quizzes[quizId], itens: base.itens, estados: quizId === 'estados-eua', pontos: [] }
   const m = QUIZZES_MUNDO.find((q) => q.id === quizId)!
-  return { titulo: m.titulo, itens: m.itens, estados: false, centro: m.centro, pontos: pontosDe(m) }
+  // Títulos de continente e do mundo são montados aqui, no idioma atual.
+  const titulo = m.id === 'mundo' ? T.mundoInteiro : m.id.startsWith('cont:') ? `${tr(m.titulo)} · ${T.continenteInteiro}` : tr(m.titulo)
+  return { titulo, itens: m.itens, estados: false, centro: m.centro, pontos: pontosDe(m) }
 }
 
 function textoRecorde(quizId: string, modo: Modo): string {
@@ -71,19 +91,22 @@ function Jogo() {
   const [tela, setTela] = useState<Tela>({ tipo: 'inicio' })
   const [dificuldade, setDificuldade] = useState<Dificuldade>('fronteiras')
   const [config, setConfig] = useState<Config>(lerConfig)
+  const idioma = config.idioma
   // Força nova leitura dos recordes depois de uma partida.
   const [, setVersaoRecordes] = useState(0)
 
   useEffect(() => {
     for (const k of necessarios(tela)) {
-      if (!dados[k]) CARGA[k]().then((v) => setDados((d) => ({ ...d, [k]: v }))).catch(() => setErro(true))
+      if (!dados[k]) CARGA[k](idioma).then((v) => setDados((d) => ({ ...d, [k]: v }))).catch(() => setErro(true))
     }
-  }, [tela, dados])
+  }, [tela, dados, idioma])
 
   if (erro) return <p className="app">{TEXTOS.erroDados}</p>
   if (necessarios(tela).some((k) => !dados[k])) return <p className="app">{TEXTOS.carregando}</p>
 
   const mudarConfig = (c: Config) => {
+    // Nomes de países vêm do dado no idioma: ao trocar, recarrega.
+    if (c.idioma !== config.idioma) setDados({})
     setConfig(c)
     salvarConfig(c)
     aplicarConfig(c)
@@ -110,9 +133,12 @@ function Jogo() {
             {botao(TEXTOS.dominioEua, () => setTela({ tipo: 'dominio' }))}
             {botao(TEXTOS.perguntasTitulo, () => setTela({ tipo: 'perguntas' }))}
             {botao(TEXTOS.modoEstudo, () => setTela({ tipo: 'estudo' }))}
+            {botao(TEXTOS.desafioDiario, () => setTela({ tipo: 'diario' }))}
+            {botao(TEXTOS.estatisticas, () => setTela({ tipo: 'estatisticas' }))}
           </div>
           <h2>{TEXTOS.opcoes}</h2>
           <div className="lista-botoes">
+            {botao(`${T.idioma}: ${T.nomesIdiomas[config.idioma]}`, () => mudarConfig({ ...config, idioma: IDIOMAS[(IDIOMAS.indexOf(config.idioma) + 1) % IDIOMAS.length] }))}
             {botao(`${TEXTOS.tema}: ${nomeTema[config.tema]}`, () => mudarConfig({ ...config, tema: PROXIMO_TEMA[config.tema] }))}
             {botao(`${TEXTOS.daltonismo}: ${config.daltonico ? TEXTOS.ligado : TEXTOS.desligado}`, () => mudarConfig({ ...config, daltonico: !config.daltonico }))}
           </div>
@@ -125,6 +151,10 @@ function Jogo() {
 
       {tela.tipo === 'perguntas' && <Perguntas onVoltar={() => setTela({ tipo: 'inicio' })} />}
 
+      {tela.tipo === 'diario' && <Diario onVoltar={() => setTela({ tipo: 'inicio' })} />}
+
+      {tela.tipo === 'estatisticas' && <Estatisticas tituloDe={(id) => infoQuiz(id).titulo} onVoltar={() => setTela({ tipo: 'inicio' })} />}
+
       {tela.tipo === 'estudo' && <Estudo paises={dados.paises ?? []} onVoltar={() => setTela({ tipo: 'inicio' })} />}
 
       {tela.tipo === 'mundo' && (
@@ -133,7 +163,7 @@ function Jogo() {
           <p>{TEXTOS.escolhaContinente}</p>
           <div className="lista-botoes">
             {botao(TEXTOS.mundoInteiro, () => abrir(QUIZ_MUNDO.id, tela))}
-            {CONTINENTES.map((c) => botao(c.nome, () => setTela({ tipo: 'continente', nome: c.nome })))}
+            {CONTINENTES.map((c) => botao(tr(c.nome), () => setTela({ tipo: 'continente', nome: c.nome })))}
             {botao(TEXTOS.voltar, () => setTela({ tipo: 'inicio' }))}
           </div>
         </>
@@ -144,11 +174,11 @@ function Jogo() {
         const eu: Tela = tela
         return (
           <>
-            <h2>{c.nome}</h2>
+            <h2>{tr(c.nome)}</h2>
             <p>{TEXTOS.escolhaSubregiao}</p>
             <div className="lista-botoes">
               {botao(c.quiz.titulo, () => abrir(c.quiz.id, eu))}
-              {c.subregioes.map((s) => botao(s.titulo, () => abrir(s.id, eu)))}
+              {c.subregioes.map((s) => botao(tr(s.titulo), () => abrir(s.id, eu)))}
               {botao(TEXTOS.voltar, () => setTela({ tipo: 'mundo' }))}
             </div>
           </>
@@ -168,7 +198,7 @@ function Jogo() {
           </div>
           <p>{TEXTOS.escolhaModo}</p>
           <div className="lista-botoes">
-            {MODOS.map(({ modo, rotulo }) => (
+            {modos().map(({ modo, rotulo }) => (
               <button
                 key={modo}
                 type="button"
@@ -190,8 +220,10 @@ function Jogo() {
         const features = ((info.estados ? dados.estados : dados.paises) ?? []).filter((f) => info.itens.includes(f.id))
         const enquadramento: Enquadramento = info.estados ? 'identidade' : 'mundo'
         // Só partida concluída conta como recorde; desistir no modo digitar não grava tempo.
-        const aoFim = (ms: number, _acertos: number, completo: boolean) => {
+        const total = features.length + info.pontos.length
+        const aoFim = (ms: number, acertos: number, completo: boolean) => {
           if (completo) registrarRecorde(tela.quizId, tela.modo, ms)
+          registrarPartida(tela.quizId, tela.modo, { tempoMs: ms, acertos, total, completo })
           setVersaoRecordes((v) => v + 1)
         }
         return (
@@ -213,16 +245,19 @@ function Jogo() {
                 pontos={info.pontos}
                 dificuldade={dificuldade}
                 onFim={aoFim}
+                tituloQuiz={info.titulo}
               />
             ) : (
               <TypeGame
                 key={`d-${tela.quizId}`}
+                aliases={idioma === 'pt' ? (info.estados ? ALIASES_ESTADOS : ALIASES) : {}}
                 features={features}
                 enquadramento={enquadramento}
                 centro={info.centro}
                 pontos={info.pontos}
                 dificuldade={dificuldade}
                 onFim={aoFim}
+                tituloQuiz={info.titulo}
               />
             )}
           </>

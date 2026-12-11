@@ -1,7 +1,8 @@
 import { useState, type FormEvent } from 'react'
 import enquadramentos from '../data/enquadramentos.json'
 import { BANDEIRAS, PAISES, type Pais } from '../data/paises'
-import { ESTADOS_PT, type Item } from '../data/geo'
+import { ESTADOS_EN, type Item } from '../data/geo'
+import { nomeDoPais } from '../data/nomesPaises'
 import { SUBREGIOES_ESTUDO, type SubEstudo } from '../data/study'
 import { GeoMap, type EstadoRegiao } from '../components/GeoMap'
 import { lerRegistros, registrarResposta, statusItem, vencidos, type Status } from '../game/leitner'
@@ -13,14 +14,9 @@ import { TEXTOS } from '../textos'
 
 type Etapa = 'identidades' | 'pistas' | 'curiosidades' | 'desafio'
 const ETAPAS: Etapa[] = ['identidades', 'pistas', 'curiosidades', 'desafio']
-const ROTULO_ETAPA: Record<Etapa, string> = {
-  identidades: 'Identidades',
-  pistas: 'Pistas e mnemônicos',
-  curiosidades: 'Curiosidades',
-  desafio: 'Desafio rápido',
-}
-const SEM_CONTEUDO = 'Conteúdo a ser preenchido.'
-const ROTULO_STATUS: Record<Status, string> = { novo: 'novo', aprendendo: 'aprendendo', dominado: 'dominado' }
+const rotuloEtapa = (e: Etapa): string => ({ identidades: TEXTOS.etapaIdentidades, pistas: TEXTOS.etapaPistas, curiosidades: TEXTOS.etapaCuriosidades, desafio: TEXTOS.etapaDesafio })[e]
+// Nome de continente ou sub-região no idioma atual.
+const tr = (nome: string) => TEXTOS.regioes[nome] ?? nome
 const COR_STATUS: Record<Status, string | undefined> = { novo: undefined, aprendendo: '#fde68a', dominado: '#86efac' }
 
 type Tela = { t: 'lista' } | { t: 'sub'; nome: string; etapa: Etapa } | { t: 'revisao' }
@@ -61,7 +57,7 @@ function Mapa({ sub, paises, regs }: { sub: SubEstudo; paises: Item[]; regs: Ret
         cores={cores}
         estados={estados}
       />
-      <p>Novo: cinza · aprendendo: amarelo · dominado: verde.</p>
+      <p>{TEXTOS.legendaDominio}</p>
     </>
   )
 }
@@ -74,8 +70,8 @@ function Identidades({ sub, paises, regs }: { sub: SubEstudo; paises: Item[]; re
       <ul className="estudo-lista">
         {lista.map((p) => (
           <li key={p.alpha2}>
-            <img className="estudo-bandeira" src={BANDEIRAS[p.alpha2]} alt="" /> <strong>{p.nome}</strong> — {p.capitais.join(', ') || TEXTOS.semCapital}{' '}
-            <small>({ROTULO_STATUS[statusPais(p.alpha2, regs)]})</small>
+            <img className="estudo-bandeira" src={BANDEIRAS[p.alpha2]} alt="" /> <strong>{nomeDoPais(p.alpha2, p.nome)}</strong> — {p.capitais.join(', ') || TEXTOS.semCapital}{' '}
+            <small>({TEXTOS[statusPais(p.alpha2, regs)]})</small>
           </li>
         ))}
       </ul>
@@ -87,10 +83,11 @@ function Conteudo({ sub, campo }: { sub: SubEstudo; campo: 'pistaVisual' | 'mnem
   return (
     <ul className="estudo-lista">
       {sub.paises.map((e) => {
-        const nome = PAISES.find((p) => p.alpha2 === e.alpha2)?.nome ?? e.alpha2
+        const pais = PAISES.find((p) => p.alpha2 === e.alpha2)
+        const nome = pais ? nomeDoPais(pais.alpha2, pais.nome) : e.alpha2
         return (
           <li key={e.alpha2}>
-            <strong>{nome}</strong>: {e[campo] || SEM_CONTEUDO}
+            <strong>{nome}</strong>: {e[campo] || TEXTOS.conteudoVazio}
           </li>
         )
       })}
@@ -113,7 +110,7 @@ function RevisaoCidades({ ids, onFim }: { ids: string[]; onFim: () => void }) {
   const [mensagem, setMensagem] = useState('')
   const atual = ids[i]
   const { fips, nome } = fipsECidade(atual)
-  const estadoNome = ESTADOS_PT[fips] ?? ''
+  const estadoNome = ESTADOS_EN[fips] ?? ''
   const e = estado ?? iniciarDigitar([{ id: fips, nome: estadoNome }], {})
   const acabou = concluido(e) || e.desistiu
 
@@ -139,7 +136,7 @@ function RevisaoCidades({ ids, onFim }: { ids: string[]; onFim: () => void }) {
       <p>
         {i + 1}/{ids.length}
       </p>
-      <h2>Em qual estado fica {nome}?</h2>
+      <h2>{TEXTOS.emQualEstadoFica(nome)}</h2>
       {!acabou && (
         <form className="digitar-form" onSubmit={enviar}>
           <input type="text" value={texto} onChange={(ev) => setTexto(ev.target.value)} autoFocus autoComplete="off" aria-label={TEXTOS.campoNome} />
@@ -180,17 +177,17 @@ export function Estudo({ paises, onVoltar }: EstudoProps) {
     const total = vencidosAgora.paisesECapitais.length + vencidosAgora.cidades.length
     return (
       <section className="estudo">
-        <h2>Revisão do dia</h2>
-        <p>{total === 0 ? 'Nenhum item vencido hoje.' : `${total} itens vencidos.`}</p>
+        <h2>{TEXTOS.revisaoDoDia}</h2>
+        <p>{total === 0 ? TEXTOS.nenhumVencido : TEXTOS.itensVencidos(total)}</p>
         <div className="lista-botoes">
           {vencidosAgora.paisesECapitais.length > 0 && (
             <button type="button" onClick={() => setRodadaRevisao(rodadaDe(vencidosAgora.paisesECapitais))}>
-              Países e capitais ({vencidosAgora.paisesECapitais.length})
+              {TEXTOS.paisesECapitaisRevisao(vencidosAgora.paisesECapitais.length)}
             </button>
           )}
           {vencidosAgora.cidades.length > 0 && (
             <button type="button" onClick={() => setRevisandoCidades(true)}>
-              Cidades ({vencidosAgora.cidades.length})
+              {TEXTOS.cidadesRevisao(vencidosAgora.cidades.length)}
             </button>
           )}
           <button type="button" onClick={() => setTela({ t: 'lista' })}>
@@ -205,11 +202,11 @@ export function Estudo({ paises, onVoltar }: EstudoProps) {
     const sub = SUBREGIOES_ESTUDO.find((s) => s.subregiao === tela.nome)!
     return (
       <section className="estudo">
-        <h2>{sub.subregiao}</h2>
+        <h2>{tr(sub.subregiao)}</h2>
         <div className="lista-botoes">
           {ETAPAS.map((e) => (
             <button key={e} type="button" className={e === tela.etapa ? 'ativo' : ''} onClick={() => setTela({ ...tela, etapa: e })}>
-              {ROTULO_ETAPA[e]}
+              {rotuloEtapa(e)}
             </button>
           ))}
         </div>
@@ -231,18 +228,18 @@ export function Estudo({ paises, onVoltar }: EstudoProps) {
 
   return (
     <section className="estudo">
-      <h2>Modo estudo</h2>
+      <h2>{TEXTOS.modoEstudoTitulo}</h2>
       <div className="lista-botoes">
         {SUBREGIOES_ESTUDO.map((s) => {
           const c = contagem(s, regs)
           return (
             <button key={s.subregiao} type="button" onClick={() => setTela({ t: 'sub', nome: s.subregiao, etapa: 'identidades' })}>
-              {s.subregiao} <small>— novos {c.novo} · aprendendo {c.aprendendo} · dominados {c.dominado}</small>
+              {tr(s.subregiao)} <small>— {TEXTOS.novo} {c.novo} · {TEXTOS.aprendendo} {c.aprendendo} · {TEXTOS.dominado} {c.dominado}</small>
             </button>
           )
         })}
         <button type="button" onClick={() => setTela({ t: 'revisao' })}>
-          Revisão do dia ({vencidosAgora.paisesECapitais.length + vencidosAgora.cidades.length})
+          {TEXTOS.revisaoDoDia} ({vencidosAgora.paisesECapitais.length + vencidosAgora.cidades.length})
         </button>
         <button type="button" onClick={onVoltar}>
           {TEXTOS.voltar}

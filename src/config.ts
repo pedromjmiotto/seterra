@@ -1,12 +1,15 @@
-// Preferências visuais (tema e daltonismo). Ficam no localStorage e viram atributos no <html>, lidos pelo CSS.
+// Preferências visuais e de idioma. Ficam no localStorage; o tema e o daltonismo viram atributos no <html>, lidos pelo CSS.
+import { definirIdioma, type Idioma } from './i18n/idiomas'
+
 export type Tema = 'automatico' | 'claro' | 'escuro'
 export interface Config {
   tema: Tema
   daltonico: boolean
+  idioma: Idioma
 }
 
 const CHAVE = 'seterra:config'
-const PADRAO: Config = { tema: 'automatico', daltonico: false }
+const PADRAO: Config = { tema: 'automatico', daltonico: false, idioma: 'pt' }
 
 export function lerConfig(): Config {
   try {
@@ -18,6 +21,8 @@ export function lerConfig(): Config {
 
 export function aplicarConfig(c: Config): void {
   const el = document.documentElement
+  definirIdioma(c.idioma)
+  el.lang = c.idioma
   if (c.tema === 'automatico') delete el.dataset.tema
   else el.dataset.tema = c.tema
   if (c.daltonico) el.dataset.daltonico = 'sim'

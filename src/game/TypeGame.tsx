@@ -5,6 +5,7 @@ import { TEXTOS } from '../textos'
 import { desistir, concluido, faltantes, iniciarDigitar, tentar, type EstadoDigitar } from './typeMode'
 import { formatarTempo } from './tempo'
 import { ALIASES } from '../data/aliases'
+import { BotaoCompartilhar } from '../components/Compartilhar'
 import './TypeGame.css'
 
 interface TypeGameProps {
@@ -18,16 +19,17 @@ interface TypeGameProps {
   // Resultado por item para a revisão de repetição espaçada.
   aoItem?: (id: string, acertou: boolean) => void
   onFim?: (tempoMs: number, acertos: number, completo: boolean) => void
+  tituloQuiz?: string
 }
 
-const MENSAGENS: Record<string, string> = {
+const mensagens = (): Record<string, string> => ({
   erro: TEXTOS.msgErro,
   repetido: TEXTOS.msgRepetido,
   vazio: TEXTOS.msgVazio,
   encerrado: TEXTOS.msgEncerrado,
-}
+})
 
-export function TypeGame({ features, enquadramento, centro, pontos = [], contorno, aliases = ALIASES, dificuldade, aoItem, onFim }: TypeGameProps) {
+export function TypeGame({ features, enquadramento, centro, pontos = [], contorno, aliases = ALIASES, dificuldade, aoItem, onFim, tituloQuiz = '' }: TypeGameProps) {
   const itens = [...features.map((f) => ({ id: f.id, nome: f.properties.name })), ...pontos.map((p) => ({ id: p.id, nome: p.nome }))]
   const nomes = new Map(itens.map((i) => [i.id, i.nome]))
 
@@ -62,7 +64,7 @@ export function TypeGame({ features, enquadramento, centro, pontos = [], contorn
         onFim?.(t - inicio, novo.encontrados.length, true)
       }
     } else {
-      setMensagem(MENSAGENS[resultado] ?? '')
+      setMensagem(mensagens()[resultado] ?? '')
     }
     campo.current?.focus()
   }
@@ -159,6 +161,7 @@ export function TypeGame({ features, enquadramento, centro, pontos = [], contorn
           {TEXTOS.jogarDeNovo}
         </button>
       )}
+      {acabou && <BotaoCompartilhar texto={TEXTOS.textoQuiz(tituloQuiz, TEXTOS.modoDigitar, estado.encontrados.length, estado.ids.length, formatarTempo(tempo))} />}
     </section>
   )
 }

@@ -4,6 +4,7 @@ import type { Item } from '../data/geo'
 import { TEXTOS } from '../textos'
 import { alvoAtual, clicar, concluido, iniciarClicar, itensErrados, progresso, type EstadoClicar } from './clickMode'
 import { formatarTempo } from './tempo'
+import { BotaoCompartilhar } from '../components/Compartilhar'
 import './ClickGame.css'
 
 interface ClickGameProps {
@@ -16,11 +17,12 @@ interface ClickGameProps {
   // Resultado por item (cidade ou país) para a revisão de repetição espaçada.
   aoItem?: (id: string, acertou: boolean) => void
   onFim?: (tempoMs: number, acertos: number, completo: boolean) => void
+  tituloQuiz?: string
 }
 
 const DURACAO_PISCAR_MS = 600
 
-export function ClickGame({ features, enquadramento, centro, pontos = [], contorno, dificuldade, aoItem, onFim }: ClickGameProps) {
+export function ClickGame({ features, enquadramento, centro, pontos = [], contorno, dificuldade, aoItem, onFim, tituloQuiz = '' }: ClickGameProps) {
   const ids = [...features.map((f) => f.id), ...pontos.map((p) => p.id)]
   const nomes = new Map<string, string>([...features.map((f) => [f.id, f.properties.name] as const), ...pontos.map((p) => [p.id, p.nome] as const)])
 
@@ -136,6 +138,7 @@ export function ClickGame({ features, enquadramento, centro, pontos = [], contor
           <button type="button" onClick={jogarDeNovo}>
             {TEXTOS.jogarDeNovo}
           </button>
+          <BotaoCompartilhar texto={TEXTOS.textoQuiz(tituloQuiz, TEXTOS.modoClicar, Object.values(estado.resolvidos).filter((v) => v === 'acerto').length, ids.length, formatarTempo(tempo))} />
         </div>
       )}
     </section>

@@ -3,7 +3,11 @@ import { BANDEIRAS, PAISES, type Pais } from '../data/paises'
 import { montarRodada, TIPOS_PERGUNTA, type Pergunta, type TipoSessao } from '../game/perguntas'
 import { registrarResposta } from '../game/leitner'
 import { desistir, concluido, faltantes, iniciarDigitar, tentar, type EstadoDigitar } from '../game/typeMode'
-import { TEXTOS } from '../textos'
+import { TEXTOS, IDIOMA } from '../textos'
+import { nomeDoPais } from '../data/nomesPaises'
+import { ALIASES } from '../data/aliases'
+
+const nomeP = (p: Pais) => nomeDoPais(p.alpha2, p.nome)
 import './Perguntas.css'
 
 const RODADA = 10
@@ -18,9 +22,9 @@ function idRevisao(p: Pergunta): string {
 
 function enunciado(p: Pergunta): string {
   if (p.tipo === 'capital-pais') return TEXTOS.perguntaCapitalPais(p.alvo.capitais[0])
-  if (p.tipo === 'pais-capital') return TEXTOS.perguntaPaisCapital(p.alvo.nome)
+  if (p.tipo === 'pais-capital') return TEXTOS.perguntaPaisCapital(nomeP(p.alvo))
   if (p.tipo === 'bandeira-pais') return TEXTOS.perguntaBandeiraPais
-  return TEXTOS.perguntaPaisBandeira(p.alvo.nome)
+  return TEXTOS.perguntaPaisBandeira(nomeP(p.alvo))
 }
 
 // Escolha entre quatro opções: nome ou bandeira.
@@ -40,14 +44,14 @@ function PerguntaEscolha({ p, onProxima }: { p: Extract<Pergunta, { opcoes: Pais
           return (
             <button key={o.alpha2} type="button" className={classe} disabled={respondeu} onClick={() => setEscolhido(o.alpha2)}>
               {classe === 'certa' ? '✓ ' : classe === 'errada' ? '✗ ' : ''}
-              {bandeiraPergunta ? o.nome : <img className="perg-bandeira-opcao" src={BANDEIRAS[o.alpha2]} alt={TEXTOS.bandeiraDe} />}
+              {bandeiraPergunta ? nomeP(o) : <img className="perg-bandeira-opcao" src={BANDEIRAS[o.alpha2]} alt={TEXTOS.bandeiraDe} />}
             </button>
           )
         })}
       </div>
       {respondeu && (
         <>
-          <p className={`perg-msg ${escolhido === certo ? 'certo' : 'errado'}`}>{escolhido === certo ? `✓ ${TEXTOS.certo}` : `✗ ${TEXTOS.errado} ${TEXTOS.resposta(p.alvo.nome)}`}</p>
+          <p className={`perg-msg ${escolhido === certo ? 'certo' : 'errado'}`}>{escolhido === certo ? `✓ ${TEXTOS.certo}` : `✗ ${TEXTOS.errado} ${TEXTOS.resposta(nomeP(p.alvo))}`}</p>
           <button type="button" onClick={() => onProxima(escolhido === certo)}>
             {TEXTOS.proxima}
           </button>
@@ -60,8 +64,9 @@ function PerguntaEscolha({ p, onProxima }: { p: Extract<Pergunta, { opcoes: Pais
 // Digitar: capital → país (um nome) ou país → capital (cada capital precisa ser digitada).
 function PerguntaDigitar({ p, onProxima }: { p: Extract<Pergunta, { tipo: 'capital-pais' | 'pais-capital' }>; onProxima: (acertou: boolean) => void }) {
   const alvo = p.alvo
-  const itens = p.tipo === 'capital-pais' ? [{ id: alvo.alpha2, nome: alvo.nome }] : alvo.capitais.map((c) => ({ id: c, nome: c }))
-  const [estado, setEstado] = useState<EstadoDigitar>(() => iniciarDigitar(itens))
+  const itens = p.tipo === 'capital-pais' ? [{ id: alvo.alpha2, nome: nomeP(alvo) }] : alvo.capitais.map((c) => ({ id: c, nome: c }))
+  // Apelidos só em português; as capitais continuam em português em qualquer idioma.
+  const [estado, setEstado] = useState<EstadoDigitar>(() => iniciarDigitar(itens, IDIOMA === 'pt' ? ALIASES : {}))
   const [texto, setTexto] = useState('')
   const [mensagem, setMensagem] = useState('')
   const acabou = concluido(estado) || estado.desistiu
@@ -74,8 +79,8 @@ function PerguntaDigitar({ p, onProxima }: { p: Extract<Pergunta, { tipo: 'capit
     else setMensagem(r.resultado === 'erro' ? TEXTOS.msgErro : r.resultado === 'repetido' ? TEXTOS.msgRepetido : '')
   }
 
-  const pergunta = p.tipo === 'capital-pais' ? TEXTOS.perguntaCapitalPais(alvo.capitais[0]) : TEXTOS.perguntaPaisCapital(alvo.nome)
-  const resposta = p.tipo === 'capital-pais' ? alvo.nome : alvo.capitais.join(', ')
+  const pergunta = p.tipo === 'capital-pais' ? TEXTOS.perguntaCapitalPais(alvo.capitais[0]) : TEXTOS.perguntaPaisCapital(nomeP(alvo))
+  const resposta = p.tipo === 'capital-pais' ? nomeP(alvo) : alvo.capitais.join(', ')
 
   return (
     <div className="perg">
@@ -107,9 +112,10 @@ interface PerguntasProps {
   onVoltar: () => void
   // Rodada pronta (desafio do estudo ou revisão do dia): pula o menu e não oferece nova rodada.
   rodadaFixa?: Pergunta[]
+  aoFim?: (acertos: number, total: number) => void
 }
 
-export function Perguntas({ onVoltar, rodadaFixa }: PerguntasProps) {
+export function Perguntas({ onVoltar, rodadaFixa, aoFim }: PerguntasProps) {
   const [fase, setFase] = useState<Fase>(() => (rodadaFixa ? { t: 'jogo', tipo: 'misto', rodada: rodadaFixa, i: 0, acertos: 0 } : { t: 'menu' }))
 
   const iniciar = (tipo: TipoSessao) => setFase({ t: 'jogo', tipo, rodada: montarRodada(PAISES, tipo, RODADA), i: 0, acertos: 0 })
@@ -155,7 +161,12 @@ export function Perguntas({ onVoltar, rodadaFixa }: PerguntasProps) {
   const proxima = (acertou: boolean) => {
     registrarResposta(idRevisao(p), acertou)
     const acertos = fase.acertos + (acertou ? 1 : 0)
-    setFase(fase.i + 1 < fase.rodada.length ? { ...fase, i: fase.i + 1, acertos } : { t: 'fim', tipo: fase.tipo, rodada: fase.rodada, acertos })
+    if (fase.i + 1 < fase.rodada.length) {
+      setFase({ ...fase, i: fase.i + 1, acertos })
+    } else {
+      setFase({ t: 'fim', tipo: fase.tipo, rodada: fase.rodada, acertos })
+      aoFim?.(acertos, fase.rodada.length)
+    }
   }
 
   return (
