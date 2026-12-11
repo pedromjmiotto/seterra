@@ -1,0 +1,41 @@
+.geomap {
+  position: relative;
+  width: 100%;
+}
+
+.geomap-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #dbeafe;
+  touch-action: none;
+  user-select: none;
+}
+
+.regiao {
+  fill: #e5e7eb;
+  stroke: #ffffff;
+  stroke-width: 0.5px;
+  vector-effect: non-scaling-stroke;
+  cursor: pointer;
+}
+
+.regiao.hover {
+  filter: brightness(0.9);
+}
+
+.estado-destacado { fill: #93c5fd; }
+.estado-correto { fill: #86efac; }
+.estado-errado { fill: #fca5a5; }
+.estado-revelado { fill: #fdba74; }
+
+.geomap-reset {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 4px 10px;
+  border: 1px solid #94a3b8;
+  border-radius: 6px;
+  background: #ffffff;
+  cursor: pointer;
+}

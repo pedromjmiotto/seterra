@@ -1,0 +1,145 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { geoIdentity, geoNaturalEarth1, geoPath } from 'd3-geo'
+import { select } from 'd3-selection'
+import { zoom, zoomIdentity, type ZoomBehavior, type ZoomTransform } from 'd3-zoom'
+import type { FeatureCollection } from 'geojson'
+import type { Item } from '../data/geo'
+import './GeoMap.css'
+
+export type EstadoRegiao = 'neutro' | 'destacado' | 'correto' | 'errado' | 'revelado'
+
+// 'mundo': projeção Natural Earth ajustada aos itens. 'identidade': dado já projetado (EUA, Albers).
+export type Enquadramento = 'mundo' | 'identidade'
+
+interface GeoMapProps {
+  features: Item[]
+  enquadramento: Enquadramento
+  estados?: Record<string, EstadoRegiao>
+  onClique?: (id: string) => void
+}
+
+const LARGURA = 960
+const ALTURA = 600
+const MARGEM = 20
+// Regiões menores que isto (px no enquadramento base) ganham marcador clicável.
+const LIMITE_PEQUENA = 10
+const RAIO_MARCADOR = 6
+
+export function GeoMap({ features, enquadramento, estados = {}, onClique }: GeoMapProps) {
+  const svgRef = useRef<SVGSVGElement>(null)
+  const zoomRef = useRef<ZoomBehavior<SVGSVGElement, unknown> | null>(null)
+  const arrastou = useRef(false)
+  const [transformacao, setTransformacao] = useState<ZoomTransform>(zoomIdentity)
+  const [hover, setHover] = useState<string | null>(null)
+
+  const { path, marcadores } = useMemo(() => {
+    const colecao: FeatureCollection = { type: 'FeatureCollection', features }
+    const projecao = enquadramento === 'mundo' ? geoNaturalEarth1() : geoIdentity().reflectY(true)
+    projecao.fitExtent(
+      [
+        [MARGEM, MARGEM],
+        [LARGURA - MARGEM, ALTURA - MARGEM],
+      ],
+      colecao,
+    )
+    const caminho = geoPath(projecao)
+    // Centroide vem do próprio dado projetado, nunca de coordenadas fixas.
+    const pequenas = features.flatMap((f) => {
+      const [[x0, y0], [x1, y1]] = caminho.bounds(f)
+      if (!(x1 - x0 < LIMITE_PEQUENA && y1 - y0 < LIMITE_PEQUENA)) return []
+      const c = caminho.centroid(f)
+      return Number.isFinite(c[0]) ? [{ id: f.id, cx: c[0], cy: c[1] }] : []
+    })
+    return { path: caminho, marcadores: pequenas }
+  }, [features, enquadramento])
+
+  useEffect(() => {
+    if (!svgRef.current) return
+    const svg = select(svgRef.current)
+    const comportamento = zoom<SVGSVGElement, unknown>()
+      .scaleExtent([1, 40])
+      .translateExtent([
+        [-LARGURA, -ALTURA],
+        [2 * LARGURA, 2 * ALTURA],
+      ])
+      .on('start', () => {
+        arrastou.current = false
+      })
+      .on('zoom', (e) => {
+        arrastou.current = true
+        setTransformacao(e.transform)
+      })
+    svg.call(comportamento)
+    zoomRef.current = comportamento
+    return () => {
+      svg.on('.zoom', null)
+    }
+  }, [])
+
+  function resetar() {
+    if (!svgRef.current || !zoomRef.current) return
+    select(svgRef.current).call(zoomRef.current.transform, zoomIdentity)
+  }
+
+  function clicar(id: string) {
+    // Um arraste termina em clique no navegador; ignora para não marcar sem querer.
+    if (arrastou.current) return
+    onClique?.(id)
+  }
+
+  function classe(id: string) {
+    const estado = estados[id] ?? 'neutro'
+    return estado === 'neutro' ? '' : `estado-${estado}`
+  }
+
+  const k = transformacao.k
+
+  return (
+    <div className="geomap">
+      <button type="button" className="geomap-reset" onClick={resetar}>
+        Resetar zoom
+      </button>
+      <svg
+        ref={svgRef}
+        className="geomap-svg"
+        viewBox={`0 0 ${LARGURA} ${ALTURA}`}
+        role="img"
+        aria-label="Mapa interativo"
+      >
+        <g transform={transformacao.toString()}>
+          {features.map((f) => (
+            <path
+              key={f.id}
+              d={path(f) ?? ''}
+              className={`regiao ${classe(f.id)} ${hover === f.id ? 'hover' : ''}`}
+              onMouseEnter={() => setHover(f.id)}
+              onMouseLeave={() => setHover(null)}
+              onClick={() => clicar(f.id)}
+            >
+              <title>{f.properties.name}</title>
+            </path>
+          ))}
+          {marcadores.map((m) => {
+            const f = features.find((x) => x.id === m.id)
+            return (
+              <circle
+                key={`m-${m.id}`}
+                cx={m.cx}
+                cy={m.cy}
+                r={RAIO_MARCADOR / k}
+                strokeWidth={1 / k}
+                className={`regiao ${classe(m.id)} ${hover === m.id ? 'hover' : ''}`}
+                stroke="#111827"
+                onMouseEnter={() => setHover(m.id)}
+                onMouseLeave={() => setHover(null)}
+                onClick={() => clicar(m.id)}
+              >
+                <title>{f?.properties.name ?? m.id}</title>
+              </circle>
+            )
+          })}
+        </g>
+      </svg>
+    </div>
+  )
+}

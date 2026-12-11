@@ -4,7 +4,7 @@ Status das partes do projeto. Atualizar ao fim de cada parte.
 
 - [x] Parte 0 — Base do projeto (Vite + React + TypeScript, dependências, CLAUDE.md, DATA_SOURCES.md, .gitignore)
 - [x] Parte 1 — Dados: geo.ts (países e estados), quizzes.ts (europa, america, estados-eua), aliases.ts e validação (npm run validate)
-- [ ] Parte 2 — Pendente
+- [x] Parte 2 — Componente GeoMap (SVG, fitExtent, identidade para EUA, zoom/arrastar, marcadores de centroide) e página /dev
 - [ ] Parte 3 — Pendente
 - [ ] Parte 4 — Pendente
 - [ ] Parte 5 — Pendente
