@@ -1,0 +1,65 @@
+{
+  "subregiao": "Europa Oriental",
+  "paises": [
+    {
+      "alpha2": "BY",
+      "pistaVisual": "",
+      "mnemonico": "",
+      "curiosidade": ""
+    },
+    {
+      "alpha2": "BG",
+      "pistaVisual": "",
+      "mnemonico": "",
+      "curiosidade": ""
+    },
+    {
+      "alpha2": "CZ",
+      "pistaVisual": "",
+      "mnemonico": "",
+      "curiosidade": ""
+    },
+    {
+      "alpha2": "SK",
+      "pistaVisual": "",
+      "mnemonico": "",
+      "curiosidade": ""
+    },
+    {
+      "alpha2": "HU",
+      "pistaVisual": "",
+      "mnemonico": "",
+      "curiosidade": ""
+    },
+    {
+      "alpha2": "MD",
+      "pistaVisual": "",
+      "mnemonico": "",
+      "curiosidade": ""
+    },
+    {
+      "alpha2": "PL",
+      "pistaVisual": "",
+      "mnemonico": "",
+      "curiosidade": ""
+    },
+    {
+      "alpha2": "RO",
+      "pistaVisual": "",
+      "mnemonico": "",
+      "curiosidade": ""
+    },
+    {
+      "alpha2": "RU",
+      "pistaVisual": "",
+      "mnemonico": "",
+      "curiosidade": ""
+    },
+    {
+      "alpha2": "UA",
+      "pistaVisual": "",
+      "mnemonico": "",
+      "curiosidade": ""
+    }
+  ]
+}

@@ -31,6 +31,8 @@ export const TEXTOS = {
     `Fonte: US Census Bureau (domínio público). Lugares do Gazetteer e estimativas de população de ${ano}.`,
   perguntasTitulo: 'Capitais e bandeiras',
   dificuldade: 'Dificuldade',
+  semCapital: 'sem capital',
+  modoEstudo: 'Modo estudo',
   dificuldades: {
     fronteiras: 'Com fronteiras',
     'sem-fronteiras': 'Sem fronteiras',

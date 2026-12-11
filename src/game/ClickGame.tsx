@@ -13,12 +13,14 @@ interface ClickGameProps {
   pontos?: Ponto[]
   contorno?: Item[]
   dificuldade?: Dificuldade
+  // Resultado por item (cidade ou país) para a revisão de repetição espaçada.
+  aoItem?: (id: string, acertou: boolean) => void
   onFim?: (tempoMs: number, acertos: number, completo: boolean) => void
 }
 
 const DURACAO_PISCAR_MS = 600
 
-export function ClickGame({ features, enquadramento, centro, pontos = [], contorno, dificuldade, onFim }: ClickGameProps) {
+export function ClickGame({ features, enquadramento, centro, pontos = [], contorno, dificuldade, aoItem, onFim }: ClickGameProps) {
   const ids = [...features.map((f) => f.id), ...pontos.map((p) => p.id)]
   const nomes = new Map<string, string>([...features.map((f) => [f.id, f.properties.name] as const), ...pontos.map((p) => [p.id, p.nome] as const)])
 
@@ -53,6 +55,8 @@ export function ClickGame({ features, enquadramento, centro, pontos = [], contor
   function aoClicar(id: string) {
     const { estado: novo, resultado } = clicar(estado, id)
     if (resultado === 'fim' || resultado === 'ignorado') return
+    // Acertou de primeira só se não houve erro no item.
+    if (resultado === 'acerto' || resultado === 'revelado') aoItem?.(alvoAtual(estado)!, resultado === 'acerto' && estado.errosItem === 0)
     setEstado(novo)
     if (resultado === 'erro') {
       setPiscando(id)

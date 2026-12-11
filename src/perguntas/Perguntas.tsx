@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { BANDEIRAS, PAISES, type Pais } from '../data/paises'
 import { montarRodada, TIPOS_PERGUNTA, type Pergunta, type TipoSessao } from '../game/perguntas'
+import { registrarResposta } from '../game/leitner'
 import { desistir, concluido, faltantes, iniciarDigitar, tentar, type EstadoDigitar } from '../game/typeMode'
 import { TEXTOS } from '../textos'
 import './Perguntas.css'
@@ -9,6 +10,11 @@ const RODADA = 10
 const MENU: TipoSessao[] = [...TIPOS_PERGUNTA, 'misto']
 
 type Fase = { t: 'menu' } | { t: 'jogo'; tipo: TipoSessao; rodada: Pergunta[]; i: number; acertos: number } | { t: 'fim'; tipo: TipoSessao; rodada: Pergunta[]; acertos: number }
+
+// Cada pergunta treina o país (bandeira) ou a capital, na revisão de repetição espaçada.
+function idRevisao(p: Pergunta): string {
+  return p.tipo.includes('capital') ? `capital:${p.alvo.alpha2}` : `pais:${p.alvo.alpha2}`
+}
 
 function enunciado(p: Pergunta): string {
   if (p.tipo === 'capital-pais') return TEXTOS.perguntaCapitalPais(p.alvo.capitais[0])
@@ -96,8 +102,14 @@ function PerguntaDigitar({ p, onProxima }: { p: Extract<Pergunta, { tipo: 'capit
   )
 }
 
-export function Perguntas({ onVoltar }: { onVoltar: () => void }) {
-  const [fase, setFase] = useState<Fase>({ t: 'menu' })
+interface PerguntasProps {
+  onVoltar: () => void
+  // Rodada pronta (desafio do estudo ou revisão do dia): pula o menu e não oferece nova rodada.
+  rodadaFixa?: Pergunta[]
+}
+
+export function Perguntas({ onVoltar, rodadaFixa }: PerguntasProps) {
+  const [fase, setFase] = useState<Fase>(() => (rodadaFixa ? { t: 'jogo', tipo: 'misto', rodada: rodadaFixa, i: 0, acertos: 0 } : { t: 'menu' }))
 
   const iniciar = (tipo: TipoSessao) => setFase({ t: 'jogo', tipo, rodada: montarRodada(PAISES, tipo, RODADA), i: 0, acertos: 0 })
 
@@ -125,10 +137,12 @@ export function Perguntas({ onVoltar }: { onVoltar: () => void }) {
         <h2>{TEXTOS.fimDeJogo}</h2>
         <p>{TEXTOS.resultadoPerguntas(fase.acertos, fase.rodada.length)}</p>
         <div className="lista-botoes">
-          <button type="button" onClick={() => iniciar(fase.tipo)}>
-            {TEXTOS.jogarDeNovoPerguntas}
-          </button>
-          <button type="button" onClick={() => setFase({ t: 'menu' })}>
+          {!rodadaFixa && (
+            <button type="button" onClick={() => iniciar(fase.tipo)}>
+              {TEXTOS.jogarDeNovoPerguntas}
+            </button>
+          )}
+          <button type="button" onClick={() => (rodadaFixa ? onVoltar() : setFase({ t: 'menu' }))}>
             {TEXTOS.voltar}
           </button>
         </div>
@@ -138,6 +152,7 @@ export function Perguntas({ onVoltar }: { onVoltar: () => void }) {
 
   const p = fase.rodada[fase.i]
   const proxima = (acertou: boolean) => {
+    registrarResposta(idRevisao(p), acertou)
     const acertos = fase.acertos + (acertou ? 1 : 0)
     setFase(fase.i + 1 < fase.rodada.length ? { ...fase, i: fase.i + 1, acertos } : { t: 'fim', tipo: fase.tipo, rodada: fase.rodada, acertos })
   }

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { carregarEstados, carregarEstadosLonLat, carregarPaises, type Item } from './data/geo'
 import { DominioEua } from './dominio/DominioEua'
 import { Perguntas } from './perguntas/Perguntas'
+import { Estudo } from './estudo/Estudo'
 import { QUIZZES } from './data/quizzes'
 import { CONTINENTES, QUIZ_MUNDO, pontosDe, type QuizMundo } from './data/quizzesMundo'
 import PaginaDev from './dev/PaginaDev'
@@ -17,6 +18,7 @@ type Tela =
   | { tipo: 'mundo' }
   | { tipo: 'dominio' }
   | { tipo: 'perguntas' }
+  | { tipo: 'estudo' }
   | { tipo: 'continente'; nome: string }
   | { tipo: 'modo'; quizId: string; pai: Tela }
   | { tipo: 'jogo'; quizId: string; modo: Modo; pai: Tela }
@@ -83,6 +85,7 @@ function Jogo() {
             {botao(TEXTOS.mundo, () => setTela({ tipo: 'mundo' }))}
             {botao(TEXTOS.dominioEua, () => setTela({ tipo: 'dominio' }))}
             {botao(TEXTOS.perguntasTitulo, () => setTela({ tipo: 'perguntas' }))}
+            {botao(TEXTOS.modoEstudo, () => setTela({ tipo: 'estudo' }))}
           </div>
         </>
       )}
@@ -92,6 +95,8 @@ function Jogo() {
       )}
 
       {tela.tipo === 'perguntas' && <Perguntas onVoltar={() => setTela({ tipo: 'inicio' })} />}
+
+      {tela.tipo === 'estudo' && <Estudo paises={dados.paises} onVoltar={() => setTela({ tipo: 'inicio' })} />}
 
       {tela.tipo === 'mundo' && (
         <>

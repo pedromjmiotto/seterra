@@ -15,6 +15,8 @@ interface TypeGameProps {
   contorno?: Item[]
   aliases?: Record<string, string>
   dificuldade?: Dificuldade
+  // Resultado por item para a revisão de repetição espaçada.
+  aoItem?: (id: string, acertou: boolean) => void
   onFim?: (tempoMs: number, acertos: number, completo: boolean) => void
 }
 
@@ -25,7 +27,7 @@ const MENSAGENS: Record<string, string> = {
   encerrado: TEXTOS.msgEncerrado,
 }
 
-export function TypeGame({ features, enquadramento, centro, pontos = [], contorno, aliases = ALIASES, dificuldade, onFim }: TypeGameProps) {
+export function TypeGame({ features, enquadramento, centro, pontos = [], contorno, aliases = ALIASES, dificuldade, aoItem, onFim }: TypeGameProps) {
   const itens = [...features.map((f) => ({ id: f.id, nome: f.properties.name })), ...pontos.map((p) => ({ id: p.id, nome: p.nome }))]
   const nomes = new Map(itens.map((i) => [i.id, i.nome]))
 
@@ -48,9 +50,10 @@ export function TypeGame({ features, enquadramento, centro, pontos = [], contorn
 
   function enviar(e: FormEvent) {
     e.preventDefault()
-    const { estado: novo, resultado } = tentar(estado, texto)
+    const { estado: novo, resultado, id } = tentar(estado, texto)
     setEstado(novo)
     if (resultado === 'acerto') {
+      if (id) aoItem?.(id, true)
       setTexto('')
       setMensagem('')
       if (concluido(novo)) {
@@ -68,6 +71,7 @@ export function TypeGame({ features, enquadramento, centro, pontos = [], contorn
     const t = Date.now()
     setEstado(desistir(estado))
     setFim(t)
+    faltantes(estado).forEach((id) => aoItem?.(id, false))
     onFim?.(t - inicio, estado.encontrados.length, false)
   }
 

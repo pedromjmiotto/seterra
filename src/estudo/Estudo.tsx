@@ -1,0 +1,263 @@
+import { useState, type FormEvent } from 'react'
+import enquadramentos from '../data/enquadramentos.json'
+import { BANDEIRAS, PAISES, type Pais } from '../data/paises'
+import { ESTADOS_PT, type Item } from '../data/geo'
+import { SUBREGIOES_ESTUDO, type SubEstudo } from '../data/study'
+import { GeoMap, type EstadoRegiao } from '../components/GeoMap'
+import { lerRegistros, registrarResposta, statusItem, vencidos, type Status } from '../game/leitner'
+import { montarRodada, opcoesEscolha, type Pergunta } from '../game/perguntas'
+import { separarVencidos, fipsECidade } from '../game/revisao'
+import { desistir, concluido, iniciarDigitar, tentar, type EstadoDigitar } from '../game/typeMode'
+import { Perguntas } from '../perguntas/Perguntas'
+import { TEXTOS } from '../textos'
+
+type Etapa = 'identidades' | 'pistas' | 'curiosidades' | 'desafio'
+const ETAPAS: Etapa[] = ['identidades', 'pistas', 'curiosidades', 'desafio']
+const ROTULO_ETAPA: Record<Etapa, string> = {
+  identidades: 'Identidades',
+  pistas: 'Pistas e mnemônicos',
+  curiosidades: 'Curiosidades',
+  desafio: 'Desafio rápido',
+}
+const SEM_CONTEUDO = 'Conteúdo a ser preenchido.'
+const ROTULO_STATUS: Record<Status, string> = { novo: 'novo', aprendendo: 'aprendendo', dominado: 'dominado' }
+const COR_STATUS: Record<Status, string | undefined> = { novo: undefined, aprendendo: '#fde68a', dominado: '#86efac' }
+
+type Tela = { t: 'lista' } | { t: 'sub'; nome: string; etapa: Etapa } | { t: 'revisao' }
+
+interface EstudoProps {
+  paises: Item[]
+  onVoltar: () => void
+}
+
+// Status de cada país no mapa de domínio: país e capital contam juntos (pior dos dois).
+function statusPais(alpha2: string, regs: ReturnType<typeof lerRegistros>): Status {
+  const s = [statusItem(regs[`pais:${alpha2}`]), statusItem(regs[`capital:${alpha2}`])]
+  if (s.includes('novo')) return 'novo'
+  return s.includes('aprendendo') ? 'aprendendo' : 'dominado'
+}
+
+function contagem(sub: SubEstudo, regs: ReturnType<typeof lerRegistros>) {
+  const c = { novo: 0, aprendendo: 0, dominado: 0 }
+  for (const p of sub.paises) c[statusPais(p.alpha2, regs)]++
+  return c
+}
+
+function Mapa({ sub, paises, regs }: { sub: SubEstudo; paises: Item[]; regs: ReturnType<typeof lerRegistros> }) {
+  const ids = new Set(sub.paises.map((p) => p.alpha2))
+  const cores: Record<string, string> = {}
+  const estados: Record<string, EstadoRegiao> = {}
+  for (const id of ids) {
+    const cor = COR_STATUS[statusPais(id, regs)]
+    if (cor) cores[id] = cor
+  }
+  const centro = (enquadramentos as Record<string, { centro: number[] }>)[sub.subregiao]?.centro
+  return (
+    <>
+      <GeoMap
+        features={paises.filter((f) => ids.has(f.id))}
+        enquadramento="mundo"
+        centro={centro ? [centro[0], centro[1]] : undefined}
+        cores={cores}
+        estados={estados}
+      />
+      <p>Novo: cinza · aprendendo: amarelo · dominado: verde.</p>
+    </>
+  )
+}
+
+function Identidades({ sub, paises, regs }: { sub: SubEstudo; paises: Item[]; regs: ReturnType<typeof lerRegistros> }) {
+  const lista = sub.paises.map((e) => PAISES.find((p) => p.alpha2 === e.alpha2)!).filter(Boolean)
+  return (
+    <>
+      <Mapa sub={sub} paises={paises} regs={regs} />
+      <ul className="estudo-lista">
+        {lista.map((p) => (
+          <li key={p.alpha2}>
+            <img className="estudo-bandeira" src={BANDEIRAS[p.alpha2]} alt="" /> <strong>{p.nome}</strong> — {p.capitais.join(', ') || TEXTOS.semCapital}{' '}
+            <small>({ROTULO_STATUS[statusPais(p.alpha2, regs)]})</small>
+          </li>
+        ))}
+      </ul>
+    </>
+  )
+}
+
+function Conteudo({ sub, campo }: { sub: SubEstudo; campo: 'pistaVisual' | 'mnemonico' | 'curiosidade' }) {
+  return (
+    <ul className="estudo-lista">
+      {sub.paises.map((e) => {
+        const nome = PAISES.find((p) => p.alpha2 === e.alpha2)?.nome ?? e.alpha2
+        return (
+          <li key={e.alpha2}>
+            <strong>{nome}</strong>: {e[campo] || SEM_CONTEUDO}
+          </li>
+        )
+      })}
+    </ul>
+  )
+}
+
+// Desafio: três perguntas misturadas dos países da sub-região.
+function Desafio({ sub, onVoltar }: { sub: SubEstudo; onVoltar: () => void }) {
+  const [rodada] = useState(() => montarRodada(PAISES.filter((p) => p.subregiao === sub.subregiao), 'misto', 3))
+  if (rodada.length === 0) return <p>{TEXTOS.semCapital}</p>
+  return <Perguntas onVoltar={onVoltar} rodadaFixa={rodada} />
+}
+
+// Revisão de cidades: "Em qual estado fica X?", digitado. Uma por vez.
+function RevisaoCidades({ ids, onFim }: { ids: string[]; onFim: () => void }) {
+  const [i, setI] = useState(0)
+  const [estado, setEstado] = useState<EstadoDigitar | null>(null)
+  const [texto, setTexto] = useState('')
+  const [mensagem, setMensagem] = useState('')
+  const atual = ids[i]
+  const { fips, nome } = fipsECidade(atual)
+  const estadoNome = ESTADOS_PT[fips] ?? ''
+  const e = estado ?? iniciarDigitar([{ id: fips, nome: estadoNome }], {})
+  const acabou = concluido(e) || e.desistiu
+
+  function proxima(acertou: boolean) {
+    registrarResposta(atual, acertou)
+    setEstado(null)
+    setTexto('')
+    setMensagem('')
+    if (i + 1 >= ids.length) onFim()
+    else setI(i + 1)
+  }
+
+  function enviar(ev: FormEvent) {
+    ev.preventDefault()
+    const r = tentar(e, texto)
+    setEstado(r.estado)
+    if (r.resultado === 'acerto') setTexto('')
+    else setMensagem(r.resultado === 'erro' ? TEXTOS.msgErro : '')
+  }
+
+  return (
+    <div className="estudo-revisao">
+      <p>
+        {i + 1}/{ids.length}
+      </p>
+      <h2>Em qual estado fica {nome}?</h2>
+      {!acabou && (
+        <form className="digitar-form" onSubmit={enviar}>
+          <input type="text" value={texto} onChange={(ev) => setTexto(ev.target.value)} autoFocus autoComplete="off" aria-label={TEXTOS.campoNome} />
+          <button type="submit">{TEXTOS.enviar}</button>
+          <button type="button" onClick={() => setEstado(desistir(e))}>
+            {TEXTOS.desistir}
+          </button>
+        </form>
+      )}
+      {!acabou && mensagem && <p>{mensagem}</p>}
+      {acabou && (
+        <>
+          <p>{concluido(e) ? TEXTOS.certo : `${TEXTOS.errado} ${TEXTOS.resposta(estadoNome)}`}</p>
+          <button type="button" onClick={() => proxima(concluido(e))}>
+            {TEXTOS.proxima}
+          </button>
+        </>
+      )}
+    </div>
+  )
+}
+
+export function Estudo({ paises, onVoltar }: EstudoProps) {
+  const [tela, setTela] = useState<Tela>({ t: 'lista' })
+  const [rodadaRevisao, setRodadaRevisao] = useState<Pergunta[] | null>(null)
+  const [revisandoCidades, setRevisandoCidades] = useState(false)
+  // Relê os registros a cada renderização (muda ao responder).
+  const regs = lerRegistros()
+  const vencidosAgora = separarVencidos(vencidos(regs, Date.now()))
+
+  if (tela.t === 'revisao') {
+    if (rodadaRevisao) {
+      return <Perguntas onVoltar={() => setRodadaRevisao(null)} rodadaFixa={rodadaRevisao} />
+    }
+    if (revisandoCidades) {
+      return <RevisaoCidades ids={vencidosAgora.cidades} onFim={() => setRevisandoCidades(false)} />
+    }
+    const total = vencidosAgora.paisesECapitais.length + vencidosAgora.cidades.length
+    return (
+      <section className="estudo">
+        <h2>Revisão do dia</h2>
+        <p>{total === 0 ? 'Nenhum item vencido hoje.' : `${total} itens vencidos.`}</p>
+        <div className="lista-botoes">
+          {vencidosAgora.paisesECapitais.length > 0 && (
+            <button type="button" onClick={() => setRodadaRevisao(rodadaDe(vencidosAgora.paisesECapitais))}>
+              Países e capitais ({vencidosAgora.paisesECapitais.length})
+            </button>
+          )}
+          {vencidosAgora.cidades.length > 0 && (
+            <button type="button" onClick={() => setRevisandoCidades(true)}>
+              Cidades ({vencidosAgora.cidades.length})
+            </button>
+          )}
+          <button type="button" onClick={() => setTela({ t: 'lista' })}>
+            {TEXTOS.voltar}
+          </button>
+        </div>
+      </section>
+    )
+  }
+
+  if (tela.t === 'sub') {
+    const sub = SUBREGIOES_ESTUDO.find((s) => s.subregiao === tela.nome)!
+    return (
+      <section className="estudo">
+        <h2>{sub.subregiao}</h2>
+        <div className="lista-botoes">
+          {ETAPAS.map((e) => (
+            <button key={e} type="button" className={e === tela.etapa ? 'ativo' : ''} onClick={() => setTela({ ...tela, etapa: e })}>
+              {ROTULO_ETAPA[e]}
+            </button>
+          ))}
+        </div>
+        {tela.etapa === 'identidades' && <Identidades sub={sub} paises={paises} regs={regs} />}
+        {tela.etapa === 'pistas' && (
+          <>
+            <Conteudo sub={sub} campo="pistaVisual" />
+            <Conteudo sub={sub} campo="mnemonico" />
+          </>
+        )}
+        {tela.etapa === 'curiosidades' && <Conteudo sub={sub} campo="curiosidade" />}
+        {tela.etapa === 'desafio' && <Desafio key={sub.subregiao} sub={sub} onVoltar={() => setTela({ t: 'lista' })} />}
+        <button type="button" onClick={() => setTela({ t: 'lista' })}>
+          {TEXTOS.voltar}
+        </button>
+      </section>
+    )
+  }
+
+  return (
+    <section className="estudo">
+      <h2>Modo estudo</h2>
+      <div className="lista-botoes">
+        {SUBREGIOES_ESTUDO.map((s) => {
+          const c = contagem(s, regs)
+          return (
+            <button key={s.subregiao} type="button" onClick={() => setTela({ t: 'sub', nome: s.subregiao, etapa: 'identidades' })}>
+              {s.subregiao} <small>— novos {c.novo} · aprendendo {c.aprendendo} · dominados {c.dominado}</small>
+            </button>
+          )
+        })}
+        <button type="button" onClick={() => setTela({ t: 'revisao' })}>
+          Revisão do dia ({vencidosAgora.paisesECapitais.length + vencidosAgora.cidades.length})
+        </button>
+        <button type="button" onClick={onVoltar}>
+          {TEXTOS.voltar}
+        </button>
+      </div>
+    </section>
+  )
+}
+
+// Uma pergunta por país vencido (bandeira ou capital), com quatro opções nas bandeiras.
+function rodadaDe(ids: string[]): Pergunta[] {
+  return ids.map((id): Pergunta => {
+    const alvo: Pais = PAISES.find((p) => p.alpha2 === id.split(':')[1])!
+    if (id.startsWith('capital:')) return { tipo: 'pais-capital', alvo }
+    const tipo = Math.random() < 0.5 ? 'bandeira-pais' : 'pais-bandeira'
+    return { tipo, alvo, opcoes: opcoesEscolha(alvo, PAISES) }
+  })
+}

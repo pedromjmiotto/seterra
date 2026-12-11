@@ -8,6 +8,7 @@ import type { Modo } from '../game/recordes'
 import { formatarTempo } from '../game/tempo'
 import { TypeGame } from '../game/TypeGame'
 import { TEXTOS } from '../textos'
+import { registrarResposta } from '../game/leitner'
 
 type Tela =
   | { t: 'estados' }
@@ -121,6 +122,7 @@ export function DominioEua({ estados, onVoltar }: DominioEuaProps) {
   const cidades = CIDADES_POR_FIPS.get(fips)?.cidades.slice(0, pedido) ?? []
   const pontos: Ponto[] = cidades.map((c) => ({ id: c.nome, nome: c.nome, lon: c.lon, lat: c.lat }))
   const contorno = estados.filter((e) => e.id === fips)
+  const aoCidade = (nome: string, acertou: boolean) => registrarResposta(`cidade:${fips}:${nome}`, acertou)
   const aoFim = (tempoMs: number, acertos: number, completo: boolean) => {
     registrarProgresso(fips, pedido, { acertos, total: cidades.length, tempoMs, completo })
     setVersao((v) => v + 1)
@@ -137,7 +139,7 @@ export function DominioEua({ estados, onVoltar }: DominioEuaProps) {
         </strong>
       </div>
       {modo === 'clicar' ? (
-        <ClickGame key={`c-${fips}-${pedido}`} features={[]} enquadramento="eua" pontos={pontos} contorno={contorno} onFim={aoFim} />
+        <ClickGame key={`c-${fips}-${pedido}`} features={[]} enquadramento="eua" pontos={pontos} contorno={contorno} aoItem={aoCidade} onFim={aoFim} />
       ) : (
         <TypeGame
           key={`d-${fips}-${pedido}`}
@@ -146,6 +148,7 @@ export function DominioEua({ estados, onVoltar }: DominioEuaProps) {
           pontos={pontos}
           contorno={contorno}
           aliases={aliasesCidades(pontos)}
+          aoItem={aoCidade}
           onFim={aoFim}
         />
       )}
