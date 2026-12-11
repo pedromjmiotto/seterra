@@ -71,7 +71,7 @@ export const es: Textos = {
   conquistas: 'Logros',
   conquistasNomes: {
     'primeira-partida': 'Primera partida',
-    'sem-erros': 'Sin errores',
+    perfeito: 'Partida perfecta',
     'precisao-90': 'Precisión del 90%',
     'um-minuto': 'Menos de 1 minuto',
     diario: 'Desafío diario completado',

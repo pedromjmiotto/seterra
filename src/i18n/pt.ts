@@ -71,7 +71,7 @@ export const pt = {
   conquistas: 'Conquistas',
   conquistasNomes: {
     'primeira-partida': 'Primeira partida',
-    'sem-erros': 'Sem erros',
+    perfeito: 'Partida perfeita',
     'precisao-90': 'Precisão de 90%',
     'um-minuto': 'Menos de 1 minuto',
     diario: 'Desafio diário feito',
