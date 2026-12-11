@@ -1,0 +1,27 @@
+import { beforeAll, describe, expect, it } from 'vitest'
+import { carregarPaises } from './geo'
+import { CONTINENTES, QUIZ_MUNDO, pontosDe, type QuizMundo } from './quizzesMundo'
+
+const todos: QuizMundo[] = [QUIZ_MUNDO, ...CONTINENTES.flatMap((c) => [c.quiz, ...c.subregioes])]
+let comForma: Set<string>
+
+beforeAll(async () => {
+  comForma = new Set((await carregarPaises()).map((f) => f.id))
+})
+
+describe('quizzes do mundo', () => {
+  it('cada país entra uma vez, em uma sub-região, e o mundo tem 195', () => {
+    const subs = CONTINENTES.flatMap((c) => c.subregioes.flatMap((s) => s.itens))
+    expect(new Set(subs).size).toBe(subs.length)
+    expect([...subs].sort()).toEqual([...QUIZ_MUNDO.itens].sort())
+    expect(QUIZ_MUNDO.itens).toHaveLength(195)
+  })
+
+  it('todo item tem forma no mapa ou ponto de capital', () => {
+    for (const q of todos) {
+      const pontos = new Set(pontosDe(q).map((p) => p.id))
+      const faltando = q.itens.filter((id) => !comForma.has(id) && !pontos.has(id))
+      expect(faltando, q.id).toEqual([])
+    }
+  })
+})

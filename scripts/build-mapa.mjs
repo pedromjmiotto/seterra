@@ -22,6 +22,13 @@ for (const c of mundo) {
     enquadramentos[s.nome] = { centro: [Number(lon.toFixed(2)), Number(lat.toFixed(2))], paises: pedacos.length }
   }
 }
+for (const c of mundo) {
+  const nums = new Set(c.subregioes.flatMap((s) => s.paises.map((p) => p.numerico)))
+  const pontos = formas.filter((f) => nums.has(String(f.id).padStart(3, '0'))).map((f) => ({ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: geoCentroid(f) } }))
+  const [lon, lat] = geoCentroid({ type: 'FeatureCollection', features: pontos })
+  enquadramentos[c.continente] = { centro: [Number(lon.toFixed(2)), Number(lat.toFixed(2))], paises: pontos.length }
+}
+enquadramentos['Mundo inteiro'] = { centro: [0, 0], paises: formas.length }
 writeFileSync('src/data/enquadramentos.json', JSON.stringify(enquadramentos, null, 2) + '\n')
 
 const semForma = paises

@@ -68,3 +68,8 @@ Pendências de dados do mundo (ver `REVISAO_MUNDO.md`):
 - Israel mantém Jerusalém, como vem da Natural Earth. Revisar a posição oficial.
 - Enquadramento por sub-região: `src/data/enquadramentos.json`, gerado por `scripts/build-mapa.mjs` a partir da geometria (centro = média de um voto por país). A escala vem do ajuste automático da projeção.
 - Países sem forma no countries-50m: só Tuvalu. Marcador na capital (Funafuti). Lista em `src/data/semGeometria.json`.
+
+## Apelidos (aliases.ts) conferidos
+- Cada apelido de `scripts/apelidos-candidatos.json` foi consultado na API da Wikipédia em português (`scripts/conferir-aliases.mjs`, 2026-12-11). Só entra em `src/data/aliases.ts` se cair no mesmo artigo do nome oficial de `world.json`. Resultado: 28 de 32 confirmados (`scripts/apelidos-confirmados.json`).
+- Ficaram de fora por não caírem no mesmo artigo: "Timor Oriental", "Estados Federados da Micronésia", "RDC" e "Congo-Brazzaville". Para o Congo a Wikipédia separa República do Congo e República Democrática do Congo; não aceitamos apelidos ambíguos.
+- Projeção dos EUA: o dado Albers já vem com o eixo certo; removido o espelhamento vertical que deixava o mapa de cabeça para baixo.

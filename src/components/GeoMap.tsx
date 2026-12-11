@@ -51,7 +51,7 @@ export function GeoMap({ features, enquadramento, centro, pontos = [], estados =
         ? centro
           ? geoNaturalEarth1().rotate([-centro[0], -centro[1]])
           : geoNaturalEarth1()
-        : geoIdentity().reflectY(true)
+        : geoIdentity()
     projecao.fitExtent(
       [
         [MARGEM, MARGEM],

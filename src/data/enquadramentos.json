@@ -89,5 +89,40 @@
       -10.66
     ],
     "paises": 14
+  },
+  "Europa": {
+    "centro": [
+      14.28,
+      49.87
+    ],
+    "paises": 44
+  },
+  "Ásia": {
+    "centro": [
+      75.86,
+      30.1
+    ],
+    "paises": 48
+  },
+  "África": {
+    "centro": [
+      17.37,
+      3.14
+    ],
+    "paises": 54
+  },
+  "Américas": {
+    "centro": [
+      -72.19,
+      8.7
+    ],
+    "paises": 35
+  },
+  "Mundo inteiro": {
+    "centro": [
+      0,
+      0
+    ],
+    "paises": 241
   }
 }

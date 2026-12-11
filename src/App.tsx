@@ -1,20 +1,36 @@
 import { useEffect, useState } from 'react'
 import { carregarEstados, carregarPaises, type Item } from './data/geo'
 import { QUIZZES } from './data/quizzes'
+import { CONTINENTES, QUIZ_MUNDO, pontosDe, type QuizMundo } from './data/quizzesMundo'
 import PaginaDev from './dev/PaginaDev'
 import { ClickGame } from './game/ClickGame'
 import { TypeGame } from './game/TypeGame'
 import { lerRecorde, registrarRecorde, type Modo } from './game/recordes'
 import { formatarTempo } from './game/tempo'
-import type { Enquadramento } from './components/GeoMap'
+import type { Enquadramento, Ponto } from './components/GeoMap'
 import { TEXTOS } from './textos'
 
-type Tela = { tipo: 'inicio' } | { tipo: 'modo'; quizId: string } | { tipo: 'jogo'; quizId: string; modo: Modo }
+type Tela =
+  | { tipo: 'inicio' }
+  | { tipo: 'mundo' }
+  | { tipo: 'continente'; nome: string }
+  | { tipo: 'modo'; quizId: string; pai: Tela }
+  | { tipo: 'jogo'; quizId: string; modo: Modo; pai: Tela }
 
 const MODOS: { modo: Modo; rotulo: string }[] = [
   { modo: 'clicar', rotulo: TEXTOS.modoClicar },
   { modo: 'digitar', rotulo: TEXTOS.modoDigitar },
 ]
+
+const QUIZZES_MUNDO: QuizMundo[] = [QUIZ_MUNDO, ...CONTINENTES.flatMap((c) => [c.quiz, ...c.subregioes])]
+
+// Dados de um quiz, do quiz base (estados/países da Parte 1) ou de um quiz do mundo.
+function infoQuiz(quizId: string): { titulo: string; itens: string[]; estados: boolean; centro?: [number, number]; pontos: Ponto[] } {
+  const base = QUIZZES.find((q) => q.id === quizId)
+  if (base) return { titulo: TEXTOS.quizzes[quizId], itens: base.itens, estados: quizId === 'estados-eua', pontos: [] }
+  const m = QUIZZES_MUNDO.find((q) => q.id === quizId)!
+  return { titulo: m.titulo, itens: m.itens, estados: false, centro: m.centro, pontos: pontosDe(m) }
+}
 
 function textoRecorde(quizId: string, modo: Modo): string {
   const r = lerRecorde(quizId, modo)
@@ -42,12 +58,12 @@ function Jogo() {
   if (erro) return <p className="app">{TEXTOS.erroDados}</p>
   if (!dados) return <p className="app">{TEXTOS.carregando}</p>
 
-  const featuresDe = (quizId: string) => {
-    const quiz = QUIZZES.find((q) => q.id === quizId)!
-    const base = quizId === 'estados-eua' ? dados.estados : dados.paises
-    return base.filter((f) => quiz.itens.includes(f.id))
-  }
-  const enquadramentoDe = (quizId: string): Enquadramento => (quizId === 'estados-eua' ? 'identidade' : 'mundo')
+  const abrir = (quizId: string, pai: Tela) => setTela({ tipo: 'modo', quizId, pai })
+  const botao = (rotulo: string, aoClicar: () => void) => (
+    <button key={rotulo} type="button" onClick={aoClicar}>
+      {rotulo}
+    </button>
+  )
 
   return (
     <main className="app">
@@ -56,66 +72,102 @@ function Jogo() {
           <h1>{TEXTOS.titulo}</h1>
           <h2>{TEXTOS.escolhaQuiz}</h2>
           <div className="lista-botoes">
-            {QUIZZES.map((q) => (
-              <button key={q.id} type="button" onClick={() => setTela({ tipo: 'modo', quizId: q.id })}>
-                {TEXTOS.quizzes[q.id]}
-              </button>
-            ))}
+            {QUIZZES.map((q) => botao(TEXTOS.quizzes[q.id], () => abrir(q.id, tela)))}
+            {botao(TEXTOS.mundo, () => setTela({ tipo: 'mundo' }))}
           </div>
         </>
       )}
 
+      {tela.tipo === 'mundo' && (
+        <>
+          <h2>{TEXTOS.mundo}</h2>
+          <p>{TEXTOS.escolhaContinente}</p>
+          <div className="lista-botoes">
+            {botao(TEXTOS.mundoInteiro, () => abrir(QUIZ_MUNDO.id, tela))}
+            {CONTINENTES.map((c) => botao(c.nome, () => setTela({ tipo: 'continente', nome: c.nome })))}
+            {botao(TEXTOS.voltar, () => setTela({ tipo: 'inicio' }))}
+          </div>
+        </>
+      )}
+
+      {tela.tipo === 'continente' && (() => {
+        const c = CONTINENTES.find((x) => x.nome === tela.nome)!
+        const eu: Tela = tela
+        return (
+          <>
+            <h2>{c.nome}</h2>
+            <p>{TEXTOS.escolhaSubregiao}</p>
+            <div className="lista-botoes">
+              {botao(c.quiz.titulo, () => abrir(c.quiz.id, eu))}
+              {c.subregioes.map((s) => botao(s.titulo, () => abrir(s.id, eu)))}
+              {botao(TEXTOS.voltar, () => setTela({ tipo: 'mundo' }))}
+            </div>
+          </>
+        )
+      })()}
+
       {tela.tipo === 'modo' && (
         <>
-          <h2>{TEXTOS.quizzes[tela.quizId]}</h2>
+          <h2>{infoQuiz(tela.quizId).titulo}</h2>
           <p>{TEXTOS.escolhaModo}</p>
           <div className="lista-botoes">
             {MODOS.map(({ modo, rotulo }) => (
-              <button key={modo} type="button" onClick={() => setTela({ tipo: 'jogo', quizId: tela.quizId, modo })}>
+              <button
+                key={modo}
+                type="button"
+                onClick={() => setTela({ tipo: 'jogo', quizId: tela.quizId, modo, pai: tela.pai })}
+              >
                 {rotulo}
                 <small> — {textoRecorde(tela.quizId, modo)}</small>
               </button>
             ))}
-            <button type="button" onClick={() => setTela({ tipo: 'inicio' })}>
+            <button type="button" onClick={() => setTela(tela.pai)}>
               {TEXTOS.voltar}
             </button>
           </div>
         </>
       )}
 
-      {tela.tipo === 'jogo' && (
-        <>
-          <div className="cabecalho-jogo">
-            <button type="button" onClick={() => setTela({ tipo: 'modo', quizId: tela.quizId })}>
-              {TEXTOS.voltar}
-            </button>
-            <strong>
-              {TEXTOS.quizzes[tela.quizId]} · {textoRecorde(tela.quizId, tela.modo)}
-            </strong>
-          </div>
-          {tela.modo === 'clicar' ? (
-            <ClickGame
-              key={`c-${tela.quizId}`}
-              features={featuresDe(tela.quizId)}
-              enquadramento={enquadramentoDe(tela.quizId)}
-              onFim={(ms) => {
-                registrarRecorde(tela.quizId, tela.modo, ms)
-                setVersaoRecordes((v) => v + 1)
-              }}
-            />
-          ) : (
-            <TypeGame
-              key={`d-${tela.quizId}`}
-              features={featuresDe(tela.quizId)}
-              enquadramento={enquadramentoDe(tela.quizId)}
-              onFim={(ms) => {
-                registrarRecorde(tela.quizId, tela.modo, ms)
-                setVersaoRecordes((v) => v + 1)
-              }}
-            />
-          )}
-        </>
-      )}
+      {tela.tipo === 'jogo' && (() => {
+        const info = infoQuiz(tela.quizId)
+        const features = (info.estados ? dados.estados : dados.paises).filter((f) => info.itens.includes(f.id))
+        const enquadramento: Enquadramento = info.estados ? 'identidade' : 'mundo'
+        const aoFim = (ms: number) => {
+          registrarRecorde(tela.quizId, tela.modo, ms)
+          setVersaoRecordes((v) => v + 1)
+        }
+        return (
+          <>
+            <div className="cabecalho-jogo">
+              <button type="button" onClick={() => setTela({ tipo: 'modo', quizId: tela.quizId, pai: tela.pai })}>
+                {TEXTOS.voltar}
+              </button>
+              <strong>
+                {info.titulo} · {textoRecorde(tela.quizId, tela.modo)}
+              </strong>
+            </div>
+            {tela.modo === 'clicar' ? (
+              <ClickGame
+                key={`c-${tela.quizId}`}
+                features={features}
+                enquadramento={enquadramento}
+                centro={info.centro}
+                pontos={info.pontos}
+                onFim={aoFim}
+              />
+            ) : (
+              <TypeGame
+                key={`d-${tela.quizId}`}
+                features={features}
+                enquadramento={enquadramento}
+                centro={info.centro}
+                pontos={info.pontos}
+                onFim={aoFim}
+              />
+            )}
+          </>
+        )
+      })()}
     </main>
   )
 }
