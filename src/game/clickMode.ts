@@ -9,9 +9,11 @@ export interface EstadoClicar {
   erros: number
   errosPorItem: Record<string, number>
   resolvidos: Record<string, 'acerto' | 'revelado'>
+  // Depois de ERROS_PARA_REVELAR erros seguidos, o alvo pisca e só sai quando for clicado.
+  revelando: boolean
 }
 
-export type Resultado = 'acerto' | 'erro' | 'revelado' | 'ignorado' | 'fim'
+export type Resultado = 'acerto' | 'erro' | 'revelar' | 'revelado' | 'ignorado' | 'fim'
 
 // Embaralha uma vez (Fisher-Yates); cada item aparece exatamente uma vez.
 export function iniciarClicar(ids: string[], aleatorio: () => number = Math.random): EstadoClicar {
@@ -20,7 +22,7 @@ export function iniciarClicar(ids: string[], aleatorio: () => number = Math.rand
     const j = Math.floor(aleatorio() * (i + 1))
     ;[ordem[i], ordem[j]] = [ordem[j], ordem[i]]
   }
-  return { ordem, atual: 0, errosItem: 0, erros: 0, errosPorItem: {}, resolvidos: {} }
+  return { ordem, atual: 0, errosItem: 0, erros: 0, errosPorItem: {}, resolvidos: {}, revelando: false }
 }
 
 export function alvoAtual(e: EstadoClicar): string | undefined {
@@ -45,6 +47,7 @@ function avancar(e: EstadoClicar, alvo: string, tipo: 'acerto' | 'revelado'): Es
     ...e,
     atual: e.atual + 1,
     errosItem: 0,
+    revelando: false,
     resolvidos: { ...e.resolvidos, [alvo]: tipo },
   }
 }
@@ -52,6 +55,10 @@ function avancar(e: EstadoClicar, alvo: string, tipo: 'acerto' | 'revelado'): Es
 export function clicar(e: EstadoClicar, id: string): { estado: EstadoClicar; resultado: Resultado } {
   if (concluido(e)) return { estado: e, resultado: 'fim' }
   const alvo = e.ordem[e.atual]
+  // Alvo revelado só sai quando clicado; os outros cliques não contam como erro.
+  if (e.revelando) {
+    return id === alvo ? { estado: avancar(e, alvo, 'revelado'), resultado: 'revelado' } : { estado: e, resultado: 'ignorado' }
+  }
   if (id === alvo) return { estado: avancar(e, alvo, 'acerto'), resultado: 'acerto' }
   // Região já resolvida não conta como erro.
   if (id in e.resolvidos) return { estado: e, resultado: 'ignorado' }
@@ -60,7 +67,7 @@ export function clicar(e: EstadoClicar, id: string): { estado: EstadoClicar; res
   const errosPorItem = { ...e.errosPorItem, [alvo]: (e.errosPorItem[alvo] ?? 0) + 1 }
   const erros = e.erros + 1
   if (errosItem >= ERROS_PARA_REVELAR) {
-    return { estado: avancar({ ...e, erros, errosPorItem }, alvo, 'revelado'), resultado: 'revelado' }
+    return { estado: { ...e, erros, errosItem, errosPorItem, revelando: true }, resultado: 'revelar' }
   }
   return { estado: { ...e, erros, errosItem, errosPorItem }, resultado: 'erro' }
 }

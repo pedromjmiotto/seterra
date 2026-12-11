@@ -65,13 +65,15 @@ export function ClickGame({ features, enquadramento, centro, pontos = [], contor
     }
   }
 
+  const alvo = alvoAtual(estado)
+  // Verde: acertou de primeira. Amarelo: errou antes de acertar. Vermelho: revelado depois de 3 erros.
   const estados: Record<string, EstadoRegiao> = {}
   for (const [id, tipo] of Object.entries(estado.resolvidos)) {
-    estados[id] = tipo === 'acerto' ? 'correto' : 'revelado'
+    estados[id] = tipo === 'revelado' ? 'revelado' : (estado.errosPorItem[id] ?? 0) > 0 ? 'parcial' : 'correto'
   }
   if (piscando && !(piscando in estados)) estados[piscando] = 'errado'
+  if (estado.revelando && alvo) estados[alvo] = 'piscar'
 
-  const alvo = alvoAtual(estado)
   const { feitos, total } = progresso(estado)
   const tempo = (fim ?? agora) - inicio
   const errados = itensErrados(estado)
@@ -90,7 +92,16 @@ export function ClickGame({ features, enquadramento, centro, pontos = [], contor
         </span>
       </div>
 
-      <GeoMap features={features} enquadramento={enquadramento} centro={centro} pontos={pontos} contorno={contorno} estados={estados} onClique={aoClicar} />
+      <GeoMap
+        features={features}
+        enquadramento={enquadramento}
+        centro={centro}
+        pontos={pontos}
+        contorno={contorno}
+        estados={estados}
+        mostrarNome={estado.revelando ? alvo : undefined}
+        onClique={aoClicar}
+      />
 
       {!terminou && alvo && (
         <div className="clicar-alvo" aria-live="polite">

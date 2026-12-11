@@ -51,8 +51,8 @@ describe('erro', () => {
   })
 })
 
-describe('revelação após 3 erros', () => {
-  it('no terceiro erro revela a região correta e segue', () => {
+describe('revelação após 3 erros seguidos', () => {
+  it('no terceiro erro o alvo pisca e não avança sozinho', () => {
     let e = iniciar(['A', 'B'])
     for (let i = 0; i < ERROS_PARA_REVELAR - 1; i++) {
       const r = clicar(e, 'B')
@@ -60,11 +60,21 @@ describe('revelação após 3 erros', () => {
       e = r.estado
     }
     const r = clicar(e, 'B')
+    expect(r.resultado).toBe('revelar')
+    expect(r.estado.revelando).toBe(true)
+    expect(alvoAtual(r.estado)).toBe('A')
+    expect(r.estado.erros).toBe(3)
+  })
+
+  it('só sai quando o alvo pisca é clicado, e marca como revelado', () => {
+    let e = iniciar(['A', 'B'])
+    for (let i = 0; i < ERROS_PARA_REVELAR; i++) e = clicar(e, 'B').estado
+    expect(clicar(e, 'B').resultado).toBe('ignorado')
+    const r = clicar(e, 'A')
     expect(r.resultado).toBe('revelado')
     expect(r.estado.resolvidos).toEqual({ A: 'revelado' })
-    expect(r.estado.erros).toBe(3)
     expect(alvoAtual(r.estado)).toBe('B')
-    expect(r.estado.errosItem).toBe(0)
+    expect(r.estado.revelando).toBe(false)
     expect(itensErrados(r.estado)).toEqual(['A'])
   })
 

@@ -7,7 +7,8 @@ import type { Item } from '../data/geo'
 import { TEXTOS } from '../textos'
 import './GeoMap.css'
 
-export type EstadoRegiao = 'neutro' | 'destacado' | 'correto' | 'errado' | 'revelado'
+// 'parcial': acertou depois de errar. 'piscar': alvo revelado após 3 erros, pisca até ser clicado.
+export type EstadoRegiao = 'neutro' | 'destacado' | 'correto' | 'parcial' | 'errado' | 'revelado' | 'piscar'
 
 // 'mundo': Natural Earth ajustada aos itens. 'identidade': dado já projetado (EUA, Albers).
 // 'eua': projeção Albers dos EUA a partir de longitude/latitude (estados e cidades na mesma projeção).
@@ -32,6 +33,8 @@ interface GeoMapProps {
   estados?: Record<string, EstadoRegiao>
   // Cor fixa por região (ex.: domínio de cada estado), sobrepõe a cor padrão.
   cores?: Record<string, string>
+  // Id cujo nome aparece na frente da região (alvo revelado).
+  mostrarNome?: string
   onClique?: (id: string) => void
 }
 
@@ -44,14 +47,14 @@ const RAIO_MARCADOR = 6
 // Pontos crescem com o zoom: raio na tela = RAIO_PONTO * raiz(zoom).
 const RAIO_PONTO = 4
 
-export function GeoMap({ features, enquadramento, centro, pontos = [], contorno = [], estados = {}, cores, onClique }: GeoMapProps) {
+export function GeoMap({ features, enquadramento, centro, pontos = [], contorno = [], estados = {}, cores, mostrarNome, onClique }: GeoMapProps) {
   const svgRef = useRef<SVGSVGElement>(null)
   const zoomRef = useRef<ZoomBehavior<SVGSVGElement, unknown> | null>(null)
   const arrastou = useRef(false)
   const [transformacao, setTransformacao] = useState<ZoomTransform>(zoomIdentity)
   const [hover, setHover] = useState<string | null>(null)
 
-  const { path, marcadores, pontosXY, contornoPath } = useMemo(() => {
+  const { path, marcadores, pontosXY, contornoPath, rotulo } = useMemo(() => {
     const colecao: FeatureCollection = { type: 'FeatureCollection', features: [...features, ...contorno] }
     const projecao =
       enquadramento === 'mundo'
@@ -81,8 +84,18 @@ export function GeoMap({ features, enquadramento, centro, pontos = [], contorno 
       return q && Number.isFinite(q[0]) ? [{ ...p, cx: q[0], cy: q[1] }] : []
     })
     const contornoCaminho = contorno.map((f) => ({ id: f.id, d: caminho(f) ?? '' }))
-    return { path: caminho, marcadores: pequenas, pontosXY: xy, contornoPath: contornoCaminho }
-  }, [features, enquadramento, centro, pontos, contorno])
+    // Nome do alvo revelado: no centroide da região, ou no ponto da cidade.
+    const regiao = features.find((f) => f.id === mostrarNome)
+    const c = regiao ? caminho.centroid(regiao) : undefined
+    const ponto = xy.find((p) => p.id === mostrarNome)
+    const rotulo =
+      regiao && c && Number.isFinite(c[0])
+        ? { x: c[0], y: c[1], nome: regiao.properties.name }
+        : ponto
+          ? { x: ponto.cx, y: ponto.cy, nome: ponto.nome }
+          : undefined
+    return { path: caminho, marcadores: pequenas, pontosXY: xy, contornoPath: contornoCaminho, rotulo }
+  }, [features, enquadramento, centro, pontos, contorno, mostrarNome])
 
   useEffect(() => {
     if (!svgRef.current) return
@@ -148,15 +161,12 @@ export function GeoMap({ features, enquadramento, centro, pontos = [], contorno 
               onMouseEnter={() => setHover(f.id)}
               onMouseLeave={() => setHover(null)}
               onClick={() => clicar(f.id)}
-            >
-              <title>{f.properties.name}</title>
-            </path>
+            ></path>
           ))}
           {contornoPath.map((c) => (
             <path key={`c-${c.id}`} d={c.d} className="contorno" />
           ))}
           {marcadores.map((m) => {
-            const f = features.find((x) => x.id === m.id)
             return (
               <circle
                 key={`m-${m.id}`}
@@ -169,9 +179,7 @@ export function GeoMap({ features, enquadramento, centro, pontos = [], contorno 
                 onMouseEnter={() => setHover(m.id)}
                 onMouseLeave={() => setHover(null)}
                 onClick={() => clicar(m.id)}
-              >
-                <title>{f?.properties.name ?? m.id}</title>
-              </circle>
+              ></circle>
             )
           })}
           {pontosXY.map((p) => (
@@ -186,13 +194,11 @@ export function GeoMap({ features, enquadramento, centro, pontos = [], contorno 
               onMouseEnter={() => setHover(p.id)}
               onMouseLeave={() => setHover(null)}
               onClick={() => clicar(p.id)}
-            >
-              <title>{p.nome}</title>
-            </circle>
+            ></circle>
           ))}
-          {/* Rótulo só no hover e depois do acerto: em áreas densas não polui o mapa. */}
+          {/* Nome só depois do acerto (cidades) e no alvo revelado. Nunca no hover, para não entregar a resposta. */}
           {pontosXY
-            .filter((p) => hover === p.id || estados[p.id] === 'correto')
+            .filter((p) => estados[p.id] === 'correto' || estados[p.id] === 'parcial')
             .map((p) => (
               <text
                 key={`t-${p.id}`}
@@ -205,6 +211,11 @@ export function GeoMap({ features, enquadramento, centro, pontos = [], contorno 
                 {p.nome}
               </text>
             ))}
+          {rotulo && (
+            <text x={rotulo.x} y={rotulo.y} fontSize={13 / k} className="rotulo rotulo-revelado" strokeWidth={3 / k} textAnchor="middle">
+              {rotulo.nome}
+            </text>
+          )}
         </g>
       </svg>
     </div>

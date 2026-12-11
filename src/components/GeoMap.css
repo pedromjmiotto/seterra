@@ -40,9 +40,16 @@
 }
 
 .estado-destacado { fill: #93c5fd; }
-.estado-correto { fill: #86efac; }
+
 .estado-errado { fill: #fca5a5; }
 .estado-revelado { fill: #fdba74; }
+.estado-parcial { fill: #fde047; }
+.estado-correto { fill: #86efac; }
+.estado-piscar { animation: piscar 0.6s steps(1) infinite; }
+@keyframes piscar {
+  0% { fill: #e5e7eb; }
+  50% { fill: #ef4444; }
+}
 
 .geomap-reset {
   position: absolute;
