@@ -50,3 +50,5 @@ Todo dado do jogo vem de arquivo de fonte aberta guardado no projeto. Esta lista
 Pendências de dados do mundo (ver `REVISAO_MUNDO.md`):
 - Nome em português das capitais: a Natural Earth não traz; ficam pendentes.
 - Capitais com mais de uma entrada na Natural Earth: Bolívia (Sucre, La Paz), Costa do Marfim (Yamoussoukro, Abidjan), Mianmar (Naypyidaw, Yangon), África do Sul (4 entradas). Nauru e Palestina não têm capital na fonte.
+- Bandeiras: pacote `flag-icons` 7.8.0 (MIT), arquivos `flags/4x3/<alfa-2>.svg`. Conferidos para os 195 países em 2026-12-11.
+- Obs.: a capital de Cazaquistão vem como "Nur-Sultan" na Natural Earth (nome antigo). Confirmar antes de publicar.

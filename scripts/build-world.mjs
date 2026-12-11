@@ -61,7 +61,7 @@ const itens = escopo.map((p) => {
   if (!linha) throw new Error(`Sem M49 para ${p.cca3}`)
   const capitais = cidades
     .filter((c) => c.featurecla === 'Admin-0 capital' && c.adm0_a3 === p.cca3)
-    .map((c) => ({ nome: c.name, lat: c.latitude, lon: c.longitude }))
+    .map((c) => ({ nome: c.name, nomePt: null, lat: c.latitude, lon: c.longitude }))
   return {
     numerico: p.ccn3,
     alpha2: p.cca2,

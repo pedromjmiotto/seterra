@@ -16,6 +16,7 @@
             "capitais": [
               {
                 "nome": "Tirana",
+                "nomePt": null,
                 "lat": 41.327541,
                 "lon": 19.818883
               }
@@ -36,6 +37,7 @@
             "capitais": [
               {
                 "nome": "Berlin",
+                "nomePt": null,
                 "lat": 52.523765,
                 "lon": 13.399603
               }
@@ -56,6 +58,7 @@
             "capitais": [
               {
                 "nome": "Andorra",
+                "nomePt": null,
                 "lat": 42.500001,
                 "lon": 1.516486
               }
@@ -76,6 +79,7 @@
             "capitais": [
               {
                 "nome": "Vienna",
+                "nomePt": null,
                 "lat": 48.201961,
                 "lon": 16.364693
               }
@@ -96,6 +100,7 @@
             "capitais": [
               {
                 "nome": "Brussels",
+                "nomePt": null,
                 "lat": 50.835263,
                 "lon": 4.331371
               }
@@ -116,6 +121,7 @@
             "capitais": [
               {
                 "nome": "Sarajevo",
+                "nomePt": null,
                 "lat": 43.850022,
                 "lon": 18.383002
               }
@@ -136,6 +142,7 @@
             "capitais": [
               {
                 "nome": "Vatican City",
+                "nomePt": null,
                 "lat": 41.903282,
                 "lon": 12.453387
               }
@@ -156,6 +163,7 @@
             "capitais": [
               {
                 "nome": "Zagreb",
+                "nomePt": null,
                 "lat": 45.800007,
                 "lon": 15.999995
               }
@@ -176,6 +184,7 @@
             "capitais": [
               {
                 "nome": "København",
+                "nomePt": null,
                 "lat": 55.68051,
                 "lon": 12.56154
               }
@@ -196,6 +205,7 @@
             "capitais": [
               {
                 "nome": "Ljubljana",
+                "nomePt": null,
                 "lat": 46.055288,
                 "lon": 14.514969
               }
@@ -216,6 +226,7 @@
             "capitais": [
               {
                 "nome": "Madrid",
+                "nomePt": null,
                 "lat": 40.401972,
                 "lon": -3.685298
               }
@@ -236,6 +247,7 @@
             "capitais": [
               {
                 "nome": "Tallinn",
+                "nomePt": null,
                 "lat": 59.433877,
                 "lon": 24.728041
               }
@@ -256,6 +268,7 @@
             "capitais": [
               {
                 "nome": "Helsinki",
+                "nomePt": null,
                 "lat": 60.177509,
                 "lon": 24.932181
               }
@@ -276,6 +289,7 @@
             "capitais": [
               {
                 "nome": "Paris",
+                "nomePt": null,
                 "lat": 48.868639,
                 "lon": 2.33139
               }
@@ -296,6 +310,7 @@
             "capitais": [
               {
                 "nome": "Athens",
+                "nomePt": null,
                 "lat": 37.985272,
                 "lon": 23.731375
               }
@@ -316,6 +331,7 @@
             "capitais": [
               {
                 "nome": "Amsterdam",
+                "nomePt": null,
                 "lat": 52.351915,
                 "lon": 4.914694
               }
@@ -336,6 +352,7 @@
             "capitais": [
               {
                 "nome": "Dublin",
+                "nomePt": null,
                 "lat": 53.335007,
                 "lon": -6.250852
               }
@@ -356,6 +373,7 @@
             "capitais": [
               {
                 "nome": "Reykjavík",
+                "nomePt": null,
                 "lat": 64.150024,
                 "lon": -21.950015
               }
@@ -376,6 +394,7 @@
             "capitais": [
               {
                 "nome": "Rome",
+                "nomePt": null,
                 "lat": 41.897902,
                 "lon": 12.481313
               }
@@ -396,6 +415,7 @@
             "capitais": [
               {
                 "nome": "Riga",
+                "nomePt": null,
                 "lat": 56.950024,
                 "lon": 24.099965
               }
@@ -416,6 +436,7 @@
             "capitais": [
               {
                 "nome": "Vaduz",
+                "nomePt": null,
                 "lat": 47.133724,
                 "lon": 9.51667
               }
@@ -436,6 +457,7 @@
             "capitais": [
               {
                 "nome": "Vilnius",
+                "nomePt": null,
                 "lat": 54.683366,
                 "lon": 25.316635
               }
@@ -456,6 +478,7 @@
             "capitais": [
               {
                 "nome": "Luxembourg",
+                "nomePt": null,
                 "lat": 49.61166,
                 "lon": 6.130003
               }
@@ -476,6 +499,7 @@
             "capitais": [
               {
                 "nome": "Skopje",
+                "nomePt": null,
                 "lat": 42.000006,
                 "lon": 21.433462
               }
@@ -496,6 +520,7 @@
             "capitais": [
               {
                 "nome": "Valletta",
+                "nomePt": null,
                 "lat": 35.899733,
                 "lon": 14.514711
               }
@@ -516,6 +541,7 @@
             "capitais": [
               {
                 "nome": "Monaco",
+                "nomePt": null,
                 "lat": 43.739646,
                 "lon": 7.406913
               }
@@ -536,6 +562,7 @@
             "capitais": [
               {
                 "nome": "Podgorica",
+                "nomePt": null,
                 "lat": 42.465973,
                 "lon": 19.266307
               }
@@ -556,6 +583,7 @@
             "capitais": [
               {
                 "nome": "Oslo",
+                "nomePt": null,
                 "lat": 59.918636,
                 "lon": 10.748033
               }
@@ -576,6 +604,7 @@
             "capitais": [
               {
                 "nome": "Lisbon",
+                "nomePt": null,
                 "lat": 38.724669,
                 "lon": -9.146812
               }
@@ -596,6 +625,7 @@
             "capitais": [
               {
                 "nome": "London",
+                "nomePt": null,
                 "lat": 51.501941,
                 "lon": -0.118668
               }
@@ -616,6 +646,7 @@
             "capitais": [
               {
                 "nome": "San Marino",
+                "nomePt": null,
                 "lat": 43.936096,
                 "lon": 12.44177
               }
@@ -636,6 +667,7 @@
             "capitais": [
               {
                 "nome": "Belgrade",
+                "nomePt": null,
                 "lat": 44.820591,
                 "lon": 20.466045
               }
@@ -656,6 +688,7 @@
             "capitais": [
               {
                 "nome": "Stockholm",
+                "nomePt": null,
                 "lat": 59.352706,
                 "lon": 18.095389
               }
@@ -676,6 +709,7 @@
             "capitais": [
               {
                 "nome": "Bern",
+                "nomePt": null,
                 "lat": 46.916683,
                 "lon": 7.466976
               }
@@ -701,6 +735,7 @@
             "capitais": [
               {
                 "nome": "Minsk",
+                "nomePt": null,
                 "lat": 53.901923,
                 "lon": 27.564681
               }
@@ -721,6 +756,7 @@
             "capitais": [
               {
                 "nome": "Sofia",
+                "nomePt": null,
                 "lat": 42.685295,
                 "lon": 23.314708
               }
@@ -741,6 +777,7 @@
             "capitais": [
               {
                 "nome": "Prague",
+                "nomePt": null,
                 "lat": 50.085283,
                 "lon": 14.464034
               }
@@ -761,6 +798,7 @@
             "capitais": [
               {
                 "nome": "Bratislava",
+                "nomePt": null,
                 "lat": 48.150018,
                 "lon": 17.116981
               }
@@ -781,6 +819,7 @@
             "capitais": [
               {
                 "nome": "Budapest",
+                "nomePt": null,
                 "lat": 47.501952,
                 "lon": 19.081375
               }
@@ -801,6 +840,7 @@
             "capitais": [
               {
                 "nome": "Chișinău",
+                "nomePt": null,
                 "lat": 47.005024,
                 "lon": 28.857711
               }
@@ -821,6 +861,7 @@
             "capitais": [
               {
                 "nome": "Warsaw",
+                "nomePt": null,
                 "lat": 52.251947,
                 "lon": 20.998054
               }
@@ -841,6 +882,7 @@
             "capitais": [
               {
                 "nome": "Bucharest",
+                "nomePt": null,
                 "lat": 44.435318,
                 "lon": 26.098001
               }
@@ -861,6 +903,7 @@
             "capitais": [
               {
                 "nome": "Moscow",
+                "nomePt": null,
                 "lat": 55.75411,
                 "lon": 37.613577
               }
@@ -881,6 +924,7 @@
             "capitais": [
               {
                 "nome": "Kyiv",
+                "nomePt": null,
                 "lat": 50.435313,
                 "lon": 30.514682
               }
@@ -911,6 +955,7 @@
             "capitais": [
               {
                 "nome": "Kabul",
+                "nomePt": null,
                 "lat": 34.518636,
                 "lon": 69.181314
               }
@@ -931,6 +976,7 @@
             "capitais": [
               {
                 "nome": "Dhaka",
+                "nomePt": null,
                 "lat": 23.725006,
                 "lon": 90.406634
               }
@@ -951,6 +997,7 @@
             "capitais": [
               {
                 "nome": "Thimphu",
+                "nomePt": null,
                 "lat": 27.472986,
                 "lon": 89.639014
               }
@@ -971,6 +1018,7 @@
             "capitais": [
               {
                 "nome": "New Delhi",
+                "nomePt": null,
                 "lat": 28.600023,
                 "lon": 77.19998
               }
@@ -991,6 +1039,7 @@
             "capitais": [
               {
                 "nome": "Tehran",
+                "nomePt": null,
                 "lat": 35.673889,
                 "lon": 51.422398
               }
@@ -1011,6 +1060,7 @@
             "capitais": [
               {
                 "nome": "Malé",
+                "nomePt": null,
                 "lat": 4.166708,
                 "lon": 73.499948
               }
@@ -1031,6 +1081,7 @@
             "capitais": [
               {
                 "nome": "Kathmandu",
+                "nomePt": null,
                 "lat": 27.718638,
                 "lon": 85.314696
               }
@@ -1051,6 +1102,7 @@
             "capitais": [
               {
                 "nome": "Islamabad",
+                "nomePt": null,
                 "lat": 33.701942,
                 "lon": 73.164689
               }
@@ -1071,6 +1123,7 @@
             "capitais": [
               {
                 "nome": "Colombo",
+                "nomePt": null,
                 "lat": 6.931966,
                 "lon": 79.857751
               }
@@ -1096,6 +1149,7 @@
             "capitais": [
               {
                 "nome": "Riyadh",
+                "nomePt": null,
                 "lat": 24.642779,
                 "lon": 46.770796
               }
@@ -1116,6 +1170,7 @@
             "capitais": [
               {
                 "nome": "Yerevan",
+                "nomePt": null,
                 "lat": 40.183097,
                 "lon": 44.511606
               }
@@ -1136,6 +1191,7 @@
             "capitais": [
               {
                 "nome": "Baku",
+                "nomePt": null,
                 "lat": 40.397218,
                 "lon": 49.860271
               }
@@ -1156,6 +1212,7 @@
             "capitais": [
               {
                 "nome": "Manama",
+                "nomePt": null,
                 "lat": 26.236136,
                 "lon": 50.583052
               }
@@ -1176,6 +1233,7 @@
             "capitais": [
               {
                 "nome": "Doha",
+                "nomePt": null,
                 "lat": 25.286556,
                 "lon": 51.532968
               }
@@ -1196,6 +1254,7 @@
             "capitais": [
               {
                 "nome": "Nicosia",
+                "nomePt": null,
                 "lat": 35.166677,
                 "lon": 33.366635
               }
@@ -1216,6 +1275,7 @@
             "capitais": [
               {
                 "nome": "Abu Dhabi",
+                "nomePt": null,
                 "lat": 24.466684,
                 "lon": 54.366593
               }
@@ -1236,6 +1296,7 @@
             "capitais": [
               {
                 "nome": "Tbilisi",
+                "nomePt": null,
                 "lat": 41.726956,
                 "lon": 44.78885
               }
@@ -1256,6 +1317,7 @@
             "capitais": [
               {
                 "nome": "Sanaa",
+                "nomePt": null,
                 "lat": 15.356679,
                 "lon": 44.204648
               }
@@ -1276,6 +1338,7 @@
             "capitais": [
               {
                 "nome": "Baghdad",
+                "nomePt": null,
                 "lat": 33.340594,
                 "lon": 44.391923
               }
@@ -1296,6 +1359,7 @@
             "capitais": [
               {
                 "nome": "Jerusalem",
+                "nomePt": null,
                 "lat": 31.778408,
                 "lon": 35.206626
               }
@@ -1316,6 +1380,7 @@
             "capitais": [
               {
                 "nome": "Amman",
+                "nomePt": null,
                 "lat": 31.951971,
                 "lon": 35.931354
               }
@@ -1336,6 +1401,7 @@
             "capitais": [
               {
                 "nome": "Kuwait City",
+                "nomePt": null,
                 "lat": 29.371664,
                 "lon": 47.976355
               }
@@ -1356,6 +1422,7 @@
             "capitais": [
               {
                 "nome": "Beirut",
+                "nomePt": null,
                 "lat": 33.873921,
                 "lon": 35.507762
               }
@@ -1376,6 +1443,7 @@
             "capitais": [
               {
                 "nome": "Muscat",
+                "nomePt": null,
                 "lat": 23.613325,
                 "lon": 58.593312
               }
@@ -1410,6 +1478,7 @@
             "capitais": [
               {
                 "nome": "Damascus",
+                "nomePt": null,
                 "lat": 33.50198,
                 "lon": 36.29805
               }
@@ -1430,6 +1499,7 @@
             "capitais": [
               {
                 "nome": "Ankara",
+                "nomePt": null,
                 "lat": 39.929184,
                 "lon": 32.862446
               }
@@ -1455,6 +1525,7 @@
             "capitais": [
               {
                 "nome": "Bandar Seri Begawan",
+                "nomePt": null,
                 "lat": 4.883331,
                 "lon": 114.933284
               }
@@ -1475,6 +1546,7 @@
             "capitais": [
               {
                 "nome": "Phnom Penh",
+                "nomePt": null,
                 "lat": 11.551976,
                 "lon": 104.914689
               }
@@ -1495,6 +1567,7 @@
             "capitais": [
               {
                 "nome": "Manila",
+                "nomePt": null,
                 "lat": 14.606105,
                 "lon": 120.980271
               }
@@ -1515,6 +1588,7 @@
             "capitais": [
               {
                 "nome": "Jakarta",
+                "nomePt": null,
                 "lat": -6.172472,
                 "lon": 106.827492
               }
@@ -1535,6 +1609,7 @@
             "capitais": [
               {
                 "nome": "Vientiane",
+                "nomePt": null,
                 "lat": 17.966693,
                 "lon": 102.59998
               }
@@ -1555,6 +1630,7 @@
             "capitais": [
               {
                 "nome": "Kuala Lumpur",
+                "nomePt": null,
                 "lat": 3.168612,
                 "lon": 101.698037
               }
@@ -1575,11 +1651,13 @@
             "capitais": [
               {
                 "nome": "Naypyidaw",
+                "nomePt": null,
                 "lat": 19.768503,
                 "lon": 96.116673
               },
               {
                 "nome": "Yangon",
+                "nomePt": null,
                 "lat": 16.7853,
                 "lon": 96.164732
               }
@@ -1600,6 +1678,7 @@
             "capitais": [
               {
                 "nome": "Singapore",
+                "nomePt": null,
                 "lat": 1.294979,
                 "lon": 103.853875
               }
@@ -1620,6 +1699,7 @@
             "capitais": [
               {
                 "nome": "Bangkok",
+                "nomePt": null,
                 "lat": 13.751945,
                 "lon": 100.514699
               }
@@ -1640,6 +1720,7 @@
             "capitais": [
               {
                 "nome": "Dili",
+                "nomePt": null,
                 "lat": -8.559388,
                 "lon": 125.579456
               }
@@ -1660,6 +1741,7 @@
             "capitais": [
               {
                 "nome": "Hanoi",
+                "nomePt": null,
                 "lat": 21.035273,
                 "lon": 105.848068
               }
@@ -1685,6 +1767,7 @@
             "capitais": [
               {
                 "nome": "Beijing",
+                "nomePt": null,
                 "lat": 39.930838,
                 "lon": 116.38634
               }
@@ -1705,6 +1788,7 @@
             "capitais": [
               {
                 "nome": "Pyongyang",
+                "nomePt": null,
                 "lat": 39.021385,
                 "lon": 125.752745
               }
@@ -1725,6 +1809,7 @@
             "capitais": [
               {
                 "nome": "Seoul",
+                "nomePt": null,
                 "lat": 37.568295,
                 "lon": 126.997785
               }
@@ -1745,6 +1830,7 @@
             "capitais": [
               {
                 "nome": "Tokyo",
+                "nomePt": null,
                 "lat": 35.686963,
                 "lon": 139.749462
               }
@@ -1765,6 +1851,7 @@
             "capitais": [
               {
                 "nome": "Ulaanbaatar",
+                "nomePt": null,
                 "lat": 47.918619,
                 "lon": 106.91467
               }
@@ -1790,6 +1877,7 @@
             "capitais": [
               {
                 "nome": "Nur-Sultan",
+                "nomePt": null,
                 "lat": 51.181125,
                 "lon": 71.427774
               }
@@ -1810,6 +1898,7 @@
             "capitais": [
               {
                 "nome": "Bishkek",
+                "nomePt": null,
                 "lat": 42.875025,
                 "lon": 74.583258
               }
@@ -1830,6 +1919,7 @@
             "capitais": [
               {
                 "nome": "Dushanbe",
+                "nomePt": null,
                 "lat": 38.560035,
                 "lon": 68.773879
               }
@@ -1850,6 +1940,7 @@
             "capitais": [
               {
                 "nome": "Ashgabat",
+                "nomePt": null,
                 "lat": 37.949995,
                 "lon": 58.383299
               }
@@ -1870,6 +1961,7 @@
             "capitais": [
               {
                 "nome": "Tashkent",
+                "nomePt": null,
                 "lat": 41.313648,
                 "lon": 69.292987
               }
@@ -1900,6 +1992,7 @@
             "capitais": [
               {
                 "nome": "Luanda",
+                "nomePt": null,
                 "lat": -8.83634,
                 "lon": 13.232481
               }
@@ -1920,6 +2013,7 @@
             "capitais": [
               {
                 "nome": "Algiers",
+                "nomePt": null,
                 "lat": 36.765011,
                 "lon": 3.048607
               }
@@ -1940,6 +2034,7 @@
             "capitais": [
               {
                 "nome": "Cotonou",
+                "nomePt": null,
                 "lat": 6.401954,
                 "lon": 2.518045
               }
@@ -1960,6 +2055,7 @@
             "capitais": [
               {
                 "nome": "Ouagadougou",
+                "nomePt": null,
                 "lat": 12.372262,
                 "lon": -1.52667
               }
@@ -1980,6 +2076,7 @@
             "capitais": [
               {
                 "nome": "Praia",
+                "nomePt": null,
                 "lat": 14.916698,
                 "lon": -23.516689
               }
@@ -2000,6 +2097,7 @@
             "capitais": [
               {
                 "nome": "Yaoundé",
+                "nomePt": null,
                 "lat": 3.868647,
                 "lon": 11.514705
               }
@@ -2020,6 +2118,7 @@
             "capitais": [
               {
                 "nome": "N'Djamena",
+                "nomePt": null,
                 "lat": 12.115042,
                 "lon": 15.047203
               }
@@ -2040,6 +2139,7 @@
             "capitais": [
               {
                 "nome": "Brazzaville",
+                "nomePt": null,
                 "lat": -4.25724,
                 "lon": 15.282744
               }
@@ -2060,11 +2160,13 @@
             "capitais": [
               {
                 "nome": "Yamoussoukro",
+                "nomePt": null,
                 "lat": 6.818381,
                 "lon": -5.275503
               },
               {
                 "nome": "Abidjan",
+                "nomePt": null,
                 "lat": 5.321943,
                 "lon": -4.041994
               }
@@ -2085,6 +2187,7 @@
             "capitais": [
               {
                 "nome": "Cairo",
+                "nomePt": null,
                 "lat": 30.051906,
                 "lon": 31.248022
               }
@@ -2105,6 +2208,7 @@
             "capitais": [
               {
                 "nome": "Libreville",
+                "nomePt": null,
                 "lat": 0.385389,
                 "lon": 9.457965
               }
@@ -2125,6 +2229,7 @@
             "capitais": [
               {
                 "nome": "Banjul",
+                "nomePt": null,
                 "lat": 13.453877,
                 "lon": -16.591702
               }
@@ -2145,6 +2250,7 @@
             "capitais": [
               {
                 "nome": "Accra",
+                "nomePt": null,
                 "lat": 5.551981,
                 "lon": -0.218662
               }
@@ -2165,6 +2271,7 @@
             "capitais": [
               {
                 "nome": "Conakry",
+                "nomePt": null,
                 "lat": 9.533469,
                 "lon": -13.682181
               }
@@ -2185,6 +2292,7 @@
             "capitais": [
               {
                 "nome": "Malabo",
+                "nomePt": null,
                 "lat": 3.750015,
                 "lon": 8.783278
               }
@@ -2205,6 +2313,7 @@
             "capitais": [
               {
                 "nome": "Bissau",
+                "nomePt": null,
                 "lat": 11.865024,
                 "lon": -15.598361
               }
@@ -2225,6 +2334,7 @@
             "capitais": [
               {
                 "nome": "Monrovia",
+                "nomePt": null,
                 "lat": 6.314582,
                 "lon": -10.79966
               }
@@ -2245,6 +2355,7 @@
             "capitais": [
               {
                 "nome": "Tripoli",
+                "nomePt": null,
                 "lat": 32.8925,
                 "lon": 13.180012
               }
@@ -2265,6 +2376,7 @@
             "capitais": [
               {
                 "nome": "Bamako",
+                "nomePt": null,
                 "lat": 12.651961,
                 "lon": -8.001985
               }
@@ -2285,6 +2397,7 @@
             "capitais": [
               {
                 "nome": "Rabat",
+                "nomePt": null,
                 "lat": 34.025307,
                 "lon": -6.836408
               }
@@ -2305,6 +2418,7 @@
             "capitais": [
               {
                 "nome": "Nouakchott",
+                "nomePt": null,
                 "lat": 18.086427,
                 "lon": -15.97534
               }
@@ -2325,6 +2439,7 @@
             "capitais": [
               {
                 "nome": "Niamey",
+                "nomePt": null,
                 "lat": 13.518652,
                 "lon": 2.11471
               }
@@ -2345,6 +2460,7 @@
             "capitais": [
               {
                 "nome": "Abuja",
+                "nomePt": null,
                 "lat": 9.085279,
                 "lon": 7.531382
               }
@@ -2365,6 +2481,7 @@
             "capitais": [
               {
                 "nome": "Bangui",
+                "nomePt": null,
                 "lat": 4.366644,
                 "lon": 18.558288
               }
@@ -2385,6 +2502,7 @@
             "capitais": [
               {
                 "nome": "Kinshasa",
+                "nomePt": null,
                 "lat": -4.327778,
                 "lon": 15.313026
               }
@@ -2405,6 +2523,7 @@
             "capitais": [
               {
                 "nome": "São Tomé",
+                "nomePt": null,
                 "lat": 0.333402,
                 "lon": 6.733325
               }
@@ -2425,6 +2544,7 @@
             "capitais": [
               {
                 "nome": "Dakar",
+                "nomePt": null,
                 "lat": 14.717778,
                 "lon": -17.475076
               }
@@ -2445,6 +2565,7 @@
             "capitais": [
               {
                 "nome": "Freetown",
+                "nomePt": null,
                 "lat": 8.471957,
                 "lon": -13.236162
               }
@@ -2465,6 +2586,7 @@
             "capitais": [
               {
                 "nome": "Khartoum",
+                "nomePt": null,
                 "lat": 15.590024,
                 "lon": 32.532233
               }
@@ -2485,6 +2607,7 @@
             "capitais": [
               {
                 "nome": "Lomé",
+                "nomePt": null,
                 "lat": 6.133883,
                 "lon": 1.220811
               }
@@ -2505,6 +2628,7 @@
             "capitais": [
               {
                 "nome": "Tunis",
+                "nomePt": null,
                 "lat": 36.802778,
                 "lon": 10.179678
               }
@@ -2530,21 +2654,25 @@
             "capitais": [
               {
                 "nome": "Bloemfontein",
+                "nomePt": null,
                 "lat": -29.119994,
                 "lon": 26.229913
               },
               {
                 "nome": "Pretoria",
+                "nomePt": null,
                 "lat": -25.704975,
                 "lon": 28.227483
               },
               {
                 "nome": "Johannesburg",
+                "nomePt": null,
                 "lat": -26.168099,
                 "lon": 28.028064
               },
               {
                 "nome": "Cape Town",
+                "nomePt": null,
                 "lat": -33.918065,
                 "lon": 18.433042
               }
@@ -2565,6 +2693,7 @@
             "capitais": [
               {
                 "nome": "Gaborone",
+                "nomePt": null,
                 "lat": -24.646314,
                 "lon": 25.911948
               }
@@ -2585,6 +2714,7 @@
             "capitais": [
               {
                 "nome": "Bujumbura",
+                "nomePt": null,
                 "lat": -3.376087,
                 "lon": 29.360006
               }
@@ -2605,6 +2735,7 @@
             "capitais": [
               {
                 "nome": "Moroni",
+                "nomePt": null,
                 "lat": -11.704158,
                 "lon": 43.240244
               }
@@ -2625,6 +2756,7 @@
             "capitais": [
               {
                 "nome": "Djibouti",
+                "nomePt": null,
                 "lat": 11.595015,
                 "lon": 43.148002
               }
@@ -2645,6 +2777,7 @@
             "capitais": [
               {
                 "nome": "Asmara",
+                "nomePt": null,
                 "lat": 15.333339,
                 "lon": 38.933324
               }
@@ -2665,6 +2798,7 @@
             "capitais": [
               {
                 "nome": "Mbabane",
+                "nomePt": null,
                 "lat": -26.316651,
                 "lon": 31.133335
               }
@@ -2685,6 +2819,7 @@
             "capitais": [
               {
                 "nome": "Addis Ababa",
+                "nomePt": null,
                 "lat": 9.035256,
                 "lon": 38.698059
               }
@@ -2705,6 +2840,7 @@
             "capitais": [
               {
                 "nome": "Maseru",
+                "nomePt": null,
                 "lat": -29.316674,
                 "lon": 27.483273
               }
@@ -2725,6 +2861,7 @@
             "capitais": [
               {
                 "nome": "Antananarivo",
+                "nomePt": null,
                 "lat": -18.914692,
                 "lon": 47.514678
               }
@@ -2745,6 +2882,7 @@
             "capitais": [
               {
                 "nome": "Lilongwe",
+                "nomePt": null,
                 "lat": -13.983295,
                 "lon": 33.783302
               }
@@ -2765,6 +2903,7 @@
             "capitais": [
               {
                 "nome": "Port Louis",
+                "nomePt": null,
                 "lat": -20.166639,
                 "lon": 57.499994
               }
@@ -2785,6 +2924,7 @@
             "capitais": [
               {
                 "nome": "Maputo",
+                "nomePt": null,
                 "lat": -25.953332,
                 "lon": 32.587217
               }
@@ -2805,6 +2945,7 @@
             "capitais": [
               {
                 "nome": "Windhoek",
+                "nomePt": null,
                 "lat": -22.570006,
                 "lon": 17.083546
               }
@@ -2825,6 +2966,7 @@
             "capitais": [
               {
                 "nome": "Nairobi",
+                "nomePt": null,
                 "lat": -1.281401,
                 "lon": 36.814711
               }
@@ -2845,6 +2987,7 @@
             "capitais": [
               {
                 "nome": "Kigali",
+                "nomePt": null,
                 "lat": -1.951644,
                 "lon": 30.058586
               }
@@ -2865,6 +3008,7 @@
             "capitais": [
               {
                 "nome": "Victoria",
+                "nomePt": null,
                 "lat": -4.616632,
                 "lon": 55.44999
               }
@@ -2885,6 +3029,7 @@
             "capitais": [
               {
                 "nome": "Mogadishu",
+                "nomePt": null,
                 "lat": 2.068627,
                 "lon": 45.364732
               }
@@ -2905,6 +3050,7 @@
             "capitais": [
               {
                 "nome": "Juba",
+                "nomePt": null,
                 "lat": 4.829975,
                 "lon": 31.580026
               }
@@ -2925,6 +3071,7 @@
             "capitais": [
               {
                 "nome": "Dar es Salaam",
+                "nomePt": null,
                 "lat": -6.798067,
                 "lon": 39.266396
               }
@@ -2945,6 +3092,7 @@
             "capitais": [
               {
                 "nome": "Kampala",
+                "nomePt": null,
                 "lat": 0.318605,
                 "lon": 32.581378
               }
@@ -2965,6 +3113,7 @@
             "capitais": [
               {
                 "nome": "Lusaka",
+                "nomePt": null,
                 "lat": -15.414698,
                 "lon": 28.281382
               }
@@ -2985,6 +3134,7 @@
             "capitais": [
               {
                 "nome": "Harare",
+                "nomePt": null,
                 "lat": -17.815844,
                 "lon": 31.042764
               }
@@ -3015,6 +3165,7 @@
             "capitais": [
               {
                 "nome": "Buenos Aires",
+                "nomePt": null,
                 "lat": -34.600556,
                 "lon": -58.399477
               }
@@ -3035,11 +3186,13 @@
             "capitais": [
               {
                 "nome": "Sucre",
+                "nomePt": null,
                 "lat": -19.040971,
                 "lon": -65.259516
               },
               {
                 "nome": "La Paz",
+                "nomePt": null,
                 "lat": -16.496028,
                 "lon": -68.151931
               }
@@ -3060,6 +3213,7 @@
             "capitais": [
               {
                 "nome": "Brasília",
+                "nomePt": null,
                 "lat": -15.781394,
                 "lon": -47.917998
               }
@@ -3080,6 +3234,7 @@
             "capitais": [
               {
                 "nome": "Santiago",
+                "nomePt": null,
                 "lat": -33.448068,
                 "lon": -70.668987
               }
@@ -3100,6 +3255,7 @@
             "capitais": [
               {
                 "nome": "Bogota",
+                "nomePt": null,
                 "lat": 4.598369,
                 "lon": -74.08529
               }
@@ -3120,6 +3276,7 @@
             "capitais": [
               {
                 "nome": "Quito",
+                "nomePt": null,
                 "lat": -0.213042,
                 "lon": -78.501997
               }
@@ -3140,6 +3297,7 @@
             "capitais": [
               {
                 "nome": "Georgetown",
+                "nomePt": null,
                 "lat": 6.801974,
                 "lon": -58.167029
               }
@@ -3160,6 +3318,7 @@
             "capitais": [
               {
                 "nome": "Asunción",
+                "nomePt": null,
                 "lat": -25.294457,
                 "lon": -57.643451
               }
@@ -3180,6 +3339,7 @@
             "capitais": [
               {
                 "nome": "Lima",
+                "nomePt": null,
                 "lat": -12.046067,
                 "lon": -77.052008
               }
@@ -3200,6 +3360,7 @@
             "capitais": [
               {
                 "nome": "Paramaribo",
+                "nomePt": null,
                 "lat": 5.83503,
                 "lon": -55.167031
               }
@@ -3220,6 +3381,7 @@
             "capitais": [
               {
                 "nome": "Montevideo",
+                "nomePt": null,
                 "lat": -34.856096,
                 "lon": -56.172998
               }
@@ -3240,6 +3402,7 @@
             "capitais": [
               {
                 "nome": "Caracas",
+                "nomePt": null,
                 "lat": 10.502944,
                 "lon": -66.918983
               }
@@ -3265,6 +3428,7 @@
             "capitais": [
               {
                 "nome": "Saint John's",
+                "nomePt": null,
                 "lat": 17.118037,
                 "lon": -61.850034
               }
@@ -3285,6 +3449,7 @@
             "capitais": [
               {
                 "nome": "Nassau",
+                "nomePt": null,
                 "lat": 25.08339,
                 "lon": -77.350044
               }
@@ -3305,6 +3470,7 @@
             "capitais": [
               {
                 "nome": "Bridgetown",
+                "nomePt": null,
                 "lat": 13.102003,
                 "lon": -59.616527
               }
@@ -3325,6 +3491,7 @@
             "capitais": [
               {
                 "nome": "Belmopan",
+                "nomePt": null,
                 "lat": 17.252034,
                 "lon": -88.767073
               }
@@ -3345,6 +3512,7 @@
             "capitais": [
               {
                 "nome": "San José",
+                "nomePt": null,
                 "lat": 9.936958,
                 "lon": -84.085997
               }
@@ -3365,6 +3533,7 @@
             "capitais": [
               {
                 "nome": "Havana",
+                "nomePt": null,
                 "lat": 23.133905,
                 "lon": -82.366128
               }
@@ -3385,6 +3554,7 @@
             "capitais": [
               {
                 "nome": "Roseau",
+                "nomePt": null,
                 "lat": 15.301016,
                 "lon": -61.387013
               }
@@ -3405,6 +3575,7 @@
             "capitais": [
               {
                 "nome": "San Salvador",
+                "nomePt": null,
                 "lat": 13.711948,
                 "lon": -89.204987
               }
@@ -3425,6 +3596,7 @@
             "capitais": [
               {
                 "nome": "Saint George's",
+                "nomePt": null,
                 "lat": 12.052633,
                 "lon": -61.741643
               }
@@ -3445,6 +3617,7 @@
             "capitais": [
               {
                 "nome": "Guatemala City",
+                "nomePt": null,
                 "lat": 14.623081,
                 "lon": -90.528911
               }
@@ -3465,6 +3638,7 @@
             "capitais": [
               {
                 "nome": "Port-au-Prince",
+                "nomePt": null,
                 "lat": 18.542971,
                 "lon": -72.33798
               }
@@ -3485,6 +3659,7 @@
             "capitais": [
               {
                 "nome": "Tegucigalpa",
+                "nomePt": null,
                 "lat": 14.103991,
                 "lon": -87.219475
               }
@@ -3505,6 +3680,7 @@
             "capitais": [
               {
                 "nome": "Kingston",
+                "nomePt": null,
                 "lat": 17.977077,
                 "lon": -76.767434
               }
@@ -3525,6 +3701,7 @@
             "capitais": [
               {
                 "nome": "Mexico City",
+                "nomePt": null,
                 "lat": 19.444388,
                 "lon": -99.132934
               }
@@ -3545,6 +3722,7 @@
             "capitais": [
               {
                 "nome": "Managua",
+                "nomePt": null,
                 "lat": 12.154962,
                 "lon": -86.270438
               }
@@ -3565,6 +3743,7 @@
             "capitais": [
               {
                 "nome": "Panama City",
+                "nomePt": null,
                 "lat": 8.969963,
                 "lon": -79.534983
               }
@@ -3585,6 +3764,7 @@
             "capitais": [
               {
                 "nome": "Santo Domingo",
+                "nomePt": null,
                 "lat": 18.472019,
                 "lon": -69.902031
               }
@@ -3605,6 +3785,7 @@
             "capitais": [
               {
                 "nome": "Castries",
+                "nomePt": null,
                 "lat": 14.001974,
                 "lon": -61.000008
               }
@@ -3625,6 +3806,7 @@
             "capitais": [
               {
                 "nome": "Basseterre",
+                "nomePt": null,
                 "lat": 17.302031,
                 "lon": -62.717009
               }
@@ -3645,6 +3827,7 @@
             "capitais": [
               {
                 "nome": "Kingstown",
+                "nomePt": null,
                 "lat": 13.148279,
                 "lon": -61.212062
               }
@@ -3665,6 +3848,7 @@
             "capitais": [
               {
                 "nome": "Port-of-Spain",
+                "nomePt": null,
                 "lat": 10.651997,
                 "lon": -61.517031
               }
@@ -3690,6 +3874,7 @@
             "capitais": [
               {
                 "nome": "Ottawa",
+                "nomePt": null,
                 "lat": 45.418643,
                 "lon": -75.701961
               }
@@ -3710,6 +3895,7 @@
             "capitais": [
               {
                 "nome": "Washington,  D.C.",
+                "nomePt": null,
                 "lat": 38.901495,
                 "lon": -77.011364
               }
@@ -3740,6 +3926,7 @@
             "capitais": [
               {
                 "nome": "Canberra",
+                "nomePt": null,
                 "lat": -35.283029,
                 "lon": 149.129026
               }
@@ -3760,6 +3947,7 @@
             "capitais": [
               {
                 "nome": "Suva",
+                "nomePt": null,
                 "lat": -18.133016,
                 "lon": 178.441707
               }
@@ -3780,6 +3968,7 @@
             "capitais": [
               {
                 "nome": "Majuro",
+                "nomePt": null,
                 "lat": 7.103004,
                 "lon": 171.38
               }
@@ -3800,6 +3989,7 @@
             "capitais": [
               {
                 "nome": "Honiara",
+                "nomePt": null,
                 "lat": -9.437994,
                 "lon": 159.949766
               }
@@ -3820,6 +4010,7 @@
             "capitais": [
               {
                 "nome": "Tarawa",
+                "nomePt": null,
                 "lat": 1.338188,
                 "lon": 173.017571
               }
@@ -3840,6 +4031,7 @@
             "capitais": [
               {
                 "nome": "Palikir",
+                "nomePt": null,
                 "lat": 6.916644,
                 "lon": 158.149974
               }
@@ -3874,6 +4066,7 @@
             "capitais": [
               {
                 "nome": "Wellington",
+                "nomePt": null,
                 "lat": -41.299988,
                 "lon": 174.783266
               }
@@ -3894,6 +4087,7 @@
             "capitais": [
               {
                 "nome": "Melekeok",
+                "nomePt": null,
                 "lat": 7.487396,
                 "lon": 134.626549
               }
@@ -3914,6 +4108,7 @@
             "capitais": [
               {
                 "nome": "Port Moresby",
+                "nomePt": null,
                 "lat": -9.464708,
                 "lon": 147.192504
               }
@@ -3934,6 +4129,7 @@
             "capitais": [
               {
                 "nome": "Apia",
+                "nomePt": null,
                 "lat": -13.841545,
                 "lon": -171.738642
               }
@@ -3954,6 +4150,7 @@
             "capitais": [
               {
                 "nome": "Nuku'alofa",
+                "nomePt": null,
                 "lat": -21.138512,
                 "lon": -175.220565
               }
@@ -3974,6 +4171,7 @@
             "capitais": [
               {
                 "nome": "Funafuti",
+                "nomePt": null,
                 "lat": -8.516652,
                 "lon": 179.216647
               }
@@ -3994,6 +4192,7 @@
             "capitais": [
               {
                 "nome": "Port Vila",
+                "nomePt": null,
                 "lat": -17.73335,
                 "lon": 168.316641
               }
