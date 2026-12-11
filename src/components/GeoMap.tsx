@@ -46,6 +46,8 @@ interface GeoMapProps {
 const LARGURA = 960
 const ALTURA = 600
 const MARGEM = 20
+// Margem menor nos continentes: o quiz ocupa mais da tela.
+const MARGEM_CONTINENTE = 10
 // Regiões menores que isto (px no enquadramento base) ganham marcador clicável.
 const LIMITE_PEQUENA = 10
 
@@ -57,7 +59,7 @@ export function GeoMap({ features, enquadramento, centro, pontos = [], contorno 
   const periodoRef = useRef(0)
 
   // Caminhos calculados uma vez por dado; o zoom não recalcula nada.
-  const { regioes, marcadores, pontosXY, contornoPath, rotulo, periodo, limites } = useMemo(() => {
+  const { regioes, marcadores, pontosXY, contornoPath, rotulo, periodo, limites, vbW, vbH } = useMemo(() => {
     const colecao: FeatureCollection = { type: 'FeatureCollection', features: [...features, ...contorno] }
     // Sem centro definido (quiz de continente), o mapa abre no meio dos países: cada país pesa igual, e a Rússia não puxa o centro.
     const centroMapa = centro ?? geoCentroid({ type: 'MultiPoint', coordinates: features.map((ft) => geoCentroid(ft)) })
@@ -75,11 +77,25 @@ export function GeoMap({ features, enquadramento, centro, pontos = [], contorno 
       ],
       colecao,
     )
+    // Continente: a área de desenho acompanha a forma dos países, para o quiz inteiro caber na tela com mais tamanho.
+    let vbW = LARGURA
+    let vbH = ALTURA
+    if (enquadramento === 'continente') {
+      const [[x0, y0], [x1, y1]] = geoPath(projecao).bounds(colecao)
+      vbW = x1 - x0 + 2 * MARGEM_CONTINENTE
+      vbH = y1 - y0 + 2 * MARGEM_CONTINENTE
+      projecao.fitExtent(
+        [
+          [MARGEM_CONTINENTE, MARGEM_CONTINENTE],
+          [vbW - MARGEM_CONTINENTE, vbH - MARGEM_CONTINENTE],
+        ],
+        colecao,
+      )
+    }
     const caminho = geoPath(projecao)
     // Largura de uma volta do globo na tela: o desenho se repete a cada volta (rolagem infinita).
     const semGiro = geoNaturalEarth1().scale(projecao.scale())
     const periodo = ehMapa ? Math.abs(semGiro([180, 0])![0] - semGiro([-180, 0])![0]) : 0
-    const [[bx0, by0], [bx1, by1]] = caminho.bounds(colecao)
     // Centroide vem do próprio dado projetado, nunca de coordenadas fixas.
     const pequenas = features.flatMap((f) => {
       const [[x0, y0], [x1, y1]] = caminho.bounds(f)
@@ -108,7 +124,10 @@ export function GeoMap({ features, enquadramento, centro, pontos = [], contorno 
       contornoPath: contorno.map((f) => ({ id: f.id, d: caminho(f) ?? '' })),
       rotulo,
       periodo,
-      limites: [[bx0 - LARGURA / 4, by0 - ALTURA / 4], [bx1 + LARGURA / 4, by1 + ALTURA / 4]] as [[number, number], [number, number]],
+      vbW,
+      vbH,
+      // Continente: o arraste não sai da área de desenho, que já é o próprio quiz.
+      limites: [[0, 0], [vbW, vbH]] as [[number, number], [number, number]],
     }
   }, [features, enquadramento, centro, pontos, contorno, mostrarNome])
   useEffect(() => {
@@ -173,11 +192,12 @@ export function GeoMap({ features, enquadramento, centro, pontos = [], contorno 
   }
 
   return (
-    <div className={`geomap ${dificuldade === 'fronteiras' ? '' : dificuldade}`}>
+    // Altura limitada pela tela: no computador, um continente alto não ocupa a página inteira.
+    <div className={`geomap ${dificuldade === 'fronteiras' ? '' : dificuldade}`} style={{ maxWidth: `min(100%, ${((vbW / vbH) * 72).toFixed(1)}vh)` }}>
       <button type="button" className="geomap-reset" onClick={resetar}>
         {TEXTOS.resetarZoom}
       </button>
-      <svg ref={svgRef} className="geomap-svg" viewBox={`0 0 ${LARGURA} ${ALTURA}`} role="img" aria-label={TEXTOS.mapaInterativo}>
+      <svg ref={svgRef} className="geomap-svg" viewBox={`0 0 ${vbW} ${vbH}`} role="img" aria-label={TEXTOS.mapaInterativo}>
         <g ref={gRef} style={{ '--k': 1 } as CSSProperties}>
           {/* Mapa-múndi e continentes: cópias lado a lado para o que cruza a linha de data aparecer inteiro. */}
           {(periodo > 0 ? [-1, 0, 1, 2] : [0]).map((j) => (

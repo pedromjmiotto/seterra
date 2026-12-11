@@ -1,6 +1,7 @@
 /* Cada estado tem cor E um traço diferente (sinal além da cor):
    correto = traço sólido; parcial = pontilhado; errado/revelado = tracejado. */
 .geomap {
+  margin: 0 auto;
   position: relative;
   width: 100%;
 }
