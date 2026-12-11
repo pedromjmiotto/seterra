@@ -11,11 +11,12 @@
     "test": "vitest run --passWithNoTests",
     "validate": "npm run lint && npm run test",
     "validate:world": "node scripts/validate-world.mjs",
-    "electron:dev": "npm run build && electron .",
-    "dist:win": "npm run build && electron-builder --win portable",
     "build:cities": "node scripts/build-cities.mjs",
     "validate:cities": "node scripts/validate-cities.mjs",
-    "check": "npm run validate && npm run validate:world && npm run validate:cities && npm run build"
+    "check": "npm run validate && npm run validate:world && npm run validate:cities && npm run build",
+    "build:electron": "vite build --mode electron && tsc -p tsconfig.electron.json && node scripts/build-electron.mjs",
+    "electron:dev": "npm run build:electron && electron .",
+    "dist": "npm run build:electron && electron-builder --win portable"
   },
   "dependencies": {
     "d3-geo": "^3.1.2",
@@ -47,7 +48,7 @@
     "vite-plugin-pwa": "^2.0.0",
     "vitest": "^5.1.2"
   },
-  "main": "electron/main.cjs",
+  "main": "dist-electron/main.js",
   "build": {
     "appId": "br.seterra.app",
     "productName": "Seterra",
@@ -55,14 +56,15 @@
       "output": "release"
     },
     "files": [
-      "dist/**",
-      "electron/**",
+      "dist-electron/**",
       "package.json"
     ],
     "win": {
       "target": [
         "portable"
-      ]
+      ],
+      "icon": "public/icon-512.png",
+      "artifactName": "Seterra-${version}-portable.${ext}"
     }
   }
 }

@@ -25,7 +25,9 @@ Abra o endereço que o terminal mostrar (normalmente http://localhost:5173).
 | `npm run validate:world` | Confere os 195 países, capitais e sub-regiões em `src/data/world.json` |
 | `npm run validate:cities` | Confere se cada cidade dos EUA cai dentro do seu estado |
 | `npm run check` | Tudo acima, na ordem: testes, lint, validações e build. É o que roda no GitHub Actions a cada push |
-| `npm run dist:win` | Gera o executável portátil do Windows em `release/` (Electron) |
+| `npm run electron:dev` | Gera o build do Electron e abre o app no Electron |
+| `npm run dist` | Gera o executável portátil do Windows em `release/` |
+| `npm run build:electron` | Só o build do Electron: site em `dist-electron/app`, processo principal em `dist-electron/main.js` |
 | `npm run build:cities` | Regenera `src/data/cities/` a partir dos arquivos do Census em `data/raw/` |
 
 ### Instalar como aplicativo
@@ -35,10 +37,14 @@ Com o build servido por HTTPS ou em `localhost`, o navegador oferece "Instalar S
 ### Executável para Windows
 
 ```powershell
-npm run dist:win
+npm run dist
 ```
 
-O arquivo sai em `release\Seterra 0.0.0.exe`.
+O arquivo sai em `release\Seterra-0.0.0-portable.exe`. É um único arquivo portátil: não instala nada, basta abrir. O programa roda offline e guarda recordes e progresso no computador, então eles continuam salvos ao fechar e reabrir.
+
+- O Windows pode mostrar um aviso de segurança (SmartScreen) porque o programa **não é assinado** com certificado digital. Para abrir, clique em "Mais informações" e depois em "Executar assim mesmo".
+- O ícone é o próprio ícone do app (`public/icon-512.png`).
+- O Electron fica em `electron/main.ts` (janela e segurança) e `electron/preload.ts` (ponte mínima). Nada é carregado da internet: pedidos externos são bloqueados e links abrem no navegador do sistema.
 
 ## Idiomas
 
