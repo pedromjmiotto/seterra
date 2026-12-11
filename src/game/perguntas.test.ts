@@ -1,0 +1,45 @@
+import { describe, expect, it } from 'vitest'
+import type { Pais } from '../data/paises'
+import { montarRodada, opcoesEscolha, poolDe } from './perguntas'
+
+const pais = (alpha2: string, sub: string, cont = 'Europa'): Pais => ({ alpha2, nome: alpha2, capitais: [`Cap${alpha2}`], continente: cont, subregiao: sub })
+const mundo: Pais[] = [
+  ...['A', 'B', 'C', 'D', 'E'].map((x) => pais(x, 'Sub1')),
+  ...['F', 'G'].map((x) => pais(x, 'Sub2', 'Europa')),
+  { ...pais('H', 'Sub3'), capitais: [] },
+]
+const sorte = () => 0.42
+
+describe('opcoesEscolha', () => {
+  it('tem o alvo e três distratores da mesma sub-região, sem repetição', () => {
+    const alvo = mundo[0]
+    const ops = opcoesEscolha(alvo, mundo, sorte)
+    expect(ops).toHaveLength(4)
+    expect(ops).toContain(alvo)
+    expect(new Set(ops.map((o) => o.alpha2)).size).toBe(4)
+    expect(ops.filter((o) => o !== alvo).every((o) => o.subregiao === 'Sub1')).toBe(true)
+  })
+
+  it('sub-região com menos de 4 países usa o continente', () => {
+    const alvo = mundo[5] // F, Sub2 tem só 2 países
+    expect(poolDe(alvo, mundo).map((p) => p.alpha2).sort()).toEqual(['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'])
+  })
+})
+
+describe('montarRodada', () => {
+  it('sorteia alvos distintos, só com capital, e no máximo n', () => {
+    const rodada = montarRodada(mundo, 'capital-pais', 10, sorte)
+    expect(rodada.length).toBeLessThanOrEqual(7)
+    const alvos = rodada.map((r) => r.alvo.alpha2)
+    expect(new Set(alvos).size).toBe(alvos.length)
+    expect(alvos).not.toContain('H')
+  })
+
+  it('no modo misto cada pergunta tem um dos quatro tipos', () => {
+    const rodada = montarRodada(mundo, 'misto', 5, sorte)
+    for (const r of rodada) {
+      expect(['capital-pais', 'pais-capital', 'bandeira-pais', 'pais-bandeira']).toContain(r.tipo)
+      if (r.tipo.includes('bandeira')) expect(r).toHaveProperty('opcoes')
+    }
+  })
+})

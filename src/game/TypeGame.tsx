@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { GeoMap, type Enquadramento, type EstadoRegiao, type Ponto } from '../components/GeoMap'
+import { GeoMap, type Dificuldade, type Enquadramento, type EstadoRegiao, type Ponto } from '../components/GeoMap'
 import type { Item } from '../data/geo'
 import { TEXTOS } from '../textos'
 import { desistir, concluido, faltantes, iniciarDigitar, tentar, type EstadoDigitar } from './typeMode'
@@ -14,6 +14,7 @@ interface TypeGameProps {
   pontos?: Ponto[]
   contorno?: Item[]
   aliases?: Record<string, string>
+  dificuldade?: Dificuldade
   onFim?: (tempoMs: number, acertos: number, completo: boolean) => void
 }
 
@@ -24,7 +25,7 @@ const MENSAGENS: Record<string, string> = {
   encerrado: TEXTOS.msgEncerrado,
 }
 
-export function TypeGame({ features, enquadramento, centro, pontos = [], contorno, aliases = ALIASES, onFim }: TypeGameProps) {
+export function TypeGame({ features, enquadramento, centro, pontos = [], contorno, aliases = ALIASES, dificuldade, onFim }: TypeGameProps) {
   const itens = [...features.map((f) => ({ id: f.id, nome: f.properties.name })), ...pontos.map((p) => ({ id: p.id, nome: p.nome }))]
   const nomes = new Map(itens.map((i) => [i.id, i.nome]))
 
@@ -99,7 +100,7 @@ export function TypeGame({ features, enquadramento, centro, pontos = [], contorn
         </span>
       </div>
 
-      <GeoMap features={features} enquadramento={enquadramento} centro={centro} pontos={pontos} contorno={contorno} estados={estados} />
+      <GeoMap features={features} enquadramento={enquadramento} centro={centro} pontos={pontos} contorno={contorno} dificuldade={dificuldade} estados={estados} />
 
       {!acabou && (
         <form className="digitar-form" onSubmit={enviar}>

@@ -1,0 +1,162 @@
+import { useState, type FormEvent } from 'react'
+import { BANDEIRAS, PAISES, type Pais } from '../data/paises'
+import { montarRodada, TIPOS_PERGUNTA, type Pergunta, type TipoSessao } from '../game/perguntas'
+import { desistir, concluido, faltantes, iniciarDigitar, tentar, type EstadoDigitar } from '../game/typeMode'
+import { TEXTOS } from '../textos'
+import './Perguntas.css'
+
+const RODADA = 10
+const MENU: TipoSessao[] = [...TIPOS_PERGUNTA, 'misto']
+
+type Fase = { t: 'menu' } | { t: 'jogo'; tipo: TipoSessao; rodada: Pergunta[]; i: number; acertos: number } | { t: 'fim'; tipo: TipoSessao; rodada: Pergunta[]; acertos: number }
+
+function enunciado(p: Pergunta): string {
+  if (p.tipo === 'capital-pais') return TEXTOS.perguntaCapitalPais(p.alvo.capitais[0])
+  if (p.tipo === 'pais-capital') return TEXTOS.perguntaPaisCapital(p.alvo.nome)
+  if (p.tipo === 'bandeira-pais') return TEXTOS.perguntaBandeiraPais
+  return TEXTOS.perguntaPaisBandeira(p.alvo.nome)
+}
+
+// Escolha entre quatro opções: nome ou bandeira.
+function PerguntaEscolha({ p, onProxima }: { p: Extract<Pergunta, { opcoes: Pais[] }>; onProxima: (acertou: boolean) => void }) {
+  const [escolhido, setEscolhido] = useState<string | null>(null)
+  const certo = p.alvo.alpha2
+  const respondeu = escolhido !== null
+  const bandeiraPergunta = p.tipo === 'bandeira-pais'
+
+  return (
+    <div className="perg">
+      <h2>{enunciado(p)}</h2>
+      {bandeiraPergunta && <img className="perg-bandeira-grande" src={BANDEIRAS[p.alvo.alpha2]} alt="" />}
+      <div className={bandeiraPergunta ? 'perg-opcoes' : 'perg-opcoes perg-opcoes-texto'}>
+        {p.opcoes.map((o) => {
+          const classe = !respondeu ? '' : o.alpha2 === certo ? 'certa' : o.alpha2 === escolhido ? 'errada' : ''
+          return (
+            <button key={o.alpha2} type="button" className={classe} disabled={respondeu} onClick={() => setEscolhido(o.alpha2)}>
+              {bandeiraPergunta ? o.nome : <img className="perg-bandeira-opcao" src={BANDEIRAS[o.alpha2]} alt={TEXTOS.bandeiraDe} />}
+            </button>
+          )
+        })}
+      </div>
+      {respondeu && (
+        <>
+          <p className="perg-msg">{escolhido === certo ? TEXTOS.certo : `${TEXTOS.errado} ${TEXTOS.resposta(p.alvo.nome)}`}</p>
+          <button type="button" onClick={() => onProxima(escolhido === certo)}>
+            {TEXTOS.proxima}
+          </button>
+        </>
+      )}
+    </div>
+  )
+}
+
+// Digitar: capital → país (um nome) ou país → capital (cada capital precisa ser digitada).
+function PerguntaDigitar({ p, onProxima }: { p: Extract<Pergunta, { tipo: 'capital-pais' | 'pais-capital' }>; onProxima: (acertou: boolean) => void }) {
+  const alvo = p.alvo
+  const itens = p.tipo === 'capital-pais' ? [{ id: alvo.alpha2, nome: alvo.nome }] : alvo.capitais.map((c) => ({ id: c, nome: c }))
+  const [estado, setEstado] = useState<EstadoDigitar>(() => iniciarDigitar(itens))
+  const [texto, setTexto] = useState('')
+  const [mensagem, setMensagem] = useState('')
+  const acabou = concluido(estado) || estado.desistiu
+
+  function enviar(e: FormEvent) {
+    e.preventDefault()
+    const r = tentar(estado, texto)
+    setEstado(r.estado)
+    if (r.resultado === 'acerto') setTexto('')
+    else setMensagem(r.resultado === 'erro' ? TEXTOS.msgErro : r.resultado === 'repetido' ? TEXTOS.msgRepetido : '')
+  }
+
+  const pergunta = p.tipo === 'capital-pais' ? TEXTOS.perguntaCapitalPais(alvo.capitais[0]) : TEXTOS.perguntaPaisCapital(alvo.nome)
+  const resposta = p.tipo === 'capital-pais' ? alvo.nome : alvo.capitais.join(', ')
+
+  return (
+    <div className="perg">
+      <h2>{pergunta}</h2>
+      {!acabou && (
+        <form className="digitar-form" onSubmit={enviar}>
+          <input type="text" value={texto} onChange={(e) => setTexto(e.target.value)} placeholder={TEXTOS.dicaCampo} autoFocus autoComplete="off" aria-label={TEXTOS.campoNome} />
+          <button type="submit">{TEXTOS.enviar}</button>
+          <button type="button" onClick={() => setEstado(desistir(estado))}>
+            {TEXTOS.desistir}
+          </button>
+        </form>
+      )}
+      {!acabou && mensagem && <p className="perg-msg">{mensagem}</p>}
+      {acabou && (
+        <>
+          <p className="perg-msg">{concluido(estado) ? TEXTOS.certo : `${TEXTOS.errado} ${TEXTOS.resposta(resposta)}`}</p>
+          {estado.desistiu && faltantes(estado).length > 0 && <p>{TEXTOS.faltantes}: {resposta}</p>}
+          <button type="button" onClick={() => onProxima(concluido(estado))}>
+            {TEXTOS.proxima}
+          </button>
+        </>
+      )}
+    </div>
+  )
+}
+
+export function Perguntas({ onVoltar }: { onVoltar: () => void }) {
+  const [fase, setFase] = useState<Fase>({ t: 'menu' })
+
+  const iniciar = (tipo: TipoSessao) => setFase({ t: 'jogo', tipo, rodada: montarRodada(PAISES, tipo, RODADA), i: 0, acertos: 0 })
+
+  if (fase.t === 'menu') {
+    return (
+      <section className="perg">
+        <h2>{TEXTOS.perguntasTitulo}</h2>
+        <div className="lista-botoes">
+          {MENU.map((t) => (
+            <button key={t} type="button" onClick={() => iniciar(t)}>
+              {TEXTOS.tiposPergunta[t]}
+            </button>
+          ))}
+          <button type="button" onClick={onVoltar}>
+            {TEXTOS.voltar}
+          </button>
+        </div>
+      </section>
+    )
+  }
+
+  if (fase.t === 'fim') {
+    return (
+      <section className="perg">
+        <h2>{TEXTOS.fimDeJogo}</h2>
+        <p>{TEXTOS.resultadoPerguntas(fase.acertos, fase.rodada.length)}</p>
+        <div className="lista-botoes">
+          <button type="button" onClick={() => iniciar(fase.tipo)}>
+            {TEXTOS.jogarDeNovoPerguntas}
+          </button>
+          <button type="button" onClick={() => setFase({ t: 'menu' })}>
+            {TEXTOS.voltar}
+          </button>
+        </div>
+      </section>
+    )
+  }
+
+  const p = fase.rodada[fase.i]
+  const proxima = (acertou: boolean) => {
+    const acertos = fase.acertos + (acertou ? 1 : 0)
+    setFase(fase.i + 1 < fase.rodada.length ? { ...fase, i: fase.i + 1, acertos } : { t: 'fim', tipo: fase.tipo, rodada: fase.rodada, acertos })
+  }
+
+  return (
+    <section className="perg">
+      <div className="perg-barra">
+        <span>
+          {fase.i + 1}/{fase.rodada.length}
+        </span>
+        <span>
+          {TEXTOS.progresso}: {fase.acertos}
+        </span>
+      </div>
+      {p.tipo === 'bandeira-pais' || p.tipo === 'pais-bandeira' ? (
+        <PerguntaEscolha key={fase.i} p={p} onProxima={proxima} />
+      ) : (
+        <PerguntaDigitar key={fase.i} p={p as Extract<Pergunta, { tipo: 'capital-pais' | 'pais-capital' }>} onProxima={proxima} />
+      )}
+    </section>
+  )
+}

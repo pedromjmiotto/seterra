@@ -14,6 +14,9 @@ export type EstadoRegiao = 'neutro' | 'destacado' | 'correto' | 'parcial' | 'err
 // 'eua': projeção Albers dos EUA a partir de longitude/latitude (estados e cidades na mesma projeção).
 export type Enquadramento = 'mundo' | 'identidade' | 'eua'
 
+// Níveis de dificuldade do mapa: fronteiras visíveis; sem fronteiras; sem pistas (nada de destaque no hover nem nome depois do acerto).
+export type Dificuldade = 'fronteiras' | 'sem-fronteiras' | 'sem-pistas'
+
 // Ponto fixo sobre a posição real (capital de país sem forma, ou cidade dos EUA).
 export interface Ponto {
   id: string
@@ -33,6 +36,7 @@ interface GeoMapProps {
   estados?: Record<string, EstadoRegiao>
   // Cor fixa por região (ex.: domínio de cada estado), sobrepõe a cor padrão.
   cores?: Record<string, string>
+  dificuldade?: Dificuldade
   // Id cujo nome aparece na frente da região (alvo revelado).
   mostrarNome?: string
   onClique?: (id: string) => void
@@ -47,7 +51,7 @@ const RAIO_MARCADOR = 6
 // Pontos crescem com o zoom: raio na tela = RAIO_PONTO * raiz(zoom).
 const RAIO_PONTO = 4
 
-export function GeoMap({ features, enquadramento, centro, pontos = [], contorno = [], estados = {}, cores, mostrarNome, onClique }: GeoMapProps) {
+export function GeoMap({ features, enquadramento, centro, pontos = [], contorno = [], estados = {}, cores, dificuldade = 'fronteiras', mostrarNome, onClique }: GeoMapProps) {
   const svgRef = useRef<SVGSVGElement>(null)
   const zoomRef = useRef<ZoomBehavior<SVGSVGElement, unknown> | null>(null)
   const arrastou = useRef(false)
@@ -140,7 +144,7 @@ export function GeoMap({ features, enquadramento, centro, pontos = [], contorno 
   const raioPonto = (RAIO_PONTO * Math.sqrt(k)) / k
 
   return (
-    <div className="geomap">
+    <div className={`geomap ${dificuldade === 'fronteiras' ? '' : dificuldade}`}>
       <button type="button" className="geomap-reset" onClick={resetar}>
         {TEXTOS.resetarZoom}
       </button>
@@ -198,7 +202,7 @@ export function GeoMap({ features, enquadramento, centro, pontos = [], contorno 
           ))}
           {/* Nome só depois do acerto (cidades) e no alvo revelado. Nunca no hover, para não entregar a resposta. */}
           {pontosXY
-            .filter((p) => estados[p.id] === 'correto' || estados[p.id] === 'parcial')
+            .filter((p) => dificuldade !== 'sem-pistas' && (estados[p.id] === 'correto' || estados[p.id] === 'parcial'))
             .map((p) => (
               <text
                 key={`t-${p.id}`}

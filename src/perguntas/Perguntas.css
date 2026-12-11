@@ -1,0 +1,51 @@
+.perg {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  font-family: system-ui, sans-serif;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.perg-barra {
+  display: flex;
+  gap: 24px;
+}
+
+.perg-bandeira-grande {
+  width: 240px;
+  max-width: 80%;
+  border: 1px solid var(--contorno, #ccc);
+}
+
+.perg-opcoes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+
+.perg-opcoes button {
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.perg-opcoes button.certa {
+  background: #86efac;
+}
+
+.perg-opcoes button.errada {
+  background: #fca5a5;
+}
+
+.perg-bandeira-opcao {
+  width: 120px;
+  max-width: 100%;
+}
+
+.perg-msg {
+  font-weight: 600;
+}

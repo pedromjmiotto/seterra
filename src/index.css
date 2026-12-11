@@ -66,3 +66,8 @@ button {
   align-items: center;
   margin-bottom: 8px;
 }
+
+.lista-botoes button.ativo {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { GeoMap, type EstadoRegiao, type Enquadramento, type Ponto } from '../components/GeoMap'
+import { GeoMap, type Dificuldade, type EstadoRegiao, type Enquadramento, type Ponto } from '../components/GeoMap'
 import type { Item } from '../data/geo'
 import { TEXTOS } from '../textos'
 import { alvoAtual, clicar, concluido, iniciarClicar, itensErrados, progresso, type EstadoClicar } from './clickMode'
@@ -12,12 +12,13 @@ interface ClickGameProps {
   centro?: [number, number]
   pontos?: Ponto[]
   contorno?: Item[]
+  dificuldade?: Dificuldade
   onFim?: (tempoMs: number, acertos: number, completo: boolean) => void
 }
 
 const DURACAO_PISCAR_MS = 600
 
-export function ClickGame({ features, enquadramento, centro, pontos = [], contorno, onFim }: ClickGameProps) {
+export function ClickGame({ features, enquadramento, centro, pontos = [], contorno, dificuldade, onFim }: ClickGameProps) {
   const ids = [...features.map((f) => f.id), ...pontos.map((p) => p.id)]
   const nomes = new Map<string, string>([...features.map((f) => [f.id, f.properties.name] as const), ...pontos.map((p) => [p.id, p.nome] as const)])
 
@@ -98,6 +99,7 @@ export function ClickGame({ features, enquadramento, centro, pontos = [], contor
         centro={centro}
         pontos={pontos}
         contorno={contorno}
+        dificuldade={dificuldade}
         estados={estados}
         mostrarNome={estado.revelando ? alvo : undefined}
         onClique={aoClicar}

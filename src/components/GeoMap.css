@@ -51,6 +51,14 @@
   50% { fill: #ef4444; }
 }
 
+.sem-fronteiras .regiao {
+  stroke: none;
+}
+
+.sem-pistas .regiao.hover {
+  filter: none;
+}
+
 .geomap-reset {
   position: absolute;
   top: 8px;

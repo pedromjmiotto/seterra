@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { carregarEstados, carregarEstadosLonLat, carregarPaises, type Item } from './data/geo'
 import { DominioEua } from './dominio/DominioEua'
+import { Perguntas } from './perguntas/Perguntas'
 import { QUIZZES } from './data/quizzes'
 import { CONTINENTES, QUIZ_MUNDO, pontosDe, type QuizMundo } from './data/quizzesMundo'
 import PaginaDev from './dev/PaginaDev'
@@ -8,16 +9,19 @@ import { ClickGame } from './game/ClickGame'
 import { TypeGame } from './game/TypeGame'
 import { lerRecorde, registrarRecorde, type Modo } from './game/recordes'
 import { formatarTempo } from './game/tempo'
-import type { Enquadramento, Ponto } from './components/GeoMap'
+import type { Dificuldade, Enquadramento, Ponto } from './components/GeoMap'
 import { TEXTOS } from './textos'
 
 type Tela =
   | { tipo: 'inicio' }
   | { tipo: 'mundo' }
   | { tipo: 'dominio' }
+  | { tipo: 'perguntas' }
   | { tipo: 'continente'; nome: string }
   | { tipo: 'modo'; quizId: string; pai: Tela }
   | { tipo: 'jogo'; quizId: string; modo: Modo; pai: Tela }
+
+const DIFICULDADES: Dificuldade[] = ['fronteiras', 'sem-fronteiras', 'sem-pistas']
 
 const MODOS: { modo: Modo; rotulo: string }[] = [
   { modo: 'clicar', rotulo: TEXTOS.modoClicar },
@@ -48,6 +52,7 @@ function Jogo() {
   const [dados, setDados] = useState<{ paises: Item[]; estados: Item[]; estadosLonLat: Item[] } | null>(null)
   const [erro, setErro] = useState(false)
   const [tela, setTela] = useState<Tela>({ tipo: 'inicio' })
+  const [dificuldade, setDificuldade] = useState<Dificuldade>('fronteiras')
   // Força nova leitura dos recordes depois de uma partida.
   const [, setVersaoRecordes] = useState(0)
 
@@ -77,6 +82,7 @@ function Jogo() {
             {QUIZZES.map((q) => botao(TEXTOS.quizzes[q.id], () => abrir(q.id, tela)))}
             {botao(TEXTOS.mundo, () => setTela({ tipo: 'mundo' }))}
             {botao(TEXTOS.dominioEua, () => setTela({ tipo: 'dominio' }))}
+            {botao(TEXTOS.perguntasTitulo, () => setTela({ tipo: 'perguntas' }))}
           </div>
         </>
       )}
@@ -84,6 +90,8 @@ function Jogo() {
       {tela.tipo === 'dominio' && (
         <DominioEua estados={dados.estadosLonLat} onVoltar={() => setTela({ tipo: 'inicio' })} />
       )}
+
+      {tela.tipo === 'perguntas' && <Perguntas onVoltar={() => setTela({ tipo: 'inicio' })} />}
 
       {tela.tipo === 'mundo' && (
         <>
@@ -116,6 +124,14 @@ function Jogo() {
       {tela.tipo === 'modo' && (
         <>
           <h2>{infoQuiz(tela.quizId).titulo}</h2>
+          <p>{TEXTOS.dificuldade}</p>
+          <div className="lista-botoes">
+            {DIFICULDADES.map((d) => (
+              <button key={d} type="button" className={d === dificuldade ? 'ativo' : ''} onClick={() => setDificuldade(d)}>
+                {TEXTOS.dificuldades[d]}
+              </button>
+            ))}
+          </div>
           <p>{TEXTOS.escolhaModo}</p>
           <div className="lista-botoes">
             {MODOS.map(({ modo, rotulo }) => (
@@ -161,6 +177,7 @@ function Jogo() {
                 enquadramento={enquadramento}
                 centro={info.centro}
                 pontos={info.pontos}
+                dificuldade={dificuldade}
                 onFim={aoFim}
               />
             ) : (
@@ -170,6 +187,7 @@ function Jogo() {
                 enquadramento={enquadramento}
                 centro={info.centro}
                 pontos={info.pontos}
+                dificuldade={dificuldade}
                 onFim={aoFim}
               />
             )}
