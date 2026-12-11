@@ -10,7 +10,9 @@
     "preview": "vite preview",
     "test": "vitest run --passWithNoTests",
     "validate": "npm run lint && npm run test",
-    "validate:world": "node scripts/validate-world.mjs"
+    "validate:world": "node scripts/validate-world.mjs",
+    "electron:dev": "npm run build && electron .",
+    "dist:win": "npm run build && electron-builder --win portable"
   },
   "dependencies": {
     "d3-geo": "^3.1.2",
@@ -34,9 +36,29 @@
     "@types/react-dom": "^19.3.0",
     "@types/topojson-client": "^3.1.5",
     "@vitejs/plugin-react": "^6.3.0",
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
     "oxlint": "^1.94.0",
     "typescript": "~7.0.2",
     "vite": "^8.4.0",
     "vitest": "^5.1.2"
+  },
+  "main": "electron/main.cjs",
+  "build": {
+    "appId": "br.seterra.app",
+    "productName": "Seterra",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**",
+      "electron/**",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "portable"
+      ]
+    }
   }
 }
