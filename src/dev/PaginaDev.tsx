@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { GeoMap, type Enquadramento } from '../components/GeoMap'
 import { carregarEstados, carregarPaises, type Item } from '../data/geo'
 import { QUIZZES } from '../data/quizzes'
+import { TEXTOS } from '../textos'
 import { ClickGame } from '../game/ClickGame'
 import { TypeGame } from '../game/TypeGame'
 
@@ -34,7 +35,7 @@ export default function PaginaDev() {
       <p>Último clique: {ultimo}</p>
       {QUIZZES.map((q) => (
         <p key={q.id}>
-          {q.titulo}:{' '}
+          {TEXTOS.quizzes[q.id]}:{' '}
           <button type="button" onClick={() => setJogando({ modo: 'clicar', quizId: q.id })}>
             Modo clicar
           </button>{' '}
@@ -64,7 +65,7 @@ export default function PaginaDev() {
       )}
       {QUIZZES.map((q) => (
         <section key={q.id}>
-          <h2>{q.titulo}</h2>
+          <h2>{TEXTOS.quizzes[q.id]}</h2>
           <GeoMap
             features={featuresDe(q.id)}
             enquadramento={enquadramentoDe(q.id)}

@@ -1,27 +1,25 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { GeoMap, type Enquadramento, type EstadoRegiao } from '../components/GeoMap'
 import type { Item } from '../data/geo'
+import { TEXTOS } from '../textos'
 import { desistir, concluido, faltantes, iniciarDigitar, tentar, type EstadoDigitar } from './typeMode'
+import { formatarTempo } from './tempo'
 import './TypeGame.css'
 
 interface TypeGameProps {
   features: Item[]
   enquadramento: Enquadramento
+  onFim?: (tempoMs: number) => void
 }
 
 const MENSAGENS: Record<string, string> = {
-  erro: 'Nenhuma região com esse nome. Confira a grafia completa.',
-  repetido: 'Essa região já foi citada.',
-  vazio: 'Digite um nome.',
-  encerrado: 'O jogo já terminou.',
+  erro: TEXTOS.msgErro,
+  repetido: TEXTOS.msgRepetido,
+  vazio: TEXTOS.msgVazio,
+  encerrado: TEXTOS.msgEncerrado,
 }
 
-function formatarTempo(ms: number): string {
-  const s = Math.floor(ms / 1000)
-  return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`
-}
-
-export function TypeGame({ features, enquadramento }: TypeGameProps) {
+export function TypeGame({ features, enquadramento, onFim }: TypeGameProps) {
   const itens = features.map((f) => ({ id: f.id, nome: f.properties.name }))
   const nomes = new Map(itens.map((i) => [i.id, i.nome]))
 
@@ -35,15 +33,12 @@ export function TypeGame({ features, enquadramento }: TypeGameProps) {
 
   const acabou = concluido(estado) || estado.desistiu
 
+  // Cronômetro: para no fim exato (fim), não no último tick.
   useEffect(() => {
     if (acabou) return
     const h = window.setInterval(() => setAgora(Date.now()), 250)
     return () => window.clearInterval(h)
   }, [acabou])
-
-  useEffect(() => {
-    if (!acabou && fim === null && (concluido(estado) || estado.desistiu)) setFim(Date.now())
-  }, [acabou, estado, fim])
 
   function enviar(e: FormEvent) {
     e.preventDefault()
@@ -52,10 +47,20 @@ export function TypeGame({ features, enquadramento }: TypeGameProps) {
     if (resultado === 'acerto') {
       setTexto('')
       setMensagem('')
+      if (concluido(novo)) {
+        const t = Date.now()
+        setFim(t)
+        onFim?.(t - inicio)
+      }
     } else {
       setMensagem(MENSAGENS[resultado] ?? '')
     }
     campo.current?.focus()
+  }
+
+  function clicarDesistir() {
+    setEstado(desistir(estado))
+    setFim(Date.now())
   }
 
   function jogarDeNovo() {
@@ -80,9 +85,11 @@ export function TypeGame({ features, enquadramento }: TypeGameProps) {
     <section className="digitar">
       <div className="digitar-barra">
         <span>
-          Encontrados: {estado.encontrados.length}/{estado.ids.length}
+          {TEXTOS.encontrados}: {estado.encontrados.length}/{estado.ids.length}
         </span>
-        <span>Tempo: {formatarTempo(tempo)}</span>
+        <span>
+          {TEXTOS.tempo}: {formatarTempo(tempo)}
+        </span>
       </div>
 
       <GeoMap features={features} enquadramento={enquadramento} estados={estados} />
@@ -94,14 +101,14 @@ export function TypeGame({ features, enquadramento }: TypeGameProps) {
             type="text"
             value={texto}
             onChange={(e) => setTexto(e.target.value)}
-            placeholder="Digite o nome e pressione Enter"
+            placeholder={TEXTOS.dicaCampo}
             autoFocus
             autoComplete="off"
-            aria-label="Nome da região"
+            aria-label={TEXTOS.campoNome}
           />
-          <button type="submit">Enviar</button>
-          <button type="button" onClick={() => setEstado(desistir(estado))}>
-            Desistir
+          <button type="submit">{TEXTOS.enviar}</button>
+          <button type="button" onClick={clicarDesistir}>
+            {TEXTOS.desistir}
           </button>
         </form>
       )}
@@ -109,7 +116,7 @@ export function TypeGame({ features, enquadramento }: TypeGameProps) {
 
       {estado.encontrados.length > 0 && (
         <>
-          <h3>Citados</h3>
+          <h3>{TEXTOS.citados}</h3>
           <ul className="digitar-lista">
             {estado.encontrados.map((id) => (
               <li key={id}>{nomes.get(id)}</li>
@@ -120,7 +127,7 @@ export function TypeGame({ features, enquadramento }: TypeGameProps) {
 
       {estado.desistiu && (
         <>
-          <h3>Faltantes</h3>
+          <h3>{TEXTOS.faltantes}</h3>
           <ul className="digitar-faltantes">
             {faltando.map((id) => (
               <li key={id}>{nomes.get(id)}</li>
@@ -129,11 +136,15 @@ export function TypeGame({ features, enquadramento }: TypeGameProps) {
         </>
       )}
 
-      {concluido(estado) && <p className="digitar-fim">Todas as regiões encontradas em {formatarTempo(tempo)}.</p>}
+      {concluido(estado) && (
+        <p className="digitar-fim">
+          {TEXTOS.concluidoEm} {formatarTempo(tempo)}.
+        </p>
+      )}
 
       {acabou && (
         <button type="button" onClick={jogarDeNovo}>
-          Jogar de novo
+          {TEXTOS.jogarDeNovo}
         </button>
       )}
     </section>

@@ -1,22 +1,20 @@
 import { useEffect, useRef, useState } from 'react'
 import { GeoMap, type EstadoRegiao, type Enquadramento } from '../components/GeoMap'
 import type { Item } from '../data/geo'
-import './ClickGame.css'
+import { TEXTOS } from '../textos'
 import { alvoAtual, clicar, concluido, iniciarClicar, itensErrados, progresso, type EstadoClicar } from './clickMode'
+import { formatarTempo } from './tempo'
+import './ClickGame.css'
 
 interface ClickGameProps {
   features: Item[]
   enquadramento: Enquadramento
+  onFim?: (tempoMs: number) => void
 }
 
 const DURACAO_PISCAR_MS = 600
 
-function formatarTempo(ms: number): string {
-  const s = Math.floor(ms / 1000)
-  return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`
-}
-
-export function ClickGame({ features, enquadramento }: ClickGameProps) {
+export function ClickGame({ features, enquadramento, onFim }: ClickGameProps) {
   const ids = features.map((f) => f.id)
   const nomes = new Map(features.map((f) => [f.id, f.properties.name]))
 
@@ -57,7 +55,11 @@ export function ClickGame({ features, enquadramento }: ClickGameProps) {
       window.clearTimeout(timerPiscar.current)
       timerPiscar.current = window.setTimeout(() => setPiscando(null), DURACAO_PISCAR_MS)
     }
-    if (concluido(novo)) setFim(Date.now())
+    if (concluido(novo)) {
+      const t = Date.now()
+      setFim(t)
+      onFim?.(t - inicio)
+    }
   }
 
   const estados: Record<string, EstadoRegiao> = {}
@@ -75,10 +77,14 @@ export function ClickGame({ features, enquadramento }: ClickGameProps) {
     <section className="clicar">
       <div className="clicar-barra">
         <span>
-          Progresso: {feitos}/{total}
+          {TEXTOS.progresso}: {feitos}/{total}
         </span>
-        <span>Erros: {estado.erros}</span>
-        <span>Tempo: {formatarTempo(tempo)}</span>
+        <span>
+          {TEXTOS.erros}: {estado.erros}
+        </span>
+        <span>
+          {TEXTOS.tempo}: {formatarTempo(tempo)}
+        </span>
       </div>
 
       <GeoMap features={features} enquadramento={enquadramento} estados={estados} onClique={aoClicar} />
@@ -91,15 +97,15 @@ export function ClickGame({ features, enquadramento }: ClickGameProps) {
 
       {terminou && (
         <div className="clicar-resumo">
-          <h2>Fim de jogo</h2>
+          <h2>{TEXTOS.fimDeJogo}</h2>
           <p>
-            Tempo: {formatarTempo(tempo)} · Erros: {estado.erros}
+            {TEXTOS.tempo}: {formatarTempo(tempo)} · {TEXTOS.erros}: {estado.erros}
           </p>
           {errados.length === 0 ? (
-            <p>Nenhum erro.</p>
+            <p>{TEXTOS.nenhumErro}</p>
           ) : (
             <>
-              <p>Itens com erro:</p>
+              <p>{TEXTOS.itensComErro}</p>
               <ul>
                 {errados.map((id) => (
                   <li key={id}>{nomes.get(id)}</li>
@@ -108,7 +114,7 @@ export function ClickGame({ features, enquadramento }: ClickGameProps) {
             </>
           )}
           <button type="button" onClick={jogarDeNovo}>
-            Jogar de novo
+            {TEXTOS.jogarDeNovo}
           </button>
         </div>
       )}

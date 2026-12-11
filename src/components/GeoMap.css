@@ -1,3 +1,17 @@
+:root {
+  --mar: #dbeafe;
+  --terra: #e5e7eb;
+  --contorno: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --mar: #1e3a5f;
+    --terra: #374151;
+    --contorno: #0f172a;
+  }
+}
+
 .geomap {
   position: relative;
   width: 100%;
@@ -7,14 +21,15 @@
   display: block;
   width: 100%;
   height: auto;
-  background: #dbeafe;
+  background: var(--mar);
   touch-action: none;
   user-select: none;
+  border-radius: 8px;
 }
 
 .regiao {
-  fill: #e5e7eb;
-  stroke: #ffffff;
+  fill: var(--terra);
+  stroke: var(--contorno);
   stroke-width: 0.5px;
   vector-effect: non-scaling-stroke;
   cursor: pointer;
@@ -33,9 +48,4 @@
   position: absolute;
   top: 8px;
   right: 8px;
-  padding: 4px 10px;
-  border: 1px solid #94a3b8;
-  border-radius: 6px;
-  background: #ffffff;
-  cursor: pointer;
 }

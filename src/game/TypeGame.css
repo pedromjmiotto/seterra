@@ -11,6 +11,7 @@
 }
 
 .digitar-form {
+  flex-wrap: wrap;
   display: flex;
   gap: 8px;
   justify-content: center;
@@ -18,13 +19,14 @@
 }
 
 .digitar-form input {
-  min-width: 280px;
+  flex: 1 1 260px;
+  max-width: 100%;
   padding: 6px 10px;
   font-size: 1.1rem;
 }
 
 .digitar-msg {
-  color: #b45309;
+  color: #d97706;
   text-align: center;
 }
 

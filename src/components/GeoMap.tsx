@@ -4,6 +4,7 @@ import { select } from 'd3-selection'
 import { zoom, zoomIdentity, type ZoomBehavior, type ZoomTransform } from 'd3-zoom'
 import type { FeatureCollection } from 'geojson'
 import type { Item } from '../data/geo'
+import { TEXTOS } from '../textos'
 import './GeoMap.css'
 
 export type EstadoRegiao = 'neutro' | 'destacado' | 'correto' | 'errado' | 'revelado'
@@ -97,14 +98,14 @@ export function GeoMap({ features, enquadramento, estados = {}, onClique }: GeoM
   return (
     <div className="geomap">
       <button type="button" className="geomap-reset" onClick={resetar}>
-        Resetar zoom
+        {TEXTOS.resetarZoom}
       </button>
       <svg
         ref={svgRef}
         className="geomap-svg"
         viewBox={`0 0 ${LARGURA} ${ALTURA}`}
         role="img"
-        aria-label="Mapa interativo"
+        aria-label={TEXTOS.mapaInterativo}
       >
         <g transform={transformacao.toString()}>
           {features.map((f) => (
