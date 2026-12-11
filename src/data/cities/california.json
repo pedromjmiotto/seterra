@@ -1,0 +1,412 @@
+{
+  "estado": "California",
+  "fips": "06",
+  "fonte": {
+    "gazetteer": "Census Gazetteer 2024 (lugares)",
+    "populacao": "Census Bureau, estimativas de população 2024 (sub-est2024)",
+    "ano": 2024,
+    "licenca": "domínio público (EUA)"
+  },
+  "cidades": [
+    {
+      "posicao": 1,
+      "nome": "Los Angeles",
+      "populacao": 3878704,
+      "lat": 34.019394,
+      "lon": -118.410825,
+      "ano": 2024
+    },
+    {
+      "posicao": 2,
+      "nome": "San Diego",
+      "populacao": 1404452,
+      "lat": 32.814977,
+      "lon": -117.135562,
+      "ano": 2024
+    },
+    {
+      "posicao": 3,
+      "nome": "San Jose",
+      "populacao": 997368,
+      "lat": 37.296011,
+      "lon": -121.814552,
+      "ano": 2024
+    },
+    {
+      "posicao": 4,
+      "nome": "San Francisco",
+      "populacao": 827526,
+      "lat": 37.727239,
+      "lon": -123.032229,
+      "ano": 2024
+    },
+    {
+      "posicao": 5,
+      "nome": "Fresno",
+      "populacao": 550105,
+      "lat": 36.782684,
+      "lon": -119.793359,
+      "ano": 2024
+    },
+    {
+      "posicao": 6,
+      "nome": "Sacramento",
+      "populacao": 535798,
+      "lat": 38.567694,
+      "lon": -121.468161,
+      "ano": 2024
+    },
+    {
+      "posicao": 7,
+      "nome": "Long Beach",
+      "populacao": 450901,
+      "lat": 33.780791,
+      "lon": -118.16818,
+      "ano": 2024
+    },
+    {
+      "posicao": 8,
+      "nome": "Oakland",
+      "populacao": 443554,
+      "lat": 37.769846,
+      "lon": -122.22569,
+      "ano": 2024
+    },
+    {
+      "posicao": 9,
+      "nome": "Bakersfield",
+      "populacao": 417468,
+      "lat": 35.353171,
+      "lon": -119.037919,
+      "ano": 2024
+    },
+    {
+      "posicao": 10,
+      "nome": "Anaheim",
+      "populacao": 344561,
+      "lat": 33.855502,
+      "lon": -117.758657,
+      "ano": 2024
+    },
+    {
+      "posicao": 11,
+      "nome": "Stockton",
+      "populacao": 324975,
+      "lat": 37.976553,
+      "lon": -121.308598,
+      "ano": 2024
+    },
+    {
+      "posicao": 12,
+      "nome": "Riverside",
+      "populacao": 323757,
+      "lat": 33.938143,
+      "lon": -117.393168,
+      "ano": 2024
+    },
+    {
+      "posicao": 13,
+      "nome": "Irvine",
+      "populacao": 318683,
+      "lat": 33.678399,
+      "lon": -117.771254,
+      "ano": 2024
+    },
+    {
+      "posicao": 14,
+      "nome": "Santa Ana",
+      "populacao": 316184,
+      "lat": 33.736332,
+      "lon": -117.8829,
+      "ano": 2024
+    },
+    {
+      "posicao": 15,
+      "nome": "Chula Vista",
+      "populacao": 278546,
+      "lat": 32.62767,
+      "lon": -117.01517,
+      "ano": 2024
+    },
+    {
+      "posicao": 16,
+      "nome": "Santa Clarita",
+      "populacao": 229159,
+      "lat": 34.416504,
+      "lon": -118.500693,
+      "ano": 2024
+    },
+    {
+      "posicao": 17,
+      "nome": "Fremont",
+      "populacao": 228192,
+      "lat": 37.49446,
+      "lon": -121.94115,
+      "ano": 2024
+    },
+    {
+      "posicao": 18,
+      "nome": "San Bernardino",
+      "populacao": 224775,
+      "lat": 34.14114,
+      "lon": -117.294635,
+      "ano": 2024
+    },
+    {
+      "posicao": 19,
+      "nome": "Modesto",
+      "populacao": 220592,
+      "lat": 37.637533,
+      "lon": -121.003049,
+      "ano": 2024
+    },
+    {
+      "posicao": 20,
+      "nome": "Fontana",
+      "populacao": 218455,
+      "lat": 34.109686,
+      "lon": -117.462888,
+      "ano": 2024
+    },
+    {
+      "posicao": 21,
+      "nome": "Moreno Valley",
+      "populacao": 213919,
+      "lat": 33.923253,
+      "lon": -117.205685,
+      "ano": 2024
+    },
+    {
+      "posicao": 22,
+      "nome": "Oxnard",
+      "populacao": 200616,
+      "lat": 34.199436,
+      "lon": -119.207515,
+      "ano": 2024
+    },
+    {
+      "posicao": 23,
+      "nome": "Huntington Beach",
+      "populacao": 193151,
+      "lat": 33.698007,
+      "lon": -118.003834,
+      "ano": 2024
+    },
+    {
+      "posicao": 24,
+      "nome": "Glendale",
+      "populacao": 187823,
+      "lat": 34.181393,
+      "lon": -118.24583,
+      "ano": 2024
+    },
+    {
+      "posicao": 25,
+      "nome": "Ontario",
+      "populacao": 185285,
+      "lat": 34.037648,
+      "lon": -117.604433,
+      "ano": 2024
+    },
+    {
+      "posicao": 26,
+      "nome": "Elk Grove",
+      "populacao": 182797,
+      "lat": 38.414621,
+      "lon": -121.384961,
+      "ano": 2024
+    },
+    {
+      "posicao": 27,
+      "nome": "Santa Rosa",
+      "populacao": 177524,
+      "lat": 38.445824,
+      "lon": -122.706181,
+      "ano": 2024
+    },
+    {
+      "posicao": 28,
+      "nome": "Rancho Cucamonga",
+      "populacao": 176675,
+      "lat": 34.130306,
+      "lon": -117.566067,
+      "ano": 2024
+    },
+    {
+      "posicao": 29,
+      "nome": "Garden Grove",
+      "populacao": 172361,
+      "lat": 33.778782,
+      "lon": -117.960472,
+      "ano": 2024
+    },
+    {
+      "posicao": 30,
+      "nome": "Oceanside",
+      "populacao": 170941,
+      "lat": 33.224601,
+      "lon": -117.306291,
+      "ano": 2024
+    },
+    {
+      "posicao": 31,
+      "nome": "Lancaster",
+      "populacao": 167426,
+      "lat": 34.693558,
+      "lon": -118.175305,
+      "ano": 2024
+    },
+    {
+      "posicao": 32,
+      "nome": "Roseville",
+      "populacao": 163304,
+      "lat": 38.770296,
+      "lon": -121.319634,
+      "ano": 2024
+    },
+    {
+      "posicao": 33,
+      "nome": "Palmdale",
+      "populacao": 162536,
+      "lat": 34.591038,
+      "lon": -118.105403,
+      "ano": 2024
+    },
+    {
+      "posicao": 34,
+      "nome": "Corona",
+      "populacao": 161540,
+      "lat": 33.861969,
+      "lon": -117.565495,
+      "ano": 2024
+    },
+    {
+      "posicao": 35,
+      "nome": "Salinas",
+      "populacao": 160783,
+      "lat": 36.690217,
+      "lon": -121.633793,
+      "ano": 2024
+    },
+    {
+      "posicao": 36,
+      "nome": "Hayward",
+      "populacao": 158440,
+      "lat": 37.626826,
+      "lon": -122.104015,
+      "ano": 2024
+    },
+    {
+      "posicao": 37,
+      "nome": "Sunnyvale",
+      "populacao": 156792,
+      "lat": 37.385797,
+      "lon": -122.026316,
+      "ano": 2024
+    },
+    {
+      "posicao": 38,
+      "nome": "Escondido",
+      "populacao": 148847,
+      "lat": 33.133053,
+      "lon": -117.074043,
+      "ano": 2024
+    },
+    {
+      "posicao": 39,
+      "nome": "Pomona",
+      "populacao": 147966,
+      "lat": 34.058494,
+      "lon": -117.761091,
+      "ano": 2024
+    },
+    {
+      "posicao": 40,
+      "nome": "Visalia",
+      "populacao": 146271,
+      "lat": 36.32803,
+      "lon": -119.328519,
+      "ano": 2024
+    },
+    {
+      "posicao": 41,
+      "nome": "Victorville",
+      "populacao": 140721,
+      "lat": 34.527735,
+      "lon": -117.353579,
+      "ano": 2024
+    },
+    {
+      "posicao": 42,
+      "nome": "Fullerton",
+      "populacao": 140054,
+      "lat": 33.885716,
+      "lon": -117.928025,
+      "ano": 2024
+    },
+    {
+      "posicao": 43,
+      "nome": "Torrance",
+      "populacao": 139576,
+      "lat": 33.830453,
+      "lon": -118.356618,
+      "ano": 2024
+    },
+    {
+      "posicao": 44,
+      "nome": "Orange",
+      "populacao": 137941,
+      "lat": 33.786971,
+      "lon": -117.861265,
+      "ano": 2024
+    },
+    {
+      "posicao": 45,
+      "nome": "Pasadena",
+      "populacao": 137195,
+      "lat": 34.160602,
+      "lon": -118.137954,
+      "ano": 2024
+    },
+    {
+      "posicao": 46,
+      "nome": "Santa Clara",
+      "populacao": 133132,
+      "lat": 37.364621,
+      "lon": -121.967973,
+      "ano": 2024
+    },
+    {
+      "posicao": 47,
+      "nome": "Clovis",
+      "populacao": 127993,
+      "lat": 36.827809,
+      "lon": -119.681843,
+      "ano": 2024
+    },
+    {
+      "posicao": 48,
+      "nome": "Simi Valley",
+      "populacao": 125778,
+      "lat": 34.266887,
+      "lon": -118.748458,
+      "ano": 2024
+    },
+    {
+      "posicao": 49,
+      "nome": "Thousand Oaks",
+      "populacao": 124229,
+      "lat": 34.19329,
+      "lon": -118.874235,
+      "ano": 2024
+    },
+    {
+      "posicao": 50,
+      "nome": "Concord",
+      "populacao": 124016,
+      "lat": 37.972184,
+      "lon": -122.001587,
+      "ano": 2024
+    }
+  ]
+}

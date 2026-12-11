@@ -1,0 +1,412 @@
+{
+  "estado": "Kansas",
+  "fips": "20",
+  "fonte": {
+    "gazetteer": "Census Gazetteer 2024 (lugares)",
+    "populacao": "Census Bureau, estimativas de população 2024 (sub-est2024)",
+    "ano": 2024,
+    "licenca": "domínio público (EUA)"
+  },
+  "cidades": [
+    {
+      "posicao": 1,
+      "nome": "Wichita",
+      "populacao": 400991,
+      "lat": 37.690638,
+      "lon": -97.345836,
+      "ano": 2024
+    },
+    {
+      "posicao": 2,
+      "nome": "Overland Park",
+      "populacao": 202893,
+      "lat": 38.889042,
+      "lon": -94.690584,
+      "ano": 2024
+    },
+    {
+      "posicao": 3,
+      "nome": "Kansas City",
+      "populacao": 156752,
+      "lat": 39.122539,
+      "lon": -94.741781,
+      "ano": 2024
+    },
+    {
+      "posicao": 4,
+      "nome": "Olathe",
+      "populacao": 149035,
+      "lat": 38.882031,
+      "lon": -94.820054,
+      "ano": 2024
+    },
+    {
+      "posicao": 5,
+      "nome": "Topeka",
+      "populacao": 125467,
+      "lat": 39.034673,
+      "lon": -95.696191,
+      "ano": 2024
+    },
+    {
+      "posicao": 6,
+      "nome": "Lawrence",
+      "populacao": 97271,
+      "lat": 38.959551,
+      "lon": -95.265468,
+      "ano": 2024
+    },
+    {
+      "posicao": 7,
+      "nome": "Shawnee",
+      "populacao": 69724,
+      "lat": 39.017488,
+      "lon": -94.805801,
+      "ano": 2024
+    },
+    {
+      "posicao": 8,
+      "nome": "Lenexa",
+      "populacao": 59427,
+      "lat": 38.965268,
+      "lon": -94.803937,
+      "ano": 2024
+    },
+    {
+      "posicao": 9,
+      "nome": "Manhattan",
+      "populacao": 54700,
+      "lat": 39.188307,
+      "lon": -96.605864,
+      "ano": 2024
+    },
+    {
+      "posicao": 10,
+      "nome": "Salina",
+      "populacao": 46109,
+      "lat": 38.813085,
+      "lon": -97.614477,
+      "ano": 2024
+    },
+    {
+      "posicao": 11,
+      "nome": "Hutchinson",
+      "populacao": 39561,
+      "lat": 38.064237,
+      "lon": -97.908629,
+      "ano": 2024
+    },
+    {
+      "posicao": 12,
+      "nome": "Leavenworth",
+      "populacao": 37370,
+      "lat": 39.322717,
+      "lon": -94.925013,
+      "ano": 2024
+    },
+    {
+      "posicao": 13,
+      "nome": "Leawood",
+      "populacao": 34013,
+      "lat": 38.907263,
+      "lon": -94.62524,
+      "ano": 2024
+    },
+    {
+      "posicao": 14,
+      "nome": "Garden City",
+      "populacao": 27996,
+      "lat": 37.975876,
+      "lon": -100.850884,
+      "ano": 2024
+    },
+    {
+      "posicao": 15,
+      "nome": "Dodge City",
+      "populacao": 27663,
+      "lat": 37.76067,
+      "lon": -100.017863,
+      "ano": 2024
+    },
+    {
+      "posicao": 16,
+      "nome": "Derby",
+      "populacao": 26604,
+      "lat": 37.559559,
+      "lon": -97.255786,
+      "ano": 2024
+    },
+    {
+      "posicao": 17,
+      "nome": "Gardner",
+      "populacao": 25836,
+      "lat": 38.808675,
+      "lon": -94.92251,
+      "ano": 2024
+    },
+    {
+      "posicao": 18,
+      "nome": "Emporia",
+      "populacao": 24354,
+      "lat": 38.40186,
+      "lon": -96.191654,
+      "ano": 2024
+    },
+    {
+      "posicao": 19,
+      "nome": "Prairie Village",
+      "populacao": 22919,
+      "lat": 38.986835,
+      "lon": -94.636195,
+      "ano": 2024
+    },
+    {
+      "posicao": 20,
+      "nome": "Junction City",
+      "populacao": 22053,
+      "lat": 39.02722,
+      "lon": -96.852271,
+      "ano": 2024
+    },
+    {
+      "posicao": 21,
+      "nome": "Hays",
+      "populacao": 21213,
+      "lat": 38.882156,
+      "lon": -99.321975,
+      "ano": 2024
+    },
+    {
+      "posicao": 22,
+      "nome": "Pittsburg",
+      "populacao": 20547,
+      "lat": 37.413564,
+      "lon": -94.697998,
+      "ano": 2024
+    },
+    {
+      "posicao": 23,
+      "nome": "Liberal",
+      "populacao": 19184,
+      "lat": 37.046108,
+      "lon": -100.927706,
+      "ano": 2024
+    },
+    {
+      "posicao": 24,
+      "nome": "Newton",
+      "populacao": 18320,
+      "lat": 38.037683,
+      "lon": -97.345018,
+      "ano": 2024
+    },
+    {
+      "posicao": 25,
+      "nome": "Andover",
+      "populacao": 17000,
+      "lat": 37.688927,
+      "lon": -97.13498,
+      "ano": 2024
+    },
+    {
+      "posicao": 26,
+      "nome": "Great Bend",
+      "populacao": 14306,
+      "lat": 38.359792,
+      "lon": -98.799514,
+      "ano": 2024
+    },
+    {
+      "posicao": 27,
+      "nome": "McPherson",
+      "populacao": 14068,
+      "lat": 38.369881,
+      "lon": -97.664518,
+      "ano": 2024
+    },
+    {
+      "posicao": 28,
+      "nome": "Ottawa",
+      "populacao": 12733,
+      "lat": 38.60008,
+      "lon": -95.262777,
+      "ano": 2024
+    },
+    {
+      "posicao": 29,
+      "nome": "El Dorado",
+      "populacao": 12694,
+      "lat": 37.821624,
+      "lon": -96.862203,
+      "ano": 2024
+    },
+    {
+      "posicao": 30,
+      "nome": "Arkansas City",
+      "populacao": 11761,
+      "lat": 37.072499,
+      "lon": -97.038436,
+      "ano": 2024
+    },
+    {
+      "posicao": 31,
+      "nome": "Winfield",
+      "populacao": 11678,
+      "lat": 37.242774,
+      "lon": -96.979674,
+      "ano": 2024
+    },
+    {
+      "posicao": 32,
+      "nome": "Merriam",
+      "populacao": 11560,
+      "lat": 39.017607,
+      "lon": -94.693955,
+      "ano": 2024
+    },
+    {
+      "posicao": 33,
+      "nome": "Haysville",
+      "populacao": 11406,
+      "lat": 37.566059,
+      "lon": -97.353513,
+      "ano": 2024
+    },
+    {
+      "posicao": 34,
+      "nome": "Lansing",
+      "populacao": 11316,
+      "lat": 39.242934,
+      "lon": -94.897884,
+      "ano": 2024
+    },
+    {
+      "posicao": 35,
+      "nome": "Atchison",
+      "populacao": 10813,
+      "lat": 39.562552,
+      "lon": -95.136611,
+      "ano": 2024
+    },
+    {
+      "posicao": 36,
+      "nome": "Spring Hill",
+      "populacao": 10070,
+      "lat": 38.756685,
+      "lon": -94.820976,
+      "ano": 2024
+    },
+    {
+      "posicao": 37,
+      "nome": "Bel Aire",
+      "populacao": 10066,
+      "lat": 37.775943,
+      "lon": -97.246571,
+      "ano": 2024
+    },
+    {
+      "posicao": 38,
+      "nome": "Mission",
+      "populacao": 10013,
+      "lat": 39.026774,
+      "lon": -94.656962,
+      "ano": 2024
+    },
+    {
+      "posicao": 39,
+      "nome": "Parsons",
+      "populacao": 9328,
+      "lat": 37.334013,
+      "lon": -95.264998,
+      "ano": 2024
+    },
+    {
+      "posicao": 40,
+      "nome": "Park City",
+      "populacao": 9110,
+      "lat": 37.808385,
+      "lon": -97.325287,
+      "ano": 2024
+    },
+    {
+      "posicao": 41,
+      "nome": "Augusta",
+      "populacao": 9103,
+      "lat": 37.698016,
+      "lon": -96.97316,
+      "ano": 2024
+    },
+    {
+      "posicao": 42,
+      "nome": "Coffeyville",
+      "populacao": 8545,
+      "lat": 37.032717,
+      "lon": -95.65158,
+      "ano": 2024
+    },
+    {
+      "posicao": 43,
+      "nome": "Chanute",
+      "populacao": 8536,
+      "lat": 37.669661,
+      "lon": -95.464162,
+      "ano": 2024
+    },
+    {
+      "posicao": 44,
+      "nome": "Independence",
+      "populacao": 8287,
+      "lat": 37.233458,
+      "lon": -95.716005,
+      "ano": 2024
+    },
+    {
+      "posicao": 45,
+      "nome": "Basehor",
+      "populacao": 7996,
+      "lat": 39.135325,
+      "lon": -94.929047,
+      "ano": 2024
+    },
+    {
+      "posicao": 46,
+      "nome": "Bonner Springs",
+      "populacao": 7832,
+      "lat": 39.075368,
+      "lon": -94.871739,
+      "ano": 2024
+    },
+    {
+      "posicao": 47,
+      "nome": "Fort Scott",
+      "populacao": 7563,
+      "lat": 37.828,
+      "lon": -94.704141,
+      "ano": 2024
+    },
+    {
+      "posicao": 48,
+      "nome": "Wellington",
+      "populacao": 7561,
+      "lat": 37.278109,
+      "lon": -97.406672,
+      "ano": 2024
+    },
+    {
+      "posicao": 49,
+      "nome": "Valley Center",
+      "populacao": 7416,
+      "lat": 37.832979,
+      "lon": -97.367699,
+      "ano": 2024
+    },
+    {
+      "posicao": 50,
+      "nome": "Maize",
+      "populacao": 7059,
+      "lat": 37.77486,
+      "lon": -97.459134,
+      "ano": 2024
+    }
+  ]
+}

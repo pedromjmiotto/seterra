@@ -1,0 +1,412 @@
+{
+  "estado": "Wisconsin",
+  "fips": "55",
+  "fonte": {
+    "gazetteer": "Census Gazetteer 2024 (lugares)",
+    "populacao": "Census Bureau, estimativas de população 2024 (sub-est2024)",
+    "ano": 2024,
+    "licenca": "domínio público (EUA)"
+  },
+  "cidades": [
+    {
+      "posicao": 1,
+      "nome": "Milwaukee",
+      "populacao": 563531,
+      "lat": 43.063348,
+      "lon": -87.966695,
+      "ano": 2024
+    },
+    {
+      "posicao": 2,
+      "nome": "Madison",
+      "populacao": 285300,
+      "lat": 43.087815,
+      "lon": -89.429856,
+      "ano": 2024
+    },
+    {
+      "posicao": 3,
+      "nome": "Green Bay",
+      "populacao": 106311,
+      "lat": 44.521542,
+      "lon": -87.986568,
+      "ano": 2024
+    },
+    {
+      "posicao": 4,
+      "nome": "Kenosha",
+      "populacao": 99578,
+      "lat": 42.587526,
+      "lon": -87.879996,
+      "ano": 2024
+    },
+    {
+      "posicao": 5,
+      "nome": "Racine",
+      "populacao": 78057,
+      "lat": 42.725569,
+      "lon": -87.814224,
+      "ano": 2024
+    },
+    {
+      "posicao": 6,
+      "nome": "Appleton",
+      "populacao": 75344,
+      "lat": 44.278873,
+      "lon": -88.388284,
+      "ano": 2024
+    },
+    {
+      "posicao": 7,
+      "nome": "Eau Claire",
+      "populacao": 72331,
+      "lat": 44.818343,
+      "lon": -91.494769,
+      "ano": 2024
+    },
+    {
+      "posicao": 8,
+      "nome": "Waukesha",
+      "populacao": 71461,
+      "lat": 43.009084,
+      "lon": -88.245062,
+      "ano": 2024
+    },
+    {
+      "posicao": 9,
+      "nome": "Oshkosh",
+      "populacao": 67242,
+      "lat": 44.023168,
+      "lon": -88.56226,
+      "ano": 2024
+    },
+    {
+      "posicao": 10,
+      "nome": "Janesville",
+      "populacao": 66428,
+      "lat": 42.684698,
+      "lon": -89.01317,
+      "ano": 2024
+    },
+    {
+      "posicao": 11,
+      "nome": "West Allis",
+      "populacao": 59784,
+      "lat": 43.007186,
+      "lon": -88.028986,
+      "ano": 2024
+    },
+    {
+      "posicao": 12,
+      "nome": "La Crosse",
+      "populacao": 51049,
+      "lat": 43.824685,
+      "lon": -91.224616,
+      "ano": 2024
+    },
+    {
+      "posicao": 13,
+      "nome": "Sheboygan",
+      "populacao": 49624,
+      "lat": 43.738713,
+      "lon": -87.731531,
+      "ano": 2024
+    },
+    {
+      "posicao": 14,
+      "nome": "Wauwatosa",
+      "populacao": 48794,
+      "lat": 43.063165,
+      "lon": -88.035583,
+      "ano": 2024
+    },
+    {
+      "posicao": 15,
+      "nome": "Fond du Lac",
+      "populacao": 44469,
+      "lat": 43.772182,
+      "lon": -88.440264,
+      "ano": 2024
+    },
+    {
+      "posicao": 16,
+      "nome": "Brookfield",
+      "populacao": 41268,
+      "lat": 43.06432,
+      "lon": -88.117794,
+      "ano": 2024
+    },
+    {
+      "posicao": 17,
+      "nome": "Menomonee Falls",
+      "populacao": 40700,
+      "lat": 43.159411,
+      "lon": -88.121548,
+      "ano": 2024
+    },
+    {
+      "posicao": 18,
+      "nome": "New Berlin",
+      "populacao": 40302,
+      "lat": 42.972,
+      "lon": -88.129168,
+      "ano": 2024
+    },
+    {
+      "posicao": 19,
+      "nome": "Wausau",
+      "populacao": 40262,
+      "lat": 44.961766,
+      "lon": -89.646538,
+      "ano": 2024
+    },
+    {
+      "posicao": 20,
+      "nome": "Sun Prairie",
+      "populacao": 39253,
+      "lat": 43.182622,
+      "lon": -89.237824,
+      "ano": 2024
+    },
+    {
+      "posicao": 21,
+      "nome": "Oak Creek",
+      "populacao": 38373,
+      "lat": 42.878693,
+      "lon": -87.898676,
+      "ano": 2024
+    },
+    {
+      "posicao": 22,
+      "nome": "Greenfield",
+      "populacao": 37232,
+      "lat": 42.960604,
+      "lon": -88.00567,
+      "ano": 2024
+    },
+    {
+      "posicao": 23,
+      "nome": "Beloit",
+      "populacao": 36633,
+      "lat": 42.523506,
+      "lon": -89.01766,
+      "ano": 2024
+    },
+    {
+      "posicao": 24,
+      "nome": "Franklin",
+      "populacao": 36591,
+      "lat": 42.883879,
+      "lon": -88.011548,
+      "ano": 2024
+    },
+    {
+      "posicao": 25,
+      "nome": "Manitowoc",
+      "populacao": 34616,
+      "lat": 44.097981,
+      "lon": -87.678945,
+      "ano": 2024
+    },
+    {
+      "posicao": 26,
+      "nome": "Fitchburg",
+      "populacao": 34357,
+      "lat": 42.985782,
+      "lon": -89.425334,
+      "ano": 2024
+    },
+    {
+      "posicao": 27,
+      "nome": "West Bend",
+      "populacao": 32149,
+      "lat": 43.417492,
+      "lon": -88.181685,
+      "ano": 2024
+    },
+    {
+      "posicao": 28,
+      "nome": "Mount Pleasant",
+      "populacao": 28184,
+      "lat": 42.708832,
+      "lon": -87.884894,
+      "ano": 2024
+    },
+    {
+      "posicao": 29,
+      "nome": "Neenah",
+      "populacao": 27502,
+      "lat": 44.164925,
+      "lon": -88.479628,
+      "ano": 2024
+    },
+    {
+      "posicao": 30,
+      "nome": "Superior",
+      "populacao": 26620,
+      "lat": 46.692119,
+      "lon": -92.080356,
+      "ano": 2024
+    },
+    {
+      "posicao": 31,
+      "nome": "Stevens Point",
+      "populacao": 26465,
+      "lat": 44.5253,
+      "lon": -89.550377,
+      "ano": 2024
+    },
+    {
+      "posicao": 32,
+      "nome": "Muskego",
+      "populacao": 25759,
+      "lat": 42.871356,
+      "lon": -88.13432,
+      "ano": 2024
+    },
+    {
+      "posicao": 33,
+      "nome": "De Pere",
+      "populacao": 25453,
+      "lat": 44.43099,
+      "lon": -88.079936,
+      "ano": 2024
+    },
+    {
+      "posicao": 34,
+      "nome": "Mequon",
+      "populacao": 25329,
+      "lat": 43.211357,
+      "lon": -88.014237,
+      "ano": 2024
+    },
+    {
+      "posicao": 35,
+      "nome": "Caledonia",
+      "populacao": 25240,
+      "lat": 42.797411,
+      "lon": -87.877405,
+      "ano": 2024
+    },
+    {
+      "posicao": 36,
+      "nome": "Watertown",
+      "populacao": 22617,
+      "lat": 43.189405,
+      "lon": -88.72891,
+      "ano": 2024
+    },
+    {
+      "posicao": 37,
+      "nome": "Middleton",
+      "populacao": 22566,
+      "lat": 43.106959,
+      "lon": -89.50634,
+      "ano": 2024
+    },
+    {
+      "posicao": 38,
+      "nome": "Howard",
+      "populacao": 21961,
+      "lat": 44.568621,
+      "lon": -88.071724,
+      "ano": 2024
+    },
+    {
+      "posicao": 39,
+      "nome": "Pleasant Prairie",
+      "populacao": 21802,
+      "lat": 42.526679,
+      "lon": -87.888302,
+      "ano": 2024
+    },
+    {
+      "posicao": 40,
+      "nome": "Germantown",
+      "populacao": 21032,
+      "lat": 43.234527,
+      "lon": -88.124999,
+      "ano": 2024
+    },
+    {
+      "posicao": 41,
+      "nome": "South Milwaukee",
+      "populacao": 20233,
+      "lat": 42.912643,
+      "lon": -87.862312,
+      "ano": 2024
+    },
+    {
+      "posicao": 42,
+      "nome": "Oconomowoc",
+      "populacao": 20002,
+      "lat": 43.101015,
+      "lon": -88.495115,
+      "ano": 2024
+    },
+    {
+      "posicao": 43,
+      "nome": "Onalaska",
+      "populacao": 19898,
+      "lat": 43.889658,
+      "lon": -91.204356,
+      "ano": 2024
+    },
+    {
+      "posicao": 44,
+      "nome": "Fox Crossing",
+      "populacao": 19362,
+      "lat": 44.223603,
+      "lon": -88.479075,
+      "ano": 2024
+    },
+    {
+      "posicao": 45,
+      "nome": "Marshfield",
+      "populacao": 18973,
+      "lat": 44.663291,
+      "lon": -90.171736,
+      "ano": 2024
+    },
+    {
+      "posicao": 46,
+      "nome": "Wisconsin Rapids",
+      "populacao": 18675,
+      "lat": 44.392923,
+      "lon": -89.826749,
+      "ano": 2024
+    },
+    {
+      "posicao": 47,
+      "nome": "Menasha",
+      "populacao": 18433,
+      "lat": 44.212338,
+      "lon": -88.427357,
+      "ano": 2024
+    },
+    {
+      "posicao": 48,
+      "nome": "Kaukauna",
+      "populacao": 18363,
+      "lat": 44.277748,
+      "lon": -88.26513,
+      "ano": 2024
+    },
+    {
+      "posicao": 49,
+      "nome": "River Falls",
+      "populacao": 17802,
+      "lat": 44.86085,
+      "lon": -92.625708,
+      "ano": 2024
+    },
+    {
+      "posicao": 50,
+      "nome": "Cudahy",
+      "populacao": 17704,
+      "lat": 42.946711,
+      "lon": -87.864016,
+      "ano": 2024
+    }
+  ]
+}

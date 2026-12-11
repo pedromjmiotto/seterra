@@ -1,0 +1,196 @@
+{
+  "estado": "Maine",
+  "fips": "23",
+  "fonte": {
+    "gazetteer": "Census Gazetteer 2024 (lugares)",
+    "populacao": "Census Bureau, estimativas de população 2024 (sub-est2024)",
+    "ano": 2024,
+    "licenca": "domínio público (EUA)"
+  },
+  "cidades": [
+    {
+      "posicao": 1,
+      "nome": "Portland",
+      "populacao": 69568,
+      "lat": 43.633157,
+      "lon": -70.185305,
+      "ano": 2024
+    },
+    {
+      "posicao": 2,
+      "nome": "Lewiston",
+      "populacao": 38772,
+      "lat": 44.089513,
+      "lon": -70.172095,
+      "ano": 2024
+    },
+    {
+      "posicao": 3,
+      "nome": "Bangor",
+      "populacao": 32446,
+      "lat": 44.829625,
+      "lon": -68.788767,
+      "ano": 2024
+    },
+    {
+      "posicao": 4,
+      "nome": "South Portland",
+      "populacao": 26994,
+      "lat": 43.631402,
+      "lon": -70.285989,
+      "ano": 2024
+    },
+    {
+      "posicao": 5,
+      "nome": "Auburn",
+      "populacao": 25200,
+      "lat": 44.084537,
+      "lon": -70.249649,
+      "ano": 2024
+    },
+    {
+      "posicao": 6,
+      "nome": "Sanford",
+      "populacao": 22497,
+      "lat": 43.424142,
+      "lon": -70.757859,
+      "ano": 2024
+    },
+    {
+      "posicao": 7,
+      "nome": "Biddeford",
+      "populacao": 22370,
+      "lat": 43.438733,
+      "lon": -70.392943,
+      "ano": 2024
+    },
+    {
+      "posicao": 8,
+      "nome": "Westbrook",
+      "populacao": 21386,
+      "lat": 43.70792,
+      "lon": -70.352602,
+      "ano": 2024
+    },
+    {
+      "posicao": 9,
+      "nome": "Saco",
+      "populacao": 21064,
+      "lat": 43.527959,
+      "lon": -70.419571,
+      "ano": 2024
+    },
+    {
+      "posicao": 10,
+      "nome": "Augusta",
+      "populacao": 19168,
+      "lat": 44.334904,
+      "lon": -69.734199,
+      "ano": 2024
+    },
+    {
+      "posicao": 11,
+      "nome": "Waterville",
+      "populacao": 17336,
+      "lat": 44.545285,
+      "lon": -69.661396,
+      "ano": 2024
+    },
+    {
+      "posicao": 12,
+      "nome": "Brewer",
+      "populacao": 9629,
+      "lat": 44.784461,
+      "lon": -68.734559,
+      "ano": 2024
+    },
+    {
+      "posicao": 13,
+      "nome": "Ellsworth",
+      "populacao": 8822,
+      "lat": 44.58293,
+      "lon": -68.480094,
+      "ano": 2024
+    },
+    {
+      "posicao": 14,
+      "nome": "Bath",
+      "populacao": 8817,
+      "lat": 43.93253,
+      "lon": -69.847186,
+      "ano": 2024
+    },
+    {
+      "posicao": 15,
+      "nome": "Presque Isle",
+      "populacao": 8728,
+      "lat": 46.688378,
+      "lon": -67.993326,
+      "ano": 2024
+    },
+    {
+      "posicao": 16,
+      "nome": "Old Town",
+      "populacao": 7511,
+      "lat": 44.954171,
+      "lon": -68.739689,
+      "ano": 2024
+    },
+    {
+      "posicao": 17,
+      "nome": "Caribou",
+      "populacao": 7328,
+      "lat": 46.836549,
+      "lon": -67.936056,
+      "ano": 2024
+    },
+    {
+      "posicao": 18,
+      "nome": "Rockland",
+      "populacao": 7060,
+      "lat": 44.123883,
+      "lon": -69.130452,
+      "ano": 2024
+    },
+    {
+      "posicao": 19,
+      "nome": "Belfast",
+      "populacao": 6993,
+      "lat": 44.425874,
+      "lon": -69.026418,
+      "ano": 2024
+    },
+    {
+      "posicao": 20,
+      "nome": "Gardiner",
+      "populacao": 6160,
+      "lat": 44.195091,
+      "lon": -69.793771,
+      "ano": 2024
+    },
+    {
+      "posicao": 21,
+      "nome": "Calais",
+      "populacao": 3105,
+      "lat": 45.142952,
+      "lon": -67.217529,
+      "ano": 2024
+    },
+    {
+      "posicao": 22,
+      "nome": "Hallowell",
+      "populacao": 2619,
+      "lat": 44.287241,
+      "lon": -69.81804,
+      "ano": 2024
+    },
+    {
+      "posicao": 23,
+      "nome": "Eastport",
+      "populacao": 1292,
+      "lat": 44.910939,
+      "lon": -67.009163,
+      "ano": 2024
+    }
+  ]
+}

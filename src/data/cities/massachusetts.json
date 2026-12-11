@@ -1,0 +1,412 @@
+{
+  "estado": "Massachusetts",
+  "fips": "25",
+  "fonte": {
+    "gazetteer": "Census Gazetteer 2024 (lugares)",
+    "populacao": "Census Bureau, estimativas de população 2024 (sub-est2024)",
+    "ano": 2024,
+    "licenca": "domínio público (EUA)"
+  },
+  "cidades": [
+    {
+      "posicao": 1,
+      "nome": "Boston",
+      "populacao": 673458,
+      "lat": 42.338551,
+      "lon": -71.018253,
+      "ano": 2024
+    },
+    {
+      "posicao": 2,
+      "nome": "Worcester",
+      "populacao": 211286,
+      "lat": 42.269478,
+      "lon": -71.807783,
+      "ano": 2024
+    },
+    {
+      "posicao": 3,
+      "nome": "Springfield",
+      "populacao": 154888,
+      "lat": 42.115454,
+      "lon": -72.539978,
+      "ano": 2024
+    },
+    {
+      "posicao": 4,
+      "nome": "Cambridge",
+      "populacao": 121186,
+      "lat": 42.376043,
+      "lon": -71.11868,
+      "ano": 2024
+    },
+    {
+      "posicao": 5,
+      "nome": "Lowell",
+      "populacao": 120418,
+      "lat": 42.638995,
+      "lon": -71.32102,
+      "ano": 2024
+    },
+    {
+      "posicao": 6,
+      "nome": "Brockton",
+      "populacao": 105788,
+      "lat": 42.082543,
+      "lon": -71.024638,
+      "ano": 2024
+    },
+    {
+      "posicao": 7,
+      "nome": "Lynn",
+      "populacao": 103489,
+      "lat": 42.474766,
+      "lon": -70.962035,
+      "ano": 2024
+    },
+    {
+      "posicao": 8,
+      "nome": "Quincy",
+      "populacao": 103434,
+      "lat": 42.261006,
+      "lon": -71.008988,
+      "ano": 2024
+    },
+    {
+      "posicao": 9,
+      "nome": "New Bedford",
+      "populacao": 101318,
+      "lat": 41.661303,
+      "lon": -70.937913,
+      "ano": 2024
+    },
+    {
+      "posicao": 10,
+      "nome": "Fall River",
+      "populacao": 94689,
+      "lat": 41.725351,
+      "lon": -71.094162,
+      "ano": 2024
+    },
+    {
+      "posicao": 11,
+      "nome": "Newton",
+      "populacao": 90700,
+      "lat": 42.331768,
+      "lon": -71.2084,
+      "ano": 2024
+    },
+    {
+      "posicao": 12,
+      "nome": "Lawrence",
+      "populacao": 89332,
+      "lat": 42.700273,
+      "lon": -71.161357,
+      "ano": 2024
+    },
+    {
+      "posicao": 13,
+      "nome": "Somerville",
+      "populacao": 82149,
+      "lat": 42.390445,
+      "lon": -71.101033,
+      "ano": 2024
+    },
+    {
+      "posicao": 14,
+      "nome": "Framingham",
+      "populacao": 73361,
+      "lat": 42.307905,
+      "lon": -71.436196,
+      "ano": 2024
+    },
+    {
+      "posicao": 15,
+      "nome": "Haverhill",
+      "populacao": 68291,
+      "lat": 42.782945,
+      "lon": -71.087436,
+      "ano": 2024
+    },
+    {
+      "posicao": 16,
+      "nome": "Malden",
+      "populacao": 66693,
+      "lat": 42.42938,
+      "lon": -71.058706,
+      "ano": 2024
+    },
+    {
+      "posicao": 17,
+      "nome": "Waltham",
+      "populacao": 65849,
+      "lat": 42.388921,
+      "lon": -71.242268,
+      "ano": 2024
+    },
+    {
+      "posicao": 18,
+      "nome": "Taunton",
+      "populacao": 61936,
+      "lat": 41.903324,
+      "lon": -71.094987,
+      "ano": 2024
+    },
+    {
+      "posicao": 19,
+      "nome": "Revere",
+      "populacao": 60702,
+      "lat": 42.421005,
+      "lon": -70.99036,
+      "ano": 2024
+    },
+    {
+      "posicao": 20,
+      "nome": "Weymouth Town",
+      "populacao": 60159,
+      "lat": 42.2073,
+      "lon": -70.943687,
+      "ano": 2024
+    },
+    {
+      "posicao": 21,
+      "nome": "Medford",
+      "populacao": 59898,
+      "lat": 42.423844,
+      "lon": -71.109231,
+      "ano": 2024
+    },
+    {
+      "posicao": 22,
+      "nome": "Peabody",
+      "populacao": 55418,
+      "lat": 42.53431,
+      "lon": -70.969443,
+      "ano": 2024
+    },
+    {
+      "posicao": 23,
+      "nome": "Chicopee",
+      "populacao": 55381,
+      "lat": 42.177586,
+      "lon": -72.570189,
+      "ano": 2024
+    },
+    {
+      "posicao": 24,
+      "nome": "Methuen",
+      "populacao": 54272,
+      "lat": 42.742641,
+      "lon": -71.178651,
+      "ano": 2024
+    },
+    {
+      "posicao": 25,
+      "nome": "Everett",
+      "populacao": 51825,
+      "lat": 42.405938,
+      "lon": -71.054649,
+      "ano": 2024
+    },
+    {
+      "posicao": 26,
+      "nome": "Barnstable Town",
+      "populacao": 49831,
+      "lat": 41.661478,
+      "lon": -70.356951,
+      "ano": 2024
+    },
+    {
+      "posicao": 27,
+      "nome": "Attleboro",
+      "populacao": 47085,
+      "lat": 41.931653,
+      "lon": -71.294503,
+      "ano": 2024
+    },
+    {
+      "posicao": 28,
+      "nome": "Salem",
+      "populacao": 45677,
+      "lat": 42.499248,
+      "lon": -70.898204,
+      "ano": 2024
+    },
+    {
+      "posicao": 29,
+      "nome": "Leominster",
+      "populacao": 44209,
+      "lat": 42.520876,
+      "lon": -71.770611,
+      "ano": 2024
+    },
+    {
+      "posicao": 30,
+      "nome": "Woburn",
+      "populacao": 43895,
+      "lat": 42.488703,
+      "lon": -71.154383,
+      "ano": 2024
+    },
+    {
+      "posicao": 31,
+      "nome": "Beverly",
+      "populacao": 43223,
+      "lat": 42.556659,
+      "lon": -70.84496,
+      "ano": 2024
+    },
+    {
+      "posicao": 32,
+      "nome": "Pittsfield",
+      "populacao": 43121,
+      "lat": 42.45184,
+      "lon": -73.260685,
+      "ano": 2024
+    },
+    {
+      "posicao": 33,
+      "nome": "Marlborough",
+      "populacao": 42169,
+      "lat": 42.349617,
+      "lon": -71.547214,
+      "ano": 2024
+    },
+    {
+      "posicao": 34,
+      "nome": "Fitchburg",
+      "populacao": 42145,
+      "lat": 42.601977,
+      "lon": -71.81587,
+      "ano": 2024
+    },
+    {
+      "posicao": 35,
+      "nome": "Amherst Town",
+      "populacao": 40989,
+      "lat": 42.363534,
+      "lon": -72.507291,
+      "ano": 2024
+    },
+    {
+      "posicao": 36,
+      "nome": "Westfield",
+      "populacao": 40403,
+      "lat": 42.138838,
+      "lon": -72.755911,
+      "ano": 2024
+    },
+    {
+      "posicao": 37,
+      "nome": "Chelsea",
+      "populacao": 40245,
+      "lat": 42.396824,
+      "lon": -71.031348,
+      "ano": 2024
+    },
+    {
+      "posicao": 38,
+      "nome": "Braintree Town",
+      "populacao": 39134,
+      "lat": 42.206188,
+      "lon": -71.00232,
+      "ano": 2024
+    },
+    {
+      "posicao": 39,
+      "nome": "Holyoke",
+      "populacao": 37838,
+      "lat": 42.211658,
+      "lon": -72.642448,
+      "ano": 2024
+    },
+    {
+      "posicao": 40,
+      "nome": "Watertown",
+      "populacao": 35985,
+      "lat": 42.369451,
+      "lon": -71.177925,
+      "ano": 2024
+    },
+    {
+      "posicao": 41,
+      "nome": "Randolph Town",
+      "populacao": 35114,
+      "lat": 42.178993,
+      "lon": -71.052654,
+      "ano": 2024
+    },
+    {
+      "posicao": 42,
+      "nome": "Franklin Town",
+      "populacao": 33742,
+      "lat": 42.084858,
+      "lon": -71.410571,
+      "ano": 2024
+    },
+    {
+      "posicao": 43,
+      "nome": "Northampton",
+      "populacao": 31315,
+      "lat": 42.327044,
+      "lon": -72.67463,
+      "ano": 2024
+    },
+    {
+      "posicao": 44,
+      "nome": "North Attleborough Town",
+      "populacao": 31210,
+      "lat": 41.970454,
+      "lon": -71.33493,
+      "ano": 2024
+    },
+    {
+      "posicao": 45,
+      "nome": "Gloucester",
+      "populacao": 30491,
+      "lat": 42.62885,
+      "lon": -70.685875,
+      "ano": 2024
+    },
+    {
+      "posicao": 46,
+      "nome": "Melrose",
+      "populacao": 29938,
+      "lat": 42.455723,
+      "lon": -71.059019,
+      "ano": 2024
+    },
+    {
+      "posicao": 47,
+      "nome": "Bridgewater Town",
+      "populacao": 29167,
+      "lat": 41.972376,
+      "lon": -70.978773,
+      "ano": 2024
+    },
+    {
+      "posicao": 48,
+      "nome": "West Springfield Town",
+      "populacao": 29028,
+      "lat": 42.125451,
+      "lon": -72.649734,
+      "ano": 2024
+    },
+    {
+      "posicao": 49,
+      "nome": "Agawam Town",
+      "populacao": 28749,
+      "lat": 42.063891,
+      "lon": -72.652959,
+      "ano": 2024
+    },
+    {
+      "posicao": 50,
+      "nome": "Gardner",
+      "populacao": 21381,
+      "lat": 42.584206,
+      "lon": -71.988737,
+      "ano": 2024
+    }
+  ]
+}

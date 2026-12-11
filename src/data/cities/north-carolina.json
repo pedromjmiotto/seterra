@@ -1,0 +1,412 @@
+{
+  "estado": "North Carolina",
+  "fips": "37",
+  "fonte": {
+    "gazetteer": "Census Gazetteer 2024 (lugares)",
+    "populacao": "Census Bureau, estimativas de população 2024 (sub-est2024)",
+    "ano": 2024,
+    "licenca": "domínio público (EUA)"
+  },
+  "cidades": [
+    {
+      "posicao": 1,
+      "nome": "Charlotte",
+      "populacao": 943476,
+      "lat": 35.209045,
+      "lon": -80.83099,
+      "ano": 2024
+    },
+    {
+      "posicao": 2,
+      "nome": "Raleigh",
+      "populacao": 499825,
+      "lat": 35.831868,
+      "lon": -78.641042,
+      "ano": 2024
+    },
+    {
+      "posicao": 3,
+      "nome": "Greensboro",
+      "populacao": 307381,
+      "lat": 36.09485,
+      "lon": -79.823624,
+      "ano": 2024
+    },
+    {
+      "posicao": 4,
+      "nome": "Durham",
+      "populacao": 301870,
+      "lat": 35.977928,
+      "lon": -78.898109,
+      "ano": 2024
+    },
+    {
+      "posicao": 5,
+      "nome": "Winston-Salem",
+      "populacao": 255769,
+      "lat": 36.102863,
+      "lon": -80.260829,
+      "ano": 2024
+    },
+    {
+      "posicao": 6,
+      "nome": "Fayetteville",
+      "populacao": 209496,
+      "lat": 35.082766,
+      "lon": -78.973515,
+      "ano": 2024
+    },
+    {
+      "posicao": 7,
+      "nome": "Cary",
+      "populacao": 182659,
+      "lat": 35.781302,
+      "lon": -78.823444,
+      "ano": 2024
+    },
+    {
+      "posicao": 8,
+      "nome": "Wilmington",
+      "populacao": 125284,
+      "lat": 34.209225,
+      "lon": -77.885767,
+      "ano": 2024
+    },
+    {
+      "posicao": 9,
+      "nome": "High Point",
+      "populacao": 118601,
+      "lat": 35.990803,
+      "lon": -79.992713,
+      "ano": 2024
+    },
+    {
+      "posicao": 10,
+      "nome": "Concord",
+      "populacao": 112395,
+      "lat": 35.392094,
+      "lon": -80.63551,
+      "ano": 2024
+    },
+    {
+      "posicao": 11,
+      "nome": "Greenville",
+      "populacao": 95138,
+      "lat": 35.596431,
+      "lon": -77.375256,
+      "ano": 2024
+    },
+    {
+      "posicao": 12,
+      "nome": "Asheville",
+      "populacao": 94992,
+      "lat": 35.570972,
+      "lon": -82.552725,
+      "ano": 2024
+    },
+    {
+      "posicao": 13,
+      "nome": "Gastonia",
+      "populacao": 85535,
+      "lat": 35.248796,
+      "lon": -81.186436,
+      "ano": 2024
+    },
+    {
+      "posicao": 14,
+      "nome": "Apex",
+      "populacao": 75977,
+      "lat": 35.725577,
+      "lon": -78.879919,
+      "ano": 2024
+    },
+    {
+      "posicao": 15,
+      "nome": "Jacksonville",
+      "populacao": 70840,
+      "lat": 34.72973,
+      "lon": -77.393661,
+      "ano": 2024
+    },
+    {
+      "posicao": 16,
+      "nome": "Huntersville",
+      "populacao": 67087,
+      "lat": 35.40681,
+      "lon": -80.86868,
+      "ano": 2024
+    },
+    {
+      "posicao": 17,
+      "nome": "Chapel Hill",
+      "populacao": 64028,
+      "lat": 35.928328,
+      "lon": -79.041375,
+      "ano": 2024
+    },
+    {
+      "posicao": 18,
+      "nome": "Burlington",
+      "populacao": 61365,
+      "lat": 36.076128,
+      "lon": -79.4683,
+      "ano": 2024
+    },
+    {
+      "posicao": 19,
+      "nome": "Kannapolis",
+      "populacao": 60521,
+      "lat": 35.479281,
+      "lon": -80.638032,
+      "ano": 2024
+    },
+    {
+      "posicao": 20,
+      "nome": "Wake Forest",
+      "populacao": 56764,
+      "lat": 35.964409,
+      "lon": -78.51332,
+      "ano": 2024
+    },
+    {
+      "posicao": 21,
+      "nome": "Rocky Mount",
+      "populacao": 54541,
+      "lat": 35.968514,
+      "lon": -77.808294,
+      "ano": 2024
+    },
+    {
+      "posicao": 22,
+      "nome": "Mooresville",
+      "populacao": 52884,
+      "lat": 35.583717,
+      "lon": -80.827755,
+      "ano": 2024
+    },
+    {
+      "posicao": 23,
+      "nome": "Holly Springs",
+      "populacao": 48674,
+      "lat": 35.653276,
+      "lon": -78.840759,
+      "ano": 2024
+    },
+    {
+      "posicao": 24,
+      "nome": "Wilson",
+      "populacao": 48579,
+      "lat": 35.731488,
+      "lon": -77.93075,
+      "ano": 2024
+    },
+    {
+      "posicao": 25,
+      "nome": "Fuquay-Varina",
+      "populacao": 46317,
+      "lat": 35.595128,
+      "lon": -78.776585,
+      "ano": 2024
+    },
+    {
+      "posicao": 26,
+      "nome": "Hickory",
+      "populacao": 45081,
+      "lat": 35.739671,
+      "lon": -81.320237,
+      "ano": 2024
+    },
+    {
+      "posicao": 27,
+      "nome": "Indian Trail",
+      "populacao": 43867,
+      "lat": 35.068638,
+      "lon": -80.651152,
+      "ano": 2024
+    },
+    {
+      "posicao": 28,
+      "nome": "Monroe",
+      "populacao": 40054,
+      "lat": 35.001591,
+      "lon": -80.561277,
+      "ano": 2024
+    },
+    {
+      "posicao": 29,
+      "nome": "Garner",
+      "populacao": 39345,
+      "lat": 35.689477,
+      "lon": -78.614599,
+      "ano": 2024
+    },
+    {
+      "posicao": 30,
+      "nome": "Salisbury",
+      "populacao": 36579,
+      "lat": 35.666161,
+      "lon": -80.492629,
+      "ano": 2024
+    },
+    {
+      "posicao": 31,
+      "nome": "Goldsboro",
+      "populacao": 34629,
+      "lat": 35.378226,
+      "lon": -77.971869,
+      "ano": 2024
+    },
+    {
+      "posicao": 32,
+      "nome": "Leland",
+      "populacao": 34451,
+      "lat": 34.213736,
+      "lon": -78.043181,
+      "ano": 2024
+    },
+    {
+      "posicao": 33,
+      "nome": "Cornelius",
+      "populacao": 34366,
+      "lat": 35.473234,
+      "lon": -80.881329,
+      "ano": 2024
+    },
+    {
+      "posicao": 34,
+      "nome": "New Bern",
+      "populacao": 34218,
+      "lat": 35.096688,
+      "lon": -77.072641,
+      "ano": 2024
+    },
+    {
+      "posicao": 35,
+      "nome": "Sanford",
+      "populacao": 32971,
+      "lat": 35.493776,
+      "lon": -79.176464,
+      "ano": 2024
+    },
+    {
+      "posicao": 36,
+      "nome": "Morrisville",
+      "populacao": 32628,
+      "lat": 35.836356,
+      "lon": -78.839001,
+      "ano": 2024
+    },
+    {
+      "posicao": 37,
+      "nome": "Matthews",
+      "populacao": 32048,
+      "lat": 35.119788,
+      "lon": -80.709693,
+      "ano": 2024
+    },
+    {
+      "posicao": 38,
+      "nome": "Clayton",
+      "populacao": 31732,
+      "lat": 35.658139,
+      "lon": -78.446007,
+      "ano": 2024
+    },
+    {
+      "posicao": 39,
+      "nome": "Statesville",
+      "populacao": 31693,
+      "lat": 35.785493,
+      "lon": -80.872962,
+      "ano": 2024
+    },
+    {
+      "posicao": 40,
+      "nome": "Mint Hill",
+      "populacao": 28825,
+      "lat": 35.178473,
+      "lon": -80.655698,
+      "ano": 2024
+    },
+    {
+      "posicao": 41,
+      "nome": "Kernersville",
+      "populacao": 28760,
+      "lat": 36.106171,
+      "lon": -80.081895,
+      "ano": 2024
+    },
+    {
+      "posicao": 42,
+      "nome": "Asheboro",
+      "populacao": 27928,
+      "lat": 35.713768,
+      "lon": -79.813253,
+      "ano": 2024
+    },
+    {
+      "posicao": 43,
+      "nome": "Thomasville",
+      "populacao": 27605,
+      "lat": 35.881308,
+      "lon": -80.081549,
+      "ano": 2024
+    },
+    {
+      "posicao": 44,
+      "nome": "Waxhaw",
+      "populacao": 23178,
+      "lat": 34.937472,
+      "lon": -80.739968,
+      "ano": 2024
+    },
+    {
+      "posicao": 45,
+      "nome": "Shelby",
+      "populacao": 22778,
+      "lat": 35.290405,
+      "lon": -81.545645,
+      "ano": 2024
+    },
+    {
+      "posicao": 46,
+      "nome": "Clemmons",
+      "populacao": 22471,
+      "lat": 36.033223,
+      "lon": -80.386699,
+      "ano": 2024
+    },
+    {
+      "posicao": 47,
+      "nome": "Knightdale",
+      "populacao": 21829,
+      "lat": 35.791726,
+      "lon": -78.496457,
+      "ano": 2024
+    },
+    {
+      "posicao": 48,
+      "nome": "Carrboro",
+      "populacao": 21079,
+      "lat": 35.92623,
+      "lon": -79.086995,
+      "ano": 2024
+    },
+    {
+      "posicao": 49,
+      "nome": "Mebane",
+      "populacao": 20654,
+      "lat": 36.081679,
+      "lon": -79.276742,
+      "ano": 2024
+    },
+    {
+      "posicao": 50,
+      "nome": "Harrisburg",
+      "populacao": 20335,
+      "lat": 35.307549,
+      "lon": -80.645617,
+      "ano": 2024
+    }
+  ]
+}

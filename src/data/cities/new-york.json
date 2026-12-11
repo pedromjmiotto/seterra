@@ -1,0 +1,412 @@
+{
+  "estado": "New York",
+  "fips": "36",
+  "fonte": {
+    "gazetteer": "Census Gazetteer 2024 (lugares)",
+    "populacao": "Census Bureau, estimativas de população 2024 (sub-est2024)",
+    "ano": 2024,
+    "licenca": "domínio público (EUA)"
+  },
+  "cidades": [
+    {
+      "posicao": 1,
+      "nome": "New York",
+      "populacao": 8478072,
+      "lat": 40.662712,
+      "lon": -73.938677,
+      "ano": 2024
+    },
+    {
+      "posicao": 2,
+      "nome": "Buffalo",
+      "populacao": 276617,
+      "lat": 42.892492,
+      "lon": -78.859686,
+      "ano": 2024
+    },
+    {
+      "posicao": 3,
+      "nome": "Yonkers",
+      "populacao": 211040,
+      "lat": 40.945862,
+      "lon": -73.867446,
+      "ano": 2024
+    },
+    {
+      "posicao": 4,
+      "nome": "Rochester",
+      "populacao": 207282,
+      "lat": 43.169927,
+      "lon": -77.616891,
+      "ano": 2024
+    },
+    {
+      "posicao": 5,
+      "nome": "Syracuse",
+      "populacao": 146097,
+      "lat": 43.040998,
+      "lon": -76.143554,
+      "ano": 2024
+    },
+    {
+      "posicao": 6,
+      "nome": "Albany",
+      "populacao": 101317,
+      "lat": 42.665745,
+      "lon": -73.798353,
+      "ano": 2024
+    },
+    {
+      "posicao": 7,
+      "nome": "New Rochelle",
+      "populacao": 85512,
+      "lat": 40.923243,
+      "lon": -73.779344,
+      "ano": 2024
+    },
+    {
+      "posicao": 8,
+      "nome": "Mount Vernon",
+      "populacao": 71999,
+      "lat": 40.913105,
+      "lon": -73.829317,
+      "ano": 2024
+    },
+    {
+      "posicao": 9,
+      "nome": "Schenectady",
+      "populacao": 69495,
+      "lat": 42.802641,
+      "lon": -73.9272,
+      "ano": 2024
+    },
+    {
+      "posicao": 10,
+      "nome": "Utica",
+      "populacao": 63660,
+      "lat": 43.096382,
+      "lon": -75.225983,
+      "ano": 2024
+    },
+    {
+      "posicao": 11,
+      "nome": "White Plains",
+      "populacao": 62561,
+      "lat": 41.0238,
+      "lon": -73.751048,
+      "ano": 2024
+    },
+    {
+      "posicao": 12,
+      "nome": "Hempstead",
+      "populacao": 59569,
+      "lat": 40.704374,
+      "lon": -73.619445,
+      "ano": 2024
+    },
+    {
+      "posicao": 13,
+      "nome": "Troy",
+      "populacao": 51065,
+      "lat": 42.735812,
+      "lon": -73.675321,
+      "ano": 2024
+    },
+    {
+      "posicao": 14,
+      "nome": "Niagara Falls",
+      "populacao": 47512,
+      "lat": 43.092841,
+      "lon": -79.014743,
+      "ano": 2024
+    },
+    {
+      "posicao": 15,
+      "nome": "Binghamton",
+      "populacao": 46773,
+      "lat": 42.101331,
+      "lon": -75.909369,
+      "ano": 2024
+    },
+    {
+      "posicao": 16,
+      "nome": "Freeport",
+      "populacao": 44028,
+      "lat": 40.650851,
+      "lon": -73.584575,
+      "ano": 2024
+    },
+    {
+      "posicao": 17,
+      "nome": "Kiryas Joel",
+      "populacao": 43863,
+      "lat": 41.340667,
+      "lon": -74.167274,
+      "ano": 2024
+    },
+    {
+      "posicao": 18,
+      "nome": "Valley Stream",
+      "populacao": 40232,
+      "lat": 40.664747,
+      "lon": -73.704902,
+      "ano": 2024
+    },
+    {
+      "posicao": 19,
+      "nome": "Long Beach",
+      "populacao": 34777,
+      "lat": 40.585835,
+      "lon": -73.665403,
+      "ano": 2024
+    },
+    {
+      "posicao": 20,
+      "nome": "Ithaca",
+      "populacao": 33768,
+      "lat": 42.443937,
+      "lon": -76.503055,
+      "ano": 2024
+    },
+    {
+      "posicao": 21,
+      "nome": "Spring Valley",
+      "populacao": 33637,
+      "lat": 41.114567,
+      "lon": -74.048712,
+      "ano": 2024
+    },
+    {
+      "posicao": 22,
+      "nome": "Poughkeepsie",
+      "populacao": 32293,
+      "lat": 41.694595,
+      "lon": -73.919869,
+      "ano": 2024
+    },
+    {
+      "posicao": 23,
+      "nome": "Rome",
+      "populacao": 31990,
+      "lat": 43.226002,
+      "lon": -75.489523,
+      "ano": 2024
+    },
+    {
+      "posicao": 24,
+      "nome": "Harrison",
+      "populacao": 31321,
+      "lat": 41.023538,
+      "lon": -73.719283,
+      "ano": 2024
+    },
+    {
+      "posicao": 25,
+      "nome": "Port Chester",
+      "populacao": 30957,
+      "lat": 41.004701,
+      "lon": -73.667175,
+      "ano": 2024
+    },
+    {
+      "posicao": 26,
+      "nome": "Middletown",
+      "populacao": 30188,
+      "lat": 41.444922,
+      "lon": -74.423573,
+      "ano": 2024
+    },
+    {
+      "posicao": 27,
+      "nome": "North Tonawanda",
+      "populacao": 29981,
+      "lat": 43.049157,
+      "lon": -78.871224,
+      "ano": 2024
+    },
+    {
+      "posicao": 28,
+      "nome": "Saratoga Springs",
+      "populacao": 28741,
+      "lat": 43.067704,
+      "lon": -73.778142,
+      "ano": 2024
+    },
+    {
+      "posicao": 29,
+      "nome": "Newburgh",
+      "populacao": 28181,
+      "lat": 41.503249,
+      "lon": -74.01964,
+      "ano": 2024
+    },
+    {
+      "posicao": 30,
+      "nome": "Glen Cove",
+      "populacao": 28088,
+      "lat": 40.884756,
+      "lon": -73.644781,
+      "ano": 2024
+    },
+    {
+      "posicao": 31,
+      "nome": "Jamestown",
+      "populacao": 27699,
+      "lat": 42.097603,
+      "lon": -79.236135,
+      "ano": 2024
+    },
+    {
+      "posicao": 32,
+      "nome": "Lindenhurst",
+      "populacao": 27160,
+      "lat": 40.685751,
+      "lon": -73.371594,
+      "ano": 2024
+    },
+    {
+      "posicao": 33,
+      "nome": "Ossining",
+      "populacao": 26895,
+      "lat": 41.15349,
+      "lon": -73.870587,
+      "ano": 2024
+    },
+    {
+      "posicao": 34,
+      "nome": "Elmira",
+      "populacao": 26255,
+      "lat": 42.093388,
+      "lon": -76.80961,
+      "ano": 2024
+    },
+    {
+      "posicao": 35,
+      "nome": "Auburn",
+      "populacao": 25963,
+      "lat": 42.9338,
+      "lon": -76.567181,
+      "ano": 2024
+    },
+    {
+      "posicao": 36,
+      "nome": "Peekskill",
+      "populacao": 25757,
+      "lat": 41.287396,
+      "lon": -73.923597,
+      "ano": 2024
+    },
+    {
+      "posicao": 37,
+      "nome": "Rockville Centre",
+      "populacao": 25718,
+      "lat": 40.664024,
+      "lon": -73.638048,
+      "ano": 2024
+    },
+    {
+      "posicao": 38,
+      "nome": "Watertown",
+      "populacao": 24038,
+      "lat": 43.973292,
+      "lon": -75.910039,
+      "ano": 2024
+    },
+    {
+      "posicao": 39,
+      "nome": "Kingston",
+      "populacao": 23748,
+      "lat": 41.930124,
+      "lon": -73.996782,
+      "ano": 2024
+    },
+    {
+      "posicao": 40,
+      "nome": "Garden City",
+      "populacao": 22993,
+      "lat": 40.725756,
+      "lon": -73.645398,
+      "ano": 2024
+    },
+    {
+      "posicao": 41,
+      "nome": "Mineola",
+      "populacao": 21305,
+      "lat": 40.747026,
+      "lon": -73.639363,
+      "ano": 2024
+    },
+    {
+      "posicao": 42,
+      "nome": "Lynbrook",
+      "populacao": 20684,
+      "lat": 40.657883,
+      "lon": -73.674199,
+      "ano": 2024
+    },
+    {
+      "posicao": 43,
+      "nome": "Lockport",
+      "populacao": 20394,
+      "lat": 43.16946,
+      "lon": -78.695807,
+      "ano": 2024
+    },
+    {
+      "posicao": 44,
+      "nome": "Mamaroneck",
+      "populacao": 19783,
+      "lat": 40.936452,
+      "lon": -73.726138,
+      "ano": 2024
+    },
+    {
+      "posicao": 45,
+      "nome": "Plattsburgh",
+      "populacao": 19758,
+      "lat": 44.692025,
+      "lon": -73.458276,
+      "ano": 2024
+    },
+    {
+      "posicao": 46,
+      "nome": "Lackawanna",
+      "populacao": 19629,
+      "lat": 42.818424,
+      "lon": -78.832769,
+      "ano": 2024
+    },
+    {
+      "posicao": 47,
+      "nome": "Cohoes",
+      "populacao": 18530,
+      "lat": 42.772867,
+      "lon": -73.707759,
+      "ano": 2024
+    },
+    {
+      "posicao": 48,
+      "nome": "Amsterdam",
+      "populacao": 18169,
+      "lat": 42.941628,
+      "lon": -74.190566,
+      "ano": 2024
+    },
+    {
+      "posicao": 49,
+      "nome": "Scarsdale",
+      "populacao": 18036,
+      "lat": 40.993614,
+      "lon": -73.777201,
+      "ano": 2024
+    },
+    {
+      "posicao": 50,
+      "nome": "Cortland",
+      "populacao": 17459,
+      "lat": 42.600866,
+      "lon": -76.179127,
+      "ano": 2024
+    }
+  ]
+}

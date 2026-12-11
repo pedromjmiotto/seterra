@@ -1,0 +1,412 @@
+{
+  "estado": "Alabama",
+  "fips": "01",
+  "fonte": {
+    "gazetteer": "Census Gazetteer 2024 (lugares)",
+    "populacao": "Census Bureau, estimativas de população 2024 (sub-est2024)",
+    "ano": 2024,
+    "licenca": "domínio público (EUA)"
+  },
+  "cidades": [
+    {
+      "posicao": 1,
+      "nome": "Huntsville",
+      "populacao": 230402,
+      "lat": 34.69772,
+      "lon": -86.67667,
+      "ano": 2024
+    },
+    {
+      "posicao": 2,
+      "nome": "Mobile",
+      "populacao": 201367,
+      "lat": 30.668246,
+      "lon": -88.107853,
+      "ano": 2024
+    },
+    {
+      "posicao": 3,
+      "nome": "Birmingham",
+      "populacao": 196357,
+      "lat": 33.527174,
+      "lon": -86.797036,
+      "ano": 2024
+    },
+    {
+      "posicao": 4,
+      "nome": "Montgomery",
+      "populacao": 195818,
+      "lat": 32.348503,
+      "lon": -86.267307,
+      "ano": 2024
+    },
+    {
+      "posicao": 5,
+      "nome": "Tuscaloosa",
+      "populacao": 114288,
+      "lat": 33.234404,
+      "lon": -87.5283,
+      "ano": 2024
+    },
+    {
+      "posicao": 6,
+      "nome": "Hoover",
+      "populacao": 93013,
+      "lat": 33.375128,
+      "lon": -86.809416,
+      "ano": 2024
+    },
+    {
+      "posicao": 7,
+      "nome": "Auburn",
+      "populacao": 83757,
+      "lat": 32.607806,
+      "lon": -85.494746,
+      "ano": 2024
+    },
+    {
+      "posicao": 8,
+      "nome": "Dothan",
+      "populacao": 71650,
+      "lat": 31.233698,
+      "lon": -85.406823,
+      "ano": 2024
+    },
+    {
+      "posicao": 9,
+      "nome": "Madison",
+      "populacao": 64029,
+      "lat": 34.710533,
+      "lon": -86.76228,
+      "ano": 2024
+    },
+    {
+      "posicao": 10,
+      "nome": "Decatur",
+      "populacao": 57974,
+      "lat": 34.572995,
+      "lon": -86.989901,
+      "ano": 2024
+    },
+    {
+      "posicao": 11,
+      "nome": "Florence",
+      "populacao": 42716,
+      "lat": 34.82981,
+      "lon": -87.662202,
+      "ano": 2024
+    },
+    {
+      "posicao": 12,
+      "nome": "Prattville",
+      "populacao": 40139,
+      "lat": 32.449041,
+      "lon": -86.449401,
+      "ano": 2024
+    },
+    {
+      "posicao": 13,
+      "nome": "Phenix City",
+      "populacao": 38509,
+      "lat": 32.453709,
+      "lon": -85.031019,
+      "ano": 2024
+    },
+    {
+      "posicao": 14,
+      "nome": "Vestavia Hills",
+      "populacao": 38151,
+      "lat": 33.462496,
+      "lon": -86.739508,
+      "ano": 2024
+    },
+    {
+      "posicao": 15,
+      "nome": "Opelika",
+      "populacao": 35005,
+      "lat": 32.660739,
+      "lon": -85.37889,
+      "ano": 2024
+    },
+    {
+      "posicao": 16,
+      "nome": "Alabaster",
+      "populacao": 34460,
+      "lat": 33.214355,
+      "lon": -86.82308,
+      "ano": 2024
+    },
+    {
+      "posicao": 17,
+      "nome": "Gadsden",
+      "populacao": 33086,
+      "lat": 34.006597,
+      "lon": -86.016078,
+      "ano": 2024
+    },
+    {
+      "posicao": 18,
+      "nome": "Athens",
+      "populacao": 32587,
+      "lat": 34.779021,
+      "lon": -86.950799,
+      "ano": 2024
+    },
+    {
+      "posicao": 19,
+      "nome": "Northport",
+      "populacao": 31492,
+      "lat": 33.257565,
+      "lon": -87.596396,
+      "ano": 2024
+    },
+    {
+      "posicao": 20,
+      "nome": "Daphne",
+      "populacao": 30751,
+      "lat": 30.627931,
+      "lon": -87.872087,
+      "ano": 2024
+    },
+    {
+      "posicao": 21,
+      "nome": "Enterprise",
+      "populacao": 30731,
+      "lat": 31.325529,
+      "lon": -85.846071,
+      "ano": 2024
+    },
+    {
+      "posicao": 22,
+      "nome": "Foley",
+      "populacao": 28043,
+      "lat": 30.397068,
+      "lon": -87.66846,
+      "ano": 2024
+    },
+    {
+      "posicao": 23,
+      "nome": "Homewood",
+      "populacao": 27919,
+      "lat": 33.45855,
+      "lon": -86.80965,
+      "ano": 2024
+    },
+    {
+      "posicao": 24,
+      "nome": "Trussville",
+      "populacao": 27079,
+      "lat": 33.655233,
+      "lon": -86.563239,
+      "ano": 2024
+    },
+    {
+      "posicao": 25,
+      "nome": "Fairhope",
+      "populacao": 26044,
+      "lat": 30.52092,
+      "lon": -87.879122,
+      "ano": 2024
+    },
+    {
+      "posicao": 26,
+      "nome": "Pelham",
+      "populacao": 25396,
+      "lat": 33.32183,
+      "lon": -86.742197,
+      "ano": 2024
+    },
+    {
+      "posicao": 27,
+      "nome": "Bessemer",
+      "populacao": 25079,
+      "lat": 33.370858,
+      "lon": -86.971522,
+      "ano": 2024
+    },
+    {
+      "posicao": 28,
+      "nome": "Albertville",
+      "populacao": 23392,
+      "lat": 34.26313,
+      "lon": -86.21066,
+      "ano": 2024
+    },
+    {
+      "posicao": 29,
+      "nome": "Helena",
+      "populacao": 22200,
+      "lat": 33.283424,
+      "lon": -86.879177,
+      "ano": 2024
+    },
+    {
+      "posicao": 30,
+      "nome": "Oxford",
+      "populacao": 22088,
+      "lat": 33.59641,
+      "lon": -85.868219,
+      "ano": 2024
+    },
+    {
+      "posicao": 31,
+      "nome": "Mountain Brook",
+      "populacao": 21701,
+      "lat": 33.491488,
+      "lon": -86.73447,
+      "ano": 2024
+    },
+    {
+      "posicao": 32,
+      "nome": "Anniston",
+      "populacao": 21127,
+      "lat": 33.673469,
+      "lon": -85.810891,
+      "ano": 2024
+    },
+    {
+      "posicao": 33,
+      "nome": "Cullman",
+      "populacao": 20239,
+      "lat": 34.17687,
+      "lon": -86.840656,
+      "ano": 2024
+    },
+    {
+      "posicao": 34,
+      "nome": "Prichard",
+      "populacao": 18778,
+      "lat": 30.773337,
+      "lon": -88.131416,
+      "ano": 2024
+    },
+    {
+      "posicao": 35,
+      "nome": "Calera",
+      "populacao": 18530,
+      "lat": 33.122319,
+      "lon": -86.745644,
+      "ano": 2024
+    },
+    {
+      "posicao": 36,
+      "nome": "Troy",
+      "populacao": 17734,
+      "lat": 31.80196,
+      "lon": -85.96713,
+      "ano": 2024
+    },
+    {
+      "posicao": 37,
+      "nome": "Gulf Shores",
+      "populacao": 17431,
+      "lat": 30.277172,
+      "lon": -87.702355,
+      "ano": 2024
+    },
+    {
+      "posicao": 38,
+      "nome": "Muscle Shoals",
+      "populacao": 17409,
+      "lat": 34.742657,
+      "lon": -87.633767,
+      "ano": 2024
+    },
+    {
+      "posicao": 39,
+      "nome": "Millbrook",
+      "populacao": 17392,
+      "lat": 32.501474,
+      "lon": -86.373914,
+      "ano": 2024
+    },
+    {
+      "posicao": 40,
+      "nome": "Chelsea",
+      "populacao": 17293,
+      "lat": 33.309007,
+      "lon": -86.635139,
+      "ano": 2024
+    },
+    {
+      "posicao": 41,
+      "nome": "Saraland",
+      "populacao": 16458,
+      "lat": 30.854573,
+      "lon": -88.109844,
+      "ano": 2024
+    },
+    {
+      "posicao": 42,
+      "nome": "Gardendale",
+      "populacao": 16444,
+      "lat": 33.674039,
+      "lon": -86.80846,
+      "ano": 2024
+    },
+    {
+      "posicao": 43,
+      "nome": "Selma",
+      "populacao": 16312,
+      "lat": 32.416983,
+      "lon": -87.035702,
+      "ano": 2024
+    },
+    {
+      "posicao": 44,
+      "nome": "Hartselle",
+      "populacao": 16201,
+      "lat": 34.440434,
+      "lon": -86.940364,
+      "ano": 2024
+    },
+    {
+      "posicao": 45,
+      "nome": "Hueytown",
+      "populacao": 16185,
+      "lat": 33.408604,
+      "lon": -87.016565,
+      "ano": 2024
+    },
+    {
+      "posicao": 46,
+      "nome": "Scottsboro",
+      "populacao": 15957,
+      "lat": 34.64462,
+      "lon": -86.048155,
+      "ano": 2024
+    },
+    {
+      "posicao": 47,
+      "nome": "Center Point",
+      "populacao": 15603,
+      "lat": 33.643903,
+      "lon": -86.684567,
+      "ano": 2024
+    },
+    {
+      "posicao": 48,
+      "nome": "Fort Payne",
+      "populacao": 15017,
+      "lat": 34.457329,
+      "lon": -85.689447,
+      "ano": 2024
+    },
+    {
+      "posicao": 49,
+      "nome": "Talladega",
+      "populacao": 14693,
+      "lat": 33.431757,
+      "lon": -86.099454,
+      "ano": 2024
+    },
+    {
+      "posicao": 50,
+      "nome": "Jacksonville",
+      "populacao": 14651,
+      "lat": 33.810066,
+      "lon": -85.755217,
+      "ano": 2024
+    }
+  ]
+}

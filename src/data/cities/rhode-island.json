@@ -1,0 +1,76 @@
+{
+  "estado": "Rhode Island",
+  "fips": "44",
+  "fonte": {
+    "gazetteer": "Census Gazetteer 2024 (lugares)",
+    "populacao": "Census Bureau, estimativas de população 2024 (sub-est2024)",
+    "ano": 2024,
+    "licenca": "domínio público (EUA)"
+  },
+  "cidades": [
+    {
+      "posicao": 1,
+      "nome": "Providence",
+      "populacao": 194706,
+      "lat": 41.823056,
+      "lon": -71.418784,
+      "ano": 2024
+    },
+    {
+      "posicao": 2,
+      "nome": "Cranston",
+      "populacao": 84448,
+      "lat": 41.769734,
+      "lon": -71.485049,
+      "ano": 2024
+    },
+    {
+      "posicao": 3,
+      "nome": "Warwick",
+      "populacao": 83554,
+      "lat": 41.703085,
+      "lon": -71.42031,
+      "ano": 2024
+    },
+    {
+      "posicao": 4,
+      "nome": "Pawtucket",
+      "populacao": 76996,
+      "lat": 41.874824,
+      "lon": -71.373323,
+      "ano": 2024
+    },
+    {
+      "posicao": 5,
+      "nome": "East Providence",
+      "populacao": 47961,
+      "lat": 41.800433,
+      "lon": -71.359258,
+      "ano": 2024
+    },
+    {
+      "posicao": 6,
+      "nome": "Woonsocket",
+      "populacao": 44508,
+      "lat": 42.001708,
+      "lon": -71.499947,
+      "ano": 2024
+    },
+    {
+      "posicao": 7,
+      "nome": "Newport",
+      "populacao": 24482,
+      "lat": 41.476681,
+      "lon": -71.319627,
+      "ano": 2024
+    },
+    {
+      "posicao": 8,
+      "nome": "Central Falls",
+      "populacao": 23034,
+      "lat": 41.890064,
+      "lon": -71.393481,
+      "ano": 2024
+    }
+  ]
+}

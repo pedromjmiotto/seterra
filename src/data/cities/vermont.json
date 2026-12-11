@@ -1,0 +1,324 @@
+{
+  "estado": "Vermont",
+  "fips": "50",
+  "fonte": {
+    "gazetteer": "Census Gazetteer 2024 (lugares)",
+    "populacao": "Census Bureau, estimativas de população 2024 (sub-est2024)",
+    "ano": 2024,
+    "licenca": "domínio público (EUA)"
+  },
+  "cidades": [
+    {
+      "posicao": 1,
+      "nome": "Burlington",
+      "populacao": 44432,
+      "lat": 44.491927,
+      "lon": -73.238882,
+      "ano": 2024
+    },
+    {
+      "posicao": 2,
+      "nome": "South Burlington",
+      "populacao": 21713,
+      "lat": 44.436469,
+      "lon": -73.182623,
+      "ano": 2024
+    },
+    {
+      "posicao": 3,
+      "nome": "Rutland",
+      "populacao": 15565,
+      "lat": 43.60967,
+      "lon": -72.977788,
+      "ano": 2024
+    },
+    {
+      "posicao": 4,
+      "nome": "Essex Junction",
+      "populacao": 10787,
+      "lat": 44.490288,
+      "lon": -73.114121,
+      "ano": 2024
+    },
+    {
+      "posicao": 5,
+      "nome": "Winooski",
+      "populacao": 8370,
+      "lat": 44.495587,
+      "lon": -73.184857,
+      "ano": 2024
+    },
+    {
+      "posicao": 6,
+      "nome": "Barre",
+      "populacao": 8304,
+      "lat": 44.199088,
+      "lon": -72.507979,
+      "ano": 2024
+    },
+    {
+      "posicao": 7,
+      "nome": "Montpelier",
+      "populacao": 7915,
+      "lat": 44.266448,
+      "lon": -72.571524,
+      "ano": 2024
+    },
+    {
+      "posicao": 8,
+      "nome": "St. Albans",
+      "populacao": 7031,
+      "lat": 44.811538,
+      "lon": -73.084462,
+      "ano": 2024
+    },
+    {
+      "posicao": 9,
+      "nome": "Newport",
+      "populacao": 4333,
+      "lat": 44.936689,
+      "lon": -72.209558,
+      "ano": 2024
+    },
+    {
+      "posicao": 10,
+      "nome": "Bellows Falls",
+      "populacao": 2740,
+      "lat": 43.134554,
+      "lon": -72.459088,
+      "ano": 2024
+    },
+    {
+      "posicao": 11,
+      "nome": "Vergennes",
+      "populacao": 2582,
+      "lat": 44.16766,
+      "lon": -73.255316,
+      "ano": 2024
+    },
+    {
+      "posicao": 12,
+      "nome": "Morrisville",
+      "populacao": 2392,
+      "lat": 44.557227,
+      "lon": -72.589969,
+      "ano": 2024
+    },
+    {
+      "posicao": 13,
+      "nome": "Swanton",
+      "populacao": 2382,
+      "lat": 44.924538,
+      "lon": -73.119353,
+      "ano": 2024
+    },
+    {
+      "posicao": 14,
+      "nome": "North Bennington",
+      "populacao": 1701,
+      "lat": 42.920552,
+      "lon": -73.24093,
+      "ano": 2024
+    },
+    {
+      "posicao": 15,
+      "nome": "Enosburg Falls",
+      "populacao": 1334,
+      "lat": 44.910013,
+      "lon": -72.801952,
+      "ano": 2024
+    },
+    {
+      "posicao": 16,
+      "nome": "Johnson",
+      "populacao": 1321,
+      "lat": 44.636968,
+      "lon": -72.678702,
+      "ano": 2024
+    },
+    {
+      "posicao": 17,
+      "nome": "Poultney",
+      "populacao": 1092,
+      "lat": 43.517815,
+      "lon": -73.235967,
+      "ano": 2024
+    },
+    {
+      "posicao": 18,
+      "nome": "Woodstock",
+      "populacao": 927,
+      "lat": 43.62344,
+      "lon": -72.513003,
+      "ano": 2024
+    },
+    {
+      "posicao": 19,
+      "nome": "Ludlow",
+      "populacao": 781,
+      "lat": 43.401856,
+      "lon": -72.699211,
+      "ano": 2024
+    },
+    {
+      "posicao": 20,
+      "nome": "Orleans",
+      "populacao": 773,
+      "lat": 44.80877,
+      "lon": -72.199501,
+      "ano": 2024
+    },
+    {
+      "posicao": 21,
+      "nome": "Manchester",
+      "populacao": 767,
+      "lat": 43.160037,
+      "lon": -73.067098,
+      "ano": 2024
+    },
+    {
+      "posicao": 22,
+      "nome": "Jeffersonville",
+      "populacao": 754,
+      "lat": 44.64659,
+      "lon": -72.826096,
+      "ano": 2024
+    },
+    {
+      "posicao": 23,
+      "nome": "Barton",
+      "populacao": 723,
+      "lat": 44.747972,
+      "lon": -72.178552,
+      "ano": 2024
+    },
+    {
+      "posicao": 24,
+      "nome": "Derby Line",
+      "populacao": 670,
+      "lat": 44.998695,
+      "lon": -72.107263,
+      "ano": 2024
+    },
+    {
+      "posicao": 25,
+      "nome": "Derby Center",
+      "populacao": 638,
+      "lat": 44.954564,
+      "lon": -72.136208,
+      "ano": 2024
+    },
+    {
+      "posicao": 26,
+      "nome": "Alburgh",
+      "populacao": 611,
+      "lat": 44.976728,
+      "lon": -73.30257,
+      "ano": 2024
+    },
+    {
+      "posicao": 27,
+      "nome": "North Troy",
+      "populacao": 608,
+      "lat": 44.996327,
+      "lon": -72.403506,
+      "ano": 2024
+    },
+    {
+      "posicao": 28,
+      "nome": "Saxtons River",
+      "populacao": 467,
+      "lat": 43.139367,
+      "lon": -72.511138,
+      "ano": 2024
+    },
+    {
+      "posicao": 29,
+      "nome": "Newbury",
+      "populacao": 459,
+      "lat": 44.080827,
+      "lon": -72.057719,
+      "ano": 2024
+    },
+    {
+      "posicao": 30,
+      "nome": "Wells River",
+      "populacao": 452,
+      "lat": 44.156476,
+      "lon": -72.067979,
+      "ano": 2024
+    },
+    {
+      "posicao": 31,
+      "nome": "Hyde Park",
+      "populacao": 422,
+      "lat": 44.599081,
+      "lon": -72.608364,
+      "ano": 2024
+    },
+    {
+      "posicao": 32,
+      "nome": "Westminster",
+      "populacao": 285,
+      "lat": 43.078539,
+      "lon": -72.454315,
+      "ano": 2024
+    },
+    {
+      "posicao": 33,
+      "nome": "West Burke",
+      "populacao": 277,
+      "lat": 44.643829,
+      "lon": -71.979303,
+      "ano": 2024
+    },
+    {
+      "posicao": 34,
+      "nome": "Marshfield",
+      "populacao": 269,
+      "lat": 44.353357,
+      "lon": -72.349726,
+      "ano": 2024
+    },
+    {
+      "posicao": 35,
+      "nome": "Jacksonville",
+      "populacao": 218,
+      "lat": 42.79403,
+      "lon": -72.815564,
+      "ano": 2024
+    },
+    {
+      "posicao": 36,
+      "nome": "Cambridge",
+      "populacao": 194,
+      "lat": 44.637307,
+      "lon": -72.881406,
+      "ano": 2024
+    },
+    {
+      "posicao": 37,
+      "nome": "Albany",
+      "populacao": 178,
+      "lat": 44.729932,
+      "lon": -72.381758,
+      "ano": 2024
+    },
+    {
+      "posicao": 38,
+      "nome": "Old Bennington",
+      "populacao": 132,
+      "lat": 42.884855,
+      "lon": -73.214297,
+      "ano": 2024
+    },
+    {
+      "posicao": 39,
+      "nome": "Newfane",
+      "populacao": 94,
+      "lat": 42.987414,
+      "lon": -72.655889,
+      "ano": 2024
+    }
+  ]
+}

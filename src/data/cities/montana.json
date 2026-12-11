@@ -1,0 +1,414 @@
+{
+  "estado": "Montana",
+  "fips": "30",
+  "fonte": {
+    "gazetteer": "Census Gazetteer 2024 (lugares)",
+    "populacao": "Census Bureau, estimativas de população 2024 (sub-est2024)",
+    "ano": 2024,
+    "licenca": "domínio público (EUA)"
+  },
+  "cidades": [
+    {
+      "posicao": 1,
+      "nome": "Billings",
+      "populacao": 121483,
+      "lat": 45.788538,
+      "lon": -108.552475,
+      "ano": 2024
+    },
+    {
+      "posicao": 2,
+      "nome": "Missoula",
+      "populacao": 78204,
+      "lat": 46.874359,
+      "lon": -114.026136,
+      "ano": 2024
+    },
+    {
+      "posicao": 3,
+      "nome": "Great Falls",
+      "populacao": 60013,
+      "lat": 47.502518,
+      "lon": -111.29997,
+      "ano": 2024
+    },
+    {
+      "posicao": 4,
+      "nome": "Bozeman",
+      "populacao": 57894,
+      "lat": 45.683155,
+      "lon": -111.053782,
+      "ano": 2024
+    },
+    {
+      "posicao": 5,
+      "nome": "Butte-Silver Bow (balance)",
+      "populacao": 35480,
+      "lat": 45.896232,
+      "lon": -112.660071,
+      "ano": 2024,
+      "especial": "parte de governo consolidado (balance)"
+    },
+    {
+      "posicao": 6,
+      "nome": "Helena",
+      "populacao": 34729,
+      "lat": 46.596556,
+      "lon": -112.021765,
+      "ano": 2024
+    },
+    {
+      "posicao": 7,
+      "nome": "Kalispell",
+      "populacao": 31296,
+      "lat": 48.216152,
+      "lon": -114.327645,
+      "ano": 2024
+    },
+    {
+      "posicao": 8,
+      "nome": "Belgrade",
+      "populacao": 12741,
+      "lat": 45.778661,
+      "lon": -111.177147,
+      "ano": 2024
+    },
+    {
+      "posicao": 9,
+      "nome": "Anaconda-Deer Lodge County",
+      "populacao": 9811,
+      "lat": 46.094672,
+      "lon": -113.141624,
+      "ano": 2024,
+      "especial": "parte de governo consolidado (balance)"
+    },
+    {
+      "posicao": 10,
+      "nome": "Whitefish",
+      "populacao": 9256,
+      "lat": 48.437991,
+      "lon": -114.348035,
+      "ano": 2024
+    },
+    {
+      "posicao": 11,
+      "nome": "Havre",
+      "populacao": 9204,
+      "lat": 48.541911,
+      "lon": -109.677956,
+      "ano": 2024
+    },
+    {
+      "posicao": 12,
+      "nome": "Livingston",
+      "populacao": 9021,
+      "lat": 45.665629,
+      "lon": -110.555706,
+      "ano": 2024
+    },
+    {
+      "posicao": 13,
+      "nome": "Miles City",
+      "populacao": 8407,
+      "lat": 46.405823,
+      "lon": -105.838944,
+      "ano": 2024
+    },
+    {
+      "posicao": 14,
+      "nome": "Laurel",
+      "populacao": 7251,
+      "lat": 45.674007,
+      "lon": -108.776789,
+      "ano": 2024
+    },
+    {
+      "posicao": 15,
+      "nome": "Lewistown",
+      "populacao": 6204,
+      "lat": 47.05138,
+      "lon": -109.452399,
+      "ano": 2024
+    },
+    {
+      "posicao": 16,
+      "nome": "Sidney",
+      "populacao": 6031,
+      "lat": 47.715456,
+      "lon": -104.167161,
+      "ano": 2024
+    },
+    {
+      "posicao": 17,
+      "nome": "Columbia Falls",
+      "populacao": 5713,
+      "lat": 48.371476,
+      "lon": -114.191834,
+      "ano": 2024
+    },
+    {
+      "posicao": 18,
+      "nome": "Polson",
+      "populacao": 5631,
+      "lat": 47.688222,
+      "lon": -114.140791,
+      "ano": 2024
+    },
+    {
+      "posicao": 19,
+      "nome": "Hamilton",
+      "populacao": 5383,
+      "lat": 46.251583,
+      "lon": -114.159978,
+      "ano": 2024
+    },
+    {
+      "posicao": 20,
+      "nome": "Glendive",
+      "populacao": 4760,
+      "lat": 47.106473,
+      "lon": -104.710856,
+      "ano": 2024
+    },
+    {
+      "posicao": 21,
+      "nome": "Dillon",
+      "populacao": 4242,
+      "lat": 45.217876,
+      "lon": -112.63458,
+      "ano": 2024
+    },
+    {
+      "posicao": 22,
+      "nome": "Hardin",
+      "populacao": 3719,
+      "lat": 45.742231,
+      "lon": -107.608237,
+      "ano": 2024
+    },
+    {
+      "posicao": 23,
+      "nome": "Shelby",
+      "populacao": 3273,
+      "lat": 48.502129,
+      "lon": -111.862036,
+      "ano": 2024
+    },
+    {
+      "posicao": 24,
+      "nome": "Libby",
+      "populacao": 3235,
+      "lat": 48.386421,
+      "lon": -115.556701,
+      "ano": 2024
+    },
+    {
+      "posicao": 25,
+      "nome": "Glasgow",
+      "populacao": 3169,
+      "lat": 48.199027,
+      "lon": -106.632077,
+      "ano": 2024
+    },
+    {
+      "posicao": 26,
+      "nome": "Deer Lodge",
+      "populacao": 3006,
+      "lat": 46.398342,
+      "lon": -112.733265,
+      "ano": 2024
+    },
+    {
+      "posicao": 27,
+      "nome": "Cut Bank",
+      "populacao": 2988,
+      "lat": 48.634097,
+      "lon": -112.330068,
+      "ano": 2024
+    },
+    {
+      "posicao": 28,
+      "nome": "Red Lodge",
+      "populacao": 2686,
+      "lat": 45.193337,
+      "lon": -109.250143,
+      "ano": 2024
+    },
+    {
+      "posicao": 29,
+      "nome": "Wolf Point",
+      "populacao": 2522,
+      "lat": 48.0931,
+      "lon": -105.641353,
+      "ano": 2024
+    },
+    {
+      "posicao": 30,
+      "nome": "Conrad",
+      "populacao": 2395,
+      "lat": 48.174083,
+      "lon": -111.946593,
+      "ano": 2024
+    },
+    {
+      "posicao": 31,
+      "nome": "East Helena",
+      "populacao": 2239,
+      "lat": 46.584464,
+      "lon": -111.920791,
+      "ano": 2024
+    },
+    {
+      "posicao": 32,
+      "nome": "Stevensville",
+      "populacao": 2236,
+      "lat": 46.507087,
+      "lon": -114.088663,
+      "ano": 2024
+    },
+    {
+      "posicao": 33,
+      "nome": "Townsend",
+      "populacao": 2209,
+      "lat": 46.319185,
+      "lon": -111.519649,
+      "ano": 2024
+    },
+    {
+      "posicao": 34,
+      "nome": "Ronan",
+      "populacao": 2182,
+      "lat": 47.528992,
+      "lon": -114.100908,
+      "ano": 2024
+    },
+    {
+      "posicao": 35,
+      "nome": "Manhattan",
+      "populacao": 2068,
+      "lat": 45.858626,
+      "lon": -111.330283,
+      "ano": 2024
+    },
+    {
+      "posicao": 36,
+      "nome": "Colstrip",
+      "populacao": 2063,
+      "lat": 45.894514,
+      "lon": -106.628419,
+      "ano": 2024
+    },
+    {
+      "posicao": 37,
+      "nome": "Roundup",
+      "populacao": 2017,
+      "lat": 46.448335,
+      "lon": -108.539687,
+      "ano": 2024
+    },
+    {
+      "posicao": 38,
+      "nome": "Columbus",
+      "populacao": 1966,
+      "lat": 45.635966,
+      "lon": -109.248784,
+      "ano": 2024
+    },
+    {
+      "posicao": 39,
+      "nome": "Three Forks",
+      "populacao": 1945,
+      "lat": 45.889568,
+      "lon": -111.552748,
+      "ano": 2024
+    },
+    {
+      "posicao": 40,
+      "nome": "Malta",
+      "populacao": 1853,
+      "lat": 48.355497,
+      "lon": -107.870227,
+      "ano": 2024
+    },
+    {
+      "posicao": 41,
+      "nome": "Choteau",
+      "populacao": 1804,
+      "lat": 47.813673,
+      "lon": -112.1794,
+      "ano": 2024
+    },
+    {
+      "posicao": 42,
+      "nome": "Baker",
+      "populacao": 1767,
+      "lat": 46.364871,
+      "lon": -104.27332,
+      "ano": 2024
+    },
+    {
+      "posicao": 43,
+      "nome": "Big Timber",
+      "populacao": 1681,
+      "lat": 45.834782,
+      "lon": -109.948266,
+      "ano": 2024
+    },
+    {
+      "posicao": 44,
+      "nome": "Forsyth",
+      "populacao": 1643,
+      "lat": 46.267882,
+      "lon": -106.672587,
+      "ano": 2024
+    },
+    {
+      "posicao": 45,
+      "nome": "Plentywood",
+      "populacao": 1626,
+      "lat": 48.77602,
+      "lon": -104.557296,
+      "ano": 2024
+    },
+    {
+      "posicao": 46,
+      "nome": "Eureka",
+      "populacao": 1561,
+      "lat": 48.878942,
+      "lon": -115.049176,
+      "ano": 2024
+    },
+    {
+      "posicao": 47,
+      "nome": "Thompson Falls",
+      "populacao": 1526,
+      "lat": 47.599342,
+      "lon": -115.342546,
+      "ano": 2024
+    },
+    {
+      "posicao": 48,
+      "nome": "Fort Benton",
+      "populacao": 1422,
+      "lat": 47.829003,
+      "lon": -110.655787,
+      "ano": 2024
+    },
+    {
+      "posicao": 49,
+      "nome": "Boulder",
+      "populacao": 1305,
+      "lat": 46.23584,
+      "lon": -112.119749,
+      "ano": 2024
+    },
+    {
+      "posicao": 50,
+      "nome": "Plains",
+      "populacao": 1244,
+      "lat": 47.460196,
+      "lon": -114.884201,
+      "ano": 2024
+    }
+  ]
+}

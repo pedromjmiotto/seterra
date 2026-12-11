@@ -1,0 +1,412 @@
+{
+  "estado": "Missouri",
+  "fips": "29",
+  "fonte": {
+    "gazetteer": "Census Gazetteer 2024 (lugares)",
+    "populacao": "Census Bureau, estimativas de população 2024 (sub-est2024)",
+    "ano": 2024,
+    "licenca": "domínio público (EUA)"
+  },
+  "cidades": [
+    {
+      "posicao": 1,
+      "nome": "Kansas City",
+      "populacao": 516032,
+      "lat": 39.125155,
+      "lon": -94.550313,
+      "ano": 2024
+    },
+    {
+      "posicao": 2,
+      "nome": "St. Louis",
+      "populacao": 279695,
+      "lat": 38.635699,
+      "lon": -90.244582,
+      "ano": 2024
+    },
+    {
+      "posicao": 3,
+      "nome": "Springfield",
+      "populacao": 170596,
+      "lat": 37.194157,
+      "lon": -93.292642,
+      "ano": 2024
+    },
+    {
+      "posicao": 4,
+      "nome": "Columbia",
+      "populacao": 130900,
+      "lat": 38.94729,
+      "lon": -92.326387,
+      "ano": 2024
+    },
+    {
+      "posicao": 5,
+      "nome": "Independence",
+      "populacao": 121629,
+      "lat": 39.085469,
+      "lon": -94.352082,
+      "ano": 2024
+    },
+    {
+      "posicao": 6,
+      "nome": "Lee's Summit",
+      "populacao": 106419,
+      "lat": 38.921601,
+      "lon": -94.384763,
+      "ano": 2024
+    },
+    {
+      "posicao": 7,
+      "nome": "O'Fallon",
+      "populacao": 95355,
+      "lat": 38.784674,
+      "lon": -90.720738,
+      "ano": 2024
+    },
+    {
+      "posicao": 8,
+      "nome": "St. Charles",
+      "populacao": 72458,
+      "lat": 38.795702,
+      "lon": -90.515364,
+      "ano": 2024
+    },
+    {
+      "posicao": 9,
+      "nome": "St. Joseph",
+      "populacao": 71098,
+      "lat": 39.75946,
+      "lon": -94.821143,
+      "ano": 2024
+    },
+    {
+      "posicao": 10,
+      "nome": "St. Peters",
+      "populacao": 61398,
+      "lat": 38.78352,
+      "lon": -90.605075,
+      "ano": 2024
+    },
+    {
+      "posicao": 11,
+      "nome": "Blue Springs",
+      "populacao": 61246,
+      "lat": 39.012001,
+      "lon": -94.267612,
+      "ano": 2024
+    },
+    {
+      "posicao": 12,
+      "nome": "Joplin",
+      "populacao": 53605,
+      "lat": 37.075218,
+      "lon": -94.501259,
+      "ano": 2024
+    },
+    {
+      "posicao": 13,
+      "nome": "Florissant",
+      "populacao": 51290,
+      "lat": 38.799725,
+      "lon": -90.327076,
+      "ano": 2024
+    },
+    {
+      "posicao": 14,
+      "nome": "Chesterfield",
+      "populacao": 49465,
+      "lat": 38.658126,
+      "lon": -90.57595,
+      "ano": 2024
+    },
+    {
+      "posicao": 15,
+      "nome": "Wentzville",
+      "populacao": 48646,
+      "lat": 38.816452,
+      "lon": -90.870758,
+      "ano": 2024
+    },
+    {
+      "posicao": 16,
+      "nome": "Jefferson City",
+      "populacao": 42564,
+      "lat": 38.567461,
+      "lon": -92.175254,
+      "ano": 2024
+    },
+    {
+      "posicao": 17,
+      "nome": "Cape Girardeau",
+      "populacao": 40818,
+      "lat": 37.309389,
+      "lon": -89.558359,
+      "ano": 2024
+    },
+    {
+      "posicao": 18,
+      "nome": "Wildwood",
+      "populacao": 35082,
+      "lat": 38.577073,
+      "lon": -90.667807,
+      "ano": 2024
+    },
+    {
+      "posicao": 19,
+      "nome": "University City",
+      "populacao": 34349,
+      "lat": 38.665732,
+      "lon": -90.33155,
+      "ano": 2024
+    },
+    {
+      "posicao": 20,
+      "nome": "Liberty",
+      "populacao": 31245,
+      "lat": 39.24127,
+      "lon": -94.419445,
+      "ano": 2024
+    },
+    {
+      "posicao": 21,
+      "nome": "Ballwin",
+      "populacao": 31036,
+      "lat": 38.594726,
+      "lon": -90.54996,
+      "ano": 2024
+    },
+    {
+      "posicao": 22,
+      "nome": "Kirkwood",
+      "populacao": 29348,
+      "lat": 38.579356,
+      "lon": -90.420881,
+      "ano": 2024
+    },
+    {
+      "posicao": 23,
+      "nome": "Raytown",
+      "populacao": 29244,
+      "lat": 38.994274,
+      "lon": -94.461511,
+      "ano": 2024
+    },
+    {
+      "posicao": 24,
+      "nome": "Maryland Heights",
+      "populacao": 27671,
+      "lat": 38.716774,
+      "lon": -90.471843,
+      "ano": 2024
+    },
+    {
+      "posicao": 25,
+      "nome": "Gladstone",
+      "populacao": 27579,
+      "lat": 39.21298,
+      "lon": -94.558956,
+      "ano": 2024
+    },
+    {
+      "posicao": 26,
+      "nome": "Grandview",
+      "populacao": 26630,
+      "lat": 38.881359,
+      "lon": -94.522744,
+      "ano": 2024
+    },
+    {
+      "posicao": 27,
+      "nome": "Nixa",
+      "populacao": 26352,
+      "lat": 37.045093,
+      "lon": -93.295914,
+      "ano": 2024
+    },
+    {
+      "posicao": 28,
+      "nome": "Raymore",
+      "populacao": 25962,
+      "lat": 38.803303,
+      "lon": -94.45832,
+      "ano": 2024
+    },
+    {
+      "posicao": 29,
+      "nome": "Belton",
+      "populacao": 25861,
+      "lat": 38.81873,
+      "lon": -94.529639,
+      "ano": 2024
+    },
+    {
+      "posicao": 30,
+      "nome": "Hazelwood",
+      "populacao": 24951,
+      "lat": 38.794706,
+      "lon": -90.396002,
+      "ano": 2024
+    },
+    {
+      "posicao": 31,
+      "nome": "Webster Groves",
+      "populacao": 23525,
+      "lat": 38.586599,
+      "lon": -90.354414,
+      "ano": 2024
+    },
+    {
+      "posicao": 32,
+      "nome": "Ozark",
+      "populacao": 23248,
+      "lat": 37.0336,
+      "lon": -93.218044,
+      "ano": 2024
+    },
+    {
+      "posicao": 33,
+      "nome": "Sedalia",
+      "populacao": 22310,
+      "lat": 38.705239,
+      "lon": -93.235819,
+      "ano": 2024
+    },
+    {
+      "posicao": 34,
+      "nome": "Republic",
+      "populacao": 21392,
+      "lat": 37.168552,
+      "lon": -93.413061,
+      "ano": 2024
+    },
+    {
+      "posicao": 35,
+      "nome": "Arnold",
+      "populacao": 21036,
+      "lat": 38.42601,
+      "lon": -90.36931,
+      "ano": 2024
+    },
+    {
+      "posicao": 36,
+      "nome": "Rolla",
+      "populacao": 20660,
+      "lat": 37.94594,
+      "lon": -91.761202,
+      "ano": 2024
+    },
+    {
+      "posicao": 37,
+      "nome": "Warrensburg",
+      "populacao": 19998,
+      "lat": 38.762381,
+      "lon": -93.725337,
+      "ano": 2024
+    },
+    {
+      "posicao": 38,
+      "nome": "Farmington",
+      "populacao": 19165,
+      "lat": 37.782494,
+      "lon": -90.427303,
+      "ano": 2024
+    },
+    {
+      "posicao": 39,
+      "nome": "Lake St. Louis",
+      "populacao": 19160,
+      "lat": 38.77989,
+      "lon": -90.785586,
+      "ano": 2024
+    },
+    {
+      "posicao": 40,
+      "nome": "Creve Coeur",
+      "populacao": 18533,
+      "lat": 38.662023,
+      "lon": -90.443048,
+      "ano": 2024
+    },
+    {
+      "posicao": 41,
+      "nome": "Manchester",
+      "populacao": 18122,
+      "lat": 38.583044,
+      "lon": -90.506457,
+      "ano": 2024
+    },
+    {
+      "posicao": 42,
+      "nome": "Ferguson",
+      "populacao": 18043,
+      "lat": 38.748829,
+      "lon": -90.295827,
+      "ano": 2024
+    },
+    {
+      "posicao": 43,
+      "nome": "Kirksville",
+      "populacao": 17841,
+      "lat": 40.198171,
+      "lon": -92.574562,
+      "ano": 2024
+    },
+    {
+      "posicao": 44,
+      "nome": "Clayton",
+      "populacao": 17512,
+      "lat": 38.644409,
+      "lon": -90.330229,
+      "ano": 2024
+    },
+    {
+      "posicao": 45,
+      "nome": "Grain Valley",
+      "populacao": 16859,
+      "lat": 39.014988,
+      "lon": -94.216371,
+      "ano": 2024
+    },
+    {
+      "posicao": 46,
+      "nome": "Hannibal",
+      "populacao": 16809,
+      "lat": 39.710208,
+      "lon": -91.394044,
+      "ano": 2024
+    },
+    {
+      "posicao": 47,
+      "nome": "Poplar Bluff",
+      "populacao": 16177,
+      "lat": 36.763259,
+      "lon": -90.413953,
+      "ano": 2024
+    },
+    {
+      "posicao": 48,
+      "nome": "Sikeston",
+      "populacao": 16062,
+      "lat": 36.883729,
+      "lon": -89.587199,
+      "ano": 2024
+    },
+    {
+      "posicao": 49,
+      "nome": "Jackson",
+      "populacao": 15929,
+      "lat": 37.379922,
+      "lon": -89.654073,
+      "ano": 2024
+    },
+    {
+      "posicao": 50,
+      "nome": "Carthage",
+      "populacao": 15703,
+      "lat": 37.150605,
+      "lon": -94.327868,
+      "ano": 2024
+    }
+  ]
+}

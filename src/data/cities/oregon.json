@@ -1,0 +1,412 @@
+{
+  "estado": "Oregon",
+  "fips": "41",
+  "fonte": {
+    "gazetteer": "Census Gazetteer 2024 (lugares)",
+    "populacao": "Census Bureau, estimativas de população 2024 (sub-est2024)",
+    "ano": 2024,
+    "licenca": "domínio público (EUA)"
+  },
+  "cidades": [
+    {
+      "posicao": 1,
+      "nome": "Portland",
+      "populacao": 635749,
+      "lat": 45.536951,
+      "lon": -122.649971,
+      "ano": 2024
+    },
+    {
+      "posicao": 2,
+      "nome": "Salem",
+      "populacao": 180406,
+      "lat": 44.9239,
+      "lon": -123.023007,
+      "ano": 2024
+    },
+    {
+      "posicao": 3,
+      "nome": "Eugene",
+      "populacao": 178786,
+      "lat": 44.056848,
+      "lon": -123.119019,
+      "ano": 2024
+    },
+    {
+      "posicao": 4,
+      "nome": "Gresham",
+      "populacao": 111507,
+      "lat": 45.502319,
+      "lon": -122.441609,
+      "ano": 2024
+    },
+    {
+      "posicao": 5,
+      "nome": "Hillsboro",
+      "populacao": 110337,
+      "lat": 45.526798,
+      "lon": -122.935395,
+      "ano": 2024
+    },
+    {
+      "posicao": 6,
+      "nome": "Bend",
+      "populacao": 106926,
+      "lat": 44.056683,
+      "lon": -121.307991,
+      "ano": 2024
+    },
+    {
+      "posicao": 7,
+      "nome": "Beaverton",
+      "populacao": 98302,
+      "lat": 45.477998,
+      "lon": -122.817037,
+      "ano": 2024
+    },
+    {
+      "posicao": 8,
+      "nome": "Medford",
+      "populacao": 86301,
+      "lat": 42.336006,
+      "lon": -122.851762,
+      "ano": 2024
+    },
+    {
+      "posicao": 9,
+      "nome": "Corvallis",
+      "populacao": 61993,
+      "lat": 44.569949,
+      "lon": -123.278285,
+      "ano": 2024
+    },
+    {
+      "posicao": 10,
+      "nome": "Springfield",
+      "populacao": 61182,
+      "lat": 44.053694,
+      "lon": -122.980936,
+      "ano": 2024
+    },
+    {
+      "posicao": 11,
+      "nome": "Tigard",
+      "populacao": 57301,
+      "lat": 45.422921,
+      "lon": -122.784388,
+      "ano": 2024
+    },
+    {
+      "posicao": 12,
+      "nome": "Albany",
+      "populacao": 57156,
+      "lat": 44.626928,
+      "lon": -123.096741,
+      "ano": 2024
+    },
+    {
+      "posicao": 13,
+      "nome": "Lake Oswego",
+      "populacao": 40029,
+      "lat": 45.413551,
+      "lon": -122.700007,
+      "ano": 2024
+    },
+    {
+      "posicao": 14,
+      "nome": "Grants Pass",
+      "populacao": 39468,
+      "lat": 42.432313,
+      "lon": -123.331772,
+      "ano": 2024
+    },
+    {
+      "posicao": 15,
+      "nome": "Keizer",
+      "populacao": 39152,
+      "lat": 45.002971,
+      "lon": -123.024491,
+      "ano": 2024
+    },
+    {
+      "posicao": 16,
+      "nome": "Oregon City",
+      "populacao": 38327,
+      "lat": 45.341314,
+      "lon": -122.592327,
+      "ano": 2024
+    },
+    {
+      "posicao": 17,
+      "nome": "Redmond",
+      "populacao": 37626,
+      "lat": 44.260694,
+      "lon": -121.182425,
+      "ano": 2024
+    },
+    {
+      "posicao": 18,
+      "nome": "McMinnville",
+      "populacao": 35255,
+      "lat": 45.211047,
+      "lon": -123.191822,
+      "ano": 2024
+    },
+    {
+      "posicao": 19,
+      "nome": "Woodburn",
+      "populacao": 30449,
+      "lat": 45.147152,
+      "lon": -122.861162,
+      "ano": 2024
+    },
+    {
+      "posicao": 20,
+      "nome": "Happy Valley",
+      "populacao": 28969,
+      "lat": 45.433959,
+      "lon": -122.508699,
+      "ano": 2024
+    },
+    {
+      "posicao": 21,
+      "nome": "Tualatin",
+      "populacao": 28036,
+      "lat": 45.376856,
+      "lon": -122.774723,
+      "ano": 2024
+    },
+    {
+      "posicao": 22,
+      "nome": "Wilsonville",
+      "populacao": 27895,
+      "lat": 45.311262,
+      "lon": -122.77092,
+      "ano": 2024
+    },
+    {
+      "posicao": 23,
+      "nome": "Newberg",
+      "populacao": 27136,
+      "lat": 45.307257,
+      "lon": -122.960198,
+      "ano": 2024
+    },
+    {
+      "posicao": 24,
+      "nome": "Forest Grove",
+      "populacao": 27076,
+      "lat": 45.524781,
+      "lon": -123.10991,
+      "ano": 2024
+    },
+    {
+      "posicao": 25,
+      "nome": "West Linn",
+      "populacao": 26597,
+      "lat": 45.366592,
+      "lon": -122.6389,
+      "ano": 2024
+    },
+    {
+      "posicao": 26,
+      "nome": "Roseburg",
+      "populacao": 23795,
+      "lat": 43.223604,
+      "lon": -123.352037,
+      "ano": 2024
+    },
+    {
+      "posicao": 27,
+      "nome": "Klamath Falls",
+      "populacao": 22174,
+      "lat": 42.218845,
+      "lon": -121.778718,
+      "ano": 2024
+    },
+    {
+      "posicao": 28,
+      "nome": "Milwaukie",
+      "populacao": 21620,
+      "lat": 45.444835,
+      "lon": -122.620848,
+      "ano": 2024
+    },
+    {
+      "posicao": 29,
+      "nome": "Ashland",
+      "populacao": 20935,
+      "lat": 42.192216,
+      "lon": -122.69825,
+      "ano": 2024
+    },
+    {
+      "posicao": 30,
+      "nome": "Sherwood",
+      "populacao": 20441,
+      "lat": 45.359452,
+      "lon": -122.842237,
+      "ano": 2024
+    },
+    {
+      "posicao": 31,
+      "nome": "Lebanon",
+      "populacao": 19950,
+      "lat": 44.530982,
+      "lon": -122.908081,
+      "ano": 2024
+    },
+    {
+      "posicao": 32,
+      "nome": "Hermiston",
+      "populacao": 19746,
+      "lat": 45.832948,
+      "lon": -119.285212,
+      "ano": 2024
+    },
+    {
+      "posicao": 33,
+      "nome": "Central Point",
+      "populacao": 19128,
+      "lat": 42.376451,
+      "lon": -122.910482,
+      "ano": 2024
+    },
+    {
+      "posicao": 34,
+      "nome": "Canby",
+      "populacao": 18027,
+      "lat": 45.26509,
+      "lon": -122.688395,
+      "ano": 2024
+    },
+    {
+      "posicao": 35,
+      "nome": "Dallas",
+      "populacao": 17911,
+      "lat": 44.922071,
+      "lon": -123.312874,
+      "ano": 2024
+    },
+    {
+      "posicao": 36,
+      "nome": "Pendleton",
+      "populacao": 17026,
+      "lat": 45.675545,
+      "lon": -118.819498,
+      "ano": 2024
+    },
+    {
+      "posicao": 37,
+      "nome": "The Dalles",
+      "populacao": 15884,
+      "lat": 45.598386,
+      "lon": -121.152411,
+      "ano": 2024
+    },
+    {
+      "posicao": 38,
+      "nome": "Coos Bay",
+      "populacao": 15801,
+      "lat": 43.381126,
+      "lon": -124.232597,
+      "ano": 2024
+    },
+    {
+      "posicao": 39,
+      "nome": "Troutdale",
+      "populacao": 15749,
+      "lat": 45.53922,
+      "lon": -122.392673,
+      "ano": 2024
+    },
+    {
+      "posicao": 40,
+      "nome": "Cornelius",
+      "populacao": 15369,
+      "lat": 45.518929,
+      "lon": -123.050953,
+      "ano": 2024
+    },
+    {
+      "posicao": 41,
+      "nome": "St. Helens",
+      "populacao": 14460,
+      "lat": 45.856308,
+      "lon": -122.817204,
+      "ano": 2024
+    },
+    {
+      "posicao": 42,
+      "nome": "La Grande",
+      "populacao": 13058,
+      "lat": 45.324471,
+      "lon": -118.086891,
+      "ano": 2024
+    },
+    {
+      "posicao": 43,
+      "nome": "Sandy",
+      "populacao": 12990,
+      "lat": 45.398073,
+      "lon": -122.268802,
+      "ano": 2024
+    },
+    {
+      "posicao": 44,
+      "nome": "Ontario",
+      "populacao": 11957,
+      "lat": 44.025336,
+      "lon": -116.977368,
+      "ano": 2024
+    },
+    {
+      "posicao": 45,
+      "nome": "Prineville",
+      "populacao": 11917,
+      "lat": 44.29854,
+      "lon": -120.860718,
+      "ano": 2024
+    },
+    {
+      "posicao": 46,
+      "nome": "Gladstone",
+      "populacao": 11898,
+      "lat": 45.38565,
+      "lon": -122.592827,
+      "ano": 2024
+    },
+    {
+      "posicao": 47,
+      "nome": "Monmouth",
+      "populacao": 11651,
+      "lat": 44.851316,
+      "lon": -123.228603,
+      "ano": 2024
+    },
+    {
+      "posicao": 48,
+      "nome": "Newport",
+      "populacao": 10833,
+      "lat": 44.621411,
+      "lon": -124.043824,
+      "ano": 2024
+    },
+    {
+      "posicao": 49,
+      "nome": "Fairview",
+      "populacao": 10796,
+      "lat": 45.547585,
+      "lon": -122.436823,
+      "ano": 2024
+    },
+    {
+      "posicao": 50,
+      "nome": "Cottage Grove",
+      "populacao": 10690,
+      "lat": 43.795891,
+      "lon": -123.057228,
+      "ano": 2024
+    }
+  ]
+}

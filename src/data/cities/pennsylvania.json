@@ -1,0 +1,415 @@
+{
+  "estado": "Pennsylvania",
+  "fips": "42",
+  "fonte": {
+    "gazetteer": "Census Gazetteer 2024 (lugares)",
+    "populacao": "Census Bureau, estimativas de população 2024 (sub-est2024)",
+    "ano": 2024,
+    "licenca": "domínio público (EUA)"
+  },
+  "cidades": [
+    {
+      "posicao": 1,
+      "nome": "Philadelphia",
+      "populacao": 1573916,
+      "lat": 40.009376,
+      "lon": -75.133346,
+      "ano": 2024
+    },
+    {
+      "posicao": 2,
+      "nome": "Pittsburgh",
+      "populacao": 307668,
+      "lat": 40.439936,
+      "lon": -79.975676,
+      "ano": 2024
+    },
+    {
+      "posicao": 3,
+      "nome": "Allentown",
+      "populacao": 127138,
+      "lat": 40.593648,
+      "lon": -75.478393,
+      "ano": 2024
+    },
+    {
+      "posicao": 4,
+      "nome": "Reading",
+      "populacao": 96000,
+      "lat": 40.33922,
+      "lon": -75.926277,
+      "ano": 2024
+    },
+    {
+      "posicao": 5,
+      "nome": "Erie",
+      "populacao": 92940,
+      "lat": 42.116594,
+      "lon": -80.073503,
+      "ano": 2024
+    },
+    {
+      "posicao": 6,
+      "nome": "Bethlehem",
+      "populacao": 79453,
+      "lat": 40.626424,
+      "lon": -75.367898,
+      "ano": 2024
+    },
+    {
+      "posicao": 7,
+      "nome": "Scranton",
+      "populacao": 75905,
+      "lat": 41.404178,
+      "lon": -75.665908,
+      "ano": 2024
+    },
+    {
+      "posicao": 8,
+      "nome": "Lancaster",
+      "populacao": 58441,
+      "lat": 40.042061,
+      "lon": -76.30099,
+      "ano": 2024
+    },
+    {
+      "posicao": 9,
+      "nome": "Harrisburg",
+      "populacao": 50649,
+      "lat": 40.275891,
+      "lon": -76.88502,
+      "ano": 2024
+    },
+    {
+      "posicao": 10,
+      "nome": "York",
+      "populacao": 45241,
+      "lat": 39.964798,
+      "lon": -76.73184,
+      "ano": 2024
+    },
+    {
+      "posicao": 11,
+      "nome": "Wilkes-Barre",
+      "populacao": 44661,
+      "lat": 41.246561,
+      "lon": -75.875689,
+      "ano": 2024
+    },
+    {
+      "posicao": 12,
+      "nome": "Altoona",
+      "populacao": 42719,
+      "lat": 40.508052,
+      "lon": -78.401114,
+      "ano": 2024
+    },
+    {
+      "posicao": 13,
+      "nome": "State College",
+      "populacao": 41228,
+      "lat": 40.791039,
+      "lon": -77.856813,
+      "ano": 2024
+    },
+    {
+      "posicao": 14,
+      "nome": "Norristown",
+      "populacao": 36075,
+      "lat": 40.122076,
+      "lon": -75.33987,
+      "ano": 2024
+    },
+    {
+      "posicao": 15,
+      "nome": "Chester",
+      "populacao": 34052,
+      "lat": 39.845558,
+      "lon": -75.371882,
+      "ano": 2024
+    },
+    {
+      "posicao": 16,
+      "nome": "Bethel Park",
+      "populacao": 32376,
+      "lat": 40.323803,
+      "lon": -80.036421,
+      "ano": 2024,
+      "especial": "municipalidade consolidada"
+    },
+    {
+      "posicao": 17,
+      "nome": "Easton",
+      "populacao": 30432,
+      "lat": 40.685971,
+      "lon": -75.218548,
+      "ano": 2024
+    },
+    {
+      "posicao": 18,
+      "nome": "Hazleton",
+      "populacao": 30354,
+      "lat": 40.95047,
+      "lon": -75.972509,
+      "ano": 2024
+    },
+    {
+      "posicao": 19,
+      "nome": "Monroeville",
+      "populacao": 27966,
+      "lat": 40.426324,
+      "lon": -79.761379,
+      "ano": 2024,
+      "especial": "municipalidade consolidada"
+    },
+    {
+      "posicao": 20,
+      "nome": "Williamsport",
+      "populacao": 27628,
+      "lat": 41.240019,
+      "lon": -77.035591,
+      "ano": 2024
+    },
+    {
+      "posicao": 21,
+      "nome": "Lebanon",
+      "populacao": 26456,
+      "lat": 40.341193,
+      "lon": -76.422735,
+      "ano": 2024
+    },
+    {
+      "posicao": 22,
+      "nome": "Plum",
+      "populacao": 26420,
+      "lat": 40.501869,
+      "lon": -79.748178,
+      "ano": 2024
+    },
+    {
+      "posicao": 23,
+      "nome": "Pottstown",
+      "populacao": 23553,
+      "lat": 40.250924,
+      "lon": -75.644754,
+      "ano": 2024
+    },
+    {
+      "posicao": 24,
+      "nome": "Chambersburg",
+      "populacao": 23041,
+      "lat": 39.931433,
+      "lon": -77.655642,
+      "ano": 2024
+    },
+    {
+      "posicao": 25,
+      "nome": "West Chester",
+      "populacao": 22758,
+      "lat": 39.959883,
+      "lon": -75.605422,
+      "ano": 2024
+    },
+    {
+      "posicao": 26,
+      "nome": "Carlisle",
+      "populacao": 22517,
+      "lat": 40.199994,
+      "lon": -77.204149,
+      "ano": 2024
+    },
+    {
+      "posicao": 27,
+      "nome": "New Castle",
+      "populacao": 21332,
+      "lat": 40.995617,
+      "lon": -80.345807,
+      "ano": 2024
+    },
+    {
+      "posicao": 28,
+      "nome": "Murrysville",
+      "populacao": 20729,
+      "lat": 40.442861,
+      "lon": -79.658311,
+      "ano": 2024,
+      "especial": "municipalidade consolidada"
+    },
+    {
+      "posicao": 29,
+      "nome": "Baldwin",
+      "populacao": 20712,
+      "lat": 40.380642,
+      "lon": -79.945203,
+      "ano": 2024
+    },
+    {
+      "posicao": 30,
+      "nome": "Phoenixville",
+      "populacao": 20286,
+      "lat": 40.135201,
+      "lon": -75.522699,
+      "ano": 2024
+    },
+    {
+      "posicao": 31,
+      "nome": "Lansdale",
+      "populacao": 19154,
+      "lat": 40.241654,
+      "lon": -75.281208,
+      "ano": 2024
+    },
+    {
+      "posicao": 32,
+      "nome": "West Mifflin",
+      "populacao": 18902,
+      "lat": 40.357667,
+      "lon": -79.905397,
+      "ano": 2024
+    },
+    {
+      "posicao": 33,
+      "nome": "Johnstown",
+      "populacao": 17853,
+      "lat": 40.326132,
+      "lon": -78.919139,
+      "ano": 2024
+    },
+    {
+      "posicao": 34,
+      "nome": "McKeesport",
+      "populacao": 17119,
+      "lat": 40.341877,
+      "lon": -79.845007,
+      "ano": 2024
+    },
+    {
+      "posicao": 35,
+      "nome": "Hanover",
+      "populacao": 16728,
+      "lat": 39.811756,
+      "lon": -76.983605,
+      "ano": 2024
+    },
+    {
+      "posicao": 36,
+      "nome": "Hermitage",
+      "populacao": 15839,
+      "lat": 41.229552,
+      "lon": -80.440704,
+      "ano": 2024
+    },
+    {
+      "posicao": 37,
+      "nome": "Franklin Park",
+      "populacao": 15079,
+      "lat": 40.59212,
+      "lon": -80.098726,
+      "ano": 2024
+    },
+    {
+      "posicao": 38,
+      "nome": "Whitehall",
+      "populacao": 14678,
+      "lat": 40.360205,
+      "lon": -79.989793,
+      "ano": 2024
+    },
+    {
+      "posicao": 39,
+      "nome": "Greensburg",
+      "populacao": 14586,
+      "lat": 40.311155,
+      "lon": -79.544431,
+      "ano": 2024
+    },
+    {
+      "posicao": 40,
+      "nome": "Indiana",
+      "populacao": 14294,
+      "lat": 40.621954,
+      "lon": -79.155283,
+      "ano": 2024
+    },
+    {
+      "posicao": 41,
+      "nome": "Dunmore",
+      "populacao": 14249,
+      "lat": 41.413984,
+      "lon": -75.606253,
+      "ano": 2024
+    },
+    {
+      "posicao": 42,
+      "nome": "Wilkinsburg",
+      "populacao": 13800,
+      "lat": 40.444207,
+      "lon": -79.873329,
+      "ano": 2024
+    },
+    {
+      "posicao": 43,
+      "nome": "Ephrata",
+      "populacao": 13719,
+      "lat": 40.180851,
+      "lon": -76.180184,
+      "ano": 2024
+    },
+    {
+      "posicao": 44,
+      "nome": "Kingston",
+      "populacao": 13476,
+      "lat": 41.264754,
+      "lon": -75.886574,
+      "ano": 2024
+    },
+    {
+      "posicao": 45,
+      "nome": "Pottsville",
+      "populacao": 13404,
+      "lat": 40.679854,
+      "lon": -76.20921,
+      "ano": 2024
+    },
+    {
+      "posicao": 46,
+      "nome": "Coatesville",
+      "populacao": 13390,
+      "lat": 39.985152,
+      "lon": -75.819,
+      "ano": 2024
+    },
+    {
+      "posicao": 47,
+      "nome": "Washington",
+      "populacao": 13334,
+      "lat": 40.17416,
+      "lon": -80.246794,
+      "ano": 2024
+    },
+    {
+      "posicao": 48,
+      "nome": "Bloomsburg",
+      "populacao": 13286,
+      "lat": 41.002717,
+      "lon": -76.45658,
+      "ano": 2024
+    },
+    {
+      "posicao": 49,
+      "nome": "Butler",
+      "populacao": 13010,
+      "lat": 40.861554,
+      "lon": -79.89617,
+      "ano": 2024
+    },
+    {
+      "posicao": 50,
+      "nome": "Sharon",
+      "populacao": 12744,
+      "lat": 41.233978,
+      "lon": -80.49982,
+      "ano": 2024
+    }
+  ]
+}

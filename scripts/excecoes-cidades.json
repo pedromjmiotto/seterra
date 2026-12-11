@@ -1,0 +1,14 @@
+{
+  "descricao": "Coordenadas internas do Census que caem na água ou na costa, fora do polígono de terra do estado. Mantidas como estão na fonte; listadas para conferência.",
+  "fora_do_poligono": [
+    "Alaska: Unalaska",
+    "California: San Francisco",
+    "Connecticut: Woodmont",
+    "Connecticut: Stonington",
+    "Connecticut: Groton Long Point",
+    "Maine: Portland",
+    "New Mexico: Sunland Park",
+    "New York: Long Beach",
+    "Texas: Corpus Christi"
+  ]
+}

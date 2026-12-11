@@ -1,0 +1,253 @@
+{
+  "estado": "Connecticut",
+  "fips": "09",
+  "fonte": {
+    "gazetteer": "Census Gazetteer 2024 (lugares)",
+    "populacao": "Census Bureau, estimativas de população 2024 (sub-est2024)",
+    "ano": 2024,
+    "licenca": "domínio público (EUA)"
+  },
+  "cidades": [
+    {
+      "posicao": 1,
+      "nome": "Bridgeport",
+      "populacao": 151599,
+      "lat": 41.187393,
+      "lon": -73.195757,
+      "ano": 2024
+    },
+    {
+      "posicao": 2,
+      "nome": "Stamford",
+      "populacao": 139134,
+      "lat": 41.079611,
+      "lon": -73.54608,
+      "ano": 2024
+    },
+    {
+      "posicao": 3,
+      "nome": "New Haven",
+      "populacao": 137562,
+      "lat": 41.310809,
+      "lon": -72.924953,
+      "ano": 2024
+    },
+    {
+      "posicao": 4,
+      "nome": "Hartford",
+      "populacao": 122129,
+      "lat": 41.765933,
+      "lon": -72.681579,
+      "ano": 2024
+    },
+    {
+      "posicao": 5,
+      "nome": "Waterbury",
+      "populacao": 115908,
+      "lat": 41.5585,
+      "lon": -73.036685,
+      "ano": 2024
+    },
+    {
+      "posicao": 6,
+      "nome": "Norwalk",
+      "populacao": 93661,
+      "lat": 41.092739,
+      "lon": -73.419796,
+      "ano": 2024
+    },
+    {
+      "posicao": 7,
+      "nome": "Danbury",
+      "populacao": 88692,
+      "lat": 41.398741,
+      "lon": -73.478103,
+      "ano": 2024
+    },
+    {
+      "posicao": 8,
+      "nome": "New Britain",
+      "populacao": 75871,
+      "lat": 41.676555,
+      "lon": -72.786161,
+      "ano": 2024
+    },
+    {
+      "posicao": 9,
+      "nome": "Bristol",
+      "populacao": 62195,
+      "lat": 41.681578,
+      "lon": -72.940749,
+      "ano": 2024
+    },
+    {
+      "posicao": 10,
+      "nome": "Meriden",
+      "populacao": 60849,
+      "lat": 41.536777,
+      "lon": -72.794543,
+      "ano": 2024
+    },
+    {
+      "posicao": 11,
+      "nome": "West Haven",
+      "populacao": 55379,
+      "lat": 41.272121,
+      "lon": -72.967497,
+      "ano": 2024
+    },
+    {
+      "posicao": 12,
+      "nome": "Milford city (balance)",
+      "populacao": 51004,
+      "lat": 41.223644,
+      "lon": -73.064556,
+      "ano": 2024,
+      "especial": "parte de governo consolidado (balance)"
+    },
+    {
+      "posicao": 13,
+      "nome": "Middletown",
+      "populacao": 48616,
+      "lat": 41.548611,
+      "lon": -72.656784,
+      "ano": 2024
+    },
+    {
+      "posicao": 14,
+      "nome": "Shelton",
+      "populacao": 42805,
+      "lat": 41.304577,
+      "lon": -73.139215,
+      "ano": 2024
+    },
+    {
+      "posicao": 15,
+      "nome": "Norwich",
+      "populacao": 39993,
+      "lat": 41.548006,
+      "lon": -72.089454,
+      "ano": 2024
+    },
+    {
+      "posicao": 16,
+      "nome": "Torrington",
+      "populacao": 35673,
+      "lat": 41.834072,
+      "lon": -73.131409,
+      "ano": 2024
+    },
+    {
+      "posicao": 17,
+      "nome": "Naugatuck",
+      "populacao": 32116,
+      "lat": 41.487785,
+      "lon": -73.051551,
+      "ano": 2024
+    },
+    {
+      "posicao": 18,
+      "nome": "New London",
+      "populacao": 28081,
+      "lat": 41.332957,
+      "lon": -72.096176,
+      "ano": 2024
+    },
+    {
+      "posicao": 19,
+      "nome": "Ansonia",
+      "populacao": 19195,
+      "lat": 41.344249,
+      "lon": -73.069825,
+      "ano": 2024
+    },
+    {
+      "posicao": 20,
+      "nome": "Derby",
+      "populacao": 12915,
+      "lat": 41.326124,
+      "lon": -73.082574,
+      "ano": 2024
+    },
+    {
+      "posicao": 21,
+      "nome": "Groton",
+      "populacao": 10160,
+      "lat": 41.325054,
+      "lon": -72.066862,
+      "ano": 2024
+    },
+    {
+      "posicao": 22,
+      "nome": "Danielson",
+      "populacao": 4264,
+      "lat": 41.807108,
+      "lon": -71.884364,
+      "ano": 2024
+    },
+    {
+      "posicao": 23,
+      "nome": "Jewett City",
+      "populacao": 3464,
+      "lat": 41.607202,
+      "lon": -71.979791,
+      "ano": 2024
+    },
+    {
+      "posicao": 24,
+      "nome": "Woodmont",
+      "populacao": 2392,
+      "lat": 41.221553,
+      "lon": -72.995071,
+      "ano": 2024
+    },
+    {
+      "posicao": 25,
+      "nome": "Newtown",
+      "populacao": 1980,
+      "lat": 41.411897,
+      "lon": -73.31195,
+      "ano": 2024
+    },
+    {
+      "posicao": 26,
+      "nome": "Litchfield",
+      "populacao": 1211,
+      "lat": 41.745704,
+      "lon": -73.189238,
+      "ano": 2024
+    },
+    {
+      "posicao": 27,
+      "nome": "Stonington",
+      "populacao": 1012,
+      "lat": 41.334765,
+      "lon": -71.899459,
+      "ano": 2024
+    },
+    {
+      "posicao": 28,
+      "nome": "Bantam",
+      "populacao": 769,
+      "lat": 41.724745,
+      "lon": -73.242263,
+      "ano": 2024
+    },
+    {
+      "posicao": 29,
+      "nome": "Groton Long Point",
+      "populacao": 520,
+      "lat": 41.314186,
+      "lon": -72.010155,
+      "ano": 2024
+    },
+    {
+      "posicao": 30,
+      "nome": "Fenwick",
+      "populacao": 43,
+      "lat": 41.27107,
+      "lon": -72.354585,
+      "ano": 2024
+    }
+  ]
+}

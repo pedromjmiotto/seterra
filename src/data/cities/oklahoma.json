@@ -1,0 +1,412 @@
+{
+  "estado": "Oklahoma",
+  "fips": "40",
+  "fonte": {
+    "gazetteer": "Census Gazetteer 2024 (lugares)",
+    "populacao": "Census Bureau, estimativas de população 2024 (sub-est2024)",
+    "ano": 2024,
+    "licenca": "domínio público (EUA)"
+  },
+  "cidades": [
+    {
+      "posicao": 1,
+      "nome": "Oklahoma City",
+      "populacao": 712919,
+      "lat": 35.467079,
+      "lon": -97.513657,
+      "ano": 2024
+    },
+    {
+      "posicao": 2,
+      "nome": "Tulsa",
+      "populacao": 415154,
+      "lat": 36.127949,
+      "lon": -95.902316,
+      "ano": 2024
+    },
+    {
+      "posicao": 3,
+      "nome": "Norman",
+      "populacao": 131010,
+      "lat": 35.240569,
+      "lon": -97.345299,
+      "ano": 2024
+    },
+    {
+      "posicao": 4,
+      "nome": "Broken Arrow",
+      "populacao": 122756,
+      "lat": 36.036529,
+      "lon": -95.780996,
+      "ano": 2024
+    },
+    {
+      "posicao": 5,
+      "nome": "Edmond",
+      "populacao": 99040,
+      "lat": 35.673807,
+      "lon": -97.413076,
+      "ano": 2024
+    },
+    {
+      "posicao": 6,
+      "nome": "Lawton",
+      "populacao": 90027,
+      "lat": 34.617172,
+      "lon": -98.4214,
+      "ano": 2024
+    },
+    {
+      "posicao": 7,
+      "nome": "Moore",
+      "populacao": 63845,
+      "lat": 35.328503,
+      "lon": -97.474763,
+      "ano": 2024
+    },
+    {
+      "posicao": 8,
+      "nome": "Midwest City",
+      "populacao": 58505,
+      "lat": 35.458752,
+      "lon": -97.37457,
+      "ano": 2024
+    },
+    {
+      "posicao": 9,
+      "nome": "Enid",
+      "populacao": 50519,
+      "lat": 36.406702,
+      "lon": -97.869861,
+      "ano": 2024
+    },
+    {
+      "posicao": 10,
+      "nome": "Stillwater",
+      "populacao": 50138,
+      "lat": 36.131496,
+      "lon": -97.074464,
+      "ano": 2024
+    },
+    {
+      "posicao": 11,
+      "nome": "Owasso",
+      "populacao": 42821,
+      "lat": 36.287217,
+      "lon": -95.835365,
+      "ano": 2024
+    },
+    {
+      "posicao": 12,
+      "nome": "Bartlesville",
+      "populacao": 38355,
+      "lat": 36.737668,
+      "lon": -95.948454,
+      "ano": 2024
+    },
+    {
+      "posicao": 13,
+      "nome": "Muskogee",
+      "populacao": 36849,
+      "lat": 35.743797,
+      "lon": -95.356405,
+      "ano": 2024
+    },
+    {
+      "posicao": 14,
+      "nome": "Shawnee",
+      "populacao": 32092,
+      "lat": 35.369413,
+      "lon": -96.956408,
+      "ano": 2024
+    },
+    {
+      "posicao": 15,
+      "nome": "Bixby",
+      "populacao": 31728,
+      "lat": 35.945571,
+      "lon": -95.878343,
+      "ano": 2024
+    },
+    {
+      "posicao": 16,
+      "nome": "Jenks",
+      "populacao": 27869,
+      "lat": 35.998219,
+      "lon": -95.973404,
+      "ano": 2024
+    },
+    {
+      "posicao": 17,
+      "nome": "Yukon",
+      "populacao": 27068,
+      "lat": 35.518409,
+      "lon": -97.766172,
+      "ano": 2024
+    },
+    {
+      "posicao": 18,
+      "nome": "Ardmore",
+      "populacao": 25064,
+      "lat": 34.196507,
+      "lon": -97.131848,
+      "ano": 2024
+    },
+    {
+      "posicao": 19,
+      "nome": "Ponca City",
+      "populacao": 24234,
+      "lat": 36.721042,
+      "lon": -97.068444,
+      "ano": 2024
+    },
+    {
+      "posicao": 20,
+      "nome": "Mustang",
+      "populacao": 23965,
+      "lat": 35.391847,
+      "lon": -97.72514,
+      "ano": 2024
+    },
+    {
+      "posicao": 21,
+      "nome": "Sapulpa",
+      "populacao": 23297,
+      "lat": 36.004206,
+      "lon": -96.123275,
+      "ano": 2024
+    },
+    {
+      "posicao": 22,
+      "nome": "Duncan",
+      "populacao": 23174,
+      "lat": 34.481607,
+      "lon": -97.960537,
+      "ano": 2024
+    },
+    {
+      "posicao": 23,
+      "nome": "Del City",
+      "populacao": 21272,
+      "lat": 35.448278,
+      "lon": -97.440785,
+      "ano": 2024
+    },
+    {
+      "posicao": 24,
+      "nome": "Durant",
+      "populacao": 20908,
+      "lat": 33.995153,
+      "lon": -96.39254,
+      "ano": 2024
+    },
+    {
+      "posicao": 25,
+      "nome": "Claremore",
+      "populacao": 20602,
+      "lat": 36.315093,
+      "lon": -95.609451,
+      "ano": 2024
+    },
+    {
+      "posicao": 26,
+      "nome": "Bethany",
+      "populacao": 20421,
+      "lat": 35.507174,
+      "lon": -97.641734,
+      "ano": 2024
+    },
+    {
+      "posicao": 27,
+      "nome": "Sand Springs",
+      "populacao": 20330,
+      "lat": 36.136482,
+      "lon": -96.13197,
+      "ano": 2024
+    },
+    {
+      "posicao": 28,
+      "nome": "El Reno",
+      "populacao": 20041,
+      "lat": 35.541833,
+      "lon": -97.961268,
+      "ano": 2024
+    },
+    {
+      "posicao": 29,
+      "nome": "Altus",
+      "populacao": 18543,
+      "lat": 34.657061,
+      "lon": -99.309046,
+      "ano": 2024
+    },
+    {
+      "posicao": 30,
+      "nome": "McAlester",
+      "populacao": 18108,
+      "lat": 34.926128,
+      "lon": -95.773619,
+      "ano": 2024
+    },
+    {
+      "posicao": 31,
+      "nome": "Tahlequah",
+      "populacao": 17319,
+      "lat": 35.910503,
+      "lon": -94.97772,
+      "ano": 2024
+    },
+    {
+      "posicao": 32,
+      "nome": "Chickasha",
+      "populacao": 17014,
+      "lat": 35.040543,
+      "lon": -97.947173,
+      "ano": 2024
+    },
+    {
+      "posicao": 33,
+      "nome": "Ada",
+      "populacao": 16578,
+      "lat": 34.767914,
+      "lon": -96.669114,
+      "ano": 2024
+    },
+    {
+      "posicao": 34,
+      "nome": "Newcastle",
+      "populacao": 14677,
+      "lat": 35.242395,
+      "lon": -97.595336,
+      "ano": 2024
+    },
+    {
+      "posicao": 35,
+      "nome": "Glenpool",
+      "populacao": 14567,
+      "lat": 35.94949,
+      "lon": -96.006754,
+      "ano": 2024
+    },
+    {
+      "posicao": 36,
+      "nome": "Miami",
+      "populacao": 12886,
+      "lat": 36.887738,
+      "lon": -94.870913,
+      "ano": 2024
+    },
+    {
+      "posicao": 37,
+      "nome": "Guymon",
+      "populacao": 12397,
+      "lat": 36.690101,
+      "lon": -101.477046,
+      "ano": 2024
+    },
+    {
+      "posicao": 38,
+      "nome": "Choctaw",
+      "populacao": 12358,
+      "lat": 35.484983,
+      "lon": -97.269942,
+      "ano": 2024
+    },
+    {
+      "posicao": 39,
+      "nome": "Weatherford",
+      "populacao": 12047,
+      "lat": 35.537395,
+      "lon": -98.684345,
+      "ano": 2024
+    },
+    {
+      "posicao": 40,
+      "nome": "Woodward",
+      "populacao": 11750,
+      "lat": 36.424832,
+      "lon": -99.404726,
+      "ano": 2024
+    },
+    {
+      "posicao": 41,
+      "nome": "Guthrie",
+      "populacao": 11682,
+      "lat": 35.876512,
+      "lon": -97.408657,
+      "ano": 2024
+    },
+    {
+      "posicao": 42,
+      "nome": "Elk City",
+      "populacao": 11383,
+      "lat": 35.389612,
+      "lon": -99.428749,
+      "ano": 2024
+    },
+    {
+      "posicao": 43,
+      "nome": "Okmulgee",
+      "populacao": 11354,
+      "lat": 35.625162,
+      "lon": -95.954032,
+      "ano": 2024
+    },
+    {
+      "posicao": 44,
+      "nome": "Coweta",
+      "populacao": 11093,
+      "lat": 35.967111,
+      "lon": -95.65586,
+      "ano": 2024
+    },
+    {
+      "posicao": 45,
+      "nome": "Warr Acres",
+      "populacao": 10456,
+      "lat": 35.526104,
+      "lon": -97.618106,
+      "ano": 2024
+    },
+    {
+      "posicao": 46,
+      "nome": "Blanchard",
+      "populacao": 9869,
+      "lat": 35.152343,
+      "lon": -97.665221,
+      "ano": 2024
+    },
+    {
+      "posicao": 47,
+      "nome": "Collinsville",
+      "populacao": 9757,
+      "lat": 36.369263,
+      "lon": -95.861756,
+      "ano": 2024
+    },
+    {
+      "posicao": 48,
+      "nome": "Pryor Creek",
+      "populacao": 9700,
+      "lat": 36.299675,
+      "lon": -95.311286,
+      "ano": 2024
+    },
+    {
+      "posicao": 49,
+      "nome": "The Village",
+      "populacao": 9337,
+      "lat": 35.570276,
+      "lon": -97.557499,
+      "ano": 2024
+    },
+    {
+      "posicao": 50,
+      "nome": "Poteau",
+      "populacao": 9111,
+      "lat": 35.06665,
+      "lon": -94.610269,
+      "ano": 2024
+    }
+  ]
+}

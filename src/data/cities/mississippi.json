@@ -1,0 +1,412 @@
+{
+  "estado": "Mississippi",
+  "fips": "28",
+  "fonte": {
+    "gazetteer": "Census Gazetteer 2024 (lugares)",
+    "populacao": "Census Bureau, estimativas de população 2024 (sub-est2024)",
+    "ano": 2024,
+    "licenca": "domínio público (EUA)"
+  },
+  "cidades": [
+    {
+      "posicao": 1,
+      "nome": "Jackson",
+      "populacao": 141449,
+      "lat": 32.315834,
+      "lon": -90.21285,
+      "ano": 2024
+    },
+    {
+      "posicao": 2,
+      "nome": "Gulfport",
+      "populacao": 74621,
+      "lat": 30.419487,
+      "lon": -89.069022,
+      "ano": 2024
+    },
+    {
+      "posicao": 3,
+      "nome": "Southaven",
+      "populacao": 57493,
+      "lat": 34.951005,
+      "lon": -89.977669,
+      "ano": 2024
+    },
+    {
+      "posicao": 4,
+      "nome": "Hattiesburg",
+      "populacao": 48522,
+      "lat": 31.307305,
+      "lon": -89.317434,
+      "ano": 2024
+    },
+    {
+      "posicao": 5,
+      "nome": "Biloxi",
+      "populacao": 48144,
+      "lat": 30.426663,
+      "lon": -88.935762,
+      "ano": 2024
+    },
+    {
+      "posicao": 6,
+      "nome": "Olive Branch",
+      "populacao": 47365,
+      "lat": 34.955752,
+      "lon": -89.841153,
+      "ano": 2024
+    },
+    {
+      "posicao": 7,
+      "nome": "Tupelo",
+      "populacao": 37775,
+      "lat": 34.270604,
+      "lon": -88.732455,
+      "ano": 2024
+    },
+    {
+      "posicao": 8,
+      "nome": "Meridian",
+      "populacao": 33549,
+      "lat": 32.38417,
+      "lon": -88.689448,
+      "ano": 2024
+    },
+    {
+      "posicao": 9,
+      "nome": "Pearl",
+      "populacao": 28458,
+      "lat": 32.272456,
+      "lon": -90.091827,
+      "ano": 2024
+    },
+    {
+      "posicao": 10,
+      "nome": "Madison",
+      "populacao": 28210,
+      "lat": 32.473884,
+      "lon": -90.130865,
+      "ano": 2024
+    },
+    {
+      "posicao": 11,
+      "nome": "Greenville",
+      "populacao": 27015,
+      "lat": 33.383461,
+      "lon": -91.052314,
+      "ano": 2024
+    },
+    {
+      "posicao": 12,
+      "nome": "Oxford",
+      "populacao": 26801,
+      "lat": 34.351262,
+      "lon": -89.536981,
+      "ano": 2024
+    },
+    {
+      "posicao": 13,
+      "nome": "Clinton",
+      "populacao": 26617,
+      "lat": 32.354443,
+      "lon": -90.341893,
+      "ano": 2024
+    },
+    {
+      "posicao": 14,
+      "nome": "Horn Lake",
+      "populacao": 26574,
+      "lat": 34.952081,
+      "lon": -90.049209,
+      "ano": 2024
+    },
+    {
+      "posicao": 15,
+      "nome": "Brandon",
+      "populacao": 25870,
+      "lat": 32.278093,
+      "lon": -89.990686,
+      "ano": 2024
+    },
+    {
+      "posicao": 16,
+      "nome": "Starkville",
+      "populacao": 25844,
+      "lat": 33.463261,
+      "lon": -88.827796,
+      "ano": 2024
+    },
+    {
+      "posicao": 17,
+      "nome": "Ridgeland",
+      "populacao": 24576,
+      "lat": 32.423676,
+      "lon": -90.161773,
+      "ano": 2024
+    },
+    {
+      "posicao": 18,
+      "nome": "Columbus",
+      "populacao": 22820,
+      "lat": 33.508208,
+      "lon": -88.407128,
+      "ano": 2024
+    },
+    {
+      "posicao": 19,
+      "nome": "Pascagoula",
+      "populacao": 21476,
+      "lat": 30.360067,
+      "lon": -88.556327,
+      "ano": 2024
+    },
+    {
+      "posicao": 20,
+      "nome": "Vicksburg",
+      "populacao": 20032,
+      "lat": 32.322004,
+      "lon": -90.881557,
+      "ano": 2024
+    },
+    {
+      "posicao": 21,
+      "nome": "Gautier",
+      "populacao": 19055,
+      "lat": 30.406214,
+      "lon": -88.659341,
+      "ano": 2024
+    },
+    {
+      "posicao": 22,
+      "nome": "Ocean Springs",
+      "populacao": 18954,
+      "lat": 30.402704,
+      "lon": -88.788647,
+      "ano": 2024
+    },
+    {
+      "posicao": 23,
+      "nome": "Hernando",
+      "populacao": 18542,
+      "lat": 34.849588,
+      "lon": -89.992401,
+      "ano": 2024
+    },
+    {
+      "posicao": 24,
+      "nome": "Laurel",
+      "populacao": 17508,
+      "lat": 31.691221,
+      "lon": -89.14829,
+      "ano": 2024
+    },
+    {
+      "posicao": 25,
+      "nome": "Long Beach",
+      "populacao": 17217,
+      "lat": 30.354468,
+      "lon": -89.162678,
+      "ano": 2024
+    },
+    {
+      "posicao": 26,
+      "nome": "Natchez",
+      "populacao": 14233,
+      "lat": 31.542438,
+      "lon": -91.385649,
+      "ano": 2024
+    },
+    {
+      "posicao": 27,
+      "nome": "Corinth",
+      "populacao": 14219,
+      "lat": 34.948353,
+      "lon": -88.513618,
+      "ano": 2024
+    },
+    {
+      "posicao": 28,
+      "nome": "Clarksdale",
+      "populacao": 13861,
+      "lat": 34.193796,
+      "lon": -90.568598,
+      "ano": 2024
+    },
+    {
+      "posicao": 29,
+      "nome": "Greenwood",
+      "populacao": 13627,
+      "lat": 33.51246,
+      "lon": -90.198963,
+      "ano": 2024
+    },
+    {
+      "posicao": 30,
+      "nome": "D'Iberville",
+      "populacao": 13399,
+      "lat": 30.443519,
+      "lon": -88.895358,
+      "ano": 2024
+    },
+    {
+      "posicao": 31,
+      "nome": "Byram",
+      "populacao": 12656,
+      "lat": 32.192137,
+      "lon": -90.286965,
+      "ano": 2024
+    },
+    {
+      "posicao": 32,
+      "nome": "Grenada",
+      "populacao": 12138,
+      "lat": 33.781445,
+      "lon": -89.811547,
+      "ano": 2024
+    },
+    {
+      "posicao": 33,
+      "nome": "Picayune",
+      "populacao": 12017,
+      "lat": 30.53082,
+      "lon": -89.670628,
+      "ano": 2024
+    },
+    {
+      "posicao": 34,
+      "nome": "Moss Point",
+      "populacao": 11791,
+      "lat": 30.425914,
+      "lon": -88.532733,
+      "ano": 2024
+    },
+    {
+      "posicao": 35,
+      "nome": "McComb",
+      "populacao": 11762,
+      "lat": 31.244474,
+      "lon": -90.471593,
+      "ano": 2024
+    },
+    {
+      "posicao": 36,
+      "nome": "Brookhaven",
+      "populacao": 11654,
+      "lat": 31.580567,
+      "lon": -90.443386,
+      "ano": 2024
+    },
+    {
+      "posicao": 37,
+      "nome": "Petal",
+      "populacao": 11538,
+      "lat": 31.34817,
+      "lon": -89.235131,
+      "ano": 2024
+    },
+    {
+      "posicao": 38,
+      "nome": "Flowood",
+      "populacao": 10853,
+      "lat": 32.336101,
+      "lon": -90.072874,
+      "ano": 2024
+    },
+    {
+      "posicao": 39,
+      "nome": "Canton",
+      "populacao": 10777,
+      "lat": 32.598419,
+      "lon": -90.032191,
+      "ano": 2024
+    },
+    {
+      "posicao": 40,
+      "nome": "Bay St. Louis",
+      "populacao": 10526,
+      "lat": 30.323448,
+      "lon": -89.35879,
+      "ano": 2024
+    },
+    {
+      "posicao": 41,
+      "nome": "Cleveland",
+      "populacao": 10183,
+      "lat": 33.744008,
+      "lon": -90.728476,
+      "ano": 2024
+    },
+    {
+      "posicao": 42,
+      "nome": "Yazoo City",
+      "populacao": 9913,
+      "lat": 32.862219,
+      "lon": -90.407996,
+      "ano": 2024
+    },
+    {
+      "posicao": 43,
+      "nome": "West Point",
+      "populacao": 9758,
+      "lat": 33.606236,
+      "lon": -88.657568,
+      "ano": 2024
+    },
+    {
+      "posicao": 44,
+      "nome": "Diamondhead",
+      "populacao": 9391,
+      "lat": 30.382065,
+      "lon": -89.35022,
+      "ano": 2024
+    },
+    {
+      "posicao": 45,
+      "nome": "Booneville",
+      "populacao": 9367,
+      "lat": 34.664418,
+      "lon": -88.567991,
+      "ano": 2024
+    },
+    {
+      "posicao": 46,
+      "nome": "Indianola",
+      "populacao": 8702,
+      "lat": 33.448896,
+      "lon": -90.643752,
+      "ano": 2024
+    },
+    {
+      "posicao": 47,
+      "nome": "Senatobia",
+      "populacao": 8428,
+      "lat": 34.60865,
+      "lon": -89.980994,
+      "ano": 2024
+    },
+    {
+      "posicao": 48,
+      "nome": "New Albany",
+      "populacao": 7729,
+      "lat": 34.492286,
+      "lon": -89.02172,
+      "ano": 2024
+    },
+    {
+      "posicao": 49,
+      "nome": "Richland",
+      "populacao": 7607,
+      "lat": 32.230413,
+      "lon": -90.159622,
+      "ano": 2024
+    },
+    {
+      "posicao": 50,
+      "nome": "Batesville",
+      "populacao": 7356,
+      "lat": 34.320982,
+      "lon": -89.924878,
+      "ano": 2024
+    }
+  ]
+}

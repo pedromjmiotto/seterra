@@ -1,0 +1,413 @@
+{
+  "estado": "Tennessee",
+  "fips": "47",
+  "fonte": {
+    "gazetteer": "Census Gazetteer 2024 (lugares)",
+    "populacao": "Census Bureau, estimativas de população 2024 (sub-est2024)",
+    "ano": 2024,
+    "licenca": "domínio público (EUA)"
+  },
+  "cidades": [
+    {
+      "posicao": 1,
+      "nome": "Nashville-Davidson metropolitan government (balance)",
+      "populacao": 704963,
+      "lat": 36.1718,
+      "lon": -86.785002,
+      "ano": 2024,
+      "especial": "parte de governo consolidado (balance)"
+    },
+    {
+      "posicao": 2,
+      "nome": "Memphis",
+      "populacao": 610919,
+      "lat": 35.109164,
+      "lon": -89.968511,
+      "ano": 2024
+    },
+    {
+      "posicao": 3,
+      "nome": "Knoxville",
+      "populacao": 198722,
+      "lat": 35.97068,
+      "lon": -83.94927,
+      "ano": 2024
+    },
+    {
+      "posicao": 4,
+      "nome": "Chattanooga",
+      "populacao": 191496,
+      "lat": 35.065958,
+      "lon": -85.248386,
+      "ano": 2024
+    },
+    {
+      "posicao": 5,
+      "nome": "Clarksville",
+      "populacao": 185690,
+      "lat": 36.56643,
+      "lon": -87.345216,
+      "ano": 2024
+    },
+    {
+      "posicao": 6,
+      "nome": "Murfreesboro",
+      "populacao": 168387,
+      "lat": 35.853915,
+      "lon": -86.421224,
+      "ano": 2024
+    },
+    {
+      "posicao": 7,
+      "nome": "Franklin",
+      "populacao": 89142,
+      "lat": 35.914025,
+      "lon": -86.852161,
+      "ano": 2024
+    },
+    {
+      "posicao": 8,
+      "nome": "Johnson City",
+      "populacao": 73635,
+      "lat": 36.342325,
+      "lon": -82.380915,
+      "ano": 2024
+    },
+    {
+      "posicao": 9,
+      "nome": "Jackson",
+      "populacao": 69303,
+      "lat": 35.65417,
+      "lon": -88.835335,
+      "ano": 2024
+    },
+    {
+      "posicao": 10,
+      "nome": "Hendersonville",
+      "populacao": 63947,
+      "lat": 36.307294,
+      "lon": -86.598891,
+      "ano": 2024
+    },
+    {
+      "posicao": 11,
+      "nome": "Smyrna",
+      "populacao": 60302,
+      "lat": 35.969019,
+      "lon": -86.528617,
+      "ano": 2024
+    },
+    {
+      "posicao": 12,
+      "nome": "Spring Hill",
+      "populacao": 59398,
+      "lat": 35.746621,
+      "lon": -86.916833,
+      "ano": 2024
+    },
+    {
+      "posicao": 13,
+      "nome": "Kingsport",
+      "populacao": 57109,
+      "lat": 36.51937,
+      "lon": -82.543393,
+      "ano": 2024
+    },
+    {
+      "posicao": 14,
+      "nome": "Bartlett",
+      "populacao": 56708,
+      "lat": 35.234169,
+      "lon": -89.820266,
+      "ano": 2024
+    },
+    {
+      "posicao": 15,
+      "nome": "Gallatin",
+      "populacao": 52489,
+      "lat": 36.381524,
+      "lon": -86.467021,
+      "ano": 2024
+    },
+    {
+      "posicao": 16,
+      "nome": "Collierville",
+      "populacao": 51951,
+      "lat": 35.048925,
+      "lon": -89.697076,
+      "ano": 2024
+    },
+    {
+      "posicao": 17,
+      "nome": "Lebanon",
+      "populacao": 51501,
+      "lat": 36.199381,
+      "lon": -86.344634,
+      "ano": 2024
+    },
+    {
+      "posicao": 18,
+      "nome": "Cleveland",
+      "populacao": 50232,
+      "lat": 35.180044,
+      "lon": -84.871288,
+      "ano": 2024
+    },
+    {
+      "posicao": 19,
+      "nome": "Columbia",
+      "populacao": 48812,
+      "lat": 35.625616,
+      "lon": -87.044232,
+      "ano": 2024
+    },
+    {
+      "posicao": 20,
+      "nome": "Brentwood",
+      "populacao": 45525,
+      "lat": 35.993904,
+      "lon": -86.770834,
+      "ano": 2024
+    },
+    {
+      "posicao": 21,
+      "nome": "Mount Juliet",
+      "populacao": 44066,
+      "lat": 36.1992,
+      "lon": -86.509489,
+      "ano": 2024
+    },
+    {
+      "posicao": 22,
+      "nome": "La Vergne",
+      "populacao": 41430,
+      "lat": 36.022237,
+      "lon": -86.559384,
+      "ano": 2024
+    },
+    {
+      "posicao": 23,
+      "nome": "Germantown",
+      "populacao": 40128,
+      "lat": 35.081957,
+      "lon": -89.782584,
+      "ano": 2024
+    },
+    {
+      "posicao": 24,
+      "nome": "Cookeville",
+      "populacao": 37102,
+      "lat": 36.146926,
+      "lon": -85.512653,
+      "ano": 2024
+    },
+    {
+      "posicao": 25,
+      "nome": "Oak Ridge",
+      "populacao": 34039,
+      "lat": 35.966483,
+      "lon": -84.290549,
+      "ano": 2024
+    },
+    {
+      "posicao": 26,
+      "nome": "Morristown",
+      "populacao": 32994,
+      "lat": 36.204351,
+      "lon": -83.300032,
+      "ano": 2024
+    },
+    {
+      "posicao": 27,
+      "nome": "Maryville",
+      "populacao": 32373,
+      "lat": 35.74781,
+      "lon": -83.980234,
+      "ano": 2024
+    },
+    {
+      "posicao": 28,
+      "nome": "Bristol",
+      "populacao": 27867,
+      "lat": 36.558549,
+      "lon": -82.217001,
+      "ano": 2024
+    },
+    {
+      "posicao": 29,
+      "nome": "Shelbyville",
+      "populacao": 25792,
+      "lat": 35.501473,
+      "lon": -86.451662,
+      "ano": 2024
+    },
+    {
+      "posicao": 30,
+      "nome": "Farragut",
+      "populacao": 25242,
+      "lat": 35.87618,
+      "lon": -84.180016,
+      "ano": 2024
+    },
+    {
+      "posicao": 31,
+      "nome": "East Ridge",
+      "populacao": 21970,
+      "lat": 34.997302,
+      "lon": -85.228507,
+      "ano": 2024
+    },
+    {
+      "posicao": 32,
+      "nome": "Tullahoma",
+      "populacao": 21035,
+      "lat": 35.373311,
+      "lon": -86.218277,
+      "ano": 2024
+    },
+    {
+      "posicao": 33,
+      "nome": "Springfield",
+      "populacao": 19842,
+      "lat": 36.493599,
+      "lon": -86.872209,
+      "ano": 2024
+    },
+    {
+      "posicao": 34,
+      "nome": "Sevierville",
+      "populacao": 18231,
+      "lat": 35.889691,
+      "lon": -83.579861,
+      "ano": 2024
+    },
+    {
+      "posicao": 35,
+      "nome": "Goodlettsville",
+      "populacao": 17433,
+      "lat": 36.33303,
+      "lon": -86.704229,
+      "ano": 2024
+    },
+    {
+      "posicao": 36,
+      "nome": "Dickson",
+      "populacao": 16878,
+      "lat": 36.06332,
+      "lon": -87.368842,
+      "ano": 2024
+    },
+    {
+      "posicao": 37,
+      "nome": "White House",
+      "populacao": 16463,
+      "lat": 36.464899,
+      "lon": -86.668477,
+      "ano": 2024
+    },
+    {
+      "posicao": 38,
+      "nome": "Greeneville",
+      "populacao": 15979,
+      "lat": 36.168016,
+      "lon": -82.819669,
+      "ano": 2024
+    },
+    {
+      "posicao": 39,
+      "nome": "Dyersburg",
+      "populacao": 15915,
+      "lat": 36.046823,
+      "lon": -89.37797,
+      "ano": 2024
+    },
+    {
+      "posicao": 40,
+      "nome": "Nolensville",
+      "populacao": 15809,
+      "lat": 35.957114,
+      "lon": -86.671921,
+      "ano": 2024
+    },
+    {
+      "posicao": 41,
+      "nome": "Arlington",
+      "populacao": 15550,
+      "lat": 35.252517,
+      "lon": -89.661149,
+      "ano": 2024
+    },
+    {
+      "posicao": 42,
+      "nome": "Athens",
+      "populacao": 15050,
+      "lat": 35.456809,
+      "lon": -84.604522,
+      "ano": 2024
+    },
+    {
+      "posicao": 43,
+      "nome": "Elizabethton",
+      "populacao": 14461,
+      "lat": 36.339572,
+      "lon": -82.2378,
+      "ano": 2024
+    },
+    {
+      "posicao": 44,
+      "nome": "Lakeland",
+      "populacao": 14416,
+      "lat": 35.26283,
+      "lon": -89.724981,
+      "ano": 2024
+    },
+    {
+      "posicao": 45,
+      "nome": "McMinnville",
+      "populacao": 14032,
+      "lat": 35.686302,
+      "lon": -85.781219,
+      "ano": 2024
+    },
+    {
+      "posicao": 46,
+      "nome": "Portland",
+      "populacao": 13651,
+      "lat": 36.597486,
+      "lon": -86.526621,
+      "ano": 2024
+    },
+    {
+      "posicao": 47,
+      "nome": "Alcoa",
+      "populacao": 13588,
+      "lat": 35.814762,
+      "lon": -83.968103,
+      "ano": 2024
+    },
+    {
+      "posicao": 48,
+      "nome": "Manchester",
+      "populacao": 13484,
+      "lat": 35.464125,
+      "lon": -86.072895,
+      "ano": 2024
+    },
+    {
+      "posicao": 49,
+      "nome": "Lewisburg",
+      "populacao": 13473,
+      "lat": 35.451575,
+      "lon": -86.79071,
+      "ano": 2024
+    },
+    {
+      "posicao": 50,
+      "nome": "Soddy-Daisy",
+      "populacao": 13430,
+      "lat": 35.261575,
+      "lon": -85.172121,
+      "ano": 2024
+    }
+  ]
+}

@@ -1,0 +1,412 @@
+{
+  "estado": "Florida",
+  "fips": "12",
+  "fonte": {
+    "gazetteer": "Census Gazetteer 2024 (lugares)",
+    "populacao": "Census Bureau, estimativas de população 2024 (sub-est2024)",
+    "ano": 2024,
+    "licenca": "domínio público (EUA)"
+  },
+  "cidades": [
+    {
+      "posicao": 1,
+      "nome": "Jacksonville",
+      "populacao": 1009833,
+      "lat": 30.336864,
+      "lon": -81.661603,
+      "ano": 2024
+    },
+    {
+      "posicao": 2,
+      "nome": "Miami",
+      "populacao": 487014,
+      "lat": 25.775163,
+      "lon": -80.208615,
+      "ano": 2024
+    },
+    {
+      "posicao": 3,
+      "nome": "Tampa",
+      "populacao": 414547,
+      "lat": 27.970086,
+      "lon": -82.479673,
+      "ano": 2024
+    },
+    {
+      "posicao": 4,
+      "nome": "Orlando",
+      "populacao": 334854,
+      "lat": 28.40865,
+      "lon": -81.254805,
+      "ano": 2024
+    },
+    {
+      "posicao": 5,
+      "nome": "St. Petersburg",
+      "populacao": 267102,
+      "lat": 27.762727,
+      "lon": -82.644131,
+      "ano": 2024
+    },
+    {
+      "posicao": 6,
+      "nome": "Port St. Lucie",
+      "populacao": 258575,
+      "lat": 27.280554,
+      "lon": -80.388261,
+      "ano": 2024
+    },
+    {
+      "posicao": 7,
+      "nome": "Hialeah",
+      "populacao": 235388,
+      "lat": 25.869941,
+      "lon": -80.302865,
+      "ano": 2024
+    },
+    {
+      "posicao": 8,
+      "nome": "Cape Coral",
+      "populacao": 233025,
+      "lat": 26.643192,
+      "lon": -81.997364,
+      "ano": 2024
+    },
+    {
+      "posicao": 9,
+      "nome": "Tallahassee",
+      "populacao": 205089,
+      "lat": 30.453529,
+      "lon": -84.252272,
+      "ano": 2024
+    },
+    {
+      "posicao": 10,
+      "nome": "Fort Lauderdale",
+      "populacao": 190641,
+      "lat": 26.141227,
+      "lon": -80.146731,
+      "ano": 2024
+    },
+    {
+      "posicao": 11,
+      "nome": "Pembroke Pines",
+      "populacao": 179326,
+      "lat": 26.014716,
+      "lon": -80.340171,
+      "ano": 2024
+    },
+    {
+      "posicao": 12,
+      "nome": "Hollywood",
+      "populacao": 159073,
+      "lat": 26.030967,
+      "lon": -80.164609,
+      "ano": 2024
+    },
+    {
+      "posicao": 13,
+      "nome": "Gainesville",
+      "populacao": 148720,
+      "lat": 29.679537,
+      "lon": -82.346793,
+      "ano": 2024
+    },
+    {
+      "posicao": 14,
+      "nome": "Miramar",
+      "populacao": 143242,
+      "lat": 25.972529,
+      "lon": -80.338582,
+      "ano": 2024
+    },
+    {
+      "posicao": 15,
+      "nome": "Palm Bay",
+      "populacao": 142023,
+      "lat": 27.954802,
+      "lon": -80.664962,
+      "ano": 2024
+    },
+    {
+      "posicao": 16,
+      "nome": "Coral Springs",
+      "populacao": 140808,
+      "lat": 26.270722,
+      "lon": -80.259301,
+      "ano": 2024
+    },
+    {
+      "posicao": 17,
+      "nome": "West Palm Beach",
+      "populacao": 127744,
+      "lat": 26.745114,
+      "lon": -80.127038,
+      "ano": 2024
+    },
+    {
+      "posicao": 18,
+      "nome": "Lakeland",
+      "populacao": 124990,
+      "lat": 28.055496,
+      "lon": -81.954772,
+      "ano": 2024
+    },
+    {
+      "posicao": 19,
+      "nome": "Pompano Beach",
+      "populacao": 118104,
+      "lat": 26.241622,
+      "lon": -80.133851,
+      "ano": 2024
+    },
+    {
+      "posicao": 20,
+      "nome": "Clearwater",
+      "populacao": 116811,
+      "lat": 27.979419,
+      "lon": -82.771256,
+      "ano": 2024
+    },
+    {
+      "posicao": 21,
+      "nome": "Miami Gardens",
+      "populacao": 116173,
+      "lat": 25.948892,
+      "lon": -80.243585,
+      "ano": 2024
+    },
+    {
+      "posicao": 22,
+      "nome": "Davie",
+      "populacao": 112052,
+      "lat": 26.079169,
+      "lon": -80.283013,
+      "ano": 2024
+    },
+    {
+      "posicao": 23,
+      "nome": "Palm Coast",
+      "populacao": 106729,
+      "lat": 29.536837,
+      "lon": -81.242627,
+      "ano": 2024
+    },
+    {
+      "posicao": 24,
+      "nome": "Boca Raton",
+      "populacao": 102238,
+      "lat": 26.37269,
+      "lon": -80.103711,
+      "ano": 2024
+    },
+    {
+      "posicao": 25,
+      "nome": "Plantation",
+      "populacao": 100694,
+      "lat": 26.125573,
+      "lon": -80.261818,
+      "ano": 2024
+    },
+    {
+      "posicao": 26,
+      "nome": "Deltona",
+      "populacao": 100513,
+      "lat": 28.905121,
+      "lon": -81.210978,
+      "ano": 2024
+    },
+    {
+      "posicao": 27,
+      "nome": "Sunrise",
+      "populacao": 100128,
+      "lat": 26.171601,
+      "lon": -80.261633,
+      "ano": 2024
+    },
+    {
+      "posicao": 28,
+      "nome": "Fort Myers",
+      "populacao": 99918,
+      "lat": 26.61982,
+      "lon": -81.831673,
+      "ano": 2024
+    },
+    {
+      "posicao": 29,
+      "nome": "North Port",
+      "populacao": 92875,
+      "lat": 27.058166,
+      "lon": -82.198044,
+      "ano": 2024
+    },
+    {
+      "posicao": 30,
+      "nome": "Deerfield Beach",
+      "populacao": 90507,
+      "lat": 26.311716,
+      "lon": -80.125378,
+      "ano": 2024
+    },
+    {
+      "posicao": 31,
+      "nome": "Melbourne",
+      "populacao": 87561,
+      "lat": 28.110438,
+      "lon": -80.662717,
+      "ano": 2024
+    },
+    {
+      "posicao": 32,
+      "nome": "Daytona Beach",
+      "populacao": 86015,
+      "lat": 29.19071,
+      "lon": -81.097083,
+      "ano": 2024
+    },
+    {
+      "posicao": 33,
+      "nome": "Homestead",
+      "populacao": 85796,
+      "lat": 25.466694,
+      "lon": -80.444342,
+      "ano": 2024
+    },
+    {
+      "posicao": 34,
+      "nome": "Kissimmee",
+      "populacao": 84756,
+      "lat": 28.30278,
+      "lon": -81.417831,
+      "ano": 2024
+    },
+    {
+      "posicao": 35,
+      "nome": "Doral",
+      "populacao": 83625,
+      "lat": 25.815956,
+      "lon": -80.357556,
+      "ano": 2024
+    },
+    {
+      "posicao": 36,
+      "nome": "Miami Beach",
+      "populacao": 83251,
+      "lat": 25.810596,
+      "lon": -80.148852,
+      "ano": 2024
+    },
+    {
+      "posicao": 37,
+      "nome": "Boynton Beach",
+      "populacao": 83095,
+      "lat": 26.528334,
+      "lon": -80.080722,
+      "ano": 2024
+    },
+    {
+      "posicao": 38,
+      "nome": "Largo",
+      "populacao": 82337,
+      "lat": 27.908685,
+      "lon": -82.774174,
+      "ano": 2024
+    },
+    {
+      "posicao": 39,
+      "nome": "Lauderhill",
+      "populacao": 76627,
+      "lat": 26.162225,
+      "lon": -80.224434,
+      "ano": 2024
+    },
+    {
+      "posicao": 40,
+      "nome": "Tamarac",
+      "populacao": 75147,
+      "lat": 26.203298,
+      "lon": -80.256032,
+      "ano": 2024
+    },
+    {
+      "posicao": 41,
+      "nome": "St. Cloud",
+      "populacao": 71036,
+      "lat": 28.235225,
+      "lon": -81.283958,
+      "ano": 2024
+    },
+    {
+      "posicao": 42,
+      "nome": "Weston",
+      "populacao": 70674,
+      "lat": 26.100391,
+      "lon": -80.402059,
+      "ano": 2024
+    },
+    {
+      "posicao": 43,
+      "nome": "Ocala",
+      "populacao": 70251,
+      "lat": 29.17751,
+      "lon": -82.151025,
+      "ano": 2024
+    },
+    {
+      "posicao": 44,
+      "nome": "Delray Beach",
+      "populacao": 70140,
+      "lat": 26.455903,
+      "lon": -80.09042,
+      "ano": 2024
+    },
+    {
+      "posicao": 45,
+      "nome": "Sanford",
+      "populacao": 66919,
+      "lat": 28.789425,
+      "lon": -81.275624,
+      "ano": 2024
+    },
+    {
+      "posicao": 46,
+      "nome": "Port Orange",
+      "populacao": 66556,
+      "lat": 29.113444,
+      "lon": -81.013223,
+      "ano": 2024
+    },
+    {
+      "posicao": 47,
+      "nome": "Palm Beach Gardens",
+      "populacao": 63284,
+      "lat": 26.848788,
+      "lon": -80.167124,
+      "ano": 2024
+    },
+    {
+      "posicao": 48,
+      "nome": "Wellington",
+      "populacao": 63258,
+      "lat": 26.648995,
+      "lon": -80.267208,
+      "ano": 2024
+    },
+    {
+      "posicao": 49,
+      "nome": "Jupiter",
+      "populacao": 62987,
+      "lat": 26.918551,
+      "lon": -80.11694,
+      "ano": 2024
+    },
+    {
+      "posicao": 50,
+      "nome": "Apopka",
+      "populacao": 62777,
+      "lat": 28.701701,
+      "lon": -81.531825,
+      "ano": 2024
+    }
+  ]
+}

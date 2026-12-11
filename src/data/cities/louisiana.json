@@ -1,0 +1,412 @@
+{
+  "estado": "Louisiana",
+  "fips": "22",
+  "fonte": {
+    "gazetteer": "Census Gazetteer 2024 (lugares)",
+    "populacao": "Census Bureau, estimativas de população 2024 (sub-est2024)",
+    "ano": 2024,
+    "licenca": "domínio público (EUA)"
+  },
+  "cidades": [
+    {
+      "posicao": 1,
+      "nome": "New Orleans",
+      "populacao": 362701,
+      "lat": 30.05342,
+      "lon": -89.934502,
+      "ano": 2024
+    },
+    {
+      "posicao": 2,
+      "nome": "Baton Rouge",
+      "populacao": 220907,
+      "lat": 30.440443,
+      "lon": -91.133166,
+      "ano": 2024
+    },
+    {
+      "posicao": 3,
+      "nome": "Shreveport",
+      "populacao": 176578,
+      "lat": 32.466879,
+      "lon": -93.792193,
+      "ano": 2024
+    },
+    {
+      "posicao": 4,
+      "nome": "Lafayette",
+      "populacao": 122280,
+      "lat": 30.2056,
+      "lon": -92.028058,
+      "ano": 2024
+    },
+    {
+      "posicao": 5,
+      "nome": "Lake Charles",
+      "populacao": 81157,
+      "lat": 30.19902,
+      "lon": -93.210835,
+      "ano": 2024
+    },
+    {
+      "posicao": 6,
+      "nome": "Kenner",
+      "populacao": 64650,
+      "lat": 30.010227,
+      "lon": -90.25482,
+      "ano": 2024
+    },
+    {
+      "posicao": 7,
+      "nome": "Bossier City",
+      "populacao": 63218,
+      "lat": 32.523674,
+      "lon": -93.655426,
+      "ano": 2024
+    },
+    {
+      "posicao": 8,
+      "nome": "Monroe",
+      "populacao": 46622,
+      "lat": 32.518986,
+      "lon": -92.07718,
+      "ano": 2024
+    },
+    {
+      "posicao": 9,
+      "nome": "Alexandria",
+      "populacao": 43133,
+      "lat": 31.293449,
+      "lon": -92.470189,
+      "ano": 2024
+    },
+    {
+      "posicao": 10,
+      "nome": "Houma",
+      "populacao": 31671,
+      "lat": 29.578681,
+      "lon": -90.708023,
+      "ano": 2024
+    },
+    {
+      "posicao": 11,
+      "nome": "Central",
+      "populacao": 30161,
+      "lat": 30.559305,
+      "lon": -91.035507,
+      "ano": 2024
+    },
+    {
+      "posicao": 12,
+      "nome": "Slidell",
+      "populacao": 28440,
+      "lat": 30.288913,
+      "lon": -89.782926,
+      "ano": 2024
+    },
+    {
+      "posicao": 13,
+      "nome": "New Iberia",
+      "populacao": 26849,
+      "lat": 30.005493,
+      "lon": -91.820307,
+      "ano": 2024
+    },
+    {
+      "posicao": 14,
+      "nome": "Hammond",
+      "populacao": 23426,
+      "lat": 30.50565,
+      "lon": -90.456493,
+      "ano": 2024
+    },
+    {
+      "posicao": 15,
+      "nome": "Ruston",
+      "populacao": 22330,
+      "lat": 32.532986,
+      "lon": -92.635327,
+      "ano": 2024
+    },
+    {
+      "posicao": 16,
+      "nome": "Sulphur",
+      "populacao": 20572,
+      "lat": 30.229792,
+      "lon": -93.356343,
+      "ano": 2024
+    },
+    {
+      "posicao": 17,
+      "nome": "Zachary",
+      "populacao": 20370,
+      "lat": 30.664377,
+      "lon": -91.165778,
+      "ano": 2024
+    },
+    {
+      "posicao": 18,
+      "nome": "Youngsville",
+      "populacao": 19038,
+      "lat": 30.095751,
+      "lon": -91.996506,
+      "ano": 2024
+    },
+    {
+      "posicao": 19,
+      "nome": "Gretna",
+      "populacao": 17185,
+      "lat": 29.910946,
+      "lon": -90.051721,
+      "ano": 2024
+    },
+    {
+      "posicao": 20,
+      "nome": "Natchitoches",
+      "populacao": 17165,
+      "lat": 31.734775,
+      "lon": -93.100942,
+      "ano": 2024
+    },
+    {
+      "posicao": 21,
+      "nome": "Thibodaux",
+      "populacao": 15569,
+      "lat": 29.794874,
+      "lon": -90.814578,
+      "ano": 2024
+    },
+    {
+      "posicao": 22,
+      "nome": "Broussard",
+      "populacao": 15312,
+      "lat": 30.137444,
+      "lon": -91.95583,
+      "ano": 2024
+    },
+    {
+      "posicao": 23,
+      "nome": "Opelousas",
+      "populacao": 15176,
+      "lat": 30.524897,
+      "lon": -92.081654,
+      "ano": 2024
+    },
+    {
+      "posicao": 24,
+      "nome": "Pineville",
+      "populacao": 13966,
+      "lat": 31.342926,
+      "lon": -92.40893,
+      "ano": 2024
+    },
+    {
+      "posicao": 25,
+      "nome": "Gonzales",
+      "populacao": 13837,
+      "lat": 30.212739,
+      "lon": -90.922402,
+      "ano": 2024
+    },
+    {
+      "posicao": 26,
+      "nome": "Mandeville",
+      "populacao": 12973,
+      "lat": 30.376735,
+      "lon": -90.101067,
+      "ano": 2024
+    },
+    {
+      "posicao": 27,
+      "nome": "Carencro",
+      "populacao": 12883,
+      "lat": 30.312561,
+      "lon": -92.038706,
+      "ano": 2024
+    },
+    {
+      "posicao": 28,
+      "nome": "West Monroe",
+      "populacao": 12476,
+      "lat": 32.51234,
+      "lon": -92.15107,
+      "ano": 2024
+    },
+    {
+      "posicao": 29,
+      "nome": "Baker",
+      "populacao": 12147,
+      "lat": 30.583197,
+      "lon": -91.158179,
+      "ano": 2024
+    },
+    {
+      "posicao": 30,
+      "nome": "Covington",
+      "populacao": 11686,
+      "lat": 30.480184,
+      "lon": -90.111826,
+      "ano": 2024
+    },
+    {
+      "posicao": 31,
+      "nome": "Crowley",
+      "populacao": 11216,
+      "lat": 30.217897,
+      "lon": -92.37484,
+      "ano": 2024
+    },
+    {
+      "posicao": 32,
+      "nome": "Minden",
+      "populacao": 11195,
+      "lat": 32.619146,
+      "lon": -93.272754,
+      "ano": 2024
+    },
+    {
+      "posicao": 33,
+      "nome": "Abbeville",
+      "populacao": 10902,
+      "lat": 29.975395,
+      "lon": -92.127157,
+      "ano": 2024
+    },
+    {
+      "posicao": 34,
+      "nome": "Morgan City",
+      "populacao": 10813,
+      "lat": 29.710332,
+      "lon": -91.191542,
+      "ano": 2024
+    },
+    {
+      "posicao": 35,
+      "nome": "Bogalusa",
+      "populacao": 10367,
+      "lat": 30.775378,
+      "lon": -89.86166,
+      "ano": 2024
+    },
+    {
+      "posicao": 36,
+      "nome": "DeRidder",
+      "populacao": 9508,
+      "lat": 30.845003,
+      "lon": -93.2952,
+      "ano": 2024
+    },
+    {
+      "posicao": 37,
+      "nome": "Scott",
+      "populacao": 9468,
+      "lat": 30.23982,
+      "lon": -92.094826,
+      "ano": 2024
+    },
+    {
+      "posicao": 38,
+      "nome": "Denham Springs",
+      "populacao": 9321,
+      "lat": 30.474329,
+      "lon": -90.959027,
+      "ano": 2024
+    },
+    {
+      "posicao": 39,
+      "nome": "Jennings",
+      "populacao": 9280,
+      "lat": 30.223978,
+      "lon": -92.658295,
+      "ano": 2024
+    },
+    {
+      "posicao": 40,
+      "nome": "Eunice",
+      "populacao": 9044,
+      "lat": 30.490429,
+      "lon": -92.419064,
+      "ano": 2024
+    },
+    {
+      "posicao": 41,
+      "nome": "Bastrop",
+      "populacao": 8922,
+      "lat": 32.774858,
+      "lon": -91.907756,
+      "ano": 2024
+    },
+    {
+      "posicao": 42,
+      "nome": "Harahan",
+      "populacao": 8819,
+      "lat": 29.936366,
+      "lon": -90.202659,
+      "ano": 2024
+    },
+    {
+      "posicao": 43,
+      "nome": "Westwego",
+      "populacao": 8231,
+      "lat": 29.905363,
+      "lon": -90.143545,
+      "ano": 2024
+    },
+    {
+      "posicao": 44,
+      "nome": "Ponchatoula",
+      "populacao": 7735,
+      "lat": 30.440598,
+      "lon": -90.442791,
+      "ano": 2024
+    },
+    {
+      "posicao": 45,
+      "nome": "Breaux Bridge",
+      "populacao": 7582,
+      "lat": 30.283099,
+      "lon": -91.905919,
+      "ano": 2024
+    },
+    {
+      "posicao": 46,
+      "nome": "Addis",
+      "populacao": 7538,
+      "lat": 30.369535,
+      "lon": -91.263648,
+      "ano": 2024
+    },
+    {
+      "posicao": 47,
+      "nome": "Rayne",
+      "populacao": 6983,
+      "lat": 30.240513,
+      "lon": -92.267335,
+      "ano": 2024
+    },
+    {
+      "posicao": 48,
+      "nome": "Donaldsonville",
+      "populacao": 6945,
+      "lat": 30.095069,
+      "lon": -90.992544,
+      "ano": 2024
+    },
+    {
+      "posicao": 49,
+      "nome": "St. Gabriel",
+      "populacao": 6857,
+      "lat": 30.255202,
+      "lon": -91.100363,
+      "ano": 2024
+    },
+    {
+      "posicao": 50,
+      "nome": "Oakdale",
+      "populacao": 6490,
+      "lat": 30.816418,
+      "lon": -92.655855,
+      "ano": 2024
+    }
+  ]
+}

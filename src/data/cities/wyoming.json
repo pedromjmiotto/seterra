@@ -1,0 +1,412 @@
+{
+  "estado": "Wyoming",
+  "fips": "56",
+  "fonte": {
+    "gazetteer": "Census Gazetteer 2024 (lugares)",
+    "populacao": "Census Bureau, estimativas de população 2024 (sub-est2024)",
+    "ano": 2024,
+    "licenca": "domínio público (EUA)"
+  },
+  "cidades": [
+    {
+      "posicao": 1,
+      "nome": "Cheyenne",
+      "populacao": 65704,
+      "lat": 41.128702,
+      "lon": -104.790778,
+      "ano": 2024
+    },
+    {
+      "posicao": 2,
+      "nome": "Casper",
+      "populacao": 58823,
+      "lat": 42.84212,
+      "lon": -106.321282,
+      "ano": 2024
+    },
+    {
+      "posicao": 3,
+      "nome": "Gillette",
+      "populacao": 33846,
+      "lat": 44.27258,
+      "lon": -105.498936,
+      "ano": 2024
+    },
+    {
+      "posicao": 4,
+      "nome": "Laramie",
+      "populacao": 32957,
+      "lat": 41.305955,
+      "lon": -105.608637,
+      "ano": 2024
+    },
+    {
+      "posicao": 5,
+      "nome": "Rock Springs",
+      "populacao": 22967,
+      "lat": 41.594705,
+      "lon": -109.220921,
+      "ano": 2024
+    },
+    {
+      "posicao": 6,
+      "nome": "Sheridan",
+      "populacao": 19813,
+      "lat": 44.796219,
+      "lon": -106.964166,
+      "ano": 2024
+    },
+    {
+      "posicao": 7,
+      "nome": "Evanston",
+      "populacao": 11691,
+      "lat": 41.260088,
+      "lon": -110.963739,
+      "ano": 2024
+    },
+    {
+      "posicao": 8,
+      "nome": "Green River",
+      "populacao": 11474,
+      "lat": 41.512922,
+      "lon": -109.470796,
+      "ano": 2024
+    },
+    {
+      "posicao": 9,
+      "nome": "Riverton",
+      "populacao": 10953,
+      "lat": 43.026256,
+      "lon": -108.381303,
+      "ano": 2024
+    },
+    {
+      "posicao": 10,
+      "nome": "Jackson",
+      "populacao": 10680,
+      "lat": 43.471936,
+      "lon": -110.775267,
+      "ano": 2024
+    },
+    {
+      "posicao": 11,
+      "nome": "Cody",
+      "populacao": 10391,
+      "lat": 44.521242,
+      "lon": -109.057469,
+      "ano": 2024
+    },
+    {
+      "posicao": 12,
+      "nome": "Rawlins",
+      "populacao": 7952,
+      "lat": 41.78513,
+      "lon": -107.224653,
+      "ano": 2024
+    },
+    {
+      "posicao": 13,
+      "nome": "Lander",
+      "populacao": 7451,
+      "lat": 42.830959,
+      "lon": -108.730563,
+      "ano": 2024
+    },
+    {
+      "posicao": 14,
+      "nome": "Powell",
+      "populacao": 6551,
+      "lat": 44.761783,
+      "lon": -108.757581,
+      "ano": 2024
+    },
+    {
+      "posicao": 15,
+      "nome": "Douglas",
+      "populacao": 6442,
+      "lat": 42.754773,
+      "lon": -105.397802,
+      "ano": 2024
+    },
+    {
+      "posicao": 16,
+      "nome": "Torrington",
+      "populacao": 6211,
+      "lat": 42.06505,
+      "lon": -104.173528,
+      "ano": 2024
+    },
+    {
+      "posicao": 17,
+      "nome": "Worland",
+      "populacao": 4765,
+      "lat": 44.020402,
+      "lon": -107.961653,
+      "ano": 2024
+    },
+    {
+      "posicao": 18,
+      "nome": "Buffalo",
+      "populacao": 4655,
+      "lat": 44.338545,
+      "lon": -106.715344,
+      "ano": 2024
+    },
+    {
+      "posicao": 19,
+      "nome": "Mills",
+      "populacao": 4584,
+      "lat": 42.849882,
+      "lon": -106.39083,
+      "ano": 2024
+    },
+    {
+      "posicao": 20,
+      "nome": "Wheatland",
+      "populacao": 3475,
+      "lat": 42.051706,
+      "lon": -104.959472,
+      "ano": 2024
+    },
+    {
+      "posicao": 21,
+      "nome": "Newcastle",
+      "populacao": 3354,
+      "lat": 43.850271,
+      "lon": -104.196487,
+      "ano": 2024
+    },
+    {
+      "posicao": 22,
+      "nome": "Bar Nunn",
+      "populacao": 3019,
+      "lat": 42.921992,
+      "lon": -106.347429,
+      "ano": 2024
+    },
+    {
+      "posicao": 23,
+      "nome": "Evansville",
+      "populacao": 2837,
+      "lat": 42.875985,
+      "lon": -106.26775,
+      "ano": 2024
+    },
+    {
+      "posicao": 24,
+      "nome": "Thermopolis",
+      "populacao": 2748,
+      "lat": 43.647615,
+      "lon": -108.214538,
+      "ano": 2024
+    },
+    {
+      "posicao": 25,
+      "nome": "Glenrock",
+      "populacao": 2412,
+      "lat": 42.856473,
+      "lon": -105.862355,
+      "ano": 2024
+    },
+    {
+      "posicao": 26,
+      "nome": "Kemmerer",
+      "populacao": 2378,
+      "lat": 41.778484,
+      "lon": -110.552817,
+      "ano": 2024
+    },
+    {
+      "posicao": 27,
+      "nome": "Lovell",
+      "populacao": 2366,
+      "lat": 44.835801,
+      "lon": -108.391889,
+      "ano": 2024
+    },
+    {
+      "posicao": 28,
+      "nome": "Afton",
+      "populacao": 2280,
+      "lat": 42.72634,
+      "lon": -110.932032,
+      "ano": 2024
+    },
+    {
+      "posicao": 29,
+      "nome": "Lyman",
+      "populacao": 2191,
+      "lat": 41.32754,
+      "lon": -110.297449,
+      "ano": 2024
+    },
+    {
+      "posicao": 30,
+      "nome": "Star Valley Ranch",
+      "populacao": 2041,
+      "lat": 42.979688,
+      "lon": -110.963521,
+      "ano": 2024
+    },
+    {
+      "posicao": 31,
+      "nome": "Pinedale",
+      "populacao": 2005,
+      "lat": 42.867585,
+      "lon": -109.870527,
+      "ano": 2024
+    },
+    {
+      "posicao": 32,
+      "nome": "Saratoga",
+      "populacao": 1760,
+      "lat": 41.452392,
+      "lon": -106.81173,
+      "ano": 2024
+    },
+    {
+      "posicao": 33,
+      "nome": "Greybull",
+      "populacao": 1715,
+      "lat": 44.486533,
+      "lon": -108.055744,
+      "ano": 2024
+    },
+    {
+      "posicao": 34,
+      "nome": "Wright",
+      "populacao": 1660,
+      "lat": 43.749153,
+      "lon": -105.494834,
+      "ano": 2024
+    },
+    {
+      "posicao": 35,
+      "nome": "Lusk",
+      "populacao": 1401,
+      "lat": 42.761259,
+      "lon": -104.458403,
+      "ano": 2024
+    },
+    {
+      "posicao": 36,
+      "nome": "Alpine",
+      "populacao": 1360,
+      "lat": 43.160393,
+      "lon": -111.014752,
+      "ano": 2024
+    },
+    {
+      "posicao": 37,
+      "nome": "Basin",
+      "populacao": 1337,
+      "lat": 44.380564,
+      "lon": -108.047094,
+      "ano": 2024
+    },
+    {
+      "posicao": 38,
+      "nome": "Mountain View",
+      "populacao": 1268,
+      "lat": 41.272351,
+      "lon": -110.334073,
+      "ano": 2024
+    },
+    {
+      "posicao": 39,
+      "nome": "Ranchester",
+      "populacao": 1176,
+      "lat": 44.9076,
+      "lon": -107.167323,
+      "ano": 2024
+    },
+    {
+      "posicao": 40,
+      "nome": "Sundance",
+      "populacao": 1123,
+      "lat": 44.404823,
+      "lon": -104.366209,
+      "ano": 2024
+    },
+    {
+      "posicao": 41,
+      "nome": "Pine Bluffs",
+      "populacao": 1111,
+      "lat": 41.180212,
+      "lon": -104.074782,
+      "ano": 2024
+    },
+    {
+      "posicao": 42,
+      "nome": "Guernsey",
+      "populacao": 1094,
+      "lat": 42.264791,
+      "lon": -104.742889,
+      "ano": 2024
+    },
+    {
+      "posicao": 43,
+      "nome": "Moorcroft",
+      "populacao": 1025,
+      "lat": 44.264483,
+      "lon": -104.947564,
+      "ano": 2024
+    },
+    {
+      "posicao": 44,
+      "nome": "Dubois",
+      "populacao": 989,
+      "lat": 43.545964,
+      "lon": -109.647628,
+      "ano": 2024
+    },
+    {
+      "posicao": 45,
+      "nome": "Upton",
+      "populacao": 900,
+      "lat": 44.104017,
+      "lon": -104.636538,
+      "ano": 2024
+    },
+    {
+      "posicao": 46,
+      "nome": "Cowley",
+      "populacao": 859,
+      "lat": 44.883452,
+      "lon": -108.469272,
+      "ano": 2024
+    },
+    {
+      "posicao": 47,
+      "nome": "Marbleton",
+      "populacao": 845,
+      "lat": 42.557414,
+      "lon": -110.100459,
+      "ano": 2024
+    },
+    {
+      "posicao": 48,
+      "nome": "Dayton",
+      "populacao": 829,
+      "lat": 44.873351,
+      "lon": -107.262432,
+      "ano": 2024
+    },
+    {
+      "posicao": 49,
+      "nome": "Hanna",
+      "populacao": 660,
+      "lat": 41.869797,
+      "lon": -106.559644,
+      "ano": 2024
+    },
+    {
+      "posicao": 50,
+      "nome": "Byron",
+      "populacao": 577,
+      "lat": 44.796737,
+      "lon": -108.508463,
+      "ano": 2024
+    }
+  ]
+}

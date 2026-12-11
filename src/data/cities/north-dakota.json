@@ -1,0 +1,412 @@
+{
+  "estado": "North Dakota",
+  "fips": "38",
+  "fonte": {
+    "gazetteer": "Census Gazetteer 2024 (lugares)",
+    "populacao": "Census Bureau, estimativas de população 2024 (sub-est2024)",
+    "ano": 2024,
+    "licenca": "domínio público (EUA)"
+  },
+  "cidades": [
+    {
+      "posicao": 1,
+      "nome": "Fargo",
+      "populacao": 136285,
+      "lat": 46.8647,
+      "lon": -96.82908,
+      "ano": 2024
+    },
+    {
+      "posicao": 2,
+      "nome": "Bismarck",
+      "populacao": 77772,
+      "lat": 46.814583,
+      "lon": -100.770089,
+      "ano": 2024
+    },
+    {
+      "posicao": 3,
+      "nome": "Grand Forks",
+      "populacao": 59845,
+      "lat": 47.919595,
+      "lon": -97.087328,
+      "ano": 2024
+    },
+    {
+      "posicao": 4,
+      "nome": "Minot",
+      "populacao": 47440,
+      "lat": 48.236125,
+      "lon": -101.277533,
+      "ano": 2024
+    },
+    {
+      "posicao": 5,
+      "nome": "West Fargo",
+      "populacao": 41027,
+      "lat": 46.85638,
+      "lon": -96.904809,
+      "ano": 2024
+    },
+    {
+      "posicao": 6,
+      "nome": "Williston",
+      "populacao": 28821,
+      "lat": 48.189496,
+      "lon": -103.649117,
+      "ano": 2024
+    },
+    {
+      "posicao": 7,
+      "nome": "Dickinson",
+      "populacao": 25695,
+      "lat": 46.89278,
+      "lon": -102.79596,
+      "ano": 2024
+    },
+    {
+      "posicao": 8,
+      "nome": "Mandan",
+      "populacao": 24788,
+      "lat": 46.829484,
+      "lon": -100.88706,
+      "ano": 2024
+    },
+    {
+      "posicao": 9,
+      "nome": "Jamestown",
+      "populacao": 15789,
+      "lat": 46.905851,
+      "lon": -98.693579,
+      "ano": 2024
+    },
+    {
+      "posicao": 10,
+      "nome": "Wahpeton",
+      "populacao": 8115,
+      "lat": 46.272083,
+      "lon": -96.612203,
+      "ano": 2024
+    },
+    {
+      "posicao": 11,
+      "nome": "Devils Lake",
+      "populacao": 7314,
+      "lat": 48.112578,
+      "lon": -98.874762,
+      "ano": 2024
+    },
+    {
+      "posicao": 12,
+      "nome": "Valley City",
+      "populacao": 6580,
+      "lat": 46.922573,
+      "lon": -98.004137,
+      "ano": 2024
+    },
+    {
+      "posicao": 13,
+      "nome": "Horace",
+      "populacao": 6286,
+      "lat": 46.75695,
+      "lon": -96.911325,
+      "ano": 2024
+    },
+    {
+      "posicao": 14,
+      "nome": "Watford City",
+      "populacao": 6207,
+      "lat": 47.801492,
+      "lon": -103.266731,
+      "ano": 2024
+    },
+    {
+      "posicao": 15,
+      "nome": "Lincoln",
+      "populacao": 4502,
+      "lat": 46.768934,
+      "lon": -100.697738,
+      "ano": 2024
+    },
+    {
+      "posicao": 16,
+      "nome": "Grafton",
+      "populacao": 4027,
+      "lat": 48.41391,
+      "lon": -97.406164,
+      "ano": 2024
+    },
+    {
+      "posicao": 17,
+      "nome": "Beulah",
+      "populacao": 3047,
+      "lat": 47.266826,
+      "lon": -101.770684,
+      "ano": 2024
+    },
+    {
+      "posicao": 18,
+      "nome": "New Town",
+      "populacao": 2735,
+      "lat": 47.989075,
+      "lon": -102.488305,
+      "ano": 2024
+    },
+    {
+      "posicao": 19,
+      "nome": "Casselton",
+      "populacao": 2486,
+      "lat": 46.896365,
+      "lon": -97.212604,
+      "ano": 2024
+    },
+    {
+      "posicao": 20,
+      "nome": "Rugby",
+      "populacao": 2422,
+      "lat": 48.365422,
+      "lon": -99.990223,
+      "ano": 2024
+    },
+    {
+      "posicao": 21,
+      "nome": "Hazen",
+      "populacao": 2288,
+      "lat": 47.298417,
+      "lon": -101.624823,
+      "ano": 2024
+    },
+    {
+      "posicao": 22,
+      "nome": "Stanley",
+      "populacao": 2214,
+      "lat": 48.313784,
+      "lon": -102.397321,
+      "ano": 2024
+    },
+    {
+      "posicao": 23,
+      "nome": "Bottineau",
+      "populacao": 2194,
+      "lat": 48.824799,
+      "lon": -100.442522,
+      "ano": 2024
+    },
+    {
+      "posicao": 24,
+      "nome": "Tioga",
+      "populacao": 2177,
+      "lat": 48.394617,
+      "lon": -102.94349,
+      "ano": 2024
+    },
+    {
+      "posicao": 25,
+      "nome": "Lisbon",
+      "populacao": 2175,
+      "lat": 46.438986,
+      "lon": -97.684415,
+      "ano": 2024
+    },
+    {
+      "posicao": 26,
+      "nome": "Carrington",
+      "populacao": 2019,
+      "lat": 47.452851,
+      "lon": -99.131033,
+      "ano": 2024
+    },
+    {
+      "posicao": 27,
+      "nome": "Langdon",
+      "populacao": 1841,
+      "lat": 48.762209,
+      "lon": -98.375265,
+      "ano": 2024
+    },
+    {
+      "posicao": 28,
+      "nome": "Mayville",
+      "populacao": 1820,
+      "lat": 47.498184,
+      "lon": -97.326354,
+      "ano": 2024
+    },
+    {
+      "posicao": 29,
+      "nome": "Oakes",
+      "populacao": 1777,
+      "lat": 46.139704,
+      "lon": -98.087123,
+      "ano": 2024
+    },
+    {
+      "posicao": 30,
+      "nome": "Hillsboro",
+      "populacao": 1661,
+      "lat": 47.402972,
+      "lon": -97.063463,
+      "ano": 2024
+    },
+    {
+      "posicao": 31,
+      "nome": "Harvey",
+      "populacao": 1564,
+      "lat": 47.778228,
+      "lon": -99.930691,
+      "ano": 2024
+    },
+    {
+      "posicao": 32,
+      "nome": "Mapleton",
+      "populacao": 1476,
+      "lat": 46.891531,
+      "lon": -97.053257,
+      "ano": 2024
+    },
+    {
+      "posicao": 33,
+      "nome": "Garrison",
+      "populacao": 1465,
+      "lat": 47.653206,
+      "lon": -101.421914,
+      "ano": 2024
+    },
+    {
+      "posicao": 34,
+      "nome": "Surrey",
+      "populacao": 1434,
+      "lat": 48.242966,
+      "lon": -101.12833,
+      "ano": 2024
+    },
+    {
+      "posicao": 35,
+      "nome": "Bowman",
+      "populacao": 1416,
+      "lat": 46.184324,
+      "lon": -103.402946,
+      "ano": 2024
+    },
+    {
+      "posicao": 36,
+      "nome": "Park River",
+      "populacao": 1369,
+      "lat": 48.391059,
+      "lon": -97.742678,
+      "ano": 2024
+    },
+    {
+      "posicao": 37,
+      "nome": "Burlington",
+      "populacao": 1334,
+      "lat": 48.257173,
+      "lon": -101.41455,
+      "ano": 2024
+    },
+    {
+      "posicao": 38,
+      "nome": "New Rockford",
+      "populacao": 1334,
+      "lat": 47.679617,
+      "lon": -99.137698,
+      "ano": 2024
+    },
+    {
+      "posicao": 39,
+      "nome": "Washburn",
+      "populacao": 1275,
+      "lat": 47.294045,
+      "lon": -101.027796,
+      "ano": 2024
+    },
+    {
+      "posicao": 40,
+      "nome": "Larimore",
+      "populacao": 1239,
+      "lat": 47.909065,
+      "lon": -97.627004,
+      "ano": 2024
+    },
+    {
+      "posicao": 41,
+      "nome": "Cavalier",
+      "populacao": 1220,
+      "lat": 48.794019,
+      "lon": -97.622647,
+      "ano": 2024
+    },
+    {
+      "posicao": 42,
+      "nome": "Rolla",
+      "populacao": 1157,
+      "lat": 48.843618,
+      "lon": -99.609353,
+      "ano": 2024
+    },
+    {
+      "posicao": 43,
+      "nome": "Ellendale",
+      "populacao": 1139,
+      "lat": 46.004354,
+      "lon": -98.525354,
+      "ano": 2024
+    },
+    {
+      "posicao": 44,
+      "nome": "Thompson",
+      "populacao": 1091,
+      "lat": 47.774612,
+      "lon": -97.104357,
+      "ano": 2024
+    },
+    {
+      "posicao": 45,
+      "nome": "New Salem",
+      "populacao": 1068,
+      "lat": 46.84305,
+      "lon": -101.417941,
+      "ano": 2024
+    },
+    {
+      "posicao": 46,
+      "nome": "Cando",
+      "populacao": 1061,
+      "lat": 48.487411,
+      "lon": -99.202916,
+      "ano": 2024
+    },
+    {
+      "posicao": 47,
+      "nome": "Hettinger",
+      "populacao": 1058,
+      "lat": 46.003521,
+      "lon": -102.634613,
+      "ano": 2024
+    },
+    {
+      "posicao": 48,
+      "nome": "Velva",
+      "populacao": 1054,
+      "lat": 48.058193,
+      "lon": -100.932887,
+      "ano": 2024
+    },
+    {
+      "posicao": 49,
+      "nome": "Linton",
+      "populacao": 1040,
+      "lat": 46.268675,
+      "lon": -100.232894,
+      "ano": 2024
+    },
+    {
+      "posicao": 50,
+      "nome": "Crosby",
+      "populacao": 1034,
+      "lat": 48.916167,
+      "lon": -103.296622,
+      "ano": 2024
+    }
+  ]
+}

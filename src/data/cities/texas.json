@@ -1,0 +1,412 @@
+{
+  "estado": "Texas",
+  "fips": "48",
+  "fonte": {
+    "gazetteer": "Census Gazetteer 2024 (lugares)",
+    "populacao": "Census Bureau, estimativas de população 2024 (sub-est2024)",
+    "ano": 2024,
+    "licenca": "domínio público (EUA)"
+  },
+  "cidades": [
+    {
+      "posicao": 1,
+      "nome": "Houston",
+      "populacao": 2390125,
+      "lat": 29.785743,
+      "lon": -95.388806,
+      "ano": 2024
+    },
+    {
+      "posicao": 2,
+      "nome": "San Antonio",
+      "populacao": 1526656,
+      "lat": 29.462809,
+      "lon": -98.524635,
+      "ano": 2024
+    },
+    {
+      "posicao": 3,
+      "nome": "Dallas",
+      "populacao": 1326087,
+      "lat": 32.793333,
+      "lon": -96.766513,
+      "ano": 2024
+    },
+    {
+      "posicao": 4,
+      "nome": "Fort Worth",
+      "populacao": 1008106,
+      "lat": 32.781954,
+      "lon": -97.348573,
+      "ano": 2024
+    },
+    {
+      "posicao": 5,
+      "nome": "Austin",
+      "populacao": 993588,
+      "lat": 30.298622,
+      "lon": -97.754134,
+      "ano": 2024
+    },
+    {
+      "posicao": 6,
+      "nome": "El Paso",
+      "populacao": 681723,
+      "lat": 31.84778,
+      "lon": -106.431106,
+      "ano": 2024
+    },
+    {
+      "posicao": 7,
+      "nome": "Arlington",
+      "populacao": 403672,
+      "lat": 32.700708,
+      "lon": -97.124691,
+      "ano": 2024
+    },
+    {
+      "posicao": 8,
+      "nome": "Corpus Christi",
+      "populacao": 317317,
+      "lat": 27.754252,
+      "lon": -97.173385,
+      "ano": 2024
+    },
+    {
+      "posicao": 9,
+      "nome": "Plano",
+      "populacao": 293286,
+      "lat": 33.050769,
+      "lon": -96.747944,
+      "ano": 2024
+    },
+    {
+      "posicao": 10,
+      "nome": "Lubbock",
+      "populacao": 272086,
+      "lat": 33.561901,
+      "lon": -101.888883,
+      "ano": 2024
+    },
+    {
+      "posicao": 11,
+      "nome": "Laredo",
+      "populacao": 261260,
+      "lat": 27.560379,
+      "lon": -99.489181,
+      "ano": 2024
+    },
+    {
+      "posicao": 12,
+      "nome": "Irving",
+      "populacao": 258060,
+      "lat": 32.857748,
+      "lon": -96.970022,
+      "ano": 2024
+    },
+    {
+      "posicao": 13,
+      "nome": "Garland",
+      "populacao": 250431,
+      "lat": 32.909826,
+      "lon": -96.630334,
+      "ano": 2024
+    },
+    {
+      "posicao": 14,
+      "nome": "Frisco",
+      "populacao": 235208,
+      "lat": 33.155427,
+      "lon": -96.822596,
+      "ano": 2024
+    },
+    {
+      "posicao": 15,
+      "nome": "McKinney",
+      "populacao": 227526,
+      "lat": 33.201125,
+      "lon": -96.664161,
+      "ano": 2024
+    },
+    {
+      "posicao": 16,
+      "nome": "Grand Prairie",
+      "populacao": 207331,
+      "lat": 32.686108,
+      "lon": -97.020804,
+      "ano": 2024
+    },
+    {
+      "posicao": 17,
+      "nome": "Amarillo",
+      "populacao": 203729,
+      "lat": 35.198064,
+      "lon": -101.833107,
+      "ano": 2024
+    },
+    {
+      "posicao": 18,
+      "nome": "Brownsville",
+      "populacao": 191967,
+      "lat": 25.995689,
+      "lon": -97.450848,
+      "ano": 2024
+    },
+    {
+      "posicao": 19,
+      "nome": "Denton",
+      "populacao": 165998,
+      "lat": 33.217449,
+      "lon": -97.141346,
+      "ano": 2024
+    },
+    {
+      "posicao": 20,
+      "nome": "Killeen",
+      "populacao": 160616,
+      "lat": 31.077669,
+      "lon": -97.731952,
+      "ano": 2024
+    },
+    {
+      "posicao": 21,
+      "nome": "Mesquite",
+      "populacao": 150140,
+      "lat": 32.75955,
+      "lon": -96.584164,
+      "ano": 2024
+    },
+    {
+      "posicao": 22,
+      "nome": "Pasadena",
+      "populacao": 149617,
+      "lat": 29.654996,
+      "lon": -95.151055,
+      "ano": 2024
+    },
+    {
+      "posicao": 23,
+      "nome": "McAllen",
+      "populacao": 148782,
+      "lat": 26.224966,
+      "lon": -98.246083,
+      "ano": 2024
+    },
+    {
+      "posicao": 24,
+      "nome": "Waco",
+      "populacao": 146608,
+      "lat": 31.557994,
+      "lon": -97.18975,
+      "ano": 2024
+    },
+    {
+      "posicao": 25,
+      "nome": "Midland",
+      "populacao": 143687,
+      "lat": 32.024642,
+      "lon": -102.113467,
+      "ano": 2024
+    },
+    {
+      "posicao": 26,
+      "nome": "Lewisville",
+      "populacao": 135983,
+      "lat": 33.050725,
+      "lon": -96.974623,
+      "ano": 2024
+    },
+    {
+      "posicao": 27,
+      "nome": "Carrollton",
+      "populacao": 135456,
+      "lat": 32.989386,
+      "lon": -96.89994,
+      "ano": 2024
+    },
+    {
+      "posicao": 28,
+      "nome": "Round Rock",
+      "populacao": 135359,
+      "lat": 30.526146,
+      "lon": -97.663532,
+      "ano": 2024
+    },
+    {
+      "posicao": 29,
+      "nome": "Abilene",
+      "populacao": 130501,
+      "lat": 32.454514,
+      "lon": -99.738147,
+      "ano": 2024
+    },
+    {
+      "posicao": 30,
+      "nome": "Pearland",
+      "populacao": 129620,
+      "lat": 29.555732,
+      "lon": -95.323012,
+      "ano": 2024
+    },
+    {
+      "posicao": 31,
+      "nome": "College Station",
+      "populacao": 128023,
+      "lat": 30.58516,
+      "lon": -96.29636,
+      "ano": 2024
+    },
+    {
+      "posicao": 32,
+      "nome": "Odessa",
+      "populacao": 119748,
+      "lat": 31.880461,
+      "lon": -102.345314,
+      "ano": 2024
+    },
+    {
+      "posicao": 33,
+      "nome": "League City",
+      "populacao": 118456,
+      "lat": 29.490064,
+      "lon": -95.109093,
+      "ano": 2024
+    },
+    {
+      "posicao": 34,
+      "nome": "Richardson",
+      "populacao": 118221,
+      "lat": 32.972291,
+      "lon": -96.708069,
+      "ano": 2024
+    },
+    {
+      "posicao": 35,
+      "nome": "New Braunfels",
+      "populacao": 116477,
+      "lat": 29.699306,
+      "lon": -98.115127,
+      "ano": 2024
+    },
+    {
+      "posicao": 36,
+      "nome": "Conroe",
+      "populacao": 114581,
+      "lat": 30.328717,
+      "lon": -95.4846,
+      "ano": 2024
+    },
+    {
+      "posicao": 37,
+      "nome": "Allen",
+      "populacao": 113746,
+      "lat": 33.109736,
+      "lon": -96.673032,
+      "ano": 2024
+    },
+    {
+      "posicao": 38,
+      "nome": "Beaumont",
+      "populacao": 112893,
+      "lat": 30.084912,
+      "lon": -94.14533,
+      "ano": 2024
+    },
+    {
+      "posicao": 39,
+      "nome": "Tyler",
+      "populacao": 112219,
+      "lat": 32.317258,
+      "lon": -95.305886,
+      "ano": 2024
+    },
+    {
+      "posicao": 40,
+      "nome": "Sugar Land",
+      "populacao": 109851,
+      "lat": 29.592764,
+      "lon": -95.633801,
+      "ano": 2024
+    },
+    {
+      "posicao": 41,
+      "nome": "Edinburg",
+      "populacao": 108733,
+      "lat": 26.318285,
+      "lon": -98.153449,
+      "ano": 2024
+    },
+    {
+      "posicao": 42,
+      "nome": "Wichita Falls",
+      "populacao": 102372,
+      "lat": 33.906654,
+      "lon": -98.525848,
+      "ano": 2024
+    },
+    {
+      "posicao": 43,
+      "nome": "Georgetown",
+      "populacao": 101344,
+      "lat": 30.668136,
+      "lon": -97.698744,
+      "ano": 2024
+    },
+    {
+      "posicao": 44,
+      "nome": "San Angelo",
+      "populacao": 100159,
+      "lat": 31.441078,
+      "lon": -100.450499,
+      "ano": 2024
+    },
+    {
+      "posicao": 45,
+      "nome": "Temple",
+      "populacao": 96267,
+      "lat": 31.104936,
+      "lon": -97.388512,
+      "ano": 2024
+    },
+    {
+      "posicao": 46,
+      "nome": "Bryan",
+      "populacao": 91541,
+      "lat": 30.666016,
+      "lon": -96.381049,
+      "ano": 2024
+    },
+    {
+      "posicao": 47,
+      "nome": "Mission",
+      "populacao": 88574,
+      "lat": 26.20406,
+      "lon": -98.325221,
+      "ano": 2024
+    },
+    {
+      "posicao": 48,
+      "nome": "Leander",
+      "populacao": 87511,
+      "lat": 30.574273,
+      "lon": -97.861741,
+      "ano": 2024
+    },
+    {
+      "posicao": 49,
+      "nome": "Baytown",
+      "populacao": 86004,
+      "lat": 29.76478,
+      "lon": -94.967457,
+      "ano": 2024
+    },
+    {
+      "posicao": 50,
+      "nome": "Longview",
+      "populacao": 83668,
+      "lat": 32.520234,
+      "lon": -94.761114,
+      "ano": 2024
+    }
+  ]
+}

@@ -1,0 +1,412 @@
+{
+  "estado": "Arizona",
+  "fips": "04",
+  "fonte": {
+    "gazetteer": "Census Gazetteer 2024 (lugares)",
+    "populacao": "Census Bureau, estimativas de população 2024 (sub-est2024)",
+    "ano": 2024,
+    "licenca": "domínio público (EUA)"
+  },
+  "cidades": [
+    {
+      "posicao": 1,
+      "nome": "Phoenix",
+      "populacao": 1673164,
+      "lat": 33.572154,
+      "lon": -112.090132,
+      "ano": 2024
+    },
+    {
+      "posicao": 2,
+      "nome": "Tucson",
+      "populacao": 554013,
+      "lat": 32.153036,
+      "lon": -110.870773,
+      "ano": 2024
+    },
+    {
+      "posicao": 3,
+      "nome": "Mesa",
+      "populacao": 517151,
+      "lat": 33.400626,
+      "lon": -111.716487,
+      "ano": 2024
+    },
+    {
+      "posicao": 4,
+      "nome": "Gilbert",
+      "populacao": 288790,
+      "lat": 33.310345,
+      "lon": -111.743121,
+      "ano": 2024
+    },
+    {
+      "posicao": 5,
+      "nome": "Chandler",
+      "populacao": 281231,
+      "lat": 33.282765,
+      "lon": -111.851819,
+      "ano": 2024
+    },
+    {
+      "posicao": 6,
+      "nome": "Glendale",
+      "populacao": 258143,
+      "lat": 33.533111,
+      "lon": -112.189901,
+      "ano": 2024
+    },
+    {
+      "posicao": 7,
+      "nome": "Scottsdale",
+      "populacao": 246170,
+      "lat": 33.684272,
+      "lon": -111.861448,
+      "ano": 2024
+    },
+    {
+      "posicao": 8,
+      "nome": "Peoria",
+      "populacao": 199924,
+      "lat": 33.786186,
+      "lon": -112.308042,
+      "ano": 2024
+    },
+    {
+      "posicao": 9,
+      "nome": "Tempe",
+      "populacao": 190114,
+      "lat": 33.388414,
+      "lon": -111.931782,
+      "ano": 2024
+    },
+    {
+      "posicao": 10,
+      "nome": "Surprise",
+      "populacao": 167564,
+      "lat": 33.670801,
+      "lon": -112.452546,
+      "ano": 2024
+    },
+    {
+      "posicao": 11,
+      "nome": "Goodyear",
+      "populacao": 118186,
+      "lat": 33.254031,
+      "lon": -112.366472,
+      "ano": 2024
+    },
+    {
+      "posicao": 12,
+      "nome": "Buckeye",
+      "populacao": 114334,
+      "lat": 33.431573,
+      "lon": -112.641626,
+      "ano": 2024
+    },
+    {
+      "posicao": 13,
+      "nome": "Yuma",
+      "populacao": 103559,
+      "lat": 32.516286,
+      "lon": -114.521782,
+      "ano": 2024
+    },
+    {
+      "posicao": 14,
+      "nome": "Avondale",
+      "populacao": 96609,
+      "lat": 33.313236,
+      "lon": -112.328928,
+      "ano": 2024
+    },
+    {
+      "posicao": 15,
+      "nome": "Queen Creek",
+      "populacao": 83781,
+      "lat": 33.239425,
+      "lon": -111.613319,
+      "ano": 2024
+    },
+    {
+      "posicao": 16,
+      "nome": "Flagstaff",
+      "populacao": 77539,
+      "lat": 35.185212,
+      "lon": -111.620698,
+      "ano": 2024
+    },
+    {
+      "posicao": 17,
+      "nome": "Maricopa",
+      "populacao": 76654,
+      "lat": 33.041942,
+      "lon": -111.999259,
+      "ano": 2024
+    },
+    {
+      "posicao": 18,
+      "nome": "Casa Grande",
+      "populacao": 68927,
+      "lat": 32.906895,
+      "lon": -111.763503,
+      "ano": 2024
+    },
+    {
+      "posicao": 19,
+      "nome": "Marana",
+      "populacao": 62380,
+      "lat": 32.465939,
+      "lon": -111.135401,
+      "ano": 2024
+    },
+    {
+      "posicao": 20,
+      "nome": "Lake Havasu City",
+      "populacao": 59037,
+      "lat": 34.499809,
+      "lon": -114.310943,
+      "ano": 2024
+    },
+    {
+      "posicao": 21,
+      "nome": "Prescott Valley",
+      "populacao": 51440,
+      "lat": 34.59793,
+      "lon": -112.318497,
+      "ano": 2024
+    },
+    {
+      "posicao": 22,
+      "nome": "Oro Valley",
+      "populacao": 48855,
+      "lat": 32.420713,
+      "lon": -110.977,
+      "ano": 2024
+    },
+    {
+      "posicao": 23,
+      "nome": "Prescott",
+      "populacao": 48224,
+      "lat": 34.592241,
+      "lon": -112.446733,
+      "ano": 2024
+    },
+    {
+      "posicao": 24,
+      "nome": "Sierra Vista",
+      "populacao": 44710,
+      "lat": 31.56541,
+      "lon": -110.314508,
+      "ano": 2024
+    },
+    {
+      "posicao": 25,
+      "nome": "Apache Junction",
+      "populacao": 44309,
+      "lat": 33.382766,
+      "lon": -111.540509,
+      "ano": 2024
+    },
+    {
+      "posicao": 26,
+      "nome": "Bullhead City",
+      "populacao": 43266,
+      "lat": 35.127371,
+      "lon": -114.55599,
+      "ano": 2024
+    },
+    {
+      "posicao": 27,
+      "nome": "San Luis",
+      "populacao": 40064,
+      "lat": 32.485678,
+      "lon": -114.721947,
+      "ano": 2024
+    },
+    {
+      "posicao": 28,
+      "nome": "Sahuarita",
+      "populacao": 37448,
+      "lat": 31.932238,
+      "lon": -110.965395,
+      "ano": 2024
+    },
+    {
+      "posicao": 29,
+      "nome": "El Mirage",
+      "populacao": 36468,
+      "lat": 33.590224,
+      "lon": -112.327102,
+      "ano": 2024
+    },
+    {
+      "posicao": 30,
+      "nome": "Kingman",
+      "populacao": 35383,
+      "lat": 35.216992,
+      "lon": -114.010529,
+      "ano": 2024
+    },
+    {
+      "posicao": 31,
+      "nome": "Florence",
+      "populacao": 24891,
+      "lat": 33.069367,
+      "lon": -111.413992,
+      "ano": 2024
+    },
+    {
+      "posicao": 32,
+      "nome": "Fountain Hills",
+      "populacao": 23696,
+      "lat": 33.607799,
+      "lon": -111.738398,
+      "ano": 2024
+    },
+    {
+      "posicao": 33,
+      "nome": "Nogales",
+      "populacao": 19965,
+      "lat": 31.361928,
+      "lon": -110.93482,
+      "ano": 2024
+    },
+    {
+      "posicao": 34,
+      "nome": "Coolidge",
+      "populacao": 19674,
+      "lat": 32.933616,
+      "lon": -111.523585,
+      "ano": 2024
+    },
+    {
+      "posicao": 35,
+      "nome": "Eloy",
+      "populacao": 19199,
+      "lat": 32.741255,
+      "lon": -111.594015,
+      "ano": 2024
+    },
+    {
+      "posicao": 36,
+      "nome": "Payson",
+      "populacao": 16762,
+      "lat": 34.243841,
+      "lon": -111.318964,
+      "ano": 2024
+    },
+    {
+      "posicao": 37,
+      "nome": "Douglas",
+      "populacao": 15819,
+      "lat": 31.399274,
+      "lon": -109.541292,
+      "ano": 2024
+    },
+    {
+      "posicao": 38,
+      "nome": "Somerton",
+      "populacao": 14902,
+      "lat": 32.601816,
+      "lon": -114.696344,
+      "ano": 2024
+    },
+    {
+      "posicao": 39,
+      "nome": "Chino Valley",
+      "populacao": 13911,
+      "lat": 34.73989,
+      "lon": -112.40606,
+      "ano": 2024
+    },
+    {
+      "posicao": 40,
+      "nome": "Cottonwood",
+      "populacao": 12939,
+      "lat": 34.750834,
+      "lon": -111.984004,
+      "ano": 2024
+    },
+    {
+      "posicao": 41,
+      "nome": "Camp Verde",
+      "populacao": 12608,
+      "lat": 34.569405,
+      "lon": -111.857014,
+      "ano": 2024
+    },
+    {
+      "posicao": 42,
+      "nome": "Paradise Valley",
+      "populacao": 12523,
+      "lat": 33.552157,
+      "lon": -111.96133,
+      "ano": 2024
+    },
+    {
+      "posicao": 43,
+      "nome": "Show Low",
+      "populacao": 12366,
+      "lat": 34.265053,
+      "lon": -110.038321,
+      "ano": 2024
+    },
+    {
+      "posicao": 44,
+      "nome": "Safford",
+      "populacao": 10257,
+      "lat": 32.833298,
+      "lon": -109.697418,
+      "ano": 2024
+    },
+    {
+      "posicao": 45,
+      "nome": "Sedona",
+      "populacao": 9778,
+      "lat": 34.858517,
+      "lon": -111.793057,
+      "ano": 2024
+    },
+    {
+      "posicao": 46,
+      "nome": "Tolleson",
+      "populacao": 9353,
+      "lat": 33.44837,
+      "lon": -112.256012,
+      "ano": 2024
+    },
+    {
+      "posicao": 47,
+      "nome": "Winslow",
+      "populacao": 8577,
+      "lat": 35.024236,
+      "lon": -110.709331,
+      "ano": 2024
+    },
+    {
+      "posicao": 48,
+      "nome": "Wickenburg",
+      "populacao": 8301,
+      "lat": 33.985756,
+      "lon": -112.76834,
+      "ano": 2024
+    },
+    {
+      "posicao": 49,
+      "nome": "Page",
+      "populacao": 7230,
+      "lat": 36.941815,
+      "lon": -111.513283,
+      "ano": 2024
+    },
+    {
+      "posicao": 50,
+      "nome": "Globe",
+      "populacao": 7176,
+      "lat": 33.393642,
+      "lon": -110.741106,
+      "ano": 2024
+    }
+  ]
+}

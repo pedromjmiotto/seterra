@@ -1,0 +1,412 @@
+{
+  "estado": "Minnesota",
+  "fips": "27",
+  "fonte": {
+    "gazetteer": "Census Gazetteer 2024 (lugares)",
+    "populacao": "Census Bureau, estimativas de população 2024 (sub-est2024)",
+    "ano": 2024,
+    "licenca": "domínio público (EUA)"
+  },
+  "cidades": [
+    {
+      "posicao": 1,
+      "nome": "Minneapolis",
+      "populacao": 428579,
+      "lat": 44.963324,
+      "lon": -93.26832,
+      "ano": 2024
+    },
+    {
+      "posicao": 2,
+      "nome": "St. Paul",
+      "populacao": 307465,
+      "lat": 44.948901,
+      "lon": -93.104063,
+      "ano": 2024
+    },
+    {
+      "posicao": 3,
+      "nome": "Rochester",
+      "populacao": 123624,
+      "lat": 44.014299,
+      "lon": -92.478592,
+      "ano": 2024
+    },
+    {
+      "posicao": 4,
+      "nome": "Bloomington",
+      "populacao": 88344,
+      "lat": 44.829666,
+      "lon": -93.315217,
+      "ano": 2024
+    },
+    {
+      "posicao": 5,
+      "nome": "Duluth",
+      "populacao": 87986,
+      "lat": 46.774458,
+      "lon": -92.134135,
+      "ano": 2024
+    },
+    {
+      "posicao": 6,
+      "nome": "Brooklyn Park",
+      "populacao": 82893,
+      "lat": 45.110906,
+      "lon": -93.349088,
+      "ano": 2024
+    },
+    {
+      "posicao": 7,
+      "nome": "Woodbury",
+      "populacao": 80596,
+      "lat": 44.906283,
+      "lon": -92.923703,
+      "ano": 2024
+    },
+    {
+      "posicao": 8,
+      "nome": "Plymouth",
+      "populacao": 78551,
+      "lat": 45.022312,
+      "lon": -93.462883,
+      "ano": 2024
+    },
+    {
+      "posicao": 9,
+      "nome": "Lakeville",
+      "populacao": 77971,
+      "lat": 44.676134,
+      "lon": -93.251743,
+      "ano": 2024
+    },
+    {
+      "posicao": 10,
+      "nome": "Blaine",
+      "populacao": 75172,
+      "lat": 45.170515,
+      "lon": -93.206089,
+      "ano": 2024
+    },
+    {
+      "posicao": 11,
+      "nome": "Maple Grove",
+      "populacao": 72739,
+      "lat": 45.112764,
+      "lon": -93.462975,
+      "ano": 2024
+    },
+    {
+      "posicao": 12,
+      "nome": "St. Cloud",
+      "populacao": 72145,
+      "lat": 45.526658,
+      "lon": -94.171007,
+      "ano": 2024
+    },
+    {
+      "posicao": 13,
+      "nome": "Eagan",
+      "populacao": 67240,
+      "lat": 44.815217,
+      "lon": -93.162816,
+      "ano": 2024
+    },
+    {
+      "posicao": 14,
+      "nome": "Burnsville",
+      "populacao": 64864,
+      "lat": 44.764409,
+      "lon": -93.279372,
+      "ano": 2024
+    },
+    {
+      "posicao": 15,
+      "nome": "Coon Rapids",
+      "populacao": 63807,
+      "lat": 45.176411,
+      "lon": -93.311454,
+      "ano": 2024
+    },
+    {
+      "posicao": 16,
+      "nome": "Eden Prairie",
+      "populacao": 62905,
+      "lat": 44.849595,
+      "lon": -93.458721,
+      "ano": 2024
+    },
+    {
+      "posicao": 17,
+      "nome": "Apple Valley",
+      "populacao": 55272,
+      "lat": 44.745301,
+      "lon": -93.199413,
+      "ano": 2024
+    },
+    {
+      "posicao": 18,
+      "nome": "Edina",
+      "populacao": 53564,
+      "lat": 44.891123,
+      "lon": -93.359752,
+      "ano": 2024
+    },
+    {
+      "posicao": 19,
+      "nome": "Minnetonka",
+      "populacao": 52651,
+      "lat": 44.93256,
+      "lon": -93.456705,
+      "ano": 2024
+    },
+    {
+      "posicao": 20,
+      "nome": "St. Louis Park",
+      "populacao": 49899,
+      "lat": 44.948681,
+      "lon": -93.365035,
+      "ano": 2024
+    },
+    {
+      "posicao": 21,
+      "nome": "Shakopee",
+      "populacao": 48401,
+      "lat": 44.771906,
+      "lon": -93.475699,
+      "ano": 2024
+    },
+    {
+      "posicao": 22,
+      "nome": "Mankato",
+      "populacao": 46459,
+      "lat": 44.171122,
+      "lon": -93.97638,
+      "ano": 2024
+    },
+    {
+      "posicao": 23,
+      "nome": "Moorhead",
+      "populacao": 45726,
+      "lat": 46.864704,
+      "lon": -96.744552,
+      "ano": 2024
+    },
+    {
+      "posicao": 24,
+      "nome": "Cottage Grove",
+      "populacao": 42760,
+      "lat": 44.813326,
+      "lon": -92.914315,
+      "ano": 2024
+    },
+    {
+      "posicao": 25,
+      "nome": "Maplewood",
+      "populacao": 40142,
+      "lat": 45.019015,
+      "lon": -93.03106,
+      "ano": 2024
+    },
+    {
+      "posicao": 26,
+      "nome": "Richfield",
+      "populacao": 36491,
+      "lat": 44.874354,
+      "lon": -93.282445,
+      "ano": 2024
+    },
+    {
+      "posicao": 27,
+      "nome": "Inver Grove Heights",
+      "populacao": 36226,
+      "lat": 44.829015,
+      "lon": -93.060072,
+      "ano": 2024
+    },
+    {
+      "posicao": 28,
+      "nome": "Roseville",
+      "populacao": 35637,
+      "lat": 45.015625,
+      "lon": -93.153807,
+      "ano": 2024
+    },
+    {
+      "posicao": 29,
+      "nome": "Andover",
+      "populacao": 33426,
+      "lat": 45.25242,
+      "lon": -93.337402,
+      "ano": 2024
+    },
+    {
+      "posicao": 30,
+      "nome": "Savage",
+      "populacao": 32896,
+      "lat": 44.759057,
+      "lon": -93.364213,
+      "ano": 2024
+    },
+    {
+      "posicao": 31,
+      "nome": "Brooklyn Center",
+      "populacao": 31755,
+      "lat": 45.06797,
+      "lon": -93.317829,
+      "ano": 2024
+    },
+    {
+      "posicao": 32,
+      "nome": "Fridley",
+      "populacao": 30679,
+      "lat": 45.084246,
+      "lon": -93.26005,
+      "ano": 2024
+    },
+    {
+      "posicao": 33,
+      "nome": "Rosemount",
+      "populacao": 30581,
+      "lat": 44.745814,
+      "lon": -93.068864,
+      "ano": 2024
+    },
+    {
+      "posicao": 34,
+      "nome": "Oakdale",
+      "populacao": 30441,
+      "lat": 44.987546,
+      "lon": -92.963553,
+      "ano": 2024
+    },
+    {
+      "posicao": 35,
+      "nome": "Chaska",
+      "populacao": 30167,
+      "lat": 44.816364,
+      "lon": -93.610023,
+      "ano": 2024
+    },
+    {
+      "posicao": 36,
+      "nome": "Ramsey",
+      "populacao": 28999,
+      "lat": 45.260019,
+      "lon": -93.452233,
+      "ano": 2024
+    },
+    {
+      "posicao": 37,
+      "nome": "Prior Lake",
+      "populacao": 28018,
+      "lat": 44.725594,
+      "lon": -93.440877,
+      "ano": 2024
+    },
+    {
+      "posicao": 38,
+      "nome": "Elk River",
+      "populacao": 27606,
+      "lat": 45.332212,
+      "lon": -93.566528,
+      "ano": 2024
+    },
+    {
+      "posicao": 39,
+      "nome": "Shoreview",
+      "populacao": 26939,
+      "lat": 45.082989,
+      "lon": -93.140492,
+      "ano": 2024
+    },
+    {
+      "posicao": 40,
+      "nome": "Austin",
+      "populacao": 26690,
+      "lat": 43.672098,
+      "lon": -92.977863,
+      "ano": 2024
+    },
+    {
+      "posicao": 41,
+      "nome": "Owatonna",
+      "populacao": 26626,
+      "lat": 44.091904,
+      "lon": -93.231715,
+      "ano": 2024
+    },
+    {
+      "posicao": 42,
+      "nome": "Winona",
+      "populacao": 26173,
+      "lat": 44.051271,
+      "lon": -91.668076,
+      "ano": 2024
+    },
+    {
+      "posicao": 43,
+      "nome": "Chanhassen",
+      "populacao": 25746,
+      "lat": 44.854285,
+      "lon": -93.562384,
+      "ano": 2024
+    },
+    {
+      "posicao": 44,
+      "nome": "Faribault",
+      "populacao": 24983,
+      "lat": 44.299709,
+      "lon": -93.278946,
+      "ano": 2024
+    },
+    {
+      "posicao": 45,
+      "nome": "Farmington",
+      "populacao": 24464,
+      "lat": 44.659163,
+      "lon": -93.168705,
+      "ano": 2024
+    },
+    {
+      "posicao": 46,
+      "nome": "Otsego",
+      "populacao": 23875,
+      "lat": 45.264286,
+      "lon": -93.620742,
+      "ano": 2024
+    },
+    {
+      "posicao": 47,
+      "nome": "White Bear Lake",
+      "populacao": 23479,
+      "lat": 45.065214,
+      "lon": -93.012871,
+      "ano": 2024
+    },
+    {
+      "posicao": 48,
+      "nome": "Champlin",
+      "populacao": 23045,
+      "lat": 45.172932,
+      "lon": -93.386829,
+      "ano": 2024
+    },
+    {
+      "posicao": 49,
+      "nome": "Lino Lakes",
+      "populacao": 22774,
+      "lat": 45.15546,
+      "lon": -93.106858,
+      "ano": 2024
+    },
+    {
+      "posicao": 50,
+      "nome": "Hastings",
+      "populacao": 22502,
+      "lat": 44.73178,
+      "lon": -92.854512,
+      "ano": 2024
+    }
+  ]
+}

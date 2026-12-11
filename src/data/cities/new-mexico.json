@@ -1,0 +1,412 @@
+{
+  "estado": "New Mexico",
+  "fips": "35",
+  "fonte": {
+    "gazetteer": "Census Gazetteer 2024 (lugares)",
+    "populacao": "Census Bureau, estimativas de população 2024 (sub-est2024)",
+    "ano": 2024,
+    "licenca": "domínio público (EUA)"
+  },
+  "cidades": [
+    {
+      "posicao": 1,
+      "nome": "Albuquerque",
+      "populacao": 560326,
+      "lat": 35.10478,
+      "lon": -106.646809,
+      "ano": 2024
+    },
+    {
+      "posicao": 2,
+      "nome": "Las Cruces",
+      "populacao": 116998,
+      "lat": 32.326444,
+      "lon": -106.789695,
+      "ano": 2024
+    },
+    {
+      "posicao": 3,
+      "nome": "Rio Rancho",
+      "populacao": 112524,
+      "lat": 35.28507,
+      "lon": -106.698867,
+      "ano": 2024
+    },
+    {
+      "posicao": 4,
+      "nome": "Santa Fe",
+      "populacao": 90551,
+      "lat": 35.661981,
+      "lon": -105.981815,
+      "ano": 2024
+    },
+    {
+      "posicao": 5,
+      "nome": "Roswell",
+      "populacao": 47176,
+      "lat": 33.373442,
+      "lon": -104.529393,
+      "ano": 2024
+    },
+    {
+      "posicao": 6,
+      "nome": "Farmington",
+      "populacao": 46262,
+      "lat": 36.753833,
+      "lon": -108.18053,
+      "ano": 2024
+    },
+    {
+      "posicao": 7,
+      "nome": "Hobbs",
+      "populacao": 41061,
+      "lat": 32.729089,
+      "lon": -103.160588,
+      "ano": 2024
+    },
+    {
+      "posicao": 8,
+      "nome": "Clovis",
+      "populacao": 37555,
+      "lat": 34.438569,
+      "lon": -103.194194,
+      "ano": 2024
+    },
+    {
+      "posicao": 9,
+      "nome": "Carlsbad",
+      "populacao": 31999,
+      "lat": 32.40079,
+      "lon": -104.241012,
+      "ano": 2024
+    },
+    {
+      "posicao": 10,
+      "nome": "Alamogordo",
+      "populacao": 31667,
+      "lat": 32.883619,
+      "lon": -105.963607,
+      "ano": 2024
+    },
+    {
+      "posicao": 11,
+      "nome": "Gallup",
+      "populacao": 20339,
+      "lat": 35.513753,
+      "lon": -108.743733,
+      "ano": 2024
+    },
+    {
+      "posicao": 12,
+      "nome": "Los Lunas",
+      "populacao": 19907,
+      "lat": 34.80087,
+      "lon": -106.788691,
+      "ano": 2024
+    },
+    {
+      "posicao": 13,
+      "nome": "Sunland Park",
+      "populacao": 18185,
+      "lat": 31.823559,
+      "lon": -106.600264,
+      "ano": 2024
+    },
+    {
+      "posicao": 14,
+      "nome": "Deming",
+      "populacao": 15272,
+      "lat": 32.263076,
+      "lon": -107.75249,
+      "ano": 2024
+    },
+    {
+      "posicao": 15,
+      "nome": "Las Vegas",
+      "populacao": 12711,
+      "lat": 35.604818,
+      "lon": -105.217023,
+      "ano": 2024
+    },
+    {
+      "posicao": 16,
+      "nome": "Artesia",
+      "populacao": 12550,
+      "lat": 32.852173,
+      "lon": -104.42457,
+      "ano": 2024
+    },
+    {
+      "posicao": 17,
+      "nome": "Portales",
+      "populacao": 11789,
+      "lat": 34.177289,
+      "lon": -103.355084,
+      "ano": 2024
+    },
+    {
+      "posicao": 18,
+      "nome": "Lovington",
+      "populacao": 11693,
+      "lat": 32.944466,
+      "lon": -103.349225,
+      "ano": 2024
+    },
+    {
+      "posicao": 19,
+      "nome": "Española",
+      "populacao": 10475,
+      "lat": 36.003959,
+      "lon": -106.070131,
+      "ano": 2024
+    },
+    {
+      "posicao": 20,
+      "nome": "Silver City",
+      "populacao": 9399,
+      "lat": 32.778581,
+      "lon": -108.269409,
+      "ano": 2024
+    },
+    {
+      "posicao": 21,
+      "nome": "Bernalillo",
+      "populacao": 9159,
+      "lat": 35.312363,
+      "lon": -106.554104,
+      "ano": 2024
+    },
+    {
+      "posicao": 22,
+      "nome": "Anthony",
+      "populacao": 8910,
+      "lat": 32.013148,
+      "lon": -106.598396,
+      "ano": 2024
+    },
+    {
+      "posicao": 23,
+      "nome": "Grants",
+      "populacao": 8880,
+      "lat": 35.154187,
+      "lon": -107.832275,
+      "ano": 2024
+    },
+    {
+      "posicao": 24,
+      "nome": "Corrales",
+      "populacao": 8530,
+      "lat": 35.239575,
+      "lon": -106.627061,
+      "ano": 2024
+    },
+    {
+      "posicao": 25,
+      "nome": "Socorro",
+      "populacao": 8348,
+      "lat": 34.054535,
+      "lon": -106.906199,
+      "ano": 2024
+    },
+    {
+      "posicao": 26,
+      "nome": "Ruidoso",
+      "populacao": 7640,
+      "lat": 33.349549,
+      "lon": -105.668809,
+      "ano": 2024
+    },
+    {
+      "posicao": 27,
+      "nome": "Belen",
+      "populacao": 7556,
+      "lat": 34.766572,
+      "lon": -106.808512,
+      "ano": 2024
+    },
+    {
+      "posicao": 28,
+      "nome": "Bloomfield",
+      "populacao": 7363,
+      "lat": 36.743306,
+      "lon": -107.973937,
+      "ano": 2024
+    },
+    {
+      "posicao": 29,
+      "nome": "Taos",
+      "populacao": 6453,
+      "lat": 36.38715,
+      "lon": -105.580386,
+      "ano": 2024
+    },
+    {
+      "posicao": 30,
+      "nome": "Edgewood",
+      "populacao": 6170,
+      "lat": 35.131319,
+      "lon": -106.220161,
+      "ano": 2024
+    },
+    {
+      "posicao": 31,
+      "nome": "Aztec",
+      "populacao": 6129,
+      "lat": 36.815898,
+      "lon": -107.970312,
+      "ano": 2024
+    },
+    {
+      "posicao": 32,
+      "nome": "Raton",
+      "populacao": 6005,
+      "lat": 36.884966,
+      "lon": -104.439572,
+      "ano": 2024
+    },
+    {
+      "posicao": 33,
+      "nome": "Truth or Consequences",
+      "populacao": 5942,
+      "lat": 33.23764,
+      "lon": -107.276237,
+      "ano": 2024
+    },
+    {
+      "posicao": 34,
+      "nome": "Los Ranchos de Albuquerque",
+      "populacao": 5833,
+      "lat": 35.161952,
+      "lon": -106.645737,
+      "ano": 2024
+    },
+    {
+      "posicao": 35,
+      "nome": "Tucumcari",
+      "populacao": 5058,
+      "lat": 35.170291,
+      "lon": -103.705046,
+      "ano": 2024
+    },
+    {
+      "posicao": 36,
+      "nome": "Rio Communities",
+      "populacao": 4927,
+      "lat": 34.645157,
+      "lon": -106.715779,
+      "ano": 2024
+    },
+    {
+      "posicao": 37,
+      "nome": "Bosque Farms",
+      "populacao": 4138,
+      "lat": 34.853577,
+      "lon": -106.701049,
+      "ano": 2024
+    },
+    {
+      "posicao": 38,
+      "nome": "Peralta",
+      "populacao": 3470,
+      "lat": 34.828351,
+      "lon": -106.685951,
+      "ano": 2024
+    },
+    {
+      "posicao": 39,
+      "nome": "Eunice",
+      "populacao": 3068,
+      "lat": 32.436147,
+      "lon": -103.149043,
+      "ano": 2024
+    },
+    {
+      "posicao": 40,
+      "nome": "Santa Rosa",
+      "populacao": 2824,
+      "lat": 34.936051,
+      "lon": -104.675021,
+      "ano": 2024
+    },
+    {
+      "posicao": 41,
+      "nome": "Tularosa",
+      "populacao": 2632,
+      "lat": 33.075001,
+      "lon": -106.017299,
+      "ano": 2024
+    },
+    {
+      "posicao": 42,
+      "nome": "Ruidoso Downs",
+      "populacao": 2627,
+      "lat": 33.331181,
+      "lon": -105.596772,
+      "ano": 2024
+    },
+    {
+      "posicao": 43,
+      "nome": "Clayton",
+      "populacao": 2559,
+      "lat": 36.446033,
+      "lon": -103.148863,
+      "ano": 2024
+    },
+    {
+      "posicao": 44,
+      "nome": "Milan",
+      "populacao": 2472,
+      "lat": 35.196782,
+      "lon": -107.892371,
+      "ano": 2024
+    },
+    {
+      "posicao": 45,
+      "nome": "Lordsburg",
+      "populacao": 2203,
+      "lat": 32.343777,
+      "lon": -108.70212,
+      "ano": 2024
+    },
+    {
+      "posicao": 46,
+      "nome": "Jal",
+      "populacao": 2192,
+      "lat": 32.114838,
+      "lon": -103.189996,
+      "ano": 2024
+    },
+    {
+      "posicao": 47,
+      "nome": "Bayard",
+      "populacao": 2070,
+      "lat": 32.758182,
+      "lon": -108.13381,
+      "ano": 2024
+    },
+    {
+      "posicao": 48,
+      "nome": "Moriarty",
+      "populacao": 2059,
+      "lat": 35.003368,
+      "lon": -106.044427,
+      "ano": 2024
+    },
+    {
+      "posicao": 49,
+      "nome": "Mesilla",
+      "populacao": 1828,
+      "lat": 32.269307,
+      "lon": -106.809108,
+      "ano": 2024
+    },
+    {
+      "posicao": 50,
+      "nome": "Questa",
+      "populacao": 1801,
+      "lat": 36.712379,
+      "lon": -105.599204,
+      "ano": 2024
+    }
+  ]
+}

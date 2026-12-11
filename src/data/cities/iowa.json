@@ -1,0 +1,412 @@
+{
+  "estado": "Iowa",
+  "fips": "19",
+  "fonte": {
+    "gazetteer": "Census Gazetteer 2024 (lugares)",
+    "populacao": "Census Bureau, estimativas de população 2024 (sub-est2024)",
+    "ano": 2024,
+    "licenca": "domínio público (EUA)"
+  },
+  "cidades": [
+    {
+      "posicao": 1,
+      "nome": "Des Moines",
+      "populacao": 213096,
+      "lat": 41.57259,
+      "lon": -93.610243,
+      "ano": 2024
+    },
+    {
+      "posicao": 2,
+      "nome": "Cedar Rapids",
+      "populacao": 137904,
+      "lat": 41.96419,
+      "lon": -91.67917,
+      "ano": 2024
+    },
+    {
+      "posicao": 3,
+      "nome": "Davenport",
+      "populacao": 100938,
+      "lat": 41.55682,
+      "lon": -90.603948,
+      "ano": 2024
+    },
+    {
+      "posicao": 4,
+      "nome": "Sioux City",
+      "populacao": 86875,
+      "lat": 42.49538,
+      "lon": -96.389495,
+      "ano": 2024
+    },
+    {
+      "posicao": 5,
+      "nome": "Ankeny",
+      "populacao": 76727,
+      "lat": 41.730164,
+      "lon": -93.601083,
+      "ano": 2024
+    },
+    {
+      "posicao": 6,
+      "nome": "Iowa City",
+      "populacao": 76710,
+      "lat": 41.655661,
+      "lon": -91.530859,
+      "ano": 2024
+    },
+    {
+      "posicao": 7,
+      "nome": "West Des Moines",
+      "populacao": 73664,
+      "lat": 41.549937,
+      "lon": -93.781351,
+      "ano": 2024
+    },
+    {
+      "posicao": 8,
+      "nome": "Ames",
+      "populacao": 69026,
+      "lat": 42.026327,
+      "lon": -93.621264,
+      "ano": 2024
+    },
+    {
+      "posicao": 9,
+      "nome": "Waterloo",
+      "populacao": 67477,
+      "lat": 42.492327,
+      "lon": -92.351947,
+      "ano": 2024
+    },
+    {
+      "posicao": 10,
+      "nome": "Council Bluffs",
+      "populacao": 62665,
+      "lat": 41.235987,
+      "lon": -95.853163,
+      "ano": 2024
+    },
+    {
+      "posicao": 11,
+      "nome": "Dubuque",
+      "populacao": 58987,
+      "lat": 42.498901,
+      "lon": -90.707258,
+      "ano": 2024
+    },
+    {
+      "posicao": 12,
+      "nome": "Urbandale",
+      "populacao": 47759,
+      "lat": 41.636656,
+      "lon": -93.779889,
+      "ano": 2024
+    },
+    {
+      "posicao": 13,
+      "nome": "Marion",
+      "populacao": 42542,
+      "lat": 42.044596,
+      "lon": -91.58616,
+      "ano": 2024
+    },
+    {
+      "posicao": 14,
+      "nome": "Cedar Falls",
+      "populacao": 41417,
+      "lat": 42.51907,
+      "lon": -92.454009,
+      "ano": 2024
+    },
+    {
+      "posicao": 15,
+      "nome": "Bettendorf",
+      "populacao": 40281,
+      "lat": 41.566836,
+      "lon": -90.476879,
+      "ano": 2024
+    },
+    {
+      "posicao": 16,
+      "nome": "Waukee",
+      "populacao": 34420,
+      "lat": 41.59048,
+      "lon": -93.882818,
+      "ano": 2024
+    },
+    {
+      "posicao": 17,
+      "nome": "Marshalltown",
+      "populacao": 27886,
+      "lat": 42.0343,
+      "lon": -92.906266,
+      "ano": 2024
+    },
+    {
+      "posicao": 18,
+      "nome": "Mason City",
+      "populacao": 26948,
+      "lat": 43.147762,
+      "lon": -93.200403,
+      "ano": 2024
+    },
+    {
+      "posicao": 19,
+      "nome": "Ottumwa",
+      "populacao": 25648,
+      "lat": 41.022251,
+      "lon": -92.423263,
+      "ano": 2024
+    },
+    {
+      "posicao": 20,
+      "nome": "Johnston",
+      "populacao": 25022,
+      "lat": 41.69195,
+      "lon": -93.724456,
+      "ano": 2024
+    },
+    {
+      "posicao": 21,
+      "nome": "Fort Dodge",
+      "populacao": 24886,
+      "lat": 42.509863,
+      "lon": -94.175675,
+      "ano": 2024
+    },
+    {
+      "posicao": 22,
+      "nome": "Clinton",
+      "populacao": 24118,
+      "lat": 41.842365,
+      "lon": -90.242816,
+      "ano": 2024
+    },
+    {
+      "posicao": 23,
+      "nome": "Coralville",
+      "populacao": 23959,
+      "lat": 41.698795,
+      "lon": -91.5968,
+      "ano": 2024
+    },
+    {
+      "posicao": 24,
+      "nome": "Burlington",
+      "populacao": 23637,
+      "lat": 40.807102,
+      "lon": -91.123676,
+      "ano": 2024
+    },
+    {
+      "posicao": 25,
+      "nome": "Muscatine",
+      "populacao": 23298,
+      "lat": 41.419058,
+      "lon": -91.067946,
+      "ano": 2024
+    },
+    {
+      "posicao": 26,
+      "nome": "Altoona",
+      "populacao": 22598,
+      "lat": 41.650639,
+      "lon": -93.480018,
+      "ano": 2024
+    },
+    {
+      "posicao": 27,
+      "nome": "North Liberty",
+      "populacao": 21904,
+      "lat": 41.743617,
+      "lon": -91.611218,
+      "ano": 2024
+    },
+    {
+      "posicao": 28,
+      "nome": "Clive",
+      "populacao": 19508,
+      "lat": 41.613243,
+      "lon": -93.797871,
+      "ano": 2024
+    },
+    {
+      "posicao": 29,
+      "nome": "Grimes",
+      "populacao": 17266,
+      "lat": 41.677649,
+      "lon": -93.802099,
+      "ano": 2024
+    },
+    {
+      "posicao": 30,
+      "nome": "Indianola",
+      "populacao": 16297,
+      "lat": 41.362971,
+      "lon": -93.565545,
+      "ano": 2024
+    },
+    {
+      "posicao": 31,
+      "nome": "Newton",
+      "populacao": 15709,
+      "lat": 41.696337,
+      "lon": -93.040512,
+      "ano": 2024
+    },
+    {
+      "posicao": 32,
+      "nome": "Norwalk",
+      "populacao": 15396,
+      "lat": 41.483657,
+      "lon": -93.695487,
+      "ano": 2024
+    },
+    {
+      "posicao": 33,
+      "nome": "Boone",
+      "populacao": 12461,
+      "lat": 42.049257,
+      "lon": -93.872526,
+      "ano": 2024
+    },
+    {
+      "posicao": 34,
+      "nome": "Pleasant Hill",
+      "populacao": 11942,
+      "lat": 41.599106,
+      "lon": -93.505047,
+      "ano": 2024
+    },
+    {
+      "posicao": 35,
+      "nome": "Storm Lake",
+      "populacao": 11627,
+      "lat": 42.642951,
+      "lon": -95.196463,
+      "ano": 2024
+    },
+    {
+      "posicao": 36,
+      "nome": "Oskaloosa",
+      "populacao": 11575,
+      "lat": 41.292209,
+      "lon": -92.640854,
+      "ano": 2024
+    },
+    {
+      "posicao": 37,
+      "nome": "Spencer",
+      "populacao": 11418,
+      "lat": 43.147025,
+      "lon": -95.152691,
+      "ano": 2024
+    },
+    {
+      "posicao": 38,
+      "nome": "Pella",
+      "populacao": 10965,
+      "lat": 41.404715,
+      "lon": -92.917412,
+      "ano": 2024
+    },
+    {
+      "posicao": 39,
+      "nome": "Le Mars",
+      "populacao": 10674,
+      "lat": 42.781514,
+      "lon": -96.173311,
+      "ano": 2024
+    },
+    {
+      "posicao": 40,
+      "nome": "Waverly",
+      "populacao": 10576,
+      "lat": 42.722049,
+      "lon": -92.469462,
+      "ano": 2024
+    },
+    {
+      "posicao": 41,
+      "nome": "Carroll",
+      "populacao": 10125,
+      "lat": 42.070321,
+      "lon": -94.864597,
+      "ano": 2024
+    },
+    {
+      "posicao": 42,
+      "nome": "Fort Madison",
+      "populacao": 9983,
+      "lat": 40.621463,
+      "lon": -91.346257,
+      "ano": 2024
+    },
+    {
+      "posicao": 43,
+      "nome": "Bondurant",
+      "populacao": 9511,
+      "lat": 41.696987,
+      "lon": -93.451486,
+      "ano": 2024
+    },
+    {
+      "posicao": 44,
+      "nome": "Fairfield",
+      "populacao": 9511,
+      "lat": 41.006376,
+      "lon": -91.966628,
+      "ano": 2024
+    },
+    {
+      "posicao": 45,
+      "nome": "Grinnell",
+      "populacao": 9495,
+      "lat": 41.735236,
+      "lon": -92.724902,
+      "ano": 2024
+    },
+    {
+      "posicao": 46,
+      "nome": "Keokuk",
+      "populacao": 9462,
+      "lat": 40.409546,
+      "lon": -91.402511,
+      "ano": 2024
+    },
+    {
+      "posicao": 47,
+      "nome": "Sioux Center",
+      "populacao": 8675,
+      "lat": 43.074846,
+      "lon": -96.170651,
+      "ano": 2024
+    },
+    {
+      "posicao": 48,
+      "nome": "Mount Pleasant",
+      "populacao": 8509,
+      "lat": 40.962205,
+      "lon": -91.547162,
+      "ano": 2024
+    },
+    {
+      "posicao": 49,
+      "nome": "Denison",
+      "populacao": 8302,
+      "lat": 42.015886,
+      "lon": -95.352404,
+      "ano": 2024
+    },
+    {
+      "posicao": 50,
+      "nome": "Perry",
+      "populacao": 8046,
+      "lat": 41.837907,
+      "lon": -94.093255,
+      "ano": 2024
+    }
+  ]
+}

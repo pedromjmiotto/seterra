@@ -1,0 +1,412 @@
+{
+  "estado": "Nebraska",
+  "fips": "31",
+  "fonte": {
+    "gazetteer": "Census Gazetteer 2024 (lugares)",
+    "populacao": "Census Bureau, estimativas de população 2024 (sub-est2024)",
+    "ano": 2024,
+    "licenca": "domínio público (EUA)"
+  },
+  "cidades": [
+    {
+      "posicao": 1,
+      "nome": "Omaha",
+      "populacao": 489265,
+      "lat": 41.262705,
+      "lon": -96.053475,
+      "ano": 2024
+    },
+    {
+      "posicao": 2,
+      "nome": "Lincoln",
+      "populacao": 300619,
+      "lat": 40.810284,
+      "lon": -96.674856,
+      "ano": 2024
+    },
+    {
+      "posicao": 3,
+      "nome": "Bellevue",
+      "populacao": 64777,
+      "lat": 41.144932,
+      "lon": -95.93856,
+      "ano": 2024
+    },
+    {
+      "posicao": 4,
+      "nome": "Grand Island",
+      "populacao": 53250,
+      "lat": 40.921352,
+      "lon": -98.358559,
+      "ano": 2024
+    },
+    {
+      "posicao": 5,
+      "nome": "Kearney",
+      "populacao": 34741,
+      "lat": 40.701745,
+      "lon": -99.082312,
+      "ano": 2024
+    },
+    {
+      "posicao": 6,
+      "nome": "Fremont",
+      "populacao": 28190,
+      "lat": 41.439842,
+      "lon": -96.487,
+      "ano": 2024
+    },
+    {
+      "posicao": 7,
+      "nome": "Norfolk",
+      "populacao": 26162,
+      "lat": 42.028216,
+      "lon": -97.427807,
+      "ano": 2024
+    },
+    {
+      "posicao": 8,
+      "nome": "Papillion",
+      "populacao": 25248,
+      "lat": 41.143374,
+      "lon": -96.078088,
+      "ano": 2024
+    },
+    {
+      "posicao": 9,
+      "nome": "Hastings",
+      "populacao": 25152,
+      "lat": 40.596264,
+      "lon": -98.39032,
+      "ano": 2024
+    },
+    {
+      "posicao": 10,
+      "nome": "Columbus",
+      "populacao": 25126,
+      "lat": 41.437066,
+      "lon": -97.357351,
+      "ano": 2024
+    },
+    {
+      "posicao": 11,
+      "nome": "North Platte",
+      "populacao": 22549,
+      "lat": 41.12496,
+      "lon": -100.750359,
+      "ano": 2024
+    },
+    {
+      "posicao": 12,
+      "nome": "La Vista",
+      "populacao": 16543,
+      "lat": 41.181836,
+      "lon": -96.068244,
+      "ano": 2024
+    },
+    {
+      "posicao": 13,
+      "nome": "Scottsbluff",
+      "populacao": 14323,
+      "lat": 41.868088,
+      "lon": -103.662035,
+      "ano": 2024
+    },
+    {
+      "posicao": 14,
+      "nome": "South Sioux City",
+      "populacao": 13910,
+      "lat": 42.462124,
+      "lon": -96.412965,
+      "ano": 2024
+    },
+    {
+      "posicao": 15,
+      "nome": "Beatrice",
+      "populacao": 12290,
+      "lat": 40.273281,
+      "lon": -96.745954,
+      "ano": 2024
+    },
+    {
+      "posicao": 16,
+      "nome": "Lexington",
+      "populacao": 11205,
+      "lat": 40.777453,
+      "lon": -99.746755,
+      "ano": 2024
+    },
+    {
+      "posicao": 17,
+      "nome": "Gretna",
+      "populacao": 9207,
+      "lat": 41.127917,
+      "lon": -96.196863,
+      "ano": 2024
+    },
+    {
+      "posicao": 18,
+      "nome": "Gering",
+      "populacao": 8554,
+      "lat": 41.826897,
+      "lon": -103.662474,
+      "ano": 2024
+    },
+    {
+      "posicao": 19,
+      "nome": "York",
+      "populacao": 8179,
+      "lat": 40.869389,
+      "lon": -97.592739,
+      "ano": 2024
+    },
+    {
+      "posicao": 20,
+      "nome": "Alliance",
+      "populacao": 8071,
+      "lat": 42.102567,
+      "lon": -102.876188,
+      "ano": 2024
+    },
+    {
+      "posicao": 21,
+      "nome": "Blair",
+      "populacao": 7999,
+      "lat": 41.541555,
+      "lon": -96.135287,
+      "ano": 2024
+    },
+    {
+      "posicao": 22,
+      "nome": "Seward",
+      "populacao": 7752,
+      "lat": 40.909211,
+      "lon": -97.096095,
+      "ano": 2024
+    },
+    {
+      "posicao": 23,
+      "nome": "Crete",
+      "populacao": 7580,
+      "lat": 40.624769,
+      "lon": -96.952498,
+      "ano": 2024
+    },
+    {
+      "posicao": 24,
+      "nome": "Nebraska City",
+      "populacao": 7526,
+      "lat": 40.675907,
+      "lon": -95.861632,
+      "ano": 2024
+    },
+    {
+      "posicao": 25,
+      "nome": "McCook",
+      "populacao": 7212,
+      "lat": 40.204545,
+      "lon": -100.621573,
+      "ano": 2024
+    },
+    {
+      "posicao": 26,
+      "nome": "Plattsmouth",
+      "populacao": 6887,
+      "lat": 41.005341,
+      "lon": -95.892859,
+      "ano": 2024
+    },
+    {
+      "posicao": 27,
+      "nome": "Schuyler",
+      "populacao": 6708,
+      "lat": 41.450134,
+      "lon": -97.061591,
+      "ano": 2024
+    },
+    {
+      "posicao": 28,
+      "nome": "Sidney",
+      "populacao": 6483,
+      "lat": 41.133633,
+      "lon": -102.96954,
+      "ano": 2024
+    },
+    {
+      "posicao": 29,
+      "nome": "Ralston",
+      "populacao": 6443,
+      "lat": 41.20001,
+      "lon": -96.037825,
+      "ano": 2024
+    },
+    {
+      "posicao": 30,
+      "nome": "Wayne",
+      "populacao": 6229,
+      "lat": 42.237481,
+      "lon": -97.008862,
+      "ano": 2024
+    },
+    {
+      "posicao": 31,
+      "nome": "Holdrege",
+      "populacao": 5556,
+      "lat": 40.439441,
+      "lon": -99.377037,
+      "ano": 2024
+    },
+    {
+      "posicao": 32,
+      "nome": "Chadron",
+      "populacao": 5094,
+      "lat": 42.825975,
+      "lon": -103.002478,
+      "ano": 2024
+    },
+    {
+      "posicao": 33,
+      "nome": "Wahoo",
+      "populacao": 4970,
+      "lat": 41.21712,
+      "lon": -96.617844,
+      "ano": 2024
+    },
+    {
+      "posicao": 34,
+      "nome": "Ogallala",
+      "populacao": 4751,
+      "lat": 41.129595,
+      "lon": -101.720677,
+      "ano": 2024
+    },
+    {
+      "posicao": 35,
+      "nome": "Aurora",
+      "populacao": 4715,
+      "lat": 40.864656,
+      "lon": -98.008069,
+      "ano": 2024
+    },
+    {
+      "posicao": 36,
+      "nome": "Waverly",
+      "populacao": 4543,
+      "lat": 40.911756,
+      "lon": -96.533767,
+      "ano": 2024
+    },
+    {
+      "posicao": 37,
+      "nome": "Falls City",
+      "populacao": 4044,
+      "lat": 40.062208,
+      "lon": -95.599013,
+      "ano": 2024
+    },
+    {
+      "posicao": 38,
+      "nome": "Cozad",
+      "populacao": 3945,
+      "lat": 40.861301,
+      "lon": -99.986366,
+      "ano": 2024
+    },
+    {
+      "posicao": 39,
+      "nome": "Fairbury",
+      "populacao": 3858,
+      "lat": 40.144738,
+      "lon": -97.176504,
+      "ano": 2024
+    },
+    {
+      "posicao": 40,
+      "nome": "O'Neill",
+      "populacao": 3578,
+      "lat": 42.461533,
+      "lon": -98.646955,
+      "ano": 2024
+    },
+    {
+      "posicao": 41,
+      "nome": "Broken Bow",
+      "populacao": 3491,
+      "lat": 41.405188,
+      "lon": -99.640758,
+      "ano": 2024
+    },
+    {
+      "posicao": 42,
+      "nome": "Auburn",
+      "populacao": 3473,
+      "lat": 40.389384,
+      "lon": -95.843601,
+      "ano": 2024
+    },
+    {
+      "posicao": 43,
+      "nome": "West Point",
+      "populacao": 3460,
+      "lat": 41.837741,
+      "lon": -96.705918,
+      "ano": 2024
+    },
+    {
+      "posicao": 44,
+      "nome": "Gothenburg",
+      "populacao": 3447,
+      "lat": 40.924676,
+      "lon": -100.153929,
+      "ano": 2024
+    },
+    {
+      "posicao": 45,
+      "nome": "Ashland",
+      "populacao": 3369,
+      "lat": 41.039852,
+      "lon": -96.37254,
+      "ano": 2024
+    },
+    {
+      "posicao": 46,
+      "nome": "Valley",
+      "populacao": 3336,
+      "lat": 41.317001,
+      "lon": -96.362256,
+      "ano": 2024
+    },
+    {
+      "posicao": 47,
+      "nome": "Hickman",
+      "populacao": 3285,
+      "lat": 40.625855,
+      "lon": -96.628047,
+      "ano": 2024
+    },
+    {
+      "posicao": 48,
+      "nome": "Central City",
+      "populacao": 3145,
+      "lat": 41.113043,
+      "lon": -98.000335,
+      "ano": 2024
+    },
+    {
+      "posicao": 49,
+      "nome": "Minden",
+      "populacao": 3116,
+      "lat": 40.498187,
+      "lon": -98.967003,
+      "ano": 2024
+    },
+    {
+      "posicao": 50,
+      "nome": "David City",
+      "populacao": 3026,
+      "lat": 41.253325,
+      "lon": -97.126433,
+      "ano": 2024
+    }
+  ]
+}

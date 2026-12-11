@@ -1,0 +1,412 @@
+{
+  "estado": "Idaho",
+  "fips": "16",
+  "fonte": {
+    "gazetteer": "Census Gazetteer 2024 (lugares)",
+    "populacao": "Census Bureau, estimativas de população 2024 (sub-est2024)",
+    "ano": 2024,
+    "licenca": "domínio público (EUA)"
+  },
+  "cidades": [
+    {
+      "posicao": 1,
+      "nome": "Boise City",
+      "populacao": 237963,
+      "lat": 43.599335,
+      "lon": -116.229817,
+      "ano": 2024
+    },
+    {
+      "posicao": 2,
+      "nome": "Meridian",
+      "populacao": 139740,
+      "lat": 43.61149,
+      "lon": -116.400662,
+      "ano": 2024
+    },
+    {
+      "posicao": 3,
+      "nome": "Nampa",
+      "populacao": 117350,
+      "lat": 43.584972,
+      "lon": -116.562935,
+      "ano": 2024
+    },
+    {
+      "posicao": 4,
+      "nome": "Caldwell",
+      "populacao": 73088,
+      "lat": 43.64588,
+      "lon": -116.659336,
+      "ano": 2024
+    },
+    {
+      "posicao": 5,
+      "nome": "Idaho Falls",
+      "populacao": 69523,
+      "lat": 43.489616,
+      "lon": -112.03534,
+      "ano": 2024
+    },
+    {
+      "posicao": 6,
+      "nome": "Pocatello",
+      "populacao": 58231,
+      "lat": 42.872748,
+      "lon": -112.463836,
+      "ano": 2024
+    },
+    {
+      "posicao": 7,
+      "nome": "Coeur d'Alene",
+      "populacao": 57355,
+      "lat": 47.702887,
+      "lon": -116.795799,
+      "ano": 2024
+    },
+    {
+      "posicao": 8,
+      "nome": "Twin Falls",
+      "populacao": 55589,
+      "lat": 42.563807,
+      "lon": -114.460597,
+      "ano": 2024
+    },
+    {
+      "posicao": 9,
+      "nome": "Post Falls",
+      "populacao": 45800,
+      "lat": 47.725559,
+      "lon": -116.944167,
+      "ano": 2024
+    },
+    {
+      "posicao": 10,
+      "nome": "Rexburg",
+      "populacao": 40695,
+      "lat": 43.822893,
+      "lon": -111.790988,
+      "ano": 2024
+    },
+    {
+      "posicao": 11,
+      "nome": "Lewiston",
+      "populacao": 34693,
+      "lat": 46.39313,
+      "lon": -116.993472,
+      "ano": 2024
+    },
+    {
+      "posicao": 12,
+      "nome": "Eagle",
+      "populacao": 33451,
+      "lat": 43.777612,
+      "lon": -116.415964,
+      "ano": 2024
+    },
+    {
+      "posicao": 13,
+      "nome": "Kuna",
+      "populacao": 29127,
+      "lat": 43.52484,
+      "lon": -116.403639,
+      "ano": 2024
+    },
+    {
+      "posicao": 14,
+      "nome": "Moscow",
+      "populacao": 26894,
+      "lat": 46.730609,
+      "lon": -116.998909,
+      "ano": 2024
+    },
+    {
+      "posicao": 15,
+      "nome": "Ammon",
+      "populacao": 20095,
+      "lat": 43.474999,
+      "lon": -111.959631,
+      "ano": 2024
+    },
+    {
+      "posicao": 16,
+      "nome": "Star",
+      "populacao": 18208,
+      "lat": 43.704246,
+      "lon": -116.487753,
+      "ano": 2024
+    },
+    {
+      "posicao": 17,
+      "nome": "Hayden",
+      "populacao": 16924,
+      "lat": 47.768454,
+      "lon": -116.801239,
+      "ano": 2024
+    },
+    {
+      "posicao": 18,
+      "nome": "Mountain Home",
+      "populacao": 16912,
+      "lat": 43.131833,
+      "lon": -115.696716,
+      "ano": 2024
+    },
+    {
+      "posicao": 19,
+      "nome": "Chubbuck",
+      "populacao": 16577,
+      "lat": 42.927173,
+      "lon": -112.458309,
+      "ano": 2024
+    },
+    {
+      "posicao": 20,
+      "nome": "Jerome",
+      "populacao": 13481,
+      "lat": 42.718095,
+      "lon": -114.515791,
+      "ano": 2024
+    },
+    {
+      "posicao": 21,
+      "nome": "Blackfoot",
+      "populacao": 13224,
+      "lat": 43.194595,
+      "lon": -112.346811,
+      "ano": 2024
+    },
+    {
+      "posicao": 22,
+      "nome": "Garden City",
+      "populacao": 12936,
+      "lat": 43.668297,
+      "lon": -116.294389,
+      "ano": 2024
+    },
+    {
+      "posicao": 23,
+      "nome": "Rathdrum",
+      "populacao": 12626,
+      "lat": 47.794036,
+      "lon": -116.892927,
+      "ano": 2024
+    },
+    {
+      "posicao": 24,
+      "nome": "Burley",
+      "populacao": 12211,
+      "lat": 42.537439,
+      "lon": -113.791288,
+      "ano": 2024
+    },
+    {
+      "posicao": 25,
+      "nome": "Middleton",
+      "populacao": 11730,
+      "lat": 43.709859,
+      "lon": -116.614758,
+      "ano": 2024
+    },
+    {
+      "posicao": 26,
+      "nome": "Sandpoint",
+      "populacao": 10444,
+      "lat": 48.281694,
+      "lon": -116.560013,
+      "ano": 2024
+    },
+    {
+      "posicao": 27,
+      "nome": "Hailey",
+      "populacao": 9976,
+      "lat": 43.512674,
+      "lon": -114.299499,
+      "ano": 2024
+    },
+    {
+      "posicao": 28,
+      "nome": "Emmett",
+      "populacao": 8803,
+      "lat": 43.86923,
+      "lon": -116.492119,
+      "ano": 2024
+    },
+    {
+      "posicao": 29,
+      "nome": "Payette",
+      "populacao": 8754,
+      "lat": 44.080093,
+      "lon": -116.926852,
+      "ano": 2024
+    },
+    {
+      "posicao": 30,
+      "nome": "Fruitland",
+      "populacao": 7078,
+      "lat": 44.016796,
+      "lon": -116.920703,
+      "ano": 2024
+    },
+    {
+      "posicao": 31,
+      "nome": "Rupert",
+      "populacao": 6343,
+      "lat": 42.618936,
+      "lon": -113.673967,
+      "ano": 2024
+    },
+    {
+      "posicao": 32,
+      "nome": "Preston",
+      "populacao": 6160,
+      "lat": 42.099414,
+      "lon": -111.880738,
+      "ano": 2024
+    },
+    {
+      "posicao": 33,
+      "nome": "Weiser",
+      "populacao": 6112,
+      "lat": 44.25468,
+      "lon": -116.968859,
+      "ano": 2024
+    },
+    {
+      "posicao": 34,
+      "nome": "Rigby",
+      "populacao": 5683,
+      "lat": 43.673587,
+      "lon": -111.913525,
+      "ano": 2024
+    },
+    {
+      "posicao": 35,
+      "nome": "Kimberly",
+      "populacao": 5592,
+      "lat": 42.534894,
+      "lon": -114.370689,
+      "ano": 2024
+    },
+    {
+      "posicao": 36,
+      "nome": "Shelley",
+      "populacao": 5262,
+      "lat": 43.379638,
+      "lon": -112.123001,
+      "ano": 2024
+    },
+    {
+      "posicao": 37,
+      "nome": "American Falls",
+      "populacao": 4863,
+      "lat": 42.782846,
+      "lon": -112.854211,
+      "ano": 2024
+    },
+    {
+      "posicao": 38,
+      "nome": "Buhl",
+      "populacao": 4761,
+      "lat": 42.598362,
+      "lon": -114.759536,
+      "ano": 2024
+    },
+    {
+      "posicao": 39,
+      "nome": "McCall",
+      "populacao": 4104,
+      "lat": 44.908408,
+      "lon": -116.112491,
+      "ano": 2024
+    },
+    {
+      "posicao": 40,
+      "nome": "St. Anthony",
+      "populacao": 4093,
+      "lat": 43.966137,
+      "lon": -111.684509,
+      "ano": 2024
+    },
+    {
+      "posicao": 41,
+      "nome": "Gooding",
+      "populacao": 3825,
+      "lat": 42.937048,
+      "lon": -114.713188,
+      "ano": 2024
+    },
+    {
+      "posicao": 42,
+      "nome": "Heyburn",
+      "populacao": 3744,
+      "lat": 42.559982,
+      "lon": -113.762067,
+      "ano": 2024
+    },
+    {
+      "posicao": 43,
+      "nome": "Grangeville",
+      "populacao": 3627,
+      "lat": 45.925826,
+      "lon": -116.121916,
+      "ano": 2024
+    },
+    {
+      "posicao": 44,
+      "nome": "Ketchum",
+      "populacao": 3609,
+      "lat": 43.687221,
+      "lon": -114.372475,
+      "ano": 2024
+    },
+    {
+      "posicao": 45,
+      "nome": "Orofino",
+      "populacao": 3285,
+      "lat": 46.484943,
+      "lon": -116.253027,
+      "ano": 2024
+    },
+    {
+      "posicao": 46,
+      "nome": "Salmon",
+      "populacao": 3257,
+      "lat": 45.174386,
+      "lon": -113.894764,
+      "ano": 2024
+    },
+    {
+      "posicao": 47,
+      "nome": "Soda Springs",
+      "populacao": 3162,
+      "lat": 42.657874,
+      "lon": -111.586081,
+      "ano": 2024
+    },
+    {
+      "posicao": 48,
+      "nome": "Homedale",
+      "populacao": 3147,
+      "lat": 43.615937,
+      "lon": -116.939029,
+      "ano": 2024
+    },
+    {
+      "posicao": 49,
+      "nome": "Iona",
+      "populacao": 3113,
+      "lat": 43.527926,
+      "lon": -111.931487,
+      "ano": 2024
+    },
+    {
+      "posicao": 50,
+      "nome": "Filer",
+      "populacao": 3040,
+      "lat": 42.565085,
+      "lon": -114.606096,
+      "ano": 2024
+    }
+  ]
+}

@@ -1,0 +1,412 @@
+{
+  "estado": "Michigan",
+  "fips": "26",
+  "fonte": {
+    "gazetteer": "Census Gazetteer 2024 (lugares)",
+    "populacao": "Census Bureau, estimativas de população 2024 (sub-est2024)",
+    "ano": 2024,
+    "licenca": "domínio público (EUA)"
+  },
+  "cidades": [
+    {
+      "posicao": 1,
+      "nome": "Detroit",
+      "populacao": 645705,
+      "lat": 42.383037,
+      "lon": -83.102237,
+      "ano": 2024
+    },
+    {
+      "posicao": 2,
+      "nome": "Grand Rapids",
+      "populacao": 200117,
+      "lat": 42.961156,
+      "lon": -85.65557,
+      "ano": 2024
+    },
+    {
+      "posicao": 3,
+      "nome": "Warren",
+      "populacao": 137686,
+      "lat": 42.492904,
+      "lon": -83.025001,
+      "ano": 2024
+    },
+    {
+      "posicao": 4,
+      "nome": "Sterling Heights",
+      "populacao": 134342,
+      "lat": 42.581206,
+      "lon": -83.030316,
+      "ano": 2024
+    },
+    {
+      "posicao": 5,
+      "nome": "Ann Arbor",
+      "populacao": 122925,
+      "lat": 42.276147,
+      "lon": -83.73086,
+      "ano": 2024
+    },
+    {
+      "posicao": 6,
+      "nome": "Lansing",
+      "populacao": 114336,
+      "lat": 42.714341,
+      "lon": -84.560889,
+      "ano": 2024
+    },
+    {
+      "posicao": 7,
+      "nome": "Dearborn",
+      "populacao": 106377,
+      "lat": 42.313057,
+      "lon": -83.211488,
+      "ano": 2024
+    },
+    {
+      "posicao": 8,
+      "nome": "Livonia",
+      "populacao": 93113,
+      "lat": 42.397183,
+      "lon": -83.372319,
+      "ano": 2024
+    },
+    {
+      "posicao": 9,
+      "nome": "Troy",
+      "populacao": 89209,
+      "lat": 42.583882,
+      "lon": -83.145533,
+      "ano": 2024
+    },
+    {
+      "posicao": 10,
+      "nome": "Farmington Hills",
+      "populacao": 84173,
+      "lat": 42.485648,
+      "lon": -83.375961,
+      "ano": 2024
+    },
+    {
+      "posicao": 11,
+      "nome": "Westland",
+      "populacao": 82745,
+      "lat": 42.319173,
+      "lon": -83.380778,
+      "ano": 2024
+    },
+    {
+      "posicao": 12,
+      "nome": "Flint",
+      "populacao": 79735,
+      "lat": 43.02442,
+      "lon": -83.691971,
+      "ano": 2024
+    },
+    {
+      "posicao": 13,
+      "nome": "Wyoming",
+      "populacao": 78559,
+      "lat": 42.890317,
+      "lon": -85.706733,
+      "ano": 2024
+    },
+    {
+      "posicao": 14,
+      "nome": "Rochester Hills",
+      "populacao": 78330,
+      "lat": 42.663484,
+      "lon": -83.159196,
+      "ano": 2024
+    },
+    {
+      "posicao": 15,
+      "nome": "Southfield",
+      "populacao": 76874,
+      "lat": 42.47464,
+      "lon": -83.259509,
+      "ano": 2024
+    },
+    {
+      "posicao": 16,
+      "nome": "Kalamazoo",
+      "populacao": 73290,
+      "lat": 42.275163,
+      "lon": -85.588501,
+      "ano": 2024
+    },
+    {
+      "posicao": 17,
+      "nome": "Novi",
+      "populacao": 67675,
+      "lat": 42.478494,
+      "lon": -83.486825,
+      "ano": 2024
+    },
+    {
+      "posicao": 18,
+      "nome": "Pontiac",
+      "populacao": 62528,
+      "lat": 42.649228,
+      "lon": -83.287363,
+      "ano": 2024
+    },
+    {
+      "posicao": 19,
+      "nome": "Taylor",
+      "populacao": 61544,
+      "lat": 42.225283,
+      "lon": -83.267691,
+      "ano": 2024
+    },
+    {
+      "posicao": 20,
+      "nome": "Dearborn Heights",
+      "populacao": 61040,
+      "lat": 42.335671,
+      "lon": -83.288832,
+      "ano": 2024
+    },
+    {
+      "posicao": 21,
+      "nome": "Royal Oak",
+      "populacao": 58251,
+      "lat": 42.507816,
+      "lon": -83.15389,
+      "ano": 2024
+    },
+    {
+      "posicao": 22,
+      "nome": "St. Clair Shores",
+      "populacao": 58077,
+      "lat": 42.493043,
+      "lon": -82.890901,
+      "ano": 2024
+    },
+    {
+      "posicao": 23,
+      "nome": "Kentwood",
+      "populacao": 54768,
+      "lat": 42.88482,
+      "lon": -85.59254,
+      "ano": 2024
+    },
+    {
+      "posicao": 24,
+      "nome": "Battle Creek",
+      "populacao": 52205,
+      "lat": 42.299176,
+      "lon": -85.229267,
+      "ano": 2024
+    },
+    {
+      "posicao": 25,
+      "nome": "Portage",
+      "populacao": 49975,
+      "lat": 42.19705,
+      "lon": -85.591395,
+      "ano": 2024
+    },
+    {
+      "posicao": 26,
+      "nome": "East Lansing",
+      "populacao": 48964,
+      "lat": 42.748913,
+      "lon": -84.482442,
+      "ano": 2024
+    },
+    {
+      "posicao": 27,
+      "nome": "Roseville",
+      "populacao": 47047,
+      "lat": 42.507586,
+      "lon": -82.936582,
+      "ano": 2024
+    },
+    {
+      "posicao": 28,
+      "nome": "Saginaw",
+      "populacao": 43001,
+      "lat": 43.419945,
+      "lon": -83.950172,
+      "ano": 2024
+    },
+    {
+      "posicao": 29,
+      "nome": "Midland",
+      "populacao": 42780,
+      "lat": 43.624796,
+      "lon": -84.231984,
+      "ano": 2024
+    },
+    {
+      "posicao": 30,
+      "nome": "Lincoln Park",
+      "populacao": 38774,
+      "lat": 42.243291,
+      "lon": -83.181258,
+      "ano": 2024
+    },
+    {
+      "posicao": 31,
+      "nome": "Muskegon",
+      "populacao": 37287,
+      "lat": 43.22654,
+      "lon": -86.257247,
+      "ano": 2024
+    },
+    {
+      "posicao": 32,
+      "nome": "Holland",
+      "populacao": 35023,
+      "lat": 42.767049,
+      "lon": -86.098572,
+      "ano": 2024
+    },
+    {
+      "posicao": 33,
+      "nome": "Eastpointe",
+      "populacao": 33943,
+      "lat": 42.46608,
+      "lon": -82.946341,
+      "ano": 2024
+    },
+    {
+      "posicao": 34,
+      "nome": "Bay City",
+      "populacao": 32086,
+      "lat": 43.590062,
+      "lon": -83.888421,
+      "ano": 2024
+    },
+    {
+      "posicao": 35,
+      "nome": "Jackson",
+      "populacao": 30920,
+      "lat": 42.243441,
+      "lon": -84.404858,
+      "ano": 2024
+    },
+    {
+      "posicao": 36,
+      "nome": "Burton",
+      "populacao": 29420,
+      "lat": 43.000745,
+      "lon": -83.618151,
+      "ano": 2024
+    },
+    {
+      "posicao": 37,
+      "nome": "Oak Park",
+      "populacao": 29402,
+      "lat": 42.464943,
+      "lon": -83.18241,
+      "ano": 2024
+    },
+    {
+      "posicao": 38,
+      "nome": "Southgate",
+      "populacao": 29081,
+      "lat": 42.204707,
+      "lon": -83.205685,
+      "ano": 2024
+    },
+    {
+      "posicao": 39,
+      "nome": "Madison Heights",
+      "populacao": 28626,
+      "lat": 42.507264,
+      "lon": -83.103351,
+      "ano": 2024
+    },
+    {
+      "posicao": 40,
+      "nome": "Port Huron",
+      "populacao": 28342,
+      "lat": 42.993766,
+      "lon": -82.433743,
+      "ano": 2024
+    },
+    {
+      "posicao": 41,
+      "nome": "Allen Park",
+      "populacao": 27604,
+      "lat": 42.259473,
+      "lon": -83.21039,
+      "ano": 2024
+    },
+    {
+      "posicao": 42,
+      "nome": "Hamtramck",
+      "populacao": 27424,
+      "lat": 42.395373,
+      "lon": -83.055945,
+      "ano": 2024
+    },
+    {
+      "posicao": 43,
+      "nome": "Garden City",
+      "populacao": 26410,
+      "lat": 42.324383,
+      "lon": -83.341192,
+      "ano": 2024
+    },
+    {
+      "posicao": 44,
+      "nome": "Auburn Hills",
+      "populacao": 26047,
+      "lat": 42.67472,
+      "lon": -83.243606,
+      "ano": 2024
+    },
+    {
+      "posicao": 45,
+      "nome": "Walker",
+      "populacao": 25921,
+      "lat": 42.996553,
+      "lon": -85.756366,
+      "ano": 2024
+    },
+    {
+      "posicao": 46,
+      "nome": "Inkster",
+      "populacao": 25108,
+      "lat": 42.293945,
+      "lon": -83.320298,
+      "ano": 2024
+    },
+    {
+      "posicao": 47,
+      "nome": "Norton Shores",
+      "populacao": 25070,
+      "lat": 43.169538,
+      "lon": -86.235405,
+      "ano": 2024
+    },
+    {
+      "posicao": 48,
+      "nome": "Romulus",
+      "populacao": 24652,
+      "lat": 42.223649,
+      "lon": -83.366036,
+      "ano": 2024
+    },
+    {
+      "posicao": 49,
+      "nome": "Wyandotte",
+      "populacao": 24214,
+      "lat": 42.210674,
+      "lon": -83.157208,
+      "ano": 2024
+    },
+    {
+      "posicao": 50,
+      "nome": "Birmingham",
+      "populacao": 22198,
+      "lat": 42.544805,
+      "lon": -83.216576,
+      "ano": 2024
+    }
+  ]
+}

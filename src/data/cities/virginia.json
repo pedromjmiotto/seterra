@@ -1,0 +1,412 @@
+{
+  "estado": "Virginia",
+  "fips": "51",
+  "fonte": {
+    "gazetteer": "Census Gazetteer 2024 (lugares)",
+    "populacao": "Census Bureau, estimativas de população 2024 (sub-est2024)",
+    "ano": 2024,
+    "licenca": "domínio público (EUA)"
+  },
+  "cidades": [
+    {
+      "posicao": 1,
+      "nome": "Virginia Beach",
+      "populacao": 454808,
+      "lat": 36.779525,
+      "lon": -76.029142,
+      "ano": 2024
+    },
+    {
+      "posicao": 2,
+      "nome": "Chesapeake",
+      "populacao": 254997,
+      "lat": 36.679376,
+      "lon": -76.301788,
+      "ano": 2024
+    },
+    {
+      "posicao": 3,
+      "nome": "Richmond",
+      "populacao": 233655,
+      "lat": 37.531399,
+      "lon": -77.476009,
+      "ano": 2024
+    },
+    {
+      "posicao": 4,
+      "nome": "Norfolk",
+      "populacao": 231105,
+      "lat": 36.923015,
+      "lon": -76.244641,
+      "ano": 2024
+    },
+    {
+      "posicao": 5,
+      "nome": "Newport News",
+      "populacao": 183056,
+      "lat": 37.076136,
+      "lon": -76.52198,
+      "ano": 2024
+    },
+    {
+      "posicao": 6,
+      "nome": "Alexandria",
+      "populacao": 159102,
+      "lat": 38.819251,
+      "lon": -77.08367,
+      "ano": 2024
+    },
+    {
+      "posicao": 7,
+      "nome": "Hampton",
+      "populacao": 137596,
+      "lat": 37.047961,
+      "lon": -76.297293,
+      "ano": 2024
+    },
+    {
+      "posicao": 8,
+      "nome": "Suffolk",
+      "populacao": 103105,
+      "lat": 36.697157,
+      "lon": -76.634781,
+      "ano": 2024
+    },
+    {
+      "posicao": 9,
+      "nome": "Roanoke",
+      "populacao": 97912,
+      "lat": 37.278458,
+      "lon": -79.958174,
+      "ano": 2024
+    },
+    {
+      "posicao": 10,
+      "nome": "Portsmouth",
+      "populacao": 96482,
+      "lat": 36.859339,
+      "lon": -76.356973,
+      "ano": 2024
+    },
+    {
+      "posicao": 11,
+      "nome": "Lynchburg",
+      "populacao": 80301,
+      "lat": 37.399016,
+      "lon": -79.195458,
+      "ano": 2024
+    },
+    {
+      "posicao": 12,
+      "nome": "Harrisonburg",
+      "populacao": 51164,
+      "lat": 38.436255,
+      "lon": -78.873303,
+      "ano": 2024
+    },
+    {
+      "posicao": 13,
+      "nome": "Leesburg",
+      "populacao": 49831,
+      "lat": 39.106396,
+      "lon": -77.559195,
+      "ano": 2024
+    },
+    {
+      "posicao": 14,
+      "nome": "Blacksburg",
+      "populacao": 45452,
+      "lat": 37.231264,
+      "lon": -80.426745,
+      "ano": 2024
+    },
+    {
+      "posicao": 15,
+      "nome": "Charlottesville",
+      "populacao": 44767,
+      "lat": 38.037658,
+      "lon": -78.485381,
+      "ano": 2024
+    },
+    {
+      "posicao": 16,
+      "nome": "Manassas",
+      "populacao": 43616,
+      "lat": 38.746808,
+      "lon": -77.482633,
+      "ano": 2024
+    },
+    {
+      "posicao": 17,
+      "nome": "Danville",
+      "populacao": 41993,
+      "lat": 36.583334,
+      "lon": -79.408071,
+      "ano": 2024
+    },
+    {
+      "posicao": 18,
+      "nome": "Petersburg",
+      "populacao": 34058,
+      "lat": 37.20473,
+      "lon": -77.392368,
+      "ano": 2024
+    },
+    {
+      "posicao": 19,
+      "nome": "Fredericksburg",
+      "populacao": 29992,
+      "lat": 38.299272,
+      "lon": -77.486658,
+      "ano": 2024
+    },
+    {
+      "posicao": 20,
+      "nome": "Winchester",
+      "populacao": 27800,
+      "lat": 39.173869,
+      "lon": -78.176356,
+      "ano": 2024
+    },
+    {
+      "posicao": 21,
+      "nome": "Staunton",
+      "populacao": 26361,
+      "lat": 38.157978,
+      "lon": -79.061876,
+      "ano": 2024
+    },
+    {
+      "posicao": 22,
+      "nome": "Fairfax",
+      "populacao": 26340,
+      "lat": 38.853183,
+      "lon": -77.299025,
+      "ano": 2024
+    },
+    {
+      "posicao": 23,
+      "nome": "Salem",
+      "populacao": 25908,
+      "lat": 37.285333,
+      "lon": -80.055241,
+      "ano": 2024
+    },
+    {
+      "posicao": 24,
+      "nome": "Herndon",
+      "populacao": 25180,
+      "lat": 38.970412,
+      "lon": -77.387073,
+      "ano": 2024
+    },
+    {
+      "posicao": 25,
+      "nome": "Waynesboro",
+      "populacao": 23498,
+      "lat": 38.067157,
+      "lon": -78.90142,
+      "ano": 2024
+    },
+    {
+      "posicao": 26,
+      "nome": "Hopewell",
+      "populacao": 22970,
+      "lat": 37.29101,
+      "lon": -77.298944,
+      "ano": 2024
+    },
+    {
+      "posicao": 27,
+      "nome": "Christiansburg",
+      "populacao": 22632,
+      "lat": 37.140663,
+      "lon": -80.404512,
+      "ano": 2024
+    },
+    {
+      "posicao": 28,
+      "nome": "Culpeper",
+      "populacao": 21464,
+      "lat": 38.470292,
+      "lon": -77.999764,
+      "ano": 2024
+    },
+    {
+      "posicao": 29,
+      "nome": "Colonial Heights",
+      "populacao": 18674,
+      "lat": 37.261685,
+      "lon": -77.396804,
+      "ano": 2024
+    },
+    {
+      "posicao": 30,
+      "nome": "Radford",
+      "populacao": 17273,
+      "lat": 37.120119,
+      "lon": -80.559147,
+      "ano": 2024
+    },
+    {
+      "posicao": 31,
+      "nome": "Manassas Park",
+      "populacao": 16611,
+      "lat": 38.769398,
+      "lon": -77.442323,
+      "ano": 2024
+    },
+    {
+      "posicao": 32,
+      "nome": "Vienna",
+      "populacao": 16562,
+      "lat": 38.898576,
+      "lon": -77.258323,
+      "ano": 2024
+    },
+    {
+      "posicao": 33,
+      "nome": "Bristol",
+      "populacao": 16316,
+      "lat": 36.616954,
+      "lon": -82.157564,
+      "ano": 2024
+    },
+    {
+      "posicao": 34,
+      "nome": "Williamsburg",
+      "populacao": 16030,
+      "lat": 37.269481,
+      "lon": -76.708193,
+      "ano": 2024
+    },
+    {
+      "posicao": 35,
+      "nome": "Front Royal",
+      "populacao": 15628,
+      "lat": 38.924952,
+      "lon": -78.183426,
+      "ano": 2024
+    },
+    {
+      "posicao": 36,
+      "nome": "Falls Church",
+      "populacao": 15034,
+      "lat": 38.884722,
+      "lon": -77.175603,
+      "ano": 2024
+    },
+    {
+      "posicao": 37,
+      "nome": "Martinsville",
+      "populacao": 13834,
+      "lat": 36.683527,
+      "lon": -79.863647,
+      "ano": 2024
+    },
+    {
+      "posicao": 38,
+      "nome": "Poquoson",
+      "populacao": 12854,
+      "lat": 37.12836,
+      "lon": -76.303534,
+      "ano": 2024
+    },
+    {
+      "posicao": 39,
+      "nome": "Warrenton",
+      "populacao": 10224,
+      "lat": 38.717817,
+      "lon": -77.797316,
+      "ano": 2024
+    },
+    {
+      "posicao": 40,
+      "nome": "Smithfield",
+      "populacao": 9032,
+      "lat": 36.972412,
+      "lon": -76.614155,
+      "ano": 2024
+    },
+    {
+      "posicao": 41,
+      "nome": "Purcellville",
+      "populacao": 8965,
+      "lat": 39.137498,
+      "lon": -77.711393,
+      "ano": 2024
+    },
+    {
+      "posicao": 42,
+      "nome": "Pulaski",
+      "populacao": 8805,
+      "lat": 37.05277,
+      "lon": -80.761919,
+      "ano": 2024
+    },
+    {
+      "posicao": 43,
+      "nome": "Franklin",
+      "populacao": 8373,
+      "lat": 36.684014,
+      "lon": -76.941396,
+      "ano": 2024
+    },
+    {
+      "posicao": 44,
+      "nome": "Abingdon",
+      "populacao": 8316,
+      "lat": 36.706665,
+      "lon": -81.971627,
+      "ano": 2024
+    },
+    {
+      "posicao": 45,
+      "nome": "Wytheville",
+      "populacao": 8160,
+      "lat": 36.953385,
+      "lon": -81.088438,
+      "ano": 2024
+    },
+    {
+      "posicao": 46,
+      "nome": "Vinton",
+      "populacao": 8059,
+      "lat": 37.274236,
+      "lon": -79.888194,
+      "ano": 2024
+    },
+    {
+      "posicao": 47,
+      "nome": "Ashland",
+      "populacao": 7910,
+      "lat": 37.760417,
+      "lon": -77.472414,
+      "ano": 2024
+    },
+    {
+      "posicao": 48,
+      "nome": "Bedford",
+      "populacao": 7823,
+      "lat": 37.339992,
+      "lon": -79.514112,
+      "ano": 2024
+    },
+    {
+      "posicao": 49,
+      "nome": "Lexington",
+      "populacao": 7802,
+      "lat": 37.782332,
+      "lon": -79.44432,
+      "ano": 2024
+    },
+    {
+      "posicao": 50,
+      "nome": "South Boston",
+      "populacao": 7795,
+      "lat": 36.711825,
+      "lon": -78.913354,
+      "ano": 2024
+    }
+  ]
+}

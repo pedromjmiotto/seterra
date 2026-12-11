@@ -1,0 +1,412 @@
+{
+  "estado": "Arkansas",
+  "fips": "05",
+  "fonte": {
+    "gazetteer": "Census Gazetteer 2024 (lugares)",
+    "populacao": "Census Bureau, estimativas de população 2024 (sub-est2024)",
+    "ano": 2024,
+    "licenca": "domínio público (EUA)"
+  },
+  "cidades": [
+    {
+      "posicao": 1,
+      "nome": "Little Rock",
+      "populacao": 204774,
+      "lat": 34.725393,
+      "lon": -92.358556,
+      "ano": 2024
+    },
+    {
+      "posicao": 2,
+      "nome": "Fayetteville",
+      "populacao": 103134,
+      "lat": 36.071455,
+      "lon": -94.166564,
+      "ano": 2024
+    },
+    {
+      "posicao": 3,
+      "nome": "Fort Smith",
+      "populacao": 90507,
+      "lat": 35.349276,
+      "lon": -94.370883,
+      "ano": 2024
+    },
+    {
+      "posicao": 4,
+      "nome": "Springdale",
+      "populacao": 89368,
+      "lat": 36.191438,
+      "lon": -94.155062,
+      "ano": 2024
+    },
+    {
+      "posicao": 5,
+      "nome": "Jonesboro",
+      "populacao": 82384,
+      "lat": 35.819755,
+      "lon": -90.679033,
+      "ano": 2024
+    },
+    {
+      "posicao": 6,
+      "nome": "Rogers",
+      "populacao": 75639,
+      "lat": 36.318085,
+      "lon": -94.152287,
+      "ano": 2024
+    },
+    {
+      "posicao": 7,
+      "nome": "Conway",
+      "populacao": 70711,
+      "lat": 35.074404,
+      "lon": -92.467004,
+      "ano": 2024
+    },
+    {
+      "posicao": 8,
+      "nome": "North Little Rock",
+      "populacao": 64498,
+      "lat": 34.781752,
+      "lon": -92.235057,
+      "ano": 2024
+    },
+    {
+      "posicao": 9,
+      "nome": "Bentonville",
+      "populacao": 61791,
+      "lat": 36.352662,
+      "lon": -94.231181,
+      "ano": 2024
+    },
+    {
+      "posicao": 10,
+      "nome": "Pine Bluff",
+      "populacao": 38785,
+      "lat": 34.211591,
+      "lon": -92.017555,
+      "ano": 2024
+    },
+    {
+      "posicao": 11,
+      "nome": "Benton",
+      "populacao": 38088,
+      "lat": 34.577424,
+      "lon": -92.572583,
+      "ano": 2024
+    },
+    {
+      "posicao": 12,
+      "nome": "Hot Springs",
+      "populacao": 37971,
+      "lat": 34.489442,
+      "lon": -93.050254,
+      "ano": 2024
+    },
+    {
+      "posicao": 13,
+      "nome": "Sherwood",
+      "populacao": 33281,
+      "lat": 34.852029,
+      "lon": -92.204483,
+      "ano": 2024
+    },
+    {
+      "posicao": 14,
+      "nome": "Bella Vista",
+      "populacao": 33274,
+      "lat": 36.466641,
+      "lon": -94.266317,
+      "ano": 2024
+    },
+    {
+      "posicao": 15,
+      "nome": "Paragould",
+      "populacao": 30680,
+      "lat": 36.052289,
+      "lon": -90.510464,
+      "ano": 2024
+    },
+    {
+      "posicao": 16,
+      "nome": "Russellville",
+      "populacao": 29442,
+      "lat": 35.276328,
+      "lon": -93.138743,
+      "ano": 2024
+    },
+    {
+      "posicao": 17,
+      "nome": "Jacksonville",
+      "populacao": 29129,
+      "lat": 34.880512,
+      "lon": -92.13059,
+      "ano": 2024
+    },
+    {
+      "posicao": 18,
+      "nome": "Texarkana",
+      "populacao": 28897,
+      "lat": 33.436339,
+      "lon": -93.987118,
+      "ano": 2024
+    },
+    {
+      "posicao": 19,
+      "nome": "Cabot",
+      "populacao": 27575,
+      "lat": 34.975106,
+      "lon": -92.028288,
+      "ano": 2024
+    },
+    {
+      "posicao": 20,
+      "nome": "Centerton",
+      "populacao": 25745,
+      "lat": 36.355148,
+      "lon": -94.297692,
+      "ano": 2024
+    },
+    {
+      "posicao": 21,
+      "nome": "Van Buren",
+      "populacao": 24396,
+      "lat": 35.451176,
+      "lon": -94.354003,
+      "ano": 2024
+    },
+    {
+      "posicao": 22,
+      "nome": "Searcy",
+      "populacao": 23997,
+      "lat": 35.241134,
+      "lon": -91.735223,
+      "ano": 2024
+    },
+    {
+      "posicao": 23,
+      "nome": "West Memphis",
+      "populacao": 23538,
+      "lat": 35.149554,
+      "lon": -90.199266,
+      "ano": 2024
+    },
+    {
+      "posicao": 24,
+      "nome": "Bryant",
+      "populacao": 22271,
+      "lat": 34.615059,
+      "lon": -92.491338,
+      "ano": 2024
+    },
+    {
+      "posicao": 25,
+      "nome": "Siloam Springs",
+      "populacao": 20075,
+      "lat": 36.185382,
+      "lon": -94.530029,
+      "ano": 2024
+    },
+    {
+      "posicao": 26,
+      "nome": "Maumelle",
+      "populacao": 19541,
+      "lat": 34.852344,
+      "lon": -92.399995,
+      "ano": 2024
+    },
+    {
+      "posicao": 27,
+      "nome": "El Dorado",
+      "populacao": 16657,
+      "lat": 33.218982,
+      "lon": -92.664071,
+      "ano": 2024
+    },
+    {
+      "posicao": 28,
+      "nome": "Harrison",
+      "populacao": 13723,
+      "lat": 36.242592,
+      "lon": -93.11765,
+      "ano": 2024
+    },
+    {
+      "posicao": 29,
+      "nome": "Marion",
+      "populacao": 13524,
+      "lat": 35.204246,
+      "lon": -90.206715,
+      "ano": 2024
+    },
+    {
+      "posicao": 30,
+      "nome": "Mountain Home",
+      "populacao": 13348,
+      "lat": 36.335074,
+      "lon": -92.3841,
+      "ano": 2024
+    },
+    {
+      "posicao": 31,
+      "nome": "Blytheville",
+      "populacao": 12359,
+      "lat": 35.934066,
+      "lon": -89.905133,
+      "ano": 2024
+    },
+    {
+      "posicao": 32,
+      "nome": "Forrest City",
+      "populacao": 12340,
+      "lat": 35.013599,
+      "lon": -90.793207,
+      "ano": 2024
+    },
+    {
+      "posicao": 33,
+      "nome": "Lowell",
+      "populacao": 11568,
+      "lat": 36.255855,
+      "lon": -94.153356,
+      "ano": 2024
+    },
+    {
+      "posicao": 34,
+      "nome": "Batesville",
+      "populacao": 11539,
+      "lat": 35.768572,
+      "lon": -91.622652,
+      "ano": 2024
+    },
+    {
+      "posicao": 35,
+      "nome": "Malvern",
+      "populacao": 11082,
+      "lat": 34.373579,
+      "lon": -92.82125,
+      "ano": 2024
+    },
+    {
+      "posicao": 36,
+      "nome": "Magnolia",
+      "populacao": 10759,
+      "lat": 33.276698,
+      "lon": -93.226247,
+      "ano": 2024
+    },
+    {
+      "posicao": 37,
+      "nome": "Farmington",
+      "populacao": 10473,
+      "lat": 36.036581,
+      "lon": -94.252466,
+      "ano": 2024
+    },
+    {
+      "posicao": 38,
+      "nome": "Pea Ridge",
+      "populacao": 10190,
+      "lat": 36.452846,
+      "lon": -94.125942,
+      "ano": 2024
+    },
+    {
+      "posicao": 39,
+      "nome": "Camden",
+      "populacao": 10116,
+      "lat": 33.567672,
+      "lon": -92.849064,
+      "ano": 2024
+    },
+    {
+      "posicao": 40,
+      "nome": "Arkadelphia",
+      "populacao": 9894,
+      "lat": 34.12738,
+      "lon": -93.070851,
+      "ano": 2024
+    },
+    {
+      "posicao": 41,
+      "nome": "Greenwood",
+      "populacao": 9730,
+      "lat": 35.211348,
+      "lon": -94.239444,
+      "ano": 2024
+    },
+    {
+      "posicao": 42,
+      "nome": "Clarksville",
+      "populacao": 9606,
+      "lat": 35.453918,
+      "lon": -93.481558,
+      "ano": 2024
+    },
+    {
+      "posicao": 43,
+      "nome": "Beebe",
+      "populacao": 9092,
+      "lat": 35.072433,
+      "lon": -91.901059,
+      "ano": 2024
+    },
+    {
+      "posicao": 44,
+      "nome": "Prairie Grove",
+      "populacao": 8589,
+      "lat": 35.986113,
+      "lon": -94.303383,
+      "ano": 2024
+    },
+    {
+      "posicao": 45,
+      "nome": "Hope",
+      "populacao": 8465,
+      "lat": 33.668164,
+      "lon": -93.588885,
+      "ano": 2024
+    },
+    {
+      "posicao": 46,
+      "nome": "Helena-West Helena",
+      "populacao": 8462,
+      "lat": 34.531363,
+      "lon": -90.620098,
+      "ano": 2024
+    },
+    {
+      "posicao": 47,
+      "nome": "Monticello",
+      "populacao": 8185,
+      "lat": 33.624778,
+      "lon": -91.793722,
+      "ano": 2024
+    },
+    {
+      "posicao": 48,
+      "nome": "Newport",
+      "populacao": 8049,
+      "lat": 35.623772,
+      "lon": -91.231682,
+      "ano": 2024
+    },
+    {
+      "posicao": 49,
+      "nome": "Tontitown",
+      "populacao": 7941,
+      "lat": 36.167388,
+      "lon": -94.242128,
+      "ano": 2024
+    },
+    {
+      "posicao": 50,
+      "nome": "Wynne",
+      "populacao": 7905,
+      "lat": 35.235224,
+      "lon": -90.788513,
+      "ano": 2024
+    }
+  ]
+}

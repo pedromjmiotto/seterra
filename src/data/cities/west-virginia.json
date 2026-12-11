@@ -1,0 +1,413 @@
+{
+  "estado": "West Virginia",
+  "fips": "54",
+  "fonte": {
+    "gazetteer": "Census Gazetteer 2024 (lugares)",
+    "populacao": "Census Bureau, estimativas de população 2024 (sub-est2024)",
+    "ano": 2024,
+    "licenca": "domínio público (EUA)"
+  },
+  "cidades": [
+    {
+      "posicao": 1,
+      "nome": "Charleston",
+      "populacao": 46482,
+      "lat": 38.348692,
+      "lon": -81.632324,
+      "ano": 2024
+    },
+    {
+      "posicao": 2,
+      "nome": "Huntington",
+      "populacao": 44942,
+      "lat": 38.410651,
+      "lon": -82.434689,
+      "ano": 2024
+    },
+    {
+      "posicao": 3,
+      "nome": "Morgantown",
+      "populacao": 30490,
+      "lat": 39.637487,
+      "lon": -79.946856,
+      "ano": 2024
+    },
+    {
+      "posicao": 4,
+      "nome": "Parkersburg",
+      "populacao": 28834,
+      "lat": 39.261278,
+      "lon": -81.54335,
+      "ano": 2024
+    },
+    {
+      "posicao": 5,
+      "nome": "Wheeling",
+      "populacao": 26060,
+      "lat": 40.073753,
+      "lon": -80.696027,
+      "ano": 2024
+    },
+    {
+      "posicao": 6,
+      "nome": "Martinsburg",
+      "populacao": 19047,
+      "lat": 39.457769,
+      "lon": -77.978212,
+      "ano": 2024
+    },
+    {
+      "posicao": 7,
+      "nome": "Weirton",
+      "populacao": 18317,
+      "lat": 40.406331,
+      "lon": -80.56558,
+      "ano": 2024
+    },
+    {
+      "posicao": 8,
+      "nome": "Fairmont",
+      "populacao": 18063,
+      "lat": 39.476877,
+      "lon": -80.149089,
+      "ano": 2024
+    },
+    {
+      "posicao": 9,
+      "nome": "Beckley",
+      "populacao": 16515,
+      "lat": 37.773148,
+      "lon": -81.16155,
+      "ano": 2024
+    },
+    {
+      "posicao": 10,
+      "nome": "Clarksburg",
+      "populacao": 15262,
+      "lat": 39.270296,
+      "lon": -80.361787,
+      "ano": 2024
+    },
+    {
+      "posicao": 11,
+      "nome": "South Charleston",
+      "populacao": 13177,
+      "lat": 38.340769,
+      "lon": -81.710849,
+      "ano": 2024
+    },
+    {
+      "posicao": 12,
+      "nome": "Vienna",
+      "populacao": 10406,
+      "lat": 39.322849,
+      "lon": -81.529805,
+      "ano": 2024
+    },
+    {
+      "posicao": 13,
+      "nome": "St. Albans",
+      "populacao": 10301,
+      "lat": 38.377616,
+      "lon": -81.819251,
+      "ano": 2024
+    },
+    {
+      "posicao": 14,
+      "nome": "Bridgeport",
+      "populacao": 9397,
+      "lat": 39.303356,
+      "lon": -80.242901,
+      "ano": 2024
+    },
+    {
+      "posicao": 15,
+      "nome": "Bluefield",
+      "populacao": 9157,
+      "lat": 37.262822,
+      "lon": -81.21134,
+      "ano": 2024
+    },
+    {
+      "posicao": 16,
+      "nome": "Charles Town",
+      "populacao": 8869,
+      "lat": 39.26401,
+      "lon": -77.881276,
+      "ano": 2024
+    },
+    {
+      "posicao": 17,
+      "nome": "Oak Hill",
+      "populacao": 7732,
+      "lat": 37.974817,
+      "lon": -81.157133,
+      "ano": 2024
+    },
+    {
+      "posicao": 18,
+      "nome": "Moundsville",
+      "populacao": 7703,
+      "lat": 39.922132,
+      "lon": -80.742115,
+      "ano": 2024
+    },
+    {
+      "posicao": 19,
+      "nome": "Dunbar",
+      "populacao": 7111,
+      "lat": 38.369527,
+      "lon": -81.736107,
+      "ano": 2024
+    },
+    {
+      "posicao": 20,
+      "nome": "Hurricane",
+      "populacao": 6813,
+      "lat": 38.427474,
+      "lon": -82.018082,
+      "ano": 2024
+    },
+    {
+      "posicao": 21,
+      "nome": "Elkins",
+      "populacao": 6698,
+      "lat": 38.923719,
+      "lon": -79.85426,
+      "ano": 2024
+    },
+    {
+      "posicao": 22,
+      "nome": "Nitro",
+      "populacao": 6366,
+      "lat": 38.411614,
+      "lon": -81.807811,
+      "ano": 2024
+    },
+    {
+      "posicao": 23,
+      "nome": "Ranson",
+      "populacao": 6035,
+      "lat": 39.310061,
+      "lon": -77.88305,
+      "ano": 2024,
+      "especial": "corporação municipal"
+    },
+    {
+      "posicao": 24,
+      "nome": "Princeton",
+      "populacao": 5595,
+      "lat": 37.368782,
+      "lon": -81.096206,
+      "ano": 2024
+    },
+    {
+      "posicao": 25,
+      "nome": "Buckhannon",
+      "populacao": 5049,
+      "lat": 38.992734,
+      "lon": -80.228243,
+      "ano": 2024
+    },
+    {
+      "posicao": 26,
+      "nome": "New Martinsville",
+      "populacao": 5038,
+      "lat": 39.645553,
+      "lon": -80.86267,
+      "ano": 2024
+    },
+    {
+      "posicao": 27,
+      "nome": "Keyser",
+      "populacao": 4802,
+      "lat": 39.439397,
+      "lon": -78.982126,
+      "ano": 2024
+    },
+    {
+      "posicao": 28,
+      "nome": "Grafton",
+      "populacao": 4575,
+      "lat": 39.340638,
+      "lon": -80.016083,
+      "ano": 2024
+    },
+    {
+      "posicao": 29,
+      "nome": "Barboursville",
+      "populacao": 4326,
+      "lat": 38.406383,
+      "lon": -82.295332,
+      "ano": 2024
+    },
+    {
+      "posicao": 30,
+      "nome": "Westover",
+      "populacao": 4088,
+      "lat": 39.63377,
+      "lon": -79.989963,
+      "ano": 2024
+    },
+    {
+      "posicao": 31,
+      "nome": "Point Pleasant",
+      "populacao": 3886,
+      "lat": 38.850227,
+      "lon": -82.131978,
+      "ano": 2024
+    },
+    {
+      "posicao": 32,
+      "nome": "Ravenswood",
+      "populacao": 3821,
+      "lat": 38.956291,
+      "lon": -81.761981,
+      "ano": 2024
+    },
+    {
+      "posicao": 33,
+      "nome": "Lewisburg",
+      "populacao": 3765,
+      "lat": 37.809397,
+      "lon": -80.432601,
+      "ano": 2024
+    },
+    {
+      "posicao": 34,
+      "nome": "Weston",
+      "populacao": 3758,
+      "lat": 39.038762,
+      "lon": -80.462208,
+      "ano": 2024
+    },
+    {
+      "posicao": 35,
+      "nome": "Pleasant Valley",
+      "populacao": 3470,
+      "lat": 39.453046,
+      "lon": -80.155369,
+      "ano": 2024
+    },
+    {
+      "posicao": 36,
+      "nome": "Welch",
+      "populacao": 3413,
+      "lat": 37.428042,
+      "lon": -81.591416,
+      "ano": 2024
+    },
+    {
+      "posicao": 37,
+      "nome": "Summersville",
+      "populacao": 3326,
+      "lat": 38.287027,
+      "lon": -80.841491,
+      "ano": 2024
+    },
+    {
+      "posicao": 38,
+      "nome": "Ripley",
+      "populacao": 3067,
+      "lat": 38.821616,
+      "lon": -81.709312,
+      "ano": 2024
+    },
+    {
+      "posicao": 39,
+      "nome": "Kingwood",
+      "populacao": 2953,
+      "lat": 39.471953,
+      "lon": -79.68225,
+      "ano": 2024
+    },
+    {
+      "posicao": 40,
+      "nome": "Williamstown",
+      "populacao": 2951,
+      "lat": 39.398311,
+      "lon": -81.454551,
+      "ano": 2024
+    },
+    {
+      "posicao": 41,
+      "nome": "Kenova",
+      "populacao": 2877,
+      "lat": 38.402246,
+      "lon": -82.5821,
+      "ano": 2024
+    },
+    {
+      "posicao": 42,
+      "nome": "Philippi",
+      "populacao": 2845,
+      "lat": 39.147291,
+      "lon": -80.050381,
+      "ano": 2024
+    },
+    {
+      "posicao": 43,
+      "nome": "Milton",
+      "populacao": 2799,
+      "lat": 38.436233,
+      "lon": -82.136034,
+      "ano": 2024
+    },
+    {
+      "posicao": 44,
+      "nome": "Williamson",
+      "populacao": 2779,
+      "lat": 37.674102,
+      "lon": -82.271077,
+      "ano": 2024
+    },
+    {
+      "posicao": 45,
+      "nome": "Fayetteville",
+      "populacao": 2753,
+      "lat": 38.064085,
+      "lon": -81.108655,
+      "ano": 2024
+    },
+    {
+      "posicao": 46,
+      "nome": "Madison",
+      "populacao": 2719,
+      "lat": 38.065148,
+      "lon": -81.802217,
+      "ano": 2024
+    },
+    {
+      "posicao": 47,
+      "nome": "Follansbee",
+      "populacao": 2686,
+      "lat": 40.337005,
+      "lon": -80.597203,
+      "ano": 2024
+    },
+    {
+      "posicao": 48,
+      "nome": "Moorefield",
+      "populacao": 2679,
+      "lat": 39.067419,
+      "lon": -78.962411,
+      "ano": 2024
+    },
+    {
+      "posicao": 49,
+      "nome": "Bethlehem",
+      "populacao": 2563,
+      "lat": 40.046503,
+      "lon": -80.680899,
+      "ano": 2024
+    },
+    {
+      "posicao": 50,
+      "nome": "Winfield",
+      "populacao": 2428,
+      "lat": 38.526653,
+      "lon": -81.885482,
+      "ano": 2024
+    }
+  ]
+}

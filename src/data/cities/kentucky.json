@@ -1,0 +1,414 @@
+{
+  "estado": "Kentucky",
+  "fips": "21",
+  "fonte": {
+    "gazetteer": "Census Gazetteer 2024 (lugares)",
+    "populacao": "Census Bureau, estimativas de população 2024 (sub-est2024)",
+    "ano": 2024,
+    "licenca": "domínio público (EUA)"
+  },
+  "cidades": [
+    {
+      "posicao": 1,
+      "nome": "Louisville/Jefferson County metro government (balance)",
+      "populacao": 640796,
+      "lat": 38.165376,
+      "lon": -85.647377,
+      "ano": 2024,
+      "especial": "parte de governo consolidado (balance)"
+    },
+    {
+      "posicao": 2,
+      "nome": "Lexington-Fayette",
+      "populacao": 329437,
+      "lat": 38.040678,
+      "lon": -84.458272,
+      "ano": 2024,
+      "especial": "condado urbano consolidado"
+    },
+    {
+      "posicao": 3,
+      "nome": "Bowling Green",
+      "populacao": 79076,
+      "lat": 36.976832,
+      "lon": -86.433661,
+      "ano": 2024
+    },
+    {
+      "posicao": 4,
+      "nome": "Owensboro",
+      "populacao": 60675,
+      "lat": 37.757172,
+      "lon": -87.117398,
+      "ano": 2024
+    },
+    {
+      "posicao": 5,
+      "nome": "Covington",
+      "populacao": 41611,
+      "lat": 39.035109,
+      "lon": -84.519648,
+      "ano": 2024
+    },
+    {
+      "posicao": 6,
+      "nome": "Georgetown",
+      "populacao": 40518,
+      "lat": 38.260181,
+      "lon": -84.534921,
+      "ano": 2024
+    },
+    {
+      "posicao": 7,
+      "nome": "Richmond",
+      "populacao": 39581,
+      "lat": 37.729145,
+      "lon": -84.299364,
+      "ano": 2024
+    },
+    {
+      "posicao": 8,
+      "nome": "Elizabethtown",
+      "populacao": 34565,
+      "lat": 37.704002,
+      "lon": -85.878881,
+      "ano": 2024
+    },
+    {
+      "posicao": 9,
+      "nome": "Florence",
+      "populacao": 33763,
+      "lat": 38.993405,
+      "lon": -84.648186,
+      "ano": 2024
+    },
+    {
+      "posicao": 10,
+      "nome": "Nicholasville",
+      "populacao": 33458,
+      "lat": 37.89226,
+      "lon": -84.565647,
+      "ano": 2024
+    },
+    {
+      "posicao": 11,
+      "nome": "Hopkinsville",
+      "populacao": 30800,
+      "lat": 36.839284,
+      "lon": -87.473544,
+      "ano": 2024
+    },
+    {
+      "posicao": 12,
+      "nome": "Independence",
+      "populacao": 30196,
+      "lat": 38.957442,
+      "lon": -84.547372,
+      "ano": 2024
+    },
+    {
+      "posicao": 13,
+      "nome": "Jeffersontown",
+      "populacao": 29388,
+      "lat": 38.205547,
+      "lon": -85.569661,
+      "ano": 2024
+    },
+    {
+      "posicao": 14,
+      "nome": "Frankfort",
+      "populacao": 28610,
+      "lat": 38.194966,
+      "lon": -84.865877,
+      "ano": 2024
+    },
+    {
+      "posicao": 15,
+      "nome": "Henderson",
+      "populacao": 27750,
+      "lat": 37.838416,
+      "lon": -87.580971,
+      "ano": 2024
+    },
+    {
+      "posicao": 16,
+      "nome": "Paducah",
+      "populacao": 26712,
+      "lat": 37.070892,
+      "lon": -88.644477,
+      "ano": 2024
+    },
+    {
+      "posicao": 17,
+      "nome": "Radcliff",
+      "populacao": 22706,
+      "lat": 37.820058,
+      "lon": -85.936371,
+      "ano": 2024
+    },
+    {
+      "posicao": 18,
+      "nome": "Ashland",
+      "populacao": 21066,
+      "lat": 38.459492,
+      "lon": -82.645081,
+      "ano": 2024
+    },
+    {
+      "posicao": 19,
+      "nome": "Erlanger",
+      "populacao": 20172,
+      "lat": 39.039429,
+      "lon": -84.600135,
+      "ano": 2024
+    },
+    {
+      "posicao": 20,
+      "nome": "Madisonville",
+      "populacao": 19502,
+      "lat": 37.341036,
+      "lon": -87.503475,
+      "ano": 2024
+    },
+    {
+      "posicao": 21,
+      "nome": "Winchester",
+      "populacao": 19413,
+      "lat": 38.002364,
+      "lon": -84.190586,
+      "ano": 2024
+    },
+    {
+      "posicao": 22,
+      "nome": "Mount Washington",
+      "populacao": 18863,
+      "lat": 38.042622,
+      "lon": -85.556024,
+      "ano": 2024
+    },
+    {
+      "posicao": 23,
+      "nome": "Murray",
+      "populacao": 18567,
+      "lat": 36.614202,
+      "lon": -88.322075,
+      "ano": 2024
+    },
+    {
+      "posicao": 24,
+      "nome": "Shelbyville",
+      "populacao": 18048,
+      "lat": 38.20762,
+      "lon": -85.229271,
+      "ano": 2024
+    },
+    {
+      "posicao": 25,
+      "nome": "St. Matthews",
+      "populacao": 17806,
+      "lat": 38.249334,
+      "lon": -85.637758,
+      "ano": 2024
+    },
+    {
+      "posicao": 26,
+      "nome": "Danville",
+      "populacao": 17562,
+      "lat": 37.639256,
+      "lon": -84.776013,
+      "ano": 2024
+    },
+    {
+      "posicao": 27,
+      "nome": "Fort Thomas",
+      "populacao": 16914,
+      "lat": 39.082436,
+      "lon": -84.457113,
+      "ano": 2024
+    },
+    {
+      "posicao": 28,
+      "nome": "Berea",
+      "populacao": 16436,
+      "lat": 37.589296,
+      "lon": -84.294502,
+      "ano": 2024
+    },
+    {
+      "posicao": 29,
+      "nome": "Shively",
+      "populacao": 15850,
+      "lat": 38.198839,
+      "lon": -85.813916,
+      "ano": 2024
+    },
+    {
+      "posicao": 30,
+      "nome": "Glasgow",
+      "populacao": 15388,
+      "lat": 37.004842,
+      "lon": -85.925876,
+      "ano": 2024
+    },
+    {
+      "posicao": 31,
+      "nome": "Shepherdsville",
+      "populacao": 14837,
+      "lat": 37.981425,
+      "lon": -85.702007,
+      "ano": 2024
+    },
+    {
+      "posicao": 32,
+      "nome": "Bardstown",
+      "populacao": 14104,
+      "lat": 37.817665,
+      "lon": -85.455345,
+      "ano": 2024
+    },
+    {
+      "posicao": 33,
+      "nome": "Newport",
+      "populacao": 13792,
+      "lat": 39.0861,
+      "lon": -84.486933,
+      "ano": 2024
+    },
+    {
+      "posicao": 34,
+      "nome": "Somerset",
+      "populacao": 12389,
+      "lat": 37.086473,
+      "lon": -84.60535,
+      "ano": 2024
+    },
+    {
+      "posicao": 35,
+      "nome": "Lawrenceburg",
+      "populacao": 12189,
+      "lat": 38.033873,
+      "lon": -84.904701,
+      "ano": 2024
+    },
+    {
+      "posicao": 36,
+      "nome": "Campbellsville",
+      "populacao": 11820,
+      "lat": 37.34392,
+      "lon": -85.352238,
+      "ano": 2024
+    },
+    {
+      "posicao": 37,
+      "nome": "Lyndon",
+      "populacao": 11221,
+      "lat": 38.263001,
+      "lon": -85.587871,
+      "ano": 2024
+    },
+    {
+      "posicao": 38,
+      "nome": "Alexandria",
+      "populacao": 10819,
+      "lat": 38.967818,
+      "lon": -84.384601,
+      "ano": 2024
+    },
+    {
+      "posicao": 39,
+      "nome": "Versailles",
+      "populacao": 10656,
+      "lat": 38.049073,
+      "lon": -84.724968,
+      "ano": 2024
+    },
+    {
+      "posicao": 40,
+      "nome": "La Grange",
+      "populacao": 10541,
+      "lat": 38.397251,
+      "lon": -85.376804,
+      "ano": 2024
+    },
+    {
+      "posicao": 41,
+      "nome": "Franklin",
+      "populacao": 10524,
+      "lat": 36.718029,
+      "lon": -86.557576,
+      "ano": 2024
+    },
+    {
+      "posicao": 42,
+      "nome": "Paris",
+      "populacao": 10185,
+      "lat": 38.200157,
+      "lon": -84.272689,
+      "ano": 2024
+    },
+    {
+      "posicao": 43,
+      "nome": "Middletown",
+      "populacao": 9908,
+      "lat": 38.242082,
+      "lon": -85.520741,
+      "ano": 2024
+    },
+    {
+      "posicao": 44,
+      "nome": "Mayfield",
+      "populacao": 9805,
+      "lat": 36.737459,
+      "lon": -88.644491,
+      "ano": 2024
+    },
+    {
+      "posicao": 45,
+      "nome": "Harrodsburg",
+      "populacao": 9491,
+      "lat": 37.768072,
+      "lon": -84.848781,
+      "ano": 2024
+    },
+    {
+      "posicao": 46,
+      "nome": "Elsmere",
+      "populacao": 9337,
+      "lat": 38.99367,
+      "lon": -84.60188,
+      "ano": 2024
+    },
+    {
+      "posicao": 47,
+      "nome": "Hillview",
+      "populacao": 8962,
+      "lat": 38.06198,
+      "lon": -85.696525,
+      "ano": 2024
+    },
+    {
+      "posicao": 48,
+      "nome": "Middlesborough",
+      "populacao": 8899,
+      "lat": 36.613468,
+      "lon": -83.722453,
+      "ano": 2024
+    },
+    {
+      "posicao": 49,
+      "nome": "Fort Mitchell",
+      "populacao": 8766,
+      "lat": 39.045546,
+      "lon": -84.556154,
+      "ano": 2024
+    },
+    {
+      "posicao": 50,
+      "nome": "Maysville",
+      "populacao": 8711,
+      "lat": 38.650015,
+      "lon": -83.792961,
+      "ano": 2024
+    }
+  ]
+}

@@ -12,7 +12,9 @@
     "validate": "npm run lint && npm run test",
     "validate:world": "node scripts/validate-world.mjs",
     "electron:dev": "npm run build && electron .",
-    "dist:win": "npm run build && electron-builder --win portable"
+    "dist:win": "npm run build && electron-builder --win portable",
+    "build:cities": "node scripts/build-cities.mjs",
+    "validate:cities": "node scripts/validate-cities.mjs"
   },
   "dependencies": {
     "d3-geo": "^3.1.2",

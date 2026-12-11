@@ -1,0 +1,116 @@
+{
+  "estado": "New Hampshire",
+  "fips": "33",
+  "fonte": {
+    "gazetteer": "Census Gazetteer 2024 (lugares)",
+    "populacao": "Census Bureau, estimativas de população 2024 (sub-est2024)",
+    "ano": 2024,
+    "licenca": "domínio público (EUA)"
+  },
+  "cidades": [
+    {
+      "posicao": 1,
+      "nome": "Manchester",
+      "populacao": 116386,
+      "lat": 42.984941,
+      "lon": -71.444131,
+      "ano": 2024
+    },
+    {
+      "posicao": 2,
+      "nome": "Nashua",
+      "populacao": 91851,
+      "lat": 42.749074,
+      "lon": -71.490544,
+      "ano": 2024
+    },
+    {
+      "posicao": 3,
+      "nome": "Concord",
+      "populacao": 44674,
+      "lat": 43.232493,
+      "lon": -71.561252,
+      "ano": 2024
+    },
+    {
+      "posicao": 4,
+      "nome": "Dover",
+      "populacao": 33909,
+      "lat": 43.18636,
+      "lon": -70.883623,
+      "ano": 2024
+    },
+    {
+      "posicao": 5,
+      "nome": "Rochester",
+      "populacao": 33598,
+      "lat": 43.298493,
+      "lon": -70.977005,
+      "ano": 2024
+    },
+    {
+      "posicao": 6,
+      "nome": "Keene",
+      "populacao": 23036,
+      "lat": 42.953842,
+      "lon": -72.306875,
+      "ano": 2024
+    },
+    {
+      "posicao": 7,
+      "nome": "Portsmouth",
+      "populacao": 22938,
+      "lat": 43.060594,
+      "lon": -70.780349,
+      "ano": 2024
+    },
+    {
+      "posicao": 8,
+      "nome": "Laconia",
+      "populacao": 17310,
+      "lat": 43.576535,
+      "lon": -71.482263,
+      "ano": 2024
+    },
+    {
+      "posicao": 9,
+      "nome": "Lebanon",
+      "populacao": 15389,
+      "lat": 43.635428,
+      "lon": -72.253837,
+      "ano": 2024
+    },
+    {
+      "posicao": 10,
+      "nome": "Claremont",
+      "populacao": 13105,
+      "lat": 43.38647,
+      "lon": -72.334496,
+      "ano": 2024
+    },
+    {
+      "posicao": 11,
+      "nome": "Somersworth",
+      "populacao": 12218,
+      "lat": 43.253476,
+      "lon": -70.887944,
+      "ano": 2024
+    },
+    {
+      "posicao": 12,
+      "nome": "Berlin",
+      "populacao": 9248,
+      "lat": 44.484328,
+      "lon": -71.277123,
+      "ano": 2024
+    },
+    {
+      "posicao": 13,
+      "nome": "Franklin",
+      "populacao": 8823,
+      "lat": 43.453915,
+      "lon": -71.669893,
+      "ano": 2024
+    }
+  ]
+}

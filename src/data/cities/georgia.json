@@ -1,0 +1,415 @@
+{
+  "estado": "Georgia",
+  "fips": "13",
+  "fonte": {
+    "gazetteer": "Census Gazetteer 2024 (lugares)",
+    "populacao": "Census Bureau, estimativas de população 2024 (sub-est2024)",
+    "ano": 2024,
+    "licenca": "domínio público (EUA)"
+  },
+  "cidades": [
+    {
+      "posicao": 1,
+      "nome": "Atlanta",
+      "populacao": 520070,
+      "lat": 33.762909,
+      "lon": -84.422675,
+      "ano": 2024
+    },
+    {
+      "posicao": 2,
+      "nome": "Columbus",
+      "populacao": 201830,
+      "lat": 32.510191,
+      "lon": -84.874946,
+      "ano": 2024
+    },
+    {
+      "posicao": 3,
+      "nome": "Augusta-Richmond County consolidated government (balance)",
+      "populacao": 201737,
+      "lat": 33.365531,
+      "lon": -82.073422,
+      "ano": 2024,
+      "especial": "parte de governo consolidado (balance)"
+    },
+    {
+      "posicao": 4,
+      "nome": "Macon-Bibb County",
+      "populacao": 157056,
+      "lat": 32.80899,
+      "lon": -83.69406,
+      "ano": 2024,
+      "especial": "parte de governo consolidado (balance)"
+    },
+    {
+      "posicao": 5,
+      "nome": "Savannah",
+      "populacao": 148808,
+      "lat": 32.018043,
+      "lon": -81.196492,
+      "ano": 2024
+    },
+    {
+      "posicao": 6,
+      "nome": "Athens-Clarke County unified government (balance)",
+      "populacao": 128691,
+      "lat": 33.949597,
+      "lon": -83.370088,
+      "ano": 2024,
+      "especial": "parte de governo consolidado (balance)"
+    },
+    {
+      "posicao": 7,
+      "nome": "South Fulton",
+      "populacao": 112003,
+      "lat": 33.63572,
+      "lon": -84.583417,
+      "ano": 2024
+    },
+    {
+      "posicao": 8,
+      "nome": "Sandy Springs",
+      "populacao": 105505,
+      "lat": 33.931501,
+      "lon": -84.368886,
+      "ano": 2024
+    },
+    {
+      "posicao": 9,
+      "nome": "Roswell",
+      "populacao": 92227,
+      "lat": 34.039453,
+      "lon": -84.350946,
+      "ano": 2024
+    },
+    {
+      "posicao": 10,
+      "nome": "Warner Robins",
+      "populacao": 86199,
+      "lat": 32.597096,
+      "lon": -83.653936,
+      "ano": 2024
+    },
+    {
+      "posicao": 11,
+      "nome": "Johns Creek",
+      "populacao": 81167,
+      "lat": 34.032739,
+      "lon": -84.203848,
+      "ano": 2024
+    },
+    {
+      "posicao": 12,
+      "nome": "Mableton",
+      "populacao": 78314,
+      "lat": 33.812998,
+      "lon": -84.576946,
+      "ano": 2024
+    },
+    {
+      "posicao": 13,
+      "nome": "Alpharetta",
+      "populacao": 67275,
+      "lat": 34.070866,
+      "lon": -84.27265,
+      "ano": 2024
+    },
+    {
+      "posicao": 14,
+      "nome": "Albany",
+      "populacao": 66705,
+      "lat": 31.578117,
+      "lon": -84.176224,
+      "ano": 2024
+    },
+    {
+      "posicao": 15,
+      "nome": "Marietta",
+      "populacao": 63122,
+      "lat": 33.953561,
+      "lon": -84.542463,
+      "ano": 2024
+    },
+    {
+      "posicao": 16,
+      "nome": "Stonecrest",
+      "populacao": 61015,
+      "lat": 33.680667,
+      "lon": -84.14525,
+      "ano": 2024
+    },
+    {
+      "posicao": 17,
+      "nome": "Brookhaven",
+      "populacao": 59370,
+      "lat": 33.863131,
+      "lon": -84.337476,
+      "ano": 2024
+    },
+    {
+      "posicao": 18,
+      "nome": "Smyrna",
+      "populacao": 57177,
+      "lat": 33.862559,
+      "lon": -84.51612,
+      "ano": 2024
+    },
+    {
+      "posicao": 19,
+      "nome": "Valdosta",
+      "populacao": 55667,
+      "lat": 30.850126,
+      "lon": -83.278833,
+      "ano": 2024
+    },
+    {
+      "posicao": 20,
+      "nome": "Dunwoody",
+      "populacao": 51795,
+      "lat": 33.941387,
+      "lon": -84.312701,
+      "ano": 2024
+    },
+    {
+      "posicao": 21,
+      "nome": "Gainesville",
+      "populacao": 47712,
+      "lat": 34.2901,
+      "lon": -83.829106,
+      "ano": 2024
+    },
+    {
+      "posicao": 22,
+      "nome": "Newnan",
+      "populacao": 45548,
+      "lat": 33.375833,
+      "lon": -84.777324,
+      "ano": 2024
+    },
+    {
+      "posicao": 23,
+      "nome": "Peachtree Corners",
+      "populacao": 42638,
+      "lat": 33.96715,
+      "lon": -84.232328,
+      "ano": 2024
+    },
+    {
+      "posicao": 24,
+      "nome": "Milton",
+      "populacao": 41490,
+      "lat": 34.144325,
+      "lon": -84.314188,
+      "ano": 2024
+    },
+    {
+      "posicao": 25,
+      "nome": "Peachtree City",
+      "populacao": 40758,
+      "lat": 33.391887,
+      "lon": -84.570656,
+      "ano": 2024
+    },
+    {
+      "posicao": 26,
+      "nome": "Douglasville",
+      "populacao": 40540,
+      "lat": 33.73678,
+      "lon": -84.701074,
+      "ano": 2024
+    },
+    {
+      "posicao": 27,
+      "nome": "Woodstock",
+      "populacao": 39381,
+      "lat": 34.10314,
+      "lon": -84.512997,
+      "ano": 2024
+    },
+    {
+      "posicao": 28,
+      "nome": "Rome",
+      "populacao": 38747,
+      "lat": 34.266133,
+      "lon": -85.186052,
+      "ano": 2024
+    },
+    {
+      "posicao": 29,
+      "nome": "East Point",
+      "populacao": 38270,
+      "lat": 33.67112,
+      "lon": -84.473429,
+      "ano": 2024
+    },
+    {
+      "posicao": 30,
+      "nome": "Canton",
+      "populacao": 38049,
+      "lat": 34.247201,
+      "lon": -84.490723,
+      "ano": 2024
+    },
+    {
+      "posicao": 31,
+      "nome": "Kennesaw",
+      "populacao": 37740,
+      "lat": 34.027202,
+      "lon": -84.61709,
+      "ano": 2024
+    },
+    {
+      "posicao": 32,
+      "nome": "Tucker",
+      "populacao": 37224,
+      "lat": 33.845169,
+      "lon": -84.202085,
+      "ano": 2024
+    },
+    {
+      "posicao": 33,
+      "nome": "Hinesville",
+      "populacao": 36583,
+      "lat": 31.826702,
+      "lon": -81.615773,
+      "ano": 2024
+    },
+    {
+      "posicao": 34,
+      "nome": "Stockbridge",
+      "populacao": 35893,
+      "lat": 33.530019,
+      "lon": -84.234275,
+      "ano": 2024
+    },
+    {
+      "posicao": 35,
+      "nome": "Statesboro",
+      "populacao": 35226,
+      "lat": 32.437726,
+      "lon": -81.775637,
+      "ano": 2024
+    },
+    {
+      "posicao": 36,
+      "nome": "Dalton",
+      "populacao": 34970,
+      "lat": 34.767898,
+      "lon": -84.972812,
+      "ano": 2024
+    },
+    {
+      "posicao": 37,
+      "nome": "LaGrange",
+      "populacao": 33564,
+      "lat": 33.02698,
+      "lon": -85.038261,
+      "ano": 2024
+    },
+    {
+      "posicao": 38,
+      "nome": "Duluth",
+      "populacao": 33157,
+      "lat": 34.001517,
+      "lon": -84.150464,
+      "ano": 2024
+    },
+    {
+      "posicao": 39,
+      "nome": "McDonough",
+      "populacao": 32803,
+      "lat": 33.442222,
+      "lon": -84.150963,
+      "ano": 2024
+    },
+    {
+      "posicao": 40,
+      "nome": "Chamblee",
+      "populacao": 32321,
+      "lat": 33.881134,
+      "lon": -84.301654,
+      "ano": 2024
+    },
+    {
+      "posicao": 41,
+      "nome": "Lawrenceville",
+      "populacao": 31877,
+      "lat": 33.952875,
+      "lon": -83.992231,
+      "ano": 2024
+    },
+    {
+      "posicao": 42,
+      "nome": "Pooler",
+      "populacao": 31171,
+      "lat": 32.105635,
+      "lon": -81.256032,
+      "ano": 2024
+    },
+    {
+      "posicao": 43,
+      "nome": "Sugar Hill",
+      "populacao": 28598,
+      "lat": 34.085962,
+      "lon": -84.03397,
+      "ano": 2024
+    },
+    {
+      "posicao": 44,
+      "nome": "Carrollton",
+      "populacao": 28306,
+      "lat": 33.581847,
+      "lon": -85.083333,
+      "ano": 2024
+    },
+    {
+      "posicao": 45,
+      "nome": "Union City",
+      "populacao": 28195,
+      "lat": 33.593837,
+      "lon": -84.56263,
+      "ano": 2024
+    },
+    {
+      "posicao": 46,
+      "nome": "Cartersville",
+      "populacao": 25082,
+      "lat": 34.164579,
+      "lon": -84.801704,
+      "ano": 2024
+    },
+    {
+      "posicao": 47,
+      "nome": "Perry",
+      "populacao": 24792,
+      "lat": 32.473708,
+      "lon": -83.727809,
+      "ano": 2024
+    },
+    {
+      "posicao": 48,
+      "nome": "Decatur",
+      "populacao": 24482,
+      "lat": 33.771067,
+      "lon": -84.295784,
+      "ano": 2024
+    },
+    {
+      "posicao": 49,
+      "nome": "Griffin",
+      "populacao": 23994,
+      "lat": 33.243188,
+      "lon": -84.271861,
+      "ano": 2024
+    },
+    {
+      "posicao": 50,
+      "nome": "Suwanee",
+      "populacao": 23062,
+      "lat": 34.051119,
+      "lon": -84.06591,
+      "ano": 2024
+    }
+  ]
+}

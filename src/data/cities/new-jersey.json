@@ -1,0 +1,413 @@
+{
+  "estado": "New Jersey",
+  "fips": "34",
+  "fonte": {
+    "gazetteer": "Census Gazetteer 2024 (lugares)",
+    "populacao": "Census Bureau, estimativas de população 2024 (sub-est2024)",
+    "ano": 2024,
+    "licenca": "domínio público (EUA)"
+  },
+  "cidades": [
+    {
+      "posicao": 1,
+      "nome": "Newark",
+      "populacao": 317303,
+      "lat": 40.72422,
+      "lon": -74.172574,
+      "ano": 2024
+    },
+    {
+      "posicao": 2,
+      "nome": "Jersey City",
+      "populacao": 302824,
+      "lat": 40.711417,
+      "lon": -74.06476,
+      "ano": 2024
+    },
+    {
+      "posicao": 3,
+      "nome": "Paterson",
+      "populacao": 160463,
+      "lat": 40.914766,
+      "lon": -74.162829,
+      "ano": 2024
+    },
+    {
+      "posicao": 4,
+      "nome": "Elizabeth",
+      "populacao": 140413,
+      "lat": 40.666367,
+      "lon": -74.193503,
+      "ano": 2024
+    },
+    {
+      "posicao": 5,
+      "nome": "Trenton",
+      "populacao": 91193,
+      "lat": 40.223841,
+      "lon": -74.763624,
+      "ano": 2024
+    },
+    {
+      "posicao": 6,
+      "nome": "Clifton",
+      "populacao": 90322,
+      "lat": 40.862137,
+      "lon": -74.160393,
+      "ano": 2024
+    },
+    {
+      "posicao": 7,
+      "nome": "Bayonne",
+      "populacao": 74532,
+      "lat": 40.662495,
+      "lon": -74.110201,
+      "ano": 2024
+    },
+    {
+      "posicao": 8,
+      "nome": "East Orange",
+      "populacao": 71850,
+      "lat": 40.765055,
+      "lon": -74.211655,
+      "ano": 2024
+    },
+    {
+      "posicao": 9,
+      "nome": "Camden",
+      "populacao": 71749,
+      "lat": 39.936787,
+      "lon": -75.106644,
+      "ano": 2024
+    },
+    {
+      "posicao": 10,
+      "nome": "Passaic",
+      "populacao": 70722,
+      "lat": 40.857552,
+      "lon": -74.129089,
+      "ano": 2024
+    },
+    {
+      "posicao": 11,
+      "nome": "Union City",
+      "populacao": 66918,
+      "lat": 40.767425,
+      "lon": -74.032279,
+      "ano": 2024
+    },
+    {
+      "posicao": 12,
+      "nome": "Vineland",
+      "populacao": 62070,
+      "lat": 39.465007,
+      "lon": -74.997115,
+      "ano": 2024
+    },
+    {
+      "posicao": 13,
+      "nome": "Hoboken",
+      "populacao": 59149,
+      "lat": 40.745251,
+      "lon": -74.027926,
+      "ano": 2024
+    },
+    {
+      "posicao": 14,
+      "nome": "New Brunswick",
+      "populacao": 57487,
+      "lat": 40.486677,
+      "lon": -74.444414,
+      "ano": 2024
+    },
+    {
+      "posicao": 15,
+      "nome": "Perth Amboy",
+      "populacao": 56939,
+      "lat": 40.52016,
+      "lon": -74.271331,
+      "ano": 2024
+    },
+    {
+      "posicao": 16,
+      "nome": "Plainfield",
+      "populacao": 56507,
+      "lat": 40.615444,
+      "lon": -74.415775,
+      "ano": 2024
+    },
+    {
+      "posicao": 17,
+      "nome": "West New York",
+      "populacao": 52975,
+      "lat": 40.786032,
+      "lon": -74.009507,
+      "ano": 2024
+    },
+    {
+      "posicao": 18,
+      "nome": "Sayreville",
+      "populacao": 47165,
+      "lat": 40.466945,
+      "lon": -74.320192,
+      "ano": 2024
+    },
+    {
+      "posicao": 19,
+      "nome": "Hackensack",
+      "populacao": 46630,
+      "lat": 40.889398,
+      "lon": -74.045698,
+      "ano": 2024
+    },
+    {
+      "posicao": 20,
+      "nome": "Linden",
+      "populacao": 45393,
+      "lat": 40.627337,
+      "lon": -74.23631,
+      "ano": 2024
+    },
+    {
+      "posicao": 21,
+      "nome": "Kearny",
+      "populacao": 40866,
+      "lat": 40.752332,
+      "lon": -74.123093,
+      "ano": 2024
+    },
+    {
+      "posicao": 22,
+      "nome": "Fort Lee",
+      "populacao": 40566,
+      "lat": 40.85064,
+      "lon": -73.971007,
+      "ano": 2024
+    },
+    {
+      "posicao": 23,
+      "nome": "Atlantic City",
+      "populacao": 38959,
+      "lat": 39.377337,
+      "lon": -74.45107,
+      "ano": 2024
+    },
+    {
+      "posicao": 24,
+      "nome": "Fair Lawn",
+      "populacao": 36489,
+      "lat": 40.93583,
+      "lon": -74.117505,
+      "ano": 2024
+    },
+    {
+      "posicao": 25,
+      "nome": "Garfield",
+      "populacao": 33530,
+      "lat": 40.879797,
+      "lon": -74.10825,
+      "ano": 2024
+    },
+    {
+      "posicao": 26,
+      "nome": "Long Branch",
+      "populacao": 33214,
+      "lat": 40.295372,
+      "lon": -73.989899,
+      "ano": 2024
+    },
+    {
+      "posicao": 27,
+      "nome": "Westfield",
+      "populacao": 32050,
+      "lat": 40.651644,
+      "lon": -74.343447,
+      "ano": 2024
+    },
+    {
+      "posicao": 28,
+      "nome": "Princeton",
+      "populacao": 31445,
+      "lat": 40.358244,
+      "lon": -74.666728,
+      "ano": 2024,
+      "especial": "parte de governo consolidado (balance)"
+    },
+    {
+      "posicao": 29,
+      "nome": "Rahway",
+      "populacao": 30763,
+      "lat": 40.607152,
+      "lon": -74.280531,
+      "ano": 2024
+    },
+    {
+      "posicao": 30,
+      "nome": "Englewood",
+      "populacao": 30221,
+      "lat": 40.891197,
+      "lon": -73.972515,
+      "ano": 2024
+    },
+    {
+      "posicao": 31,
+      "nome": "Bergenfield",
+      "populacao": 28921,
+      "lat": 40.922334,
+      "lon": -73.998001,
+      "ano": 2024
+    },
+    {
+      "posicao": 32,
+      "nome": "Millville",
+      "populacao": 27838,
+      "lat": 39.390093,
+      "lon": -75.054797,
+      "ano": 2024
+    },
+    {
+      "posicao": 33,
+      "nome": "Bridgeton",
+      "populacao": 27722,
+      "lat": 39.429192,
+      "lon": -75.228595,
+      "ano": 2024
+    },
+    {
+      "posicao": 34,
+      "nome": "Paramus",
+      "populacao": 26786,
+      "lat": 40.947299,
+      "lon": -74.070169,
+      "ano": 2024
+    },
+    {
+      "posicao": 35,
+      "nome": "Ridgewood",
+      "populacao": 26701,
+      "lat": 40.981591,
+      "lon": -74.113506,
+      "ano": 2024
+    },
+    {
+      "posicao": 36,
+      "nome": "Lodi",
+      "populacao": 26358,
+      "lat": 40.877915,
+      "lon": -74.0825,
+      "ano": 2024
+    },
+    {
+      "posicao": 37,
+      "nome": "Cliffside Park",
+      "populacao": 26183,
+      "lat": 40.82205,
+      "lon": -73.987932,
+      "ano": 2024
+    },
+    {
+      "posicao": 38,
+      "nome": "Carteret",
+      "populacao": 26003,
+      "lat": 40.58379,
+      "lon": -74.227457,
+      "ano": 2024
+    },
+    {
+      "posicao": 39,
+      "nome": "South Plainfield",
+      "populacao": 25062,
+      "lat": 40.574413,
+      "lon": -74.4148,
+      "ano": 2024
+    },
+    {
+      "posicao": 40,
+      "nome": "Glassboro",
+      "populacao": 24322,
+      "lat": 39.700096,
+      "lon": -75.111423,
+      "ano": 2024
+    },
+    {
+      "posicao": 41,
+      "nome": "Summit",
+      "populacao": 23102,
+      "lat": 40.715622,
+      "lon": -74.364684,
+      "ano": 2024
+    },
+    {
+      "posicao": 42,
+      "nome": "North Plainfield",
+      "populacao": 23072,
+      "lat": 40.621255,
+      "lon": -74.439466,
+      "ano": 2024
+    },
+    {
+      "posicao": 43,
+      "nome": "Roselle",
+      "populacao": 23064,
+      "lat": 40.652211,
+      "lon": -74.260158,
+      "ano": 2024
+    },
+    {
+      "posicao": 44,
+      "nome": "Secaucus",
+      "populacao": 22710,
+      "lat": 40.781958,
+      "lon": -74.067649,
+      "ano": 2024
+    },
+    {
+      "posicao": 45,
+      "nome": "Harrison",
+      "populacao": 22182,
+      "lat": 40.742978,
+      "lon": -74.152911,
+      "ano": 2024
+    },
+    {
+      "posicao": 46,
+      "nome": "Lindenwold",
+      "populacao": 21919,
+      "lat": 39.818832,
+      "lon": -74.989966,
+      "ano": 2024
+    },
+    {
+      "posicao": 47,
+      "nome": "Elmwood Park",
+      "populacao": 21680,
+      "lat": 40.904526,
+      "lon": -74.119514,
+      "ano": 2024
+    },
+    {
+      "posicao": 48,
+      "nome": "Pleasantville",
+      "populacao": 20924,
+      "lat": 39.388801,
+      "lon": -74.514288,
+      "ano": 2024
+    },
+    {
+      "posicao": 49,
+      "nome": "Morristown",
+      "populacao": 20732,
+      "lat": 40.796562,
+      "lon": -74.477318,
+      "ano": 2024
+    },
+    {
+      "posicao": 50,
+      "nome": "Palisades Park",
+      "populacao": 20520,
+      "lat": 40.847017,
+      "lon": -73.997061,
+      "ano": 2024
+    }
+  ]
+}

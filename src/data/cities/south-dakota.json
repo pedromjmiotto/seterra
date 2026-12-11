@@ -1,0 +1,412 @@
+{
+  "estado": "South Dakota",
+  "fips": "46",
+  "fonte": {
+    "gazetteer": "Census Gazetteer 2024 (lugares)",
+    "populacao": "Census Bureau, estimativas de população 2024 (sub-est2024)",
+    "ano": 2024,
+    "licenca": "domínio público (EUA)"
+  },
+  "cidades": [
+    {
+      "posicao": 1,
+      "nome": "Sioux Falls",
+      "populacao": 209289,
+      "lat": 43.540696,
+      "lon": -96.731962,
+      "ano": 2024
+    },
+    {
+      "posicao": 2,
+      "nome": "Rapid City",
+      "populacao": 79894,
+      "lat": 44.071071,
+      "lon": -103.217924,
+      "ano": 2024
+    },
+    {
+      "posicao": 3,
+      "nome": "Aberdeen",
+      "populacao": 27919,
+      "lat": 45.464678,
+      "lon": -98.468104,
+      "ano": 2024
+    },
+    {
+      "posicao": 4,
+      "nome": "Brookings",
+      "populacao": 24555,
+      "lat": 44.303364,
+      "lon": -96.787339,
+      "ano": 2024
+    },
+    {
+      "posicao": 5,
+      "nome": "Watertown",
+      "populacao": 23492,
+      "lat": 44.909188,
+      "lon": -97.155685,
+      "ano": 2024
+    },
+    {
+      "posicao": 6,
+      "nome": "Yankton",
+      "populacao": 15670,
+      "lat": 42.889751,
+      "lon": -97.392687,
+      "ano": 2024
+    },
+    {
+      "posicao": 7,
+      "nome": "Mitchell",
+      "populacao": 15621,
+      "lat": 43.727072,
+      "lon": -98.042192,
+      "ano": 2024
+    },
+    {
+      "posicao": 8,
+      "nome": "Huron",
+      "populacao": 14515,
+      "lat": 44.362341,
+      "lon": -98.209571,
+      "ano": 2024
+    },
+    {
+      "posicao": 9,
+      "nome": "Box Elder",
+      "populacao": 13887,
+      "lat": 44.110941,
+      "lon": -103.081066,
+      "ano": 2024
+    },
+    {
+      "posicao": 10,
+      "nome": "Spearfish",
+      "populacao": 13803,
+      "lat": 44.491431,
+      "lon": -103.816297,
+      "ano": 2024
+    },
+    {
+      "posicao": 11,
+      "nome": "Pierre",
+      "populacao": 13788,
+      "lat": 44.375163,
+      "lon": -100.319996,
+      "ano": 2024
+    },
+    {
+      "posicao": 12,
+      "nome": "Vermillion",
+      "populacao": 11877,
+      "lat": 42.781726,
+      "lon": -96.925636,
+      "ano": 2024
+    },
+    {
+      "posicao": 13,
+      "nome": "Brandon",
+      "populacao": 10837,
+      "lat": 43.592908,
+      "lon": -96.583769,
+      "ano": 2024
+    },
+    {
+      "posicao": 14,
+      "nome": "Harrisburg",
+      "populacao": 10203,
+      "lat": 43.434258,
+      "lon": -96.712429,
+      "ano": 2024
+    },
+    {
+      "posicao": 15,
+      "nome": "Tea",
+      "populacao": 7699,
+      "lat": 43.455626,
+      "lon": -96.823997,
+      "ano": 2024
+    },
+    {
+      "posicao": 16,
+      "nome": "Sturgis",
+      "populacao": 7014,
+      "lat": 44.410441,
+      "lon": -103.49957,
+      "ano": 2024
+    },
+    {
+      "posicao": 17,
+      "nome": "Madison",
+      "populacao": 6086,
+      "lat": 44.006223,
+      "lon": -97.108481,
+      "ano": 2024
+    },
+    {
+      "posicao": 18,
+      "nome": "Belle Fourche",
+      "populacao": 5855,
+      "lat": 44.663798,
+      "lon": -103.859143,
+      "ano": 2024
+    },
+    {
+      "posicao": 19,
+      "nome": "Dell Rapids",
+      "populacao": 3825,
+      "lat": 43.824824,
+      "lon": -96.71459,
+      "ano": 2024
+    },
+    {
+      "posicao": 20,
+      "nome": "Hot Springs",
+      "populacao": 3608,
+      "lat": 43.41953,
+      "lon": -103.465089,
+      "ano": 2024
+    },
+    {
+      "posicao": 21,
+      "nome": "Hartford",
+      "populacao": 3600,
+      "lat": 43.621459,
+      "lon": -96.93487,
+      "ano": 2024
+    },
+    {
+      "posicao": 22,
+      "nome": "Milbank",
+      "populacao": 3545,
+      "lat": 45.219432,
+      "lon": -96.633696,
+      "ano": 2024
+    },
+    {
+      "posicao": 23,
+      "nome": "Mobridge",
+      "populacao": 3219,
+      "lat": 45.540961,
+      "lon": -100.434905,
+      "ano": 2024
+    },
+    {
+      "posicao": 24,
+      "nome": "North Sioux City",
+      "populacao": 3059,
+      "lat": 42.535885,
+      "lon": -96.494717,
+      "ano": 2024
+    },
+    {
+      "posicao": 25,
+      "nome": "Lead",
+      "populacao": 3038,
+      "lat": 44.352762,
+      "lon": -103.767111,
+      "ano": 2024
+    },
+    {
+      "posicao": 26,
+      "nome": "Summerset",
+      "populacao": 3013,
+      "lat": 44.193309,
+      "lon": -103.342237,
+      "ano": 2024
+    },
+    {
+      "posicao": 27,
+      "nome": "Canton",
+      "populacao": 2974,
+      "lat": 43.30313,
+      "lon": -96.585577,
+      "ano": 2024
+    },
+    {
+      "posicao": 28,
+      "nome": "Winner",
+      "populacao": 2962,
+      "lat": 43.377613,
+      "lon": -99.855064,
+      "ano": 2024
+    },
+    {
+      "posicao": 29,
+      "nome": "Lennox",
+      "populacao": 2539,
+      "lat": 43.349369,
+      "lon": -96.894066,
+      "ano": 2024
+    },
+    {
+      "posicao": 30,
+      "nome": "Chamberlain",
+      "populacao": 2453,
+      "lat": 43.798718,
+      "lon": -99.329604,
+      "ano": 2024
+    },
+    {
+      "posicao": 31,
+      "nome": "Sisseton",
+      "populacao": 2432,
+      "lat": 45.662499,
+      "lon": -97.045293,
+      "ano": 2024
+    },
+    {
+      "posicao": 32,
+      "nome": "Volga",
+      "populacao": 2380,
+      "lat": 44.321832,
+      "lon": -96.922207,
+      "ano": 2024
+    },
+    {
+      "posicao": 33,
+      "nome": "Flandreau",
+      "populacao": 2372,
+      "lat": 44.045458,
+      "lon": -96.601772,
+      "ano": 2024
+    },
+    {
+      "posicao": 34,
+      "nome": "Fort Pierre",
+      "populacao": 2158,
+      "lat": 44.366596,
+      "lon": -100.382329,
+      "ano": 2024
+    },
+    {
+      "posicao": 35,
+      "nome": "Redfield",
+      "populacao": 2101,
+      "lat": 44.873315,
+      "lon": -98.519214,
+      "ano": 2024
+    },
+    {
+      "posicao": 36,
+      "nome": "Beresford",
+      "populacao": 2087,
+      "lat": 43.079646,
+      "lon": -96.780224,
+      "ano": 2024
+    },
+    {
+      "posicao": 37,
+      "nome": "Elk Point",
+      "populacao": 2074,
+      "lat": 42.681224,
+      "lon": -96.68048,
+      "ano": 2024
+    },
+    {
+      "posicao": 38,
+      "nome": "Springfield",
+      "populacao": 1912,
+      "lat": 42.86235,
+      "lon": -97.896454,
+      "ano": 2024
+    },
+    {
+      "posicao": 39,
+      "nome": "Custer",
+      "populacao": 1829,
+      "lat": 43.766732,
+      "lon": -103.599636,
+      "ano": 2024
+    },
+    {
+      "posicao": 40,
+      "nome": "Webster",
+      "populacao": 1666,
+      "lat": 45.336563,
+      "lon": -97.52183,
+      "ano": 2024
+    },
+    {
+      "posicao": 41,
+      "nome": "Parkston",
+      "populacao": 1542,
+      "lat": 43.392946,
+      "lon": -97.986424,
+      "ano": 2024
+    },
+    {
+      "posicao": 42,
+      "nome": "Wagner",
+      "populacao": 1429,
+      "lat": 43.07695,
+      "lon": -98.291425,
+      "ano": 2024
+    },
+    {
+      "posicao": 43,
+      "nome": "Crooks",
+      "populacao": 1369,
+      "lat": 43.654796,
+      "lon": -96.806813,
+      "ano": 2024
+    },
+    {
+      "posicao": 44,
+      "nome": "Deadwood",
+      "populacao": 1347,
+      "lat": 44.387048,
+      "lon": -103.720742,
+      "ano": 2024
+    },
+    {
+      "posicao": 45,
+      "nome": "Groton",
+      "populacao": 1343,
+      "lat": 45.451677,
+      "lon": -98.100076,
+      "ano": 2024
+    },
+    {
+      "posicao": 46,
+      "nome": "Baltic",
+      "populacao": 1331,
+      "lat": 43.760051,
+      "lon": -96.736898,
+      "ano": 2024
+    },
+    {
+      "posicao": 47,
+      "nome": "Salem",
+      "populacao": 1315,
+      "lat": 43.722825,
+      "lon": -97.389306,
+      "ano": 2024
+    },
+    {
+      "posicao": 48,
+      "nome": "Freeman",
+      "populacao": 1308,
+      "lat": 43.347525,
+      "lon": -97.430791,
+      "ano": 2024
+    },
+    {
+      "posicao": 49,
+      "nome": "Miller",
+      "populacao": 1307,
+      "lat": 44.520028,
+      "lon": -98.986177,
+      "ano": 2024
+    },
+    {
+      "posicao": 50,
+      "nome": "Parker",
+      "populacao": 1306,
+      "lat": 43.397772,
+      "lon": -97.133358,
+      "ano": 2024
+    }
+  ]
+}

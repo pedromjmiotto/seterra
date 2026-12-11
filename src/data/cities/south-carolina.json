@@ -1,0 +1,412 @@
+{
+  "estado": "South Carolina",
+  "fips": "45",
+  "fonte": {
+    "gazetteer": "Census Gazetteer 2024 (lugares)",
+    "populacao": "Census Bureau, estimativas de população 2024 (sub-est2024)",
+    "ano": 2024,
+    "licenca": "domínio público (EUA)"
+  },
+  "cidades": [
+    {
+      "posicao": 1,
+      "nome": "Charleston",
+      "populacao": 157665,
+      "lat": 32.828017,
+      "lon": -79.972896,
+      "ano": 2024
+    },
+    {
+      "posicao": 2,
+      "nome": "Columbia",
+      "populacao": 144788,
+      "lat": 34.040519,
+      "lon": -80.906099,
+      "ano": 2024
+    },
+    {
+      "posicao": 3,
+      "nome": "North Charleston",
+      "populacao": 126005,
+      "lat": 32.917881,
+      "lon": -80.065,
+      "ano": 2024
+    },
+    {
+      "posicao": 4,
+      "nome": "Mount Pleasant",
+      "populacao": 95604,
+      "lat": 32.808382,
+      "lon": -79.865038,
+      "ano": 2024
+    },
+    {
+      "posicao": 5,
+      "nome": "Rock Hill",
+      "populacao": 75798,
+      "lat": 34.938216,
+      "lon": -81.019177,
+      "ano": 2024
+    },
+    {
+      "posicao": 6,
+      "nome": "Greenville",
+      "populacao": 74371,
+      "lat": 34.836902,
+      "lon": -82.362997,
+      "ano": 2024
+    },
+    {
+      "posicao": 7,
+      "nome": "Summerville",
+      "populacao": 52625,
+      "lat": 33.005836,
+      "lon": -80.179306,
+      "ano": 2024
+    },
+    {
+      "posicao": 8,
+      "nome": "Goose Creek",
+      "populacao": 50352,
+      "lat": 32.994906,
+      "lon": -80.009245,
+      "ano": 2024
+    },
+    {
+      "posicao": 9,
+      "nome": "Greer",
+      "populacao": 46316,
+      "lat": 34.933286,
+      "lon": -82.230803,
+      "ano": 2024
+    },
+    {
+      "posicao": 10,
+      "nome": "Sumter",
+      "populacao": 42958,
+      "lat": 33.940848,
+      "lon": -80.395543,
+      "ano": 2024
+    },
+    {
+      "posicao": 11,
+      "nome": "Florence",
+      "populacao": 40923,
+      "lat": 34.178923,
+      "lon": -79.792217,
+      "ano": 2024
+    },
+    {
+      "posicao": 12,
+      "nome": "Myrtle Beach",
+      "populacao": 40535,
+      "lat": 33.71039,
+      "lon": -78.886024,
+      "ano": 2024
+    },
+    {
+      "posicao": 13,
+      "nome": "Spartanburg",
+      "populacao": 39606,
+      "lat": 34.945627,
+      "lon": -81.925944,
+      "ano": 2024
+    },
+    {
+      "posicao": 14,
+      "nome": "Hilton Head Island",
+      "populacao": 38158,
+      "lat": 32.190307,
+      "lon": -80.738434,
+      "ano": 2024
+    },
+    {
+      "posicao": 15,
+      "nome": "Fort Mill",
+      "populacao": 36244,
+      "lat": 35.005997,
+      "lon": -80.94,
+      "ano": 2024
+    },
+    {
+      "posicao": 16,
+      "nome": "Bluffton",
+      "populacao": 36146,
+      "lat": 32.214449,
+      "lon": -80.929528,
+      "ano": 2024
+    },
+    {
+      "posicao": 17,
+      "nome": "Aiken",
+      "populacao": 32694,
+      "lat": 33.531594,
+      "lon": -81.725073,
+      "ano": 2024
+    },
+    {
+      "posicao": 18,
+      "nome": "Anderson",
+      "populacao": 30937,
+      "lat": 34.521487,
+      "lon": -82.643517,
+      "ano": 2024
+    },
+    {
+      "posicao": 19,
+      "nome": "Mauldin",
+      "populacao": 29746,
+      "lat": 34.781025,
+      "lon": -82.304234,
+      "ano": 2024
+    },
+    {
+      "posicao": 20,
+      "nome": "Conway",
+      "populacao": 29656,
+      "lat": 33.834533,
+      "lon": -79.049173,
+      "ano": 2024
+    },
+    {
+      "posicao": 21,
+      "nome": "Simpsonville",
+      "populacao": 28078,
+      "lat": 34.728538,
+      "lon": -82.256377,
+      "ano": 2024
+    },
+    {
+      "posicao": 22,
+      "nome": "Easley",
+      "populacao": 27001,
+      "lat": 34.819805,
+      "lon": -82.582161,
+      "ano": 2024
+    },
+    {
+      "posicao": 23,
+      "nome": "North Augusta",
+      "populacao": 26395,
+      "lat": 33.523303,
+      "lon": -81.956566,
+      "ano": 2024
+    },
+    {
+      "posicao": 24,
+      "nome": "Lexington",
+      "populacao": 25354,
+      "lat": 33.992877,
+      "lon": -81.221797,
+      "ano": 2024
+    },
+    {
+      "posicao": 25,
+      "nome": "Greenwood",
+      "populacao": 22667,
+      "lat": 34.195397,
+      "lon": -82.153665,
+      "ano": 2024
+    },
+    {
+      "posicao": 26,
+      "nome": "Hanahan",
+      "populacao": 21983,
+      "lat": 32.93096,
+      "lon": -80.00217,
+      "ano": 2024
+    },
+    {
+      "posicao": 27,
+      "nome": "North Myrtle Beach",
+      "populacao": 20798,
+      "lat": 33.82196,
+      "lon": -78.702982,
+      "ano": 2024
+    },
+    {
+      "posicao": 28,
+      "nome": "Clemson",
+      "populacao": 18610,
+      "lat": 34.683564,
+      "lon": -82.810575,
+      "ano": 2024
+    },
+    {
+      "posicao": 29,
+      "nome": "West Columbia",
+      "populacao": 18418,
+      "lat": 33.99013,
+      "lon": -81.099354,
+      "ano": 2024
+    },
+    {
+      "posicao": 30,
+      "nome": "Moncks Corner",
+      "populacao": 18359,
+      "lat": 33.199763,
+      "lon": -79.986603,
+      "ano": 2024
+    },
+    {
+      "posicao": 31,
+      "nome": "Port Royal",
+      "populacao": 16507,
+      "lat": 32.355371,
+      "lon": -80.700252,
+      "ano": 2024
+    },
+    {
+      "posicao": 32,
+      "nome": "Beaufort",
+      "populacao": 14334,
+      "lat": 32.458085,
+      "lon": -80.722543,
+      "ano": 2024
+    },
+    {
+      "posicao": 33,
+      "nome": "Tega Cay",
+      "populacao": 14294,
+      "lat": 35.039343,
+      "lon": -81.01061,
+      "ano": 2024
+    },
+    {
+      "posicao": 34,
+      "nome": "Hardeeville",
+      "populacao": 13862,
+      "lat": 32.295308,
+      "lon": -81.040983,
+      "ano": 2024
+    },
+    {
+      "posicao": 35,
+      "nome": "Fountain Inn",
+      "populacao": 13786,
+      "lat": 34.69665,
+      "lon": -82.202129,
+      "ano": 2024
+    },
+    {
+      "posicao": 36,
+      "nome": "Cayce",
+      "populacao": 13645,
+      "lat": 33.950498,
+      "lon": -81.039806,
+      "ano": 2024
+    },
+    {
+      "posicao": 37,
+      "nome": "Orangeburg",
+      "populacao": 13378,
+      "lat": 33.493596,
+      "lon": -80.86688,
+      "ano": 2024
+    },
+    {
+      "posicao": 38,
+      "nome": "Gaffney",
+      "populacao": 12546,
+      "lat": 35.073558,
+      "lon": -81.661532,
+      "ano": 2024
+    },
+    {
+      "posicao": 39,
+      "nome": "James Island",
+      "populacao": 12451,
+      "lat": 32.736122,
+      "lon": -79.937184,
+      "ano": 2024
+    },
+    {
+      "posicao": 40,
+      "nome": "Irmo",
+      "populacao": 12086,
+      "lat": 34.1026,
+      "lon": -81.195897,
+      "ano": 2024
+    },
+    {
+      "posicao": 41,
+      "nome": "Newberry",
+      "populacao": 10874,
+      "lat": 34.27988,
+      "lon": -81.600333,
+      "ano": 2024
+    },
+    {
+      "posicao": 42,
+      "nome": "Forest Acres",
+      "populacao": 10438,
+      "lat": 34.03312,
+      "lon": -80.97316,
+      "ano": 2024
+    },
+    {
+      "posicao": 43,
+      "nome": "York",
+      "populacao": 9830,
+      "lat": 34.998347,
+      "lon": -81.233066,
+      "ano": 2024
+    },
+    {
+      "posicao": 44,
+      "nome": "Lancaster",
+      "populacao": 9396,
+      "lat": 34.723916,
+      "lon": -80.785701,
+      "ano": 2024
+    },
+    {
+      "posicao": 45,
+      "nome": "Laurens",
+      "populacao": 9352,
+      "lat": 34.502686,
+      "lon": -82.021413,
+      "ano": 2024
+    },
+    {
+      "posicao": 46,
+      "nome": "Seneca",
+      "populacao": 9202,
+      "lat": 34.681059,
+      "lon": -82.965604,
+      "ano": 2024
+    },
+    {
+      "posicao": 47,
+      "nome": "Travelers Rest",
+      "populacao": 8960,
+      "lat": 34.960031,
+      "lon": -82.445009,
+      "ano": 2024
+    },
+    {
+      "posicao": 48,
+      "nome": "Camden",
+      "populacao": 8899,
+      "lat": 34.25893,
+      "lon": -80.609202,
+      "ano": 2024
+    },
+    {
+      "posicao": 49,
+      "nome": "Georgetown",
+      "populacao": 8821,
+      "lat": 33.372432,
+      "lon": -79.280793,
+      "ano": 2024
+    },
+    {
+      "posicao": 50,
+      "nome": "Union",
+      "populacao": 7988,
+      "lat": 34.723821,
+      "lon": -81.624852,
+      "ano": 2024
+    }
+  ]
+}

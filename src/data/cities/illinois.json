@@ -1,0 +1,412 @@
+{
+  "estado": "Illinois",
+  "fips": "17",
+  "fonte": {
+    "gazetteer": "Census Gazetteer 2024 (lugares)",
+    "populacao": "Census Bureau, estimativas de população 2024 (sub-est2024)",
+    "ano": 2024,
+    "licenca": "domínio público (EUA)"
+  },
+  "cidades": [
+    {
+      "posicao": 1,
+      "nome": "Chicago",
+      "populacao": 2721308,
+      "lat": 41.837045,
+      "lon": -87.684939,
+      "ano": 2024
+    },
+    {
+      "posicao": 2,
+      "nome": "Aurora",
+      "populacao": 180710,
+      "lat": 41.763455,
+      "lon": -88.290099,
+      "ano": 2024
+    },
+    {
+      "posicao": 3,
+      "nome": "Naperville",
+      "populacao": 153124,
+      "lat": 41.749173,
+      "lon": -88.162019,
+      "ano": 2024
+    },
+    {
+      "posicao": 4,
+      "nome": "Joliet",
+      "populacao": 151837,
+      "lat": 41.516866,
+      "lon": -88.147963,
+      "ano": 2024
+    },
+    {
+      "posicao": 5,
+      "nome": "Rockford",
+      "populacao": 147486,
+      "lat": 42.2593,
+      "lon": -89.063478,
+      "ano": 2024
+    },
+    {
+      "posicao": 6,
+      "nome": "Elgin",
+      "populacao": 114701,
+      "lat": 42.038963,
+      "lon": -88.325671,
+      "ano": 2024
+    },
+    {
+      "posicao": 7,
+      "nome": "Springfield",
+      "populacao": 112949,
+      "lat": 39.791063,
+      "lon": -89.644572,
+      "ano": 2024
+    },
+    {
+      "posicao": 8,
+      "nome": "Peoria",
+      "populacao": 111696,
+      "lat": 40.751641,
+      "lon": -89.617198,
+      "ano": 2024
+    },
+    {
+      "posicao": 9,
+      "nome": "Champaign",
+      "populacao": 91961,
+      "lat": 40.114099,
+      "lon": -88.274619,
+      "ano": 2024
+    },
+    {
+      "posicao": 10,
+      "nome": "Waukegan",
+      "populacao": 88570,
+      "lat": 42.369447,
+      "lon": -87.870898,
+      "ano": 2024
+    },
+    {
+      "posicao": 11,
+      "nome": "Cicero",
+      "populacao": 82090,
+      "lat": 41.844537,
+      "lon": -87.75929,
+      "ano": 2024
+    },
+    {
+      "posicao": 12,
+      "nome": "Bloomington",
+      "populacao": 79232,
+      "lat": 40.475777,
+      "lon": -88.969912,
+      "ano": 2024
+    },
+    {
+      "posicao": 13,
+      "nome": "Schaumburg",
+      "populacao": 77099,
+      "lat": 42.0289,
+      "lon": -88.083773,
+      "ano": 2024
+    },
+    {
+      "posicao": 14,
+      "nome": "Evanston",
+      "populacao": 76006,
+      "lat": 42.046391,
+      "lon": -87.694352,
+      "ano": 2024
+    },
+    {
+      "posicao": 15,
+      "nome": "Arlington Heights",
+      "populacao": 75596,
+      "lat": 42.097362,
+      "lon": -87.981671,
+      "ano": 2024
+    },
+    {
+      "posicao": 16,
+      "nome": "Bolingbrook",
+      "populacao": 74756,
+      "lat": 41.687466,
+      "lon": -88.106215,
+      "ano": 2024
+    },
+    {
+      "posicao": 17,
+      "nome": "Decatur",
+      "populacao": 68763,
+      "lat": 39.855983,
+      "lon": -88.933746,
+      "ano": 2024
+    },
+    {
+      "posicao": 18,
+      "nome": "Palatine",
+      "populacao": 65951,
+      "lat": 42.116467,
+      "lon": -88.044361,
+      "ano": 2024
+    },
+    {
+      "posicao": 19,
+      "nome": "Skokie",
+      "populacao": 65850,
+      "lat": 42.03597,
+      "lon": -87.739994,
+      "ano": 2024
+    },
+    {
+      "posicao": 20,
+      "nome": "Des Plaines",
+      "populacao": 58832,
+      "lat": 42.034398,
+      "lon": -87.901136,
+      "ano": 2024
+    },
+    {
+      "posicao": 21,
+      "nome": "Orland Park",
+      "populacao": 58020,
+      "lat": 41.608145,
+      "lon": -87.85929,
+      "ano": 2024
+    },
+    {
+      "posicao": 22,
+      "nome": "Oak Lawn",
+      "populacao": 56531,
+      "lat": 41.713885,
+      "lon": -87.752777,
+      "ano": 2024
+    },
+    {
+      "posicao": 23,
+      "nome": "Mount Prospect",
+      "populacao": 55460,
+      "lat": 42.064202,
+      "lon": -87.937364,
+      "ano": 2024
+    },
+    {
+      "posicao": 24,
+      "nome": "Berwyn",
+      "populacao": 55152,
+      "lat": 41.843333,
+      "lon": -87.790926,
+      "ano": 2024
+    },
+    {
+      "posicao": 25,
+      "nome": "Tinley Park",
+      "populacao": 54856,
+      "lat": 41.568579,
+      "lon": -87.804217,
+      "ano": 2024
+    },
+    {
+      "posicao": 26,
+      "nome": "Wheaton",
+      "populacao": 53741,
+      "lat": 41.856833,
+      "lon": -88.108126,
+      "ano": 2024
+    },
+    {
+      "posicao": 27,
+      "nome": "Normal",
+      "populacao": 53304,
+      "lat": 40.52014,
+      "lon": -88.992234,
+      "ano": 2024
+    },
+    {
+      "posicao": 28,
+      "nome": "Oak Park",
+      "populacao": 52947,
+      "lat": 41.887164,
+      "lon": -87.78994,
+      "ano": 2024
+    },
+    {
+      "posicao": 29,
+      "nome": "Hoffman Estates",
+      "populacao": 50920,
+      "lat": 42.064336,
+      "lon": -88.14463,
+      "ano": 2024
+    },
+    {
+      "posicao": 30,
+      "nome": "Downers Grove",
+      "populacao": 50552,
+      "lat": 41.79503,
+      "lon": -88.021055,
+      "ano": 2024
+    },
+    {
+      "posicao": 31,
+      "nome": "Plainfield",
+      "populacao": 48881,
+      "lat": 41.630301,
+      "lon": -88.245282,
+      "ano": 2024
+    },
+    {
+      "posicao": 32,
+      "nome": "Glenview",
+      "populacao": 47634,
+      "lat": 42.085162,
+      "lon": -87.827388,
+      "ano": 2024
+    },
+    {
+      "posicao": 33,
+      "nome": "Elmhurst",
+      "populacao": 46108,
+      "lat": 41.897014,
+      "lon": -87.943657,
+      "ano": 2024
+    },
+    {
+      "posicao": 34,
+      "nome": "Lombard",
+      "populacao": 44490,
+      "lat": 41.873844,
+      "lon": -88.015491,
+      "ano": 2024
+    },
+    {
+      "posicao": 35,
+      "nome": "Buffalo Grove",
+      "populacao": 43072,
+      "lat": 42.165981,
+      "lon": -87.961826,
+      "ano": 2024
+    },
+    {
+      "posicao": 36,
+      "nome": "Moline",
+      "populacao": 42442,
+      "lat": 41.482333,
+      "lon": -90.493407,
+      "ano": 2024
+    },
+    {
+      "posicao": 37,
+      "nome": "Crystal Lake",
+      "populacao": 41513,
+      "lat": 42.233209,
+      "lon": -88.33436,
+      "ano": 2024
+    },
+    {
+      "posicao": 38,
+      "nome": "Romeoville",
+      "populacao": 41177,
+      "lat": 41.627924,
+      "lon": -88.101182,
+      "ano": 2024
+    },
+    {
+      "posicao": 39,
+      "nome": "Bartlett",
+      "populacao": 40718,
+      "lat": 41.960637,
+      "lon": -88.177747,
+      "ano": 2024
+    },
+    {
+      "posicao": 40,
+      "nome": "Belleville",
+      "populacao": 40560,
+      "lat": 38.515973,
+      "lon": -89.989779,
+      "ano": 2024
+    },
+    {
+      "posicao": 41,
+      "nome": "DeKalb",
+      "populacao": 40491,
+      "lat": 41.928186,
+      "lon": -88.747585,
+      "ano": 2024
+    },
+    {
+      "posicao": 42,
+      "nome": "Urbana",
+      "populacao": 39831,
+      "lat": 40.110126,
+      "lon": -88.197323,
+      "ano": 2024
+    },
+    {
+      "posicao": 43,
+      "nome": "Carol Stream",
+      "populacao": 39556,
+      "lat": 41.920346,
+      "lon": -88.133223,
+      "ano": 2024
+    },
+    {
+      "posicao": 44,
+      "nome": "Quincy",
+      "populacao": 38786,
+      "lat": 39.933675,
+      "lon": -91.379304,
+      "ano": 2024
+    },
+    {
+      "posicao": 45,
+      "nome": "Oswego",
+      "populacao": 38778,
+      "lat": 41.68322,
+      "lon": -88.338849,
+      "ano": 2024
+    },
+    {
+      "posicao": 46,
+      "nome": "Park Ridge",
+      "populacao": 38445,
+      "lat": 42.011762,
+      "lon": -87.843434,
+      "ano": 2024
+    },
+    {
+      "posicao": 47,
+      "nome": "Streamwood",
+      "populacao": 38360,
+      "lat": 42.020586,
+      "lon": -88.177771,
+      "ano": 2024
+    },
+    {
+      "posicao": 48,
+      "nome": "Wheeling",
+      "populacao": 38329,
+      "lat": 42.129614,
+      "lon": -87.921503,
+      "ano": 2024
+    },
+    {
+      "posicao": 49,
+      "nome": "Carpentersville",
+      "populacao": 37144,
+      "lat": 42.122736,
+      "lon": -88.293896,
+      "ano": 2024
+    },
+    {
+      "posicao": 50,
+      "nome": "Hanover Park",
+      "populacao": 36685,
+      "lat": 41.982485,
+      "lon": -88.14287,
+      "ano": 2024
+    }
+  ]
+}

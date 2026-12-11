@@ -1,0 +1,413 @@
+{
+  "estado": "Indiana",
+  "fips": "18",
+  "fonte": {
+    "gazetteer": "Census Gazetteer 2024 (lugares)",
+    "populacao": "Census Bureau, estimativas de população 2024 (sub-est2024)",
+    "ano": 2024,
+    "licenca": "domínio público (EUA)"
+  },
+  "cidades": [
+    {
+      "posicao": 1,
+      "nome": "Indianapolis city (balance)",
+      "populacao": 891484,
+      "lat": 39.776664,
+      "lon": -86.145935,
+      "ano": 2024,
+      "especial": "parte de governo consolidado (balance)"
+    },
+    {
+      "posicao": 2,
+      "nome": "Fort Wayne",
+      "populacao": 273203,
+      "lat": 41.088193,
+      "lon": -85.142791,
+      "ano": 2024
+    },
+    {
+      "posicao": 3,
+      "nome": "Evansville",
+      "populacao": 115395,
+      "lat": 37.987737,
+      "lon": -87.534705,
+      "ano": 2024
+    },
+    {
+      "posicao": 4,
+      "nome": "Fishers",
+      "populacao": 103986,
+      "lat": 39.96183,
+      "lon": -85.968364,
+      "ano": 2024
+    },
+    {
+      "posicao": 5,
+      "nome": "South Bend",
+      "populacao": 103713,
+      "lat": 41.676643,
+      "lon": -86.268809,
+      "ano": 2024
+    },
+    {
+      "posicao": 6,
+      "nome": "Carmel",
+      "populacao": 103606,
+      "lat": 39.965479,
+      "lon": -86.148369,
+      "ano": 2024
+    },
+    {
+      "posicao": 7,
+      "nome": "Bloomington",
+      "populacao": 79986,
+      "lat": 39.1637,
+      "lon": -86.524264,
+      "ano": 2024
+    },
+    {
+      "posicao": 8,
+      "nome": "Hammond",
+      "populacao": 76030,
+      "lat": 41.618736,
+      "lon": -87.494949,
+      "ano": 2024
+    },
+    {
+      "posicao": 9,
+      "nome": "Noblesville",
+      "populacao": 75239,
+      "lat": 40.036813,
+      "lon": -86.005058,
+      "ano": 2024
+    },
+    {
+      "posicao": 10,
+      "nome": "Lafayette",
+      "populacao": 71757,
+      "lat": 40.39941,
+      "lon": -86.862806,
+      "ano": 2024
+    },
+    {
+      "posicao": 11,
+      "nome": "Greenwood",
+      "populacao": 68175,
+      "lat": 39.603372,
+      "lon": -86.105227,
+      "ano": 2024
+    },
+    {
+      "posicao": 12,
+      "nome": "Gary",
+      "populacao": 67555,
+      "lat": 41.59074,
+      "lon": -87.347113,
+      "ano": 2024
+    },
+    {
+      "posicao": 13,
+      "nome": "Muncie",
+      "populacao": 65320,
+      "lat": 40.198826,
+      "lon": -85.395059,
+      "ano": 2024
+    },
+    {
+      "posicao": 14,
+      "nome": "Westfield",
+      "populacao": 62994,
+      "lat": 40.03601,
+      "lon": -86.15221,
+      "ano": 2024
+    },
+    {
+      "posicao": 15,
+      "nome": "Kokomo",
+      "populacao": 60093,
+      "lat": 40.464011,
+      "lon": -86.127349,
+      "ano": 2024
+    },
+    {
+      "posicao": 16,
+      "nome": "Terre Haute",
+      "populacao": 58531,
+      "lat": 39.464152,
+      "lon": -87.376036,
+      "ano": 2024
+    },
+    {
+      "posicao": 17,
+      "nome": "Anderson",
+      "populacao": 55851,
+      "lat": 40.089766,
+      "lon": -85.689449,
+      "ano": 2024
+    },
+    {
+      "posicao": 18,
+      "nome": "Elkhart",
+      "populacao": 53690,
+      "lat": 41.691543,
+      "lon": -85.962248,
+      "ano": 2024
+    },
+    {
+      "posicao": 19,
+      "nome": "Jeffersonville",
+      "populacao": 52912,
+      "lat": 38.332415,
+      "lon": -85.696087,
+      "ano": 2024
+    },
+    {
+      "posicao": 20,
+      "nome": "Columbus",
+      "populacao": 51970,
+      "lat": 39.208684,
+      "lon": -85.919059,
+      "ano": 2024
+    },
+    {
+      "posicao": 21,
+      "nome": "Mishawaka",
+      "populacao": 51020,
+      "lat": 41.676606,
+      "lon": -86.165356,
+      "ano": 2024
+    },
+    {
+      "posicao": 22,
+      "nome": "Lawrence",
+      "populacao": 49817,
+      "lat": 39.865956,
+      "lon": -85.989646,
+      "ano": 2024
+    },
+    {
+      "posicao": 23,
+      "nome": "West Lafayette",
+      "populacao": 46338,
+      "lat": 40.443707,
+      "lon": -86.923616,
+      "ano": 2024
+    },
+    {
+      "posicao": 24,
+      "nome": "Portage",
+      "populacao": 38576,
+      "lat": 41.591612,
+      "lon": -87.178939,
+      "ano": 2024
+    },
+    {
+      "posicao": 25,
+      "nome": "Plainfield",
+      "populacao": 37796,
+      "lat": 39.693193,
+      "lon": -86.371985,
+      "ano": 2024
+    },
+    {
+      "posicao": 26,
+      "nome": "New Albany",
+      "populacao": 37652,
+      "lat": 38.312179,
+      "lon": -85.823987,
+      "ano": 2024
+    },
+    {
+      "posicao": 27,
+      "nome": "Merrillville",
+      "populacao": 36989,
+      "lat": 41.472687,
+      "lon": -87.31807,
+      "ano": 2024
+    },
+    {
+      "posicao": 28,
+      "nome": "Richmond",
+      "populacao": 35561,
+      "lat": 39.832086,
+      "lon": -84.890917,
+      "ano": 2024
+    },
+    {
+      "posicao": 29,
+      "nome": "Crown Point",
+      "populacao": 35097,
+      "lat": 41.409108,
+      "lon": -87.34695,
+      "ano": 2024
+    },
+    {
+      "posicao": 30,
+      "nome": "Valparaiso",
+      "populacao": 35065,
+      "lat": 41.479812,
+      "lon": -87.052273,
+      "ano": 2024
+    },
+    {
+      "posicao": 31,
+      "nome": "Goshen",
+      "populacao": 34458,
+      "lat": 41.573884,
+      "lon": -85.829986,
+      "ano": 2024
+    },
+    {
+      "posicao": 32,
+      "nome": "Brownsburg",
+      "populacao": 33430,
+      "lat": 39.834436,
+      "lon": -86.385693,
+      "ano": 2024
+    },
+    {
+      "posicao": 33,
+      "nome": "Zionsville",
+      "populacao": 33161,
+      "lat": 39.99153,
+      "lon": -86.32175,
+      "ano": 2024
+    },
+    {
+      "posicao": 34,
+      "nome": "Michigan City",
+      "populacao": 31466,
+      "lat": 41.708776,
+      "lon": -86.866875,
+      "ano": 2024
+    },
+    {
+      "posicao": 35,
+      "nome": "Schererville",
+      "populacao": 29780,
+      "lat": 41.485177,
+      "lon": -87.443395,
+      "ano": 2024
+    },
+    {
+      "posicao": 36,
+      "nome": "Hobart",
+      "populacao": 29418,
+      "lat": 41.51353,
+      "lon": -87.276399,
+      "ano": 2024
+    },
+    {
+      "posicao": 37,
+      "nome": "Marion",
+      "populacao": 28216,
+      "lat": 40.549986,
+      "lon": -85.66042,
+      "ano": 2024
+    },
+    {
+      "posicao": 38,
+      "nome": "Greenfield",
+      "populacao": 26268,
+      "lat": 39.793283,
+      "lon": -85.772548,
+      "ano": 2024
+    },
+    {
+      "posicao": 39,
+      "nome": "Franklin",
+      "populacao": 26158,
+      "lat": 39.495369,
+      "lon": -86.050234,
+      "ano": 2024
+    },
+    {
+      "posicao": 40,
+      "nome": "East Chicago",
+      "populacao": 25768,
+      "lat": 41.64813,
+      "lon": -87.452885,
+      "ano": 2024
+    },
+    {
+      "posicao": 41,
+      "nome": "Avon",
+      "populacao": 24735,
+      "lat": 39.760713,
+      "lon": -86.394145,
+      "ano": 2024
+    },
+    {
+      "posicao": 42,
+      "nome": "St. John",
+      "populacao": 24250,
+      "lat": 41.441816,
+      "lon": -87.467779,
+      "ano": 2024
+    },
+    {
+      "posicao": 43,
+      "nome": "Munster",
+      "populacao": 23634,
+      "lat": 41.54691,
+      "lon": -87.504589,
+      "ano": 2024
+    },
+    {
+      "posicao": 44,
+      "nome": "Highland",
+      "populacao": 23497,
+      "lat": 41.546622,
+      "lon": -87.457616,
+      "ano": 2024
+    },
+    {
+      "posicao": 45,
+      "nome": "Seymour",
+      "populacao": 22524,
+      "lat": 38.946847,
+      "lon": -85.88918,
+      "ano": 2024
+    },
+    {
+      "posicao": 46,
+      "nome": "La Porte",
+      "populacao": 22444,
+      "lat": 41.606072,
+      "lon": -86.713679,
+      "ano": 2024
+    },
+    {
+      "posicao": 47,
+      "nome": "Clarksville",
+      "populacao": 22041,
+      "lat": 38.322082,
+      "lon": -85.767576,
+      "ano": 2024
+    },
+    {
+      "posicao": 48,
+      "nome": "Shelbyville",
+      "populacao": 20845,
+      "lat": 39.545277,
+      "lon": -85.779499,
+      "ano": 2024
+    },
+    {
+      "posicao": 49,
+      "nome": "Logansport",
+      "populacao": 18168,
+      "lat": 40.748067,
+      "lon": -86.354722,
+      "ano": 2024
+    },
+    {
+      "posicao": 50,
+      "nome": "Lebanon",
+      "populacao": 17608,
+      "lat": 40.033106,
+      "lon": -86.448155,
+      "ano": 2024
+    }
+  ]
+}

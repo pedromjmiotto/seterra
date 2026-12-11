@@ -1,0 +1,165 @@
+{
+  "estado": "Nevada",
+  "fips": "32",
+  "fonte": {
+    "gazetteer": "Census Gazetteer 2024 (lugares)",
+    "populacao": "Census Bureau, estimativas de população 2024 (sub-est2024)",
+    "ano": 2024,
+    "licenca": "domínio público (EUA)"
+  },
+  "cidades": [
+    {
+      "posicao": 1,
+      "nome": "Las Vegas",
+      "populacao": 678922,
+      "lat": 36.233499,
+      "lon": -115.264037,
+      "ano": 2024
+    },
+    {
+      "posicao": 2,
+      "nome": "Henderson",
+      "populacao": 350039,
+      "lat": 36.008958,
+      "lon": -115.0268,
+      "ano": 2024
+    },
+    {
+      "posicao": 3,
+      "nome": "North Las Vegas",
+      "populacao": 294034,
+      "lat": 36.289865,
+      "lon": -115.089181,
+      "ano": 2024
+    },
+    {
+      "posicao": 4,
+      "nome": "Reno",
+      "populacao": 281714,
+      "lat": 39.549097,
+      "lon": -119.849907,
+      "ano": 2024
+    },
+    {
+      "posicao": 5,
+      "nome": "Sparks",
+      "populacao": 111520,
+      "lat": 39.574341,
+      "lon": -119.715154,
+      "ano": 2024
+    },
+    {
+      "posicao": 6,
+      "nome": "Carson City",
+      "populacao": 58148,
+      "lat": 39.15306,
+      "lon": -119.747368,
+      "ano": 2024,
+      "especial": "parte de governo consolidado (balance)"
+    },
+    {
+      "posicao": 7,
+      "nome": "Fernley",
+      "populacao": 25508,
+      "lat": 39.56477,
+      "lon": -119.189433,
+      "ano": 2024
+    },
+    {
+      "posicao": 8,
+      "nome": "Mesquite",
+      "populacao": 23599,
+      "lat": 36.81112,
+      "lon": -114.125652,
+      "ano": 2024
+    },
+    {
+      "posicao": 9,
+      "nome": "Elko",
+      "populacao": 20822,
+      "lat": 40.838111,
+      "lon": -115.767809,
+      "ano": 2024
+    },
+    {
+      "posicao": 10,
+      "nome": "Boulder City",
+      "populacao": 15029,
+      "lat": 35.84376,
+      "lon": -114.911553,
+      "ano": 2024
+    },
+    {
+      "posicao": 11,
+      "nome": "Fallon",
+      "populacao": 9647,
+      "lat": 39.473663,
+      "lon": -118.777865,
+      "ano": 2024
+    },
+    {
+      "posicao": 12,
+      "nome": "Winnemucca",
+      "populacao": 8225,
+      "lat": 40.964432,
+      "lon": -117.724582,
+      "ano": 2024
+    },
+    {
+      "posicao": 13,
+      "nome": "West Wendover",
+      "populacao": 4528,
+      "lat": 40.740253,
+      "lon": -114.078633,
+      "ano": 2024
+    },
+    {
+      "posicao": 14,
+      "nome": "Ely",
+      "populacao": 3892,
+      "lat": 39.264928,
+      "lon": -114.870868,
+      "ano": 2024
+    },
+    {
+      "posicao": 15,
+      "nome": "Yerington",
+      "populacao": 3199,
+      "lat": 38.955475,
+      "lon": -119.110115,
+      "ano": 2024
+    },
+    {
+      "posicao": 16,
+      "nome": "Carlin",
+      "populacao": 2000,
+      "lat": 40.719013,
+      "lon": -116.108045,
+      "ano": 2024
+    },
+    {
+      "posicao": 17,
+      "nome": "Lovelock",
+      "populacao": 1823,
+      "lat": 40.178738,
+      "lon": -118.477442,
+      "ano": 2024
+    },
+    {
+      "posicao": 18,
+      "nome": "Wells",
+      "populacao": 1242,
+      "lat": 41.113155,
+      "lon": -114.953537,
+      "ano": 2024
+    },
+    {
+      "posicao": 19,
+      "nome": "Caliente",
+      "populacao": 964,
+      "lat": 37.645755,
+      "lon": -114.492926,
+      "ano": 2024
+    }
+  ]
+}

@@ -1,0 +1,412 @@
+{
+  "estado": "Washington",
+  "fips": "53",
+  "fonte": {
+    "gazetteer": "Census Gazetteer 2024 (lugares)",
+    "populacao": "Census Bureau, estimativas de população 2024 (sub-est2024)",
+    "ano": 2024,
+    "licenca": "domínio público (EUA)"
+  },
+  "cidades": [
+    {
+      "posicao": 1,
+      "nome": "Seattle",
+      "populacao": 780995,
+      "lat": 47.619335,
+      "lon": -122.351538,
+      "ano": 2024
+    },
+    {
+      "posicao": 2,
+      "nome": "Spokane",
+      "populacao": 230609,
+      "lat": 47.666935,
+      "lon": -117.433322,
+      "ano": 2024
+    },
+    {
+      "posicao": 3,
+      "nome": "Tacoma",
+      "populacao": 228202,
+      "lat": 47.252199,
+      "lon": -122.459832,
+      "ano": 2024
+    },
+    {
+      "posicao": 4,
+      "nome": "Vancouver",
+      "populacao": 198992,
+      "lat": 45.637156,
+      "lon": -122.596567,
+      "ano": 2024
+    },
+    {
+      "posicao": 5,
+      "nome": "Bellevue",
+      "populacao": 154377,
+      "lat": 47.597837,
+      "lon": -122.15648,
+      "ano": 2024
+    },
+    {
+      "posicao": 6,
+      "nome": "Kent",
+      "populacao": 136588,
+      "lat": 47.38797,
+      "lon": -122.212727,
+      "ano": 2024
+    },
+    {
+      "posicao": 7,
+      "nome": "Everett",
+      "populacao": 113011,
+      "lat": 47.965413,
+      "lon": -122.189895,
+      "ano": 2024
+    },
+    {
+      "posicao": 8,
+      "nome": "Spokane Valley",
+      "populacao": 108267,
+      "lat": 47.663353,
+      "lon": -117.23278,
+      "ano": 2024
+    },
+    {
+      "posicao": 9,
+      "nome": "Renton",
+      "populacao": 105543,
+      "lat": 47.47919,
+      "lon": -122.194613,
+      "ano": 2024
+    },
+    {
+      "posicao": 10,
+      "nome": "Federal Way",
+      "populacao": 100252,
+      "lat": 47.311596,
+      "lon": -122.337757,
+      "ano": 2024
+    },
+    {
+      "posicao": 11,
+      "nome": "Yakima",
+      "populacao": 97390,
+      "lat": 46.590938,
+      "lon": -120.5494,
+      "ano": 2024
+    },
+    {
+      "posicao": 12,
+      "nome": "Bellingham",
+      "populacao": 95860,
+      "lat": 48.753442,
+      "lon": -122.470179,
+      "ano": 2024
+    },
+    {
+      "posicao": 13,
+      "nome": "Kirkland",
+      "populacao": 95499,
+      "lat": 47.696658,
+      "lon": -122.20417,
+      "ano": 2024
+    },
+    {
+      "posicao": 14,
+      "nome": "Kennewick",
+      "populacao": 86728,
+      "lat": 46.197622,
+      "lon": -119.175923,
+      "ano": 2024
+    },
+    {
+      "posicao": 15,
+      "nome": "Auburn",
+      "populacao": 85513,
+      "lat": 47.303773,
+      "lon": -122.21,
+      "ano": 2024
+    },
+    {
+      "posicao": 16,
+      "nome": "Redmond",
+      "populacao": 82195,
+      "lat": 47.677924,
+      "lon": -122.115336,
+      "ano": 2024
+    },
+    {
+      "posicao": 17,
+      "nome": "Pasco",
+      "populacao": 81724,
+      "lat": 46.266113,
+      "lon": -119.121426,
+      "ano": 2024
+    },
+    {
+      "posicao": 18,
+      "nome": "Marysville",
+      "populacao": 76209,
+      "lat": 48.080214,
+      "lon": -122.154312,
+      "ano": 2024
+    },
+    {
+      "posicao": 19,
+      "nome": "Sammamish",
+      "populacao": 66474,
+      "lat": 47.594268,
+      "lon": -122.038081,
+      "ano": 2024
+    },
+    {
+      "posicao": 20,
+      "nome": "Shoreline",
+      "populacao": 66251,
+      "lat": 47.756917,
+      "lon": -122.345505,
+      "ano": 2024
+    },
+    {
+      "posicao": 21,
+      "nome": "Richland",
+      "populacao": 64372,
+      "lat": 46.28698,
+      "lon": -119.294045,
+      "ano": 2024
+    },
+    {
+      "posicao": 22,
+      "nome": "Lakewood",
+      "populacao": 62709,
+      "lat": 47.164092,
+      "lon": -122.528106,
+      "ano": 2024
+    },
+    {
+      "posicao": 23,
+      "nome": "Lacey",
+      "populacao": 58644,
+      "lat": 47.043087,
+      "lon": -122.798232,
+      "ano": 2024
+    },
+    {
+      "posicao": 24,
+      "nome": "Olympia",
+      "populacao": 56271,
+      "lat": 47.040604,
+      "lon": -122.895,
+      "ano": 2024
+    },
+    {
+      "posicao": 25,
+      "nome": "Burien",
+      "populacao": 52046,
+      "lat": 47.475605,
+      "lon": -122.344661,
+      "ano": 2024
+    },
+    {
+      "posicao": 26,
+      "nome": "Bothell",
+      "populacao": 51770,
+      "lat": 47.773531,
+      "lon": -122.204376,
+      "ano": 2024
+    },
+    {
+      "posicao": 27,
+      "nome": "Bremerton",
+      "populacao": 45291,
+      "lat": 47.539877,
+      "lon": -122.717048,
+      "ano": 2024
+    },
+    {
+      "posicao": 28,
+      "nome": "Edmonds",
+      "populacao": 42871,
+      "lat": 47.813604,
+      "lon": -122.35333,
+      "ano": 2024
+    },
+    {
+      "posicao": 29,
+      "nome": "Puyallup",
+      "populacao": 42552,
+      "lat": 47.179046,
+      "lon": -122.291523,
+      "ano": 2024
+    },
+    {
+      "posicao": 30,
+      "nome": "Lynnwood",
+      "populacao": 41597,
+      "lat": 47.828979,
+      "lon": -122.300672,
+      "ano": 2024
+    },
+    {
+      "posicao": 31,
+      "nome": "Lake Stevens",
+      "populacao": 41350,
+      "lat": 48.003405,
+      "lon": -122.096828,
+      "ano": 2024
+    },
+    {
+      "posicao": 32,
+      "nome": "Issaquah",
+      "populacao": 39664,
+      "lat": 47.544488,
+      "lon": -122.049085,
+      "ano": 2024
+    },
+    {
+      "posicao": 33,
+      "nome": "Longview",
+      "populacao": 38294,
+      "lat": 46.145707,
+      "lon": -122.964299,
+      "ano": 2024
+    },
+    {
+      "posicao": 34,
+      "nome": "Wenatchee",
+      "populacao": 35401,
+      "lat": 47.435985,
+      "lon": -120.329266,
+      "ano": 2024
+    },
+    {
+      "posicao": 35,
+      "nome": "Mount Vernon",
+      "populacao": 35344,
+      "lat": 48.417071,
+      "lon": -122.311832,
+      "ano": 2024
+    },
+    {
+      "posicao": 36,
+      "nome": "University Place",
+      "populacao": 35160,
+      "lat": 47.215371,
+      "lon": -122.547259,
+      "ano": 2024
+    },
+    {
+      "posicao": 37,
+      "nome": "SeaTac",
+      "populacao": 34024,
+      "lat": 47.443403,
+      "lon": -122.298287,
+      "ano": 2024
+    },
+    {
+      "posicao": 38,
+      "nome": "Walla Walla",
+      "populacao": 33901,
+      "lat": 46.067006,
+      "lon": -118.337033,
+      "ano": 2024
+    },
+    {
+      "posicao": 39,
+      "nome": "Pullman",
+      "populacao": 33543,
+      "lat": 46.733126,
+      "lon": -117.168277,
+      "ano": 2024
+    },
+    {
+      "posicao": 40,
+      "nome": "Des Moines",
+      "populacao": 33207,
+      "lat": 47.388708,
+      "lon": -122.317581,
+      "ano": 2024
+    },
+    {
+      "posicao": 41,
+      "nome": "Maple Valley",
+      "populacao": 28553,
+      "lat": 47.367147,
+      "lon": -122.034815,
+      "ano": 2024
+    },
+    {
+      "posicao": 42,
+      "nome": "Tumwater",
+      "populacao": 27826,
+      "lat": 46.989463,
+      "lon": -122.917277,
+      "ano": 2024
+    },
+    {
+      "posicao": 43,
+      "nome": "Camas",
+      "populacao": 27313,
+      "lat": 45.601809,
+      "lon": -122.430381,
+      "ano": 2024
+    },
+    {
+      "posicao": 44,
+      "nome": "Moses Lake",
+      "populacao": 26969,
+      "lat": 47.12785,
+      "lon": -119.276384,
+      "ano": 2024
+    },
+    {
+      "posicao": 45,
+      "nome": "Mercer Island",
+      "populacao": 25302,
+      "lat": 47.564004,
+      "lon": -122.231214,
+      "ano": 2024
+    },
+    {
+      "posicao": 46,
+      "nome": "Mountlake Terrace",
+      "populacao": 25198,
+      "lat": 47.794329,
+      "lon": -122.302607,
+      "ano": 2024
+    },
+    {
+      "posicao": 47,
+      "nome": "Bainbridge Island",
+      "populacao": 24618,
+      "lat": 47.642487,
+      "lon": -122.507764,
+      "ano": 2024
+    },
+    {
+      "posicao": 48,
+      "nome": "Kenmore",
+      "populacao": 24166,
+      "lat": 47.749858,
+      "lon": -122.247244,
+      "ano": 2024
+    },
+    {
+      "posicao": 49,
+      "nome": "Oak Harbor",
+      "populacao": 24163,
+      "lat": 48.293832,
+      "lon": -122.628154,
+      "ano": 2024
+    },
+    {
+      "posicao": 50,
+      "nome": "Battle Ground",
+      "populacao": 22959,
+      "lat": 45.776834,
+      "lon": -122.540966,
+      "ano": 2024
+    }
+  ]
+}

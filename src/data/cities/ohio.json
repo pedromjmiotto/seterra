@@ -1,0 +1,412 @@
+{
+  "estado": "Ohio",
+  "fips": "39",
+  "fonte": {
+    "gazetteer": "Census Gazetteer 2024 (lugares)",
+    "populacao": "Census Bureau, estimativas de população 2024 (sub-est2024)",
+    "ano": 2024,
+    "licenca": "domínio público (EUA)"
+  },
+  "cidades": [
+    {
+      "posicao": 1,
+      "nome": "Columbus",
+      "populacao": 933263,
+      "lat": 39.983938,
+      "lon": -82.984882,
+      "ano": 2024
+    },
+    {
+      "posicao": 2,
+      "nome": "Cleveland",
+      "populacao": 365379,
+      "lat": 41.478462,
+      "lon": -81.679435,
+      "ano": 2024
+    },
+    {
+      "posicao": 3,
+      "nome": "Cincinnati",
+      "populacao": 314915,
+      "lat": 39.140183,
+      "lon": -84.505829,
+      "ano": 2024
+    },
+    {
+      "posicao": 4,
+      "nome": "Toledo",
+      "populacao": 265638,
+      "lat": 41.664071,
+      "lon": -83.581861,
+      "ano": 2024
+    },
+    {
+      "posicao": 5,
+      "nome": "Akron",
+      "populacao": 189664,
+      "lat": 41.080456,
+      "lon": -81.521429,
+      "ano": 2024
+    },
+    {
+      "posicao": 6,
+      "nome": "Dayton",
+      "populacao": 136346,
+      "lat": 39.784743,
+      "lon": -84.199632,
+      "ano": 2024
+    },
+    {
+      "posicao": 7,
+      "nome": "Parma",
+      "populacao": 79350,
+      "lat": 41.383569,
+      "lon": -81.728641,
+      "ano": 2024
+    },
+    {
+      "posicao": 8,
+      "nome": "Canton",
+      "populacao": 69211,
+      "lat": 40.80765,
+      "lon": -81.367228,
+      "ano": 2024
+    },
+    {
+      "posicao": 9,
+      "nome": "Lorain",
+      "populacao": 65751,
+      "lat": 41.438805,
+      "lon": -82.179722,
+      "ano": 2024
+    },
+    {
+      "posicao": 10,
+      "nome": "Hamilton",
+      "populacao": 63953,
+      "lat": 39.394328,
+      "lon": -84.565522,
+      "ano": 2024
+    },
+    {
+      "posicao": 11,
+      "nome": "Youngstown",
+      "populacao": 59123,
+      "lat": 41.099095,
+      "lon": -80.645902,
+      "ano": 2024
+    },
+    {
+      "posicao": 12,
+      "nome": "Springfield",
+      "populacao": 58138,
+      "lat": 39.928908,
+      "lon": -83.794241,
+      "ano": 2024
+    },
+    {
+      "posicao": 13,
+      "nome": "Kettering",
+      "populacao": 57028,
+      "lat": 39.695991,
+      "lon": -84.150437,
+      "ano": 2024
+    },
+    {
+      "posicao": 14,
+      "nome": "Elyria",
+      "populacao": 53604,
+      "lat": 41.372778,
+      "lon": -82.108009,
+      "ano": 2024
+    },
+    {
+      "posicao": 15,
+      "nome": "Middletown",
+      "populacao": 52291,
+      "lat": 39.502952,
+      "lon": -84.364893,
+      "ano": 2024
+    },
+    {
+      "posicao": 16,
+      "nome": "Newark",
+      "populacao": 51424,
+      "lat": 40.071503,
+      "lon": -82.424221,
+      "ano": 2024
+    },
+    {
+      "posicao": 17,
+      "nome": "Cuyahoga Falls",
+      "populacao": 50979,
+      "lat": 41.182881,
+      "lon": -81.553008,
+      "ano": 2024
+    },
+    {
+      "posicao": 18,
+      "nome": "Lakewood",
+      "populacao": 49517,
+      "lat": 41.483258,
+      "lon": -81.801143,
+      "ano": 2024
+    },
+    {
+      "posicao": 19,
+      "nome": "Dublin",
+      "populacao": 49456,
+      "lat": 40.113304,
+      "lon": -83.145774,
+      "ano": 2024
+    },
+    {
+      "posicao": 20,
+      "nome": "Euclid",
+      "populacao": 48421,
+      "lat": 41.592154,
+      "lon": -81.519678,
+      "ano": 2024
+    },
+    {
+      "posicao": 21,
+      "nome": "Beavercreek",
+      "populacao": 48012,
+      "lat": 39.733155,
+      "lon": -84.059615,
+      "ano": 2024
+    },
+    {
+      "posicao": 22,
+      "nome": "Mansfield",
+      "populacao": 47593,
+      "lat": 40.76672,
+      "lon": -82.53082,
+      "ano": 2024
+    },
+    {
+      "posicao": 23,
+      "nome": "Mentor",
+      "populacao": 47113,
+      "lat": 41.690159,
+      "lon": -81.33588,
+      "ano": 2024
+    },
+    {
+      "posicao": 24,
+      "nome": "Delaware",
+      "populacao": 46521,
+      "lat": 40.286476,
+      "lon": -83.074864,
+      "ano": 2024
+    },
+    {
+      "posicao": 25,
+      "nome": "Strongsville",
+      "populacao": 45768,
+      "lat": 41.312955,
+      "lon": -81.83169,
+      "ano": 2024
+    },
+    {
+      "posicao": 26,
+      "nome": "Fairfield",
+      "populacao": 45094,
+      "lat": 39.33142,
+      "lon": -84.542716,
+      "ano": 2024
+    },
+    {
+      "posicao": 27,
+      "nome": "Cleveland Heights",
+      "populacao": 44064,
+      "lat": 41.511075,
+      "lon": -81.561766,
+      "ano": 2024
+    },
+    {
+      "posicao": 28,
+      "nome": "Grove City",
+      "populacao": 44019,
+      "lat": 39.885822,
+      "lon": -83.096959,
+      "ano": 2024
+    },
+    {
+      "posicao": 29,
+      "nome": "Huber Heights",
+      "populacao": 43590,
+      "lat": 39.858881,
+      "lon": -84.112893,
+      "ano": 2024
+    },
+    {
+      "posicao": 30,
+      "nome": "Reynoldsburg",
+      "populacao": 42897,
+      "lat": 39.961302,
+      "lon": -82.788939,
+      "ano": 2024
+    },
+    {
+      "posicao": 31,
+      "nome": "Lancaster",
+      "populacao": 41671,
+      "lat": 39.725228,
+      "lon": -82.605246,
+      "ano": 2024
+    },
+    {
+      "posicao": 32,
+      "nome": "Findlay",
+      "populacao": 40343,
+      "lat": 41.047364,
+      "lon": -83.638093,
+      "ano": 2024
+    },
+    {
+      "posicao": 33,
+      "nome": "Hilliard",
+      "populacao": 38832,
+      "lat": 40.034719,
+      "lon": -83.157788,
+      "ano": 2024
+    },
+    {
+      "posicao": 34,
+      "nome": "Warren",
+      "populacao": 38683,
+      "lat": 41.239564,
+      "lon": -80.816015,
+      "ano": 2024
+    },
+    {
+      "posicao": 35,
+      "nome": "Westerville",
+      "populacao": 38612,
+      "lat": 40.123435,
+      "lon": -82.913324,
+      "ano": 2024
+    },
+    {
+      "posicao": 36,
+      "nome": "North Ridgeville",
+      "populacao": 37504,
+      "lat": 41.386317,
+      "lon": -82.022821,
+      "ano": 2024
+    },
+    {
+      "posicao": 37,
+      "nome": "Upper Arlington",
+      "populacao": 36140,
+      "lat": 40.027587,
+      "lon": -83.070722,
+      "ano": 2024
+    },
+    {
+      "posicao": 38,
+      "nome": "Mason",
+      "populacao": 36046,
+      "lat": 39.360722,
+      "lon": -84.295867,
+      "ano": 2024
+    },
+    {
+      "posicao": 39,
+      "nome": "Marion",
+      "populacao": 35576,
+      "lat": 40.596746,
+      "lon": -83.123185,
+      "ano": 2024
+    },
+    {
+      "posicao": 40,
+      "nome": "Gahanna",
+      "populacao": 35544,
+      "lat": 40.036747,
+      "lon": -82.879862,
+      "ano": 2024
+    },
+    {
+      "posicao": 41,
+      "nome": "Brunswick",
+      "populacao": 35166,
+      "lat": 41.245799,
+      "lon": -81.816582,
+      "ano": 2024
+    },
+    {
+      "posicao": 42,
+      "nome": "Fairborn",
+      "populacao": 35105,
+      "lat": 39.799578,
+      "lon": -84.008482,
+      "ano": 2024
+    },
+    {
+      "posicao": 43,
+      "nome": "Lima",
+      "populacao": 34690,
+      "lat": 40.740679,
+      "lon": -84.112091,
+      "ano": 2024
+    },
+    {
+      "posicao": 44,
+      "nome": "Westlake",
+      "populacao": 34232,
+      "lat": 41.449531,
+      "lon": -81.930162,
+      "ano": 2024
+    },
+    {
+      "posicao": 45,
+      "nome": "Stow",
+      "populacao": 34101,
+      "lat": 41.176261,
+      "lon": -81.436523,
+      "ano": 2024
+    },
+    {
+      "posicao": 46,
+      "nome": "Massillon",
+      "populacao": 32750,
+      "lat": 40.784483,
+      "lon": -81.525216,
+      "ano": 2024
+    },
+    {
+      "posicao": 47,
+      "nome": "North Olmsted",
+      "populacao": 31690,
+      "lat": 41.414929,
+      "lon": -81.919131,
+      "ano": 2024
+    },
+    {
+      "posicao": 48,
+      "nome": "North Royalton",
+      "populacao": 30894,
+      "lat": 41.315918,
+      "lon": -81.748063,
+      "ano": 2024
+    },
+    {
+      "posicao": 49,
+      "nome": "Bowling Green",
+      "populacao": 30463,
+      "lat": 41.377677,
+      "lon": -83.649584,
+      "ano": 2024
+    },
+    {
+      "posicao": 50,
+      "nome": "Marysville",
+      "populacao": 29276,
+      "lat": 40.227986,
+      "lon": -83.35936,
+      "ano": 2024
+    }
+  ]
+}
