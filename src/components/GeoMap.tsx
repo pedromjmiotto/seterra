@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { geoIdentity, geoNaturalEarth1, geoPath } from 'd3-geo'
+import { geoAlbersUsa, geoIdentity, geoNaturalEarth1, geoPath } from 'd3-geo'
 import { select } from 'd3-selection'
 import { zoom, zoomIdentity, type ZoomBehavior, type ZoomTransform } from 'd3-zoom'
 import type { FeatureCollection } from 'geojson'
@@ -9,10 +9,11 @@ import './GeoMap.css'
 
 export type EstadoRegiao = 'neutro' | 'destacado' | 'correto' | 'errado' | 'revelado'
 
-// 'mundo': projeção Natural Earth ajustada aos itens. 'identidade': dado já projetado (EUA, Albers).
-export type Enquadramento = 'mundo' | 'identidade'
+// 'mundo': Natural Earth ajustada aos itens. 'identidade': dado já projetado (EUA, Albers).
+// 'eua': projeção Albers dos EUA a partir de longitude/latitude (estados e cidades na mesma projeção).
+export type Enquadramento = 'mundo' | 'identidade' | 'eua'
 
-// Ponto fixo sobre a posição real (ex.: capital de país sem forma no mapa).
+// Ponto fixo sobre a posição real (capital de país sem forma, ou cidade dos EUA).
 export interface Ponto {
   id: string
   nome: string
@@ -26,7 +27,11 @@ interface GeoMapProps {
   // Centro da projeção [lon, lat]; sem ele, a projeção centraliza nos próprios itens.
   centro?: [number, number]
   pontos?: Ponto[]
+  // Contorno só para enquadrar e desenhar (não clicável), ex.: o estado de um quiz de cidades.
+  contorno?: Item[]
   estados?: Record<string, EstadoRegiao>
+  // Cor fixa por região (ex.: domínio de cada estado), sobrepõe a cor padrão.
+  cores?: Record<string, string>
   onClique?: (id: string) => void
 }
 
@@ -36,22 +41,26 @@ const MARGEM = 20
 // Regiões menores que isto (px no enquadramento base) ganham marcador clicável.
 const LIMITE_PEQUENA = 10
 const RAIO_MARCADOR = 6
+// Pontos crescem com o zoom: raio na tela = RAIO_PONTO * raiz(zoom).
+const RAIO_PONTO = 4
 
-export function GeoMap({ features, enquadramento, centro, pontos = [], estados = {}, onClique }: GeoMapProps) {
+export function GeoMap({ features, enquadramento, centro, pontos = [], contorno = [], estados = {}, cores, onClique }: GeoMapProps) {
   const svgRef = useRef<SVGSVGElement>(null)
   const zoomRef = useRef<ZoomBehavior<SVGSVGElement, unknown> | null>(null)
   const arrastou = useRef(false)
   const [transformacao, setTransformacao] = useState<ZoomTransform>(zoomIdentity)
   const [hover, setHover] = useState<string | null>(null)
 
-  const { path, marcadores, pontosXY } = useMemo(() => {
-    const colecao: FeatureCollection = { type: 'FeatureCollection', features }
+  const { path, marcadores, pontosXY, contornoPath } = useMemo(() => {
+    const colecao: FeatureCollection = { type: 'FeatureCollection', features: [...features, ...contorno] }
     const projecao =
       enquadramento === 'mundo'
         ? centro
           ? geoNaturalEarth1().rotate([-centro[0], -centro[1]])
           : geoNaturalEarth1()
-        : geoIdentity()
+        : enquadramento === 'eua'
+          ? geoAlbersUsa()
+          : geoIdentity()
     projecao.fitExtent(
       [
         [MARGEM, MARGEM],
@@ -71,8 +80,9 @@ export function GeoMap({ features, enquadramento, centro, pontos = [], estados =
       const q = projecao([p.lon, p.lat])
       return q && Number.isFinite(q[0]) ? [{ ...p, cx: q[0], cy: q[1] }] : []
     })
-    return { path: caminho, marcadores: pequenas, pontosXY: xy }
-  }, [features, enquadramento, centro, pontos])
+    const contornoCaminho = contorno.map((f) => ({ id: f.id, d: caminho(f) ?? '' }))
+    return { path: caminho, marcadores: pequenas, pontosXY: xy, contornoPath: contornoCaminho }
+  }, [features, enquadramento, centro, pontos, contorno])
 
   useEffect(() => {
     if (!svgRef.current) return
@@ -114,6 +124,7 @@ export function GeoMap({ features, enquadramento, centro, pontos = [], estados =
   }
 
   const k = transformacao.k
+  const raioPonto = (RAIO_PONTO * Math.sqrt(k)) / k
 
   return (
     <div className="geomap">
@@ -132,6 +143,7 @@ export function GeoMap({ features, enquadramento, centro, pontos = [], estados =
             <path
               key={f.id}
               d={path(f) ?? ''}
+              style={cores?.[f.id] ? { fill: cores[f.id] } : undefined}
               className={`regiao ${classe(f.id)} ${hover === f.id ? 'hover' : ''}`}
               onMouseEnter={() => setHover(f.id)}
               onMouseLeave={() => setHover(null)}
@@ -139,6 +151,9 @@ export function GeoMap({ features, enquadramento, centro, pontos = [], estados =
             >
               <title>{f.properties.name}</title>
             </path>
+          ))}
+          {contornoPath.map((c) => (
+            <path key={`c-${c.id}`} d={c.d} className="contorno" />
           ))}
           {marcadores.map((m) => {
             const f = features.find((x) => x.id === m.id)
@@ -164,9 +179,9 @@ export function GeoMap({ features, enquadramento, centro, pontos = [], estados =
               key={`p-${p.id}`}
               cx={p.cx}
               cy={p.cy}
-              r={RAIO_MARCADOR / k}
+              r={raioPonto}
               strokeWidth={1 / k}
-              className={`regiao ${classe(p.id)} ${hover === p.id ? 'hover' : ''}`}
+              className={`regiao ponto ${classe(p.id)} ${hover === p.id ? 'hover' : ''}`}
               stroke="#111827"
               onMouseEnter={() => setHover(p.id)}
               onMouseLeave={() => setHover(null)}
@@ -175,6 +190,21 @@ export function GeoMap({ features, enquadramento, centro, pontos = [], estados =
               <title>{p.nome}</title>
             </circle>
           ))}
+          {/* Rótulo só no hover e depois do acerto: em áreas densas não polui o mapa. */}
+          {pontosXY
+            .filter((p) => hover === p.id || estados[p.id] === 'correto')
+            .map((p) => (
+              <text
+                key={`t-${p.id}`}
+                x={p.cx + raioPonto + 2 / k}
+                y={p.cy - raioPonto}
+                fontSize={11 / k}
+                className="rotulo"
+                strokeWidth={3 / k}
+              >
+                {p.nome}
+              </text>
+            ))}
         </g>
       </svg>
     </div>

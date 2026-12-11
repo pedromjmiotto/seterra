@@ -49,3 +49,30 @@
   top: 8px;
   right: 8px;
 }
+
+.contorno {
+  fill: #bfdbfe;
+  stroke: var(--contorno);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+.ponto {
+  cursor: pointer;
+}
+
+.rotulo {
+  fill: #111827;
+  stroke: #ffffff;
+  paint-order: stroke;
+  pointer-events: none;
+  font-family: system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  .rotulo {
+    fill: #f9fafb;
+    stroke: #0f172a;
+  }
+}

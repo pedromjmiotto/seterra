@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { carregarEstados, carregarPaises, type Item } from './data/geo'
+import { carregarEstados, carregarEstadosLonLat, carregarPaises, type Item } from './data/geo'
+import { DominioEua } from './dominio/DominioEua'
 import { QUIZZES } from './data/quizzes'
 import { CONTINENTES, QUIZ_MUNDO, pontosDe, type QuizMundo } from './data/quizzesMundo'
 import PaginaDev from './dev/PaginaDev'
@@ -13,6 +14,7 @@ import { TEXTOS } from './textos'
 type Tela =
   | { tipo: 'inicio' }
   | { tipo: 'mundo' }
+  | { tipo: 'dominio' }
   | { tipo: 'continente'; nome: string }
   | { tipo: 'modo'; quizId: string; pai: Tela }
   | { tipo: 'jogo'; quizId: string; modo: Modo; pai: Tela }
@@ -43,15 +45,15 @@ export default function App() {
 }
 
 function Jogo() {
-  const [dados, setDados] = useState<{ paises: Item[]; estados: Item[] } | null>(null)
+  const [dados, setDados] = useState<{ paises: Item[]; estados: Item[]; estadosLonLat: Item[] } | null>(null)
   const [erro, setErro] = useState(false)
   const [tela, setTela] = useState<Tela>({ tipo: 'inicio' })
   // Força nova leitura dos recordes depois de uma partida.
   const [, setVersaoRecordes] = useState(0)
 
   useEffect(() => {
-    Promise.all([carregarPaises(), carregarEstados()])
-      .then(([paises, estados]) => setDados({ paises, estados }))
+    Promise.all([carregarPaises(), carregarEstados(), carregarEstadosLonLat()])
+      .then(([paises, estados, estadosLonLat]) => setDados({ paises, estados, estadosLonLat }))
       .catch(() => setErro(true))
   }, [])
 
@@ -74,8 +76,13 @@ function Jogo() {
           <div className="lista-botoes">
             {QUIZZES.map((q) => botao(TEXTOS.quizzes[q.id], () => abrir(q.id, tela)))}
             {botao(TEXTOS.mundo, () => setTela({ tipo: 'mundo' }))}
+            {botao(TEXTOS.dominioEua, () => setTela({ tipo: 'dominio' }))}
           </div>
         </>
+      )}
+
+      {tela.tipo === 'dominio' && (
+        <DominioEua estados={dados.estadosLonLat} onVoltar={() => setTela({ tipo: 'inicio' })} />
       )}
 
       {tela.tipo === 'mundo' && (
@@ -132,8 +139,9 @@ function Jogo() {
         const info = infoQuiz(tela.quizId)
         const features = (info.estados ? dados.estados : dados.paises).filter((f) => info.itens.includes(f.id))
         const enquadramento: Enquadramento = info.estados ? 'identidade' : 'mundo'
-        const aoFim = (ms: number) => {
-          registrarRecorde(tela.quizId, tela.modo, ms)
+        // Só partida concluída conta como recorde; desistir no modo digitar não grava tempo.
+        const aoFim = (ms: number, _acertos: number, completo: boolean) => {
+          if (completo) registrarRecorde(tela.quizId, tela.modo, ms)
           setVersaoRecordes((v) => v + 1)
         }
         return (

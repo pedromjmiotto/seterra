@@ -11,12 +11,13 @@ interface ClickGameProps {
   enquadramento: Enquadramento
   centro?: [number, number]
   pontos?: Ponto[]
-  onFim?: (tempoMs: number) => void
+  contorno?: Item[]
+  onFim?: (tempoMs: number, acertos: number, completo: boolean) => void
 }
 
 const DURACAO_PISCAR_MS = 600
 
-export function ClickGame({ features, enquadramento, centro, pontos = [], onFim }: ClickGameProps) {
+export function ClickGame({ features, enquadramento, centro, pontos = [], contorno, onFim }: ClickGameProps) {
   const ids = [...features.map((f) => f.id), ...pontos.map((p) => p.id)]
   const nomes = new Map<string, string>([...features.map((f) => [f.id, f.properties.name] as const), ...pontos.map((p) => [p.id, p.nome] as const)])
 
@@ -60,7 +61,7 @@ export function ClickGame({ features, enquadramento, centro, pontos = [], onFim 
     if (concluido(novo)) {
       const t = Date.now()
       setFim(t)
-      onFim?.(t - inicio)
+      onFim?.(t - inicio, Object.values(novo.resolvidos).filter((v) => v === 'acerto').length, true)
     }
   }
 
@@ -89,7 +90,7 @@ export function ClickGame({ features, enquadramento, centro, pontos = [], onFim 
         </span>
       </div>
 
-      <GeoMap features={features} enquadramento={enquadramento} centro={centro} pontos={pontos} estados={estados} onClique={aoClicar} />
+      <GeoMap features={features} enquadramento={enquadramento} centro={centro} pontos={pontos} contorno={contorno} estados={estados} onClique={aoClicar} />
 
       {!terminou && alvo && (
         <div className="clicar-alvo" aria-live="polite">

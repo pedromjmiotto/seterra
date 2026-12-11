@@ -66,3 +66,15 @@ export async function carregarEstados(): Promise<Item[]> {
       return { type: 'Feature', id, geometry: f.geometry, properties: { name: ESTADOS_PT[id] ?? '' } }
     })
 }
+
+// Estados em longitude/latitude, para o modo Domínio EUA (cidades usam a mesma projeção Albers dos EUA).
+export async function carregarEstadosLonLat(): Promise<Item[]> {
+  const topo = (await import('us-atlas/states-10m.json')).default as unknown as Topology
+  const fc = feature(topo, topo.objects.states as GeometryCollection) as FeatureCollection<Geometry, { name: string }>
+  return fc.features
+    .filter((f) => f.properties?.name !== 'District of Columbia')
+    .map((f) => {
+      const id = String(f.id)
+      return { type: 'Feature', id, geometry: f.geometry, properties: { name: ESTADOS_PT[id] ?? '' } }
+    })
+}

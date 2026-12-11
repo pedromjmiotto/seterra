@@ -83,3 +83,8 @@ Pendências de dados do mundo (ver `REVISAO_MUNDO.md`):
 - Lugares incorporados dos 50 estados sem estimativa de população no arquivo do Census: 35, excluídos e não conferidos um a um (o script imprime a contagem).
 - Ano da fonte: 2024 (campo `ano` em cada cidade).
 - Coordenadas do Census são pontos internos ("internal point"): alguns caem sobre água ou fora do polígono de terra do estado. `validate:cities` os aponta; não foram alterados. Decisão do usuário: manter. Lista em `scripts/excecoes-cidades.json` (9 casos); qualquer outro ponto fora do polígono faz o script falhar.
+
+## Domínio EUA (uso das cidades)
+- Estados em longitude/latitude: `us-atlas/states-10m.json` (domínio público, US Census Bureau), via pacote `us-atlas`.
+- Projeção: d3 `geoAlbersUsa`, a mesma para estados e cidades.
+- Progresso do jogador: localStorage, chave `seterra:dominio:<fips>:<nível>`. Domínio do estado = melhor fração de acertos entre os níveis jogados.

@@ -4,6 +4,7 @@ import type { Item } from '../data/geo'
 import { TEXTOS } from '../textos'
 import { desistir, concluido, faltantes, iniciarDigitar, tentar, type EstadoDigitar } from './typeMode'
 import { formatarTempo } from './tempo'
+import { ALIASES } from '../data/aliases'
 import './TypeGame.css'
 
 interface TypeGameProps {
@@ -11,7 +12,9 @@ interface TypeGameProps {
   enquadramento: Enquadramento
   centro?: [number, number]
   pontos?: Ponto[]
-  onFim?: (tempoMs: number) => void
+  contorno?: Item[]
+  aliases?: Record<string, string>
+  onFim?: (tempoMs: number, acertos: number, completo: boolean) => void
 }
 
 const MENSAGENS: Record<string, string> = {
@@ -21,11 +24,11 @@ const MENSAGENS: Record<string, string> = {
   encerrado: TEXTOS.msgEncerrado,
 }
 
-export function TypeGame({ features, enquadramento, centro, pontos = [], onFim }: TypeGameProps) {
+export function TypeGame({ features, enquadramento, centro, pontos = [], contorno, aliases = ALIASES, onFim }: TypeGameProps) {
   const itens = [...features.map((f) => ({ id: f.id, nome: f.properties.name })), ...pontos.map((p) => ({ id: p.id, nome: p.nome }))]
   const nomes = new Map(itens.map((i) => [i.id, i.nome]))
 
-  const [estado, setEstado] = useState<EstadoDigitar>(() => iniciarDigitar(itens))
+  const [estado, setEstado] = useState<EstadoDigitar>(() => iniciarDigitar(itens, aliases))
   const [texto, setTexto] = useState('')
   const [mensagem, setMensagem] = useState('')
   const [inicio, setInicio] = useState(() => Date.now())
@@ -52,7 +55,7 @@ export function TypeGame({ features, enquadramento, centro, pontos = [], onFim }
       if (concluido(novo)) {
         const t = Date.now()
         setFim(t)
-        onFim?.(t - inicio)
+        onFim?.(t - inicio, novo.encontrados.length, true)
       }
     } else {
       setMensagem(MENSAGENS[resultado] ?? '')
@@ -61,12 +64,14 @@ export function TypeGame({ features, enquadramento, centro, pontos = [], onFim }
   }
 
   function clicarDesistir() {
+    const t = Date.now()
     setEstado(desistir(estado))
-    setFim(Date.now())
+    setFim(t)
+    onFim?.(t - inicio, estado.encontrados.length, false)
   }
 
   function jogarDeNovo() {
-    setEstado(iniciarDigitar(itens))
+    setEstado(iniciarDigitar(itens, aliases))
     setTexto('')
     setMensagem('')
     setInicio(Date.now())
@@ -94,7 +99,7 @@ export function TypeGame({ features, enquadramento, centro, pontos = [], onFim }
         </span>
       </div>
 
-      <GeoMap features={features} enquadramento={enquadramento} centro={centro} pontos={pontos} estados={estados} />
+      <GeoMap features={features} enquadramento={enquadramento} centro={centro} pontos={pontos} contorno={contorno} estados={estados} />
 
       {!acabou && (
         <form className="digitar-form" onSubmit={enviar}>
