@@ -1,0 +1,29 @@
+.clicar {
+  font-family: system-ui, sans-serif;
+}
+
+.clicar-barra {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  padding: 6px 0;
+  font-weight: 600;
+}
+
+.clicar-alvo {
+  position: sticky;
+  bottom: 0;
+  padding: 12px;
+  text-align: center;
+  font-size: 1.8rem;
+  font-weight: 700;
+  background: #fef3c7;
+  border-radius: 8px;
+}
+
+.clicar-resumo {
+  padding: 16px;
+  text-align: center;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+}
