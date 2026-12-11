@@ -52,7 +52,7 @@ function Mapa({ sub, paises, regs }: { sub: SubEstudo; paises: Item[]; regs: Ret
     <>
       <GeoMap
         features={paises.filter((f) => ids.has(f.id))}
-        enquadramento="mundo"
+        enquadramento="continente"
         centro={centro ? [centro[0], centro[1]] : undefined}
         cores={cores}
         estados={estados}

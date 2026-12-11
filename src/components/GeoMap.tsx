@@ -12,7 +12,8 @@ export type EstadoRegiao = 'neutro' | 'destacado' | 'correto' | 'parcial' | 'err
 
 // 'mundo': Natural Earth ajustada aos itens. 'identidade': dado já projetado (EUA, Albers).
 // 'eua': projeção Albers dos EUA a partir de longitude/latitude (estados e cidades na mesma projeção).
-export type Enquadramento = 'mundo' | 'identidade' | 'eua'
+// 'mundo': mapa-múndi com rolagem horizontal infinita. 'continente': mesmo mapa, mas o arraste fica limitado aos países do quiz.
+export type Enquadramento = 'mundo' | 'continente' | 'identidade' | 'eua'
 
 // Níveis de dificuldade do mapa: fronteiras visíveis; sem fronteiras; sem pistas (nada de destaque no hover nem nome depois do acerto).
 export type Dificuldade = 'fronteiras' | 'sem-fronteiras' | 'sem-pistas'
@@ -53,16 +54,17 @@ export function GeoMap({ features, enquadramento, centro, pontos = [], contorno 
   const gRef = useRef<SVGGElement>(null)
   const zoomRef = useRef<ZoomBehavior<SVGSVGElement, unknown> | null>(null)
   const arrastou = useRef(false)
+  const periodoRef = useRef(0)
 
   // Caminhos calculados uma vez por dado; o zoom não recalcula nada.
-  const { regioes, marcadores, pontosXY, contornoPath, rotulo } = useMemo(() => {
+  const { regioes, marcadores, pontosXY, contornoPath, rotulo, periodo, limites } = useMemo(() => {
     const colecao: FeatureCollection = { type: 'FeatureCollection', features: [...features, ...contorno] }
     // Sem centro definido (quiz de continente), o mapa abre no meio dos países: cada país pesa igual, e a Rússia não puxa o centro.
     const centroMapa = centro ?? geoCentroid({ type: 'MultiPoint', coordinates: features.map((ft) => geoCentroid(ft)) })
-    // clipAngle: partes do outro lado do globo (ex.: Chukotka, na Europa) não podem esticar o enquadramento.
+    const ehMapa = enquadramento === 'mundo' || enquadramento === 'continente'
     const projecao =
-      enquadramento === 'mundo'
-        ? geoNaturalEarth1().rotate([-centroMapa[0], -centroMapa[1]]).clipAngle(90)
+      ehMapa
+        ? geoNaturalEarth1().rotate([-centroMapa[0], -centroMapa[1]])
         : enquadramento === 'eua'
           ? geoAlbersUsa()
           : geoIdentity()
@@ -74,6 +76,10 @@ export function GeoMap({ features, enquadramento, centro, pontos = [], contorno 
       colecao,
     )
     const caminho = geoPath(projecao)
+    // Largura de uma volta do globo na tela: o desenho se repete a cada volta (rolagem infinita).
+    const semGiro = geoNaturalEarth1().scale(projecao.scale())
+    const periodo = ehMapa ? Math.abs(semGiro([180, 0])![0] - semGiro([-180, 0])![0]) : 0
+    const [[bx0, by0], [bx1, by1]] = caminho.bounds(colecao)
     // Centroide vem do próprio dado projetado, nunca de coordenadas fixas.
     const pequenas = features.flatMap((f) => {
       const [[x0, y0], [x1, y1]] = caminho.bounds(f)
@@ -101,8 +107,13 @@ export function GeoMap({ features, enquadramento, centro, pontos = [], contorno 
       pontosXY: xy,
       contornoPath: contorno.map((f) => ({ id: f.id, d: caminho(f) ?? '' })),
       rotulo,
+      periodo,
+      limites: [[bx0 - LARGURA / 4, by0 - ALTURA / 4], [bx1 + LARGURA / 4, by1 + ALTURA / 4]] as [[number, number], [number, number]],
     }
   }, [features, enquadramento, centro, pontos, contorno, mostrarNome])
+  useEffect(() => {
+    periodoRef.current = periodo
+  }, [periodo])
 
   useEffect(() => {
     if (!svgRef.current) return
@@ -119,8 +130,12 @@ export function GeoMap({ features, enquadramento, centro, pontos = [], contorno 
       .on('zoom', (e) => {
         // Sem re-render do React: só muda o transform do grupo e a variável --k (tamanhos no CSS).
         arrastou.current = true
-        gRef.current?.setAttribute('transform', e.transform.toString())
-        gRef.current?.style.setProperty('--k', String(e.transform.k))
+        const k = e.transform.k
+        // Com o mapa repetido, a posição horizontal volta para uma volta: o desenho é igual.
+        const volta = periodoRef.current * k
+        const x = volta > 0 ? ((((e.transform.x % volta) + volta) % volta) - volta) : e.transform.x
+        gRef.current?.setAttribute('transform', `translate(${x} ${e.transform.y}) scale(${k})`)
+        gRef.current?.style.setProperty('--k', String(k))
       })
     svg.call(comportamento)
     zoomRef.current = comportamento
@@ -128,6 +143,18 @@ export function GeoMap({ features, enquadramento, centro, pontos = [], contorno 
       svg.on('.zoom', null)
     }
   }, [])
+
+  // Limite de arraste: no mundo é infinito na horizontal; no continente, fica na área dos países do quiz.
+  useEffect(() => {
+    if (!zoomRef.current) return
+    zoomRef.current.translateExtent(
+      enquadramento === 'mundo'
+        ? [[-1e7, -ALTURA], [1e7, 2 * ALTURA]]
+        : enquadramento === 'continente'
+          ? limites
+          : [[-LARGURA, -ALTURA], [2 * LARGURA, 2 * ALTURA]],
+    )
+  }, [enquadramento, limites])
 
   function resetar() {
     if (!svgRef.current || !zoomRef.current) return
@@ -152,11 +179,16 @@ export function GeoMap({ features, enquadramento, centro, pontos = [], contorno 
       </button>
       <svg ref={svgRef} className="geomap-svg" viewBox={`0 0 ${LARGURA} ${ALTURA}`} role="img" aria-label={TEXTOS.mapaInterativo}>
         <g ref={gRef} style={{ '--k': 1 } as CSSProperties}>
-          {regioes.map((r) => (
-            <path key={r.id} d={r.d} style={cores?.[r.id] ? { fill: cores[r.id] } : undefined} className={`regiao ${classe(r.id)}`} onClick={() => clicar(r.id)} />
-          ))}
-          {contornoPath.map((c) => (
-            <path key={`c-${c.id}`} d={c.d} className="contorno" />
+          {/* Mapa-múndi e continentes: cópias lado a lado para o que cruza a linha de data aparecer inteiro. */}
+          {(periodo > 0 ? [-1, 0, 1, 2] : [0]).map((j) => (
+            <g key={j} transform={`translate(${j * periodo} 0)`}>
+              {regioes.map((r) => (
+                <path key={r.id} d={r.d} style={cores?.[r.id] ? { fill: cores[r.id] } : undefined} className={`regiao ${classe(r.id)}`} onClick={() => clicar(r.id)} />
+              ))}
+              {contornoPath.map((c) => (
+                <path key={`c-${c.id}`} d={c.d} className="contorno" />
+              ))}
+            </g>
           ))}
           {marcadores.map((m) => (
             <circle key={`m-${m.id}`} cx={m.cx} cy={m.cy} className={`regiao marcador ${classe(m.id)}`} onClick={() => clicar(m.id)} />
