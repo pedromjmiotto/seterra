@@ -26,11 +26,18 @@
 }
 
 .digitar-msg {
-  color: #d97706;
+  color: var(--cor-errado);
   text-align: center;
 }
 
 .digitar-faltantes {
-  color: #dc2626;
+  color: var(--cor-errado);
   font-weight: 600;
+}
+
+/* Celular: mapa limitado na altura para o teclado virtual não cobri-lo (o campo fica logo abaixo). */
+@media (max-width: 600px) {
+  .digitar .geomap-svg {
+    max-height: 42vh;
+  }
 }

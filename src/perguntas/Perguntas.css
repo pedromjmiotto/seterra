@@ -34,11 +34,13 @@
 }
 
 .perg-opcoes button.certa {
-  background: #86efac;
+  background: var(--mapa-certo);
+  border: 3px solid var(--cor-certo);
 }
 
 .perg-opcoes button.errada {
-  background: #fca5a5;
+  background: var(--mapa-errado);
+  border: 3px solid var(--cor-errado);
 }
 
 .perg-bandeira-opcao {
@@ -48,4 +50,12 @@
 
 .perg-msg {
   font-weight: 600;
+}
+
+.perg-msg.certo {
+  color: var(--cor-certo);
+}
+
+.perg-msg.errado {
+  color: var(--cor-errado);
 }

@@ -88,3 +88,7 @@ Pendências de dados do mundo (ver `REVISAO_MUNDO.md`):
 - Estados em longitude/latitude: `us-atlas/states-10m.json` (domínio público, US Census Bureau), via pacote `us-atlas`.
 - Projeção: d3 `geoAlbersUsa`, a mesma para estados e cidades.
 - Progresso do jogador: localStorage, chave `seterra:dominio:<fips>:<nível>`. Domínio do estado = melhor fração de acertos entre os níveis jogados.
+
+## Parte 12 — PWA e ícones
+- vite-plugin-pwa (licença MIT), usado para manifesto e cache offline do build.
+- Ícones public/icon-192.png e public/icon-512.png: gerados em código sem fonte externa (círculo branco e faixa verde sobre azul). Sem licença de terceiros.

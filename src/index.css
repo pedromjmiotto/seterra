@@ -1,33 +1,105 @@
+/* Tokens de design: cores, espaçamento, tipografia e raio. Tema escuro e modo daltonismo trocam só os valores. */
 :root {
-  --fundo: #f8fafc;
-  --texto: #0f172a;
-  --borda: #94a3b8;
-  --botao: #ffffff;
-  --destaque: #fef3c7;
-  color-scheme: light dark;
+  --espaco-1: 4px;
+  --espaco-2: 8px;
+  --espaco-3: 12px;
+  --espaco-4: 16px;
+  --espaco-6: 24px;
+  --raio: 8px;
+  --fonte: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --texto-s: 14px;
+  --texto-p: 16px;
+  --texto-g: 20px;
+  --texto-x: 28px;
+  --transicao: 150ms ease;
+
+  --cor-fundo: #f8fafc;
+  --cor-texto: #0f172a;
+  --cor-texto-suave: #475569;
+  --cor-borda: #64748b;
+  --cor-botao: #ffffff;
+  --cor-botao-ativo: #dbeafe;
+  --cor-foco: #1d4ed8;
+  --cor-certo: #166534;
+  --cor-errado: #b91c1c;
+
+  /* Mapa */
+  --mar: #dbeafe;
+  --terra: #e5e7eb;
+  --contorno: #ffffff;
+  --cidade: #bfdbfe;
+  --mapa-certo: #86efac;
+  --mapa-parcial: #fde047;
+  --mapa-errado: #fca5a5;
+  --mapa-revelado: #fdba74;
+  --mapa-piscar: #ef4444;
+  --mapa-traco: #14532d;
+
+  color-scheme: light;
+}
+
+/* Tema escuro: escolhido pelo usuário, ou automático pelo sistema quando não há escolha. */
+[data-tema='escuro'],
+:root:not([data-tema='claro']) {
+  color-scheme: dark;
+}
+
+[data-tema='escuro'] {
+  --cor-fundo: #0f172a;
+  --cor-texto: #e2e8f0;
+  --cor-texto-suave: #94a3b8;
+  --cor-borda: #64748b;
+  --cor-botao: #1e293b;
+  --cor-botao-ativo: #1e3a5f;
+  --cor-foco: #93c5fd;
+  --cor-certo: #86efac;
+  --cor-errado: #fca5a5;
+  --mar: #1e3a5f;
+  --terra: #374151;
+  --contorno: #0f172a;
+  --cidade: #1e40af;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --fundo: #0f172a;
-    --texto: #e2e8f0;
-    --borda: #475569;
-    --botao: #1e293b;
-    --destaque: #78350f;
+  :root:not([data-tema='claro']) {
+    --cor-fundo: #0f172a;
+    --cor-texto: #e2e8f0;
+    --cor-texto-suave: #94a3b8;
+    --cor-borda: #64748b;
+    --cor-botao: #1e293b;
+    --cor-botao-ativo: #1e3a5f;
+    --cor-foco: #93c5fd;
+    --cor-certo: #86efac;
+    --cor-errado: #fca5a5;
+    --mar: #1e3a5f;
+    --terra: #374151;
+    --contorno: #0f172a;
+    --cidade: #1e40af;
   }
+}
+
+/* Modo daltonismo: azul e laranja no lugar de verde e vermelho (par distinguível para a maioria dos tipos). */
+[data-daltonico='sim'] {
+  --cor-certo: #1d4ed8;
+  --cor-errado: #c2410c;
+  --mapa-certo: #60a5fa;
+  --mapa-errado: #fdba74;
+  --mapa-revelado: #fed7aa;
+  --mapa-piscar: #f97316;
 }
 
 body {
   margin: 0;
-  font-family: system-ui, sans-serif;
-  background: var(--fundo);
-  color: var(--texto);
+  font-family: var(--fonte);
+  font-size: var(--texto-p);
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
 }
 
 .app {
   max-width: 1000px;
   margin: 0 auto;
-  padding: 12px;
+  padding: var(--espaco-3);
   box-sizing: border-box;
 }
 
@@ -35,22 +107,33 @@ button,
 input {
   font: inherit;
   min-height: 44px;
-  padding: 0 14px;
-  border: 1px solid var(--borda);
-  border-radius: 8px;
-  background: var(--botao);
-  color: var(--texto);
+  min-width: 44px;
+  padding: 0 var(--espaco-4);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  background: var(--cor-botao);
+  color: var(--cor-texto);
   box-sizing: border-box;
+  transition: background-color var(--transicao), border-color var(--transicao);
 }
 
 button {
   cursor: pointer;
 }
 
+button:hover {
+  background: var(--cor-botao-ativo);
+}
+
+:focus-visible {
+  outline: 3px solid var(--cor-foco);
+  outline-offset: 2px;
+}
+
 .lista-botoes {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--espaco-3);
   max-width: 420px;
   margin: 0 auto;
 }
@@ -62,12 +145,60 @@ button {
 .cabecalho-jogo {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: var(--espaco-3);
   align-items: center;
-  margin-bottom: 8px;
+  margin-bottom: var(--espaco-2);
 }
 
 .lista-botoes button.ativo {
-  outline: 3px solid #2563eb;
+  outline: 3px solid var(--cor-foco);
   outline-offset: 2px;
+}
+
+.opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-2);
+  justify-content: center;
+  margin-top: var(--espaco-4);
+}
+
+/* Sinal de certo/errado: ícone além da cor. */
+.sinal {
+  font-weight: 700;
+  margin-right: var(--espaco-1);
+}
+
+.certo {
+  color: var(--cor-certo);
+}
+
+.errado {
+  color: var(--cor-errado);
+}
+
+/* Animações curtas (até 200 ms). Somem com prefers-reduced-motion. */
+@keyframes surgir {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.clicar-alvo,
+.perg-msg,
+.clicar-resumo {
+  animation: surgir 150ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }

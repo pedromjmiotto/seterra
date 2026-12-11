@@ -1,17 +1,5 @@
-:root {
-  --mar: #dbeafe;
-  --terra: #e5e7eb;
-  --contorno: #ffffff;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --mar: #1e3a5f;
-    --terra: #374151;
-    --contorno: #0f172a;
-  }
-}
-
+/* Cada estado tem cor E um traço diferente (sinal além da cor):
+   correto = traço sólido; parcial = pontilhado; errado/revelado = tracejado. */
 .geomap {
   position: relative;
   width: 100%;
@@ -24,7 +12,7 @@
   background: var(--mar);
   touch-action: none;
   user-select: none;
-  border-radius: 8px;
+  border-radius: var(--raio);
 }
 
 .regiao {
@@ -33,61 +21,117 @@
   stroke-width: 0.5px;
   vector-effect: non-scaling-stroke;
   cursor: pointer;
+  transition: fill var(--transicao);
 }
 
-.regiao.hover {
-  filter: brightness(0.9);
+/* Hover só destaca quando o nível de dificuldade permite (ver sem-pistas). */
+.regiao:hover {
+  filter: brightness(0.92);
 }
 
-.estado-destacado { fill: #93c5fd; }
+/* Tamanhos que acompanham o zoom: --k é definido pelo GeoMap a cada quadro, sem re-render. */
+.marcador {
+  r: calc(6px / var(--k, 1));
+}
 
-.estado-errado { fill: #fca5a5; }
-.estado-revelado { fill: #fdba74; }
-.estado-parcial { fill: #fde047; }
-.estado-correto { fill: #86efac; }
-.estado-piscar { animation: piscar 0.6s steps(1) infinite; }
+.ponto {
+  r: calc(4px / sqrt(var(--k, 1)));
+  cursor: pointer;
+}
+
+.estado-correto {
+  fill: var(--mapa-certo);
+  stroke: var(--mapa-traco);
+  stroke-width: 1.5px;
+}
+
+.estado-parcial {
+  fill: var(--mapa-parcial);
+  stroke: var(--mapa-traco);
+  stroke-width: 2px;
+  stroke-dasharray: 1 3;
+  stroke-linecap: round;
+}
+
+.estado-errado {
+  fill: var(--mapa-errado);
+  stroke: var(--mapa-traco);
+  stroke-width: 2px;
+  stroke-dasharray: 6 3;
+}
+
+.estado-revelado {
+  fill: var(--mapa-revelado);
+  stroke: var(--mapa-traco);
+  stroke-width: 2px;
+  stroke-dasharray: 6 3;
+}
+
+.estado-destacado {
+  fill: #93c5fd;
+}
+
+/* Pisca entre o cinza do terreno e vermelho, em passos de 200 ms (sem animação com reduced motion). */
+.estado-piscar {
+  animation: piscar 200ms steps(1) infinite;
+  stroke: var(--mapa-traco);
+  stroke-width: 2px;
+  stroke-dasharray: 6 3;
+}
+
 @keyframes piscar {
-  0% { fill: #e5e7eb; }
-  50% { fill: #ef4444; }
+  0% {
+    fill: var(--terra);
+  }
+  50% {
+    fill: var(--mapa-piscar);
+  }
 }
 
-.sem-fronteiras .regiao {
+@media (prefers-reduced-motion: reduce) {
+  .estado-piscar {
+    animation: none;
+    fill: var(--mapa-piscar);
+  }
+}
+
+/* Sem fronteiras: some o traço das regiões normais, mas os traços de estado (sinal) continuam. */
+.sem-fronteiras .regiao:not([class*='estado-']) {
   stroke: none;
 }
 
-.sem-pistas .regiao.hover {
+.sem-pistas .regiao:hover {
   filter: none;
 }
 
 .geomap-reset {
   position: absolute;
-  top: 8px;
-  right: 8px;
+  top: var(--espaco-2);
+  right: var(--espaco-2);
 }
 
 .contorno {
-  fill: #bfdbfe;
+  fill: var(--cidade);
   stroke: var(--contorno);
   stroke-width: 1px;
   vector-effect: non-scaling-stroke;
   pointer-events: none;
 }
 
-.ponto {
-  cursor: pointer;
-}
-
 .rotulo {
-  fill: #111827;
-  stroke: #ffffff;
+  fill: var(--cor-texto);
+  stroke: var(--cor-fundo);
+  stroke-width: calc(3px / var(--k, 1));
   paint-order: stroke;
   pointer-events: none;
-  font-family: system-ui, sans-serif;
+  font-family: var(--fonte);
 }
 
-@media (prefers-color-scheme: dark) {
-  .rotulo {
-    fill: #f9fafb;
-    stroke: #0f172a;
-  }
+.rotulo-cidade {
+  font-size: calc(11px / var(--k, 1));
+  translate: calc(6px / var(--k, 1)) calc(-6px / var(--k, 1));
+}
+
+.rotulo-revelado {
+  font-size: calc(13px / var(--k, 1));
 }

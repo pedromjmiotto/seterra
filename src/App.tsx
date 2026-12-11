@@ -1,17 +1,21 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { carregarEstados, carregarEstadosLonLat, carregarPaises, type Item } from './data/geo'
-import { DominioEua } from './dominio/DominioEua'
-import { Perguntas } from './perguntas/Perguntas'
-import { Estudo } from './estudo/Estudo'
 import { QUIZZES } from './data/quizzes'
 import { CONTINENTES, QUIZ_MUNDO, pontosDe, type QuizMundo } from './data/quizzesMundo'
 import PaginaDev from './dev/PaginaDev'
+// Telas pesadas (dados de cidades e de estudo) carregam só quando abertas.
+const DominioEua = lazy(() => import('./dominio/DominioEua').then((m) => ({ default: m.DominioEua })))
+const Perguntas = lazy(() => import('./perguntas/Perguntas').then((m) => ({ default: m.Perguntas })))
+const Estudo = lazy(() => import('./estudo/Estudo').then((m) => ({ default: m.Estudo })))
 import { ClickGame } from './game/ClickGame'
 import { TypeGame } from './game/TypeGame'
 import { lerRecorde, registrarRecorde, type Modo } from './game/recordes'
 import { formatarTempo } from './game/tempo'
 import type { Dificuldade, Enquadramento, Ponto } from './components/GeoMap'
 import { TEXTOS } from './textos'
+import { aplicarConfig, lerConfig, salvarConfig, type Config, type Tema } from './config'
+
+const PROXIMO_TEMA: Record<Tema, Tema> = { automatico: 'claro', claro: 'escuro', escuro: 'automatico' }
 
 type Tela =
   | { tipo: 'inicio' }
@@ -29,6 +33,17 @@ const MODOS: { modo: Modo; rotulo: string }[] = [
   { modo: 'clicar', rotulo: TEXTOS.modoClicar },
   { modo: 'digitar', rotulo: TEXTOS.modoDigitar },
 ]
+
+// Dados geográficos por tela: cada um vem do pacote local só quando a tela precisa.
+type Dados = { paises?: Item[]; estados?: Item[]; estadosLonLat?: Item[] }
+const CARGA: Record<keyof Dados, () => Promise<Item[]>> = { paises: carregarPaises, estados: carregarEstados, estadosLonLat: carregarEstadosLonLat }
+
+function necessarios(t: Tela): (keyof Dados)[] {
+  if (t.tipo === 'dominio') return ['estadosLonLat']
+  if (t.tipo === 'jogo') return infoQuiz(t.quizId).estados ? ['estados'] : ['paises']
+  if (['mundo', 'continente', 'modo', 'estudo'].includes(t.tipo)) return ['paises']
+  return []
+}
 
 const QUIZZES_MUNDO: QuizMundo[] = [QUIZ_MUNDO, ...CONTINENTES.flatMap((c) => [c.quiz, ...c.subregioes])]
 
@@ -51,21 +66,29 @@ export default function App() {
 }
 
 function Jogo() {
-  const [dados, setDados] = useState<{ paises: Item[]; estados: Item[]; estadosLonLat: Item[] } | null>(null)
+  const [dados, setDados] = useState<Dados>({})
   const [erro, setErro] = useState(false)
   const [tela, setTela] = useState<Tela>({ tipo: 'inicio' })
   const [dificuldade, setDificuldade] = useState<Dificuldade>('fronteiras')
+  const [config, setConfig] = useState<Config>(lerConfig)
   // Força nova leitura dos recordes depois de uma partida.
   const [, setVersaoRecordes] = useState(0)
 
   useEffect(() => {
-    Promise.all([carregarPaises(), carregarEstados(), carregarEstadosLonLat()])
-      .then(([paises, estados, estadosLonLat]) => setDados({ paises, estados, estadosLonLat }))
-      .catch(() => setErro(true))
-  }, [])
+    for (const k of necessarios(tela)) {
+      if (!dados[k]) CARGA[k]().then((v) => setDados((d) => ({ ...d, [k]: v }))).catch(() => setErro(true))
+    }
+  }, [tela, dados])
 
   if (erro) return <p className="app">{TEXTOS.erroDados}</p>
-  if (!dados) return <p className="app">{TEXTOS.carregando}</p>
+  if (necessarios(tela).some((k) => !dados[k])) return <p className="app">{TEXTOS.carregando}</p>
+
+  const mudarConfig = (c: Config) => {
+    setConfig(c)
+    salvarConfig(c)
+    aplicarConfig(c)
+  }
+  const nomeTema: Record<Tema, string> = { automatico: TEXTOS.temaAutomatico, claro: TEXTOS.temaClaro, escuro: TEXTOS.temaEscuro }
 
   const abrir = (quizId: string, pai: Tela) => setTela({ tipo: 'modo', quizId, pai })
   const botao = (rotulo: string, aoClicar: () => void) => (
@@ -76,6 +99,7 @@ function Jogo() {
 
   return (
     <main className="app">
+      <Suspense fallback={<p>{TEXTOS.carregando}</p>}>
       {tela.tipo === 'inicio' && (
         <>
           <h1>{TEXTOS.titulo}</h1>
@@ -87,16 +111,21 @@ function Jogo() {
             {botao(TEXTOS.perguntasTitulo, () => setTela({ tipo: 'perguntas' }))}
             {botao(TEXTOS.modoEstudo, () => setTela({ tipo: 'estudo' }))}
           </div>
+          <h2>{TEXTOS.opcoes}</h2>
+          <div className="lista-botoes">
+            {botao(`${TEXTOS.tema}: ${nomeTema[config.tema]}`, () => mudarConfig({ ...config, tema: PROXIMO_TEMA[config.tema] }))}
+            {botao(`${TEXTOS.daltonismo}: ${config.daltonico ? TEXTOS.ligado : TEXTOS.desligado}`, () => mudarConfig({ ...config, daltonico: !config.daltonico }))}
+          </div>
         </>
       )}
 
       {tela.tipo === 'dominio' && (
-        <DominioEua estados={dados.estadosLonLat} onVoltar={() => setTela({ tipo: 'inicio' })} />
+        <DominioEua estados={dados.estadosLonLat ?? []} onVoltar={() => setTela({ tipo: 'inicio' })} />
       )}
 
       {tela.tipo === 'perguntas' && <Perguntas onVoltar={() => setTela({ tipo: 'inicio' })} />}
 
-      {tela.tipo === 'estudo' && <Estudo paises={dados.paises} onVoltar={() => setTela({ tipo: 'inicio' })} />}
+      {tela.tipo === 'estudo' && <Estudo paises={dados.paises ?? []} onVoltar={() => setTela({ tipo: 'inicio' })} />}
 
       {tela.tipo === 'mundo' && (
         <>
@@ -158,7 +187,7 @@ function Jogo() {
 
       {tela.tipo === 'jogo' && (() => {
         const info = infoQuiz(tela.quizId)
-        const features = (info.estados ? dados.estados : dados.paises).filter((f) => info.itens.includes(f.id))
+        const features = ((info.estados ? dados.estados : dados.paises) ?? []).filter((f) => info.itens.includes(f.id))
         const enquadramento: Enquadramento = info.estados ? 'identidade' : 'mundo'
         // Só partida concluída conta como recorde; desistir no modo digitar não grava tempo.
         const aoFim = (ms: number, _acertos: number, completo: boolean) => {
@@ -199,6 +228,7 @@ function Jogo() {
           </>
         )
       })()}
+      </Suspense>
     </main>
   )
 }

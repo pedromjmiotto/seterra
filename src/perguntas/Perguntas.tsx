@@ -39,6 +39,7 @@ function PerguntaEscolha({ p, onProxima }: { p: Extract<Pergunta, { opcoes: Pais
           const classe = !respondeu ? '' : o.alpha2 === certo ? 'certa' : o.alpha2 === escolhido ? 'errada' : ''
           return (
             <button key={o.alpha2} type="button" className={classe} disabled={respondeu} onClick={() => setEscolhido(o.alpha2)}>
+              {classe === 'certa' ? '✓ ' : classe === 'errada' ? '✗ ' : ''}
               {bandeiraPergunta ? o.nome : <img className="perg-bandeira-opcao" src={BANDEIRAS[o.alpha2]} alt={TEXTOS.bandeiraDe} />}
             </button>
           )
@@ -46,7 +47,7 @@ function PerguntaEscolha({ p, onProxima }: { p: Extract<Pergunta, { opcoes: Pais
       </div>
       {respondeu && (
         <>
-          <p className="perg-msg">{escolhido === certo ? TEXTOS.certo : `${TEXTOS.errado} ${TEXTOS.resposta(p.alvo.nome)}`}</p>
+          <p className={`perg-msg ${escolhido === certo ? 'certo' : 'errado'}`}>{escolhido === certo ? `✓ ${TEXTOS.certo}` : `✗ ${TEXTOS.errado} ${TEXTOS.resposta(p.alvo.nome)}`}</p>
           <button type="button" onClick={() => onProxima(escolhido === certo)}>
             {TEXTOS.proxima}
           </button>
@@ -91,7 +92,7 @@ function PerguntaDigitar({ p, onProxima }: { p: Extract<Pergunta, { tipo: 'capit
       {!acabou && mensagem && <p className="perg-msg">{mensagem}</p>}
       {acabou && (
         <>
-          <p className="perg-msg">{concluido(estado) ? TEXTOS.certo : `${TEXTOS.errado} ${TEXTOS.resposta(resposta)}`}</p>
+          <p className={`perg-msg ${concluido(estado) ? 'certo' : 'errado'}`}>{concluido(estado) ? `✓ ${TEXTOS.certo}` : `✗ ${TEXTOS.errado} ${TEXTOS.resposta(resposta)}`}</p>
           {estado.desistiu && faltantes(estado).length > 0 && <p>{TEXTOS.faltantes}: {resposta}</p>}
           <button type="button" onClick={() => onProxima(concluido(estado))}>
             {TEXTOS.proxima}

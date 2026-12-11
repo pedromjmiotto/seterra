@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, type CSSProperties } from 'react'
 import { geoAlbersUsa, geoIdentity, geoNaturalEarth1, geoPath } from 'd3-geo'
 import { select } from 'd3-selection'
-import { zoom, zoomIdentity, type ZoomBehavior, type ZoomTransform } from 'd3-zoom'
+import { zoom, zoomIdentity, type ZoomBehavior } from 'd3-zoom'
 import type { FeatureCollection } from 'geojson'
 import type { Item } from '../data/geo'
 import { TEXTOS } from '../textos'
@@ -47,18 +47,15 @@ const ALTURA = 600
 const MARGEM = 20
 // Regiões menores que isto (px no enquadramento base) ganham marcador clicável.
 const LIMITE_PEQUENA = 10
-const RAIO_MARCADOR = 6
-// Pontos crescem com o zoom: raio na tela = RAIO_PONTO * raiz(zoom).
-const RAIO_PONTO = 4
 
 export function GeoMap({ features, enquadramento, centro, pontos = [], contorno = [], estados = {}, cores, dificuldade = 'fronteiras', mostrarNome, onClique }: GeoMapProps) {
   const svgRef = useRef<SVGSVGElement>(null)
+  const gRef = useRef<SVGGElement>(null)
   const zoomRef = useRef<ZoomBehavior<SVGSVGElement, unknown> | null>(null)
   const arrastou = useRef(false)
-  const [transformacao, setTransformacao] = useState<ZoomTransform>(zoomIdentity)
-  const [hover, setHover] = useState<string | null>(null)
 
-  const { path, marcadores, pontosXY, contornoPath, rotulo } = useMemo(() => {
+  // Caminhos calculados uma vez por dado; o zoom não recalcula nada.
+  const { regioes, marcadores, pontosXY, contornoPath, rotulo } = useMemo(() => {
     const colecao: FeatureCollection = { type: 'FeatureCollection', features: [...features, ...contorno] }
     const projecao =
       enquadramento === 'mundo'
@@ -87,7 +84,6 @@ export function GeoMap({ features, enquadramento, centro, pontos = [], contorno 
       const q = projecao([p.lon, p.lat])
       return q && Number.isFinite(q[0]) ? [{ ...p, cx: q[0], cy: q[1] }] : []
     })
-    const contornoCaminho = contorno.map((f) => ({ id: f.id, d: caminho(f) ?? '' }))
     // Nome do alvo revelado: no centroide da região, ou no ponto da cidade.
     const regiao = features.find((f) => f.id === mostrarNome)
     const c = regiao ? caminho.centroid(regiao) : undefined
@@ -98,7 +94,13 @@ export function GeoMap({ features, enquadramento, centro, pontos = [], contorno 
         : ponto
           ? { x: ponto.cx, y: ponto.cy, nome: ponto.nome }
           : undefined
-    return { path: caminho, marcadores: pequenas, pontosXY: xy, contornoPath: contornoCaminho, rotulo }
+    return {
+      regioes: features.map((f) => ({ id: f.id, d: caminho(f) ?? '' })),
+      marcadores: pequenas,
+      pontosXY: xy,
+      contornoPath: contorno.map((f) => ({ id: f.id, d: caminho(f) ?? '' })),
+      rotulo,
+    }
   }, [features, enquadramento, centro, pontos, contorno, mostrarNome])
 
   useEffect(() => {
@@ -114,8 +116,10 @@ export function GeoMap({ features, enquadramento, centro, pontos = [], contorno 
         arrastou.current = false
       })
       .on('zoom', (e) => {
+        // Sem re-render do React: só muda o transform do grupo e a variável --k (tamanhos no CSS).
         arrastou.current = true
-        setTransformacao(e.transform)
+        gRef.current?.setAttribute('transform', e.transform.toString())
+        gRef.current?.style.setProperty('--k', String(e.transform.k))
       })
     svg.call(comportamento)
     zoomRef.current = comportamento
@@ -140,83 +144,35 @@ export function GeoMap({ features, enquadramento, centro, pontos = [], contorno 
     return estado === 'neutro' ? '' : `estado-${estado}`
   }
 
-  const k = transformacao.k
-  const raioPonto = (RAIO_PONTO * Math.sqrt(k)) / k
-
   return (
     <div className={`geomap ${dificuldade === 'fronteiras' ? '' : dificuldade}`}>
       <button type="button" className="geomap-reset" onClick={resetar}>
         {TEXTOS.resetarZoom}
       </button>
-      <svg
-        ref={svgRef}
-        className="geomap-svg"
-        viewBox={`0 0 ${LARGURA} ${ALTURA}`}
-        role="img"
-        aria-label={TEXTOS.mapaInterativo}
-      >
-        <g transform={transformacao.toString()}>
-          {features.map((f) => (
-            <path
-              key={f.id}
-              d={path(f) ?? ''}
-              style={cores?.[f.id] ? { fill: cores[f.id] } : undefined}
-              className={`regiao ${classe(f.id)} ${hover === f.id ? 'hover' : ''}`}
-              onMouseEnter={() => setHover(f.id)}
-              onMouseLeave={() => setHover(null)}
-              onClick={() => clicar(f.id)}
-            ></path>
+      <svg ref={svgRef} className="geomap-svg" viewBox={`0 0 ${LARGURA} ${ALTURA}`} role="img" aria-label={TEXTOS.mapaInterativo}>
+        <g ref={gRef} style={{ '--k': 1 } as CSSProperties}>
+          {regioes.map((r) => (
+            <path key={r.id} d={r.d} style={cores?.[r.id] ? { fill: cores[r.id] } : undefined} className={`regiao ${classe(r.id)}`} onClick={() => clicar(r.id)} />
           ))}
           {contornoPath.map((c) => (
             <path key={`c-${c.id}`} d={c.d} className="contorno" />
           ))}
-          {marcadores.map((m) => {
-            return (
-              <circle
-                key={`m-${m.id}`}
-                cx={m.cx}
-                cy={m.cy}
-                r={RAIO_MARCADOR / k}
-                strokeWidth={1 / k}
-                className={`regiao ${classe(m.id)} ${hover === m.id ? 'hover' : ''}`}
-                stroke="#111827"
-                onMouseEnter={() => setHover(m.id)}
-                onMouseLeave={() => setHover(null)}
-                onClick={() => clicar(m.id)}
-              ></circle>
-            )
-          })}
+          {marcadores.map((m) => (
+            <circle key={`m-${m.id}`} cx={m.cx} cy={m.cy} className={`regiao marcador ${classe(m.id)}`} onClick={() => clicar(m.id)} />
+          ))}
           {pontosXY.map((p) => (
-            <circle
-              key={`p-${p.id}`}
-              cx={p.cx}
-              cy={p.cy}
-              r={raioPonto}
-              strokeWidth={1 / k}
-              className={`regiao ponto ${classe(p.id)} ${hover === p.id ? 'hover' : ''}`}
-              stroke="#111827"
-              onMouseEnter={() => setHover(p.id)}
-              onMouseLeave={() => setHover(null)}
-              onClick={() => clicar(p.id)}
-            ></circle>
+            <circle key={`p-${p.id}`} cx={p.cx} cy={p.cy} className={`regiao ponto ${classe(p.id)}`} onClick={() => clicar(p.id)} />
           ))}
           {/* Nome só depois do acerto (cidades) e no alvo revelado. Nunca no hover, para não entregar a resposta. */}
           {pontosXY
             .filter((p) => dificuldade !== 'sem-pistas' && (estados[p.id] === 'correto' || estados[p.id] === 'parcial'))
             .map((p) => (
-              <text
-                key={`t-${p.id}`}
-                x={p.cx + raioPonto + 2 / k}
-                y={p.cy - raioPonto}
-                fontSize={11 / k}
-                className="rotulo"
-                strokeWidth={3 / k}
-              >
+              <text key={`t-${p.id}`} x={p.cx} y={p.cy} className="rotulo rotulo-cidade">
                 {p.nome}
               </text>
             ))}
           {rotulo && (
-            <text x={rotulo.x} y={rotulo.y} fontSize={13 / k} className="rotulo rotulo-revelado" strokeWidth={3 / k} textAnchor="middle">
+            <text x={rotulo.x} y={rotulo.y} className="rotulo rotulo-revelado" textAnchor="middle">
               {rotulo.nome}
             </text>
           )}
