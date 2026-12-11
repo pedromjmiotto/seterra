@@ -8,7 +8,7 @@ Total: 195 países.
 |---|---|---|---|
 | Albânia | ALB | Southern Europe | Tirana |
 | Alemanha | DEU | Western Europe | Berlin |
-| Andorra | AND | Southern Europe | Andorra |
+| Andorra | AND | Southern Europe | Andorra la Vella |
 | Áustria | AUT | Western Europe | Vienna |
 | Bélgica | BEL | Western Europe | Brussels |
 | Bósnia e Herzegovina | BIH | Southern Europe | Sarajevo |
@@ -68,7 +68,7 @@ Total: 195 países.
 | Maldivas | MDV | Southern Asia | Malé |
 | Nepal | NPL | Southern Asia | Kathmandu |
 | Paquistão | PAK | Southern Asia | Islamabad |
-| Sri Lanka | LKA | Southern Asia | Colombo |
+| Sri Lanka | LKA | Southern Asia | Sri Jayawardenepura Kotte |
 
 ## Ásia — Ásia Ocidental (18)
 
@@ -103,7 +103,7 @@ Total: 195 países.
 | Indonésia | IDN | South-eastern Asia | Jakarta |
 | Laos | LAO | South-eastern Asia | Vientiane |
 | Malásia | MYS | South-eastern Asia | Kuala Lumpur |
-| Myanmar | MMR | South-eastern Asia | Naypyidaw, Yangon |
+| Myanmar | MMR | South-eastern Asia | Naypyidaw |
 | Singapura | SGP | South-eastern Asia | Singapore |
 | Tailândia | THA | South-eastern Asia | Bangkok |
 | Timor-Leste | TLS | South-eastern Asia | Dili |
@@ -135,13 +135,13 @@ Total: 195 países.
 |---|---|---|---|
 | Angola | AGO | Sub-Saharan Africa | Luanda |
 | Argélia | DZA | Northern Africa | Algiers |
-| Benin | BEN | Sub-Saharan Africa | Cotonou |
+| Benin | BEN | Sub-Saharan Africa | Porto-Novo |
 | Burkina Faso | BFA | Sub-Saharan Africa | Ouagadougou |
 | Cabo Verde | CPV | Sub-Saharan Africa | Praia |
 | Camarões | CMR | Sub-Saharan Africa | Yaoundé |
 | Chade | TCD | Sub-Saharan Africa | N'Djamena |
 | Congo | COG | Sub-Saharan Africa | Brazzaville |
-| Costa do Marfim | CIV | Sub-Saharan Africa | Yamoussoukro, Abidjan |
+| Costa do Marfim | CIV | Sub-Saharan Africa | Yamoussoukro |
 | Egito | EGY | Northern Africa | Cairo |
 | Gabão | GAB | Sub-Saharan Africa | Libreville |
 | Gâmbia | GMB | Sub-Saharan Africa | Banjul |
@@ -171,7 +171,7 @@ Total: 195 países.
 |---|---|---|---|
 | África do Sul | ZAF | Sub-Saharan Africa | Bloemfontein, Pretoria, Cape Town |
 | Botswana | BWA | Sub-Saharan Africa | Gaborone |
-| Burundi | BDI | Sub-Saharan Africa | Bujumbura |
+| Burundi | BDI | Sub-Saharan Africa | Gitega |
 | Comores | COM | Sub-Saharan Africa | Moroni |
 | Djibouti | DJI | Sub-Saharan Africa | Djibouti |
 | Eritreia | ERI | Sub-Saharan Africa | Asmara |
@@ -188,7 +188,7 @@ Total: 195 países.
 | Seicheles | SYC | Sub-Saharan Africa | Victoria |
 | Somália | SOM | Sub-Saharan Africa | Mogadishu |
 | Sudão do Sul | SSD | Sub-Saharan Africa | Juba |
-| Tanzânia | TZA | Sub-Saharan Africa | Dar es Salaam |
+| Tanzânia | TZA | Sub-Saharan Africa | Dodoma |
 | Uganda | UGA | Sub-Saharan Africa | Kampala |
 | Zâmbia | ZMB | Sub-Saharan Africa | Lusaka |
 | Zimbabwe | ZWE | Sub-Saharan Africa | Harare |
@@ -255,7 +255,7 @@ Total: 195 países.
 | Micronésia | FSM | Micronesia | Palikir |
 | Nauru | NRU | Micronesia | **PENDENTE** |
 | Nova Zelândia | NZL | Australia and New Zealand | Wellington |
-| Palau | PLW | Micronesia | Melekeok |
+| Palau | PLW | Micronesia | Ngerulmud |
 | Papua Nova Guiné | PNG | Melanesia | Port Moresby |
 | Samoa | WSM | Polynesia | Apia |
 | Tonga | TON | Polynesia | Nuku'alofa |

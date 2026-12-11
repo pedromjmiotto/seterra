@@ -1,0 +1,93 @@
+{
+  "Europa Ocidental": {
+    "centro": [
+      10.73,
+      49.13
+    ],
+    "paises": 34
+  },
+  "Europa Oriental": {
+    "centro": [
+      27.18,
+      51.53
+    ],
+    "paises": 10
+  },
+  "Ásia do Sul": {
+    "centro": [
+      76.74,
+      23.76
+    ],
+    "paises": 9
+  },
+  "Ásia Ocidental": {
+    "centro": [
+      43.65,
+      31.23
+    ],
+    "paises": 18
+  },
+  "Sudeste Asiático": {
+    "centro": [
+      109.8,
+      8.69
+    ],
+    "paises": 11
+  },
+  "Ásia Oriental": {
+    "centro": [
+      120.28,
+      40.37
+    ],
+    "paises": 5
+  },
+  "Ásia Central": {
+    "centro": [
+      67.09,
+      41.98
+    ],
+    "paises": 5
+  },
+  "África (do centro ao norte)": {
+    "centro": [
+      3.68,
+      12.16
+    ],
+    "paises": 31
+  },
+  "África (do centro ao sul)": {
+    "centro": [
+      35.7,
+      -9.29
+    ],
+    "paises": 23
+  },
+  "América do Sul": {
+    "centro": [
+      -64.68,
+      -12.11
+    ],
+    "paises": 12
+  },
+  "América Central (incl. Caribe)": {
+    "centro": [
+      -74.78,
+      16.14
+    ],
+    "paises": 21
+  },
+  "América do Norte": {
+    "centro": [
+      -100.73,
+      52.63
+    ],
+    "paises": 2
+  },
+  "Oceania": {
+    "centro": [
+      162.31,
+      -10.66
+    ],
+    "paises": 14
+  }
+}

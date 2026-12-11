@@ -57,7 +57,7 @@
             ],
             "capitais": [
               {
-                "nome": "Andorra",
+                "nome": "Andorra la Vella",
                 "nomePt": "Andorra-a-Velha",
                 "lat": 42.500001,
                 "lon": 1.516486
@@ -1122,10 +1122,10 @@
             ],
             "capitais": [
               {
-                "nome": "Colombo",
-                "nomePt": "Colombo",
-                "lat": 6.931966,
-                "lon": 79.857751
+                "nome": "Sri Jayawardenepura Kotte",
+                "nomePt": "Sri Jayawardenepura Kotte",
+                "lat": 6.900004,
+                "lon": 79.949993
               }
             ],
             "bandeira": "lk",
@@ -1652,15 +1652,9 @@
             "capitais": [
               {
                 "nome": "Naypyidaw",
-                "nomePt": "Naypidau",
+                "nomePt": "Naypyidaw",
                 "lat": 19.768503,
                 "lon": 96.116673
-              },
-              {
-                "nome": "Yangon",
-                "nomePt": "Rangum",
-                "lat": 16.7853,
-                "lon": 96.164732
               }
             ],
             "bandeira": "mm",
@@ -2034,10 +2028,10 @@
             ],
             "capitais": [
               {
-                "nome": "Cotonou",
-                "nomePt": "Cotonu",
-                "lat": 6.401954,
-                "lon": 2.518045
+                "nome": "Porto-Novo",
+                "nomePt": "Porto-Novo",
+                "lat": 6.483311,
+                "lon": 2.616626
               }
             ],
             "bandeira": "bj",
@@ -2164,12 +2158,6 @@
                 "nomePt": "Yamoussoukro",
                 "lat": 6.818381,
                 "lon": -5.275503
-              },
-              {
-                "nome": "Abidjan",
-                "nomePt": "Abidjan",
-                "lat": 5.321943,
-                "lon": -4.041994
               }
             ],
             "bandeira": "ci",
@@ -2441,8 +2429,8 @@
               {
                 "nome": "Niamey",
                 "nomePt": "Niamei",
-                "lat": 13.518652,
-                "lon": 2.11471
+                "lat": 13.491643,
+                "lon": 7.096404
               }
             ],
             "bandeira": "ne",
@@ -2708,10 +2696,10 @@
             ],
             "capitais": [
               {
-                "nome": "Bujumbura",
-                "nomePt": "Bujumbura",
-                "lat": -3.376087,
-                "lon": 29.360006
+                "nome": "Gitega",
+                "nomePt": "Gitega",
+                "lat": -3.426007,
+                "lon": 29.843594
               }
             ],
             "bandeira": "bi",
@@ -3065,10 +3053,10 @@
             ],
             "capitais": [
               {
-                "nome": "Dar es Salaam",
-                "nomePt": "Dar es Salaam",
-                "lat": -6.798067,
-                "lon": 39.266396
+                "nome": "Dodoma",
+                "nomePt": "Dodoma",
+                "lat": -6.183306,
+                "lon": 35.750004
               }
             ],
             "bandeira": "tz",
@@ -4082,8 +4070,8 @@
             ],
             "capitais": [
               {
-                "nome": "Melekeok",
-                "nomePt": "Melekeok",
+                "nome": "Ngerulmud",
+                "nomePt": "Ngerulmud",
                 "lat": 7.487396,
                 "lon": 134.626549
               }

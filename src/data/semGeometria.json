@@ -1,0 +1,14 @@
+[
+  {
+    "alpha2": "TV",
+    "alpha3": "TUV",
+    "nome": "Tuvalu",
+    "subregiao": "Oceania",
+    "capital": {
+      "nome": "Funafuti",
+      "nomePt": "Funafuti",
+      "lat": -8.516652,
+      "lon": 179.216647
+    }
+  }
+]

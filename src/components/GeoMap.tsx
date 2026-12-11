@@ -12,9 +12,20 @@ export type EstadoRegiao = 'neutro' | 'destacado' | 'correto' | 'errado' | 'reve
 // 'mundo': projeção Natural Earth ajustada aos itens. 'identidade': dado já projetado (EUA, Albers).
 export type Enquadramento = 'mundo' | 'identidade'
 
+// Ponto fixo sobre a posição real (ex.: capital de país sem forma no mapa).
+export interface Ponto {
+  id: string
+  nome: string
+  lon: number
+  lat: number
+}
+
 interface GeoMapProps {
   features: Item[]
   enquadramento: Enquadramento
+  // Centro da projeção [lon, lat]; sem ele, a projeção centraliza nos próprios itens.
+  centro?: [number, number]
+  pontos?: Ponto[]
   estados?: Record<string, EstadoRegiao>
   onClique?: (id: string) => void
 }
@@ -26,16 +37,21 @@ const MARGEM = 20
 const LIMITE_PEQUENA = 10
 const RAIO_MARCADOR = 6
 
-export function GeoMap({ features, enquadramento, estados = {}, onClique }: GeoMapProps) {
+export function GeoMap({ features, enquadramento, centro, pontos = [], estados = {}, onClique }: GeoMapProps) {
   const svgRef = useRef<SVGSVGElement>(null)
   const zoomRef = useRef<ZoomBehavior<SVGSVGElement, unknown> | null>(null)
   const arrastou = useRef(false)
   const [transformacao, setTransformacao] = useState<ZoomTransform>(zoomIdentity)
   const [hover, setHover] = useState<string | null>(null)
 
-  const { path, marcadores } = useMemo(() => {
+  const { path, marcadores, pontosXY } = useMemo(() => {
     const colecao: FeatureCollection = { type: 'FeatureCollection', features }
-    const projecao = enquadramento === 'mundo' ? geoNaturalEarth1() : geoIdentity().reflectY(true)
+    const projecao =
+      enquadramento === 'mundo'
+        ? centro
+          ? geoNaturalEarth1().rotate([-centro[0], -centro[1]])
+          : geoNaturalEarth1()
+        : geoIdentity().reflectY(true)
     projecao.fitExtent(
       [
         [MARGEM, MARGEM],
@@ -51,8 +67,12 @@ export function GeoMap({ features, enquadramento, estados = {}, onClique }: GeoM
       const c = caminho.centroid(f)
       return Number.isFinite(c[0]) ? [{ id: f.id, cx: c[0], cy: c[1] }] : []
     })
-    return { path: caminho, marcadores: pequenas }
-  }, [features, enquadramento])
+    const xy = pontos.flatMap((p) => {
+      const q = projecao([p.lon, p.lat])
+      return q && Number.isFinite(q[0]) ? [{ ...p, cx: q[0], cy: q[1] }] : []
+    })
+    return { path: caminho, marcadores: pequenas, pontosXY: xy }
+  }, [features, enquadramento, centro, pontos])
 
   useEffect(() => {
     if (!svgRef.current) return
@@ -139,6 +159,22 @@ export function GeoMap({ features, enquadramento, estados = {}, onClique }: GeoM
               </circle>
             )
           })}
+          {pontosXY.map((p) => (
+            <circle
+              key={`p-${p.id}`}
+              cx={p.cx}
+              cy={p.cy}
+              r={RAIO_MARCADOR / k}
+              strokeWidth={1 / k}
+              className={`regiao ${classe(p.id)} ${hover === p.id ? 'hover' : ''}`}
+              stroke="#111827"
+              onMouseEnter={() => setHover(p.id)}
+              onMouseLeave={() => setHover(null)}
+              onClick={() => clicar(p.id)}
+            >
+              <title>{p.nome}</title>
+            </circle>
+          ))}
         </g>
       </svg>
     </div>

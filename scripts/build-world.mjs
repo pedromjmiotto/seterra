@@ -7,6 +7,18 @@ import { CAPITAIS_PT } from './capitais-pt.mjs'
 const NOME_CORRIGIDO = { 'Nur-Sultan': 'Astana' }
 const CAPITAL_EXCLUIDA = ['Johannesburg']
 const SEM_CAPITAL = ['NRU', 'PSE']
+// Capitais oficiais onde a Natural Earth traz outra cidade ou uma lista com mais de uma.
+// coordenadaDe: a Natural Earth não traz o ponto da capital oficial; usa o ponto indicado (nota no DATA_SOURCES.md).
+const CAPITAIS_OFICIAIS = {
+  BEN: [{ ne: 'Porto-Novo' }],
+  TZA: [{ ne: 'Dodoma' }],
+  CIV: [{ ne: 'Yamoussoukro' }],
+  MMR: [{ ne: 'Naypyidaw' }],
+  LKA: [{ ne: 'Sri Jayawardenepura Kotte' }],
+  BDI: [{ ne: 'Gitega' }],
+  AND: [{ ne: 'Andorra', nome: 'Andorra la Vella' }],
+  PLW: [{ ne: 'Melekeok', nome: 'Ngerulmud', coordenadaDe: 'Melekeok' }],
+}
 
 const SRC = 'src/data/source'
 const paises = JSON.parse(readFileSync(`${SRC}/countries.json`, 'utf8'))
@@ -65,10 +77,12 @@ const CONTINENTE = { Europe: 'Europa', Asia: 'Ásia', Africa: 'África', America
 const itens = escopo.map((p) => {
   const linha = m49.get(p.cca3)
   if (!linha) throw new Error(`Sem M49 para ${p.cca3}`)
-  const capitais = cidades
+  const capitais = (CAPITAIS_OFICIAIS[p.cca3] ?? cidades
     .filter((c) => c.featurecla === 'Admin-0 capital' && c.adm0_a3 === p.cca3 && !CAPITAL_EXCLUIDA.includes(c.name))
-    .map((c) => {
-      const nome = NOME_CORRIGIDO[c.name] ?? c.name
+    .map((c) => ({ ne: c.name })))
+    .map((o) => {
+      const c = cidades.find((x) => x.name === (o.coordenadaDe ?? o.ne) && x.adm0_a3 === p.cca3)
+      const nome = o.nome ?? NOME_CORRIGIDO[o.ne] ?? o.ne
       return { nome, nomePt: CAPITAIS_PT[nome] ?? null, lat: c.latitude, lon: c.longitude }
     })
   return {

@@ -38,6 +38,7 @@ export const CAPITAIS_PT = {
   'Castries': 'Castries', 'Basseterre': 'Basseterre', 'Kingstown': 'Kingstown', 'Port-of-Spain': 'Port of Spain', 'Ottawa': 'Ottawa',
   'Washington, D.C.': 'Washington, D.C.', 'Canberra': 'Camberra', 'Suva': 'Suva', 'Majuro': 'Majuro', 'Honiara': 'Honiara',
   'Tarawa': 'Taraua', 'Palikir': 'Palikir', 'Wellington': 'Wellington', 'Melekeok': 'Melekeok', 'Port Moresby': 'Port Moresby',
-  'Naypyidaw': 'Naypidau', 'Yangon': 'Rangum', 'Washington,  D.C.': 'Washington, D.C.',
+  'Porto-Novo': 'Porto-Novo', 'Dodoma': 'Dodoma', 'Sri Jayawardenepura Kotte': 'Sri Jayawardenepura Kotte', 'Gitega': 'Gitega', 'Andorra la Vella': 'Andorra-a-Velha', 'Ngerulmud': 'Ngerulmud',
+  'Naypyidaw': 'Naypyidaw', 'Yangon': 'Rangum', 'Washington,  D.C.': 'Washington, D.C.',
   'Apia': 'Ápia', "Nuku'alofa": 'Nuku\'alofa', 'Funafuti': 'Funafuti', 'Port Vila': 'Port Vila',
 }

@@ -18,3 +18,5 @@ Status das partes do projeto. Atualizar ao fim de cada parte.
 - [ ] Parte 13 — Pendente
 - [ ] Parte 14 — Pendente
 - [ ] Parte 15 — Pendente
+
+- [x] Parte 7 — Mapa-mundo: enquadramento por sub-região (dados), Pacífico, marcadores na capital para países sem forma, /dev mostra as 13 sub-regiões. Pendente: conferência visual de Fiji, Kiribati e Rússia no antimeridiano.

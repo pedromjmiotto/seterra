@@ -60,3 +60,11 @@ Pendências de dados do mundo (ver `REVISAO_MUNDO.md`):
 - **Nauru e Palestina:** marcados como `capitalInexistente`, sem capital inventada.
 - **Mais de uma capital:** todas ficam em `capitais`. O jogo aceitará cada uma em qualquer ordem (a implementar).
 - **Pendências a revisar com a fonte:** a Natural Earth lista Dar es Salaam como capital da Tanzânia, Cotonu como capital do Benin e Yamoussoukro como capital da Costa do Marfim. Não alterei esses dados.
+
+## Correções de capitais oficiais e mapa-mundo (Parte 6/7)
+- Capitais corrigidas para as oficiais (`CAPITAIS_OFICIAIS` em `scripts/build-world.mjs`): Benin (Porto-Novo), Tanzânia (Dodoma), Costa do Marfim (Yamoussoukro), Mianmar (Naypyidaw), Sri Lanka (Sri Jayawardenepura Kotte), Burundi (Gitega), Andorra (Andorra la Vella), Palau (Ngerulmud).
+- Coordenadas: vêm da Natural Earth. Andorra usa o ponto "Andorra" da Natural Earth, que é a própria capital. Palau usa o ponto "Melekeok" (cidade-estado onde fica Ngerulmud), porque a Natural Earth não traz Ngerulmud. Revisar.
+- África do Sul (três capitais) e Bolívia (duas capitais: Sucre e La Paz) mantêm as duas/três como oficiais.
+- Israel mantém Jerusalém, como vem da Natural Earth. Revisar a posição oficial.
+- Enquadramento por sub-região: `src/data/enquadramentos.json`, gerado por `scripts/build-mapa.mjs` a partir da geometria (centro = média de um voto por país). A escala vem do ajuste automático da projeção.
+- Países sem forma no countries-50m: só Tuvalu. Marcador na capital (Funafuti). Lista em `src/data/semGeometria.json`.
