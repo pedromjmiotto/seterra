@@ -123,7 +123,7 @@ function Jogo() {
         <>
           <h1>{TEXTOS.titulo}</h1>
           <h2>{TEXTOS.escolhaQuiz}</h2>
-          <div className="lista-botoes">
+          <div className="grade-inicio">
             {QUIZZES.map((q) => botao(TEXTOS.quizzes[q.id], () => abrir(q.id, tela)))}
             {botao(TEXTOS.mundo, () => setTela({ tipo: 'mundo' }))}
             {botao(TEXTOS.dominioEua, () => setTela({ tipo: 'dominio' }))}
@@ -133,7 +133,7 @@ function Jogo() {
             {botao(TEXTOS.estatisticas, () => setTela({ tipo: 'estatisticas' }))}
           </div>
           <h2>{TEXTOS.opcoes}</h2>
-          <div className="lista-botoes">
+          <div className="grade-opcoes">
             {botao(`${T.idioma}: ${T.nomesIdiomas[config.idioma]}`, () => mudarConfig({ ...config, idioma: IDIOMAS[(IDIOMAS.indexOf(config.idioma) + 1) % IDIOMAS.length] }))}
             {botao(`${TEXTOS.tema}: ${nomeTema[config.tema]}`, () => mudarConfig({ ...config, tema: PROXIMO_TEMA[config.tema] }))}
             {botao(`${TEXTOS.daltonismo}: ${config.daltonico ? TEXTOS.ligado : TEXTOS.desligado}`, () => mudarConfig({ ...config, daltonico: !config.daltonico }))}

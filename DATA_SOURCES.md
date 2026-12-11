@@ -108,3 +108,8 @@ Pendências de dados do mundo (ver `REVISAO_MUNDO.md`):
 - **Estados em português:** `ESTADOS_PT` (Wikidata, CC0, como antes). Em inglês: `src/data/estadosEua.json` (Census).
 - **Cidades dos EUA:** nome oficial em inglês (Census) em todos os idiomas. Não foram traduzidas.
 - **Nomes de países:** pt do dado; en e es do i18n-iso-countries (MIT).
+
+## Parte 16 — Interface: fontes e centro dos mapas de continente
+- **Fraunces** (títulos), pacote `@fontsource-variable/fraunces` 5.3.1, licença **SIL Open Font License 1.1**, empacotada em `node_modules` e embutida no build (sem CDN).
+- **Atkinson Hyperlegible** (texto), pacote `@fontsource/atkinson-hyperlegible` 5.3.1, licença **SIL Open Font License 1.1**, embutida no build.
+- Centro do mapa dos quizzes de continente: calculado a partir dos próprios países do quiz (centroide de cada país, pesos iguais). Nenhum dado novo.

@@ -1,5 +1,9 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+// Fontes empacotadas no projeto (funcionam offline e no Electron).
+import '@fontsource-variable/fraunces'
+import '@fontsource/atkinson-hyperlegible/400.css'
+import '@fontsource/atkinson-hyperlegible/700.css'
 import './index.css'
 import { aplicarConfig, lerConfig } from './config'
 import App from './App.tsx'

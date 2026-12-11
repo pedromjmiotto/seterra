@@ -6,20 +6,22 @@
   --espaco-4: 16px;
   --espaco-6: 24px;
   --raio: 8px;
-  --fonte: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fonte: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --fonte-titulo: 'Fraunces Variable', Georgia, serif;
   --texto-s: 14px;
-  --texto-p: 16px;
-  --texto-g: 20px;
-  --texto-x: 28px;
+  --texto-p: 17px;
+  --texto-g: 21px;
+  --texto-x: 30px;
   --transicao: 150ms ease;
 
-  --cor-fundo: #f8fafc;
-  --cor-texto: #0f172a;
-  --cor-texto-suave: #475569;
-  --cor-borda: #64748b;
+  --cor-fundo: #eef4f5;
+  --cor-texto: #13263a;
+  --cor-texto-suave: #4a6072;
+  --cor-borda: #9fb3bf;
   --cor-botao: #ffffff;
-  --cor-botao-ativo: #dbeafe;
-  --cor-foco: #1d4ed8;
+  --cor-botao-ativo: #d6ecec;
+  --cor-foco: #0f6f75;
+  --cor-acento: #0f6f75;
   --cor-certo: #166534;
   --cor-errado: #b91c1c;
 
@@ -45,30 +47,32 @@
 }
 
 [data-tema='escuro'] {
-  --cor-fundo: #0f172a;
-  --cor-texto: #e2e8f0;
-  --cor-texto-suave: #94a3b8;
-  --cor-borda: #64748b;
-  --cor-botao: #1e293b;
-  --cor-botao-ativo: #1e3a5f;
-  --cor-foco: #93c5fd;
+  --cor-fundo: #0c1c2b;
+  --cor-texto: #e6eef3;
+  --cor-texto-suave: #9fb4c3;
+  --cor-borda: #4d6a7e;
+  --cor-botao: #15293b;
+  --cor-botao-ativo: #1d3a52;
+  --cor-foco: #5fd0cf;
+  --cor-acento: #5fd0cf;
   --cor-certo: #86efac;
   --cor-errado: #fca5a5;
   --mar: #1e3a5f;
   --terra: #374151;
-  --contorno: #0f172a;
+  --contorno: #0c1c2b;
   --cidade: #1e40af;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-tema='claro']) {
-    --cor-fundo: #0f172a;
-    --cor-texto: #e2e8f0;
-    --cor-texto-suave: #94a3b8;
-    --cor-borda: #64748b;
-    --cor-botao: #1e293b;
-    --cor-botao-ativo: #1e3a5f;
-    --cor-foco: #93c5fd;
+    --cor-fundo: #0c1c2b;
+    --cor-texto: #e6eef3;
+    --cor-texto-suave: #9fb4c3;
+    --cor-borda: #4d6a7e;
+    --cor-botao: #15293b;
+    --cor-botao-ativo: #1d3a52;
+    --cor-foco: #5fd0cf;
+    --cor-acento: #5fd0cf;
     --cor-certo: #86efac;
     --cor-errado: #fca5a5;
     --mar: #1e3a5f;
@@ -92,8 +96,41 @@ body {
   margin: 0;
   font-family: var(--fonte);
   font-size: var(--texto-p);
+  line-height: 1.5;
   background: var(--cor-fundo);
   color: var(--cor-texto);
+}
+
+h1,
+h2 {
+  color: var(--cor-texto);
+  line-height: 1.15;
+}
+
+h1 {
+  font-family: var(--fonte-titulo);
+  font-size: clamp(2.4rem, 6vw, 3.6rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variation-settings: 'opsz' 144;
+  margin: var(--espaco-4) 0 var(--espaco-1);
+}
+
+h1::after {
+  content: '';
+  display: block;
+  width: 56px;
+  height: 4px;
+  margin-top: var(--espaco-3);
+  border-radius: 2px;
+  background: var(--cor-acento);
+}
+
+h2 {
+  font-size: var(--texto-g);
+  font-weight: 700;
+  color: var(--cor-texto-suave);
+  margin: var(--espaco-6) 0 var(--espaco-3);
 }
 
 .app {
@@ -128,6 +165,30 @@ button:hover {
 :focus-visible {
   outline: 3px solid var(--cor-foco);
   outline-offset: 2px;
+}
+
+/* Tela inicial: quizzes em blocos lado a lado; no celular, uma coluna. */
+.grade-inicio {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: var(--espaco-3);
+}
+
+.grade-inicio button {
+  min-height: 72px;
+  font-size: 18px;
+  justify-content: flex-start;
+  text-align: left;
+  font-weight: 700;
+  padding: var(--espaco-3) var(--espaco-4);
+  border-color: var(--cor-borda);
+  border-left: 5px solid var(--cor-acento);
+}
+
+.grade-opcoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--espaco-2);
 }
 
 .lista-botoes {

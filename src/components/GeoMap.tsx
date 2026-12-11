@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, type CSSProperties } from 'react'
-import { geoAlbersUsa, geoIdentity, geoNaturalEarth1, geoPath } from 'd3-geo'
+import { geoAlbersUsa, geoCentroid, geoIdentity, geoNaturalEarth1, geoPath } from 'd3-geo'
 import { select } from 'd3-selection'
 import { zoom, zoomIdentity, type ZoomBehavior } from 'd3-zoom'
 import type { FeatureCollection } from 'geojson'
@@ -57,11 +57,12 @@ export function GeoMap({ features, enquadramento, centro, pontos = [], contorno 
   // Caminhos calculados uma vez por dado; o zoom não recalcula nada.
   const { regioes, marcadores, pontosXY, contornoPath, rotulo } = useMemo(() => {
     const colecao: FeatureCollection = { type: 'FeatureCollection', features: [...features, ...contorno] }
+    // Sem centro definido (quiz de continente), o mapa abre no meio dos países: cada país pesa igual, e a Rússia não puxa o centro.
+    const centroMapa = centro ?? geoCentroid({ type: 'MultiPoint', coordinates: features.map((ft) => geoCentroid(ft)) })
+    // clipAngle: partes do outro lado do globo (ex.: Chukotka, na Europa) não podem esticar o enquadramento.
     const projecao =
       enquadramento === 'mundo'
-        ? centro
-          ? geoNaturalEarth1().rotate([-centro[0], -centro[1]])
-          : geoNaturalEarth1()
+        ? geoNaturalEarth1().rotate([-centroMapa[0], -centroMapa[1]]).clipAngle(90)
         : enquadramento === 'eua'
           ? geoAlbersUsa()
           : geoIdentity()
