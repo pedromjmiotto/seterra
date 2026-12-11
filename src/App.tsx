@@ -18,11 +18,7 @@ import type { Dificuldade, Enquadramento, Ponto } from './components/GeoMap'
 import { TEXTOS } from './textos'
 import { aplicarConfig, lerConfig, salvarConfig, type Config, type Tema } from './config'
 import { ALIASES } from './data/aliases'
-import { ESTADOS_PT } from './data/geo'
 import { IDIOMAS, TEXTOS as T, type Idioma } from './i18n/idiomas'
-
-// Apelidos em português (chave: apelido, valor: id). Em en/es só valem os nomes do idioma atual.
-const ALIASES_ESTADOS: Record<string, string> = Object.fromEntries(Object.entries(ESTADOS_PT).map(([id, nome]) => [nome, id]))
 
 // Nome de continente ou sub-região no idioma atual (os dados guardam o nome em português).
 const tr = (nome: string) => T.regioes[nome] ?? nome
@@ -250,7 +246,7 @@ function Jogo() {
             ) : (
               <TypeGame
                 key={`d-${tela.quizId}`}
-                aliases={idioma === 'pt' ? (info.estados ? ALIASES_ESTADOS : ALIASES) : {}}
+                aliases={idioma === 'pt' && !info.estados ? ALIASES : {}}
                 features={features}
                 enquadramento={enquadramento}
                 centro={info.centro}

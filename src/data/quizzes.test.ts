@@ -7,7 +7,7 @@ import { ALIASES } from './aliases'
 let porId: Map<string, Item>
 
 beforeAll(async () => {
-  const todos = [...(await carregarPaises('pt')), ...(await carregarEstados())]
+  const todos = [...(await carregarPaises('pt')), ...(await carregarEstados('pt'))]
   porId = new Map(todos.map((i) => [i.id, i]))
 })
 

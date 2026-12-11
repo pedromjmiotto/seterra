@@ -1,0 +1,1552 @@
+{
+  "AL": {
+    "en": [
+      "Tirana"
+    ],
+    "es": [
+      "Tirana"
+    ]
+  },
+  "DE": {
+    "en": [
+      "Berlin"
+    ],
+    "es": [
+      "Berlín"
+    ]
+  },
+  "AD": {
+    "en": [
+      "Andorra la Vella"
+    ],
+    "es": [
+      "Andorra la Vella"
+    ]
+  },
+  "AT": {
+    "en": [
+      "Vienna"
+    ],
+    "es": [
+      "Viena"
+    ]
+  },
+  "BE": {
+    "en": [
+      "Brussels"
+    ],
+    "es": [
+      "Bruselas"
+    ]
+  },
+  "BA": {
+    "en": [
+      "Sarajevo"
+    ],
+    "es": [
+      "Sarajevo"
+    ]
+  },
+  "VA": {
+    "en": [
+      "Vatican City"
+    ],
+    "es": [
+      "Ciudad del Vaticano"
+    ]
+  },
+  "HR": {
+    "en": [
+      "Zagreb"
+    ],
+    "es": [
+      "Zagreb"
+    ]
+  },
+  "DK": {
+    "en": [
+      "Copenhagen"
+    ],
+    "es": [
+      "Copenhague"
+    ]
+  },
+  "SI": {
+    "en": [
+      "Ljubljana"
+    ],
+    "es": [
+      "Liubliana"
+    ]
+  },
+  "ES": {
+    "en": [
+      "Madrid"
+    ],
+    "es": [
+      "Madrid"
+    ]
+  },
+  "EE": {
+    "en": [
+      "Tallinn"
+    ],
+    "es": [
+      "Tallin"
+    ]
+  },
+  "FI": {
+    "en": [
+      "Helsinki"
+    ],
+    "es": [
+      "Helsinki"
+    ]
+  },
+  "FR": {
+    "en": [
+      "Paris"
+    ],
+    "es": [
+      "París"
+    ]
+  },
+  "GR": {
+    "en": [
+      "Athens"
+    ],
+    "es": [
+      "Atenas"
+    ]
+  },
+  "NL": {
+    "en": [
+      "Amsterdam"
+    ],
+    "es": [
+      "Ámsterdam"
+    ]
+  },
+  "IE": {
+    "en": [
+      "Dublin"
+    ],
+    "es": [
+      "Dublín"
+    ]
+  },
+  "IS": {
+    "en": [
+      "Reykjavík"
+    ],
+    "es": [
+      "Reikiavik"
+    ]
+  },
+  "IT": {
+    "en": [
+      "Rome"
+    ],
+    "es": [
+      "Roma"
+    ]
+  },
+  "LV": {
+    "en": [
+      "Riga"
+    ],
+    "es": [
+      "Riga"
+    ]
+  },
+  "LI": {
+    "en": [
+      "Vaduz"
+    ],
+    "es": [
+      "Vaduz"
+    ]
+  },
+  "LT": {
+    "en": [
+      "Vilnius"
+    ],
+    "es": [
+      "Vilna"
+    ]
+  },
+  "LU": {
+    "en": [
+      "Luxembourg"
+    ],
+    "es": [
+      "Luxemburgo"
+    ]
+  },
+  "MK": {
+    "en": [
+      "Skopje"
+    ],
+    "es": [
+      "Skopie"
+    ]
+  },
+  "MT": {
+    "en": [
+      "Valletta"
+    ],
+    "es": [
+      "La Valeta"
+    ]
+  },
+  "MC": {
+    "en": [
+      "Monaco"
+    ],
+    "es": [
+      "Mónaco"
+    ]
+  },
+  "ME": {
+    "en": [
+      "Podgorica"
+    ],
+    "es": [
+      "Podgorica"
+    ]
+  },
+  "NO": {
+    "en": [
+      "Oslo"
+    ],
+    "es": [
+      "Oslo"
+    ]
+  },
+  "PT": {
+    "en": [
+      "Lisbon"
+    ],
+    "es": [
+      "Lisboa"
+    ]
+  },
+  "GB": {
+    "en": [
+      "London"
+    ],
+    "es": [
+      "Londres"
+    ]
+  },
+  "SM": {
+    "en": [
+      "San Marino"
+    ],
+    "es": [
+      "San Marino"
+    ]
+  },
+  "RS": {
+    "en": [
+      "Belgrade"
+    ],
+    "es": [
+      "Belgrado"
+    ]
+  },
+  "SE": {
+    "en": [
+      "Stockholm"
+    ],
+    "es": [
+      "Estocolmo"
+    ]
+  },
+  "CH": {
+    "en": [
+      "Bern"
+    ],
+    "es": [
+      "Berna"
+    ]
+  },
+  "BY": {
+    "en": [
+      "Minsk"
+    ],
+    "es": [
+      "Minsk"
+    ]
+  },
+  "BG": {
+    "en": [
+      "Sofia"
+    ],
+    "es": [
+      "Sofía"
+    ]
+  },
+  "CZ": {
+    "en": [
+      "Prague"
+    ],
+    "es": [
+      "Praga"
+    ]
+  },
+  "SK": {
+    "en": [
+      "Bratislava"
+    ],
+    "es": [
+      "Bratislava"
+    ]
+  },
+  "HU": {
+    "en": [
+      "Budapest"
+    ],
+    "es": [
+      "Budapest"
+    ]
+  },
+  "MD": {
+    "en": [
+      "Chișinău"
+    ],
+    "es": [
+      "Chisináu"
+    ]
+  },
+  "PL": {
+    "en": [
+      "Warsaw"
+    ],
+    "es": [
+      "Varsovia"
+    ]
+  },
+  "RO": {
+    "en": [
+      "Bucharest"
+    ],
+    "es": [
+      "Bucarest"
+    ]
+  },
+  "RU": {
+    "en": [
+      "Moscow"
+    ],
+    "es": [
+      "Moscú"
+    ]
+  },
+  "UA": {
+    "en": [
+      "Kyiv"
+    ],
+    "es": [
+      "Kiev"
+    ]
+  },
+  "AF": {
+    "en": [
+      "Kabul"
+    ],
+    "es": [
+      "Kabul"
+    ]
+  },
+  "BD": {
+    "en": [
+      "Dhaka"
+    ],
+    "es": [
+      "Daca"
+    ]
+  },
+  "BT": {
+    "en": [
+      "Thimphu"
+    ],
+    "es": [
+      "Timbu"
+    ]
+  },
+  "IN": {
+    "en": [
+      "New Delhi"
+    ],
+    "es": [
+      "Nueva Delhi"
+    ]
+  },
+  "IR": {
+    "en": [
+      "Tehran"
+    ],
+    "es": [
+      "Teherán"
+    ]
+  },
+  "MV": {
+    "en": [
+      "Malé"
+    ],
+    "es": [
+      "Malé"
+    ]
+  },
+  "NP": {
+    "en": [
+      "Kathmandu"
+    ],
+    "es": [
+      "Katmandú"
+    ]
+  },
+  "PK": {
+    "en": [
+      "Islamabad"
+    ],
+    "es": [
+      "Islamabad"
+    ]
+  },
+  "LK": {
+    "en": [
+      "Sri Jayawardenepura Kotte"
+    ],
+    "es": [
+      "Sri Jayawardenepura Kotte"
+    ]
+  },
+  "SA": {
+    "en": [
+      "Riyadh"
+    ],
+    "es": [
+      "Riad"
+    ]
+  },
+  "AM": {
+    "en": [
+      "Yerevan"
+    ],
+    "es": [
+      "Ereván"
+    ]
+  },
+  "AZ": {
+    "en": [
+      "Baku"
+    ],
+    "es": [
+      "Bakú"
+    ]
+  },
+  "BH": {
+    "en": [
+      "Manama"
+    ],
+    "es": [
+      "Manama"
+    ]
+  },
+  "QA": {
+    "en": [
+      "Doha"
+    ],
+    "es": [
+      "Doha"
+    ]
+  },
+  "CY": {
+    "en": [
+      "Nicosia"
+    ],
+    "es": [
+      "Nicosia"
+    ]
+  },
+  "AE": {
+    "en": [
+      "Abu Dhabi"
+    ],
+    "es": [
+      "Abu Dabi"
+    ]
+  },
+  "GE": {
+    "en": [
+      "Tbilisi"
+    ],
+    "es": [
+      "Tiflis"
+    ]
+  },
+  "YE": {
+    "en": [
+      "Sana'a"
+    ],
+    "es": [
+      "Saná"
+    ]
+  },
+  "IQ": {
+    "en": [
+      "Baghdad"
+    ],
+    "es": [
+      "Bagdad"
+    ]
+  },
+  "IL": {
+    "en": [
+      "Jerusalem"
+    ],
+    "es": [
+      "Jerusalén"
+    ]
+  },
+  "JO": {
+    "en": [
+      "Amman"
+    ],
+    "es": [
+      "Amán"
+    ]
+  },
+  "KW": {
+    "en": [
+      "Kuwait City"
+    ],
+    "es": [
+      "Ciudad de Kuwait"
+    ]
+  },
+  "LB": {
+    "en": [
+      "Beirut"
+    ],
+    "es": [
+      "Beirut"
+    ]
+  },
+  "OM": {
+    "en": [
+      "Muscat"
+    ],
+    "es": [
+      "Mascate"
+    ]
+  },
+  "SY": {
+    "en": [
+      "Damascus"
+    ],
+    "es": [
+      "Damasco"
+    ]
+  },
+  "TR": {
+    "en": [
+      "Ankara"
+    ],
+    "es": [
+      "Ankara"
+    ]
+  },
+  "BN": {
+    "en": [
+      "Bandar Seri Begawan"
+    ],
+    "es": [
+      "Bandar Seri Begawan"
+    ]
+  },
+  "KH": {
+    "en": [
+      "Phnom Penh"
+    ],
+    "es": [
+      "Phnom Penh"
+    ]
+  },
+  "PH": {
+    "en": [
+      "Manila"
+    ],
+    "es": [
+      "Manila"
+    ]
+  },
+  "ID": {
+    "en": [
+      "Jakarta"
+    ],
+    "es": [
+      "Yakarta"
+    ]
+  },
+  "LA": {
+    "en": [
+      "Vientiane"
+    ],
+    "es": [
+      "Vientián"
+    ]
+  },
+  "MY": {
+    "en": [
+      "Kuala Lumpur"
+    ],
+    "es": [
+      "Kuala Lumpur"
+    ]
+  },
+  "MM": {
+    "en": [
+      "Naypyidaw"
+    ],
+    "es": [
+      "Naipyidó"
+    ]
+  },
+  "SG": {
+    "en": [
+      "Singapore"
+    ],
+    "es": [
+      "Singapur"
+    ]
+  },
+  "TH": {
+    "en": [
+      "Bangkok"
+    ],
+    "es": [
+      "Bangkok"
+    ]
+  },
+  "TL": {
+    "en": [
+      "Dili"
+    ],
+    "es": [
+      "Dili"
+    ]
+  },
+  "VN": {
+    "en": [
+      "Hanoi"
+    ],
+    "es": [
+      "Hanói"
+    ]
+  },
+  "CN": {
+    "en": [
+      "Beijing"
+    ],
+    "es": [
+      "Pekín"
+    ]
+  },
+  "KP": {
+    "en": [
+      "Pyongyang"
+    ],
+    "es": [
+      "Pyongyang"
+    ]
+  },
+  "KR": {
+    "en": [
+      "Seoul"
+    ],
+    "es": [
+      "Seúl"
+    ]
+  },
+  "JP": {
+    "en": [
+      "Tokyo"
+    ],
+    "es": [
+      "Tokio"
+    ]
+  },
+  "MN": {
+    "en": [
+      "Ulaanbaatar"
+    ],
+    "es": [
+      "Ulán Bator"
+    ]
+  },
+  "KZ": {
+    "en": [
+      "Astana"
+    ],
+    "es": [
+      "Astaná"
+    ]
+  },
+  "KG": {
+    "en": [
+      "Bishkek"
+    ],
+    "es": [
+      "Biskek"
+    ]
+  },
+  "TJ": {
+    "en": [
+      "Dushanbe"
+    ],
+    "es": [
+      "Dusambé"
+    ]
+  },
+  "TM": {
+    "en": [
+      "Ashgabat"
+    ],
+    "es": [
+      "Asjabad"
+    ]
+  },
+  "UZ": {
+    "en": [
+      "Tashkent"
+    ],
+    "es": [
+      "Taskent"
+    ]
+  },
+  "AO": {
+    "en": [
+      "Luanda"
+    ],
+    "es": [
+      "Luanda"
+    ]
+  },
+  "DZ": {
+    "en": [
+      "Algiers"
+    ],
+    "es": [
+      "Argel"
+    ]
+  },
+  "BJ": {
+    "en": [
+      "Porto-Novo"
+    ],
+    "es": [
+      "Porto Novo"
+    ]
+  },
+  "BF": {
+    "en": [
+      "Ouagadougou"
+    ],
+    "es": [
+      "Uagadugú"
+    ]
+  },
+  "CV": {
+    "en": [
+      "Praia"
+    ],
+    "es": [
+      "Praia"
+    ]
+  },
+  "CM": {
+    "en": [
+      "Yaoundé"
+    ],
+    "es": [
+      "Yaundé"
+    ]
+  },
+  "TD": {
+    "en": [
+      "N'Djamena"
+    ],
+    "es": [
+      "Yamena"
+    ]
+  },
+  "CG": {
+    "en": [
+      "Brazzaville"
+    ],
+    "es": [
+      "Brazzaville"
+    ]
+  },
+  "CI": {
+    "en": [
+      "Yamoussoukro"
+    ],
+    "es": [
+      "Yamusukro"
+    ]
+  },
+  "EG": {
+    "en": [
+      "Cairo"
+    ],
+    "es": [
+      "El Cairo"
+    ]
+  },
+  "GA": {
+    "en": [
+      "Libreville"
+    ],
+    "es": [
+      "Libreville"
+    ]
+  },
+  "GM": {
+    "en": [
+      "Banjul"
+    ],
+    "es": [
+      "Banjul"
+    ]
+  },
+  "GH": {
+    "en": [
+      "Accra"
+    ],
+    "es": [
+      "Acra"
+    ]
+  },
+  "GN": {
+    "en": [
+      "Conakry"
+    ],
+    "es": [
+      "Conakri"
+    ]
+  },
+  "GQ": {
+    "en": [
+      "Malabo"
+    ],
+    "es": [
+      "Malabo"
+    ]
+  },
+  "GW": {
+    "en": [
+      "Bissau"
+    ],
+    "es": [
+      "Bisáu"
+    ]
+  },
+  "LR": {
+    "en": [
+      "Monrovia"
+    ],
+    "es": [
+      "Monrovia"
+    ]
+  },
+  "LY": {
+    "en": [
+      "Tripoli"
+    ],
+    "es": [
+      "Trípoli"
+    ]
+  },
+  "ML": {
+    "en": [
+      "Bamako"
+    ],
+    "es": [
+      "Bamako"
+    ]
+  },
+  "MA": {
+    "en": [
+      "Rabat"
+    ],
+    "es": [
+      "Rabat"
+    ]
+  },
+  "MR": {
+    "en": [
+      "Nouakchott"
+    ],
+    "es": [
+      "Nuakchot"
+    ]
+  },
+  "NE": {
+    "en": [
+      "Niamey"
+    ],
+    "es": [
+      "Niamey"
+    ]
+  },
+  "NG": {
+    "en": [
+      "Abuja"
+    ],
+    "es": [
+      "Abuya"
+    ]
+  },
+  "CF": {
+    "en": [
+      "Bangui"
+    ],
+    "es": [
+      "Bangui"
+    ]
+  },
+  "CD": {
+    "en": [
+      "Kinshasa"
+    ],
+    "es": [
+      "Kinsasa"
+    ]
+  },
+  "ST": {
+    "en": [
+      "São Tomé"
+    ],
+    "es": [
+      "Santo Tomé"
+    ]
+  },
+  "SN": {
+    "en": [
+      "Dakar"
+    ],
+    "es": [
+      "Dakar"
+    ]
+  },
+  "SL": {
+    "en": [
+      "Freetown"
+    ],
+    "es": [
+      "Freetown"
+    ]
+  },
+  "SD": {
+    "en": [
+      "Khartoum"
+    ],
+    "es": [
+      "Jartum"
+    ]
+  },
+  "TG": {
+    "en": [
+      "Lomé"
+    ],
+    "es": [
+      "Lomé"
+    ]
+  },
+  "TN": {
+    "en": [
+      "Tunis"
+    ],
+    "es": [
+      "Túnez"
+    ]
+  },
+  "ZA": {
+    "en": [
+      "Bloemfontein",
+      "Pretoria",
+      "Cape Town"
+    ],
+    "es": [
+      "Bloemfontein",
+      "Pretoria",
+      "Ciudad del Cabo"
+    ]
+  },
+  "BW": {
+    "en": [
+      "Gaborone"
+    ],
+    "es": [
+      "Gaborone"
+    ]
+  },
+  "BI": {
+    "en": [
+      "Gitega"
+    ],
+    "es": [
+      "Gitega"
+    ]
+  },
+  "KM": {
+    "en": [
+      "Moroni"
+    ],
+    "es": [
+      "Moroni"
+    ]
+  },
+  "DJ": {
+    "en": [
+      "Djibouti"
+    ],
+    "es": [
+      "Yibuti"
+    ]
+  },
+  "ER": {
+    "en": [
+      "Asmara"
+    ],
+    "es": [
+      "Asmara"
+    ]
+  },
+  "SZ": {
+    "en": [
+      "Mbabane"
+    ],
+    "es": [
+      "Mbabane"
+    ]
+  },
+  "ET": {
+    "en": [
+      "Addis Ababa"
+    ],
+    "es": [
+      "Adís Abeba"
+    ]
+  },
+  "LS": {
+    "en": [
+      "Maseru"
+    ],
+    "es": [
+      "Maseru"
+    ]
+  },
+  "MG": {
+    "en": [
+      "Antananarivo"
+    ],
+    "es": [
+      "Antananarivo"
+    ]
+  },
+  "MW": {
+    "en": [
+      "Lilongwe"
+    ],
+    "es": [
+      "Lilongüe"
+    ]
+  },
+  "MU": {
+    "en": [
+      "Port Louis"
+    ],
+    "es": [
+      "Port Louis"
+    ]
+  },
+  "MZ": {
+    "en": [
+      "Maputo"
+    ],
+    "es": [
+      "Maputo"
+    ]
+  },
+  "NA": {
+    "en": [
+      "Windhoek"
+    ],
+    "es": [
+      "Windhoek"
+    ]
+  },
+  "KE": {
+    "en": [
+      "Nairobi"
+    ],
+    "es": [
+      "Nairobi"
+    ]
+  },
+  "RW": {
+    "en": [
+      "Kigali"
+    ],
+    "es": [
+      "Kigali"
+    ]
+  },
+  "SC": {
+    "en": [
+      "Victoria"
+    ],
+    "es": [
+      "Victoria"
+    ]
+  },
+  "SO": {
+    "en": [
+      "Mogadishu"
+    ],
+    "es": [
+      "Mogadiscio"
+    ]
+  },
+  "SS": {
+    "en": [
+      "Juba"
+    ],
+    "es": [
+      "Yuba"
+    ]
+  },
+  "TZ": {
+    "en": [
+      "Dodoma"
+    ],
+    "es": [
+      "Dodoma"
+    ]
+  },
+  "UG": {
+    "en": [
+      "Kampala"
+    ],
+    "es": [
+      "Kampala"
+    ]
+  },
+  "ZM": {
+    "en": [
+      "Lusaka"
+    ],
+    "es": [
+      "Lusaka"
+    ]
+  },
+  "ZW": {
+    "en": [
+      "Harare"
+    ],
+    "es": [
+      "Harare"
+    ]
+  },
+  "AR": {
+    "en": [
+      "Buenos Aires"
+    ],
+    "es": [
+      "Buenos Aires"
+    ]
+  },
+  "BO": {
+    "en": [
+      "Sucre",
+      "La Paz"
+    ],
+    "es": [
+      "Sucre",
+      "La Paz"
+    ]
+  },
+  "BR": {
+    "en": [
+      "Brasília"
+    ],
+    "es": [
+      "Brasilia"
+    ]
+  },
+  "CL": {
+    "en": [
+      "Santiago"
+    ],
+    "es": [
+      "Santiago"
+    ]
+  },
+  "CO": {
+    "en": [
+      "Bogotá"
+    ],
+    "es": [
+      "Bogotá"
+    ]
+  },
+  "EC": {
+    "en": [
+      "Quito"
+    ],
+    "es": [
+      "Quito"
+    ]
+  },
+  "GY": {
+    "en": [
+      "Georgetown"
+    ],
+    "es": [
+      "Georgetown"
+    ]
+  },
+  "PY": {
+    "en": [
+      "Asunción"
+    ],
+    "es": [
+      "Asunción"
+    ]
+  },
+  "PE": {
+    "en": [
+      "Lima"
+    ],
+    "es": [
+      "Lima"
+    ]
+  },
+  "SR": {
+    "en": [
+      "Paramaribo"
+    ],
+    "es": [
+      "Paramaribo"
+    ]
+  },
+  "UY": {
+    "en": [
+      "Montevideo"
+    ],
+    "es": [
+      "Montevideo"
+    ]
+  },
+  "VE": {
+    "en": [
+      "Caracas"
+    ],
+    "es": [
+      "Caracas"
+    ]
+  },
+  "AG": {
+    "en": [
+      "Saint John's"
+    ],
+    "es": [
+      "Saint John's"
+    ]
+  },
+  "BS": {
+    "en": [
+      "Nassau"
+    ],
+    "es": [
+      "Nasáu"
+    ]
+  },
+  "BB": {
+    "en": [
+      "Bridgetown"
+    ],
+    "es": [
+      "Bridgetown"
+    ]
+  },
+  "BZ": {
+    "en": [
+      "Belmopan"
+    ],
+    "es": [
+      "Belmopán"
+    ]
+  },
+  "CR": {
+    "en": [
+      "San José"
+    ],
+    "es": [
+      "San José"
+    ]
+  },
+  "CU": {
+    "en": [
+      "Havana"
+    ],
+    "es": [
+      "La Habana"
+    ]
+  },
+  "DM": {
+    "en": [
+      "Roseau"
+    ],
+    "es": [
+      "Roseau"
+    ]
+  },
+  "SV": {
+    "en": [
+      "San Salvador"
+    ],
+    "es": [
+      "San Salvador"
+    ]
+  },
+  "GD": {
+    "en": [
+      "St. George's"
+    ],
+    "es": [
+      "Saint George's"
+    ]
+  },
+  "GT": {
+    "en": [
+      "Guatemala City"
+    ],
+    "es": [
+      "Ciudad de Guatemala"
+    ]
+  },
+  "HT": {
+    "en": [
+      "Port-au-Prince"
+    ],
+    "es": [
+      "Puerto Príncipe"
+    ]
+  },
+  "HN": {
+    "en": [
+      "Tegucigalpa"
+    ],
+    "es": [
+      "Tegucigalpa"
+    ]
+  },
+  "JM": {
+    "en": [
+      "Kingston"
+    ],
+    "es": [
+      "Kingston"
+    ]
+  },
+  "MX": {
+    "en": [
+      "Mexico City"
+    ],
+    "es": [
+      "Ciudad de México"
+    ]
+  },
+  "NI": {
+    "en": [
+      "Managua"
+    ],
+    "es": [
+      "Managua"
+    ]
+  },
+  "PA": {
+    "en": [
+      "Panama City"
+    ],
+    "es": [
+      "Ciudad de Panamá"
+    ]
+  },
+  "DO": {
+    "en": [
+      "Santo Domingo"
+    ],
+    "es": [
+      "Santo Domingo"
+    ]
+  },
+  "LC": {
+    "en": [
+      "Castries"
+    ],
+    "es": [
+      "Castries"
+    ]
+  },
+  "KN": {
+    "en": [
+      "Basseterre"
+    ],
+    "es": [
+      "Basseterre"
+    ]
+  },
+  "VC": {
+    "en": [
+      "Kingstown"
+    ],
+    "es": [
+      "Kingstown"
+    ]
+  },
+  "TT": {
+    "en": [
+      "Port of Spain"
+    ],
+    "es": [
+      "Puerto España"
+    ]
+  },
+  "CA": {
+    "en": [
+      "Ottawa"
+    ],
+    "es": [
+      "Ottawa"
+    ]
+  },
+  "US": {
+    "en": [
+      "Washington, D.C."
+    ],
+    "es": [
+      "Washington D. C."
+    ]
+  },
+  "AU": {
+    "en": [
+      "Canberra"
+    ],
+    "es": [
+      "Canberra"
+    ]
+  },
+  "FJ": {
+    "en": [
+      "Suva"
+    ],
+    "es": [
+      "Suva"
+    ]
+  },
+  "MH": {
+    "en": [
+      "Majuro"
+    ],
+    "es": [
+      "Majuro"
+    ]
+  },
+  "SB": {
+    "en": [
+      "Honiara"
+    ],
+    "es": [
+      "Honiara"
+    ]
+  },
+  "KI": {
+    "en": [
+      "Tarawa"
+    ],
+    "es": [
+      "Tarawa"
+    ]
+  },
+  "FM": {
+    "en": [
+      "Palikir"
+    ],
+    "es": [
+      "Palikir"
+    ]
+  },
+  "NZ": {
+    "en": [
+      "Wellington"
+    ],
+    "es": [
+      "Wellington"
+    ]
+  },
+  "PW": {
+    "en": [
+      "Ngerulmud"
+    ],
+    "es": [
+      "Ngerulmud"
+    ]
+  },
+  "PG": {
+    "en": [
+      "Port Moresby"
+    ],
+    "es": [
+      "Port Moresby"
+    ]
+  },
+  "WS": {
+    "en": [
+      "Apia"
+    ],
+    "es": [
+      "Apia"
+    ]
+  },
+  "TO": {
+    "en": [
+      "Nuku'alofa"
+    ],
+    "es": [
+      "Nukualofa"
+    ]
+  },
+  "TV": {
+    "en": [
+      "Funafuti"
+    ],
+    "es": [
+      "Funafuti"
+    ]
+  },
+  "VU": {
+    "en": [
+      "Port Vila"
+    ],
+    "es": [
+      "Port Vila"
+    ]
+  }
+}

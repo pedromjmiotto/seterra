@@ -46,8 +46,8 @@ Pt-BR é o idioma de referência. O idioma escolhido fica salvo no aparelho. Em 
 
 - **Interface:** textos em `src/i18n/pt.ts`, `en.ts` e `es.ts`. Para traduzir para outro idioma, copie um desses arquivos e adicione o código em `src/i18n/idiomas.ts`.
 - **Nomes de países:** vêm do pacote i18n-iso-countries no idioma escolhido.
-- **Estados e cidades dos EUA:** sempre com o nome oficial em inglês, em todos os idiomas. Nomes em português continuam aceitos como resposta no modo digitar.
-- **Capitais:** o dado de capitais só existe em português. Por isso as respostas de capital continuam em português nos três idiomas.
+- **Estados dos EUA:** nome no idioma escolhido (pt, en ou es). **Cidades dos EUA:** nome oficial em inglês em todos os idiomas, sem tradução.
+- **Capitais:** nome no idioma escolhido, a partir de `src/data/capitaisIdiomas.json` (en e es escritos a partir do conhecimento do modelo; revisar).
 
 ## Funcionalidades
 

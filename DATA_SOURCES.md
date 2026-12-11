@@ -101,3 +101,10 @@ Pendências de dados do mundo (ver `REVISAO_MUNDO.md`):
 - **Capitais:** continuam só em português (sem fonte em inglês ou espanhol no projeto).
 - **Desafio diário e estatísticas:** lógica própria, sem dado externo.
 - **Ícones PWA:** gerados em código (ver Parte 12).
+
+## Parte 14 — Tradução completa (pt, en, es)
+- **Capitais em inglês e espanhol:** `src/data/capitaisIdiomas.json`, 196 entradas na mesma ordem de `world.json`. Origem: **conhecimento do modelo**, autorizado pelo usuário. Não há fonte de capitais em en/es no projeto. Revisar antes de publicar.
+- **Nomes dos estados em espanhol:** `ESTADOS_ES` em `src/data/geo.ts`. Origem: conhecimento do modelo. Revisar antes de publicar.
+- **Estados em português:** `ESTADOS_PT` (Wikidata, CC0, como antes). Em inglês: `src/data/estadosEua.json` (Census).
+- **Cidades dos EUA:** nome oficial em inglês (Census) em todos os idiomas. Não foram traduzidas.
+- **Nomes de países:** pt do dado; en e es do i18n-iso-countries (MIT).

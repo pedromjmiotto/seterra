@@ -14,8 +14,69 @@ export interface Item extends Feature<Geometry, { name: string }> {
 // Entidades sem código numérico ISO no world-atlas, casadas pelo nome presente no dado.
 const NOME_PARA_ID: Record<string, string> = { Kosovo: 'XK' }
 
-// Nome oficial em inglês dos 50 estados (Census), usado em todos os idiomas.
+// Nome oficial em inglês dos 50 estados (Census).
 export const ESTADOS_EN: Record<string, string> = estadosEn
+
+// Nomes em espanhol (conhecimento do modelo, não há fonte no projeto; marcados para revisão em DATA_SOURCES.md).
+export const ESTADOS_ES: Record<string, string> = {
+  '10': 'Delaware',
+  '11': 'Distrito de Columbia',
+  '12': 'Florida',
+  '13': 'Georgia',
+  '15': 'Hawái',
+  '16': 'Idaho',
+  '17': 'Illinois',
+  '18': 'Indiana',
+  '19': 'Iowa',
+  '20': 'Kansas',
+  '21': 'Kentucky',
+  '22': 'Luisiana',
+  '23': 'Maine',
+  '24': 'Maryland',
+  '25': 'Massachusetts',
+  '26': 'Míchigan',
+  '27': 'Minnesota',
+  '28': 'Misisipi',
+  '29': 'Misuri',
+  '30': 'Montana',
+  '31': 'Nebraska',
+  '32': 'Nevada',
+  '33': 'Nuevo Hampshire',
+  '34': 'Nueva Jersey',
+  '35': 'Nuevo México',
+  '36': 'Nueva York',
+  '37': 'Carolina del Norte',
+  '38': 'Dakota del Norte',
+  '39': 'Ohio',
+  '40': 'Oklahoma',
+  '41': 'Oregón',
+  '42': 'Pensilvania',
+  '44': 'Rhode Island',
+  '45': 'Carolina del Sur',
+  '46': 'Dakota del Sur',
+  '47': 'Tennessee',
+  '48': 'Texas',
+  '49': 'Utah',
+  '50': 'Vermont',
+  '51': 'Virginia',
+  '53': 'Washington',
+  '54': 'Virginia Occidental',
+  '55': 'Wisconsin',
+  '56': 'Wyoming',
+  '01': 'Alabama',
+  '02': 'Alaska',
+  '04': 'Arizona',
+  '05': 'Arkansas',
+  '06': 'California',
+  '08': 'Colorado',
+  '09': 'Connecticut',
+}
+
+// Nome do estado no idioma escolhido.
+export function nomeEstado(id: string, idioma: Idioma): string {
+  const mapa = idioma === 'pt' ? ESTADOS_PT : idioma === 'es' ? ESTADOS_ES : ESTADOS_EN
+  return mapa[id] ?? ESTADOS_EN[id] ?? ''
+}
 
 // Nomes em português dos 50 estados, pela chave FIPS (us-atlas).
 // Fonte: Wikidata (rótulo pt, P300 US-XX), exceto Arizona: rótulo pt ausente no Wikidata;
@@ -58,25 +119,25 @@ export async function carregarPaises(idioma: Idioma): Promise<Item[]> {
 }
 
 // Estados dos EUA, sem DC. Id FIPS de 2 dígitos.
-export async function carregarEstados(): Promise<Item[]> {
+export async function carregarEstados(idioma: Idioma): Promise<Item[]> {
   const topo = (await import('us-atlas/states-albers-10m.json')).default as unknown as Topology
   const fc = feature(topo, topo.objects.states as GeometryCollection) as FeatureCollection<Geometry, { name: string }>
   return fc.features
-    .filter((f) => f.properties?.name !== 'District of Columbia')
+    .filter((f) => String(f.id) in ESTADOS_EN) // só os 50 estados: sem DC e sem territórios
     .map((f) => {
       const id = String(f.id)
-      return { type: 'Feature', id, geometry: f.geometry, properties: { name: ESTADOS_EN[id] ?? '' } }
+      return { type: 'Feature', id, geometry: f.geometry, properties: { name: nomeEstado(id, idioma) } }
     })
 }
 
 // Estados em longitude/latitude, para o modo Domínio EUA (cidades usam a mesma projeção Albers dos EUA).
-export async function carregarEstadosLonLat(): Promise<Item[]> {
+export async function carregarEstadosLonLat(idioma: Idioma): Promise<Item[]> {
   const topo = (await import('us-atlas/states-10m.json')).default as unknown as Topology
   const fc = feature(topo, topo.objects.states as GeometryCollection) as FeatureCollection<Geometry, { name: string }>
   return fc.features
-    .filter((f) => f.properties?.name !== 'District of Columbia')
+    .filter((f) => String(f.id) in ESTADOS_EN) // só os 50 estados: sem DC e sem territórios
     .map((f) => {
       const id = String(f.id)
-      return { type: 'Feature', id, geometry: f.geometry, properties: { name: ESTADOS_EN[id] ?? '' } }
+      return { type: 'Feature', id, geometry: f.geometry, properties: { name: nomeEstado(id, idioma) } }
     })
 }

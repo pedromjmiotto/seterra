@@ -4,7 +4,7 @@ import { montarRodada, TIPOS_PERGUNTA, type Pergunta, type TipoSessao } from '..
 import { registrarResposta } from '../game/leitner'
 import { desistir, concluido, faltantes, iniciarDigitar, tentar, type EstadoDigitar } from '../game/typeMode'
 import { TEXTOS, IDIOMA } from '../textos'
-import { nomeDoPais } from '../data/nomesPaises'
+import { nomeDoPais, nomesCapitais } from '../data/nomesPaises'
 import { ALIASES } from '../data/aliases'
 
 const nomeP = (p: Pais) => nomeDoPais(p.alpha2, p.nome)
@@ -21,7 +21,7 @@ function idRevisao(p: Pergunta): string {
 }
 
 function enunciado(p: Pergunta): string {
-  if (p.tipo === 'capital-pais') return TEXTOS.perguntaCapitalPais(p.alvo.capitais[0])
+  if (p.tipo === 'capital-pais') return TEXTOS.perguntaCapitalPais(nomesCapitais(p.alvo)[0])
   if (p.tipo === 'pais-capital') return TEXTOS.perguntaPaisCapital(nomeP(p.alvo))
   if (p.tipo === 'bandeira-pais') return TEXTOS.perguntaBandeiraPais
   return TEXTOS.perguntaPaisBandeira(nomeP(p.alvo))
@@ -64,8 +64,8 @@ function PerguntaEscolha({ p, onProxima }: { p: Extract<Pergunta, { opcoes: Pais
 // Digitar: capital → país (um nome) ou país → capital (cada capital precisa ser digitada).
 function PerguntaDigitar({ p, onProxima }: { p: Extract<Pergunta, { tipo: 'capital-pais' | 'pais-capital' }>; onProxima: (acertou: boolean) => void }) {
   const alvo = p.alvo
-  const itens = p.tipo === 'capital-pais' ? [{ id: alvo.alpha2, nome: nomeP(alvo) }] : alvo.capitais.map((c) => ({ id: c, nome: c }))
-  // Apelidos só em português; as capitais continuam em português em qualquer idioma.
+  const itens = p.tipo === 'capital-pais' ? [{ id: alvo.alpha2, nome: nomeP(alvo) }] : nomesCapitais(alvo).map((c) => ({ id: c, nome: c }))
+  // Apelidos só em português (são nomes de países do dado em pt).
   const [estado, setEstado] = useState<EstadoDigitar>(() => iniciarDigitar(itens, IDIOMA === 'pt' ? ALIASES : {}))
   const [texto, setTexto] = useState('')
   const [mensagem, setMensagem] = useState('')
@@ -79,8 +79,8 @@ function PerguntaDigitar({ p, onProxima }: { p: Extract<Pergunta, { tipo: 'capit
     else setMensagem(r.resultado === 'erro' ? TEXTOS.msgErro : r.resultado === 'repetido' ? TEXTOS.msgRepetido : '')
   }
 
-  const pergunta = p.tipo === 'capital-pais' ? TEXTOS.perguntaCapitalPais(alvo.capitais[0]) : TEXTOS.perguntaPaisCapital(nomeP(alvo))
-  const resposta = p.tipo === 'capital-pais' ? nomeP(alvo) : alvo.capitais.join(', ')
+  const pergunta = p.tipo === 'capital-pais' ? TEXTOS.perguntaCapitalPais(nomesCapitais(alvo)[0]) : TEXTOS.perguntaPaisCapital(nomeP(alvo))
+  const resposta = p.tipo === 'capital-pais' ? nomeP(alvo) : nomesCapitais(alvo).join(', ')
 
   return (
     <div className="perg">

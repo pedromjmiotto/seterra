@@ -1,8 +1,8 @@
 import { useState, type FormEvent } from 'react'
 import enquadramentos from '../data/enquadramentos.json'
 import { BANDEIRAS, PAISES, type Pais } from '../data/paises'
-import { ESTADOS_EN, type Item } from '../data/geo'
-import { nomeDoPais } from '../data/nomesPaises'
+import { nomeEstado, type Item } from '../data/geo'
+import { nomeDoPais, nomesCapitais } from '../data/nomesPaises'
 import { SUBREGIOES_ESTUDO, type SubEstudo } from '../data/study'
 import { GeoMap, type EstadoRegiao } from '../components/GeoMap'
 import { lerRegistros, registrarResposta, statusItem, vencidos, type Status } from '../game/leitner'
@@ -10,7 +10,7 @@ import { montarRodada, opcoesEscolha, type Pergunta } from '../game/perguntas'
 import { separarVencidos, fipsECidade } from '../game/revisao'
 import { desistir, concluido, iniciarDigitar, tentar, type EstadoDigitar } from '../game/typeMode'
 import { Perguntas } from '../perguntas/Perguntas'
-import { TEXTOS } from '../textos'
+import { IDIOMA, TEXTOS } from '../textos'
 
 type Etapa = 'identidades' | 'pistas' | 'curiosidades' | 'desafio'
 const ETAPAS: Etapa[] = ['identidades', 'pistas', 'curiosidades', 'desafio']
@@ -70,7 +70,7 @@ function Identidades({ sub, paises, regs }: { sub: SubEstudo; paises: Item[]; re
       <ul className="estudo-lista">
         {lista.map((p) => (
           <li key={p.alpha2}>
-            <img className="estudo-bandeira" src={BANDEIRAS[p.alpha2]} alt="" /> <strong>{nomeDoPais(p.alpha2, p.nome)}</strong> — {p.capitais.join(', ') || TEXTOS.semCapital}{' '}
+            <img className="estudo-bandeira" src={BANDEIRAS[p.alpha2]} alt="" /> <strong>{nomeDoPais(p.alpha2, p.nome)}</strong> — {nomesCapitais(p).join(', ') || TEXTOS.semCapital}{' '}
             <small>({TEXTOS[statusPais(p.alpha2, regs)]})</small>
           </li>
         ))}
@@ -110,7 +110,7 @@ function RevisaoCidades({ ids, onFim }: { ids: string[]; onFim: () => void }) {
   const [mensagem, setMensagem] = useState('')
   const atual = ids[i]
   const { fips, nome } = fipsECidade(atual)
-  const estadoNome = ESTADOS_EN[fips] ?? ''
+  const estadoNome = nomeEstado(fips, IDIOMA)
   const e = estado ?? iniciarDigitar([{ id: fips, nome: estadoNome }], {})
   const acabou = concluido(e) || e.desistiu
 
