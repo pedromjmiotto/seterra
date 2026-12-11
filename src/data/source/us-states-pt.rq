@@ -1,0 +1,6 @@
+SELECT ?iso ?pt ?en WHERE {
+  ?s wdt:P31 wd:Q35657 ; wdt:P300 ?iso .
+  OPTIONAL { ?s rdfs:label ?pt . FILTER(LANG(?pt) = "pt") }
+  OPTIONAL { ?s rdfs:label ?en . FILTER(LANG(?en) = "en") }
+}
+ORDER BY ?iso

@@ -2,8 +2,8 @@
 
 Status das partes do projeto. Atualizar ao fim de cada parte.
 
-- [ ] Parte 0 — Base do projeto (Vite + React + TypeScript, dependências, CLAUDE.md, DATA_SOURCES.md, .gitignore)
-- [ ] Parte 1 — Pendente
+- [x] Parte 0 — Base do projeto (Vite + React + TypeScript, dependências, CLAUDE.md, DATA_SOURCES.md, .gitignore)
+- [x] Parte 1 — Dados: geo.ts (países e estados), quizzes.ts (europa, america, estados-eua), aliases.ts e validação (npm run validate)
 - [ ] Parte 2 — Pendente
 - [ ] Parte 3 — Pendente
 - [ ] Parte 4 — Pendente

@@ -1,0 +1,753 @@
+{
+  "head" : {
+    "vars" : [ "iso", "pt", "en" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Alaska"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Alasca"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "US-AK"
+      }
+    }, {
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Alabama"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Alabama"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "US-AL"
+      }
+    }, {
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Arkansas"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Arkansas"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "US-AR"
+      }
+    }, {
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Arizona"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "US-AZ"
+      }
+    }, {
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "California"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Califórnia"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "US-CA"
+      }
+    }, {
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Colorado"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Colorado"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "US-CO"
+      }
+    }, {
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Connecticut"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Connecticut"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "US-CT"
+      }
+    }, {
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Delaware"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Delaware"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "US-DE"
+      }
+    }, {
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Florida"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Flórida"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "US-FL"
+      }
+    }, {
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Georgia"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Geórgia"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "US-GA"
+      }
+    }, {
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Hawaii"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Havaí"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "US-HI"
+      }
+    }, {
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Iowa"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Iowa"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "US-IA"
+      }
+    }, {
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Idaho"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Idaho"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "US-ID"
+      }
+    }, {
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Illinois"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Illinois"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "US-IL"
+      }
+    }, {
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Indiana"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Indiana"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "US-IN"
+      }
+    }, {
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kansas"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Kansas"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "US-KS"
+      }
+    }, {
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kentucky"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Kentucky"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "US-KY"
+      }
+    }, {
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Louisiana"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Luisiana"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "US-LA"
+      }
+    }, {
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Massachusetts"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Massachusetts"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "US-MA"
+      }
+    }, {
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Maryland"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Maryland"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "US-MD"
+      }
+    }, {
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Maine"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Maine"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "US-ME"
+      }
+    }, {
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Michigan"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Michigan"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "US-MI"
+      }
+    }, {
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Minnesota"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Minnesota"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "US-MN"
+      }
+    }, {
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Missouri"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Missouri"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "US-MO"
+      }
+    }, {
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mississippi"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Mississippi"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "US-MS"
+      }
+    }, {
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Montana"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Montana"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "US-MT"
+      }
+    }, {
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "North Carolina"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Carolina do Norte"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "US-NC"
+      }
+    }, {
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "North Dakota"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Dakota do Norte"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "US-ND"
+      }
+    }, {
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nebraska"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Nebraska"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "US-NE"
+      }
+    }, {
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "New Hampshire"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Nova Hampshire"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "US-NH"
+      }
+    }, {
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "New Jersey"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Nova Jérsia"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "US-NJ"
+      }
+    }, {
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "New Mexico"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Novo México"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "US-NM"
+      }
+    }, {
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nevada"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Nevada"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "US-NV"
+      }
+    }, {
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "New York"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Nova Iorque"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "US-NY"
+      }
+    }, {
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ohio"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Ohio"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "US-OH"
+      }
+    }, {
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Oklahoma"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Oklahoma"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "US-OK"
+      }
+    }, {
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Oregon"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Óregon"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "US-OR"
+      }
+    }, {
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Pennsylvania"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Pensilvânia"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "US-PA"
+      }
+    }, {
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Rhode Island"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Rhode Island"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "US-RI"
+      }
+    }, {
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "South Carolina"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Carolina do Sul"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "US-SC"
+      }
+    }, {
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "South Dakota"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Dakota do Sul"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "US-SD"
+      }
+    }, {
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Tennessee"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Tennessee"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "US-TN"
+      }
+    }, {
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Texas"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Texas"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "US-TX"
+      }
+    }, {
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Utah"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Utah"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "US-UT"
+      }
+    }, {
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Virginia"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Virgínia"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "US-VA"
+      }
+    }, {
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Vermont"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Vermont"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "US-VT"
+      }
+    }, {
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Washington"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Washington"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "US-WA"
+      }
+    }, {
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Wisconsin"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Wisconsin"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "US-WI"
+      }
+    }, {
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "West Virginia"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Virgínia Ocidental"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "US-WV"
+      }
+    }, {
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Wyoming"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Wyoming"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "US-WY"
+      }
+    } ]
+  }
+}
