@@ -5,9 +5,8 @@
 3. **Registrar fontes.** Cada fonte, licença e data de download é registrada em `DATA_SOURCES.md`.
 4. **Uma parte por vez.** Implementar somente a parte atual de `PROGRESS.md`, sem adiantar partes futuras.
 5. **Verificar antes de concluir.** Antes de dizer que uma parte terminou, rodar `npm run build` e os scripts de validação existentes (`npm run lint`, `npm run test`).
-6. **Interface em português do Brasil.** Todos os textos visíveis ao usuário em pt-BR.
-7. **Funcionar offline.** O app não pode depender de CDN ou de qualquer recurso externo em tempo de execução. Todo asset (dados, bandeiras, fontes) fica dentro do projeto.
-8. **Progresso.** Atualizar `PROGRESS.md` ao fim de cada parte.
+6. **Funcionar offline.** O app não pode depender de CDN ou de qualquer recurso externo em tempo de execução. Todo asset (dados, bandeiras, fontes) fica dentro do projeto.
+7. **Progresso.** Atualizar `PROGRESS.md` ao fim de cada parte.
 
 
 ## Exceções autorizadas pelo usuário
