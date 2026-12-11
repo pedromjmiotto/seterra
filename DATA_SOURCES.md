@@ -38,3 +38,15 @@ Todo dado do jogo vem de arquivo de fonte aberta guardado no projeto. Esta lista
 - O `i18n-iso-countries` (pt) traz nomes errados para o Congo: `CG` (República do Congo) sai como "República Democrática do Congo", e `CD` sai como "República Popular do Congo". Ambos ficam fora dos três quizzes desta parte. Antes de usar esses itens, o nome precisa de fonte confiável.
 - Entidades sem id no `world-atlas` que não são quizzes (Somalilândia, Chipre do Norte, Glaciar Siachen, Território Britânico do Oceano Índico) são descartadas por `geo.ts`.
 - Ilha Ashmore e Cartier tem o mesmo id da Austrália no `world-atlas`; `geo.ts` mantém a geometria de maior área.
+
+## Dados do mundo (Parte 6, em revisão)
+
+| Dado | Origem | Licença | Obtido em (UTC) | Uso |
+|---|---|---|---|---|
+| Lista de países e nomes em português (`translations.por`), código ISO numérico, alfa-2 e alfa-3, região | `src/data/source/countries.json` (mledoze/countries, já baixado) | ODbL 1.0 | 2026-12-11 | `scripts/build-world.mjs` → `src/data/world.json`. Obs.: marca o Vaticano como membro da ONU; o script o exclui da lista de 193. |
+| Sub-região M49 (base da classificação) | `src/data/source/m49-iso.csv`, https://raw.githubusercontent.com/lukes/ISO-3166-Countries-with-Regional-Codes/master/all/all.csv | **Licença não identificada** (repositório marca "NOASSERTION") | 2026-12-11 | Agrupamento por sub-região. Pendente: trocar pela tabela oficial da ONU (unstats M49) ou confirmar a licença antes de publicar. |
+| Capitais: nome em inglês e coordenadas | `src/data/source/ne_10m_populated_places_simple.geojson` (Natural Earth 10m, populated places, de https://github.com/nvkelso/natural-earth-vector) | Domínio público (Natural Earth) | 2026-12-11 | Campo `capitais` de cada país. Filtro: `featurecla == "Admin-0 capital"`. O arquivo não traz nomes em português. |
+
+Pendências de dados do mundo (ver `REVISAO_MUNDO.md`):
+- Nome em português das capitais: a Natural Earth não traz; ficam pendentes.
+- Capitais com mais de uma entrada na Natural Earth: Bolívia (Sucre, La Paz), Costa do Marfim (Yamoussoukro, Abidjan), Mianmar (Naypyidaw, Yangon), África do Sul (4 entradas). Nauru e Palestina não têm capital na fonte.

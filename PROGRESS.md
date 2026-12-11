@@ -8,7 +8,7 @@ Status das partes do projeto. Atualizar ao fim de cada parte.
 - [x] Parte 3 — Modo clicar: lógica em src/game/clickMode.ts (testes), tela ClickGame com progresso, erros, cronômetro e resumo
 - [x] Parte 4 — Modo digitar: normalização e correspondência exata em src/game/typeMode.ts (testes), tela TypeGame com contador, cronômetro e Desistir
 - [x] Parte 5 — App navegável: tela inicial, escolha de modo, recordes em localStorage (try/catch), tema claro/escuro, layout responsivo, textos em src/textos.ts
-- [ ] Parte 6 — Pendente
+- [ ] Parte 6 — Dados do mundo (193 ONU + Vaticano + Palestina): hierarquia gerada, aguardando revisão; capitais em português e validate:world pendentes
 - [ ] Parte 7 — Pendente
 - [ ] Parte 8 — Pendente
 - [ ] Parte 9 — Pendente

@@ -1,0 +1,4010 @@
+[
+  {
+    "continente": "Europa",
+    "subregioes": [
+      {
+        "nome": "Europa Ocidental",
+        "paises": [
+          {
+            "numerico": "008",
+            "alpha2": "AL",
+            "alpha3": "ALB",
+            "nome": "Albânia",
+            "apelidos": [
+              "República da Albânia"
+            ],
+            "capitais": [
+              {
+                "nome": "Tirana",
+                "lat": 41.327541,
+                "lon": 19.818883
+              }
+            ],
+            "bandeira": "al",
+            "continente": "Europa",
+            "subregiao": "Europa Ocidental",
+            "subregiaoM49": "Southern Europe"
+          },
+          {
+            "numerico": "276",
+            "alpha2": "DE",
+            "alpha3": "DEU",
+            "nome": "Alemanha",
+            "apelidos": [
+              "República Federal da Alemanha"
+            ],
+            "capitais": [
+              {
+                "nome": "Berlin",
+                "lat": 52.523765,
+                "lon": 13.399603
+              }
+            ],
+            "bandeira": "de",
+            "continente": "Europa",
+            "subregiao": "Europa Ocidental",
+            "subregiaoM49": "Western Europe"
+          },
+          {
+            "numerico": "020",
+            "alpha2": "AD",
+            "alpha3": "AND",
+            "nome": "Andorra",
+            "apelidos": [
+              "Principado de Andorra"
+            ],
+            "capitais": [
+              {
+                "nome": "Andorra",
+                "lat": 42.500001,
+                "lon": 1.516486
+              }
+            ],
+            "bandeira": "ad",
+            "continente": "Europa",
+            "subregiao": "Europa Ocidental",
+            "subregiaoM49": "Southern Europe"
+          },
+          {
+            "numerico": "040",
+            "alpha2": "AT",
+            "alpha3": "AUT",
+            "nome": "Áustria",
+            "apelidos": [
+              "República da Áustria"
+            ],
+            "capitais": [
+              {
+                "nome": "Vienna",
+                "lat": 48.201961,
+                "lon": 16.364693
+              }
+            ],
+            "bandeira": "at",
+            "continente": "Europa",
+            "subregiao": "Europa Ocidental",
+            "subregiaoM49": "Western Europe"
+          },
+          {
+            "numerico": "056",
+            "alpha2": "BE",
+            "alpha3": "BEL",
+            "nome": "Bélgica",
+            "apelidos": [
+              "Reino da Bélgica"
+            ],
+            "capitais": [
+              {
+                "nome": "Brussels",
+                "lat": 50.835263,
+                "lon": 4.331371
+              }
+            ],
+            "bandeira": "be",
+            "continente": "Europa",
+            "subregiao": "Europa Ocidental",
+            "subregiaoM49": "Western Europe"
+          },
+          {
+            "numerico": "070",
+            "alpha2": "BA",
+            "alpha3": "BIH",
+            "nome": "Bósnia e Herzegovina",
+            "apelidos": [
+              "Bósnia e Herzegovina"
+            ],
+            "capitais": [
+              {
+                "nome": "Sarajevo",
+                "lat": 43.850022,
+                "lon": 18.383002
+              }
+            ],
+            "bandeira": "ba",
+            "continente": "Europa",
+            "subregiao": "Europa Ocidental",
+            "subregiaoM49": "Southern Europe"
+          },
+          {
+            "numerico": "336",
+            "alpha2": "VA",
+            "alpha3": "VAT",
+            "nome": "Cidade do Vaticano",
+            "apelidos": [
+              "Cidade do Vaticano"
+            ],
+            "capitais": [
+              {
+                "nome": "Vatican City",
+                "lat": 41.903282,
+                "lon": 12.453387
+              }
+            ],
+            "bandeira": "va",
+            "continente": "Europa",
+            "subregiao": "Europa Ocidental",
+            "subregiaoM49": "Southern Europe"
+          },
+          {
+            "numerico": "191",
+            "alpha2": "HR",
+            "alpha3": "HRV",
+            "nome": "Croácia",
+            "apelidos": [
+              "República da Croácia"
+            ],
+            "capitais": [
+              {
+                "nome": "Zagreb",
+                "lat": 45.800007,
+                "lon": 15.999995
+              }
+            ],
+            "bandeira": "hr",
+            "continente": "Europa",
+            "subregiao": "Europa Ocidental",
+            "subregiaoM49": "Southern Europe"
+          },
+          {
+            "numerico": "208",
+            "alpha2": "DK",
+            "alpha3": "DNK",
+            "nome": "Dinamarca",
+            "apelidos": [
+              "Reino da Dinamarca"
+            ],
+            "capitais": [
+              {
+                "nome": "København",
+                "lat": 55.68051,
+                "lon": 12.56154
+              }
+            ],
+            "bandeira": "dk",
+            "continente": "Europa",
+            "subregiao": "Europa Ocidental",
+            "subregiaoM49": "Northern Europe"
+          },
+          {
+            "numerico": "705",
+            "alpha2": "SI",
+            "alpha3": "SVN",
+            "nome": "Eslovénia",
+            "apelidos": [
+              "República da Eslovénia"
+            ],
+            "capitais": [
+              {
+                "nome": "Ljubljana",
+                "lat": 46.055288,
+                "lon": 14.514969
+              }
+            ],
+            "bandeira": "si",
+            "continente": "Europa",
+            "subregiao": "Europa Ocidental",
+            "subregiaoM49": "Southern Europe"
+          },
+          {
+            "numerico": "724",
+            "alpha2": "ES",
+            "alpha3": "ESP",
+            "nome": "Espanha",
+            "apelidos": [
+              "Reino de Espanha"
+            ],
+            "capitais": [
+              {
+                "nome": "Madrid",
+                "lat": 40.401972,
+                "lon": -3.685298
+              }
+            ],
+            "bandeira": "es",
+            "continente": "Europa",
+            "subregiao": "Europa Ocidental",
+            "subregiaoM49": "Southern Europe"
+          },
+          {
+            "numerico": "233",
+            "alpha2": "EE",
+            "alpha3": "EST",
+            "nome": "Estónia",
+            "apelidos": [
+              "República da Estónia"
+            ],
+            "capitais": [
+              {
+                "nome": "Tallinn",
+                "lat": 59.433877,
+                "lon": 24.728041
+              }
+            ],
+            "bandeira": "ee",
+            "continente": "Europa",
+            "subregiao": "Europa Ocidental",
+            "subregiaoM49": "Northern Europe"
+          },
+          {
+            "numerico": "246",
+            "alpha2": "FI",
+            "alpha3": "FIN",
+            "nome": "Finlândia",
+            "apelidos": [
+              "República da Finlândia"
+            ],
+            "capitais": [
+              {
+                "nome": "Helsinki",
+                "lat": 60.177509,
+                "lon": 24.932181
+              }
+            ],
+            "bandeira": "fi",
+            "continente": "Europa",
+            "subregiao": "Europa Ocidental",
+            "subregiaoM49": "Northern Europe"
+          },
+          {
+            "numerico": "250",
+            "alpha2": "FR",
+            "alpha3": "FRA",
+            "nome": "França",
+            "apelidos": [
+              "República Francesa"
+            ],
+            "capitais": [
+              {
+                "nome": "Paris",
+                "lat": 48.868639,
+                "lon": 2.33139
+              }
+            ],
+            "bandeira": "fr",
+            "continente": "Europa",
+            "subregiao": "Europa Ocidental",
+            "subregiaoM49": "Western Europe"
+          },
+          {
+            "numerico": "300",
+            "alpha2": "GR",
+            "alpha3": "GRC",
+            "nome": "Grécia",
+            "apelidos": [
+              "República Helénica"
+            ],
+            "capitais": [
+              {
+                "nome": "Athens",
+                "lat": 37.985272,
+                "lon": 23.731375
+              }
+            ],
+            "bandeira": "gr",
+            "continente": "Europa",
+            "subregiao": "Europa Ocidental",
+            "subregiaoM49": "Southern Europe"
+          },
+          {
+            "numerico": "528",
+            "alpha2": "NL",
+            "alpha3": "NLD",
+            "nome": "Holanda",
+            "apelidos": [
+              "Holanda"
+            ],
+            "capitais": [
+              {
+                "nome": "Amsterdam",
+                "lat": 52.351915,
+                "lon": 4.914694
+              }
+            ],
+            "bandeira": "nl",
+            "continente": "Europa",
+            "subregiao": "Europa Ocidental",
+            "subregiaoM49": "Western Europe"
+          },
+          {
+            "numerico": "372",
+            "alpha2": "IE",
+            "alpha3": "IRL",
+            "nome": "Irlanda",
+            "apelidos": [
+              "República da Irlanda"
+            ],
+            "capitais": [
+              {
+                "nome": "Dublin",
+                "lat": 53.335007,
+                "lon": -6.250852
+              }
+            ],
+            "bandeira": "ie",
+            "continente": "Europa",
+            "subregiao": "Europa Ocidental",
+            "subregiaoM49": "Northern Europe"
+          },
+          {
+            "numerico": "352",
+            "alpha2": "IS",
+            "alpha3": "ISL",
+            "nome": "Islândia",
+            "apelidos": [
+              "Islândia"
+            ],
+            "capitais": [
+              {
+                "nome": "Reykjavík",
+                "lat": 64.150024,
+                "lon": -21.950015
+              }
+            ],
+            "bandeira": "is",
+            "continente": "Europa",
+            "subregiao": "Europa Ocidental",
+            "subregiaoM49": "Northern Europe"
+          },
+          {
+            "numerico": "380",
+            "alpha2": "IT",
+            "alpha3": "ITA",
+            "nome": "Itália",
+            "apelidos": [
+              "República Italiana"
+            ],
+            "capitais": [
+              {
+                "nome": "Rome",
+                "lat": 41.897902,
+                "lon": 12.481313
+              }
+            ],
+            "bandeira": "it",
+            "continente": "Europa",
+            "subregiao": "Europa Ocidental",
+            "subregiaoM49": "Southern Europe"
+          },
+          {
+            "numerico": "428",
+            "alpha2": "LV",
+            "alpha3": "LVA",
+            "nome": "Letónia",
+            "apelidos": [
+              "República da Letónia"
+            ],
+            "capitais": [
+              {
+                "nome": "Riga",
+                "lat": 56.950024,
+                "lon": 24.099965
+              }
+            ],
+            "bandeira": "lv",
+            "continente": "Europa",
+            "subregiao": "Europa Ocidental",
+            "subregiaoM49": "Northern Europe"
+          },
+          {
+            "numerico": "438",
+            "alpha2": "LI",
+            "alpha3": "LIE",
+            "nome": "Liechtenstein",
+            "apelidos": [
+              "Principado de Liechtenstein"
+            ],
+            "capitais": [
+              {
+                "nome": "Vaduz",
+                "lat": 47.133724,
+                "lon": 9.51667
+              }
+            ],
+            "bandeira": "li",
+            "continente": "Europa",
+            "subregiao": "Europa Ocidental",
+            "subregiaoM49": "Western Europe"
+          },
+          {
+            "numerico": "440",
+            "alpha2": "LT",
+            "alpha3": "LTU",
+            "nome": "Lituânia",
+            "apelidos": [
+              "República da Lituânia"
+            ],
+            "capitais": [
+              {
+                "nome": "Vilnius",
+                "lat": 54.683366,
+                "lon": 25.316635
+              }
+            ],
+            "bandeira": "lt",
+            "continente": "Europa",
+            "subregiao": "Europa Ocidental",
+            "subregiaoM49": "Northern Europe"
+          },
+          {
+            "numerico": "442",
+            "alpha2": "LU",
+            "alpha3": "LUX",
+            "nome": "Luxemburgo",
+            "apelidos": [
+              "Grão-Ducado do Luxemburgo"
+            ],
+            "capitais": [
+              {
+                "nome": "Luxembourg",
+                "lat": 49.61166,
+                "lon": 6.130003
+              }
+            ],
+            "bandeira": "lu",
+            "continente": "Europa",
+            "subregiao": "Europa Ocidental",
+            "subregiaoM49": "Western Europe"
+          },
+          {
+            "numerico": "807",
+            "alpha2": "MK",
+            "alpha3": "MKD",
+            "nome": "Macedónia do Norte",
+            "apelidos": [
+              "República da Macedônia do Norte"
+            ],
+            "capitais": [
+              {
+                "nome": "Skopje",
+                "lat": 42.000006,
+                "lon": 21.433462
+              }
+            ],
+            "bandeira": "mk",
+            "continente": "Europa",
+            "subregiao": "Europa Ocidental",
+            "subregiaoM49": "Southern Europe"
+          },
+          {
+            "numerico": "470",
+            "alpha2": "MT",
+            "alpha3": "MLT",
+            "nome": "Malta",
+            "apelidos": [
+              "República de Malta"
+            ],
+            "capitais": [
+              {
+                "nome": "Valletta",
+                "lat": 35.899733,
+                "lon": 14.514711
+              }
+            ],
+            "bandeira": "mt",
+            "continente": "Europa",
+            "subregiao": "Europa Ocidental",
+            "subregiaoM49": "Southern Europe"
+          },
+          {
+            "numerico": "492",
+            "alpha2": "MC",
+            "alpha3": "MCO",
+            "nome": "Mónaco",
+            "apelidos": [
+              "Principado do Mónaco"
+            ],
+            "capitais": [
+              {
+                "nome": "Monaco",
+                "lat": 43.739646,
+                "lon": 7.406913
+              }
+            ],
+            "bandeira": "mc",
+            "continente": "Europa",
+            "subregiao": "Europa Ocidental",
+            "subregiaoM49": "Western Europe"
+          },
+          {
+            "numerico": "499",
+            "alpha2": "ME",
+            "alpha3": "MNE",
+            "nome": "Montenegro",
+            "apelidos": [
+              "Montenegro"
+            ],
+            "capitais": [
+              {
+                "nome": "Podgorica",
+                "lat": 42.465973,
+                "lon": 19.266307
+              }
+            ],
+            "bandeira": "me",
+            "continente": "Europa",
+            "subregiao": "Europa Ocidental",
+            "subregiaoM49": "Southern Europe"
+          },
+          {
+            "numerico": "578",
+            "alpha2": "NO",
+            "alpha3": "NOR",
+            "nome": "Noruega",
+            "apelidos": [
+              "Reino da Noruega"
+            ],
+            "capitais": [
+              {
+                "nome": "Oslo",
+                "lat": 59.918636,
+                "lon": 10.748033
+              }
+            ],
+            "bandeira": "no",
+            "continente": "Europa",
+            "subregiao": "Europa Ocidental",
+            "subregiaoM49": "Northern Europe"
+          },
+          {
+            "numerico": "620",
+            "alpha2": "PT",
+            "alpha3": "PRT",
+            "nome": "Portugal",
+            "apelidos": [
+              "República português"
+            ],
+            "capitais": [
+              {
+                "nome": "Lisbon",
+                "lat": 38.724669,
+                "lon": -9.146812
+              }
+            ],
+            "bandeira": "pt",
+            "continente": "Europa",
+            "subregiao": "Europa Ocidental",
+            "subregiaoM49": "Southern Europe"
+          },
+          {
+            "numerico": "826",
+            "alpha2": "GB",
+            "alpha3": "GBR",
+            "nome": "Reino Unido",
+            "apelidos": [
+              "Reino Unido da Grã-Bretanha e Irlanda do Norte"
+            ],
+            "capitais": [
+              {
+                "nome": "London",
+                "lat": 51.501941,
+                "lon": -0.118668
+              }
+            ],
+            "bandeira": "gb",
+            "continente": "Europa",
+            "subregiao": "Europa Ocidental",
+            "subregiaoM49": "Northern Europe"
+          },
+          {
+            "numerico": "674",
+            "alpha2": "SM",
+            "alpha3": "SMR",
+            "nome": "San Marino",
+            "apelidos": [
+              "Sereníssima República de San Marino"
+            ],
+            "capitais": [
+              {
+                "nome": "San Marino",
+                "lat": 43.936096,
+                "lon": 12.44177
+              }
+            ],
+            "bandeira": "sm",
+            "continente": "Europa",
+            "subregiao": "Europa Ocidental",
+            "subregiaoM49": "Southern Europe"
+          },
+          {
+            "numerico": "688",
+            "alpha2": "RS",
+            "alpha3": "SRB",
+            "nome": "Sérvia",
+            "apelidos": [
+              "República da Sérvia"
+            ],
+            "capitais": [
+              {
+                "nome": "Belgrade",
+                "lat": 44.820591,
+                "lon": 20.466045
+              }
+            ],
+            "bandeira": "rs",
+            "continente": "Europa",
+            "subregiao": "Europa Ocidental",
+            "subregiaoM49": "Southern Europe"
+          },
+          {
+            "numerico": "752",
+            "alpha2": "SE",
+            "alpha3": "SWE",
+            "nome": "Suécia",
+            "apelidos": [
+              "Reino da Suécia"
+            ],
+            "capitais": [
+              {
+                "nome": "Stockholm",
+                "lat": 59.352706,
+                "lon": 18.095389
+              }
+            ],
+            "bandeira": "se",
+            "continente": "Europa",
+            "subregiao": "Europa Ocidental",
+            "subregiaoM49": "Northern Europe"
+          },
+          {
+            "numerico": "756",
+            "alpha2": "CH",
+            "alpha3": "CHE",
+            "nome": "Suíça",
+            "apelidos": [
+              "Confederação Suíça"
+            ],
+            "capitais": [
+              {
+                "nome": "Bern",
+                "lat": 46.916683,
+                "lon": 7.466976
+              }
+            ],
+            "bandeira": "ch",
+            "continente": "Europa",
+            "subregiao": "Europa Ocidental",
+            "subregiaoM49": "Western Europe"
+          }
+        ]
+      },
+      {
+        "nome": "Europa Oriental",
+        "paises": [
+          {
+            "numerico": "112",
+            "alpha2": "BY",
+            "alpha3": "BLR",
+            "nome": "Bielorússia",
+            "apelidos": [
+              "República da Bielorrússia"
+            ],
+            "capitais": [
+              {
+                "nome": "Minsk",
+                "lat": 53.901923,
+                "lon": 27.564681
+              }
+            ],
+            "bandeira": "by",
+            "continente": "Europa",
+            "subregiao": "Europa Oriental",
+            "subregiaoM49": "Eastern Europe"
+          },
+          {
+            "numerico": "100",
+            "alpha2": "BG",
+            "alpha3": "BGR",
+            "nome": "Bulgária",
+            "apelidos": [
+              "República da Bulgária"
+            ],
+            "capitais": [
+              {
+                "nome": "Sofia",
+                "lat": 42.685295,
+                "lon": 23.314708
+              }
+            ],
+            "bandeira": "bg",
+            "continente": "Europa",
+            "subregiao": "Europa Oriental",
+            "subregiaoM49": "Eastern Europe"
+          },
+          {
+            "numerico": "203",
+            "alpha2": "CZ",
+            "alpha3": "CZE",
+            "nome": "Chéquia",
+            "apelidos": [
+              "República Checa"
+            ],
+            "capitais": [
+              {
+                "nome": "Prague",
+                "lat": 50.085283,
+                "lon": 14.464034
+              }
+            ],
+            "bandeira": "cz",
+            "continente": "Europa",
+            "subregiao": "Europa Oriental",
+            "subregiaoM49": "Eastern Europe"
+          },
+          {
+            "numerico": "703",
+            "alpha2": "SK",
+            "alpha3": "SVK",
+            "nome": "Eslováquia",
+            "apelidos": [
+              "República Eslovaca"
+            ],
+            "capitais": [
+              {
+                "nome": "Bratislava",
+                "lat": 48.150018,
+                "lon": 17.116981
+              }
+            ],
+            "bandeira": "sk",
+            "continente": "Europa",
+            "subregiao": "Europa Oriental",
+            "subregiaoM49": "Eastern Europe"
+          },
+          {
+            "numerico": "348",
+            "alpha2": "HU",
+            "alpha3": "HUN",
+            "nome": "Hungria",
+            "apelidos": [
+              "Hungria"
+            ],
+            "capitais": [
+              {
+                "nome": "Budapest",
+                "lat": 47.501952,
+                "lon": 19.081375
+              }
+            ],
+            "bandeira": "hu",
+            "continente": "Europa",
+            "subregiao": "Europa Oriental",
+            "subregiaoM49": "Eastern Europe"
+          },
+          {
+            "numerico": "498",
+            "alpha2": "MD",
+            "alpha3": "MDA",
+            "nome": "Moldávia",
+            "apelidos": [
+              "República da Moldávia"
+            ],
+            "capitais": [
+              {
+                "nome": "Chișinău",
+                "lat": 47.005024,
+                "lon": 28.857711
+              }
+            ],
+            "bandeira": "md",
+            "continente": "Europa",
+            "subregiao": "Europa Oriental",
+            "subregiaoM49": "Eastern Europe"
+          },
+          {
+            "numerico": "616",
+            "alpha2": "PL",
+            "alpha3": "POL",
+            "nome": "Polónia",
+            "apelidos": [
+              "República da Polónia"
+            ],
+            "capitais": [
+              {
+                "nome": "Warsaw",
+                "lat": 52.251947,
+                "lon": 20.998054
+              }
+            ],
+            "bandeira": "pl",
+            "continente": "Europa",
+            "subregiao": "Europa Oriental",
+            "subregiaoM49": "Eastern Europe"
+          },
+          {
+            "numerico": "642",
+            "alpha2": "RO",
+            "alpha3": "ROU",
+            "nome": "Roménia",
+            "apelidos": [
+              "Romênia"
+            ],
+            "capitais": [
+              {
+                "nome": "Bucharest",
+                "lat": 44.435318,
+                "lon": 26.098001
+              }
+            ],
+            "bandeira": "ro",
+            "continente": "Europa",
+            "subregiao": "Europa Oriental",
+            "subregiaoM49": "Eastern Europe"
+          },
+          {
+            "numerico": "643",
+            "alpha2": "RU",
+            "alpha3": "RUS",
+            "nome": "Rússia",
+            "apelidos": [
+              "Federação Russa"
+            ],
+            "capitais": [
+              {
+                "nome": "Moscow",
+                "lat": 55.75411,
+                "lon": 37.613577
+              }
+            ],
+            "bandeira": "ru",
+            "continente": "Europa",
+            "subregiao": "Europa Oriental",
+            "subregiaoM49": "Eastern Europe"
+          },
+          {
+            "numerico": "804",
+            "alpha2": "UA",
+            "alpha3": "UKR",
+            "nome": "Ucrânia",
+            "apelidos": [
+              "Ucrânia"
+            ],
+            "capitais": [
+              {
+                "nome": "Kyiv",
+                "lat": 50.435313,
+                "lon": 30.514682
+              }
+            ],
+            "bandeira": "ua",
+            "continente": "Europa",
+            "subregiao": "Europa Oriental",
+            "subregiaoM49": "Eastern Europe"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "continente": "Ásia",
+    "subregioes": [
+      {
+        "nome": "Ásia do Sul",
+        "paises": [
+          {
+            "numerico": "004",
+            "alpha2": "AF",
+            "alpha3": "AFG",
+            "nome": "Afeganistão",
+            "apelidos": [
+              "República Islâmica do Afeganistão"
+            ],
+            "capitais": [
+              {
+                "nome": "Kabul",
+                "lat": 34.518636,
+                "lon": 69.181314
+              }
+            ],
+            "bandeira": "af",
+            "continente": "Ásia",
+            "subregiao": "Ásia do Sul",
+            "subregiaoM49": "Southern Asia"
+          },
+          {
+            "numerico": "050",
+            "alpha2": "BD",
+            "alpha3": "BGD",
+            "nome": "Bangladesh",
+            "apelidos": [
+              "República Popular do Bangladesh"
+            ],
+            "capitais": [
+              {
+                "nome": "Dhaka",
+                "lat": 23.725006,
+                "lon": 90.406634
+              }
+            ],
+            "bandeira": "bd",
+            "continente": "Ásia",
+            "subregiao": "Ásia do Sul",
+            "subregiaoM49": "Southern Asia"
+          },
+          {
+            "numerico": "064",
+            "alpha2": "BT",
+            "alpha3": "BTN",
+            "nome": "Butão",
+            "apelidos": [
+              "Reino do Butão"
+            ],
+            "capitais": [
+              {
+                "nome": "Thimphu",
+                "lat": 27.472986,
+                "lon": 89.639014
+              }
+            ],
+            "bandeira": "bt",
+            "continente": "Ásia",
+            "subregiao": "Ásia do Sul",
+            "subregiaoM49": "Southern Asia"
+          },
+          {
+            "numerico": "356",
+            "alpha2": "IN",
+            "alpha3": "IND",
+            "nome": "Índia",
+            "apelidos": [
+              "República da Índia"
+            ],
+            "capitais": [
+              {
+                "nome": "New Delhi",
+                "lat": 28.600023,
+                "lon": 77.19998
+              }
+            ],
+            "bandeira": "in",
+            "continente": "Ásia",
+            "subregiao": "Ásia do Sul",
+            "subregiaoM49": "Southern Asia"
+          },
+          {
+            "numerico": "364",
+            "alpha2": "IR",
+            "alpha3": "IRN",
+            "nome": "Irão",
+            "apelidos": [
+              "República Islâmica do Irã"
+            ],
+            "capitais": [
+              {
+                "nome": "Tehran",
+                "lat": 35.673889,
+                "lon": 51.422398
+              }
+            ],
+            "bandeira": "ir",
+            "continente": "Ásia",
+            "subregiao": "Ásia do Sul",
+            "subregiaoM49": "Southern Asia"
+          },
+          {
+            "numerico": "462",
+            "alpha2": "MV",
+            "alpha3": "MDV",
+            "nome": "Maldivas",
+            "apelidos": [
+              "República das Maldivas"
+            ],
+            "capitais": [
+              {
+                "nome": "Malé",
+                "lat": 4.166708,
+                "lon": 73.499948
+              }
+            ],
+            "bandeira": "mv",
+            "continente": "Ásia",
+            "subregiao": "Ásia do Sul",
+            "subregiaoM49": "Southern Asia"
+          },
+          {
+            "numerico": "524",
+            "alpha2": "NP",
+            "alpha3": "NPL",
+            "nome": "Nepal",
+            "apelidos": [
+              "República Democrática Federal do Nepal"
+            ],
+            "capitais": [
+              {
+                "nome": "Kathmandu",
+                "lat": 27.718638,
+                "lon": 85.314696
+              }
+            ],
+            "bandeira": "np",
+            "continente": "Ásia",
+            "subregiao": "Ásia do Sul",
+            "subregiaoM49": "Southern Asia"
+          },
+          {
+            "numerico": "586",
+            "alpha2": "PK",
+            "alpha3": "PAK",
+            "nome": "Paquistão",
+            "apelidos": [
+              "República Islâmica do Paquistão"
+            ],
+            "capitais": [
+              {
+                "nome": "Islamabad",
+                "lat": 33.701942,
+                "lon": 73.164689
+              }
+            ],
+            "bandeira": "pk",
+            "continente": "Ásia",
+            "subregiao": "Ásia do Sul",
+            "subregiaoM49": "Southern Asia"
+          },
+          {
+            "numerico": "144",
+            "alpha2": "LK",
+            "alpha3": "LKA",
+            "nome": "Sri Lanka",
+            "apelidos": [
+              "República Democrática Socialista do Sri Lanka"
+            ],
+            "capitais": [
+              {
+                "nome": "Colombo",
+                "lat": 6.931966,
+                "lon": 79.857751
+              }
+            ],
+            "bandeira": "lk",
+            "continente": "Ásia",
+            "subregiao": "Ásia do Sul",
+            "subregiaoM49": "Southern Asia"
+          }
+        ]
+      },
+      {
+        "nome": "Ásia Ocidental",
+        "paises": [
+          {
+            "numerico": "682",
+            "alpha2": "SA",
+            "alpha3": "SAU",
+            "nome": "Arábia Saudita",
+            "apelidos": [
+              "Reino da Arábia Saudita"
+            ],
+            "capitais": [
+              {
+                "nome": "Riyadh",
+                "lat": 24.642779,
+                "lon": 46.770796
+              }
+            ],
+            "bandeira": "sa",
+            "continente": "Ásia",
+            "subregiao": "Ásia Ocidental",
+            "subregiaoM49": "Western Asia"
+          },
+          {
+            "numerico": "051",
+            "alpha2": "AM",
+            "alpha3": "ARM",
+            "nome": "Arménia",
+            "apelidos": [
+              "República da Arménia"
+            ],
+            "capitais": [
+              {
+                "nome": "Yerevan",
+                "lat": 40.183097,
+                "lon": 44.511606
+              }
+            ],
+            "bandeira": "am",
+            "continente": "Ásia",
+            "subregiao": "Ásia Ocidental",
+            "subregiaoM49": "Western Asia"
+          },
+          {
+            "numerico": "031",
+            "alpha2": "AZ",
+            "alpha3": "AZE",
+            "nome": "Azerbeijão",
+            "apelidos": [
+              "República do Azerbaijão"
+            ],
+            "capitais": [
+              {
+                "nome": "Baku",
+                "lat": 40.397218,
+                "lon": 49.860271
+              }
+            ],
+            "bandeira": "az",
+            "continente": "Ásia",
+            "subregiao": "Ásia Ocidental",
+            "subregiaoM49": "Western Asia"
+          },
+          {
+            "numerico": "048",
+            "alpha2": "BH",
+            "alpha3": "BHR",
+            "nome": "Bahrein",
+            "apelidos": [
+              "Reino do Bahrein"
+            ],
+            "capitais": [
+              {
+                "nome": "Manama",
+                "lat": 26.236136,
+                "lon": 50.583052
+              }
+            ],
+            "bandeira": "bh",
+            "continente": "Ásia",
+            "subregiao": "Ásia Ocidental",
+            "subregiaoM49": "Western Asia"
+          },
+          {
+            "numerico": "634",
+            "alpha2": "QA",
+            "alpha3": "QAT",
+            "nome": "Catar",
+            "apelidos": [
+              "Estado do Qatar"
+            ],
+            "capitais": [
+              {
+                "nome": "Doha",
+                "lat": 25.286556,
+                "lon": 51.532968
+              }
+            ],
+            "bandeira": "qa",
+            "continente": "Ásia",
+            "subregiao": "Ásia Ocidental",
+            "subregiaoM49": "Western Asia"
+          },
+          {
+            "numerico": "196",
+            "alpha2": "CY",
+            "alpha3": "CYP",
+            "nome": "Chipre",
+            "apelidos": [
+              "República de Chipre"
+            ],
+            "capitais": [
+              {
+                "nome": "Nicosia",
+                "lat": 35.166677,
+                "lon": 33.366635
+              }
+            ],
+            "bandeira": "cy",
+            "continente": "Ásia",
+            "subregiao": "Ásia Ocidental",
+            "subregiaoM49": "Western Asia"
+          },
+          {
+            "numerico": "784",
+            "alpha2": "AE",
+            "alpha3": "ARE",
+            "nome": "Emirados Árabes Unidos",
+            "apelidos": [
+              "Emirados Árabes Unidos"
+            ],
+            "capitais": [
+              {
+                "nome": "Abu Dhabi",
+                "lat": 24.466684,
+                "lon": 54.366593
+              }
+            ],
+            "bandeira": "ae",
+            "continente": "Ásia",
+            "subregiao": "Ásia Ocidental",
+            "subregiaoM49": "Western Asia"
+          },
+          {
+            "numerico": "268",
+            "alpha2": "GE",
+            "alpha3": "GEO",
+            "nome": "Geórgia",
+            "apelidos": [
+              "Georgia"
+            ],
+            "capitais": [
+              {
+                "nome": "Tbilisi",
+                "lat": 41.726956,
+                "lon": 44.78885
+              }
+            ],
+            "bandeira": "ge",
+            "continente": "Ásia",
+            "subregiao": "Ásia Ocidental",
+            "subregiaoM49": "Western Asia"
+          },
+          {
+            "numerico": "887",
+            "alpha2": "YE",
+            "alpha3": "YEM",
+            "nome": "Iémen",
+            "apelidos": [
+              "República do Iêmen"
+            ],
+            "capitais": [
+              {
+                "nome": "Sanaa",
+                "lat": 15.356679,
+                "lon": 44.204648
+              }
+            ],
+            "bandeira": "ye",
+            "continente": "Ásia",
+            "subregiao": "Ásia Ocidental",
+            "subregiaoM49": "Western Asia"
+          },
+          {
+            "numerico": "368",
+            "alpha2": "IQ",
+            "alpha3": "IRQ",
+            "nome": "Iraque",
+            "apelidos": [
+              "República do Iraque"
+            ],
+            "capitais": [
+              {
+                "nome": "Baghdad",
+                "lat": 33.340594,
+                "lon": 44.391923
+              }
+            ],
+            "bandeira": "iq",
+            "continente": "Ásia",
+            "subregiao": "Ásia Ocidental",
+            "subregiaoM49": "Western Asia"
+          },
+          {
+            "numerico": "376",
+            "alpha2": "IL",
+            "alpha3": "ISR",
+            "nome": "Israel",
+            "apelidos": [
+              "Estado de Israel"
+            ],
+            "capitais": [
+              {
+                "nome": "Jerusalem",
+                "lat": 31.778408,
+                "lon": 35.206626
+              }
+            ],
+            "bandeira": "il",
+            "continente": "Ásia",
+            "subregiao": "Ásia Ocidental",
+            "subregiaoM49": "Western Asia"
+          },
+          {
+            "numerico": "400",
+            "alpha2": "JO",
+            "alpha3": "JOR",
+            "nome": "Jordânia",
+            "apelidos": [
+              "Reino Hachemita da Jordânia"
+            ],
+            "capitais": [
+              {
+                "nome": "Amman",
+                "lat": 31.951971,
+                "lon": 35.931354
+              }
+            ],
+            "bandeira": "jo",
+            "continente": "Ásia",
+            "subregiao": "Ásia Ocidental",
+            "subregiaoM49": "Western Asia"
+          },
+          {
+            "numerico": "414",
+            "alpha2": "KW",
+            "alpha3": "KWT",
+            "nome": "Kuwait",
+            "apelidos": [
+              "Estado do Kuwait"
+            ],
+            "capitais": [
+              {
+                "nome": "Kuwait City",
+                "lat": 29.371664,
+                "lon": 47.976355
+              }
+            ],
+            "bandeira": "kw",
+            "continente": "Ásia",
+            "subregiao": "Ásia Ocidental",
+            "subregiaoM49": "Western Asia"
+          },
+          {
+            "numerico": "422",
+            "alpha2": "LB",
+            "alpha3": "LBN",
+            "nome": "Líbano",
+            "apelidos": [
+              "República Libanesa"
+            ],
+            "capitais": [
+              {
+                "nome": "Beirut",
+                "lat": 33.873921,
+                "lon": 35.507762
+              }
+            ],
+            "bandeira": "lb",
+            "continente": "Ásia",
+            "subregiao": "Ásia Ocidental",
+            "subregiaoM49": "Western Asia"
+          },
+          {
+            "numerico": "512",
+            "alpha2": "OM",
+            "alpha3": "OMN",
+            "nome": "Omã",
+            "apelidos": [
+              "Sultanato de Omã"
+            ],
+            "capitais": [
+              {
+                "nome": "Muscat",
+                "lat": 23.613325,
+                "lon": 58.593312
+              }
+            ],
+            "bandeira": "om",
+            "continente": "Ásia",
+            "subregiao": "Ásia Ocidental",
+            "subregiaoM49": "Western Asia"
+          },
+          {
+            "numerico": "275",
+            "alpha2": "PS",
+            "alpha3": "PSE",
+            "nome": "Palestina",
+            "apelidos": [
+              "Estado da Palestina"
+            ],
+            "capitais": [],
+            "bandeira": "ps",
+            "continente": "Ásia",
+            "subregiao": "Ásia Ocidental",
+            "subregiaoM49": "Western Asia"
+          },
+          {
+            "numerico": "760",
+            "alpha2": "SY",
+            "alpha3": "SYR",
+            "nome": "Síria",
+            "apelidos": [
+              "República Árabe Síria"
+            ],
+            "capitais": [
+              {
+                "nome": "Damascus",
+                "lat": 33.50198,
+                "lon": 36.29805
+              }
+            ],
+            "bandeira": "sy",
+            "continente": "Ásia",
+            "subregiao": "Ásia Ocidental",
+            "subregiaoM49": "Western Asia"
+          },
+          {
+            "numerico": "792",
+            "alpha2": "TR",
+            "alpha3": "TUR",
+            "nome": "Turquia",
+            "apelidos": [
+              "República da Turquia"
+            ],
+            "capitais": [
+              {
+                "nome": "Ankara",
+                "lat": 39.929184,
+                "lon": 32.862446
+              }
+            ],
+            "bandeira": "tr",
+            "continente": "Ásia",
+            "subregiao": "Ásia Ocidental",
+            "subregiaoM49": "Western Asia"
+          }
+        ]
+      },
+      {
+        "nome": "Sudeste Asiático",
+        "paises": [
+          {
+            "numerico": "096",
+            "alpha2": "BN",
+            "alpha3": "BRN",
+            "nome": "Brunei",
+            "apelidos": [
+              "Nação do Brunei, Morada da Paz"
+            ],
+            "capitais": [
+              {
+                "nome": "Bandar Seri Begawan",
+                "lat": 4.883331,
+                "lon": 114.933284
+              }
+            ],
+            "bandeira": "bn",
+            "continente": "Ásia",
+            "subregiao": "Sudeste Asiático",
+            "subregiaoM49": "South-eastern Asia"
+          },
+          {
+            "numerico": "116",
+            "alpha2": "KH",
+            "alpha3": "KHM",
+            "nome": "Camboja",
+            "apelidos": [
+              "Reino do Camboja"
+            ],
+            "capitais": [
+              {
+                "nome": "Phnom Penh",
+                "lat": 11.551976,
+                "lon": 104.914689
+              }
+            ],
+            "bandeira": "kh",
+            "continente": "Ásia",
+            "subregiao": "Sudeste Asiático",
+            "subregiaoM49": "South-eastern Asia"
+          },
+          {
+            "numerico": "608",
+            "alpha2": "PH",
+            "alpha3": "PHL",
+            "nome": "Filipinas",
+            "apelidos": [
+              "República das Filipinas"
+            ],
+            "capitais": [
+              {
+                "nome": "Manila",
+                "lat": 14.606105,
+                "lon": 120.980271
+              }
+            ],
+            "bandeira": "ph",
+            "continente": "Ásia",
+            "subregiao": "Sudeste Asiático",
+            "subregiaoM49": "South-eastern Asia"
+          },
+          {
+            "numerico": "360",
+            "alpha2": "ID",
+            "alpha3": "IDN",
+            "nome": "Indonésia",
+            "apelidos": [
+              "República da Indonésia"
+            ],
+            "capitais": [
+              {
+                "nome": "Jakarta",
+                "lat": -6.172472,
+                "lon": 106.827492
+              }
+            ],
+            "bandeira": "id",
+            "continente": "Ásia",
+            "subregiao": "Sudeste Asiático",
+            "subregiaoM49": "South-eastern Asia"
+          },
+          {
+            "numerico": "418",
+            "alpha2": "LA",
+            "alpha3": "LAO",
+            "nome": "Laos",
+            "apelidos": [
+              "Laos, República Democrática"
+            ],
+            "capitais": [
+              {
+                "nome": "Vientiane",
+                "lat": 17.966693,
+                "lon": 102.59998
+              }
+            ],
+            "bandeira": "la",
+            "continente": "Ásia",
+            "subregiao": "Sudeste Asiático",
+            "subregiaoM49": "South-eastern Asia"
+          },
+          {
+            "numerico": "458",
+            "alpha2": "MY",
+            "alpha3": "MYS",
+            "nome": "Malásia",
+            "apelidos": [
+              "Malásia"
+            ],
+            "capitais": [
+              {
+                "nome": "Kuala Lumpur",
+                "lat": 3.168612,
+                "lon": 101.698037
+              }
+            ],
+            "bandeira": "my",
+            "continente": "Ásia",
+            "subregiao": "Sudeste Asiático",
+            "subregiaoM49": "South-eastern Asia"
+          },
+          {
+            "numerico": "104",
+            "alpha2": "MM",
+            "alpha3": "MMR",
+            "nome": "Myanmar",
+            "apelidos": [
+              "República da União de Myanmar"
+            ],
+            "capitais": [
+              {
+                "nome": "Naypyidaw",
+                "lat": 19.768503,
+                "lon": 96.116673
+              },
+              {
+                "nome": "Yangon",
+                "lat": 16.7853,
+                "lon": 96.164732
+              }
+            ],
+            "bandeira": "mm",
+            "continente": "Ásia",
+            "subregiao": "Sudeste Asiático",
+            "subregiaoM49": "South-eastern Asia"
+          },
+          {
+            "numerico": "702",
+            "alpha2": "SG",
+            "alpha3": "SGP",
+            "nome": "Singapura",
+            "apelidos": [
+              "República de Singapura"
+            ],
+            "capitais": [
+              {
+                "nome": "Singapore",
+                "lat": 1.294979,
+                "lon": 103.853875
+              }
+            ],
+            "bandeira": "sg",
+            "continente": "Ásia",
+            "subregiao": "Sudeste Asiático",
+            "subregiaoM49": "South-eastern Asia"
+          },
+          {
+            "numerico": "764",
+            "alpha2": "TH",
+            "alpha3": "THA",
+            "nome": "Tailândia",
+            "apelidos": [
+              "Reino da Tailândia"
+            ],
+            "capitais": [
+              {
+                "nome": "Bangkok",
+                "lat": 13.751945,
+                "lon": 100.514699
+              }
+            ],
+            "bandeira": "th",
+            "continente": "Ásia",
+            "subregiao": "Sudeste Asiático",
+            "subregiaoM49": "South-eastern Asia"
+          },
+          {
+            "numerico": "626",
+            "alpha2": "TL",
+            "alpha3": "TLS",
+            "nome": "Timor-Leste",
+            "apelidos": [
+              "República Democrática de Timor-Leste"
+            ],
+            "capitais": [
+              {
+                "nome": "Dili",
+                "lat": -8.559388,
+                "lon": 125.579456
+              }
+            ],
+            "bandeira": "tl",
+            "continente": "Ásia",
+            "subregiao": "Sudeste Asiático",
+            "subregiaoM49": "South-eastern Asia"
+          },
+          {
+            "numerico": "704",
+            "alpha2": "VN",
+            "alpha3": "VNM",
+            "nome": "Vietname",
+            "apelidos": [
+              "República Socialista do Vietname"
+            ],
+            "capitais": [
+              {
+                "nome": "Hanoi",
+                "lat": 21.035273,
+                "lon": 105.848068
+              }
+            ],
+            "bandeira": "vn",
+            "continente": "Ásia",
+            "subregiao": "Sudeste Asiático",
+            "subregiaoM49": "South-eastern Asia"
+          }
+        ]
+      },
+      {
+        "nome": "Ásia Oriental",
+        "paises": [
+          {
+            "numerico": "156",
+            "alpha2": "CN",
+            "alpha3": "CHN",
+            "nome": "China",
+            "apelidos": [
+              "República Popular da China"
+            ],
+            "capitais": [
+              {
+                "nome": "Beijing",
+                "lat": 39.930838,
+                "lon": 116.38634
+              }
+            ],
+            "bandeira": "cn",
+            "continente": "Ásia",
+            "subregiao": "Ásia Oriental",
+            "subregiaoM49": "Eastern Asia"
+          },
+          {
+            "numerico": "408",
+            "alpha2": "KP",
+            "alpha3": "PRK",
+            "nome": "Coreia do Norte",
+            "apelidos": [
+              "República Popular Democrática da Coreia"
+            ],
+            "capitais": [
+              {
+                "nome": "Pyongyang",
+                "lat": 39.021385,
+                "lon": 125.752745
+              }
+            ],
+            "bandeira": "kp",
+            "continente": "Ásia",
+            "subregiao": "Ásia Oriental",
+            "subregiaoM49": "Eastern Asia"
+          },
+          {
+            "numerico": "410",
+            "alpha2": "KR",
+            "alpha3": "KOR",
+            "nome": "Coreia do Sul",
+            "apelidos": [
+              "República da Coreia"
+            ],
+            "capitais": [
+              {
+                "nome": "Seoul",
+                "lat": 37.568295,
+                "lon": 126.997785
+              }
+            ],
+            "bandeira": "kr",
+            "continente": "Ásia",
+            "subregiao": "Ásia Oriental",
+            "subregiaoM49": "Eastern Asia"
+          },
+          {
+            "numerico": "392",
+            "alpha2": "JP",
+            "alpha3": "JPN",
+            "nome": "Japão",
+            "apelidos": [
+              "Japão"
+            ],
+            "capitais": [
+              {
+                "nome": "Tokyo",
+                "lat": 35.686963,
+                "lon": 139.749462
+              }
+            ],
+            "bandeira": "jp",
+            "continente": "Ásia",
+            "subregiao": "Ásia Oriental",
+            "subregiaoM49": "Eastern Asia"
+          },
+          {
+            "numerico": "496",
+            "alpha2": "MN",
+            "alpha3": "MNG",
+            "nome": "Mongólia",
+            "apelidos": [
+              "Mongólia"
+            ],
+            "capitais": [
+              {
+                "nome": "Ulaanbaatar",
+                "lat": 47.918619,
+                "lon": 106.91467
+              }
+            ],
+            "bandeira": "mn",
+            "continente": "Ásia",
+            "subregiao": "Ásia Oriental",
+            "subregiaoM49": "Eastern Asia"
+          }
+        ]
+      },
+      {
+        "nome": "Ásia Central",
+        "paises": [
+          {
+            "numerico": "398",
+            "alpha2": "KZ",
+            "alpha3": "KAZ",
+            "nome": "Cazaquistão",
+            "apelidos": [
+              "República do Cazaquistão"
+            ],
+            "capitais": [
+              {
+                "nome": "Nur-Sultan",
+                "lat": 51.181125,
+                "lon": 71.427774
+              }
+            ],
+            "bandeira": "kz",
+            "continente": "Ásia",
+            "subregiao": "Ásia Central",
+            "subregiaoM49": "Central Asia"
+          },
+          {
+            "numerico": "417",
+            "alpha2": "KG",
+            "alpha3": "KGZ",
+            "nome": "Quirguistão",
+            "apelidos": [
+              "República do Quirguistão"
+            ],
+            "capitais": [
+              {
+                "nome": "Bishkek",
+                "lat": 42.875025,
+                "lon": 74.583258
+              }
+            ],
+            "bandeira": "kg",
+            "continente": "Ásia",
+            "subregiao": "Ásia Central",
+            "subregiaoM49": "Central Asia"
+          },
+          {
+            "numerico": "762",
+            "alpha2": "TJ",
+            "alpha3": "TJK",
+            "nome": "Tajiquistão",
+            "apelidos": [
+              "República do Tajiquistão"
+            ],
+            "capitais": [
+              {
+                "nome": "Dushanbe",
+                "lat": 38.560035,
+                "lon": 68.773879
+              }
+            ],
+            "bandeira": "tj",
+            "continente": "Ásia",
+            "subregiao": "Ásia Central",
+            "subregiaoM49": "Central Asia"
+          },
+          {
+            "numerico": "795",
+            "alpha2": "TM",
+            "alpha3": "TKM",
+            "nome": "Turquemenistão",
+            "apelidos": [
+              "Turcomenistão"
+            ],
+            "capitais": [
+              {
+                "nome": "Ashgabat",
+                "lat": 37.949995,
+                "lon": 58.383299
+              }
+            ],
+            "bandeira": "tm",
+            "continente": "Ásia",
+            "subregiao": "Ásia Central",
+            "subregiaoM49": "Central Asia"
+          },
+          {
+            "numerico": "860",
+            "alpha2": "UZ",
+            "alpha3": "UZB",
+            "nome": "Uzbequistão",
+            "apelidos": [
+              "República do Usbequistão"
+            ],
+            "capitais": [
+              {
+                "nome": "Tashkent",
+                "lat": 41.313648,
+                "lon": 69.292987
+              }
+            ],
+            "bandeira": "uz",
+            "continente": "Ásia",
+            "subregiao": "Ásia Central",
+            "subregiaoM49": "Central Asia"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "continente": "África",
+    "subregioes": [
+      {
+        "nome": "África (do centro ao norte)",
+        "paises": [
+          {
+            "numerico": "024",
+            "alpha2": "AO",
+            "alpha3": "AGO",
+            "nome": "Angola",
+            "apelidos": [
+              "República de Angola"
+            ],
+            "capitais": [
+              {
+                "nome": "Luanda",
+                "lat": -8.83634,
+                "lon": 13.232481
+              }
+            ],
+            "bandeira": "ao",
+            "continente": "África",
+            "subregiao": "África (do centro ao norte)",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "012",
+            "alpha2": "DZ",
+            "alpha3": "DZA",
+            "nome": "Argélia",
+            "apelidos": [
+              "República Argelina Democrática e Popular"
+            ],
+            "capitais": [
+              {
+                "nome": "Algiers",
+                "lat": 36.765011,
+                "lon": 3.048607
+              }
+            ],
+            "bandeira": "dz",
+            "continente": "África",
+            "subregiao": "África (do centro ao norte)",
+            "subregiaoM49": "Northern Africa"
+          },
+          {
+            "numerico": "204",
+            "alpha2": "BJ",
+            "alpha3": "BEN",
+            "nome": "Benin",
+            "apelidos": [
+              "República do Benin"
+            ],
+            "capitais": [
+              {
+                "nome": "Cotonou",
+                "lat": 6.401954,
+                "lon": 2.518045
+              }
+            ],
+            "bandeira": "bj",
+            "continente": "África",
+            "subregiao": "África (do centro ao norte)",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "854",
+            "alpha2": "BF",
+            "alpha3": "BFA",
+            "nome": "Burkina Faso",
+            "apelidos": [
+              "Burkina Faso"
+            ],
+            "capitais": [
+              {
+                "nome": "Ouagadougou",
+                "lat": 12.372262,
+                "lon": -1.52667
+              }
+            ],
+            "bandeira": "bf",
+            "continente": "África",
+            "subregiao": "África (do centro ao norte)",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "132",
+            "alpha2": "CV",
+            "alpha3": "CPV",
+            "nome": "Cabo Verde",
+            "apelidos": [
+              "República de Cabo Verde"
+            ],
+            "capitais": [
+              {
+                "nome": "Praia",
+                "lat": 14.916698,
+                "lon": -23.516689
+              }
+            ],
+            "bandeira": "cv",
+            "continente": "África",
+            "subregiao": "África (do centro ao norte)",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "120",
+            "alpha2": "CM",
+            "alpha3": "CMR",
+            "nome": "Camarões",
+            "apelidos": [
+              "República dos Camarões"
+            ],
+            "capitais": [
+              {
+                "nome": "Yaoundé",
+                "lat": 3.868647,
+                "lon": 11.514705
+              }
+            ],
+            "bandeira": "cm",
+            "continente": "África",
+            "subregiao": "África (do centro ao norte)",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "148",
+            "alpha2": "TD",
+            "alpha3": "TCD",
+            "nome": "Chade",
+            "apelidos": [
+              "República do Chade"
+            ],
+            "capitais": [
+              {
+                "nome": "N'Djamena",
+                "lat": 12.115042,
+                "lon": 15.047203
+              }
+            ],
+            "bandeira": "td",
+            "continente": "África",
+            "subregiao": "África (do centro ao norte)",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "178",
+            "alpha2": "CG",
+            "alpha3": "COG",
+            "nome": "Congo",
+            "apelidos": [
+              "República do Congo"
+            ],
+            "capitais": [
+              {
+                "nome": "Brazzaville",
+                "lat": -4.25724,
+                "lon": 15.282744
+              }
+            ],
+            "bandeira": "cg",
+            "continente": "África",
+            "subregiao": "África (do centro ao norte)",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "384",
+            "alpha2": "CI",
+            "alpha3": "CIV",
+            "nome": "Costa do Marfim",
+            "apelidos": [
+              "República da Côte d'Ivoire"
+            ],
+            "capitais": [
+              {
+                "nome": "Yamoussoukro",
+                "lat": 6.818381,
+                "lon": -5.275503
+              },
+              {
+                "nome": "Abidjan",
+                "lat": 5.321943,
+                "lon": -4.041994
+              }
+            ],
+            "bandeira": "ci",
+            "continente": "África",
+            "subregiao": "África (do centro ao norte)",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "818",
+            "alpha2": "EG",
+            "alpha3": "EGY",
+            "nome": "Egito",
+            "apelidos": [
+              "República Árabe do Egipto"
+            ],
+            "capitais": [
+              {
+                "nome": "Cairo",
+                "lat": 30.051906,
+                "lon": 31.248022
+              }
+            ],
+            "bandeira": "eg",
+            "continente": "África",
+            "subregiao": "África (do centro ao norte)",
+            "subregiaoM49": "Northern Africa"
+          },
+          {
+            "numerico": "266",
+            "alpha2": "GA",
+            "alpha3": "GAB",
+            "nome": "Gabão",
+            "apelidos": [
+              "República do Gabão"
+            ],
+            "capitais": [
+              {
+                "nome": "Libreville",
+                "lat": 0.385389,
+                "lon": 9.457965
+              }
+            ],
+            "bandeira": "ga",
+            "continente": "África",
+            "subregiao": "África (do centro ao norte)",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "270",
+            "alpha2": "GM",
+            "alpha3": "GMB",
+            "nome": "Gâmbia",
+            "apelidos": [
+              "República da Gâmbia"
+            ],
+            "capitais": [
+              {
+                "nome": "Banjul",
+                "lat": 13.453877,
+                "lon": -16.591702
+              }
+            ],
+            "bandeira": "gm",
+            "continente": "África",
+            "subregiao": "África (do centro ao norte)",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "288",
+            "alpha2": "GH",
+            "alpha3": "GHA",
+            "nome": "Gana",
+            "apelidos": [
+              "República do Gana"
+            ],
+            "capitais": [
+              {
+                "nome": "Accra",
+                "lat": 5.551981,
+                "lon": -0.218662
+              }
+            ],
+            "bandeira": "gh",
+            "continente": "África",
+            "subregiao": "África (do centro ao norte)",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "324",
+            "alpha2": "GN",
+            "alpha3": "GIN",
+            "nome": "Guiné",
+            "apelidos": [
+              "República da Guiné"
+            ],
+            "capitais": [
+              {
+                "nome": "Conakry",
+                "lat": 9.533469,
+                "lon": -13.682181
+              }
+            ],
+            "bandeira": "gn",
+            "continente": "África",
+            "subregiao": "África (do centro ao norte)",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "226",
+            "alpha2": "GQ",
+            "alpha3": "GNQ",
+            "nome": "Guiné Equatorial",
+            "apelidos": [
+              "República da Guiné Equatorial"
+            ],
+            "capitais": [
+              {
+                "nome": "Malabo",
+                "lat": 3.750015,
+                "lon": 8.783278
+              }
+            ],
+            "bandeira": "gq",
+            "continente": "África",
+            "subregiao": "África (do centro ao norte)",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "624",
+            "alpha2": "GW",
+            "alpha3": "GNB",
+            "nome": "Guiné-Bissau",
+            "apelidos": [
+              "República da Guiné-Bissau"
+            ],
+            "capitais": [
+              {
+                "nome": "Bissau",
+                "lat": 11.865024,
+                "lon": -15.598361
+              }
+            ],
+            "bandeira": "gw",
+            "continente": "África",
+            "subregiao": "África (do centro ao norte)",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "430",
+            "alpha2": "LR",
+            "alpha3": "LBR",
+            "nome": "Libéria",
+            "apelidos": [
+              "República da Libéria"
+            ],
+            "capitais": [
+              {
+                "nome": "Monrovia",
+                "lat": 6.314582,
+                "lon": -10.79966
+              }
+            ],
+            "bandeira": "lr",
+            "continente": "África",
+            "subregiao": "África (do centro ao norte)",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "434",
+            "alpha2": "LY",
+            "alpha3": "LBY",
+            "nome": "Líbia",
+            "apelidos": [
+              "Estado da Líbia"
+            ],
+            "capitais": [
+              {
+                "nome": "Tripoli",
+                "lat": 32.8925,
+                "lon": 13.180012
+              }
+            ],
+            "bandeira": "ly",
+            "continente": "África",
+            "subregiao": "África (do centro ao norte)",
+            "subregiaoM49": "Northern Africa"
+          },
+          {
+            "numerico": "466",
+            "alpha2": "ML",
+            "alpha3": "MLI",
+            "nome": "Mali",
+            "apelidos": [
+              "República do Mali"
+            ],
+            "capitais": [
+              {
+                "nome": "Bamako",
+                "lat": 12.651961,
+                "lon": -8.001985
+              }
+            ],
+            "bandeira": "ml",
+            "continente": "África",
+            "subregiao": "África (do centro ao norte)",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "504",
+            "alpha2": "MA",
+            "alpha3": "MAR",
+            "nome": "Marrocos",
+            "apelidos": [
+              "Reino de Marrocos"
+            ],
+            "capitais": [
+              {
+                "nome": "Rabat",
+                "lat": 34.025307,
+                "lon": -6.836408
+              }
+            ],
+            "bandeira": "ma",
+            "continente": "África",
+            "subregiao": "África (do centro ao norte)",
+            "subregiaoM49": "Northern Africa"
+          },
+          {
+            "numerico": "478",
+            "alpha2": "MR",
+            "alpha3": "MRT",
+            "nome": "Mauritânia",
+            "apelidos": [
+              "República Islâmica da Mauritânia"
+            ],
+            "capitais": [
+              {
+                "nome": "Nouakchott",
+                "lat": 18.086427,
+                "lon": -15.97534
+              }
+            ],
+            "bandeira": "mr",
+            "continente": "África",
+            "subregiao": "África (do centro ao norte)",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "562",
+            "alpha2": "NE",
+            "alpha3": "NER",
+            "nome": "Níger",
+            "apelidos": [
+              "República do Níger"
+            ],
+            "capitais": [
+              {
+                "nome": "Niamey",
+                "lat": 13.518652,
+                "lon": 2.11471
+              }
+            ],
+            "bandeira": "ne",
+            "continente": "África",
+            "subregiao": "África (do centro ao norte)",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "566",
+            "alpha2": "NG",
+            "alpha3": "NGA",
+            "nome": "Nigéria",
+            "apelidos": [
+              "República Federal da Nigéria"
+            ],
+            "capitais": [
+              {
+                "nome": "Abuja",
+                "lat": 9.085279,
+                "lon": 7.531382
+              }
+            ],
+            "bandeira": "ng",
+            "continente": "África",
+            "subregiao": "África (do centro ao norte)",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "140",
+            "alpha2": "CF",
+            "alpha3": "CAF",
+            "nome": "República Centro-Africana",
+            "apelidos": [
+              "República Centro-Africano"
+            ],
+            "capitais": [
+              {
+                "nome": "Bangui",
+                "lat": 4.366644,
+                "lon": 18.558288
+              }
+            ],
+            "bandeira": "cf",
+            "continente": "África",
+            "subregiao": "África (do centro ao norte)",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "180",
+            "alpha2": "CD",
+            "alpha3": "COD",
+            "nome": "República Democrática do Congo",
+            "apelidos": [
+              "República Democrática do Congo"
+            ],
+            "capitais": [
+              {
+                "nome": "Kinshasa",
+                "lat": -4.327778,
+                "lon": 15.313026
+              }
+            ],
+            "bandeira": "cd",
+            "continente": "África",
+            "subregiao": "África (do centro ao norte)",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "678",
+            "alpha2": "ST",
+            "alpha3": "STP",
+            "nome": "São Tomé e Príncipe",
+            "apelidos": [
+              "República Democrática de São Tomé e Príncipe"
+            ],
+            "capitais": [
+              {
+                "nome": "São Tomé",
+                "lat": 0.333402,
+                "lon": 6.733325
+              }
+            ],
+            "bandeira": "st",
+            "continente": "África",
+            "subregiao": "África (do centro ao norte)",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "686",
+            "alpha2": "SN",
+            "alpha3": "SEN",
+            "nome": "Senegal",
+            "apelidos": [
+              "República do Senegal"
+            ],
+            "capitais": [
+              {
+                "nome": "Dakar",
+                "lat": 14.717778,
+                "lon": -17.475076
+              }
+            ],
+            "bandeira": "sn",
+            "continente": "África",
+            "subregiao": "África (do centro ao norte)",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "694",
+            "alpha2": "SL",
+            "alpha3": "SLE",
+            "nome": "Serra Leoa",
+            "apelidos": [
+              "República da Serra Leoa"
+            ],
+            "capitais": [
+              {
+                "nome": "Freetown",
+                "lat": 8.471957,
+                "lon": -13.236162
+              }
+            ],
+            "bandeira": "sl",
+            "continente": "África",
+            "subregiao": "África (do centro ao norte)",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "729",
+            "alpha2": "SD",
+            "alpha3": "SDN",
+            "nome": "Sudão",
+            "apelidos": [
+              "República do Sudão"
+            ],
+            "capitais": [
+              {
+                "nome": "Khartoum",
+                "lat": 15.590024,
+                "lon": 32.532233
+              }
+            ],
+            "bandeira": "sd",
+            "continente": "África",
+            "subregiao": "África (do centro ao norte)",
+            "subregiaoM49": "Northern Africa"
+          },
+          {
+            "numerico": "768",
+            "alpha2": "TG",
+            "alpha3": "TGO",
+            "nome": "Togo",
+            "apelidos": [
+              "República do Togo"
+            ],
+            "capitais": [
+              {
+                "nome": "Lomé",
+                "lat": 6.133883,
+                "lon": 1.220811
+              }
+            ],
+            "bandeira": "tg",
+            "continente": "África",
+            "subregiao": "África (do centro ao norte)",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "788",
+            "alpha2": "TN",
+            "alpha3": "TUN",
+            "nome": "Tunísia",
+            "apelidos": [
+              "República da Tunísia"
+            ],
+            "capitais": [
+              {
+                "nome": "Tunis",
+                "lat": 36.802778,
+                "lon": 10.179678
+              }
+            ],
+            "bandeira": "tn",
+            "continente": "África",
+            "subregiao": "África (do centro ao norte)",
+            "subregiaoM49": "Northern Africa"
+          }
+        ]
+      },
+      {
+        "nome": "África (do centro ao sul)",
+        "paises": [
+          {
+            "numerico": "710",
+            "alpha2": "ZA",
+            "alpha3": "ZAF",
+            "nome": "África do Sul",
+            "apelidos": [
+              "República da África do Sul"
+            ],
+            "capitais": [
+              {
+                "nome": "Bloemfontein",
+                "lat": -29.119994,
+                "lon": 26.229913
+              },
+              {
+                "nome": "Pretoria",
+                "lat": -25.704975,
+                "lon": 28.227483
+              },
+              {
+                "nome": "Johannesburg",
+                "lat": -26.168099,
+                "lon": 28.028064
+              },
+              {
+                "nome": "Cape Town",
+                "lat": -33.918065,
+                "lon": 18.433042
+              }
+            ],
+            "bandeira": "za",
+            "continente": "África",
+            "subregiao": "África (do centro ao sul)",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "072",
+            "alpha2": "BW",
+            "alpha3": "BWA",
+            "nome": "Botswana",
+            "apelidos": [
+              "República do Botswana"
+            ],
+            "capitais": [
+              {
+                "nome": "Gaborone",
+                "lat": -24.646314,
+                "lon": 25.911948
+              }
+            ],
+            "bandeira": "bw",
+            "continente": "África",
+            "subregiao": "África (do centro ao sul)",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "108",
+            "alpha2": "BI",
+            "alpha3": "BDI",
+            "nome": "Burundi",
+            "apelidos": [
+              "República do Burundi"
+            ],
+            "capitais": [
+              {
+                "nome": "Bujumbura",
+                "lat": -3.376087,
+                "lon": 29.360006
+              }
+            ],
+            "bandeira": "bi",
+            "continente": "África",
+            "subregiao": "África (do centro ao sul)",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "174",
+            "alpha2": "KM",
+            "alpha3": "COM",
+            "nome": "Comores",
+            "apelidos": [
+              "União das Comores"
+            ],
+            "capitais": [
+              {
+                "nome": "Moroni",
+                "lat": -11.704158,
+                "lon": 43.240244
+              }
+            ],
+            "bandeira": "km",
+            "continente": "África",
+            "subregiao": "África (do centro ao sul)",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "262",
+            "alpha2": "DJ",
+            "alpha3": "DJI",
+            "nome": "Djibouti",
+            "apelidos": [
+              "República do Djibouti"
+            ],
+            "capitais": [
+              {
+                "nome": "Djibouti",
+                "lat": 11.595015,
+                "lon": 43.148002
+              }
+            ],
+            "bandeira": "dj",
+            "continente": "África",
+            "subregiao": "África (do centro ao sul)",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "232",
+            "alpha2": "ER",
+            "alpha3": "ERI",
+            "nome": "Eritreia",
+            "apelidos": [
+              "Estado da Eritreia"
+            ],
+            "capitais": [
+              {
+                "nome": "Asmara",
+                "lat": 15.333339,
+                "lon": 38.933324
+              }
+            ],
+            "bandeira": "er",
+            "continente": "África",
+            "subregiao": "África (do centro ao sul)",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "748",
+            "alpha2": "SZ",
+            "alpha3": "SWZ",
+            "nome": "Essuatíni",
+            "apelidos": [
+              "Reino de eSwatini"
+            ],
+            "capitais": [
+              {
+                "nome": "Mbabane",
+                "lat": -26.316651,
+                "lon": 31.133335
+              }
+            ],
+            "bandeira": "sz",
+            "continente": "África",
+            "subregiao": "África (do centro ao sul)",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "231",
+            "alpha2": "ET",
+            "alpha3": "ETH",
+            "nome": "Etiópia",
+            "apelidos": [
+              "República Federal Democrática da Etiópia"
+            ],
+            "capitais": [
+              {
+                "nome": "Addis Ababa",
+                "lat": 9.035256,
+                "lon": 38.698059
+              }
+            ],
+            "bandeira": "et",
+            "continente": "África",
+            "subregiao": "África (do centro ao sul)",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "426",
+            "alpha2": "LS",
+            "alpha3": "LSO",
+            "nome": "Lesoto",
+            "apelidos": [
+              "Reino do Lesoto"
+            ],
+            "capitais": [
+              {
+                "nome": "Maseru",
+                "lat": -29.316674,
+                "lon": 27.483273
+              }
+            ],
+            "bandeira": "ls",
+            "continente": "África",
+            "subregiao": "África (do centro ao sul)",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "450",
+            "alpha2": "MG",
+            "alpha3": "MDG",
+            "nome": "Madagáscar",
+            "apelidos": [
+              "República de Madagáscar"
+            ],
+            "capitais": [
+              {
+                "nome": "Antananarivo",
+                "lat": -18.914692,
+                "lon": 47.514678
+              }
+            ],
+            "bandeira": "mg",
+            "continente": "África",
+            "subregiao": "África (do centro ao sul)",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "454",
+            "alpha2": "MW",
+            "alpha3": "MWI",
+            "nome": "Malawi",
+            "apelidos": [
+              "República do Malawi"
+            ],
+            "capitais": [
+              {
+                "nome": "Lilongwe",
+                "lat": -13.983295,
+                "lon": 33.783302
+              }
+            ],
+            "bandeira": "mw",
+            "continente": "África",
+            "subregiao": "África (do centro ao sul)",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "480",
+            "alpha2": "MU",
+            "alpha3": "MUS",
+            "nome": "Maurício",
+            "apelidos": [
+              "República das Maurícias"
+            ],
+            "capitais": [
+              {
+                "nome": "Port Louis",
+                "lat": -20.166639,
+                "lon": 57.499994
+              }
+            ],
+            "bandeira": "mu",
+            "continente": "África",
+            "subregiao": "África (do centro ao sul)",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "508",
+            "alpha2": "MZ",
+            "alpha3": "MOZ",
+            "nome": "Moçambique",
+            "apelidos": [
+              "República de Moçambique"
+            ],
+            "capitais": [
+              {
+                "nome": "Maputo",
+                "lat": -25.953332,
+                "lon": 32.587217
+              }
+            ],
+            "bandeira": "mz",
+            "continente": "África",
+            "subregiao": "África (do centro ao sul)",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "516",
+            "alpha2": "NA",
+            "alpha3": "NAM",
+            "nome": "Namíbia",
+            "apelidos": [
+              "República da Namíbia"
+            ],
+            "capitais": [
+              {
+                "nome": "Windhoek",
+                "lat": -22.570006,
+                "lon": 17.083546
+              }
+            ],
+            "bandeira": "na",
+            "continente": "África",
+            "subregiao": "África (do centro ao sul)",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "404",
+            "alpha2": "KE",
+            "alpha3": "KEN",
+            "nome": "Quénia",
+            "apelidos": [
+              "República do Quénia"
+            ],
+            "capitais": [
+              {
+                "nome": "Nairobi",
+                "lat": -1.281401,
+                "lon": 36.814711
+              }
+            ],
+            "bandeira": "ke",
+            "continente": "África",
+            "subregiao": "África (do centro ao sul)",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "646",
+            "alpha2": "RW",
+            "alpha3": "RWA",
+            "nome": "Ruanda",
+            "apelidos": [
+              "República do Ruanda"
+            ],
+            "capitais": [
+              {
+                "nome": "Kigali",
+                "lat": -1.951644,
+                "lon": 30.058586
+              }
+            ],
+            "bandeira": "rw",
+            "continente": "África",
+            "subregiao": "África (do centro ao sul)",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "690",
+            "alpha2": "SC",
+            "alpha3": "SYC",
+            "nome": "Seicheles",
+            "apelidos": [
+              "República das Seychelles"
+            ],
+            "capitais": [
+              {
+                "nome": "Victoria",
+                "lat": -4.616632,
+                "lon": 55.44999
+              }
+            ],
+            "bandeira": "sc",
+            "continente": "África",
+            "subregiao": "África (do centro ao sul)",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "706",
+            "alpha2": "SO",
+            "alpha3": "SOM",
+            "nome": "Somália",
+            "apelidos": [
+              "República Federal da Somália"
+            ],
+            "capitais": [
+              {
+                "nome": "Mogadishu",
+                "lat": 2.068627,
+                "lon": 45.364732
+              }
+            ],
+            "bandeira": "so",
+            "continente": "África",
+            "subregiao": "África (do centro ao sul)",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "728",
+            "alpha2": "SS",
+            "alpha3": "SSD",
+            "nome": "Sudão do Sul",
+            "apelidos": [
+              "República do Sudão do Sul"
+            ],
+            "capitais": [
+              {
+                "nome": "Juba",
+                "lat": 4.829975,
+                "lon": 31.580026
+              }
+            ],
+            "bandeira": "ss",
+            "continente": "África",
+            "subregiao": "África (do centro ao sul)",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "834",
+            "alpha2": "TZ",
+            "alpha3": "TZA",
+            "nome": "Tanzânia",
+            "apelidos": [
+              "República Unida da Tanzânia"
+            ],
+            "capitais": [
+              {
+                "nome": "Dar es Salaam",
+                "lat": -6.798067,
+                "lon": 39.266396
+              }
+            ],
+            "bandeira": "tz",
+            "continente": "África",
+            "subregiao": "África (do centro ao sul)",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "800",
+            "alpha2": "UG",
+            "alpha3": "UGA",
+            "nome": "Uganda",
+            "apelidos": [
+              "República do Uganda"
+            ],
+            "capitais": [
+              {
+                "nome": "Kampala",
+                "lat": 0.318605,
+                "lon": 32.581378
+              }
+            ],
+            "bandeira": "ug",
+            "continente": "África",
+            "subregiao": "África (do centro ao sul)",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "894",
+            "alpha2": "ZM",
+            "alpha3": "ZMB",
+            "nome": "Zâmbia",
+            "apelidos": [
+              "República da Zâmbia"
+            ],
+            "capitais": [
+              {
+                "nome": "Lusaka",
+                "lat": -15.414698,
+                "lon": 28.281382
+              }
+            ],
+            "bandeira": "zm",
+            "continente": "África",
+            "subregiao": "África (do centro ao sul)",
+            "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "716",
+            "alpha2": "ZW",
+            "alpha3": "ZWE",
+            "nome": "Zimbabwe",
+            "apelidos": [
+              "República do Zimbabwe"
+            ],
+            "capitais": [
+              {
+                "nome": "Harare",
+                "lat": -17.815844,
+                "lon": 31.042764
+              }
+            ],
+            "bandeira": "zw",
+            "continente": "África",
+            "subregiao": "África (do centro ao sul)",
+            "subregiaoM49": "Sub-Saharan Africa"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "continente": "Américas",
+    "subregioes": [
+      {
+        "nome": "América do Sul",
+        "paises": [
+          {
+            "numerico": "032",
+            "alpha2": "AR",
+            "alpha3": "ARG",
+            "nome": "Argentina",
+            "apelidos": [
+              "República Argentina"
+            ],
+            "capitais": [
+              {
+                "nome": "Buenos Aires",
+                "lat": -34.600556,
+                "lon": -58.399477
+              }
+            ],
+            "bandeira": "ar",
+            "continente": "Américas",
+            "subregiao": "América do Sul",
+            "subregiaoM49": "Latin America and the Caribbean"
+          },
+          {
+            "numerico": "068",
+            "alpha2": "BO",
+            "alpha3": "BOL",
+            "nome": "Bolívia",
+            "apelidos": [
+              "Estado Plurinacional da Bolívia"
+            ],
+            "capitais": [
+              {
+                "nome": "Sucre",
+                "lat": -19.040971,
+                "lon": -65.259516
+              },
+              {
+                "nome": "La Paz",
+                "lat": -16.496028,
+                "lon": -68.151931
+              }
+            ],
+            "bandeira": "bo",
+            "continente": "Américas",
+            "subregiao": "América do Sul",
+            "subregiaoM49": "Latin America and the Caribbean"
+          },
+          {
+            "numerico": "076",
+            "alpha2": "BR",
+            "alpha3": "BRA",
+            "nome": "Brasil",
+            "apelidos": [
+              "República Federativa do Brasil"
+            ],
+            "capitais": [
+              {
+                "nome": "Brasília",
+                "lat": -15.781394,
+                "lon": -47.917998
+              }
+            ],
+            "bandeira": "br",
+            "continente": "Américas",
+            "subregiao": "América do Sul",
+            "subregiaoM49": "Latin America and the Caribbean"
+          },
+          {
+            "numerico": "152",
+            "alpha2": "CL",
+            "alpha3": "CHL",
+            "nome": "Chile",
+            "apelidos": [
+              "República do Chile"
+            ],
+            "capitais": [
+              {
+                "nome": "Santiago",
+                "lat": -33.448068,
+                "lon": -70.668987
+              }
+            ],
+            "bandeira": "cl",
+            "continente": "Américas",
+            "subregiao": "América do Sul",
+            "subregiaoM49": "Latin America and the Caribbean"
+          },
+          {
+            "numerico": "170",
+            "alpha2": "CO",
+            "alpha3": "COL",
+            "nome": "Colômbia",
+            "apelidos": [
+              "República da Colômbia"
+            ],
+            "capitais": [
+              {
+                "nome": "Bogota",
+                "lat": 4.598369,
+                "lon": -74.08529
+              }
+            ],
+            "bandeira": "co",
+            "continente": "Américas",
+            "subregiao": "América do Sul",
+            "subregiaoM49": "Latin America and the Caribbean"
+          },
+          {
+            "numerico": "218",
+            "alpha2": "EC",
+            "alpha3": "ECU",
+            "nome": "Equador",
+            "apelidos": [
+              "República do Equador"
+            ],
+            "capitais": [
+              {
+                "nome": "Quito",
+                "lat": -0.213042,
+                "lon": -78.501997
+              }
+            ],
+            "bandeira": "ec",
+            "continente": "Américas",
+            "subregiao": "América do Sul",
+            "subregiaoM49": "Latin America and the Caribbean"
+          },
+          {
+            "numerico": "328",
+            "alpha2": "GY",
+            "alpha3": "GUY",
+            "nome": "Guiana",
+            "apelidos": [
+              "Co -operative República da Guiana"
+            ],
+            "capitais": [
+              {
+                "nome": "Georgetown",
+                "lat": 6.801974,
+                "lon": -58.167029
+              }
+            ],
+            "bandeira": "gy",
+            "continente": "Américas",
+            "subregiao": "América do Sul",
+            "subregiaoM49": "Latin America and the Caribbean"
+          },
+          {
+            "numerico": "600",
+            "alpha2": "PY",
+            "alpha3": "PRY",
+            "nome": "Paraguai",
+            "apelidos": [
+              "República do Paraguai"
+            ],
+            "capitais": [
+              {
+                "nome": "Asunción",
+                "lat": -25.294457,
+                "lon": -57.643451
+              }
+            ],
+            "bandeira": "py",
+            "continente": "Américas",
+            "subregiao": "América do Sul",
+            "subregiaoM49": "Latin America and the Caribbean"
+          },
+          {
+            "numerico": "604",
+            "alpha2": "PE",
+            "alpha3": "PER",
+            "nome": "Perú",
+            "apelidos": [
+              "República do Peru"
+            ],
+            "capitais": [
+              {
+                "nome": "Lima",
+                "lat": -12.046067,
+                "lon": -77.052008
+              }
+            ],
+            "bandeira": "pe",
+            "continente": "Américas",
+            "subregiao": "América do Sul",
+            "subregiaoM49": "Latin America and the Caribbean"
+          },
+          {
+            "numerico": "740",
+            "alpha2": "SR",
+            "alpha3": "SUR",
+            "nome": "Suriname",
+            "apelidos": [
+              "República do Suriname"
+            ],
+            "capitais": [
+              {
+                "nome": "Paramaribo",
+                "lat": 5.83503,
+                "lon": -55.167031
+              }
+            ],
+            "bandeira": "sr",
+            "continente": "Américas",
+            "subregiao": "América do Sul",
+            "subregiaoM49": "Latin America and the Caribbean"
+          },
+          {
+            "numerico": "858",
+            "alpha2": "UY",
+            "alpha3": "URY",
+            "nome": "Uruguai",
+            "apelidos": [
+              "República Oriental do Uruguai"
+            ],
+            "capitais": [
+              {
+                "nome": "Montevideo",
+                "lat": -34.856096,
+                "lon": -56.172998
+              }
+            ],
+            "bandeira": "uy",
+            "continente": "Américas",
+            "subregiao": "América do Sul",
+            "subregiaoM49": "Latin America and the Caribbean"
+          },
+          {
+            "numerico": "862",
+            "alpha2": "VE",
+            "alpha3": "VEN",
+            "nome": "Venezuela",
+            "apelidos": [
+              "República Bolivariana da Venezuela"
+            ],
+            "capitais": [
+              {
+                "nome": "Caracas",
+                "lat": 10.502944,
+                "lon": -66.918983
+              }
+            ],
+            "bandeira": "ve",
+            "continente": "Américas",
+            "subregiao": "América do Sul",
+            "subregiaoM49": "Latin America and the Caribbean"
+          }
+        ]
+      },
+      {
+        "nome": "América Central (incl. Caribe)",
+        "paises": [
+          {
+            "numerico": "028",
+            "alpha2": "AG",
+            "alpha3": "ATG",
+            "nome": "Antígua e Barbuda",
+            "apelidos": [
+              "Antigua e Barbuda"
+            ],
+            "capitais": [
+              {
+                "nome": "Saint John's",
+                "lat": 17.118037,
+                "lon": -61.850034
+              }
+            ],
+            "bandeira": "ag",
+            "continente": "Américas",
+            "subregiao": "América Central (incl. Caribe)",
+            "subregiaoM49": "Latin America and the Caribbean"
+          },
+          {
+            "numerico": "044",
+            "alpha2": "BS",
+            "alpha3": "BHS",
+            "nome": "Bahamas",
+            "apelidos": [
+              "Comunidade das Bahamas"
+            ],
+            "capitais": [
+              {
+                "nome": "Nassau",
+                "lat": 25.08339,
+                "lon": -77.350044
+              }
+            ],
+            "bandeira": "bs",
+            "continente": "Américas",
+            "subregiao": "América Central (incl. Caribe)",
+            "subregiaoM49": "Latin America and the Caribbean"
+          },
+          {
+            "numerico": "052",
+            "alpha2": "BB",
+            "alpha3": "BRB",
+            "nome": "Barbados",
+            "apelidos": [
+              "Barbados"
+            ],
+            "capitais": [
+              {
+                "nome": "Bridgetown",
+                "lat": 13.102003,
+                "lon": -59.616527
+              }
+            ],
+            "bandeira": "bb",
+            "continente": "Américas",
+            "subregiao": "América Central (incl. Caribe)",
+            "subregiaoM49": "Latin America and the Caribbean"
+          },
+          {
+            "numerico": "084",
+            "alpha2": "BZ",
+            "alpha3": "BLZ",
+            "nome": "Belize",
+            "apelidos": [
+              "Belize"
+            ],
+            "capitais": [
+              {
+                "nome": "Belmopan",
+                "lat": 17.252034,
+                "lon": -88.767073
+              }
+            ],
+            "bandeira": "bz",
+            "continente": "Américas",
+            "subregiao": "América Central (incl. Caribe)",
+            "subregiaoM49": "Latin America and the Caribbean"
+          },
+          {
+            "numerico": "188",
+            "alpha2": "CR",
+            "alpha3": "CRI",
+            "nome": "Costa Rica",
+            "apelidos": [
+              "República da Costa Rica"
+            ],
+            "capitais": [
+              {
+                "nome": "San José",
+                "lat": 9.936958,
+                "lon": -84.085997
+              }
+            ],
+            "bandeira": "cr",
+            "continente": "Américas",
+            "subregiao": "América Central (incl. Caribe)",
+            "subregiaoM49": "Latin America and the Caribbean"
+          },
+          {
+            "numerico": "192",
+            "alpha2": "CU",
+            "alpha3": "CUB",
+            "nome": "Cuba",
+            "apelidos": [
+              "República de Cuba"
+            ],
+            "capitais": [
+              {
+                "nome": "Havana",
+                "lat": 23.133905,
+                "lon": -82.366128
+              }
+            ],
+            "bandeira": "cu",
+            "continente": "Américas",
+            "subregiao": "América Central (incl. Caribe)",
+            "subregiaoM49": "Latin America and the Caribbean"
+          },
+          {
+            "numerico": "212",
+            "alpha2": "DM",
+            "alpha3": "DMA",
+            "nome": "Dominica",
+            "apelidos": [
+              "Comunidade da Dominica"
+            ],
+            "capitais": [
+              {
+                "nome": "Roseau",
+                "lat": 15.301016,
+                "lon": -61.387013
+              }
+            ],
+            "bandeira": "dm",
+            "continente": "Américas",
+            "subregiao": "América Central (incl. Caribe)",
+            "subregiaoM49": "Latin America and the Caribbean"
+          },
+          {
+            "numerico": "222",
+            "alpha2": "SV",
+            "alpha3": "SLV",
+            "nome": "El Salvador",
+            "apelidos": [
+              "República de El Salvador"
+            ],
+            "capitais": [
+              {
+                "nome": "San Salvador",
+                "lat": 13.711948,
+                "lon": -89.204987
+              }
+            ],
+            "bandeira": "sv",
+            "continente": "Américas",
+            "subregiao": "América Central (incl. Caribe)",
+            "subregiaoM49": "Latin America and the Caribbean"
+          },
+          {
+            "numerico": "308",
+            "alpha2": "GD",
+            "alpha3": "GRD",
+            "nome": "Granada",
+            "apelidos": [
+              "Grenada"
+            ],
+            "capitais": [
+              {
+                "nome": "Saint George's",
+                "lat": 12.052633,
+                "lon": -61.741643
+              }
+            ],
+            "bandeira": "gd",
+            "continente": "Américas",
+            "subregiao": "América Central (incl. Caribe)",
+            "subregiaoM49": "Latin America and the Caribbean"
+          },
+          {
+            "numerico": "320",
+            "alpha2": "GT",
+            "alpha3": "GTM",
+            "nome": "Guatemala",
+            "apelidos": [
+              "República da Guatemala"
+            ],
+            "capitais": [
+              {
+                "nome": "Guatemala City",
+                "lat": 14.623081,
+                "lon": -90.528911
+              }
+            ],
+            "bandeira": "gt",
+            "continente": "Américas",
+            "subregiao": "América Central (incl. Caribe)",
+            "subregiaoM49": "Latin America and the Caribbean"
+          },
+          {
+            "numerico": "332",
+            "alpha2": "HT",
+            "alpha3": "HTI",
+            "nome": "Haiti",
+            "apelidos": [
+              "República do Haiti"
+            ],
+            "capitais": [
+              {
+                "nome": "Port-au-Prince",
+                "lat": 18.542971,
+                "lon": -72.33798
+              }
+            ],
+            "bandeira": "ht",
+            "continente": "Américas",
+            "subregiao": "América Central (incl. Caribe)",
+            "subregiaoM49": "Latin America and the Caribbean"
+          },
+          {
+            "numerico": "340",
+            "alpha2": "HN",
+            "alpha3": "HND",
+            "nome": "Honduras",
+            "apelidos": [
+              "República de Honduras"
+            ],
+            "capitais": [
+              {
+                "nome": "Tegucigalpa",
+                "lat": 14.103991,
+                "lon": -87.219475
+              }
+            ],
+            "bandeira": "hn",
+            "continente": "Américas",
+            "subregiao": "América Central (incl. Caribe)",
+            "subregiaoM49": "Latin America and the Caribbean"
+          },
+          {
+            "numerico": "388",
+            "alpha2": "JM",
+            "alpha3": "JAM",
+            "nome": "Jamaica",
+            "apelidos": [
+              "Jamaica"
+            ],
+            "capitais": [
+              {
+                "nome": "Kingston",
+                "lat": 17.977077,
+                "lon": -76.767434
+              }
+            ],
+            "bandeira": "jm",
+            "continente": "Américas",
+            "subregiao": "América Central (incl. Caribe)",
+            "subregiaoM49": "Latin America and the Caribbean"
+          },
+          {
+            "numerico": "484",
+            "alpha2": "MX",
+            "alpha3": "MEX",
+            "nome": "México",
+            "apelidos": [
+              "Estados Unidos Mexicanos"
+            ],
+            "capitais": [
+              {
+                "nome": "Mexico City",
+                "lat": 19.444388,
+                "lon": -99.132934
+              }
+            ],
+            "bandeira": "mx",
+            "continente": "Américas",
+            "subregiao": "América Central (incl. Caribe)",
+            "subregiaoM49": "Latin America and the Caribbean"
+          },
+          {
+            "numerico": "558",
+            "alpha2": "NI",
+            "alpha3": "NIC",
+            "nome": "Nicarágua",
+            "apelidos": [
+              "República da Nicarágua"
+            ],
+            "capitais": [
+              {
+                "nome": "Managua",
+                "lat": 12.154962,
+                "lon": -86.270438
+              }
+            ],
+            "bandeira": "ni",
+            "continente": "Américas",
+            "subregiao": "América Central (incl. Caribe)",
+            "subregiaoM49": "Latin America and the Caribbean"
+          },
+          {
+            "numerico": "591",
+            "alpha2": "PA",
+            "alpha3": "PAN",
+            "nome": "Panamá",
+            "apelidos": [
+              "República do Panamá"
+            ],
+            "capitais": [
+              {
+                "nome": "Panama City",
+                "lat": 8.969963,
+                "lon": -79.534983
+              }
+            ],
+            "bandeira": "pa",
+            "continente": "Américas",
+            "subregiao": "América Central (incl. Caribe)",
+            "subregiaoM49": "Latin America and the Caribbean"
+          },
+          {
+            "numerico": "214",
+            "alpha2": "DO",
+            "alpha3": "DOM",
+            "nome": "República Dominicana",
+            "apelidos": [
+              "República Dominicana"
+            ],
+            "capitais": [
+              {
+                "nome": "Santo Domingo",
+                "lat": 18.472019,
+                "lon": -69.902031
+              }
+            ],
+            "bandeira": "do",
+            "continente": "Américas",
+            "subregiao": "América Central (incl. Caribe)",
+            "subregiaoM49": "Latin America and the Caribbean"
+          },
+          {
+            "numerico": "662",
+            "alpha2": "LC",
+            "alpha3": "LCA",
+            "nome": "Santa Lúcia",
+            "apelidos": [
+              "Santa Lúcia"
+            ],
+            "capitais": [
+              {
+                "nome": "Castries",
+                "lat": 14.001974,
+                "lon": -61.000008
+              }
+            ],
+            "bandeira": "lc",
+            "continente": "Américas",
+            "subregiao": "América Central (incl. Caribe)",
+            "subregiaoM49": "Latin America and the Caribbean"
+          },
+          {
+            "numerico": "659",
+            "alpha2": "KN",
+            "alpha3": "KNA",
+            "nome": "São Cristóvão e Nevis",
+            "apelidos": [
+              "Federação de São Cristóvão e Nevis"
+            ],
+            "capitais": [
+              {
+                "nome": "Basseterre",
+                "lat": 17.302031,
+                "lon": -62.717009
+              }
+            ],
+            "bandeira": "kn",
+            "continente": "Américas",
+            "subregiao": "América Central (incl. Caribe)",
+            "subregiaoM49": "Latin America and the Caribbean"
+          },
+          {
+            "numerico": "670",
+            "alpha2": "VC",
+            "alpha3": "VCT",
+            "nome": "São Vincente e Granadinas",
+            "apelidos": [
+              "São Vicente e Granadinas"
+            ],
+            "capitais": [
+              {
+                "nome": "Kingstown",
+                "lat": 13.148279,
+                "lon": -61.212062
+              }
+            ],
+            "bandeira": "vc",
+            "continente": "Américas",
+            "subregiao": "América Central (incl. Caribe)",
+            "subregiaoM49": "Latin America and the Caribbean"
+          },
+          {
+            "numerico": "780",
+            "alpha2": "TT",
+            "alpha3": "TTO",
+            "nome": "Trinidade e Tobago",
+            "apelidos": [
+              "República de Trinidad e Tobago"
+            ],
+            "capitais": [
+              {
+                "nome": "Port-of-Spain",
+                "lat": 10.651997,
+                "lon": -61.517031
+              }
+            ],
+            "bandeira": "tt",
+            "continente": "Américas",
+            "subregiao": "América Central (incl. Caribe)",
+            "subregiaoM49": "Latin America and the Caribbean"
+          }
+        ]
+      },
+      {
+        "nome": "América do Norte",
+        "paises": [
+          {
+            "numerico": "124",
+            "alpha2": "CA",
+            "alpha3": "CAN",
+            "nome": "Canadá",
+            "apelidos": [
+              "Canadá"
+            ],
+            "capitais": [
+              {
+                "nome": "Ottawa",
+                "lat": 45.418643,
+                "lon": -75.701961
+              }
+            ],
+            "bandeira": "ca",
+            "continente": "Américas",
+            "subregiao": "América do Norte",
+            "subregiaoM49": "Northern America"
+          },
+          {
+            "numerico": "840",
+            "alpha2": "US",
+            "alpha3": "USA",
+            "nome": "Estados Unidos",
+            "apelidos": [
+              "Estados Unidos da América"
+            ],
+            "capitais": [
+              {
+                "nome": "Washington,  D.C.",
+                "lat": 38.901495,
+                "lon": -77.011364
+              }
+            ],
+            "bandeira": "us",
+            "continente": "Américas",
+            "subregiao": "América do Norte",
+            "subregiaoM49": "Northern America"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "continente": "Oceania",
+    "subregioes": [
+      {
+        "nome": "Oceania",
+        "paises": [
+          {
+            "numerico": "036",
+            "alpha2": "AU",
+            "alpha3": "AUS",
+            "nome": "Austrália",
+            "apelidos": [
+              "Comunidade da Austrália"
+            ],
+            "capitais": [
+              {
+                "nome": "Canberra",
+                "lat": -35.283029,
+                "lon": 149.129026
+              }
+            ],
+            "bandeira": "au",
+            "continente": "Oceania",
+            "subregiao": "Oceania",
+            "subregiaoM49": "Australia and New Zealand"
+          },
+          {
+            "numerico": "242",
+            "alpha2": "FJ",
+            "alpha3": "FJI",
+            "nome": "Fiji",
+            "apelidos": [
+              "República de Fiji"
+            ],
+            "capitais": [
+              {
+                "nome": "Suva",
+                "lat": -18.133016,
+                "lon": 178.441707
+              }
+            ],
+            "bandeira": "fj",
+            "continente": "Oceania",
+            "subregiao": "Oceania",
+            "subregiaoM49": "Melanesia"
+          },
+          {
+            "numerico": "584",
+            "alpha2": "MH",
+            "alpha3": "MHL",
+            "nome": "Ilhas Marshall",
+            "apelidos": [
+              "República das Ilhas Marshall"
+            ],
+            "capitais": [
+              {
+                "nome": "Majuro",
+                "lat": 7.103004,
+                "lon": 171.38
+              }
+            ],
+            "bandeira": "mh",
+            "continente": "Oceania",
+            "subregiao": "Oceania",
+            "subregiaoM49": "Micronesia"
+          },
+          {
+            "numerico": "090",
+            "alpha2": "SB",
+            "alpha3": "SLB",
+            "nome": "Ilhas Salomão",
+            "apelidos": [
+              "Ilhas Salomão"
+            ],
+            "capitais": [
+              {
+                "nome": "Honiara",
+                "lat": -9.437994,
+                "lon": 159.949766
+              }
+            ],
+            "bandeira": "sb",
+            "continente": "Oceania",
+            "subregiao": "Oceania",
+            "subregiaoM49": "Melanesia"
+          },
+          {
+            "numerico": "296",
+            "alpha2": "KI",
+            "alpha3": "KIR",
+            "nome": "Kiribati",
+            "apelidos": [
+              "Independente e soberano República de Kiribati"
+            ],
+            "capitais": [
+              {
+                "nome": "Tarawa",
+                "lat": 1.338188,
+                "lon": 173.017571
+              }
+            ],
+            "bandeira": "ki",
+            "continente": "Oceania",
+            "subregiao": "Oceania",
+            "subregiaoM49": "Micronesia"
+          },
+          {
+            "numerico": "583",
+            "alpha2": "FM",
+            "alpha3": "FSM",
+            "nome": "Micronésia",
+            "apelidos": [
+              "Estados Federados da Micronésia"
+            ],
+            "capitais": [
+              {
+                "nome": "Palikir",
+                "lat": 6.916644,
+                "lon": 158.149974
+              }
+            ],
+            "bandeira": "fm",
+            "continente": "Oceania",
+            "subregiao": "Oceania",
+            "subregiaoM49": "Micronesia"
+          },
+          {
+            "numerico": "520",
+            "alpha2": "NR",
+            "alpha3": "NRU",
+            "nome": "Nauru",
+            "apelidos": [
+              "República de Nauru"
+            ],
+            "capitais": [],
+            "bandeira": "nr",
+            "continente": "Oceania",
+            "subregiao": "Oceania",
+            "subregiaoM49": "Micronesia"
+          },
+          {
+            "numerico": "554",
+            "alpha2": "NZ",
+            "alpha3": "NZL",
+            "nome": "Nova Zelândia",
+            "apelidos": [
+              "nova Zelândia"
+            ],
+            "capitais": [
+              {
+                "nome": "Wellington",
+                "lat": -41.299988,
+                "lon": 174.783266
+              }
+            ],
+            "bandeira": "nz",
+            "continente": "Oceania",
+            "subregiao": "Oceania",
+            "subregiaoM49": "Australia and New Zealand"
+          },
+          {
+            "numerico": "585",
+            "alpha2": "PW",
+            "alpha3": "PLW",
+            "nome": "Palau",
+            "apelidos": [
+              "República de Palau"
+            ],
+            "capitais": [
+              {
+                "nome": "Melekeok",
+                "lat": 7.487396,
+                "lon": 134.626549
+              }
+            ],
+            "bandeira": "pw",
+            "continente": "Oceania",
+            "subregiao": "Oceania",
+            "subregiaoM49": "Micronesia"
+          },
+          {
+            "numerico": "598",
+            "alpha2": "PG",
+            "alpha3": "PNG",
+            "nome": "Papua Nova Guiné",
+            "apelidos": [
+              "Estado Independente da Papua Nova Guiné"
+            ],
+            "capitais": [
+              {
+                "nome": "Port Moresby",
+                "lat": -9.464708,
+                "lon": 147.192504
+              }
+            ],
+            "bandeira": "pg",
+            "continente": "Oceania",
+            "subregiao": "Oceania",
+            "subregiaoM49": "Melanesia"
+          },
+          {
+            "numerico": "882",
+            "alpha2": "WS",
+            "alpha3": "WSM",
+            "nome": "Samoa",
+            "apelidos": [
+              "Estado Independente de Samoa"
+            ],
+            "capitais": [
+              {
+                "nome": "Apia",
+                "lat": -13.841545,
+                "lon": -171.738642
+              }
+            ],
+            "bandeira": "ws",
+            "continente": "Oceania",
+            "subregiao": "Oceania",
+            "subregiaoM49": "Polynesia"
+          },
+          {
+            "numerico": "776",
+            "alpha2": "TO",
+            "alpha3": "TON",
+            "nome": "Tonga",
+            "apelidos": [
+              "Reino de Tonga"
+            ],
+            "capitais": [
+              {
+                "nome": "Nuku'alofa",
+                "lat": -21.138512,
+                "lon": -175.220565
+              }
+            ],
+            "bandeira": "to",
+            "continente": "Oceania",
+            "subregiao": "Oceania",
+            "subregiaoM49": "Polynesia"
+          },
+          {
+            "numerico": "798",
+            "alpha2": "TV",
+            "alpha3": "TUV",
+            "nome": "Tuvalu",
+            "apelidos": [
+              "Tuvalu"
+            ],
+            "capitais": [
+              {
+                "nome": "Funafuti",
+                "lat": -8.516652,
+                "lon": 179.216647
+              }
+            ],
+            "bandeira": "tv",
+            "continente": "Oceania",
+            "subregiao": "Oceania",
+            "subregiaoM49": "Polynesia"
+          },
+          {
+            "numerico": "548",
+            "alpha2": "VU",
+            "alpha3": "VUT",
+            "nome": "Vanuatu",
+            "apelidos": [
+              "República de Vanuatu"
+            ],
+            "capitais": [
+              {
+                "nome": "Port Vila",
+                "lat": -17.73335,
+                "lon": 168.316641
+              }
+            ],
+            "bandeira": "vu",
+            "continente": "Oceania",
+            "subregiao": "Oceania",
+            "subregiaoM49": "Melanesia"
+          }
+        ]
+      }
+    ]
+  }
+]
