@@ -6,7 +6,7 @@ Status das partes do projeto. Atualizar ao fim de cada parte.
 - [x] Parte 1 — Dados: geo.ts (países e estados), quizzes.ts (europa, america, estados-eua), aliases.ts e validação (npm run validate)
 - [x] Parte 2 — Componente GeoMap (SVG, fitExtent, identidade para EUA, zoom/arrastar, marcadores de centroide) e página /dev
 - [x] Parte 3 — Modo clicar: lógica em src/game/clickMode.ts (testes), tela ClickGame com progresso, erros, cronômetro e resumo
-- [ ] Parte 4 — Pendente
+- [x] Parte 4 — Modo digitar: normalização e correspondência exata em src/game/typeMode.ts (testes), tela TypeGame com contador, cronômetro e Desistir
 - [ ] Parte 5 — Pendente
 - [ ] Parte 6 — Pendente
 - [ ] Parte 7 — Pendente

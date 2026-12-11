@@ -1,0 +1,34 @@
+.digitar {
+  font-family: system-ui, sans-serif;
+}
+
+.digitar-barra {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  padding: 6px 0;
+  font-weight: 600;
+}
+
+.digitar-form {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin: 12px 0;
+}
+
+.digitar-form input {
+  min-width: 280px;
+  padding: 6px 10px;
+  font-size: 1.1rem;
+}
+
+.digitar-msg {
+  color: #b45309;
+  text-align: center;
+}
+
+.digitar-faltantes {
+  color: #dc2626;
+  font-weight: 600;
+}
