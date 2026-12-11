@@ -8,3 +8,7 @@
 6. **Interface em português do Brasil.** Todos os textos visíveis ao usuário em pt-BR.
 7. **Funcionar offline.** O app não pode depender de CDN ou de qualquer recurso externo em tempo de execução. Todo asset (dados, bandeiras, fontes) fica dentro do projeto.
 8. **Progresso.** Atualizar `PROGRESS.md` ao fim de cada parte.
+
+
+## Exceções autorizadas pelo usuário
+- 2026-12-11: nomes das capitais em português podem vir do conhecimento do modelo, desde que registrados em DATA_SOURCES.md e marcados para revisão.

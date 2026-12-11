@@ -123,7 +123,7 @@ Total: 195 países.
 
 | País | ISO3 | Sub-região M49 | Capitais (Natural Earth) |
 |---|---|---|---|
-| Cazaquistão | KAZ | Central Asia | Nur-Sultan |
+| Cazaquistão | KAZ | Central Asia | Astana |
 | Quirguistão | KGZ | Central Asia | Bishkek |
 | Tajiquistão | TJK | Central Asia | Dushanbe |
 | Turquemenistão | TKM | Central Asia | Ashgabat |
@@ -169,7 +169,7 @@ Total: 195 países.
 
 | País | ISO3 | Sub-região M49 | Capitais (Natural Earth) |
 |---|---|---|---|
-| África do Sul | ZAF | Sub-Saharan Africa | Bloemfontein, Pretoria, Johannesburg, Cape Town |
+| África do Sul | ZAF | Sub-Saharan Africa | Bloemfontein, Pretoria, Cape Town |
 | Botswana | BWA | Sub-Saharan Africa | Gaborone |
 | Burundi | BDI | Sub-Saharan Africa | Bujumbura |
 | Comores | COM | Sub-Saharan Africa | Moroni |

@@ -52,3 +52,11 @@ Pendências de dados do mundo (ver `REVISAO_MUNDO.md`):
 - Capitais com mais de uma entrada na Natural Earth: Bolívia (Sucre, La Paz), Costa do Marfim (Yamoussoukro, Abidjan), Mianmar (Naypyidaw, Yangon), África do Sul (4 entradas). Nauru e Palestina não têm capital na fonte.
 - Bandeiras: pacote `flag-icons` 7.8.0 (MIT), arquivos `flags/4x3/<alfa-2>.svg`. Conferidos para os 195 países em 2026-12-11.
 - Obs.: a capital de Cazaquistão vem como "Nur-Sultan" na Natural Earth (nome antigo). Confirmar antes de publicar.
+
+## Decisões de 2026-12-11 (respostas do usuário)
+- **Nomes das capitais em português:** escritos a partir do conhecimento do modelo, autorizados pelo usuário. Arquivo: `scripts/capitais-pt.mjs`. Revisar antes de publicar.
+- **Astana:** nome oficial, substitui "Nur-Sultan" da Natural Earth.
+- **Johannesburg:** excluída. A Natural Earth a traz como capital, mas a África do Sul tem três capitais: Pretória, Cidade do Cabo e Bloemfontein.
+- **Nauru e Palestina:** marcados como `capitalInexistente`, sem capital inventada.
+- **Mais de uma capital:** todas ficam em `capitais`. O jogo aceitará cada uma em qualquer ordem (a implementar).
+- **Pendências a revisar com a fonte:** a Natural Earth lista Dar es Salaam como capital da Tanzânia, Cotonu como capital do Benin e Yamoussoukro como capital da Costa do Marfim. Não alterei esses dados.

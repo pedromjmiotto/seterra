@@ -1,6 +1,12 @@
 // Gera src/data/world.json (continente > sub-região > país) e REVISAO_MUNDO.md a partir de src/data/source/.
 // Fontes: mledoze/countries (ODbL), UN M49 via lukes/ISO-3166 (ver DATA_SOURCES.md), Natural Earth (domínio público).
 import { readFileSync, writeFileSync } from 'node:fs'
+import { CAPITAIS_PT } from './capitais-pt.mjs'
+
+// Correções da fonte: Astana é o nome oficial; Johannesburg não é capital; Nauru e Palestina não têm capital.
+const NOME_CORRIGIDO = { 'Nur-Sultan': 'Astana' }
+const CAPITAL_EXCLUIDA = ['Johannesburg']
+const SEM_CAPITAL = ['NRU', 'PSE']
 
 const SRC = 'src/data/source'
 const paises = JSON.parse(readFileSync(`${SRC}/countries.json`, 'utf8'))
@@ -60,8 +66,11 @@ const itens = escopo.map((p) => {
   const linha = m49.get(p.cca3)
   if (!linha) throw new Error(`Sem M49 para ${p.cca3}`)
   const capitais = cidades
-    .filter((c) => c.featurecla === 'Admin-0 capital' && c.adm0_a3 === p.cca3)
-    .map((c) => ({ nome: c.name, nomePt: null, lat: c.latitude, lon: c.longitude }))
+    .filter((c) => c.featurecla === 'Admin-0 capital' && c.adm0_a3 === p.cca3 && !CAPITAL_EXCLUIDA.includes(c.name))
+    .map((c) => {
+      const nome = NOME_CORRIGIDO[c.name] ?? c.name
+      return { nome, nomePt: CAPITAIS_PT[nome] ?? null, lat: c.latitude, lon: c.longitude }
+    })
   return {
     numerico: p.ccn3,
     alpha2: p.cca2,
@@ -70,6 +79,7 @@ const itens = escopo.map((p) => {
     apelidos: p.translations?.por?.official ? [p.translations.por.official] : [],
     capitais,
     bandeira: p.cca2.toLowerCase(),
+    ...(SEM_CAPITAL.includes(p.cca3) ? { capitalInexistente: true } : {}),
     continente: CONTINENTE[linha.region] ?? linha.region,
     subregiao: grupoDe(linha),
     subregiaoM49: linha['sub-region'] || linha['intermediate-region'],
