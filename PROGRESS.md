@@ -32,3 +32,4 @@ Status das partes do projeto. Atualizar ao fim de cada parte.
 - [x] Parte 16 — Interface: tipografia (Fraunces e Atkinson Hyperlegible, offline), paleta azul-mar, tela inicial em blocos, mapas de continente centralizados no celular e no computador.
 - [x] Parte 17 — Mapas: mapa-múndi com rolagem horizontal infinita (países que cruzam a linha de data aparecem inteiros); quizzes de continente com arraste limitado à área dos países.
 - [x] Parte 18 — Zoom dos continentes: área de desenho acompanha o quiz, que abre maior e cabe na tela; altura limitada pela tela no computador; arraste e zoom mínimo não saem da área do quiz.
+- [x] Parte 19 — Cores do mapa: verde = não clicado; branco = acertou de primeira; amarelo = acertou de segunda; vermelho = revelado; errado 3 vezes pisca branco e vermelho até clicar, então fica vermelho.

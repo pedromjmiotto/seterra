@@ -34,8 +34,13 @@
   --mapa-parcial: #fde047;
   --mapa-errado: #fca5a5;
   --mapa-revelado: #fdba74;
-  --mapa-piscar: #ef4444;
+  --mapa-piscar: #dc2626;
   --mapa-traco: #14532d;
+  /* Estados do mapa: verde = não clicado; branco = acertou de primeira; amarelo = acertou de segunda; vermelho = revelado. */
+  --mapa-neutro: #3f9d5c;
+  --mapa-primeira: #ffffff;
+  --mapa-segunda: #facc15;
+  --mapa-vermelho: #dc2626;
 
   color-scheme: light;
 }
@@ -90,6 +95,8 @@
   --mapa-errado: #fdba74;
   --mapa-revelado: #fed7aa;
   --mapa-piscar: #f97316;
+  --mapa-neutro: #6b8fb3;
+  --mapa-vermelho: #c2410c;
 }
 
 body {
