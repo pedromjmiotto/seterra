@@ -37,16 +37,20 @@ export function Diario({ onVoltar }: { onVoltar: () => void }) {
   const dias = new Date(mes.getFullYear(), mes.getMonth() + 1, 0).getDate()
   const celulas: (number | null)[] = [...Array<null>(mes.getDay()).fill(null), ...Array.from({ length: dias }, (_, i) => i + 1)]
   const semana = Array.from({ length: 7 }, (_, i) => new Date(2026, 0, 4 + i).toLocaleDateString(LOCALE, { weekday: 'short' }))
+  const nomeMes = mes.toLocaleDateString(LOCALE, { month: 'long' })
+  const tituloMes = `${nomeMes.charAt(0).toUpperCase()}${nomeMes.slice(1)} ${mes.getFullYear()}`
+  // Data no formato dia/mês/ano (AAAA-MM-DD vira DD/MM/AAAA).
+  const diaBr = `${dia.slice(8, 10)}/${dia.slice(5, 7)}/${dia.slice(0, 4)}`
 
   return (
     <section className="lista-botoes">
-      <CabecalhoTela titulo={TEXTOS.desafioDiario} icone="📅" onVoltar={onVoltar} />
+      <CabecalhoTela titulo={TEXTOS.desafioDiario} onVoltar={onVoltar} />
       <div className="calendario">
         <div className="cal-topo">
           <button type="button" onClick={() => setMesOffset(mesOffset - 1)} aria-label={TEXTOS.mesAnterior}>
             ‹
           </button>
-          <strong>{mes.toLocaleDateString(LOCALE, { month: 'long', year: 'numeric' })}</strong>
+          <strong className="cal-mes">{tituloMes}</strong>
           <button type="button" onClick={() => setMesOffset(mesOffset + 1)} aria-label={TEXTOS.proximoMes}>
             ›
           </button>
@@ -69,13 +73,16 @@ export function Diario({ onVoltar }: { onVoltar: () => void }) {
             )
           })}
         </div>
-        <p>{TEXTOS.diaFeito}: ✓</p>
+        <p className="cal-legenda">
+          <span className="cal-marca" aria-hidden="true">✓</span>
+          {TEXTOS.diaFeito}
+        </p>
       </div>
-      <p>{TEXTOS.desafioDoDia(dia)}</p>
+      <p>{TEXTOS.desafioDoDia(diaBr)}</p>
       {resultado ? (
         <>
           <p>{TEXTOS.jaFezHoje(resultado.acertos, resultado.total)}</p>
-          <BotaoCompartilhar texto={TEXTOS.textoDesafio(dia, resultado.acertos, resultado.total)} />
+          <BotaoCompartilhar texto={TEXTOS.textoDesafio(diaBr, resultado.acertos, resultado.total)} />
         </>
       ) : (
         <button type="button" className="botao-principal" onClick={() => setJogando(true)}>

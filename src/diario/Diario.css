@@ -10,6 +10,47 @@
   gap: 0.5rem;
 }
 
+.cal-mes {
+  white-space: nowrap;
+  font-size: 1.1rem;
+  text-align: center;
+}
+
+/* Título centralizado; a seta fica fixa à esquerda, em círculo, não a largura total da lista. */
+.lista-botoes > .hero-compacto {
+  justify-content: center;
+  text-align: center;
+  min-height: 4.5rem;
+}
+
+.lista-botoes > .hero-compacto .botao-voltar {
+  position: absolute;
+  left: var(--espaco-4);
+  width: 44px;
+  height: 44px;
+  margin: 0;
+}
+
+.cal-legenda {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 1rem;
+  font-weight: 600;
+}
+
+.cal-marca {
+  display: grid;
+  place-items: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  background: var(--cor-sucesso);
+  color: var(--cor-sobre-sucesso);
+  box-shadow: 0 0 0 3px rgb(255 255 255 / 0.15), 0 0 12px var(--cor-sucesso);
+}
+
 .cal-grade {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
