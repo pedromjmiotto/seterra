@@ -8,12 +8,15 @@ import './index.css'
 import './game/JogoTela.css'
 import { aplicarConfig, lerConfig } from './config'
 import App from './App.tsx'
+import { Benchmark } from './dev/Benchmark'
+import { MedidorFps } from './dev/MedidorFps'
 
 // Aplica o tema antes da primeira pintura, para não piscar.
 aplicarConfig(lerConfig())
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    {new URLSearchParams(location.search).has('bench') ? <Benchmark /> : <App />}
+    {new URLSearchParams(location.search).has('fps') && <MedidorFps />}
   </StrictMode>,
 )

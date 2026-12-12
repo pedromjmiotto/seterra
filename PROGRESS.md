@@ -39,3 +39,4 @@ Status das partes do projeto. Atualizar ao fim de cada parte.
 - [x] Parte 23 — Domínio EUA: cinza sem progresso, amarelo parcial, verde completo. Aviso de lint no Estudo corrigido. Versão 0.2.1.
 - [x] Parte 24 — Continentes: terra de fora do quiz em verde escuro, sem clique (0.3.0).
 - [x] Parte 25 — Quizzes de mapa em tela cheia (sem caixa, sem botão de resetar, botão de voltar flutuante); continentes abrem com zoom 1,5 e arrasto livre dentro da área do quiz (0.4.0).
+- [x] Parte 26 — Ferramentas temporárias de medição: contador de FPS (?fps) e benchmark de 10 quizzes (?bench). Versão mantida em 0.4.0 (não é release).
