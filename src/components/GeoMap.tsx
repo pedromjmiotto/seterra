@@ -59,6 +59,7 @@ const SEM_ITENS: Item[] = []
 const COPIAS = [-1, 0, 1, 2]
 // Continente abre aproximado; a pessoa afasta até a área inteira do quiz, e arrasta para ver os extremos.
 const ZOOM_INICIAL_CONTINENTE = 1.5
+const LIMITE_PEQUENA = 10
 
 function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PONTOS, contorno = SEM_ITENS, contexto = SEM_ITENS, estados = {}, cores, dificuldade = 'fronteiras', telaCheia = false, mostrarNome, onClique }: GeoMapProps) {
   const svgRef = useRef<SVGSVGElement>(null)
@@ -71,9 +72,16 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
   const vbWRef = useRef(LARGURA)
 
   // Caminhos calculados uma vez por dado; o zoom não recalcula nada.
-  const { faixa, regioes, pontosXY, faixaV, foco, contornoPath, contextoPath, caminho, periodo, limites, vbW, vbH } = useMemo(() => {
+  const { faixa, regioes, alvos, pontosXY, faixaV, foco, contornoPath, contextoPath, caminho, periodo, limites, vbW, vbH } = useMemo(() => {
     const { projecao, vbW, vbH, periodo, limites } = enquadrarMapa(features, enquadramento, contorno, centro)
     const caminho = geoPath(projecao)
+    // Região pequena (ex.: Mônaco) ganha um alvo de clique invisível no centro: ela aparece só no contorno.
+    const alvos = features.flatMap((f) => {
+      const [[x0, y0], [x1, y1]] = caminho.bounds(f)
+      if (!(x1 - x0 < LIMITE_PEQUENA && y1 - y0 < LIMITE_PEQUENA)) return []
+      const c = caminho.centroid(f)
+      return Number.isFinite(c[0]) ? [{ id: f.id, cx: c[0], cy: c[1] }] : []
+    })
     const xy = pontos.flatMap((p) => {
       const q = projecao([p.lon, p.lat])
       return q && Number.isFinite(q[0]) ? [{ ...p, cx: q[0], cy: q[1] }] : []
@@ -100,6 +108,7 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
         const leve = enquadramento === 'mundo' ? geometriasLeves().get(f.id) : undefined
         return { id: f.id, d, dLeve: leve ? (caminho({ ...f, geometry: leve }) ?? d) : d }
       }),
+      alvos,
       faixaV,
       foco,
       pontosXY: xy,
@@ -245,6 +254,9 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
                 <path key={`c-${c.id}`} d={c.d} className="contorno" />
               ))}
             </g>
+          ))}
+          {alvos.map((a) => (
+            <circle key={`a-${a.id}`} cx={a.cx} cy={a.cy} className={`regiao alvo ${classe(a.id)}`} onClick={() => clicar(a.id)} />
           ))}
           {pontosXY.map((p) => (
             <circle key={`p-${p.id}`} cx={p.cx} cy={p.cy} className={`regiao ponto ${classe(p.id)}`} onClick={() => clicar(p.id)} />

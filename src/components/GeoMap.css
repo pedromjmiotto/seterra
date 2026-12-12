@@ -31,6 +31,13 @@
   stroke-width: 1px;
 }
 
+/* Alvo de clique invisível: só para tocar em país pequeno. */
+.alvo {
+  fill: transparent;
+  stroke: none;
+  r: calc(12px / var(--k, 1));
+}
+
 /* Tamanhos que acompanham o zoom: --k é definido pelo GeoMap a cada quadro, sem re-render. */
 .ponto {
   r: calc(4px / sqrt(var(--k, 1)));
@@ -129,5 +136,6 @@
 }
 
 .rotulo-revelado {
-  font-size: calc(13px / var(--k, 1));
+  font-size: calc(11px / var(--k, 1));
+  translate: 0 calc(-14px / var(--k, 1));
 }
