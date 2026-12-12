@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { GeoMap, type Dificuldade, type EstadoRegiao, type Enquadramento, type Ponto } from '../components/GeoMap'
 import type { Item } from '../data/geo'
+import { tocar } from './som'
 import { TEXTOS } from '../textos'
 import { alvoAtual, clicar, concluido, iniciarClicar, itensErrados, progresso, type EstadoClicar } from './clickMode'
 import { formatarTempo } from './tempo'
@@ -63,6 +64,8 @@ export function ClickGame({ features, enquadramento, centro, pontos = SEM_PONTOS
     const { estado: novo, resultado } = clicar(estado, id)
     if (resultado === 'fim' || resultado === 'ignorado') return
     // Acertou de primeira só se não houve erro no item.
+    if (resultado === 'acerto') tocar('acerto')
+    else if (resultado === 'erro' || resultado === 'revelado') tocar('erro')
     if (resultado === 'acerto' || resultado === 'revelado') aoItem?.(alvoAtual(estado)!, resultado === 'acerto' && estado.errosItem === 0)
     setEstado(novo)
     if (resultado === 'erro') {

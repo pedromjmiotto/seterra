@@ -365,3 +365,20 @@ button:hover {
     scroll-behavior: auto !important;
   }
 }
+
+/* Opção de marcar (efeito sonoro) alinhada aos botões de Opções. */
+.opcao-caixa {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-2);
+  padding: 0.6rem 0.8rem;
+  border-radius: var(--raio);
+  cursor: pointer;
+}
+
+.versao {
+  text-align: center;
+  font-size: 0.75rem;
+  opacity: 0.6;
+  margin-top: var(--espaco-4);
+}

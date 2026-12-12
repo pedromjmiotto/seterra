@@ -6,10 +6,11 @@ export interface Config {
   tema: Tema
   daltonico: boolean
   idioma: Idioma
+  som: boolean
 }
 
 const CHAVE = 'seterra:config'
-const PADRAO: Config = { tema: 'automatico', daltonico: false, idioma: 'pt' }
+const PADRAO: Config = { tema: 'automatico', daltonico: false, idioma: 'pt', som: false }
 
 export function lerConfig(): Config {
   try {

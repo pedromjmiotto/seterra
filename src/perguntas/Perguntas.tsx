@@ -7,6 +7,7 @@ import { desistir, concluido, faltantes, iniciarDigitar, tentar, type EstadoDigi
 import { TEXTOS, IDIOMA } from '../textos'
 import { nomeDoPais, nomesCapitais } from '../data/nomesPaises'
 import { ALIASES } from '../data/aliases'
+import { tocar } from '../game/som'
 
 const nomeP = (p: Pais) => nomeDoPais(p.alpha2, p.nome)
 import './Perguntas.css'
@@ -114,9 +115,12 @@ interface PerguntasProps {
   // Rodada pronta (desafio do estudo ou revisão do dia): pula o menu e não oferece nova rodada.
   rodadaFixa?: Pergunta[]
   aoFim?: (acertos: number, total: number) => void
+  // Treino separado: só bandeiras ou só capitais, com título próprio.
+  tipos?: TipoSessao[]
+  titulo?: string
 }
 
-export function Perguntas({ onVoltar, rodadaFixa, aoFim }: PerguntasProps) {
+export function Perguntas({ onVoltar, rodadaFixa, aoFim, tipos, titulo }: PerguntasProps) {
   const [fase, setFase] = useState<Fase>(() => (rodadaFixa ? { t: 'jogo', tipo: 'misto', rodada: rodadaFixa, i: 0, acertos: 0 } : { t: 'menu' }))
 
   const iniciar = (tipo: TipoSessao) => setFase({ t: 'jogo', tipo, rodada: montarRodada(PAISES, tipo, RODADA), i: 0, acertos: 0 })
@@ -124,9 +128,9 @@ export function Perguntas({ onVoltar, rodadaFixa, aoFim }: PerguntasProps) {
   if (fase.t === 'menu') {
     return (
       <section className="perg">
-        <CabecalhoTela titulo={TEXTOS.perguntasTitulo} icone="🏳️" />
+        <CabecalhoTela titulo={titulo ?? TEXTOS.perguntasTitulo} icone="🏳️" />
         <div className="lista-botoes">
-          {MENU.map((t) => (
+          {(tipos ?? MENU).map((t) => (
             <button key={t} type="button" onClick={() => iniciar(t)}>
               {TEXTOS.tiposPergunta[t]}
             </button>
@@ -161,6 +165,7 @@ export function Perguntas({ onVoltar, rodadaFixa, aoFim }: PerguntasProps) {
   const p = fase.rodada[fase.i]
   const proxima = (acertou: boolean) => {
     registrarResposta(idRevisao(p), acertou)
+    tocar(acertou ? 'acerto' : 'erro')
     const acertos = fase.acertos + (acertou ? 1 : 0)
     if (fase.i + 1 < fase.rodada.length) {
       setFase({ ...fase, i: fase.i + 1, acertos })

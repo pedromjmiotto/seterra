@@ -21,9 +21,14 @@ import { TEXTOS } from './textos'
 import { aplicarConfig, lerConfig, salvarConfig, type Config, type Tema } from './config'
 import { ALIASES } from './data/aliases'
 import { IDIOMAS, TEXTOS as T, type Idioma } from './i18n/idiomas'
+import pacote from '../package.json'
+import type { TipoSessao } from './game/perguntas'
 
 // Nome de continente ou sub-região no idioma atual (os dados guardam o nome em português).
 const tr = (nome: string) => T.regioes[nome] ?? nome
+
+const TIPOS_BANDEIRA: TipoSessao[] = ['bandeira-pais', 'pais-bandeira']
+const TIPOS_CAPITAL: TipoSessao[] = ['capital-pais', 'pais-capital']
 
 const PROXIMO_TEMA: Record<Tema, Tema> = { automatico: 'claro', claro: 'escuro', escuro: 'automatico' }
 
@@ -32,6 +37,9 @@ type Tela =
   | { tipo: 'mundo' }
   | { tipo: 'dominio' }
   | { tipo: 'perguntas' }
+  | { tipo: 'mapas' }
+  | { tipo: 'bandeiras' }
+  | { tipo: 'capitais' }
   | { tipo: 'estudo' }
   | { tipo: 'diario' }
   | { tipo: 'estatisticas' }
@@ -127,12 +135,13 @@ function Jogo() {
           <header className="hero">
             <h1>{TEXTOS.titulo}</h1>
           </header>
-          <h2>{TEXTOS.escolhaQuiz}</h2>
+          <h2>{TEXTOS.modoTreino}</h2>
           <div className="grade-inicio">
-            {QUIZZES.map((q) => botao(TEXTOS.quizzes[q.id], () => abrir(q.id, tela), iconeQuiz(q.id)))}
-            {botao(TEXTOS.mundo, () => setTela({ tipo: 'mundo' }), iconeQuiz('mundo'))}
-            {botao(TEXTOS.dominioEua, () => setTela({ tipo: 'dominio' }), iconeQuiz('dominio'))}
-            {botao(TEXTOS.perguntasTitulo, () => setTela({ tipo: 'perguntas' }), iconeQuiz('perguntas'))}
+            {botao(TEXTOS.treinoMapas, () => setTela({ tipo: 'mapas' }), iconeQuiz('mundo'))}
+            {botao(TEXTOS.treinoBandeiras, () => setTela({ tipo: 'bandeiras' }), '🏳️')}
+            {botao(TEXTOS.treinoCapitais, () => setTela({ tipo: 'capitais' }), '🏛️')}
+          </div>
+          <div className="grade-inicio">
             {botao(TEXTOS.modoEstudo, () => setTela({ tipo: 'estudo' }), iconeQuiz('estudo'))}
             {botao(TEXTOS.desafioDiario, () => setTela({ tipo: 'diario' }), iconeQuiz('diario'))}
             {botao(TEXTOS.estatisticas, () => setTela({ tipo: 'estatisticas' }), iconeQuiz('estatisticas'))}
@@ -142,9 +151,30 @@ function Jogo() {
             {botao(`${T.idioma}: ${T.nomesIdiomas[config.idioma]}`, () => mudarConfig({ ...config, idioma: IDIOMAS[(IDIOMAS.indexOf(config.idioma) + 1) % IDIOMAS.length] }))}
             {botao(`${TEXTOS.tema}: ${nomeTema[config.tema]}`, () => mudarConfig({ ...config, tema: PROXIMO_TEMA[config.tema] }))}
             {botao(`${TEXTOS.daltonismo}: ${config.daltonico ? TEXTOS.ligado : TEXTOS.desligado}`, () => mudarConfig({ ...config, daltonico: !config.daltonico }))}
+            <label className="opcao-caixa">
+              <input type="checkbox" checked={config.som} onChange={(e) => mudarConfig({ ...config, som: e.target.checked })} />
+              {TEXTOS.efeitoSonoro}
+            </label>
+          </div>
+          <p className="versao">v{pacote.version}</p>
+        </>
+      )}
+
+      {tela.tipo === 'mapas' && (
+        <>
+          <h2>{TEXTOS.treinoMapas}</h2>
+          <div className="lista-botoes">
+            {QUIZZES.map((q) => botao(TEXTOS.quizzes[q.id], () => abrir(q.id, tela), iconeQuiz(q.id)))}
+            {botao(TEXTOS.mundo, () => setTela({ tipo: 'mundo' }), iconeQuiz('mundo'))}
+            {botao(TEXTOS.dominioEua, () => setTela({ tipo: 'dominio' }), iconeQuiz('dominio'))}
+            {botao(TEXTOS.voltar, () => setTela({ tipo: 'inicio' }))}
           </div>
         </>
       )}
+
+      {tela.tipo === 'bandeiras' && <Perguntas tipos={TIPOS_BANDEIRA} titulo={TEXTOS.treinoBandeiras} onVoltar={() => setTela({ tipo: 'inicio' })} />}
+
+      {tela.tipo === 'capitais' && <Perguntas tipos={TIPOS_CAPITAL} titulo={TEXTOS.treinoCapitais} onVoltar={() => setTela({ tipo: 'inicio' })} />}
 
       {tela.tipo === 'dominio' && (
         <DominioEua estados={dados.estadosLonLat ?? []} onVoltar={() => setTela({ tipo: 'inicio' })} />

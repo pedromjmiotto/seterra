@@ -3,8 +3,11 @@ import { PAISES } from '../data/paises'
 import { BotaoCompartilhar } from '../components/Compartilhar'
 import { chaveDia, desafioDoDia, lerDiario, registrarDiario, type ResultadoDiario } from '../game/diario'
 import { Perguntas } from '../perguntas/Perguntas'
-import { TEXTOS } from '../textos'
+import { IDIOMA, TEXTOS } from '../textos'
 import { CabecalhoTela } from '../components/Cabecalho'
+import './Diario.css'
+
+const LOCALE = IDIOMA === 'pt' ? 'pt-BR' : IDIOMA === 'es' ? 'es-ES' : 'en-US'
 
 // Desafio do dia: as mesmas 10 perguntas mistas para todo mundo naquele dia. Uma tentativa por dia.
 export function Diario({ onVoltar }: { onVoltar: () => void }) {
@@ -12,6 +15,8 @@ export function Diario({ onVoltar }: { onVoltar: () => void }) {
   const [resultado, setResultado] = useState<ResultadoDiario | undefined>(() => lerDiario()[dia])
   const [jogando, setJogando] = useState(false)
   const [rodada] = useState(() => desafioDoDia(PAISES, dia))
+  const [mesOffset, setMesOffset] = useState(0)
+  const [hoje] = useState(() => new Date())
 
   if (jogando && !resultado) {
     return (
@@ -26,9 +31,46 @@ export function Diario({ onVoltar }: { onVoltar: () => void }) {
     )
   }
 
+  // Calendário do mês mostrado: dias feitos ficam verdes, o de hoje tem borda.
+  const feitos = lerDiario()
+  const mes = new Date(hoje.getFullYear(), hoje.getMonth() + mesOffset, 1)
+  const dias = new Date(mes.getFullYear(), mes.getMonth() + 1, 0).getDate()
+  const celulas: (number | null)[] = [...Array<null>(mes.getDay()).fill(null), ...Array.from({ length: dias }, (_, i) => i + 1)]
+  const semana = Array.from({ length: 7 }, (_, i) => new Date(2026, 0, 4 + i).toLocaleDateString(LOCALE, { weekday: 'short' }))
+
   return (
     <section className="lista-botoes">
       <CabecalhoTela titulo={TEXTOS.desafioDiario} icone="📅" />
+      <div className="calendario">
+        <div className="cal-topo">
+          <button type="button" onClick={() => setMesOffset(mesOffset - 1)} aria-label={TEXTOS.mesAnterior}>
+            ‹
+          </button>
+          <strong>{mes.toLocaleDateString(LOCALE, { month: 'long', year: 'numeric' })}</strong>
+          <button type="button" onClick={() => setMesOffset(mesOffset + 1)} aria-label={TEXTOS.proximoMes}>
+            ›
+          </button>
+        </div>
+        <div className="cal-grade">
+          {semana.map((s) => (
+            <span key={s} className="cal-dia-semana">
+              {s}
+            </span>
+          ))}
+          {celulas.map((d, i) => {
+            if (d === null) return <span key={`v${i}`} />
+            const chave = chaveDia(new Date(mes.getFullYear(), mes.getMonth(), d))
+            const feito = feitos[chave]
+            const classe = `cal-dia${feito ? ' feito' : ''}${chave === dia ? ' hoje' : ''}`
+            return (
+              <span key={chave} className={classe} title={feito ? TEXTOS.diaFeito : undefined}>
+                {d}
+              </span>
+            )
+          })}
+        </div>
+        <p>{TEXTOS.diaFeito}: ✓</p>
+      </div>
       <p>{TEXTOS.desafioDoDia(dia)}</p>
       {resultado ? (
         <>

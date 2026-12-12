@@ -1,0 +1,39 @@
+.calendario {
+  max-width: 22rem;
+  margin: 0 auto;
+}
+
+.cal-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.cal-grade {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.3rem;
+  text-align: center;
+  margin-top: 0.5rem;
+}
+
+.cal-dia-semana {
+  font-size: 0.75rem;
+  opacity: 0.7;
+}
+
+.cal-dia {
+  padding: 0.4rem 0;
+  border-radius: 0.5rem;
+  border: 1px solid transparent;
+}
+
+.cal-dia.feito {
+  background: var(--cor-sucesso);
+  color: var(--cor-sobre-sucesso);
+}
+
+.cal-dia.hoje {
+  border-color: var(--cor-destaque);
+}
