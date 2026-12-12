@@ -25,7 +25,7 @@ export function enquadrarMapa(features: Item[], enquadramento: Enquadramento, co
   const centroMapa = centro ?? geoCentroid({ type: 'MultiPoint', coordinates: features.map((ft) => geoCentroid(ft)) })
   const ehMapa = enquadramento === 'mundo' || enquadramento === 'continente'
   const projecao: GeoProjection | GeoIdentityTransform = ehMapa
-    ? geoNaturalEarth1().rotate([-centroMapa[0], -centroMapa[1]])
+    ? geoNaturalEarth1().rotate([-centroMapa[0], 0])
     : enquadramento === 'eua'
       ? geoAlbersUsa()
       : geoIdentity()
