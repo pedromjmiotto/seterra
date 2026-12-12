@@ -1,0 +1,224 @@
+/* Tela de estatísticas: resumo em cartões, lista de quizzes com barra e painel de conquistas. */
+.estatisticas {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.botao-voltar {
+  width: 44px;
+  min-width: 44px;
+  padding: 0;
+  font-size: 22px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #fff;
+}
+
+.botao-voltar:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.resumo {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--espaco-3);
+  margin-top: var(--espaco-4);
+}
+
+.cartao-numero {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--espaco-4);
+  border-radius: 18px;
+  background: var(--cor-botao);
+  border: 1px solid var(--cor-borda);
+}
+
+.numero {
+  font-family: var(--fonte-titulo);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--cor-texto);
+  font-variant-numeric: tabular-nums;
+}
+
+.rotulo {
+  font-size: var(--texto-s);
+  color: var(--cor-texto-suave);
+}
+
+.colunas {
+  display: grid;
+  gap: var(--espaco-4);
+  margin-top: var(--espaco-4);
+}
+
+@media (min-width: 900px) {
+  .colunas {
+    grid-template-columns: minmax(0, 1fr) 320px;
+    align-items: start;
+  }
+}
+
+.painel {
+  padding: var(--espaco-4);
+  border-radius: 20px;
+  background: var(--cor-botao);
+  border: 1px solid var(--cor-borda);
+}
+
+.painel h2 {
+  margin: 0 0 var(--espaco-3);
+  font-size: var(--texto-g);
+  color: var(--cor-texto);
+}
+
+.lista-quizzes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--espaco-2);
+}
+
+/* Tablet: duas colunas de quizzes. No computador, uma coluna larga: título e barra cabem sem quebrar. */
+@media (min-width: 700px) and (max-width: 899px) {
+  .lista-quizzes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.linha-quiz {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  gap: var(--espaco-3);
+  align-items: center;
+  padding: var(--espaco-3);
+  border-radius: 16px;
+  background: var(--cor-fundo);
+}
+
+.icone {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--cor-marca);
+  color: var(--cor-destaque);
+}
+
+.corpo {
+  min-width: 0;
+}
+
+.titulo {
+  margin: 0;
+  font-weight: 700;
+  color: var(--cor-texto);
+  overflow-wrap: anywhere;
+}
+
+.meta {
+  margin: 4px 0 0;
+  font-size: var(--texto-s);
+  color: var(--cor-texto-suave);
+}
+
+.barra {
+  height: 8px;
+  margin-top: var(--espaco-2);
+  border-radius: 99px;
+  background: var(--cor-borda);
+  overflow: hidden;
+}
+
+.barra span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.faixa-alta {
+  background: var(--cor-sucesso);
+}
+
+.faixa-media {
+  background: var(--cor-destaque);
+}
+
+.faixa-baixa {
+  background: var(--cor-errado);
+}
+
+.percentual {
+  font-family: var(--fonte-titulo);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--cor-texto);
+  font-variant-numeric: tabular-nums;
+}
+
+.conquistas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--espaco-2);
+}
+
+.conquista {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-3);
+  padding: var(--espaco-3);
+  border-radius: 14px;
+  background: var(--cor-fundo);
+  color: var(--cor-texto-suave);
+}
+
+.conquista.ok {
+  color: var(--cor-texto);
+  font-weight: 700;
+}
+
+.selo {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid var(--cor-borda);
+}
+
+.conquista.ok .selo {
+  background: var(--cor-destaque);
+  border-color: var(--cor-destaque);
+  color: var(--cor-marca);
+}
+
+.vazio {
+  margin-top: var(--espaco-4);
+}
+
+@media (max-width: 600px) {
+  .resumo {
+    gap: var(--espaco-2);
+  }
+
+  .cartao-numero {
+    padding: var(--espaco-3);
+  }
+
+  .numero {
+    font-size: 26px;
+  }
+
+  .rotulo {
+    font-size: 13px;
+  }
+}

@@ -121,7 +121,9 @@ function Jogo() {
       <Suspense fallback={<p>{TEXTOS.carregando}</p>}>
       {tela.tipo === 'inicio' && (
         <>
-          <h1>{TEXTOS.titulo}</h1>
+          <header className="hero">
+            <h1>{TEXTOS.titulo}</h1>
+          </header>
           <h2>{TEXTOS.escolhaQuiz}</h2>
           <div className="grade-inicio">
             {QUIZZES.map((q) => botao(TEXTOS.quizzes[q.id], () => abrir(q.id, tela)))}

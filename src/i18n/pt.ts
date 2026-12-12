@@ -67,6 +67,10 @@ export const pt = {
   estatisticas: 'Estatísticas',
   semEstatisticas: 'Ainda não há partidas registradas.',
   partidas: (n: number) => `${n} partidas`,
+  partidasTotal: 'Partidas',
+  mediaPrecisao: 'Precisão média',
+  seusQuizzes: 'Seus quizzes',
+  conquistasDe: (n: number, t: number) => `${n} de ${t}`,
   precisao: 'precisão',
   conquistas: 'Conquistas',
   conquistasNomes: {

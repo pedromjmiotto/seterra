@@ -67,6 +67,10 @@ export const en: Textos = {
   estatisticas: 'Statistics',
   semEstatisticas: 'No games recorded yet.',
   partidas: (n: number) => `${n} games`,
+  partidasTotal: 'Games',
+  mediaPrecisao: 'Average accuracy',
+  seusQuizzes: 'Your quizzes',
+  conquistasDe: (n: number, t: number) => `${n} of ${t}`,
   precisao: 'accuracy',
   conquistas: 'Achievements',
   conquistasNomes: {
