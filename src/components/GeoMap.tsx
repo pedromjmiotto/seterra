@@ -160,6 +160,9 @@ function GeoMapBase({ features, enquadramento, centro, pontos = SEM_PONTOS, cont
       })
     svg.call(comportamento)
     zoomRef.current = comportamento
+    // Antes de qualquer gesto, já esconde as cópias que estão fora da tela (sem isso, parado pinta as 4 cópias).
+    pendente = { k: 1, x: 0, y: 0 }
+    aplicar()
     return () => {
       svg.on('.zoom', null)
     }
