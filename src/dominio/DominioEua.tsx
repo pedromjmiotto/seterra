@@ -1,3 +1,4 @@
+import { CabecalhoTela } from '../components/Cabecalho'
 import { useState } from 'react'
 import { GeoMap, type Ponto } from '../components/GeoMap'
 import { ANO_CIDADES, CIDADES_POR_FIPS } from '../data/cidadesEua'
@@ -51,7 +52,7 @@ export function DominioEua({ estados, onVoltar }: DominioEuaProps) {
   if (tela.t === 'estados') {
     return (
       <section className="dominio">
-        <h2>{TEXTOS.dominioEua}</h2>
+        <CabecalhoTela titulo={TEXTOS.dominioEua} icone="🗺️" />
         <p>{TEXTOS.dominioInstrucao}</p>
         <GeoMap features={estados} enquadramento="eua" cores={cores} onClique={(fips) => setTela({ t: 'niveis', fips })} />
         <div className="lista-botoes">

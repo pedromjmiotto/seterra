@@ -2,18 +2,8 @@ import { lerEstatisticas, conquistas, CONQUISTAS, precisao } from '../game/estat
 import { lerDiario } from '../game/diario'
 import { formatarTempo } from '../game/tempo'
 import { TEXTOS } from '../textos'
+import { CabecalhoTela, iconeQuiz } from '../components/Cabecalho'
 import './Estatisticas.css'
-
-// Ícone de globo, o mesmo para todos os quizzes: a cor e a barra dizem o desempenho.
-function Globo() {
-  return (
-    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8">
-      <circle cx="12" cy="12" r="9" />
-      <ellipse cx="12" cy="12" rx="4" ry="9" />
-      <path d="M3 12h18" />
-    </svg>
-  )
-}
 
 // Faixa pelo percentual. A porcentagem aparece escrita, então a cor não é o único sinal.
 const faixa = (p: number) => (p >= 90 ? 'alta' : p >= 60 ? 'media' : 'baixa')
@@ -30,12 +20,7 @@ export function Estatisticas({ tituloDe, onVoltar }: { tituloDe: (quizId: string
 
   return (
     <section className="estatisticas">
-      <header className="hero hero-compacto">
-        <button type="button" className="botao-voltar" onClick={onVoltar} aria-label={TEXTOS.voltar}>
-          ←
-        </button>
-        <h1>{TEXTOS.estatisticas}</h1>
-      </header>
+      <CabecalhoTela titulo={TEXTOS.estatisticas} icone="📊" onVoltar={onVoltar} />
 
       {linhas.length === 0 ? (
         <p className="vazio">{TEXTOS.semEstatisticas}</p>
@@ -67,8 +52,8 @@ export function Estatisticas({ tituloDe, onVoltar }: { tituloDe: (quizId: string
                   const pct = Math.round(precisao(e) * 100)
                   return (
                     <li key={chave} className="linha-quiz">
-                      <span className="icone">
-                        <Globo />
+                      <span className="icone" aria-hidden="true">
+                        {iconeQuiz(quizId)}
                       </span>
                       <div className="corpo">
                         <p className="titulo">

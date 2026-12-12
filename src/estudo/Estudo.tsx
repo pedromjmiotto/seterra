@@ -1,3 +1,4 @@
+import { CabecalhoTela } from '../components/Cabecalho'
 import { useState, type FormEvent } from 'react'
 import enquadramentos from '../data/enquadramentos.json'
 import { BANDEIRAS, PAISES, type Pais } from '../data/paises'
@@ -228,7 +229,7 @@ export function Estudo({ paises, onVoltar }: EstudoProps) {
 
   return (
     <section className="estudo">
-      <h2>{TEXTOS.modoEstudoTitulo}</h2>
+      <CabecalhoTela titulo={TEXTOS.modoEstudoTitulo} icone="📚" />
       <div className="lista-botoes">
         {SUBREGIOES_ESTUDO.map((s) => {
           const c = contagem(s, regs)

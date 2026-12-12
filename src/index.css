@@ -25,6 +25,7 @@
   --cor-marca: #13305c;
   --cor-destaque: #f5b82e;
   --cor-sucesso: #2f9e5b;
+  --cor-sobre-sucesso: #ffffff;
   --cor-certo: #166534;
   --cor-errado: #b91c1c;
 
@@ -66,6 +67,7 @@
   --cor-marca: #0a1a33;
   --cor-destaque: #f5b82e;
   --cor-sucesso: #5fd38a;
+  --cor-sobre-sucesso: #0a1a33;
   --cor-certo: #86efac;
   --cor-errado: #fca5a5;
   --mar: #1e3a5f;
@@ -87,6 +89,7 @@
   --cor-marca: #0a1a33;
   --cor-destaque: #f5b82e;
   --cor-sucesso: #5fd38a;
+  --cor-sobre-sucesso: #0a1a33;
     --cor-certo: #86efac;
     --cor-errado: #fca5a5;
     --mar: #1e3a5f;
@@ -215,6 +218,52 @@ button:hover {
   outline-offset: 2px;
 }
 
+/* Ação principal da tela (verde, como na referência): uma por tela. */
+.botao-principal {
+  background: var(--cor-sucesso);
+  border-color: var(--cor-sucesso);
+  color: var(--cor-sobre-sucesso);
+  font-weight: 700;
+}
+
+.botao-principal:hover {
+  background: var(--cor-sucesso);
+  filter: brightness(0.94);
+}
+
+.botao-voltar {
+  width: 44px;
+  min-width: 44px;
+  padding: 0;
+  font-size: 22px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #fff;
+}
+
+.botao-voltar:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.icone-cabecalho {
+  font-size: 30px;
+  line-height: 1;
+}
+
+.icone-tile {
+  font-size: 26px;
+  line-height: 1;
+}
+
+/* Cabeçalho do jogo: barra de cartão com voltar, título e placar. */
+.cabecalho-jogo {
+  padding: var(--espaco-3);
+  border-radius: 16px;
+  background: var(--cor-botao);
+  border: 1px solid var(--cor-borda);
+}
+
 /* Tela inicial: quizzes em blocos lado a lado; no celular, uma coluna. */
 .grade-inicio {
   display: grid;
@@ -223,6 +272,9 @@ button:hover {
 }
 
 .grade-inicio button {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-3);
   min-height: 72px;
   font-size: 18px;
   justify-content: flex-start;

@@ -4,6 +4,7 @@ import { BotaoCompartilhar } from '../components/Compartilhar'
 import { chaveDia, desafioDoDia, lerDiario, registrarDiario, type ResultadoDiario } from '../game/diario'
 import { Perguntas } from '../perguntas/Perguntas'
 import { TEXTOS } from '../textos'
+import { CabecalhoTela } from '../components/Cabecalho'
 
 // Desafio do dia: as mesmas 10 perguntas mistas para todo mundo naquele dia. Uma tentativa por dia.
 export function Diario({ onVoltar }: { onVoltar: () => void }) {
@@ -27,7 +28,7 @@ export function Diario({ onVoltar }: { onVoltar: () => void }) {
 
   return (
     <section className="lista-botoes">
-      <h2>{TEXTOS.desafioDiario}</h2>
+      <CabecalhoTela titulo={TEXTOS.desafioDiario} icone="📅" />
       <p>{TEXTOS.desafioDoDia(dia)}</p>
       {resultado ? (
         <>
@@ -35,7 +36,7 @@ export function Diario({ onVoltar }: { onVoltar: () => void }) {
           <BotaoCompartilhar texto={TEXTOS.textoDesafio(dia, resultado.acertos, resultado.total)} />
         </>
       ) : (
-        <button type="button" onClick={() => setJogando(true)}>
+        <button type="button" className="botao-principal" onClick={() => setJogando(true)}>
           {TEXTOS.comecarDesafio}
         </button>
       )}

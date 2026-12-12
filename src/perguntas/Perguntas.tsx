@@ -1,3 +1,4 @@
+import { CabecalhoTela } from '../components/Cabecalho'
 import { useState, type FormEvent } from 'react'
 import { BANDEIRAS, PAISES, type Pais } from '../data/paises'
 import { montarRodada, TIPOS_PERGUNTA, type Pergunta, type TipoSessao } from '../game/perguntas'
@@ -123,7 +124,7 @@ export function Perguntas({ onVoltar, rodadaFixa, aoFim }: PerguntasProps) {
   if (fase.t === 'menu') {
     return (
       <section className="perg">
-        <h2>{TEXTOS.perguntasTitulo}</h2>
+        <CabecalhoTela titulo={TEXTOS.perguntasTitulo} icone="🏳️" />
         <div className="lista-botoes">
           {MENU.map((t) => (
             <button key={t} type="button" onClick={() => iniciar(t)}>
