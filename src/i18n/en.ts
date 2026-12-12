@@ -1,7 +1,7 @@
 import type { Textos } from './pt'
 
 export const en: Textos = {
-  titulo: 'Terra',
+  titulo: 'PeTerra',
   carregando: 'Loading data…',
   erroDados: 'Could not load the map data.',
   escolhaQuiz: 'Choose a quiz',
@@ -118,8 +118,8 @@ export const en: Textos = {
   resultadoCopiado: 'Result copied to the clipboard.',
   compartilhamentoIndisponivel: 'Could not share in this browser.',
   textoQuiz: (quiz: string, modo: string, acertos: number, total: number, tempo: string) =>
-    `Seterra · ${quiz} (${modo}): ${acertos} of ${total} in ${tempo}`,
-  textoDesafio: (dia: string, acertos: number, total: number) => `Seterra · challenge ${dia}: ${acertos} of ${total} correct`,
+    `PeTerra · ${quiz} (${modo}): ${acertos} of ${total} in ${tempo}`,
+  textoDesafio: (dia: string, acertos: number, total: number) => `PeTerra · challenge ${dia}: ${acertos} of ${total} correct`,
   perguntaCapitalPais: (capital: string) => `Which country has the capital ${capital}?`,
   perguntaPaisCapital: (pais: string) => `What is the capital of ${pais}?`,
   perguntaBandeiraPais: 'Which country has this flag?',

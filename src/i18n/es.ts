@@ -1,7 +1,7 @@
 import type { Textos } from './pt'
 
 export const es: Textos = {
-  titulo: 'Terra',
+  titulo: 'PeTerra',
   carregando: 'Cargando datos…',
   erroDados: 'No se pudieron cargar los datos del mapa.',
   escolhaQuiz: 'Elige un quiz',
@@ -118,8 +118,8 @@ export const es: Textos = {
   resultadoCopiado: 'Resultado copiado al portapapeles.',
   compartilhamentoIndisponivel: 'No se pudo compartir en este navegador.',
   textoQuiz: (quiz: string, modo: string, acertos: number, total: number, tempo: string) =>
-    `Seterra · ${quiz} (${modo}): ${acertos} de ${total} en ${tempo}`,
-  textoDesafio: (dia: string, acertos: number, total: number) => `Seterra · desafío ${dia}: ${acertos} de ${total} aciertos`,
+    `PeTerra · ${quiz} (${modo}): ${acertos} de ${total} en ${tempo}`,
+  textoDesafio: (dia: string, acertos: number, total: number) => `PeTerra · desafío ${dia}: ${acertos} de ${total} aciertos`,
   perguntaCapitalPais: (capital: string) => `¿De qué país es la capital ${capital}?`,
   perguntaPaisCapital: (pais: string) => `¿Cuál es la capital de ${pais}?`,
   perguntaBandeiraPais: '¿De qué país es esta bandera?',

@@ -22,8 +22,8 @@ export default defineConfig(({ mode }) => {
             registerType: 'autoUpdate',
             includeAssets: ['favicon.svg'],
             manifest: {
-              name: 'Seterra',
-              short_name: 'Seterra',
+              name: 'PeTerra',
+              short_name: 'PeTerra',
               description: 'Quiz de geografia: países, capitais, bandeiras e estados dos EUA',
               lang: 'pt-BR',
               start_url: './',

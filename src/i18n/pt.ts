@@ -1,6 +1,6 @@
 // Textos da interface em português do Brasil (idioma de referência: en e es têm as mesmas chaves).
 export const pt = {
-  titulo: 'Terra',
+  titulo: 'PeTerra',
   carregando: 'Carregando dados…',
   erroDados: 'Não foi possível carregar os dados do mapa.',
   escolhaQuiz: 'Escolha um quiz',
@@ -118,8 +118,8 @@ export const pt = {
   resultadoCopiado: 'Resultado copiado para a área de transferência.',
   compartilhamentoIndisponivel: 'Não foi possível compartilhar neste navegador.',
   textoQuiz: (quiz: string, modo: string, acertos: number, total: number, tempo: string) =>
-    `Seterra · ${quiz} (${modo}): ${acertos} de ${total} em ${tempo}`,
-  textoDesafio: (dia: string, acertos: number, total: number) => `Seterra · desafio ${dia}: ${acertos} de ${total} acertos`,
+    `PeTerra · ${quiz} (${modo}): ${acertos} de ${total} em ${tempo}`,
+  textoDesafio: (dia: string, acertos: number, total: number) => `PeTerra · desafio ${dia}: ${acertos} de ${total} acertos`,
   perguntaCapitalPais: (capital: string) => `De que país é a capital ${capital}?`,
   perguntaPaisCapital: (pais: string) => `Qual é a capital de ${pais}?`,
   perguntaBandeiraPais: 'Qual é o país desta bandeira?',

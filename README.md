@@ -1,4 +1,4 @@
-# Seterra
+# PeTerra
 
 Quiz de geografia em três idiomas (português, inglês e espanhol). Mapas interativos do mundo e dos estados dos EUA, perguntas de capitais e bandeiras, modo estudo com repetição espaçada, desafio diário e estatísticas. Funciona offline e pode ser instalado como aplicativo (PWA) ou usado como executável para Windows.
 
@@ -32,7 +32,7 @@ Abra o endereço que o terminal mostrar (normalmente http://localhost:5173).
 
 ### Instalar como aplicativo
 
-Com o build servido por HTTPS ou em `localhost`, o navegador oferece "Instalar Seterra". Depois de carregado uma vez, o jogo funciona sem internet.
+Com o build servido por HTTPS ou em `localhost`, o navegador oferece "Instalar PeTerra". Depois de carregado uma vez, o jogo funciona sem internet.
 
 ### Executável para Windows
 
@@ -40,7 +40,7 @@ Com o build servido por HTTPS ou em `localhost`, o navegador oferece "Instalar S
 npm run dist
 ```
 
-O arquivo sai em `release\Seterra-0.7.0-portable.exe`. É um único arquivo portátil: não instala nada, basta abrir. O programa roda offline e guarda recordes e progresso no computador, então eles continuam salvos ao fechar e reabrir.
+O arquivo sai em `release\PeTerra-0.7.1-portable.exe`. É um único arquivo portátil: não instala nada, basta abrir. O programa roda offline e guarda recordes e progresso no computador, então eles continuam salvos ao fechar e reabrir.
 
 - O Windows pode mostrar um aviso de segurança (SmartScreen) porque o programa **não é assinado** com certificado digital. Para abrir, clique em "Mais informações" e depois em "Executar assim mesmo".
 - O ícone é o próprio ícone do app (`public/icon-512.png`).

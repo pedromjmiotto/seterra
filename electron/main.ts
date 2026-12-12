@@ -19,7 +19,7 @@ function criarJanela() {
     height: 800,
     minWidth: 900,
     minHeight: 600,
-    title: 'Seterra',
+    title: 'PeTerra',
     icon: path.join(PASTA_APP, 'icon-512.png'),
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
