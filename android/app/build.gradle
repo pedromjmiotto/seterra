@@ -1,0 +1,43 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Versão do APK: versionCode sobe 1 a cada APK novo (o Android só instala por cima de número maior).
+// Chave e senhas ficam fora do repositório: caminho e senhas vêm de variáveis de ambiente.
+android {
+    namespace 'com.seterra.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.seterra.app'
+        minSdk 21
+        targetSdk 34
+        versionCode 1
+        versionName '0.4.0'
+    }
+
+    signingConfigs {
+        release {
+            storeFile file(System.getenv('SETERRA_KEYSTORE') ?: '../../seterra-keys/seterra.jks')
+            storePassword System.getenv('SETERRA_STORE_PASS') ?: ''
+            keyAlias 'seterra'
+            keyPassword System.getenv('SETERRA_KEY_PASS') ?: ''
+        }
+    }
+
+    buildTypes {
+        release {
+            signingConfig signingConfigs.release
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.5.0'
+}

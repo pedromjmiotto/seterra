@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.seterra.app",
+      "sha256_cert_fingerprints": [
+        "6B:46:AF:F7:E8:27:39:67:3A:AF:EA:E3:7B:8C:A1:81:AB:5E:0B:E0:D6:0A:E4:98:5B:97:78:86:E5:82:31:AC"
+      ]
+    }
+  }
+]
