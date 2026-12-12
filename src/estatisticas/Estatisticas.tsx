@@ -2,7 +2,8 @@ import { lerEstatisticas, conquistas, CONQUISTAS, precisao } from '../game/estat
 import { lerDiario } from '../game/diario'
 import { formatarTempo } from '../game/tempo'
 import { TEXTOS } from '../textos'
-import { CabecalhoTela, iconeQuiz } from '../components/Cabecalho'
+import { CabecalhoTela } from '../components/Cabecalho'
+import { iconeQuiz } from '../components/icones'
 import './Estatisticas.css'
 
 // Faixa pelo percentual. A porcentagem aparece escrita, então a cor não é o único sinal.

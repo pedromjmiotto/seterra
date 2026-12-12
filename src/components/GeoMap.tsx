@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useRef, type CSSProperties } from 'react'
-import { geoAlbersUsa, geoCentroid, geoIdentity, geoNaturalEarth1, geoPath } from 'd3-geo'
+import { geoPath } from 'd3-geo'
 import { select } from 'd3-selection'
 import { zoom, zoomIdentity, type ZoomBehavior } from 'd3-zoom'
-import type { FeatureCollection } from 'geojson'
 import type { Item } from '../data/geo'
 import { TEXTOS } from '../textos'
+import { ajustarVolta, ALTURA, enquadrarMapa, LARGURA } from './mapaGeometria'
 import './GeoMap.css'
 
 // 'parcial': acertou depois de errar. 'piscar': alvo revelado após 3 erros, pisca até ser clicado.
@@ -43,11 +43,6 @@ interface GeoMapProps {
   onClique?: (id: string) => void
 }
 
-const LARGURA = 960
-const ALTURA = 600
-const MARGEM = 20
-// Margem menor nos continentes: o quiz ocupa mais da tela.
-const MARGEM_CONTINENTE = 10
 // Regiões menores que isto (px no enquadramento base) ganham marcador clicável.
 const LIMITE_PEQUENA = 10
 
@@ -60,42 +55,8 @@ export function GeoMap({ features, enquadramento, centro, pontos = [], contorno 
 
   // Caminhos calculados uma vez por dado; o zoom não recalcula nada.
   const { regioes, marcadores, pontosXY, contornoPath, rotulo, periodo, limites, vbW, vbH } = useMemo(() => {
-    const colecao: FeatureCollection = { type: 'FeatureCollection', features: [...features, ...contorno] }
-    // Sem centro definido (quiz de continente), o mapa abre no meio dos países: cada país pesa igual, e a Rússia não puxa o centro.
-    const centroMapa = centro ?? geoCentroid({ type: 'MultiPoint', coordinates: features.map((ft) => geoCentroid(ft)) })
-    const ehMapa = enquadramento === 'mundo' || enquadramento === 'continente'
-    const projecao =
-      ehMapa
-        ? geoNaturalEarth1().rotate([-centroMapa[0], -centroMapa[1]])
-        : enquadramento === 'eua'
-          ? geoAlbersUsa()
-          : geoIdentity()
-    projecao.fitExtent(
-      [
-        [MARGEM, MARGEM],
-        [LARGURA - MARGEM, ALTURA - MARGEM],
-      ],
-      colecao,
-    )
-    // Continente: a área de desenho acompanha a forma dos países, para o quiz inteiro caber na tela com mais tamanho.
-    let vbW = LARGURA
-    let vbH = ALTURA
-    if (enquadramento === 'continente') {
-      const [[x0, y0], [x1, y1]] = geoPath(projecao).bounds(colecao)
-      vbW = x1 - x0 + 2 * MARGEM_CONTINENTE
-      vbH = y1 - y0 + 2 * MARGEM_CONTINENTE
-      projecao.fitExtent(
-        [
-          [MARGEM_CONTINENTE, MARGEM_CONTINENTE],
-          [vbW - MARGEM_CONTINENTE, vbH - MARGEM_CONTINENTE],
-        ],
-        colecao,
-      )
-    }
+    const { projecao, vbW, vbH, periodo, limites } = enquadrarMapa(features, enquadramento, contorno, centro)
     const caminho = geoPath(projecao)
-    // Largura de uma volta do globo na tela: o desenho se repete a cada volta (rolagem infinita).
-    const semGiro = geoNaturalEarth1().scale(projecao.scale())
-    const periodo = ehMapa ? Math.abs(semGiro([180, 0])![0] - semGiro([-180, 0])![0]) : 0
     // Centroide vem do próprio dado projetado, nunca de coordenadas fixas.
     const pequenas = features.flatMap((f) => {
       const [[x0, y0], [x1, y1]] = caminho.bounds(f)
@@ -126,8 +87,7 @@ export function GeoMap({ features, enquadramento, centro, pontos = [], contorno 
       periodo,
       vbW,
       vbH,
-      // Continente: o arraste não sai da área de desenho, que já é o próprio quiz.
-      limites: [[0, 0], [vbW, vbH]] as [[number, number], [number, number]],
+      limites,
     }
   }, [features, enquadramento, centro, pontos, contorno, mostrarNome])
   useEffect(() => {
@@ -151,8 +111,7 @@ export function GeoMap({ features, enquadramento, centro, pontos = [], contorno 
         arrastou.current = true
         const k = e.transform.k
         // Com o mapa repetido, a posição horizontal volta para uma volta: o desenho é igual.
-        const volta = periodoRef.current * k
-        const x = volta > 0 ? ((((e.transform.x % volta) + volta) % volta) - volta) : e.transform.x
+        const x = ajustarVolta(e.transform.x, periodoRef.current, k)
         gRef.current?.setAttribute('transform', `translate(${x} ${e.transform.y}) scale(${k})`)
         gRef.current?.style.setProperty('--k', String(k))
       })

@@ -35,3 +35,4 @@ Status das partes do projeto. Atualizar ao fim de cada parte.
 - [x] Parte 19 — Cores do mapa: verde = não clicado; branco = acertou de primeira; amarelo = acertou de segunda; vermelho = revelado; errado 3 vezes pisca branco e vermelho até clicar, então fica vermelho.
 - [x] Parte 20 — Visual novo: marca azul-marinho com dourado e verde de sucesso, bloco de topo na tela inicial, tela de estatísticas em cartões (resumo, lista de quizzes com barra e percentual, conquistas), com layouts para computador, tablet e celular.
 - [x] Parte 21 — Ícones por quiz, botão verde de ação principal, cabeçalho comum nas telas de modo, estudo, domínio, perguntas, desafio diário e estatísticas.
+- [x] Parte 22 — Testes da geometria do mapa (enquadramento de continente, limite de arraste, repetição do mundo, período); cálculo movido para src/components/mapaGeometria.ts.
