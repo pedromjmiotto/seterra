@@ -9,6 +9,7 @@ import type { Modo } from '../game/recordes'
 import { formatarTempo } from '../game/tempo'
 import { TypeGame } from '../game/TypeGame'
 import { TEXTOS } from '../textos'
+import { VoltarTopo } from '../components/VoltarTopo'
 import { registrarResposta } from '../game/leitner'
 
 type Tela =
@@ -51,7 +52,7 @@ export function DominioEua({ estados, onVoltar }: DominioEuaProps) {
   if (tela.t === 'estados') {
     return (
       <section className="dominio">
-        <CabecalhoTela titulo={TEXTOS.dominioEua} icone="🗺️" />
+        <CabecalhoTela titulo={TEXTOS.dominioEua} icone="🗺️" onVoltar={onVoltar} />
         <p>{TEXTOS.dominioInstrucao}</p>
         <GeoMap features={estados} enquadramento="eua" cores={cores} onClique={(fips) => setTela({ t: 'niveis', fips })} />
         <div className="lista-botoes">
@@ -60,9 +61,6 @@ export function DominioEua({ estados, onVoltar }: DominioEuaProps) {
               {e.properties.name} <small>— {Math.round(dominioEstado(e.id) * 100)}%</small>
             </button>
           ))}
-          <button type="button" onClick={onVoltar}>
-            {TEXTOS.voltar}
-          </button>
         </div>
         {rodape}
       </section>
@@ -76,6 +74,7 @@ export function DominioEua({ estados, onVoltar }: DominioEuaProps) {
     const ajustado = opcoes.some((o) => o.ajustado)
     return (
       <section className="dominio">
+        <VoltarTopo onClick={() => setTela({ t: 'estados' })} />
         <h2>{nomeDe(tela.fips)}</h2>
         <p>{TEXTOS.cidadesDisponiveis(disponiveis)}</p>
         {ajustado && <p className="dominio-aviso">{TEXTOS.avisoAjuste(disponiveis)}</p>}
@@ -85,9 +84,6 @@ export function DominioEua({ estados, onVoltar }: DominioEuaProps) {
               {TEXTOS.nivelCidades(o.efetivo)} <small>— {progressoTexto(tela.fips, o.pedido)}</small>
             </button>
           ))}
-          <button type="button" onClick={() => setTela({ t: 'estados' })}>
-            {TEXTOS.voltar}
-          </button>
         </div>
         {rodape}
       </section>
@@ -97,6 +93,7 @@ export function DominioEua({ estados, onVoltar }: DominioEuaProps) {
   if (tela.t === 'modo') {
     return (
       <section className="dominio">
+        <VoltarTopo onClick={() => setTela({ t: 'niveis', fips: tela.fips })} />
         <h2>
           {nomeDe(tela.fips)} · {TEXTOS.nivelCidades(Math.min(tela.pedido, CIDADES_POR_FIPS.get(tela.fips)?.cidades.length ?? 0))}
         </h2>
@@ -107,9 +104,6 @@ export function DominioEua({ estados, onVoltar }: DominioEuaProps) {
           </button>
           <button type="button" onClick={() => setTela({ ...tela, t: 'jogo', modo: 'digitar' })}>
             {TEXTOS.modoDigitar}
-          </button>
-          <button type="button" onClick={() => setTela({ t: 'niveis', fips: tela.fips })}>
-            {TEXTOS.voltar}
           </button>
         </div>
         {rodape}
@@ -131,9 +125,7 @@ export function DominioEua({ estados, onVoltar }: DominioEuaProps) {
   return (
     <section className="dominio">
       <div className="cabecalho-jogo">
-        <button type="button" onClick={() => setTela({ t: 'modo', fips, pedido })}>
-          {TEXTOS.voltar}
-        </button>
+        <VoltarTopo onClick={() => setTela({ t: 'modo', fips, pedido })} />
         <strong>
           {nomeDe(fips)} · {TEXTOS.nivelCidades(cidades.length)}
         </strong>

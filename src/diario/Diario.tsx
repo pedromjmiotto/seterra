@@ -40,7 +40,7 @@ export function Diario({ onVoltar }: { onVoltar: () => void }) {
 
   return (
     <section className="lista-botoes">
-      <CabecalhoTela titulo={TEXTOS.desafioDiario} icone="📅" />
+      <CabecalhoTela titulo={TEXTOS.desafioDiario} icone="📅" onVoltar={onVoltar} />
       <div className="calendario">
         <div className="cal-topo">
           <button type="button" onClick={() => setMesOffset(mesOffset - 1)} aria-label={TEXTOS.mesAnterior}>
@@ -82,9 +82,6 @@ export function Diario({ onVoltar }: { onVoltar: () => void }) {
           {TEXTOS.comecarDesafio}
         </button>
       )}
-      <button type="button" onClick={onVoltar}>
-        {TEXTOS.voltar}
-      </button>
     </section>
   )
 }

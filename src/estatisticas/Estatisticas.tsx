@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { lerEstatisticas, conquistas, CONQUISTAS, precisao } from '../game/estatisticas'
 import { lerDiario } from '../game/diario'
 import { formatarTempo } from '../game/tempo'
@@ -11,6 +12,7 @@ const faixa = (p: number) => (p >= 90 ? 'alta' : p >= 60 ? 'media' : 'baixa')
 
 // tituloDe: nome do quiz no idioma atual (vem do App, que conhece todos os quizzes).
 export function Estatisticas({ tituloDe, onVoltar }: { tituloDe: (quizId: string) => string; onVoltar: () => void }) {
+  const [aberta, setAberta] = useState<(typeof CONQUISTAS)[number] | null>(null)
   const stats = lerEstatisticas()
   const ok = conquistas(stats, Object.keys(lerDiario()))
   const linhas = Object.entries(stats).filter(([, e]) => e.partidas > 0)
@@ -79,17 +81,27 @@ export function Estatisticas({ tituloDe, onVoltar }: { tituloDe: (quizId: string
               <h2>{TEXTOS.conquistas}</h2>
               <ul className="conquistas">
                 {CONQUISTAS.map((c) => (
-                  <li key={c} className={ok.has(c) ? 'conquista ok' : 'conquista'}>
-                    <span className="selo" aria-hidden="true">
-                      {ok.has(c) ? '✓' : '○'}
-                    </span>
-                    <span>
+                  <li key={c}>
+                    <button type="button" className={ok.has(c) ? 'conquista ok' : 'conquista'} onClick={() => setAberta(c)}>
+                      <span className="selo" aria-hidden="true">
+                        {ok.has(c) ? '✓' : '○'}
+                      </span>
                       <strong>{TEXTOS.conquistasNomes[c]}</strong>
-                      <small>{TEXTOS.conquistasDicas[c]}</small>
-                    </span>
+                    </button>
                   </li>
                 ))}
               </ul>
+              {aberta && (
+                <div className="conquista-fundo" onClick={() => setAberta(null)}>
+                  <div className={ok.has(aberta) ? 'conquista-caixa conquista ok' : 'conquista-caixa conquista'} role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
+                    <span className="selo" aria-hidden="true">
+                      {ok.has(aberta) ? '✓' : '○'}
+                    </span>
+                    <strong>{TEXTOS.conquistasNomes[aberta]}</strong>
+                    <small>{TEXTOS.conquistasDicas[aberta]}</small>
+                  </div>
+                </div>
+              )}
             </section>
           </div>
         </>

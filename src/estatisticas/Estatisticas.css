@@ -207,3 +207,32 @@
     font-size: 13px;
   }
 }
+
+button.conquista {
+  width: 100%;
+  border: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.conquista-fundo {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: var(--espaco-4);
+  background: rgb(0 0 0 / 0.6);
+}
+
+.conquista-caixa {
+  flex-direction: column;
+  text-align: center;
+  width: min(360px, 100%);
+  gap: var(--espaco-3);
+}
+
+.conquista-caixa small {
+  color: var(--cor-texto-suave);
+}

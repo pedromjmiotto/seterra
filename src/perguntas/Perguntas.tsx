@@ -1,4 +1,5 @@
 import { CabecalhoTela } from '../components/Cabecalho'
+import { VoltarTopo } from '../components/VoltarTopo'
 import { useState, type FormEvent } from 'react'
 import { BANDEIRAS, PAISES, type Pais } from '../data/paises'
 import { montarRodada, TIPOS_PERGUNTA, type Pergunta, type TipoSessao } from '../game/perguntas'
@@ -128,16 +129,13 @@ export function Perguntas({ onVoltar, rodadaFixa, aoFim, tipos, titulo }: Pergun
   if (fase.t === 'menu') {
     return (
       <section className="perg">
-        <CabecalhoTela titulo={titulo ?? TEXTOS.perguntasTitulo} icone="🏳️" />
+        <CabecalhoTela titulo={titulo ?? TEXTOS.perguntasTitulo} icone="🏳️" onVoltar={onVoltar} />
         <div className="lista-botoes">
           {(tipos ?? MENU).map((t) => (
             <button key={t} type="button" onClick={() => iniciar(t)}>
               {TEXTOS.tiposPergunta[t]}
             </button>
           ))}
-          <button type="button" onClick={onVoltar}>
-            {TEXTOS.voltar}
-          </button>
         </div>
       </section>
     )
@@ -146,6 +144,7 @@ export function Perguntas({ onVoltar, rodadaFixa, aoFim, tipos, titulo }: Pergun
   if (fase.t === 'fim') {
     return (
       <section className="perg">
+        <VoltarTopo onClick={() => (rodadaFixa ? onVoltar() : setFase({ t: 'menu' }))} />
         <h2>{TEXTOS.fimDeJogo}</h2>
         <p>{TEXTOS.resultadoPerguntas(fase.acertos, fase.rodada.length)}</p>
         <div className="lista-botoes">
@@ -154,9 +153,6 @@ export function Perguntas({ onVoltar, rodadaFixa, aoFim, tipos, titulo }: Pergun
               {TEXTOS.jogarDeNovoPerguntas}
             </button>
           )}
-          <button type="button" onClick={() => (rodadaFixa ? onVoltar() : setFase({ t: 'menu' }))}>
-            {TEXTOS.voltar}
-          </button>
         </div>
       </section>
     )

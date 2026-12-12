@@ -1,4 +1,5 @@
 import { CabecalhoTela } from '../components/Cabecalho'
+import { VoltarTopo } from '../components/VoltarTopo'
 import { useState, type FormEvent } from 'react'
 import enquadramentos from '../data/enquadramentos.json'
 import { BANDEIRAS, PAISES, type Pais } from '../data/paises'
@@ -179,6 +180,7 @@ export function Estudo({ paises, onVoltar }: EstudoProps) {
     const total = vencidosAgora.paisesECapitais.length + vencidosAgora.cidades.length
     return (
       <section className="estudo">
+        <VoltarTopo onClick={() => setTela({ t: 'lista' })} />
         <h2>{TEXTOS.revisaoDoDia}</h2>
         <p>{total === 0 ? TEXTOS.nenhumVencido : TEXTOS.itensVencidos(total)}</p>
         <div className="lista-botoes">
@@ -192,9 +194,6 @@ export function Estudo({ paises, onVoltar }: EstudoProps) {
               {TEXTOS.cidadesRevisao(vencidosAgora.cidades.length)}
             </button>
           )}
-          <button type="button" onClick={() => setTela({ t: 'lista' })}>
-            {TEXTOS.voltar}
-          </button>
         </div>
       </section>
     )
@@ -204,6 +203,7 @@ export function Estudo({ paises, onVoltar }: EstudoProps) {
     const sub = SUBREGIOES_ESTUDO.find((s) => s.subregiao === tela.nome)!
     return (
       <section className="estudo">
+        <VoltarTopo onClick={() => setTela({ t: 'lista' })} />
         <h2>{tr(sub.subregiao)}</h2>
         <div className="lista-botoes">
           {ETAPAS.map((e) => (
@@ -221,16 +221,13 @@ export function Estudo({ paises, onVoltar }: EstudoProps) {
         )}
         {tela.etapa === 'curiosidades' && <Conteudo sub={sub} campo="curiosidade" />}
         {tela.etapa === 'desafio' && <Desafio key={sub.subregiao} sub={sub} onVoltar={() => setTela({ t: 'lista' })} />}
-        <button type="button" onClick={() => setTela({ t: 'lista' })}>
-          {TEXTOS.voltar}
-        </button>
       </section>
     )
   }
 
   return (
     <section className="estudo">
-      <CabecalhoTela titulo={TEXTOS.modoEstudoTitulo} icone="📚" />
+      <CabecalhoTela titulo={TEXTOS.modoEstudoTitulo} icone="📚" onVoltar={onVoltar} />
       <div className="lista-botoes">
         {SUBREGIOES_ESTUDO.map((s) => {
           const c = contagem(s, regs)
@@ -242,9 +239,6 @@ export function Estudo({ paises, onVoltar }: EstudoProps) {
         })}
         <button type="button" onClick={() => setTela({ t: 'revisao' })}>
           {TEXTOS.revisaoDoDia} ({vencidosAgora.paisesECapitais.length + vencidosAgora.cidades.length})
-        </button>
-        <button type="button" onClick={onVoltar}>
-          {TEXTOS.voltar}
         </button>
       </div>
     </section>

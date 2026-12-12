@@ -154,19 +154,18 @@ function Jogo() {
 
       {tela.tipo === 'treino' && (
         <>
-          <h2>{TEXTOS.modoTreino}</h2>
+          <CabecalhoTela titulo={TEXTOS.modoTreino} onVoltar={() => setTela({ tipo: 'inicio' })} />
           <div className="grade-inicio">
             {botao(TEXTOS.treinoMapas, () => setTela({ tipo: 'mapas' }), iconeQuiz('mundo'))}
             {botao(TEXTOS.treinoBandeiras, () => setTela({ tipo: 'bandeiras' }), '🏳️')}
             {botao(TEXTOS.treinoCapitais, () => setTela({ tipo: 'capitais' }), '🏛️')}
           </div>
-          <div className="lista-botoes">{botao(TEXTOS.voltar, () => setTela({ tipo: 'inicio' }))}</div>
         </>
       )}
 
       {tela.tipo === 'configuracoes' && (
         <>
-          <h2>{TEXTOS.configuracoes}</h2>
+          <CabecalhoTela titulo={TEXTOS.configuracoes} onVoltar={() => setTela({ tipo: 'inicio' })} />
           <div className="grade-opcoes">
             {botao(`${T.idioma}: ${T.nomesIdiomas[config.idioma]}`, () => mudarConfig({ ...config, idioma: IDIOMAS[(IDIOMAS.indexOf(config.idioma) + 1) % IDIOMAS.length] }))}
             {botao(`${TEXTOS.tema}: ${nomeTema[config.tema]}`, () => mudarConfig({ ...config, tema: PROXIMO_TEMA[config.tema] }))}
@@ -178,7 +177,6 @@ function Jogo() {
           </div>
           <div className="lista-botoes">
             {botao(TEXTOS.estatisticas, () => setTela({ tipo: 'estatisticas' }), iconeQuiz('estatisticas'))}
-            {botao(TEXTOS.voltar, () => setTela({ tipo: 'inicio' }))}
           </div>
           <p className="versao">v{pacote.version}</p>
         </>
@@ -186,12 +184,11 @@ function Jogo() {
 
       {tela.tipo === 'mapas' && (
         <>
-          <h2>{TEXTOS.treinoMapas}</h2>
+          <CabecalhoTela titulo={TEXTOS.treinoMapas} onVoltar={() => setTela({ tipo: 'treino' })} />
           <div className="lista-botoes">
             {QUIZZES.map((q) => botao(TEXTOS.quizzes[q.id], () => abrir(q.id, tela), iconeQuiz(q.id)))}
             {botao(TEXTOS.mundo, () => setTela({ tipo: 'mundo' }), iconeQuiz('mundo'))}
             {botao(TEXTOS.dominioEua, () => setTela({ tipo: 'dominio' }), iconeQuiz('dominio'))}
-            {botao(TEXTOS.voltar, () => setTela({ tipo: 'treino' }))}
           </div>
         </>
       )}
@@ -214,12 +211,11 @@ function Jogo() {
 
       {tela.tipo === 'mundo' && (
         <>
-          <h2>{TEXTOS.mundo}</h2>
+          <CabecalhoTela titulo={TEXTOS.mundo} onVoltar={() => setTela({ tipo: 'mapas' })} />
           <p>{TEXTOS.escolhaContinente}</p>
           <div className="lista-botoes">
             {botao(TEXTOS.mundoInteiro, () => abrir(QUIZ_MUNDO.id, tela))}
             {CONTINENTES.map((c) => botao(tr(c.nome), () => setTela({ tipo: 'continente', nome: c.nome })))}
-            {botao(TEXTOS.voltar, () => setTela({ tipo: 'mapas' }))}
           </div>
         </>
       )}
@@ -229,12 +225,11 @@ function Jogo() {
         const eu: Tela = tela
         return (
           <>
-            <h2>{tr(c.nome)}</h2>
+            <CabecalhoTela titulo={tr(c.nome)} onVoltar={() => setTela({ tipo: 'mundo' })} />
             <p>{TEXTOS.escolhaSubregiao}</p>
             <div className="lista-botoes">
               {botao(c.quiz.titulo, () => abrir(c.quiz.id, eu))}
               {c.subregioes.map((s) => botao(tr(s.titulo), () => abrir(s.id, eu)))}
-              {botao(TEXTOS.voltar, () => setTela({ tipo: 'mundo' }))}
             </div>
           </>
         )
@@ -264,9 +259,6 @@ function Jogo() {
                 <small> — {textoRecorde(tela.quizId, modo)}</small>
               </button>
             ))}
-            <button type="button" onClick={() => setTela(tela.pai)}>
-              {TEXTOS.voltar}
-            </button>
           </div>
         </>
       )}
