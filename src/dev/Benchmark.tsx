@@ -5,7 +5,7 @@ import { ClickGame } from '../game/ClickGame'
 import { carregarPaises, type Item } from '../data/geo'
 import { QUIZ_MUNDO } from '../data/quizzesMundo'
 
-const VERSAO = '0.6.1'
+const VERSAO = '0.7.0'
 
 interface Resultado {
   cenario: string

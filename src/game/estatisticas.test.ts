@@ -28,12 +28,12 @@ describe('atualizar', () => {
 
 describe('conquistas', () => {
   it('sem partidas não desbloqueia nada', () => {
-    expect(conquistas({}, false).size).toBe(0)
+    expect(conquistas({}, []).size).toBe(0)
   })
 
   it('desbloqueia por precisão, tempo e desafio diário', () => {
     const s = atualizar({}, 'q', 'clicar', base(59_000, 9, 10))
-    const c = conquistas(s, true)
+    const c = conquistas(s, ['2026-12-01'])
     expect(c.has('primeira-partida')).toBe(true)
     expect(c.has('precisao-90')).toBe(true)
     expect(c.has('um-minuto')).toBe(true)
@@ -42,7 +42,7 @@ describe('conquistas', () => {
   })
 
   it('partida incompleta não conta para precisão nem tempo', () => {
-    const c = conquistas(atualizar({}, 'q', 'clicar', base(1_000, 10, 10, false)), false)
+    const c = conquistas(atualizar({}, 'q', 'clicar', base(1_000, 10, 10, false)), [])
     expect(c.has('um-minuto')).toBe(false)
     expect(c.has('precisao-90')).toBe(false)
   })

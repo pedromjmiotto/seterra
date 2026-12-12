@@ -12,7 +12,7 @@ const faixa = (p: number) => (p >= 90 ? 'alta' : p >= 60 ? 'media' : 'baixa')
 // tituloDe: nome do quiz no idioma atual (vem do App, que conhece todos os quizzes).
 export function Estatisticas({ tituloDe, onVoltar }: { tituloDe: (quizId: string) => string; onVoltar: () => void }) {
   const stats = lerEstatisticas()
-  const ok = conquistas(stats, Object.keys(lerDiario()).length > 0)
+  const ok = conquistas(stats, Object.keys(lerDiario()))
   const linhas = Object.entries(stats).filter(([, e]) => e.partidas > 0)
   const partidas = linhas.reduce((soma, [, e]) => soma + e.partidas, 0)
   const acertos = linhas.reduce((soma, [, e]) => soma + e.acertos, 0)
@@ -83,7 +83,10 @@ export function Estatisticas({ tituloDe, onVoltar }: { tituloDe: (quizId: string
                     <span className="selo" aria-hidden="true">
                       {ok.has(c) ? '✓' : '○'}
                     </span>
-                    {TEXTOS.conquistasNomes[c]}
+                    <span>
+                      <strong>{TEXTOS.conquistasNomes[c]}</strong>
+                      <small>{TEXTOS.conquistasDicas[c]}</small>
+                    </span>
                   </li>
                 ))}
               </ul>

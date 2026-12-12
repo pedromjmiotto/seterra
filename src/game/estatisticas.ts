@@ -41,17 +41,42 @@ export function atualizar(stats: Estatisticas, quizId: string, modo: string, r: 
 export const precisao = (e: Estatistica): number => (e.total === 0 ? 0 : e.acertos / e.total)
 
 // Conquistas simples, calculadas a partir das estatísticas. `diario`: se o desafio do dia já foi feito.
-export const CONQUISTAS = ['primeira-partida', 'perfeito', 'precisao-90', 'um-minuto', 'diario'] as const
+export const CONQUISTAS = ['primeira-partida', 'perfeito', 'precisao-90', 'um-minuto', 'diario', 'explorador', 'colecionador', 'tres-perfeitas', 'velocista', 'digitador', 'maratonista', 'semana-diaria'] as const
 export type Conquista = (typeof CONQUISTAS)[number]
 
-export function conquistas(stats: Estatisticas, diario: boolean): Set<Conquista> {
+// Maior sequência de dias seguidos (AAAA-MM-DD) no desafio diário.
+export function maiorSequenciaDias(dias: string[]): number {
+  const ms = [...new Set(dias)].map((d) => Date.parse(d + 'T00:00:00Z')).sort((a, b) => a - b)
+  let melhor = 0
+  let atual = 0
+  let anterior = NaN
+  for (const m of ms) {
+    atual = m - anterior === 86_400_000 ? atual + 1 : 1
+    melhor = Math.max(melhor, atual)
+    anterior = m
+  }
+  return melhor
+}
+
+// `diarioDias`: as datas em que o desafio diário foi feito.
+export function conquistas(stats: Estatisticas, diarioDias: string[]): Set<Conquista> {
+  const entradas = Object.entries(stats)
   const todas = Object.values(stats)
   const ok = new Set<Conquista>()
+  const jogados = new Set(entradas.filter(([, e]) => e.partidas > 0).map(([k]) => k.split(':')[0]))
+  const completos = new Set(entradas.filter(([, e]) => e.completas > 0).map(([k]) => k.split(':')[0]))
   if (todas.some((e) => e.partidas > 0)) ok.add('primeira-partida')
   if (todas.some((e) => e.perfeitas > 0)) ok.add('perfeito')
   if (todas.some((e) => e.completas > 0 && precisao(e) >= 0.9)) ok.add('precisao-90')
   if (todas.some((e) => e.melhorTempo !== null && e.melhorTempo < 60_000)) ok.add('um-minuto')
-  if (diario) ok.add('diario')
+  if (diarioDias.length > 0) ok.add('diario')
+  if (jogados.size >= 3) ok.add('explorador')
+  if (completos.size >= 5) ok.add('colecionador')
+  if (todas.reduce((s, e) => s + e.perfeitas, 0) >= 3) ok.add('tres-perfeitas')
+  if (todas.some((e) => e.melhorTempo !== null && e.melhorTempo < 30_000)) ok.add('velocista')
+  if (entradas.some(([k, e]) => k.endsWith(':digitar') && e.completas > 0)) ok.add('digitador')
+  if (todas.reduce((s, e) => s + e.partidas, 0) >= 50) ok.add('maratonista')
+  if (maiorSequenciaDias(diarioDias) >= 7) ok.add('semana-diaria')
   return ok
 }
 
