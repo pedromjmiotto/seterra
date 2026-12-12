@@ -12,6 +12,7 @@ interface TypeGameProps {
   features: Item[]
   enquadramento: Enquadramento
   centro?: [number, number]
+  faixaLat?: [number, number]
   pontos?: Ponto[]
   contorno?: Item[]
   contexto?: Item[]
@@ -30,7 +31,7 @@ const mensagens = (): Record<string, string> => ({
   encerrado: TEXTOS.msgEncerrado,
 })
 
-export function TypeGame({ features, enquadramento, centro, pontos = [], contorno, contexto, aliases = ALIASES, dificuldade, aoItem, onFim, tituloQuiz = '' }: TypeGameProps) {
+export function TypeGame({ features, enquadramento, centro, faixaLat, pontos = [], contorno, contexto, aliases = ALIASES, dificuldade, aoItem, onFim, tituloQuiz = '' }: TypeGameProps) {
   const itens = [...features.map((f) => ({ id: f.id, nome: f.properties.name })), ...pontos.map((p) => ({ id: p.id, nome: p.nome }))]
   const nomes = new Map(itens.map((i) => [i.id, i.nome]))
 
@@ -107,7 +108,7 @@ export function TypeGame({ features, enquadramento, centro, pontos = [], contorn
         </span>
       </div>
 
-      <GeoMap telaCheia features={features} enquadramento={enquadramento} centro={centro} pontos={pontos} contorno={contorno} contexto={contexto} dificuldade={dificuldade} estados={estados} />
+      <GeoMap telaCheia features={features} enquadramento={enquadramento} centro={centro} faixaLat={faixaLat} pontos={pontos} contorno={contorno} contexto={contexto} dificuldade={dificuldade} estados={estados} />
 
       {!acabou && (
         <form className="digitar-form" onSubmit={enviar}>

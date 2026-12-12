@@ -32,10 +32,6 @@
 }
 
 /* Tamanhos que acompanham o zoom: --k é definido pelo GeoMap a cada quadro, sem re-render. */
-.marcador {
-  r: calc(6px / var(--k, 1));
-}
-
 .ponto {
   r: calc(4px / sqrt(var(--k, 1)));
   cursor: pointer;
@@ -97,13 +93,16 @@
   }
 }
 
-/* Sem fronteiras: some o traço das regiões normais, mas os traços de estado (sinal) continuam. */
+/* Sem fronteiras: o traço das regiões normais tem a cor do próprio país, então as costuras entre vizinhos somem. Traços de estado (sinal) continuam. */
 .sem-fronteiras .regiao:not([class*='estado-']) {
-  stroke: none;
+  stroke: var(--mapa-neutro);
 }
 
 .contexto {
   fill: var(--mapa-contexto);
+  stroke: var(--mapa-contexto);
+  stroke-width: 0.5px;
+  vector-effect: non-scaling-stroke;
   pointer-events: none;
 }
 

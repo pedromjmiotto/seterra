@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { carregarEstados, carregarEstadosLonLat, carregarPaises, type Item } from './data/geo'
 import { QUIZZES } from './data/quizzes'
-import { CONTINENTES, QUIZ_MUNDO, pontosDe, type QuizMundo } from './data/quizzesMundo'
+import { CONTINENTES, FAIXA_LAT_EUROPA, QUIZ_MUNDO, pontosDe, type QuizMundo } from './data/quizzesMundo'
 import PaginaDev from './dev/PaginaDev'
 // Telas pesadas (dados de cidades e de estudo) carregam só quando abertas.
 const DominioEua = lazy(() => import('./dominio/DominioEua').then((m) => ({ default: m.DominioEua })))
@@ -75,13 +75,13 @@ function necessarios(t: Tela): (keyof Dados)[] {
 const QUIZZES_MUNDO: QuizMundo[] = [QUIZ_MUNDO, ...CONTINENTES.flatMap((c) => [c.quiz, ...c.subregioes])]
 
 // Dados de um quiz, do quiz base (estados/países da Parte 1) ou de um quiz do mundo.
-function infoQuiz(quizId: string): { titulo: string; itens: string[]; estados: boolean; centro?: [number, number]; pontos: Ponto[] } {
+function infoQuiz(quizId: string): { titulo: string; itens: string[]; estados: boolean; centro?: [number, number]; faixaLat?: [number, number]; pontos: Ponto[] } {
   const base = QUIZZES.find((q) => q.id === quizId)
-  if (base) return { titulo: T.quizzes[quizId], itens: base.itens, estados: quizId === 'estados-eua', pontos: [] }
+  if (base) return { titulo: T.quizzes[quizId], itens: base.itens, estados: quizId === 'estados-eua', pontos: [], faixaLat: quizId === 'europa' ? FAIXA_LAT_EUROPA : undefined }
   const m = QUIZZES_MUNDO.find((q) => q.id === quizId)!
   // Títulos de continente e do mundo são montados aqui, no idioma atual.
   const titulo = m.id === 'mundo' ? T.mundoInteiro : m.id.startsWith('cont:') ? `${tr(m.titulo)} · ${T.continenteInteiro}` : tr(m.titulo)
-  return { titulo, itens: m.itens, estados: false, centro: m.centro, pontos: pontosDe(m) }
+  return { titulo, itens: m.itens, estados: false, centro: m.centro, faixaLat: m.faixaLat, pontos: pontosDe(m) }
 }
 
 function textoRecorde(quizId: string, modo: Modo): string {
@@ -294,6 +294,7 @@ function Jogo() {
                 features={features}
                 enquadramento={enquadramento}
                 centro={info.centro}
+                faixaLat={info.faixaLat}
                 pontos={info.pontos}
                 contexto={contexto}
                 dificuldade={dificuldade}
@@ -307,6 +308,7 @@ function Jogo() {
                 features={features}
                 enquadramento={enquadramento}
                 centro={info.centro}
+                faixaLat={info.faixaLat}
                 pontos={info.pontos}
                 contexto={contexto}
                 dificuldade={dificuldade}

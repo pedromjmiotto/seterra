@@ -32,6 +32,8 @@ interface GeoMapProps {
   enquadramento: Enquadramento
   // Centro da projeção [lon, lat]; sem ele, a projeção centraliza nos próprios itens.
   centro?: [number, number]
+  // Faixa de latitude [sul, norte] que o zoom inicial mostra (continente).
+  faixaLat?: [number, number]
   pontos?: Ponto[]
   // Contorno só para enquadrar e desenhar (não clicável), ex.: o estado de um quiz de cidades.
   contorno?: Item[]
@@ -48,7 +50,6 @@ interface GeoMapProps {
   onClique?: (id: string) => void
 }
 
-// Regiões menores que isto (px no enquadramento base) ganham marcador clicável.
 // Só redesenha quando os dados ou o estado das regiões mudam; o cronômetro do jogo não força nova geometria.
 export const GeoMap = memo(GeoMapBase)
 
@@ -56,11 +57,10 @@ export const GeoMap = memo(GeoMapBase)
 const SEM_PONTOS: Ponto[] = []
 const SEM_ITENS: Item[] = []
 const COPIAS = [-1, 0, 1, 2]
-const LIMITE_PEQUENA = 10
 // Continente abre aproximado; a pessoa afasta até a área inteira do quiz, e arrasta para ver os extremos.
 const ZOOM_INICIAL_CONTINENTE = 1.5
 
-function GeoMapBase({ features, enquadramento, centro, pontos = SEM_PONTOS, contorno = SEM_ITENS, contexto = SEM_ITENS, estados = {}, cores, dificuldade = 'fronteiras', telaCheia = false, mostrarNome, onClique }: GeoMapProps) {
+function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PONTOS, contorno = SEM_ITENS, contexto = SEM_ITENS, estados = {}, cores, dificuldade = 'fronteiras', telaCheia = false, mostrarNome, onClique }: GeoMapProps) {
   const svgRef = useRef<SVGSVGElement>(null)
   const gRef = useRef<SVGGElement>(null)
   const zoomRef = useRef<ZoomBehavior<SVGSVGElement, unknown> | null>(null)
@@ -71,20 +71,25 @@ function GeoMapBase({ features, enquadramento, centro, pontos = SEM_PONTOS, cont
   const vbWRef = useRef(LARGURA)
 
   // Caminhos calculados uma vez por dado; o zoom não recalcula nada.
-  const { faixa, regioes, marcadores, pontosXY, contornoPath, contextoPath, caminho, periodo, limites, vbW, vbH } = useMemo(() => {
+  const { faixa, regioes, pontosXY, faixaV, foco, contornoPath, contextoPath, caminho, periodo, limites, vbW, vbH } = useMemo(() => {
     const { projecao, vbW, vbH, periodo, limites } = enquadrarMapa(features, enquadramento, contorno, centro)
     const caminho = geoPath(projecao)
-    // Centroide vem do próprio dado projetado, nunca de coordenadas fixas.
-    const pequenas = features.flatMap((f) => {
-      const [[x0, y0], [x1, y1]] = caminho.bounds(f)
-      if (!(x1 - x0 < LIMITE_PEQUENA && y1 - y0 < LIMITE_PEQUENA)) return []
-      const c = caminho.centroid(f)
-      return Number.isFinite(c[0]) ? [{ id: f.id, cx: c[0], cy: c[1] }] : []
-    })
     const xy = pontos.flatMap((p) => {
       const q = projecao([p.lon, p.lat])
       return q && Number.isFinite(q[0]) ? [{ ...p, cx: q[0], cy: q[1] }] : []
     })
+    // Zoom inicial de continente: com faixa de latitude, abre mostrando só essa faixa (ex.: Europa).
+    // Faixa de latitude: o zoom inicial mostra essa altura na tela (medida no efeito de zoom).
+    let faixaV: { span: number } | undefined
+    let foco: [number, number] = [vbW / 2, vbH / 2]
+    if (enquadramento === 'continente' && faixaLat) {
+      // A projeção já gira pela longitude do meio do quiz (com ou sem centro definido).
+      const lon = -(projecao as { rotate(): number[] }).rotate()[0]
+      const y0 = projecao([lon, faixaLat[0]])![1]
+      const y1 = projecao([lon, faixaLat[1]])![1]
+      faixaV = { span: Math.abs(y1 - y0) }
+      foco = projecao([lon, (faixaLat[0] + faixaLat[1]) / 2])!
+    }
     // Faixa horizontal ocupada por uma volta do desenho: as cópias fora da tela não são mostradas.
     const [[fx0], [fx1]] = caminho.bounds({ type: 'FeatureCollection', features: [...features, ...contexto] })
     return {
@@ -95,7 +100,8 @@ function GeoMapBase({ features, enquadramento, centro, pontos = SEM_PONTOS, cont
         const leve = enquadramento === 'mundo' ? geometriasLeves().get(f.id) : undefined
         return { id: f.id, d, dLeve: leve ? (caminho({ ...f, geometry: leve }) ?? d) : d }
       }),
-      marcadores: pequenas,
+      faixaV,
+      foco,
       pontosXY: xy,
       contornoPath: contorno.map((f) => ({ id: f.id, d: caminho(f) ?? '' })),
       contextoPath: contexto.map((f) => caminho(f) ?? ''),
@@ -105,7 +111,7 @@ function GeoMapBase({ features, enquadramento, centro, pontos = SEM_PONTOS, cont
       vbH,
       limites,
     }
-  }, [features, enquadramento, centro, pontos, contorno, contexto])
+  }, [features, enquadramento, centro, faixaLat, pontos, contorno, contexto])
   const [leve, setLeve] = useState(false)
   const leveRef = useRef(false)
   const enquadramentoRef = useRef(enquadramento)
@@ -196,10 +202,16 @@ function GeoMapBase({ features, enquadramento, centro, pontos = SEM_PONTOS, cont
     )
     if (enquadramento === 'continente') {
       // Zoom inicial centrado no quiz; o limite de afastamento continua sendo a área do quiz.
-      const k = ZOOM_INICIAL_CONTINENTE
-      select(svgRef.current).call(zoomRef.current.transform, zoomIdentity.translate(vbW / 2, vbH / 2).scale(k).translate(-vbW / 2, -vbH / 2))
+      let k = ZOOM_INICIAL_CONTINENTE
+      if (faixaV && svgRef.current) {
+        // Tela medida: com o desenho em "caber" (meet), a altura visível em unidades é altura da tela / escala base.
+        const r = svgRef.current.getBoundingClientRect()
+        const escala = Math.min(r.width / vbW, r.height / vbH)
+        k = Math.max(1, r.height / (escala * faixaV.span))
+      }
+      select(svgRef.current).call(zoomRef.current.transform, zoomIdentity.translate(vbW / 2, vbH / 2).scale(k).translate(-foco[0], -foco[1]))
     }
-  }, [enquadramento, limites, vbW, vbH])
+  }, [enquadramento, limites, vbW, vbH, faixaV, foco])
 
   function clicar(id: string) {
     // Um arraste termina em clique no navegador; ignora para não marcar sem querer.
@@ -233,9 +245,6 @@ function GeoMapBase({ features, enquadramento, centro, pontos = SEM_PONTOS, cont
                 <path key={`c-${c.id}`} d={c.d} className="contorno" />
               ))}
             </g>
-          ))}
-          {marcadores.map((m) => (
-            <circle key={`m-${m.id}`} cx={m.cx} cy={m.cy} className={`regiao marcador ${classe(m.id)}`} onClick={() => clicar(m.id)} />
           ))}
           {pontosXY.map((p) => (
             <circle key={`p-${p.id}`} cx={p.cx} cy={p.cy} className={`regiao ponto ${classe(p.id)}`} onClick={() => clicar(p.id)} />

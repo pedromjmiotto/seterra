@@ -12,6 +12,7 @@ interface ClickGameProps {
   features: Item[]
   enquadramento: Enquadramento
   centro?: [number, number]
+  faixaLat?: [number, number]
   pontos?: Ponto[]
   contorno?: Item[]
   contexto?: Item[]
@@ -27,7 +28,7 @@ const DURACAO_PISCAR_MS = 600
 // Lista fixa: um [] novo a cada tique do cronômetro faria o mapa recalcular toda a geometria.
 const SEM_PONTOS: Ponto[] = []
 
-export function ClickGame({ features, enquadramento, centro, pontos = SEM_PONTOS, contorno, contexto, dificuldade, aoItem, onFim, tituloQuiz = '' }: ClickGameProps) {
+export function ClickGame({ features, enquadramento, centro, faixaLat, pontos = SEM_PONTOS, contorno, contexto, dificuldade, aoItem, onFim, tituloQuiz = '' }: ClickGameProps) {
   const ids = useMemo(() => [...features.map((f) => f.id), ...pontos.map((p) => p.id)], [features, pontos])
   const nomes = useMemo(() => new Map<string, string>([...features.map((f) => [f.id, f.properties.name] as const), ...pontos.map((p) => [p.id, p.nome] as const)]), [features, pontos])
 
@@ -122,6 +123,7 @@ export function ClickGame({ features, enquadramento, centro, pontos = SEM_PONTOS
         features={features}
         enquadramento={enquadramento}
         centro={centro}
+        faixaLat={faixaLat}
         pontos={pontos}
         contorno={contorno}
         contexto={contexto}
