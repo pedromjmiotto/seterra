@@ -130,7 +130,6 @@ function GeoMapBase({ features, enquadramento, centro, pontos = SEM_PONTOS, cont
     if (!svgRef.current) return
     let pendente: { k: number; x: number; y: number } | null = null
     let agendado = false
-    let fimGesto = 0
     const aplicar = () => {
       agendado = false
       const t = pendente
@@ -165,11 +164,6 @@ function GeoMapBase({ features, enquadramento, centro, pontos = SEM_PONTOS, cont
       ])
       .on('start', () => {
         arrastou.current = false
-        svgRef.current?.classList.add('gesto')
-      })
-      .on('end', () => {
-        // Contornos voltam logo após o gesto; durante o gesto, a pintura é mais leve.
-        fimGesto = window.setTimeout(() => svgRef.current?.classList.remove('gesto'), 150)
       })
       .on('zoom', (e) => {
         // Sem re-render do React. Gestos chegam mais rápido que a tela: aplica só o último, uma vez por quadro.
@@ -187,7 +181,6 @@ function GeoMapBase({ features, enquadramento, centro, pontos = SEM_PONTOS, cont
     aplicar()
     return () => {
       svg.on('.zoom', null)
-      window.clearTimeout(fimGesto)
     }
   }, [])
 

@@ -40,7 +40,7 @@ Com o build servido por HTTPS ou em `localhost`, o navegador oferece "Instalar S
 npm run dist
 ```
 
-O arquivo sai em `release\Seterra-0.5.0-portable.exe`. É um único arquivo portátil: não instala nada, basta abrir. O programa roda offline e guarda recordes e progresso no computador, então eles continuam salvos ao fechar e reabrir.
+O arquivo sai em `release\Seterra-0.5.1-portable.exe`. É um único arquivo portátil: não instala nada, basta abrir. O programa roda offline e guarda recordes e progresso no computador, então eles continuam salvos ao fechar e reabrir.
 
 - O Windows pode mostrar um aviso de segurança (SmartScreen) porque o programa **não é assinado** com certificado digital. Para abrir, clique em "Mais informações" e depois em "Executar assim mesmo".
 - O ícone é o próprio ícone do app (`public/icon-512.png`).
