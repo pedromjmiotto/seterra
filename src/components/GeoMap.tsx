@@ -92,7 +92,7 @@ export function GeoMap({ features, enquadramento, centro, pontos = [], contorno 
       vbH,
       limites,
     }
-  }, [features, enquadramento, centro, pontos, contorno, mostrarNome])
+  }, [features, enquadramento, centro, pontos, contorno, contexto, mostrarNome])
   useEffect(() => {
     periodoRef.current = periodo
   }, [periodo])
