@@ -48,6 +48,7 @@ interface GeoMapProps {
 }
 
 // Regiões menores que isto (px no enquadramento base) ganham marcador clicável.
+const COPIAS = [-1, 0, 1, 2]
 const LIMITE_PEQUENA = 10
 // Continente abre aproximado; a pessoa afasta até a área inteira do quiz, e arrasta para ver os extremos.
 const ZOOM_INICIAL_CONTINENTE = 1.5
@@ -58,9 +59,12 @@ export function GeoMap({ features, enquadramento, centro, pontos = [], contorno 
   const zoomRef = useRef<ZoomBehavior<SVGSVGElement, unknown> | null>(null)
   const arrastou = useRef(false)
   const periodoRef = useRef(0)
+  const copiasRef = useRef<(SVGGElement | null)[]>([])
+  const faixaRef = useRef<[number, number]>([0, 0])
+  const vbWRef = useRef(LARGURA)
 
   // Caminhos calculados uma vez por dado; o zoom não recalcula nada.
-  const { regioes, marcadores, pontosXY, contornoPath, contextoPath, rotulo, periodo, limites, vbW, vbH } = useMemo(() => {
+  const { faixa, regioes, marcadores, pontosXY, contornoPath, contextoPath, rotulo, periodo, limites, vbW, vbH } = useMemo(() => {
     const { projecao, vbW, vbH, periodo, limites } = enquadrarMapa(features, enquadramento, contorno, centro)
     const caminho = geoPath(projecao)
     // Centroide vem do próprio dado projetado, nunca de coordenadas fixas.
@@ -84,7 +88,10 @@ export function GeoMap({ features, enquadramento, centro, pontos = [], contorno 
         : ponto
           ? { x: ponto.cx, y: ponto.cy, nome: ponto.nome }
           : undefined
+    // Faixa horizontal ocupada por uma volta do desenho: as cópias fora da tela não são mostradas.
+    const [[fx0], [fx1]] = caminho.bounds({ type: 'FeatureCollection', features: [...features, ...contexto] })
     return {
+      faixa: [fx0, fx1] as [number, number],
       regioes: features.map((f) => ({ id: f.id, d: caminho(f) ?? '' })),
       marcadores: pequenas,
       pontosXY: xy,
@@ -99,10 +106,33 @@ export function GeoMap({ features, enquadramento, centro, pontos = [], contorno 
   }, [features, enquadramento, centro, pontos, contorno, contexto, mostrarNome])
   useEffect(() => {
     periodoRef.current = periodo
-  }, [periodo])
+    faixaRef.current = faixa
+    vbWRef.current = vbW
+  }, [periodo, faixa, vbW])
 
   useEffect(() => {
     if (!svgRef.current) return
+    let pendente: { k: number; x: number; y: number } | null = null
+    let agendado = false
+    const aplicar = () => {
+      agendado = false
+      const t = pendente
+      if (!t) return
+      const k = t.k
+      // Com o mapa repetido, a posição horizontal volta para uma volta: o desenho é igual.
+      const x = ajustarVolta(t.x, periodoRef.current, k)
+      gRef.current?.setAttribute('transform', `translate(${x} ${t.y}) scale(${k})`)
+      gRef.current?.style.setProperty('--k', String(k))
+      // Cópia do mundo só é desenhada se cai na tela: fora dela, some do DOM de desenho.
+      const [a, b] = faixaRef.current
+      const esq = -x / k
+      const dir = (vbWRef.current - x) / k
+      const P = periodoRef.current
+      COPIAS.forEach((j, i) => {
+        const el = copiasRef.current[i]
+        if (el) el.style.display = b + j * P >= esq && a + j * P <= dir ? '' : 'none'
+      })
+    }
     const svg = select(svgRef.current)
     const comportamento = zoom<SVGSVGElement, unknown>()
       .scaleExtent([1, 40])
@@ -114,13 +144,13 @@ export function GeoMap({ features, enquadramento, centro, pontos = [], contorno 
         arrastou.current = false
       })
       .on('zoom', (e) => {
-        // Sem re-render do React: só muda o transform do grupo e a variável --k (tamanhos no CSS).
+        // Sem re-render do React. Gestos chegam mais rápido que a tela: aplica só o último, uma vez por quadro.
         arrastou.current = true
-        const k = e.transform.k
-        // Com o mapa repetido, a posição horizontal volta para uma volta: o desenho é igual.
-        const x = ajustarVolta(e.transform.x, periodoRef.current, k)
-        gRef.current?.setAttribute('transform', `translate(${x} ${e.transform.y}) scale(${k})`)
-        gRef.current?.style.setProperty('--k', String(k))
+        pendente = e.transform
+        if (!agendado) {
+          agendado = true
+          requestAnimationFrame(aplicar)
+        }
       })
     svg.call(comportamento)
     zoomRef.current = comportamento
@@ -166,8 +196,8 @@ export function GeoMap({ features, enquadramento, centro, pontos = [], contorno 
       <svg ref={svgRef} className="geomap-svg" viewBox={`0 0 ${vbW} ${vbH}`} role="img" aria-label={TEXTOS.mapaInterativo}>
         <g ref={gRef} style={{ '--k': 1 } as CSSProperties}>
           {/* Mapa-múndi e continentes: cópias lado a lado para o que cruza a linha de data aparecer inteiro. */}
-          {(periodo > 0 ? [-1, 0, 1, 2] : [0]).map((j) => (
-            <g key={j} transform={`translate(${j * periodo} 0)`}>
+          {(periodo > 0 ? COPIAS : [0]).map((j, i) => (
+            <g key={j} ref={(el) => { copiasRef.current[i] = el }} transform={`translate(${j * periodo} 0)`}>
               {contextoPath.map((d, i) => (
                 <path key={`x-${i}`} d={d} className="contexto" />
               ))}

@@ -27,7 +27,8 @@
 
 /* Hover só destaca quando o nível de dificuldade permite (ver sem-pistas). */
 .regiao:hover {
-  filter: brightness(0.92);
+  stroke: var(--mapa-traco);
+  stroke-width: 1px;
 }
 
 /* Tamanhos que acompanham o zoom: --k é definido pelo GeoMap a cada quadro, sem re-render. */
@@ -99,10 +100,6 @@
 /* Sem fronteiras: some o traço das regiões normais, mas os traços de estado (sinal) continuam. */
 .sem-fronteiras .regiao:not([class*='estado-']) {
   stroke: none;
-}
-
-.sem-pistas .regiao:hover {
-  filter: none;
 }
 
 .contexto {
