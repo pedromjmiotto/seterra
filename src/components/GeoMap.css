@@ -75,7 +75,7 @@
 
 /* Pisca entre branco e vermelho, em passos de 200 ms, até a pessoa clicar no país (sem animação com reduced motion). */
 .estado-piscar {
-  animation: piscar 200ms steps(1) infinite;
+  animation: piscar 900ms steps(1) infinite;
   stroke: var(--mapa-traco);
   stroke-width: 2px;
   stroke-dasharray: 6 3;

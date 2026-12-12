@@ -273,6 +273,11 @@ button:hover {
   gap: var(--espaco-3);
 }
 
+/* Segunda grade da tela inicial: afastada da primeira, como as demais seções. */
+.grade-inicio + .grade-inicio {
+  margin-top: var(--espaco-4);
+}
+
 .grade-inicio button {
   display: flex;
   align-items: center;
