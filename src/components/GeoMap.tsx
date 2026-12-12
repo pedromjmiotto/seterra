@@ -1,10 +1,11 @@
-import { memo, useEffect, useMemo, useRef, type CSSProperties } from 'react'
+import { memo, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { geoPath } from 'd3-geo'
 import { select } from 'd3-selection'
 import { zoom, zoomIdentity, type ZoomBehavior } from 'd3-zoom'
 import type { Item } from '../data/geo'
 import { TEXTOS } from '../textos'
 import { ajustarVolta, ALTURA, enquadrarMapa, LARGURA } from './mapaGeometria'
+import { geometriasLeves } from './mapaLeve'
 import './GeoMap.css'
 
 // 'parcial': acertou depois de errar. 'piscar': alvo revelado após 3 erros, pisca até ser clicado.
@@ -88,7 +89,12 @@ function GeoMapBase({ features, enquadramento, centro, pontos = SEM_PONTOS, cont
     const [[fx0], [fx1]] = caminho.bounds({ type: 'FeatureCollection', features: [...features, ...contexto] })
     return {
       faixa: [fx0, fx1] as [number, number],
-      regioes: features.map((f) => ({ id: f.id, d: caminho(f) ?? '' })),
+      regioes: features.map((f) => {
+        const d = caminho(f) ?? ''
+        // Só no mundo: contorno leve no zoom baixo; sem versão leve, fica o detalhado.
+        const leve = enquadramento === 'mundo' ? geometriasLeves().get(f.id) : undefined
+        return { id: f.id, d, dLeve: leve ? (caminho({ ...f, geometry: leve }) ?? d) : d }
+      }),
       marcadores: pequenas,
       pontosXY: xy,
       contornoPath: contorno.map((f) => ({ id: f.id, d: caminho(f) ?? '' })),
@@ -100,6 +106,12 @@ function GeoMapBase({ features, enquadramento, centro, pontos = SEM_PONTOS, cont
       limites,
     }
   }, [features, enquadramento, centro, pontos, contorno, contexto])
+  const [leve, setLeve] = useState(false)
+  const leveRef = useRef(false)
+  const enquadramentoRef = useRef(enquadramento)
+  useEffect(() => {
+    enquadramentoRef.current = enquadramento
+  }, [enquadramento])
   // Nome revelado: só recalcula o ponto do rótulo, não as formas dos países.
   const rotulo = useMemo(() => {
     const regiao = features.find((f) => f.id === mostrarNome)
@@ -124,6 +136,12 @@ function GeoMapBase({ features, enquadramento, centro, pontos = SEM_PONTOS, cont
       const t = pendente
       if (!t) return
       const k = t.k
+      // Histerese: entra no contorno leve abaixo de 3x e volta ao detalhado acima de 3,5x, sem piscar na fronteira.
+      const deveLeve = enquadramentoRef.current === 'mundo' && (k < 3 || (k < 3.5 && leveRef.current))
+      if (deveLeve !== leveRef.current) {
+        leveRef.current = deveLeve
+        setLeve(deveLeve)
+      }
       // Com o mapa repetido, a posição horizontal volta para uma volta: o desenho é igual.
       const x = ajustarVolta(t.x, periodoRef.current, k)
       gRef.current?.setAttribute('transform', `translate(${x} ${t.y}) scale(${k})`)
@@ -216,7 +234,7 @@ function GeoMapBase({ features, enquadramento, centro, pontos = SEM_PONTOS, cont
                 <path key={`x-${i}`} d={d} className="contexto" />
               ))}
               {regioes.map((r) => (
-                <path key={r.id} data-id={r.id} d={r.d} style={cores?.[r.id] ? { fill: cores[r.id] } : undefined} className={`regiao ${classe(r.id)}`} onClick={() => clicar(r.id)} />
+                <path key={r.id} data-id={r.id} d={leve ? r.dLeve : r.d} style={cores?.[r.id] ? { fill: cores[r.id] } : undefined} className={`regiao ${classe(r.id)}`} onClick={() => clicar(r.id)} />
               ))}
               {contornoPath.map((c) => (
                 <path key={`c-${c.id}`} d={c.d} className="contorno" />
