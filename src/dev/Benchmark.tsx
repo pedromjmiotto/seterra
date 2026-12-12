@@ -5,7 +5,7 @@ import { ClickGame } from '../game/ClickGame'
 import { carregarPaises, type Item } from '../data/geo'
 import { QUIZ_MUNDO } from '../data/quizzesMundo'
 
-const VERSAO = '0.4.1'
+const VERSAO = '0.4.2'
 
 interface Resultado {
   cenario: string
@@ -130,8 +130,9 @@ export function Benchmark() {
     setResultados([])
     setRelatorio('')
     const paises = await carregarPaises('pt')
-    setFeatures(paises)
-    const ids = paises.map((p) => p.id)
+    const mundo = paises.filter((p) => QUIZ_MUNDO.itens.includes(p.id))
+    setFeatures(mundo)
+    const ids = mundo.map((p) => p.id)
     const pequenas = ['FJ', 'TO', 'WS', 'VU', 'KI', 'BS', 'JM', 'HT', 'DO', 'CU', 'MV', 'MT', 'SC', 'MU', 'CV', 'ST', 'KM'].filter((id) => ids.includes(id))
     const ctx: Contexto = { ids, pequenas }
     const todos: Resultado[] = []
@@ -176,7 +177,7 @@ export function Benchmark() {
         nucleos: navigator.hardwareConcurrency,
         memoriaJsMb: memoria ? Math.round(memoria.usedJSHeapSize / 1048576) : null,
         quiz: 'Mundo inteiro',
-        itens: paises.length,
+        itens: mundo.length,
         cenarios: todos,
       },
       null,
@@ -202,7 +203,6 @@ export function Benchmark() {
             features={features}
             enquadramento="mundo"
             centro={QUIZ_MUNDO.centro}
-            pontos={[]}
             dificuldade="fronteiras"
             tituloQuiz="Mundo inteiro"
           />

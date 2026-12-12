@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, type CSSProperties } from 'react'
+import { memo, useEffect, useMemo, useRef, type CSSProperties } from 'react'
 import { geoPath } from 'd3-geo'
 import { select } from 'd3-selection'
 import { zoom, zoomIdentity, type ZoomBehavior } from 'd3-zoom'
@@ -48,12 +48,18 @@ interface GeoMapProps {
 }
 
 // Regiões menores que isto (px no enquadramento base) ganham marcador clicável.
+// Só redesenha quando os dados ou o estado das regiões mudam; o cronômetro do jogo não força nova geometria.
+export const GeoMap = memo(GeoMapBase)
+
+// Listas padrão fixas: um [] novo a cada render refaria toda a geometria do mapa a cada tique do cronômetro.
+const SEM_PONTOS: Ponto[] = []
+const SEM_ITENS: Item[] = []
 const COPIAS = [-1, 0, 1, 2]
 const LIMITE_PEQUENA = 10
 // Continente abre aproximado; a pessoa afasta até a área inteira do quiz, e arrasta para ver os extremos.
 const ZOOM_INICIAL_CONTINENTE = 1.5
 
-export function GeoMap({ features, enquadramento, centro, pontos = [], contorno = [], contexto = [], estados = {}, cores, dificuldade = 'fronteiras', telaCheia = false, mostrarNome, onClique }: GeoMapProps) {
+function GeoMapBase({ features, enquadramento, centro, pontos = SEM_PONTOS, contorno = SEM_ITENS, contexto = SEM_ITENS, estados = {}, cores, dificuldade = 'fronteiras', telaCheia = false, mostrarNome, onClique }: GeoMapProps) {
   const svgRef = useRef<SVGSVGElement>(null)
   const gRef = useRef<SVGGElement>(null)
   const zoomRef = useRef<ZoomBehavior<SVGSVGElement, unknown> | null>(null)

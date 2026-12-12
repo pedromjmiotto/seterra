@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { GeoMap, type Dificuldade, type EstadoRegiao, type Enquadramento, type Ponto } from '../components/GeoMap'
 import type { Item } from '../data/geo'
 import { TEXTOS } from '../textos'
@@ -55,6 +55,7 @@ export function ClickGame({ features, enquadramento, centro, pontos = [], contor
     setPiscando(null)
   }
 
+  const aoClicarRef = useRef<(id: string) => void>(() => {})
   function aoClicar(id: string) {
     const { estado: novo, resultado } = clicar(estado, id)
     if (resultado === 'fim' || resultado === 'ignorado') return
@@ -75,16 +76,26 @@ export function ClickGame({ features, enquadramento, centro, pontos = [], contor
 
   const alvo = alvoAtual(estado)
   // Verde: acertou de primeira. Amarelo: errou antes de acertar. Vermelho: revelado depois de 3 erros.
-  const estados: Record<string, EstadoRegiao> = {}
-  for (const [id, tipo] of Object.entries(estado.resolvidos)) {
-    estados[id] = tipo === 'revelado' ? 'revelado' : (estado.errosPorItem[id] ?? 0) > 0 ? 'parcial' : 'correto'
-  }
-  if (piscando && !(piscando in estados)) estados[piscando] = 'errado'
-  if (estado.revelando && alvo) estados[alvo] = 'piscar'
+  // Memorizado: o cronômetro redesenha esta tela a cada 250 ms, e o mapa só deve mudar quando uma resposta muda.
+  const estados = useMemo(() => {
+    const e: Record<string, EstadoRegiao> = {}
+    for (const [id, tipo] of Object.entries(estado.resolvidos)) {
+      e[id] = tipo === 'revelado' ? 'revelado' : (estado.errosPorItem[id] ?? 0) > 0 ? 'parcial' : 'correto'
+    }
+    if (piscando && !(piscando in e)) e[piscando] = 'errado'
+    if (estado.revelando && alvo) e[alvo] = 'piscar'
+    return e
+  }, [estado, piscando, alvo])
 
   const { feitos, total } = progresso(estado)
   const tempo = (fim ?? agora) - inicio
   const errados = itensErrados(estado)
+
+  useEffect(() => {
+    aoClicarRef.current = aoClicar
+  })
+  // Função estável: o mapa não é redesenhado só porque o cronômetro mudou.
+  const clicarMapa = useCallback((id: string) => aoClicarRef.current(id), [])
 
   return (
     <section className="clicar">
@@ -111,7 +122,7 @@ export function ClickGame({ features, enquadramento, centro, pontos = [], contor
         dificuldade={dificuldade}
         estados={estados}
         mostrarNome={estado.revelando ? alvo : undefined}
-        onClique={aoClicar}
+        onClique={clicarMapa}
       />
 
       {!terminou && alvo && (
