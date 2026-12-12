@@ -2,25 +2,23 @@
 .globo-fundo {
   position: fixed;
   left: 50%;
-  bottom: -190px;
-  width: min(560px, 140vw);
+  bottom: -150px;
+  width: min(440px, 110vw);
   transform: translateX(-50%);
-  opacity: 0.5;
+  opacity: 0.9;
   pointer-events: none;
   z-index: -1;
 }
 
-.globo-mar {
-  fill: #cdeef7;
-}
-
 .globo-terra {
-  fill: #3f9d5c;
+  stroke: #7a4a0e;
+  stroke-width: 0.6;
+  stroke-linejoin: round;
 }
 
 .globo-grade {
   fill: none;
-  stroke: #ffffff;
-  stroke-opacity: 0.4;
+  stroke: #f5b82e;
+  stroke-opacity: 0.25;
   stroke-width: 0.6;
 }
