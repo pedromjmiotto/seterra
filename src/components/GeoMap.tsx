@@ -202,7 +202,7 @@ export function GeoMap({ features, enquadramento, centro, pontos = [], contorno 
                 <path key={`x-${i}`} d={d} className="contexto" />
               ))}
               {regioes.map((r) => (
-                <path key={r.id} d={r.d} style={cores?.[r.id] ? { fill: cores[r.id] } : undefined} className={`regiao ${classe(r.id)}`} onClick={() => clicar(r.id)} />
+                <path key={r.id} data-id={r.id} d={r.d} style={cores?.[r.id] ? { fill: cores[r.id] } : undefined} className={`regiao ${classe(r.id)}`} onClick={() => clicar(r.id)} />
               ))}
               {contornoPath.map((c) => (
                 <path key={`c-${c.id}`} d={c.d} className="contorno" />
