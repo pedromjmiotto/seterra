@@ -70,7 +70,7 @@ function GeoMapBase({ features, enquadramento, centro, pontos = SEM_PONTOS, cont
   const vbWRef = useRef(LARGURA)
 
   // Caminhos calculados uma vez por dado; o zoom não recalcula nada.
-  const { faixa, regioes, marcadores, pontosXY, contornoPath, contextoPath, rotulo, periodo, limites, vbW, vbH } = useMemo(() => {
+  const { faixa, regioes, marcadores, pontosXY, contornoPath, contextoPath, caminho, periodo, limites, vbW, vbH } = useMemo(() => {
     const { projecao, vbW, vbH, periodo, limites } = enquadrarMapa(features, enquadramento, contorno, centro)
     const caminho = geoPath(projecao)
     // Centroide vem do próprio dado projetado, nunca de coordenadas fixas.
@@ -84,16 +84,6 @@ function GeoMapBase({ features, enquadramento, centro, pontos = SEM_PONTOS, cont
       const q = projecao([p.lon, p.lat])
       return q && Number.isFinite(q[0]) ? [{ ...p, cx: q[0], cy: q[1] }] : []
     })
-    // Nome do alvo revelado: no centroide da região, ou no ponto da cidade.
-    const regiao = features.find((f) => f.id === mostrarNome)
-    const c = regiao ? caminho.centroid(regiao) : undefined
-    const ponto = xy.find((p) => p.id === mostrarNome)
-    const rotulo =
-      regiao && c && Number.isFinite(c[0])
-        ? { x: c[0], y: c[1], nome: regiao.properties.name }
-        : ponto
-          ? { x: ponto.cx, y: ponto.cy, nome: ponto.nome }
-          : undefined
     // Faixa horizontal ocupada por uma volta do desenho: as cópias fora da tela não são mostradas.
     const [[fx0], [fx1]] = caminho.bounds({ type: 'FeatureCollection', features: [...features, ...contexto] })
     return {
@@ -103,13 +93,21 @@ function GeoMapBase({ features, enquadramento, centro, pontos = SEM_PONTOS, cont
       pontosXY: xy,
       contornoPath: contorno.map((f) => ({ id: f.id, d: caminho(f) ?? '' })),
       contextoPath: contexto.map((f) => caminho(f) ?? ''),
-      rotulo,
+      caminho,
       periodo,
       vbW,
       vbH,
       limites,
     }
-  }, [features, enquadramento, centro, pontos, contorno, contexto, mostrarNome])
+  }, [features, enquadramento, centro, pontos, contorno, contexto])
+  // Nome revelado: só recalcula o ponto do rótulo, não as formas dos países.
+  const rotulo = useMemo(() => {
+    const regiao = features.find((f) => f.id === mostrarNome)
+    const c = regiao ? caminho.centroid(regiao) : undefined
+    const ponto = pontosXY.find((p) => p.id === mostrarNome)
+    if (regiao && c && Number.isFinite(c[0])) return { x: c[0], y: c[1], nome: regiao.properties.name }
+    return ponto ? { x: ponto.cx, y: ponto.cy, nome: ponto.nome } : undefined
+  }, [features, mostrarNome, pontosXY, caminho])
   useEffect(() => {
     periodoRef.current = periodo
     faixaRef.current = faixa
@@ -120,6 +118,7 @@ function GeoMapBase({ features, enquadramento, centro, pontos = SEM_PONTOS, cont
     if (!svgRef.current) return
     let pendente: { k: number; x: number; y: number } | null = null
     let agendado = false
+    let fimGesto = 0
     const aplicar = () => {
       agendado = false
       const t = pendente
@@ -148,6 +147,11 @@ function GeoMapBase({ features, enquadramento, centro, pontos = SEM_PONTOS, cont
       ])
       .on('start', () => {
         arrastou.current = false
+        svgRef.current?.classList.add('gesto')
+      })
+      .on('end', () => {
+        // Contornos voltam logo após o gesto; durante o gesto, a pintura é mais leve.
+        fimGesto = window.setTimeout(() => svgRef.current?.classList.remove('gesto'), 150)
       })
       .on('zoom', (e) => {
         // Sem re-render do React. Gestos chegam mais rápido que a tela: aplica só o último, uma vez por quadro.
@@ -165,6 +169,7 @@ function GeoMapBase({ features, enquadramento, centro, pontos = SEM_PONTOS, cont
     aplicar()
     return () => {
       svg.on('.zoom', null)
+      window.clearTimeout(fimGesto)
     }
   }, [])
 

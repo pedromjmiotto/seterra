@@ -31,6 +31,11 @@
   stroke-width: 1px;
 }
 
+/* Durante o gesto de zoom, sem contorno: a tela pinta menos (ver GeoMap, classe gesto). */
+.geomap-svg.gesto .regiao {
+  stroke: none;
+}
+
 /* Tamanhos que acompanham o zoom: --k é definido pelo GeoMap a cada quadro, sem re-render. */
 .marcador {
   r: calc(6px / var(--k, 1));
