@@ -164,9 +164,10 @@ export function Estudo({ paises, onVoltar }: EstudoProps) {
   const [tela, setTela] = useState<Tela>({ t: 'lista' })
   const [rodadaRevisao, setRodadaRevisao] = useState<Pergunta[] | null>(null)
   const [revisandoCidades, setRevisandoCidades] = useState(false)
-  // Relê os registros a cada renderização (muda ao responder).
+  // Relê os registros a cada renderização (muda ao responder). A hora fica fixa na montagem: revisões vencem em dias, não em segundos.
+  const [agora] = useState(() => Date.now())
   const regs = lerRegistros()
-  const vencidosAgora = separarVencidos(vencidos(regs, Date.now()))
+  const vencidosAgora = separarVencidos(vencidos(regs, agora))
 
   if (tela.t === 'revisao') {
     if (rodadaRevisao) {

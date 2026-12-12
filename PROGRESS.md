@@ -36,3 +36,4 @@ Status das partes do projeto. Atualizar ao fim de cada parte.
 - [x] Parte 20 — Visual novo: marca azul-marinho com dourado e verde de sucesso, bloco de topo na tela inicial, tela de estatísticas em cartões (resumo, lista de quizzes com barra e percentual, conquistas), com layouts para computador, tablet e celular.
 - [x] Parte 21 — Ícones por quiz, botão verde de ação principal, cabeçalho comum nas telas de modo, estudo, domínio, perguntas, desafio diário e estatísticas.
 - [x] Parte 22 — Testes da geometria do mapa (enquadramento de continente, limite de arraste, repetição do mundo, período); cálculo movido para src/components/mapaGeometria.ts.
+- [x] Parte 23 — Domínio EUA: cinza sem progresso, amarelo parcial, verde completo. Aviso de lint no Estudo corrigido. Versão 0.2.1.

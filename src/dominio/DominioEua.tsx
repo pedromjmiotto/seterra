@@ -22,9 +22,9 @@ interface DominioEuaProps {
   onVoltar: () => void
 }
 
-// Cor do estado pelo domínio: sem progresso fica na cor padrão do mapa.
-function corDominio(fracao: number): string | undefined {
-  if (fracao <= 0) return undefined
+// Cor do estado pelo domínio: cinza sem progresso, amarelo parcial, verde completo.
+function corDominio(fracao: number): string {
+  if (fracao <= 0) return '#cbd5e1'
   return fracao >= 1 ? '#86efac' : '#fde68a'
 }
 
@@ -44,8 +44,7 @@ export function DominioEua({ estados, onVoltar }: DominioEuaProps) {
   const nomeDe = (fips: string) => estados.find((e) => e.id === fips)?.properties.name ?? ''
   const cores: Record<string, string> = {}
   for (const e of estados) {
-    const cor = corDominio(dominioEstado(e.id))
-    if (cor) cores[e.id] = cor
+    cores[e.id] = corDominio(dominioEstado(e.id))
   }
   const rodape = <p className="dominio-rodape">{TEXTOS.fonteCidades(ANO_CIDADES)}</p>
 
