@@ -40,6 +40,8 @@ interface GeoMapProps {
   // Cor fixa por região (ex.: domínio de cada estado), sobrepõe a cor padrão.
   cores?: Record<string, string>
   dificuldade?: Dificuldade
+  // Jogo em tela cheia: o mapa ocupa todo o espaço disponível e não tem botão de zoom.
+  telaCheia?: boolean
   // Id cujo nome aparece na frente da região (alvo revelado).
   mostrarNome?: string
   onClique?: (id: string) => void
@@ -47,8 +49,10 @@ interface GeoMapProps {
 
 // Regiões menores que isto (px no enquadramento base) ganham marcador clicável.
 const LIMITE_PEQUENA = 10
+// Continente abre aproximado; a pessoa afasta até a área inteira do quiz, e arrasta para ver os extremos.
+const ZOOM_INICIAL_CONTINENTE = 1.5
 
-export function GeoMap({ features, enquadramento, centro, pontos = [], contorno = [], contexto = [], estados = {}, cores, dificuldade = 'fronteiras', mostrarNome, onClique }: GeoMapProps) {
+export function GeoMap({ features, enquadramento, centro, pontos = [], contorno = [], contexto = [], estados = {}, cores, dificuldade = 'fronteiras', telaCheia = false, mostrarNome, onClique }: GeoMapProps) {
   const svgRef = useRef<SVGSVGElement>(null)
   const gRef = useRef<SVGGElement>(null)
   const zoomRef = useRef<ZoomBehavior<SVGSVGElement, unknown> | null>(null)
@@ -127,7 +131,7 @@ export function GeoMap({ features, enquadramento, centro, pontos = [], contorno 
 
   // Limite de arraste: no mundo é infinito na horizontal; no continente, fica na área dos países do quiz.
   useEffect(() => {
-    if (!zoomRef.current) return
+    if (!zoomRef.current || !svgRef.current) return
     zoomRef.current.translateExtent(
       enquadramento === 'mundo'
         ? [[-1e7, -ALTURA], [1e7, 2 * ALTURA]]
@@ -135,12 +139,12 @@ export function GeoMap({ features, enquadramento, centro, pontos = [], contorno 
           ? limites
           : [[-LARGURA, -ALTURA], [2 * LARGURA, 2 * ALTURA]],
     )
-  }, [enquadramento, limites])
-
-  function resetar() {
-    if (!svgRef.current || !zoomRef.current) return
-    select(svgRef.current).call(zoomRef.current.transform, zoomIdentity)
-  }
+    if (enquadramento === 'continente') {
+      // Zoom inicial centrado no quiz; o limite de afastamento continua sendo a área do quiz.
+      const k = ZOOM_INICIAL_CONTINENTE
+      select(svgRef.current).call(zoomRef.current.transform, zoomIdentity.translate(vbW / 2, vbH / 2).scale(k).translate(-vbW / 2, -vbH / 2))
+    }
+  }, [enquadramento, limites, vbW, vbH])
 
   function clicar(id: string) {
     // Um arraste termina em clique no navegador; ignora para não marcar sem querer.
@@ -155,10 +159,10 @@ export function GeoMap({ features, enquadramento, centro, pontos = [], contorno 
 
   return (
     // Altura limitada pela tela: no computador, um continente alto não ocupa a página inteira.
-    <div className={`geomap ${dificuldade === 'fronteiras' ? '' : dificuldade}`} style={{ maxWidth: `min(100%, ${((vbW / vbH) * 72).toFixed(1)}vh)` }}>
-      <button type="button" className="geomap-reset" onClick={resetar}>
-        {TEXTOS.resetarZoom}
-      </button>
+    <div
+      className={`geomap ${dificuldade === 'fronteiras' ? '' : dificuldade} ${telaCheia ? 'tela-cheia' : ''}`}
+      style={telaCheia ? undefined : { maxWidth: `min(100%, ${((vbW / vbH) * 72).toFixed(1)}vh)` }}
+    >
       <svg ref={svgRef} className="geomap-svg" viewBox={`0 0 ${vbW} ${vbH}`} role="img" aria-label={TEXTOS.mapaInterativo}>
         <g ref={gRef} style={{ '--k': 1 } as CSSProperties}>
           {/* Mapa-múndi e continentes: cópias lado a lado para o que cruza a linha de data aparecer inteiro. */}

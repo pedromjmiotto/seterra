@@ -105,12 +105,6 @@
   filter: none;
 }
 
-.geomap-reset {
-  position: absolute;
-  top: var(--espaco-2);
-  right: var(--espaco-2);
-}
-
 .contexto {
   fill: var(--mapa-contexto);
   pointer-events: none;

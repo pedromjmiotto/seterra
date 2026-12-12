@@ -101,6 +101,7 @@ export function ClickGame({ features, enquadramento, centro, pontos = [], contor
       </div>
 
       <GeoMap
+        telaCheia
         features={features}
         enquadramento={enquadramento}
         centro={centro}

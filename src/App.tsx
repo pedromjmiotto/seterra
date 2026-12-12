@@ -230,15 +230,10 @@ function Jogo() {
           setVersaoRecordes((v) => v + 1)
         }
         return (
-          <>
-            <div className="cabecalho-jogo">
-              <button type="button" onClick={() => setTela({ tipo: 'modo', quizId: tela.quizId, pai: tela.pai })}>
-                {TEXTOS.voltar}
-              </button>
-              <strong>
-                {info.titulo} · {textoRecorde(tela.quizId, tela.modo)}
-              </strong>
-            </div>
+          <div className="jogo-tela">
+            <button type="button" className="jogo-voltar" aria-label={TEXTOS.voltar} onClick={() => setTela({ tipo: 'modo', quizId: tela.quizId, pai: tela.pai })}>
+              ←
+            </button>
             {tela.modo === 'clicar' ? (
               <ClickGame
                 key={`c-${tela.quizId}`}
@@ -265,7 +260,7 @@ function Jogo() {
                 tituloQuiz={info.titulo}
               />
             )}
-          </>
+          </div>
         )
       })()}
       </Suspense>

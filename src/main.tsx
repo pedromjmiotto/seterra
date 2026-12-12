@@ -5,6 +5,7 @@ import '@fontsource-variable/fraunces'
 import '@fontsource/atkinson-hyperlegible/400.css'
 import '@fontsource/atkinson-hyperlegible/700.css'
 import './index.css'
+import './game/JogoTela.css'
 import { aplicarConfig, lerConfig } from './config'
 import App from './App.tsx'
 

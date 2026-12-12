@@ -107,7 +107,7 @@ export function TypeGame({ features, enquadramento, centro, pontos = [], contorn
         </span>
       </div>
 
-      <GeoMap features={features} enquadramento={enquadramento} centro={centro} pontos={pontos} contorno={contorno} contexto={contexto} dificuldade={dificuldade} estados={estados} />
+      <GeoMap telaCheia features={features} enquadramento={enquadramento} centro={centro} pontos={pontos} contorno={contorno} contexto={contexto} dificuldade={dificuldade} estados={estados} />
 
       {!acabou && (
         <form className="digitar-form" onSubmit={enviar}>

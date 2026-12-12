@@ -1,0 +1,69 @@
+/* Quizzes de mapa em tela cheia: o mapa ocupa o espaço todo; só ficam a barra de progresso e o alvo. */
+.jogo-tela {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  background: var(--mar);
+}
+
+.jogo-voltar {
+  position: absolute;
+  top: max(10px, env(safe-area-inset-top));
+  left: 10px;
+  z-index: 2;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0;
+  font-size: 22px;
+  border-radius: 50%;
+  background: var(--cor-botao);
+  color: var(--cor-texto);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.18);
+}
+
+.jogo-tela > .clicar,
+.jogo-tela > .digitar {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  margin: 0;
+}
+
+.jogo-tela .clicar-barra,
+.jogo-tela .digitar-barra {
+  flex: none;
+  padding: 10px 14px 10px 64px;
+  background: var(--cor-botao);
+  border-bottom: 1px solid var(--cor-borda);
+  font-size: var(--texto-s);
+}
+
+.jogo-tela .geomap.tela-cheia {
+  flex: 1 1 auto;
+  min-height: 45vh;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+.jogo-tela .geomap.tela-cheia .geomap-svg {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+
+.jogo-tela .clicar-alvo {
+  flex: none;
+  margin: 10px auto;
+  width: fit-content;
+  min-width: 60%;
+  border-radius: 999px;
+  background: var(--cor-botao);
+  border: 2px solid var(--cor-marca);
+  color: var(--cor-texto);
+}
