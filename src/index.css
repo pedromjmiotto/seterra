@@ -387,3 +387,29 @@ button:hover {
   opacity: 0.6;
   margin-top: var(--espaco-4);
 }
+
+/* Botão de configurações: três tracinhos no canto superior direito. */
+.menu-config {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  background: var(--cor-marca);
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.menu-config span {
+  display: block;
+  height: 3px;
+  border-radius: 2px;
+  background: #ffffff;
+}

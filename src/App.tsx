@@ -14,6 +14,7 @@ import { lerRecorde, registrarRecorde, type Modo } from './game/recordes'
 import { registrarPartida } from './game/estatisticas'
 import { Estatisticas } from './estatisticas/Estatisticas'
 import { CabecalhoTela } from './components/Cabecalho'
+import { GloboDecorativo } from './components/GloboDecorativo'
 import { iconeQuiz } from './components/icones'
 import { formatarTempo } from './game/tempo'
 import type { Dificuldade, Enquadramento, Ponto } from './components/GeoMap'
@@ -134,6 +135,12 @@ function Jogo() {
       <Suspense fallback={<p>{TEXTOS.carregando}</p>}>
       {tela.tipo === 'inicio' && (
         <>
+          <GloboDecorativo />
+          <button type="button" className="menu-config" aria-label={TEXTOS.configuracoes} onClick={() => setTela({ tipo: 'configuracoes' })}>
+            <span />
+            <span />
+            <span />
+          </button>
           <header className="hero">
             <h1>{TEXTOS.titulo}</h1>
           </header>
@@ -141,7 +148,6 @@ function Jogo() {
             {botao(TEXTOS.modoTreino, () => setTela({ tipo: 'treino' }), '🧭')}
             {botao(TEXTOS.modoEstudo, () => setTela({ tipo: 'estudo' }), iconeQuiz('estudo'))}
             {botao(TEXTOS.desafioDiario, () => setTela({ tipo: 'diario' }), iconeQuiz('diario'))}
-            {botao(TEXTOS.configuracoes, () => setTela({ tipo: 'configuracoes' }), '⚙️')}
           </div>
         </>
       )}

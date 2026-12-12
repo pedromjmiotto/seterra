@@ -1,0 +1,26 @@
+/* Atrás de todo o conteúdo: só enfeite, sem clique. */
+.globo-fundo {
+  position: fixed;
+  left: 50%;
+  bottom: -190px;
+  width: min(560px, 140vw);
+  transform: translateX(-50%);
+  opacity: 0.5;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.globo-mar {
+  fill: #cdeef7;
+}
+
+.globo-terra {
+  fill: #3f9d5c;
+}
+
+.globo-grade {
+  fill: none;
+  stroke: #ffffff;
+  stroke-opacity: 0.4;
+  stroke-width: 0.6;
+}
