@@ -221,6 +221,7 @@ function Jogo() {
         const info = infoQuiz(tela.quizId)
         const features = ((info.estados ? dados.estados : dados.paises) ?? []).filter((f) => info.itens.includes(f.id))
         const enquadramento: Enquadramento = info.estados ? 'identidade' : tela.quizId === 'mundo' ? 'mundo' : 'continente'
+        const contexto = enquadramento === 'continente' ? (dados.paises ?? []).filter((f) => !info.itens.includes(f.id)) : undefined
         // Só partida concluída conta como recorde; desistir no modo digitar não grava tempo.
         const total = features.length + info.pontos.length
         const aoFim = (ms: number, acertos: number, completo: boolean) => {
@@ -245,6 +246,7 @@ function Jogo() {
                 enquadramento={enquadramento}
                 centro={info.centro}
                 pontos={info.pontos}
+                contexto={contexto}
                 dificuldade={dificuldade}
                 onFim={aoFim}
                 tituloQuiz={info.titulo}
@@ -257,6 +259,7 @@ function Jogo() {
                 enquadramento={enquadramento}
                 centro={info.centro}
                 pontos={info.pontos}
+                contexto={contexto}
                 dificuldade={dificuldade}
                 onFim={aoFim}
                 tituloQuiz={info.titulo}

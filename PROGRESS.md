@@ -37,3 +37,4 @@ Status das partes do projeto. Atualizar ao fim de cada parte.
 - [x] Parte 21 — Ícones por quiz, botão verde de ação principal, cabeçalho comum nas telas de modo, estudo, domínio, perguntas, desafio diário e estatísticas.
 - [x] Parte 22 — Testes da geometria do mapa (enquadramento de continente, limite de arraste, repetição do mundo, período); cálculo movido para src/components/mapaGeometria.ts.
 - [x] Parte 23 — Domínio EUA: cinza sem progresso, amarelo parcial, verde completo. Aviso de lint no Estudo corrigido. Versão 0.2.1.
+- [x] Parte 24 — Continentes: terra de fora do quiz em verde escuro, sem clique (0.3.0).

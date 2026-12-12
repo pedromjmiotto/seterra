@@ -14,6 +14,7 @@ interface TypeGameProps {
   centro?: [number, number]
   pontos?: Ponto[]
   contorno?: Item[]
+  contexto?: Item[]
   aliases?: Record<string, string>
   dificuldade?: Dificuldade
   // Resultado por item para a revisão de repetição espaçada.
@@ -29,7 +30,7 @@ const mensagens = (): Record<string, string> => ({
   encerrado: TEXTOS.msgEncerrado,
 })
 
-export function TypeGame({ features, enquadramento, centro, pontos = [], contorno, aliases = ALIASES, dificuldade, aoItem, onFim, tituloQuiz = '' }: TypeGameProps) {
+export function TypeGame({ features, enquadramento, centro, pontos = [], contorno, contexto, aliases = ALIASES, dificuldade, aoItem, onFim, tituloQuiz = '' }: TypeGameProps) {
   const itens = [...features.map((f) => ({ id: f.id, nome: f.properties.name })), ...pontos.map((p) => ({ id: p.id, nome: p.nome }))]
   const nomes = new Map(itens.map((i) => [i.id, i.nome]))
 
@@ -106,7 +107,7 @@ export function TypeGame({ features, enquadramento, centro, pontos = [], contorn
         </span>
       </div>
 
-      <GeoMap features={features} enquadramento={enquadramento} centro={centro} pontos={pontos} contorno={contorno} dificuldade={dificuldade} estados={estados} />
+      <GeoMap features={features} enquadramento={enquadramento} centro={centro} pontos={pontos} contorno={contorno} contexto={contexto} dificuldade={dificuldade} estados={estados} />
 
       {!acabou && (
         <form className="digitar-form" onSubmit={enviar}>

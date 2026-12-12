@@ -34,6 +34,8 @@ interface GeoMapProps {
   pontos?: Ponto[]
   // Contorno só para enquadrar e desenhar (não clicável), ex.: o estado de um quiz de cidades.
   contorno?: Item[]
+  // Terra de fora do quiz (continente): desenhada em verde escuro, sem clique e sem influenciar o enquadramento.
+  contexto?: Item[]
   estados?: Record<string, EstadoRegiao>
   // Cor fixa por região (ex.: domínio de cada estado), sobrepõe a cor padrão.
   cores?: Record<string, string>
@@ -46,7 +48,7 @@ interface GeoMapProps {
 // Regiões menores que isto (px no enquadramento base) ganham marcador clicável.
 const LIMITE_PEQUENA = 10
 
-export function GeoMap({ features, enquadramento, centro, pontos = [], contorno = [], estados = {}, cores, dificuldade = 'fronteiras', mostrarNome, onClique }: GeoMapProps) {
+export function GeoMap({ features, enquadramento, centro, pontos = [], contorno = [], contexto = [], estados = {}, cores, dificuldade = 'fronteiras', mostrarNome, onClique }: GeoMapProps) {
   const svgRef = useRef<SVGSVGElement>(null)
   const gRef = useRef<SVGGElement>(null)
   const zoomRef = useRef<ZoomBehavior<SVGSVGElement, unknown> | null>(null)
@@ -54,7 +56,7 @@ export function GeoMap({ features, enquadramento, centro, pontos = [], contorno 
   const periodoRef = useRef(0)
 
   // Caminhos calculados uma vez por dado; o zoom não recalcula nada.
-  const { regioes, marcadores, pontosXY, contornoPath, rotulo, periodo, limites, vbW, vbH } = useMemo(() => {
+  const { regioes, marcadores, pontosXY, contornoPath, contextoPath, rotulo, periodo, limites, vbW, vbH } = useMemo(() => {
     const { projecao, vbW, vbH, periodo, limites } = enquadrarMapa(features, enquadramento, contorno, centro)
     const caminho = geoPath(projecao)
     // Centroide vem do próprio dado projetado, nunca de coordenadas fixas.
@@ -83,6 +85,7 @@ export function GeoMap({ features, enquadramento, centro, pontos = [], contorno 
       marcadores: pequenas,
       pontosXY: xy,
       contornoPath: contorno.map((f) => ({ id: f.id, d: caminho(f) ?? '' })),
+      contextoPath: contexto.map((f) => caminho(f) ?? ''),
       rotulo,
       periodo,
       vbW,
@@ -161,6 +164,9 @@ export function GeoMap({ features, enquadramento, centro, pontos = [], contorno 
           {/* Mapa-múndi e continentes: cópias lado a lado para o que cruza a linha de data aparecer inteiro. */}
           {(periodo > 0 ? [-1, 0, 1, 2] : [0]).map((j) => (
             <g key={j} transform={`translate(${j * periodo} 0)`}>
+              {contextoPath.map((d, i) => (
+                <path key={`x-${i}`} d={d} className="contexto" />
+              ))}
               {regioes.map((r) => (
                 <path key={r.id} d={r.d} style={cores?.[r.id] ? { fill: cores[r.id] } : undefined} className={`regiao ${classe(r.id)}`} onClick={() => clicar(r.id)} />
               ))}

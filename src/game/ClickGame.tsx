@@ -13,6 +13,7 @@ interface ClickGameProps {
   centro?: [number, number]
   pontos?: Ponto[]
   contorno?: Item[]
+  contexto?: Item[]
   dificuldade?: Dificuldade
   // Resultado por item (cidade ou país) para a revisão de repetição espaçada.
   aoItem?: (id: string, acertou: boolean) => void
@@ -22,7 +23,7 @@ interface ClickGameProps {
 
 const DURACAO_PISCAR_MS = 600
 
-export function ClickGame({ features, enquadramento, centro, pontos = [], contorno, dificuldade, aoItem, onFim, tituloQuiz = '' }: ClickGameProps) {
+export function ClickGame({ features, enquadramento, centro, pontos = [], contorno, contexto, dificuldade, aoItem, onFim, tituloQuiz = '' }: ClickGameProps) {
   const ids = [...features.map((f) => f.id), ...pontos.map((p) => p.id)]
   const nomes = new Map<string, string>([...features.map((f) => [f.id, f.properties.name] as const), ...pontos.map((p) => [p.id, p.nome] as const)])
 
@@ -105,6 +106,7 @@ export function ClickGame({ features, enquadramento, centro, pontos = [], contor
         centro={centro}
         pontos={pontos}
         contorno={contorno}
+        contexto={contexto}
         dificuldade={dificuldade}
         estados={estados}
         mostrarNome={estado.revelando ? alvo : undefined}

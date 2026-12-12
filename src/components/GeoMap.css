@@ -111,6 +111,11 @@
   right: var(--espaco-2);
 }
 
+.contexto {
+  fill: var(--mapa-contexto);
+  pointer-events: none;
+}
+
 .contorno {
   fill: var(--cidade);
   stroke: var(--contorno);
