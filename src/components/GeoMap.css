@@ -114,9 +114,9 @@
 }
 
 .contorno {
-  fill: var(--cidade);
+  fill: var(--mapa-neutro);
   stroke: var(--contorno);
-  stroke-width: 1px;
+  stroke-width: 1.5px;
   vector-effect: non-scaling-stroke;
   pointer-events: none;
 }
@@ -138,4 +138,9 @@
 .rotulo-revelado {
   font-size: calc(11px / var(--k, 1));
   translate: 0 calc(-14px / var(--k, 1));
+}
+
+/* Círculo de toque dos países pequenos: invisível mesmo com o modo sem fronteiras. */
+.sem-fronteiras .regiao.alvo {
+  stroke: none;
 }

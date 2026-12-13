@@ -116,6 +116,8 @@ export function DominioEua({ estados, onVoltar }: DominioEuaProps) {
   const cidades = CIDADES_POR_FIPS.get(fips)?.cidades.slice(0, pedido) ?? []
   const pontos: Ponto[] = cidades.map((c) => ({ id: c.nome, nome: c.nome, lon: c.lon, lat: c.lat }))
   const contorno = estados.filter((e) => e.id === fips)
+  // Outros estados ficam como vizinhos (verde escuro, sem clique) para o contorno do estado ter referência.
+  const vizinhos = estados.filter((e) => e.id !== fips)
   const aoCidade = (nome: string, acertou: boolean) => registrarResposta(`cidade:${fips}:${nome}`, acertou)
   const aoFim = (tempoMs: number, acertos: number, completo: boolean) => {
     registrarProgresso(fips, pedido, { acertos, total: cidades.length, tempoMs, completo })
@@ -131,14 +133,14 @@ export function DominioEua({ estados, onVoltar }: DominioEuaProps) {
         </strong>
       </div>
       {modo === 'clicar' ? (
-        <ClickGame key={`c-${fips}-${pedido}`} features={[]} enquadramento="eua" pontos={pontos} contorno={contorno} aoItem={aoCidade} onFim={aoFim} />
+        <ClickGame key={`c-${fips}-${pedido}`} features={[]} enquadramento="eua" pontos={pontos} contorno={contorno} contexto={vizinhos} aoItem={aoCidade} onFim={aoFim} />
       ) : (
         <TypeGame
           key={`d-${fips}-${pedido}`}
           features={[]}
           enquadramento="eua"
           pontos={pontos}
-          contorno={contorno}
+          contorno={contorno} contexto={vizinhos}
           aliases={aliasesCidades(pontos)}
           aoItem={aoCidade}
           onFim={aoFim}

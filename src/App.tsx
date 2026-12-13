@@ -269,7 +269,8 @@ function Jogo() {
         const info = infoQuiz(tela.quizId)
         const features = ((info.estados ? dados.estados : dados.paises) ?? []).filter((f) => info.itens.includes(f.id))
         const enquadramento: Enquadramento = info.estados ? 'identidade' : tela.quizId === 'mundo' ? 'mundo' : 'continente'
-        const contexto = enquadramento === 'continente' ? (dados.paises ?? []).filter((f) => !info.itens.includes(f.id)) : undefined
+        // Continente: países vizinhos. Estados: os outros estados, para mostrar as fronteiras em volta do estado sorteado.
+        const contexto = enquadramento === 'continente' ? (dados.paises ?? []).filter((f) => !info.itens.includes(f.id)) : info.estados ? (dados.estados ?? []).filter((f) => !info.itens.includes(f.id)) : undefined
         // Só partida concluída conta como recorde; desistir no modo digitar não grava tempo.
         const total = features.length + info.pontos.length
         const aoFim = (ms: number, acertos: number, completo: boolean) => {
