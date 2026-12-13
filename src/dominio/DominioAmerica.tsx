@@ -101,8 +101,9 @@ export function DominioAmerica({ paises, onVoltar, onEua }: DominioAmericaProps)
   // Muda a cada partida para reler o progresso gravado.
   const [, setVersao] = useState(0)
   const paisAberto = tela.t === 'paises' ? null : tela.pais
+  const [falhou, setFalhou] = useState(false)
   useEffect(() => {
-    if (paisAberto && !POR_PAIS.has(paisAberto)) void carregarPais(paisAberto).then(() => setVersao((v) => v + 1))
+    if (paisAberto && !POR_PAIS.has(paisAberto)) carregarPais(paisAberto).then(() => setVersao((v) => v + 1), () => setFalhou(true))
   }, [paisAberto])
 
   const paisesOrdenados = Object.keys(PAISES).sort((a, b) => nomePais(a).localeCompare(nomePais(b), IDIOMA))
@@ -135,7 +136,14 @@ export function DominioAmerica({ paises, onVoltar, onEua }: DominioAmericaProps)
     )
   }
 
-  if (!POR_PAIS.has(tela.pais)) return <p>{TEXTOS.carregando}</p>
+  if (!POR_PAIS.has(tela.pais))
+    return (
+      <section className="dominio">
+        <VoltarTopo onClick={() => { setFalhou(false); setTela({ t: 'paises' }) }} />
+        <p>{falhou ? TEXTOS.erroDados : TEXTOS.carregando}</p>
+        {falhou && <button type="button" onClick={() => location.reload()}>{TEXTOS.tentarDeNovo}</button>}
+      </section>
+    )
   const doPais = POR_PAIS.get(tela.pais)!
 
   if (tela.t === 'pais') {

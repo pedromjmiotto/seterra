@@ -9,7 +9,7 @@ import type { Modo } from '../game/recordes'
 import { registrarPartida } from '../game/estatisticas'
 import { formatarTempo } from '../game/tempo'
 import { TypeGame } from '../game/TypeGame'
-import { TEXTOS } from '../textos'
+import { IDIOMA, TEXTOS } from '../textos'
 import { VoltarTopo } from '../components/VoltarTopo'
 import { podeSair, useVoltaAndroid } from '../components/voltaAndroid'
 import { registrarResposta } from '../game/leitner'
@@ -41,7 +41,7 @@ export function DominioEua({ estados, paises, onVoltar }: DominioEuaProps) {
   const [, setVersao] = useState(0)
 
   const vizinhosEua = paises.filter((f) => f.id === 'CA' || f.id === 'MX')
-  const ordenados = [...estados].sort((a, b) => a.properties.name.localeCompare(b.properties.name, 'pt'))
+  const ordenados = [...estados].sort((a, b) => a.properties.name.localeCompare(b.properties.name, IDIOMA))
   const nomeDe = (fips: string) => estados.find((e) => e.id === fips)?.properties.name ?? ''
   const cores: Record<string, string> = {}
   for (const e of estados) {

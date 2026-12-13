@@ -87,3 +87,8 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Alvo que pisca fora da tela: o mapa vai até ele.
 - Cidade coberta por outra bolinha: tocar em cima conta.
 - Nomes de cidades não se sobrepõem nem saem da tela; sem espaço, o nome fica oculto até aproximar.
+
+## 0.23.0 (ficha e PLANO_100, itens 5 a 9)
+- Ficha do país: animal símbolo e prato típico (Wikipédia); para revisar.
+- Falha de carregamento: botão de tentar de novo (mapa e Domínio América, que também ganhou voltar).
+- Domínio EUA: lista ordenada no idioma; modo digitar aceita siglas; bandeira dos EUA em imagem.

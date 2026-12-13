@@ -1,8 +1,9 @@
+import type { ReactNode } from 'react'
 import { TEXTOS } from '../textos'
 
 
 // Cabeçalho de tela: faixa azul-marinho com ícone, título e, se houver, o botão de voltar.
-export function CabecalhoTela({ titulo, icone, onVoltar }: { titulo: string; icone?: string; onVoltar?: () => void }) {
+export function CabecalhoTela({ titulo, icone, onVoltar }: { titulo: string; icone?: ReactNode; onVoltar?: () => void }) {
   return (
     <header className="hero hero-compacto">
       {onVoltar && (

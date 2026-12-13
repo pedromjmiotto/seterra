@@ -12,6 +12,7 @@ const CARTOES = CARTOES_JSON as Record<string, { en: string; nativo: string; moe
 import { CONTINENTES_ESTUDO, SUBREGIOES_ESTUDO, type ItemEstudo, type SubEstudo } from '../data/study'
 import './Estudo.css'
 import FICHAS_JSON from '../data/fichasPaises.json'
+import SIMBOLOS_JSON from '../data/simbolosPaises.json'
 import { useEsc } from '../components/useEsc'
 import { useVoltaAndroid } from '../components/voltaAndroid'
 import { GeoMap, type EstadoRegiao } from '../components/GeoMap'
@@ -155,6 +156,9 @@ interface DadosFicha {
 }
 const FICHAS = FICHAS_JSON as unknown as Record<string, DadosFicha>
 
+type Nomes = Record<'pt' | 'en' | 'es', string>
+const SIMBOLOS = SIMBOLOS_JSON as unknown as Record<string, { animal?: Nomes; pratos?: Nomes[] }>
+
 const nomeDe = (alpha2: string) => nomeDoPais(alpha2, PAISES.find((p) => p.alpha2 === alpha2)?.nome ?? alpha2)
 
 // Curiosidade escrita para o país; sem ela, o ponto mais alto (quando há na fonte).
@@ -173,6 +177,8 @@ function Numeros({ alpha2 }: { alpha2: string }) {
     [TEXTOS.area, f.area ? `${f.area.toLocaleString(IDIOMA)} km²` : ''],
     [TEXTOS.idiomas, f.idiomas.map(([codigo, ingles]) => lingua.of(codigo) ?? ingles).join(', ')],
     [TEXTOS.vizinhos, f.vizinhos.map(nomeDe).join(', ')],
+    [TEXTOS.animalSimbolo, SIMBOLOS[alpha2]?.animal?.[IDIOMA] ?? ''],
+    [TEXTOS.pratoTipico, SIMBOLOS[alpha2]?.pratos?.map((p) => p[IDIOMA]).join(', ') ?? ''],
   ]
   return (
     <dl className="ficha-numeros">

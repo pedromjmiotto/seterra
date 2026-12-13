@@ -1,0 +1,1590 @@
+{
+ "consultadoEm": "2026-12-13",
+ "animais": {
+  "AF": "Snow leopard",
+  "AL": "Golden eagle",
+  "DZ": "Fennec fox",
+  "AO": "Giant sable antelope",
+  "AG": "European fallow deer",
+  "AR": "Rufous hornero",
+  "AM": "Golden eagle",
+  "AU": "Red kangaroo",
+  "AZ": "Karabakh horse",
+  "BS": "Blue marlin",
+  "BD": "Bengal tiger",
+  "BY": "European bison",
+  "BZ": "Baird's tapir",
+  "BT": "Takin",
+  "BW": "Plains zebra",
+  "BR": "Jaguar",
+  "KH": "Kouprey",
+  "CA": "North American beaver",
+  "CL": "South Andean deer",
+  "CN": "Giant panda",
+  "CD": "Okapi",
+  "CO": "Andean condor",
+  "CR": "White-tailed deer",
+  "HR": "Pine marten",
+  "CU": "Cuban trogon",
+  "CY": "Cyprus mouflon",
+  "DK": "Red squirrel",
+  "DM": "Sisserou parrot",
+  "EG": "Steppe eagle",
+  "ER": "Arabian camel",
+  "ET": "Lion",
+  "FI": "Brown bear",
+  "FR": "Gallic rooster",
+  "GA": "Black panther",
+  "GM": "Spotted hyena",
+  "GR": "Dolphin",
+  "GD": "Grenada dove",
+  "GT": "Resplendent quetzal",
+  "GY": "Jaguar",
+  "HT": "Hispaniolan trogon",
+  "HN": "White-tailed deer",
+  "IS": "Gyrfalcon",
+  "IN": "Bengal tiger",
+  "ID": "Komodo dragon",
+  "IR": "Persian lion",
+  "IQ": "Chukar partridge",
+  "IE": "Irish hare",
+  "IL": "Mountain gazelle",
+  "IT": "Italian wolf",
+  "JM": "Red-billed streamertail",
+  "JP": "Green pheasant",
+  "KE": "Lion",
+  "LA": "Asian elephant",
+  "LV": "White wagtail",
+  "LB": "Striped hyena",
+  "LT": "White stork",
+  "MG": "Ring-tailed lemur",
+  "MY": "Malayan tiger",
+  "MT": "Pharaoh Hound",
+  "MU": "Dodo",
+  "MX": "Golden eagle",
+  "MD": "Aurochs",
+  "MC": "European hedgehog",
+  "MN": "Przewalski's horse",
+  "MA": "Barbary lion",
+  "NL": "Black-tailed godwit",
+  "NZ": "Kiwi (bird)",
+  "NI": "Turquoise-browed motmot",
+  "NG": "Eagle",
+  "KP": "Siberian tiger",
+  "NO": "Moose",
+  "PK": "Markhor",
+  "PA": "Panamanian golden frog",
+  "PG": "Dugong",
+  "PE": "Vicuña",
+  "PH": "Carabao",
+  "PL": "European bison",
+  "PT": "Iberian Wolf",
+  "QA": "Arabian oryx",
+  "RO": "Eurasian Lynx",
+  "RU": "Brown bear",
+  "RW": "Leopard",
+  "KN": "Brown pelican",
+  "LC": "Saint Lucia amazon",
+  "VC": "Saint Vincent amazon",
+  "SA": "Arabian camel",
+  "RS": "Wolf",
+  "SG": "Lion",
+  "SO": "Leopard",
+  "ZA": "Springbok",
+  "KR": "Siberian tiger",
+  "ES": "Spanish Fighting Bull",
+  "LK": "Grizzled giant squirrel",
+  "SE": "Moose",
+  "CH": "Cow",
+  "TW": "Formosan black bear",
+  "TZ": "Giraffe",
+  "TH": "Asian elephant",
+  "TG": "Lion",
+  "TR": "Gray wolf",
+  "UG": "Ugandan kob",
+  "UA": "Common nightingale",
+  "AE": "Arabian oryx",
+  "US": "Bald eagle",
+  "VE": "Venezuelan troupial",
+  "VN": "Water buffalo",
+  "ZW": "Sable antelope"
+ },
+ "pratos": {
+  "AF": [
+   "Kabuli palaw"
+  ],
+  "AL": [
+   "Tavë kosi",
+   "Flia"
+  ],
+  "DZ": [
+   "Couscous",
+   "Rechta"
+  ],
+  "AD": [
+   "Escudella i carn d'olla"
+  ],
+  "AO": [
+   "Moamba de galinha"
+  ],
+  "AG": [
+   "Cou-cou"
+  ],
+  "AR": [
+   "Asado",
+   "Empanada"
+  ],
+  "AM": [
+   "Khorovats",
+   "Harees"
+  ],
+  "AW": [
+   "Keshi yena"
+  ],
+  "AU": [
+   "Lamb and mutton",
+   "Meat pie (Australia and New Zealand)"
+  ],
+  "AT": [
+   "Wiener schnitzel"
+  ],
+  "AZ": [
+   "Dolma"
+  ],
+  "BS": [
+   "Conch",
+   "Peas and rice"
+  ],
+  "BH": [
+   "Kabsa"
+  ],
+  "BD": [
+   "Ilish"
+  ],
+  "BB": [
+   "Cou-cou",
+   "Flying fish"
+  ],
+  "BY": [
+   "Potato pancake"
+  ],
+  "BE": [
+   "French fries",
+   "Moules-frites"
+  ],
+  "BZ": [
+   "Rice and beans"
+  ],
+  "BJ": [
+   "Kuli-kuli"
+  ],
+  "BT": [
+   "Ema datshi"
+  ],
+  "BO": [
+   "Salteñas"
+  ],
+  "BA": [
+   "Bosnian pot",
+   "Ćevapi"
+  ],
+  "BW": [
+   "Seswaa"
+  ],
+  "BR": [
+   "Feijoada (Brazilian dish)",
+   "Churrasco"
+  ],
+  "BN": [
+   "Ambuyat"
+  ],
+  "BG": [
+   "Shopska salad",
+   "Banitsa"
+  ],
+  "BF": [
+   "Riz gras"
+  ],
+  "BI": [
+   "Harees"
+  ],
+  "KH": [
+   "Fish amok",
+   "Num banhchok"
+  ],
+  "CM": [
+   "Ndolé"
+  ],
+  "CA": [
+   "Poutine",
+   "Donair"
+  ],
+  "CV": [
+   "Cachupa"
+  ],
+  "CF": [
+   "Cassava"
+  ],
+  "TD": [
+   "Chadian cuisine"
+  ],
+  "CL": [
+   "Empanada",
+   "Pastel de choclo"
+  ],
+  "CN": [
+   "Peking duck",
+   "Crayfish as food"
+  ],
+  "CO": [
+   "Ajiaco",
+   "Bandeja paisa"
+  ],
+  "KM": [
+   "Vanilla",
+   "Lobster meat"
+  ],
+  "CD": [
+   "Moambe chicken"
+  ],
+  "CG": [
+   "Moambe chicken"
+  ],
+  "CR": [
+   "Casado",
+   "Chifrijo"
+  ],
+  "HR": [
+   "Zagorski štrukli",
+   "Pašticada"
+  ],
+  "CU": [
+   "Ropa vieja"
+  ],
+  "CY": [
+   "Souvla",
+   "Kleftiko"
+  ],
+  "CZ": [
+   "Vepřo knedlo zelo",
+   "Pork"
+  ],
+  "DK": [
+   "Stegt flæsk",
+   "Smørrebrød"
+  ],
+  "DJ": [
+   "Skudahkharis"
+  ],
+  "DM": [
+   "Mountain chicken",
+   "Callaloo"
+  ],
+  "DO": [],
+  "EC": [
+   "Encebollado",
+   "Guatitas"
+  ],
+  "EG": [
+   "Ful medames",
+   "Kushari"
+  ],
+  "SV": [
+   "Pupusa"
+  ],
+  "GQ": [
+   "Succotash"
+  ],
+  "ER": [
+   "Wat (food)",
+   "Injera"
+  ],
+  "EE": [
+   "Kama (food)"
+  ],
+  "SZ": [],
+  "ET": [
+   "Wat (food)",
+   "Injera"
+  ],
+  "FJ": [
+   "'Ota 'ika",
+   "Fijian cuisine"
+  ],
+  "FI": [
+   "Ruisleipä",
+   "Karelian pie"
+  ],
+  "FR": [
+   "Escargot",
+   "Pot-au-feu"
+  ],
+  "GA": [
+   "Moambe chicken"
+  ],
+  "GM": [
+   "Peanut stew"
+  ],
+  "GE": [
+   "Khachapuri",
+   "Khinkali"
+  ],
+  "DE": [
+   "Schweinshaxe",
+   "Bratwurst"
+  ],
+  "GH": [
+   "Fufu",
+   "Jollof rice"
+  ],
+  "GR": [
+   "Greek salad",
+   "Moussaka"
+  ],
+  "GD": [
+   "Oil down"
+  ],
+  "GT": [
+   "Pepián"
+  ],
+  "GN": [
+   "Yassa (food)"
+  ],
+  "GW": [
+   "Caldo de mancarra"
+  ],
+  "GY": [
+   "Guyanese pepperpot",
+   "Chicken curry"
+  ],
+  "HT": [
+   "Griot (food)",
+   "Soup joumou"
+  ],
+  "HN": [
+   "Baleada"
+  ],
+  "HK": [
+   "Pineapple bun",
+   "Dim sum"
+  ],
+  "HU": [
+   "Goulash"
+  ],
+  "IS": [
+   "Lamb and mutton",
+   "Hákarl"
+  ],
+  "IN": [
+   "Khichdi (dish)",
+   "Chaat"
+  ],
+  "ID": [
+   "Nasi goreng",
+   "Mie goreng"
+  ],
+  "IR": [
+   "Abgoosht",
+   "Chelow kabab"
+  ],
+  "IQ": [
+   "Masgouf",
+   "Dolma"
+  ],
+  "IE": [
+   "Soda bread",
+   "Butter"
+  ],
+  "IL": [
+   "Falafel",
+   "Pita"
+  ],
+  "IT": [
+   "Pasta",
+   "Pizza"
+  ],
+  "CI": [
+   "Attiéké"
+  ],
+  "JM": [
+   "Ackee and saltfish"
+  ],
+  "JP": [
+   "Sushi",
+   "Sashimi"
+  ],
+  "JO": [
+   "Mansaf"
+  ],
+  "KZ": [
+   "Beshbarmak"
+  ],
+  "KE": [
+   "Ugali",
+   "Sukuma wiki"
+  ],
+  "KI": [
+   "Palusami"
+  ],
+  "XK": [
+   "Flia"
+  ],
+  "KW": [
+   "Kabsa"
+  ],
+  "KG": [
+   "Beshbarmak"
+  ],
+  "LA": [
+   "Larb",
+   "Sticky rice"
+  ],
+  "LV": [
+   "Layered rye bread",
+   "Sklandrausis"
+  ],
+  "LB": [
+   "Kibbeh",
+   "Tabbouleh"
+  ],
+  "LS": [
+   "Ugali"
+  ],
+  "LR": [
+   "Dumboy"
+  ],
+  "LY": [
+   "Couscous"
+  ],
+  "LI": [
+   "Käsespätzle"
+  ],
+  "LT": [
+   "Bigos",
+   "Cepelinai"
+  ],
+  "LU": [
+   "Judd mat Gaardebounen"
+  ],
+  "MG": [
+   "Romazava"
+  ],
+  "MY": [
+   "Nasi lemak",
+   "Satay"
+  ],
+  "MV": [
+   "Mas huni"
+  ],
+  "ML": [
+   "Domoda"
+  ],
+  "MT": [
+   "Stuffat tal-Fenek"
+  ],
+  "MH": [
+   "Humpback grouper"
+  ],
+  "MU": [
+   "Dal",
+   "Puri (food)"
+  ],
+  "MX": [
+   "Taco",
+   "Mole sauce"
+  ],
+  "MD": [
+   "Mămăligă",
+   "Ghivetch"
+  ],
+  "MC": [
+   "Barbajuan"
+  ],
+  "MN": [
+   "Buuz"
+  ],
+  "ME": [
+   "Njeguški pršut"
+  ],
+  "MA": [
+   "Couscous",
+   "Tagine"
+  ],
+  "MM": [
+   "Mohinga",
+   "Lahpet"
+  ],
+  "NR": [
+   "Nauruan cuisine"
+  ],
+  "NP": [
+   "Gundruk",
+   "Dhindo"
+  ],
+  "NL": [
+   "Stamppot",
+   "Soused herring"
+  ],
+  "NZ": [
+   "Meat pie (Australia and New Zealand)",
+   "Bacon and egg pie"
+  ],
+  "NI": [
+   "Gallo pinto",
+   "Nacatamal"
+  ],
+  "NE": [
+   "Dambou"
+  ],
+  "NG": [
+   "Tuwon shinkafa",
+   "Jollof rice"
+  ],
+  "MK": [
+   "Tavče gravče"
+  ],
+  "NO": [
+   "Fårikål"
+  ],
+  "OM": [
+   "Quzi"
+  ],
+  "PK": [
+   "Biryani",
+   "Nihari"
+  ],
+  "PS": [
+   "Maqluba",
+   "Musakhan"
+  ],
+  "PA": [
+   "Sancocho"
+  ],
+  "PY": [
+   "Sopa paraguaya"
+  ],
+  "PE": [
+   "Peruvian ceviche",
+   "Pollo a la brasa"
+  ],
+  "PH": [
+   "Adobo (Filipino cuisine)",
+   "Sinigang"
+  ],
+  "PL": [
+   "Bigos",
+   "Pierogi"
+  ],
+  "PT": [
+   "Bacalhau",
+   "Caldo verde"
+  ],
+  "QA": [
+   "Kabsa"
+  ],
+  "RO": [
+   "Mămăligă",
+   "Sarma (food)"
+  ],
+  "RU": [
+   "Beef stroganoff",
+   "Chicken Kiev"
+  ],
+  "TJ": [
+   "Pilaf",
+   "Qurutob"
+  ],
+  "TW": [
+   "Taiwanese beef noodle soup",
+   "Minced pork rice"
+  ],
+  "TZ": [
+   "Chipsi mayai"
+  ],
+  "TH": [
+   "Pad thai",
+   "Phat kaphrao"
+  ],
+  "TG": [
+   "Fufu"
+  ],
+  "TO": [
+   "'ota 'ika"
+  ],
+  "TT": [
+   "Doubles (food)",
+   "Pelau"
+  ],
+  "TN": [
+   "Couscous",
+   "Brik"
+  ],
+  "TR": [
+   "Doner Kebab",
+   "Dürüm"
+  ],
+  "TV": [
+   "Pulaka"
+  ],
+  "VU": [
+   "Laplap"
+  ],
+  "VA": [],
+  "VE": [
+   "Pabellón criollo",
+   "Arepa"
+  ],
+  "YE": [
+   "Saltah"
+  ],
+  "ZM": [
+   "Nshima"
+  ],
+  "ZW": [
+   "Sadza"
+  ]
+ },
+ "nomes": {
+  "Snow leopard": {
+   "pt": "Leopardo-das-neves",
+   "es": "leopardo de las nieves"
+  },
+  "Golden eagle": {
+   "pt": "Águia-real",
+   "es": "Águila real"
+  },
+  "Fennec fox": {
+   "pt": "Feneco",
+   "es": "Vulpes zerda"
+  },
+  "Giant sable antelope": {
+   "pt": "Palanca-negra-gigante",
+   "es": "Hippotragus niger ssp. variani"
+  },
+  "European fallow deer": {
+   "pt": "Gamo",
+   "es": "Dama dama"
+  },
+  "Rufous hornero": {
+   "pt": "João-de-barro",
+   "es": "Furnarius rufus"
+  },
+  "Red kangaroo": {
+   "pt": "Canguru-vermelho",
+   "es": "Osphranter rufus"
+  },
+  "Bengal tiger": {
+   "pt": "Tigre-de-bengala",
+   "es": "tigre de Bengala"
+  },
+  "European bison": {
+   "pt": "Bisonte-europeu",
+   "es": "Bison bonasus"
+  },
+  "Baird's tapir": {
+   "pt": "Anta-de-baird",
+   "es": "Tapirus bairdii"
+  },
+  "Takin": {
+   "pt": "Budorcas taxicolor",
+   "es": "Budorcas taxicolor"
+  },
+  "Plains zebra": {
+   "pt": "Zebra-da-planície",
+   "es": "Equus quagga"
+  },
+  "Jaguar": {
+   "pt": "onça-pintada",
+   "es": "Panthera onca"
+  },
+  "Kouprey": {
+   "pt": "Boi-das-florestas-do-camboja",
+   "es": "Bos sauveli"
+  },
+  "North American beaver": {
+   "pt": "Castor-americano",
+   "es": "Castor canadensis"
+  },
+  "South Andean deer": {
+   "pt": "Huemul",
+   "es": "Hippocamelus bisulcus"
+  },
+  "Giant panda": {
+   "pt": "Panda-gigante",
+   "es": "Ailuropoda melanoleuca"
+  },
+  "Okapi": {
+   "pt": "Ocapi",
+   "es": "Okapia johnstoni"
+  },
+  "Andean condor": {
+   "pt": "Condor-dos-andes",
+   "es": "Vultur gryphus"
+  },
+  "White-tailed deer": {
+   "pt": "Cariacu",
+   "es": "Odocoileus virginianus"
+  },
+  "Pine marten": {
+   "pt": "marta do pinheiro europeia",
+   "es": "marta"
+  },
+  "Cuban trogon": {
+   "pt": "Priotelus temnurus",
+   "es": "Priotelus temnurus"
+  },
+  "Red squirrel": {
+   "pt": "Esquilo-vermelho-eurasiático",
+   "es": "Sciurus vulgaris"
+  },
+  "Sisserou parrot": {
+   "pt": "Papagaio-imperial",
+   "es": "Amazona imperialis"
+  },
+  "Steppe eagle": {
+   "pt": "Águia-das-estepes",
+   "es": "águila esteparia"
+  },
+  "Arabian camel": {
+   "pt": "Dromedário",
+   "es": "dromedario"
+  },
+  "Lion": {
+   "pt": "Leão",
+   "es": "león"
+  },
+  "Brown bear": {
+   "pt": "Urso-pardo",
+   "es": "Ursus arctos"
+  },
+  "Gallic rooster": {
+   "pt": "Galo Gaulês",
+   "es": "Gallo galo"
+  },
+  "Black panther": {
+   "pt": "Melanismo em felinos",
+   "es": "Pantera negra"
+  },
+  "Spotted hyena": {
+   "pt": "Hiena-malhada",
+   "es": "Crocuta crocuta"
+  },
+  "Dolphin": {
+   "pt": "Golfinho",
+   "es": "Delfín"
+  },
+  "Resplendent quetzal": {
+   "pt": "Quetzal-resplandecente",
+   "es": "Pharomachrus mocinno"
+  },
+  "Gyrfalcon": {
+   "pt": "Falcão-gerifalte",
+   "es": "Falco rusticolus"
+  },
+  "Komodo dragon": {
+   "pt": "Dragão-de-komodo",
+   "es": "Varanus komodoensis"
+  },
+  "Persian lion": {
+   "pt": "Leão-asiático",
+   "es": "león asiático"
+  },
+  "Chukar partridge": {
+   "pt": "Perdiz-chucar",
+   "es": "Alectoris chukar"
+  },
+  "Mountain gazelle": {
+   "pt": "Gazela-da-montanha",
+   "es": "Gazella gazella"
+  },
+  "Italian wolf": {
+   "pt": "Lobo-italiano",
+   "es": "Canis lupus italicus"
+  },
+  "Red-billed streamertail": {
+   "pt": "beija-flor-de-cabeça-preta",
+   "es": "Trochilus polytmus"
+  },
+  "Green pheasant": {
+   "pt": "Faisão-versicolor",
+   "es": "faisán verde"
+  },
+  "Asian elephant": {
+   "pt": "Elefante-asiático",
+   "es": "Elephas maximus"
+  },
+  "White wagtail": {
+   "pt": "Alvéola-branca",
+   "es": "Motacilla alba"
+  },
+  "Striped hyena": {
+   "pt": "Hiena-riscada",
+   "es": "Hyaena hyaena"
+  },
+  "White stork": {
+   "pt": "Cegonha-branca",
+   "es": "Ciconia ciconia"
+  },
+  "Ring-tailed lemur": {
+   "pt": "Lémure-de-cauda-anelada",
+   "es": "lemur catta"
+  },
+  "Malayan tiger": {
+   "pt": "Tigre-malaio",
+   "es": "tigre de Malasia"
+  },
+  "Pharaoh Hound": {
+   "pt": "Pharaoh hound",
+   "es": "Pharaoh hound"
+  },
+  "Dodo": {
+   "pt": "Dodô",
+   "es": "Raphus cucullatus"
+  },
+  "Aurochs": {
+   "pt": "Auroque",
+   "es": "Bos primigenius"
+  },
+  "European hedgehog": {
+   "pt": "Ouriço-terrestre",
+   "es": "erizo común"
+  },
+  "Przewalski's horse": {
+   "pt": "Cavalo-de-przewalski",
+   "es": "Equus ferus przewalskii"
+  },
+  "Barbary lion": {
+   "pt": "Leão-do-atlas",
+   "es": "león del Atlas"
+  },
+  "Black-tailed godwit": {
+   "pt": "Maçarico-de-bico-direito",
+   "es": "Limosa limosa"
+  },
+  "Kiwi (bird)": {
+   "pt": "Quiuí (ave)",
+   "es": "Apteryx"
+  },
+  "Eagle": {
+   "pt": "Águia",
+   "es": "Águila"
+  },
+  "Siberian tiger": {
+   "pt": "Tigre-siberiano",
+   "es": "tigre siberiano"
+  },
+  "Moose": {
+   "pt": "Alce",
+   "es": "Alces alces"
+  },
+  "Markhor": {
+   "pt": "Capra falconeri",
+   "es": "Capra falconeri"
+  },
+  "Panamanian golden frog": {
+   "pt": "Atelopus zeteki",
+   "es": "Atelopus zeteki"
+  },
+  "Dugong": {
+   "pt": "Dugongo",
+   "es": "dugong dugon"
+  },
+  "Vicuña": {
+   "pt": "Vicunha",
+   "es": "Vicugna vicugna"
+  },
+  "Carabao": {
+   "pt": "Carabao",
+   "es": "Bubalus bubalis carabanesis"
+  },
+  "Iberian Wolf": {
+   "pt": "Lobo-ibérico",
+   "es": "Canis lupus signatus"
+  },
+  "Arabian oryx": {
+   "pt": "Órix-da-arábia",
+   "es": "Oryx leucoryx"
+  },
+  "Eurasian Lynx": {
+   "pt": "Lince-euroasiático",
+   "es": "lince europeo"
+  },
+  "Leopard": {
+   "pt": "leopardo",
+   "es": "leopardo"
+  },
+  "Brown pelican": {
+   "pt": "Pelicano-pardo",
+   "es": "Pelecanus occidentalis"
+  },
+  "Saint Lucia amazon": {
+   "pt": "Papagaio-de-santa-lúcia",
+   "es": "Amazona versicolor"
+  },
+  "Saint Vincent amazon": {
+   "pt": "Amazona guildingii",
+   "es": "Amazona guildingii"
+  },
+  "Wolf": {
+   "pt": "Lobo-cinzento",
+   "es": "lobo"
+  },
+  "Springbok": {
+   "pt": "Cabra-de-leque",
+   "es": "Antidorcas marsupialis"
+  },
+  "Spanish Fighting Bull": {
+   "pt": "Touro Preto (raça bovina)",
+   "es": "Toro de lidia"
+  },
+  "Cow": {
+   "pt": "Bos taurus",
+   "es": "Bos taurus"
+  },
+  "Formosan black bear": {
+   "pt": "Urso-negro-de-formosa",
+   "es": "Ursus thibetanus formosanus"
+  },
+  "Giraffe": {
+   "pt": "Girafa",
+   "es": "giraffa"
+  },
+  "Gray wolf": {
+   "pt": "Lobo-cinzento",
+   "es": "Canis lupus"
+  },
+  "Common nightingale": {
+   "pt": "Rouxinol",
+   "es": "Luscinia megarhynchos"
+  },
+  "Bald eagle": {
+   "pt": "Águia-de-cabeça-branca",
+   "es": "Haliaeetus leucocephalus"
+  },
+  "Venezuelan troupial": {
+   "pt": "Turpial",
+   "es": "Icterus icterus"
+  },
+  "Water buffalo": {
+   "pt": "Búfalo-asiático",
+   "es": "bubalus bubalis"
+  },
+  "Sable antelope": {
+   "pt": "Palanca-negra",
+   "es": "Hippotragus niger"
+  },
+  "Kabuli palaw": {
+   "pt": "Qabili palau",
+   "es": "Kabuli pulao"
+  },
+  "Couscous": {
+   "pt": "Cuscuz",
+   "es": "Cuscús"
+  },
+  "Moamba de galinha": {
+   "pt": "Moamba de galinha"
+  },
+  "Empanada": {
+   "pt": "Empanada",
+   "es": "Empanada"
+  },
+  "Wiener schnitzel": {
+   "pt": "Wiener Schnitzel",
+   "es": "Wiener Schnitzel"
+  },
+  "Dolma": {
+   "pt": "Dolma",
+   "es": "Dolma"
+  },
+  "Kabsa": {
+   "pt": "Kabsa",
+   "es": "Kabsa"
+  },
+  "Flying fish": {
+   "pt": "Exocetídeos",
+   "es": "Exocoetidae"
+  },
+  "French fries": {
+   "pt": "Batata frita",
+   "es": "Papas fritas"
+  },
+  "Rice and beans": {
+   "pt": "Arroz e feijão",
+   "es": "Arroz con frijoles"
+  },
+  "Ema datshi": {
+   "pt": "Ema datshi",
+   "es": "Ema datshi"
+  },
+  "Salteñas": {
+   "pt": "Saltenha",
+   "es": "Salteña"
+  },
+  "Ćevapi": {
+   "pt": "Ćevapi",
+   "es": "Ćevapi"
+  },
+  "Feijoada (Brazilian dish)": {
+   "pt": "Feijoada à brasileira"
+  },
+  "Churrasco": {
+   "pt": "Churrasco",
+   "es": "Churrasco"
+  },
+  "Poutine": {
+   "pt": "Poutine",
+   "es": "Poutine"
+  },
+  "Cachupa": {
+   "pt": "Cachupa",
+   "es": "Cachupa"
+  },
+  "Cassava": {
+   "pt": "Mandioca",
+   "es": "Manihot esculenta"
+  },
+  "Pastel de choclo": {
+   "pt": "Pastel de choclo",
+   "es": "Pastel de choclo"
+  },
+  "Peking duck": {
+   "pt": "Pato à pequim",
+   "es": "Pato laqueado a la pekinesa"
+  },
+  "Ajiaco": {
+   "pt": "Ajiaco"
+  },
+  "Vanilla": {
+   "pt": "Baunilha",
+   "es": "Vainilla"
+  },
+  "Lobster meat": {
+   "pt": "Nefropídeos",
+   "es": "Nephropidae"
+  },
+  "Moambe chicken": {
+   "pt": "Moamba de galinha"
+  },
+  "Ropa vieja": {
+   "pt": "Ropa vieja",
+   "es": "Ropa vieja"
+  },
+  "Pork": {
+   "pt": "Carne de porco",
+   "es": "Carne de cerdo"
+  },
+  "Stegt flæsk": {
+   "pt": "Stegt flæsk",
+   "es": "Stegt flæsk"
+  },
+  "Smørrebrød": {
+   "pt": "Smørrebrød",
+   "es": "Smørrebrød"
+  },
+  "Mountain chicken": {
+   "pt": "Galinha-da-montanha",
+   "es": "Leptodactylus fallax"
+  },
+  "Callaloo": {
+   "pt": "Callaloo",
+   "es": "Calalú"
+  },
+  "Kushari": {
+   "pt": "Koshari",
+   "es": "Kushari"
+  },
+  "Pupusa": {
+   "pt": "Pupusa",
+   "es": "Pupusa"
+  },
+  "Succotash": {
+   "pt": "Succotash"
+  },
+  "Wat (food)": {
+   "pt": "Wot",
+   "es": "Wat (comida)"
+  },
+  "Injera": {
+   "pt": "Injera",
+   "es": "Ínyera"
+  },
+  "Karelian pie": {
+   "pt": "Pastel da Carélia",
+   "es": "Pastel carelio"
+  },
+  "Pot-au-feu": {
+   "pt": "Pot-au-feu",
+   "es": "Pot au feu"
+  },
+  "Khachapuri": {
+   "pt": "Khachapuri",
+   "es": "Jachapuri"
+  },
+  "Khinkali": {
+   "pt": "Khinkali",
+   "es": "Jinkali"
+  },
+  "Bratwurst": {
+   "pt": "Bratwurst",
+   "es": "Bratwurst"
+  },
+  "Fufu": {
+   "pt": "Fufu",
+   "es": "Fufu"
+  },
+  "Jollof rice": {
+   "pt": "Arroz jollof",
+   "es": "Arroz jollof"
+  },
+  "Greek salad": {
+   "pt": "Salada grega",
+   "es": "Ensalada griega"
+  },
+  "Moussaka": {
+   "pt": "Mussaca",
+   "es": "Musaca"
+  },
+  "Soup joumou": {
+   "pt": "Soup joumou",
+   "es": "Joumou"
+  },
+  "Baleada": {
+   "pt": "Baleada",
+   "es": "Baleada"
+  },
+  "Dim sum": {
+   "pt": "Dim sum",
+   "es": "Dim sum"
+  },
+  "Goulash": {
+   "pt": "Goulash",
+   "es": "Goulash"
+  },
+  "Hákarl": {
+   "pt": "Hákarl",
+   "es": "Hákarl"
+  },
+  "Nasi goreng": {
+   "pt": "Nasi goreng",
+   "es": "Nasi goreng"
+  },
+  "Abgoosht": {
+   "pt": "Abgusht",
+   "es": "Abgusht"
+  },
+  "Butter": {
+   "pt": "Manteiga",
+   "es": "Mantequilla"
+  },
+  "Falafel": {
+   "pt": "Faláfel",
+   "es": "Faláfel"
+  },
+  "Pita": {
+   "pt": "Pita (pão)",
+   "es": "Pita (pan)"
+  },
+  "Pasta": {
+   "pt": "Massa alimentícia",
+   "es": "Pasta"
+  },
+  "Pizza": {
+   "pt": "Pizza",
+   "es": "Pizza"
+  },
+  "Attiéké": {
+   "pt": "Attiéké",
+   "es": "Attiéké"
+  },
+  "Ackee and saltfish": {
+   "pt": "Ackee com bacalhau",
+   "es": "Akí y bacalao"
+  },
+  "Sushi": {
+   "pt": "Sushi",
+   "es": "Sushi"
+  },
+  "Sashimi": {
+   "pt": "Sashimi",
+   "es": "Sashimi"
+  },
+  "Mansaf": {
+   "pt": "Mansaf",
+   "es": "Mansaf"
+  },
+  "Beshbarmak": {
+   "pt": "Besh barmak",
+   "es": "Beshbarmak"
+  },
+  "Sticky rice": {
+   "pt": "Arroz glutinoso",
+   "es": "Arroz glutinoso"
+  },
+  "Kibbeh": {
+   "pt": "Quibe",
+   "es": "Kibbe"
+  },
+  "Tabbouleh": {
+   "pt": "Tabule",
+   "es": "Tabulé"
+  },
+  "Dumboy": {
+   "pt": "Culinária da Libéria",
+   "es": "Gastronomía de Liberia"
+  },
+  "Bigos": {
+   "pt": "Bigos",
+   "es": "Bigos"
+  },
+  "Romazava": {
+   "pt": "Romazava"
+  },
+  "Nasi lemak": {
+   "pt": "Nasi lemak",
+   "es": "Nasi lemak"
+  },
+  "Satay": {
+   "pt": "Satay",
+   "es": "Satay"
+  },
+  "Humpback grouper": {
+   "pt": "Garoupa-de-bossa",
+   "es": "Epinephelus altivelis"
+  },
+  "Dal": {
+   "pt": "Dal",
+   "es": "Dal (alimento)"
+  },
+  "Taco": {
+   "pt": "Taco (culinária)",
+   "es": "Taco"
+  },
+  "Mole sauce": {
+   "pt": "Mole (molho)",
+   "es": "Mole"
+  },
+  "Mămăligă": {
+   "pt": "Mămăligă",
+   "es": "Mămăligă"
+  },
+  "Barbajuan": {
+   "pt": "Barbagiuan",
+   "es": "Barbagiuai"
+  },
+  "Buuz": {
+   "pt": "Buuz",
+   "es": "Buuz"
+  },
+  "Tagine": {
+   "pt": "Tagine",
+   "es": "Tayín"
+  },
+  "Lahpet": {
+   "pt": "Lahpet",
+   "es": "Lahpet"
+  },
+  "Gallo pinto": {
+   "pt": "Gallo pinto",
+   "es": "Gallo pinto"
+  },
+  "Fårikål": {
+   "pt": "Fårikål",
+   "es": "Fårikål"
+  },
+  "Biryani": {
+   "pt": "Biryani",
+   "es": "Biryani"
+  },
+  "Maqluba": {
+   "pt": "Maqluba",
+   "es": "Maqluba"
+  },
+  "Musakhan": {
+   "pt": "Musakhan",
+   "es": "Musajján"
+  },
+  "Sopa paraguaya": {
+   "pt": "Sopa paraguaia",
+   "es": "Sopa paraguaya"
+  },
+  "Adobo (Filipino cuisine)": {
+   "pt": "Adobo filipino",
+   "es": "Adobo filipino"
+  },
+  "Pierogi": {
+   "pt": "Pierogi",
+   "es": "Pierogi"
+  },
+  "Bacalhau": {
+   "pt": "Bacalhau (gastronomia)"
+  },
+  "Caldo verde": {
+   "pt": "Caldo verde",
+   "es": "Caldo verde (cocina portuguesa)"
+  },
+  "Beef stroganoff": {
+   "pt": "Estrogonofe",
+   "es": "Ternera Strogonoff"
+  },
+  "Chicken Kiev": {
+   "pt": "Frango à Quieve",
+   "es": "Pollo Kiev"
+  },
+  "Pilaf": {
+   "pt": "Pilaf",
+   "es": "Pilaf (comida)"
+  },
+  "Pad thai": {
+   "pt": "Pad thai",
+   "es": "Pad thai"
+  },
+  "Brik": {
+   "pt": "Brik",
+   "es": "Brik"
+  },
+  "Doner Kebab": {
+   "pt": "Döner kebab",
+   "es": "Döner"
+  },
+  "Dürüm": {
+   "pt": "Dürüm",
+   "es": "Dürüm"
+  },
+  "Arepa": {
+   "pt": "Arepa",
+   "es": "Arepa"
+  },
+  "Saltah": {
+   "pt": "Saltah",
+   "es": "Saltah"
+  },
+  "Karabakh horse": {
+   "es": "Karabaj (caballo)"
+  },
+  "Grenada dove": {
+   "es": "Leptotila wellsi"
+  },
+  "Hispaniolan trogon": {
+   "es": "Priotelus roseigaster"
+  },
+  "Turquoise-browed motmot": {
+   "es": "Eumomota superciliosa"
+  },
+  "Grizzled giant squirrel": {
+   "es": "Ratufa macroura"
+  },
+  "Tavë kosi": {
+   "es": "Tavë kosi"
+  },
+  "Rechta": {
+   "es": "Rechta"
+  },
+  "Escudella i carn d'olla": {
+   "es": "Escudella i carn d'olla"
+  },
+  "Asado": {
+   "es": "Asado"
+  },
+  "Khorovats": {
+   "es": "Khorovats"
+  },
+  "Harees": {
+   "es": "Harís"
+  },
+  "Lamb and mutton": {
+   "es": "Carne de oveja"
+  },
+  "Meat pie (Australia and New Zealand)": {
+   "es": "Meat pie"
+  },
+  "Peas and rice": {
+   "es": "Rice and peas"
+  },
+  "Potato pancake": {
+   "es": "Kartoffelpuffer"
+  },
+  "Moules-frites": {
+   "es": "Moules-frites"
+  },
+  "Bosnian pot": {
+   "es": "Bosanski lonac"
+  },
+  "Seswaa": {
+   "es": "Seswaa"
+  },
+  "Ambuyat": {
+   "es": "Ambuyat"
+  },
+  "Shopska salad": {
+   "es": "Ensalada Shopska"
+  },
+  "Banitsa": {
+   "es": "Banitsa"
+  },
+  "Riz gras": {
+   "es": "Riz gras"
+  },
+  "Fish amok": {
+   "es": "Amok de pescado"
+  },
+  "Num banhchok": {
+   "es": "Num banhchok"
+  },
+  "Ndolé": {
+   "es": "Ndolé"
+  },
+  "Chadian cuisine": {
+   "es": "Gastronomía de Chad"
+  },
+  "Bandeja paisa": {
+   "es": "Bandeja paisa"
+  },
+  "Casado": {
+   "es": "Casado (plato)"
+  },
+  "Vepřo knedlo zelo": {
+   "es": "Vepřo knedlo zelo"
+  },
+  "Encebollado": {
+   "es": "Encebollado"
+  },
+  "Guatitas": {
+   "es": "Guatitas"
+  },
+  "Ful medames": {
+   "es": "Ful mudammas"
+  },
+  "Kama (food)": {
+   "es": "Kama (comida)"
+  },
+  "'Ota 'ika": {
+   "es": "Pescado crudo polinesio"
+  },
+  "Escargot": {
+   "es": "Caracoles (gastronomía)"
+  },
+  "Schweinshaxe": {
+   "es": "Schweinshaxe"
+  },
+  "Pepián": {
+   "es": "Pepián (Guatemala)"
+  },
+  "Yassa (food)": {
+   "es": "Yassa (comida)"
+  },
+  "Chicken curry": {
+   "es": "Pollo al curri"
+  },
+  "Griot (food)": {
+   "es": "Griot (comida)"
+  },
+  "Pineapple bun": {
+   "es": "Bollo de piña"
+  },
+  "Khichdi (dish)": {
+   "es": "Khichdi"
+  },
+  "Chaat": {
+   "es": "Chaat"
+  },
+  "Chelow kabab": {
+   "es": "Chelow kabab"
+  },
+  "Masgouf": {
+   "es": "Masgūf"
+  },
+  "Soda bread": {
+   "es": "Pan de soda"
+  },
+  "Ugali": {
+   "es": "Ugali"
+  },
+  "Palusami": {
+   "es": "Laulau"
+  },
+  "Larb": {
+   "es": "Larb"
+  },
+  "Sklandrausis": {
+   "es": "Sklandrausis"
+  },
+  "Cepelinai": {
+   "es": "Cepelinai"
+  },
+  "Mas huni": {
+   "es": "Mas huni"
+  },
+  "Stuffat tal-Fenek": {
+   "es": "Stuffat tal-fenek"
+  },
+  "Puri (food)": {
+   "es": "Puri (alimento)"
+  },
+  "Ghivetch": {
+   "es": "Đuveč"
+  },
+  "Mohinga": {
+   "es": "Mohinga"
+  },
+  "Nauruan cuisine": {
+   "es": "Gastronomía de Nauru"
+  },
+  "Gundruk": {
+   "es": "Gundruk"
+  },
+  "Stamppot": {
+   "es": "Stamppot"
+  },
+  "Soused herring": {
+   "es": "Matjes"
+  },
+  "Bacon and egg pie": {
+   "es": "Pastel de panceta y huevo"
+  },
+  "Nacatamal": {
+   "es": "Nacatamal"
+  },
+  "Tuwon shinkafa": {
+   "es": "Tuo shinkafa"
+  },
+  "Tavče gravče": {
+   "es": "Tavče Gravče"
+  },
+  "Quzi": {
+   "es": "Quzi"
+  },
+  "Nihari": {
+   "es": "Nihari"
+  },
+  "Sancocho": {
+   "es": "Sancocho"
+  },
+  "Peruvian ceviche": {
+   "es": "Ceviche peruano"
+  },
+  "Pollo a la brasa": {
+   "es": "Pollo a la brasa (Perú)"
+  },
+  "Sinigang": {
+   "es": "Sinigang"
+  },
+  "Sarma (food)": {
+   "es": "Sarma"
+  },
+  "'ota 'ika": {
+   "es": "Pescado crudo polinesio"
+  },
+  "Pelau": {
+   "es": "Pelau"
+  },
+  "Pabellón criollo": {
+   "es": "Pabellón criollo"
+  },
+  "Nshima": {
+   "es": "Ugali"
+  },
+  "Sadza": {
+   "es": "Ugali"
+  }
+ }
+}

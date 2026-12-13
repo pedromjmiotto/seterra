@@ -163,3 +163,8 @@ Pendências de dados do mundo (ver `REVISAO_MUNDO.md`):
 
 ## Cidades do Havaí (0.20.1)
 - O Havaí não tem município incorporado no Census, então suas 50 cidades vêm de `src/data/source/geonames-cities500.txt` (GeoNames, CC BY 4.0), gerado por `scripts/build-cities.mjs`.
+
+## Animal símbolo e prato típico (0.23.0)
+- Listas "List of national animals" e "National dish" da Wikipédia em inglês (CC BY-SA 4.0); nomes em pt/es pelos artigos correspondentes e, quando o artigo tem o nome científico, pelo rótulo da Wikidata (CC0). Consulta salva em `src/data/source/wikipedia-simbolos.json` (data no arquivo).
+- Saída: `src/data/simbolosPaises.json`, gerada por `scripts/build-simbolos.mjs`. Países fora das listas ficam sem o campo.
+- **Para revisão:** nem toda escolha é oficial; alguns nomes sem artigo em português ficam em inglês ou com o nome científico.

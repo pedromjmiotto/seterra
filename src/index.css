@@ -504,3 +504,9 @@ button:hover {
   color: var(--cor-sobre-sucesso);
   font-weight: 700;
 }
+
+.icone-bandeira {
+  height: 0.9em;
+  vertical-align: -0.1em;
+  margin-right: 0.25em;
+}

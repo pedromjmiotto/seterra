@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react'
 import { useVoltaAndroid } from './components/voltaAndroid'
 import { carregarEstadosLonLat, carregarPaises, type Item } from './data/geo'
 import { QUIZZES } from './data/quizzes'
@@ -19,6 +19,7 @@ import { diasFeitos, sequenciaAtual } from './game/diario'
 import { exportarProgresso, importarProgresso } from './game/backup'
 import { Sobre } from './components/Sobre'
 import { ESTADOS_EN, nomeEstado } from './data/geo'
+import WIKIDATA_EUA from './data/source/us-states-wikidata.json'
 import { nomeEstadoAmerica } from './data/nomesEstadosAmerica'
 import { nomeDoPais } from './data/nomesPaises'
 import NOMES_AMERICA from './data/estadosAmericaPaises.json'
@@ -90,6 +91,14 @@ function necessarios(t: Tela): (keyof Dados)[] {
 const QUIZZES_MUNDO: QuizMundo[] = [QUIZ_MUNDO, ...CONTINENTES.flatMap((c) => [c.quiz, ...c.subregioes])]
 
 // Dados de um quiz, do quiz base (estados/países da Parte 1) ou de um quiz do mundo.
+// Modo digitar dos estados: a sigla (CA, NY) também vale. Vem do código ISO 3166-2 da fonte.
+const SIGLAS_EUA: Record<string, string> = Object.fromEntries(
+  WIKIDATA_EUA.results.bindings.flatMap((b) => {
+    const fips = Object.keys(ESTADOS_EN).find((f) => ESTADOS_EN[f as keyof typeof ESTADOS_EN] === b.en.value)
+    return fips ? [[b.iso.value.slice(3), fips]] : []
+  }),
+)
+
 function infoQuiz(quizId: string): { titulo: string; itens: string[]; estados: boolean; centro?: [number, number]; faixaLat?: [number, number]; pontos: Ponto[] } {
   const base = QUIZZES.find((q) => q.id === quizId)
   if (base) return { titulo: T.quizzes[quizId], itens: base.itens, estados: quizId === 'estados-eua', pontos: [], faixaLat: quizId === 'europa' ? FAIXA_LAT_EUROPA : undefined }
@@ -156,7 +165,14 @@ function Jogo() {
     }
   }, [tela, dados, idioma])
 
-  if (erro) return <p className="app">{TEXTOS.erroDados}</p>
+  // Recarregar é o que refaz um import que falhou (o navegador guarda a falha).
+  if (erro)
+    return (
+      <div className="app">
+        <p>{TEXTOS.erroDados}</p>
+        <button type="button" onClick={() => location.reload()}>{TEXTOS.tentarDeNovo}</button>
+      </div>
+    )
   if (necessarios(tela).some((k) => !dados[k])) return <p className="app">{TEXTOS.carregando}</p>
 
   const mudarConfig = (c: Config) => {
@@ -169,7 +185,7 @@ function Jogo() {
   const nomeTema: Record<Tema, string> = { automatico: TEXTOS.temaAutomatico, claro: TEXTOS.temaClaro, escuro: TEXTOS.temaEscuro }
 
   const abrir = (quizId: string, pai: Tela) => setTela({ tipo: 'modo', quizId, pai })
-  const botao = (rotulo: string, aoClicar: () => void, icone?: string) => (
+  const botao = (rotulo: string, aoClicar: () => void, icone?: ReactNode) => (
     <button key={rotulo} type="button" onClick={aoClicar}>
       {icone && <span className="icone-tile" aria-hidden="true">{icone}</span>}
       {rotulo}
@@ -392,7 +408,7 @@ function Jogo() {
               <TypeGame
                 key={`d-${tela.quizId}`}
                 aoItem={aoItem}
-                aliases={info.estados ? {} : aliasesDe(idioma)}
+                aliases={info.estados ? SIGLAS_EUA : aliasesDe(idioma)}
                 features={features}
                 enquadramento={enquadramento}
                 centro={info.centro}
