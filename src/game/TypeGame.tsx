@@ -18,7 +18,6 @@ interface TypeGameProps {
   pontos?: Ponto[]
   contorno?: Item[]
   contexto?: Item[]
-  terraEua?: Item[]
   aliases?: Record<string, string>
   dificuldade?: Dificuldade
   // Resultado por item para a revisão de repetição espaçada.
@@ -39,7 +38,7 @@ const SEM_PONTOS: Ponto[] = []
 export function TypeGame(props: TypeGameProps) {
   const { aliases = ALIASES, dificuldade = lerConfig().dificuldade, aoItem, onFim, tituloQuiz = '' } = props
   // Fixados no início: o pai recria essas listas ao gravar o resultado, o que refaria o mapa e o zoom.
-  const [{ features, enquadramento, centro, faixaLat, pontos = SEM_PONTOS, contorno, contexto, terraEua }] = useState(props)
+  const [{ features, enquadramento, centro, faixaLat, pontos = SEM_PONTOS, contorno, contexto }] = useState(props)
   const itens = [...features.map((f) => ({ id: f.id, nome: f.properties.name })), ...pontos.map((p) => ({ id: p.id, nome: p.nome }))]
   const nomes = new Map(itens.map((i) => [i.id, i.nome]))
 
@@ -122,7 +121,7 @@ export function TypeGame(props: TypeGameProps) {
         </span>
       </div>
 
-      <GeoMap telaCheia features={features} enquadramento={enquadramento} centro={centro} faixaLat={faixaLat} pontos={pontos} contorno={contorno} contexto={contexto} terraEua={terraEua} dificuldade={dificuldade} estados={estados} />
+      <GeoMap telaCheia features={features} enquadramento={enquadramento} centro={centro} faixaLat={faixaLat} pontos={pontos} contorno={contorno} contexto={contexto} dificuldade={dificuldade} estados={estados} />
 
       {!acabou && (
         <form className="digitar-form" onSubmit={enviar}>

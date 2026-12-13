@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { PAISES } from './paises'
 import { nomeDoPais, nomesCapitais } from './nomesPaises'
-import { carregarEstados, carregarEstadosLonLat, nomeEstado } from './geo'
+import { carregarEstadosLonLat, nomeEstado } from './geo'
 import estadosEn from './estadosEua.json'
 
 describe('nomes em cada idioma', () => {
@@ -35,7 +35,7 @@ describe('nomes em cada idioma', () => {
 
 describe('mapa dos estados', () => {
   it('traz só os 50 estados, sem DC nem territórios', async () => {
-    expect(await carregarEstados('en')).toHaveLength(50)
+    expect(await carregarEstadosLonLat('en')).toHaveLength(50)
     expect(await carregarEstadosLonLat('pt')).toHaveLength(50)
   })
 })

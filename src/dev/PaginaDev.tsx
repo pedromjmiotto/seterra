@@ -1,7 +1,7 @@
 // Página temporária para teste visual: sub-regiões do mundo e modos de jogo. Não é o jogo.
 import { useEffect, useState } from 'react'
 import { GeoMap, type Ponto } from '../components/GeoMap'
-import { carregarEstados, carregarPaises, type Item } from '../data/geo'
+import { carregarEstadosLonLat, carregarPaises, type Item } from '../data/geo'
 import mundo from '../data/world.json'
 import enquadramentos from '../data/enquadramentos.json'
 import semGeometria from '../data/semGeometria.json'
@@ -20,7 +20,7 @@ export default function PaginaDev() {
   const [jogando, setJogando] = useState<{ modo: Modo; quizId: string } | null>(null)
 
   useEffect(() => {
-    Promise.all([carregarPaises('pt'), carregarEstados('pt')]).then(([paises, estados]) => setDados({ paises, estados }))
+    Promise.all([carregarPaises('pt'), carregarEstadosLonLat('pt')]).then(([paises, estados]) => setDados({ paises, estados }))
   }, [])
 
   if (!dados) return <p>Carregando dados…</p>
@@ -55,14 +55,14 @@ export default function PaginaDev() {
         <ClickGame
           key={`c-${jogando.quizId}`}
           features={featuresDe(jogando.quizId)}
-          enquadramento={jogando.quizId === 'estados-eua' ? 'identidade' : 'mundo'}
+          enquadramento={jogando.quizId === 'estados-eua' ? 'eua' : 'mundo'}
         />
       )}
       {jogando?.modo === 'digitar' && (
         <TypeGame
           key={`d-${jogando.quizId}`}
           features={featuresDe(jogando.quizId)}
-          enquadramento={jogando.quizId === 'estados-eua' ? 'identidade' : 'mundo'}
+          enquadramento={jogando.quizId === 'estados-eua' ? 'eua' : 'mundo'}
         />
       )}
 

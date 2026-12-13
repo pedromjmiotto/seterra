@@ -172,3 +172,12 @@
   font-size: 20px;
   opacity: 0.85;
 }
+
+/* Quadro do Havaí: linha fina, mesma espessura em qualquer zoom. */
+.quadro {
+  fill: var(--mar);
+  stroke: var(--cor-texto-suave);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+  cursor: pointer;
+}

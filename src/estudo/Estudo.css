@@ -145,3 +145,22 @@
   align-items: center;
   gap: 2px;
 }
+
+/* A ficha rola quando não cabe na tela. */
+.ficha-caixa {
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.ficha-numeros {
+  text-align: left;
+  font-size: var(--texto-s);
+}
+
+.ficha-numeros dt {
+  font-weight: 700;
+}
+
+.ficha-numeros dd {
+  margin: 0 0 var(--espaco-2);
+}

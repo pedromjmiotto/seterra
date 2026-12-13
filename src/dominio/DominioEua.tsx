@@ -54,7 +54,7 @@ export function DominioEua({ estados, paises, onVoltar }: DominioEuaProps) {
       <section className="dominio">
         <CabecalhoTela titulo={TEXTOS.dominioEua} icone="🗺️" onVoltar={onVoltar} />
         <p>{TEXTOS.dominioInstrucao}</p>
-        <GeoMap features={estados} terraEua={vizinhosEua} enquadramento="eua" cores={cores} onClique={(fips) => setTela({ t: 'niveis', fips })} />
+        <GeoMap features={estados} contexto={vizinhosEua} enquadramento="eua" cores={cores} onClique={(fips) => setTela({ t: 'niveis', fips })} />
         <div className="grade-opcoes grade-paises">
           {ordenados.map((e) => (
             <button key={e.id} type="button" onClick={() => setTela({ t: 'niveis', fips: e.id })}>
@@ -116,10 +116,8 @@ export function DominioEua({ estados, paises, onVoltar }: DominioEuaProps) {
   const cidades = CIDADES_POR_FIPS.get(fips)?.cidades.slice(0, pedido) ?? []
   const pontos: Ponto[] = cidades.map((c) => ({ id: c.nome, nome: c.nome, lon: c.lon, lat: c.lat }))
   const contorno = estados.filter((e) => e.id === fips)
-  // Outros estados ficam como vizinhos (verde escuro, sem clique) para o contorno do estado ter referência.
-  const vizinhos = estados.filter((e) => e.id !== fips)
-  // Alasca e Havaí ficam em quadros deslocados: ali o Canadá e o México cairiam no lugar errado.
-  const terra = fips === '02' || fips === '15' ? [] : vizinhosEua
+  // Canadá, México e os outros estados ficam em verde escuro. O Havaí aparece sozinho no quadro dele.
+  const vizinhos = fips === '15' ? [] : [...vizinhosEua, ...estados.filter((e) => e.id !== fips && e.id !== '15')]
   const aoCidade = (nome: string, acertou: boolean) => registrarResposta(`cidade:${fips}:${nome}`, acertou)
   const aoFim = (tempoMs: number, acertos: number, completo: boolean, valeTempo = true) => {
     registrarProgresso(fips, pedido, { acertos, total: cidades.length, tempoMs, completo: completo && valeTempo })
@@ -133,14 +131,14 @@ export function DominioEua({ estados, paises, onVoltar }: DominioEuaProps) {
         ←
       </button>
       {modo === 'clicar' ? (
-        <ClickGame key={`c-${fips}-${pedido}`} features={[]} enquadramento="eua" pontos={pontos} contorno={contorno} contexto={vizinhos} terraEua={terra} aoItem={aoCidade} onFim={aoFim} />
+        <ClickGame key={`c-${fips}-${pedido}`} features={[]} enquadramento="eua" pontos={pontos} contorno={contorno} contexto={vizinhos} aoItem={aoCidade} onFim={aoFim} />
       ) : (
         <TypeGame
           key={`d-${fips}-${pedido}`}
           features={[]}
           enquadramento="eua"
           pontos={pontos}
-          contorno={contorno} contexto={vizinhos} terraEua={terra}
+          contorno={contorno} contexto={vizinhos}
           aliases={aliasesCidades(pontos)}
           aoItem={aoCidade}
           onFim={aoFim}

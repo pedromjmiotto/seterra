@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it } from 'vitest'
 import { geoPath } from 'd3-geo'
-import { carregarEstados, carregarPaises, type Item } from '../data/geo'
+import { carregarEstadosLonLat, carregarPaises, type Item } from '../data/geo'
 import { QUIZZES } from '../data/quizzes'
 import { ajustarVolta, enquadrarMapa } from './mapaGeometria'
 
@@ -9,7 +9,7 @@ let estados: Item[]
 
 beforeAll(async () => {
   paises = await carregarPaises('pt')
-  estados = await carregarEstados('pt')
+  estados = await carregarEstadosLonLat('pt')
 })
 
 // Itens de um quiz, na ordem do próprio quiz.
@@ -72,6 +72,26 @@ describe('mapa-múndi: repete a cada volta', () => {
 describe('estados dos EUA: sem repetição horizontal', () => {
   it('projeção Albers não repete a cada volta', () => {
     expect(enquadrarMapa(estados, 'eua').periodo).toBe(0)
+  })
+})
+
+describe('EUA: Alasca no lugar verdadeiro e Havaí num quadro', () => {
+  it('cabe tudo na tela, com o Alasca a noroeste e o quadro a sudoeste', () => {
+    const e = enquadrarMapa(estados, 'eua')
+    const [x, y, w, h] = e.quadro!
+    expect(x).toBeGreaterThanOrEqual(0)
+    expect(y + h).toBeLessThanOrEqual(e.vbH)
+    const centro = (id: string) => geoPath(e.projecao).centroid(estados.find((f) => f.id === id)!)
+    const california = centro('06')
+    const alasca = centro('02')
+    expect(alasca[0]).toBeLessThan(california[0])
+    expect(alasca[1]).toBeLessThan(california[1])
+    const [[hx0, hy0], [hx1, hy1]] = geoPath(e.havai!).bounds(estados.find((f) => f.id === '15')!)
+    expect(hx0).toBeGreaterThan(x)
+    expect(hx1).toBeLessThan(x + w)
+    expect(hy0).toBeGreaterThan(y)
+    expect(hy1).toBeLessThan(y + h)
+    expect(x + w / 2).toBeLessThan(california[0])
   })
 })
 

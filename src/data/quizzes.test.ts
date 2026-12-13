@@ -1,13 +1,13 @@
 import { TEXTOS } from '../textos'
 import { beforeAll, describe, expect, it } from 'vitest'
-import { carregarEstados, carregarPaises, type Item } from './geo'
+import { carregarEstadosLonLat, carregarPaises, type Item } from './geo'
 import { QUIZZES } from './quizzes'
 import { ALIASES } from './aliases'
 
 let porId: Map<string, Item>
 
 beforeAll(async () => {
-  const todos = [...(await carregarPaises('pt')), ...(await carregarEstados('pt'))]
+  const todos = [...(await carregarPaises('pt')), ...(await carregarEstadosLonLat('pt'))]
   porId = new Map(todos.map((i) => [i.id, i]))
 })
 

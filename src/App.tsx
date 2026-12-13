@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { useVoltaAndroid } from './components/voltaAndroid'
-import { carregarEstados, carregarEstadosLonLat, carregarPaises, type Item } from './data/geo'
+import { carregarEstadosLonLat, carregarPaises, type Item } from './data/geo'
 import { QUIZZES } from './data/quizzes'
 import { CONTINENTES, FAIXA_LAT_EUROPA, QUIZ_MUNDO, pontosDe, type QuizMundo } from './data/quizzesMundo'
 import PaginaDev from './dev/PaginaDev'
@@ -73,16 +73,15 @@ const modos = (): { modo: Modo; rotulo: string }[] => [
 ]
 
 // Dados geográficos por tela: cada um vem do pacote local só quando a tela precisa.
-type Dados = { paises?: Item[]; estados?: Item[]; estadosLonLat?: Item[] }
+type Dados = { paises?: Item[]; estadosLonLat?: Item[] }
 const CARGA: Record<keyof Dados, (idioma: Idioma) => Promise<Item[]>> = {
   paises: carregarPaises,
-  estados: carregarEstados,
   estadosLonLat: carregarEstadosLonLat,
 }
 
 function necessarios(t: Tela): (keyof Dados)[] {
   if (t.tipo === 'dominio') return ['estadosLonLat', 'paises']
-  if (t.tipo === 'jogo') return infoQuiz(t.quizId).estados ? ['estados', 'paises'] : ['paises']
+  if (t.tipo === 'jogo') return infoQuiz(t.quizId).estados ? ['estadosLonLat', 'paises'] : ['paises']
   if (['mundo', 'continente', 'modo', 'estudo', 'dominioAmerica'].includes(t.tipo)) return ['paises']
   return []
 }
@@ -328,13 +327,12 @@ function Jogo() {
 
       {tela.tipo === 'jogo' && (() => {
         const info = infoQuiz(tela.quizId)
-        const features = ((info.estados ? dados.estados : dados.paises) ?? []).filter((f) => info.itens.includes(f.id))
-        const enquadramento: Enquadramento = info.estados ? 'identidade' : tela.quizId === 'mundo' ? 'mundo' : 'continente'
+        const features = ((info.estados ? dados.estadosLonLat : dados.paises) ?? []).filter((f) => info.itens.includes(f.id))
+        const enquadramento: Enquadramento = info.estados ? 'eua' : tela.quizId === 'mundo' ? 'mundo' : 'continente'
         // Continente: países vizinhos. Estados: os outros estados, para mostrar as fronteiras em volta do estado sorteado.
-        const contexto = enquadramento === 'continente' ? (dados.paises ?? []).filter((f) => !info.itens.includes(f.id)) : info.estados ? (dados.estados ?? []).filter((f) => !info.itens.includes(f.id)) : undefined
+        const contexto = enquadramento === 'continente' ? (dados.paises ?? []).filter((f) => !info.itens.includes(f.id)) : info.estados ? (dados.paises ?? []).filter((f) => f.id === 'CA' || f.id === 'MX') : undefined
         // Só partida concluída conta como recorde; desistir no modo digitar não grava tempo.
         const total = features.length + info.pontos.length
-        const vizinhosEua = info.estados ? (dados.paises ?? []).filter((f) => f.id === 'CA' || f.id === 'MX') : undefined
         // Países alimentam a revisão do dia. No digitar, só os acertos (desistir marcaria o mapa inteiro como erro).
         const aoItem = info.estados ? undefined : (id: string, acertou: boolean) => {
           if (acertou || tela.modo !== 'digitar') registrarResposta(`pais:${id}`, acertou)
@@ -359,7 +357,6 @@ function Jogo() {
                 key={`c-${tela.quizId}-${tela.modo}`}
                 limiteMs={tela.modo === 'relogio' ? LIMITE_RELOGIO_MS : undefined}
                 aoItem={aoItem}
-                terraEua={vizinhosEua}
                 features={features}
                 enquadramento={enquadramento}
                 centro={info.centro}
@@ -374,7 +371,6 @@ function Jogo() {
               <TypeGame
                 key={`d-${tela.quizId}`}
                 aoItem={aoItem}
-                terraEua={vizinhosEua}
                 aliases={info.estados ? {} : aliasesDe(idioma)}
                 features={features}
                 enquadramento={enquadramento}

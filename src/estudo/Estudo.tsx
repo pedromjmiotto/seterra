@@ -11,6 +11,7 @@ import { nomeEstadoAmerica } from '../data/nomesEstadosAmerica'
 const CARTOES = CARTOES_JSON as Record<string, { en: string; nativo: string; moedas: { codigo: string; simbolo: string }[] }>
 import { CONTINENTES_ESTUDO, SUBREGIOES_ESTUDO, type ItemEstudo, type SubEstudo } from '../data/study'
 import './Estudo.css'
+import FICHAS_JSON from '../data/fichasPaises.json'
 import { useEsc } from '../components/useEsc'
 import { useVoltaAndroid } from '../components/voltaAndroid'
 import { GeoMap, type EstadoRegiao } from '../components/GeoMap'
@@ -145,6 +146,48 @@ function CartaoNomes({ pais }: { pais: Pais }) {
   )
 }
 
+interface DadosFicha {
+  area: number | null
+  populacao: number | null
+  idiomas: string[][]
+  vizinhos: string[]
+  pontoMaisAlto?: { alt: number; pt: string; en: string; es: string }
+}
+const FICHAS = FICHAS_JSON as unknown as Record<string, DadosFicha>
+
+const nomeDe = (alpha2: string) => nomeDoPais(alpha2, PAISES.find((p) => p.alpha2 === alpha2)?.nome ?? alpha2)
+
+// Curiosidade escrita para o país; sem ela, o ponto mais alto (quando há na fonte).
+function curiosidadeDe(e: ItemEstudo): string {
+  const pico = FICHAS[e.alpha2]?.pontoMaisAlto
+  return e.curiosidade || (pico ? TEXTOS.pontoMaisAlto(pico[IDIOMA], pico.alt.toLocaleString(IDIOMA)) : '')
+}
+
+// População, área, idiomas e vizinhos.
+function Numeros({ alpha2 }: { alpha2: string }) {
+  const f = FICHAS[alpha2]
+  if (!f) return null
+  const lingua = new Intl.DisplayNames([IDIOMA], { type: 'language', fallback: 'none' })
+  const linhas: [string, string][] = [
+    [TEXTOS.populacao, f.populacao?.toLocaleString(IDIOMA) ?? ''],
+    [TEXTOS.area, f.area ? `${f.area.toLocaleString(IDIOMA)} km²` : ''],
+    [TEXTOS.idiomas, f.idiomas.map(([codigo, ingles]) => lingua.of(codigo) ?? ingles).join(', ')],
+    [TEXTOS.vizinhos, f.vizinhos.map(nomeDe).join(', ')],
+  ]
+  return (
+    <dl className="ficha-numeros">
+      {linhas
+        .filter(([, v]) => v)
+        .map(([r, v]) => (
+          <div key={r}>
+            <dt>{r}</dt>
+            <dd>{v}</dd>
+          </div>
+        ))}
+    </dl>
+  )
+}
+
 // Ficha do país: bandeira (toque para ampliar), nome, capital, pista, mnemônico e curiosidade.
 function Ficha({ pais, item, onFechar }: { pais: Pais; item: ItemEstudo; onFechar: () => void }) {
   const [ampliada, setAmpliada] = useState(false)
@@ -158,6 +201,7 @@ function Ficha({ pais, item, onFechar }: { pais: Pais; item: ItemEstudo; onFecha
         </button>
         <h3>{nomeDoPais(pais.alpha2, pais.nome)}</h3>
         <p>{nomesCapitais(pais).join(', ') || TEXTOS.semCapital}</p>
+        <Numeros alpha2={pais.alpha2} />
         {pistas.length > 0 && (
           <>
             <h4>{TEXTOS.etapaPistas}</h4>
@@ -166,10 +210,10 @@ function Ficha({ pais, item, onFechar }: { pais: Pais; item: ItemEstudo; onFecha
             ))}
           </>
         )}
-        {item.curiosidade && (
+        {curiosidadeDe(item) && (
           <>
             <h4>{TEXTOS.etapaCuriosidades}</h4>
-            <p>{item.curiosidade}</p>
+            <p>{curiosidadeDe(item)}</p>
           </>
         )}
         <button type="button" className="ficha-fechar" onClick={onFechar} aria-label={TEXTOS.voltar}>
@@ -206,6 +250,13 @@ function Identidades({ sub, paises, regs }: { sub: SubEstudo; paises: Item[]; re
   )
 }
 
+// Abas sem nada para mostrar ficam escondidas.
+function temConteudo(sub: SubEstudo, etapa: Etapa): boolean {
+  if (etapa === 'pistas') return sub.paises.some((p) => p.pistaVisual || p.mnemonico)
+  if (etapa === 'curiosidades') return sub.paises.some((p) => curiosidadeDe(p))
+  return true
+}
+
 function Conteudo({ sub, campo }: { sub: SubEstudo; campo: 'pistaVisual' | 'mnemonico' | 'curiosidade' }) {
   return (
     <ul className="estudo-lista">
@@ -214,7 +265,7 @@ function Conteudo({ sub, campo }: { sub: SubEstudo; campo: 'pistaVisual' | 'mnem
         const nome = pais ? nomeDoPais(pais.alpha2, pais.nome) : e.alpha2
         return (
           <li key={e.alpha2}>
-            <strong>{nome}</strong>: {e[campo] || TEXTOS.conteudoVazio}
+            <strong>{nome}</strong>: {(campo === 'curiosidade' ? curiosidadeDe(e) : e[campo]) || TEXTOS.conteudoVazio}
           </li>
         )
       })}
@@ -357,7 +408,7 @@ export function Estudo({ paises, onVoltar }: EstudoProps) {
         <VoltarTopo onClick={() => setTela({ t: 'continente', nome: sub.continente })} />
         <h2>{tr(sub.subregiao)}</h2>
         <div className="lista-botoes">
-          {ETAPAS.map((e) => (
+          {ETAPAS.filter((e) => temConteudo(sub, e)).map((e) => (
             <button key={e} type="button" className={e === tela.etapa ? 'ativo' : ''} onClick={() => setTela({ ...tela, etapa: e })}>
               {rotuloEtapa(e)}
             </button>

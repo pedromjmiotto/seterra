@@ -1,20 +1,19 @@
 import { memo, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
-import { geoAlbers, geoPath, type GeoIdentityTransform, type GeoProjection } from 'd3-geo'
+import { geoPath } from 'd3-geo'
 import { select } from 'd3-selection'
 import { zoom, zoomIdentity, type ZoomBehavior } from 'd3-zoom'
 import type { Item } from '../data/geo'
 import { TEXTOS } from '../textos'
-import { ajustarVolta, ALTURA, enquadrarMapa, LARGURA } from './mapaGeometria'
+import { ajustarVolta, ALTURA, enquadrarMapa, FIPS_HAVAI, LARGURA } from './mapaGeometria'
 import { geometriasLeves } from './mapaLeve'
 import './GeoMap.css'
 
 // 'parcial': acertou depois de errar. 'piscar': alvo revelado após 3 erros, pisca até ser clicado.
 export type EstadoRegiao = 'neutro' | 'destacado' | 'correto' | 'parcial' | 'errado' | 'revelado' | 'piscar'
 
-// 'mundo': Natural Earth ajustada aos itens. 'identidade': dado já projetado (EUA, Albers).
-// 'eua': projeção Albers dos EUA a partir de longitude/latitude (estados e cidades na mesma projeção).
+// 'eua': Albers a partir de longitude/latitude; Alasca no lugar verdadeiro e Havaí num quadro.
 // 'mundo': mapa-múndi com rolagem horizontal infinita. 'continente': mesmo mapa, mas o arraste fica limitado aos países do quiz.
-export type Enquadramento = 'mundo' | 'continente' | 'identidade' | 'eua'
+export type Enquadramento = 'mundo' | 'continente' | 'eua'
 
 // Níveis de dificuldade do mapa: fronteiras visíveis; sem fronteiras; sem pistas (nada de destaque no hover nem nome depois do acerto).
 export type Dificuldade = 'fronteiras' | 'sem-fronteiras' | 'sem-pistas'
@@ -39,8 +38,6 @@ interface GeoMapProps {
   contorno?: Item[]
   // Terra de fora do quiz (continente): desenhada em verde escuro, sem clique e sem influenciar o enquadramento.
   contexto?: Item[]
-  // Canadá e México em volta dos mapas dos EUA (longitude/latitude), em verde escuro.
-  terraEua?: Item[]
   estados?: Record<string, EstadoRegiao>
   // Cor fixa por região (ex.: domínio de cada estado), sobrepõe a cor padrão.
   cores?: Record<string, string>
@@ -63,17 +60,7 @@ const COPIAS = [-1, 0, 1, 2]
 const ZOOM_INICIAL_CONTINENTE = 1.5
 const LIMITE_PEQUENA = 10
 
-// Projeção Albers sem recorte, alinhada ao mapa dos EUA (a AlbersUsa cortaria os vizinhos).
-// No dado já projetado do us-atlas a escala é 1300 e o centro [487.5, 305].
-function caminhosTerraEua(terra: Item[], enquadramento: Enquadramento, projecao: GeoProjection | GeoIdentityTransform): string[] {
-  if (terra.length === 0) return []
-  const k = projecao.scale()
-  const [x, y] = projecao.translate()
-  const albers = enquadramento === 'eua' ? geoAlbers().scale(k).translate([x, y]) : geoAlbers().scale(1300 * k).translate([x + 487.5 * k, y + 305 * k])
-  return terra.map((f) => geoPath(albers)(f) ?? '')
-}
-
-function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PONTOS, contorno = SEM_ITENS, contexto = SEM_ITENS, terraEua = SEM_ITENS, estados = {}, cores, dificuldade = 'fronteiras', telaCheia = false, mostrarNome, onClique }: GeoMapProps) {
+function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PONTOS, contorno = SEM_ITENS, contexto = SEM_ITENS, estados = {}, cores, dificuldade = 'fronteiras', telaCheia = false, mostrarNome, onClique }: GeoMapProps) {
   const svgRef = useRef<SVGSVGElement>(null)
   const gRef = useRef<SVGGElement>(null)
   const zoomRef = useRef<ZoomBehavior<SVGSVGElement, unknown> | null>(null)
@@ -84,18 +71,21 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
   const vbWRef = useRef(LARGURA)
 
   // Caminhos calculados uma vez por dado; o zoom não recalcula nada.
-  const { faixa, regioes, alvos, pontosXY, faixaV, foco, contornoPath, contextoPath, caminho, periodo, limites, vbW, vbH } = useMemo(() => {
-    const { projecao, vbW, vbH, periodo, limites } = enquadrarMapa(features, enquadramento, contorno, centro)
+  const { faixa, regioes, alvos, pontosXY, faixaV, foco, contornoPath, contextoPath, desenho, quadro, periodo, limites, vbW, vbH } = useMemo(() => {
+    const { projecao, havai, quadro, vbW, vbH, periodo, limites } = enquadrarMapa(features, enquadramento, contorno, centro)
     const caminho = geoPath(projecao)
+    const caminhoHavai = havai ? geoPath(havai) : caminho
+    const desenho = (id: string) => (id === FIPS_HAVAI ? caminhoHavai : caminho)
     // Região pequena (ex.: Mônaco) ganha um alvo de clique invisível no centro: ela aparece só no contorno.
     const alvos = features.flatMap((f) => {
-      const [[x0, y0], [x1, y1]] = caminho.bounds(f)
+      const [[x0, y0], [x1, y1]] = desenho(f.id).bounds(f)
       if (!(x1 - x0 < LIMITE_PEQUENA && y1 - y0 < LIMITE_PEQUENA)) return []
-      const c = caminho.centroid(f)
+      const c = desenho(f.id).centroid(f)
       return Number.isFinite(c[0]) ? [{ id: f.id, cx: c[0], cy: c[1] }] : []
     })
     const xy = pontos.flatMap((p) => {
-      const q = projecao([p.lon, p.lat])
+      // Cidades do Havaí vão para o quadro.
+      const q = (havai && p.lon < -150 && p.lat < 25 ? havai : projecao)([p.lon, p.lat])
       return q && Number.isFinite(q[0]) ? [{ ...p, cx: q[0], cy: q[1] }] : []
     })
     // Zoom inicial de continente: com faixa de latitude, abre mostrando só essa faixa (ex.: Europa).
@@ -118,7 +108,7 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
     return {
       faixa: [fx0, fx1] as [number, number],
       regioes: features.map((f) => {
-        const d = caminho(f) ?? ''
+        const d = desenho(f.id)(f) ?? ''
         // Só no mundo: contorno leve no zoom baixo; sem versão leve, fica o detalhado.
         const leve = enquadramento === 'mundo' ? geometriasLeves().get(f.id) : undefined
         return { id: f.id, d, dLeve: leve ? (caminho({ ...f, geometry: leve }) ?? d) : d }
@@ -127,16 +117,17 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
       faixaV,
       foco,
       pontosXY: xy,
-      contornoPath: contorno.map((f) => ({ id: f.id, d: caminho(f) ?? '' })),
-      contextoPath: [...caminhosTerraEua(terraEua, enquadramento, projecao), ...contexto.map((f) => caminho(f) ?? '')],
-      caminho,
+      contornoPath: contorno.map((f) => ({ id: f.id, d: desenho(f.id)(f) ?? '' })),
+      contextoPath: contexto.map((f) => desenho(f.id)(f) ?? ''),
+      desenho,
+      quadro,
       // Mapa que abre inteiro não repete o desenho na horizontal: os pontos (cidades) não têm cópia e sumiriam.
       periodo: faixaV?.span === Infinity ? 0 : periodo,
       vbW,
       vbH,
       limites,
     }
-  }, [features, enquadramento, centro, faixaLat, pontos, contorno, contexto, terraEua])
+  }, [features, enquadramento, centro, faixaLat, pontos, contorno, contexto])
   const inicialRef = useRef(zoomIdentity)
   const [leve, setLeve] = useState(false)
   const leveRef = useRef(false)
@@ -147,11 +138,11 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
   // Nome revelado: só recalcula o ponto do rótulo, não as formas dos países.
   const rotulo = useMemo(() => {
     const regiao = features.find((f) => f.id === mostrarNome)
-    const c = regiao ? caminho.centroid(regiao) : undefined
+    const c = regiao ? desenho(regiao.id).centroid(regiao) : undefined
     const ponto = pontosXY.find((p) => p.id === mostrarNome)
     if (regiao && c && Number.isFinite(c[0])) return { x: c[0], y: c[1], nome: regiao.properties.name }
     return ponto ? { x: ponto.cx, y: ponto.cy, nome: ponto.nome } : undefined
-  }, [features, mostrarNome, pontosXY, caminho])
+  }, [features, mostrarNome, pontosXY, desenho])
   useEffect(() => {
     periodoRef.current = periodo
     faixaRef.current = faixa
@@ -291,6 +282,7 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
               {contextoPath.map((d, i) => (
                 <path key={`x-${i}`} d={d} className="contexto" />
               ))}
+              {quadro && <rect x={quadro[0]} y={quadro[1]} width={quadro[2]} height={quadro[3]} className="quadro" onClick={regioes.some((r) => r.id === FIPS_HAVAI) ? () => clicar(FIPS_HAVAI) : undefined} />}
               {regioes.map((r, n) => (
                 <path key={r.id} {...teclado(r.id, n, j === 0)} data-id={r.id} d={leve ? r.dLeve : r.d} style={cores?.[r.id] ? { fill: cores[r.id] } : undefined} className={`regiao ${classe(r.id)}`} onClick={() => clicar(r.id)} />
               ))}

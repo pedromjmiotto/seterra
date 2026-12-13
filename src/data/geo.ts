@@ -118,19 +118,7 @@ export async function carregarPaises(idioma: Idioma): Promise<Item[]> {
   return [...porId.values()]
 }
 
-// Estados dos EUA, sem DC. Id FIPS de 2 dígitos.
-export async function carregarEstados(idioma: Idioma): Promise<Item[]> {
-  const topo = (await import('us-atlas/states-albers-10m.json')).default as unknown as Topology
-  const fc = feature(topo, topo.objects.states as GeometryCollection) as FeatureCollection<Geometry, { name: string }>
-  return fc.features
-    .filter((f) => String(f.id) in ESTADOS_EN) // só os 50 estados: sem DC e sem territórios
-    .map((f) => {
-      const id = String(f.id)
-      return { type: 'Feature', id, geometry: f.geometry, properties: { name: nomeEstado(id, idioma) } }
-    })
-}
-
-// Estados em longitude/latitude, para o modo Domínio EUA (cidades usam a mesma projeção Albers dos EUA).
+// Estados dos EUA em longitude/latitude, sem DC. Id FIPS de 2 dígitos.
 export async function carregarEstadosLonLat(idioma: Idioma): Promise<Item[]> {
   const topo = (await import('us-atlas/states-10m.json')).default as unknown as Topology
   const fc = feature(topo, topo.objects.states as GeometryCollection) as FeatureCollection<Geometry, { name: string }>

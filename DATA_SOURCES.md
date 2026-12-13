@@ -149,3 +149,11 @@ Pendências de dados do mundo (ver `REVISAO_MUNDO.md`):
 - Capital da Guiné Equatorial trocada de Malabo para **Ciudad de la Paz** por decisão do usuário (0.17.0); nome e coordenadas da Wikidata (Q1140136).
 - Estados dos EUA em espanhol: conferem.
 - Nome nativo: Bolívia, Suíça, Noruega, Peru e Paraguai usam o idioma principal entre os do mledoze. Moeda da Micronésia (USD) vem da Wikidata (P38).
+
+## Ficha do país (0.19.0)
+- Área, idiomas e fronteiras: `src/data/source/countries.json` (mledoze, ODbL).
+- População (P1082, valor preferido ou maior) e ponto mais alto dos países da América do Sul (P610 + P2044, em metros): Wikidata, CC0, salvos em `src/data/source/wikidata-paises.json` (data no arquivo).
+- Saída: `src/data/fichasPaises.json`, gerada por `scripts/build-fichas.mjs`. O ponto mais alto serve de curiosidade enquanto o usuário não escreve a sua.
+
+## Mapas dos EUA (0.19.0)
+- Estados: `us-atlas/states-10m.json`; Canadá e México: `world-atlas`. Alasca na posição verdadeira (projeção Albers dos estados contíguos); Havaí na mesma escala, dentro de um quadro deslocado para perto da Califórnia.

@@ -18,7 +18,6 @@ interface ClickGameProps {
   pontos?: Ponto[]
   contorno?: Item[]
   contexto?: Item[]
-  terraEua?: Item[]
   dificuldade?: Dificuldade
   // Contrarrelógio: a partida acaba quando o tempo esgota.
   limiteMs?: number
@@ -37,7 +36,7 @@ const SEM_PONTOS: Ponto[] = []
 export function ClickGame(props: ClickGameProps) {
   const { dificuldade = lerConfig().dificuldade, limiteMs, aoItem, onFim, tituloQuiz = '' } = props
   // Fixados no início: o pai recria essas listas ao gravar o resultado, o que refaria o mapa e o zoom.
-  const [{ features, enquadramento, centro, faixaLat, pontos = SEM_PONTOS, contorno, contexto, terraEua }] = useState(props)
+  const [{ features, enquadramento, centro, faixaLat, pontos = SEM_PONTOS, contorno, contexto }] = useState(props)
   const ids = useMemo(() => [...features.map((f) => f.id), ...pontos.map((p) => p.id)], [features, pontos])
   const nomes = useMemo(() => new Map<string, string>([...features.map((f) => [f.id, f.properties.name] as const), ...pontos.map((p) => [p.id, p.nome] as const)]), [features, pontos])
 
@@ -151,7 +150,6 @@ export function ClickGame(props: ClickGameProps) {
         pontos={pontos}
         contorno={contorno}
         contexto={contexto}
-        terraEua={terraEua}
         dificuldade={dificuldade}
         estados={estados}
         mostrarNome={estado.revelando ? alvo : undefined}
