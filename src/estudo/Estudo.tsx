@@ -1,11 +1,11 @@
 import { CabecalhoTela } from '../components/Cabecalho'
 import { VoltarTopo } from '../components/VoltarTopo'
-import { useState, type FormEvent } from 'react'
-import enquadramentos from '../data/enquadramentos.json'
+import { useMemo, useState, type FormEvent } from 'react'
+import { geoCentroid } from 'd3-geo'
 import { BANDEIRAS, PAISES, type Pais } from '../data/paises'
 import { nomeEstado, type Item } from '../data/geo'
 import { nomeDoPais, nomesCapitais } from '../data/nomesPaises'
-import { CONTINENTES_ESTUDO, SUBREGIOES_ESTUDO, type SubEstudo } from '../data/study'
+import { CONTINENTES_ESTUDO, SUBREGIOES_ESTUDO, type ItemEstudo, type SubEstudo } from '../data/study'
 import './Estudo.css'
 import { useVoltaAndroid } from '../components/voltaAndroid'
 import { GeoMap, type EstadoRegiao } from '../components/GeoMap'
@@ -21,7 +21,7 @@ const ETAPAS: Etapa[] = ['identidades', 'pistas', 'curiosidades', 'desafio']
 const rotuloEtapa = (e: Etapa): string => ({ identidades: TEXTOS.etapaIdentidades, pistas: TEXTOS.etapaPistas, curiosidades: TEXTOS.etapaCuriosidades, desafio: TEXTOS.etapaDesafio })[e]
 // Nome de continente ou sub-região no idioma atual.
 const tr = (nome: string) => TEXTOS.regioes[nome] ?? nome
-const COR_STATUS: Record<Status, string | undefined> = { novo: undefined, aprendendo: '#fde68a', dominado: '#86efac' }
+const COR_STATUS: Record<Status, string> = { novo: '#9ca3af', aprendendo: '#fde68a', dominado: '#86efac' }
 
 type Tela = { t: 'lista' } | { t: 'continente'; nome: string } | { t: 'sub'; nome: string; etapa: Etapa } | { t: 'revisao' }
 
@@ -73,42 +73,112 @@ function contagem(sub: SubEstudo, regs: ReturnType<typeof lerRegistros>) {
   return c
 }
 
-function Mapa({ sub, paises, regs }: { sub: SubEstudo; paises: Item[]; regs: ReturnType<typeof lerRegistros> }) {
-  const ids = new Set(sub.paises.map((p) => p.alpha2))
+// Países vizinhos (fora do grupo, dentro de uma faixa em volta dele): aparecem em verde escuro, sem clique, para mostrar que há terra ali.
+const MARGEM_VIZINHOS = 18
+function vizinhos(ids: Set<string>, paises: Item[]): { contexto: Item[]; faixa?: [number, number] } {
+  const centros = paises.filter((f) => ids.has(f.id)).map((f) => geoCentroid(f))
+  if (centros.length === 0) return { contexto: [] }
+  const lon0 = Math.min(...centros.map((c) => c[0])) - MARGEM_VIZINHOS
+  const lon1 = Math.max(...centros.map((c) => c[0])) + MARGEM_VIZINHOS
+  const lat0 = Math.min(...centros.map((c) => c[1])) - MARGEM_VIZINHOS
+  const lat1 = Math.max(...centros.map((c) => c[1])) + MARGEM_VIZINHOS
+  // Grupo que cruza o antimeridiano (ex.: Polinésia): sem vizinhos, para não enquadrar o mundo inteiro.
+  if (lon1 - lon0 > 120) return { contexto: [] }
+  const contexto = paises.filter((f) => {
+    if (ids.has(f.id)) return false
+    const [x, y] = geoCentroid(f)
+    return x >= lon0 && x <= lon1 && y >= lat0 && y <= lat1
+  })
+  return { contexto, faixa: [lat0, lat1] }
+}
+
+function Mapa({ sub, paises, regs, selecionado, onSelecionar }: { sub: SubEstudo; paises: Item[]; regs: ReturnType<typeof lerRegistros>; selecionado: string | null; onSelecionar: (id: string) => void }) {
+  const ids = useMemo(() => new Set(sub.paises.map((p) => p.alpha2)), [sub])
+  // Nome do país em português no mapa (o do arquivo de geometria vem em inglês).
+  const features = useMemo(
+    () => paises.filter((f) => ids.has(f.id)).map((f) => ({ ...f, properties: { ...f.properties, name: nomeDoPais(f.id, PAISES.find((p) => p.alpha2 === f.id)?.nome ?? f.properties.name) } })),
+    [paises, ids],
+  )
+  const { contexto, faixa } = useMemo(() => vizinhos(ids, paises), [ids, paises])
   const cores: Record<string, string> = {}
   const estados: Record<string, EstadoRegiao> = {}
   for (const id of ids) {
-    const cor = COR_STATUS[statusPais(id, regs)]
-    if (cor) cores[id] = cor
+    cores[id] = COR_STATUS[statusPais(id, regs)]!
   }
-  const centro = (enquadramentos as Record<string, { centro: number[] }>)[sub.subregiao]?.centro
   return (
     <>
+      <div className="estudo-mapa">
       <GeoMap
-        features={paises.filter((f) => ids.has(f.id))}
+        features={features}
+        contexto={contexto}
+        faixaLat={faixa}
         enquadramento="continente"
-        centro={centro ? [centro[0], centro[1]] : undefined}
         cores={cores}
         estados={estados}
+        mostrarNome={selecionado ?? undefined}
+        onClique={onSelecionar}
       />
-      <p>{TEXTOS.legendaDominio}</p>
+      </div>
+      <p className="legenda-mapa">{TEXTOS.legendaDominio}</p>
     </>
   )
 }
 
+// Ficha do país: bandeira (toque para ampliar), nome, capital, pista, mnemônico e curiosidade.
+function Ficha({ pais, item, onFechar }: { pais: Pais; item: ItemEstudo; onFechar: () => void }) {
+  const [ampliada, setAmpliada] = useState(false)
+  const pistas = [item.pistaVisual, item.mnemonico].filter(Boolean)
+  return (
+    <div className="ficha-fundo" onClick={onFechar} role="presentation">
+      <div className="ficha-caixa" role="dialog" aria-modal="true" aria-label={nomeDoPais(pais.alpha2, pais.nome)} onClick={(ev) => ev.stopPropagation()}>
+        <button type="button" className="ficha-bandeira" onClick={() => setAmpliada(!ampliada)} aria-pressed={ampliada} aria-label={nomeDoPais(pais.alpha2, pais.nome)}>
+          <img className={ampliada ? 'ampliada' : ''} src={BANDEIRAS[pais.alpha2]} alt="" />
+        </button>
+        <h3>{nomeDoPais(pais.alpha2, pais.nome)}</h3>
+        <p>{nomesCapitais(pais).join(', ') || TEXTOS.semCapital}</p>
+        {pistas.length > 0 && (
+          <>
+            <h4>{TEXTOS.etapaPistas}</h4>
+            {pistas.map((t, i) => (
+              <p key={i}>{t}</p>
+            ))}
+          </>
+        )}
+        {item.curiosidade && (
+          <>
+            <h4>{TEXTOS.etapaCuriosidades}</h4>
+            <p>{item.curiosidade}</p>
+          </>
+        )}
+        <button type="button" className="ficha-fechar" onClick={onFechar} aria-label={TEXTOS.voltar}>
+          ✕
+        </button>
+      </div>
+    </div>
+  )
+}
+
 function Identidades({ sub, paises, regs }: { sub: SubEstudo; paises: Item[]; regs: ReturnType<typeof lerRegistros> }) {
+  const [selecionado, setSelecionado] = useState<string | null>(null)
+  const [ficha, setFicha] = useState<string | null>(null)
   const lista = sub.paises.map((e) => PAISES.find((p) => p.alpha2 === e.alpha2)!).filter(Boolean)
+  const fichaAtual = ficha ? (sub.paises.find((e) => e.alpha2 === ficha) ?? null) : null
+  const paisFicha = ficha ? PAISES.find((p) => p.alpha2 === ficha) : undefined
   return (
     <>
-      <Mapa sub={sub} paises={paises} regs={regs} />
-      <ul className="estudo-lista">
+      <Mapa sub={sub} paises={paises} regs={regs} selecionado={selecionado} onSelecionar={setSelecionado} />
+      <ul className="estudo-grade">
         {lista.map((p) => (
           <li key={p.alpha2}>
-            <img className="estudo-bandeira" src={BANDEIRAS[p.alpha2]} alt="" /> <strong>{nomeDoPais(p.alpha2, p.nome)}</strong> — {nomesCapitais(p).join(', ') || TEXTOS.semCapital}{' '}
-            <small>({TEXTOS[statusPais(p.alpha2, regs)]})</small>
+            <button type="button" className="estudo-cartao-pais" onClick={() => setFicha(p.alpha2)}>
+              <img src={BANDEIRAS[p.alpha2]} alt="" />
+              <strong>{nomeDoPais(p.alpha2, p.nome)}</strong>
+              <small>{nomesCapitais(p).join(', ') || TEXTOS.semCapital}</small>
+            </button>
           </li>
         ))}
       </ul>
+      {fichaAtual && paisFicha && <Ficha pais={paisFicha} item={fichaAtual} onFechar={() => setFicha(null)} />}
     </>
   )
 }

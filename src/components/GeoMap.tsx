@@ -182,7 +182,8 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
       })
       .on('zoom', (e) => {
         // Sem re-render do React. Gestos chegam mais rápido que a tela: aplica só o último, uma vez por quadro.
-        arrastou.current = true
+        // Enquadramento feito pelo código também gera 'zoom' (sem sourceEvent): não conta como arraste.
+        if (e.sourceEvent) arrastou.current = true
         pendente = e.transform
         if (!agendado) {
           agendado = true

@@ -177,7 +177,7 @@ export const pt = {
   paisesECapitaisRevisao: (n: number) => `Países e capitais (${n})`,
   cidadesRevisao: (n: number) => `Cidades (${n})`,
   emQualEstadoFica: (cidade: string) => `Em qual estado fica ${cidade}?`,
-  legendaDominio: 'Novo: cinza · aprendendo: amarelo · dominado: verde.',
+  legendaDominio: 'Sem dados: cinza · aprendendo: amarelo · dominado: verde.',
   novo: 'novo',
   aprendendo: 'aprendendo',
   dominado: 'dominado',
