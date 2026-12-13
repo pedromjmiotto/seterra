@@ -1,140 +1,93 @@
 {
-  "subregiao": "África (do centro ao sul)",
+  "subregiao": "Europa Meridional",
+  "continente": "Europa",
   "paises": [
     {
-      "alpha2": "ZA",
+      "alpha2": "AL",
       "pistaVisual": "",
       "mnemonico": "",
       "curiosidade": ""
     },
     {
-      "alpha2": "BW",
+      "alpha2": "AD",
       "pistaVisual": "",
       "mnemonico": "",
       "curiosidade": ""
     },
     {
-      "alpha2": "BI",
+      "alpha2": "BA",
       "pistaVisual": "",
       "mnemonico": "",
       "curiosidade": ""
     },
     {
-      "alpha2": "KM",
+      "alpha2": "HR",
       "pistaVisual": "",
       "mnemonico": "",
       "curiosidade": ""
     },
     {
-      "alpha2": "DJ",
+      "alpha2": "GR",
       "pistaVisual": "",
       "mnemonico": "",
       "curiosidade": ""
     },
     {
-      "alpha2": "ER",
+      "alpha2": "VA",
       "pistaVisual": "",
       "mnemonico": "",
       "curiosidade": ""
     },
     {
-      "alpha2": "SZ",
+      "alpha2": "IT",
       "pistaVisual": "",
       "mnemonico": "",
       "curiosidade": ""
     },
     {
-      "alpha2": "ET",
+      "alpha2": "MT",
       "pistaVisual": "",
       "mnemonico": "",
       "curiosidade": ""
     },
     {
-      "alpha2": "LS",
+      "alpha2": "ME",
       "pistaVisual": "",
       "mnemonico": "",
       "curiosidade": ""
     },
     {
-      "alpha2": "MG",
+      "alpha2": "MK",
       "pistaVisual": "",
       "mnemonico": "",
       "curiosidade": ""
     },
     {
-      "alpha2": "MW",
+      "alpha2": "PT",
       "pistaVisual": "",
       "mnemonico": "",
       "curiosidade": ""
     },
     {
-      "alpha2": "MU",
+      "alpha2": "SM",
       "pistaVisual": "",
       "mnemonico": "",
       "curiosidade": ""
     },
     {
-      "alpha2": "MZ",
+      "alpha2": "RS",
       "pistaVisual": "",
       "mnemonico": "",
       "curiosidade": ""
     },
     {
-      "alpha2": "NA",
+      "alpha2": "SI",
       "pistaVisual": "",
       "mnemonico": "",
       "curiosidade": ""
     },
     {
-      "alpha2": "KE",
-      "pistaVisual": "",
-      "mnemonico": "",
-      "curiosidade": ""
-    },
-    {
-      "alpha2": "RW",
-      "pistaVisual": "",
-      "mnemonico": "",
-      "curiosidade": ""
-    },
-    {
-      "alpha2": "SC",
-      "pistaVisual": "",
-      "mnemonico": "",
-      "curiosidade": ""
-    },
-    {
-      "alpha2": "SO",
-      "pistaVisual": "",
-      "mnemonico": "",
-      "curiosidade": ""
-    },
-    {
-      "alpha2": "SS",
-      "pistaVisual": "",
-      "mnemonico": "",
-      "curiosidade": ""
-    },
-    {
-      "alpha2": "TZ",
-      "pistaVisual": "",
-      "mnemonico": "",
-      "curiosidade": ""
-    },
-    {
-      "alpha2": "UG",
-      "pistaVisual": "",
-      "mnemonico": "",
-      "curiosidade": ""
-    },
-    {
-      "alpha2": "ZM",
-      "pistaVisual": "",
-      "mnemonico": "",
-      "curiosidade": ""
-    },
-    {
-      "alpha2": "ZW",
+      "alpha2": "ES",
       "pistaVisual": "",
       "mnemonico": "",
       "curiosidade": ""

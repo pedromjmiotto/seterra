@@ -1,0 +1,18 @@
+{
+  "subregiao": "Austrália e Nova Zelândia",
+  "continente": "Oceania",
+  "paises": [
+    {
+      "alpha2": "AU",
+      "pistaVisual": "",
+      "mnemonico": "",
+      "curiosidade": ""
+    },
+    {
+      "alpha2": "NZ",
+      "pistaVisual": "",
+      "mnemonico": "",
+      "curiosidade": ""
+    }
+  ]
+}

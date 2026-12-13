@@ -1,0 +1,26 @@
+/* Cartões do modo estudo: mesmo visual dos cartões do modo treino (faixa dourada e emoji), com nome centralizado.
+   Seletores com .grade-inicio para ganhar do estilo geral de botões do menu. */
+.grade-inicio .estudo-card {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  min-height: 72px;
+  text-align: center;
+}
+
+.grade-inicio .estudo-card .icone-tile {
+  grid-column: 1;
+}
+
+.grade-inicio .estudo-card .estudo-nome {
+  grid-column: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.grade-inicio .estudo-card small {
+  font-size: 0.85rem;
+  font-weight: 600;
+  opacity: 0.8;
+}

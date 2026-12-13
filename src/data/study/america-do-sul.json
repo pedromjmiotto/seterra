@@ -1,5 +1,6 @@
 {
   "subregiao": "América do Sul",
+  "continente": "América",
   "paises": [
     {
       "alpha2": "AR",

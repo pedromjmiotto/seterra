@@ -1,24 +1,7 @@
 {
   "subregiao": "Europa Ocidental",
+  "continente": "Europa",
   "paises": [
-    {
-      "alpha2": "AL",
-      "pistaVisual": "",
-      "mnemonico": "",
-      "curiosidade": ""
-    },
-    {
-      "alpha2": "DE",
-      "pistaVisual": "",
-      "mnemonico": "",
-      "curiosidade": ""
-    },
-    {
-      "alpha2": "AD",
-      "pistaVisual": "",
-      "mnemonico": "",
-      "curiosidade": ""
-    },
     {
       "alpha2": "AT",
       "pistaVisual": "",
@@ -32,91 +15,13 @@
       "curiosidade": ""
     },
     {
-      "alpha2": "BA",
-      "pistaVisual": "",
-      "mnemonico": "",
-      "curiosidade": ""
-    },
-    {
-      "alpha2": "VA",
-      "pistaVisual": "",
-      "mnemonico": "",
-      "curiosidade": ""
-    },
-    {
-      "alpha2": "HR",
-      "pistaVisual": "",
-      "mnemonico": "",
-      "curiosidade": ""
-    },
-    {
-      "alpha2": "DK",
-      "pistaVisual": "",
-      "mnemonico": "",
-      "curiosidade": ""
-    },
-    {
-      "alpha2": "SI",
-      "pistaVisual": "",
-      "mnemonico": "",
-      "curiosidade": ""
-    },
-    {
-      "alpha2": "ES",
-      "pistaVisual": "",
-      "mnemonico": "",
-      "curiosidade": ""
-    },
-    {
-      "alpha2": "EE",
-      "pistaVisual": "",
-      "mnemonico": "",
-      "curiosidade": ""
-    },
-    {
-      "alpha2": "FI",
-      "pistaVisual": "",
-      "mnemonico": "",
-      "curiosidade": ""
-    },
-    {
       "alpha2": "FR",
       "pistaVisual": "",
       "mnemonico": "",
       "curiosidade": ""
     },
     {
-      "alpha2": "GR",
-      "pistaVisual": "",
-      "mnemonico": "",
-      "curiosidade": ""
-    },
-    {
-      "alpha2": "NL",
-      "pistaVisual": "",
-      "mnemonico": "",
-      "curiosidade": ""
-    },
-    {
-      "alpha2": "IE",
-      "pistaVisual": "",
-      "mnemonico": "",
-      "curiosidade": ""
-    },
-    {
-      "alpha2": "IS",
-      "pistaVisual": "",
-      "mnemonico": "",
-      "curiosidade": ""
-    },
-    {
-      "alpha2": "IT",
-      "pistaVisual": "",
-      "mnemonico": "",
-      "curiosidade": ""
-    },
-    {
-      "alpha2": "LV",
+      "alpha2": "DE",
       "pistaVisual": "",
       "mnemonico": "",
       "curiosidade": ""
@@ -128,25 +33,7 @@
       "curiosidade": ""
     },
     {
-      "alpha2": "LT",
-      "pistaVisual": "",
-      "mnemonico": "",
-      "curiosidade": ""
-    },
-    {
       "alpha2": "LU",
-      "pistaVisual": "",
-      "mnemonico": "",
-      "curiosidade": ""
-    },
-    {
-      "alpha2": "MK",
-      "pistaVisual": "",
-      "mnemonico": "",
-      "curiosidade": ""
-    },
-    {
-      "alpha2": "MT",
       "pistaVisual": "",
       "mnemonico": "",
       "curiosidade": ""
@@ -158,43 +45,7 @@
       "curiosidade": ""
     },
     {
-      "alpha2": "ME",
-      "pistaVisual": "",
-      "mnemonico": "",
-      "curiosidade": ""
-    },
-    {
-      "alpha2": "NO",
-      "pistaVisual": "",
-      "mnemonico": "",
-      "curiosidade": ""
-    },
-    {
-      "alpha2": "PT",
-      "pistaVisual": "",
-      "mnemonico": "",
-      "curiosidade": ""
-    },
-    {
-      "alpha2": "GB",
-      "pistaVisual": "",
-      "mnemonico": "",
-      "curiosidade": ""
-    },
-    {
-      "alpha2": "SM",
-      "pistaVisual": "",
-      "mnemonico": "",
-      "curiosidade": ""
-    },
-    {
-      "alpha2": "RS",
-      "pistaVisual": "",
-      "mnemonico": "",
-      "curiosidade": ""
-    },
-    {
-      "alpha2": "SE",
+      "alpha2": "NL",
       "pistaVisual": "",
       "mnemonico": "",
       "curiosidade": ""

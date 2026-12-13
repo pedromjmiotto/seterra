@@ -1,5 +1,6 @@
 {
   "subregiao": "Europa Oriental",
+  "continente": "Europa",
   "paises": [
     {
       "alpha2": "BY",
@@ -15,12 +16,6 @@
     },
     {
       "alpha2": "CZ",
-      "pistaVisual": "",
-      "mnemonico": "",
-      "curiosidade": ""
-    },
-    {
-      "alpha2": "SK",
       "pistaVisual": "",
       "mnemonico": "",
       "curiosidade": ""
@@ -51,6 +46,12 @@
     },
     {
       "alpha2": "RU",
+      "pistaVisual": "",
+      "mnemonico": "",
+      "curiosidade": ""
+    },
+    {
+      "alpha2": "SK",
       "pistaVisual": "",
       "mnemonico": "",
       "curiosidade": ""

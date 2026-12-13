@@ -1,0 +1,30 @@
+{
+  "subregiao": "Melanésia",
+  "continente": "Oceania",
+  "paises": [
+    {
+      "alpha2": "FJ",
+      "pistaVisual": "",
+      "mnemonico": "",
+      "curiosidade": ""
+    },
+    {
+      "alpha2": "PG",
+      "pistaVisual": "",
+      "mnemonico": "",
+      "curiosidade": ""
+    },
+    {
+      "alpha2": "SB",
+      "pistaVisual": "",
+      "mnemonico": "",
+      "curiosidade": ""
+    },
+    {
+      "alpha2": "VU",
+      "pistaVisual": "",
+      "mnemonico": "",
+      "curiosidade": ""
+    }
+  ]
+}

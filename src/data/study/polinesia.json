@@ -1,0 +1,24 @@
+{
+  "subregiao": "Polinésia",
+  "continente": "Oceania",
+  "paises": [
+    {
+      "alpha2": "WS",
+      "pistaVisual": "",
+      "mnemonico": "",
+      "curiosidade": ""
+    },
+    {
+      "alpha2": "TO",
+      "pistaVisual": "",
+      "mnemonico": "",
+      "curiosidade": ""
+    },
+    {
+      "alpha2": "TV",
+      "pistaVisual": "",
+      "mnemonico": "",
+      "curiosidade": ""
+    }
+  ]
+}

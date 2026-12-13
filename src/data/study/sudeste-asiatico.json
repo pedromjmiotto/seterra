@@ -1,5 +1,6 @@
 {
   "subregiao": "Sudeste Asiático",
+  "continente": "Ásia",
   "paises": [
     {
       "alpha2": "BN",
@@ -9,12 +10,6 @@
     },
     {
       "alpha2": "KH",
-      "pistaVisual": "",
-      "mnemonico": "",
-      "curiosidade": ""
-    },
-    {
-      "alpha2": "PH",
       "pistaVisual": "",
       "mnemonico": "",
       "curiosidade": ""
@@ -39,6 +34,12 @@
     },
     {
       "alpha2": "MM",
+      "pistaVisual": "",
+      "mnemonico": "",
+      "curiosidade": ""
+    },
+    {
+      "alpha2": "PH",
       "pistaVisual": "",
       "mnemonico": "",
       "curiosidade": ""

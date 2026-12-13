@@ -1,0 +1,36 @@
+{
+  "subregiao": "Micronésia",
+  "continente": "Oceania",
+  "paises": [
+    {
+      "alpha2": "KI",
+      "pistaVisual": "",
+      "mnemonico": "",
+      "curiosidade": ""
+    },
+    {
+      "alpha2": "MH",
+      "pistaVisual": "",
+      "mnemonico": "",
+      "curiosidade": ""
+    },
+    {
+      "alpha2": "FM",
+      "pistaVisual": "",
+      "mnemonico": "",
+      "curiosidade": ""
+    },
+    {
+      "alpha2": "NR",
+      "pistaVisual": "",
+      "mnemonico": "",
+      "curiosidade": ""
+    },
+    {
+      "alpha2": "PW",
+      "pistaVisual": "",
+      "mnemonico": "",
+      "curiosidade": ""
+    }
+  ]
+}

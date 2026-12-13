@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
+import { useVoltaAndroid } from './components/voltaAndroid'
 import { carregarEstados, carregarEstadosLonLat, carregarPaises, type Item } from './data/geo'
 import { QUIZZES } from './data/quizzes'
 import { CONTINENTES, FAIXA_LAT_EUROPA, QUIZ_MUNDO, pontosDe, type QuizMundo } from './data/quizzesMundo'
@@ -98,6 +99,7 @@ function Jogo() {
   const [dados, setDados] = useState<Dados>({})
   const [erro, setErro] = useState(false)
   const [tela, setTela] = useState<Tela>({ tipo: 'inicio' })
+  useVoltaAndroid(tela, setTela)
   const [dificuldade, setDificuldade] = useState<Dificuldade>('fronteiras')
   const [config, setConfig] = useState<Config>(lerConfig)
   const idioma = config.idioma

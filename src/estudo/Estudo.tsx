@@ -5,7 +5,9 @@ import enquadramentos from '../data/enquadramentos.json'
 import { BANDEIRAS, PAISES, type Pais } from '../data/paises'
 import { nomeEstado, type Item } from '../data/geo'
 import { nomeDoPais, nomesCapitais } from '../data/nomesPaises'
-import { SUBREGIOES_ESTUDO, type SubEstudo } from '../data/study'
+import { CONTINENTES_ESTUDO, SUBREGIOES_ESTUDO, type SubEstudo } from '../data/study'
+import './Estudo.css'
+import { useVoltaAndroid } from '../components/voltaAndroid'
 import { GeoMap, type EstadoRegiao } from '../components/GeoMap'
 import { lerRegistros, registrarResposta, statusItem, vencidos, type Status } from '../game/leitner'
 import { montarRodada, opcoesEscolha, type Pergunta } from '../game/perguntas'
@@ -21,7 +23,37 @@ const rotuloEtapa = (e: Etapa): string => ({ identidades: TEXTOS.etapaIdentidade
 const tr = (nome: string) => TEXTOS.regioes[nome] ?? nome
 const COR_STATUS: Record<Status, string | undefined> = { novo: undefined, aprendendo: '#fde68a', dominado: '#86efac' }
 
-type Tela = { t: 'lista' } | { t: 'sub'; nome: string; etapa: Etapa } | { t: 'revisao' }
+type Tela = { t: 'lista' } | { t: 'continente'; nome: string } | { t: 'sub'; nome: string; etapa: Etapa } | { t: 'revisao' }
+
+// Emoji de cada continente, usado nos cartões (mesmo estilo do modo treino).
+const EMOJI_CONTINENTE: Record<string, string> = { 'América': '🌎', 'Europa': '🏰', 'África': '🦁', 'Ásia': '🏯', 'Oceania': '🏝️' }
+
+// Cartão do modo estudo: emoji à esquerda, nome centralizado, contagens em números.
+function CartaoEstudo({ emoji, nome, c, onClick }: { emoji: string; nome: string; c: ReturnType<typeof somar>; onClick: () => void }) {
+  return (
+    <button type="button" className="estudo-card" onClick={onClick}>
+      <span className="icone-tile" aria-hidden="true">{emoji}</span>
+      <span className="estudo-nome">
+        {nome}
+        <small>
+          {c.aprendendo} {TEXTOS.aprendendo} · {c.dominado} {TEXTOS.dominado}
+        </small>
+      </span>
+    </button>
+  )
+}
+
+// Soma das contagens de vários grupos (usado no cartão de continente).
+function somar(grupos: SubEstudo[], regs: ReturnType<typeof lerRegistros>) {
+  const t = { novo: 0, aprendendo: 0, dominado: 0 }
+  for (const g of grupos) {
+    const c = contagem(g, regs)
+    t.novo += c.novo
+    t.aprendendo += c.aprendendo
+    t.dominado += c.dominado
+  }
+  return t
+}
 
 interface EstudoProps {
   paises: Item[]
@@ -163,6 +195,7 @@ function RevisaoCidades({ ids, onFim }: { ids: string[]; onFim: () => void }) {
 
 export function Estudo({ paises, onVoltar }: EstudoProps) {
   const [tela, setTela] = useState<Tela>({ t: 'lista' })
+  useVoltaAndroid(tela, setTela)
   const [rodadaRevisao, setRodadaRevisao] = useState<Pergunta[] | null>(null)
   const [revisandoCidades, setRevisandoCidades] = useState(false)
   // Relê os registros a cada renderização (muda ao responder). A hora fica fixa na montagem: revisões vencem em dias, não em segundos.
@@ -199,11 +232,32 @@ export function Estudo({ paises, onVoltar }: EstudoProps) {
     )
   }
 
+  if (tela.t === 'continente') {
+    const cont = CONTINENTES_ESTUDO.find((c) => c.nome === tela.nome)!
+    return (
+      <section className="estudo">
+        <VoltarTopo onClick={() => setTela({ t: 'lista' })} />
+        <h2>{tr(cont.nome)}</h2>
+        <div className="lista-botoes grade-inicio">
+          {cont.subregioes.map((s) => (
+            <CartaoEstudo
+              key={s.subregiao}
+              emoji={EMOJI_CONTINENTE[cont.nome]}
+              nome={tr(s.subregiao)}
+              c={somar([s], regs)}
+              onClick={() => setTela({ t: 'sub', nome: s.subregiao, etapa: 'identidades' })}
+            />
+          ))}
+        </div>
+      </section>
+    )
+  }
+
   if (tela.t === 'sub') {
     const sub = SUBREGIOES_ESTUDO.find((s) => s.subregiao === tela.nome)!
     return (
       <section className="estudo">
-        <VoltarTopo onClick={() => setTela({ t: 'lista' })} />
+        <VoltarTopo onClick={() => setTela({ t: 'continente', nome: sub.continente })} />
         <h2>{tr(sub.subregiao)}</h2>
         <div className="lista-botoes">
           {ETAPAS.map((e) => (
@@ -220,7 +274,7 @@ export function Estudo({ paises, onVoltar }: EstudoProps) {
           </>
         )}
         {tela.etapa === 'curiosidades' && <Conteudo sub={sub} campo="curiosidade" />}
-        {tela.etapa === 'desafio' && <Desafio key={sub.subregiao} sub={sub} onVoltar={() => setTela({ t: 'lista' })} />}
+        {tela.etapa === 'desafio' && <Desafio key={sub.subregiao} sub={sub} onVoltar={() => setTela({ t: 'continente', nome: sub.continente })} />}
       </section>
     )
   }
@@ -228,15 +282,16 @@ export function Estudo({ paises, onVoltar }: EstudoProps) {
   return (
     <section className="estudo">
       <CabecalhoTela titulo={TEXTOS.modoEstudoTitulo} icone="📚" onVoltar={onVoltar} />
-      <div className="lista-botoes">
-        {SUBREGIOES_ESTUDO.map((s) => {
-          const c = contagem(s, regs)
-          return (
-            <button key={s.subregiao} type="button" onClick={() => setTela({ t: 'sub', nome: s.subregiao, etapa: 'identidades' })}>
-              {tr(s.subregiao)} <small>— {TEXTOS.novo} {c.novo} · {TEXTOS.aprendendo} {c.aprendendo} · {TEXTOS.dominado} {c.dominado}</small>
-            </button>
-          )
-        })}
+      <div className="lista-botoes grade-inicio">
+        {CONTINENTES_ESTUDO.map((cont) => (
+          <CartaoEstudo
+            key={cont.nome}
+            emoji={EMOJI_CONTINENTE[cont.nome]}
+            nome={tr(cont.nome)}
+            c={somar(cont.subregioes, regs)}
+            onClick={() => setTela({ t: 'continente', nome: cont.nome })}
+          />
+        ))}
         <button type="button" onClick={() => setTela({ t: 'revisao' })}>
           {TEXTOS.revisaoDoDia} ({vencidosAgora.paisesECapitais.length + vencidosAgora.cidades.length})
         </button>

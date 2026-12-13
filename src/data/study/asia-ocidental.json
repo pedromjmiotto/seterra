@@ -1,12 +1,7 @@
 {
   "subregiao": "Ásia Ocidental",
+  "continente": "Ásia",
   "paises": [
-    {
-      "alpha2": "SA",
-      "pistaVisual": "",
-      "mnemonico": "",
-      "curiosidade": ""
-    },
     {
       "alpha2": "AM",
       "pistaVisual": "",
@@ -26,31 +21,13 @@
       "curiosidade": ""
     },
     {
-      "alpha2": "QA",
-      "pistaVisual": "",
-      "mnemonico": "",
-      "curiosidade": ""
-    },
-    {
       "alpha2": "CY",
       "pistaVisual": "",
       "mnemonico": "",
       "curiosidade": ""
     },
     {
-      "alpha2": "AE",
-      "pistaVisual": "",
-      "mnemonico": "",
-      "curiosidade": ""
-    },
-    {
       "alpha2": "GE",
-      "pistaVisual": "",
-      "mnemonico": "",
-      "curiosidade": ""
-    },
-    {
-      "alpha2": "YE",
       "pistaVisual": "",
       "mnemonico": "",
       "curiosidade": ""
@@ -98,6 +75,18 @@
       "curiosidade": ""
     },
     {
+      "alpha2": "QA",
+      "pistaVisual": "",
+      "mnemonico": "",
+      "curiosidade": ""
+    },
+    {
+      "alpha2": "SA",
+      "pistaVisual": "",
+      "mnemonico": "",
+      "curiosidade": ""
+    },
+    {
       "alpha2": "SY",
       "pistaVisual": "",
       "mnemonico": "",
@@ -105,6 +94,18 @@
     },
     {
       "alpha2": "TR",
+      "pistaVisual": "",
+      "mnemonico": "",
+      "curiosidade": ""
+    },
+    {
+      "alpha2": "AE",
+      "pistaVisual": "",
+      "mnemonico": "",
+      "curiosidade": ""
+    },
+    {
+      "alpha2": "YE",
       "pistaVisual": "",
       "mnemonico": "",
       "curiosidade": ""

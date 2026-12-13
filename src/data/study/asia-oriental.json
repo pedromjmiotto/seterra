@@ -1,8 +1,15 @@
 {
   "subregiao": "Ásia Oriental",
+  "continente": "Ásia",
   "paises": [
     {
       "alpha2": "CN",
+      "pistaVisual": "",
+      "mnemonico": "",
+      "curiosidade": ""
+    },
+    {
+      "alpha2": "JP",
       "pistaVisual": "",
       "mnemonico": "",
       "curiosidade": ""
@@ -15,12 +22,6 @@
     },
     {
       "alpha2": "KR",
-      "pistaVisual": "",
-      "mnemonico": "",
-      "curiosidade": ""
-    },
-    {
-      "alpha2": "JP",
       "pistaVisual": "",
       "mnemonico": "",
       "curiosidade": ""

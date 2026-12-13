@@ -1,56 +1,57 @@
 {
-  "subregiao": "Ásia do Sul",
+  "subregiao": "África Central",
+  "continente": "África",
   "paises": [
     {
-      "alpha2": "AF",
+      "alpha2": "AO",
       "pistaVisual": "",
       "mnemonico": "",
       "curiosidade": ""
     },
     {
-      "alpha2": "BD",
+      "alpha2": "CM",
       "pistaVisual": "",
       "mnemonico": "",
       "curiosidade": ""
     },
     {
-      "alpha2": "BT",
+      "alpha2": "CF",
       "pistaVisual": "",
       "mnemonico": "",
       "curiosidade": ""
     },
     {
-      "alpha2": "IN",
+      "alpha2": "TD",
       "pistaVisual": "",
       "mnemonico": "",
       "curiosidade": ""
     },
     {
-      "alpha2": "IR",
+      "alpha2": "CG",
       "pistaVisual": "",
       "mnemonico": "",
       "curiosidade": ""
     },
     {
-      "alpha2": "MV",
+      "alpha2": "CD",
       "pistaVisual": "",
       "mnemonico": "",
       "curiosidade": ""
     },
     {
-      "alpha2": "NP",
+      "alpha2": "GQ",
       "pistaVisual": "",
       "mnemonico": "",
       "curiosidade": ""
     },
     {
-      "alpha2": "PK",
+      "alpha2": "GA",
       "pistaVisual": "",
       "mnemonico": "",
       "curiosidade": ""
     },
     {
-      "alpha2": "LK",
+      "alpha2": "ST",
       "pistaVisual": "",
       "mnemonico": "",
       "curiosidade": ""

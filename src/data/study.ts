@@ -1,5 +1,5 @@
-// Estrutura do modo estudo (src/data/study/*.json). Conteúdo de mnemônicos e curiosidades é escrito pelo usuário.
-import { CONTINENTES } from './quizzesMundo'
+// Estrutura do modo estudo (src/data/study/*.json), gerada por scripts/build-study.mjs a partir da divisão oficial da ONU (M49).
+// Conteúdo de mnemônicos e curiosidades é escrito pelo usuário.
 
 export interface ItemEstudo {
   alpha2: string
@@ -10,13 +10,19 @@ export interface ItemEstudo {
 
 export interface SubEstudo {
   subregiao: string
+  continente: string
   paises: ItemEstudo[]
 }
 
 const arquivos = import.meta.glob<SubEstudo>('./study/*.json', { eager: true, import: 'default' })
-const porNome = new Map(Object.values(arquivos).map((d) => [d.subregiao, d]))
 
-// Mesma ordem de estudo dos quizzes do mundo.
-export const SUBREGIOES_ESTUDO: SubEstudo[] = CONTINENTES.flatMap((c) => c.subregioes.map((s) => porNome.get(s.titulo))).filter(
-  (d): d is SubEstudo => d !== undefined,
-)
+// Ordem de estudo: continentes na ordem da tela; sub-regiões na ordem do arquivo de dados.
+const ORDEM_CONTINENTES = ['América', 'Europa', 'África', 'Ásia', 'Oceania']
+const todas = Object.values(arquivos)
+
+export const SUBREGIOES_ESTUDO: SubEstudo[] = ORDEM_CONTINENTES.flatMap((c) => todas.filter((s) => s.continente === c))
+
+export const CONTINENTES_ESTUDO = ORDEM_CONTINENTES.map((nome) => ({
+  nome,
+  subregioes: SUBREGIOES_ESTUDO.filter((s) => s.continente === nome),
+}))
