@@ -1,4 +1,4 @@
-// Países com capital (world.json, 193 de 195) e bandeiras offline (flag-icons, empacotadas pelo Vite).
+// Países com capital (world.json, 198 de 198) e bandeiras offline (flag-icons, empacotadas pelo Vite).
 import mundo from './world.json'
 
 export interface Pais {

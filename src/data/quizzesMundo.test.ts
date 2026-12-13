@@ -10,11 +10,11 @@ beforeAll(async () => {
 })
 
 describe('quizzes do mundo', () => {
-  it('cada país entra uma vez, em uma sub-região, e o mundo tem 195', () => {
+  it('cada país entra uma vez, em uma sub-região, e o mundo tem 198', () => {
     const subs = CONTINENTES.flatMap((c) => c.subregioes.flatMap((s) => s.itens))
     expect(new Set(subs).size).toBe(subs.length)
     expect([...subs].sort()).toEqual([...QUIZ_MUNDO.itens].sort())
-    expect(QUIZ_MUNDO.itens).toHaveLength(195)
+    expect(QUIZ_MUNDO.itens).toHaveLength(198)
   })
 
   it('todo item tem forma no mapa ou ponto de capital', () => {

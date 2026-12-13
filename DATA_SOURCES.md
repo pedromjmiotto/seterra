@@ -114,3 +114,9 @@ Pendências de dados do mundo (ver `REVISAO_MUNDO.md`):
 - **Fraunces** (títulos), pacote `@fontsource-variable/fraunces` 5.3.1, licença **SIL Open Font License 1.1**, empacotada em `node_modules` e embutida no build (sem CDN).
 - **Atkinson Hyperlegible** (texto), pacote `@fontsource/atkinson-hyperlegible` 5.3.1, licença **SIL Open Font License 1.1**, embutida no build.
 - Centro do mapa dos quizzes de continente: calculado a partir dos próprios países do quiz (centroide de cada país, pesos iguais). Nenhum dado novo.
+
+## Inclusão de Taiwan, Kosovo e Saara Ocidental (0.10.2)
+- Fonte dos países: `src/data/source/countries.json` (mledoze). Geometria: `world-atlas/countries-50m.json` (já usada).
+- Capitais: Taipei e Pristina vêm da `ne_10m_populated_places_simple.geojson` (Natural Earth). El Aaiún vem de Laayoune, ponto da Natural Earth, lido pelo código do Marrocos (`coordenadaDe`).
+- Nomes em português de Taipei (Taipé), Pristina e El Aaiún: do conhecimento do modelo, com exceção registrada no CLAUDE.md. **A revisar.**
+- Região: Taiwan e Kosovo não têm linha na divisão M49 (`m49-iso.csv`). Classificação manual em `build-world.mjs` e `build-study.mjs`: Taiwan = Ásia Oriental, Kosovo = Europa Meridional (agrupado em Europa Ocidental). Saara Ocidental já vem na M49 (África Setentrional). **A revisar.**

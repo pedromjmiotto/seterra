@@ -405,6 +405,27 @@
             "subregiaoM49": "Southern Europe"
           },
           {
+            "numerico": "",
+            "alpha2": "XK",
+            "alpha3": "UNK",
+            "nome": "Kosovo",
+            "apelidos": [
+              "República do Kosovo"
+            ],
+            "capitais": [
+              {
+                "nome": "Pristina",
+                "nomePt": "Pristina",
+                "lat": 42.66671,
+                "lon": 21.165984
+              }
+            ],
+            "bandeira": "xk",
+            "continente": "Europa",
+            "subregiao": "Europa Ocidental",
+            "subregiaoM49": "Southern Europe"
+          },
+          {
             "numerico": "428",
             "alpha2": "LV",
             "alpha3": "LVA",
@@ -1815,6 +1836,27 @@
             "subregiaoM49": "Eastern Asia"
           },
           {
+            "numerico": "158",
+            "alpha2": "TW",
+            "alpha3": "TWN",
+            "nome": "Ilha Formosa",
+            "apelidos": [
+              "República da China"
+            ],
+            "capitais": [
+              {
+                "nome": "Taipei",
+                "nomePt": "Taipé",
+                "lat": 25.035833,
+                "lon": 121.568333
+              }
+            ],
+            "bandeira": "tw",
+            "continente": "Ásia",
+            "subregiao": "Ásia Oriental",
+            "subregiaoM49": "Eastern Asia"
+          },
+          {
             "numerico": "392",
             "alpha2": "JP",
             "alpha3": "JPN",
@@ -2500,6 +2542,27 @@
             "continente": "África",
             "subregiao": "África (do centro ao norte)",
             "subregiaoM49": "Sub-Saharan Africa"
+          },
+          {
+            "numerico": "732",
+            "alpha2": "EH",
+            "alpha3": "ESH",
+            "nome": "Saara Ocidental",
+            "apelidos": [
+              "República Árabe Saharaui Democrática"
+            ],
+            "capitais": [
+              {
+                "nome": "El Aaiún",
+                "nomePt": "El Aaiún",
+                "lat": 27.149982,
+                "lon": -13.200006
+              }
+            ],
+            "bandeira": "eh",
+            "continente": "África",
+            "subregiao": "África (do centro ao norte)",
+            "subregiaoM49": "Northern Africa"
           },
           {
             "numerico": "678",

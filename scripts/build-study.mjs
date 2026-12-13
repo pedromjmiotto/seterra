@@ -11,6 +11,16 @@ const linhas = readFileSync('src/data/source/m49-iso.csv', 'utf8').split('\n').s
 const csv = linhas.map((l) => l.match(/("([^"]*)"|[^,]*)(,|$)/g).map((c) => c.replace(/,$/, '').replace(/^"|"$/g, '')))
 const cab = readFileSync('src/data/source/m49-iso.csv', 'utf8').split('\n')[0].split(',')
 const col = (n) => cab.indexOf(n)
+// Países fora da M49 (lukes): mesma classificação manual do build-world.mjs.
+for (const [nome, alpha2, alpha3, reg, sub] of [['Taiwan', 'TW', 'TWN', 'Asia', 'Eastern Asia'], ['Kosovo', 'XK', 'UNK', 'Europe', 'Southern Europe']]) {
+  const linha = cab.map(() => '')
+  linha[col('name')] = nome
+  linha[col('alpha-2')] = alpha2
+  linha[col('alpha-3')] = alpha3
+  linha[col('region')] = reg
+  linha[col('sub-region')] = sub
+  csv.push(linha)
+}
 
 // Continente (nome em português) → sub-regiões oficiais da ONU, com os nomes do arquivo M49.
 const GRUPOS = [

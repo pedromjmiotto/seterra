@@ -18,6 +18,10 @@ const CAPITAIS_OFICIAIS = {
   BDI: [{ ne: 'Gitega' }],
   AND: [{ ne: 'Andorra', nome: 'Andorra la Vella' }],
   PLW: [{ ne: 'Melekeok', nome: 'Ngerulmud', coordenadaDe: 'Melekeok' }],
+  // Saara Ocidental: a Natural Earth põe a capital sob Marrocos (ponto de Laayoune).
+  ESH: [{ ne: 'Laayoune', nome: 'El Aaiún', coordenadaDe: 'Laayoune', adm0: 'MAR' }],
+  // Kosovo: a Natural Earth usa o código KOS.
+  UNK: [{ ne: 'Pristina', adm0: 'KOS' }],
 }
 
 const SRC = 'src/data/source'
@@ -36,7 +40,9 @@ const m49 = new Map(
 )
 
 // Escopo: 193 membros da ONU + Vaticano + Palestina. mledoze marca o Vaticano como membro; ele não é.
-const escopo = paises.filter((p) => (p.unMember && p.cca3 !== 'VAT') || p.cca3 === 'VAT' || p.cca3 === 'PSE')
+// Incluídos fora da ONU: Taiwan, Saara Ocidental e Kosovo (pedido do usuário). Fonte: mledoze (countries.json).
+const NAO_MEMBROS_INCLUIDOS = ['TWN', 'ESH', 'UNK']
+const escopo = paises.filter((p) => (p.unMember && p.cca3 !== 'VAT') || p.cca3 === 'VAT' || p.cca3 === 'PSE' || NAO_MEMBROS_INCLUIDOS.includes(p.cca3))
 
 // Mapa M49 -> grupos pedidos. Sub-regiões M49 são a base; "Latin America and the Caribbean" usa a intermediária.
 function grupoDe(linha) {
@@ -74,6 +80,10 @@ function grupoDe(linha) {
 const ORDEM_CONTINENTE = ['Europa', 'Ásia', 'África', 'Américas', 'Oceania']
 const CONTINENTE = { Europe: 'Europa', Asia: 'Ásia', Africa: 'África', Americas: 'Américas', Oceania: 'Oceania' }
 
+// Sem linha na M49 (lukes): classificação manual, a revisar (ver DATA_SOURCES.md).
+m49.set('TWN', { region: 'Asia', 'sub-region': 'Eastern Asia', 'intermediate-region': '' })
+m49.set('UNK', { region: 'Europe', 'sub-region': 'Southern Europe', 'intermediate-region': '' })
+
 const itens = escopo.map((p) => {
   const linha = m49.get(p.cca3)
   if (!linha) throw new Error(`Sem M49 para ${p.cca3}`)
@@ -81,7 +91,7 @@ const itens = escopo.map((p) => {
     .filter((c) => c.featurecla === 'Admin-0 capital' && c.adm0_a3 === p.cca3 && !CAPITAL_EXCLUIDA.includes(c.name))
     .map((c) => ({ ne: c.name })))
     .map((o) => {
-      const c = cidades.find((x) => x.name === (o.coordenadaDe ?? o.ne) && x.adm0_a3 === p.cca3)
+      const c = cidades.find((x) => x.name === (o.coordenadaDe ?? o.ne) && x.adm0_a3 === (o.adm0 ?? p.cca3))
       const nome = o.nome ?? NOME_CORRIGIDO[o.ne] ?? o.ne
       return { nome, nomePt: CAPITAIS_PT[nome] ?? null, lat: c.latitude, lon: c.longitude }
     })
