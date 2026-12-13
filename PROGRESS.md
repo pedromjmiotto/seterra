@@ -120,3 +120,6 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 
 ## 0.28.1
 - A porcentagem do modo domínio conta só os acertos de primeira; os feitos depois de errar aparecem à parte. Registro antigo é substituído na próxima partida.
+
+## 0.28.2
+- Acerto depois de errar vale metade na porcentagem (ex.: 99 de primeira e 1 de segunda em 100 = 99,5%).

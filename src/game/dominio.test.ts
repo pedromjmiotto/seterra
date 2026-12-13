@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { aliasesCidades, fracaoDominio, opcoesNivel, variantesCidade, aliasesSemTipo, lerProgresso, registrarProgresso } from './dominio'
+import { aliasesCidades, fracaoDominio, opcoesNivel, variantesCidade, aliasesSemTipo, lerProgresso, registrarProgresso, fracao, porcento } from './dominio'
 import { indiceNomes, normalizar } from './typeMode'
 
 describe('opcoesNivel', () => {
@@ -49,5 +49,13 @@ describe('registrarProgresso', () => {
     jogar(40, 10)
     expect(lerProgresso('x', 0)).toMatchObject({ acertos: 47, depois: 3 })
     vi.unstubAllGlobals()
+  })
+})
+
+describe('porcentagem', () => {
+  it('acerto de segunda vale metade', () => {
+    expect(porcento(fracao({ acertos: 99, depois: 1, total: 100 }))).toBe('99,5%')
+    expect(porcento(fracao({ acertos: 47, depois: 3, total: 50 }))).toBe('97%')
+    expect(porcento(fracao({ acertos: 2999, depois: 0, total: 3000 }))).toBe('99,9%')
   })
 })

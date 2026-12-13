@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { GeoMap, type Dificuldade, type EstadoRegiao, type Enquadramento, type Ponto } from '../components/GeoMap'
 import type { Item } from '../data/geo'
 import { tocar } from './som'
+import { fracao, porcento } from './dominio'
 import { TEXTOS } from '../textos'
 import { alvoAtual, clicar, concluido, iniciarClicar, itensErrados, progresso, type EstadoClicar } from './clickMode'
 import { useAvisarSaida } from '../components/voltaAndroid'
@@ -179,7 +180,7 @@ export function ClickGame(props: ClickGameProps) {
           <p>
             {TEXTOS.tempo}: {formatarTempo(tempo)} · {TEXTOS.erros}: {estado.erros}
           </p>
-          <p>{TEXTOS.placar(contar(estado).primeira, contar(estado).depois)}</p>
+          <p className="clicar-pontos">{porcento(fracao({ ...contar(estado), acertos: contar(estado).primeira, total: ids.length }))}</p>
           {errados.length === 0 ? (
             <p>{TEXTOS.nenhumErro}</p>
           ) : (

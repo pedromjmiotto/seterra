@@ -10,7 +10,7 @@ import type { Item } from '../data/geo'
 import { nomeDoPais } from '../data/nomesPaises'
 import { nomeEstadoAmerica } from '../data/nomesEstadosAmerica'
 import { ClickGame } from '../game/ClickGame'
-import { aliasesCidades, aliasesSemTipo, corDominio, dominioEstado, lerProgresso, opcoesNivel, placarTexto, registrarProgresso } from '../game/dominio'
+import { aliasesCidades, aliasesSemTipo, corDominio, dominioEstado, lerProgresso, fracao, opcoesNivel, porcento, placarTexto, registrarProgresso } from '../game/dominio'
 import { registrarResposta } from '../game/leitner'
 import type { Modo } from '../game/recordes'
 import { registrarPartida } from '../game/estatisticas'
@@ -73,7 +73,7 @@ const porNome = (a: EstadoAm, b: EstadoAm) => nomeDe(a.id).localeCompare(nomeDe(
 const chavePais = (alpha2: string) => `estados:${alpha2}`
 function fracaoEstados(alpha2: string): number {
   const p = lerProgresso(chavePais(alpha2), 0)
-  return p && p.total > 0 ? p.acertos / p.total : 0
+  return p ? fracao(p) : 0
 }
 // País de uma unidade só não tem quiz dos estados: as cidades já vêm abertas.
 const desbloqueado = (alpha2: string) => POR_PAIS.get(alpha2)!.length < 2 || fracaoEstados(alpha2) >= LIMITE_DESBLOQUEIO
@@ -116,7 +116,7 @@ function progressoTexto(id: string, nivel: number): string {
   const p = lerProgresso(id, nivel)
   if (!p) return TEXTOS.semProgresso
   const melhor = p.melhorTempoMs === null ? '' : ` · ${TEXTOS.melhorTempo}: ${formatarTempo(p.melhorTempoMs)}`
-  return `${p.acertos}/${p.total}${p.depois ? ` (+${p.depois} ${TEXTOS.depoisDeErrar})` : ''}${melhor}`
+  return `${porcento(fracao(p))}${melhor}`
 }
 
 export function DominioAmerica({ regiao, paises, onVoltar, onEua }: DominioAmericaProps) {
@@ -157,12 +157,12 @@ export function DominioAmerica({ regiao, paises, onVoltar, onEua }: DominioAmeri
         <div className="grade-opcoes grade-paises">
           {comEua && (
             <button type="button" onClick={onEua}>
-              {nomeDoPais('US', 'Estados Unidos')} <small>— {Math.round(fracaoEua * 100)}%</small>
+              {nomeDoPais('US', 'Estados Unidos')} <small>— {porcento(fracaoEua)}</small>
             </button>
           )}
           {paisesOrdenados.map((a) => (
             <button key={a} type="button" onClick={() => setTela({ t: 'pais', pais: a })}>
-              {nomePais(a)} <small>— {Math.round(fracaoEstados(a) * 100)}%</small>
+              {nomePais(a)} <small>— {porcento(fracaoEstados(a))}</small>
             </button>
           ))}
         </div>
@@ -245,7 +245,7 @@ export function DominioAmerica({ regiao, paises, onVoltar, onEua }: DominioAmeri
         <div className="lista-botoes">
           {comCidades.map((e) => (
             <button key={e.id} type="button" onClick={() => setTela({ t: 'niveis', pais, id: e.id })}>
-              {nomeDe(e.id)} <small>— {Math.round(dominioEstado(e.id) * 100)}%</small>
+              {nomeDe(e.id)} <small>— {porcento(dominioEstado(e.id))}</small>
             </button>
           ))}
         </div>

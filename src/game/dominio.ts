@@ -1,5 +1,5 @@
 import { salvar } from './salvar'
-import { TEXTOS } from '../textos'
+import { IDIOMA } from '../textos'
 // Lógica pura e progresso do modo Domínio EUA. Progresso por estado e por nível fica no localStorage.
 export const NIVEIS = [5, 10, 20, 50]
 
@@ -24,9 +24,19 @@ export interface Progresso {
   melhorTempoMs: number | null
 }
 
-// Domínio de um estado: a melhor fração de acertos entre os níveis já jogados (0 a 1).
+// Fração do quiz: acerto de primeira vale 1, depois de errar vale meio.
+export function fracao(p: { acertos: number; depois?: number; total: number }): number {
+  return p.total > 0 ? (p.acertos + (p.depois ?? 0) / 2) / p.total : 0
+}
+
+// "99,5%": uma casa, arredondada para baixo para 100% só aparecer quando foi tudo de primeira.
+export function porcento(f: number): string {
+  return `${(Math.floor(f * 1000 + 1e-6) / 10).toLocaleString(IDIOMA)}%`
+}
+
+// Domínio de um estado: o melhor resultado entre os níveis já jogados (0 a 1).
 export function fracaoDominio(progressos: Progresso[]): number {
-  return progressos.reduce((m, p) => Math.max(m, p.total > 0 ? p.acertos / p.total : 0), 0)
+  return progressos.reduce((m, p) => Math.max(m, fracao(p)), 0)
 }
 
 const chave = (fips: string, nivel: number) => `seterra:dominio:${fips}:${nivel}`
@@ -53,8 +63,8 @@ export function registrarProgresso(
   try {
     const atual = lerProgresso(fips, nivel)
     const tempos = [atual?.melhorTempoMs, r.completo ? r.tempoMs : undefined].filter((t): t is number => t != null)
-    // A melhor partida é a de mais acertos de primeira. O registro antigo (inflado) é substituído.
-    const melhor = atual?.depois !== undefined && atual.acertos > r.acertos ? atual : r
+    // Fica a partida de maior pontuação. O registro antigo (inflado) é substituído.
+    const melhor = atual?.depois !== undefined && fracao(atual) > fracao(r) ? atual : r
     const novo: Progresso = {
       acertos: melhor.acertos,
       depois: melhor.depois ?? 0,
@@ -94,12 +104,9 @@ export function aliasesSemTipo(itens: { id: string; nome: string }[]): Record<st
   return Object.fromEntries(curtos.filter((c, i) => c.curto !== itens[i].nome && nomes.filter((n) => n === c.curto).length === 1).map((c) => [c.curto, c.id]))
 }
 
-// "— 94% (47 de primeira · 3 depois de errar)"
 export function placarTexto(id: string): string {
   const p = lerProgresso(id, 0)
-  if (!p || p.total <= 0) return '— 0%'
-  const detalhe = p.depois === undefined ? '' : ` (${TEXTOS.placar(p.acertos, p.depois)})`
-  return `— ${Math.round((p.acertos / p.total) * 100)}%${detalhe}`
+  return `— ${porcento(p ? fracao(p) : 0)}`
 }
 
 // Cor pelo domínio: cinza sem progresso, amarelo parcial, verde completo (azul no modo daltonismo).

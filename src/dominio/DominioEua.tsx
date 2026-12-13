@@ -4,7 +4,7 @@ import { GeoMap, type Ponto } from '../components/GeoMap'
 import { ANO_CIDADES, CIDADES_POR_FIPS } from '../data/cidadesEua'
 import type { Item } from '../data/geo'
 import { ClickGame } from '../game/ClickGame'
-import { aliasesCidades, corDominio, dominioEstado, lerProgresso, opcoesNivel, placarTexto, registrarProgresso } from '../game/dominio'
+import { aliasesCidades, corDominio, dominioEstado, lerProgresso, fracao, opcoesNivel, porcento, placarTexto, registrarProgresso } from '../game/dominio'
 import type { Modo } from '../game/recordes'
 import { registrarPartida } from '../game/estatisticas'
 import { formatarTempo } from '../game/tempo'
@@ -38,7 +38,7 @@ function progressoTexto(fips: string, nivel: number): string {
   const p = lerProgresso(fips, nivel)
   if (!p) return TEXTOS.semProgresso
   const melhor = p.melhorTempoMs === null ? '' : ` · ${TEXTOS.melhorTempo}: ${formatarTempo(p.melhorTempoMs)}`
-  return `${p.acertos}/${p.total}${p.depois ? ` (+${p.depois} ${TEXTOS.depoisDeErrar})` : ''}${melhor}`
+  return `${porcento(fracao(p))}${melhor}`
 }
 
 export function DominioEua({ estados, paises, onVoltar }: DominioEuaProps) {
@@ -59,8 +59,8 @@ export function DominioEua({ estados, paises, onVoltar }: DominioEuaProps) {
 
   if (tela.t === 'pais') {
     const p = lerProgresso(CHAVE_ESTADOS, 0)
-    const fracao = p && p.total > 0 ? p.acertos / p.total : 0
-    const libera = fracao >= LIMITE_DESBLOQUEIO
+    const pontos = p ? fracao(p) : 0
+    const libera = pontos >= LIMITE_DESBLOQUEIO
     return (
       <section className="dominio">
         <CabecalhoTela titulo={TEXTOS.dominioEua} icone="🗺️" onVoltar={onVoltar} />
@@ -114,7 +114,7 @@ export function DominioEua({ estados, paises, onVoltar }: DominioEuaProps) {
         <div className="grade-opcoes grade-paises">
           {ordenados.map((e) => (
             <button key={e.id} type="button" onClick={() => setTela({ t: 'niveis', fips: e.id })}>
-              {e.properties.name} <small>— {Math.round(dominioEstado(e.id) * 100)}%</small>
+              {e.properties.name} <small>— {porcento(dominioEstado(e.id))}</small>
             </button>
           ))}
         </div>
