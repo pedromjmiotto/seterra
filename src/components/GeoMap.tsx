@@ -168,6 +168,11 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
       const x = ajustarVolta(t.x, periodoRef.current, k)
       gRef.current?.setAttribute('transform', `translate(${x} ${t.y}) scale(${k})`)
       gRef.current?.style.setProperty('--k', String(k))
+      // Unidades do desenho que valem 1 px da tela: pontos e nomes têm o mesmo tamanho em qualquer aparelho.
+      const tela = svgRef.current?.getBoundingClientRect()
+      const vb = svgRef.current?.viewBox.baseVal
+      const escala = tela && vb ? Math.min(tela.width / vb.width, tela.height / vb.height) : 0
+      if (escala > 0) gRef.current?.style.setProperty('--px', String(1 / (escala * k)))
       // Cópia do mundo só é desenhada se cai na tela: fora dela, some do DOM de desenho.
       const [a, b] = faixaRef.current
       const esq = -x / k
@@ -175,7 +180,7 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
       const P = periodoRef.current
       COPIAS.forEach((j, i) => {
         const el = copiasRef.current[i]
-        if (el) el.style.display = b + j * P >= esq && a + j * P <= dir ? '' : 'none'
+        if (el) el.style.display = P === 0 || (b + j * P >= esq && a + j * P <= dir) ? '' : 'none'
       })
     }
     const svg = select(svgRef.current)
@@ -203,7 +208,10 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
     // Antes de qualquer gesto, já esconde as cópias que estão fora da tela (sem isso, parado pinta as 4 cópias).
     pendente = { k: 1, x: 0, y: 0 }
     aplicar()
+    const observador = new ResizeObserver(() => aplicar())
+    observador.observe(svgRef.current)
     return () => {
+      observador.disconnect()
       svg.on('.zoom', null)
     }
   }, [])
@@ -295,18 +303,18 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
             <circle key={`a-${a.id}`} cx={a.cx} cy={a.cy} className={`regiao alvo ${classe(a.id)}`} onClick={() => clicar(a.id)} />
           ))}
           {pontosXY.map((p, n) => (
-            <circle key={`p-${p.id}`} {...teclado(p.id, regioes.length + n, true)} cx={p.cx} cy={p.cy} className={`regiao ponto ${classe(p.id)}`} onClick={() => clicar(p.id)} />
+            <circle key={`p-${p.id}`} data-id={p.id} {...teclado(p.id, regioes.length + n, true)} cx={p.cx} cy={p.cy} className={`regiao ponto ${classe(p.id)}`} onClick={() => clicar(p.id)} />
           ))}
           {/* Nome só depois do acerto (cidades) e no alvo revelado. Nunca no hover, para não entregar a resposta. */}
           {pontosXY
             .filter((p) => dificuldade !== 'sem-pistas' && (estados[p.id] === 'correto' || estados[p.id] === 'parcial'))
             .map((p) => (
-              <text key={`t-${p.id}`} x={p.cx} y={p.cy} className="rotulo rotulo-cidade">
+              <text key={`t-${p.id}`} x={p.cx} y={p.cy} className="rotulo-mapa rotulo-cidade">
                 {p.nome}
               </text>
             ))}
           {rotulo && (
-            <text x={rotulo.x} y={rotulo.y} className="rotulo rotulo-revelado" textAnchor="middle">
+            <text x={rotulo.x} y={rotulo.y} className="rotulo-mapa rotulo-revelado" textAnchor="middle">
               {rotulo.nome}
             </text>
           )}

@@ -66,3 +66,8 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Domínio América carrega um país por vez; publicação só depois de `npm run check`; ferramentas de medição fora do app publicado.
 - `npm run versao`, `npm run apk`, testes das telas (jsdom), README atualizado, .exe gerado.
 - Pendente de autorização: apagar arquivos antigos (item 49).
+
+## 0.20.1 — cidades no celular e Havaí
+- Bolinhas e nomes das cidades com tamanho em pixels da tela; nome não herda mais o estilo das estatísticas; hover só com mouse.
+- Havaí: 50 cidades (GeoNames) e ilhas visíveis no quiz.
+- Os 431 quizzes de cidades dos dois modos Domínio jogados até o fim em tela de celular.

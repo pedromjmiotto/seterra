@@ -48,6 +48,23 @@ for (const [fips, lista] of porEstado) {
   const nomeEstado = estados.get(fips)
   writeFileSync(`${SAIDA}/${slug(nomeEstado)}.json`, JSON.stringify({ estado: nomeEstado, fips, fonte: { gazetteer: `Census Gazetteer ${ANO} (lugares)`, populacao: `Census Bureau, estimativas de população ${ANO} (sub-est${ANO})`, ano: ANO, licenca: 'domínio público (EUA)' }, cidades }, null, 2) + '\n')
 }
+// Estado sem município incorporado (Havaí): localidades do GeoNames (CC BY 4.0), sem bairros nem agrupamentos.
+for (const [fips, lista] of porEstado) {
+  if (lista.length > 0) continue
+  const sigla = { 15: 'HI' }[fips]
+  if (!sigla) throw new Error(`estado ${fips} sem cidades`)
+  const vistos = new Set()
+  const cidades = readFileSync('src/data/source/geonames-cities500.txt', 'utf8').split('\n').map((l) => l.split('\t'))
+    .filter((c) => c[8] === 'US' && c[10] === sigla && ['PPL', 'PPLA', 'PPLA2'].includes(c[7]) && !/[\/]| - |Base|Barracks|Wheeler/.test(c[2]))
+    .map((c) => ({ nome: c[2].replace(/['`]/g, ''), populacao: +c[14], lat: +c[4], lon: +c[5] }))
+    .sort((a, b) => b.populacao - a.populacao || a.nome.localeCompare(b.nome))
+    .filter((c) => !vistos.has(c.nome) && vistos.add(c.nome))
+    .slice(0, TOP)
+    .map((c, i) => ({ posicao: i + 1, ...c, ano: ANO }))
+  const nomeEstado = estados.get(fips)
+  writeFileSync(`${SAIDA}/${slug(nomeEstado)}.json`, JSON.stringify({ estado: nomeEstado, fips, fonte: { gazetteer: 'GeoNames cities500', populacao: 'GeoNames', ano: ANO, licenca: 'CC BY 4.0' }, cidades }, null, 2) + '\n')
+}
+
 console.log('Cidades especiais para conferir:')
 for (const l of conferir) console.log('  ' + l)
 console.log(`Lugares sem estimativa (excluídos): ${semPop.length}`)

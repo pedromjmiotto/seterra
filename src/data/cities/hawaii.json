@@ -2,10 +2,411 @@
   "estado": "Hawaii",
   "fips": "15",
   "fonte": {
-    "gazetteer": "Census Gazetteer 2024 (lugares)",
-    "populacao": "Census Bureau, estimativas de população 2024 (sub-est2024)",
+    "gazetteer": "GeoNames cities500",
+    "populacao": "GeoNames",
     "ano": 2024,
-    "licenca": "domínio público (EUA)"
+    "licenca": "CC BY 4.0"
   },
-  "cidades": []
+  "cidades": [
+    {
+      "posicao": 1,
+      "nome": "Honolulu",
+      "populacao": 350964,
+      "lat": 21.30694,
+      "lon": -157.85833,
+      "ano": 2024
+    },
+    {
+      "posicao": 2,
+      "nome": "East Honolulu",
+      "populacao": 49914,
+      "lat": 21.28906,
+      "lon": -157.71734,
+      "ano": 2024
+    },
+    {
+      "posicao": 3,
+      "nome": "Pearl City",
+      "populacao": 47698,
+      "lat": 21.39734,
+      "lon": -157.97516,
+      "ano": 2024
+    },
+    {
+      "posicao": 4,
+      "nome": "Hilo",
+      "populacao": 43263,
+      "lat": 19.72991,
+      "lon": -155.09073,
+      "ano": 2024
+    },
+    {
+      "posicao": 5,
+      "nome": "Kailua",
+      "populacao": 38635,
+      "lat": 21.40241,
+      "lon": -157.74054,
+      "ano": 2024
+    },
+    {
+      "posicao": 6,
+      "nome": "Waipahu",
+      "populacao": 38216,
+      "lat": 21.38667,
+      "lon": -158.00917,
+      "ano": 2024
+    },
+    {
+      "posicao": 7,
+      "nome": "Kaneohe",
+      "populacao": 34597,
+      "lat": 21.39994,
+      "lon": -157.79895,
+      "ano": 2024
+    },
+    {
+      "posicao": 8,
+      "nome": "Mililani Town",
+      "populacao": 27629,
+      "lat": 21.4504,
+      "lon": -158.01503,
+      "ano": 2024
+    },
+    {
+      "posicao": 9,
+      "nome": "Kahului",
+      "populacao": 26337,
+      "lat": 20.88933,
+      "lon": -156.47293,
+      "ano": 2024
+    },
+    {
+      "posicao": 10,
+      "nome": "Manoa",
+      "populacao": 23343,
+      "lat": 21.31608,
+      "lon": -157.80423,
+      "ano": 2024
+    },
+    {
+      "posicao": 11,
+      "nome": "Ewa Gentry",
+      "populacao": 22690,
+      "lat": 21.33999,
+      "lon": -158.03039,
+      "ano": 2024
+    },
+    {
+      "posicao": 12,
+      "nome": "Mililani Mauka",
+      "populacao": 21075,
+      "lat": 21.47793,
+      "lon": -157.99452,
+      "ano": 2024
+    },
+    {
+      "posicao": 13,
+      "nome": "Kihei",
+      "populacao": 20881,
+      "lat": 20.76462,
+      "lon": -156.44578,
+      "ano": 2024
+    },
+    {
+      "posicao": 14,
+      "nome": "Kalihi Valley",
+      "populacao": 20647,
+      "lat": 21.36373,
+      "lon": -157.84294,
+      "ano": 2024
+    },
+    {
+      "posicao": 15,
+      "nome": "Waikiki",
+      "populacao": 19862,
+      "lat": 21.2855,
+      "lon": -157.83594,
+      "ano": 2024
+    },
+    {
+      "posicao": 16,
+      "nome": "Niu Valley",
+      "populacao": 19250,
+      "lat": 21.2843,
+      "lon": -157.73706,
+      "ano": 2024
+    },
+    {
+      "posicao": 17,
+      "nome": "Makakilo",
+      "populacao": 18248,
+      "lat": 21.35237,
+      "lon": -158.08655,
+      "ano": 2024
+    },
+    {
+      "posicao": 18,
+      "nome": "Wahiawa",
+      "populacao": 17821,
+      "lat": 21.50279,
+      "lon": -158.02464,
+      "ano": 2024
+    },
+    {
+      "posicao": 19,
+      "nome": "Ewa Beach",
+      "populacao": 16415,
+      "lat": 21.31556,
+      "lon": -158.00722,
+      "ano": 2024
+    },
+    {
+      "posicao": 20,
+      "nome": "Kapolei Villages",
+      "populacao": 15408,
+      "lat": 21.33596,
+      "lon": -158.067,
+      "ano": 2024
+    },
+    {
+      "posicao": 21,
+      "nome": "Makakilo City",
+      "populacao": 15383,
+      "lat": 21.34694,
+      "lon": -158.08583,
+      "ano": 2024
+    },
+    {
+      "posicao": 22,
+      "nome": "Wailuku",
+      "populacao": 15313,
+      "lat": 20.89133,
+      "lon": -156.50604,
+      "ano": 2024
+    },
+    {
+      "posicao": 23,
+      "nome": "Kapolei",
+      "populacao": 15186,
+      "lat": 21.33555,
+      "lon": -158.0582,
+      "ano": 2024
+    },
+    {
+      "posicao": 24,
+      "nome": "Royal Kunia",
+      "populacao": 14525,
+      "lat": 21.39392,
+      "lon": -158.0267,
+      "ano": 2024
+    },
+    {
+      "posicao": 25,
+      "nome": "Halawa",
+      "populacao": 14014,
+      "lat": 21.37944,
+      "lon": -157.92167,
+      "ano": 2024
+    },
+    {
+      "posicao": 26,
+      "nome": "Waimalu",
+      "populacao": 13730,
+      "lat": 21.38955,
+      "lon": -157.93882,
+      "ano": 2024
+    },
+    {
+      "posicao": 27,
+      "nome": "Halawa Heights",
+      "populacao": 13408,
+      "lat": 21.37848,
+      "lon": -157.91388,
+      "ano": 2024
+    },
+    {
+      "posicao": 28,
+      "nome": "Waianae",
+      "populacao": 13177,
+      "lat": 21.43785,
+      "lon": -158.18555,
+      "ano": 2024
+    },
+    {
+      "posicao": 29,
+      "nome": "Nanakuli",
+      "populacao": 12666,
+      "lat": 21.39362,
+      "lon": -158.15429,
+      "ano": 2024
+    },
+    {
+      "posicao": 30,
+      "nome": "Palolo",
+      "populacao": 12620,
+      "lat": 21.3128,
+      "lon": -157.78041,
+      "ano": 2024
+    },
+    {
+      "posicao": 31,
+      "nome": "Kailua-Kona",
+      "populacao": 11975,
+      "lat": 19.64016,
+      "lon": -155.99912,
+      "ano": 2024
+    },
+    {
+      "posicao": 32,
+      "nome": "Lahaina",
+      "populacao": 11704,
+      "lat": 20.87526,
+      "lon": -156.67982,
+      "ano": 2024
+    },
+    {
+      "posicao": 33,
+      "nome": "Waipio",
+      "populacao": 11674,
+      "lat": 21.41823,
+      "lon": -157.99906,
+      "ano": 2024
+    },
+    {
+      "posicao": 34,
+      "nome": "Hawaiian Paradise Park",
+      "populacao": 11404,
+      "lat": 19.59333,
+      "lon": -154.97306,
+      "ano": 2024
+    },
+    {
+      "posicao": 35,
+      "nome": "Village Park",
+      "populacao": 11099,
+      "lat": 21.39806,
+      "lon": -158.03028,
+      "ano": 2024
+    },
+    {
+      "posicao": 36,
+      "nome": "Kapaa",
+      "populacao": 10699,
+      "lat": 22.07521,
+      "lon": -159.31895,
+      "ano": 2024
+    },
+    {
+      "posicao": 37,
+      "nome": "Kalaoa",
+      "populacao": 9644,
+      "lat": 19.72861,
+      "lon": -155.98167,
+      "ano": 2024
+    },
+    {
+      "posicao": 38,
+      "nome": "Maili",
+      "populacao": 9488,
+      "lat": 21.41629,
+      "lon": -158.17531,
+      "ano": 2024
+    },
+    {
+      "posicao": 39,
+      "nome": "Moanalua",
+      "populacao": 9461,
+      "lat": 21.36777,
+      "lon": -157.89113,
+      "ano": 2024
+    },
+    {
+      "posicao": 40,
+      "nome": "Aiea",
+      "populacao": 9338,
+      "lat": 21.38222,
+      "lon": -157.93361,
+      "ano": 2024
+    },
+    {
+      "posicao": 41,
+      "nome": "Haiku-Pauwela",
+      "populacao": 9245,
+      "lat": 20.92187,
+      "lon": -156.30508,
+      "ano": 2024
+    },
+    {
+      "posicao": 42,
+      "nome": "Waimea",
+      "populacao": 9212,
+      "lat": 20.02323,
+      "lon": -155.67288,
+      "ano": 2024
+    },
+    {
+      "posicao": 43,
+      "nome": "Waihee-Waiehu",
+      "populacao": 8841,
+      "lat": 20.93022,
+      "lon": -156.50458,
+      "ano": 2024
+    },
+    {
+      "posicao": 44,
+      "nome": "Ahuimanu",
+      "populacao": 8810,
+      "lat": 21.44472,
+      "lon": -157.83778,
+      "ano": 2024
+    },
+    {
+      "posicao": 45,
+      "nome": "Haiku",
+      "populacao": 8694,
+      "lat": 20.91547,
+      "lon": -156.32185,
+      "ano": 2024
+    },
+    {
+      "posicao": 46,
+      "nome": "Holualoa",
+      "populacao": 8538,
+      "lat": 19.61979,
+      "lon": -155.94831,
+      "ano": 2024
+    },
+    {
+      "posicao": 47,
+      "nome": "Ocean Pointe",
+      "populacao": 8361,
+      "lat": 21.31066,
+      "lon": -158.03638,
+      "ano": 2024
+    },
+    {
+      "posicao": 48,
+      "nome": "Makaha",
+      "populacao": 8278,
+      "lat": 21.46627,
+      "lon": -158.21037,
+      "ano": 2024
+    },
+    {
+      "posicao": 49,
+      "nome": "Pukalani",
+      "populacao": 7574,
+      "lat": 20.83667,
+      "lon": -156.33667,
+      "ano": 2024
+    },
+    {
+      "posicao": 50,
+      "nome": "Napili-Honokowai",
+      "populacao": 7261,
+      "lat": 20.97533,
+      "lon": -156.67826,
+      "ano": 2024
+    }
+  ]
 }

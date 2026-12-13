@@ -47,7 +47,8 @@ export function DominioEua({ estados, paises, onVoltar }: DominioEuaProps) {
   for (const e of estados) {
     cores[e.id] = corDominio(dominioEstado(e.id))
   }
-  const rodape = <p className="dominio-rodape">{TEXTOS.fonteCidades(ANO_CIDADES)}</p>
+  // As cidades do Havaí vêm do GeoNames.
+  const rodape = <p className="dominio-rodape">{tela.t !== 'estados' && tela.fips === '15' ? TEXTOS.fonteCidadesGeoNames : TEXTOS.fonteCidades(ANO_CIDADES)}</p>
 
   if (tela.t === 'estados') {
     return (

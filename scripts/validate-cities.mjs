@@ -13,6 +13,7 @@ for (const arq of readdirSync('src/data/cities')) {
   const dados = JSON.parse(readFileSync(`src/data/cities/${arq}`, 'utf8'))
   const forma = porFips.get(dados.fips)
   const nomes = new Set()
+  if (dados.cidades.length === 0) erros.push(`${dados.estado}: nenhuma cidade`)
   for (const c of dados.cidades) {
     if (!geoContains(forma, [c.lon, c.lat])) {
       const chave = `${dados.estado}: ${c.nome}`

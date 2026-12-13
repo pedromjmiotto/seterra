@@ -160,3 +160,6 @@ Pendências de dados do mundo (ver `REVISAO_MUNDO.md`):
 
 ## Domínio América dividido por país (0.20.0)
 - `scripts/build-estados-america.mjs` passa a gravar `src/data/estadosAmerica/<país>.json` e `src/data/estadosAmericaPaises.json`. Mesmas fontes.
+
+## Cidades do Havaí (0.20.1)
+- O Havaí não tem município incorporado no Census, então suas 50 cidades vêm de `src/data/source/geonames-cities500.txt` (GeoNames, CC BY 4.0), gerado por `scripts/build-cities.mjs`.

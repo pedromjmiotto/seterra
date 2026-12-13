@@ -26,9 +26,12 @@
 }
 
 /* Hover só destaca quando o nível de dificuldade permite (ver sem-pistas). */
-.regiao:hover {
-  stroke: var(--mapa-traco);
-  stroke-width: 1px;
+/* Só com mouse: no toque o hover fica "preso" na região tocada. */
+@media (hover: hover) {
+  .regiao:hover {
+    stroke: var(--mapa-traco);
+    stroke-width: 1px;
+  }
 }
 
 /* Alvo de clique invisível: só para tocar em país pequeno. */
@@ -40,7 +43,7 @@
 
 /* Tamanhos que acompanham o zoom: --k é definido pelo GeoMap a cada quadro, sem re-render. */
 .ponto {
-  r: calc(4px / sqrt(var(--k, 1)));
+  r: calc(5px * var(--px, 1) * sqrt(var(--k, 1)));
   cursor: pointer;
 }
 
@@ -130,23 +133,25 @@
   pointer-events: none;
 }
 
-.rotulo {
+.rotulo-mapa {
   fill: var(--cor-texto);
   stroke: var(--cor-fundo);
-  stroke-width: calc(3px / var(--k, 1));
+  stroke-width: calc(3px * var(--px, 1));
   paint-order: stroke;
   pointer-events: none;
   font-family: var(--fonte);
 }
 
 .rotulo-cidade {
-  font-size: calc(11px / var(--k, 1));
-  translate: calc(6px / var(--k, 1)) calc(-6px / var(--k, 1));
+  font-size: calc(13px * var(--px, 1));
+  font-weight: 700;
+  translate: calc(7px * var(--px, 1)) calc(-7px * var(--px, 1));
 }
 
 .rotulo-revelado {
-  font-size: calc(11px / var(--k, 1));
-  translate: 0 calc(-14px / var(--k, 1));
+  font-size: calc(14px * var(--px, 1));
+  font-weight: 700;
+  translate: 0 calc(-14px * var(--px, 1));
 }
 
 /* Círculo de toque dos países pequenos: invisível mesmo com o modo sem fronteiras. */
