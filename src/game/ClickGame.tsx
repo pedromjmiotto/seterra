@@ -81,9 +81,12 @@ export function ClickGame(props: ClickGameProps) {
     setPiscando(null)
   }
 
-  const aoClicarRef = useRef<(id: string) => void>(() => {})
-  function aoClicar(id: string) {
+  const aoClicarRef = useRef<(id: string, sob?: string[]) => void>(() => {})
+  function aoClicar(tocado: string, sob?: string[]) {
     if (terminou) return
+    // Cidade certa escondida sob o ponto tocado conta como tocada.
+    const certo = alvoAtual(estado)
+    const id = certo && sob?.includes(certo) ? certo : tocado
     const { estado: novo, resultado } = clicar(estado, id)
     if (resultado === 'fim' || resultado === 'ignorado') return
     // Acertou de primeira só se não houve erro no item.
@@ -125,7 +128,7 @@ export function ClickGame(props: ClickGameProps) {
     aoClicarRef.current = aoClicar
   })
   // Função estável: o mapa não é redesenhado só porque o cronômetro mudou.
-  const clicarMapa = useCallback((id: string) => aoClicarRef.current(id), [])
+  const clicarMapa = useCallback((id: string, sob?: string[]) => aoClicarRef.current(id, sob), [])
 
   return (
     <section className="clicar">

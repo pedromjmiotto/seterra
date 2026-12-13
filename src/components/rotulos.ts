@@ -1,0 +1,75 @@
+// Posição dos nomes das cidades no mapa, em px da tela: ao lado do ponto, sem sair do mapa nem cobrir outro nome.
+export interface Caixa {
+  x: number
+  y: number
+  w: number
+  h: number
+}
+
+const FOLGA = 7
+
+const cruza = (a: Caixa, b: Caixa) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h
+
+// Tenta direita-acima, esquerda-acima, direita-abaixo e esquerda-abaixo. Sem lugar livre: null.
+export function lugarDoRotulo(ponto: { x: number; y: number }, w: number, h: number, mapa: Caixa, ocupadas: Caixa[]) {
+  for (const [dir, baixo] of [[1, 0], [-1, 0], [1, 1], [-1, 1]]) {
+    const caixa = { x: dir > 0 ? ponto.x + FOLGA : ponto.x - FOLGA - w, y: baixo ? ponto.y + FOLGA : ponto.y - FOLGA - h, w, h }
+    const dentro = caixa.x >= mapa.x && caixa.x + w <= mapa.x + mapa.w && caixa.y >= mapa.y && caixa.y + h <= mapa.y + mapa.h
+    if (dentro && !ocupadas.some((o) => cruza(o, caixa))) {
+      return { caixa, dx: dir * FOLGA, dy: baixo ? FOLGA + h * 0.8 : -FOLGA, ancora: dir > 0 ? 'start' : 'end' }
+    }
+  }
+  return null
+}
+
+// Aplica no SVG já desenhado. --px (unidades do desenho por px da tela) é definido pelo GeoMap.
+export function arrumarRotulos(svg: SVGSVGElement) {
+  const g = svg.querySelector('g')
+  const px = Number(g?.style.getPropertyValue('--px')) || 1
+  const r = svg.getBoundingClientRect()
+  const mapa = { x: r.left, y: r.top, w: r.width, h: r.height }
+  const naTela = (x: number, y: number) => x >= mapa.x && x <= mapa.x + mapa.w && y >= mapa.y && y <= mapa.y + mapa.h
+  const ocupadas: Caixa[] = []
+
+  // O alvo revelado (nome centralizado) tem prioridade e só é empurrado para dentro do mapa.
+  const revelado = svg.querySelector<SVGTextElement>('.rotulo-revelado')
+  if (revelado) {
+    revelado.style.translate = ''
+    const c = revelado.getBoundingClientRect()
+    let dx = 0
+    if (naTela(c.left + c.width / 2, c.top + c.height / 2)) {
+      dx = Math.max(0, mapa.x - c.left) - Math.max(0, c.right - mapa.x - mapa.w)
+      if (dx) revelado.style.translate = `${dx * px}px ${-14 * px}px`
+    }
+    ocupadas.push({ x: c.left + dx, y: c.top, w: c.width, h: c.height })
+  }
+
+  const pontos = new Map([...svg.querySelectorAll<SVGCircleElement>('circle.ponto')].map((c) => [c.dataset.id, c]))
+  for (const texto of svg.querySelectorAll<SVGTextElement>('.rotulo-cidade')) {
+    texto.style.visibility = ''
+    const c = pontos.get(texto.dataset.id)?.getBoundingClientRect()
+    if (!c) continue
+    const centro = { x: c.left + c.width / 2, y: c.top + c.height / 2 }
+    if (!naTela(centro.x, centro.y)) continue
+    const t = texto.getBoundingClientRect()
+    const lugar = lugarDoRotulo(centro, t.width, t.height, mapa, ocupadas)
+    if (!lugar) {
+      texto.style.visibility = 'hidden'
+      continue
+    }
+    ocupadas.push(lugar.caixa)
+    texto.style.textAnchor = lugar.ancora
+    texto.style.translate = `${lugar.dx * px}px ${lugar.dy * px}px`
+  }
+}
+
+// Ids dos pontos que o ponto tocado cobre (centro dentro dele): sem isso, a cidade de baixo não dá para tocar.
+export function pontosSob(tocado: SVGElement): string[] {
+  const t = tocado.getBoundingClientRect()
+  return [...(tocado.ownerSVGElement?.querySelectorAll<SVGCircleElement>('circle.ponto') ?? [])]
+    .filter((c) => {
+      const r = c.getBoundingClientRect()
+      return Math.hypot(r.left - t.left, r.top - t.top) < t.width * 0.6
+    })
+    .map((c) => c.dataset.id!)
+}

@@ -1,11 +1,12 @@
 import { memo, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
 import { geoPath } from 'd3-geo'
 import { select } from 'd3-selection'
-import { zoom, zoomIdentity, type ZoomBehavior } from 'd3-zoom'
+import { zoom, zoomIdentity, zoomTransform, type ZoomBehavior } from 'd3-zoom'
 import type { Item } from '../data/geo'
 import { TEXTOS } from '../textos'
 import { ajustarVolta, ALTURA, enquadrarMapa, FIPS_HAVAI, LARGURA } from './mapaGeometria'
 import { geometriasLeves } from './mapaLeve'
+import { arrumarRotulos, pontosSob } from './rotulos'
 import './GeoMap.css'
 
 // 'parcial': acertou depois de errar. 'piscar': alvo revelado após 3 erros, pisca até ser clicado.
@@ -46,7 +47,8 @@ interface GeoMapProps {
   telaCheia?: boolean
   // Id cujo nome aparece na frente da região (alvo revelado).
   mostrarNome?: string
-  onClique?: (id: string) => void
+  // `sob`: pontos cobertos pelo ponto tocado.
+  onClique?: (id: string, sob?: string[]) => void
 }
 
 // Só redesenha quando os dados ou o estado das regiões mudam; o cronômetro do jogo não força nova geometria.
@@ -182,6 +184,7 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
         const el = copiasRef.current[i]
         if (el) el.style.display = P === 0 || (b + j * P >= esq && a + j * P <= dir) ? '' : 'none'
       })
+      if (svgRef.current) arrumarRotulos(svgRef.current)
     }
     const svg = select(svgRef.current)
     const comportamento = zoom<SVGSVGElement, unknown>()
@@ -242,10 +245,29 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
     select(svgRef.current).call(zoomRef.current.transform, inicialRef.current)
   }, [enquadramento, limites, vbW, vbH, faixaV, foco])
 
-  function clicar(id: string) {
+  useEffect(() => {
+    if (svgRef.current) arrumarRotulos(svgRef.current)
+  }, [estados, rotulo, pontosXY])
+
+  // Alvo revelado fora da tela (mapa aproximado): leva o mapa até ele.
+  useEffect(() => {
+    const svg = svgRef.current
+    if (!rotulo || !svg || !zoomRef.current) return
+    const t = zoomTransform(svg)
+    const P = periodoRef.current
+    const x = ajustarVolta(t.x, P, t.k)
+    const sy = rotulo.y * t.k + t.y
+    const visivel = sy > vbH * 0.05 && sy < vbH * 0.95 && COPIAS.some((j) => {
+      const sx = (rotulo.x + j * P) * t.k + x
+      return sx > vbW * 0.05 && sx < vbW * 0.95
+    })
+    if (!visivel) select(svg).call(zoomRef.current.translateTo, rotulo.x, rotulo.y)
+  }, [rotulo, vbW, vbH])
+
+  function clicar(id: string, sob?: string[]) {
     // Um arraste termina em clique no navegador; ignora para não marcar sem querer.
     if (arrastou.current) return
-    onClique?.(id)
+    onClique?.(id, sob)
   }
 
   // Botões de zoom: aproximar, afastar e voltar ao enquadramento inicial.
@@ -302,14 +324,18 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
           {alvos.map((a) => (
             <circle key={`a-${a.id}`} cx={a.cx} cy={a.cy} className={`regiao alvo ${classe(a.id)}`} onClick={() => clicar(a.id)} />
           ))}
-          {pontosXY.map((p, n) => (
-            <circle key={`p-${p.id}`} data-id={p.id} {...teclado(p.id, regioes.length + n, true)} cx={p.cx} cy={p.cy} className={`regiao ponto ${classe(p.id)}`} onClick={() => clicar(p.id)} />
+          {/* O alvo que pisca é desenhado por último, por cima dos vizinhos. */}
+          {pontosXY
+            .map((p, n) => [p, n] as const)
+            .sort(([a], [b]) => Number(estados[a.id] === 'piscar') - Number(estados[b.id] === 'piscar'))
+            .map(([p, n]) => (
+            <circle key={`p-${p.id}`} data-id={p.id} {...teclado(p.id, regioes.length + n, true)} cx={p.cx} cy={p.cy} className={`regiao ponto ${classe(p.id)}`} onClick={(e) => clicar(p.id, pontosSob(e.currentTarget))} />
           ))}
           {/* Nome só depois do acerto (cidades) e no alvo revelado. Nunca no hover, para não entregar a resposta. */}
           {pontosXY
             .filter((p) => dificuldade !== 'sem-pistas' && (estados[p.id] === 'correto' || estados[p.id] === 'parcial'))
             .map((p) => (
-              <text key={`t-${p.id}`} x={p.cx} y={p.cy} className="rotulo-mapa rotulo-cidade">
+              <text key={`t-${p.id}`} data-id={p.id} x={p.cx} y={p.cy} className="rotulo-mapa rotulo-cidade">
                 {p.nome}
               </text>
             ))}

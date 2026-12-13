@@ -82,3 +82,8 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 ## 0.22.0 — tela de mapas
 - Seletor Modo treino / Modo domínio no topo; quizzes na ordem Mundo, Américas, Europa, África, Ásia, Oceania, Estados dos EUA.
 - PLANO_100.md com as próximas 100 coisas.
+
+## 0.22.1 (PLANO_100, itens 1 a 4)
+- Alvo que pisca fora da tela: o mapa vai até ele.
+- Cidade coberta por outra bolinha: tocar em cima conta.
+- Nomes de cidades não se sobrepõem nem saem da tela; sem espaço, o nome fica oculto até aproximar.
