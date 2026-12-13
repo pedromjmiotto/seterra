@@ -4,6 +4,7 @@ import mundo from './world.json'
 import enquadramentos from './enquadramentos.json'
 import semGeometria from './semGeometria.json'
 import type { Ponto } from '../components/GeoMap'
+import { nomeDoPais } from './nomesPaises'
 
 export interface QuizMundo {
   id: string
@@ -82,7 +83,7 @@ export const CONTINENTES: Continente[] = ORDEM_CONTINENTES.map((nome) => {
 export function pontosDe(q: QuizMundo): Ponto[] {
   return SEM_FORMA.filter((p) => q.itens.includes(p.alpha2)).map((p) => ({
     id: p.alpha2,
-    nome: p.nome,
+    nome: nomeDoPais(p.alpha2, p.nome),
     lon: p.capital.lon,
     lat: p.capital.lat,
   }))

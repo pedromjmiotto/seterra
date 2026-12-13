@@ -22,7 +22,7 @@ import { formatarTempo } from './game/tempo'
 import type { Dificuldade, Enquadramento, Ponto } from './components/GeoMap'
 import { TEXTOS } from './textos'
 import { aplicarConfig, lerConfig, salvarConfig, type Config, type Tema } from './config'
-import { ALIASES } from './data/aliases'
+import { aliasesDe } from './data/aliases'
 import { IDIOMAS, TEXTOS as T, type Idioma } from './i18n/idiomas'
 import pacote from '../package.json'
 import type { TipoSessao } from './game/perguntas'
@@ -308,7 +308,7 @@ function Jogo() {
             ) : (
               <TypeGame
                 key={`d-${tela.quizId}`}
-                aliases={idioma === 'pt' && !info.estados ? ALIASES : {}}
+                aliases={info.estados ? {} : aliasesDe(idioma)}
                 features={features}
                 enquadramento={enquadramento}
                 centro={info.centro}

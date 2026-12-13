@@ -6,7 +6,7 @@ import { BANDEIRAS, PAISES, type Pais } from '../data/paises'
 import { nomeEstado, type Item } from '../data/geo'
 import { nomeDoPais, nomesCapitais } from '../data/nomesPaises'
 import CARTOES_JSON from '../data/cartoesPaises.json'
-import ESTADOS_AMERICA from '../data/estadosAmericaNomes.json'
+import { nomeEstadoAmerica } from '../data/nomesEstadosAmerica'
 
 const CARTOES = CARTOES_JSON as Record<string, { en: string; nativo: string; moedas: { codigo: string; simbolo: string }[] }>
 import { CONTINENTES_ESTUDO, SUBREGIOES_ESTUDO, type ItemEstudo, type SubEstudo } from '../data/study'
@@ -237,7 +237,7 @@ function RevisaoCidades({ ids, onFim }: { ids: string[]; onFim: () => void }) {
   const atual = ids[i]
   const { fips, nome } = fipsECidade(atual)
   // Cidade dos EUA: id FIPS; da América: código do estado na Natural Earth.
-  const estadoNome = nomeEstado(fips, IDIOMA) || ((ESTADOS_AMERICA as Record<string, string>)[fips] ?? '')
+  const estadoNome = nomeEstado(fips, IDIOMA) || nomeEstadoAmerica(fips, IDIOMA)
   const e = estado ?? iniciarDigitar([{ id: fips, nome: estadoNome }], {})
   const acabou = concluido(e) || e.desistiu
 

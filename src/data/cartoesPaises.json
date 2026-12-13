@@ -225,7 +225,7 @@
  },
  "BO": {
   "en": "Bolivia",
-  "nativo": "Wuliwya",
+  "nativo": "Bolivia",
   "moedas": [
    {
     "codigo": "BOB",
@@ -313,7 +313,7 @@
  },
  "CH": {
   "en": "Switzerland",
-  "nativo": "Suisse",
+  "nativo": "Schweiz",
   "moedas": [
    {
     "codigo": "CHF",
@@ -622,7 +622,12 @@
  "FM": {
   "en": "Micronesia",
   "nativo": "Micronesia",
-  "moedas": []
+  "moedas": [
+   {
+    "codigo": "USD",
+    "simbolo": "$"
+   }
+  ]
  },
  "GA": {
   "en": "Gabon",
@@ -1342,7 +1347,7 @@
  },
  "NO": {
   "en": "Norway",
-  "nativo": "Noreg",
+  "nativo": "Norge",
   "moedas": [
    {
     "codigo": "NOK",
@@ -1416,7 +1421,7 @@
  },
  "PE": {
   "en": "Peru",
-  "nativo": "Piruw",
+  "nativo": "Perú",
   "moedas": [
    {
     "codigo": "PEN",
@@ -1486,7 +1491,7 @@
  },
  "PY": {
   "en": "Paraguay",
-  "nativo": "Paraguái",
+  "nativo": "Paraguay",
   "moedas": [
    {
     "codigo": "PYG",

@@ -8,7 +8,7 @@ import { registrarResposta } from '../game/leitner'
 import { desistir, concluido, faltantes, iniciarDigitar, tentar, type EstadoDigitar } from '../game/typeMode'
 import { TEXTOS, IDIOMA } from '../textos'
 import { nomeDoPais, nomesCapitais } from '../data/nomesPaises'
-import { ALIASES } from '../data/aliases'
+import { aliasesDe } from '../data/aliases'
 import { tocar } from '../game/som'
 
 const nomeP = (p: Pais) => nomeDoPais(p.alpha2, p.nome)
@@ -72,8 +72,7 @@ function PerguntaEscolha({ p, onResposta, onProxima }: { p: Extract<Pergunta, { 
 function PerguntaDigitar({ p, onResposta, onProxima }: { p: Extract<Pergunta, { tipo: 'capital-pais' | 'pais-capital' }>; onResposta: (acertou: boolean) => void; onProxima: () => void }) {
   const alvo = p.alvo
   const itens = p.tipo === 'capital-pais' ? [{ id: alvo.alpha2, nome: nomeP(alvo) }] : nomesCapitais(alvo).map((c) => ({ id: c, nome: c }))
-  // Apelidos só em português (são nomes de países do dado em pt).
-  const [estado, setEstado] = useState<EstadoDigitar>(() => iniciarDigitar(itens, IDIOMA === 'pt' ? ALIASES : {}))
+  const [estado, setEstado] = useState<EstadoDigitar>(() => iniciarDigitar(itens, aliasesDe(IDIOMA)))
   const [texto, setTexto] = useState('')
   const [mensagem, setMensagem] = useState('')
   // Só vale ponto quem acerta sem errar antes.

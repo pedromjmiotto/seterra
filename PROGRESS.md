@@ -51,3 +51,8 @@ Status das partes do projeto. Atualizar ao fim de cada parte.
 - Revisão de cidades da América; cidades sem nome repetido por estado; fontes no cache offline; "sem pistas" sem destaque.
 - Voltar do Android nos modos Domínio, perguntas e desafio; mapa não volta ao zoom inicial no fim da partida.
 - Ponto só para acerto de primeira; desafio do dia pela metade é retomado; recorde por dificuldade e sem itens revelados.
+
+## 0.16.0 — idiomas (Bloco 2 do PLANO_50.md)
+- Estados da América, países do Domínio América, capitais-ponto e calendário no idioma escolhido.
+- Apelidos em inglês e espanhol conferidos na Wikipédia; nomes nativos e moeda da Micronésia revistos.
+- Pendente: capital da Guiné Equatorial (Malabo no projeto, Ciudad de la Paz na Wikidata).

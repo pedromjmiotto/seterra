@@ -136,3 +136,16 @@ Pendências de dados do mundo (ver `REVISAO_MUNDO.md`):
 ## Modo Américas por país, quiz dos estados e cadeado (0.14.0)
 - Estados: mesmos dados de `estadosAmerica.json`. Agora incluem todos os estados nomeados da Natural Earth, mesmo os sem cidade na fonte, para o quiz dos estados ficar completo.
 - Cidades: GeoNames cities500 (CC BY 4.0), como na 0.13.0.
+
+## Nomes dos estados em pt, es e en (0.16.0)
+- Natural Earth 10m admin-1 (mesmo arquivo), campos `name_pt`, `name_es`, `name_en`. Saída: `src/data/estadosAmericaNomes.json`.
+- Ajustes no script: preposição inicial retirada ("de Antofagasta"); quando a tradução só corta o nome local, repete outro estado do país ou troca o nome (San Andrés y Providencia), fica o nome local.
+
+## Apelidos em inglês e espanhol (0.16.0)
+- `scripts/apelidos-candidatos-idiomas.json` conferido por `scripts/conferir-aliases-idiomas.mjs` nas Wikipédias en e es (consulta em 2026-12-13): só entra o que cai no mesmo artigo do nome oficial (i18n-iso-countries). Saída: `src/data/aliasesIdiomas.json`.
+
+## Revisão dos nomes vindos do modelo (0.16.0, Wikidata, CC0, consulta em 2026-12-13)
+- Capitais (P36): diferenças são quase todas grafias aceitas (ex.: Banguecoque/Bangcoque); nada foi alterado.
+- **Pendente:** a Wikidata traz Ciudad de la Paz como capital da Guiné Equatorial; o projeto mantém Malabo (Natural Earth) até decisão do usuário.
+- Estados dos EUA em espanhol: conferem.
+- Nome nativo: Bolívia, Suíça, Noruega, Peru e Paraguai usam o idioma principal entre os do mledoze. Moeda da Micronésia (USD) vem da Wikidata (P38).

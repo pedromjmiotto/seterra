@@ -8,10 +8,9 @@ import { IDIOMA, TEXTOS } from '../textos'
 import { CabecalhoTela } from '../components/Cabecalho'
 import './Diario.css'
 
-const LOCALE = IDIOMA === 'pt' ? 'pt-BR' : IDIOMA === 'es' ? 'es-ES' : 'en-US'
-
 // Desafio do dia: as mesmas 10 perguntas mistas para todo mundo naquele dia. Uma tentativa por dia.
 export function Diario({ onVoltar }: { onVoltar: () => void }) {
+  const LOCALE = IDIOMA === 'pt' ? 'pt-BR' : IDIOMA === 'es' ? 'es-ES' : 'en-US'
   const dia = chaveDia()
   const [resultado, setResultado] = useState<ResultadoDiario | undefined>(() => lerDiario()[dia])
   const [jogando, setJogando] = useState(false)

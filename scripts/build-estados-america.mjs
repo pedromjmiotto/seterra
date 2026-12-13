@@ -26,7 +26,16 @@ const caribe = new Set(linhas.map(linhaCsv).filter((o) => o['intermediate-region
 const paises = mundo.find((c) => c.continente === 'Américas').subregioes.flatMap((s) => s.paises).filter((p) => !caribe.has(p.alpha2) && p.alpha2 !== 'US')
 const arredondar = (g) => JSON.parse(JSON.stringify(g, (k, v) => (typeof v === 'number' ? Math.round(v * 10000) / 10000 : v)))
 
+// Ajustes da fonte: "de Antofagasta" perde a preposição; tradução que só corta o nome local ("Federal") ou que troca
+// o nome ("Santo André" para San Andrés y Providencia) fica com o nome local.
+const NAO_TRADUZIR = new Set(['San Andrés y Providencia'])
+function traduzido(t, local) {
+  const n = (t || local).replace(/^(de|da|do) /, '')
+  return NAO_TRADUZIR.has(local) || local.endsWith(` ${n}`) ? local : n
+}
+
 const saida = { paises: {} }
+const nomes = new Map()
 for (const p of paises) {
   const dos = estados.filter((f) => f.properties.iso_a2 === p.alpha2 && f.properties.name)
   const doPais = cidades.filter((c) => c.pais === p.alpha2).sort((a, b) => b.pop - a.pop)
@@ -38,14 +47,22 @@ for (const p of paises) {
       .filter((c, i, a) => a.findIndex((x) => x.nome === c.nome) === i)
       .slice(0, 50)
       .map((c) => ({ nome: c.nome, lat: c.lat, lon: c.lon, pop: c.pop }))
-    lista.push({ id: e.properties.adm1_code, nome: e.properties.name, cidades: cs, geo: arredondar({ type: 'Feature', geometry: e.geometry, properties: {} }) })
+    const pr = e.properties
+    nomes.set(pr.adm1_code, { pt: traduzido(pr.name_pt, pr.name), es: traduzido(pr.name_es, pr.name), en: traduzido(pr.name_en, pr.name) })
+    lista.push({ id: pr.adm1_code, nome: pr.name, cidades: cs, geo: arredondar({ type: 'Feature', geometry: e.geometry, properties: {} }) })
+  }
+  // Tradução que repetiria o nome de outro estado do país (ex.: Cidade e Província de Buenos Aires): fica o nome local.
+  for (const idioma of ['pt', 'es', 'en']) {
+    const vezes = new Map()
+    for (const e of lista) vezes.set(nomes.get(e.id)[idioma], (vezes.get(nomes.get(e.id)[idioma]) ?? 0) + 1)
+    for (const e of lista) if (vezes.get(nomes.get(e.id)[idioma]) > 1) nomes.get(e.id)[idioma] = e.nome
   }
   saida.paises[p.alpha2] = { nome: p.nome, estados: lista.sort((a, b) => a.nome.localeCompare(b.nome)) }
 }
 writeFileSync('src/data/estadosAmerica.json', JSON.stringify(saida) + '\n')
 const todos = Object.values(saida.paises).flatMap((p) => p.estados)
-// Só os nomes, para a revisão do dia não precisar carregar o arquivo grande.
-writeFileSync('src/data/estadosAmericaNomes.json', JSON.stringify(Object.fromEntries(todos.map((e) => [e.id, e.nome]))) + '\n')
+// Só os nomes (pt, es, en), em arquivo pequeno: a revisão do dia não precisa carregar o grande.
+writeFileSync('src/data/estadosAmericaNomes.json', JSON.stringify(Object.fromEntries(todos.map((e) => [e.id, nomes.get(e.id)]))) + '\n')
 const abaixo = todos.filter((e) => e.cidades.length < 50)
 console.log('estados:', todos.length, '| com 50 cidades:', todos.length - abaixo.length, '| abaixo de 50:', abaixo.length)
 console.log(abaixo.map((e) => `${e.nome} ${e.cidades.length}`).join(', '))

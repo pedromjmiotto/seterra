@@ -6,13 +6,15 @@ import { VoltarTopo } from '../components/VoltarTopo'
 import { useVoltaAndroid } from '../components/voltaAndroid'
 import estadosJson from '../data/estadosAmerica.json'
 import type { Item } from '../data/geo'
+import { nomeDoPais } from '../data/nomesPaises'
+import { nomeEstadoAmerica } from '../data/nomesEstadosAmerica'
 import { ClickGame } from '../game/ClickGame'
 import { aliasesCidades, dominioEstado, lerProgresso, opcoesNivel, registrarProgresso } from '../game/dominio'
 import { registrarResposta } from '../game/leitner'
 import type { Modo } from '../game/recordes'
 import { formatarTempo } from '../game/tempo'
 import { TypeGame } from '../game/TypeGame'
-import { TEXTOS } from '../textos'
+import { IDIOMA, TEXTOS } from '../textos'
 
 // Estados e províncias dos países da América (sem o Caribe e sem os EUA). Cidades: as mais populosas de cada estado.
 interface CidadeAm {
@@ -49,6 +51,12 @@ const ESTADOS: { pais: string; estado: EstadoAm; item: Item }[] = Object.entries
   })),
 )
 const POR_ID = new Map(ESTADOS.map((e) => [e.estado.id, e]))
+
+// Funções, não constantes: o idioma pode mudar depois que este arquivo carrega.
+const nomePais = (alpha2: string) => nomeDoPais(alpha2, PAISES[alpha2].nome)
+const nomeDe = (id: string) => nomeEstadoAmerica(id, IDIOMA)
+const comNome = (item: Item): Item => ({ ...item, properties: { name: nomeDe(item.id) } })
+const porNome = (a: EstadoAm, b: EstadoAm) => nomeDe(a.id).localeCompare(nomeDe(b.id), IDIOMA)
 
 // Progresso do quiz dos estados de um país, guardado como nível 0 da chave "estados:<país>".
 const chavePais = (alpha2: string) => `estados:${alpha2}`
@@ -92,7 +100,7 @@ export function DominioAmerica({ paises, onVoltar }: DominioAmericaProps) {
   // Muda a cada partida para reler o progresso gravado.
   const [, setVersao] = useState(0)
 
-  const paisesOrdenados = Object.keys(PAISES).sort((a, b) => PAISES[a].nome.localeCompare(PAISES[b].nome, 'pt'))
+  const paisesOrdenados = Object.keys(PAISES).sort((a, b) => nomePais(a).localeCompare(nomePais(b), IDIOMA))
   const rodape = <p className="dominio-rodape">{TEXTOS.fonteCidadesGeoNames}</p>
 
   if (tela.t === 'paises') {
@@ -107,7 +115,7 @@ export function DominioAmerica({ paises, onVoltar }: DominioAmericaProps) {
         <div className="grade-opcoes grade-paises">
           {paisesOrdenados.map((a) => (
             <button key={a} type="button" onClick={() => setTela({ t: 'pais', pais: a })}>
-              {PAISES[a].nome} <small>— {Math.round(fracaoEstados(a) * 100)}%</small>
+              {nomePais(a)} <small>— {Math.round(fracaoEstados(a) * 100)}%</small>
             </button>
           ))}
         </div>
@@ -122,7 +130,7 @@ export function DominioAmerica({ paises, onVoltar }: DominioAmericaProps) {
     return (
       <section className="dominio">
         <VoltarTopo onClick={() => setTela({ t: 'paises' })} />
-        <h2>{PAISES[pais].nome}</h2>
+        <h2>{nomePais(pais)}</h2>
         <div className="lista-botoes">
           <button type="button" onClick={() => setTela({ t: 'quizEstados', pais })}>
             {TEXTOS.quizEstados} <small>— {Math.round(fracaoEstados(pais) * 100)}%</small>
@@ -140,7 +148,7 @@ export function DominioAmerica({ paises, onVoltar }: DominioAmericaProps) {
 
   if (tela.t === 'quizEstados') {
     const { pais } = tela
-    const itens = ESTADOS.filter((e) => e.pais === pais).map((e) => e.item)
+    const itens = ESTADOS.filter((e) => e.pais === pais).map((e) => comNome(e.item))
     return (
       <div className="jogo-tela ajustada">
         <button type="button" className="jogo-voltar" aria-label={TEXTOS.voltar} onClick={() => setTela({ t: 'pais', pais })}>
@@ -162,10 +170,10 @@ export function DominioAmerica({ paises, onVoltar }: DominioAmericaProps) {
 
   if (tela.t === 'cidades') {
     const { pais } = tela
-    const comCidades = PAISES[pais].estados.filter((e) => e.cidades.length > 0)
+    const comCidades = PAISES[pais].estados.filter((e) => e.cidades.length > 0).sort(porNome)
     const cores: Record<string, string> = {}
     for (const e of comCidades) cores[e.id] = corDominio(dominioEstado(e.id))
-    const itens = ESTADOS.filter((e) => e.pais === pais && e.estado.cidades.length > 0).map((e) => e.item)
+    const itens = ESTADOS.filter((e) => e.pais === pais && e.estado.cidades.length > 0).map((e) => comNome(e.item))
     return (
       <section className="dominio">
         <VoltarTopo onClick={() => setTela({ t: 'pais', pais })} />
@@ -174,7 +182,7 @@ export function DominioAmerica({ paises, onVoltar }: DominioAmericaProps) {
         <div className="lista-botoes">
           {comCidades.map((e) => (
             <button key={e.id} type="button" onClick={() => setTela({ t: 'niveis', pais, id: e.id })}>
-              {e.nome} <small>— {Math.round(dominioEstado(e.id) * 100)}%</small>
+              {nomeDe(e.id)} <small>— {Math.round(dominioEstado(e.id) * 100)}%</small>
             </button>
           ))}
         </div>
@@ -194,7 +202,7 @@ export function DominioAmerica({ paises, onVoltar }: DominioAmericaProps) {
       <section className="dominio">
         <VoltarTopo onClick={() => setTela({ t: 'cidades', pais })} />
         <h2>
-          {estado.nome} ({PAISES[pais].nome})
+          {nomeDe(id)} ({nomePais(pais)})
         </h2>
         <p>{TEXTOS.cidadesDisponiveis(disponiveis)}</p>
         {ajustado && <p className="dominio-aviso">{TEXTOS.avisoAjuste(disponiveis)}</p>}
@@ -217,7 +225,7 @@ export function DominioAmerica({ paises, onVoltar }: DominioAmericaProps) {
       <section className="dominio">
         <VoltarTopo onClick={() => setTela({ t: 'niveis', pais, id })} />
         <h2>
-          {estado.nome} · {TEXTOS.nivelCidades(Math.min(pedido, estado.cidades.length))}
+          {nomeDe(id)} · {TEXTOS.nivelCidades(Math.min(pedido, estado.cidades.length))}
         </h2>
         <p>{TEXTOS.escolhaModo}</p>
         <div className="lista-botoes">
