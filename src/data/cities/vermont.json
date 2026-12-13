@@ -370,14 +370,6 @@
     },
     {
       "posicao": 46,
-      "nome": "Saint Albans",
-      "populacao": 6918,
-      "lat": 44.81088,
-      "lon": -73.08319,
-      "ano": 2024
-    },
-    {
-      "posicao": 47,
       "nome": "Middlebury (village)",
       "populacao": 6588,
       "lat": 44.01553,
@@ -385,15 +377,7 @@
       "ano": 2024
     },
     {
-      "posicao": 48,
-      "nome": "Saint Johnsbury",
-      "populacao": 6193,
-      "lat": 44.41922,
-      "lon": -72.01509,
-      "ano": 2024
-    },
-    {
-      "posicao": 49,
+      "posicao": 47,
       "nome": "Morristown",
       "populacao": 5653,
       "lat": 44.55727,
@@ -401,11 +385,27 @@
       "ano": 2024
     },
     {
-      "posicao": 50,
+      "posicao": 48,
       "nome": "Lyndon",
       "populacao": 5496,
       "lat": 44.51422,
       "lon": -72.01093,
+      "ano": 2024
+    },
+    {
+      "posicao": 49,
+      "nome": "Rockingham",
+      "populacao": 5198,
+      "lat": 43.18758,
+      "lon": -72.48898,
+      "ano": 2024
+    },
+    {
+      "posicao": 50,
+      "nome": "Hinesburg",
+      "populacao": 4441,
+      "lat": 44.32922,
+      "lon": -73.11068,
       "ano": 2024
     }
   ]

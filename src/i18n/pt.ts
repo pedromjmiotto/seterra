@@ -58,6 +58,9 @@ export const pt = {
   fonteCidadesNE: 'Fonte: Natural Earth 10m, cidades mais populosas de cada país (domínio público).',
   fonteCidadesGeoNames: 'Fonte das cidades: GeoNames (CC BY 4.0).',
   fonteOsm: 'Algumas cidades vêm de © colaboradores do OpenStreetMap (ODbL).',
+  codigos: 'Códigos',
+  campoCodigo: 'Digite um código',
+  codigoDesconhecido: 'Código desconhecido.',
   perguntaContorno: 'De que país é este contorno?',
   busca: {
     titulo: 'Pesquisar quiz',

@@ -9,9 +9,11 @@ const TOP = 50
 const ORDEM = { city: 0, town: 1, village: 2, hamlet: 3 }
 const SAIDA = 'src/data/source/osm-extra.txt'
 const LATINO = /^[\p{Script=Latin}\p{M}\p{N}\p{P}\p{Zs}]+$/u
+// Igual à de build-estados-america.mjs: nome repetido com outra grafia não ocupa vaga.
+const chaveNome = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/\bsaint\b/g, 'st').replace(/\bfort\b/g, 'ft').replace(/[^\p{L}\p{N}]/gu, '')
 mkdirSync(pasta, { recursive: true })
 
-const antes = new Set(existsSync(SAIDA) ? readFileSync(SAIDA, 'utf8').split('\n').map((l) => l.split('\t').slice(0, 2).join('\t')) : [])
+const antes = new Set(existsSync(SAIDA) ? readFileSync(SAIDA, 'utf8').split(/\r?\n/).map((l) => l.split('\t').slice(0, 2).join('\t')) : [])
 const porPais = new Map()
 for (const arq of readdirSync('src/data/estadosAmerica'))
   for (const e of JSON.parse(readFileSync(`src/data/estadosAmerica/${arq}`, 'utf8')).estados) {
@@ -63,13 +65,13 @@ for (const [pais, unidades] of servidor ? [...porPais].reverse() : porPais) {
     .sort((a, b) => a.tipo - b.tipo || b.pop - a.pop || a.nome.localeCompare(b.nome))
   console.log(++n, '/', porPais.size, pais, lugares.length)
   for (const u of unidades) {
-    const nomes = new Set(u.cidades.map((c) => c.nome.toLowerCase()))
+    const nomes = new Set(u.cidades.map((c) => chaveNome(c.nome)))
     const postas = [...u.cidades]
     for (const c of lugares) {
       if (postas.length >= TOP) break
       // Mesmo lugar com outra grafia: a menos de 1 km de um já listado.
-      if (nomes.has(c.nome.toLowerCase()) || !geoContains(u.geo, [c.lon, c.lat]) || postas.some((x) => geoDistance([x.lon, x.lat], [c.lon, c.lat]) * 6371 < 1)) continue
-      nomes.add(c.nome.toLowerCase())
+      if (nomes.has(chaveNome(c.nome)) || !geoContains(u.geo, [c.lon, c.lat]) || postas.some((x) => geoDistance([x.lon, x.lat], [c.lon, c.lat]) * 6371 < 1)) continue
+      nomes.add(chaveNome(c.nome))
       postas.push(c)
       saida.push([u.id, c.nome, c.lat, c.lon, c.pop].join('\t'))
     }

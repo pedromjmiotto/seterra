@@ -22,6 +22,7 @@ import { registrarResposta } from './game/leitner'
 import { diasFeitos, sequenciaAtual } from './game/diario'
 import { exportarProgresso, importarProgresso } from './game/backup'
 import { Sobre } from './components/Sobre'
+import { Codigos } from './components/Codigos'
 import { ESTADOS_EN, nomeEstado } from './data/geo'
 import { SIGLAS_EUA } from './data/siglasEua'
 import { nomeEstadoAmerica } from './data/nomesEstadosAmerica'
@@ -67,6 +68,7 @@ type Tela =
   | { tipo: 'diario' }
   | { tipo: 'estatisticas' }
   | { tipo: 'sobre' }
+  | { tipo: 'codigos' }
   | { tipo: 'continente'; nome: string }
   | { tipo: 'modo'; quizId: string; pai: Tela }
   | { tipo: 'jogo'; quizId: string; modo: Modo | 'relogio'; pai: Tela }
@@ -274,6 +276,7 @@ function Jogo() {
               {TEXTOS.importar}
               <input type="file" accept="application/json,.json" onChange={(e) => void restaurarProgresso(e.target.files?.[0])} />
             </label>
+            {botao(TEXTOS.codigos, () => setTela({ tipo: 'codigos' }))}
             {botao(TEXTOS.sobre, () => setTela({ tipo: 'sobre' }))}
           </div>
           <p className="versao">v{pacote.version}</p>
@@ -346,6 +349,8 @@ function Jogo() {
       {tela.tipo === 'estatisticas' && <Estatisticas tituloDe={(id) => tituloEstatistica(id, idioma)} onVoltar={() => setTela({ tipo: 'configuracoes' })} />}
 
       {tela.tipo === 'sobre' && <Sobre onVoltar={() => setTela({ tipo: 'configuracoes' })} />}
+
+      {tela.tipo === 'codigos' && <Codigos onVoltar={() => setTela({ tipo: 'configuracoes' })} />}
 
       {tela.tipo === 'estudo' && <Estudo paises={dados.paises ?? []} onVoltar={() => setTela({ tipo: 'inicio' })} />}
 

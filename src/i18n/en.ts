@@ -58,6 +58,9 @@ export const en: Textos = {
   fonteCidadesNE: 'Fonte: Natural Earth 10m, cidades mais populosas de cada país (domínio público).',
   fonteCidadesGeoNames: 'City data: GeoNames (CC BY 4.0).',
   fonteOsm: 'Some cities: © OpenStreetMap contributors (ODbL).',
+  codigos: 'Codes',
+  campoCodigo: 'Type a code',
+  codigoDesconhecido: 'Unknown code.',
   perguntaContorno: 'Which country has this outline?',
   busca: {
     titulo: 'Find a quiz',

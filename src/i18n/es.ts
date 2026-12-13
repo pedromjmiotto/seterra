@@ -58,6 +58,9 @@ export const es: Textos = {
   fonteCidadesNE: 'Fonte: Natural Earth 10m, cidades mais populosas de cada país (domínio público).',
   fonteCidadesGeoNames: 'Fuente de las ciudades: GeoNames (CC BY 4.0).',
   fonteOsm: 'Algunas ciudades: © colaboradores de OpenStreetMap (ODbL).',
+  codigos: 'Códigos',
+  campoCodigo: 'Escribe un código',
+  codigoDesconhecido: 'Código desconocido.',
   perguntaContorno: '¿De qué país es esta silueta?',
   busca: {
     titulo: 'Buscar quiz',
