@@ -11,3 +11,4 @@
 
 ## Exceções autorizadas pelo usuário
 - 2026-12-11: nomes das capitais em português podem vir do conhecimento do modelo, desde que registrados em DATA_SOURCES.md e marcados para revisão.
+- 2026-12-13: animal símbolo e prato típico que a fonte não traz (ou traz mal) podem vir do conhecimento do modelo, registrados em DATA_SOURCES.md e marcados para revisão. Vale só para esses dois campos.

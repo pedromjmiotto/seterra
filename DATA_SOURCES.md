@@ -168,3 +168,6 @@ Pendências de dados do mundo (ver `REVISAO_MUNDO.md`):
 - Listas "List of national animals" e "National dish" da Wikipédia em inglês (CC BY-SA 4.0); nomes em pt/es pelos artigos correspondentes e, quando o artigo tem o nome científico, pelo rótulo da Wikidata (CC0). Consulta salva em `src/data/source/wikipedia-simbolos.json` (data no arquivo).
 - Saída: `src/data/simbolosPaises.json`, gerada por `scripts/build-simbolos.mjs`. Países fora das listas ficam sem o campo.
 - **Para revisão:** nem toda escolha é oficial; alguns nomes sem artigo em português ficam em inglês ou com o nome científico.
+
+### Revisão do animal e prato (0.23.1)
+- `src/data/source/simbolos-revisao.json` vem do **conhecimento do modelo** (autorizado em 2026-12-13): preenche o que faltava e corrige nomes. Sobrepõe a Wikipédia. **Tudo marcado para revisão**: muitos países não têm animal nem prato oficial.

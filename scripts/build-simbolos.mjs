@@ -103,5 +103,7 @@ for (const a2 of nossos) {
   const pratos = (fonte.pratos[a2] ?? []).filter((t) => !/cuisine|as food/i.test(t))
   if (animal || pratos.length) saida[a2] = { ...(animal ? { animal: nome(animal) } : {}), ...(pratos.length ? { pratos: pratos.map(nome) } : {}) }
 }
+// Revisão: nomes corrigidos e lacunas preenchidas do conhecimento do modelo (ver DATA_SOURCES.md).
+for (const [a2, r] of Object.entries(JSON.parse(readFileSync('src/data/source/simbolos-revisao.json', 'utf8')))) saida[a2] = { ...saida[a2], ...r }
 writeFileSync('src/data/simbolosPaises.json', JSON.stringify(saida) + '\n')
 console.log('países:', nossos.length, '| sem animal:', nossos.filter((a) => !saida[a]?.animal).join(' '), '| sem prato:', nossos.filter((a) => !saida[a]?.pratos).join(' '))

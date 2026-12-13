@@ -1,0 +1,1615 @@
+{
+ "AL": {
+  "animal": {
+   "pt": "Águia-real",
+   "en": "Golden eagle",
+   "es": "Águila real"
+  }
+ },
+ "DE": {
+  "animal": {
+   "pt": "Águia",
+   "en": "Eagle",
+   "es": "Águila"
+  },
+  "pratos": [
+   {
+    "pt": "Joelho de porco",
+    "en": "Pork knuckle",
+    "es": "Codillo de cerdo"
+   },
+   {
+    "pt": "Salsicha alemã",
+    "en": "Bratwurst",
+    "es": "Bratwurst"
+   }
+  ]
+ },
+ "AD": {
+  "animal": {
+   "pt": "Vaca",
+   "en": "Cow",
+   "es": "Vaca"
+  }
+ },
+ "AT": {
+  "animal": {
+   "pt": "Águia-preta",
+   "en": "Black eagle",
+   "es": "Águila negra"
+  },
+  "pratos": [
+   {
+    "pt": "Schnitzel vienense",
+    "en": "Wiener schnitzel",
+    "es": "Schnitzel vienés"
+   }
+  ]
+ },
+ "BE": {
+  "animal": {
+   "pt": "Leão",
+   "en": "Lion",
+   "es": "León"
+  },
+  "pratos": [
+   {
+    "pt": "Batata frita",
+    "en": "French fries",
+    "es": "Papas fritas"
+   },
+   {
+    "pt": "Mexilhões com batata frita",
+    "en": "Mussels and fries",
+    "es": "Mejillones con papas fritas"
+   }
+  ]
+ },
+ "BA": {
+  "animal": {
+   "pt": "Lobo",
+   "en": "Wolf",
+   "es": "Lobo"
+  },
+  "pratos": [
+   {
+    "pt": "Ćevapi",
+    "en": "Ćevapi",
+    "es": "Ćevapi"
+   },
+   {
+    "pt": "Panela bósnia",
+    "en": "Bosnian pot",
+    "es": "Bosanski lonac"
+   }
+  ]
+ },
+ "HR": {
+  "animal": {
+   "pt": "Marta",
+   "en": "Pine marten",
+   "es": "Marta"
+  }
+ },
+ "DK": {
+  "animal": {
+   "pt": "Esquilo-vermelho",
+   "en": "Red squirrel",
+   "es": "Ardilla roja"
+  }
+ },
+ "SI": {
+  "animal": {
+   "pt": "Cavalo lipizzano",
+   "en": "Lipizzaner horse",
+   "es": "Caballo lipizzano"
+  },
+  "pratos": [
+   {
+    "pt": "Potica",
+    "en": "Potica",
+    "es": "Potica"
+   }
+  ]
+ },
+ "ES": {
+  "animal": {
+   "pt": "Touro",
+   "en": "Bull",
+   "es": "Toro"
+  },
+  "pratos": [
+   {
+    "pt": "Paella",
+    "en": "Paella",
+    "es": "Paella"
+   },
+   {
+    "pt": "Tortilha de batata",
+    "en": "Spanish omelette",
+    "es": "Tortilla de patatas"
+   }
+  ]
+ },
+ "EE": {
+  "animal": {
+   "pt": "Andorinha-das-chaminés",
+   "en": "Barn swallow",
+   "es": "Golondrina común"
+  }
+ },
+ "NL": {
+  "pratos": [
+   {
+    "pt": "Stamppot",
+    "en": "Stamppot",
+    "es": "Stamppot"
+   },
+   {
+    "pt": "Arenque cru",
+    "en": "Soused herring",
+    "es": "Arenque crudo"
+   }
+  ]
+ },
+ "IE": {
+  "animal": {
+   "pt": "Lebre-irlandesa",
+   "en": "Irish hare",
+   "es": "Liebre irlandesa"
+  },
+  "pratos": [
+   {
+    "pt": "Pão de soda",
+    "en": "Soda bread",
+    "es": "Pan de soda"
+   },
+   {
+    "pt": "Ensopado irlandês",
+    "en": "Irish stew",
+    "es": "Estofado irlandés"
+   }
+  ]
+ },
+ "IT": {
+  "animal": {
+   "pt": "Lobo-italiano",
+   "en": "Italian wolf",
+   "es": "Lobo italiano"
+  },
+  "pratos": [
+   {
+    "pt": "Massa",
+    "en": "Pasta",
+    "es": "Pasta"
+   },
+   {
+    "pt": "Pizza",
+    "en": "Pizza",
+    "es": "Pizza"
+   }
+  ]
+ },
+ "XK": {
+  "animal": {
+   "pt": "Águia",
+   "en": "Eagle",
+   "es": "Águila"
+  }
+ },
+ "LI": {
+  "animal": {
+   "pt": "Águia",
+   "en": "Eagle",
+   "es": "Águila"
+  }
+ },
+ "LU": {
+  "animal": {
+   "pt": "Leão",
+   "en": "Lion",
+   "es": "León"
+  }
+ },
+ "MK": {
+  "animal": {
+   "pt": "Leão",
+   "en": "Lion",
+   "es": "León"
+  }
+ },
+ "MT": {
+  "animal": {
+   "pt": "Cão do faraó",
+   "en": "Pharaoh hound",
+   "es": "Perro del faraón"
+  },
+  "pratos": [
+   {
+    "pt": "Coelho ensopado",
+    "en": "Stuffat tal-fenek",
+    "es": "Estofado de conejo"
+   }
+  ]
+ },
+ "ME": {
+  "animal": {
+   "pt": "Águia",
+   "en": "Eagle",
+   "es": "Águila"
+  },
+  "pratos": [
+   {
+    "pt": "Presunto de Njeguši",
+    "en": "Njeguški pršut",
+    "es": "Jamón de Njeguši"
+   }
+  ]
+ },
+ "SM": {
+  "animal": {
+   "pt": "Águia",
+   "en": "Eagle",
+   "es": "Águila"
+  },
+  "pratos": [
+   {
+    "pt": "Torta Tre Monti",
+    "en": "Torta Tre Monti",
+    "es": "Torta Tre Monti"
+   }
+  ]
+ },
+ "RS": {
+  "animal": {
+   "pt": "Lobo-cinzento",
+   "en": "Gray wolf",
+   "es": "Lobo gris"
+  },
+  "pratos": [
+   {
+    "pt": "Ćevapi",
+    "en": "Ćevapi",
+    "es": "Ćevapi"
+   },
+   {
+    "pt": "Sarma",
+    "en": "Sarma",
+    "es": "Sarma"
+   }
+  ]
+ },
+ "SE": {
+  "animal": {
+   "pt": "Alce",
+   "en": "Moose",
+   "es": "Alce"
+  },
+  "pratos": [
+   {
+    "pt": "Almôndegas suecas",
+    "en": "Swedish meatballs",
+    "es": "Albóndigas suecas"
+   }
+  ]
+ },
+ "CH": {
+  "animal": {
+   "pt": "Vaca",
+   "en": "Cow",
+   "es": "Vaca"
+  },
+  "pratos": [
+   {
+    "pt": "Fondue de queijo",
+    "en": "Cheese fondue",
+    "es": "Fondue de queso"
+   },
+   {
+    "pt": "Rösti",
+    "en": "Rösti",
+    "es": "Rösti"
+   }
+  ]
+ },
+ "GB": {
+  "animal": {
+   "pt": "Leão",
+   "en": "Lion",
+   "es": "León"
+  },
+  "pratos": [
+   {
+    "pt": "Peixe com batata frita",
+    "en": "Fish and chips",
+    "es": "Pescado con papas fritas"
+   }
+  ]
+ },
+ "BG": {
+  "animal": {
+   "pt": "Leão",
+   "en": "Lion",
+   "es": "León"
+  },
+  "pratos": [
+   {
+    "pt": "Salada shopska",
+    "en": "Shopska salad",
+    "es": "Ensalada shopska"
+   },
+   {
+    "pt": "Banitsa",
+    "en": "Banitsa",
+    "es": "Banitsa"
+   }
+  ]
+ },
+ "CZ": {
+  "animal": {
+   "pt": "Leão",
+   "en": "Lion",
+   "es": "León"
+  },
+  "pratos": [
+   {
+    "pt": "Vepřo knedlo zelo",
+    "en": "Vepřo knedlo zelo",
+    "es": "Vepřo knedlo zelo"
+   }
+  ]
+ },
+ "SK": {
+  "animal": {
+   "pt": "Urso-pardo",
+   "en": "Brown bear",
+   "es": "Oso pardo"
+  },
+  "pratos": [
+   {
+    "pt": "Bryndzové halušky",
+    "en": "Bryndzové halušky",
+    "es": "Bryndzové halušky"
+   }
+  ]
+ },
+ "HU": {
+  "animal": {
+   "pt": "Turul (ave mítica)",
+   "en": "Turul (mythical bird)",
+   "es": "Turul (ave mítica)"
+  },
+  "pratos": [
+   {
+    "pt": "Goulash",
+    "en": "Goulash",
+    "es": "Goulash"
+   }
+  ]
+ },
+ "AF": {
+  "pratos": [
+   {
+    "pt": "Kabuli palaw",
+    "en": "Kabuli palaw",
+    "es": "Kabuli pulao"
+   }
+  ]
+ },
+ "BT": {
+  "animal": {
+   "pt": "Takin",
+   "en": "Takin",
+   "es": "Takín"
+  }
+ },
+ "MV": {
+  "animal": {
+   "pt": "Atum-amarelo",
+   "en": "Yellowfin tuna",
+   "es": "Atún de aleta amarilla"
+  }
+ },
+ "NP": {
+  "animal": {
+   "pt": "Vaca",
+   "en": "Cow",
+   "es": "Vaca"
+  }
+ },
+ "PK": {
+  "animal": {
+   "pt": "Markhor",
+   "en": "Markhor",
+   "es": "Marjor"
+  }
+ },
+ "LK": {
+  "animal": {
+   "pt": "Esquilo-gigante-cinzento",
+   "en": "Grizzled giant squirrel",
+   "es": "Ardilla gigante gris"
+  },
+  "pratos": [
+   {
+    "pt": "Arroz com curry",
+    "en": "Rice and curry",
+    "es": "Arroz con curry"
+   }
+  ]
+ },
+ "SA": {
+  "pratos": [
+   {
+    "pt": "Kabsa",
+    "en": "Kabsa",
+    "es": "Kabsa"
+   }
+  ]
+ },
+ "AZ": {
+  "animal": {
+   "pt": "Cavalo de Karabakh",
+   "en": "Karabakh horse",
+   "es": "Caballo de Karabaj"
+  }
+ },
+ "BH": {
+  "animal": {
+   "pt": "Órix-da-arábia",
+   "en": "Arabian oryx",
+   "es": "Órix de Arabia"
+  }
+ },
+ "CY": {
+  "animal": {
+   "pt": "Muflão-do-chipre",
+   "en": "Cyprus mouflon",
+   "es": "Muflón de Chipre"
+  }
+ },
+ "AE": {
+  "pratos": [
+   {
+    "pt": "Machboos",
+    "en": "Machboos",
+    "es": "Machboos"
+   }
+  ]
+ },
+ "GE": {
+  "animal": {
+   "pt": "Lobo",
+   "en": "Wolf",
+   "es": "Lobo"
+  }
+ },
+ "YE": {
+  "animal": {
+   "pt": "Leopardo-da-arábia",
+   "en": "Arabian leopard",
+   "es": "Leopardo árabe"
+  }
+ },
+ "JO": {
+  "animal": {
+   "pt": "Órix-da-arábia",
+   "en": "Arabian oryx",
+   "es": "Órix de Arabia"
+  }
+ },
+ "KW": {
+  "animal": {
+   "pt": "Camelo",
+   "en": "Camel",
+   "es": "Camello"
+  }
+ },
+ "OM": {
+  "animal": {
+   "pt": "Órix-da-arábia",
+   "en": "Arabian oryx",
+   "es": "Órix de Arabia"
+  }
+ },
+ "PS": {
+  "animal": {
+   "pt": "Gazela-da-palestina",
+   "en": "Palestine gazelle",
+   "es": "Gacela de Palestina"
+  }
+ },
+ "SY": {
+  "animal": {
+   "pt": "Águia",
+   "en": "Eagle",
+   "es": "Águila"
+  },
+  "pratos": [
+   {
+    "pt": "Quibe",
+    "en": "Kibbeh",
+    "es": "Kibbe"
+   }
+  ]
+ },
+ "BN": {
+  "animal": {
+   "pt": "Macaco-narigudo",
+   "en": "Proboscis monkey",
+   "es": "Mono narigudo"
+  }
+ },
+ "PH": {
+  "animal": {
+   "pt": "Carabao",
+   "en": "Carabao",
+   "es": "Carabao"
+  },
+  "pratos": [
+   {
+    "pt": "Sinigang",
+    "en": "Sinigang",
+    "es": "Sinigang"
+   },
+   {
+    "pt": "Adobo filipino",
+    "en": "Philippine adobo",
+    "es": "Adobo filipino"
+   }
+  ]
+ },
+ "SG": {
+  "pratos": [
+   {
+    "pt": "Arroz com frango de Hainan",
+    "en": "Hainanese chicken rice",
+    "es": "Arroz con pollo de Hainan"
+   }
+  ]
+ },
+ "TL": {
+  "animal": {
+   "pt": "Crocodilo",
+   "en": "Crocodile",
+   "es": "Cocodrilo"
+  },
+  "pratos": [
+   {
+    "pt": "Ikan sabuko",
+    "en": "Ikan sabuko",
+    "es": "Ikan sabuko"
+   }
+  ]
+ },
+ "VN": {
+  "pratos": [
+   {
+    "pt": "Pho",
+    "en": "Pho",
+    "es": "Pho"
+   }
+  ]
+ },
+ "MM": {
+  "animal": {
+   "pt": "Tigre",
+   "en": "Tiger",
+   "es": "Tigre"
+  }
+ },
+ "KP": {
+  "pratos": [
+   {
+    "pt": "Kimchi",
+    "en": "Kimchi",
+    "es": "Kimchi"
+   },
+   {
+    "pt": "Naengmyeon",
+    "en": "Naengmyeon",
+    "es": "Naengmyeon"
+   }
+  ]
+ },
+ "KR": {
+  "pratos": [
+   {
+    "pt": "Kimchi",
+    "en": "Kimchi",
+    "es": "Kimchi"
+   },
+   {
+    "pt": "Bibimbap",
+    "en": "Bibimbap",
+    "es": "Bibimbap"
+   }
+  ]
+ },
+ "TW": {
+  "pratos": [
+   {
+    "pt": "Sopa de macarrão com carne",
+    "en": "Beef noodle soup",
+    "es": "Sopa de fideos con carne"
+   },
+   {
+    "pt": "Arroz com porco moído",
+    "en": "Minced pork rice",
+    "es": "Arroz con cerdo picado"
+   }
+  ]
+ },
+ "CN": {
+  "pratos": [
+   {
+    "pt": "Pato à Pequim",
+    "en": "Peking duck",
+    "es": "Pato pekinés"
+   }
+  ]
+ },
+ "JP": {
+  "animal": {
+   "pt": "Faisão-verde",
+   "en": "Green pheasant",
+   "es": "Faisán verde"
+  }
+ },
+ "KZ": {
+  "animal": {
+   "pt": "Leopardo-das-neves",
+   "en": "Snow leopard",
+   "es": "Leopardo de las nieves"
+  }
+ },
+ "KG": {
+  "animal": {
+   "pt": "Leopardo-das-neves",
+   "en": "Snow leopard",
+   "es": "Leopardo de las nieves"
+  }
+ },
+ "TJ": {
+  "animal": {
+   "pt": "Carneiro-de-marco-polo",
+   "en": "Marco Polo sheep",
+   "es": "Argalí de Marco Polo"
+  }
+ },
+ "TM": {
+  "animal": {
+   "pt": "Cavalo Akhal-Teke",
+   "en": "Akhal-Teke horse",
+   "es": "Caballo Akhal-Teké"
+  },
+  "pratos": [
+   {
+    "pt": "Plov",
+    "en": "Plov",
+    "es": "Plov"
+   }
+  ]
+ },
+ "UZ": {
+  "animal": {
+   "pt": "Huma (ave mítica)",
+   "en": "Huma (mythical bird)",
+   "es": "Huma (ave mítica)"
+  },
+  "pratos": [
+   {
+    "pt": "Plov",
+    "en": "Plov",
+    "es": "Plov"
+   }
+  ]
+ },
+ "AO": {
+  "animal": {
+   "pt": "Palanca-negra-gigante",
+   "en": "Giant sable antelope",
+   "es": "Antílope sable gigante"
+  }
+ },
+ "BJ": {
+  "animal": {
+   "pt": "Leopardo",
+   "en": "Leopard",
+   "es": "Leopardo"
+  }
+ },
+ "BF": {
+  "animal": {
+   "pt": "Cavalo",
+   "en": "Horse",
+   "es": "Caballo"
+  }
+ },
+ "CV": {
+  "animal": {
+   "pt": "Cagarra-de-cabo-verde",
+   "en": "Cape Verde shearwater",
+   "es": "Pardela de Cabo Verde"
+  }
+ },
+ "CM": {
+  "animal": {
+   "pt": "Leão",
+   "en": "Lion",
+   "es": "León"
+  }
+ },
+ "TD": {
+  "animal": {
+   "pt": "Leão",
+   "en": "Lion",
+   "es": "León"
+  },
+  "pratos": [
+   {
+    "pt": "Boule (bola de milhete)",
+    "en": "Boule (millet ball)",
+    "es": "Boule (bola de mijo)"
+   }
+  ]
+ },
+ "CG": {
+  "animal": {
+   "pt": "Leão",
+   "en": "Lion",
+   "es": "León"
+  }
+ },
+ "CI": {
+  "animal": {
+   "pt": "Elefante",
+   "en": "Elephant",
+   "es": "Elefante"
+  }
+ },
+ "GA": {
+  "animal": {
+   "pt": "Pantera-negra",
+   "en": "Black panther",
+   "es": "Pantera negra"
+  }
+ },
+ "GM": {
+  "pratos": [
+   {
+    "pt": "Guisado de amendoim",
+    "en": "Peanut stew",
+    "es": "Guiso de cacahuete"
+   }
+  ]
+ },
+ "GH": {
+  "animal": {
+   "pt": "Águia",
+   "en": "Eagle",
+   "es": "Águila"
+  }
+ },
+ "GN": {
+  "animal": {
+   "pt": "Elefante",
+   "en": "Elephant",
+   "es": "Elefante"
+  }
+ },
+ "GQ": {
+  "animal": {
+   "pt": "Gorila",
+   "en": "Gorilla",
+   "es": "Gorila"
+  }
+ },
+ "GW": {
+  "animal": {
+   "pt": "Hipopótamo",
+   "en": "Hippopotamus",
+   "es": "Hipopótamo"
+  }
+ },
+ "LR": {
+  "animal": {
+   "pt": "Hipopótamo-pigmeu",
+   "en": "Pygmy hippopotamus",
+   "es": "Hipopótamo pigmeo"
+  },
+  "pratos": [
+   {
+    "pt": "Dumboy",
+    "en": "Dumboy",
+    "es": "Dumboy"
+   }
+  ]
+ },
+ "LY": {
+  "animal": {
+   "pt": "Falcão",
+   "en": "Falcon",
+   "es": "Halcón"
+  }
+ },
+ "ML": {
+  "animal": {
+   "pt": "Águia",
+   "en": "Eagle",
+   "es": "Águila"
+  }
+ },
+ "MR": {
+  "animal": {
+   "pt": "Camelo",
+   "en": "Camel",
+   "es": "Camello"
+  },
+  "pratos": [
+   {
+    "pt": "Thieboudienne",
+    "en": "Thieboudienne",
+    "es": "Thieboudienne"
+   }
+  ]
+ },
+ "NE": {
+  "animal": {
+   "pt": "Dromedário",
+   "en": "Dromedary",
+   "es": "Dromedario"
+  }
+ },
+ "CF": {
+  "animal": {
+   "pt": "Elefante",
+   "en": "Elephant",
+   "es": "Elefante"
+  },
+  "pratos": [
+   {
+    "pt": "Mandioca",
+    "en": "Cassava",
+    "es": "Yuca"
+   }
+  ]
+ },
+ "EH": {
+  "animal": {
+   "pt": "Dromedário",
+   "en": "Dromedary",
+   "es": "Dromedario"
+  },
+  "pratos": [
+   {
+    "pt": "Cuscuz",
+    "en": "Couscous",
+    "es": "Cuscús"
+   }
+  ]
+ },
+ "ST": {
+  "animal": {
+   "pt": "Papagaio-cinzento",
+   "en": "Grey parrot",
+   "es": "Loro gris"
+  },
+  "pratos": [
+   {
+    "pt": "Calulu",
+    "en": "Calulu",
+    "es": "Calulu"
+   }
+  ]
+ },
+ "SN": {
+  "animal": {
+   "pt": "Leão",
+   "en": "Lion",
+   "es": "León"
+  },
+  "pratos": [
+   {
+    "pt": "Thieboudienne",
+    "en": "Thieboudienne",
+    "es": "Thieboudienne"
+   }
+  ]
+ },
+ "SL": {
+  "animal": {
+   "pt": "Chimpanzé",
+   "en": "Chimpanzee",
+   "es": "Chimpancé"
+  },
+  "pratos": [
+   {
+    "pt": "Folhas de mandioca",
+    "en": "Cassava leaves",
+    "es": "Hojas de yuca"
+   }
+  ]
+ },
+ "SD": {
+  "animal": {
+   "pt": "Serpentário",
+   "en": "Secretary bird",
+   "es": "Secretario"
+  },
+  "pratos": [
+   {
+    "pt": "Ful medames",
+    "en": "Ful medames",
+    "es": "Ful medames"
+   }
+  ]
+ },
+ "TN": {
+  "animal": {
+   "pt": "Águia",
+   "en": "Eagle",
+   "es": "Águila"
+  }
+ },
+ "BI": {
+  "animal": {
+   "pt": "Leão",
+   "en": "Lion",
+   "es": "León"
+  }
+ },
+ "KM": {
+  "animal": {
+   "pt": "Dugongo",
+   "en": "Dugong",
+   "es": "Dugongo"
+  },
+  "pratos": [
+   {
+    "pt": "Lagosta com baunilha",
+    "en": "Lobster with vanilla",
+    "es": "Langosta con vainilla"
+   }
+  ]
+ },
+ "DJ": {
+  "animal": {
+   "pt": "Gazela",
+   "en": "Gazelle",
+   "es": "Gacela"
+  }
+ },
+ "SZ": {
+  "animal": {
+   "pt": "Leão",
+   "en": "Lion",
+   "es": "León"
+  },
+  "pratos": [
+   {
+    "pt": "Sishwala",
+    "en": "Sishwala",
+    "es": "Sishwala"
+   }
+  ]
+ },
+ "LS": {
+  "animal": {
+   "pt": "Cavalo basuto",
+   "en": "Basotho pony",
+   "es": "Poni basotho"
+  }
+ },
+ "MW": {
+  "animal": {
+   "pt": "Águia-pescadora-africana",
+   "en": "African fish eagle",
+   "es": "Pigargo vocinglero"
+  },
+  "pratos": [
+   {
+    "pt": "Nsima",
+    "en": "Nsima",
+    "es": "Nsima"
+   }
+  ]
+ },
+ "MZ": {
+  "animal": {
+   "pt": "Elefante",
+   "en": "Elephant",
+   "es": "Elefante"
+  },
+  "pratos": [
+   {
+    "pt": "Matapa",
+    "en": "Matapa",
+    "es": "Matapa"
+   }
+  ]
+ },
+ "NA": {
+  "animal": {
+   "pt": "Órix",
+   "en": "Oryx",
+   "es": "Órix"
+  },
+  "pratos": [
+   {
+    "pt": "Papa de milhete (oshifima)",
+    "en": "Oshifima",
+    "es": "Oshifima"
+   }
+  ]
+ },
+ "SC": {
+  "animal": {
+   "pt": "Papagaio-negro-das-seicheles",
+   "en": "Seychelles black parrot",
+   "es": "Loro negro de Seychelles"
+  },
+  "pratos": [
+   {
+    "pt": "Curry de peixe",
+    "en": "Fish curry",
+    "es": "Curry de pescado"
+   }
+  ]
+ },
+ "SS": {
+  "animal": {
+   "pt": "Águia-pescadora-africana",
+   "en": "African fish eagle",
+   "es": "Pigargo vocinglero"
+  },
+  "pratos": [
+   {
+    "pt": "Kisra",
+    "en": "Kisra",
+    "es": "Kisra"
+   }
+  ]
+ },
+ "UG": {
+  "animal": {
+   "pt": "Cobo-de-uganda",
+   "en": "Ugandan kob",
+   "es": "Cobo de Uganda"
+  },
+  "pratos": [
+   {
+    "pt": "Matoke",
+    "en": "Matoke",
+    "es": "Matoke"
+   }
+  ]
+ },
+ "ZM": {
+  "animal": {
+   "pt": "Águia-pescadora-africana",
+   "en": "African fish eagle",
+   "es": "Pigargo vocinglero"
+  }
+ },
+ "BO": {
+  "animal": {
+   "pt": "Lhama",
+   "en": "Llama",
+   "es": "Llama"
+  }
+ },
+ "BR": {
+  "animal": {
+   "pt": "Onça-pintada",
+   "en": "Jaguar",
+   "es": "Jaguar"
+  }
+ },
+ "GY": {
+  "pratos": [
+   {
+    "pt": "Pepperpot guianense",
+    "en": "Guyanese pepperpot",
+    "es": "Pepperpot guyanés"
+   },
+   {
+    "pt": "Frango ao curry",
+    "en": "Chicken curry",
+    "es": "Pollo al curry"
+   }
+  ]
+ },
+ "EC": {
+  "animal": {
+   "pt": "Condor-dos-andes",
+   "en": "Andean condor",
+   "es": "Cóndor andino"
+  }
+ },
+ "PY": {
+  "animal": {
+   "pt": "Raposa-dos-pampas",
+   "en": "Pampas fox",
+   "es": "Zorro de las pampas"
+  }
+ },
+ "PE": {
+  "pratos": [
+   {
+    "pt": "Ceviche",
+    "en": "Ceviche",
+    "es": "Ceviche"
+   },
+   {
+    "pt": "Frango assado peruano",
+    "en": "Pollo a la brasa",
+    "es": "Pollo a la brasa"
+   }
+  ]
+ },
+ "SR": {
+  "animal": {
+   "pt": "Anta",
+   "en": "Tapir",
+   "es": "Tapir"
+  },
+  "pratos": [
+   {
+    "pt": "Pom",
+    "en": "Pom",
+    "es": "Pom"
+   }
+  ]
+ },
+ "UY": {
+  "animal": {
+   "pt": "Quero-quero",
+   "en": "Southern lapwing",
+   "es": "Tero"
+  },
+  "pratos": [
+   {
+    "pt": "Assado",
+    "en": "Asado",
+    "es": "Asado"
+   },
+   {
+    "pt": "Chivito",
+    "en": "Chivito",
+    "es": "Chivito"
+   }
+  ]
+ },
+ "AG": {
+  "pratos": [
+   {
+    "pt": "Cou-cou",
+    "en": "Cou-cou",
+    "es": "Cou-cou"
+   }
+  ]
+ },
+ "BS": {
+  "animal": {
+   "pt": "Marlim-azul",
+   "en": "Blue marlin",
+   "es": "Marlín azul"
+  },
+  "pratos": [
+   {
+    "pt": "Caracol-gigante (conch)",
+    "en": "Conch",
+    "es": "Caracol (conch)"
+   },
+   {
+    "pt": "Ervilhas com arroz",
+    "en": "Peas and rice",
+    "es": "Arroz con guisantes"
+   }
+  ]
+ },
+ "BB": {
+  "animal": {
+   "pt": "Pelicano",
+   "en": "Pelican",
+   "es": "Pelícano"
+  },
+  "pratos": [
+   {
+    "pt": "Cou-cou",
+    "en": "Cou-cou",
+    "es": "Cou-cou"
+   },
+   {
+    "pt": "Peixe-voador",
+    "en": "Flying fish",
+    "es": "Pez volador"
+   }
+  ]
+ },
+ "CU": {
+  "animal": {
+   "pt": "Tocororo (surucuá-de-cuba)",
+   "en": "Cuban trogon",
+   "es": "Tocororo"
+  }
+ },
+ "DM": {
+  "animal": {
+   "pt": "Papagaio-imperial",
+   "en": "Sisserou parrot",
+   "es": "Loro imperial"
+  }
+ },
+ "GD": {
+  "animal": {
+   "pt": "Pomba-de-granada",
+   "en": "Grenada dove",
+   "es": "Paloma de Granada"
+  }
+ },
+ "HT": {
+  "animal": {
+   "pt": "Surucuá-de-hispaniola",
+   "en": "Hispaniolan trogon",
+   "es": "Trogón de la Española"
+  }
+ },
+ "NI": {
+  "animal": {
+   "pt": "Udu-de-sobrancelha-azul",
+   "en": "Turquoise-browed motmot",
+   "es": "Guardabarranco"
+  }
+ },
+ "PA": {
+  "animal": {
+   "pt": "Sapo-dourado-do-panamá",
+   "en": "Panamanian golden frog",
+   "es": "Rana dorada"
+  }
+ },
+ "DO": {
+  "animal": {
+   "pt": "Cigua-palmera",
+   "en": "Palmchat",
+   "es": "Cigua palmera"
+  },
+  "pratos": [
+   {
+    "pt": "La bandera (arroz, feijão e carne)",
+    "en": "La bandera (rice, beans and meat)",
+    "es": "La bandera"
+   }
+  ]
+ },
+ "VC": {
+  "animal": {
+   "pt": "Papagaio-de-são-vicente",
+   "en": "Saint Vincent amazon",
+   "es": "Amazona de San Vicente"
+  },
+  "pratos": [
+   {
+    "pt": "Fruta-pão assada com peixe",
+    "en": "Roasted breadfruit and fried jackfish",
+    "es": "Fruta de pan asada con pescado"
+   }
+  ]
+ },
+ "US": {
+  "pratos": [
+   {
+    "pt": "Hambúrguer",
+    "en": "Hamburger",
+    "es": "Hamburguesa"
+   }
+  ]
+ },
+ "FJ": {
+  "animal": {
+   "pt": "Iguana-de-crista-de-fiji",
+   "en": "Fiji crested iguana",
+   "es": "Iguana crestada de Fiyi"
+  },
+  "pratos": [
+   {
+    "pt": "Kokoda",
+    "en": "Kokoda",
+    "es": "Kokoda"
+   }
+  ]
+ },
+ "SB": {
+  "animal": {
+   "pt": "Crocodilo",
+   "en": "Crocodile",
+   "es": "Cocodrilo"
+  },
+  "pratos": [
+   {
+    "pt": "Poi",
+    "en": "Poi",
+    "es": "Poi"
+   }
+  ]
+ },
+ "KI": {
+  "animal": {
+   "pt": "Fragata",
+   "en": "Frigatebird",
+   "es": "Fragata"
+  }
+ },
+ "FM": {
+  "animal": {
+   "pt": "Raposa-voadora",
+   "en": "Flying fox",
+   "es": "Zorro volador"
+  },
+  "pratos": [
+   {
+    "pt": "Fruta-pão",
+    "en": "Breadfruit",
+    "es": "Fruta de pan"
+   }
+  ]
+ },
+ "NR": {
+  "animal": {
+   "pt": "Fragata",
+   "en": "Frigatebird",
+   "es": "Fragata"
+  },
+  "pratos": [
+   {
+    "pt": "Peixe com coco",
+    "en": "Coconut fish",
+    "es": "Pescado con coco"
+   }
+  ]
+ },
+ "PW": {
+  "animal": {
+   "pt": "Dugongo",
+   "en": "Dugong",
+   "es": "Dugongo"
+  },
+  "pratos": [
+   {
+    "pt": "Sopa de morcego-da-fruta",
+    "en": "Fruit bat soup",
+    "es": "Sopa de murciélago frugívoro"
+   }
+  ]
+ },
+ "WS": {
+  "animal": {
+   "pt": "Pombo manumea",
+   "en": "Tooth-billed pigeon",
+   "es": "Manumea"
+  },
+  "pratos": [
+   {
+    "pt": "Palusami",
+    "en": "Palusami",
+    "es": "Palusami"
+   }
+  ]
+ },
+ "TO": {
+  "animal": {
+   "pt": "Raposa-voadora",
+   "en": "Flying fox",
+   "es": "Zorro volador"
+  },
+  "pratos": [
+   {
+    "pt": "'Ota 'ika",
+    "en": "'Ota 'ika",
+    "es": "'Ota 'ika"
+   }
+  ]
+ },
+ "TV": {
+  "animal": {
+   "pt": "Fragata",
+   "en": "Frigatebird",
+   "es": "Fragata"
+  }
+ },
+ "VU": {
+  "animal": {
+   "pt": "Javali",
+   "en": "Pig",
+   "es": "Cerdo"
+  }
+ },
+ "IS": {
+  "pratos": [
+   {
+    "pt": "Cordeiro",
+    "en": "Lamb",
+    "es": "Cordero"
+   },
+   {
+    "pt": "Hákarl (tubarão fermentado)",
+    "en": "Hákarl (fermented shark)",
+    "es": "Hákarl (tiburón fermentado)"
+   }
+  ]
+ },
+ "LV": {
+  "pratos": [
+   {
+    "pt": "Pão de centeio em camadas",
+    "en": "Layered rye bread",
+    "es": "Postre de pan de centeno"
+   },
+   {
+    "pt": "Sklandrausis",
+    "en": "Sklandrausis",
+    "es": "Sklandrausis"
+   }
+  ]
+ },
+ "BY": {
+  "pratos": [
+   {
+    "pt": "Panqueca de batata",
+    "en": "Potato pancake",
+    "es": "Tortitas de papa"
+   }
+  ]
+ },
+ "UA": {
+  "pratos": [
+   {
+    "pt": "Borsch",
+    "en": "Borsch",
+    "es": "Borsch"
+   }
+  ]
+ },
+ "RW": {
+  "pratos": [
+   {
+    "pt": "Isombe",
+    "en": "Isombe",
+    "es": "Isombe"
+   }
+  ]
+ },
+ "SO": {
+  "pratos": [
+   {
+    "pt": "Arroz somali (bariis)",
+    "en": "Somali rice (bariis)",
+    "es": "Arroz somalí (bariis)"
+   }
+  ]
+ },
+ "BZ": {
+  "pratos": [
+   {
+    "pt": "Arroz e feijão",
+    "en": "Rice and beans",
+    "es": "Arroz con frijoles"
+   }
+  ]
+ },
+ "JM": {
+  "pratos": [
+   {
+    "pt": "Ackee com bacalhau",
+    "en": "Ackee and saltfish",
+    "es": "Ackee con bacalao"
+   }
+  ]
+ },
+ "LC": {
+  "pratos": [
+   {
+    "pt": "Figos verdes com bacalhau",
+    "en": "Green figs and saltfish",
+    "es": "Higos verdes con bacalao"
+   }
+  ]
+ },
+ "KN": {
+  "pratos": [
+   {
+    "pt": "Ensopado de bacalhau",
+    "en": "Stewed saltfish",
+    "es": "Bacalao guisado"
+   }
+  ]
+ },
+ "PG": {
+  "pratos": [
+   {
+    "pt": "Mumu",
+    "en": "Mumu",
+    "es": "Mumu"
+   }
+  ]
+ },
+ "ZA": {
+  "pratos": [
+   {
+    "pt": "Bobotie",
+    "en": "Bobotie",
+    "es": "Bobotie"
+   },
+   {
+    "pt": "Braai",
+    "en": "Braai",
+    "es": "Braai"
+   }
+  ]
+ },
+ "SV": {
+  "animal": {
+   "pt": "Torogoz (udu-de-sobrancelha-azul)",
+   "en": "Turquoise-browed motmot",
+   "es": "Torogoz"
+  }
+ },
+ "TT": {
+  "animal": {
+   "pt": "Íbis-vermelho",
+   "en": "Scarlet ibis",
+   "es": "Ibis escarlata"
+  }
+ },
+ "MH": {
+  "animal": {
+   "pt": "Fragata",
+   "en": "Frigatebird",
+   "es": "Fragata"
+  }
+ },
+ "AU": {
+  "pratos": [
+   {
+    "pt": "Cordeiro assado",
+    "en": "Roast lamb",
+    "es": "Cordero asado"
+   },
+   {
+    "pt": "Torta de carne",
+    "en": "Meat pie",
+    "es": "Pastel de carne"
+   }
+  ]
+ },
+ "NZ": {
+  "pratos": [
+   {
+    "pt": "Torta de carne",
+    "en": "Meat pie",
+    "es": "Pastel de carne"
+   },
+   {
+    "pt": "Torta de bacon e ovo",
+    "en": "Bacon and egg pie",
+    "es": "Pastel de panceta y huevo"
+   }
+  ]
+ },
+ "KH": {
+  "pratos": [
+   {
+    "pt": "Amok de peixe",
+    "en": "Fish amok",
+    "es": "Amok de pescado"
+   },
+   {
+    "pt": "Num banhchok",
+    "en": "Num banhchok",
+    "es": "Num banhchok"
+   }
+  ]
+ }
+}

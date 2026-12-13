@@ -92,3 +92,6 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Ficha do país: animal símbolo e prato típico (Wikipédia); para revisar.
 - Falha de carregamento: botão de tentar de novo (mapa e Domínio América, que também ganhou voltar).
 - Domínio EUA: lista ordenada no idioma; modo digitar aceita siglas; bandeira dos EUA em imagem.
+
+## 0.23.1
+- Animal símbolo e prato típico completados e revisados (de memória, autorizado; para revisão).
