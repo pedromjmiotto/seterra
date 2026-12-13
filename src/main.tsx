@@ -20,3 +20,10 @@ createRoot(document.getElementById('root')!).render(
     {new URLSearchParams(location.search).has('fps') && <MedidorFps />}
   </StrictMode>,
 )
+
+// Pronto para usar: some a tela de carregamento.
+requestAnimationFrame(() => {
+  const splash = document.getElementById('splash')
+  splash?.classList.add('pronto')
+  setTimeout(() => splash?.remove(), 300)
+})

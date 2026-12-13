@@ -1,7 +1,8 @@
 // Gera src/data/estadosAmerica.json: estados/províncias (Natural Earth 10m admin-1, domínio público) dos países da
 // América do Sul, Central e do Norte, sem o Caribe e sem os EUA (que têm o modo próprio).
 // Cidades: GeoNames cities500 (CC BY 4.0, ver DATA_SOURCES.md). Cada cidade vai ao estado que a contém
-// (ponto dentro do polígono); ficam as 50 mais populosas de cada estado.
+// (ponto dentro do polígono); ficam as 50 mais populosas de cada estado. Estados sem nenhuma cidade na fonte continuam
+// na lista (cidades vazias), para o quiz dos estados do país ter todos.
 import { readFileSync, writeFileSync } from 'node:fs'
 import { geoContains } from 'd3-geo'
 
@@ -27,7 +28,7 @@ const arredondar = (g) => JSON.parse(JSON.stringify(g, (k, v) => (typeof v === '
 
 const saida = { paises: {} }
 for (const p of paises) {
-  const dos = estados.filter((f) => f.properties.iso_a2 === p.alpha2)
+  const dos = estados.filter((f) => f.properties.iso_a2 === p.alpha2 && f.properties.name)
   const doPais = cidades.filter((c) => c.pais === p.alpha2).sort((a, b) => b.pop - a.pop)
   const lista = []
   for (const e of dos) {
@@ -35,7 +36,6 @@ for (const p of paises) {
       .filter((c) => geoContains(e, [c.lon, c.lat]))
       .slice(0, 50)
       .map((c) => ({ nome: c.nome, lat: c.lat, lon: c.lon, pop: c.pop }))
-    if (cs.length === 0) continue
     lista.push({ id: e.properties.adm1_code, nome: e.properties.name, cidades: cs, geo: arredondar({ type: 'Feature', geometry: e.geometry, properties: {} }) })
   }
   saida.paises[p.alpha2] = { nome: p.nome, estados: lista.sort((a, b) => a.nome.localeCompare(b.nome)) }

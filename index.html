@@ -7,8 +7,24 @@
     <meta name="theme-color" content="#1d4ed8" />
     <meta name="description" content="Quiz de geografia: países, capitais, bandeiras e estados dos EUA." />
     <title>PeTerra</title>
+    <style>
+      /* Tela de carregamento: aparece já no HTML, antes do JavaScript. Segue o tema claro ou escuro do celular. */
+      #splash { position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; background: #f1f5f9; transition: opacity 0.25s ease; }
+      #splash img { width: 120px; height: 120px; }
+      #splash.pronto { opacity: 0; pointer-events: none; }
+      #splash .barra { width: 160px; height: 4px; border-radius: 2px; background: #cbd5e1; overflow: hidden; }
+      #splash .barra::after { content: ''; display: block; width: 40%; height: 100%; background: #1d4ed8; border-radius: 2px; animation: carregando 1.2s ease-in-out infinite; }
+      @keyframes carregando { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+      @media (prefers-color-scheme: dark) {
+        #splash { background: #0b1a2e; }
+        #splash .barra { background: #1e3a5f; }
+        #splash .barra::after { background: #fbbf24; }
+      }
+      @media (prefers-reduced-motion: reduce) { #splash .barra::after { animation: none; width: 100%; opacity: 0.5; } }
+    </style>
   </head>
   <body>
+    <div id="splash" role="status" aria-label="Carregando"><img src="./icon-192.png" alt="PeTerra" /><div class="barra"></div></div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

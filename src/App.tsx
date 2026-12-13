@@ -173,10 +173,13 @@ function Jogo() {
           <div className="grade-opcoes">
             {botao(`${T.idioma}: ${T.nomesIdiomas[config.idioma]}`, () => mudarConfig({ ...config, idioma: IDIOMAS[(IDIOMAS.indexOf(config.idioma) + 1) % IDIOMAS.length] }))}
             {botao(`${TEXTOS.tema}: ${nomeTema[config.tema]}`, () => mudarConfig({ ...config, tema: PROXIMO_TEMA[config.tema] }))}
-            {botao(`${TEXTOS.daltonismo}: ${config.daltonico ? TEXTOS.ligado : TEXTOS.desligado}`, () => mudarConfig({ ...config, daltonico: !config.daltonico }))}
             <label className="opcao-caixa">
               <input type="checkbox" checked={config.som} onChange={(e) => mudarConfig({ ...config, som: e.target.checked })} />
               {TEXTOS.efeitoSonoro}
+            </label>
+            <label className="opcao-caixa">
+              <input type="checkbox" checked={config.daltonico} onChange={(e) => mudarConfig({ ...config, daltonico: e.target.checked })} />
+              {TEXTOS.daltonismo}
             </label>
           </div>
           <div className="lista-botoes">

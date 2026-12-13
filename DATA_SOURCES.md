@@ -132,3 +132,7 @@ Pendências de dados do mundo (ver `REVISAO_MUNDO.md`):
 - Estados: Natural Earth 10m admin-1 (`ne_10m_admin_1_states_provinces.geojson`, domínio público), baixado em 2026-12-12. Cada cidade vai ao estado em que cai (ponto dentro do polígono).
 - Saída: `src/data/estadosAmerica.json`, gerada por `scripts/build-estados-america.mjs`.
 - Cobertura: 381 estados; 102 têm 50 cidades ou mais. Os demais têm menos cidades na fonte, e o modo mostra só as que existem. Não completei com cidades de memória, por regra do projeto.
+
+## Modo Américas por país, quiz dos estados e cadeado (0.14.0)
+- Estados: mesmos dados de `estadosAmerica.json`. Agora incluem todos os estados nomeados da Natural Earth, mesmo os sem cidade na fonte, para o quiz dos estados ficar completo.
+- Cidades: GeoNames cities500 (CC BY 4.0), como na 0.13.0.
