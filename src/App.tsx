@@ -14,6 +14,13 @@ import { ClickGame } from './game/ClickGame'
 import { TypeGame } from './game/TypeGame'
 import { lerContrarrelogio, lerRecorde, registrarContrarrelogio, registrarRecorde, type Modo } from './game/recordes'
 import { registrarResposta } from './game/leitner'
+import { diasFeitos, sequenciaAtual } from './game/diario'
+import { exportarProgresso, importarProgresso } from './game/backup'
+import { Sobre } from './components/Sobre'
+import { ESTADOS_EN, nomeEstado } from './data/geo'
+import { nomeEstadoAmerica } from './data/nomesEstadosAmerica'
+import { nomeDoPais } from './data/nomesPaises'
+import { PAISES } from './data/paises'
 import { podeSair } from './components/voltaAndroid'
 import { registrarPartida } from './game/estatisticas'
 import { Estatisticas } from './estatisticas/Estatisticas'
@@ -51,6 +58,7 @@ type Tela =
   | { tipo: 'estudo' }
   | { tipo: 'diario' }
   | { tipo: 'estatisticas' }
+  | { tipo: 'sobre' }
   | { tipo: 'continente'; nome: string }
   | { tipo: 'modo'; quizId: string; pai: Tela }
   | { tipo: 'jogo'; quizId: string; modo: Modo | 'relogio'; pai: Tela }
@@ -94,6 +102,29 @@ function infoQuiz(quizId: string): { titulo: string; itens: string[]; estados: b
 function textoRecorde(quizId: string, modo: Modo, dificuldade: Dificuldade): string {
   const r = lerRecorde(quizId, modo, dificuldade)
   return `${TEXTOS.recorde}: ${r === null ? TEXTOS.semRecorde : formatarTempo(r)}`
+}
+
+// Nome nas estatísticas: os modos Domínio usam ids "dom:<tipo>:<lugar>".
+function tituloEstatistica(id: string, idioma: Idioma): string {
+  if (!id.startsWith('dom:')) return infoQuiz(id).titulo
+  const [, tipo, lugar] = id.split(':')
+  if (tipo === 'eua') return `${TEXTOS.dominioEua} · ${lugar in ESTADOS_EN ? nomeEstado(lugar, idioma) : lugar}`
+  if (tipo === 'am') return `${TEXTOS.dominioAmerica} · ${nomeEstadoAmerica(lugar, idioma)}`
+  return `${TEXTOS.quizEstados} · ${nomeDoPais(lugar, PAISES.find((p) => p.alpha2 === lugar)?.nome ?? lugar, idioma)}`
+}
+
+function baixarProgresso() {
+  const a = document.createElement('a')
+  a.href = URL.createObjectURL(new Blob([exportarProgresso()], { type: 'application/json' }))
+  a.download = 'peterra-progresso.json'
+  a.click()
+  setTimeout(() => URL.revokeObjectURL(a.href), 10_000)
+}
+
+async function restaurarProgresso(arquivo: File | undefined) {
+  if (!arquivo || !window.confirm(TEXTOS.confirmarImportar)) return
+  if (importarProgresso(await arquivo.text())) location.reload()
+  else window.alert(TEXTOS.arquivoInvalido)
 }
 
 export default function App() {
@@ -156,6 +187,7 @@ function Jogo() {
             {botao(TEXTOS.modoTreino, () => setTela({ tipo: 'treino' }), '🧭')}
             {botao(TEXTOS.modoEstudo, () => setTela({ tipo: 'estudo' }), iconeQuiz('estudo'))}
             {botao(TEXTOS.desafioDiario, () => setTela({ tipo: 'diario' }), iconeQuiz('diario'))}
+            {sequenciaAtual(diasFeitos()) > 0 && <p className="versao">🔥 {TEXTOS.sequencia(sequenciaAtual(diasFeitos()))}</p>}
           </div>
         </>
       )}
@@ -189,6 +221,12 @@ function Jogo() {
           </div>
           <div className="lista-botoes">
             {botao(TEXTOS.estatisticas, () => setTela({ tipo: 'estatisticas' }), iconeQuiz('estatisticas'))}
+            {botao(TEXTOS.exportar, baixarProgresso)}
+            <label className="botao-arquivo">
+              {TEXTOS.importar}
+              <input type="file" accept="application/json,.json" onChange={(e) => void restaurarProgresso(e.target.files?.[0])} />
+            </label>
+            {botao(TEXTOS.sobre, () => setTela({ tipo: 'sobre' }))}
           </div>
           <p className="versao">v{pacote.version}</p>
         </>
@@ -198,7 +236,10 @@ function Jogo() {
         <>
           <CabecalhoTela titulo={TEXTOS.treinoMapas} onVoltar={() => setTela({ tipo: 'treino' })} />
           <div className="lista-botoes">
-            {QUIZZES.map((q) => botao(TEXTOS.quizzes[q.id], () => abrir(q.id, tela), iconeQuiz(q.id)))}
+            {/* Europa e Américas abrem o mesmo quiz do menu Mundo; os recordes antigos continuam nas estatísticas. */}
+            {botao(TEXTOS.quizzes.europa, () => abrir('cont:Europa', tela), iconeQuiz('europa'))}
+            {botao(TEXTOS.quizzes.america, () => abrir('cont:Américas', tela), iconeQuiz('america'))}
+            {botao(TEXTOS.quizzes['estados-eua'], () => abrir('estados-eua', tela), iconeQuiz('estados-eua'))}
             {botao(TEXTOS.mundo, () => setTela({ tipo: 'mundo' }), iconeQuiz('mundo'))}
             {botao(TEXTOS.dominioEua, () => setTela({ tipo: 'dominio' }), iconeQuiz('dominio'))}
             {botao(TEXTOS.dominioAmerica, () => setTela({ tipo: 'dominioAmerica' }), '🌎')}
@@ -221,7 +262,9 @@ function Jogo() {
 
       {tela.tipo === 'diario' && <Diario onVoltar={() => setTela({ tipo: 'inicio' })} />}
 
-      {tela.tipo === 'estatisticas' && <Estatisticas tituloDe={(id) => infoQuiz(id).titulo} onVoltar={() => setTela({ tipo: 'configuracoes' })} />}
+      {tela.tipo === 'estatisticas' && <Estatisticas tituloDe={(id) => tituloEstatistica(id, idioma)} onVoltar={() => setTela({ tipo: 'configuracoes' })} />}
+
+      {tela.tipo === 'sobre' && <Sobre onVoltar={() => setTela({ tipo: 'configuracoes' })} />}
 
       {tela.tipo === 'estudo' && <Estudo paises={dados.paises ?? []} onVoltar={() => setTela({ tipo: 'inicio' })} />}
 
@@ -253,7 +296,7 @@ function Jogo() {
 
       {tela.tipo === 'modo' && (
         <>
-          <CabecalhoTela titulo={infoQuiz(tela.quizId).titulo} icone={iconeQuiz(tela.quizId)} onVoltar={() => setTela(tela.pai)} />
+          <CabecalhoTela titulo={infoQuiz(tela.quizId).titulo} icone={iconeQuiz(tela.quizId === 'cont:Europa' ? 'europa' : tela.quizId === 'cont:Américas' ? 'america' : tela.quizId)} onVoltar={() => setTela(tela.pai)} />
           <p>{TEXTOS.dificuldade}</p>
           <div className="lista-botoes">
             {DIFICULDADES.map((d) => (

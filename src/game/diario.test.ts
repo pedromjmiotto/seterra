@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { aleatorioDe, chaveDia, desafioDoDia, semente, TAMANHO_DESAFIO } from './diario'
+import { aleatorioDe, chaveDia, desafioDoDia, semente, TAMANHO_DESAFIO , sequenciaAtual } from './diario'
 import type { Pais } from '../data/paises'
 
 const paises: Pais[] = Array.from({ length: 40 }, (_, i) => ({
@@ -49,5 +49,14 @@ describe('semente e gerador', () => {
 describe('chaveDia', () => {
   it('usa AAAA-MM-DD com zeros à esquerda', () => {
     expect(chaveDia(new Date(2026, 0, 5, 12))).toBe('2026-01-05')
+  })
+})
+
+describe('sequenciaAtual', () => {
+  const hoje = new Date(2026, 2, 3, 8)
+  it('conta até hoje ou até ontem', () => {
+    expect(sequenciaAtual(['2026-03-01', '2026-03-02', '2026-03-03'], hoje)).toBe(3)
+    expect(sequenciaAtual(['2026-02-28', '2026-03-01', '2026-03-02'], hoje)).toBe(3)
+    expect(sequenciaAtual(['2026-03-01'], hoje)).toBe(0)
   })
 })

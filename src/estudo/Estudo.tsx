@@ -11,6 +11,7 @@ import { nomeEstadoAmerica } from '../data/nomesEstadosAmerica'
 const CARTOES = CARTOES_JSON as Record<string, { en: string; nativo: string; moedas: { codigo: string; simbolo: string }[] }>
 import { CONTINENTES_ESTUDO, SUBREGIOES_ESTUDO, type ItemEstudo, type SubEstudo } from '../data/study'
 import './Estudo.css'
+import { useEsc } from '../components/useEsc'
 import { useVoltaAndroid } from '../components/voltaAndroid'
 import { GeoMap, type EstadoRegiao } from '../components/GeoMap'
 import { lerRegistros, registrarResposta, statusItem, vencidos, type Status } from '../game/leitner'
@@ -25,7 +26,7 @@ const ETAPAS: Etapa[] = ['identidades', 'pistas', 'curiosidades', 'desafio']
 const rotuloEtapa = (e: Etapa): string => ({ identidades: TEXTOS.etapaIdentidades, pistas: TEXTOS.etapaPistas, curiosidades: TEXTOS.etapaCuriosidades, desafio: TEXTOS.etapaDesafio })[e]
 // Nome de continente ou sub-região no idioma atual.
 const tr = (nome: string) => TEXTOS.regioes[nome] ?? nome
-const COR_STATUS: Record<Status, string> = { novo: '#9ca3af', aprendendo: '#fde68a', dominado: '#86efac' }
+const COR_STATUS: Record<Status, string> = { novo: 'var(--dominio-nenhum)', aprendendo: 'var(--dominio-parcial)', dominado: 'var(--dominio-completo)' }
 
 type Tela = { t: 'lista' } | { t: 'continente'; nome: string } | { t: 'sub'; nome: string; etapa: Etapa } | { t: 'revisao' }
 
@@ -147,6 +148,7 @@ function CartaoNomes({ pais }: { pais: Pais }) {
 // Ficha do país: bandeira (toque para ampliar), nome, capital, pista, mnemônico e curiosidade.
 function Ficha({ pais, item, onFechar }: { pais: Pais; item: ItemEstudo; onFechar: () => void }) {
   const [ampliada, setAmpliada] = useState(false)
+  useEsc(true, onFechar)
   const pistas = [item.pistaVisual, item.mnemonico].filter(Boolean)
   return (
     <div className="ficha-fundo" onClick={onFechar} role="presentation">

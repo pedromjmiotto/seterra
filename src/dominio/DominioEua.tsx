@@ -4,8 +4,9 @@ import { GeoMap, type Ponto } from '../components/GeoMap'
 import { ANO_CIDADES, CIDADES_POR_FIPS } from '../data/cidadesEua'
 import type { Item } from '../data/geo'
 import { ClickGame } from '../game/ClickGame'
-import { aliasesCidades, dominioEstado, lerProgresso, opcoesNivel, registrarProgresso } from '../game/dominio'
+import { aliasesCidades, corDominio, dominioEstado, lerProgresso, opcoesNivel, registrarProgresso } from '../game/dominio'
 import type { Modo } from '../game/recordes'
+import { registrarPartida } from '../game/estatisticas'
 import { formatarTempo } from '../game/tempo'
 import { TypeGame } from '../game/TypeGame'
 import { TEXTOS } from '../textos'
@@ -24,12 +25,6 @@ interface DominioEuaProps {
   // Países do mundo: Canadá e México aparecem em volta.
   paises: Item[]
   onVoltar: () => void
-}
-
-// Cor do estado pelo domínio: cinza sem progresso, amarelo parcial, verde completo.
-function corDominio(fracao: number): string {
-  if (fracao <= 0) return '#cbd5e1'
-  return fracao >= 1 ? '#86efac' : '#fde68a'
 }
 
 function progressoTexto(fips: string, nivel: number): string {
@@ -60,7 +55,7 @@ export function DominioEua({ estados, paises, onVoltar }: DominioEuaProps) {
         <CabecalhoTela titulo={TEXTOS.dominioEua} icone="🗺️" onVoltar={onVoltar} />
         <p>{TEXTOS.dominioInstrucao}</p>
         <GeoMap features={estados} terraEua={vizinhosEua} enquadramento="eua" cores={cores} onClique={(fips) => setTela({ t: 'niveis', fips })} />
-        <div className="lista-botoes">
+        <div className="grade-opcoes grade-paises">
           {ordenados.map((e) => (
             <button key={e.id} type="button" onClick={() => setTela({ t: 'niveis', fips: e.id })}>
               {e.properties.name} <small>— {Math.round(dominioEstado(e.id) * 100)}%</small>
@@ -128,17 +123,15 @@ export function DominioEua({ estados, paises, onVoltar }: DominioEuaProps) {
   const aoCidade = (nome: string, acertou: boolean) => registrarResposta(`cidade:${fips}:${nome}`, acertou)
   const aoFim = (tempoMs: number, acertos: number, completo: boolean, valeTempo = true) => {
     registrarProgresso(fips, pedido, { acertos, total: cidades.length, tempoMs, completo: completo && valeTempo })
+    registrarPartida(`dom:eua:${fips}`, modo, { tempoMs, acertos, total: cidades.length, completo, valeTempo })
     setVersao((v) => v + 1)
   }
 
   return (
-    <section className="dominio">
-      <div className="cabecalho-jogo">
-        <VoltarTopo onClick={() => podeSair() && setTela({ t: 'modo', fips, pedido })} />
-        <strong>
-          {nomeDe(fips)} · {TEXTOS.nivelCidades(cidades.length)}
-        </strong>
-      </div>
+    <div className="jogo-tela ajustada">
+      <button type="button" className="jogo-voltar" aria-label={TEXTOS.voltar} onClick={() => podeSair() && setTela({ t: 'modo', fips, pedido })}>
+        ←
+      </button>
       {modo === 'clicar' ? (
         <ClickGame key={`c-${fips}-${pedido}`} features={[]} enquadramento="eua" pontos={pontos} contorno={contorno} contexto={vizinhos} terraEua={terra} aoItem={aoCidade} onFim={aoFim} />
       ) : (
@@ -153,7 +146,6 @@ export function DominioEua({ estados, paises, onVoltar }: DominioEuaProps) {
           onFim={aoFim}
         />
       )}
-      {rodape}
-    </section>
+    </div>
   )
 }

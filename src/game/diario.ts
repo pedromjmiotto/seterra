@@ -70,3 +70,16 @@ export function diasFeitos(): string[] {
     .filter(([, r]) => completoNoDia(r))
     .map(([dia]) => dia)
 }
+
+// Dias seguidos até hoje; hoje ainda sem fazer não quebra a sequência de ontem.
+export function sequenciaAtual(dias: string[], hoje: Date = new Date()): number {
+  const feitos = new Set(dias)
+  const d = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate(), 12)
+  if (!feitos.has(chaveDia(d))) d.setDate(d.getDate() - 1)
+  let n = 0
+  while (feitos.has(chaveDia(d))) {
+    n++
+    d.setDate(d.getDate() - 1)
+  }
+  return n
+}

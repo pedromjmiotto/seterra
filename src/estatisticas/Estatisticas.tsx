@@ -6,6 +6,7 @@ import { TEXTOS } from '../textos'
 import { CabecalhoTela } from '../components/Cabecalho'
 import { iconeQuiz } from '../components/icones'
 import './Estatisticas.css'
+import { useEsc } from '../components/useEsc'
 
 // Faixa pelo percentual. A porcentagem aparece escrita, então a cor não é o único sinal.
 const faixa = (p: number) => (p >= 90 ? 'alta' : p >= 60 ? 'media' : 'baixa')
@@ -13,6 +14,7 @@ const faixa = (p: number) => (p >= 90 ? 'alta' : p >= 60 ? 'media' : 'baixa')
 // tituloDe: nome do quiz no idioma atual (vem do App, que conhece todos os quizzes).
 export function Estatisticas({ tituloDe, onVoltar }: { tituloDe: (quizId: string) => string; onVoltar: () => void }) {
   const [aberta, setAberta] = useState<(typeof CONQUISTAS)[number] | null>(null)
+  useEsc(aberta !== null, () => setAberta(null))
   const stats = lerEstatisticas()
   const ok = conquistas(stats, diasFeitos())
   const linhas = Object.entries(stats).filter(([, e]) => e.partidas > 0)

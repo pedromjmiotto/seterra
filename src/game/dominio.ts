@@ -76,3 +76,9 @@ export function aliasesCidades(itens: { id: string; nome: string }[]): Record<st
   for (const i of itens) for (const v of variantesCidade(i.nome)) r[v] = i.id
   return r
 }
+
+// Cor pelo domínio: cinza sem progresso, amarelo parcial, verde completo (azul no modo daltonismo).
+export function corDominio(fracao: number): string {
+  if (fracao <= 0) return 'var(--dominio-nenhum)'
+  return fracao >= 1 ? 'var(--dominio-completo)' : 'var(--dominio-parcial)'
+}

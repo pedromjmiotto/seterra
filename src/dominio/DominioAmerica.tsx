@@ -10,9 +10,10 @@ import type { Item } from '../data/geo'
 import { nomeDoPais } from '../data/nomesPaises'
 import { nomeEstadoAmerica } from '../data/nomesEstadosAmerica'
 import { ClickGame } from '../game/ClickGame'
-import { aliasesCidades, dominioEstado, lerProgresso, opcoesNivel, registrarProgresso } from '../game/dominio'
+import { aliasesCidades, corDominio, dominioEstado, lerProgresso, opcoesNivel, registrarProgresso } from '../game/dominio'
 import { registrarResposta } from '../game/leitner'
 import type { Modo } from '../game/recordes'
+import { registrarPartida } from '../game/estatisticas'
 import { formatarTempo } from '../game/tempo'
 import { TypeGame } from '../game/TypeGame'
 import { IDIOMA, TEXTOS } from '../textos'
@@ -82,12 +83,6 @@ interface DominioAmericaProps {
   onVoltar: () => void
   // Os EUA têm o modo Domínio próprio.
   onEua: () => void
-}
-
-// Cor pelo domínio: cinza sem progresso, amarelo parcial, verde completo.
-function corDominio(fracao: number): string {
-  if (fracao <= 0) return '#cbd5e1'
-  return fracao >= 1 ? '#86efac' : '#fde68a'
 }
 
 function progressoTexto(id: string, nivel: number): string {
@@ -174,6 +169,7 @@ export function DominioAmerica({ paises, onVoltar, onEua }: DominioAmericaProps)
           aliases={{}}
           onFim={(tempoMs: number, acertos: number, completo: boolean, valeTempo: boolean = true) => {
             registrarProgresso(chavePais(pais), 0, { acertos, total: itens.length, tempoMs, completo: completo && valeTempo })
+            registrarPartida(`dom:estados:${pais}`, modo, { tempoMs, acertos, total: itens.length, completo, valeTempo })
             setVersao((v) => v + 1)
           }}
         />
@@ -265,6 +261,7 @@ export function DominioAmerica({ paises, onVoltar, onEua }: DominioAmericaProps)
   const aoCidade = (nome: string, acertou: boolean) => registrarResposta(`cidade:${id}:${nome}`, acertou)
   const aoFim = (tempoMs: number, acertos: number, completo: boolean, valeTempo: boolean = true) => {
     registrarProgresso(id, pedido, { acertos, total: cidades.length, tempoMs, completo: completo && valeTempo })
+    registrarPartida(`dom:am:${id}`, modo, { tempoMs, acertos, total: cidades.length, completo, valeTempo })
     setVersao((v) => v + 1)
   }
 

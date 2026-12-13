@@ -61,3 +61,7 @@ Status das partes do projeto. Atualizar ao fim de cada parte.
 - EUA clicáveis no mapa das Américas; Canadá e México nos mapas dos EUA; botões de zoom; digitar no quiz dos estados.
 - Pular, treinar erros, confirmar saída, vibração, dificuldade lembrada, contrarrelógio de 60 s.
 - Capital da Guiné Equatorial: Ciudad de la Paz.
+
+## 0.18.0 — telas e usabilidade (Bloco 4 do PLANO_50.md)
+- Uma entrada só para Europa e Américas; Domínio EUA no mesmo visual; modos Domínio nas estatísticas; quizzes de país alimentam a revisão.
+- Exportar e importar progresso, tela Sobre, aviso de nova versão, teclado no mapa, Esc nas janelas, cores de domínio no modo daltonismo, sequência de dias.
