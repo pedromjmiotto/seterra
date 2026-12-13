@@ -171,3 +171,8 @@ Pendências de dados do mundo (ver `REVISAO_MUNDO.md`):
 
 ### Revisão do animal e prato (0.23.1)
 - `src/data/source/simbolos-revisao.json` vem do **conhecimento do modelo** (autorizado em 2026-12-13): preenche o que faltava e corrige nomes. Sobrepõe a Wikipédia. **Tudo marcado para revisão**: muitos países não têm animal nem prato oficial.
+
+## Domínio Europa e Caribe (0.24.0)
+- Mesmas fontes da América: Natural Earth 10m admin-1 (domínio público) e GeoNames cities500 (CC BY 4.0), por `scripts/build-estados-america.mjs`. `topojson-server` (ISC, devDependency) une os polígonos.
+- Europa: França, Itália, Espanha, Reino Unido, Irlanda, Eslovênia, Letônia, Malta, Macedônia do Norte e Kosovo agrupados pelo campo `region` (nomes sem tradução). Territórios distantes ficam de fora. Vaticano e Mônaco não têm unidades para um quiz.
+- A fonte atribui a Crimeia à Rússia; o GeoNames atribui as cidades à Ucrânia, então a Crimeia não tem quiz de cidades.

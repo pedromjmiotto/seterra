@@ -46,6 +46,7 @@ export const en: Textos = {
   },
   dominioEua: 'US Domain',
   dominioAmerica: 'Americas Domain',
+  dominioEuropa: 'Europe Domain',
   dominioInstrucaoPais: 'Choose a country. The colour shows your mastery: grey not started, yellow partial, green complete.',
   quizEstados: 'States quiz',
   quizCidades: 'Cities quiz',

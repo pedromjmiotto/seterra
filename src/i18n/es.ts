@@ -46,6 +46,7 @@ export const es: Textos = {
   },
   dominioEua: 'Dominio EE. UU.',
   dominioAmerica: 'Dominio de América',
+  dominioEuropa: 'Dominio de Europa',
   dominioInstrucaoPais: 'Elige un país. El color muestra el dominio: gris sin progreso, amarillo parcial, verde completo.',
   quizEstados: 'Quiz de estados',
   quizCidades: 'Quiz de ciudades',

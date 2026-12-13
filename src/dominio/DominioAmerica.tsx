@@ -6,6 +6,7 @@ import { VoltarTopo } from '../components/VoltarTopo'
 import { podeSair, useVoltaAndroid } from '../components/voltaAndroid'
 import { ESTADOS_EN } from '../data/geo'
 import NOMES_PAISES from '../data/estadosAmericaPaises.json'
+import MUNDO from '../data/world.json'
 import type { Item } from '../data/geo'
 import { nomeDoPais } from '../data/nomesPaises'
 import { nomeEstadoAmerica } from '../data/nomesEstadosAmerica'
@@ -18,7 +19,7 @@ import { formatarTempo } from '../game/tempo'
 import { TypeGame } from '../game/TypeGame'
 import { IDIOMA, TEXTOS } from '../textos'
 
-// Estados e províncias dos países da América (sem o Caribe e sem os EUA). Cidades: as mais populosas de cada estado.
+// Estados e províncias dos países da América (sem os EUA) e da Europa. Cidades: as mais populosas de cada estado.
 interface CidadeAm {
   nome: string
   lat: number
@@ -38,6 +39,9 @@ const ARQUIVOS = import.meta.glob<{ estados: EstadoAm[] }>('../data/estadosAmeri
 // O mapa 'continente' abre com zoom; com a faixa de latitude inteira ele abre mostrando tudo.
 // Constante de módulo: um array novo a cada render reposicionaria o mapa.
 const MAPA_INTEIRO: [number, number] = [-90, 90]
+// Europa: abre no continente, sem a Sibéria e as ilhas árticas esticarem o mapa.
+const FAIXA_EUROPA: [number, number] = [34, 71]
+const CONTINENTE = new Map(MUNDO.flatMap((c) => c.subregioes.flatMap((s) => s.paises.map((p) => [p.alpha2, c.continente] as const))))
 
 // Desbloqueio do quiz das cidades: fração de acertos no quiz dos estados do país.
 const LIMITE_DESBLOQUEIO = 0.8
@@ -81,6 +85,7 @@ type Tela =
   | { t: 'jogo'; pais: string; id: string; pedido: number; modo: Modo }
 
 interface DominioAmericaProps {
+  regiao: 'america' | 'europa'
   // Países do mundo (geometria): os da América são clicáveis; os demais aparecem em verde escuro.
   paises: Item[]
   onVoltar: () => void
@@ -95,7 +100,9 @@ function progressoTexto(id: string, nivel: number): string {
   return `${p.acertos}/${p.total}${melhor}`
 }
 
-export function DominioAmerica({ paises, onVoltar, onEua }: DominioAmericaProps) {
+export function DominioAmerica({ regiao, paises, onVoltar, onEua }: DominioAmericaProps) {
+  const europa = regiao === 'europa'
+  const daRegiao = Object.keys(PAISES).filter((a) => CONTINENTE.get(a) === (europa ? 'Europa' : 'Américas'))
   const [tela, setTela] = useState<Tela>({ t: 'paises' })
   useVoltaAndroid(tela, setTela)
   // Muda a cada partida para reler o progresso gravado.
@@ -106,11 +113,11 @@ export function DominioAmerica({ paises, onVoltar, onEua }: DominioAmericaProps)
     if (paisAberto && !POR_PAIS.has(paisAberto)) carregarPais(paisAberto).then(() => setVersao((v) => v + 1), () => setFalhou(true))
   }, [paisAberto])
 
-  const paisesOrdenados = Object.keys(PAISES).sort((a, b) => nomePais(a).localeCompare(nomePais(b), IDIOMA))
+  const paisesOrdenados = [...daRegiao].sort((a, b) => nomePais(a).localeCompare(nomePais(b), IDIOMA))
   const rodape = <p className="dominio-rodape">{TEXTOS.fonteCidadesGeoNames}</p>
 
   if (tela.t === 'paises') {
-    const clicaveis = paises.filter((f) => PAISES[f.id] || f.id === 'US')
+    const clicaveis = paises.filter((f) => daRegiao.includes(f.id) || (!europa && f.id === 'US'))
     const fipsEua = Object.keys(ESTADOS_EN)
     const fracaoEua = fipsEua.reduce((s, f) => s + dominioEstado(f), 0) / fipsEua.length
     const cores: Record<string, string> = {}
@@ -118,13 +125,15 @@ export function DominioAmerica({ paises, onVoltar, onEua }: DominioAmericaProps)
     const abrir = (pais: string) => (pais === 'US' ? onEua() : setTela({ t: 'pais', pais }))
     return (
       <section className="dominio">
-        <CabecalhoTela titulo={TEXTOS.dominioAmerica} icone="🌎" onVoltar={onVoltar} />
+        <CabecalhoTela titulo={europa ? TEXTOS.dominioEuropa : TEXTOS.dominioAmerica} icone={europa ? '🌍' : '🌎'} onVoltar={onVoltar} />
         <p>{TEXTOS.dominioInstrucaoPais}</p>
-        <GeoMap features={clicaveis} contexto={paises.filter((f) => !PAISES[f.id] && f.id !== 'US')} enquadramento="continente" faixaLat={MAPA_INTEIRO} cores={cores} onClique={abrir} />
+        <GeoMap features={clicaveis} contexto={paises.filter((f) => !clicaveis.includes(f))} enquadramento="continente" faixaLat={europa ? FAIXA_EUROPA : MAPA_INTEIRO} cores={cores} onClique={abrir} />
         <div className="grade-opcoes grade-paises">
-          <button type="button" onClick={onEua}>
-            {nomeDoPais('US', 'Estados Unidos')} <small>— {Math.round(fracaoEua * 100)}%</small>
-          </button>
+          {!europa && (
+            <button type="button" onClick={onEua}>
+              {nomeDoPais('US', 'Estados Unidos')} <small>— {Math.round(fracaoEua * 100)}%</small>
+            </button>
+          )}
           {paisesOrdenados.map((a) => (
             <button key={a} type="button" onClick={() => setTela({ t: 'pais', pais: a })}>
               {nomePais(a)} <small>— {Math.round(fracaoEstados(a) * 100)}%</small>

@@ -1,10 +1,13 @@
 // Gera src/data/estadosAmerica.json: estados/províncias (Natural Earth 10m admin-1, domínio público) dos países da
-// América do Sul, Central e do Norte, sem o Caribe e sem os EUA (que têm o modo próprio).
+// América (sem os EUA, que têm o modo próprio) e Europa. Os arquivos mantêm "America" no nome.
+// Na Europa ficam só as unidades no continente e ilhas próximas; países com muitas unidades são agrupados por região.
 // Cidades: GeoNames cities500 (CC BY 4.0, ver DATA_SOURCES.md). Cada cidade vai ao estado que a contém
 // (ponto dentro do polígono); ficam as 50 mais populosas de cada estado. Estados sem nenhuma cidade na fonte continuam
 // na lista (cidades vazias), para o quiz dos estados do país ter todos.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { geoContains } from 'd3-geo'
+import { geoCentroid, geoContains } from 'd3-geo'
+import { topology } from 'topojson-server'
+import { merge } from 'topojson-client'
 
 const SRC = 'src/data/source'
 const estados = JSON.parse(readFileSync(`${SRC}/ne_10m_admin_1_states_provinces.geojson`, 'utf8')).features
@@ -15,15 +18,29 @@ const cidades = readFileSync(`${SRC}/geonames-cities500.txt`, 'utf8')
   .map((c) => ({ nome: c[1], lat: Number(c[4]), lon: Number(c[5]), pais: c[8], pop: Number(c[14]) }))
   .filter((c) => c.nome && c.pop > 0)
 const mundo = JSON.parse(readFileSync('src/data/world.json', 'utf8'))
-const [cab, ...linhas] = readFileSync(`${SRC}/m49-iso.csv`, 'utf8').trim().split('\n')
-const campos = cab.split(',')
-const linhaCsv = (l) => {
-  const v = l.match(/("[^"]*"|[^,]*)/g).filter((_, i) => i % 2 === 0).map((s) => s.replace(/"/g, ''))
-  return Object.fromEntries(campos.map((c, i) => [c, v[i]]))
+const america = mundo.find((c) => c.continente === 'Américas').subregioes.flatMap((s) => s.paises).filter((p) => p.alpha2 !== 'US')
+const europa = mundo.find((c) => c.continente === 'Europa').subregioes.flatMap((s) => s.paises)
+const EUROPA = new Set(europa.map((p) => p.alpha2))
+const paises = [...america, ...europa]
+// Campo 'region' do Natural Earth vira a unidade do quiz (senão seriam de dezenas a centenas de municípios).
+const POR_REGIAO = new Set(['FR', 'IT', 'ES', 'GB', 'IE', 'SI', 'LV', 'MT', 'MK', 'XK'])
+const naEuropa = (f) => {
+  const [lon, lat] = geoCentroid(f)
+  return lat > 27 && lat < 82 && lon > -32
 }
-const caribe = new Set(linhas.map(linhaCsv).filter((o) => o['intermediate-region'] === 'Caribbean').map((o) => o['alpha-2']))
-
-const paises = mundo.find((c) => c.continente === 'Américas').subregioes.flatMap((s) => s.paises).filter((p) => !caribe.has(p.alpha2) && p.alpha2 !== 'US')
+function agrupar(features, porRegiao) {
+  const grupos = new Map()
+  for (const f of features) {
+    const chave = (porRegiao && f.properties.region) || f.properties.name
+    grupos.set(chave, [...(grupos.get(chave) ?? []), f])
+  }
+  return [...grupos].map(([nome, fs]) => {
+    // Sem agrupamento por região, só junta nomes repetidos; a unidade única mantém id e traduções.
+    if (!porRegiao && fs.length === 1) return fs[0]
+    const topo = topology({ a: { type: 'FeatureCollection', features: fs } })
+    return { type: 'Feature', geometry: merge(topo, topo.objects.a.geometries), properties: { adm1_code: `${fs[0].properties.iso_a2}-R-${nome}`, name: nome } }
+  })
+}
 const arredondar = (g) => JSON.parse(JSON.stringify(g, (k, v) => (typeof v === 'number' ? Math.round(v * 10000) / 10000 : v)))
 
 // Ajustes da fonte: "de Antofagasta" perde a preposição; tradução que só corta o nome local ("Federal") ou que troca
@@ -37,7 +54,9 @@ function traduzido(t, local) {
 const saida = { paises: {} }
 const nomes = new Map()
 for (const p of paises) {
-  const dos = estados.filter((f) => f.properties.iso_a2 === p.alpha2 && f.properties.name)
+  let dos = estados.filter((f) => f.properties.iso_a2 === p.alpha2 && f.properties.name)
+  if (EUROPA.has(p.alpha2)) dos = dos.filter(naEuropa)
+  if (EUROPA.has(p.alpha2)) dos = agrupar(dos, POR_REGIAO.has(p.alpha2))
   const doPais = cidades.filter((c) => c.pais === p.alpha2).sort((a, b) => b.pop - a.pop)
   const lista = []
   for (const e of dos) {
@@ -57,6 +76,8 @@ for (const p of paises) {
     for (const e of lista) vezes.set(nomes.get(e.id)[idioma], (vezes.get(nomes.get(e.id)[idioma]) ?? 0) + 1)
     for (const e of lista) if (vezes.get(nomes.get(e.id)[idioma]) > 1) nomes.get(e.id)[idioma] = e.nome
   }
+  // Sem pelo menos duas unidades não há quiz de estados.
+  if (lista.length < 2) continue
   saida.paises[p.alpha2] = { nome: p.nome, estados: lista.sort((a, b) => a.nome.localeCompare(b.nome)) }
 }
 // Um arquivo por país: o app só carrega o país aberto.

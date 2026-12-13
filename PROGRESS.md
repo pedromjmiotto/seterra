@@ -95,3 +95,6 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 
 ## 0.23.1
 - Animal símbolo e prato típico completados e revisados (de memória, autorizado; para revisão).
+
+## 0.24.0
+- Modo domínio: Europa (novo) e Caribe (dentro de América).

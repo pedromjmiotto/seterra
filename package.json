@@ -1,7 +1,7 @@
 {
   "name": "seterra",
   "private": true,
-  "version": "0.23.1",
+  "version": "0.24.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -49,6 +49,7 @@
     "electron-builder": "^26.18.0",
     "jsdom": "^31.2.0",
     "oxlint": "^1.94.0",
+    "topojson-server": "^3.0.1",
     "typescript": "~7.0.2",
     "vite": "^8.4.0",
     "vite-plugin-pwa": "^2.0.0",
