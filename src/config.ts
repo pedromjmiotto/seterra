@@ -1,4 +1,5 @@
 // Preferências visuais e de idioma. Ficam no localStorage; o tema e o daltonismo viram atributos no <html>, lidos pelo CSS.
+import type { Dificuldade } from './components/GeoMap'
 import { definirIdioma, type Idioma } from './i18n/idiomas'
 
 export type Tema = 'automatico' | 'claro' | 'escuro'
@@ -7,10 +8,11 @@ export interface Config {
   daltonico: boolean
   idioma: Idioma
   som: boolean
+  dificuldade: Dificuldade
 }
 
 const CHAVE = 'seterra:config'
-const PADRAO: Config = { tema: 'automatico', daltonico: false, idioma: 'pt', som: false }
+const PADRAO: Config = { tema: 'automatico', daltonico: false, idioma: 'pt', som: false, dificuldade: 'fronteiras' }
 
 export function lerConfig(): Config {
   try {

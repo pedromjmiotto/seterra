@@ -71,3 +71,11 @@ export function clicar(e: EstadoClicar, id: string): { estado: EstadoClicar; res
   }
   return { estado: { ...e, erros, errosItem, errosPorItem }, resultado: 'erro' }
 }
+
+// Pular: o alvo vai para o fim da fila. Revelado (piscando) não pula.
+export function pular(e: EstadoClicar): EstadoClicar {
+  if (e.revelando || e.ordem.length - e.atual < 2) return e
+  const ordem = [...e.ordem]
+  ordem.push(...ordem.splice(e.atual, 1))
+  return { ...e, ordem, errosItem: 0 }
+}

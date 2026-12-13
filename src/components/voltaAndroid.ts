@@ -1,4 +1,17 @@
 import { useEffect, useRef } from 'react'
+import { TEXTOS } from '../textos'
+
+// Partida em andamento: sair pede confirmação.
+let emAndamento = false
+export const podeSair = () => !emAndamento || window.confirm(TEXTOS.confirmarSaida)
+export function useAvisarSaida(ativo: boolean) {
+  useEffect(() => {
+    emAndamento = ativo
+    return () => {
+      emAndamento = false
+    }
+  }, [ativo])
+}
 
 // Botão voltar do Android (ou do navegador): desfaz a última troca de tela, em vez de fechar o app.
 // Cada troca de tela vira uma entrada no histórico do navegador; a pilha guarda como restaurar a tela anterior.
@@ -14,6 +27,10 @@ function instalar() {
   if (instalado) return
   instalado = true
   window.addEventListener('popstate', () => {
+    if (!podeSair()) {
+      history.pushState({ tela: pilha.length }, '')
+      return
+    }
     // Pula telas que já foram desmontadas; se não sobrar nenhuma, o navegador segue o histórico normalmente.
     while (pilha.length > 0) {
       const e = pilha.pop()!

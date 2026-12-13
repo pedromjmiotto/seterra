@@ -22,3 +22,22 @@ export function registrarRecorde(quizId: string, modo: Modo, tempoMs: number, di
     // armazenamento indisponível: segue sem gravar
   }
 }
+
+// Contrarrelógio: o recorde é a maior quantidade de acertos em 60 segundos.
+const chaveRelogio = (quizId: string, dificuldade: string) => `seterra:relogio:${quizId}:${dificuldade}`
+
+export function lerContrarrelogio(quizId: string, dificuldade: string): number {
+  try {
+    return Number(localStorage.getItem(chaveRelogio(quizId, dificuldade))) || 0
+  } catch {
+    return 0
+  }
+}
+
+export function registrarContrarrelogio(quizId: string, dificuldade: string, acertos: number): void {
+  try {
+    if (acertos > lerContrarrelogio(quizId, dificuldade)) localStorage.setItem(chaveRelogio(quizId, dificuldade), String(acertos))
+  } catch {
+    // armazenamento indisponível: segue sem gravar
+  }
+}

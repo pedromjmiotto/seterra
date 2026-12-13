@@ -10,7 +10,7 @@ import { formatarTempo } from '../game/tempo'
 import { TypeGame } from '../game/TypeGame'
 import { TEXTOS } from '../textos'
 import { VoltarTopo } from '../components/VoltarTopo'
-import { useVoltaAndroid } from '../components/voltaAndroid'
+import { podeSair, useVoltaAndroid } from '../components/voltaAndroid'
 import { registrarResposta } from '../game/leitner'
 
 type Tela =
@@ -21,6 +21,8 @@ type Tela =
 
 interface DominioEuaProps {
   estados: Item[]
+  // Países do mundo: Canadá e México aparecem em volta.
+  paises: Item[]
   onVoltar: () => void
 }
 
@@ -37,12 +39,13 @@ function progressoTexto(fips: string, nivel: number): string {
   return `${p.acertos}/${p.total}${melhor}`
 }
 
-export function DominioEua({ estados, onVoltar }: DominioEuaProps) {
+export function DominioEua({ estados, paises, onVoltar }: DominioEuaProps) {
   const [tela, setTela] = useState<Tela>({ t: 'estados' })
   useVoltaAndroid(tela, setTela)
   // Muda a cada partida para reler o progresso gravado.
   const [, setVersao] = useState(0)
 
+  const vizinhosEua = paises.filter((f) => f.id === 'CA' || f.id === 'MX')
   const ordenados = [...estados].sort((a, b) => a.properties.name.localeCompare(b.properties.name, 'pt'))
   const nomeDe = (fips: string) => estados.find((e) => e.id === fips)?.properties.name ?? ''
   const cores: Record<string, string> = {}
@@ -56,7 +59,7 @@ export function DominioEua({ estados, onVoltar }: DominioEuaProps) {
       <section className="dominio">
         <CabecalhoTela titulo={TEXTOS.dominioEua} icone="🗺️" onVoltar={onVoltar} />
         <p>{TEXTOS.dominioInstrucao}</p>
-        <GeoMap features={estados} enquadramento="eua" cores={cores} onClique={(fips) => setTela({ t: 'niveis', fips })} />
+        <GeoMap features={estados} terraEua={vizinhosEua} enquadramento="eua" cores={cores} onClique={(fips) => setTela({ t: 'niveis', fips })} />
         <div className="lista-botoes">
           {ordenados.map((e) => (
             <button key={e.id} type="button" onClick={() => setTela({ t: 'niveis', fips: e.id })}>
@@ -120,6 +123,8 @@ export function DominioEua({ estados, onVoltar }: DominioEuaProps) {
   const contorno = estados.filter((e) => e.id === fips)
   // Outros estados ficam como vizinhos (verde escuro, sem clique) para o contorno do estado ter referência.
   const vizinhos = estados.filter((e) => e.id !== fips)
+  // Alasca e Havaí ficam em quadros deslocados: ali o Canadá e o México cairiam no lugar errado.
+  const terra = fips === '02' || fips === '15' ? [] : vizinhosEua
   const aoCidade = (nome: string, acertou: boolean) => registrarResposta(`cidade:${fips}:${nome}`, acertou)
   const aoFim = (tempoMs: number, acertos: number, completo: boolean, valeTempo = true) => {
     registrarProgresso(fips, pedido, { acertos, total: cidades.length, tempoMs, completo: completo && valeTempo })
@@ -129,20 +134,20 @@ export function DominioEua({ estados, onVoltar }: DominioEuaProps) {
   return (
     <section className="dominio">
       <div className="cabecalho-jogo">
-        <VoltarTopo onClick={() => setTela({ t: 'modo', fips, pedido })} />
+        <VoltarTopo onClick={() => podeSair() && setTela({ t: 'modo', fips, pedido })} />
         <strong>
           {nomeDe(fips)} · {TEXTOS.nivelCidades(cidades.length)}
         </strong>
       </div>
       {modo === 'clicar' ? (
-        <ClickGame key={`c-${fips}-${pedido}`} features={[]} enquadramento="eua" pontos={pontos} contorno={contorno} contexto={vizinhos} aoItem={aoCidade} onFim={aoFim} />
+        <ClickGame key={`c-${fips}-${pedido}`} features={[]} enquadramento="eua" pontos={pontos} contorno={contorno} contexto={vizinhos} terraEua={terra} aoItem={aoCidade} onFim={aoFim} />
       ) : (
         <TypeGame
           key={`d-${fips}-${pedido}`}
           features={[]}
           enquadramento="eua"
           pontos={pontos}
-          contorno={contorno} contexto={vizinhos}
+          contorno={contorno} contexto={vizinhos} terraEua={terra}
           aliases={aliasesCidades(pontos)}
           aoItem={aoCidade}
           onFim={aoFim}

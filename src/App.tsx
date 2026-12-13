@@ -12,7 +12,9 @@ const Estudo = lazy(() => import('./estudo/Estudo').then((m) => ({ default: m.Es
 const Diario = lazy(() => import('./diario/Diario').then((m) => ({ default: m.Diario })))
 import { ClickGame } from './game/ClickGame'
 import { TypeGame } from './game/TypeGame'
-import { lerRecorde, registrarRecorde, type Modo } from './game/recordes'
+import { lerContrarrelogio, lerRecorde, registrarContrarrelogio, registrarRecorde, type Modo } from './game/recordes'
+import { registrarResposta } from './game/leitner'
+import { podeSair } from './components/voltaAndroid'
 import { registrarPartida } from './game/estatisticas'
 import { Estatisticas } from './estatisticas/Estatisticas'
 import { CabecalhoTela } from './components/Cabecalho'
@@ -38,7 +40,7 @@ const PROXIMO_TEMA: Record<Tema, Tema> = { automatico: 'claro', claro: 'escuro',
 type Tela =
   | { tipo: 'inicio' }
   | { tipo: 'mundo' }
-  | { tipo: 'dominio' }
+  | { tipo: 'dominio'; pai?: Tela }
   | { tipo: 'dominioAmerica' }
   | { tipo: 'perguntas' }
   | { tipo: 'mapas' }
@@ -51,9 +53,11 @@ type Tela =
   | { tipo: 'estatisticas' }
   | { tipo: 'continente'; nome: string }
   | { tipo: 'modo'; quizId: string; pai: Tela }
-  | { tipo: 'jogo'; quizId: string; modo: Modo; pai: Tela }
+  | { tipo: 'jogo'; quizId: string; modo: Modo | 'relogio'; pai: Tela }
 
 const DIFICULDADES: Dificuldade[] = ['fronteiras', 'sem-fronteiras', 'sem-pistas']
+
+const LIMITE_RELOGIO_MS = 60_000
 
 const modos = (): { modo: Modo; rotulo: string }[] => [
   { modo: 'clicar', rotulo: TEXTOS.modoClicar },
@@ -69,8 +73,8 @@ const CARGA: Record<keyof Dados, (idioma: Idioma) => Promise<Item[]>> = {
 }
 
 function necessarios(t: Tela): (keyof Dados)[] {
-  if (t.tipo === 'dominio') return ['estadosLonLat']
-  if (t.tipo === 'jogo') return infoQuiz(t.quizId).estados ? ['estados'] : ['paises']
+  if (t.tipo === 'dominio') return ['estadosLonLat', 'paises']
+  if (t.tipo === 'jogo') return infoQuiz(t.quizId).estados ? ['estados', 'paises'] : ['paises']
   if (['mundo', 'continente', 'modo', 'estudo', 'dominioAmerica'].includes(t.tipo)) return ['paises']
   return []
 }
@@ -102,9 +106,9 @@ function Jogo() {
   const [erro, setErro] = useState(false)
   const [tela, setTela] = useState<Tela>({ tipo: 'inicio' })
   useVoltaAndroid(tela, setTela)
-  const [dificuldade, setDificuldade] = useState<Dificuldade>('fronteiras')
   const [config, setConfig] = useState<Config>(lerConfig)
   const idioma = config.idioma
+  const dificuldade = config.dificuldade
   // Força nova leitura dos recordes depois de uma partida.
   const [, setVersaoRecordes] = useState(0)
 
@@ -173,6 +177,7 @@ function Jogo() {
           <div className="grade-opcoes">
             {botao(`${T.idioma}: ${T.nomesIdiomas[config.idioma]}`, () => mudarConfig({ ...config, idioma: IDIOMAS[(IDIOMAS.indexOf(config.idioma) + 1) % IDIOMAS.length] }))}
             {botao(`${TEXTOS.tema}: ${nomeTema[config.tema]}`, () => mudarConfig({ ...config, tema: PROXIMO_TEMA[config.tema] }))}
+            {botao(`${TEXTOS.dificuldade}: ${TEXTOS.dificuldades[dificuldade]}`, () => mudarConfig({ ...config, dificuldade: DIFICULDADES[(DIFICULDADES.indexOf(dificuldade) + 1) % DIFICULDADES.length] }))}
             <label className="opcao-caixa">
               <input type="checkbox" checked={config.som} onChange={(e) => mudarConfig({ ...config, som: e.target.checked })} />
               {TEXTOS.efeitoSonoro}
@@ -206,10 +211,10 @@ function Jogo() {
       {tela.tipo === 'capitais' && <Perguntas tipos={TIPOS_CAPITAL} titulo={TEXTOS.treinoCapitais} onVoltar={() => setTela({ tipo: 'treino' })} />}
 
       {tela.tipo === 'dominioAmerica' && (
-        <DominioAmerica paises={dados.paises ?? []} onVoltar={() => setTela({ tipo: 'mapas' })} />
+        <DominioAmerica paises={dados.paises ?? []} onEua={() => setTela({ tipo: 'dominio', pai: tela })} onVoltar={() => setTela({ tipo: 'mapas' })} />
       )}
       {tela.tipo === 'dominio' && (
-        <DominioEua estados={dados.estadosLonLat ?? []} onVoltar={() => setTela({ tipo: 'mapas' })} />
+        <DominioEua estados={dados.estadosLonLat ?? []} paises={dados.paises ?? []} onVoltar={() => setTela(tela.pai ?? { tipo: 'mapas' })} />
       )}
 
       {tela.tipo === 'perguntas' && <Perguntas onVoltar={() => setTela({ tipo: 'inicio' })} />}
@@ -252,7 +257,7 @@ function Jogo() {
           <p>{TEXTOS.dificuldade}</p>
           <div className="lista-botoes">
             {DIFICULDADES.map((d) => (
-              <button key={d} type="button" className={d === dificuldade ? 'ativo' : ''} onClick={() => setDificuldade(d)}>
+              <button key={d} type="button" className={d === dificuldade ? 'ativo' : ''} onClick={() => mudarConfig({ ...config, dificuldade: d })}>
                 {TEXTOS.dificuldades[d]}
               </button>
             ))}
@@ -270,6 +275,10 @@ function Jogo() {
                 <small> — {textoRecorde(tela.quizId, modo, dificuldade)}</small>
               </button>
             ))}
+            <button type="button" onClick={() => setTela({ tipo: 'jogo', quizId: tela.quizId, modo: 'relogio', pai: tela.pai })}>
+              {TEXTOS.contrarrelogio}
+              <small> — {TEXTOS.recorde}: {lerContrarrelogio(tela.quizId, dificuldade)}</small>
+            </button>
           </div>
         </>
       )}
@@ -282,19 +291,32 @@ function Jogo() {
         const contexto = enquadramento === 'continente' ? (dados.paises ?? []).filter((f) => !info.itens.includes(f.id)) : info.estados ? (dados.estados ?? []).filter((f) => !info.itens.includes(f.id)) : undefined
         // Só partida concluída conta como recorde; desistir no modo digitar não grava tempo.
         const total = features.length + info.pontos.length
+        const vizinhosEua = info.estados ? (dados.paises ?? []).filter((f) => f.id === 'CA' || f.id === 'MX') : undefined
+        // Países alimentam a revisão do dia. No digitar, só os acertos (desistir marcaria o mapa inteiro como erro).
+        const aoItem = info.estados ? undefined : (id: string, acertou: boolean) => {
+          if (acertou || tela.modo !== 'digitar') registrarResposta(`pais:${id}`, acertou)
+        }
         const aoFim = (ms: number, acertos: number, completo: boolean, valeTempo = true) => {
+          if (tela.modo === 'relogio') {
+            registrarContrarrelogio(tela.quizId, dificuldade, acertos)
+            setVersaoRecordes((v) => v + 1)
+            return
+          }
           if (completo && valeTempo) registrarRecorde(tela.quizId, tela.modo, ms, dificuldade)
           registrarPartida(tela.quizId, tela.modo, { tempoMs: ms, acertos, total, completo, valeTempo })
           setVersaoRecordes((v) => v + 1)
         }
         return (
           <div className="jogo-tela">
-            <button type="button" className="jogo-voltar" aria-label={TEXTOS.voltar} onClick={() => setTela({ tipo: 'modo', quizId: tela.quizId, pai: tela.pai })}>
+            <button type="button" className="jogo-voltar" aria-label={TEXTOS.voltar} onClick={() => podeSair() && setTela({ tipo: 'modo', quizId: tela.quizId, pai: tela.pai })}>
               ←
             </button>
-            {tela.modo === 'clicar' ? (
+            {tela.modo !== 'digitar' ? (
               <ClickGame
-                key={`c-${tela.quizId}`}
+                key={`c-${tela.quizId}-${tela.modo}`}
+                limiteMs={tela.modo === 'relogio' ? LIMITE_RELOGIO_MS : undefined}
+                aoItem={aoItem}
+                terraEua={vizinhosEua}
                 features={features}
                 enquadramento={enquadramento}
                 centro={info.centro}
@@ -308,6 +330,8 @@ function Jogo() {
             ) : (
               <TypeGame
                 key={`d-${tela.quizId}`}
+                aoItem={aoItem}
+                terraEua={vizinhosEua}
                 aliases={info.estados ? {} : aliasesDe(idioma)}
                 features={features}
                 enquadramento={enquadramento}

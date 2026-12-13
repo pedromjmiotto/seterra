@@ -1,5 +1,5 @@
-import { memo, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
-import { geoPath } from 'd3-geo'
+import { memo, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
+import { geoAlbers, geoPath, type GeoIdentityTransform, type GeoProjection } from 'd3-geo'
 import { select } from 'd3-selection'
 import { zoom, zoomIdentity, type ZoomBehavior } from 'd3-zoom'
 import type { Item } from '../data/geo'
@@ -39,6 +39,8 @@ interface GeoMapProps {
   contorno?: Item[]
   // Terra de fora do quiz (continente): desenhada em verde escuro, sem clique e sem influenciar o enquadramento.
   contexto?: Item[]
+  // Canadá e México em volta dos mapas dos EUA (longitude/latitude), em verde escuro.
+  terraEua?: Item[]
   estados?: Record<string, EstadoRegiao>
   // Cor fixa por região (ex.: domínio de cada estado), sobrepõe a cor padrão.
   cores?: Record<string, string>
@@ -61,7 +63,17 @@ const COPIAS = [-1, 0, 1, 2]
 const ZOOM_INICIAL_CONTINENTE = 1.5
 const LIMITE_PEQUENA = 10
 
-function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PONTOS, contorno = SEM_ITENS, contexto = SEM_ITENS, estados = {}, cores, dificuldade = 'fronteiras', telaCheia = false, mostrarNome, onClique }: GeoMapProps) {
+// Projeção Albers sem recorte, alinhada ao mapa dos EUA (a AlbersUsa cortaria os vizinhos).
+// No dado já projetado do us-atlas a escala é 1300 e o centro [487.5, 305].
+function caminhosTerraEua(terra: Item[], enquadramento: Enquadramento, projecao: GeoProjection | GeoIdentityTransform): string[] {
+  if (terra.length === 0) return []
+  const k = projecao.scale()
+  const [x, y] = projecao.translate()
+  const albers = enquadramento === 'eua' ? geoAlbers().scale(k).translate([x, y]) : geoAlbers().scale(1300 * k).translate([x + 487.5 * k, y + 305 * k])
+  return terra.map((f) => geoPath(albers)(f) ?? '')
+}
+
+function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PONTOS, contorno = SEM_ITENS, contexto = SEM_ITENS, terraEua = SEM_ITENS, estados = {}, cores, dificuldade = 'fronteiras', telaCheia = false, mostrarNome, onClique }: GeoMapProps) {
   const svgRef = useRef<SVGSVGElement>(null)
   const gRef = useRef<SVGGElement>(null)
   const zoomRef = useRef<ZoomBehavior<SVGSVGElement, unknown> | null>(null)
@@ -116,7 +128,7 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
       foco,
       pontosXY: xy,
       contornoPath: contorno.map((f) => ({ id: f.id, d: caminho(f) ?? '' })),
-      contextoPath: contexto.map((f) => caminho(f) ?? ''),
+      contextoPath: [...caminhosTerraEua(terraEua, enquadramento, projecao), ...contexto.map((f) => caminho(f) ?? '')],
       caminho,
       // Mapa que abre inteiro não repete o desenho na horizontal: os pontos (cidades) não têm cópia e sumiriam.
       periodo: faixaV?.span === Infinity ? 0 : periodo,
@@ -124,7 +136,8 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
       vbH,
       limites,
     }
-  }, [features, enquadramento, centro, faixaLat, pontos, contorno, contexto])
+  }, [features, enquadramento, centro, faixaLat, pontos, contorno, contexto, terraEua])
+  const inicialRef = useRef(zoomIdentity)
   const [leve, setLeve] = useState(false)
   const leveRef = useRef(false)
   const enquadramentoRef = useRef(enquadramento)
@@ -223,14 +236,40 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
         const escala = Math.min(r.width / vbW, r.height / vbH)
         k = Math.max(1, r.height / (escala * faixaV.span))
       }
-      select(svgRef.current).call(zoomRef.current.transform, zoomIdentity.translate(vbW / 2, vbH / 2).scale(k).translate(-foco[0], -foco[1]))
+      inicialRef.current = zoomIdentity.translate(vbW / 2, vbH / 2).scale(k).translate(-foco[0], -foco[1])
+    } else {
+      inicialRef.current = zoomIdentity
     }
+    select(svgRef.current).call(zoomRef.current.transform, inicialRef.current)
   }, [enquadramento, limites, vbW, vbH, faixaV, foco])
 
   function clicar(id: string) {
     // Um arraste termina em clique no navegador; ignora para não marcar sem querer.
     if (arrastou.current) return
     onClique?.(id)
+  }
+
+  // Botões de zoom: aproximar, afastar e voltar ao enquadramento inicial.
+  function aproximar(fator?: number) {
+    if (!svgRef.current || !zoomRef.current) return
+    const svg = select(svgRef.current)
+    if (fator) svg.call(zoomRef.current.scaleBy, fator)
+    else svg.call(zoomRef.current.transform, inicialRef.current)
+  }
+
+  // Jogar pelo teclado. O rótulo é um número: o nome entregaria a resposta.
+  function teclado(id: string, n: number, ativo: boolean) {
+    if (!onClique || !ativo) return {}
+    return {
+      tabIndex: 0,
+      role: 'button',
+      'aria-label': TEXTOS.regiaoN(n + 1),
+      onKeyDown: (e: KeyboardEvent) => {
+        if (e.key !== 'Enter' && e.key !== ' ') return
+        e.preventDefault()
+        onClique(id)
+      },
+    }
   }
 
   function classe(id: string) {
@@ -252,8 +291,8 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
               {contextoPath.map((d, i) => (
                 <path key={`x-${i}`} d={d} className="contexto" />
               ))}
-              {regioes.map((r) => (
-                <path key={r.id} data-id={r.id} d={leve ? r.dLeve : r.d} style={cores?.[r.id] ? { fill: cores[r.id] } : undefined} className={`regiao ${classe(r.id)}`} onClick={() => clicar(r.id)} />
+              {regioes.map((r, n) => (
+                <path key={r.id} {...teclado(r.id, n, j === 0)} data-id={r.id} d={leve ? r.dLeve : r.d} style={cores?.[r.id] ? { fill: cores[r.id] } : undefined} className={`regiao ${classe(r.id)}`} onClick={() => clicar(r.id)} />
               ))}
               {contornoPath.map((c) => (
                 <path key={`c-${c.id}`} d={c.d} className="contorno" />
@@ -263,8 +302,8 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
           {alvos.map((a) => (
             <circle key={`a-${a.id}`} cx={a.cx} cy={a.cy} className={`regiao alvo ${classe(a.id)}`} onClick={() => clicar(a.id)} />
           ))}
-          {pontosXY.map((p) => (
-            <circle key={`p-${p.id}`} cx={p.cx} cy={p.cy} className={`regiao ponto ${classe(p.id)}`} onClick={() => clicar(p.id)} />
+          {pontosXY.map((p, n) => (
+            <circle key={`p-${p.id}`} {...teclado(p.id, regioes.length + n, true)} cx={p.cx} cy={p.cy} className={`regiao ponto ${classe(p.id)}`} onClick={() => clicar(p.id)} />
           ))}
           {/* Nome só depois do acerto (cidades) e no alvo revelado. Nunca no hover, para não entregar a resposta. */}
           {pontosXY
@@ -281,6 +320,11 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
           )}
         </g>
       </svg>
+      <div className="geomap-zoom">
+        <button type="button" aria-label={TEXTOS.aproximar} onClick={() => aproximar(1.6)}>+</button>
+        <button type="button" aria-label={TEXTOS.afastar} onClick={() => aproximar(1 / 1.6)}>−</button>
+        <button type="button" aria-label={TEXTOS.resetarZoom} onClick={() => aproximar()}>⟲</button>
+      </div>
     </div>
   )
 }

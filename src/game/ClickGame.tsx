@@ -3,7 +3,9 @@ import { GeoMap, type Dificuldade, type EstadoRegiao, type Enquadramento, type P
 import type { Item } from '../data/geo'
 import { tocar } from './som'
 import { TEXTOS } from '../textos'
-import { alvoAtual, clicar, concluido, iniciarClicar, itensErrados, progresso, type EstadoClicar } from './clickMode'
+import { alvoAtual, clicar, concluido, iniciarClicar, itensErrados, progresso, pular, type EstadoClicar } from './clickMode'
+import { useAvisarSaida } from '../components/voltaAndroid'
+import { lerConfig } from '../config'
 import { formatarTempo } from './tempo'
 import { BotaoCompartilhar } from '../components/Compartilhar'
 import './ClickGame.css'
@@ -16,7 +18,10 @@ interface ClickGameProps {
   pontos?: Ponto[]
   contorno?: Item[]
   contexto?: Item[]
+  terraEua?: Item[]
   dificuldade?: Dificuldade
+  // Contrarrelógio: a partida acaba quando o tempo esgota.
+  limiteMs?: number
   // Resultado por item (cidade ou país) para a revisão de repetição espaçada.
   aoItem?: (id: string, acertou: boolean) => void
   // valeTempo: falso quando algum item precisou ser revelado (o tempo não vira recorde).
@@ -30,9 +35,9 @@ const DURACAO_PISCAR_MS = 600
 const SEM_PONTOS: Ponto[] = []
 
 export function ClickGame(props: ClickGameProps) {
-  const { dificuldade, aoItem, onFim, tituloQuiz = '' } = props
+  const { dificuldade = lerConfig().dificuldade, limiteMs, aoItem, onFim, tituloQuiz = '' } = props
   // Fixados no início: o pai recria essas listas ao gravar o resultado, o que refaria o mapa e o zoom.
-  const [{ features, enquadramento, centro, faixaLat, pontos = SEM_PONTOS, contorno, contexto }] = useState(props)
+  const [{ features, enquadramento, centro, faixaLat, pontos = SEM_PONTOS, contorno, contexto, terraEua }] = useState(props)
   const ids = useMemo(() => [...features.map((f) => f.id), ...pontos.map((p) => p.id)], [features, pontos])
   const nomes = useMemo(() => new Map<string, string>([...features.map((f) => [f.id, f.properties.name] as const), ...pontos.map((p) => [p.id, p.nome] as const)]), [features, pontos])
 
@@ -43,7 +48,19 @@ export function ClickGame(props: ClickGameProps) {
   const [piscando, setPiscando] = useState<string | null>(null)
   const timerPiscar = useRef<number | undefined>(undefined)
 
-  const terminou = concluido(estado)
+  // Treino só dos erros: não grava resultado.
+  const [treino, setTreino] = useState(false)
+  const esgotado = limiteMs !== undefined && !concluido(estado) && agora - inicio >= limiteMs
+  const terminou = concluido(estado) || esgotado
+  useAvisarSaida(!terminou && (estado.atual > 0 || estado.erros > 0))
+  const fimRef = useRef(onFim)
+  useEffect(() => {
+    fimRef.current = onFim
+  })
+  useEffect(() => {
+    if (!esgotado || treino) return
+    fimRef.current?.(limiteMs!, Object.values(estado.resolvidos).filter((v) => v === 'acerto').length, false)
+  }, [esgotado])
 
   // Cronômetro: atualiza só enquanto o jogo está rodando.
   useEffect(() => {
@@ -54,10 +71,11 @@ export function ClickGame(props: ClickGameProps) {
 
   useEffect(() => () => window.clearTimeout(timerPiscar.current), [])
 
-  function jogarDeNovo() {
+  function jogarDeNovo(itens: string[] = ids) {
     window.clearTimeout(timerPiscar.current)
     const agoraMs = Date.now()
-    setEstado(iniciarClicar(ids))
+    setEstado(iniciarClicar(itens))
+    setTreino(itens !== ids)
     setInicio(agoraMs)
     setAgora(agoraMs)
     setFim(null)
@@ -66,12 +84,13 @@ export function ClickGame(props: ClickGameProps) {
 
   const aoClicarRef = useRef<(id: string) => void>(() => {})
   function aoClicar(id: string) {
+    if (terminou) return
     const { estado: novo, resultado } = clicar(estado, id)
     if (resultado === 'fim' || resultado === 'ignorado') return
     // Acertou de primeira só se não houve erro no item.
     if (resultado === 'acerto') tocar('acerto')
     else if (resultado === 'erro' || resultado === 'revelado') tocar('erro')
-    if (resultado === 'acerto' || resultado === 'revelado') aoItem?.(alvoAtual(estado)!, resultado === 'acerto' && estado.errosItem === 0)
+    if (resultado === 'acerto' || resultado === 'revelado') aoItem?.(alvoAtual(estado)!, resultado === 'acerto' && !estado.errosPorItem[alvoAtual(estado)!])
     setEstado(novo)
     if (resultado === 'erro') {
       setPiscando(id)
@@ -82,7 +101,7 @@ export function ClickGame(props: ClickGameProps) {
       const t = Date.now()
       setFim(t)
       const resolvidos = Object.values(novo.resolvidos)
-      onFim?.(t - inicio, resolvidos.filter((v) => v === 'acerto').length, true, !resolvidos.includes('revelado'))
+      if (!treino) onFim?.(t - inicio, resolvidos.filter((v) => v === 'acerto').length, true, !resolvidos.includes('revelado'))
     }
   }
 
@@ -119,7 +138,7 @@ export function ClickGame(props: ClickGameProps) {
           {TEXTOS.erros}: {estado.erros}
         </span>
         <span>
-          {TEXTOS.tempo}: {formatarTempo(tempo)}
+          {TEXTOS.tempo}: {formatarTempo(limiteMs === undefined ? tempo : Math.max(0, limiteMs - tempo))}
         </span>
       </div>
 
@@ -132,6 +151,7 @@ export function ClickGame(props: ClickGameProps) {
         pontos={pontos}
         contorno={contorno}
         contexto={contexto}
+        terraEua={terraEua}
         dificuldade={dificuldade}
         estados={estados}
         mostrarNome={estado.revelando ? alvo : undefined}
@@ -141,6 +161,11 @@ export function ClickGame(props: ClickGameProps) {
       {!terminou && alvo && (
         <div className="clicar-alvo" aria-live="polite">
           {nomes.get(alvo)}
+          {!estado.revelando && total - feitos > 1 && (
+            <button type="button" className="clicar-pular" onClick={() => setEstado(pular(estado))}>
+              {TEXTOS.pular}
+            </button>
+          )}
         </div>
       )}
 
@@ -162,7 +187,12 @@ export function ClickGame(props: ClickGameProps) {
               </ul>
             </>
           )}
-          <button type="button" onClick={jogarDeNovo}>
+          {errados.length > 0 && (
+            <button type="button" onClick={() => jogarDeNovo(errados)}>
+              {TEXTOS.treinarErros}
+            </button>
+          )}
+          <button type="button" onClick={() => jogarDeNovo()}>
             {TEXTOS.jogarDeNovo}
           </button>
           <BotaoCompartilhar texto={TEXTOS.textoQuiz(tituloQuiz, TEXTOS.modoClicar, Object.values(estado.resolvidos).filter((v) => v === 'acerto').length, ids.length, formatarTempo(tempo))} />

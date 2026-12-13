@@ -1,6 +1,7 @@
 // Nomes das capitais em português. Escritos a partir do conhecimento do modelo, autorizados pelo usuário
 // em 2026-12-11 (ver DATA_SOURCES.md). Chave: nome da capital como vem na Natural Earth (ou já corrigido em build-world.mjs).
 export const CAPITAIS_PT = {
+  'Ciudad de la Paz': 'Ciudad de la Paz',
   // Incluídas com o pedido de Taiwan, Kosovo e Saara Ocidental: nomes em português do conhecimento do modelo, a revisar (CLAUDE.md, exceção de 2026-12-11).
   Taipei: 'Taipé',
   Pristina: 'Pristina',

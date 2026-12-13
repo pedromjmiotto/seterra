@@ -56,3 +56,8 @@ Status das partes do projeto. Atualizar ao fim de cada parte.
 - Estados da América, países do Domínio América, capitais-ponto e calendário no idioma escolhido.
 - Apelidos em inglês e espanhol conferidos na Wikipédia; nomes nativos e moeda da Micronésia revistos.
 - Pendente: capital da Guiné Equatorial (Malabo no projeto, Ciudad de la Paz na Wikidata).
+
+## 0.17.0 — mapas e jogo (Bloco 3 do PLANO_50.md)
+- EUA clicáveis no mapa das Américas; Canadá e México nos mapas dos EUA; botões de zoom; digitar no quiz dos estados.
+- Pular, treinar erros, confirmar saída, vibração, dificuldade lembrada, contrarrelógio de 60 s.
+- Capital da Guiné Equatorial: Ciudad de la Paz.

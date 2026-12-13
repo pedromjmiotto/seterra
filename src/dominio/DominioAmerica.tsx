@@ -3,7 +3,8 @@ import { useState } from 'react'
 import { CabecalhoTela } from '../components/Cabecalho'
 import { GeoMap, type Ponto } from '../components/GeoMap'
 import { VoltarTopo } from '../components/VoltarTopo'
-import { useVoltaAndroid } from '../components/voltaAndroid'
+import { podeSair, useVoltaAndroid } from '../components/voltaAndroid'
+import { ESTADOS_EN } from '../data/geo'
 import estadosJson from '../data/estadosAmerica.json'
 import type { Item } from '../data/geo'
 import { nomeDoPais } from '../data/nomesPaises'
@@ -69,7 +70,7 @@ const desbloqueado = (alpha2: string) => fracaoEstados(alpha2) >= LIMITE_DESBLOQ
 type Tela =
   | { t: 'paises' }
   | { t: 'pais'; pais: string }
-  | { t: 'quizEstados'; pais: string }
+  | { t: 'quizEstados'; pais: string; modo: Modo }
   | { t: 'cidades'; pais: string }
   | { t: 'niveis'; pais: string; id: string }
   | { t: 'modo'; pais: string; id: string; pedido: number }
@@ -79,6 +80,8 @@ interface DominioAmericaProps {
   // Países do mundo (geometria): os da América são clicáveis; os demais aparecem em verde escuro.
   paises: Item[]
   onVoltar: () => void
+  // Os EUA têm o modo Domínio próprio.
+  onEua: () => void
 }
 
 // Cor pelo domínio: cinza sem progresso, amarelo parcial, verde completo.
@@ -94,7 +97,7 @@ function progressoTexto(id: string, nivel: number): string {
   return `${p.acertos}/${p.total}${melhor}`
 }
 
-export function DominioAmerica({ paises, onVoltar }: DominioAmericaProps) {
+export function DominioAmerica({ paises, onVoltar, onEua }: DominioAmericaProps) {
   const [tela, setTela] = useState<Tela>({ t: 'paises' })
   useVoltaAndroid(tela, setTela)
   // Muda a cada partida para reler o progresso gravado.
@@ -104,15 +107,21 @@ export function DominioAmerica({ paises, onVoltar }: DominioAmericaProps) {
   const rodape = <p className="dominio-rodape">{TEXTOS.fonteCidadesGeoNames}</p>
 
   if (tela.t === 'paises') {
-    const clicaveis = paises.filter((f) => PAISES[f.id])
+    const clicaveis = paises.filter((f) => PAISES[f.id] || f.id === 'US')
+    const fipsEua = Object.keys(ESTADOS_EN)
+    const fracaoEua = fipsEua.reduce((s, f) => s + dominioEstado(f), 0) / fipsEua.length
     const cores: Record<string, string> = {}
-    for (const f of clicaveis) cores[f.id] = corDominio(fracaoEstados(f.id))
+    for (const f of clicaveis) cores[f.id] = corDominio(f.id === 'US' ? fracaoEua : fracaoEstados(f.id))
+    const abrir = (pais: string) => (pais === 'US' ? onEua() : setTela({ t: 'pais', pais }))
     return (
       <section className="dominio">
         <CabecalhoTela titulo={TEXTOS.dominioAmerica} icone="🌎" onVoltar={onVoltar} />
         <p>{TEXTOS.dominioInstrucaoPais}</p>
-        <GeoMap features={clicaveis} contexto={paises.filter((f) => !PAISES[f.id])} enquadramento="continente" faixaLat={MAPA_INTEIRO} cores={cores} onClique={(pais) => setTela({ t: 'pais', pais })} />
+        <GeoMap features={clicaveis} contexto={paises.filter((f) => !PAISES[f.id] && f.id !== 'US')} enquadramento="continente" faixaLat={MAPA_INTEIRO} cores={cores} onClique={abrir} />
         <div className="grade-opcoes grade-paises">
+          <button type="button" onClick={onEua}>
+            {nomeDoPais('US', 'Estados Unidos')} <small>— {Math.round(fracaoEua * 100)}%</small>
+          </button>
           {paisesOrdenados.map((a) => (
             <button key={a} type="button" onClick={() => setTela({ t: 'pais', pais: a })}>
               {nomePais(a)} <small>— {Math.round(fracaoEstados(a) * 100)}%</small>
@@ -132,9 +141,11 @@ export function DominioAmerica({ paises, onVoltar }: DominioAmericaProps) {
         <VoltarTopo onClick={() => setTela({ t: 'paises' })} />
         <h2>{nomePais(pais)}</h2>
         <div className="lista-botoes">
-          <button type="button" onClick={() => setTela({ t: 'quizEstados', pais })}>
-            {TEXTOS.quizEstados} <small>— {Math.round(fracaoEstados(pais) * 100)}%</small>
-          </button>
+          {(['clicar', 'digitar'] as const).map((modo) => (
+            <button key={modo} type="button" onClick={() => setTela({ t: 'quizEstados', pais, modo })}>
+              {TEXTOS.quizEstados} · {modo === 'clicar' ? TEXTOS.modoClicar : TEXTOS.modoDigitar} <small>— {Math.round(fracaoEstados(pais) * 100)}%</small>
+            </button>
+          ))}
           <button type="button" disabled={!libera} onClick={() => setTela({ t: 'cidades', pais })}>
             {libera ? '' : '🔒 '}
             {TEXTOS.quizCidades}
@@ -147,19 +158,21 @@ export function DominioAmerica({ paises, onVoltar }: DominioAmericaProps) {
   }
 
   if (tela.t === 'quizEstados') {
-    const { pais } = tela
+    const { pais, modo } = tela
     const itens = ESTADOS.filter((e) => e.pais === pais).map((e) => comNome(e.item))
+    const Jogo = modo === 'clicar' ? ClickGame : TypeGame
     return (
       <div className="jogo-tela ajustada">
-        <button type="button" className="jogo-voltar" aria-label={TEXTOS.voltar} onClick={() => setTela({ t: 'pais', pais })}>
+        <button type="button" className="jogo-voltar" aria-label={TEXTOS.voltar} onClick={() => podeSair() && setTela({ t: 'pais', pais })}>
           ←
         </button>
-        <ClickGame
-          key={`e-${pais}`}
+        <Jogo
+          key={`e-${pais}-${modo}`}
           features={itens}
           contexto={paises.filter((f) => f.id !== pais)}
           enquadramento="continente" faixaLat={MAPA_INTEIRO}
-          onFim={(tempoMs, acertos, completo, valeTempo = true) => {
+          aliases={{}}
+          onFim={(tempoMs: number, acertos: number, completo: boolean, valeTempo: boolean = true) => {
             registrarProgresso(chavePais(pais), 0, { acertos, total: itens.length, tempoMs, completo: completo && valeTempo })
             setVersao((v) => v + 1)
           }}
@@ -250,14 +263,14 @@ export function DominioAmerica({ paises, onVoltar }: DominioAmericaProps) {
   const centro = geoCentroid(item)
   const vizinhos = [...paises.filter((f) => f.id !== pais), ...ESTADOS.filter((e) => e.pais === pais && e.estado.id !== id).map((e) => e.item)]
   const aoCidade = (nome: string, acertou: boolean) => registrarResposta(`cidade:${id}:${nome}`, acertou)
-  const aoFim = (tempoMs: number, acertos: number, completo: boolean, valeTempo = true) => {
+  const aoFim = (tempoMs: number, acertos: number, completo: boolean, valeTempo: boolean = true) => {
     registrarProgresso(id, pedido, { acertos, total: cidades.length, tempoMs, completo: completo && valeTempo })
     setVersao((v) => v + 1)
   }
 
   return (
     <div className="jogo-tela ajustada">
-      <button type="button" className="jogo-voltar" aria-label={TEXTOS.voltar} onClick={() => setTela({ t: 'modo', pais, id, pedido })}>
+      <button type="button" className="jogo-voltar" aria-label={TEXTOS.voltar} onClick={() => podeSair() && setTela({ t: 'modo', pais, id, pedido })}>
         ←
       </button>
       {modo === 'clicar' ? (

@@ -146,6 +146,6 @@ Pendências de dados do mundo (ver `REVISAO_MUNDO.md`):
 
 ## Revisão dos nomes vindos do modelo (0.16.0, Wikidata, CC0, consulta em 2026-12-13)
 - Capitais (P36): diferenças são quase todas grafias aceitas (ex.: Banguecoque/Bangcoque); nada foi alterado.
-- **Pendente:** a Wikidata traz Ciudad de la Paz como capital da Guiné Equatorial; o projeto mantém Malabo (Natural Earth) até decisão do usuário.
+- Capital da Guiné Equatorial trocada de Malabo para **Ciudad de la Paz** por decisão do usuário (0.17.0); nome e coordenadas da Wikidata (Q1140136).
 - Estados dos EUA em espanhol: conferem.
 - Nome nativo: Bolívia, Suíça, Noruega, Peru e Paraguai usam o idioma principal entre os do mledoze. Moeda da Micronésia (USD) vem da Wikidata (P38).

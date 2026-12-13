@@ -22,6 +22,8 @@ const CAPITAIS_OFICIAIS = {
   ESH: [{ ne: 'Laayoune', nome: 'El Aaiún', coordenadaDe: 'Laayoune', adm0: 'MAR' }],
   // Kosovo: a Natural Earth usa o código KOS.
   UNK: [{ ne: 'Pristina', adm0: 'KOS' }],
+  // Capital nova, ausente na Natural Earth: nome e ponto da Wikidata (Q1140136).
+  GNQ: [{ ne: 'Ciudad de la Paz', ponto: { latitude: 1.591667, longitude: 10.822222 } }],
 }
 
 const SRC = 'src/data/source'
@@ -91,7 +93,7 @@ const itens = escopo.map((p) => {
     .filter((c) => c.featurecla === 'Admin-0 capital' && c.adm0_a3 === p.cca3 && !CAPITAL_EXCLUIDA.includes(c.name))
     .map((c) => ({ ne: c.name })))
     .map((o) => {
-      const c = cidades.find((x) => x.name === (o.coordenadaDe ?? o.ne) && x.adm0_a3 === (o.adm0 ?? p.cca3))
+      const c = o.ponto ?? cidades.find((x) => x.name === (o.coordenadaDe ?? o.ne) && x.adm0_a3 === (o.adm0 ?? p.cca3))
       const nome = o.nome ?? NOME_CORRIGIDO[o.ne] ?? o.ne
       return { nome, nomePt: CAPITAIS_PT[nome] ?? null, lat: c.latitude, lon: c.longitude }
     })

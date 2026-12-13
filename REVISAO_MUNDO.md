@@ -1,8 +1,8 @@
 # Revisão: países > sub-regiões
 
-Total: 195 países.
+Total: 198 países.
 
-## Europa — Europa Ocidental (34)
+## Europa — Europa Ocidental (35)
 
 | País | ISO3 | Sub-região M49 | Capitais (Natural Earth) |
 |---|---|---|---|
@@ -25,6 +25,7 @@ Total: 195 países.
 | Irlanda | IRL | Northern Europe | Dublin |
 | Islândia | ISL | Northern Europe | Reykjavík |
 | Itália | ITA | Southern Europe | Rome |
+| Kosovo | UNK | Southern Europe | Pristina |
 | Letónia | LVA | Northern Europe | Riga |
 | Liechtenstein | LIE | Western Europe | Vaduz |
 | Lituânia | LTU | Northern Europe | Vilnius |
@@ -109,13 +110,14 @@ Total: 195 países.
 | Timor-Leste | TLS | South-eastern Asia | Dili |
 | Vietname | VNM | South-eastern Asia | Hanoi |
 
-## Ásia — Ásia Oriental (5)
+## Ásia — Ásia Oriental (6)
 
 | País | ISO3 | Sub-região M49 | Capitais (Natural Earth) |
 |---|---|---|---|
 | China | CHN | Eastern Asia | Beijing |
 | Coreia do Norte | PRK | Eastern Asia | Pyongyang |
 | Coreia do Sul | KOR | Eastern Asia | Seoul |
+| Ilha Formosa | TWN | Eastern Asia | Taipei |
 | Japão | JPN | Eastern Asia | Tokyo |
 | Mongólia | MNG | Eastern Asia | Ulaanbaatar |
 
@@ -129,7 +131,7 @@ Total: 195 países.
 | Turquemenistão | TKM | Central Asia | Ashgabat |
 | Uzbequistão | UZB | Central Asia | Tashkent |
 
-## África — África (do centro ao norte) (31)
+## África — África (do centro ao norte) (32)
 
 | País | ISO3 | Sub-região M49 | Capitais (Natural Earth) |
 |---|---|---|---|
@@ -147,7 +149,7 @@ Total: 195 países.
 | Gâmbia | GMB | Sub-Saharan Africa | Banjul |
 | Gana | GHA | Sub-Saharan Africa | Accra |
 | Guiné | GIN | Sub-Saharan Africa | Conakry |
-| Guiné Equatorial | GNQ | Sub-Saharan Africa | Malabo |
+| Guiné Equatorial | GNQ | Sub-Saharan Africa | Ciudad de la Paz |
 | Guiné-Bissau | GNB | Sub-Saharan Africa | Bissau |
 | Libéria | LBR | Sub-Saharan Africa | Monrovia |
 | Líbia | LBY | Northern Africa | Tripoli |
@@ -158,6 +160,7 @@ Total: 195 países.
 | Nigéria | NGA | Sub-Saharan Africa | Abuja |
 | República Centro-Africana | CAF | Sub-Saharan Africa | Bangui |
 | República Democrática do Congo | COD | Sub-Saharan Africa | Kinshasa |
+| Saara Ocidental | ESH | Northern Africa | El Aaiún |
 | São Tomé e Príncipe | STP | Sub-Saharan Africa | São Tomé |
 | Senegal | SEN | Sub-Saharan Africa | Dakar |
 | Serra Leoa | SLE | Sub-Saharan Africa | Freetown |

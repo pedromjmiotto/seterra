@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { clicar, concluido, ERROS_PARA_REVELAR, iniciarClicar, itensErrados, alvoAtual, progresso } from './clickMode'
+import { clicar, concluido, ERROS_PARA_REVELAR, iniciarClicar, pular, itensErrados, alvoAtual, progresso } from './clickMode'
 
 // Sem embaralhar: ordem = ids originais.
 const iniciar = (ids: string[]) => iniciarClicar(ids, () => 0.999999)
@@ -121,5 +121,13 @@ describe('fim do jogo', () => {
   it('usa a ordem fixa do teste', () => {
     const e = iniciarClicar(['A', 'B'], () => 0.999999)
     expect(e.ordem).toEqual(['A', 'B'])
+  })
+})
+
+describe('pular', () => {
+  it('manda o alvo para o fim sem perder itens', () => {
+    const e = iniciarClicar(['a', 'b', 'c'])
+    const p = pular(e)
+    expect(p.ordem).toEqual([e.ordem[1], e.ordem[2], e.ordem[0]])
   })
 })
