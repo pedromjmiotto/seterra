@@ -24,7 +24,8 @@ interface ClickGameProps {
   // Resultado por item (cidade ou país) para a revisão de repetição espaçada.
   aoItem?: (id: string, acertou: boolean) => void
   // valeTempo: falso quando algum item precisou ser revelado (o tempo não vira recorde).
-  onFim?: (tempoMs: number, acertos: number, completo: boolean, valeTempo?: boolean) => void
+  // acertos: só os de primeira; depois: achados depois de errar (os revelados não entram em nenhum).
+  onFim?: (tempoMs: number, acertos: number, completo: boolean, valeTempo?: boolean, depois?: number) => void
   tituloQuiz?: string
 }
 
@@ -32,6 +33,12 @@ const DURACAO_PISCAR_MS = 600
 
 // Lista fixa: um [] novo a cada tique do cronômetro faria o mapa recalcular toda a geometria.
 const SEM_PONTOS: Ponto[] = []
+
+function contar(e: EstadoClicar) {
+  const achados = Object.keys(e.resolvidos).filter((id) => e.resolvidos[id] === 'acerto')
+  const depois = achados.filter((id) => (e.errosPorItem[id] ?? 0) > 0).length
+  return { primeira: achados.length - depois, depois }
+}
 
 export function ClickGame(props: ClickGameProps) {
   const { dificuldade = lerConfig().dificuldade, limiteMs, aoItem, onFim, tituloQuiz = '' } = props
@@ -58,7 +65,8 @@ export function ClickGame(props: ClickGameProps) {
   })
   useEffect(() => {
     if (!esgotado || treino) return
-    fimRef.current?.(limiteMs!, Object.values(estado.resolvidos).filter((v) => v === 'acerto').length, false)
+    const r = contar(estado)
+    fimRef.current?.(limiteMs!, r.primeira, false, true, r.depois)
   }, [esgotado])
 
   // Cronômetro: atualiza só enquanto o jogo está rodando.
@@ -102,8 +110,8 @@ export function ClickGame(props: ClickGameProps) {
     if (concluido(novo)) {
       const t = Date.now()
       setFim(t)
-      const resolvidos = Object.values(novo.resolvidos)
-      if (!treino) onFim?.(t - inicio, resolvidos.filter((v) => v === 'acerto').length, true, !resolvidos.includes('revelado'))
+      const r = contar(novo)
+      if (!treino) onFim?.(t - inicio, r.primeira, true, !Object.values(novo.resolvidos).includes('revelado'), r.depois)
     }
   }
 
@@ -171,6 +179,7 @@ export function ClickGame(props: ClickGameProps) {
           <p>
             {TEXTOS.tempo}: {formatarTempo(tempo)} · {TEXTOS.erros}: {estado.erros}
           </p>
+          <p>{TEXTOS.placar(contar(estado).primeira, contar(estado).depois)}</p>
           {errados.length === 0 ? (
             <p>{TEXTOS.nenhumErro}</p>
           ) : (
@@ -191,7 +200,7 @@ export function ClickGame(props: ClickGameProps) {
           <button type="button" onClick={() => jogarDeNovo()}>
             {TEXTOS.jogarDeNovo}
           </button>
-          <BotaoCompartilhar texto={TEXTOS.textoQuiz(tituloQuiz, TEXTOS.modoClicar, Object.values(estado.resolvidos).filter((v) => v === 'acerto').length, ids.length, formatarTempo(tempo))} />
+          <BotaoCompartilhar texto={TEXTOS.textoQuiz(tituloQuiz, TEXTOS.modoClicar, contar(estado).primeira, ids.length, formatarTempo(tempo))} />
         </div>
       )}
     </section>

@@ -4,7 +4,7 @@ import { GeoMap, type Ponto } from '../components/GeoMap'
 import { ANO_CIDADES, CIDADES_POR_FIPS } from '../data/cidadesEua'
 import type { Item } from '../data/geo'
 import { ClickGame } from '../game/ClickGame'
-import { aliasesCidades, corDominio, dominioEstado, lerProgresso, opcoesNivel, registrarProgresso } from '../game/dominio'
+import { aliasesCidades, corDominio, dominioEstado, lerProgresso, opcoesNivel, placarTexto, registrarProgresso } from '../game/dominio'
 import type { Modo } from '../game/recordes'
 import { registrarPartida } from '../game/estatisticas'
 import { formatarTempo } from '../game/tempo'
@@ -38,7 +38,7 @@ function progressoTexto(fips: string, nivel: number): string {
   const p = lerProgresso(fips, nivel)
   if (!p) return TEXTOS.semProgresso
   const melhor = p.melhorTempoMs === null ? '' : ` · ${TEXTOS.melhorTempo}: ${formatarTempo(p.melhorTempoMs)}`
-  return `${p.acertos}/${p.total}${melhor}`
+  return `${p.acertos}/${p.total}${p.depois ? ` (+${p.depois} ${TEXTOS.depoisDeErrar})` : ''}${melhor}`
 }
 
 export function DominioEua({ estados, paises, onVoltar }: DominioEuaProps) {
@@ -67,7 +67,7 @@ export function DominioEua({ estados, paises, onVoltar }: DominioEuaProps) {
         <div className="lista-botoes">
           {(['clicar', 'digitar'] as const).map((modo) => (
             <button key={modo} type="button" onClick={() => setTela({ t: 'quizEstados', modo })}>
-              {TEXTOS.quizEstados} · {modo === 'clicar' ? TEXTOS.modoClicar : TEXTOS.modoDigitar} <small>— {Math.round(fracao * 100)}%</small>
+              {TEXTOS.quizEstados} · {modo === 'clicar' ? TEXTOS.modoClicar : TEXTOS.modoDigitar} <small>{placarTexto(CHAVE_ESTADOS)}</small>
             </button>
           ))}
           <button type="button" disabled={!libera} onClick={() => setTela({ t: 'estados' })}>
@@ -94,8 +94,8 @@ export function DominioEua({ estados, paises, onVoltar }: DominioEuaProps) {
           contexto={vizinhosEua}
           enquadramento="eua"
           aliases={SIGLAS_EUA}
-          onFim={(tempoMs: number, acertos: number, completo: boolean, valeTempo: boolean = true) => {
-            registrarProgresso(CHAVE_ESTADOS, 0, { acertos, total: estados.length, tempoMs, completo: completo && valeTempo })
+          onFim={(tempoMs: number, acertos: number, completo: boolean, valeTempo: boolean = true, depois: number = 0) => {
+            registrarProgresso(CHAVE_ESTADOS, 0, { acertos, depois, total: estados.length, tempoMs, completo: completo && valeTempo })
             registrarPartida('dom:estados:US', modo, { tempoMs, acertos, total: estados.length, completo, valeTempo })
             setVersao((v) => v + 1)
           }}
@@ -175,8 +175,8 @@ export function DominioEua({ estados, paises, onVoltar }: DominioEuaProps) {
   // Canadá, México e os outros estados ficam em verde escuro. O Havaí aparece sozinho no quadro dele.
   const vizinhos = fips === '15' ? [] : [...vizinhosEua, ...estados.filter((e) => e.id !== fips && e.id !== '15')]
   const aoCidade = (nome: string, acertou: boolean) => registrarResposta(`cidade:${fips}:${nome}`, acertou)
-  const aoFim = (tempoMs: number, acertos: number, completo: boolean, valeTempo = true) => {
-    registrarProgresso(fips, pedido, { acertos, total: cidades.length, tempoMs, completo: completo && valeTempo })
+  const aoFim = (tempoMs: number, acertos: number, completo: boolean, valeTempo = true, depois: number = 0) => {
+    registrarProgresso(fips, pedido, { acertos, depois, total: cidades.length, tempoMs, completo: completo && valeTempo })
     registrarPartida(`dom:eua:${fips}`, modo, { tempoMs, acertos, total: cidades.length, completo, valeTempo })
     setVersao((v) => v + 1)
   }

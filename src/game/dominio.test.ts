@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest'
-import { aliasesCidades, fracaoDominio, opcoesNivel, variantesCidade, aliasesSemTipo } from './dominio'
+import { describe, expect, it, vi } from 'vitest'
+import { aliasesCidades, fracaoDominio, opcoesNivel, variantesCidade, aliasesSemTipo, lerProgresso, registrarProgresso } from './dominio'
 import { indiceNomes, normalizar } from './typeMode'
 
 describe('opcoesNivel', () => {
@@ -36,5 +36,18 @@ describe('aliasesSemTipo', () => {
   it('aceita sem o tipo só quando não fica ambíguo', () => {
     const itens = [{ id: 'a', nome: 'Santa Maria Parish' }, { id: 'b', nome: 'Centro' }, { id: 'c', nome: 'Centro Province' }]
     expect(aliasesSemTipo(itens)).toEqual({ 'Santa Maria': 'a' })
+  })
+})
+
+describe('registrarProgresso', () => {
+  it('substitui o registro antigo inflado e depois guarda a melhor partida de primeira', () => {
+    const dados = new Map([['seterra:dominio:x:0', '{"acertos":50,"total":50,"melhorTempoMs":null}']])
+    vi.stubGlobal('localStorage', { getItem: (k: string) => dados.get(k) ?? null, setItem: (k: string, v: string) => dados.set(k, v) })
+    const jogar = (acertos: number, depois: number) => registrarProgresso('x', 0, { acertos, depois, total: 50, tempoMs: 1, completo: false })
+    jogar(47, 3)
+    expect(lerProgresso('x', 0)).toMatchObject({ acertos: 47, depois: 3 })
+    jogar(40, 10)
+    expect(lerProgresso('x', 0)).toMatchObject({ acertos: 47, depois: 3 })
+    vi.unstubAllGlobals()
   })
 })

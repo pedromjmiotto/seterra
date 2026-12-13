@@ -58,6 +58,8 @@ export const pt = {
   fonteCidadesNE: 'Fonte: Natural Earth 10m, cidades mais populosas de cada país (domínio público).',
   fonteCidadesGeoNames: 'Fonte das cidades: GeoNames (CC BY 4.0).',
   fonteOsm: 'Algumas cidades vêm de © colaboradores do OpenStreetMap (ODbL).',
+  depoisDeErrar: 'depois de errar',
+  placar: (primeira: number, depois: number) => `${primeira} de primeira · ${depois} depois de errar`,
   semCidadesNaFonte: (n: number) => `Sem cidades na fonte: ${n} (fora deste quiz).`,
   avisoTerritorios: 'Territórios distantes, como a Guiana Francesa, não entram neste modo.',
   todasCidades: (n: number) => `Todas as cidades (${n})`,

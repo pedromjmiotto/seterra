@@ -1,4 +1,5 @@
 import { salvar } from './salvar'
+import { TEXTOS } from '../textos'
 // Lógica pura e progresso do modo Domínio EUA. Progresso por estado e por nível fica no localStorage.
 export const NIVEIS = [5, 10, 20, 50]
 
@@ -16,7 +17,9 @@ export function opcoesNivel(disponiveis: number): OpcaoNivel[] {
 }
 
 export interface Progresso {
+  // De primeira. 'depois': achados depois de errar; ausente em registro antigo, que contava os dois juntos.
   acertos: number
+  depois?: number
   total: number
   melhorTempoMs: number | null
 }
@@ -45,13 +48,16 @@ export function dominioEstado(fips: string): number {
 export function registrarProgresso(
   fips: string,
   nivel: number,
-  r: { acertos: number; total: number; tempoMs: number; completo: boolean },
+  r: { acertos: number; depois?: number; total: number; tempoMs: number; completo: boolean },
 ): void {
   try {
     const atual = lerProgresso(fips, nivel)
     const tempos = [atual?.melhorTempoMs, r.completo ? r.tempoMs : undefined].filter((t): t is number => t != null)
+    // A melhor partida é a de mais acertos de primeira. O registro antigo (inflado) é substituído.
+    const melhor = atual?.depois !== undefined && atual.acertos > r.acertos ? atual : r
     const novo: Progresso = {
-      acertos: Math.max(atual?.acertos ?? 0, r.acertos),
+      acertos: melhor.acertos,
+      depois: melhor.depois ?? 0,
       total: r.total,
       melhorTempoMs: tempos.length ? Math.min(...tempos) : null,
     }
@@ -86,6 +92,14 @@ export function aliasesSemTipo(itens: { id: string; nome: string }[]): Record<st
   const curtos = itens.map((i) => ({ id: i.id, curto: i.nome.replace(TIPO, '') }))
   const nomes = [...itens.map((i) => i.nome), ...curtos.map((c) => c.curto)]
   return Object.fromEntries(curtos.filter((c, i) => c.curto !== itens[i].nome && nomes.filter((n) => n === c.curto).length === 1).map((c) => [c.curto, c.id]))
+}
+
+// "— 94% (47 de primeira · 3 depois de errar)"
+export function placarTexto(id: string): string {
+  const p = lerProgresso(id, 0)
+  if (!p || p.total <= 0) return '— 0%'
+  const detalhe = p.depois === undefined ? '' : ` (${TEXTOS.placar(p.acertos, p.depois)})`
+  return `— ${Math.round((p.acertos / p.total) * 100)}%${detalhe}`
 }
 
 // Cor pelo domínio: cinza sem progresso, amarelo parcial, verde completo (azul no modo daltonismo).

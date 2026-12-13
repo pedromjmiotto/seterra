@@ -10,7 +10,7 @@ import type { Item } from '../data/geo'
 import { nomeDoPais } from '../data/nomesPaises'
 import { nomeEstadoAmerica } from '../data/nomesEstadosAmerica'
 import { ClickGame } from '../game/ClickGame'
-import { aliasesCidades, aliasesSemTipo, corDominio, dominioEstado, lerProgresso, opcoesNivel, registrarProgresso } from '../game/dominio'
+import { aliasesCidades, aliasesSemTipo, corDominio, dominioEstado, lerProgresso, opcoesNivel, placarTexto, registrarProgresso } from '../game/dominio'
 import { registrarResposta } from '../game/leitner'
 import type { Modo } from '../game/recordes'
 import { registrarPartida } from '../game/estatisticas'
@@ -116,7 +116,7 @@ function progressoTexto(id: string, nivel: number): string {
   const p = lerProgresso(id, nivel)
   if (!p) return TEXTOS.semProgresso
   const melhor = p.melhorTempoMs === null ? '' : ` · ${TEXTOS.melhorTempo}: ${formatarTempo(p.melhorTempoMs)}`
-  return `${p.acertos}/${p.total}${melhor}`
+  return `${p.acertos}/${p.total}${p.depois ? ` (+${p.depois} ${TEXTOS.depoisDeErrar})` : ''}${melhor}`
 }
 
 export function DominioAmerica({ regiao, paises, onVoltar, onEua }: DominioAmericaProps) {
@@ -191,7 +191,7 @@ export function DominioAmerica({ regiao, paises, onVoltar, onEua }: DominioAmeri
         <div className="lista-botoes">
           {(doPais.length < 2 ? [] : (['clicar', 'digitar'] as const)).map((modo) => (
             <button key={modo} type="button" onClick={() => setTela({ t: 'quizEstados', pais, modo })}>
-              {TEXTOS.quizEstados} · {modo === 'clicar' ? TEXTOS.modoClicar : TEXTOS.modoDigitar} <small>— {Math.round(fracaoEstados(pais) * 100)}%</small>
+              {TEXTOS.quizEstados} · {modo === 'clicar' ? TEXTOS.modoClicar : TEXTOS.modoDigitar} <small>{placarTexto(chavePais(pais))}</small>
             </button>
           ))}
           <button type="button" disabled={!libera} onClick={() => setTela({ t: 'cidades', pais })}>
@@ -220,8 +220,8 @@ export function DominioAmerica({ regiao, paises, onVoltar, onEua }: DominioAmeri
           contexto={paises.filter((f) => f.id !== pais)}
           enquadramento="continente" faixaLat={MAPA_INTEIRO}
           aliases={aliasesSemTipo(itens.map((i) => ({ id: i.id, nome: i.properties.name })))}
-          onFim={(tempoMs: number, acertos: number, completo: boolean, valeTempo: boolean = true) => {
-            registrarProgresso(chavePais(pais), 0, { acertos, total: itens.length, tempoMs, completo: completo && valeTempo })
+          onFim={(tempoMs: number, acertos: number, completo: boolean, valeTempo: boolean = true, depois: number = 0) => {
+            registrarProgresso(chavePais(pais), 0, { acertos, depois, total: itens.length, tempoMs, completo: completo && valeTempo })
             registrarPartida(`dom:estados:${pais}`, modo, { tempoMs, acertos, total: itens.length, completo, valeTempo })
             setVersao((v) => v + 1)
           }}
@@ -313,8 +313,8 @@ export function DominioAmerica({ regiao, paises, onVoltar, onEua }: DominioAmeri
   const centro = geoCentroid(item)
   const vizinhos = [...paises.filter((f) => f.id !== pais), ...doPais.filter((e) => e.estado.id !== id).map((e) => e.item)]
   const aoCidade = (nome: string, acertou: boolean) => registrarResposta(`cidade:${id}:${nome}`, acertou)
-  const aoFim = (tempoMs: number, acertos: number, completo: boolean, valeTempo: boolean = true) => {
-    registrarProgresso(id, pedido, { acertos, total: cidades.length, tempoMs, completo: completo && valeTempo })
+  const aoFim = (tempoMs: number, acertos: number, completo: boolean, valeTempo: boolean = true, depois: number = 0) => {
+    registrarProgresso(id, pedido, { acertos, depois, total: cidades.length, tempoMs, completo: completo && valeTempo })
     registrarPartida(`dom:am:${id}`, modo, { tempoMs, acertos, total: cidades.length, completo, valeTempo })
     setVersao((v) => v + 1)
   }

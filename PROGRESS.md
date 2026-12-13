@@ -117,3 +117,6 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 ## 0.28.0 (PLANO_200, itens 101-120)
 - Feitos: 101, 102, 103, 104, 105, 107, 108, 113 (aviso), 114 (Mônaco, Kiribati, Saara Ocidental), 116, 117, 118, 119, 120.
 - Não feitos: 106 (a fonte guardada não diz o tipo do lugar), 109 e 110 (sem fonte de tradução no projeto), 111, 112 e 115 (decisão do usuário).
+
+## 0.28.1
+- A porcentagem do modo domínio conta só os acertos de primeira; os feitos depois de errar aparecem à parte. Registro antigo é substituído na próxima partida.
