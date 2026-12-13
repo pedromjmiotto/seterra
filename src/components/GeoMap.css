@@ -100,6 +100,15 @@
   }
 }
 
+.sem-pistas .regiao:not([class*='estado-']):hover {
+  stroke: var(--contorno);
+  stroke-width: 0.5px;
+}
+
+.sem-fronteiras.geomap .regiao:not([class*='estado-']):hover {
+  stroke: var(--mapa-neutro);
+}
+
 /* Sem fronteiras: o traço das regiões normais tem a cor do próprio país, então as costuras entre vizinhos somem. Traços de estado (sinal) continuam. */
 .sem-fronteiras .regiao:not([class*='estado-']) {
   stroke: var(--mapa-neutro);

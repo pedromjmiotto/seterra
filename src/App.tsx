@@ -87,8 +87,8 @@ function infoQuiz(quizId: string): { titulo: string; itens: string[]; estados: b
   return { titulo, itens: m.itens, estados: false, centro: m.centro, faixaLat: m.faixaLat, pontos: pontosDe(m) }
 }
 
-function textoRecorde(quizId: string, modo: Modo): string {
-  const r = lerRecorde(quizId, modo)
+function textoRecorde(quizId: string, modo: Modo, dificuldade: Dificuldade): string {
+  const r = lerRecorde(quizId, modo, dificuldade)
   return `${TEXTOS.recorde}: ${r === null ? TEXTOS.semRecorde : formatarTempo(r)}`
 }
 
@@ -267,7 +267,7 @@ function Jogo() {
                 onClick={() => setTela({ tipo: 'jogo', quizId: tela.quizId, modo, pai: tela.pai })}
               >
                 {rotulo}
-                <small> — {textoRecorde(tela.quizId, modo)}</small>
+                <small> — {textoRecorde(tela.quizId, modo, dificuldade)}</small>
               </button>
             ))}
           </div>
@@ -282,9 +282,9 @@ function Jogo() {
         const contexto = enquadramento === 'continente' ? (dados.paises ?? []).filter((f) => !info.itens.includes(f.id)) : info.estados ? (dados.estados ?? []).filter((f) => !info.itens.includes(f.id)) : undefined
         // Só partida concluída conta como recorde; desistir no modo digitar não grava tempo.
         const total = features.length + info.pontos.length
-        const aoFim = (ms: number, acertos: number, completo: boolean) => {
-          if (completo) registrarRecorde(tela.quizId, tela.modo, ms)
-          registrarPartida(tela.quizId, tela.modo, { tempoMs: ms, acertos, total, completo })
+        const aoFim = (ms: number, acertos: number, completo: boolean, valeTempo = true) => {
+          if (completo && valeTempo) registrarRecorde(tela.quizId, tela.modo, ms, dificuldade)
+          registrarPartida(tela.quizId, tela.modo, { tempoMs: ms, acertos, total, completo, valeTempo })
           setVersaoRecordes((v) => v + 1)
         }
         return (

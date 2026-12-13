@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { GeoMap, type Dificuldade, type Enquadramento, type EstadoRegiao, type Ponto } from '../components/GeoMap'
 import type { Item } from '../data/geo'
 import { TEXTOS } from '../textos'
@@ -31,7 +31,12 @@ const mensagens = (): Record<string, string> => ({
   encerrado: TEXTOS.msgEncerrado,
 })
 
-export function TypeGame({ features, enquadramento, centro, faixaLat, pontos = [], contorno, contexto, aliases = ALIASES, dificuldade, aoItem, onFim, tituloQuiz = '' }: TypeGameProps) {
+const SEM_PONTOS: Ponto[] = []
+
+export function TypeGame(props: TypeGameProps) {
+  const { aliases = ALIASES, dificuldade, aoItem, onFim, tituloQuiz = '' } = props
+  // Fixados no início: o pai recria essas listas ao gravar o resultado, o que refaria o mapa e o zoom.
+  const [{ features, enquadramento, centro, faixaLat, pontos = SEM_PONTOS, contorno, contexto }] = useState(props)
   const itens = [...features.map((f) => ({ id: f.id, nome: f.properties.name })), ...pontos.map((p) => ({ id: p.id, nome: p.nome }))]
   const nomes = new Map(itens.map((i) => [i.id, i.nome]))
 
@@ -93,9 +98,13 @@ export function TypeGame({ features, enquadramento, centro, faixaLat, pontos = [
   const tempo = (fim ?? agora) - inicio
 
   // Cor: encontrada = verde; desistiu = faltantes em vermelho; resto = neutro.
-  const estados: Record<string, EstadoRegiao> = {}
-  for (const id of estado.encontrados) estados[id] = 'correto'
-  if (estado.desistiu) for (const id of faltando) estados[id] = 'errado'
+  // Memorizado: o cronômetro redesenha a tela, mas o mapa só muda quando uma resposta muda.
+  const estados = useMemo(() => {
+    const e: Record<string, EstadoRegiao> = {}
+    for (const id of estado.encontrados) e[id] = 'correto'
+    if (estado.desistiu) for (const id of faltantes(estado)) e[id] = 'errado'
+    return e
+  }, [estado])
 
   return (
     <section className="digitar">

@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { CabecalhoTela } from '../components/Cabecalho'
 import { GeoMap, type Ponto } from '../components/GeoMap'
 import { VoltarTopo } from '../components/VoltarTopo'
+import { useVoltaAndroid } from '../components/voltaAndroid'
 import estadosJson from '../data/estadosAmerica.json'
 import type { Item } from '../data/geo'
 import { ClickGame } from '../game/ClickGame'
@@ -87,6 +88,7 @@ function progressoTexto(id: string, nivel: number): string {
 
 export function DominioAmerica({ paises, onVoltar }: DominioAmericaProps) {
   const [tela, setTela] = useState<Tela>({ t: 'paises' })
+  useVoltaAndroid(tela, setTela)
   // Muda a cada partida para reler o progresso gravado.
   const [, setVersao] = useState(0)
 
@@ -149,8 +151,8 @@ export function DominioAmerica({ paises, onVoltar }: DominioAmericaProps) {
           features={itens}
           contexto={paises.filter((f) => f.id !== pais)}
           enquadramento="continente" faixaLat={MAPA_INTEIRO}
-          onFim={(tempoMs, acertos, completo) => {
-            registrarProgresso(chavePais(pais), 0, { acertos, total: itens.length, tempoMs, completo })
+          onFim={(tempoMs, acertos, completo, valeTempo = true) => {
+            registrarProgresso(chavePais(pais), 0, { acertos, total: itens.length, tempoMs, completo: completo && valeTempo })
             setVersao((v) => v + 1)
           }}
         />
@@ -240,8 +242,8 @@ export function DominioAmerica({ paises, onVoltar }: DominioAmericaProps) {
   const centro = geoCentroid(item)
   const vizinhos = [...paises.filter((f) => f.id !== pais), ...ESTADOS.filter((e) => e.pais === pais && e.estado.id !== id).map((e) => e.item)]
   const aoCidade = (nome: string, acertou: boolean) => registrarResposta(`cidade:${id}:${nome}`, acertou)
-  const aoFim = (tempoMs: number, acertos: number, completo: boolean) => {
-    registrarProgresso(id, pedido, { acertos, total: cidades.length, tempoMs, completo })
+  const aoFim = (tempoMs: number, acertos: number, completo: boolean, valeTempo = true) => {
+    registrarProgresso(id, pedido, { acertos, total: cidades.length, tempoMs, completo: completo && valeTempo })
     setVersao((v) => v + 1)
   }
 

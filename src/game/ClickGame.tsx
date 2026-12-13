@@ -19,7 +19,8 @@ interface ClickGameProps {
   dificuldade?: Dificuldade
   // Resultado por item (cidade ou país) para a revisão de repetição espaçada.
   aoItem?: (id: string, acertou: boolean) => void
-  onFim?: (tempoMs: number, acertos: number, completo: boolean) => void
+  // valeTempo: falso quando algum item precisou ser revelado (o tempo não vira recorde).
+  onFim?: (tempoMs: number, acertos: number, completo: boolean, valeTempo?: boolean) => void
   tituloQuiz?: string
 }
 
@@ -28,7 +29,10 @@ const DURACAO_PISCAR_MS = 600
 // Lista fixa: um [] novo a cada tique do cronômetro faria o mapa recalcular toda a geometria.
 const SEM_PONTOS: Ponto[] = []
 
-export function ClickGame({ features, enquadramento, centro, faixaLat, pontos = SEM_PONTOS, contorno, contexto, dificuldade, aoItem, onFim, tituloQuiz = '' }: ClickGameProps) {
+export function ClickGame(props: ClickGameProps) {
+  const { dificuldade, aoItem, onFim, tituloQuiz = '' } = props
+  // Fixados no início: o pai recria essas listas ao gravar o resultado, o que refaria o mapa e o zoom.
+  const [{ features, enquadramento, centro, faixaLat, pontos = SEM_PONTOS, contorno, contexto }] = useState(props)
   const ids = useMemo(() => [...features.map((f) => f.id), ...pontos.map((p) => p.id)], [features, pontos])
   const nomes = useMemo(() => new Map<string, string>([...features.map((f) => [f.id, f.properties.name] as const), ...pontos.map((p) => [p.id, p.nome] as const)]), [features, pontos])
 
@@ -77,7 +81,8 @@ export function ClickGame({ features, enquadramento, centro, faixaLat, pontos = 
     if (concluido(novo)) {
       const t = Date.now()
       setFim(t)
-      onFim?.(t - inicio, Object.values(novo.resolvidos).filter((v) => v === 'acerto').length, true)
+      const resolvidos = Object.values(novo.resolvidos)
+      onFim?.(t - inicio, resolvidos.filter((v) => v === 'acerto').length, true, !resolvidos.includes('revelado'))
     }
   }
 

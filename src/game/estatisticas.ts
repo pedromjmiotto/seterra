@@ -15,6 +15,8 @@ export interface Resultado {
   acertos: number
   total: number
   completo: boolean
+  // Falso quando houve item revelado: a partida conta, o tempo não.
+  valeTempo?: boolean
 }
 
 const VAZIA: Estatistica = { partidas: 0, completas: 0, melhorTempo: null, acertos: 0, total: 0, perfeitas: 0 }
@@ -30,7 +32,7 @@ export function atualizar(stats: Estatisticas, quizId: string, modo: string, r: 
     [k]: {
       partidas: e.partidas + 1,
       completas: e.completas + (r.completo ? 1 : 0),
-      melhorTempo: r.completo ? (e.melhorTempo === null ? r.tempoMs : Math.min(e.melhorTempo, r.tempoMs)) : e.melhorTempo,
+      melhorTempo: r.completo && r.valeTempo !== false ? (e.melhorTempo === null ? r.tempoMs : Math.min(e.melhorTempo, r.tempoMs)) : e.melhorTempo,
       acertos: e.acertos + r.acertos,
       total: e.total + r.total,
       perfeitas: e.perfeitas + (perfeita ? 1 : 0),

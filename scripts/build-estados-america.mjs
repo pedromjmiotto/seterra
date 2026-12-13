@@ -34,6 +34,8 @@ for (const p of paises) {
   for (const e of dos) {
     const cs = doPais
       .filter((c) => geoContains(e, [c.lon, c.lat]))
+      // Nome repetido no estado: fica a maior (o nome é o id da cidade no quiz e na revisão).
+      .filter((c, i, a) => a.findIndex((x) => x.nome === c.nome) === i)
       .slice(0, 50)
       .map((c) => ({ nome: c.nome, lat: c.lat, lon: c.lon, pop: c.pop }))
     lista.push({ id: e.properties.adm1_code, nome: e.properties.name, cidades: cs, geo: arredondar({ type: 'Feature', geometry: e.geometry, properties: {} }) })
@@ -42,6 +44,8 @@ for (const p of paises) {
 }
 writeFileSync('src/data/estadosAmerica.json', JSON.stringify(saida) + '\n')
 const todos = Object.values(saida.paises).flatMap((p) => p.estados)
+// Só os nomes, para a revisão do dia não precisar carregar o arquivo grande.
+writeFileSync('src/data/estadosAmericaNomes.json', JSON.stringify(Object.fromEntries(todos.map((e) => [e.id, e.nome]))) + '\n')
 const abaixo = todos.filter((e) => e.cidades.length < 50)
 console.log('estados:', todos.length, '| com 50 cidades:', todos.length - abaixo.length, '| abaixo de 50:', abaixo.length)
 console.log(abaixo.map((e) => `${e.nome} ${e.cidades.length}`).join(', '))

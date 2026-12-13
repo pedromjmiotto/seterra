@@ -1,6 +1,7 @@
 import { CabecalhoTela } from '../components/Cabecalho'
 import { VoltarTopo } from '../components/VoltarTopo'
 import { useState, type FormEvent } from 'react'
+import { useVoltaNivel } from '../components/voltaAndroid'
 import { BANDEIRAS, PAISES, type Pais } from '../data/paises'
 import { montarRodada, TIPOS_PERGUNTA, type Pergunta, type TipoSessao } from '../game/perguntas'
 import { registrarResposta } from '../game/leitner'
@@ -31,7 +32,7 @@ function enunciado(p: Pergunta): string {
 }
 
 // Escolha entre quatro opções: nome ou bandeira.
-function PerguntaEscolha({ p, onProxima }: { p: Extract<Pergunta, { opcoes: Pais[] }>; onProxima: (acertou: boolean) => void }) {
+function PerguntaEscolha({ p, onResposta, onProxima }: { p: Extract<Pergunta, { opcoes: Pais[] }>; onResposta: (acertou: boolean) => void; onProxima: () => void }) {
   const [escolhido, setEscolhido] = useState<string | null>(null)
   const certo = p.alvo.alpha2
   const respondeu = escolhido !== null
@@ -45,7 +46,10 @@ function PerguntaEscolha({ p, onProxima }: { p: Extract<Pergunta, { opcoes: Pais
         {p.opcoes.map((o) => {
           const classe = !respondeu ? '' : o.alpha2 === certo ? 'certa' : o.alpha2 === escolhido ? 'errada' : ''
           return (
-            <button key={o.alpha2} type="button" className={classe} disabled={respondeu} onClick={() => setEscolhido(o.alpha2)}>
+            <button key={o.alpha2} type="button" className={classe} disabled={respondeu} onClick={() => {
+              setEscolhido(o.alpha2)
+              onResposta(o.alpha2 === certo)
+            }}>
               {classe === 'certa' ? '✓ ' : classe === 'errada' ? '✗ ' : ''}
               {bandeiraPergunta ? nomeP(o) : <img className="perg-bandeira-opcao" src={BANDEIRAS[o.alpha2]} alt={TEXTOS.bandeiraDe} />}
             </button>
@@ -55,7 +59,7 @@ function PerguntaEscolha({ p, onProxima }: { p: Extract<Pergunta, { opcoes: Pais
       {respondeu && (
         <>
           <p className={`perg-msg ${escolhido === certo ? 'certo' : 'errado'}`}>{escolhido === certo ? `✓ ${TEXTOS.certo}` : `✗ ${TEXTOS.errado} ${TEXTOS.resposta(nomeP(p.alvo))}`}</p>
-          <button type="button" onClick={() => onProxima(escolhido === certo)}>
+          <button type="button" onClick={onProxima}>
             {TEXTOS.proxima}
           </button>
         </>
@@ -65,19 +69,23 @@ function PerguntaEscolha({ p, onProxima }: { p: Extract<Pergunta, { opcoes: Pais
 }
 
 // Digitar: capital → país (um nome) ou país → capital (cada capital precisa ser digitada).
-function PerguntaDigitar({ p, onProxima }: { p: Extract<Pergunta, { tipo: 'capital-pais' | 'pais-capital' }>; onProxima: (acertou: boolean) => void }) {
+function PerguntaDigitar({ p, onResposta, onProxima }: { p: Extract<Pergunta, { tipo: 'capital-pais' | 'pais-capital' }>; onResposta: (acertou: boolean) => void; onProxima: () => void }) {
   const alvo = p.alvo
   const itens = p.tipo === 'capital-pais' ? [{ id: alvo.alpha2, nome: nomeP(alvo) }] : nomesCapitais(alvo).map((c) => ({ id: c, nome: c }))
   // Apelidos só em português (são nomes de países do dado em pt).
   const [estado, setEstado] = useState<EstadoDigitar>(() => iniciarDigitar(itens, IDIOMA === 'pt' ? ALIASES : {}))
   const [texto, setTexto] = useState('')
   const [mensagem, setMensagem] = useState('')
+  // Só vale ponto quem acerta sem errar antes.
+  const [errou, setErrou] = useState(false)
   const acabou = concluido(estado) || estado.desistiu
 
   function enviar(e: FormEvent) {
     e.preventDefault()
     const r = tentar(estado, texto)
     setEstado(r.estado)
+    if (r.resultado === 'erro') setErrou(true)
+    if (r.resultado === 'acerto' && concluido(r.estado)) onResposta(!errou)
     if (r.resultado === 'acerto') setTexto('')
     else setMensagem(r.resultado === 'erro' ? TEXTOS.msgErro : r.resultado === 'repetido' ? TEXTOS.msgRepetido : '')
   }
@@ -92,7 +100,10 @@ function PerguntaDigitar({ p, onProxima }: { p: Extract<Pergunta, { tipo: 'capit
         <form className="digitar-form" onSubmit={enviar}>
           <input type="text" value={texto} onChange={(e) => setTexto(e.target.value)} placeholder={TEXTOS.dicaCampo} autoFocus autoComplete="off" aria-label={TEXTOS.campoNome} />
           <button type="submit">{TEXTOS.enviar}</button>
-          <button type="button" onClick={() => setEstado(desistir(estado))}>
+          <button type="button" onClick={() => {
+            setEstado(desistir(estado))
+            onResposta(false)
+          }}>
             {TEXTOS.desistir}
           </button>
         </form>
@@ -100,9 +111,9 @@ function PerguntaDigitar({ p, onProxima }: { p: Extract<Pergunta, { tipo: 'capit
       {!acabou && mensagem && <p className="perg-msg">{mensagem}</p>}
       {acabou && (
         <>
-          <p className={`perg-msg ${concluido(estado) ? 'certo' : 'errado'}`}>{concluido(estado) ? `✓ ${TEXTOS.certo}` : `✗ ${TEXTOS.errado} ${TEXTOS.resposta(resposta)}`}</p>
+          <p className={`perg-msg ${concluido(estado) ? 'certo' : 'errado'}`}>{concluido(estado) ? `✓ ${errou ? TEXTOS.certoSemPonto : TEXTOS.certo}` : `✗ ${TEXTOS.errado} ${TEXTOS.resposta(resposta)}`}</p>
           {estado.desistiu && faltantes(estado).length > 0 && <p>{TEXTOS.faltantes}: {resposta}</p>}
-          <button type="button" onClick={() => onProxima(concluido(estado))}>
+          <button type="button" onClick={onProxima}>
             {TEXTOS.proxima}
           </button>
         </>
@@ -116,15 +127,20 @@ interface PerguntasProps {
   // Rodada pronta (desafio do estudo ou revisão do dia): pula o menu e não oferece nova rodada.
   rodadaFixa?: Pergunta[]
   aoFim?: (acertos: number, total: number) => void
+  aoResposta?: (acertos: number, respondidas: number, total: number) => void
+  // Retoma uma rodada pela metade.
+  inicio?: { i: number; acertos: number }
   // Treino separado: só bandeiras ou só capitais, com título próprio.
   tipos?: TipoSessao[]
   titulo?: string
 }
 
-export function Perguntas({ onVoltar, rodadaFixa, aoFim, tipos, titulo }: PerguntasProps) {
-  const [fase, setFase] = useState<Fase>(() => (rodadaFixa ? { t: 'jogo', tipo: 'misto', rodada: rodadaFixa, i: 0, acertos: 0 } : { t: 'menu' }))
+export function Perguntas({ onVoltar, rodadaFixa, aoFim, aoResposta, inicio, tipos, titulo }: PerguntasProps) {
+  const [fase, setFase] = useState<Fase>(() => (rodadaFixa ? { t: 'jogo', tipo: 'misto', rodada: rodadaFixa, i: inicio?.i ?? 0, acertos: inicio?.acertos ?? 0 } : { t: 'menu' }))
 
   const iniciar = (tipo: TipoSessao) => setFase({ t: 'jogo', tipo, rodada: montarRodada(PAISES, tipo, RODADA), i: 0, acertos: 0 })
+
+  useVoltaNivel(!rodadaFixa && fase.t !== 'menu', () => setFase({ t: 'menu' }))
 
   if (fase.t === 'menu') {
     return (
@@ -159,15 +175,20 @@ export function Perguntas({ onVoltar, rodadaFixa, aoFim, tipos, titulo }: Pergun
   }
 
   const p = fase.rodada[fase.i]
-  const proxima = (acertou: boolean) => {
+  // Grava e toca no momento da resposta; "Próxima" só avança.
+  const responder = (acertou: boolean) => {
     registrarResposta(idRevisao(p), acertou)
     tocar(acertou ? 'acerto' : 'erro')
     const acertos = fase.acertos + (acertou ? 1 : 0)
+    setFase({ ...fase, acertos })
+    aoResposta?.(acertos, fase.i + 1, fase.rodada.length)
+  }
+  const proxima = () => {
     if (fase.i + 1 < fase.rodada.length) {
-      setFase({ ...fase, i: fase.i + 1, acertos })
+      setFase({ ...fase, i: fase.i + 1 })
     } else {
-      setFase({ t: 'fim', tipo: fase.tipo, rodada: fase.rodada, acertos })
-      aoFim?.(acertos, fase.rodada.length)
+      setFase({ t: 'fim', tipo: fase.tipo, rodada: fase.rodada, acertos: fase.acertos })
+      aoFim?.(fase.acertos, fase.rodada.length)
     }
   }
 
@@ -178,13 +199,13 @@ export function Perguntas({ onVoltar, rodadaFixa, aoFim, tipos, titulo }: Pergun
           {fase.i + 1}/{fase.rodada.length}
         </span>
         <span>
-          {TEXTOS.progresso}: {fase.acertos}
+          {TEXTOS.acertos}: {fase.acertos}
         </span>
       </div>
       {p.tipo === 'bandeira-pais' || p.tipo === 'pais-bandeira' ? (
-        <PerguntaEscolha key={fase.i} p={p} onProxima={proxima} />
+        <PerguntaEscolha key={fase.i} p={p} onResposta={responder} onProxima={proxima} />
       ) : (
-        <PerguntaDigitar key={fase.i} p={p as Extract<Pergunta, { tipo: 'capital-pais' | 'pais-capital' }>} onProxima={proxima} />
+        <PerguntaDigitar key={fase.i} p={p as Extract<Pergunta, { tipo: 'capital-pais' | 'pais-capital' }>} onResposta={responder} onProxima={proxima} />
       )}
     </section>
   )

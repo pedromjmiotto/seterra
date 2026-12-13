@@ -40,7 +40,11 @@ export function desafioDoDia(paises: Pais[], dia: string): Pergunta[] {
 export interface ResultadoDiario {
   acertos: number
   total: number
+  // Presente enquanto o desafio está pela metade (sair não permite recomeçar).
+  respondidas?: number
 }
+
+export const completoNoDia = (r: ResultadoDiario) => (r.respondidas ?? r.total) >= r.total
 
 const CHAVE = 'seterra:diario'
 
@@ -58,4 +62,11 @@ export function registrarDiario(dia: string, r: ResultadoDiario): void {
   } catch {
     // armazenamento indisponível: não grava
   }
+}
+
+// Dias com o desafio terminado (calendário e conquistas).
+export function diasFeitos(): string[] {
+  return Object.entries(lerDiario())
+    .filter(([, r]) => completoNoDia(r))
+    .map(([dia]) => dia)
 }

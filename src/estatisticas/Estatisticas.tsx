@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { lerEstatisticas, conquistas, CONQUISTAS, precisao } from '../game/estatisticas'
-import { lerDiario } from '../game/diario'
+import { diasFeitos } from '../game/diario'
 import { formatarTempo } from '../game/tempo'
 import { TEXTOS } from '../textos'
 import { CabecalhoTela } from '../components/Cabecalho'
@@ -14,7 +14,7 @@ const faixa = (p: number) => (p >= 90 ? 'alta' : p >= 60 ? 'media' : 'baixa')
 export function Estatisticas({ tituloDe, onVoltar }: { tituloDe: (quizId: string) => string; onVoltar: () => void }) {
   const [aberta, setAberta] = useState<(typeof CONQUISTAS)[number] | null>(null)
   const stats = lerEstatisticas()
-  const ok = conquistas(stats, Object.keys(lerDiario()))
+  const ok = conquistas(stats, diasFeitos())
   const linhas = Object.entries(stats).filter(([, e]) => e.partidas > 0)
   const partidas = linhas.reduce((soma, [, e]) => soma + e.partidas, 0)
   const acertos = linhas.reduce((soma, [, e]) => soma + e.acertos, 0)

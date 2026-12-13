@@ -10,6 +10,7 @@ import { formatarTempo } from '../game/tempo'
 import { TypeGame } from '../game/TypeGame'
 import { TEXTOS } from '../textos'
 import { VoltarTopo } from '../components/VoltarTopo'
+import { useVoltaAndroid } from '../components/voltaAndroid'
 import { registrarResposta } from '../game/leitner'
 
 type Tela =
@@ -38,6 +39,7 @@ function progressoTexto(fips: string, nivel: number): string {
 
 export function DominioEua({ estados, onVoltar }: DominioEuaProps) {
   const [tela, setTela] = useState<Tela>({ t: 'estados' })
+  useVoltaAndroid(tela, setTela)
   // Muda a cada partida para reler o progresso gravado.
   const [, setVersao] = useState(0)
 
@@ -119,8 +121,8 @@ export function DominioEua({ estados, onVoltar }: DominioEuaProps) {
   // Outros estados ficam como vizinhos (verde escuro, sem clique) para o contorno do estado ter referência.
   const vizinhos = estados.filter((e) => e.id !== fips)
   const aoCidade = (nome: string, acertou: boolean) => registrarResposta(`cidade:${fips}:${nome}`, acertou)
-  const aoFim = (tempoMs: number, acertos: number, completo: boolean) => {
-    registrarProgresso(fips, pedido, { acertos, total: cidades.length, tempoMs, completo })
+  const aoFim = (tempoMs: number, acertos: number, completo: boolean, valeTempo = true) => {
+    registrarProgresso(fips, pedido, { acertos, total: cidades.length, tempoMs, completo: completo && valeTempo })
     setVersao((v) => v + 1)
   }
 

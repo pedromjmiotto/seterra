@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { PAISES } from '../data/paises'
 import { BotaoCompartilhar } from '../components/Compartilhar'
-import { chaveDia, desafioDoDia, lerDiario, registrarDiario, type ResultadoDiario } from '../game/diario'
+import { chaveDia, completoNoDia, desafioDoDia, lerDiario, registrarDiario, type ResultadoDiario } from '../game/diario'
+import { useVoltaNivel } from '../components/voltaAndroid'
 import { Perguntas } from '../perguntas/Perguntas'
 import { IDIOMA, TEXTOS } from '../textos'
 import { CabecalhoTela } from '../components/Cabecalho'
@@ -18,13 +19,20 @@ export function Diario({ onVoltar }: { onVoltar: () => void }) {
   const [mesOffset, setMesOffset] = useState(0)
   const [hoje] = useState(() => new Date())
 
-  if (jogando && !resultado) {
+  const terminado = resultado !== undefined && completoNoDia(resultado)
+  useVoltaNivel(jogando && !terminado, () => {
+    setJogando(false)
+    setResultado(lerDiario()[dia])
+  })
+
+  if (jogando && !terminado) {
     return (
       <Perguntas
         onVoltar={() => setJogando(false)}
         rodadaFixa={rodada}
+        inicio={resultado && { i: resultado.respondidas ?? 0, acertos: resultado.acertos }}
+        aoResposta={(acertos, respondidas, total) => registrarDiario(dia, { acertos, total, respondidas })}
         aoFim={(acertos, total) => {
-          registrarDiario(dia, { acertos, total })
           setResultado({ acertos, total })
         }}
       />
@@ -64,7 +72,7 @@ export function Diario({ onVoltar }: { onVoltar: () => void }) {
           {celulas.map((d, i) => {
             if (d === null) return <span key={`v${i}`} />
             const chave = chaveDia(new Date(mes.getFullYear(), mes.getMonth(), d))
-            const feito = feitos[chave]
+            const feito = feitos[chave] && completoNoDia(feitos[chave])
             const classe = `cal-dia${feito ? ' feito' : ''}${chave === dia ? ' hoje' : ''}`
             return (
               <span key={chave} className={classe} title={feito ? TEXTOS.diaFeito : undefined}>
@@ -79,14 +87,14 @@ export function Diario({ onVoltar }: { onVoltar: () => void }) {
         </p>
       </div>
       <p>{TEXTOS.desafioDoDia(diaBr)}</p>
-      {resultado ? (
+      {resultado && terminado ? (
         <>
           <p>{TEXTOS.jaFezHoje(resultado.acertos, resultado.total)}</p>
           <BotaoCompartilhar texto={TEXTOS.textoDesafio(diaBr, resultado.acertos, resultado.total)} />
         </>
       ) : (
         <button type="button" className="botao-principal" onClick={() => setJogando(true)}>
-          {TEXTOS.comecarDesafio}
+          {resultado ? TEXTOS.continuarDesafio : TEXTOS.comecarDesafio}
         </button>
       )}
     </section>

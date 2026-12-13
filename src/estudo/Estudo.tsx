@@ -6,6 +6,7 @@ import { BANDEIRAS, PAISES, type Pais } from '../data/paises'
 import { nomeEstado, type Item } from '../data/geo'
 import { nomeDoPais, nomesCapitais } from '../data/nomesPaises'
 import CARTOES_JSON from '../data/cartoesPaises.json'
+import ESTADOS_AMERICA from '../data/estadosAmericaNomes.json'
 
 const CARTOES = CARTOES_JSON as Record<string, { en: string; nativo: string; moedas: { codigo: string; simbolo: string }[] }>
 import { CONTINENTES_ESTUDO, SUBREGIOES_ESTUDO, type ItemEstudo, type SubEstudo } from '../data/study'
@@ -232,9 +233,11 @@ function RevisaoCidades({ ids, onFim }: { ids: string[]; onFim: () => void }) {
   const [estado, setEstado] = useState<EstadoDigitar | null>(null)
   const [texto, setTexto] = useState('')
   const [mensagem, setMensagem] = useState('')
+  const [errou, setErrou] = useState(false)
   const atual = ids[i]
   const { fips, nome } = fipsECidade(atual)
-  const estadoNome = nomeEstado(fips, IDIOMA)
+  // Cidade dos EUA: id FIPS; da América: código do estado na Natural Earth.
+  const estadoNome = nomeEstado(fips, IDIOMA) || ((ESTADOS_AMERICA as Record<string, string>)[fips] ?? '')
   const e = estado ?? iniciarDigitar([{ id: fips, nome: estadoNome }], {})
   const acabou = concluido(e) || e.desistiu
 
@@ -243,6 +246,7 @@ function RevisaoCidades({ ids, onFim }: { ids: string[]; onFim: () => void }) {
     setEstado(null)
     setTexto('')
     setMensagem('')
+    setErrou(false)
     if (i + 1 >= ids.length) onFim()
     else setI(i + 1)
   }
@@ -253,6 +257,7 @@ function RevisaoCidades({ ids, onFim }: { ids: string[]; onFim: () => void }) {
     setEstado(r.estado)
     if (r.resultado === 'acerto') setTexto('')
     else setMensagem(r.resultado === 'erro' ? TEXTOS.msgErro : '')
+    if (r.resultado === 'erro') setErrou(true)
   }
 
   return (
@@ -274,7 +279,7 @@ function RevisaoCidades({ ids, onFim }: { ids: string[]; onFim: () => void }) {
       {acabou && (
         <>
           <p>{concluido(e) ? TEXTOS.certo : `${TEXTOS.errado} ${TEXTOS.resposta(estadoNome)}`}</p>
-          <button type="button" onClick={() => proxima(concluido(e))}>
+          <button type="button" onClick={() => proxima(concluido(e) && !errou)}>
             {TEXTOS.proxima}
           </button>
         </>

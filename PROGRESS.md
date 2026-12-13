@@ -46,3 +46,8 @@ Status das partes do projeto. Atualizar ao fim de cada parte.
 - Mapa inicial só com países; lista com dois por linha; vizinhos em verde escuro em todos os mapas do modo.
 - Corrigidos os mapas de estados e cidades (antes de cabeça para baixo na 0.14.0).
 - Pendente: traduzir nomes dos estados.
+
+## 0.15.1 — correções (Bloco 1 do PLANO_50.md)
+- Revisão de cidades da América; cidades sem nome repetido por estado; fontes no cache offline; "sem pistas" sem destaque.
+- Voltar do Android nos modos Domínio, perguntas e desafio; mapa não volta ao zoom inicial no fim da partida.
+- Ponto só para acerto de primeira; desafio do dia pela metade é retomado; recorde por dificuldade e sem itens revelados.

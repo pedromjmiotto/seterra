@@ -123,7 +123,7 @@ Pendências de dados do mundo (ver `REVISAO_MUNDO.md`):
 
 ## Domínio América (0.11.1)
 - Estados e províncias: `src/data/source/ne_10m_admin_1_states_provinces.geojson` (Natural Earth 10m admin-1, domínio público), baixado de https://github.com/nvkelso/natural-earth-vector em 2026-12-12.
-- Cidades: `src/data/source/ne_10m_populated_places_simple.geojson` (Natural Earth 10m populated places, domínio público). Cada cidade vai ao estado que a contém (point-in-polygon); ficam as 50 mais populosas por estado.
+- Cidades: `src/data/source/ne_10m_populated_places_simple.geojson` (Natural Earth 10m populated places, domínio público). Cada cidade vai ao estado que a contém (point-in-polygon); ficam as 50 mais populosas, sem repetir nome no mesmo estado por estado.
 - Saída: `src/data/estadosAmerica.json`, gerada por `scripts/build-estados-america.mjs`. Países: América do Sul, Central e do Norte, sem o Caribe e sem os EUA (que têm o modo próprio).
 - Nomes em inglês/local, como vêm da fonte. Não há nomes em português.
 

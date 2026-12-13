@@ -8,8 +8,6 @@ interface Entrada {
 }
 
 const pilha: Entrada[] = []
-// Marca que a próxima troca de tela veio do botão voltar (não deve gerar nova entrada).
-let ignorar = false
 let instalado = false
 
 function instalar() {
@@ -20,7 +18,6 @@ function instalar() {
     while (pilha.length > 0) {
       const e = pilha.pop()!
       if (e.viva()) {
-        ignorar = true
         e.restaurar()
         return
       }
@@ -41,11 +38,7 @@ export function useVoltaAndroid<T>(tela: T, setTela: (t: T) => void) {
   }, [])
 
   useEffect(() => {
-    if (ignorar) {
-      ignorar = false
-      anterior.current = tela
-      return
-    }
+    // Volta pelo botão já deixa anterior.current igual à tela restaurada: não gera nova entrada.
     if (Object.is(anterior.current, tela)) return
     const antes = anterior.current
     pilha.push({
@@ -58,4 +51,24 @@ export function useVoltaAndroid<T>(tela: T, setTela: (t: T) => void) {
     anterior.current = tela
     history.pushState({ tela: pilha.length }, '')
   }, [tela])
+}
+
+// Um nível que só abre e fecha (ex.: partida de perguntas): o voltar do Android fecha; se já fechou pela tela, a entrada é ignorada.
+export function useVoltaNivel(aberto: boolean, fechar: () => void) {
+  const atual = useRef({ aberto, fechar })
+  useEffect(() => {
+    atual.current = { aberto, fechar }
+  })
+  useEffect(() => {
+    if (!aberto) return
+    instalar()
+    pilha.push({ viva: () => atual.current.aberto, restaurar: () => atual.current.fechar() })
+    history.pushState({ tela: pilha.length }, '')
+  }, [aberto])
+  useEffect(
+    () => () => {
+      atual.current = { ...atual.current, aberto: false }
+    },
+    [],
+  )
 }
