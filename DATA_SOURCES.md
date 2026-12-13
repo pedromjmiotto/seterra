@@ -120,3 +120,9 @@ Pendências de dados do mundo (ver `REVISAO_MUNDO.md`):
 - Capitais: Taipei e Pristina vêm da `ne_10m_populated_places_simple.geojson` (Natural Earth). El Aaiún vem de Laayoune, ponto da Natural Earth, lido pelo código do Marrocos (`coordenadaDe`).
 - Nomes em português de Taipei (Taipé), Pristina e El Aaiún: do conhecimento do modelo, com exceção registrada no CLAUDE.md. **A revisar.**
 - Região: Taiwan e Kosovo não têm linha na divisão M49 (`m49-iso.csv`). Classificação manual em `build-world.mjs` e `build-study.mjs`: Taiwan = Ásia Oriental, Kosovo = Europa Meridional (agrupado em Europa Ocidental). Saara Ocidental já vem na M49 (África Setentrional). **A revisar.**
+
+## Domínio América (0.11.0)
+- Cidades: `src/data/cidadesAmerica.json`, gerado por `scripts/build-cidades-america.mjs` a partir de `src/data/source/ne_10m_populated_places_simple.geojson` (Natural Earth 10m, populated places, domínio público). As 50 mais populosas por país (`pop_max`).
+- Países: América do Sul, América Central (incl. México) e América do Norte, sem o Caribe, conforme `world.json`.
+- Nomes das cidades vêm em inglês/local, como na Natural Earth. **Não há nomes em português.**
+- Países com menos de 50 cidades na fonte: Equador 37, Guiana 10, Paraguai 37, Suriname 10, Uruguai 32, Belize 7, Costa Rica 13, El Salvador 14, Guatemala 26, Honduras 19, Nicarágua 19, Panamá 14.

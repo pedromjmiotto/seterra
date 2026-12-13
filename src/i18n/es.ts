@@ -42,6 +42,8 @@ export const es: Textos = {
     'Ásia Ocidental': 'Asia Occidental',
   },
   dominioEua: 'Dominio EE. UU.',
+  dominioAmerica: 'Dominio de América',
+  fonteCidadesNE: 'Fonte: Natural Earth 10m, cidades mais populosas de cada país (domínio público).',
   dominioInstrucao: 'Elige un estado. El color muestra el dominio: gris sin progreso, amarillo parcial, verde completo.',
   cidadesDisponiveis: (n: number) => `Este estado tiene ${n} ciudades en los datos.`,
   avisoAjuste: (n: number) => `Este estado tiene solo ${n} ciudades; el quiz usa todas.`,

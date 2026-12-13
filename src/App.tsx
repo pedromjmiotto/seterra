@@ -5,6 +5,7 @@ import { QUIZZES } from './data/quizzes'
 import { CONTINENTES, FAIXA_LAT_EUROPA, QUIZ_MUNDO, pontosDe, type QuizMundo } from './data/quizzesMundo'
 import PaginaDev from './dev/PaginaDev'
 // Telas pesadas (dados de cidades e de estudo) carregam só quando abertas.
+const DominioAmerica = lazy(() => import('./dominio/DominioAmerica').then((m) => ({ default: m.DominioAmerica })))
 const DominioEua = lazy(() => import('./dominio/DominioEua').then((m) => ({ default: m.DominioEua })))
 const Perguntas = lazy(() => import('./perguntas/Perguntas').then((m) => ({ default: m.Perguntas })))
 const Estudo = lazy(() => import('./estudo/Estudo').then((m) => ({ default: m.Estudo })))
@@ -38,6 +39,7 @@ type Tela =
   | { tipo: 'inicio' }
   | { tipo: 'mundo' }
   | { tipo: 'dominio' }
+  | { tipo: 'dominioAmerica' }
   | { tipo: 'perguntas' }
   | { tipo: 'mapas' }
   | { tipo: 'treino' }
@@ -68,6 +70,7 @@ const CARGA: Record<keyof Dados, (idioma: Idioma) => Promise<Item[]>> = {
 
 function necessarios(t: Tela): (keyof Dados)[] {
   if (t.tipo === 'dominio') return ['estadosLonLat']
+  if (t.tipo === 'dominioAmerica') return ['paises']
   if (t.tipo === 'jogo') return infoQuiz(t.quizId).estados ? ['estados'] : ['paises']
   if (['mundo', 'continente', 'modo', 'estudo'].includes(t.tipo)) return ['paises']
   return []
@@ -191,6 +194,7 @@ function Jogo() {
             {QUIZZES.map((q) => botao(TEXTOS.quizzes[q.id], () => abrir(q.id, tela), iconeQuiz(q.id)))}
             {botao(TEXTOS.mundo, () => setTela({ tipo: 'mundo' }), iconeQuiz('mundo'))}
             {botao(TEXTOS.dominioEua, () => setTela({ tipo: 'dominio' }), iconeQuiz('dominio'))}
+            {botao(TEXTOS.dominioAmerica, () => setTela({ tipo: 'dominioAmerica' }), '🌎')}
           </div>
         </>
       )}
@@ -199,6 +203,9 @@ function Jogo() {
 
       {tela.tipo === 'capitais' && <Perguntas tipos={TIPOS_CAPITAL} titulo={TEXTOS.treinoCapitais} onVoltar={() => setTela({ tipo: 'treino' })} />}
 
+      {tela.tipo === 'dominioAmerica' && (
+        <DominioAmerica paises={dados.paises ?? []} onVoltar={() => setTela({ tipo: 'mapas' })} />
+      )}
       {tela.tipo === 'dominio' && (
         <DominioEua estados={dados.estadosLonLat ?? []} onVoltar={() => setTela({ tipo: 'mapas' })} />
       )}
