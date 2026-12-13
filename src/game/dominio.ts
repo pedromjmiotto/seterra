@@ -1,3 +1,4 @@
+import { salvar } from './salvar'
 // Lógica pura e progresso do modo Domínio EUA. Progresso por estado e por nível fica no localStorage.
 export const NIVEIS = [5, 10, 20, 50]
 
@@ -52,7 +53,7 @@ export function registrarProgresso(
       total: r.total,
       melhorTempoMs: tempos.length ? Math.min(...tempos) : null,
     }
-    localStorage.setItem(chave(fips, nivel), JSON.stringify(novo))
+    salvar(chave(fips, nivel), JSON.stringify(novo))
   } catch {
     // armazenamento indisponível: segue sem gravar
   }

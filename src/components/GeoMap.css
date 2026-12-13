@@ -205,3 +205,11 @@
 .regiao.ponto[class*='estado-'] {
   stroke-width: 1px;
 }
+
+/* Fora do jogo o mapa é pequeno: os botões ficam embaixo dele, sem cobrir nem encostar na lista. */
+.geomap:not(.tela-cheia) .geomap-zoom {
+  position: static;
+  flex-direction: row;
+  justify-content: flex-end;
+  margin: 8px 0;
+}

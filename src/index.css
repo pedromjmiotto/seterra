@@ -510,3 +510,10 @@ button:hover {
   vertical-align: -0.1em;
   margin-right: 0.25em;
 }
+
+/* Título longo ("Domínio Oceania") cabe numa linha no celular. */
+@media (max-width: 480px) {
+  .hero-compacto h1 {
+    font-size: 1.35rem;
+  }
+}

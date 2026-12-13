@@ -101,3 +101,6 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 
 ## 0.25.0
 - Estados completados até 50 cidades com GeoNames completo; modo domínio da África, Ásia e Oceania.
+
+## 0.25.1 (PLANO_200, lote 1)
+- Nomes em português do Brasil (itens 251, 252), título e botões do mapa de domínio (139, 140, 201), animais em espanhol (182), aviso quando não salva (232).

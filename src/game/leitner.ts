@@ -1,3 +1,4 @@
+import { salvar } from './salvar'
 // Repetição espaçada (Leitner, 5 caixas). Lógica pura; o armazenamento fica no fim do arquivo.
 export const INTERVALOS_DIAS = [1, 3, 7, 14, 30]
 const DIA_MS = 24 * 60 * 60 * 1000
@@ -39,7 +40,7 @@ export function registrarResposta(id: string, acertou: boolean, agora = Date.now
   try {
     const regs = lerRegistros()
     regs[id] = responder(regs[id], acertou, agora)
-    localStorage.setItem(CHAVE, JSON.stringify(regs))
+    salvar(CHAVE, JSON.stringify(regs))
   } catch {
     // armazenamento indisponível: segue sem gravar
   }

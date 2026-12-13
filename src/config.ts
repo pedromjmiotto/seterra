@@ -1,3 +1,4 @@
+import { salvar } from './game/salvar'
 // Preferências visuais e de idioma. Ficam no localStorage; o tema e o daltonismo viram atributos no <html>, lidos pelo CSS.
 import type { Dificuldade } from './components/GeoMap'
 import { definirIdioma, type Idioma } from './i18n/idiomas'
@@ -34,7 +35,7 @@ export function aplicarConfig(c: Config): void {
 
 export function salvarConfig(c: Config): void {
   try {
-    localStorage.setItem(CHAVE, JSON.stringify(c))
+    salvar(CHAVE, JSON.stringify(c))
   } catch {
     // armazenamento indisponível: a preferência vale só nesta sessão
   }

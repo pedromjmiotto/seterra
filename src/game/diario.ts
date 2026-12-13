@@ -1,3 +1,4 @@
+import { salvar } from './salvar'
 // Desafio diário sem servidor: o mesmo dia gera as mesmas perguntas em qualquer aparelho.
 import type { Pais } from '../data/paises'
 import { montarRodada, type Pergunta } from './perguntas'
@@ -58,7 +59,7 @@ export function lerDiario(): Record<string, ResultadoDiario> {
 
 export function registrarDiario(dia: string, r: ResultadoDiario): void {
   try {
-    localStorage.setItem(CHAVE, JSON.stringify({ ...lerDiario(), [dia]: r }))
+    salvar(CHAVE, JSON.stringify({ ...lerDiario(), [dia]: r }))
   } catch {
     // armazenamento indisponível: não grava
   }

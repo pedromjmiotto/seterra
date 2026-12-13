@@ -4,6 +4,7 @@ export const es: Textos = {
   titulo: 'PeTerra',
   carregando: 'Cargando datos…',
   erroDados: 'No se pudieron cargar los datos del mapa.',
+  erroSalvar: 'No se pudo guardar tu progreso en este dispositivo. Libera espacio o exporta el progreso en ajustes.',
   tentarDeNovo: 'Intentar de nuevo',
   animalSimbolo: 'Animal símbolo',
   pratoTipico: 'Plato típico',

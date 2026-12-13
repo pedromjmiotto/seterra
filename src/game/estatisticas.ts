@@ -1,3 +1,4 @@
+import { salvar } from './salvar'
 // Estatísticas por quiz e modo, e conquistas. A função `atualizar` é pura; o armazenamento fica embaixo.
 // Precisão: no clicar, acertos de primeira sobre o total; no digitar, itens encontrados sobre o total.
 export interface Estatistica {
@@ -94,7 +95,7 @@ export function lerEstatisticas(): Estatisticas {
 
 export function registrarPartida(quizId: string, modo: string, r: Resultado): void {
   try {
-    localStorage.setItem(CHAVE, JSON.stringify(atualizar(lerEstatisticas(), quizId, modo, r)))
+    salvar(CHAVE, JSON.stringify(atualizar(lerEstatisticas(), quizId, modo, r)))
   } catch {
     // armazenamento indisponível: não grava
   }

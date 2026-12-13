@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { CAPITAIS_PT } from './capitais-pt.mjs'
 
 // Correções da fonte: Astana é o nome oficial; Johannesburg não é capital; Nauru e Palestina não têm capital.
+const GRAFIA_BR = new Set(['SI','EE','LV','MK','MC','PL','RO','IR','VN','AM','AZ','YE','MG','KE','PE','CZ','BY','VC','TT'])
 const NOME_CORRIGIDO = { 'Nur-Sultan': 'Astana' }
 const CAPITAL_EXCLUIDA = ['Johannesburg']
 const SEM_CAPITAL = ['NRU', 'PSE']
@@ -101,7 +102,8 @@ const itens = escopo.map((p) => {
     numerico: p.ccn3,
     alpha2: p.cca2,
     alpha3: p.cca3,
-    nome: p.translations?.por?.common ?? null,
+    // Grafia de Portugal na fonte: nestes, o nome em pt-BR do CLDR.
+      nome: (GRAFIA_BR.has(p.cca2) ? new Intl.DisplayNames('pt-BR', { type: 'region' }).of(p.cca2) : p.translations?.por?.common) ?? null,
     apelidos: p.translations?.por?.official ? [p.translations.por.official] : [],
     capitais,
     bandeira: p.cca2.toLowerCase(),

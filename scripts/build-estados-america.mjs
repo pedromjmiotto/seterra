@@ -26,8 +26,8 @@ const paises = [...america, ...europa, ...outros]
 const AMERICA = new Set(america.map((p) => p.alpha2))
 // Cidades que completam as 50 (scripts/build-cidades-extra.mjs).
 const extras = new Map()
-if (existsSync(`${SRC}/geonames-extra.txt`))
-  for (const l of readFileSync(`${SRC}/geonames-extra.txt`, 'utf8').trim().split('\n')) {
+for (const arq of ['geonames-extra.txt', 'osm-extra.txt'].filter((a) => existsSync(`${SRC}/${a}`)))
+  for (const l of readFileSync(`${SRC}/${arq}`, 'utf8').trim().split('\n')) {
     const [id, nome, lat, lon, pop] = l.split('\t')
     extras.set(id, [...(extras.get(id) ?? []), { nome, lat: Number(lat), lon: Number(lon), pop: Number(pop) }])
   }

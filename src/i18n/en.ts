@@ -4,6 +4,7 @@ export const en: Textos = {
   titulo: 'PeTerra',
   carregando: 'Loading data…',
   erroDados: 'Could not load the map data.',
+  erroSalvar: 'Could not save your progress on this device. Free up space or export your progress in settings.',
   tentarDeNovo: 'Try again',
   animalSimbolo: 'National animal',
   pratoTipico: 'Typical dish',

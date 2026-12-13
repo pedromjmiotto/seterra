@@ -1,3 +1,4 @@
+import { salvar } from './salvar'
 // Recorde = menor tempo (ms) para concluir um quiz num modo. Falha de armazenamento só não grava o recorde.
 export type Modo = 'clicar' | 'digitar'
 
@@ -17,7 +18,7 @@ export function lerRecorde(quizId: string, modo: Modo, dificuldade = 'fronteiras
 export function registrarRecorde(quizId: string, modo: Modo, tempoMs: number, dificuldade = 'fronteiras'): void {
   try {
     const atual = lerRecorde(quizId, modo, dificuldade)
-    if (atual === null || tempoMs < atual) localStorage.setItem(chave(quizId, modo, dificuldade), String(tempoMs))
+    if (atual === null || tempoMs < atual) salvar(chave(quizId, modo, dificuldade), String(tempoMs))
   } catch {
     // armazenamento indisponível: segue sem gravar
   }
@@ -36,7 +37,7 @@ export function lerContrarrelogio(quizId: string, dificuldade: string): number {
 
 export function registrarContrarrelogio(quizId: string, dificuldade: string, acertos: number): void {
   try {
-    if (acertos > lerContrarrelogio(quizId, dificuldade)) localStorage.setItem(chaveRelogio(quizId, dificuldade), String(acertos))
+    if (acertos > lerContrarrelogio(quizId, dificuldade)) salvar(chaveRelogio(quizId, dificuldade), String(acertos))
   } catch {
     // armazenamento indisponível: segue sem gravar
   }

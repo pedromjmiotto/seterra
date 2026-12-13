@@ -13,7 +13,7 @@ const TIPOS = new Set(['PPL', 'PPLA', 'PPLA2', 'PPLA3', 'PPLA4', 'PPLA5', 'PPLC'
 const ler = (f) => JSON.parse(readFileSync(f, 'utf8'))
 
 // Os arquivos lidos já podem ter as cidades de uma rodada anterior: elas não contam.
-const antes = new Set(existsSync('src/data/source/geonames-extra.txt') ? readFileSync('src/data/source/geonames-extra.txt', 'utf8').split('\n').map((l) => l.split('\t').slice(0, 2).join('\t')) : [])
+const antes = new Set(['geonames-extra.txt', 'osm-extra.txt'].map((a) => `src/data/source/${a}`).filter(existsSync).flatMap((a) => readFileSync(a, 'utf8').split('\n').map((l) => l.split('\t').slice(0, 2).join('\t'))))
 const originais = (id, cidades) => cidades.filter((c) => !antes.has(`${id}\t${c.nome}`))
 
 // Unidades com menos de 50 cidades vindas das fontes principais, por país.

@@ -3,6 +3,7 @@ export const pt = {
   titulo: 'PeTerra',
   carregando: 'Carregando dados…',
   erroDados: 'Não foi possível carregar os dados do mapa.',
+  erroSalvar: 'Não foi possível salvar seu progresso neste aparelho. Libere espaço ou exporte o progresso nas configurações.',
   tentarDeNovo: 'Tentar de novo',
   animalSimbolo: 'Animal símbolo',
   pratoTipico: 'Prato típico',

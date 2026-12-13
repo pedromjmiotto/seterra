@@ -198,7 +198,7 @@
             "numerico": "705",
             "alpha2": "SI",
             "alpha3": "SVN",
-            "nome": "Eslovénia",
+            "nome": "Eslovênia",
             "apelidos": [
               "República da Eslovénia"
             ],
@@ -240,7 +240,7 @@
             "numerico": "233",
             "alpha2": "EE",
             "alpha3": "EST",
-            "nome": "Estónia",
+            "nome": "Estônia",
             "apelidos": [
               "República da Estónia"
             ],
@@ -429,7 +429,7 @@
             "numerico": "428",
             "alpha2": "LV",
             "alpha3": "LVA",
-            "nome": "Letónia",
+            "nome": "Letônia",
             "apelidos": [
               "República da Letónia"
             ],
@@ -513,7 +513,7 @@
             "numerico": "807",
             "alpha2": "MK",
             "alpha3": "MKD",
-            "nome": "Macedónia do Norte",
+            "nome": "Macedônia do Norte",
             "apelidos": [
               "República da Macedônia do Norte"
             ],
@@ -555,7 +555,7 @@
             "numerico": "492",
             "alpha2": "MC",
             "alpha3": "MCO",
-            "nome": "Mónaco",
+            "nome": "Mônaco",
             "apelidos": [
               "Principado do Mónaco"
             ],
@@ -749,7 +749,7 @@
             "numerico": "112",
             "alpha2": "BY",
             "alpha3": "BLR",
-            "nome": "Bielorússia",
+            "nome": "Bielorrússia",
             "apelidos": [
               "República da Bielorrússia"
             ],
@@ -791,7 +791,7 @@
             "numerico": "203",
             "alpha2": "CZ",
             "alpha3": "CZE",
-            "nome": "Chéquia",
+            "nome": "Tchéquia",
             "apelidos": [
               "República Checa"
             ],
@@ -875,7 +875,7 @@
             "numerico": "616",
             "alpha2": "PL",
             "alpha3": "POL",
-            "nome": "Polónia",
+            "nome": "Polônia",
             "apelidos": [
               "República da Polónia"
             ],
@@ -896,7 +896,7 @@
             "numerico": "642",
             "alpha2": "RO",
             "alpha3": "ROU",
-            "nome": "Roménia",
+            "nome": "Romênia",
             "apelidos": [
               "Romênia"
             ],
@@ -1053,7 +1053,7 @@
             "numerico": "364",
             "alpha2": "IR",
             "alpha3": "IRN",
-            "nome": "Irão",
+            "nome": "Irã",
             "apelidos": [
               "República Islâmica do Irã"
             ],
@@ -1184,7 +1184,7 @@
             "numerico": "051",
             "alpha2": "AM",
             "alpha3": "ARM",
-            "nome": "Arménia",
+            "nome": "Armênia",
             "apelidos": [
               "República da Arménia"
             ],
@@ -1205,7 +1205,7 @@
             "numerico": "031",
             "alpha2": "AZ",
             "alpha3": "AZE",
-            "nome": "Azerbeijão",
+            "nome": "Azerbaijão",
             "apelidos": [
               "República do Azerbaijão"
             ],
@@ -1331,7 +1331,7 @@
             "numerico": "887",
             "alpha2": "YE",
             "alpha3": "YEM",
-            "nome": "Iémen",
+            "nome": "Iêmen",
             "apelidos": [
               "República do Iêmen"
             ],
@@ -1750,7 +1750,7 @@
             "numerico": "704",
             "alpha2": "VN",
             "alpha3": "VNM",
-            "nome": "Vietname",
+            "nome": "Vietnã",
             "apelidos": [
               "República Socialista do Vietname"
             ],
@@ -2900,7 +2900,7 @@
             "numerico": "450",
             "alpha2": "MG",
             "alpha3": "MDG",
-            "nome": "Madagáscar",
+            "nome": "Madagascar",
             "apelidos": [
               "República de Madagáscar"
             ],
@@ -3005,7 +3005,7 @@
             "numerico": "404",
             "alpha2": "KE",
             "alpha3": "KEN",
-            "nome": "Quénia",
+            "nome": "Quênia",
             "apelidos": [
               "República do Quénia"
             ],
@@ -3378,7 +3378,7 @@
             "numerico": "604",
             "alpha2": "PE",
             "alpha3": "PER",
-            "nome": "Perú",
+            "nome": "Peru",
             "apelidos": [
               "República do Peru"
             ],
@@ -3866,7 +3866,7 @@
             "numerico": "670",
             "alpha2": "VC",
             "alpha3": "VCT",
-            "nome": "São Vincente e Granadinas",
+            "nome": "São Vicente e Granadinas",
             "apelidos": [
               "São Vicente e Granadinas"
             ],
@@ -3887,7 +3887,7 @@
             "numerico": "780",
             "alpha2": "TT",
             "alpha3": "TTO",
-            "nome": "Trinidade e Tobago",
+            "nome": "Trinidad e Tobago",
             "apelidos": [
               "República de Trinidad e Tobago"
             ],
