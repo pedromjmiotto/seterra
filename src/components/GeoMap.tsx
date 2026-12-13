@@ -90,7 +90,10 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
     // Faixa de latitude: o zoom inicial mostra essa altura na tela (medida no efeito de zoom).
     let faixaV: { span: number } | undefined
     let foco: [number, number] = [vbW / 2, vbH / 2]
-    if (enquadramento === 'continente' && faixaLat) {
+    if (enquadramento === 'continente' && faixaLat && faixaLat[1] - faixaLat[0] >= 180) {
+      // Faixa inteira: abre mostrando o desenho todo, sem zoom nem deslocamento (span infinito dá k = 1).
+      faixaV = { span: Infinity }
+    } else if (enquadramento === 'continente' && faixaLat) {
       // A projeção já gira pela longitude do meio do quiz (com ou sem centro definido).
       const lon = -(projecao as { rotate(): number[] }).rotate()[0]
       const y0 = projecao([lon, faixaLat[0]])![1]
@@ -115,7 +118,8 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
       contornoPath: contorno.map((f) => ({ id: f.id, d: caminho(f) ?? '' })),
       contextoPath: contexto.map((f) => caminho(f) ?? ''),
       caminho,
-      periodo,
+      // Mapa que abre inteiro não repete o desenho na horizontal: os pontos (cidades) não têm cópia e sumiriam.
+      periodo: faixaV?.span === Infinity ? 0 : periodo,
       vbW,
       vbH,
       limites,

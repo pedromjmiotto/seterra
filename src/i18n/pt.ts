@@ -43,6 +43,7 @@ export const pt = {
   } as Record<string, string>,
   dominioEua: 'Domínio EUA',
   dominioAmerica: 'Domínio América',
+  dominioInstrucaoPais: 'Escolha um país. A cor mostra o domínio: cinza sem progresso, amarelo parcial, verde completo.',
   quizEstados: 'Quiz dos estados',
   quizCidades: 'Quiz das cidades',
   desbloqueioCidades: 'Faça pelo menos 80% no quiz dos estados do país para desbloquear as cidades.',

@@ -428,3 +428,8 @@ button:hover {
   color: var(--cor-texto);
   box-shadow: 0 2px 8px rgb(0 0 0 / 0.18);
 }
+
+/* Lista de países do Domínio América: sempre dois por linha. */
+.grade-opcoes.grade-paises {
+  grid-template-columns: 1fr 1fr;
+}

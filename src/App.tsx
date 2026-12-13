@@ -71,7 +71,7 @@ const CARGA: Record<keyof Dados, (idioma: Idioma) => Promise<Item[]>> = {
 function necessarios(t: Tela): (keyof Dados)[] {
   if (t.tipo === 'dominio') return ['estadosLonLat']
   if (t.tipo === 'jogo') return infoQuiz(t.quizId).estados ? ['estados'] : ['paises']
-  if (['mundo', 'continente', 'modo', 'estudo'].includes(t.tipo)) return ['paises']
+  if (['mundo', 'continente', 'modo', 'estudo', 'dominioAmerica'].includes(t.tipo)) return ['paises']
   return []
 }
 
@@ -206,7 +206,7 @@ function Jogo() {
       {tela.tipo === 'capitais' && <Perguntas tipos={TIPOS_CAPITAL} titulo={TEXTOS.treinoCapitais} onVoltar={() => setTela({ tipo: 'treino' })} />}
 
       {tela.tipo === 'dominioAmerica' && (
-        <DominioAmerica onVoltar={() => setTela({ tipo: 'mapas' })} />
+        <DominioAmerica paises={dados.paises ?? []} onVoltar={() => setTela({ tipo: 'mapas' })} />
       )}
       {tela.tipo === 'dominio' && (
         <DominioEua estados={dados.estadosLonLat ?? []} onVoltar={() => setTela({ tipo: 'mapas' })} />

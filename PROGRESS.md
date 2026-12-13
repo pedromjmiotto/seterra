@@ -41,3 +41,8 @@ Status das partes do projeto. Atualizar ao fim de cada parte.
 - [x] Parte 25 — Quizzes de mapa em tela cheia (sem caixa, sem botão de resetar, botão de voltar flutuante); continentes abrem com zoom 1,5 e arrasto livre dentro da área do quiz (0.4.0).
 - [x] Parte 26 — Ferramentas temporárias de medição: contador de FPS (?fps) e benchmark de 10 quizzes (?bench). Versão mantida em 0.4.0 (não é release).
 - [x] Parte 27 — Desempenho do mapa: cópias do mundo só quando aparecem na tela, uma aplicação de zoom por quadro, hover sem filtro. Medição antes em medicoes/fps-antes.md (0.4.1).
+
+## 0.15.0 — Domínio América por país
+- Mapa inicial só com países; lista com dois por linha; vizinhos em verde escuro em todos os mapas do modo.
+- Corrigidos os mapas de estados e cidades (antes de cabeça para baixo na 0.14.0).
+- Pendente: traduzir nomes dos estados.

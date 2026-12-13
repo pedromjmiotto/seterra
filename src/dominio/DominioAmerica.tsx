@@ -1,3 +1,4 @@
+import { geoCentroid } from 'd3-geo'
 import { useState } from 'react'
 import { CabecalhoTela } from '../components/Cabecalho'
 import { GeoMap, type Ponto } from '../components/GeoMap'
@@ -31,6 +32,10 @@ interface PaisAm {
 }
 const PAISES = (estadosJson as unknown as { paises: Record<string, PaisAm> }).paises
 
+// O mapa 'continente' abre com zoom; com a faixa de latitude inteira ele abre mostrando tudo.
+// Constante de módulo: um array novo a cada render reposicionaria o mapa.
+const MAPA_INTEIRO: [number, number] = [-90, 90]
+
 // Desbloqueio do quiz das cidades: fração de acertos no quiz dos estados do país.
 const LIMITE_DESBLOQUEIO = 0.8
 
@@ -62,6 +67,8 @@ type Tela =
   | { t: 'jogo'; pais: string; id: string; pedido: number; modo: Modo }
 
 interface DominioAmericaProps {
+  // Países do mundo (geometria): os da América são clicáveis; os demais aparecem em verde escuro.
+  paises: Item[]
   onVoltar: () => void
 }
 
@@ -78,7 +85,7 @@ function progressoTexto(id: string, nivel: number): string {
   return `${p.acertos}/${p.total}${melhor}`
 }
 
-export function DominioAmerica({ onVoltar }: DominioAmericaProps) {
+export function DominioAmerica({ paises, onVoltar }: DominioAmericaProps) {
   const [tela, setTela] = useState<Tela>({ t: 'paises' })
   // Muda a cada partida para reler o progresso gravado.
   const [, setVersao] = useState(0)
@@ -87,11 +94,15 @@ export function DominioAmerica({ onVoltar }: DominioAmericaProps) {
   const rodape = <p className="dominio-rodape">{TEXTOS.fonteCidadesGeoNames}</p>
 
   if (tela.t === 'paises') {
+    const clicaveis = paises.filter((f) => PAISES[f.id])
+    const cores: Record<string, string> = {}
+    for (const f of clicaveis) cores[f.id] = corDominio(fracaoEstados(f.id))
     return (
       <section className="dominio">
         <CabecalhoTela titulo={TEXTOS.dominioAmerica} icone="🌎" onVoltar={onVoltar} />
-        <p>{TEXTOS.dominioInstrucao}</p>
-        <div className="lista-botoes">
+        <p>{TEXTOS.dominioInstrucaoPais}</p>
+        <GeoMap features={clicaveis} contexto={paises.filter((f) => !PAISES[f.id])} enquadramento="continente" faixaLat={MAPA_INTEIRO} cores={cores} onClique={(pais) => setTela({ t: 'pais', pais })} />
+        <div className="grade-opcoes grade-paises">
           {paisesOrdenados.map((a) => (
             <button key={a} type="button" onClick={() => setTela({ t: 'pais', pais: a })}>
               {PAISES[a].nome} <small>— {Math.round(fracaoEstados(a) * 100)}%</small>
@@ -129,22 +140,21 @@ export function DominioAmerica({ onVoltar }: DominioAmericaProps) {
     const { pais } = tela
     const itens = ESTADOS.filter((e) => e.pais === pais).map((e) => e.item)
     return (
-      <section className="dominio">
-        <div className="cabecalho-jogo">
-          <VoltarTopo onClick={() => setTela({ t: 'pais', pais })} />
-          <strong>{TEXTOS.quizEstados}</strong>
-        </div>
+      <div className="jogo-tela ajustada">
+        <button type="button" className="jogo-voltar" aria-label={TEXTOS.voltar} onClick={() => setTela({ t: 'pais', pais })}>
+          ←
+        </button>
         <ClickGame
           key={`e-${pais}`}
           features={itens}
-          enquadramento="identidade"
+          contexto={paises.filter((f) => f.id !== pais)}
+          enquadramento="continente" faixaLat={MAPA_INTEIRO}
           onFim={(tempoMs, acertos, completo) => {
             registrarProgresso(chavePais(pais), 0, { acertos, total: itens.length, tempoMs, completo })
             setVersao((v) => v + 1)
           }}
         />
-        {rodape}
-      </section>
+      </div>
     )
   }
 
@@ -158,7 +168,7 @@ export function DominioAmerica({ onVoltar }: DominioAmericaProps) {
       <section className="dominio">
         <VoltarTopo onClick={() => setTela({ t: 'pais', pais })} />
         <h2>{TEXTOS.quizCidades}</h2>
-        <GeoMap features={itens} enquadramento="identidade" cores={cores} onClique={(id) => setTela({ t: 'niveis', pais, id })} />
+        <GeoMap features={itens} contexto={paises.filter((f) => f.id !== pais)} enquadramento="continente" faixaLat={MAPA_INTEIRO} cores={cores} onClique={(id) => setTela({ t: 'niveis', pais, id })} />
         <div className="lista-botoes">
           {comCidades.map((e) => (
             <button key={e.id} type="button" onClick={() => setTela({ t: 'niveis', pais, id: e.id })}>
@@ -227,7 +237,8 @@ export function DominioAmerica({ onVoltar }: DominioAmericaProps) {
   const cidades = estado.cidades.slice(0, pedido)
   const pontos: Ponto[] = cidades.map((c) => ({ id: c.nome, nome: c.nome, lon: c.lon, lat: c.lat }))
   const contorno = [item]
-  const vizinhos = ESTADOS.filter((e) => e.pais === pais && e.estado.id !== id).map((e) => e.item)
+  const centro = geoCentroid(item)
+  const vizinhos = [...paises.filter((f) => f.id !== pais), ...ESTADOS.filter((e) => e.pais === pais && e.estado.id !== id).map((e) => e.item)]
   const aoCidade = (nome: string, acertou: boolean) => registrarResposta(`cidade:${id}:${nome}`, acertou)
   const aoFim = (tempoMs: number, acertos: number, completo: boolean) => {
     registrarProgresso(id, pedido, { acertos, total: cidades.length, tempoMs, completo })
@@ -235,20 +246,18 @@ export function DominioAmerica({ onVoltar }: DominioAmericaProps) {
   }
 
   return (
-    <section className="dominio">
-      <div className="cabecalho-jogo">
-        <VoltarTopo onClick={() => setTela({ t: 'modo', pais, id, pedido })} />
-        <strong>
-          {estado.nome} · {TEXTOS.nivelCidades(cidades.length)}
-        </strong>
-      </div>
+    <div className="jogo-tela ajustada">
+      <button type="button" className="jogo-voltar" aria-label={TEXTOS.voltar} onClick={() => setTela({ t: 'modo', pais, id, pedido })}>
+        ←
+      </button>
       {modo === 'clicar' ? (
-        <ClickGame key={`c-${id}-${pedido}`} features={[]} enquadramento="identidade" pontos={pontos} contorno={contorno} contexto={vizinhos} aoItem={aoCidade} onFim={aoFim} />
+        <ClickGame key={`c-${id}-${pedido}`} features={[]} enquadramento="continente" faixaLat={MAPA_INTEIRO} centro={centro} pontos={pontos} contorno={contorno} contexto={vizinhos} aoItem={aoCidade} onFim={aoFim} />
       ) : (
         <TypeGame
           key={`d-${id}-${pedido}`}
           features={[]}
-          enquadramento="identidade"
+          enquadramento="continente" faixaLat={MAPA_INTEIRO}
+          centro={centro}
           pontos={pontos}
           contorno={contorno}
           contexto={vizinhos}
@@ -257,7 +266,6 @@ export function DominioAmerica({ onVoltar }: DominioAmericaProps) {
           onFim={aoFim}
         />
       )}
-      {rodape}
-    </section>
+    </div>
   )
 }

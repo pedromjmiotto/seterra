@@ -67,3 +67,15 @@
   border: 2px solid var(--cor-marca);
   color: var(--cor-texto);
 }
+
+/* Ajustada: o mapa encolhe para caber entre a barra e o alvo (países altos, como Argentina e Chile). */
+.jogo-tela.ajustada > .clicar,
+.jogo-tela.ajustada > .digitar {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.jogo-tela.ajustada .geomap.tela-cheia {
+  flex: 1 1 0;
+  min-height: 0;
+}
