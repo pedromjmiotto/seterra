@@ -110,3 +110,6 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 
 ## 0.26.1
 - A bolinha não aparece mais em regiões pequenas (Rhode Island) depois de respondidas.
+
+## 0.27.0
+- Mais cidades: estados e províncias completados com lugares do OpenStreetMap.

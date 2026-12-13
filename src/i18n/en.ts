@@ -56,7 +56,7 @@ export const en: Textos = {
   quizCidades: 'Cities quiz',
   desbloqueioCidades: "Score at least 80% in the country's states quiz to unlock the cities.",
   fonteCidadesNE: 'Fonte: Natural Earth 10m, cidades mais populosas de cada país (domínio público).',
-  fonteCidadesGeoNames: 'City data: GeoNames (CC BY 4.0).',
+  fonteCidadesGeoNames: 'City data: GeoNames (CC BY 4.0). Some places: © OpenStreetMap contributors (ODbL).',
   dominioInstrucao: 'Choose a state. The colour shows your mastery: grey no progress, yellow partial, green complete.',
   cidadesDisponiveis: (n: number) => `This state has ${n} cities in the data.`,
   avisoAjuste: (n: number) => `This state has only ${n} cities; the quiz uses all of them.`,

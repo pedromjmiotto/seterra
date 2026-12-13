@@ -56,7 +56,7 @@ export const pt = {
   quizCidades: 'Quiz das cidades',
   desbloqueioCidades: 'Faça pelo menos 80% no quiz dos estados do país para desbloquear as cidades.',
   fonteCidadesNE: 'Fonte: Natural Earth 10m, cidades mais populosas de cada país (domínio público).',
-  fonteCidadesGeoNames: 'Fonte das cidades: GeoNames (CC BY 4.0).',
+  fonteCidadesGeoNames: 'Fonte das cidades: GeoNames (CC BY 4.0). Alguns lugares: © colaboradores do OpenStreetMap (ODbL).',
   dominioInstrucao: 'Escolha um estado. A cor mostra o domínio: cinza sem progresso, amarelo parcial, verde completo.',
   cidadesDisponiveis: (n: number) => `Este estado tem ${n} cidades no dado.`,
   avisoAjuste: (n: number) => `Este estado tem só ${n} cidades; o quiz usa todas elas.`,

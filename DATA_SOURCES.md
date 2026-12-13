@@ -182,3 +182,8 @@ Pendências de dados do mundo (ver `REVISAO_MUNDO.md`):
 - Onde ainda há menos de 50, o GeoNames não tem mais localidades dentro do polígono; nada foi preenchido de memória.
 - Muitas não têm população na fonte; a ordem entre elas é por sede administrativa e quantidade de nomes alternativos.
 - Agrupados por região (campo `region`): além dos europeus, Filipinas, Tailândia, Azerbaijão e Uganda.
+
+## Lugares do OpenStreetMap (0.27.0)
+- Fonte: OpenStreetMap via Overpass API (overpass-api.de). © colaboradores do OpenStreetMap, licença ODbL. Baixado em 2026-12-13.
+- Uso: completar estados/províncias que o GeoNames deixou abaixo de 50 cidades (place=city|town|village|hamlet, só nomes em alfabeto latino, ignorando lugares a menos de 1 km de um já listado).
+- Geração: `scripts/build-cidades-osm.mjs` → `src/data/source/osm-extra.txt`.
