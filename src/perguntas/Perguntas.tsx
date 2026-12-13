@@ -3,7 +3,9 @@ import { VoltarTopo } from '../components/VoltarTopo'
 import { useState, type FormEvent } from 'react'
 import { useVoltaNivel } from '../components/voltaAndroid'
 import { BANDEIRAS, PAISES, type Pais } from '../data/paises'
-import { montarRodada, TIPOS_PERGUNTA, type Pergunta, type TipoSessao } from '../game/perguntas'
+import { montarRodada, rodadaDe, TIPOS_PERGUNTA, type Pergunta, type TipoPergunta, type TipoSessao } from '../game/perguntas'
+import type { Item } from '../data/geo'
+import { Contorno } from './Contorno'
 import { registrarResposta } from '../game/leitner'
 import { desistir, concluido, faltantes, iniciarDigitar, tentar, type EstadoDigitar } from '../game/typeMode'
 import { TEXTOS, IDIOMA } from '../textos'
@@ -25,6 +27,7 @@ function idRevisao(p: Pergunta): string {
 }
 
 function enunciado(p: Pergunta): string {
+  if (p.tipo === 'contorno') return TEXTOS.perguntaContorno
   if (p.tipo === 'capital-pais') return TEXTOS.perguntaCapitalPais(nomesCapitais(p.alvo)[0])
   if (p.tipo === 'pais-capital') return TEXTOS.perguntaPaisCapital(nomeP(p.alvo))
   if (p.tipo === 'bandeira-pais') return TEXTOS.perguntaBandeiraPais
@@ -32,7 +35,7 @@ function enunciado(p: Pergunta): string {
 }
 
 // Escolha entre quatro opções: nome ou bandeira.
-function PerguntaEscolha({ p, onResposta, onProxima }: { p: Extract<Pergunta, { opcoes: Pais[] }>; onResposta: (acertou: boolean) => void; onProxima: () => void }) {
+function PerguntaEscolha({ p, forma, onResposta, onProxima }: { p: Pergunta & { opcoes?: Pais[] }; forma?: Item; onResposta: (acertou: boolean) => void; onProxima: () => void }) {
   const [escolhido, setEscolhido] = useState<string | null>(null)
   const certo = p.alvo.alpha2
   const respondeu = escolhido !== null
@@ -42,8 +45,9 @@ function PerguntaEscolha({ p, onResposta, onProxima }: { p: Extract<Pergunta, { 
     <div className="perg">
       <h2>{enunciado(p)}</h2>
       {bandeiraPergunta && <img className="perg-bandeira-grande" src={BANDEIRAS[p.alvo.alpha2]} alt="" />}
-      <div className={bandeiraPergunta ? 'perg-opcoes' : 'perg-opcoes perg-opcoes-texto'}>
-        {p.opcoes.map((o) => {
+      {forma && <Contorno forma={forma} />}
+      <div className={p.tipo === 'pais-bandeira' ? 'perg-opcoes perg-opcoes-texto' : 'perg-opcoes'}>
+        {p.opcoes!.map((o) => {
           const classe = !respondeu ? '' : o.alpha2 === certo ? 'certa' : o.alpha2 === escolhido ? 'errada' : ''
           return (
             <button key={o.alpha2} type="button" className={classe} disabled={respondeu} onClick={() => {
@@ -51,14 +55,14 @@ function PerguntaEscolha({ p, onResposta, onProxima }: { p: Extract<Pergunta, { 
               onResposta(o.alpha2 === certo)
             }}>
               {classe === 'certa' ? '✓ ' : classe === 'errada' ? '✗ ' : ''}
-              {bandeiraPergunta ? nomeP(o) : <img className="perg-bandeira-opcao" src={BANDEIRAS[o.alpha2]} alt={TEXTOS.bandeiraDe} />}
+              {p.tipo === 'pais-bandeira' ? <img className="perg-bandeira-opcao" src={BANDEIRAS[o.alpha2]} alt={TEXTOS.bandeiraDe} /> : p.tipo === 'pais-capital' ? nomesCapitais(o).join(', ') : nomeP(o)}
             </button>
           )
         })}
       </div>
       {respondeu && (
         <>
-          <p className={`perg-msg ${escolhido === certo ? 'certo' : 'errado'}`}>{escolhido === certo ? `✓ ${TEXTOS.certo}` : `✗ ${TEXTOS.errado} ${TEXTOS.resposta(nomeP(p.alvo))}`}</p>
+          <p className={`perg-msg ${escolhido === certo ? 'certo' : 'errado'}`}>{escolhido === certo ? `✓ ${TEXTOS.certo}` : `✗ ${TEXTOS.errado} ${TEXTOS.resposta(p.tipo === 'pais-capital' ? nomesCapitais(p.alvo).join(', ') : nomeP(p.alvo))}`}</p>
           <button type="button" onClick={onProxima}>
             {TEXTOS.proxima}
           </button>
@@ -69,9 +73,9 @@ function PerguntaEscolha({ p, onResposta, onProxima }: { p: Extract<Pergunta, { 
 }
 
 // Digitar: capital → país (um nome) ou país → capital (cada capital precisa ser digitada).
-function PerguntaDigitar({ p, onResposta, onProxima }: { p: Extract<Pergunta, { tipo: 'capital-pais' | 'pais-capital' }>; onResposta: (acertou: boolean) => void; onProxima: () => void }) {
+function PerguntaDigitar({ p, forma, onResposta, onProxima }: { p: Pergunta; forma?: Item; onResposta: (acertou: boolean) => void; onProxima: () => void }) {
   const alvo = p.alvo
-  const itens = p.tipo === 'capital-pais' ? [{ id: alvo.alpha2, nome: nomeP(alvo) }] : nomesCapitais(alvo).map((c) => ({ id: c, nome: c }))
+  const itens = p.tipo !== 'pais-capital' ? [{ id: alvo.alpha2, nome: nomeP(alvo) }] : nomesCapitais(alvo).map((c) => ({ id: c, nome: c }))
   const [estado, setEstado] = useState<EstadoDigitar>(() => iniciarDigitar(itens, aliasesDe(IDIOMA)))
   const [texto, setTexto] = useState('')
   const [mensagem, setMensagem] = useState('')
@@ -89,12 +93,14 @@ function PerguntaDigitar({ p, onResposta, onProxima }: { p: Extract<Pergunta, { 
     else setMensagem(r.resultado === 'erro' ? TEXTOS.msgErro : r.resultado === 'repetido' ? TEXTOS.msgRepetido : '')
   }
 
-  const pergunta = p.tipo === 'capital-pais' ? TEXTOS.perguntaCapitalPais(nomesCapitais(alvo)[0]) : TEXTOS.perguntaPaisCapital(nomeP(alvo))
-  const resposta = p.tipo === 'capital-pais' ? nomeP(alvo) : nomesCapitais(alvo).join(', ')
+  const pergunta = enunciado(p)
+  const resposta = p.tipo !== 'pais-capital' ? nomeP(alvo) : nomesCapitais(alvo).join(', ')
 
   return (
     <div className="perg">
       <h2>{pergunta}</h2>
+      {p.tipo === 'bandeira-pais' && <img className="perg-bandeira-grande" src={BANDEIRAS[alvo.alpha2]} alt="" />}
+      {forma && <Contorno forma={forma} />}
       {!acabou && (
         <form className="digitar-form" onSubmit={enviar}>
           <input type="text" value={texto} onChange={(e) => setTexto(e.target.value)} placeholder={TEXTOS.dicaCampo} autoFocus autoComplete="off" aria-label={TEXTOS.campoNome} />
@@ -132,14 +138,17 @@ interface PerguntasProps {
   // Treino separado: só bandeiras ou só capitais, com título próprio.
   tipos?: TipoSessao[]
   titulo?: string
+  // Vindo da pesquisa: começa direto, com o tipo, os países e o jeito de responder escolhidos.
+  direto?: { tipo: TipoPergunta; alvos: Pais[]; resposta: 'clicar' | 'digitar'; formas?: Map<string, Item> }
 }
 
-export function Perguntas({ onVoltar, rodadaFixa, aoFim, aoResposta, inicio, tipos, titulo }: PerguntasProps) {
-  const [fase, setFase] = useState<Fase>(() => (rodadaFixa ? { t: 'jogo', tipo: 'misto', rodada: rodadaFixa, i: inicio?.i ?? 0, acertos: inicio?.acertos ?? 0 } : { t: 'menu' }))
+export function Perguntas({ onVoltar, rodadaFixa, aoFim, aoResposta, inicio, tipos, titulo, direto }: PerguntasProps) {
+  const novaDireta = (): Fase => ({ t: 'jogo', tipo: direto!.tipo, rodada: rodadaDe(direto!.alvos, PAISES, direto!.tipo, RODADA), i: 0, acertos: 0 })
+  const [fase, setFase] = useState<Fase>(() => (direto ? novaDireta() : rodadaFixa ? { t: 'jogo', tipo: 'misto', rodada: rodadaFixa, i: inicio?.i ?? 0, acertos: inicio?.acertos ?? 0 } : { t: 'menu' }))
 
-  const iniciar = (tipo: TipoSessao) => setFase({ t: 'jogo', tipo, rodada: montarRodada(PAISES, tipo, RODADA), i: 0, acertos: 0 })
+  const iniciar = (tipo: TipoSessao) => setFase(direto ? novaDireta() : { t: 'jogo', tipo, rodada: montarRodada(PAISES, tipo, RODADA), i: 0, acertos: 0 })
 
-  useVoltaNivel(!rodadaFixa && fase.t !== 'menu', () => setFase({ t: 'menu' }))
+  useVoltaNivel(!rodadaFixa && !direto && fase.t !== 'menu', () => setFase({ t: 'menu' }))
 
   if (fase.t === 'menu') {
     return (
@@ -159,7 +168,7 @@ export function Perguntas({ onVoltar, rodadaFixa, aoFim, aoResposta, inicio, tip
   if (fase.t === 'fim') {
     return (
       <section className="perg">
-        <VoltarTopo onClick={() => (rodadaFixa ? onVoltar() : setFase({ t: 'menu' }))} />
+        <VoltarTopo onClick={() => (rodadaFixa || direto ? onVoltar() : setFase({ t: 'menu' }))} />
         <h2>{TEXTOS.fimDeJogo}</h2>
         <p>{TEXTOS.resultadoPerguntas(fase.acertos, fase.rodada.length)}</p>
         <div className="lista-botoes">
@@ -193,6 +202,7 @@ export function Perguntas({ onVoltar, rodadaFixa, aoFim, aoResposta, inicio, tip
 
   return (
     <section className="perg">
+      {direto && <VoltarTopo onClick={onVoltar} />}
       <div className="perg-barra">
         <span>
           {fase.i + 1}/{fase.rodada.length}
@@ -201,10 +211,10 @@ export function Perguntas({ onVoltar, rodadaFixa, aoFim, aoResposta, inicio, tip
           {TEXTOS.acertos}: {fase.acertos}
         </span>
       </div>
-      {p.tipo === 'bandeira-pais' || p.tipo === 'pais-bandeira' ? (
-        <PerguntaEscolha key={fase.i} p={p} onResposta={responder} onProxima={proxima} />
+      {(direto ? direto.resposta === 'clicar' : p.tipo === 'bandeira-pais' || p.tipo === 'pais-bandeira') ? (
+        <PerguntaEscolha key={fase.i} p={p} forma={direto?.formas?.get(p.alvo.alpha2)} onResposta={responder} onProxima={proxima} />
       ) : (
-        <PerguntaDigitar key={fase.i} p={p as Extract<Pergunta, { tipo: 'capital-pais' | 'pais-capital' }>} onResposta={responder} onProxima={proxima} />
+        <PerguntaDigitar key={fase.i} p={p} forma={direto?.formas?.get(p.alvo.alpha2)} onResposta={responder} onProxima={proxima} />
       )}
     </section>
   )

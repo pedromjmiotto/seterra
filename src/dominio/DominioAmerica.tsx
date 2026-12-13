@@ -104,6 +104,8 @@ interface DominioAmericaProps {
   onVoltar: () => void
   // Os EUA têm o modo Domínio próprio.
   onEua: () => void
+  // Vindo da pesquisa: abre direto numa tela do país.
+  inicial?: { t: 'pais' | 'cidades'; pais: string } | { t: 'quizEstados'; pais: string; modo: Modo }
 }
 
 // "Maiores" só quando todas as do nível têm população na fonte.
@@ -119,10 +121,10 @@ function progressoTexto(id: string, nivel: number): string {
   return `${porcento(fracao(p))}${melhor}`
 }
 
-export function DominioAmerica({ regiao, paises, onVoltar, onEua }: DominioAmericaProps) {
+export function DominioAmerica({ regiao, paises, onVoltar, onEua, inicial }: DominioAmericaProps) {
   const comEua = regiao === 'Américas'
   const daRegiao = Object.keys(PAISES).filter((a) => CONTINENTE.get(a) === regiao)
-  const [tela, setTela] = useState<Tela>({ t: 'paises' })
+  const [tela, setTela] = useState<Tela>(inicial ?? { t: 'paises' })
   useVoltaAndroid(tela, setTela)
   // Muda a cada partida para reler o progresso gravado.
   const [, setVersao] = useState(0)
@@ -181,7 +183,7 @@ export function DominioAmerica({ regiao, paises, onVoltar, onEua }: DominioAmeri
     )
   const doPais = POR_PAIS.get(tela.pais)!
 
-  if (tela.t === 'pais') {
+  if (tela.t === 'pais' || (tela.t === 'cidades' && !desbloqueado(tela.pais))) {
     const { pais } = tela
     const libera = desbloqueado(pais)
     return (

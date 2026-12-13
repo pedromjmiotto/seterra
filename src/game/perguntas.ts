@@ -1,12 +1,13 @@
 // Lógica pura dos quizzes de capital e bandeira. Sem interface; a digitação usa typeMode.
 import type { Pais } from '../data/paises'
 
-export type TipoPergunta = 'capital-pais' | 'pais-capital' | 'bandeira-pais' | 'pais-bandeira'
+// 'contorno' (reconhecer o país pelo formato) só aparece pela pesquisa: precisa do mapa.
+export type TipoPergunta = 'capital-pais' | 'pais-capital' | 'bandeira-pais' | 'pais-bandeira' | 'contorno'
 export type TipoSessao = TipoPergunta | 'misto'
 
 export type Pergunta =
   | { tipo: 'bandeira-pais' | 'pais-bandeira'; alvo: Pais; opcoes: Pais[] }
-  | { tipo: 'capital-pais' | 'pais-capital'; alvo: Pais }
+  | { tipo: 'capital-pais' | 'pais-capital' | 'contorno'; alvo: Pais; opcoes?: Pais[] }
 
 export const TIPOS_PERGUNTA: TipoPergunta[] = ['capital-pais', 'pais-capital', 'bandeira-pais', 'pais-bandeira']
 export const OPCOES_ESCOLHA = 4
@@ -33,6 +34,14 @@ export function opcoesEscolha(alvo: Pais, paises: Pais[], aleatorio: () => numbe
     aleatorio,
   ).slice(0, OPCOES_ESCOLHA - 1)
   return embaralhar([alvo, ...distratores], aleatorio)
+}
+
+// Rodada pedida pela pesquisa: alvos de um lugar, distratores de qualquer país.
+export function rodadaDe(alvos: Pais[], todos: Pais[], tipo: TipoPergunta, n: number, aleatorio: () => number = Math.random): Pergunta[] {
+  const elegiveis = tipo.includes('capital') ? alvos.filter((p) => p.capitais.length > 0) : alvos
+  return embaralhar(elegiveis, aleatorio)
+    .slice(0, n)
+    .map((alvo) => ({ tipo, alvo, opcoes: opcoesEscolha(alvo, todos.filter((p) => !tipo.includes('capital') || p.capitais.length > 0), aleatorio) }) as Pergunta)
 }
 
 // Perguntas com capital ficam só com países que têm capital no dado.

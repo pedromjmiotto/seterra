@@ -12,6 +12,9 @@ const DominioEua = lazy(() => import('./dominio/DominioEua').then((m) => ({ defa
 const Perguntas = lazy(() => import('./perguntas/Perguntas').then((m) => ({ default: m.Perguntas })))
 const Estudo = lazy(() => import('./estudo/Estudo').then((m) => ({ default: m.Estudo })))
 const Diario = lazy(() => import('./diario/Diario').then((m) => ({ default: m.Diario })))
+import { Pesquisa, FILTROS_INICIAIS, type Filtros } from './pesquisa/Pesquisa'
+import { PAISES } from './data/paises'
+import MUNDO from './data/world.json'
 import { ClickGame } from './game/ClickGame'
 import { TypeGame } from './game/TypeGame'
 import { lerContrarrelogio, lerRecorde, registrarContrarrelogio, registrarRecorde, type Modo } from './game/recordes'
@@ -37,7 +40,7 @@ import { aplicarConfig, lerConfig, salvarConfig, type Config, type Tema } from '
 import { aliasesDe } from './data/aliases'
 import { IDIOMAS, TEXTOS as T, type Idioma } from './i18n/idiomas'
 import pacote from '../package.json'
-import type { TipoSessao } from './game/perguntas'
+import type { TipoPergunta, TipoSessao } from './game/perguntas'
 
 // Nome de continente ou sub-região no idioma atual (os dados guardam o nome em português).
 const tr = (nome: string) => T.regioes[nome] ?? nome
@@ -50,8 +53,10 @@ const PROXIMO_TEMA: Record<Tema, Tema> = { automatico: 'claro', claro: 'escuro',
 type Tela =
   | { tipo: 'inicio' }
   | { tipo: 'mundo' }
-  | { tipo: 'dominio'; pai?: Tela }
-  | { tipo: 'dominioAmerica'; regiao: Regiao }
+  | { tipo: 'pesquisa' }
+  | { tipo: 'perguntaDireta'; modo: TipoPergunta; alvos: string[]; resposta: Modo }
+  | { tipo: 'dominio'; pai?: Tela; inicial?: { t: 'estados' } | { t: 'quizEstados'; modo: Modo } }
+  | { tipo: 'dominioAmerica'; regiao: Regiao; pai?: Tela; inicial?: { t: 'pais' | 'cidades'; pais: string } | { t: 'quizEstados'; pais: string; modo: Modo } }
   | { tipo: 'perguntas' }
   | { tipo: 'mapas' }
   | { tipo: 'treino' }
@@ -85,7 +90,7 @@ const CARGA: Record<keyof Dados, (idioma: Idioma) => Promise<Item[]>> = {
 function necessarios(t: Tela): (keyof Dados)[] {
   if (t.tipo === 'dominio') return ['estadosLonLat', 'paises']
   if (t.tipo === 'jogo') return infoQuiz(t.quizId).estados ? ['estadosLonLat', 'paises'] : ['paises']
-  if (['mundo', 'continente', 'modo', 'estudo', 'dominioAmerica'].includes(t.tipo)) return ['paises']
+  if (['mundo', 'continente', 'modo', 'estudo', 'dominioAmerica', 'perguntaDireta'].includes(t.tipo)) return ['paises']
   return []
 }
 
@@ -149,6 +154,7 @@ function Jogo() {
   const dificuldade = config.dificuldade
   // Seletor da tela de mapas; guardado aqui para o "voltar" retornar ao mesmo modo.
   const [modoMapas, setModoMapas] = useState<'treino' | 'dominio'>('treino')
+  const [filtros, setFiltros] = useState<Filtros>(FILTROS_INICIAIS)
   // Força nova leitura dos recordes depois de uma partida.
   const [, setVersaoRecordes] = useState(0)
 
@@ -185,6 +191,31 @@ function Jogo() {
     </button>
   )
 
+  // Quizzes que os filtros da pesquisa permitem, cada um com o que abrir.
+  const resultadosBusca = () => {
+    const eu: Tela = { tipo: 'pesquisa' }
+    const { modo, lugar, resposta } = filtros
+    if (lugar === 'pais')
+      return QUIZZES_MUNDO.map((q) => ({
+        id: q.id,
+        nome: infoQuiz(q.id).titulo,
+        abrir: () =>
+          setTela(modo === 'mapa' ? { tipo: 'jogo', quizId: q.id, modo: resposta, pai: eu } : { tipo: 'perguntaDireta', modo, alvos: q.itens, resposta }),
+      }))
+    const paises = [...Object.keys(NOMES_AMERICA), 'US'].map((a) => ({ a, nome: nomeDoPais(a, a === 'US' ? 'Estados Unidos' : (NOMES_AMERICA as Record<string, string>)[a], idioma) }))
+    return paises
+      .sort((x, y) => x.nome.localeCompare(y.nome, idioma))
+      .map(({ a, nome }) => ({
+        id: a,
+        nome,
+        abrir: () => {
+          if (a === 'US') return setTela({ tipo: 'dominio', pai: eu, inicial: lugar === 'cidade' ? { t: 'estados' } : { t: 'quizEstados', modo: resposta } })
+          const regiao = MUNDO.find((c) => c.subregioes.some((s) => s.paises.some((p) => p.alpha2 === a)))!.continente as Regiao
+          setTela({ tipo: 'dominioAmerica', regiao, pai: eu, inicial: lugar === 'cidade' ? { t: 'cidades', pais: a } : { t: 'quizEstados', pais: a, modo: resposta } })
+        },
+      }))
+  }
+
   return (
     <main className="app">
       <Suspense fallback={<p>{TEXTOS.carregando}</p>}>
@@ -200,6 +231,7 @@ function Jogo() {
             <h1>{TEXTOS.titulo}</h1>
           </header>
           <div className="lista-botoes">
+            {botao(TEXTOS.busca.titulo, () => setTela({ tipo: 'pesquisa' }), '🔍')}
             {botao(TEXTOS.modoTreino, () => setTela({ tipo: 'treino' }), '🧭')}
             {botao(TEXTOS.modoEstudo, () => setTela({ tipo: 'estudo' }), iconeQuiz('estudo'))}
             {botao(TEXTOS.desafioDiario, () => setTela({ tipo: 'diario' }), iconeQuiz('diario'))}
@@ -280,15 +312,31 @@ function Jogo() {
         </>
       )}
 
+      {tela.tipo === 'pesquisa' && (
+        <Pesquisa filtros={filtros} onFiltros={setFiltros} dificuldade={dificuldade} onDificuldade={(d) => mudarConfig({ ...config, dificuldade: d })} resultados={resultadosBusca()} onVoltar={() => setTela({ tipo: 'inicio' })} />
+      )}
+
+      {tela.tipo === 'perguntaDireta' && (
+        <Perguntas
+          onVoltar={() => setTela({ tipo: 'pesquisa' })}
+          direto={{
+            tipo: tela.modo,
+            resposta: tela.resposta,
+            alvos: PAISES.filter((p) => tela.alvos.includes(p.alpha2) && (tela.modo !== 'contorno' || dados.paises?.some((f) => f.id === p.alpha2))),
+            formas: tela.modo === 'contorno' ? new Map(dados.paises?.map((f) => [f.id, f])) : undefined,
+          }}
+        />
+      )}
+
       {tela.tipo === 'bandeiras' && <Perguntas tipos={TIPOS_BANDEIRA} titulo={TEXTOS.treinoBandeiras} onVoltar={() => setTela({ tipo: 'treino' })} />}
 
       {tela.tipo === 'capitais' && <Perguntas tipos={TIPOS_CAPITAL} titulo={TEXTOS.treinoCapitais} onVoltar={() => setTela({ tipo: 'treino' })} />}
 
       {tela.tipo === 'dominioAmerica' && (
-        <DominioAmerica key={tela.regiao} regiao={tela.regiao} paises={dados.paises ?? []} onEua={() => setTela({ tipo: 'dominio', pai: tela })} onVoltar={() => setTela({ tipo: 'mapas' })} />
+        <DominioAmerica key={tela.regiao} regiao={tela.regiao} inicial={tela.inicial} paises={dados.paises ?? []} onEua={() => setTela({ tipo: 'dominio', pai: tela })} onVoltar={() => setTela(tela.pai ?? { tipo: 'mapas' })} />
       )}
       {tela.tipo === 'dominio' && (
-        <DominioEua estados={dados.estadosLonLat ?? []} paises={dados.paises ?? []} onVoltar={() => setTela(tela.pai ?? { tipo: 'mapas' })} />
+        <DominioEua inicial={tela.inicial} estados={dados.estadosLonLat ?? []} paises={dados.paises ?? []} onVoltar={() => setTela(tela.pai ?? { tipo: 'mapas' })} />
       )}
 
       {tela.tipo === 'perguntas' && <Perguntas onVoltar={() => setTela({ tipo: 'inicio' })} />}

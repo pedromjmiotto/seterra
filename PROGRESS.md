@@ -123,3 +123,7 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 
 ## 0.28.2
 - Acerto depois de errar vale metade na porcentagem (ex.: 99 de primeira e 1 de segunda em 100 = 99,5%).
+
+## 0.29.0
+- Tela "Pesquisar quiz": tipo (mapa, capitais, bandeiras, contorno), lugar (país, estado, cidade), clicar ou digitar e dificuldade.
+- Modo novo: contorno do país.

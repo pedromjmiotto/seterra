@@ -522,3 +522,33 @@ button:hover {
 .dominio > header + .lista-botoes {
   margin-top: var(--espaco-4);
 }
+
+/* Tela de pesquisa. */
+.busca input[type="search"] {
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: var(--espaco-4);
+  padding: var(--espaco-3);
+  font: inherit;
+}
+
+.busca-grupo {
+  border: 0;
+  padding: 0;
+  margin: var(--espaco-4) 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.busca-grupo legend {
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.busca-grupo button.ativo {
+  background: var(--cor-destaque);
+  border-color: var(--cor-destaque);
+  color: #1b2430;
+  font-weight: 700;
+}

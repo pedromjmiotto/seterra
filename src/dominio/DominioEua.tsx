@@ -41,8 +41,8 @@ function progressoTexto(fips: string, nivel: number): string {
   return `${porcento(fracao(p))}${melhor}`
 }
 
-export function DominioEua({ estados, paises, onVoltar }: DominioEuaProps) {
-  const [tela, setTela] = useState<Tela>({ t: 'pais' })
+export function DominioEua({ estados, paises, onVoltar, inicial }: DominioEuaProps & { inicial?: { t: 'estados' } | { t: 'quizEstados'; modo: Modo } }) {
+  const [tela, setTela] = useState<Tela>(inicial ?? { t: 'pais' })
   useVoltaAndroid(tela, setTela)
   // Muda a cada partida para reler o progresso gravado.
   const [, setVersao] = useState(0)
@@ -57,7 +57,11 @@ export function DominioEua({ estados, paises, onVoltar }: DominioEuaProps) {
   // As cidades do Havaí vêm do GeoNames.
   const rodape = <p className="dominio-rodape">{'fips' in tela && tela.fips === '15' ? TEXTOS.fonteCidadesGeoNames : TEXTOS.fonteCidades(ANO_CIDADES)}</p>
 
-  if (tela.t === 'pais') {
+  const liberado = () => {
+    const p = lerProgresso(CHAVE_ESTADOS, 0)
+    return !!p && fracao(p) >= LIMITE_DESBLOQUEIO
+  }
+  if (tela.t === 'pais' || (tela.t === 'estados' && !liberado())) {
     const p = lerProgresso(CHAVE_ESTADOS, 0)
     const pontos = p ? fracao(p) : 0
     const libera = pontos >= LIMITE_DESBLOQUEIO
