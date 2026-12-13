@@ -134,3 +134,6 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 
 ## 0.31.0
 - Cidades de outros alfabetos com nome em português, inglês ou espanhol, quando o GeoNames traz.
+
+## 0.32.0
+- "Mais quizzes" no modo treino: vizinhos, qual é maior, nomear no mapa e rota entre países.

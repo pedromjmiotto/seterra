@@ -10,6 +10,7 @@ import type { Regiao } from './dominio/DominioAmerica'
 const DominioAmerica = lazy(() => import('./dominio/DominioAmerica').then((m) => ({ default: m.DominioAmerica })))
 const DominioEua = lazy(() => import('./dominio/DominioEua').then((m) => ({ default: m.DominioEua })))
 const Perguntas = lazy(() => import('./perguntas/Perguntas').then((m) => ({ default: m.Perguntas })))
+const Extras = lazy(() => import('./extras/Extras').then((m) => ({ default: m.Extras })))
 const Estudo = lazy(() => import('./estudo/Estudo').then((m) => ({ default: m.Estudo })))
 const Diario = lazy(() => import('./diario/Diario').then((m) => ({ default: m.Diario })))
 import { Pesquisa, FILTROS_INICIAIS, type Filtros } from './pesquisa/Pesquisa'
@@ -69,6 +70,7 @@ type Tela =
   | { tipo: 'estatisticas' }
   | { tipo: 'sobre' }
   | { tipo: 'codigos' }
+  | { tipo: 'extras' }
   | { tipo: 'continente'; nome: string }
   | { tipo: 'modo'; quizId: string; pai: Tela }
   | { tipo: 'jogo'; quizId: string; modo: Modo | 'relogio'; pai: Tela }
@@ -92,7 +94,7 @@ const CARGA: Record<keyof Dados, (idioma: Idioma) => Promise<Item[]>> = {
 function necessarios(t: Tela): (keyof Dados)[] {
   if (t.tipo === 'dominio') return ['estadosLonLat', 'paises']
   if (t.tipo === 'jogo') return infoQuiz(t.quizId).estados ? ['estadosLonLat', 'paises'] : ['paises']
-  if (['mundo', 'continente', 'modo', 'estudo', 'dominioAmerica', 'perguntaDireta'].includes(t.tipo)) return ['paises']
+  if (['mundo', 'continente', 'modo', 'estudo', 'dominioAmerica', 'perguntaDireta', 'extras'].includes(t.tipo)) return ['paises']
   return []
 }
 
@@ -249,6 +251,7 @@ function Jogo() {
             {botao(TEXTOS.treinoMapas, () => setTela({ tipo: 'mapas' }), iconeQuiz('mundo'))}
             {botao(TEXTOS.treinoBandeiras, () => setTela({ tipo: 'bandeiras' }), '🏳️')}
             {botao(TEXTOS.treinoCapitais, () => setTela({ tipo: 'capitais' }), '🏛️')}
+            {botao(TEXTOS.extras.titulo, () => setTela({ tipo: 'extras' }), '🧩')}
           </div>
         </>
       )}
@@ -351,6 +354,8 @@ function Jogo() {
       {tela.tipo === 'sobre' && <Sobre onVoltar={() => setTela({ tipo: 'configuracoes' })} />}
 
       {tela.tipo === 'codigos' && <Codigos onVoltar={() => setTela({ tipo: 'configuracoes' })} />}
+
+      {tela.tipo === 'extras' && <Extras paises={dados.paises ?? []} onVoltar={() => setTela({ tipo: 'treino' })} />}
 
       {tela.tipo === 'estudo' && <Estudo paises={dados.paises ?? []} onVoltar={() => setTela({ tipo: 'inicio' })} />}
 
