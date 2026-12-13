@@ -107,3 +107,6 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 
 ## 0.26.0
 - Domínio EUA começa pelo quiz dos 50 estados; as cidades abrem com 80%, como nos outros países.
+
+## 0.26.1
+- A bolinha não aparece mais em regiões pequenas (Rhode Island) depois de respondidas.

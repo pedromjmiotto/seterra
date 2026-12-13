@@ -34,11 +34,15 @@
   }
 }
 
-/* Alvo de clique invisível: só para tocar em país pequeno. */
+/* Alvo de clique invisível: só para tocar em país pequeno. Não ganha a cor da resposta;
+   só aparece piscando, senão um microestado revelado não seria achado. */
 .alvo {
+  r: calc(12px / var(--k, 1));
+}
+
+.regiao.alvo:not(.estado-piscar) {
   fill: transparent;
   stroke: none;
-  r: calc(12px / var(--k, 1));
 }
 
 /* Tamanhos que acompanham o zoom: --k é definido pelo GeoMap a cada quadro, sem re-render. */
