@@ -1,0 +1,2065 @@
+{
+ "AF": {
+  "en": "Afghanistan",
+  "nativo": "افغانستان",
+  "moedas": [
+   {
+    "codigo": "AFN",
+    "simbolo": "؋"
+   }
+  ]
+ },
+ "AO": {
+  "en": "Angola",
+  "nativo": "Angola",
+  "moedas": [
+   {
+    "codigo": "AOA",
+    "simbolo": "Kz"
+   }
+  ]
+ },
+ "AL": {
+  "en": "Albania",
+  "nativo": "Shqipëria",
+  "moedas": [
+   {
+    "codigo": "ALL",
+    "simbolo": "L"
+   }
+  ]
+ },
+ "AD": {
+  "en": "Andorra",
+  "nativo": "Andorra",
+  "moedas": [
+   {
+    "codigo": "EUR",
+    "simbolo": "€"
+   }
+  ]
+ },
+ "AE": {
+  "en": "United Arab Emirates",
+  "nativo": "الإمارات",
+  "moedas": [
+   {
+    "codigo": "AED",
+    "simbolo": "د.إ"
+   }
+  ]
+ },
+ "AR": {
+  "en": "Argentina",
+  "nativo": "Argentina",
+  "moedas": [
+   {
+    "codigo": "ARS",
+    "simbolo": "$"
+   }
+  ]
+ },
+ "AM": {
+  "en": "Armenia",
+  "nativo": "Հայաստան",
+  "moedas": [
+   {
+    "codigo": "AMD",
+    "simbolo": "֏"
+   }
+  ]
+ },
+ "AG": {
+  "en": "Antigua and Barbuda",
+  "nativo": "Antigua and Barbuda",
+  "moedas": [
+   {
+    "codigo": "XCD",
+    "simbolo": "$"
+   }
+  ]
+ },
+ "AU": {
+  "en": "Australia",
+  "nativo": "Australia",
+  "moedas": [
+   {
+    "codigo": "AUD",
+    "simbolo": "$"
+   }
+  ]
+ },
+ "AT": {
+  "en": "Austria",
+  "nativo": "Österreich",
+  "moedas": [
+   {
+    "codigo": "EUR",
+    "simbolo": "€"
+   }
+  ]
+ },
+ "AZ": {
+  "en": "Azerbaijan",
+  "nativo": "Azərbaycan",
+  "moedas": [
+   {
+    "codigo": "AZN",
+    "simbolo": "₼"
+   }
+  ]
+ },
+ "BI": {
+  "en": "Burundi",
+  "nativo": "Burundi",
+  "moedas": [
+   {
+    "codigo": "BIF",
+    "simbolo": "Fr"
+   }
+  ]
+ },
+ "BE": {
+  "en": "Belgium",
+  "nativo": "Belgien",
+  "moedas": [
+   {
+    "codigo": "EUR",
+    "simbolo": "€"
+   }
+  ]
+ },
+ "BJ": {
+  "en": "Benin",
+  "nativo": "Bénin",
+  "moedas": [
+   {
+    "codigo": "XOF",
+    "simbolo": "Fr"
+   }
+  ]
+ },
+ "BF": {
+  "en": "Burkina Faso",
+  "nativo": "Burkina Faso",
+  "moedas": [
+   {
+    "codigo": "XOF",
+    "simbolo": "Fr"
+   }
+  ]
+ },
+ "BD": {
+  "en": "Bangladesh",
+  "nativo": "বাংলাদেশ",
+  "moedas": [
+   {
+    "codigo": "BDT",
+    "simbolo": "৳"
+   }
+  ]
+ },
+ "BG": {
+  "en": "Bulgaria",
+  "nativo": "България",
+  "moedas": [
+   {
+    "codigo": "EUR",
+    "simbolo": "€"
+   }
+  ]
+ },
+ "BH": {
+  "en": "Bahrain",
+  "nativo": "البحرين",
+  "moedas": [
+   {
+    "codigo": "BHD",
+    "simbolo": ".د.ب"
+   }
+  ]
+ },
+ "BS": {
+  "en": "Bahamas",
+  "nativo": "Bahamas",
+  "moedas": [
+   {
+    "codigo": "BSD",
+    "simbolo": "$"
+   },
+   {
+    "codigo": "USD",
+    "simbolo": "$"
+   }
+  ]
+ },
+ "BA": {
+  "en": "Bosnia and Herzegovina",
+  "nativo": "Bosna i Hercegovina",
+  "moedas": [
+   {
+    "codigo": "BAM",
+    "simbolo": "KM"
+   }
+  ]
+ },
+ "BY": {
+  "en": "Belarus",
+  "nativo": "Белару́сь",
+  "moedas": [
+   {
+    "codigo": "BYN",
+    "simbolo": "Br"
+   }
+  ]
+ },
+ "BZ": {
+  "en": "Belize",
+  "nativo": "Belize",
+  "moedas": [
+   {
+    "codigo": "BZD",
+    "simbolo": "$"
+   }
+  ]
+ },
+ "BO": {
+  "en": "Bolivia",
+  "nativo": "Wuliwya",
+  "moedas": [
+   {
+    "codigo": "BOB",
+    "simbolo": "Bs."
+   }
+  ]
+ },
+ "BR": {
+  "en": "Brazil",
+  "nativo": "Brasil",
+  "moedas": [
+   {
+    "codigo": "BRL",
+    "simbolo": "R$"
+   }
+  ]
+ },
+ "BB": {
+  "en": "Barbados",
+  "nativo": "Barbados",
+  "moedas": [
+   {
+    "codigo": "BBD",
+    "simbolo": "$"
+   }
+  ]
+ },
+ "BN": {
+  "en": "Brunei",
+  "nativo": "Negara Brunei Darussalam",
+  "moedas": [
+   {
+    "codigo": "BND",
+    "simbolo": "$"
+   },
+   {
+    "codigo": "SGD",
+    "simbolo": "$"
+   }
+  ]
+ },
+ "BT": {
+  "en": "Bhutan",
+  "nativo": "འབྲུག་ཡུལ་",
+  "moedas": [
+   {
+    "codigo": "BTN",
+    "simbolo": "Nu."
+   },
+   {
+    "codigo": "INR",
+    "simbolo": "₹"
+   }
+  ]
+ },
+ "BW": {
+  "en": "Botswana",
+  "nativo": "Botswana",
+  "moedas": [
+   {
+    "codigo": "BWP",
+    "simbolo": "P"
+   }
+  ]
+ },
+ "CF": {
+  "en": "Central African Republic",
+  "nativo": "République centrafricaine",
+  "moedas": [
+   {
+    "codigo": "XAF",
+    "simbolo": "Fr"
+   }
+  ]
+ },
+ "CA": {
+  "en": "Canada",
+  "nativo": "Canada",
+  "moedas": [
+   {
+    "codigo": "CAD",
+    "simbolo": "$"
+   }
+  ]
+ },
+ "CH": {
+  "en": "Switzerland",
+  "nativo": "Suisse",
+  "moedas": [
+   {
+    "codigo": "CHF",
+    "simbolo": "Fr."
+   }
+  ]
+ },
+ "CL": {
+  "en": "Chile",
+  "nativo": "Chile",
+  "moedas": [
+   {
+    "codigo": "CLP",
+    "simbolo": "$"
+   }
+  ]
+ },
+ "CN": {
+  "en": "China",
+  "nativo": "中国",
+  "moedas": [
+   {
+    "codigo": "CNY",
+    "simbolo": "¥"
+   }
+  ]
+ },
+ "CI": {
+  "en": "Ivory Coast",
+  "nativo": "Côte d'Ivoire",
+  "moedas": [
+   {
+    "codigo": "XOF",
+    "simbolo": "Fr"
+   }
+  ]
+ },
+ "CM": {
+  "en": "Cameroon",
+  "nativo": "Cameroon",
+  "moedas": [
+   {
+    "codigo": "XAF",
+    "simbolo": "Fr"
+   }
+  ]
+ },
+ "CD": {
+  "en": "DR Congo",
+  "nativo": "RD Congo",
+  "moedas": [
+   {
+    "codigo": "CDF",
+    "simbolo": "FC"
+   }
+  ]
+ },
+ "CG": {
+  "en": "Congo",
+  "nativo": "République du Congo",
+  "moedas": [
+   {
+    "codigo": "XAF",
+    "simbolo": "Fr"
+   }
+  ]
+ },
+ "CO": {
+  "en": "Colombia",
+  "nativo": "Colombia",
+  "moedas": [
+   {
+    "codigo": "COP",
+    "simbolo": "$"
+   }
+  ]
+ },
+ "KM": {
+  "en": "Comoros",
+  "nativo": "جزر القمر",
+  "moedas": [
+   {
+    "codigo": "KMF",
+    "simbolo": "Fr"
+   }
+  ]
+ },
+ "CV": {
+  "en": "Cape Verde",
+  "nativo": "Cabo Verde",
+  "moedas": [
+   {
+    "codigo": "CVE",
+    "simbolo": "Esc"
+   }
+  ]
+ },
+ "CR": {
+  "en": "Costa Rica",
+  "nativo": "Costa Rica",
+  "moedas": [
+   {
+    "codigo": "CRC",
+    "simbolo": "₡"
+   }
+  ]
+ },
+ "CU": {
+  "en": "Cuba",
+  "nativo": "Cuba",
+  "moedas": [
+   {
+    "codigo": "CUP",
+    "simbolo": "$"
+   }
+  ]
+ },
+ "CY": {
+  "en": "Cyprus",
+  "nativo": "Κύπρος",
+  "moedas": [
+   {
+    "codigo": "EUR",
+    "simbolo": "€"
+   }
+  ]
+ },
+ "CZ": {
+  "en": "Czechia",
+  "nativo": "Česko",
+  "moedas": [
+   {
+    "codigo": "CZK",
+    "simbolo": "Kč"
+   }
+  ]
+ },
+ "DE": {
+  "en": "Germany",
+  "nativo": "Deutschland",
+  "moedas": [
+   {
+    "codigo": "EUR",
+    "simbolo": "€"
+   }
+  ]
+ },
+ "DJ": {
+  "en": "Djibouti",
+  "nativo": "جيبوتي",
+  "moedas": [
+   {
+    "codigo": "DJF",
+    "simbolo": "Fr"
+   }
+  ]
+ },
+ "DM": {
+  "en": "Dominica",
+  "nativo": "Dominica",
+  "moedas": [
+   {
+    "codigo": "XCD",
+    "simbolo": "$"
+   }
+  ]
+ },
+ "DK": {
+  "en": "Denmark",
+  "nativo": "Danmark",
+  "moedas": [
+   {
+    "codigo": "DKK",
+    "simbolo": "kr"
+   }
+  ]
+ },
+ "DO": {
+  "en": "Dominican Republic",
+  "nativo": "República Dominicana",
+  "moedas": [
+   {
+    "codigo": "DOP",
+    "simbolo": "$"
+   }
+  ]
+ },
+ "DZ": {
+  "en": "Algeria",
+  "nativo": "الجزائر",
+  "moedas": [
+   {
+    "codigo": "DZD",
+    "simbolo": "د.ج"
+   }
+  ]
+ },
+ "EC": {
+  "en": "Ecuador",
+  "nativo": "Ecuador",
+  "moedas": [
+   {
+    "codigo": "USD",
+    "simbolo": "$"
+   }
+  ]
+ },
+ "EG": {
+  "en": "Egypt",
+  "nativo": "مصر",
+  "moedas": [
+   {
+    "codigo": "EGP",
+    "simbolo": "£"
+   }
+  ]
+ },
+ "ER": {
+  "en": "Eritrea",
+  "nativo": "إريتريا",
+  "moedas": [
+   {
+    "codigo": "ERN",
+    "simbolo": "Nfk"
+   }
+  ]
+ },
+ "EH": {
+  "en": "Western Sahara",
+  "nativo": "Western Sahara",
+  "moedas": [
+   {
+    "codigo": "DZD",
+    "simbolo": "دج"
+   },
+   {
+    "codigo": "MAD",
+    "simbolo": "DH"
+   },
+   {
+    "codigo": "MRU",
+    "simbolo": "UM"
+   }
+  ]
+ },
+ "ES": {
+  "en": "Spain",
+  "nativo": "España",
+  "moedas": [
+   {
+    "codigo": "EUR",
+    "simbolo": "€"
+   }
+  ]
+ },
+ "EE": {
+  "en": "Estonia",
+  "nativo": "Eesti",
+  "moedas": [
+   {
+    "codigo": "EUR",
+    "simbolo": "€"
+   }
+  ]
+ },
+ "ET": {
+  "en": "Ethiopia",
+  "nativo": "ኢትዮጵያ",
+  "moedas": [
+   {
+    "codigo": "ETB",
+    "simbolo": "Br"
+   }
+  ]
+ },
+ "FI": {
+  "en": "Finland",
+  "nativo": "Suomi",
+  "moedas": [
+   {
+    "codigo": "EUR",
+    "simbolo": "€"
+   }
+  ]
+ },
+ "FJ": {
+  "en": "Fiji",
+  "nativo": "Fiji",
+  "moedas": [
+   {
+    "codigo": "FJD",
+    "simbolo": "$"
+   }
+  ]
+ },
+ "FR": {
+  "en": "France",
+  "nativo": "France",
+  "moedas": [
+   {
+    "codigo": "EUR",
+    "simbolo": "€"
+   }
+  ]
+ },
+ "FM": {
+  "en": "Micronesia",
+  "nativo": "Micronesia",
+  "moedas": []
+ },
+ "GA": {
+  "en": "Gabon",
+  "nativo": "Gabon",
+  "moedas": [
+   {
+    "codigo": "XAF",
+    "simbolo": "Fr"
+   }
+  ]
+ },
+ "GB": {
+  "en": "United Kingdom",
+  "nativo": "United Kingdom",
+  "moedas": [
+   {
+    "codigo": "GBP",
+    "simbolo": "£"
+   }
+  ]
+ },
+ "GE": {
+  "en": "Georgia",
+  "nativo": "საქართველო",
+  "moedas": [
+   {
+    "codigo": "GEL",
+    "simbolo": "₾"
+   }
+  ]
+ },
+ "GH": {
+  "en": "Ghana",
+  "nativo": "Ghana",
+  "moedas": [
+   {
+    "codigo": "GHS",
+    "simbolo": "₵"
+   }
+  ]
+ },
+ "GN": {
+  "en": "Guinea",
+  "nativo": "Guinée",
+  "moedas": [
+   {
+    "codigo": "GNF",
+    "simbolo": "Fr"
+   }
+  ]
+ },
+ "GM": {
+  "en": "Gambia",
+  "nativo": "Gambia",
+  "moedas": [
+   {
+    "codigo": "GMD",
+    "simbolo": "D"
+   }
+  ]
+ },
+ "GW": {
+  "en": "Guinea-Bissau",
+  "nativo": "Guiné-Bissau",
+  "moedas": [
+   {
+    "codigo": "XOF",
+    "simbolo": "Fr"
+   }
+  ]
+ },
+ "GQ": {
+  "en": "Equatorial Guinea",
+  "nativo": "Guinée équatoriale",
+  "moedas": [
+   {
+    "codigo": "XAF",
+    "simbolo": "Fr"
+   }
+  ]
+ },
+ "GR": {
+  "en": "Greece",
+  "nativo": "Ελλάδα",
+  "moedas": [
+   {
+    "codigo": "EUR",
+    "simbolo": "€"
+   }
+  ]
+ },
+ "GD": {
+  "en": "Grenada",
+  "nativo": "Grenada",
+  "moedas": [
+   {
+    "codigo": "XCD",
+    "simbolo": "$"
+   }
+  ]
+ },
+ "GT": {
+  "en": "Guatemala",
+  "nativo": "Guatemala",
+  "moedas": [
+   {
+    "codigo": "GTQ",
+    "simbolo": "Q"
+   }
+  ]
+ },
+ "GY": {
+  "en": "Guyana",
+  "nativo": "Guyana",
+  "moedas": [
+   {
+    "codigo": "GYD",
+    "simbolo": "$"
+   }
+  ]
+ },
+ "HN": {
+  "en": "Honduras",
+  "nativo": "Honduras",
+  "moedas": [
+   {
+    "codigo": "HNL",
+    "simbolo": "L"
+   }
+  ]
+ },
+ "HR": {
+  "en": "Croatia",
+  "nativo": "Hrvatska",
+  "moedas": [
+   {
+    "codigo": "EUR",
+    "simbolo": "€"
+   }
+  ]
+ },
+ "HT": {
+  "en": "Haiti",
+  "nativo": "Haïti",
+  "moedas": [
+   {
+    "codigo": "HTG",
+    "simbolo": "G"
+   }
+  ]
+ },
+ "HU": {
+  "en": "Hungary",
+  "nativo": "Magyarország",
+  "moedas": [
+   {
+    "codigo": "HUF",
+    "simbolo": "Ft"
+   }
+  ]
+ },
+ "ID": {
+  "en": "Indonesia",
+  "nativo": "Indonesia",
+  "moedas": [
+   {
+    "codigo": "IDR",
+    "simbolo": "Rp"
+   }
+  ]
+ },
+ "IN": {
+  "en": "India",
+  "nativo": "India",
+  "moedas": [
+   {
+    "codigo": "INR",
+    "simbolo": "₹"
+   }
+  ]
+ },
+ "IE": {
+  "en": "Ireland",
+  "nativo": "Ireland",
+  "moedas": [
+   {
+    "codigo": "EUR",
+    "simbolo": "€"
+   }
+  ]
+ },
+ "IR": {
+  "en": "Iran",
+  "nativo": "ایران",
+  "moedas": [
+   {
+    "codigo": "IRR",
+    "simbolo": "﷼"
+   }
+  ]
+ },
+ "IQ": {
+  "en": "Iraq",
+  "nativo": "العراق",
+  "moedas": [
+   {
+    "codigo": "IQD",
+    "simbolo": "ع.د"
+   }
+  ]
+ },
+ "IS": {
+  "en": "Iceland",
+  "nativo": "Ísland",
+  "moedas": [
+   {
+    "codigo": "ISK",
+    "simbolo": "kr"
+   }
+  ]
+ },
+ "IL": {
+  "en": "Israel",
+  "nativo": "إسرائيل",
+  "moedas": [
+   {
+    "codigo": "ILS",
+    "simbolo": "₪"
+   }
+  ]
+ },
+ "IT": {
+  "en": "Italy",
+  "nativo": "Italia",
+  "moedas": [
+   {
+    "codigo": "EUR",
+    "simbolo": "€"
+   }
+  ]
+ },
+ "JM": {
+  "en": "Jamaica",
+  "nativo": "Jamaica",
+  "moedas": [
+   {
+    "codigo": "JMD",
+    "simbolo": "$"
+   }
+  ]
+ },
+ "JO": {
+  "en": "Jordan",
+  "nativo": "الأردن",
+  "moedas": [
+   {
+    "codigo": "JOD",
+    "simbolo": "د.ا"
+   }
+  ]
+ },
+ "JP": {
+  "en": "Japan",
+  "nativo": "日本",
+  "moedas": [
+   {
+    "codigo": "JPY",
+    "simbolo": "¥"
+   }
+  ]
+ },
+ "KZ": {
+  "en": "Kazakhstan",
+  "nativo": "Қазақстан",
+  "moedas": [
+   {
+    "codigo": "KZT",
+    "simbolo": "₸"
+   }
+  ]
+ },
+ "KE": {
+  "en": "Kenya",
+  "nativo": "Kenya",
+  "moedas": [
+   {
+    "codigo": "KES",
+    "simbolo": "Sh"
+   }
+  ]
+ },
+ "KG": {
+  "en": "Kyrgyzstan",
+  "nativo": "Кыргызстан",
+  "moedas": [
+   {
+    "codigo": "KGS",
+    "simbolo": "с"
+   }
+  ]
+ },
+ "KH": {
+  "en": "Cambodia",
+  "nativo": "Kâmpŭchéa",
+  "moedas": [
+   {
+    "codigo": "KHR",
+    "simbolo": "៛"
+   },
+   {
+    "codigo": "USD",
+    "simbolo": "$"
+   }
+  ]
+ },
+ "KI": {
+  "en": "Kiribati",
+  "nativo": "Kiribati",
+  "moedas": [
+   {
+    "codigo": "AUD",
+    "simbolo": "$"
+   },
+   {
+    "codigo": "KID",
+    "simbolo": "$"
+   }
+  ]
+ },
+ "KN": {
+  "en": "Saint Kitts and Nevis",
+  "nativo": "Saint Kitts and Nevis",
+  "moedas": [
+   {
+    "codigo": "XCD",
+    "simbolo": "$"
+   }
+  ]
+ },
+ "KR": {
+  "en": "South Korea",
+  "nativo": "한국",
+  "moedas": [
+   {
+    "codigo": "KRW",
+    "simbolo": "₩"
+   }
+  ]
+ },
+ "XK": {
+  "en": "Kosovo",
+  "nativo": "Kosova",
+  "moedas": [
+   {
+    "codigo": "EUR",
+    "simbolo": "€"
+   }
+  ]
+ },
+ "KW": {
+  "en": "Kuwait",
+  "nativo": "الكويت",
+  "moedas": [
+   {
+    "codigo": "KWD",
+    "simbolo": "د.ك"
+   }
+  ]
+ },
+ "LA": {
+  "en": "Laos",
+  "nativo": "ສປປລາວ",
+  "moedas": [
+   {
+    "codigo": "LAK",
+    "simbolo": "₭"
+   }
+  ]
+ },
+ "LB": {
+  "en": "Lebanon",
+  "nativo": "لبنان",
+  "moedas": [
+   {
+    "codigo": "LBP",
+    "simbolo": "ل.ل"
+   }
+  ]
+ },
+ "LR": {
+  "en": "Liberia",
+  "nativo": "Liberia",
+  "moedas": [
+   {
+    "codigo": "LRD",
+    "simbolo": "$"
+   }
+  ]
+ },
+ "LY": {
+  "en": "Libya",
+  "nativo": "ليبيا",
+  "moedas": [
+   {
+    "codigo": "LYD",
+    "simbolo": "ل.د"
+   }
+  ]
+ },
+ "LC": {
+  "en": "Saint Lucia",
+  "nativo": "Saint Lucia",
+  "moedas": [
+   {
+    "codigo": "XCD",
+    "simbolo": "$"
+   }
+  ]
+ },
+ "LI": {
+  "en": "Liechtenstein",
+  "nativo": "Liechtenstein",
+  "moedas": [
+   {
+    "codigo": "CHF",
+    "simbolo": "Fr"
+   }
+  ]
+ },
+ "LK": {
+  "en": "Sri Lanka",
+  "nativo": "ශ්‍රී ලංකාව",
+  "moedas": [
+   {
+    "codigo": "LKR",
+    "simbolo": "Rs රු"
+   }
+  ]
+ },
+ "LS": {
+  "en": "Lesotho",
+  "nativo": "Lesotho",
+  "moedas": [
+   {
+    "codigo": "LSL",
+    "simbolo": "L"
+   },
+   {
+    "codigo": "ZAR",
+    "simbolo": "R"
+   }
+  ]
+ },
+ "LT": {
+  "en": "Lithuania",
+  "nativo": "Lietuva",
+  "moedas": [
+   {
+    "codigo": "EUR",
+    "simbolo": "€"
+   }
+  ]
+ },
+ "LU": {
+  "en": "Luxembourg",
+  "nativo": "Luxemburg",
+  "moedas": [
+   {
+    "codigo": "EUR",
+    "simbolo": "€"
+   }
+  ]
+ },
+ "LV": {
+  "en": "Latvia",
+  "nativo": "Latvija",
+  "moedas": [
+   {
+    "codigo": "EUR",
+    "simbolo": "€"
+   }
+  ]
+ },
+ "MA": {
+  "en": "Morocco",
+  "nativo": "المغرب",
+  "moedas": [
+   {
+    "codigo": "MAD",
+    "simbolo": "د.م."
+   }
+  ]
+ },
+ "MC": {
+  "en": "Monaco",
+  "nativo": "Monaco",
+  "moedas": [
+   {
+    "codigo": "EUR",
+    "simbolo": "€"
+   }
+  ]
+ },
+ "MD": {
+  "en": "Moldova",
+  "nativo": "Moldova",
+  "moedas": [
+   {
+    "codigo": "MDL",
+    "simbolo": "L"
+   }
+  ]
+ },
+ "MG": {
+  "en": "Madagascar",
+  "nativo": "Madagascar",
+  "moedas": [
+   {
+    "codigo": "MGA",
+    "simbolo": "Ar"
+   }
+  ]
+ },
+ "MV": {
+  "en": "Maldives",
+  "nativo": "ދިވެހިރާއްޖޭގެ",
+  "moedas": [
+   {
+    "codigo": "MVR",
+    "simbolo": ".ރ"
+   }
+  ]
+ },
+ "MX": {
+  "en": "Mexico",
+  "nativo": "México",
+  "moedas": [
+   {
+    "codigo": "MXN",
+    "simbolo": "$"
+   }
+  ]
+ },
+ "MH": {
+  "en": "Marshall Islands",
+  "nativo": "Marshall Islands",
+  "moedas": [
+   {
+    "codigo": "USD",
+    "simbolo": "$"
+   }
+  ]
+ },
+ "MK": {
+  "en": "North Macedonia",
+  "nativo": "Македонија",
+  "moedas": [
+   {
+    "codigo": "MKD",
+    "simbolo": "den"
+   }
+  ]
+ },
+ "ML": {
+  "en": "Mali",
+  "nativo": "Mali",
+  "moedas": [
+   {
+    "codigo": "XOF",
+    "simbolo": "Fr"
+   }
+  ]
+ },
+ "MT": {
+  "en": "Malta",
+  "nativo": "Malta",
+  "moedas": [
+   {
+    "codigo": "EUR",
+    "simbolo": "€"
+   }
+  ]
+ },
+ "MM": {
+  "en": "Myanmar",
+  "nativo": "မြန်မာ",
+  "moedas": [
+   {
+    "codigo": "MMK",
+    "simbolo": "Ks"
+   }
+  ]
+ },
+ "ME": {
+  "en": "Montenegro",
+  "nativo": "Црна Гора",
+  "moedas": [
+   {
+    "codigo": "EUR",
+    "simbolo": "€"
+   }
+  ]
+ },
+ "MN": {
+  "en": "Mongolia",
+  "nativo": "Монгол улс",
+  "moedas": [
+   {
+    "codigo": "MNT",
+    "simbolo": "₮"
+   }
+  ]
+ },
+ "MZ": {
+  "en": "Mozambique",
+  "nativo": "Moçambique",
+  "moedas": [
+   {
+    "codigo": "MZN",
+    "simbolo": "MT"
+   }
+  ]
+ },
+ "MR": {
+  "en": "Mauritania",
+  "nativo": "موريتانيا",
+  "moedas": [
+   {
+    "codigo": "MRU",
+    "simbolo": "UM"
+   }
+  ]
+ },
+ "MU": {
+  "en": "Mauritius",
+  "nativo": "Mauritius",
+  "moedas": [
+   {
+    "codigo": "MUR",
+    "simbolo": "₨"
+   }
+  ]
+ },
+ "MW": {
+  "en": "Malawi",
+  "nativo": "Malawi",
+  "moedas": [
+   {
+    "codigo": "MWK",
+    "simbolo": "MK"
+   }
+  ]
+ },
+ "MY": {
+  "en": "Malaysia",
+  "nativo": "Malaysia",
+  "moedas": [
+   {
+    "codigo": "MYR",
+    "simbolo": "RM"
+   }
+  ]
+ },
+ "NA": {
+  "en": "Namibia",
+  "nativo": "Namibië",
+  "moedas": [
+   {
+    "codigo": "NAD",
+    "simbolo": "$"
+   },
+   {
+    "codigo": "ZAR",
+    "simbolo": "R"
+   }
+  ]
+ },
+ "NE": {
+  "en": "Niger",
+  "nativo": "Niger",
+  "moedas": [
+   {
+    "codigo": "XOF",
+    "simbolo": "Fr"
+   }
+  ]
+ },
+ "NG": {
+  "en": "Nigeria",
+  "nativo": "Nigeria",
+  "moedas": [
+   {
+    "codigo": "NGN",
+    "simbolo": "₦"
+   }
+  ]
+ },
+ "NI": {
+  "en": "Nicaragua",
+  "nativo": "Nicaragua",
+  "moedas": [
+   {
+    "codigo": "NIO",
+    "simbolo": "C$"
+   }
+  ]
+ },
+ "NL": {
+  "en": "Netherlands",
+  "nativo": "Nederland",
+  "moedas": [
+   {
+    "codigo": "EUR",
+    "simbolo": "€"
+   }
+  ]
+ },
+ "NO": {
+  "en": "Norway",
+  "nativo": "Noreg",
+  "moedas": [
+   {
+    "codigo": "NOK",
+    "simbolo": "kr"
+   }
+  ]
+ },
+ "NP": {
+  "en": "Nepal",
+  "nativo": "नेपाल",
+  "moedas": [
+   {
+    "codigo": "NPR",
+    "simbolo": "₨"
+   }
+  ]
+ },
+ "NR": {
+  "en": "Nauru",
+  "nativo": "Nauru",
+  "moedas": [
+   {
+    "codigo": "AUD",
+    "simbolo": "$"
+   }
+  ]
+ },
+ "NZ": {
+  "en": "New Zealand",
+  "nativo": "New Zealand",
+  "moedas": [
+   {
+    "codigo": "NZD",
+    "simbolo": "$"
+   }
+  ]
+ },
+ "OM": {
+  "en": "Oman",
+  "nativo": "عمان",
+  "moedas": [
+   {
+    "codigo": "OMR",
+    "simbolo": "ر.ع."
+   }
+  ]
+ },
+ "PK": {
+  "en": "Pakistan",
+  "nativo": "Pakistan",
+  "moedas": [
+   {
+    "codigo": "PKR",
+    "simbolo": "₨"
+   }
+  ]
+ },
+ "PA": {
+  "en": "Panama",
+  "nativo": "Panamá",
+  "moedas": [
+   {
+    "codigo": "PAB",
+    "simbolo": "B/."
+   },
+   {
+    "codigo": "USD",
+    "simbolo": "$"
+   }
+  ]
+ },
+ "PE": {
+  "en": "Peru",
+  "nativo": "Piruw",
+  "moedas": [
+   {
+    "codigo": "PEN",
+    "simbolo": "S/."
+   }
+  ]
+ },
+ "PH": {
+  "en": "Philippines",
+  "nativo": "Philippines",
+  "moedas": [
+   {
+    "codigo": "PHP",
+    "simbolo": "₱"
+   }
+  ]
+ },
+ "PW": {
+  "en": "Palau",
+  "nativo": "Palau",
+  "moedas": [
+   {
+    "codigo": "USD",
+    "simbolo": "$"
+   }
+  ]
+ },
+ "PG": {
+  "en": "Papua New Guinea",
+  "nativo": "Papua New Guinea",
+  "moedas": [
+   {
+    "codigo": "PGK",
+    "simbolo": "K"
+   }
+  ]
+ },
+ "PL": {
+  "en": "Poland",
+  "nativo": "Polska",
+  "moedas": [
+   {
+    "codigo": "PLN",
+    "simbolo": "zł"
+   }
+  ]
+ },
+ "KP": {
+  "en": "North Korea",
+  "nativo": "조선",
+  "moedas": [
+   {
+    "codigo": "KPW",
+    "simbolo": "₩"
+   }
+  ]
+ },
+ "PT": {
+  "en": "Portugal",
+  "nativo": "Portugal",
+  "moedas": [
+   {
+    "codigo": "EUR",
+    "simbolo": "€"
+   }
+  ]
+ },
+ "PY": {
+  "en": "Paraguay",
+  "nativo": "Paraguái",
+  "moedas": [
+   {
+    "codigo": "PYG",
+    "simbolo": "₲"
+   }
+  ]
+ },
+ "PS": {
+  "en": "Palestine",
+  "nativo": "فلسطين",
+  "moedas": [
+   {
+    "codigo": "EGP",
+    "simbolo": "E£"
+   },
+   {
+    "codigo": "ILS",
+    "simbolo": "₪"
+   },
+   {
+    "codigo": "JOD",
+    "simbolo": "JD"
+   }
+  ]
+ },
+ "QA": {
+  "en": "Qatar",
+  "nativo": "قطر",
+  "moedas": [
+   {
+    "codigo": "QAR",
+    "simbolo": "ر.ق"
+   }
+  ]
+ },
+ "RO": {
+  "en": "Romania",
+  "nativo": "România",
+  "moedas": [
+   {
+    "codigo": "RON",
+    "simbolo": "lei"
+   }
+  ]
+ },
+ "RU": {
+  "en": "Russia",
+  "nativo": "Россия",
+  "moedas": [
+   {
+    "codigo": "RUB",
+    "simbolo": "₽"
+   }
+  ]
+ },
+ "RW": {
+  "en": "Rwanda",
+  "nativo": "Rwanda",
+  "moedas": [
+   {
+    "codigo": "RWF",
+    "simbolo": "Fr"
+   }
+  ]
+ },
+ "SA": {
+  "en": "Saudi Arabia",
+  "nativo": "السعودية",
+  "moedas": [
+   {
+    "codigo": "SAR",
+    "simbolo": "ر.س"
+   }
+  ]
+ },
+ "SD": {
+  "en": "Sudan",
+  "nativo": "السودان",
+  "moedas": [
+   {
+    "codigo": "SDG",
+    "simbolo": "PT"
+   }
+  ]
+ },
+ "SN": {
+  "en": "Senegal",
+  "nativo": "Sénégal",
+  "moedas": [
+   {
+    "codigo": "XOF",
+    "simbolo": "Fr"
+   }
+  ]
+ },
+ "SG": {
+  "en": "Singapore",
+  "nativo": "Singapore",
+  "moedas": [
+   {
+    "codigo": "SGD",
+    "simbolo": "$"
+   }
+  ]
+ },
+ "SB": {
+  "en": "Solomon Islands",
+  "nativo": "Solomon Islands",
+  "moedas": [
+   {
+    "codigo": "SBD",
+    "simbolo": "$"
+   }
+  ]
+ },
+ "SL": {
+  "en": "Sierra Leone",
+  "nativo": "Sierra Leone",
+  "moedas": [
+   {
+    "codigo": "SLE",
+    "simbolo": "Le"
+   }
+  ]
+ },
+ "SV": {
+  "en": "El Salvador",
+  "nativo": "El Salvador",
+  "moedas": [
+   {
+    "codigo": "USD",
+    "simbolo": "$"
+   }
+  ]
+ },
+ "SM": {
+  "en": "San Marino",
+  "nativo": "San Marino",
+  "moedas": [
+   {
+    "codigo": "EUR",
+    "simbolo": "€"
+   }
+  ]
+ },
+ "SO": {
+  "en": "Somalia",
+  "nativo": "الصومال",
+  "moedas": [
+   {
+    "codigo": "SOS",
+    "simbolo": "Sh"
+   }
+  ]
+ },
+ "RS": {
+  "en": "Serbia",
+  "nativo": "Србија",
+  "moedas": [
+   {
+    "codigo": "RSD",
+    "simbolo": "дин."
+   }
+  ]
+ },
+ "SS": {
+  "en": "South Sudan",
+  "nativo": "South Sudan",
+  "moedas": [
+   {
+    "codigo": "SSP",
+    "simbolo": "£"
+   }
+  ]
+ },
+ "ST": {
+  "en": "São Tomé and Príncipe",
+  "nativo": "São Tomé e Príncipe",
+  "moedas": [
+   {
+    "codigo": "STN",
+    "simbolo": "Db"
+   }
+  ]
+ },
+ "SR": {
+  "en": "Suriname",
+  "nativo": "Suriname",
+  "moedas": [
+   {
+    "codigo": "SRD",
+    "simbolo": "$"
+   }
+  ]
+ },
+ "SK": {
+  "en": "Slovakia",
+  "nativo": "Slovensko",
+  "moedas": [
+   {
+    "codigo": "EUR",
+    "simbolo": "€"
+   }
+  ]
+ },
+ "SI": {
+  "en": "Slovenia",
+  "nativo": "Slovenija",
+  "moedas": [
+   {
+    "codigo": "EUR",
+    "simbolo": "€"
+   }
+  ]
+ },
+ "SE": {
+  "en": "Sweden",
+  "nativo": "Sverige",
+  "moedas": [
+   {
+    "codigo": "SEK",
+    "simbolo": "kr"
+   }
+  ]
+ },
+ "SZ": {
+  "en": "Eswatini",
+  "nativo": "Eswatini",
+  "moedas": [
+   {
+    "codigo": "SZL",
+    "simbolo": "L"
+   },
+   {
+    "codigo": "ZAR",
+    "simbolo": "R"
+   }
+  ]
+ },
+ "SC": {
+  "en": "Seychelles",
+  "nativo": "Sesel",
+  "moedas": [
+   {
+    "codigo": "SCR",
+    "simbolo": "₨"
+   }
+  ]
+ },
+ "SY": {
+  "en": "Syria",
+  "nativo": "سوريا",
+  "moedas": [
+   {
+    "codigo": "SYP",
+    "simbolo": "£"
+   }
+  ]
+ },
+ "TD": {
+  "en": "Chad",
+  "nativo": "تشاد",
+  "moedas": [
+   {
+    "codigo": "XAF",
+    "simbolo": "Fr"
+   }
+  ]
+ },
+ "TG": {
+  "en": "Togo",
+  "nativo": "Togo",
+  "moedas": [
+   {
+    "codigo": "XOF",
+    "simbolo": "Fr"
+   }
+  ]
+ },
+ "TH": {
+  "en": "Thailand",
+  "nativo": "ประเทศไทย",
+  "moedas": [
+   {
+    "codigo": "THB",
+    "simbolo": "฿"
+   }
+  ]
+ },
+ "TJ": {
+  "en": "Tajikistan",
+  "nativo": "Таджикистан",
+  "moedas": [
+   {
+    "codigo": "TJS",
+    "simbolo": "ЅМ"
+   }
+  ]
+ },
+ "TM": {
+  "en": "Turkmenistan",
+  "nativo": "Туркмения",
+  "moedas": [
+   {
+    "codigo": "TMT",
+    "simbolo": "m"
+   }
+  ]
+ },
+ "TL": {
+  "en": "Timor-Leste",
+  "nativo": "Timor-Leste",
+  "moedas": [
+   {
+    "codigo": "USD",
+    "simbolo": "$"
+   }
+  ]
+ },
+ "TO": {
+  "en": "Tonga",
+  "nativo": "Tonga",
+  "moedas": [
+   {
+    "codigo": "TOP",
+    "simbolo": "T$"
+   }
+  ]
+ },
+ "TT": {
+  "en": "Trinidad and Tobago",
+  "nativo": "Trinidad and Tobago",
+  "moedas": [
+   {
+    "codigo": "TTD",
+    "simbolo": "$"
+   }
+  ]
+ },
+ "TN": {
+  "en": "Tunisia",
+  "nativo": "تونس",
+  "moedas": [
+   {
+    "codigo": "TND",
+    "simbolo": "د.ت"
+   }
+  ]
+ },
+ "TR": {
+  "en": "Türkiye",
+  "nativo": "Türkiye",
+  "moedas": [
+   {
+    "codigo": "TRY",
+    "simbolo": "₺"
+   }
+  ]
+ },
+ "TV": {
+  "en": "Tuvalu",
+  "nativo": "Tuvalu",
+  "moedas": [
+   {
+    "codigo": "AUD",
+    "simbolo": "$"
+   },
+   {
+    "codigo": "TVD",
+    "simbolo": "$"
+   }
+  ]
+ },
+ "TW": {
+  "en": "Taiwan",
+  "nativo": "台灣",
+  "moedas": [
+   {
+    "codigo": "TWD",
+    "simbolo": "$"
+   }
+  ]
+ },
+ "TZ": {
+  "en": "Tanzania",
+  "nativo": "Tanzania",
+  "moedas": [
+   {
+    "codigo": "TZS",
+    "simbolo": "Sh"
+   }
+  ]
+ },
+ "UG": {
+  "en": "Uganda",
+  "nativo": "Uganda",
+  "moedas": [
+   {
+    "codigo": "UGX",
+    "simbolo": "Sh"
+   }
+  ]
+ },
+ "UA": {
+  "en": "Ukraine",
+  "nativo": "Україна",
+  "moedas": [
+   {
+    "codigo": "UAH",
+    "simbolo": "₴"
+   }
+  ]
+ },
+ "UY": {
+  "en": "Uruguay",
+  "nativo": "Uruguay",
+  "moedas": [
+   {
+    "codigo": "UYU",
+    "simbolo": "$"
+   }
+  ]
+ },
+ "US": {
+  "en": "United States",
+  "nativo": "United States",
+  "moedas": [
+   {
+    "codigo": "USD",
+    "simbolo": "$"
+   }
+  ]
+ },
+ "UZ": {
+  "en": "Uzbekistan",
+  "nativo": "Узбекистан",
+  "moedas": [
+   {
+    "codigo": "UZS",
+    "simbolo": "so'm"
+   }
+  ]
+ },
+ "VA": {
+  "en": "Vatican City",
+  "nativo": "Vaticano",
+  "moedas": [
+   {
+    "codigo": "EUR",
+    "simbolo": "€"
+   }
+  ]
+ },
+ "VC": {
+  "en": "Saint Vincent and the Grenadines",
+  "nativo": "Saint Vincent and the Grenadines",
+  "moedas": [
+   {
+    "codigo": "XCD",
+    "simbolo": "$"
+   }
+  ]
+ },
+ "VE": {
+  "en": "Venezuela",
+  "nativo": "Venezuela",
+  "moedas": [
+   {
+    "codigo": "VES",
+    "simbolo": "Bs.S."
+   }
+  ]
+ },
+ "VN": {
+  "en": "Vietnam",
+  "nativo": "Việt Nam",
+  "moedas": [
+   {
+    "codigo": "VND",
+    "simbolo": "₫"
+   }
+  ]
+ },
+ "VU": {
+  "en": "Vanuatu",
+  "nativo": "Vanuatu",
+  "moedas": [
+   {
+    "codigo": "VUV",
+    "simbolo": "Vt"
+   }
+  ]
+ },
+ "WS": {
+  "en": "Samoa",
+  "nativo": "Samoa",
+  "moedas": [
+   {
+    "codigo": "WST",
+    "simbolo": "T"
+   }
+  ]
+ },
+ "YE": {
+  "en": "Yemen",
+  "nativo": "اليمن",
+  "moedas": [
+   {
+    "codigo": "YER",
+    "simbolo": "﷼"
+   }
+  ]
+ },
+ "ZA": {
+  "en": "South Africa",
+  "nativo": "South Africa",
+  "moedas": [
+   {
+    "codigo": "ZAR",
+    "simbolo": "R"
+   }
+  ]
+ },
+ "ZM": {
+  "en": "Zambia",
+  "nativo": "Zambia",
+  "moedas": [
+   {
+    "codigo": "ZMW",
+    "simbolo": "ZK"
+   }
+  ]
+ },
+ "ZW": {
+  "en": "Zimbabwe",
+  "nativo": "Zimbabwe",
+  "moedas": [
+   {
+    "codigo": "BWP",
+    "simbolo": "P"
+   },
+   {
+    "codigo": "CNY",
+    "simbolo": "¥"
+   },
+   {
+    "codigo": "EUR",
+    "simbolo": "€"
+   },
+   {
+    "codigo": "GBP",
+    "simbolo": "£"
+   },
+   {
+    "codigo": "INR",
+    "simbolo": "₹"
+   },
+   {
+    "codigo": "JPY",
+    "simbolo": "¥"
+   },
+   {
+    "codigo": "USD",
+    "simbolo": "$"
+   },
+   {
+    "codigo": "ZAR",
+    "simbolo": "Rs"
+   },
+   {
+    "codigo": "ZWG",
+    "simbolo": "ZiG"
+   }
+  ]
+ }
+}

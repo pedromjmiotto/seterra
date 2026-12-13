@@ -5,6 +5,9 @@ import { geoCentroid } from 'd3-geo'
 import { BANDEIRAS, PAISES, type Pais } from '../data/paises'
 import { nomeEstado, type Item } from '../data/geo'
 import { nomeDoPais, nomesCapitais } from '../data/nomesPaises'
+import CARTOES_JSON from '../data/cartoesPaises.json'
+
+const CARTOES = CARTOES_JSON as Record<string, { en: string; nativo: string; moedas: { codigo: string; simbolo: string }[] }>
 import { CONTINENTES_ESTUDO, SUBREGIOES_ESTUDO, type ItemEstudo, type SubEstudo } from '../data/study'
 import './Estudo.css'
 import { useVoltaAndroid } from '../components/voltaAndroid'
@@ -124,6 +127,22 @@ function Mapa({ sub, paises, regs, selecionado, onSelecionar }: { sub: SubEstudo
   )
 }
 
+// Nomes do país no cartão: no idioma atual, em inglês (sempre), no idioma do próprio país e a moeda.
+function CartaoNomes({ pais }: { pais: Pais }) {
+  const dado = CARTOES[pais.alpha2]
+  if (!dado) return null
+  const atual = nomeDoPais(pais.alpha2, pais.nome)
+  const nomesMostrados = new Set([atual])
+  const linhas = [dado.en, dado.nativo].filter((n) => { if (nomesMostrados.has(n)) return false; nomesMostrados.add(n); return true })
+  const moeda = dado.moedas.map((m) => `${new Intl.DisplayNames([IDIOMA], { type: 'currency' }).of(m.codigo) ?? m.codigo} (${m.simbolo || m.codigo})`).join(', ')
+  return (
+    <span className="estudo-cartao-nomes">
+      {linhas.map((n) => <small key={n}>{n}</small>)}
+      {moeda && <small>{TEXTOS.moeda}: {moeda}</small>}
+    </span>
+  )
+}
+
 // Ficha do país: bandeira (toque para ampliar), nome, capital, pista, mnemônico e curiosidade.
 function Ficha({ pais, item, onFechar }: { pais: Pais; item: ItemEstudo; onFechar: () => void }) {
   const [ampliada, setAmpliada] = useState(false)
@@ -174,6 +193,7 @@ function Identidades({ sub, paises, regs }: { sub: SubEstudo; paises: Item[]; re
               <img src={BANDEIRAS[p.alpha2]} alt="" />
               <strong>{nomeDoPais(p.alpha2, p.nome)}</strong>
               <small>{nomesCapitais(p).join(', ') || TEXTOS.semCapital}</small>
+              <CartaoNomes pais={p} />
             </button>
           </li>
         ))}

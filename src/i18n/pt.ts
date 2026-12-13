@@ -63,6 +63,7 @@ export const pt = {
   proximoMes: 'Próximo mês',
   dificuldade: 'Dificuldade',
   semCapital: 'sem capital',
+  moeda: 'Moeda',
   modoEstudo: 'Modo estudo',
   opcoes: 'Opções',
   tema: 'Tema',

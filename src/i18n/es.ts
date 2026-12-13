@@ -63,6 +63,7 @@ export const es: Textos = {
   proximoMes: 'Mes siguiente',
   dificuldade: 'Dificultad',
   semCapital: 'sin capital',
+  moeda: 'Moneda',
   modoEstudo: 'Modo estudio',
   opcoes: 'Opciones',
   tema: 'Tema',
