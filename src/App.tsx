@@ -145,6 +145,8 @@ function Jogo() {
   const [config, setConfig] = useState<Config>(lerConfig)
   const idioma = config.idioma
   const dificuldade = config.dificuldade
+  // Seletor da tela de mapas; guardado aqui para o "voltar" retornar ao mesmo modo.
+  const [modoMapas, setModoMapas] = useState<'treino' | 'dominio'>('treino')
   // Força nova leitura dos recordes depois de uma partida.
   const [, setVersaoRecordes] = useState(0)
 
@@ -240,15 +242,28 @@ function Jogo() {
       {tela.tipo === 'mapas' && (
         <>
           <CabecalhoTela titulo={TEXTOS.treinoMapas} onVoltar={() => setTela({ tipo: 'treino' })} />
-          <div className="lista-botoes">
-            {/* Europa e Américas abrem o mesmo quiz do menu Mundo; os recordes antigos continuam nas estatísticas. */}
-            {botao(TEXTOS.quizzes.europa, () => abrir('cont:Europa', tela), iconeQuiz('europa'))}
-            {botao(TEXTOS.quizzes.america, () => abrir('cont:Américas', tela), iconeQuiz('america'))}
-            {botao(TEXTOS.quizzes['estados-eua'], () => abrir('estados-eua', tela), iconeQuiz('estados-eua'))}
-            {botao(TEXTOS.mundo, () => setTela({ tipo: 'mundo' }), iconeQuiz('mundo'))}
-            {botao(TEXTOS.dominioEua, () => setTela({ tipo: 'dominio' }), iconeQuiz('dominio'))}
-            {botao(TEXTOS.dominioAmerica, () => setTela({ tipo: 'dominioAmerica' }), '🌎')}
+          <div className="seletor-modo">
+            {(['treino', 'dominio'] as const).map((m) => (
+              <button key={m} type="button" aria-pressed={modoMapas === m} className={modoMapas === m ? 'ativo' : ''} onClick={() => setModoMapas(m)}>
+                {m === 'treino' ? TEXTOS.modoTreino : TEXTOS.modoDominio}
+              </button>
+            ))}
           </div>
+          {modoMapas === 'treino' ? (
+            <div className="lista-botoes">
+              {/* Ordem pedida: Mundo, América, Europa, África, Ásia, Oceania. */}
+              {botao(TEXTOS.mundo, () => setTela({ tipo: 'mundo' }), iconeQuiz('mundo'))}
+              {botao(tr('Américas'), () => abrir('cont:Américas', tela), iconeQuiz('america'))}
+              {botao(tr('Europa'), () => abrir('cont:Europa', tela), iconeQuiz('europa'))}
+              {['África', 'Ásia', 'Oceania'].map((nome) => botao(tr(nome), () => abrir(`cont:${nome}`, tela), iconeQuiz(`cont:${nome}`)))}
+              {botao(TEXTOS.quizzes['estados-eua'], () => abrir('estados-eua', tela), iconeQuiz('estados-eua'))}
+            </div>
+          ) : (
+            <div className="lista-botoes">
+              {botao(TEXTOS.dominioAmerica, () => setTela({ tipo: 'dominioAmerica' }), '🌎')}
+              {botao(TEXTOS.dominioEua, () => setTela({ tipo: 'dominio' }), iconeQuiz('dominio'))}
+            </div>
+          )}
         </>
       )}
 

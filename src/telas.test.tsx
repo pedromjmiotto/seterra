@@ -83,8 +83,14 @@ describe('telas', { timeout: 30_000 }, () => {
     expect(botao('Curiosidades')).toBeTruthy()
   })
 
+  it('mostra os quizzes de mapa na ordem pedida', async () => {
+    for (const t of ['Modo treino', 'Mapas']) await tocar(t)
+    const nomes = [...tela.querySelectorAll('.lista-botoes button')].map((b) => b.lastChild!.textContent)
+    expect(nomes).toEqual(['Mundo', 'Américas', 'Europa', 'África', 'Ásia', 'Oceania', 'Estados dos EUA'])
+  })
+
   it('abre os dois modos Domínio', async () => {
-    for (const t of ['Modo treino', 'Mapas', 'Domínio América', 'Brasil', 'Quiz dos estados · Clicar']) await tocar(t)
+    for (const t of ['Modo treino', 'Mapas', 'Modo domínio', 'Domínio América', 'Brasil', 'Quiz dos estados · Clicar']) await tocar(t)
     await ver('0/27')
     await act(async () => tela.querySelector<HTMLButtonElement>('.jogo-voltar')!.click())
     await act(async () => tela.querySelector<HTMLButtonElement>('.voltar-topo')!.click())

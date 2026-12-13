@@ -478,3 +478,29 @@ button:hover {
   max-width: 560px;
   margin: 0 auto;
 }
+
+/* Seletor treino / domínio, centralizado acima dos quizzes. */
+.seletor-modo {
+  display: flex;
+  justify-content: center;
+  margin: var(--espaco-3) auto var(--espaco-4);
+}
+
+.seletor-modo button {
+  border-radius: 0;
+}
+
+.seletor-modo button:first-child {
+  border-radius: var(--raio) 0 0 var(--raio);
+}
+
+.seletor-modo button:last-child {
+  border-radius: 0 var(--raio) var(--raio) 0;
+}
+
+.seletor-modo button.ativo {
+  background: var(--cor-sucesso);
+  border-color: var(--cor-sucesso);
+  color: var(--cor-sobre-sucesso);
+  font-weight: 700;
+}

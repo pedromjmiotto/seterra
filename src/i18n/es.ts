@@ -59,6 +59,7 @@ export const es: Textos = {
     `Fuente: US Census Bureau (dominio público). Lugares del Gazetteer y estimaciones de población de ${ano}.`,
   perguntasTitulo: 'Capitales y banderas',
   modoTreino: 'Modo práctica',
+  modoDominio: 'Modo dominio',
   treinoMapas: 'Mapas',
   treinoBandeiras: 'Banderas',
   treinoCapitais: 'Capitales',

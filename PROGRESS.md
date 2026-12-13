@@ -78,3 +78,7 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 ## 0.21.0 — modo clicar
 - Botão Pular removido.
 - Com o alvo piscando, clique errado continua ficando vermelho por um instante (sem somar erro); o 3º erro também fica vermelho.
+
+## 0.22.0 — tela de mapas
+- Seletor Modo treino / Modo domínio no topo; quizzes na ordem Mundo, Américas, Europa, África, Ásia, Oceania, Estados dos EUA.
+- PLANO_100.md com as próximas 100 coisas.

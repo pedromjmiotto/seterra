@@ -59,6 +59,7 @@ export const pt = {
     `Fonte: US Census Bureau (domínio público). Lugares do Gazetteer e estimativas de população de ${ano}.`,
   perguntasTitulo: 'Capitais e bandeiras',
   modoTreino: 'Modo treino',
+  modoDominio: 'Modo domínio',
   treinoMapas: 'Mapas',
   treinoBandeiras: 'Bandeiras',
   treinoCapitais: 'Capitais',

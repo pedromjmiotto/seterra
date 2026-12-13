@@ -59,6 +59,7 @@ export const en: Textos = {
     `Source: US Census Bureau (public domain). Gazetteer places and population estimates for ${ano}.`,
   perguntasTitulo: 'Capitals and flags',
   modoTreino: 'Practice mode',
+  modoDominio: 'Mastery mode',
   treinoMapas: 'Maps',
   treinoBandeiras: 'Flags',
   treinoCapitais: 'Capitals',
