@@ -71,3 +71,6 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Bolinhas e nomes das cidades com tamanho em pixels da tela; nome não herda mais o estilo das estatísticas; hover só com mouse.
 - Havaí: 50 cidades (GeoNames) e ilhas visíveis no quiz.
 - Os 431 quizzes de cidades dos dois modos Domínio jogados até o fim em tela de celular.
+
+## 0.20.2 — anel em volta da região tocada
+- O contorno de foco do navegador (ampliado pelo zoom do SVG) saiu do mapa; ponto respondido mantém o tamanho.

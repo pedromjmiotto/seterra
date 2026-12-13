@@ -186,3 +186,22 @@
   vector-effect: non-scaling-stroke;
   cursor: pointer;
 }
+
+/* O contorno de foco do navegador cresce junto com o zoom do SVG e vira um anel enorme em volta do ponto tocado.
+   Sai daqui; quem usa teclado vê o foco pelo traço, que não escala. */
+.regiao:focus,
+.regiao:focus-visible {
+  outline: none;
+}
+
+@media (hover: hover) {
+  .regiao:focus-visible {
+    stroke: var(--cor-foco);
+    stroke-width: 3px;
+  }
+}
+
+/* Ponto respondido só muda de cor: o traço dos estados não o engorda. */
+.regiao.ponto[class*='estado-'] {
+  stroke-width: 1px;
+}
