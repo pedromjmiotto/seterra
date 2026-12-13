@@ -20,7 +20,7 @@ import { diasFeitos, sequenciaAtual } from './game/diario'
 import { exportarProgresso, importarProgresso } from './game/backup'
 import { Sobre } from './components/Sobre'
 import { ESTADOS_EN, nomeEstado } from './data/geo'
-import WIKIDATA_EUA from './data/source/us-states-wikidata.json'
+import { SIGLAS_EUA } from './data/siglasEua'
 import { nomeEstadoAmerica } from './data/nomesEstadosAmerica'
 import { nomeDoPais } from './data/nomesPaises'
 import NOMES_AMERICA from './data/estadosAmericaPaises.json'
@@ -92,14 +92,6 @@ function necessarios(t: Tela): (keyof Dados)[] {
 const QUIZZES_MUNDO: QuizMundo[] = [QUIZ_MUNDO, ...CONTINENTES.flatMap((c) => [c.quiz, ...c.subregioes])]
 
 // Dados de um quiz, do quiz base (estados/países da Parte 1) ou de um quiz do mundo.
-// Modo digitar dos estados: a sigla (CA, NY) também vale. Vem do código ISO 3166-2 da fonte.
-const SIGLAS_EUA: Record<string, string> = Object.fromEntries(
-  WIKIDATA_EUA.results.bindings.flatMap((b) => {
-    const fips = Object.keys(ESTADOS_EN).find((f) => ESTADOS_EN[f as keyof typeof ESTADOS_EN] === b.en.value)
-    return fips ? [[b.iso.value.slice(3), fips]] : []
-  }),
-)
-
 function infoQuiz(quizId: string): { titulo: string; itens: string[]; estados: boolean; centro?: [number, number]; faixaLat?: [number, number]; pontos: Ponto[] } {
   const base = QUIZZES.find((q) => q.id === quizId)
   if (base) return { titulo: T.quizzes[quizId], itens: base.itens, estados: quizId === 'estados-eua', pontos: [], faixaLat: quizId === 'europa' ? FAIXA_LAT_EUROPA : undefined }
@@ -120,7 +112,7 @@ function tituloEstatistica(id: string, idioma: Idioma): string {
   const [, tipo, lugar] = id.split(':')
   if (tipo === 'eua') return `${TEXTOS.dominioEua} · ${lugar in ESTADOS_EN ? nomeEstado(lugar, idioma) : lugar}`
   if (tipo === 'am') return `${TEXTOS.modoDominio} · ${nomeEstadoAmerica(lugar, idioma)}`
-  return `${TEXTOS.quizEstados} · ${nomeDoPais(lugar, (NOMES_AMERICA as Record<string, string>)[lugar] ?? lugar, idioma)}`
+  return `${TEXTOS.quizEstados} · ${nomeDoPais(lugar, lugar === 'US' ? 'Estados Unidos' : ((NOMES_AMERICA as Record<string, string>)[lugar] ?? lugar), idioma)}`
 }
 
 function baixarProgresso() {

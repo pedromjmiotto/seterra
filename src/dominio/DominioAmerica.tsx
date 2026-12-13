@@ -4,7 +4,6 @@ import { CabecalhoTela } from '../components/Cabecalho'
 import { GeoMap, type Ponto } from '../components/GeoMap'
 import { VoltarTopo } from '../components/VoltarTopo'
 import { podeSair, useVoltaAndroid } from '../components/voltaAndroid'
-import { ESTADOS_EN } from '../data/geo'
 import NOMES_PAISES from '../data/estadosAmericaPaises.json'
 import MUNDO from '../data/world.json'
 import type { Item } from '../data/geo'
@@ -128,10 +127,9 @@ export function DominioAmerica({ regiao, paises, onVoltar, onEua }: DominioAmeri
 
   if (tela.t === 'paises') {
     const clicaveis = paises.filter((f) => daRegiao.includes(f.id) || (comEua && f.id === 'US'))
-    const fipsEua = Object.keys(ESTADOS_EN)
-    const fracaoEua = fipsEua.reduce((s, f) => s + dominioEstado(f), 0) / fipsEua.length
+    const fracaoEua = fracaoEstados('US')
     const cores: Record<string, string> = {}
-    for (const f of clicaveis) cores[f.id] = corDominio(f.id === 'US' ? fracaoEua : fracaoEstados(f.id))
+    for (const f of clicaveis) cores[f.id] = corDominio(fracaoEstados(f.id))
     const abrir = (pais: string) => (pais === 'US' ? onEua() : setTela({ t: 'pais', pais }))
     return (
       <section className="dominio">

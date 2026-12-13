@@ -517,3 +517,8 @@ button:hover {
     font-size: 1.35rem;
   }
 }
+
+.dominio > .cabecalho-tela + .lista-botoes,
+.dominio > header + .lista-botoes {
+  margin-top: var(--espaco-4);
+}

@@ -10,11 +10,18 @@ import { registrarPartida } from '../game/estatisticas'
 import { formatarTempo } from '../game/tempo'
 import { TypeGame } from '../game/TypeGame'
 import { IDIOMA, TEXTOS } from '../textos'
+import { SIGLAS_EUA } from '../data/siglasEua'
 import { VoltarTopo } from '../components/VoltarTopo'
 import { podeSair, useVoltaAndroid } from '../components/voltaAndroid'
 import { registrarResposta } from '../game/leitner'
 
+// Como nos outros países: as cidades só abrem depois do quiz dos estados.
+const CHAVE_ESTADOS = 'estados:US'
+const LIMITE_DESBLOQUEIO = 0.8
+
 type Tela =
+  | { t: 'pais' }
+  | { t: 'quizEstados'; modo: Modo }
   | { t: 'estados' }
   | { t: 'niveis'; fips: string }
   | { t: 'modo'; fips: string; pedido: number }
@@ -35,7 +42,7 @@ function progressoTexto(fips: string, nivel: number): string {
 }
 
 export function DominioEua({ estados, paises, onVoltar }: DominioEuaProps) {
-  const [tela, setTela] = useState<Tela>({ t: 'estados' })
+  const [tela, setTela] = useState<Tela>({ t: 'pais' })
   useVoltaAndroid(tela, setTela)
   // Muda a cada partida para reler o progresso gravado.
   const [, setVersao] = useState(0)
@@ -48,12 +55,60 @@ export function DominioEua({ estados, paises, onVoltar }: DominioEuaProps) {
     cores[e.id] = corDominio(dominioEstado(e.id))
   }
   // As cidades do Havaí vêm do GeoNames.
-  const rodape = <p className="dominio-rodape">{tela.t !== 'estados' && tela.fips === '15' ? TEXTOS.fonteCidadesGeoNames : TEXTOS.fonteCidades(ANO_CIDADES)}</p>
+  const rodape = <p className="dominio-rodape">{'fips' in tela && tela.fips === '15' ? TEXTOS.fonteCidadesGeoNames : TEXTOS.fonteCidades(ANO_CIDADES)}</p>
+
+  if (tela.t === 'pais') {
+    const p = lerProgresso(CHAVE_ESTADOS, 0)
+    const fracao = p && p.total > 0 ? p.acertos / p.total : 0
+    const libera = fracao >= LIMITE_DESBLOQUEIO
+    return (
+      <section className="dominio">
+        <CabecalhoTela titulo={TEXTOS.dominioEua} icone="🗺️" onVoltar={onVoltar} />
+        <div className="lista-botoes">
+          {(['clicar', 'digitar'] as const).map((modo) => (
+            <button key={modo} type="button" onClick={() => setTela({ t: 'quizEstados', modo })}>
+              {TEXTOS.quizEstados} · {modo === 'clicar' ? TEXTOS.modoClicar : TEXTOS.modoDigitar} <small>— {Math.round(fracao * 100)}%</small>
+            </button>
+          ))}
+          <button type="button" disabled={!libera} onClick={() => setTela({ t: 'estados' })}>
+            {libera ? '' : '🔒 '}
+            {TEXTOS.quizCidades}
+          </button>
+        </div>
+        {!libera && <p className="dominio-aviso">{TEXTOS.desbloqueioCidades}</p>}
+      </section>
+    )
+  }
+
+  if (tela.t === 'quizEstados') {
+    const { modo } = tela
+    const Jogo = modo === 'clicar' ? ClickGame : TypeGame
+    return (
+      <div className="jogo-tela ajustada">
+        <button type="button" className="jogo-voltar" aria-label={TEXTOS.voltar} onClick={() => podeSair() && setTela({ t: 'pais' })}>
+          ←
+        </button>
+        <Jogo
+          key={`e-${modo}`}
+          features={estados}
+          contexto={vizinhosEua}
+          enquadramento="eua"
+          aliases={SIGLAS_EUA}
+          onFim={(tempoMs: number, acertos: number, completo: boolean, valeTempo: boolean = true) => {
+            registrarProgresso(CHAVE_ESTADOS, 0, { acertos, total: estados.length, tempoMs, completo: completo && valeTempo })
+            registrarPartida('dom:estados:US', modo, { tempoMs, acertos, total: estados.length, completo, valeTempo })
+            setVersao((v) => v + 1)
+          }}
+        />
+      </div>
+    )
+  }
 
   if (tela.t === 'estados') {
     return (
       <section className="dominio">
-        <CabecalhoTela titulo={TEXTOS.dominioEua} icone="🗺️" onVoltar={onVoltar} />
+        <VoltarTopo onClick={() => setTela({ t: 'pais' })} />
+        <h2>{TEXTOS.quizCidades}</h2>
         <p>{TEXTOS.dominioInstrucao}</p>
         <GeoMap features={estados} contexto={vizinhosEua} enquadramento="eua" cores={cores} onClique={(fips) => setTela({ t: 'niveis', fips })} />
         <div className="grade-opcoes grade-paises">

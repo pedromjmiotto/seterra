@@ -95,7 +95,12 @@ describe('telas', { timeout: 30_000 }, () => {
     await act(async () => tela.querySelector<HTMLButtonElement>('.jogo-voltar')!.click())
     await act(async () => tela.querySelector<HTMLButtonElement>('.voltar-topo')!.click())
     await act(async () => tela.querySelector<HTMLButtonElement>('.botao-voltar')!.click())
-    for (const t of ['Domínio EUA', 'Califórnia', 'Top 5', 'Digitar']) await tocar(t)
+    await tocar('Domínio EUA')
+    await ver('Quiz das cidades')
+    expect(botao('Quiz das cidades')!.hasAttribute('disabled')).toBe(true)
+    await act(async () => tela.querySelector<HTMLButtonElement>('.botao-voltar')!.click())
+    localStorage.setItem('seterra:dominio:estados:US:0', JSON.stringify({ acertos: 40, total: 50 }))
+    for (const t of ['Domínio EUA', 'Quiz das cidades', 'Califórnia', 'Top 5', 'Digitar']) await tocar(t)
     await ver('0/5')
   })
 
