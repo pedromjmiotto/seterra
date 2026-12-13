@@ -15,9 +15,9 @@ Total: 198 países.
 | Cidade do Vaticano | VAT | Southern Europe | Vatican City |
 | Croácia | HRV | Southern Europe | Zagreb |
 | Dinamarca | DNK | Northern Europe | København |
-| Eslovénia | SVN | Southern Europe | Ljubljana |
+| Eslovênia | SVN | Southern Europe | Ljubljana |
 | Espanha | ESP | Southern Europe | Madrid |
-| Estónia | EST | Northern Europe | Tallinn |
+| Estônia | EST | Northern Europe | Tallinn |
 | Finlândia | FIN | Northern Europe | Helsinki |
 | França | FRA | Western Europe | Paris |
 | Grécia | GRC | Southern Europe | Athens |
@@ -26,13 +26,13 @@ Total: 198 países.
 | Islândia | ISL | Northern Europe | Reykjavík |
 | Itália | ITA | Southern Europe | Rome |
 | Kosovo | UNK | Southern Europe | Pristina |
-| Letónia | LVA | Northern Europe | Riga |
+| Letônia | LVA | Northern Europe | Riga |
 | Liechtenstein | LIE | Western Europe | Vaduz |
 | Lituânia | LTU | Northern Europe | Vilnius |
 | Luxemburgo | LUX | Western Europe | Luxembourg |
-| Macedónia do Norte | MKD | Southern Europe | Skopje |
+| Macedônia do Norte | MKD | Southern Europe | Skopje |
 | Malta | MLT | Southern Europe | Valletta |
-| Mónaco | MCO | Western Europe | Monaco |
+| Mônaco | MCO | Western Europe | Monaco |
 | Montenegro | MNE | Southern Europe | Podgorica |
 | Noruega | NOR | Northern Europe | Oslo |
 | Portugal | PRT | Southern Europe | Lisbon |
@@ -46,15 +46,15 @@ Total: 198 países.
 
 | País | ISO3 | Sub-região M49 | Capitais (Natural Earth) |
 |---|---|---|---|
-| Bielorússia | BLR | Eastern Europe | Minsk |
+| Bielorrússia | BLR | Eastern Europe | Minsk |
 | Bulgária | BGR | Eastern Europe | Sofia |
-| Chéquia | CZE | Eastern Europe | Prague |
 | Eslováquia | SVK | Eastern Europe | Bratislava |
 | Hungria | HUN | Eastern Europe | Budapest |
 | Moldávia | MDA | Eastern Europe | Chișinău |
-| Polónia | POL | Eastern Europe | Warsaw |
-| Roménia | ROU | Eastern Europe | Bucharest |
+| Polônia | POL | Eastern Europe | Warsaw |
+| Romênia | ROU | Eastern Europe | Bucharest |
 | Rússia | RUS | Eastern Europe | Moscow |
+| Tchéquia | CZE | Eastern Europe | Prague |
 | Ucrânia | UKR | Eastern Europe | Kyiv |
 
 ## Ásia — Ásia do Sul (9)
@@ -65,7 +65,7 @@ Total: 198 países.
 | Bangladesh | BGD | Southern Asia | Dhaka |
 | Butão | BTN | Southern Asia | Thimphu |
 | Índia | IND | Southern Asia | New Delhi |
-| Irão | IRN | Southern Asia | Tehran |
+| Irã | IRN | Southern Asia | Tehran |
 | Maldivas | MDV | Southern Asia | Malé |
 | Nepal | NPL | Southern Asia | Kathmandu |
 | Paquistão | PAK | Southern Asia | Islamabad |
@@ -76,14 +76,14 @@ Total: 198 países.
 | País | ISO3 | Sub-região M49 | Capitais (Natural Earth) |
 |---|---|---|---|
 | Arábia Saudita | SAU | Western Asia | Riyadh |
-| Arménia | ARM | Western Asia | Yerevan |
-| Azerbeijão | AZE | Western Asia | Baku |
+| Armênia | ARM | Western Asia | Yerevan |
+| Azerbaijão | AZE | Western Asia | Baku |
 | Bahrein | BHR | Western Asia | Manama |
 | Catar | QAT | Western Asia | Doha |
 | Chipre | CYP | Western Asia | Nicosia |
 | Emirados Árabes Unidos | ARE | Western Asia | Abu Dhabi |
 | Geórgia | GEO | Western Asia | Tbilisi |
-| Iémen | YEM | Western Asia | Sanaa |
+| Iêmen | YEM | Western Asia | Sanaa |
 | Iraque | IRQ | Western Asia | Baghdad |
 | Israel | ISR | Western Asia | Jerusalem |
 | Jordânia | JOR | Western Asia | Amman |
@@ -108,7 +108,7 @@ Total: 198 países.
 | Singapura | SGP | South-eastern Asia | Singapore |
 | Tailândia | THA | South-eastern Asia | Bangkok |
 | Timor-Leste | TLS | South-eastern Asia | Dili |
-| Vietname | VNM | South-eastern Asia | Hanoi |
+| Vietnã | VNM | South-eastern Asia | Hanoi |
 
 ## Ásia — Ásia Oriental (6)
 
@@ -181,12 +181,12 @@ Total: 198 países.
 | Essuatíni | SWZ | Sub-Saharan Africa | Mbabane |
 | Etiópia | ETH | Sub-Saharan Africa | Addis Ababa |
 | Lesoto | LSO | Sub-Saharan Africa | Maseru |
-| Madagáscar | MDG | Sub-Saharan Africa | Antananarivo |
+| Madagascar | MDG | Sub-Saharan Africa | Antananarivo |
 | Malawi | MWI | Sub-Saharan Africa | Lilongwe |
 | Maurício | MUS | Sub-Saharan Africa | Port Louis |
 | Moçambique | MOZ | Sub-Saharan Africa | Maputo |
 | Namíbia | NAM | Sub-Saharan Africa | Windhoek |
-| Quénia | KEN | Sub-Saharan Africa | Nairobi |
+| Quênia | KEN | Sub-Saharan Africa | Nairobi |
 | Ruanda | RWA | Sub-Saharan Africa | Kigali |
 | Seicheles | SYC | Sub-Saharan Africa | Victoria |
 | Somália | SOM | Sub-Saharan Africa | Mogadishu |
@@ -208,7 +208,7 @@ Total: 198 países.
 | Equador | ECU | Latin America and the Caribbean | Quito |
 | Guiana | GUY | Latin America and the Caribbean | Georgetown |
 | Paraguai | PRY | Latin America and the Caribbean | Asunción |
-| Perú | PER | Latin America and the Caribbean | Lima |
+| Peru | PER | Latin America and the Caribbean | Lima |
 | Suriname | SUR | Latin America and the Caribbean | Paramaribo |
 | Uruguai | URY | Latin America and the Caribbean | Montevideo |
 | Venezuela | VEN | Latin America and the Caribbean | Caracas |
@@ -236,8 +236,8 @@ Total: 198 países.
 | República Dominicana | DOM | Latin America and the Caribbean | Santo Domingo |
 | Santa Lúcia | LCA | Latin America and the Caribbean | Castries |
 | São Cristóvão e Nevis | KNA | Latin America and the Caribbean | Basseterre |
-| São Vincente e Granadinas | VCT | Latin America and the Caribbean | Kingstown |
-| Trinidade e Tobago | TTO | Latin America and the Caribbean | Port-of-Spain |
+| São Vicente e Granadinas | VCT | Latin America and the Caribbean | Kingstown |
+| Trinidad e Tobago | TTO | Latin America and the Caribbean | Port-of-Spain |
 
 ## Américas — América do Norte (2)
 

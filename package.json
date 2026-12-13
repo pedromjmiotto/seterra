@@ -1,7 +1,7 @@
 {
   "name": "seterra",
   "private": true,
-  "version": "0.27.0",
+  "version": "0.28.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -18,7 +18,8 @@
     "check": "npm run validate && npm run validate:world && npm run validate:cities && npm run build",
     "build:electron": "vite build --mode electron && tsc -p tsconfig.electron.json && node scripts/build-electron.mjs",
     "electron:dev": "npm run build:electron && electron .",
-    "dist": "npm run build:electron && electron-builder --win portable"
+    "dist": "npm run build:electron && electron-builder --win portable",
+    "dados": "node scripts/build-world.mjs && node scripts/build-estados-america.mjs && node scripts/build-cities.mjs && npm run validate:world && npm run validate:cities"
   },
   "dependencies": {
     "d3-geo": "^3.1.2",

@@ -10,12 +10,15 @@ import { topology } from 'topojson-server'
 import { merge } from 'topojson-client'
 
 const SRC = 'src/data/source'
+// Só dá para digitar nome em alfabeto latino; a coluna ascii do GeoNames cobre os demais.
+const latino = (s) => !/[^\p{Script=Latin}\p{Script=Common}\p{Script=Inherited}]/u.test(s)
+const chaveNome = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/\bsaint\b/g, 'st').replace(/\bfort\b/g, 'ft').replace(/[^\p{L}\p{N}]/gu, '')
 const estados = JSON.parse(readFileSync(`${SRC}/ne_10m_admin_1_states_provinces.geojson`, 'utf8')).features
 const cidades = readFileSync(`${SRC}/geonames-cities500.txt`, 'utf8')
   .trim()
   .split('\n')
   .map((l) => l.split('\t'))
-  .map((c) => ({ nome: c[1], lat: Number(c[4]), lon: Number(c[5]), pais: c[8], pop: Number(c[14]) }))
+  .map((c) => ({ nome: latino(c[1]) ? c[1] : c[2], alt: c[2], lat: Number(c[4]), lon: Number(c[5]), pais: c[8], pop: Number(c[14]) }))
   .filter((c) => c.nome && c.pop > 0)
 const mundo = JSON.parse(readFileSync('src/data/world.json', 'utf8'))
 const america = mundo.find((c) => c.continente === 'Américas').subregioes.flatMap((s) => s.paises).filter((p) => p.alpha2 !== 'US')
@@ -27,9 +30,9 @@ const AMERICA = new Set(america.map((p) => p.alpha2))
 // Cidades que completam as 50 (scripts/build-cidades-extra.mjs).
 const extras = new Map()
 for (const arq of ['geonames-extra.txt', 'osm-extra.txt'].filter((a) => existsSync(`${SRC}/${a}`)))
-  for (const l of readFileSync(`${SRC}/${arq}`, 'utf8').trim().split('\n')) {
+  for (const l of readFileSync(`${SRC}/${arq}`, 'utf8').trim().split(/\r?\n/)) {
     const [id, nome, lat, lon, pop] = l.split('\t')
-    extras.set(id, [...(extras.get(id) ?? []), { nome, lat: Number(lat), lon: Number(lon), pop: Number(pop) }])
+    if (latino(nome)) extras.set(id, [...(extras.get(id) ?? []), { nome, lat: Number(lat), lon: Number(lon), pop: Number(pop), ...(arq === 'osm-extra.txt' && { o: 1 }) }])
   }
 // Campo 'region' do Natural Earth vira a unidade do quiz (senão seriam de dezenas a centenas de municípios).
 const POR_REGIAO = new Set(['FR', 'IT', 'ES', 'GB', 'IE', 'SI', 'LV', 'MT', 'MK', 'XK', 'PH', 'TH', 'AZ', 'UG'])
@@ -71,11 +74,13 @@ for (const p of paises) {
   for (const e of dos) {
     const cs = doPais
       .filter((c) => geoContains(e, [c.lon, c.lat]))
-      // Nome repetido no estado: fica a maior (o nome é o id da cidade no quiz e na revisão).
-      .filter((c, i, a) => a.findIndex((x) => x.nome === c.nome) === i)
+      // Nome repetido no estado, mesmo com grafia diferente: fica a maior (o nome é o id da cidade no quiz e na revisão).
+      .filter((c, i, a) => c.nome && a.findIndex((x) => chaveNome(x.nome) === chaveNome(c.nome)) === i)
       .slice(0, 50)
-      .map((c) => ({ nome: c.nome, lat: c.lat, lon: c.lon, pop: c.pop }))
-    for (const c of extras.get(e.properties.adm1_code) ?? []) if (cs.length < 50 && !cs.some((x) => x.nome === c.nome)) cs.push(c)
+      // 'a': grafia ascii aceita no modo digitar quando difere do nome além do acento.
+      .map((c) => ({ nome: c.nome, lat: c.lat, lon: c.lon, pop: c.pop, ...(c.alt && chaveNome(c.alt) !== chaveNome(c.nome) && { a: c.alt }) }))
+    for (const c of [...(extras.get(e.properties.adm1_code) ?? [])].sort((a, b) => b.pop - a.pop)) if (cs.length < 50 && !cs.some((x) => chaveNome(x.nome) === chaveNome(c.nome))) cs.push(c)
+    cs.sort((a, b) => b.pop - a.pop)
     const pr = e.properties
     nomes.set(pr.adm1_code, { pt: traduzido(pr.name_pt, pr.name), es: traduzido(pr.name_es, pr.name), en: traduzido(pr.name_en, pr.name) })
     lista.push({ id: pr.adm1_code, nome: pr.name, cidades: cs, geo: arredondar({ type: 'Feature', geometry: e.geometry, properties: {} }) })
@@ -86,8 +91,8 @@ for (const p of paises) {
     for (const e of lista) vezes.set(nomes.get(e.id)[idioma], (vezes.get(nomes.get(e.id)[idioma]) ?? 0) + 1)
     for (const e of lista) if (vezes.get(nomes.get(e.id)[idioma]) > 1) nomes.get(e.id)[idioma] = e.nome
   }
-  // Sem pelo menos duas unidades não há quiz de estados.
-  if (lista.length < 2) continue
+  // Com uma unidade só não há quiz de estados, mas há o de cidades se houver o que escolher.
+  if (lista.length < 2 && !(lista[0]?.cidades.length >= 2)) continue
   saida.paises[p.alpha2] = { nome: p.nome, estados: lista.sort((a, b) => a.nome.localeCompare(b.nome)) }
 }
 // Um arquivo por país: o app só carrega o país aberto.

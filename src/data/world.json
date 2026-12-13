@@ -788,27 +788,6 @@
             "subregiaoM49": "Eastern Europe"
           },
           {
-            "numerico": "203",
-            "alpha2": "CZ",
-            "alpha3": "CZE",
-            "nome": "Tchéquia",
-            "apelidos": [
-              "República Checa"
-            ],
-            "capitais": [
-              {
-                "nome": "Prague",
-                "nomePt": "Praga",
-                "lat": 50.085283,
-                "lon": 14.464034
-              }
-            ],
-            "bandeira": "cz",
-            "continente": "Europa",
-            "subregiao": "Europa Oriental",
-            "subregiaoM49": "Eastern Europe"
-          },
-          {
             "numerico": "703",
             "alpha2": "SK",
             "alpha3": "SVK",
@@ -930,6 +909,27 @@
               }
             ],
             "bandeira": "ru",
+            "continente": "Europa",
+            "subregiao": "Europa Oriental",
+            "subregiaoM49": "Eastern Europe"
+          },
+          {
+            "numerico": "203",
+            "alpha2": "CZ",
+            "alpha3": "CZE",
+            "nome": "Tchéquia",
+            "apelidos": [
+              "República Checa"
+            ],
+            "capitais": [
+              {
+                "nome": "Prague",
+                "nomePt": "Praga",
+                "lat": 50.085283,
+                "lon": 14.464034
+              }
+            ],
+            "bandeira": "cz",
             "continente": "Europa",
             "subregiao": "Europa Oriental",
             "subregiaoM49": "Eastern Europe"

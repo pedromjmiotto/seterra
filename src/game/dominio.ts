@@ -10,6 +10,8 @@ export interface OpcaoNivel {
 
 // Estado com menos cidades que o pedido: o quiz usa todas e a tela avisa.
 export function opcoesNivel(disponiveis: number): OpcaoNivel[] {
+  // Menos de 10: um nível só, com todas.
+  if (disponiveis < 10) return [{ pedido: 10, efetivo: disponiveis, ajustado: true }]
   return NIVEIS.map((pedido) => ({ pedido, efetivo: Math.min(pedido, disponiveis), ajustado: pedido > disponiveis }))
 }
 
@@ -76,6 +78,14 @@ export function aliasesCidades(itens: { id: string; nome: string }[]): Record<st
   const r: Record<string, string> = {}
   for (const i of itens) for (const v of variantesCidade(i.nome)) r[v] = i.id
   return r
+}
+
+// Modo digitar: aceita a unidade sem o tipo ("Santa Maria" para "Santa Maria Parish"), se não ficar ambíguo.
+const TIPO = /\s+(Parish|Province|District|Governorate|Region|County|Department|Oblast|Kray|Prefecture|Division|Municipality)$/i
+export function aliasesSemTipo(itens: { id: string; nome: string }[]): Record<string, string> {
+  const curtos = itens.map((i) => ({ id: i.id, curto: i.nome.replace(TIPO, '') }))
+  const nomes = [...itens.map((i) => i.nome), ...curtos.map((c) => c.curto)]
+  return Object.fromEntries(curtos.filter((c, i) => c.curto !== itens[i].nome && nomes.filter((n) => n === c.curto).length === 1).map((c) => [c.curto, c.id]))
 }
 
 // Cor pelo domínio: cinza sem progresso, amarelo parcial, verde completo (azul no modo daltonismo).

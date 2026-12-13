@@ -10,7 +10,7 @@ import type { Item } from '../data/geo'
 import { nomeDoPais } from '../data/nomesPaises'
 import { nomeEstadoAmerica } from '../data/nomesEstadosAmerica'
 import { ClickGame } from '../game/ClickGame'
-import { aliasesCidades, corDominio, dominioEstado, lerProgresso, opcoesNivel, registrarProgresso } from '../game/dominio'
+import { aliasesCidades, aliasesSemTipo, corDominio, dominioEstado, lerProgresso, opcoesNivel, registrarProgresso } from '../game/dominio'
 import { registrarResposta } from '../game/leitner'
 import type { Modo } from '../game/recordes'
 import { registrarPartida } from '../game/estatisticas'
@@ -24,6 +24,9 @@ interface CidadeAm {
   lat: number
   lon: number
   pop: number
+  // Grafia alternativa (GeoNames) e origem OpenStreetMap.
+  a?: string
+  o?: 1
 }
 interface EstadoAm {
   id: string
@@ -72,7 +75,8 @@ function fracaoEstados(alpha2: string): number {
   const p = lerProgresso(chavePais(alpha2), 0)
   return p && p.total > 0 ? p.acertos / p.total : 0
 }
-const desbloqueado = (alpha2: string) => fracaoEstados(alpha2) >= LIMITE_DESBLOQUEIO
+// País de uma unidade só não tem quiz dos estados: as cidades já vêm abertas.
+const desbloqueado = (alpha2: string) => POR_PAIS.get(alpha2)!.length < 2 || fracaoEstados(alpha2) >= LIMITE_DESBLOQUEIO
 
 type Tela =
   | { t: 'paises' }
@@ -102,6 +106,12 @@ interface DominioAmericaProps {
   onEua: () => void
 }
 
+// "Maiores" só quando todas as do nível têm população na fonte.
+function rotuloNivel(cidades: CidadeAm[], n: number): string {
+  if (n < 10 && n === cidades.length) return TEXTOS.todasCidades(n)
+  return cidades.slice(0, n).every((c) => c.pop > 0) ? TEXTOS.nivelCidades(n) : TEXTOS.nCidades(n)
+}
+
 function progressoTexto(id: string, nivel: number): string {
   const p = lerProgresso(id, nivel)
   if (!p) return TEXTOS.semProgresso
@@ -123,7 +133,14 @@ export function DominioAmerica({ regiao, paises, onVoltar, onEua }: DominioAmeri
   }, [paisAberto])
 
   const paisesOrdenados = [...daRegiao].sort((a, b) => nomePais(a).localeCompare(nomePais(b), IDIOMA))
-  const rodape = <p className="dominio-rodape">{TEXTOS.fonteCidadesGeoNames}</p>
+  // Credita o OpenStreetMap só onde há cidade dele.
+  const usaOsm = tela.t !== 'paises' && POR_PAIS.get(tela.pais)?.some((e) => e.estado.cidades.some((c) => c.o))
+  const rodape = (
+    <p className="dominio-rodape">
+      {TEXTOS.fonteCidadesGeoNames}
+      {usaOsm && ` ${TEXTOS.fonteOsm}`}
+    </p>
+  )
 
   if (tela.t === 'paises') {
     const clicaveis = paises.filter((f) => daRegiao.includes(f.id) || (comEua && f.id === 'US'))
@@ -135,6 +152,7 @@ export function DominioAmerica({ regiao, paises, onVoltar, onEua }: DominioAmeri
       <section className="dominio">
         <CabecalhoTela titulo={TELAS[regiao].titulo()} icone={TELAS[regiao].icone} onVoltar={onVoltar} />
         <p>{TEXTOS.dominioInstrucaoPais}</p>
+        {regiao === 'Europa' && <p className="dominio-aviso">{TEXTOS.avisoTerritorios}</p>}
         <GeoMap features={clicaveis} contexto={paises.filter((f) => !clicaveis.includes(f))} enquadramento="continente" faixaLat={regiao === 'Europa' ? FAIXA_EUROPA : MAPA_INTEIRO} cores={cores} onClique={abrir} />
         <div className="grade-opcoes grade-paises">
           {comEua && (
@@ -171,7 +189,7 @@ export function DominioAmerica({ regiao, paises, onVoltar, onEua }: DominioAmeri
         <VoltarTopo onClick={() => setTela({ t: 'paises' })} />
         <h2>{nomePais(pais)}</h2>
         <div className="lista-botoes">
-          {(['clicar', 'digitar'] as const).map((modo) => (
+          {(doPais.length < 2 ? [] : (['clicar', 'digitar'] as const)).map((modo) => (
             <button key={modo} type="button" onClick={() => setTela({ t: 'quizEstados', pais, modo })}>
               {TEXTOS.quizEstados} · {modo === 'clicar' ? TEXTOS.modoClicar : TEXTOS.modoDigitar} <small>— {Math.round(fracaoEstados(pais) * 100)}%</small>
             </button>
@@ -201,7 +219,7 @@ export function DominioAmerica({ regiao, paises, onVoltar, onEua }: DominioAmeri
           features={itens}
           contexto={paises.filter((f) => f.id !== pais)}
           enquadramento="continente" faixaLat={MAPA_INTEIRO}
-          aliases={{}}
+          aliases={aliasesSemTipo(itens.map((i) => ({ id: i.id, nome: i.properties.name })))}
           onFim={(tempoMs: number, acertos: number, completo: boolean, valeTempo: boolean = true) => {
             registrarProgresso(chavePais(pais), 0, { acertos, total: itens.length, tempoMs, completo: completo && valeTempo })
             registrarPartida(`dom:estados:${pais}`, modo, { tempoMs, acertos, total: itens.length, completo, valeTempo })
@@ -222,6 +240,7 @@ export function DominioAmerica({ regiao, paises, onVoltar, onEua }: DominioAmeri
       <section className="dominio">
         <VoltarTopo onClick={() => setTela({ t: 'pais', pais })} />
         <h2>{TEXTOS.quizCidades}</h2>
+        {doPais.length > comCidades.length && <p className="dominio-aviso">{TEXTOS.semCidadesNaFonte(doPais.length - comCidades.length)}</p>}
         <GeoMap features={itens} contexto={paises.filter((f) => f.id !== pais)} enquadramento="continente" faixaLat={MAPA_INTEIRO} cores={cores} onClique={(id) => setTela({ t: 'niveis', pais, id })} />
         <div className="lista-botoes">
           {comCidades.map((e) => (
@@ -253,7 +272,7 @@ export function DominioAmerica({ regiao, paises, onVoltar, onEua }: DominioAmeri
         <div className="lista-botoes">
           {opcoes.map((o) => (
             <button key={o.pedido} type="button" onClick={() => setTela({ t: 'modo', pais, id, pedido: o.pedido })}>
-              {TEXTOS.nivelCidades(o.efetivo)} <small>— {progressoTexto(id, o.pedido)}</small>
+              {rotuloNivel(estado.cidades, o.efetivo)} <small>— {progressoTexto(id, o.pedido)}</small>
             </button>
           ))}
         </div>
@@ -269,7 +288,7 @@ export function DominioAmerica({ regiao, paises, onVoltar, onEua }: DominioAmeri
       <section className="dominio">
         <VoltarTopo onClick={() => setTela({ t: 'niveis', pais, id })} />
         <h2>
-          {nomeDe(id)} · {TEXTOS.nivelCidades(Math.min(pedido, estado.cidades.length))}
+          {nomeDe(id)} · {rotuloNivel(estado.cidades, Math.min(pedido, estado.cidades.length))}
         </h2>
         <p>{TEXTOS.escolhaModo}</p>
         <div className="lista-botoes">
@@ -316,7 +335,7 @@ export function DominioAmerica({ regiao, paises, onVoltar, onEua }: DominioAmeri
           pontos={pontos}
           contorno={contorno}
           contexto={vizinhos}
-          aliases={aliasesCidades(pontos)}
+          aliases={{ ...aliasesCidades(pontos), ...Object.fromEntries(cidades.flatMap((c) => (c.a ? [[c.a, c.nome]] : []))) }}
           aoItem={aoCidade}
           onFim={aoFim}
         />

@@ -1,15 +1,13 @@
 import { describe, expect, it } from 'vitest'
-import { aliasesCidades, fracaoDominio, opcoesNivel, variantesCidade } from './dominio'
+import { aliasesCidades, fracaoDominio, opcoesNivel, variantesCidade, aliasesSemTipo } from './dominio'
 import { indiceNomes, normalizar } from './typeMode'
 
 describe('opcoesNivel', () => {
+  it('menos de 10 cidades vira um nível só, com todas', () => {
+    expect(opcoesNivel(8)).toEqual([{ pedido: 10, efetivo: 8, ajustado: true }])
+  })
   it('ajusta níveis acima do número de cidades e avisa', () => {
-    expect(opcoesNivel(8)).toEqual([
-      { pedido: 5, efetivo: 5, ajustado: false },
-      { pedido: 10, efetivo: 8, ajustado: true },
-      { pedido: 20, efetivo: 8, ajustado: true },
-      { pedido: 50, efetivo: 8, ajustado: true },
-    ])
+    expect(opcoesNivel(12).map((o) => o.efetivo)).toEqual([5, 10, 12, 12])
   })
 })
 
@@ -31,5 +29,12 @@ describe('variantes de cidade', () => {
     expect(indice.get(normalizar('st louis'))).toBe('a')
     expect(indice.get(normalizar('Ft. Worth'))).toBe('b')
     expect(variantesCidade('Santa Fe')).toEqual(['Santa Fe'])
+  })
+})
+
+describe('aliasesSemTipo', () => {
+  it('aceita sem o tipo só quando não fica ambíguo', () => {
+    const itens = [{ id: 'a', nome: 'Santa Maria Parish' }, { id: 'b', nome: 'Centro' }, { id: 'c', nome: 'Centro Province' }]
+    expect(aliasesSemTipo(itens)).toEqual({ 'Santa Maria': 'a' })
   })
 })
