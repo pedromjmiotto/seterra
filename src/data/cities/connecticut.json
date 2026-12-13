@@ -248,6 +248,166 @@
       "lat": 41.27107,
       "lon": -72.354585,
       "ano": 2024
+    },
+    {
+      "posicao": 31,
+      "nome": "North Stamford",
+      "populacao": 121230,
+      "lat": 41.13815,
+      "lon": -73.54346,
+      "ano": 2024
+    },
+    {
+      "posicao": 32,
+      "nome": "East Norwalk",
+      "populacao": 84530,
+      "lat": 41.10565,
+      "lon": -73.39845,
+      "ano": 2024
+    },
+    {
+      "posicao": 33,
+      "nome": "West Hartford",
+      "populacao": 63268,
+      "lat": 41.76204,
+      "lon": -72.74204,
+      "ano": 2024
+    },
+    {
+      "posicao": 34,
+      "nome": "Hamden",
+      "populacao": 59847,
+      "lat": 41.39593,
+      "lon": -72.89677,
+      "ano": 2024
+    },
+    {
+      "posicao": 35,
+      "nome": "Fairfield",
+      "populacao": 59052,
+      "lat": 41.14121,
+      "lon": -73.26373,
+      "ano": 2024
+    },
+    {
+      "posicao": 36,
+      "nome": "Milford",
+      "populacao": 52759,
+      "lat": 41.22232,
+      "lon": -73.0565,
+      "ano": 2024
+    },
+    {
+      "posicao": 37,
+      "nome": "Stratford",
+      "populacao": 51384,
+      "lat": 41.18454,
+      "lon": -73.13317,
+      "ano": 2024
+    },
+    {
+      "posicao": 38,
+      "nome": "City of Milford (balance)",
+      "populacao": 51271,
+      "lat": 41.22374,
+      "lon": -73.06164,
+      "ano": 2024
+    },
+    {
+      "posicao": 39,
+      "nome": "East Hartford",
+      "populacao": 51252,
+      "lat": 41.78232,
+      "lon": -72.61203,
+      "ano": 2024
+    },
+    {
+      "posicao": 40,
+      "nome": "Enfield",
+      "populacao": 45212,
+      "lat": 41.97621,
+      "lon": -72.59176,
+      "ano": 2024
+    },
+    {
+      "posicao": 41,
+      "nome": "Southington",
+      "populacao": 43501,
+      "lat": 41.59649,
+      "lon": -72.8776,
+      "ano": 2024
+    },
+    {
+      "posicao": 42,
+      "nome": "Trumbull",
+      "populacao": 36018,
+      "lat": 41.24287,
+      "lon": -73.20067,
+      "ano": 2024
+    },
+    {
+      "posicao": 43,
+      "nome": "West Torrington",
+      "populacao": 36000,
+      "lat": 41.81843,
+      "lon": -73.14372,
+      "ano": 2024
+    },
+    {
+      "posicao": 44,
+      "nome": "Glastonbury",
+      "populacao": 31876,
+      "lat": 41.71232,
+      "lon": -72.60815,
+      "ano": 2024
+    },
+    {
+      "posicao": 45,
+      "nome": "Manchester",
+      "populacao": 30577,
+      "lat": 41.77593,
+      "lon": -72.52148,
+      "ano": 2024
+    },
+    {
+      "posicao": 46,
+      "nome": "Newington",
+      "populacao": 30562,
+      "lat": 41.69788,
+      "lon": -72.72371,
+      "ano": 2024
+    },
+    {
+      "posicao": 47,
+      "nome": "Cheshire",
+      "populacao": 29443,
+      "lat": 41.49899,
+      "lon": -72.90066,
+      "ano": 2024
+    },
+    {
+      "posicao": 48,
+      "nome": "Branford",
+      "populacao": 29438,
+      "lat": 41.27954,
+      "lon": -72.8151,
+      "ano": 2024
+    },
+    {
+      "posicao": 49,
+      "nome": "East Haven",
+      "populacao": 29257,
+      "lat": 41.27621,
+      "lon": -72.86843,
+      "ano": 2024
+    },
+    {
+      "posicao": 50,
+      "nome": "Windsor",
+      "populacao": 28778,
+      "lat": 41.8526,
+      "lon": -72.6437,
+      "ano": 2024
     }
   ]
 }

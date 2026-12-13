@@ -176,3 +176,9 @@ Pendências de dados do mundo (ver `REVISAO_MUNDO.md`):
 - Mesmas fontes da América: Natural Earth 10m admin-1 (domínio público) e GeoNames cities500 (CC BY 4.0), por `scripts/build-estados-america.mjs`. `topojson-server` (ISC, devDependency) une os polígonos.
 - Europa: França, Itália, Espanha, Reino Unido, Irlanda, Eslovênia, Letônia, Malta, Macedônia do Norte e Kosovo agrupados pelo campo `region` (nomes sem tradução). Territórios distantes ficam de fora. Vaticano e Mônaco não têm unidades para um quiz.
 - A fonte atribui a Crimeia à Rússia; o GeoNames atribui as cidades à Ucrânia, então a Crimeia não tem quiz de cidades.
+
+## 50 cidades por estado e Domínio Ásia, África e Oceania (0.25.0)
+- `src/data/source/geonames-extra.txt`: localidades dos arquivos completos por país do GeoNames (https://download.geonames.org/export/dump/, CC BY 4.0, baixados em 2026-12-13), só as que completam as 50 de cada estado. Gerado por `scripts/build-cidades-extra.mjs`.
+- Onde ainda há menos de 50, o GeoNames não tem mais localidades dentro do polígono; nada foi preenchido de memória.
+- Muitas não têm população na fonte; a ordem entre elas é por sede administrativa e quantidade de nomes alternativos.
+- Agrupados por região (campo `region`): além dos europeus, Filipinas, Tailândia, Azerbaijão e Uganda.

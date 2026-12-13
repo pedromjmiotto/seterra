@@ -191,6 +191,222 @@
       "lat": 44.910939,
       "lon": -67.009163,
       "ano": 2024
+    },
+    {
+      "posicao": 24,
+      "nome": "West Scarborough",
+      "populacao": 27706,
+      "lat": 43.57036,
+      "lon": -70.38783,
+      "ano": 2024
+    },
+    {
+      "posicao": 25,
+      "nome": "South Portland Gardens",
+      "populacao": 23893,
+      "lat": 43.63897,
+      "lon": -70.31533,
+      "ano": 2024
+    },
+    {
+      "posicao": 26,
+      "nome": "Brunswick",
+      "populacao": 15175,
+      "lat": 43.91452,
+      "lon": -69.96533,
+      "ano": 2024
+    },
+    {
+      "posicao": 27,
+      "nome": "Wells Beach Station",
+      "populacao": 10162,
+      "lat": 43.32397,
+      "lon": -70.59144,
+      "ano": 2024
+    },
+    {
+      "posicao": 28,
+      "nome": "Orono",
+      "populacao": 9474,
+      "lat": 44.88312,
+      "lon": -68.67198,
+      "ano": 2024
+    },
+    {
+      "posicao": 29,
+      "nome": "Lisbon",
+      "populacao": 9392,
+      "lat": 44.03146,
+      "lon": -70.1045,
+      "ano": 2024
+    },
+    {
+      "posicao": 30,
+      "nome": "North Bath",
+      "populacao": 9363,
+      "lat": 43.9348,
+      "lon": -69.81588,
+      "ano": 2024
+    },
+    {
+      "posicao": 31,
+      "nome": "Old Orchard Beach",
+      "populacao": 8624,
+      "lat": 43.51731,
+      "lon": -70.37755,
+      "ano": 2024
+    },
+    {
+      "posicao": 32,
+      "nome": "Buxton",
+      "populacao": 8136,
+      "lat": 43.63786,
+      "lon": -70.51894,
+      "ano": 2024
+    },
+    {
+      "posicao": 33,
+      "nome": "Winslow",
+      "populacao": 7794,
+      "lat": 44.54701,
+      "lon": -69.62116,
+      "ano": 2024
+    },
+    {
+      "posicao": 34,
+      "nome": "Waterboro",
+      "populacao": 7532,
+      "lat": 43.53564,
+      "lon": -70.71506,
+      "ano": 2024
+    },
+    {
+      "posicao": 35,
+      "nome": "South Berwick",
+      "populacao": 7480,
+      "lat": 43.23453,
+      "lon": -70.8095,
+      "ano": 2024
+    },
+    {
+      "posicao": 36,
+      "nome": "Gorham",
+      "populacao": 6882,
+      "lat": 43.67952,
+      "lon": -70.44422,
+      "ano": 2024
+    },
+    {
+      "posicao": 37,
+      "nome": "Eliot",
+      "populacao": 6528,
+      "lat": 43.15314,
+      "lon": -70.80006,
+      "ano": 2024
+    },
+    {
+      "posicao": 38,
+      "nome": "Skowhegan",
+      "populacao": 6297,
+      "lat": 44.76506,
+      "lon": -69.71922,
+      "ano": 2024
+    },
+    {
+      "posicao": 39,
+      "nome": "Topsham",
+      "populacao": 5931,
+      "lat": 43.92758,
+      "lon": -69.97588,
+      "ano": 2024
+    },
+    {
+      "posicao": 40,
+      "nome": "Yarmouth",
+      "populacao": 5869,
+      "lat": 43.80064,
+      "lon": -70.18672,
+      "ano": 2024
+    },
+    {
+      "posicao": 41,
+      "nome": "Turner",
+      "populacao": 5470,
+      "lat": 44.25646,
+      "lon": -70.25617,
+      "ano": 2024
+    },
+    {
+      "posicao": 42,
+      "nome": "Lebanon",
+      "populacao": 5446,
+      "lat": 43.39453,
+      "lon": -70.85089,
+      "ano": 2024
+    },
+    {
+      "posicao": 43,
+      "nome": "New Gloucester",
+      "populacao": 5389,
+      "lat": 43.96285,
+      "lon": -70.28255,
+      "ano": 2024
+    },
+    {
+      "posicao": 44,
+      "nome": "Poland",
+      "populacao": 5314,
+      "lat": 44.06063,
+      "lon": -70.39367,
+      "ano": 2024
+    },
+    {
+      "posicao": 45,
+      "nome": "Kennebunk",
+      "populacao": 5214,
+      "lat": 43.38397,
+      "lon": -70.54478,
+      "ano": 2024
+    },
+    {
+      "posicao": 46,
+      "nome": "Paris",
+      "populacao": 5073,
+      "lat": 44.25979,
+      "lon": -70.50062,
+      "ano": 2024
+    },
+    {
+      "posicao": 47,
+      "nome": "Houlton",
+      "populacao": 5002,
+      "lat": 46.12616,
+      "lon": -67.8403,
+      "ano": 2024
+    },
+    {
+      "posicao": 48,
+      "nome": "Jay",
+      "populacao": 4988,
+      "lat": 44.50395,
+      "lon": -70.21617,
+      "ano": 2024
+    },
+    {
+      "posicao": 49,
+      "nome": "Hermon",
+      "populacao": 4909,
+      "lat": 44.81007,
+      "lon": -68.91337,
+      "ano": 2024
+    },
+    {
+      "posicao": 50,
+      "nome": "North Windham",
+      "populacao": 4904,
+      "lat": 43.83424,
+      "lon": -70.43839,
+      "ano": 2024
     }
   ]
 }

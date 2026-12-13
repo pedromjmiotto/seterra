@@ -319,6 +319,94 @@
       "lat": 42.987414,
       "lon": -72.655889,
       "ano": 2024
+    },
+    {
+      "posicao": 40,
+      "nome": "Colchester",
+      "populacao": 16986,
+      "lat": 44.54394,
+      "lon": -73.14791,
+      "ano": 2024
+    },
+    {
+      "posicao": 41,
+      "nome": "Hartford",
+      "populacao": 9779,
+      "lat": 43.66063,
+      "lon": -72.33842,
+      "ano": 2024
+    },
+    {
+      "posicao": 42,
+      "nome": "Bennington",
+      "populacao": 9074,
+      "lat": 42.87813,
+      "lon": -73.19677,
+      "ano": 2024
+    },
+    {
+      "posicao": 43,
+      "nome": "Williston",
+      "populacao": 8314,
+      "lat": 44.43755,
+      "lon": -73.06818,
+      "ano": 2024
+    },
+    {
+      "posicao": 44,
+      "nome": "St Johnsbury",
+      "populacao": 7571,
+      "lat": 44.42526,
+      "lon": -72.01512,
+      "ano": 2024
+    },
+    {
+      "posicao": 45,
+      "nome": "Brattleboro",
+      "populacao": 7414,
+      "lat": 42.85092,
+      "lon": -72.55787,
+      "ano": 2024
+    },
+    {
+      "posicao": 46,
+      "nome": "Saint Albans",
+      "populacao": 6918,
+      "lat": 44.81088,
+      "lon": -73.08319,
+      "ano": 2024
+    },
+    {
+      "posicao": 47,
+      "nome": "Middlebury (village)",
+      "populacao": 6588,
+      "lat": 44.01553,
+      "lon": -73.16937,
+      "ano": 2024
+    },
+    {
+      "posicao": 48,
+      "nome": "Saint Johnsbury",
+      "populacao": 6193,
+      "lat": 44.41922,
+      "lon": -72.01509,
+      "ano": 2024
+    },
+    {
+      "posicao": 49,
+      "nome": "Morristown",
+      "populacao": 5653,
+      "lat": 44.55727,
+      "lon": -72.62373,
+      "ano": 2024
+    },
+    {
+      "posicao": 50,
+      "nome": "Lyndon",
+      "populacao": 5496,
+      "lat": 44.51422,
+      "lon": -72.01093,
+      "ano": 2024
     }
   ]
 }

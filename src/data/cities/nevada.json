@@ -160,6 +160,254 @@
       "lat": 37.645755,
       "lon": -114.492926,
       "ano": 2024
+    },
+    {
+      "posicao": 20,
+      "nome": "Paradise",
+      "populacao": 223167,
+      "lat": 36.09719,
+      "lon": -115.14666,
+      "ano": 2024
+    },
+    {
+      "posicao": 21,
+      "nome": "Sunrise Manor",
+      "populacao": 189372,
+      "lat": 36.21108,
+      "lon": -115.07306,
+      "ano": 2024
+    },
+    {
+      "posicao": 22,
+      "nome": "Spring Valley",
+      "populacao": 178395,
+      "lat": 36.10803,
+      "lon": -115.245,
+      "ano": 2024
+    },
+    {
+      "posicao": 23,
+      "nome": "Enterprise",
+      "populacao": 108481,
+      "lat": 36.02525,
+      "lon": -115.24194,
+      "ano": 2024
+    },
+    {
+      "posicao": 24,
+      "nome": "Whitney",
+      "populacao": 38585,
+      "lat": 36.09831,
+      "lon": -115.0363,
+      "ano": 2024
+    },
+    {
+      "posicao": 25,
+      "nome": "Pahrump",
+      "populacao": 36441,
+      "lat": 36.20829,
+      "lon": -115.98391,
+      "ano": 2024
+    },
+    {
+      "posicao": 26,
+      "nome": "Winchester",
+      "populacao": 27978,
+      "lat": 36.12997,
+      "lon": -115.11889,
+      "ano": 2024
+    },
+    {
+      "posicao": 27,
+      "nome": "Summerlin South",
+      "populacao": 24085,
+      "lat": 36.11708,
+      "lon": -115.33001,
+      "ano": 2024
+    },
+    {
+      "posicao": 28,
+      "nome": "Sun Valley",
+      "populacao": 19299,
+      "lat": 39.5963,
+      "lon": -119.77602,
+      "ano": 2024
+    },
+    {
+      "posicao": 29,
+      "nome": "Spanish Springs",
+      "populacao": 15064,
+      "lat": 39.64908,
+      "lon": -119.70741,
+      "ano": 2024
+    },
+    {
+      "posicao": 30,
+      "nome": "Spring Creek",
+      "populacao": 12361,
+      "lat": 40.72659,
+      "lon": -115.5859,
+      "ano": 2024
+    },
+    {
+      "posicao": 31,
+      "nome": "Gardnerville Ranchos",
+      "populacao": 11312,
+      "lat": 38.88824,
+      "lon": -119.74129,
+      "ano": 2024
+    },
+    {
+      "posicao": 32,
+      "nome": "Dayton",
+      "populacao": 8964,
+      "lat": 39.23714,
+      "lon": -119.59295,
+      "ano": 2024
+    },
+    {
+      "posicao": 33,
+      "nome": "Incline Village",
+      "populacao": 8777,
+      "lat": 39.2513,
+      "lon": -119.97297,
+      "ano": 2024
+    },
+    {
+      "posicao": 34,
+      "nome": "Cold Springs",
+      "populacao": 8544,
+      "lat": 39.68019,
+      "lon": -119.97659,
+      "ano": 2024
+    },
+    {
+      "posicao": 35,
+      "nome": "Moapa Valley",
+      "populacao": 6924,
+      "lat": 36.58053,
+      "lon": -114.47026,
+      "ano": 2024
+    },
+    {
+      "posicao": 36,
+      "nome": "Johnson Lane",
+      "populacao": 6490,
+      "lat": 39.04796,
+      "lon": -119.72212,
+      "ano": 2024
+    },
+    {
+      "posicao": 37,
+      "nome": "Gardnerville",
+      "populacao": 5656,
+      "lat": 38.9413,
+      "lon": -119.74962,
+      "ano": 2024
+    },
+    {
+      "posicao": 38,
+      "nome": "Indian Hills",
+      "populacao": 5627,
+      "lat": 39.08602,
+      "lon": -119.78407,
+      "ano": 2024
+    },
+    {
+      "posicao": 39,
+      "nome": "Silver Springs",
+      "populacao": 5296,
+      "lat": 39.41547,
+      "lon": -119.22461,
+      "ano": 2024
+    },
+    {
+      "posicao": 40,
+      "nome": "Lemmon Valley",
+      "populacao": 5040,
+      "lat": 39.63602,
+      "lon": -119.84325,
+      "ano": 2024
+    },
+    {
+      "posicao": 41,
+      "nome": "Battle Mountain",
+      "populacao": 3635,
+      "lat": 40.64213,
+      "lon": -116.93427,
+      "ano": 2024
+    },
+    {
+      "posicao": 42,
+      "nome": "Hawthorne",
+      "populacao": 3269,
+      "lat": 38.52464,
+      "lon": -118.62458,
+      "ano": 2024
+    },
+    {
+      "posicao": 43,
+      "nome": "Nellis Air Force Base",
+      "populacao": 3187,
+      "lat": 36.24607,
+      "lon": -115.05721,
+      "ano": 2024
+    },
+    {
+      "posicao": 44,
+      "nome": "Minden",
+      "populacao": 3001,
+      "lat": 38.95407,
+      "lon": -119.76573,
+      "ano": 2024
+    },
+    {
+      "posicao": 45,
+      "nome": "Tonopah",
+      "populacao": 2478,
+      "lat": 38.06716,
+      "lon": -117.23008,
+      "ano": 2024
+    },
+    {
+      "posicao": 46,
+      "nome": "Kingsbury",
+      "populacao": 2152,
+      "lat": 38.97713,
+      "lon": -119.90685,
+      "ano": 2024
+    },
+    {
+      "posicao": 47,
+      "nome": "Sandy Valley",
+      "populacao": 2051,
+      "lat": 35.81692,
+      "lon": -115.63223,
+      "ano": 2024
+    },
+    {
+      "posicao": 48,
+      "nome": "Stagecoach",
+      "populacao": 1874,
+      "lat": 39.3738,
+      "lon": -119.37406,
+      "ano": 2024
+    },
+    {
+      "posicao": 49,
+      "nome": "Smith Valley",
+      "populacao": 1603,
+      "lat": 38.78421,
+      "lon": -119.34425,
+      "ano": 2024
+    },
+    {
+      "posicao": 50,
+      "nome": "Golden Valley",
+      "populacao": 1556,
+      "lat": 39.61547,
+      "lon": -119.82658,
+      "ano": 2024
     }
   ]
 }

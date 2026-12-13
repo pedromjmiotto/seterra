@@ -65,6 +65,18 @@ for (const [fips, lista] of porEstado) {
   writeFileSync(`${SAIDA}/${slug(nomeEstado)}.json`, JSON.stringify({ estado: nomeEstado, fips, fonte: { gazetteer: 'GeoNames cities500', populacao: 'GeoNames', ano: ANO, licenca: 'CC BY 4.0' }, cidades }, null, 2) + '\n')
 }
 
+// Estados com menos de 50 municípios: completa com localidades do GeoNames (scripts/build-cidades-extra.mjs).
+const extras = readFileSync('src/data/source/geonames-extra.txt', 'utf8').trim().split('\n').map((l) => l.split('\t'))
+for (const [fips] of porEstado) {
+  const arq = `${SAIDA}/${slug(estados.get(fips))}.json`
+  const dado = JSON.parse(readFileSync(arq, 'utf8'))
+  for (const [id, nome, lat, lon, pop] of extras) {
+    if (id !== fips || dado.cidades.length >= TOP || dado.cidades.some((c) => c.nome === nome)) continue
+    dado.cidades.push({ posicao: dado.cidades.length + 1, nome, populacao: +pop, lat: +lat, lon: +lon, ano: ANO })
+  }
+  writeFileSync(arq, JSON.stringify(dado, null, 2) + '\n')
+}
+
 console.log('Cidades especiais para conferir:')
 for (const l of conferir) console.log('  ' + l)
 console.log(`Lugares sem estimativa (excluídos): ${semPop.length}`)

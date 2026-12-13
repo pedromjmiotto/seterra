@@ -1,10 +1,10 @@
 // Gera src/data/estadosAmerica.json: estados/províncias (Natural Earth 10m admin-1, domínio público) dos países da
-// América (sem os EUA, que têm o modo próprio) e Europa. Os arquivos mantêm "America" no nome.
+// Todos os continentes (sem os EUA, que têm o modo próprio). Os arquivos mantêm "America" no nome.
 // Na Europa ficam só as unidades no continente e ilhas próximas; países com muitas unidades são agrupados por região.
 // Cidades: GeoNames cities500 (CC BY 4.0, ver DATA_SOURCES.md). Cada cidade vai ao estado que a contém
 // (ponto dentro do polígono); ficam as 50 mais populosas de cada estado. Estados sem nenhuma cidade na fonte continuam
 // na lista (cidades vazias), para o quiz dos estados do país ter todos.
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { geoCentroid, geoContains } from 'd3-geo'
 import { topology } from 'topojson-server'
 import { merge } from 'topojson-client'
@@ -21,9 +21,18 @@ const mundo = JSON.parse(readFileSync('src/data/world.json', 'utf8'))
 const america = mundo.find((c) => c.continente === 'Américas').subregioes.flatMap((s) => s.paises).filter((p) => p.alpha2 !== 'US')
 const europa = mundo.find((c) => c.continente === 'Europa').subregioes.flatMap((s) => s.paises)
 const EUROPA = new Set(europa.map((p) => p.alpha2))
-const paises = [...america, ...europa]
+const outros = mundo.filter((c) => ['Ásia', 'África', 'Oceania'].includes(c.continente)).flatMap((c) => c.subregioes.flatMap((s) => s.paises))
+const paises = [...america, ...europa, ...outros]
+const AMERICA = new Set(america.map((p) => p.alpha2))
+// Cidades que completam as 50 (scripts/build-cidades-extra.mjs).
+const extras = new Map()
+if (existsSync(`${SRC}/geonames-extra.txt`))
+  for (const l of readFileSync(`${SRC}/geonames-extra.txt`, 'utf8').trim().split('\n')) {
+    const [id, nome, lat, lon, pop] = l.split('\t')
+    extras.set(id, [...(extras.get(id) ?? []), { nome, lat: Number(lat), lon: Number(lon), pop: Number(pop) }])
+  }
 // Campo 'region' do Natural Earth vira a unidade do quiz (senão seriam de dezenas a centenas de municípios).
-const POR_REGIAO = new Set(['FR', 'IT', 'ES', 'GB', 'IE', 'SI', 'LV', 'MT', 'MK', 'XK'])
+const POR_REGIAO = new Set(['FR', 'IT', 'ES', 'GB', 'IE', 'SI', 'LV', 'MT', 'MK', 'XK', 'PH', 'TH', 'AZ', 'UG'])
 const naEuropa = (f) => {
   const [lon, lat] = geoCentroid(f)
   return lat > 27 && lat < 82 && lon > -32
@@ -56,7 +65,7 @@ const nomes = new Map()
 for (const p of paises) {
   let dos = estados.filter((f) => f.properties.iso_a2 === p.alpha2 && f.properties.name)
   if (EUROPA.has(p.alpha2)) dos = dos.filter(naEuropa)
-  if (EUROPA.has(p.alpha2)) dos = agrupar(dos, POR_REGIAO.has(p.alpha2))
+  if (!AMERICA.has(p.alpha2)) dos = agrupar(dos, POR_REGIAO.has(p.alpha2))
   const doPais = cidades.filter((c) => c.pais === p.alpha2).sort((a, b) => b.pop - a.pop)
   const lista = []
   for (const e of dos) {
@@ -66,6 +75,7 @@ for (const p of paises) {
       .filter((c, i, a) => a.findIndex((x) => x.nome === c.nome) === i)
       .slice(0, 50)
       .map((c) => ({ nome: c.nome, lat: c.lat, lon: c.lon, pop: c.pop }))
+    for (const c of extras.get(e.properties.adm1_code) ?? []) if (cs.length < 50 && !cs.some((x) => x.nome === c.nome)) cs.push(c)
     const pr = e.properties
     nomes.set(pr.adm1_code, { pt: traduzido(pr.name_pt, pr.name), es: traduzido(pr.name_es, pr.name), en: traduzido(pr.name_en, pr.name) })
     lista.push({ id: pr.adm1_code, nome: pr.name, cidades: cs, geo: arredondar({ type: 'Feature', geometry: e.geometry, properties: {} }) })

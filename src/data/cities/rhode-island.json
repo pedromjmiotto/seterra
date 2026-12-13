@@ -71,6 +71,342 @@
       "lat": 41.890064,
       "lon": -71.393481,
       "ano": 2024
+    },
+    {
+      "posicao": 9,
+      "nome": "Coventry",
+      "populacao": 35525,
+      "lat": 41.7001,
+      "lon": -71.68284,
+      "ano": 2024
+    },
+    {
+      "posicao": 10,
+      "nome": "Cumberland",
+      "populacao": 34843,
+      "lat": 41.96677,
+      "lon": -71.43284,
+      "ano": 2024
+    },
+    {
+      "posicao": 11,
+      "nome": "North Providence",
+      "populacao": 33835,
+      "lat": 41.8501,
+      "lon": -71.46617,
+      "ano": 2024
+    },
+    {
+      "posicao": 12,
+      "nome": "South Kingstown",
+      "populacao": 30826,
+      "lat": 41.44718,
+      "lon": -71.52494,
+      "ano": 2024
+    },
+    {
+      "posicao": 13,
+      "nome": "West Warwick",
+      "populacao": 30146,
+      "lat": 41.69689,
+      "lon": -71.52194,
+      "ano": 2024
+    },
+    {
+      "posicao": 14,
+      "nome": "Johnston",
+      "populacao": 29247,
+      "lat": 41.82186,
+      "lon": -71.50675,
+      "ano": 2024
+    },
+    {
+      "posicao": 15,
+      "nome": "North Kingstown",
+      "populacao": 28042,
+      "lat": 41.5501,
+      "lon": -71.46617,
+      "ano": 2024
+    },
+    {
+      "posicao": 16,
+      "nome": "Bristol",
+      "populacao": 22795,
+      "lat": 41.67705,
+      "lon": -71.26616,
+      "ano": 2024
+    },
+    {
+      "posicao": 17,
+      "nome": "Smithfield",
+      "populacao": 21872,
+      "lat": 41.92204,
+      "lon": -71.54951,
+      "ano": 2024
+    },
+    {
+      "posicao": 18,
+      "nome": "Lincoln",
+      "populacao": 21670,
+      "lat": 41.92111,
+      "lon": -71.435,
+      "ano": 2024
+    },
+    {
+      "posicao": 19,
+      "nome": "Westerly",
+      "populacao": 17936,
+      "lat": 41.3776,
+      "lon": -71.82729,
+      "ano": 2024
+    },
+    {
+      "posicao": 20,
+      "nome": "Portsmouth",
+      "populacao": 17756,
+      "lat": 41.60232,
+      "lon": -71.25033,
+      "ano": 2024
+    },
+    {
+      "posicao": 21,
+      "nome": "Middletown",
+      "populacao": 17303,
+      "lat": 41.54566,
+      "lon": -71.29144,
+      "ano": 2024
+    },
+    {
+      "posicao": 22,
+      "nome": "Barrington",
+      "populacao": 16669,
+      "lat": 41.74066,
+      "lon": -71.30866,
+      "ano": 2024
+    },
+    {
+      "posicao": 23,
+      "nome": "Narragansett",
+      "populacao": 15868,
+      "lat": 41.4501,
+      "lon": -71.4495,
+      "ano": 2024
+    },
+    {
+      "posicao": 24,
+      "nome": "East Greenwich",
+      "populacao": 13682,
+      "lat": 41.66038,
+      "lon": -71.45589,
+      "ano": 2024
+    },
+    {
+      "posicao": 25,
+      "nome": "Newport East",
+      "populacao": 11769,
+      "lat": 41.51579,
+      "lon": -71.28752,
+      "ano": 2024
+    },
+    {
+      "posicao": 26,
+      "nome": "Valley Falls",
+      "populacao": 11547,
+      "lat": 41.90677,
+      "lon": -71.39061,
+      "ano": 2024
+    },
+    {
+      "posicao": 27,
+      "nome": "Warren",
+      "populacao": 11280,
+      "lat": 41.73038,
+      "lon": -71.28255,
+      "ano": 2024
+    },
+    {
+      "posicao": 28,
+      "nome": "North Smithfield",
+      "populacao": 11212,
+      "lat": 41.96677,
+      "lon": -71.54951,
+      "ano": 2024
+    },
+    {
+      "posicao": 29,
+      "nome": "North Scituate",
+      "populacao": 11171,
+      "lat": 41.83177,
+      "lon": -71.58729,
+      "ano": 2024
+    },
+    {
+      "posicao": 30,
+      "nome": "Greenville",
+      "populacao": 8658,
+      "lat": 41.87121,
+      "lon": -71.55201,
+      "ano": 2024
+    },
+    {
+      "posicao": 31,
+      "nome": "Wakefield-Peacedale",
+      "populacao": 8487,
+      "lat": 41.44606,
+      "lon": -71.5004,
+      "ano": 2024
+    },
+    {
+      "posicao": 32,
+      "nome": "Charlestown",
+      "populacao": 8421,
+      "lat": 41.38316,
+      "lon": -71.64173,
+      "ano": 2024
+    },
+    {
+      "posicao": 33,
+      "nome": "Hopkinton",
+      "populacao": 8261,
+      "lat": 41.46121,
+      "lon": -71.77757,
+      "ano": 2024
+    },
+    {
+      "posicao": 34,
+      "nome": "Cumberland Hill",
+      "populacao": 7934,
+      "lat": 41.97454,
+      "lon": -71.467,
+      "ano": 2024
+    },
+    {
+      "posicao": 35,
+      "nome": "Kingston",
+      "populacao": 6974,
+      "lat": 41.48038,
+      "lon": -71.52256,
+      "ano": 2024
+    },
+    {
+      "posicao": 36,
+      "nome": "Exeter",
+      "populacao": 6426,
+      "lat": 41.5776,
+      "lon": -71.53756,
+      "ano": 2024
+    },
+    {
+      "posicao": 37,
+      "nome": "West Greenwich",
+      "populacao": 6135,
+      "lat": 41.637,
+      "lon": -71.66004,
+      "ano": 2024
+    },
+    {
+      "posicao": 38,
+      "nome": "Jamestown",
+      "populacao": 5755,
+      "lat": 41.49705,
+      "lon": -71.36728,
+      "ano": 2024
+    },
+    {
+      "posicao": 39,
+      "nome": "Foster",
+      "populacao": 4598,
+      "lat": 41.85371,
+      "lon": -71.75812,
+      "ano": 2024
+    },
+    {
+      "posicao": 40,
+      "nome": "Pascoag",
+      "populacao": 4577,
+      "lat": 41.95565,
+      "lon": -71.70229,
+      "ano": 2024
+    },
+    {
+      "posicao": 41,
+      "nome": "Narragansett Pier",
+      "populacao": 3409,
+      "lat": 41.43232,
+      "lon": -71.45644,
+      "ano": 2024
+    },
+    {
+      "posicao": 42,
+      "nome": "Chepachet",
+      "populacao": 1675,
+      "lat": 41.9151,
+      "lon": -71.67146,
+      "ano": 2024
+    },
+    {
+      "posicao": 43,
+      "nome": "Hope Valley",
+      "populacao": 1612,
+      "lat": 41.5076,
+      "lon": -71.71618,
+      "ano": 2024
+    },
+    {
+      "posicao": 44,
+      "nome": "Harrisville",
+      "populacao": 1605,
+      "lat": 41.96565,
+      "lon": -71.67451,
+      "ano": 2024
+    },
+    {
+      "posicao": 45,
+      "nome": "Ashaway",
+      "populacao": 1485,
+      "lat": 41.42343,
+      "lon": -71.78562,
+      "ano": 2024
+    },
+    {
+      "posicao": 46,
+      "nome": "Bradford",
+      "populacao": 1406,
+      "lat": 41.39899,
+      "lon": -71.73701,
+      "ano": 2024
+    },
+    {
+      "posicao": 47,
+      "nome": "New Shoreham",
+      "populacao": 1047,
+      "lat": 41.17233,
+      "lon": -71.55783,
+      "ano": 2024
+    },
+    {
+      "posicao": 48,
+      "nome": "Harmony",
+      "populacao": 985,
+      "lat": 41.88788,
+      "lon": -71.59673,
+      "ano": 2024
+    },
+    {
+      "posicao": 49,
+      "nome": "Carolina",
+      "populacao": 970,
+      "lat": 41.45704,
+      "lon": -71.6634,
+      "ano": 2024
+    },
+    {
+      "posicao": 50,
+      "nome": "Greene",
+      "populacao": 888,
+      "lat": 41.69121,
+      "lon": -71.7459,
+      "ano": 2024
     }
   ]
 }

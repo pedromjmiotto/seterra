@@ -111,6 +111,302 @@
       "lat": 43.453915,
       "lon": -71.669893,
       "ano": 2024
+    },
+    {
+      "posicao": 14,
+      "nome": "East Concord",
+      "populacao": 42605,
+      "lat": 43.24202,
+      "lon": -71.53813,
+      "ano": 2024
+    },
+    {
+      "posicao": 15,
+      "nome": "Derry Village",
+      "populacao": 34539,
+      "lat": 42.89175,
+      "lon": -71.31201,
+      "ano": 2024
+    },
+    {
+      "posicao": 16,
+      "nome": "Salem",
+      "populacao": 29549,
+      "lat": 42.78842,
+      "lon": -71.20089,
+      "ano": 2024
+    },
+    {
+      "posicao": 17,
+      "nome": "Merrimack",
+      "populacao": 26726,
+      "lat": 42.86509,
+      "lon": -71.4934,
+      "ano": 2024
+    },
+    {
+      "posicao": 18,
+      "nome": "Derry",
+      "populacao": 22015,
+      "lat": 42.88064,
+      "lon": -71.32729,
+      "ano": 2024
+    },
+    {
+      "posicao": 19,
+      "nome": "Bedford",
+      "populacao": 21188,
+      "lat": 42.94647,
+      "lon": -71.5159,
+      "ano": 2024
+    },
+    {
+      "posicao": 20,
+      "nome": "Windham",
+      "populacao": 13091,
+      "lat": 42.80064,
+      "lon": -71.30423,
+      "ano": 2024
+    },
+    {
+      "posicao": 21,
+      "nome": "Pelham",
+      "populacao": 12676,
+      "lat": 42.73453,
+      "lon": -71.32451,
+      "ano": 2024
+    },
+    {
+      "posicao": 22,
+      "nome": "Londonderry",
+      "populacao": 11037,
+      "lat": 42.86509,
+      "lon": -71.37395,
+      "ano": 2024
+    },
+    {
+      "posicao": 23,
+      "nome": "Durham",
+      "populacao": 10345,
+      "lat": 43.13397,
+      "lon": -70.92645,
+      "ano": 2024
+    },
+    {
+      "posicao": 24,
+      "nome": "Hampton",
+      "populacao": 9656,
+      "lat": 42.93759,
+      "lon": -70.83894,
+      "ano": 2024
+    },
+    {
+      "posicao": 25,
+      "nome": "Exeter",
+      "populacao": 9242,
+      "lat": 42.98148,
+      "lon": -70.94783,
+      "ano": 2024
+    },
+    {
+      "posicao": 26,
+      "nome": "Milford",
+      "populacao": 8835,
+      "lat": 42.83536,
+      "lon": -71.64896,
+      "ano": 2024
+    },
+    {
+      "posicao": 27,
+      "nome": "Seabrook",
+      "populacao": 8679,
+      "lat": 42.89481,
+      "lon": -70.87116,
+      "ano": 2024
+    },
+    {
+      "posicao": 28,
+      "nome": "Hampstead",
+      "populacao": 8650,
+      "lat": 42.87453,
+      "lon": -71.18117,
+      "ano": 2024
+    },
+    {
+      "posicao": 29,
+      "nome": "Hanover",
+      "populacao": 8636,
+      "lat": 43.70229,
+      "lon": -72.28954,
+      "ano": 2024
+    },
+    {
+      "posicao": 30,
+      "nome": "Weare",
+      "populacao": 8583,
+      "lat": 43.0948,
+      "lon": -71.73063,
+      "ano": 2024
+    },
+    {
+      "posicao": 31,
+      "nome": "Barrington",
+      "populacao": 8417,
+      "lat": 43.22286,
+      "lon": -71.04701,
+      "ano": 2024
+    },
+    {
+      "posicao": 32,
+      "nome": "Bow Bog",
+      "populacao": 8381,
+      "lat": 43.12064,
+      "lon": -71.51146,
+      "ano": 2024
+    },
+    {
+      "posicao": 33,
+      "nome": "Litchfield",
+      "populacao": 8307,
+      "lat": 42.84425,
+      "lon": -71.47979,
+      "ano": 2024
+    },
+    {
+      "posicao": 34,
+      "nome": "Plaistow",
+      "populacao": 7885,
+      "lat": 42.83648,
+      "lon": -71.09478,
+      "ano": 2024
+    },
+    {
+      "posicao": 35,
+      "nome": "Gilford",
+      "populacao": 7849,
+      "lat": 43.54758,
+      "lon": -71.40674,
+      "ano": 2024
+    },
+    {
+      "posicao": 36,
+      "nome": "Hollis",
+      "populacao": 7711,
+      "lat": 42.74314,
+      "lon": -71.59174,
+      "ano": 2024
+    },
+    {
+      "posicao": 37,
+      "nome": "Pembroke",
+      "populacao": 7461,
+      "lat": 43.14675,
+      "lon": -71.45757,
+      "ano": 2024
+    },
+    {
+      "posicao": 38,
+      "nome": "Hudson",
+      "populacao": 7336,
+      "lat": 42.76481,
+      "lon": -71.43979,
+      "ano": 2024
+    },
+    {
+      "posicao": 39,
+      "nome": "Swanzey",
+      "populacao": 7224,
+      "lat": 42.8698,
+      "lon": -72.28175,
+      "ano": 2024
+    },
+    {
+      "posicao": 40,
+      "nome": "Stratham Station",
+      "populacao": 6949,
+      "lat": 43.05287,
+      "lon": -70.89533,
+      "ano": 2024
+    },
+    {
+      "posicao": 41,
+      "nome": "Atkinson",
+      "populacao": 6782,
+      "lat": 42.83842,
+      "lon": -71.147,
+      "ano": 2024
+    },
+    {
+      "posicao": 42,
+      "nome": "Kingston",
+      "populacao": 6225,
+      "lat": 42.93648,
+      "lon": -71.05339,
+      "ano": 2024
+    },
+    {
+      "posicao": 43,
+      "nome": "Rindge",
+      "populacao": 6049,
+      "lat": 42.7512,
+      "lon": -72.0098,
+      "ano": 2024
+    },
+    {
+      "posicao": 44,
+      "nome": "Sandown",
+      "populacao": 5827,
+      "lat": 42.9287,
+      "lon": -71.18701,
+      "ano": 2024
+    },
+    {
+      "posicao": 45,
+      "nome": "Hopkinton",
+      "populacao": 5676,
+      "lat": 43.19147,
+      "lon": -71.67535,
+      "ano": 2024
+    },
+    {
+      "posicao": 46,
+      "nome": "South Hooksett",
+      "populacao": 5418,
+      "lat": 43.02647,
+      "lon": -71.43534,
+      "ano": 2024
+    },
+    {
+      "posicao": 47,
+      "nome": "Suncook",
+      "populacao": 5379,
+      "lat": 43.13064,
+      "lon": -71.45312,
+      "ano": 2024
+    },
+    {
+      "posicao": 48,
+      "nome": "Newmarket",
+      "populacao": 5297,
+      "lat": 43.08286,
+      "lon": -70.93506,
+      "ano": 2024
+    },
+    {
+      "posicao": 49,
+      "nome": "New Ipswich",
+      "populacao": 5283,
+      "lat": 42.74814,
+      "lon": -71.85424,
+      "ano": 2024
+    },
+    {
+      "posicao": 50,
+      "nome": "Rye",
+      "populacao": 5277,
+      "lat": 43.01342,
+      "lon": -70.77089,
+      "ano": 2024
     }
   ]
 }

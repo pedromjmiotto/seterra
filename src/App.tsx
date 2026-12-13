@@ -6,6 +6,7 @@ import { CONTINENTES, FAIXA_LAT_EUROPA, QUIZ_MUNDO, pontosDe, type QuizMundo } f
 // Ferramenta de desenvolvimento: não entra no app publicado.
 const PaginaDev = import.meta.env.DEV ? lazy(() => import('./dev/PaginaDev')) : null
 // Telas pesadas (dados de cidades e de estudo) carregam só quando abertas.
+import type { Regiao } from './dominio/DominioAmerica'
 const DominioAmerica = lazy(() => import('./dominio/DominioAmerica').then((m) => ({ default: m.DominioAmerica })))
 const DominioEua = lazy(() => import('./dominio/DominioEua').then((m) => ({ default: m.DominioEua })))
 const Perguntas = lazy(() => import('./perguntas/Perguntas').then((m) => ({ default: m.Perguntas })))
@@ -50,7 +51,7 @@ type Tela =
   | { tipo: 'inicio' }
   | { tipo: 'mundo' }
   | { tipo: 'dominio'; pai?: Tela }
-  | { tipo: 'dominioAmerica'; regiao: 'america' | 'europa' }
+  | { tipo: 'dominioAmerica'; regiao: Regiao }
   | { tipo: 'perguntas' }
   | { tipo: 'mapas' }
   | { tipo: 'treino' }
@@ -276,8 +277,11 @@ function Jogo() {
             </div>
           ) : (
             <div className="lista-botoes">
-              {botao(TEXTOS.dominioAmerica, () => setTela({ tipo: 'dominioAmerica', regiao: 'america' }), '🌎')}
-              {botao(TEXTOS.dominioEuropa, () => setTela({ tipo: 'dominioAmerica', regiao: 'europa' }), '🌍')}
+              {botao(TEXTOS.dominioAmerica, () => setTela({ tipo: 'dominioAmerica', regiao: 'Américas' }), '🌎')}
+              {botao(TEXTOS.dominioEuropa, () => setTela({ tipo: 'dominioAmerica', regiao: 'Europa' }), '🌍')}
+              {botao(TEXTOS.dominioAfrica, () => setTela({ tipo: 'dominioAmerica', regiao: 'África' }), '🌍')}
+              {botao(TEXTOS.dominioAsia, () => setTela({ tipo: 'dominioAmerica', regiao: 'Ásia' }), '🌏')}
+              {botao(TEXTOS.dominioOceania, () => setTela({ tipo: 'dominioAmerica', regiao: 'Oceania' }), '🌏')}
               {botao(TEXTOS.dominioEua, () => setTela({ tipo: 'dominio' }), iconeQuiz('dominio'))}
             </div>
           )}

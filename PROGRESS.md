@@ -98,3 +98,6 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 
 ## 0.24.0
 - Modo domínio: Europa (novo) e Caribe (dentro de América).
+
+## 0.25.0
+- Estados completados até 50 cidades com GeoNames completo; modo domínio da África, Ásia e Oceania.
