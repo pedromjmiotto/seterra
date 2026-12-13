@@ -131,3 +131,6 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 ## 0.30.0
 - Aba Códigos nas configurações, com dois personagens desenhados.
 - Cidades repostas nas vagas abertas pela limpeza de nomes repetidos (GeoNames e OpenStreetMap). Lista em ESTADOS_ABAIXO_DE_50.md.
+
+## 0.31.0
+- Cidades de outros alfabetos com nome em português, inglês ou espanhol, quando o GeoNames traz.

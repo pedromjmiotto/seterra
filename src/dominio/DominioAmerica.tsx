@@ -4,6 +4,7 @@ import { CabecalhoTela } from '../components/Cabecalho'
 import { GeoMap, type Ponto } from '../components/GeoMap'
 import { VoltarTopo } from '../components/VoltarTopo'
 import { podeSair, useVoltaAndroid } from '../components/voltaAndroid'
+import NOMES_CIDADES from '../data/nomesCidades.json'
 import NOMES_PAISES from '../data/estadosAmericaPaises.json'
 import MUNDO from '../data/world.json'
 import type { Item } from '../data/geo'
@@ -310,7 +311,9 @@ export function DominioAmerica({ regiao, paises, onVoltar, onEua, inicial }: Dom
   const { pais, id, pedido, modo } = tela
   const { estado, item } = POR_ID.get(id)!
   const cidades = estado.cidades.slice(0, pedido)
-  const pontos: Ponto[] = cidades.map((c) => ({ id: c.nome, nome: c.nome, lon: c.lon, lat: c.lat }))
+  // Cidades de outro alfabeto têm o nome no idioma escolhido, quando a fonte traz; o id continua o do dado.
+  const nomeCidade = (c: CidadeAm) => (NOMES_CIDADES as Record<string, Partial<Record<typeof IDIOMA, string>>>)[`${id}:${c.nome}`]?.[IDIOMA] ?? c.nome
+  const pontos: Ponto[] = cidades.map((c) => ({ id: c.nome, nome: nomeCidade(c), lon: c.lon, lat: c.lat }))
   const contorno = [item]
   const centro = geoCentroid(item)
   const vizinhos = [...paises.filter((f) => f.id !== pais), ...doPais.filter((e) => e.estado.id !== id).map((e) => e.item)]
@@ -337,7 +340,7 @@ export function DominioAmerica({ regiao, paises, onVoltar, onEua, inicial }: Dom
           pontos={pontos}
           contorno={contorno}
           contexto={vizinhos}
-          aliases={{ ...aliasesCidades(pontos), ...Object.fromEntries(cidades.flatMap((c) => (c.a ? [[c.a, c.nome]] : []))) }}
+          aliases={{ ...aliasesCidades(pontos), ...Object.fromEntries(cidades.flatMap((c) => [[c.nome, c.nome], ...(c.a ? [[c.a, c.nome]] : [])])) }}
           aoItem={aoCidade}
           onFim={aoFim}
         />

@@ -187,3 +187,8 @@ Pendências de dados do mundo (ver `REVISAO_MUNDO.md`):
 - Fonte: OpenStreetMap via Overpass API (overpass-api.de). © colaboradores do OpenStreetMap, licença ODbL. Baixado em 2026-12-13.
 - Uso: completar estados/províncias que o GeoNames deixou abaixo de 50 cidades (place=city|town|village|hamlet, só nomes em alfabeto latino, ignorando lugares a menos de 1 km de um já listado).
 - Geração: `scripts/build-cidades-osm.mjs` → `src/data/source/osm-extra.txt`.
+
+## Nomes de cidades por idioma (0.31.0)
+- Fonte: GeoNames, `export/dump/alternatenames/{AE,BY,CN,DZ,MA,MK,RU,YE}.zip`, CC BY 4.0, baixado em 2026-12-13.
+- Uso: nome em pt/en/es das cidades cujo nome original não usa alfabeto latino; sem nome na fonte, fica a forma latina do GeoNames.
+- Geração: `scripts/build-nomes-cidades.mjs` → `src/data/nomesCidades.json`.
