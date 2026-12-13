@@ -126,7 +126,6 @@ export const pt = {
   regiaoN: (n: number) => `Região ${n}`,
   aproximar: 'Aproximar',
   afastar: 'Afastar',
-  pular: 'Pular',
   treinarErros: 'Treinar só os erros',
   confirmarSaida: 'Sair da partida? O andamento será perdido.',
   contrarrelogio: 'Contrarrelógio (60 s)',

@@ -74,3 +74,7 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 
 ## 0.20.2 — anel em volta da região tocada
 - O contorno de foco do navegador (ampliado pelo zoom do SVG) saiu do mapa; ponto respondido mantém o tamanho.
+
+## 0.21.0 — modo clicar
+- Botão Pular removido.
+- Com o alvo piscando, clique errado continua ficando vermelho por um instante (sem somar erro); o 3º erro também fica vermelho.

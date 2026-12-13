@@ -55,9 +55,10 @@ function avancar(e: EstadoClicar, alvo: string, tipo: 'acerto' | 'revelado'): Es
 export function clicar(e: EstadoClicar, id: string): { estado: EstadoClicar; resultado: Resultado } {
   if (concluido(e)) return { estado: e, resultado: 'fim' }
   const alvo = e.ordem[e.atual]
-  // Alvo revelado só sai quando clicado; os outros cliques não contam como erro.
+  // Alvo revelado só sai quando clicado; os outros cliques ficam vermelhos, mas não somam erro.
   if (e.revelando) {
-    return id === alvo ? { estado: avancar(e, alvo, 'revelado'), resultado: 'revelado' } : { estado: e, resultado: 'ignorado' }
+    if (id === alvo) return { estado: avancar(e, alvo, 'revelado'), resultado: 'revelado' }
+    return { estado: e, resultado: id in e.resolvidos ? 'ignorado' : 'erro' }
   }
   if (id === alvo) return { estado: avancar(e, alvo, 'acerto'), resultado: 'acerto' }
   // Região já resolvida não conta como erro.
@@ -70,12 +71,4 @@ export function clicar(e: EstadoClicar, id: string): { estado: EstadoClicar; res
     return { estado: { ...e, erros, errosItem, errosPorItem, revelando: true }, resultado: 'revelar' }
   }
   return { estado: { ...e, erros, errosItem, errosPorItem }, resultado: 'erro' }
-}
-
-// Pular: o alvo vai para o fim da fila. Revelado (piscando) não pula.
-export function pular(e: EstadoClicar): EstadoClicar {
-  if (e.revelando || e.ordem.length - e.atual < 2) return e
-  const ordem = [...e.ordem]
-  ordem.push(...ordem.splice(e.atual, 1))
-  return { ...e, ordem, errosItem: 0 }
 }

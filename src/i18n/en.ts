@@ -126,7 +126,6 @@ export const en: Textos = {
   regiaoN: (n: number) => `Region ${n}`,
   aproximar: 'Zoom in',
   afastar: 'Zoom out',
-  pular: 'Skip',
   treinarErros: 'Practice mistakes',
   confirmarSaida: 'Leave the game? Your progress will be lost.',
   contrarrelogio: 'Time attack (60 s)',

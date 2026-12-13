@@ -126,7 +126,6 @@ export const es: Textos = {
   regiaoN: (n: number) => `Región ${n}`,
   aproximar: 'Acercar',
   afastar: 'Alejar',
-  pular: 'Saltar',
   treinarErros: 'Practicar los errores',
   confirmarSaida: '¿Salir de la partida? Se perderá el avance.',
   contrarrelogio: 'Contrarreloj (60 s)',

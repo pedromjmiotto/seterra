@@ -27,9 +27,3 @@
   border: 1px solid var(--cor-borda);
   border-radius: 8px;
 }
-
-.clicar-pular {
-  margin-left: 12px;
-  font-size: var(--texto-s);
-  vertical-align: middle;
-}

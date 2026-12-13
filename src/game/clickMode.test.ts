@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { clicar, concluido, ERROS_PARA_REVELAR, iniciarClicar, pular, itensErrados, alvoAtual, progresso } from './clickMode'
+import { clicar, concluido, ERROS_PARA_REVELAR, iniciarClicar, itensErrados, alvoAtual, progresso } from './clickMode'
 
 // Sem embaralhar: ordem = ids originais.
 const iniciar = (ids: string[]) => iniciarClicar(ids, () => 0.999999)
@@ -69,7 +69,8 @@ describe('revelação após 3 erros seguidos', () => {
   it('só sai quando o alvo pisca é clicado, e marca como revelado', () => {
     let e = iniciar(['A', 'B'])
     for (let i = 0; i < ERROS_PARA_REVELAR; i++) e = clicar(e, 'B').estado
-    expect(clicar(e, 'B').resultado).toBe('ignorado')
+    // Clique errado durante o pisca-pisca: fica vermelho, sem somar erro nem mudar o alvo.
+    expect(clicar(e, 'B')).toEqual({ estado: e, resultado: 'erro' })
     const r = clicar(e, 'A')
     expect(r.resultado).toBe('revelado')
     expect(r.estado.resolvidos).toEqual({ A: 'revelado' })
@@ -121,13 +122,5 @@ describe('fim do jogo', () => {
   it('usa a ordem fixa do teste', () => {
     const e = iniciarClicar(['A', 'B'], () => 0.999999)
     expect(e.ordem).toEqual(['A', 'B'])
-  })
-})
-
-describe('pular', () => {
-  it('manda o alvo para o fim sem perder itens', () => {
-    const e = iniciarClicar(['a', 'b', 'c'])
-    const p = pular(e)
-    expect(p.ordem).toEqual([e.ordem[1], e.ordem[2], e.ordem[0]])
   })
 })

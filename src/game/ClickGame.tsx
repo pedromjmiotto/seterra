@@ -3,7 +3,7 @@ import { GeoMap, type Dificuldade, type EstadoRegiao, type Enquadramento, type P
 import type { Item } from '../data/geo'
 import { tocar } from './som'
 import { TEXTOS } from '../textos'
-import { alvoAtual, clicar, concluido, iniciarClicar, itensErrados, progresso, pular, type EstadoClicar } from './clickMode'
+import { alvoAtual, clicar, concluido, iniciarClicar, itensErrados, progresso, type EstadoClicar } from './clickMode'
 import { useAvisarSaida } from '../components/voltaAndroid'
 import { lerConfig } from '../config'
 import { formatarTempo } from './tempo'
@@ -88,10 +88,10 @@ export function ClickGame(props: ClickGameProps) {
     if (resultado === 'fim' || resultado === 'ignorado') return
     // Acertou de primeira só se não houve erro no item.
     if (resultado === 'acerto') tocar('acerto')
-    else if (resultado === 'erro' || resultado === 'revelado') tocar('erro')
+    else tocar('erro')
     if (resultado === 'acerto' || resultado === 'revelado') aoItem?.(alvoAtual(estado)!, resultado === 'acerto' && !estado.errosPorItem[alvoAtual(estado)!])
     setEstado(novo)
-    if (resultado === 'erro') {
+    if (resultado === 'erro' || resultado === 'revelar') {
       setPiscando(id)
       window.clearTimeout(timerPiscar.current)
       timerPiscar.current = window.setTimeout(() => setPiscando(null), DURACAO_PISCAR_MS)
@@ -159,11 +159,6 @@ export function ClickGame(props: ClickGameProps) {
       {!terminou && alvo && (
         <div className="clicar-alvo" aria-live="polite">
           {nomes.get(alvo)}
-          {!estado.revelando && total - feitos > 1 && (
-            <button type="button" className="clicar-pular" onClick={() => setEstado(pular(estado))}>
-              {TEXTOS.pular}
-            </button>
-          )}
         </div>
       )}
 
