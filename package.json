@@ -1,7 +1,7 @@
 {
   "name": "seterra",
   "private": true,
-  "version": "0.19.0",
+  "version": "0.20.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -11,6 +11,8 @@
     "test": "vitest run --passWithNoTests",
     "validate": "npm run lint && npm run test",
     "validate:world": "node scripts/validate-world.mjs",
+    "versao": "node scripts/versao.mjs",
+    "apk": "bash scripts/gerar-apk.sh",
     "build:cities": "node scripts/build-cities.mjs",
     "validate:cities": "node scripts/validate-cities.mjs",
     "check": "npm run validate && npm run validate:world && npm run validate:cities && npm run build",
@@ -45,6 +47,7 @@
     "@vitejs/plugin-react": "^6.3.0",
     "electron": "^45.7.0",
     "electron-builder": "^26.18.0",
+    "jsdom": "^31.2.0",
     "oxlint": "^1.94.0",
     "typescript": "~7.0.2",
     "vite": "^8.4.0",

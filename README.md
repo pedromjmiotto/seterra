@@ -27,6 +27,8 @@ Abra o endereço que o terminal mostrar (normalmente http://localhost:5173).
 | `npm run check` | Tudo acima, na ordem: testes, lint, validações e build. É o que roda no GitHub Actions a cada push |
 | `npm run electron:dev` | Gera o build do Electron e abre o app no Electron |
 | `npm run dist` | Gera o executável portátil do Windows em `release/` |
+| `npm run versao -- 1.2.3` | Atualiza a versão em todos os arquivos |
+| `npm run apk` | Gera o APK assinado (variáveis de ambiente em `scripts/gerar-apk.sh`) |
 | `npm run build:electron` | Só o build do Electron: site em `dist-electron/app`, processo principal em `dist-electron/main.js` |
 | `npm run build:cities` | Regenera `src/data/cities/` a partir dos arquivos do Census em `data/raw/` |
 
@@ -40,7 +42,7 @@ Com o build servido por HTTPS ou em `localhost`, o navegador oferece "Instalar P
 npm run dist
 ```
 
-O arquivo sai em `release\PeTerra-0.19.0-portable.exe`. É um único arquivo portátil: não instala nada, basta abrir. O programa roda offline e guarda recordes e progresso no computador, então eles continuam salvos ao fechar e reabrir.
+O arquivo sai em `release\PeTerra-0.20.0-portable.exe`. É um único arquivo portátil: não instala nada, basta abrir. O programa roda offline e guarda recordes e progresso no computador, então eles continuam salvos ao fechar e reabrir.
 
 - O Windows pode mostrar um aviso de segurança (SmartScreen) porque o programa **não é assinado** com certificado digital. Para abrir, clique em "Mais informações" e depois em "Executar assim mesmo".
 - O ícone é o próprio ícone do app (`public/icon-512.png`).
@@ -60,9 +62,11 @@ Pt-BR é o idioma de referência. O idioma escolhido fica salvo no aparelho. Em 
 - **Quizzes:** países da Europa e das Américas, estados dos EUA, mundo inteiro, continentes e sub-regiões.
 - **Modos:** clicar no mapa ou digitar o nome. Três níveis de dificuldade no mapa: com fronteiras, sem fronteiras e sem pistas.
 - **Capitais e bandeiras:** capital para país, país para capital, bandeira para país e país para bandeira.
-- **Domínio EUA:** cidades por estado, com progresso por nível.
+- **Domínio EUA e Domínio América:** estados e cidades, com progresso por nível e Havaí num quadro.
+- **Contrarrelógio:** 60 segundos.
+- **Progresso:** exportar e importar em arquivo.
 - **Modo estudo:** quatro etapas por sub-região. A repetição espaçada usa 5 caixas (sistema Leitner).
-- **Estatísticas e conquistas:** melhor tempo e precisão por quiz e modo, cinco conquistas simples.
+- **Estatísticas e conquistas:** melhor tempo e precisão por quiz e modo, doze conquistas.
 - **Desafio diário:** as mesmas 10 perguntas para todos no mesmo dia. Sem servidor: o dia define a sequência.
 - **Compartilhar:** resultado em texto, pela Web Share API quando o aparelho tem, ou copiado para a área de transferência.
 - **Acessibilidade:** tema claro e escuro, modo para daltonismo (cores azul e laranja), sinal além da cor, foco visível e animações curtas que respeitam a preferência de movimento reduzido.
@@ -74,7 +78,7 @@ Nenhum dado é buscado na internet em tempo de execução. Todo arquivo usado es
 | Dado | Fonte | Licença |
 |---|---|---|
 | Contornos dos países | `world-atlas` (countries-50m), derivado de **Natural Earth** | Natural Earth: domínio público. Pacote `world-atlas`: ISC |
-| Contornos dos estados dos EUA | `us-atlas` (states-10m e states-albers-10m), dados do **US Census Bureau** | Domínio público. Pacote: ISC |
+| Contornos dos estados dos EUA | `us-atlas` (states-10m), dados do **US Census Bureau** | Domínio público. Pacote: ISC |
 | Lista de países, nomes em português, região e capitais (`src/data/world.json`) | **mledoze/countries** (`countries.json`) | **ODbL 1.0**. Ao redistribuir esses dados, a licença ODbL vale para eles |
 | Coordenadas das capitais | **Natural Earth** (populated places, 10m) | Domínio público |
 | Nomes em português dos estados dos EUA | **Wikidata** | CC0 |
@@ -98,7 +102,7 @@ Nenhum dado é buscado na internet em tempo de execução. Todo arquivo usado es
 - A licença da tabela M49 precisa ser confirmada.
 - Os nomes de capitais em português precisam de revisão.
 - Israel (Jerusalém), Indonésia (Jacarta) e Palau (ponto de Melekeok no lugar de Ngerulmud) foram marcados para revisão.
-- As capitais ficam em português em todos os idiomas, porque não há dado de capitais em inglês ou espanhol.
+- As capitais em inglês e espanhol vieram do conhecimento do modelo.
 
 ## Estrutura
 
@@ -106,7 +110,7 @@ Nenhum dado é buscado na internet em tempo de execução. Todo arquivo usado es
 src/
   components/   mapa (GeoMap) e componentes compartilhados
   data/         dados: world.json, quizzes, cidades, nomes, estudo
-  dominio/      modo Domínio EUA
+  dominio/      modos Domínio EUA e América
   estatisticas/ tela de estatísticas e conquistas
   diario/       desafio diário
   estudo/       modo estudo e revisão
@@ -119,4 +123,4 @@ electron/       janela do executável para Windows
 
 ## Licença do projeto
 
-Projeto privado. Nenhuma licença de distribuição foi definida. Os dados de terceiros seguem as licenças acima.
+Nenhuma licença de distribuição foi definida. Os dados de terceiros seguem as licenças acima.

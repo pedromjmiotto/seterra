@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import dados from './estadosAmerica.json'
+import paises from './estadosAmericaPaises.json'
 import { nomeEstadoAmerica } from './nomesEstadosAmerica'
 
+type Arquivo = { estados: { id: string; nome: string; cidades: { nome: string }[] }[] }
+const arquivos = import.meta.glob<Arquivo>('./estadosAmerica/*.json', { eager: true, import: 'default' })
+const dados = { paises: Object.fromEntries(Object.entries(paises).map(([a, nome]) => [a, { nome, estados: arquivos[`./estadosAmerica/${a}.json`].estados }])) }
 const estados = Object.values(dados.paises).flatMap((p) => p.estados)
 
 describe('estados da América', () => {

@@ -3,7 +3,7 @@
 // Cidades: GeoNames cities500 (CC BY 4.0, ver DATA_SOURCES.md). Cada cidade vai ao estado que a contém
 // (ponto dentro do polígono); ficam as 50 mais populosas de cada estado. Estados sem nenhuma cidade na fonte continuam
 // na lista (cidades vazias), para o quiz dos estados do país ter todos.
-import { readFileSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { geoContains } from 'd3-geo'
 
 const SRC = 'src/data/source'
@@ -59,7 +59,10 @@ for (const p of paises) {
   }
   saida.paises[p.alpha2] = { nome: p.nome, estados: lista.sort((a, b) => a.nome.localeCompare(b.nome)) }
 }
-writeFileSync('src/data/estadosAmerica.json', JSON.stringify(saida) + '\n')
+// Um arquivo por país: o app só carrega o país aberto.
+mkdirSync('src/data/estadosAmerica', { recursive: true })
+for (const [alpha2, p] of Object.entries(saida.paises)) writeFileSync(`src/data/estadosAmerica/${alpha2}.json`, JSON.stringify({ estados: p.estados }) + '\n')
+writeFileSync('src/data/estadosAmericaPaises.json', JSON.stringify(Object.fromEntries(Object.entries(saida.paises).map(([a, p]) => [a, p.nome]))) + '\n')
 const todos = Object.values(saida.paises).flatMap((p) => p.estados)
 // Só os nomes (pt, es, en), em arquivo pequeno: a revisão do dia não precisa carregar o grande.
 writeFileSync('src/data/estadosAmericaNomes.json', JSON.stringify(Object.fromEntries(todos.map((e) => [e.id, nomes.get(e.id)]))) + '\n')

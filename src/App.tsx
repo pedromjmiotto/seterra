@@ -3,7 +3,8 @@ import { useVoltaAndroid } from './components/voltaAndroid'
 import { carregarEstadosLonLat, carregarPaises, type Item } from './data/geo'
 import { QUIZZES } from './data/quizzes'
 import { CONTINENTES, FAIXA_LAT_EUROPA, QUIZ_MUNDO, pontosDe, type QuizMundo } from './data/quizzesMundo'
-import PaginaDev from './dev/PaginaDev'
+// Ferramenta de desenvolvimento: não entra no app publicado.
+const PaginaDev = import.meta.env.DEV ? lazy(() => import('./dev/PaginaDev')) : null
 // Telas pesadas (dados de cidades e de estudo) carregam só quando abertas.
 const DominioAmerica = lazy(() => import('./dominio/DominioAmerica').then((m) => ({ default: m.DominioAmerica })))
 const DominioEua = lazy(() => import('./dominio/DominioEua').then((m) => ({ default: m.DominioEua })))
@@ -20,7 +21,7 @@ import { Sobre } from './components/Sobre'
 import { ESTADOS_EN, nomeEstado } from './data/geo'
 import { nomeEstadoAmerica } from './data/nomesEstadosAmerica'
 import { nomeDoPais } from './data/nomesPaises'
-import { PAISES } from './data/paises'
+import NOMES_AMERICA from './data/estadosAmericaPaises.json'
 import { podeSair } from './components/voltaAndroid'
 import { registrarPartida } from './game/estatisticas'
 import { Estatisticas } from './estatisticas/Estatisticas'
@@ -109,7 +110,7 @@ function tituloEstatistica(id: string, idioma: Idioma): string {
   const [, tipo, lugar] = id.split(':')
   if (tipo === 'eua') return `${TEXTOS.dominioEua} · ${lugar in ESTADOS_EN ? nomeEstado(lugar, idioma) : lugar}`
   if (tipo === 'am') return `${TEXTOS.dominioAmerica} · ${nomeEstadoAmerica(lugar, idioma)}`
-  return `${TEXTOS.quizEstados} · ${nomeDoPais(lugar, PAISES.find((p) => p.alpha2 === lugar)?.nome ?? lugar, idioma)}`
+  return `${TEXTOS.quizEstados} · ${nomeDoPais(lugar, (NOMES_AMERICA as Record<string, string>)[lugar] ?? lugar, idioma)}`
 }
 
 function baixarProgresso() {
@@ -127,7 +128,12 @@ async function restaurarProgresso(arquivo: File | undefined) {
 }
 
 export default function App() {
-  if (window.location.pathname === '/dev') return <PaginaDev />
+  if (PaginaDev && window.location.pathname === '/dev')
+    return (
+      <Suspense>
+        <PaginaDev />
+      </Suspense>
+    )
   return <Jogo />
 }
 

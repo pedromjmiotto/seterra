@@ -1,4 +1,4 @@
-import { StrictMode } from 'react'
+import { lazy, StrictMode, Suspense } from 'react'
 import { createRoot } from 'react-dom/client'
 // Fontes empacotadas no projeto (funcionam offline e no Electron).
 import '@fontsource-variable/fraunces'
@@ -9,16 +9,21 @@ import './game/JogoTela.css'
 import { aplicarConfig, lerConfig } from './config'
 import App from './App.tsx'
 import { TEXTOS } from './textos'
-import { Benchmark } from './dev/Benchmark'
-import { MedidorFps } from './dev/MedidorFps'
+
+// Medições (?bench e ?fps): só no servidor de desenvolvimento.
+const Benchmark = import.meta.env.DEV ? lazy(() => import('./dev/Benchmark').then((m) => ({ default: m.Benchmark }))) : null
+const MedidorFps = import.meta.env.DEV ? lazy(() => import('./dev/MedidorFps').then((m) => ({ default: m.MedidorFps }))) : null
+const opcoes = new URLSearchParams(location.search)
 
 // Aplica o tema antes da primeira pintura, para não piscar.
 aplicarConfig(lerConfig())
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    {new URLSearchParams(location.search).has('bench') ? <Benchmark /> : <App />}
-    {new URLSearchParams(location.search).has('fps') && <MedidorFps />}
+    <Suspense>
+      {Benchmark && opcoes.has('bench') ? <Benchmark /> : <App />}
+      {MedidorFps && opcoes.has('fps') && <MedidorFps />}
+    </Suspense>
   </StrictMode>,
 )
 

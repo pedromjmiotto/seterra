@@ -9,16 +9,6 @@ Status das partes do projeto. Atualizar ao fim de cada parte.
 - [x] Parte 4 — Modo digitar: normalização e correspondência exata em src/game/typeMode.ts (testes), tela TypeGame com contador, cronômetro e Desistir
 - [x] Parte 5 — App navegável: tela inicial, escolha de modo, recordes em localStorage (try/catch), tema claro/escuro, layout responsivo, textos em src/textos.ts
 - [x] Parte 6 — Dados do mundo: 195 países em src/data/world.json, bandeiras conferidas, nomes das capitais em português, Nauru e Palestina sem capital (inexistente), validate:world passando. Revisar: capitais de Tanzânia, Benin e Costa do Marfim.
-- [ ] Parte 7 — Pendente
-- [ ] Parte 8 — Pendente
-- [ ] Parte 9 — Pendente
-- [ ] Parte 10 — Pendente
-- [ ] Parte 11 — Pendente
-- [ ] Parte 12 — Pendente
-- [ ] Parte 13 — Pendente
-- [ ] Parte 14 — Pendente
-- [ ] Parte 15 — Pendente
-
 - [x] Parte 7 — Mapa-mundo: enquadramento por sub-região (dados), Pacífico, marcadores na capital para países sem forma, /dev mostra as 13 sub-regiões. Pendente: conferência visual de Fiji, Kiribati e Rússia no antimeridiano.
 - [x] Parte 8 — Quizzes do mundo: um por sub-região (13), um por continente (5) e um com o mundo inteiro. Menu em níveis: Mundo > continente > sub-região > modo. Mapa dos EUA voltou ao sentido certo. Aliases conferidos na Wikipédia.
 - [x] Parte 9 — Domínio EUA: 50 estados com progresso e cor por domínio; níveis 5/10/20/50 com aviso quando o estado tem menos cidades; mapa ampliado com pontos que crescem com o zoom e rótulo no hover/acerto; modos clicar e digitar (com St./Saint e Ft./Fort); progresso por estado e nível; rodapé com a fonte.
@@ -41,6 +31,8 @@ Status das partes do projeto. Atualizar ao fim de cada parte.
 - [x] Parte 25 — Quizzes de mapa em tela cheia (sem caixa, sem botão de resetar, botão de voltar flutuante); continentes abrem com zoom 1,5 e arrasto livre dentro da área do quiz (0.4.0).
 - [x] Parte 26 — Ferramentas temporárias de medição: contador de FPS (?fps) e benchmark de 10 quizzes (?bench). Versão mantida em 0.4.0 (não é release).
 - [x] Parte 27 — Desempenho do mapa: cópias do mundo só quando aparecem na tela, uma aplicação de zoom por quadro, hover sem filtro. Medição antes em medicoes/fps-antes.md (0.4.1).
+
+As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no Git (`git log`).
 
 ## 0.15.0 — Domínio América por país
 - Mapa inicial só com países; lista com dois por linha; vizinhos em verde escuro em todos os mapas do modo.
@@ -69,3 +61,8 @@ Status das partes do projeto. Atualizar ao fim de cada parte.
 ## 0.19.0 — estudo (Bloco 5) e mapas dos EUA
 - Alasca na posição verdadeira e Havaí num quadro, na mesma escala.
 - Ficha do país com população, área, idiomas e vizinhos; aba de pistas escondida quando vazia; curiosidade (ponto mais alto) na América do Sul.
+
+## 0.20.0 — desempenho e manutenção (Bloco 6 do PLANO_50.md)
+- Domínio América carrega um país por vez; publicação só depois de `npm run check`; ferramentas de medição fora do app publicado.
+- `npm run versao`, `npm run apk`, testes das telas (jsdom), README atualizado, .exe gerado.
+- Pendente de autorização: apagar arquivos antigos (item 49).

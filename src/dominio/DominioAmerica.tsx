@@ -1,11 +1,11 @@
 import { geoCentroid } from 'd3-geo'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { CabecalhoTela } from '../components/Cabecalho'
 import { GeoMap, type Ponto } from '../components/GeoMap'
 import { VoltarTopo } from '../components/VoltarTopo'
 import { podeSair, useVoltaAndroid } from '../components/voltaAndroid'
 import { ESTADOS_EN } from '../data/geo'
-import estadosJson from '../data/estadosAmerica.json'
+import NOMES_PAISES from '../data/estadosAmericaPaises.json'
 import type { Item } from '../data/geo'
 import { nomeDoPais } from '../data/nomesPaises'
 import { nomeEstadoAmerica } from '../data/nomesEstadosAmerica'
@@ -31,11 +31,9 @@ interface EstadoAm {
   cidades: CidadeAm[]
   geo: { type: 'Feature'; geometry: Item['geometry'] }
 }
-interface PaisAm {
-  nome: string
-  estados: EstadoAm[]
-}
-const PAISES = (estadosJson as unknown as { paises: Record<string, PaisAm> }).paises
+const PAISES = NOMES_PAISES as Record<string, string>
+// Um arquivo por país, carregado só quando o país é aberto.
+const ARQUIVOS = import.meta.glob<{ estados: EstadoAm[] }>('../data/estadosAmerica/*.json', { import: 'default' })
 
 // O mapa 'continente' abre com zoom; com a faixa de latitude inteira ele abre mostrando tudo.
 // Constante de módulo: um array novo a cada render reposicionaria o mapa.
@@ -44,18 +42,23 @@ const MAPA_INTEIRO: [number, number] = [-90, 90]
 // Desbloqueio do quiz das cidades: fração de acertos no quiz dos estados do país.
 const LIMITE_DESBLOQUEIO = 0.8
 
-// Um item por estado, com o nome e o país. Os ids são únicos entre países.
-const ESTADOS: { pais: string; estado: EstadoAm; item: Item }[] = Object.entries(PAISES).flatMap(([alpha2, p]) =>
-  p.estados.map((estado) => ({
-    pais: alpha2,
-    estado,
-    item: { type: 'Feature', id: estado.id, properties: { name: estado.nome }, geometry: estado.geo.geometry } as Item,
-  })),
-)
-const POR_ID = new Map(ESTADOS.map((e) => [e.estado.id, e]))
+interface Carregado {
+  estado: EstadoAm
+  item: Item
+}
+// Países já abertos. Os ids de estado são únicos entre países.
+const POR_PAIS = new Map<string, Carregado[]>()
+const POR_ID = new Map<string, Carregado>()
+
+async function carregarPais(alpha2: string): Promise<void> {
+  const { estados } = await ARQUIVOS[`../data/estadosAmerica/${alpha2}.json`]()
+  const lista = estados.map((estado) => ({ estado, item: { type: 'Feature', id: estado.id, properties: { name: estado.nome }, geometry: estado.geo.geometry } as Item }))
+  POR_PAIS.set(alpha2, lista)
+  for (const e of lista) POR_ID.set(e.estado.id, e)
+}
 
 // Funções, não constantes: o idioma pode mudar depois que este arquivo carrega.
-const nomePais = (alpha2: string) => nomeDoPais(alpha2, PAISES[alpha2].nome)
+const nomePais = (alpha2: string) => nomeDoPais(alpha2, PAISES[alpha2])
 const nomeDe = (id: string) => nomeEstadoAmerica(id, IDIOMA)
 const comNome = (item: Item): Item => ({ ...item, properties: { name: nomeDe(item.id) } })
 const porNome = (a: EstadoAm, b: EstadoAm) => nomeDe(a.id).localeCompare(nomeDe(b.id), IDIOMA)
@@ -97,6 +100,10 @@ export function DominioAmerica({ paises, onVoltar, onEua }: DominioAmericaProps)
   useVoltaAndroid(tela, setTela)
   // Muda a cada partida para reler o progresso gravado.
   const [, setVersao] = useState(0)
+  const paisAberto = tela.t === 'paises' ? null : tela.pais
+  useEffect(() => {
+    if (paisAberto && !POR_PAIS.has(paisAberto)) void carregarPais(paisAberto).then(() => setVersao((v) => v + 1))
+  }, [paisAberto])
 
   const paisesOrdenados = Object.keys(PAISES).sort((a, b) => nomePais(a).localeCompare(nomePais(b), IDIOMA))
   const rodape = <p className="dominio-rodape">{TEXTOS.fonteCidadesGeoNames}</p>
@@ -128,6 +135,9 @@ export function DominioAmerica({ paises, onVoltar, onEua }: DominioAmericaProps)
     )
   }
 
+  if (!POR_PAIS.has(tela.pais)) return <p>{TEXTOS.carregando}</p>
+  const doPais = POR_PAIS.get(tela.pais)!
+
   if (tela.t === 'pais') {
     const { pais } = tela
     const libera = desbloqueado(pais)
@@ -154,7 +164,7 @@ export function DominioAmerica({ paises, onVoltar, onEua }: DominioAmericaProps)
 
   if (tela.t === 'quizEstados') {
     const { pais, modo } = tela
-    const itens = ESTADOS.filter((e) => e.pais === pais).map((e) => comNome(e.item))
+    const itens = doPais.map((e) => comNome(e.item))
     const Jogo = modo === 'clicar' ? ClickGame : TypeGame
     return (
       <div className="jogo-tela ajustada">
@@ -179,10 +189,10 @@ export function DominioAmerica({ paises, onVoltar, onEua }: DominioAmericaProps)
 
   if (tela.t === 'cidades') {
     const { pais } = tela
-    const comCidades = PAISES[pais].estados.filter((e) => e.cidades.length > 0).sort(porNome)
+    const comCidades = doPais.map((e) => e.estado).filter((e) => e.cidades.length > 0).sort(porNome)
     const cores: Record<string, string> = {}
     for (const e of comCidades) cores[e.id] = corDominio(dominioEstado(e.id))
-    const itens = ESTADOS.filter((e) => e.pais === pais && e.estado.cidades.length > 0).map((e) => comNome(e.item))
+    const itens = doPais.filter((e) => e.estado.cidades.length > 0).map((e) => comNome(e.item))
     return (
       <section className="dominio">
         <VoltarTopo onClick={() => setTela({ t: 'pais', pais })} />
@@ -257,7 +267,7 @@ export function DominioAmerica({ paises, onVoltar, onEua }: DominioAmericaProps)
   const pontos: Ponto[] = cidades.map((c) => ({ id: c.nome, nome: c.nome, lon: c.lon, lat: c.lat }))
   const contorno = [item]
   const centro = geoCentroid(item)
-  const vizinhos = [...paises.filter((f) => f.id !== pais), ...ESTADOS.filter((e) => e.pais === pais && e.estado.id !== id).map((e) => e.item)]
+  const vizinhos = [...paises.filter((f) => f.id !== pais), ...doPais.filter((e) => e.estado.id !== id).map((e) => e.item)]
   const aoCidade = (nome: string, acertou: boolean) => registrarResposta(`cidade:${id}:${nome}`, acertou)
   const aoFim = (tempoMs: number, acertos: number, completo: boolean, valeTempo: boolean = true) => {
     registrarProgresso(id, pedido, { acertos, total: cidades.length, tempoMs, completo: completo && valeTempo })

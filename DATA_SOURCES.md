@@ -157,3 +157,6 @@ Pendências de dados do mundo (ver `REVISAO_MUNDO.md`):
 
 ## Mapas dos EUA (0.19.0)
 - Estados: `us-atlas/states-10m.json`; Canadá e México: `world-atlas`. Alasca na posição verdadeira (projeção Albers dos estados contíguos); Havaí na mesma escala, dentro de um quadro deslocado para perto da Califórnia.
+
+## Domínio América dividido por país (0.20.0)
+- `scripts/build-estados-america.mjs` passa a gravar `src/data/estadosAmerica/<país>.json` e `src/data/estadosAmericaPaises.json`. Mesmas fontes.

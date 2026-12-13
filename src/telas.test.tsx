@@ -1,0 +1,104 @@
+// @vitest-environment jsdom
+// Abre cada modo e joga uma rodada. O mapa vira botões: o jsdom não desenha SVG nem faz zoom.
+import { act } from 'react'
+import { createRoot, type Root } from 'react-dom/client'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import App from './App'
+
+vi.mock('./components/GeoMap', () => ({
+  GeoMap: ({ features, pontos = [], onClique }: { features: { id: string; properties: { name: string } }[]; pontos?: { id: string; nome: string }[]; onClique?: (id: string) => void }) => (
+    <div className="mapa-falso">
+      {[...features.map((f) => [f.id, f.properties.name]), ...pontos.map((p) => [p.id, p.nome])].map(([id, nome]) => (
+        <button key={id} type="button" onClick={() => onClique?.(id)}>
+          {nome}
+        </button>
+      ))}
+    </div>
+  ),
+}))
+
+Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
+
+let raiz: Root
+let tela: HTMLElement
+
+beforeEach(async () => {
+  localStorage.clear()
+  tela = document.body.appendChild(document.createElement('div'))
+  raiz = createRoot(tela)
+  await act(async () => raiz.render(<App />))
+})
+
+afterEach(async () => {
+  await act(async () => raiz.unmount())
+  tela.remove()
+})
+
+const botao = (texto: string) => [...tela.querySelectorAll('button')].find((b) => b.textContent?.includes(texto))
+
+// Telas e dados carregam sob demanda: espera o botão aparecer.
+async function tocar(texto: string) {
+  await vi.waitFor(async () => {
+    await act(async () => {})
+    expect(botao(texto), texto).toBeTruthy()
+  }, 10_000)
+  await act(async () => botao(texto)!.click())
+}
+
+async function ver(texto: string) {
+  await vi.waitFor(async () => {
+    await act(async () => {})
+    expect(tela.textContent).toContain(texto)
+  }, 10_000)
+}
+
+describe('telas', { timeout: 30_000 }, () => {
+  it('joga um quiz de mapa até o fim', async () => {
+    for (const t of ['Modo treino', 'Mapas', 'Estados dos EUA', 'Clicar']) await tocar(t)
+    await ver('0/50')
+    for (let i = 0; i < 50; i++) {
+      const alvo = tela.querySelector('.clicar-alvo')!.firstChild!.textContent
+      const b = [...tela.querySelectorAll<HTMLButtonElement>('.mapa-falso button')].find((x) => x.textContent === alvo)!
+      await act(async () => b.click())
+    }
+    await ver('Fim de jogo')
+    await ver('Nenhum erro.')
+  })
+
+  it('faz o desafio do dia', async () => {
+    for (const t of ['Desafio diário', 'Começar']) await tocar(t)
+    for (let i = 0; i < 10; i++) {
+      const escolha = tela.querySelector<HTMLButtonElement>('.perg-opcoes button')
+      if (escolha) await act(async () => escolha.click())
+      else await tocar('Desistir')
+      await tocar('Próxima')
+    }
+    await ver('Você já fez hoje')
+  })
+
+  it('abre o estudo até a lista de países', async () => {
+    for (const t of ['Modo estudo', 'América', 'América do Sul']) await tocar(t)
+    await ver('Brasil')
+    expect(botao('Pistas')).toBeUndefined()
+    expect(botao('Curiosidades')).toBeTruthy()
+  })
+
+  it('abre os dois modos Domínio', async () => {
+    for (const t of ['Modo treino', 'Mapas', 'Domínio América', 'Brasil', 'Quiz dos estados · Clicar']) await tocar(t)
+    await ver('0/27')
+    await act(async () => tela.querySelector<HTMLButtonElement>('.jogo-voltar')!.click())
+    await act(async () => tela.querySelector<HTMLButtonElement>('.voltar-topo')!.click())
+    await act(async () => tela.querySelector<HTMLButtonElement>('.botao-voltar')!.click())
+    for (const t of ['Domínio EUA', 'Califórnia', 'Top 5', 'Digitar']) await tocar(t)
+    await ver('0/5')
+  })
+
+  it('abre configurações, estatísticas e sobre', async () => {
+    await act(async () => tela.querySelector<HTMLButtonElement>('.menu-config')!.click())
+    await tocar('Estatísticas')
+    await ver('Ainda não há partidas')
+    await act(async () => tela.querySelector<HTMLButtonElement>('.botao-voltar')!.click())
+    await tocar('Sobre')
+    await ver('GeoNames')
+  })
+})
