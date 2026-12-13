@@ -126,3 +126,9 @@ Pendências de dados do mundo (ver `REVISAO_MUNDO.md`):
 - Cidades: `src/data/source/ne_10m_populated_places_simple.geojson` (Natural Earth 10m populated places, domínio público). Cada cidade vai ao estado que a contém (point-in-polygon); ficam as 50 mais populosas por estado.
 - Saída: `src/data/estadosAmerica.json`, gerada por `scripts/build-estados-america.mjs`. Países: América do Sul, Central e do Norte, sem o Caribe e sem os EUA (que têm o modo próprio).
 - Nomes em inglês/local, como vêm da fonte. Não há nomes em português.
+
+## Domínio América por estado: cidades GeoNames (0.13.0)
+- Cidades: GeoNames, `src/data/source/geonames-cities500.txt` (arquivo `cities500.zip`, baixado de https://download.geonames.org/export/dump/ em 2026-12-13). Licença: Creative Commons Attribution 4.0 (CC BY 4.0), exigindo atribuição (já mostrada no modo). Usa-se cidades com pelo menos 500 habitantes, ordenadas por população.
+- Estados: Natural Earth 10m admin-1 (`ne_10m_admin_1_states_provinces.geojson`, domínio público), baixado em 2026-12-12. Cada cidade vai ao estado em que cai (ponto dentro do polígono).
+- Saída: `src/data/estadosAmerica.json`, gerada por `scripts/build-estados-america.mjs`.
+- Cobertura: 381 estados; 102 têm 50 cidades ou mais. Os demais têm menos cidades na fonte, e o modo mostra só as que existem. Não completei com cidades de memória, por regra do projeto.

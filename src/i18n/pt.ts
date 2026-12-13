@@ -44,6 +44,7 @@ export const pt = {
   dominioEua: 'Domínio EUA',
   dominioAmerica: 'Domínio América',
   fonteCidadesNE: 'Fonte: Natural Earth 10m, cidades mais populosas de cada país (domínio público).',
+  fonteCidadesGeoNames: 'Fonte das cidades: GeoNames (CC BY 4.0), cidades com mais de 500 habitantes.',
   dominioInstrucao: 'Escolha um estado. A cor mostra o domínio: cinza sem progresso, amarelo parcial, verde completo.',
   cidadesDisponiveis: (n: number) => `Este estado tem ${n} cidades no dado.`,
   avisoAjuste: (n: number) => `Este estado tem só ${n} cidades; o quiz usa todas elas.`,

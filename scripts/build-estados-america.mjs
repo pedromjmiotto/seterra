@@ -1,13 +1,18 @@
-// Gera src/data/estadosAmerica.json: estados/províncias (Natural Earth 10m admin-1) dos países da América do Sul,
-// Central e do Norte, sem o Caribe e sem os EUA (que já têm o modo próprio). Cada cidade (Natural Earth populated places)
-// vai ao estado que a contém; ficam as 50 mais populosas de cada estado. Estados sem cidade são deixados de fora.
+// Gera src/data/estadosAmerica.json: estados/províncias (Natural Earth 10m admin-1, domínio público) dos países da
+// América do Sul, Central e do Norte, sem o Caribe e sem os EUA (que têm o modo próprio).
+// Cidades: GeoNames cities500 (CC BY 4.0, ver DATA_SOURCES.md). Cada cidade vai ao estado que a contém
+// (ponto dentro do polígono); ficam as 50 mais populosas de cada estado.
 import { readFileSync, writeFileSync } from 'node:fs'
 import { geoContains } from 'd3-geo'
 
 const SRC = 'src/data/source'
-const ler = (f) => JSON.parse(readFileSync(`${SRC}/${f}`, 'utf8'))
-const estados = ler('ne_10m_admin_1_states_provinces.geojson').features
-const cidades = ler('ne_10m_populated_places_simple.geojson').features.map((f) => f.properties)
+const estados = JSON.parse(readFileSync(`${SRC}/ne_10m_admin_1_states_provinces.geojson`, 'utf8')).features
+const cidades = readFileSync(`${SRC}/geonames-cities500.txt`, 'utf8')
+  .trim()
+  .split('\n')
+  .map((l) => l.split('\t'))
+  .map((c) => ({ nome: c[1], lat: Number(c[4]), lon: Number(c[5]), pais: c[8], pop: Number(c[14]) }))
+  .filter((c) => c.nome && c.pop > 0)
 const mundo = JSON.parse(readFileSync('src/data/world.json', 'utf8'))
 const [cab, ...linhas] = readFileSync(`${SRC}/m49-iso.csv`, 'utf8').trim().split('\n')
 const campos = cab.split(',')
@@ -23,19 +28,20 @@ const arredondar = (g) => JSON.parse(JSON.stringify(g, (k, v) => (typeof v === '
 const saida = { paises: {} }
 for (const p of paises) {
   const dos = estados.filter((f) => f.properties.iso_a2 === p.alpha2)
-  const cidadesPais = cidades.filter((c) => c.adm0_a3 === p.alpha3 && c.name && Number.isFinite(c.pop_max))
+  const doPais = cidades.filter((c) => c.pais === p.alpha2).sort((a, b) => b.pop - a.pop)
   const lista = []
   for (const e of dos) {
-    const cs = cidadesPais
-      .filter((c) => geoContains(e, [c.longitude, c.latitude]))
-      .sort((a, b) => b.pop_max - a.pop_max)
+    const cs = doPais
+      .filter((c) => geoContains(e, [c.lon, c.lat]))
       .slice(0, 50)
-      .map((c) => ({ nome: c.name, lat: c.latitude, lon: c.longitude, pop: c.pop_max }))
+      .map((c) => ({ nome: c.nome, lat: c.lat, lon: c.lon, pop: c.pop }))
     if (cs.length === 0) continue
     lista.push({ id: e.properties.adm1_code, nome: e.properties.name, cidades: cs, geo: arredondar({ type: 'Feature', geometry: e.geometry, properties: {} }) })
   }
   saida.paises[p.alpha2] = { nome: p.nome, estados: lista.sort((a, b) => a.nome.localeCompare(b.nome)) }
 }
 writeFileSync('src/data/estadosAmerica.json', JSON.stringify(saida) + '\n')
-const total = Object.values(saida.paises).reduce((n, p) => n + p.estados.length, 0)
-console.log('países:', Object.keys(saida.paises).length, '| estados com cidades:', total)
+const todos = Object.values(saida.paises).flatMap((p) => p.estados)
+const abaixo = todos.filter((e) => e.cidades.length < 50)
+console.log('estados:', todos.length, '| com 50 cidades:', todos.length - abaixo.length, '| abaixo de 50:', abaixo.length)
+console.log(abaixo.map((e) => `${e.nome} ${e.cidades.length}`).join(', '))

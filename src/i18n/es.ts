@@ -44,6 +44,7 @@ export const es: Textos = {
   dominioEua: 'Dominio EE. UU.',
   dominioAmerica: 'Dominio de América',
   fonteCidadesNE: 'Fonte: Natural Earth 10m, cidades mais populosas de cada país (domínio público).',
+  fonteCidadesGeoNames: 'Fuente de las ciudades: GeoNames (CC BY 4.0), ciudades con más de 500 habitantes.',
   dominioInstrucao: 'Elige un estado. El color muestra el dominio: gris sin progreso, amarillo parcial, verde completo.',
   cidadesDisponiveis: (n: number) => `Este estado tiene ${n} ciudades en los datos.`,
   avisoAjuste: (n: number) => `Este estado tiene solo ${n} ciudades; el quiz usa todas.`,
