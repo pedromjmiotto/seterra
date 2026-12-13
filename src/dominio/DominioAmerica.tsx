@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { CabecalhoTela } from '../components/Cabecalho'
 import type { Ponto } from '../components/GeoMap'
 import { VoltarTopo } from '../components/VoltarTopo'
-import cidadesJson from '../data/cidadesAmerica.json'
+import estadosJson from '../data/estadosAmerica.json'
 import type { Item } from '../data/geo'
 import { ClickGame } from '../game/ClickGame'
 import { aliasesCidades, dominioEstado, lerProgresso, opcoesNivel, registrarProgresso } from '../game/dominio'
@@ -12,26 +12,43 @@ import { formatarTempo } from '../game/tempo'
 import { TypeGame } from '../game/TypeGame'
 import { TEXTOS } from '../textos'
 
-// Cidades: as N mais populosas de cada país (Natural Earth). Países com menos de 50 mostram só as que existem.
+// Estados/províncias dos países da América (sem o Caribe e sem os EUA), com as 50 cidades mais populosas de cada um.
 interface CidadeAm {
   nome: string
   lat: number
   lon: number
   pop: number
 }
-const PAISES_CIDADES = (cidadesJson as { paises: Record<string, { nome: string; cidades: CidadeAm[] }> }).paises
+interface EstadoAm {
+  id: string
+  nome: string
+  cidades: CidadeAm[]
+  geo: Item
+}
+interface PaisAm {
+  nome: string
+  estados: EstadoAm[]
+}
+const PAISES = (estadosJson as unknown as { paises: Record<string, PaisAm> }).paises
+// Índice por id do estado, com o país de cada um.
+const ESTADO_POR_ID = new Map<string, { pais: string; estado: EstadoAm }>()
+for (const [alpha2, p] of Object.entries(PAISES)) for (const e of p.estados) ESTADO_POR_ID.set(e.id, { pais: alpha2, estado: e })
 
-type Tela = { t: 'paises' } | { t: 'niveis'; id: string } | { t: 'modo'; id: string; pedido: number } | { t: 'jogo'; id: string; pedido: number; modo: Modo }
+type Tela =
+  | { t: 'paises' }
+  | { t: 'estados'; pais: string }
+  | { t: 'niveis'; id: string }
+  | { t: 'modo'; id: string; pedido: number }
+  | { t: 'jogo'; id: string; pedido: number; modo: Modo }
 
 interface DominioAmericaProps {
-  paises: Item[]
   onVoltar: () => void
 }
 
-// Cor do país pelo domínio: cinza sem progresso, amarelo parcial, verde completo.
-function corDominio(fracao: number): string {
-  if (fracao <= 0) return '#cbd5e1'
-  return fracao >= 1 ? '#86efac' : '#fde68a'
+// Domínio de um país: média dos estados dele.
+function dominioPais(alpha2: string): number {
+  const estados = PAISES[alpha2].estados
+  return estados.reduce((soma, e) => soma + dominioEstado(e.id), 0) / estados.length
 }
 
 function progressoTexto(id: string, nivel: number): string {
@@ -41,28 +58,41 @@ function progressoTexto(id: string, nivel: number): string {
   return `${p.acertos}/${p.total}${melhor}`
 }
 
-export function DominioAmerica({ paises, onVoltar }: DominioAmericaProps) {
+export function DominioAmerica({ onVoltar }: DominioAmericaProps) {
   const [tela, setTela] = useState<Tela>({ t: 'paises' })
   // Muda a cada partida para reler o progresso gravado.
   const [, setVersao] = useState(0)
 
-  const ids = Object.keys(PAISES_CIDADES)
-  const ordenados = ids.map((id) => ({ id, nome: PAISES_CIDADES[id].nome })).sort((a, b) => a.nome.localeCompare(b.nome, 'pt'))
-  const nomeDe = (id: string) => PAISES_CIDADES[id]?.nome ?? ''
-  const cidadesDe = (id: string) => PAISES_CIDADES[id]?.cidades ?? []
+  const paisesOrdenados = Object.keys(PAISES).sort((a, b) => PAISES[a].nome.localeCompare(PAISES[b].nome, 'pt'))
   const rodape = <p className="dominio-rodape">{TEXTOS.fonteCidadesNE}</p>
 
   if (tela.t === 'paises') {
-    const cores: Record<string, string> = {}
-    for (const id of ids) cores[id] = corDominio(dominioEstado(id))
     return (
       <section className="dominio">
         <CabecalhoTela titulo={TEXTOS.dominioAmerica} icone="🌎" onVoltar={onVoltar} />
         <p>{TEXTOS.dominioInstrucao}</p>
         <div className="lista-botoes">
-          {ordenados.map((p) => (
-            <button key={p.id} type="button" onClick={() => setTela({ t: 'niveis', id: p.id })}>
-              {p.nome} <small>— {Math.round(dominioEstado(p.id) * 100)}%</small>
+          {paisesOrdenados.map((a) => (
+            <button key={a} type="button" onClick={() => setTela({ t: 'estados', pais: a })}>
+              {PAISES[a].nome} <small>— {Math.round(dominioPais(a) * 100)}%</small>
+            </button>
+          ))}
+        </div>
+        {rodape}
+      </section>
+    )
+  }
+
+  if (tela.t === 'estados') {
+    const p = PAISES[tela.pais]
+    return (
+      <section className="dominio">
+        <VoltarTopo onClick={() => setTela({ t: 'paises' })} />
+        <h2>{p.nome}</h2>
+        <div className="lista-botoes">
+          {p.estados.map((e) => (
+            <button key={e.id} type="button" onClick={() => setTela({ t: 'niveis', id: e.id })}>
+              {e.nome} <small>— {Math.round(dominioEstado(e.id) * 100)}%</small>
             </button>
           ))}
         </div>
@@ -72,13 +102,13 @@ export function DominioAmerica({ paises, onVoltar }: DominioAmericaProps) {
   }
 
   if (tela.t === 'niveis') {
-    const disponiveis = cidadesDe(tela.id).length
+    const { pais, estado } = ESTADO_POR_ID.get(tela.id)!
     return (
       <section className="dominio">
-        <VoltarTopo onClick={() => setTela({ t: 'paises' })} />
-        <h2>{nomeDe(tela.id)}</h2>
+        <VoltarTopo onClick={() => setTela({ t: 'estados', pais })} />
+        <h2>{estado.nome}</h2>
         <div className="lista-botoes">
-          {opcoesNivel(disponiveis).map((o) => (
+          {opcoesNivel(estado.cidades.length).filter((o, i, lista) => !o.ajustado || i === lista.findIndex((x) => x.ajustado)).map((o) => (
             <button key={o.pedido} type="button" onClick={() => setTela({ t: 'modo', id: tela.id, pedido: o.pedido })}>
               {TEXTOS.nivelCidades(o.efetivo)} <small>— {progressoTexto(tela.id, o.pedido)}</small>
             </button>
@@ -90,11 +120,12 @@ export function DominioAmerica({ paises, onVoltar }: DominioAmericaProps) {
   }
 
   if (tela.t === 'modo') {
+    const { estado } = ESTADO_POR_ID.get(tela.id)!
     return (
       <section className="dominio">
         <VoltarTopo onClick={() => setTela({ t: 'niveis', id: tela.id })} />
         <h2>
-          {nomeDe(tela.id)} · {TEXTOS.nivelCidades(Math.min(tela.pedido, cidadesDe(tela.id).length))}
+          {estado.nome} · {TEXTOS.nivelCidades(Math.min(tela.pedido, estado.cidades.length))}
         </h2>
         <p>{TEXTOS.escolhaModo}</p>
         <div className="lista-botoes">
@@ -110,12 +141,13 @@ export function DominioAmerica({ paises, onVoltar }: DominioAmericaProps) {
     )
   }
 
-  // Jogo: as cidades são as N mais populosas; o contorno do país enquadra o mapa e os outros países aparecem em volta.
+  // Jogo: as cidades são as N mais populosas do estado; o contorno dele enquadra o mapa e os outros estados do país aparecem em volta.
   const { id, pedido, modo } = tela
-  const cidades = cidadesDe(id).slice(0, pedido)
+  const { pais, estado } = ESTADO_POR_ID.get(id)!
+  const cidades = estado.cidades.slice(0, pedido)
   const pontos: Ponto[] = cidades.map((c) => ({ id: c.nome, nome: c.nome, lon: c.lon, lat: c.lat }))
-  const contorno = paises.filter((f) => f.id === id)
-  const vizinhos = paises.filter((f) => f.id !== id && ids.includes(f.id))
+  const contorno = [estado.geo as Item]
+  const vizinhos = PAISES[pais].estados.filter((e) => e.id !== id).map((e) => e.geo as Item)
   const aoCidade = (nome: string, acertou: boolean) => registrarResposta(`cidade:${id}:${nome}`, acertou)
   const aoFim = (tempoMs: number, acertos: number, completo: boolean) => {
     registrarProgresso(id, pedido, { acertos, total: cidades.length, tempoMs, completo })
@@ -127,7 +159,7 @@ export function DominioAmerica({ paises, onVoltar }: DominioAmericaProps) {
       <div className="cabecalho-jogo">
         <VoltarTopo onClick={() => setTela({ t: 'modo', id, pedido })} />
         <strong>
-          {nomeDe(id)} · {TEXTOS.nivelCidades(cidades.length)}
+          {estado.nome} · {TEXTOS.nivelCidades(cidades.length)}
         </strong>
       </div>
       {modo === 'clicar' ? (
@@ -149,4 +181,3 @@ export function DominioAmerica({ paises, onVoltar }: DominioAmericaProps) {
     </section>
   )
 }
-

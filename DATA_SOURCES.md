@@ -121,8 +121,8 @@ Pendências de dados do mundo (ver `REVISAO_MUNDO.md`):
 - Nomes em português de Taipei (Taipé), Pristina e El Aaiún: do conhecimento do modelo, com exceção registrada no CLAUDE.md. **A revisar.**
 - Região: Taiwan e Kosovo não têm linha na divisão M49 (`m49-iso.csv`). Classificação manual em `build-world.mjs` e `build-study.mjs`: Taiwan = Ásia Oriental, Kosovo = Europa Meridional (agrupado em Europa Ocidental). Saara Ocidental já vem na M49 (África Setentrional). **A revisar.**
 
-## Domínio América (0.11.0)
-- Cidades: `src/data/cidadesAmerica.json`, gerado por `scripts/build-cidades-america.mjs` a partir de `src/data/source/ne_10m_populated_places_simple.geojson` (Natural Earth 10m, populated places, domínio público). As 50 mais populosas por país (`pop_max`).
-- Países: América do Sul, América Central (incl. México) e América do Norte, sem o Caribe, conforme `world.json`.
-- Nomes das cidades vêm em inglês/local, como na Natural Earth. **Não há nomes em português.**
-- Países com menos de 50 cidades na fonte: Equador 37, Guiana 10, Paraguai 37, Suriname 10, Uruguai 32, Belize 7, Costa Rica 13, El Salvador 14, Guatemala 26, Honduras 19, Nicarágua 19, Panamá 14.
+## Domínio América (0.11.1)
+- Estados e províncias: `src/data/source/ne_10m_admin_1_states_provinces.geojson` (Natural Earth 10m admin-1, domínio público), baixado de https://github.com/nvkelso/natural-earth-vector em 2026-12-12.
+- Cidades: `src/data/source/ne_10m_populated_places_simple.geojson` (Natural Earth 10m populated places, domínio público). Cada cidade vai ao estado que a contém (point-in-polygon); ficam as 50 mais populosas por estado.
+- Saída: `src/data/estadosAmerica.json`, gerada por `scripts/build-estados-america.mjs`. Países: América do Sul, Central e do Norte, sem o Caribe e sem os EUA (que têm o modo próprio).
+- Nomes em inglês/local, como vêm da fonte. Não há nomes em português.
