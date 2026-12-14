@@ -131,36 +131,36 @@ Planejamento, sem código. Nada aqui está feito. Antes de cada item virar traba
 118. 🗺️ Permitir escolher o tamanho do marcador de país pequeno. ✅ 0.57.0
 119. 🗺️ Mostrar os nomes das ilhas maiores em mapa de Oceania. ✅ no modo estudo (no quiz entregaria respostas) (0.57.0)
 120. 🗺️ Revisar o enquadramento inicial da Oceania para não cortar a Nova Zelândia. ✅ conferido: a Nova Zelândia aparece inteira
-121. 🗺️ Revisar o enquadramento inicial da Europa para não cortar Islândia.
-122. 🗺️ Revisar o enquadramento do Canadá para mostrar todos os territórios.
-123. 🗺️ Mostrar o Ártico em mapa separado.
-124. 🗺️ Mostrar a Antártida em mapa separado com aviso de escala.
-125. 🗺️ Criar um mapa de estados do Brasil sem cortar o Amapá.
-126. 🗺️ Revisar o mapa de estados da Austrália com os territórios.
-127. 🗺️ Revisar o mapa de estados da Índia com os territórios da União.
-128. 🗺️ Mostrar o nome do estado no mapa só quando ele é grande o bastante.
-129. 🗺️ Revisar a posição dos rótulos de cidades que se sobrepõem.
-130. 🗺️ Permitir arrastar o rótulo revelado para outro lugar.
-131. 🗺️ Adicionar o modo "mapa limpo", sem rótulos nenhum.
-132. 🗺️ Trocar a cor de destaque do erro por uma mais suave.
-133. 🗺️ Revisar o brilho do mapa realista no tema escuro.
-134. 🗺️ Revisar a sombra do relevo nas montanhas.
-135. 🗺️ Mostrar rios só depois do primeiro acerto de rios.
-136. 🗺️ Mostrar a costa com traço mais fino no zoom alto.
+121. 🗺️ Revisar o enquadramento inicial da Europa para não cortar Islândia. — não feito: precisa conferir o enquadramento da Europa no celular
+122. 🗺️ Revisar o enquadramento do Canadá para mostrar todos os territórios. — não feito: precisa conferir o enquadramento do Canadá
+123. 🗺️ Mostrar o Ártico em mapa separado. — não feito: precisa de mapa separado do Ártico, com dado novo
+124. 🗺️ Mostrar a Antártida em mapa separado com aviso de escala. — não feito: precisa de mapa separado da Antártida, com dado novo
+125. 🗺️ Criar um mapa de estados do Brasil sem cortar o Amapá. — não feito: precisa conferir os dados de estados do Brasil
+126. 🗺️ Revisar o mapa de estados da Austrália com os territórios. — não feito: precisa conferir os territórios da Austrália
+127. 🗺️ Revisar o mapa de estados da Índia com os territórios da União. — não feito: precisa conferir os territórios da Índia
+128. 🗺️ Mostrar o nome do estado no mapa só quando ele é grande o bastante. — não feito
+129. 🗺️ Revisar a posição dos rótulos de cidades que se sobrepõem. ✅ já existia: os rótulos se afastam sozinhos (rotulos.ts)
+130. 🗺️ Permitir arrastar o rótulo revelado para outro lugar. — não feito
+131. 🗺️ Adicionar o modo "mapa limpo", sem rótulos nenhum. — não feito
+132. 🗺️ Trocar a cor de destaque do erro por uma mais suave. ✅ vermelho de erro mais suave (0.60.0)
+133. 🗺️ Revisar o brilho do mapa realista no tema escuro. ✅ relevo mais apagado no tema escuro (0.60.0)
+134. 🗺️ Revisar a sombra do relevo nas montanhas. — não feito: exige processar a imagem de relevo
+135. 🗺️ Mostrar rios só depois do primeiro acerto de rios. — não feito
+136. 🗺️ Mostrar a costa com traço mais fino no zoom alto. ✅ já era assim: o traço da costa não engrossa com o zoom
 137. 🗺️ Revisar o estilo dos oceanos em mapa de estados.
-138. 🗺️ Mostrar o traço das fronteiras internas mais discreto no modo estudo.
-139. 🗺️ Revisar o tamanho do texto de rótulo em telas pequenas.
-140. 🗺️ Trocar o nome de país que sai do mapa por um pequeno aviso embaixo.
-141. 🗺️ Permitir zoom com dois dedos também no mapa de domínio.
-142. 🗺️ Resetar o zoom com um toque duplo.
-143. 🗺️ Mostrar a posição do usuário no mapa de estudo, só com permissão.
-144. 🗺️ Mostrar o nome do país ao passar o dedo, sem tocar.
-145. 🗺️ Revisar o ponto de partida do zoom em mapas de país grande.
-146. 🗺️ Permitir mover o mapa com teclas de seta no computador.
-147. 🗺️ Mostrar o contorno do mapa no tema claro com mais contraste.
-148. 🗺️ Mostrar uma moldura ao redor do mapa para indicar os limites.
-149. 🗺️ Revisar a fonte dos rótulos no mapa para cada idioma.
-150. 🗺️ Permitir ocultar as cidades do mapa de estudo.
+138. 🗺️ Mostrar o traço das fronteiras internas mais discreto no modo estudo. ✅ fronteiras internas discretas no estudo (0.60.0)
+139. 🗺️ Revisar o tamanho do texto de rótulo em telas pequenas. — não feito
+140. 🗺️ Trocar o nome de país que sai do mapa por um pequeno aviso embaixo. — não feito
+141. 🗺️ Permitir zoom com dois dedos também no mapa de domínio. ✅ já era assim: o mapa de domínio usa o mesmo componente, com pinça
+142. 🗺️ Resetar o zoom com um toque duplo. ✅ toque duplo volta ao início quando o mapa está aproximado (0.60.0)
+143. 🗺️ Mostrar a posição do usuário no mapa de estudo, só com permissão. — não feito: precisa de permissão de localização
+144. 🗺️ Mostrar o nome do país ao passar o dedo, sem tocar. — não feito: mostrar o nome ao passar o dedo entregaria a resposta
+145. 🗺️ Revisar o ponto de partida do zoom em mapas de país grande. — não feito
+146. 🗺️ Permitir mover o mapa com teclas de seta no computador. ✅ setas do teclado arrastam o mapa (0.60.0)
+147. 🗺️ Mostrar o contorno do mapa no tema claro com mais contraste. ✅ fronteiras mais escuras no tema claro (0.60.0)
+148. 🗺️ Mostrar uma moldura ao redor do mapa para indicar os limites. ✅ moldura fina em volta do mapa (0.60.0)
+149. 🗺️ Revisar a fonte dos rótulos no mapa para cada idioma. — não feito
+150. 🗺️ Permitir ocultar as cidades do mapa de estudo. — não feito
 
 ## 🎮 Jogo e modos (151–200)
 151. 🎮 Criar um modo "sobrevivência": um erro e acaba.
