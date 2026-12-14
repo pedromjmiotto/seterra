@@ -1,3 +1,4 @@
+import { zerarQuiz } from './game/zerar'
 import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react'
 import { useVoltaAndroid } from './components/voltaAndroid'
 import { carregarEstadosLonLat, carregarPaises, type Item } from './data/geo'
@@ -63,6 +64,7 @@ type Tela =
   | { tipo: 'mapas' }
   | { tipo: 'treino' }
   | { tipo: 'configuracoes' }
+  | { tipo: 'zerar' }
   | { tipo: 'bandeiras' }
   | { tipo: 'capitais' }
   | { tipo: 'estudo' }
@@ -276,12 +278,15 @@ function Jogo() {
               <h3>{T.grupoAparencia}</h3>
               <Ajuste rotulo={T.idioma} valor={T.nomesIdiomas[config.idioma]} onClick={() => mudarConfig({ ...config, idioma: IDIOMAS[(IDIOMAS.indexOf(config.idioma) + 1) % IDIOMAS.length] })} />
               <Ajuste rotulo={TEXTOS.tema} valor={nomeTema[config.tema]} onClick={() => mudarConfig({ ...config, tema: PROXIMO_TEMA[config.tema] })} />
+              <Ajuste rotulo={TEXTOS.tamanhoTexto} valor={config.tamanhoTexto === 'grande' ? TEXTOS.textoGrande : TEXTOS.textoNormal} onClick={() => mudarConfig({ ...config, tamanhoTexto: config.tamanhoTexto === 'grande' ? 'normal' : 'grande' })} />
               <Chave rotulo={TEXTOS.daltonismo} marcado={config.daltonico} onChange={(v) => mudarConfig({ ...config, daltonico: v })} />
+              <Chave rotulo={TEXTOS.mapaEscuro} marcado={config.mapaEscuro} onChange={(v) => mudarConfig({ ...config, mapaEscuro: v })} />
             </section>
             <section className="ajustes-grupo">
               <h3>{T.grupoDados}</h3>
               <Ajuste rotulo={TEXTOS.estatisticas} onClick={() => setTela({ tipo: 'estatisticas' })} />
               <Ajuste rotulo={TEXTOS.exportar} onClick={baixarProgresso} />
+              <Ajuste rotulo={TEXTOS.zerarQuiz} onClick={() => setTela({ tipo: 'zerar' })} />
               <Ajuste rotulo={TEXTOS.importar}>
                 <input type="file" accept="application/json,.json" className="ajuste-arquivo" onChange={(e) => void restaurarProgresso(e.target.files?.[0])} />
               </Ajuste>
@@ -295,6 +300,8 @@ function Jogo() {
           <p className="versao">v{pacote.version}</p>
         </>
       )}
+
+      {tela.tipo === 'zerar' && <TelaZerar onVoltar={() => setTela({ tipo: 'configuracoes' })} />}
 
       {tela.tipo === 'mapas' && (
         <>
@@ -521,5 +528,27 @@ function Chave({ rotulo, marcado, onChange }: { rotulo: string; marcado: boolean
       <span className="ajuste-rotulo">{rotulo}</span>
       <input type="checkbox" role="switch" className="chave" checked={marcado} onChange={(e) => onChange(e.target.checked)} />
     </label>
+  )
+}
+
+// Zera o progresso de um quiz, depois de confirmar: não há como desfazer.
+function TelaZerar({ onVoltar }: { onVoltar: () => void }) {
+  const [feito, setFeito] = useState('')
+  return (
+    <>
+      <CabecalhoTela titulo={TEXTOS.zerarQuiz} onVoltar={onVoltar} />
+      <p>{TEXTOS.zerarExplica}</p>
+      {feito && <p className="dominio-aviso">{feito}</p>}
+      <div className="lista-botoes">
+        {QUIZZES_MUNDO.map((q) => {
+          const nome = infoQuiz(q.id).titulo
+          return (
+            <button key={q.id} type="button" onClick={() => window.confirm(TEXTOS.zerarConfirma(nome)) && (zerarQuiz(q.id), setFeito(TEXTOS.zerado(nome)))}>
+              {nome}
+            </button>
+          )
+        })}
+      </div>
+    </>
   )
 }

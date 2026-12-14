@@ -173,3 +173,6 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 ## 0.41.0
 - Pesquisa: lupa ao lado de Configurações, sem texto; saiu da lista da tela inicial.
 - Configurações em grupos (Jogo, Aparência, Dados, Sobre), com linhas de mesma altura e valores alinhados à direita.
+
+## 0.42.0
+- Configurações: tamanho do texto (normal/grande), mapa com fundo escuro (opcional, desligado de padrão) e zerar progresso de um quiz com confirmação.

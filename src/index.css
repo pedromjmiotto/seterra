@@ -660,3 +660,16 @@ label.ajuste {
   cursor: pointer;
 }
 
+
+/* Tamanho do texto grande: as variáveis de tamanho sobem; tudo que usa elas acompanha. */
+html[data-texto='grande'] {
+  --texto-s: 16px;
+  --texto-p: 20px;
+  --texto-g: 25px;
+  --texto-x: 36px;
+}
+
+/* Mapa com fundo escuro: só o mar muda; as cores dos países seguem o tema. */
+html[data-mapa-escuro='sim'] .geomap-svg {
+  background: #0b1f33;
+}

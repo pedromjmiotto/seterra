@@ -9,13 +9,15 @@ export interface Config {
   daltonico: boolean
   realista: boolean
   lupa: boolean
+  tamanhoTexto: 'normal' | 'grande'
+  mapaEscuro: boolean
   idioma: Idioma
   som: boolean
   dificuldade: Dificuldade
 }
 
 const CHAVE = 'seterra:config'
-const PADRAO: Config = { tema: 'automatico', daltonico: false, realista: false, lupa: true, idioma: 'pt', som: false, dificuldade: 'fronteiras' }
+const PADRAO: Config = { tema: 'automatico', daltonico: false, realista: false, lupa: true, tamanhoTexto: 'normal', mapaEscuro: false, idioma: 'pt', som: false, dificuldade: 'fronteiras' }
 
 export function lerConfig(): Config {
   try {
@@ -37,6 +39,10 @@ export function aplicarConfig(c: Config): void {
   else delete el.dataset.realista
   if (c.lupa) el.dataset.lupa = 'sim'
   else delete el.dataset.lupa
+  if (c.tamanhoTexto === 'grande') el.dataset.texto = 'grande'
+  else delete el.dataset.texto
+  if (c.mapaEscuro) el.dataset.mapaEscuro = 'sim'
+  else delete el.dataset.mapaEscuro
 }
 
 export function salvarConfig(c: Config): void {
