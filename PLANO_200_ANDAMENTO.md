@@ -5,10 +5,10 @@ Itens do `PLANO_200.md` ainda não feitos, em lotes de 20, na ordem em que apare
 Feitos até a 0.44.1: 21 itens. Pendentes: 183.
 
 ## Lote 1 (20 itens)
-- [ ] 106. 🟡 Procurar "cidades" que são bairros ou povoados de uma casa só nas listas completadas.
+- [x] 106. 🟡 Procurar "cidades" que são bairros ou povoados de uma casa só nas listas completadas.
 - [ ] 109. 🔴 Nomes de regiões agrupadas (Reino Unido, Itália, Espanha) sem tradução.
 - [ ] 110. 🟡 Nomes de estados em chinês transliterado, árabe e russo: conferir a grafia em português.
-- [ ] 111. 🟡 Crimeia: decidir como mostrar e registrar a decisão.
+- [x] 111. 🟡 Crimeia: decidir como mostrar e registrar a decisão.
 - [ ] 112. 🟡 Saara Ocidental, Palestina, Kosovo e Taiwan: conferir nomes, fronteiras e coerência entre os modos.
 - [ ] 115. 🟡 Unidades muito pequenas (distritos de San Marino, paróquias do Caribe): juntar quando inviáveis de tocar.
 - [ ] 121. 🟡 Rússia aparece muito pequena no celular: abrir aproximado na parte europeia, com botão para ver tudo.
