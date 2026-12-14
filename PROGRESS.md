@@ -169,3 +169,7 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 
 ## 0.40.0
 - Corrigido: países pequenos aumentados pela lupa mantêm a forma (sem partes soltas, linhas cruzadas nem áreas vazias); traço igual para todos os países do mesmo tamanho.
+
+## 0.41.0
+- Pesquisa: lupa ao lado de Configurações, sem texto; saiu da lista da tela inicial.
+- Configurações em grupos (Jogo, Aparência, Dados, Sobre), com linhas de mesma altura e valores alinhados à direita.

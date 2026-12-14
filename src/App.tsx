@@ -226,6 +226,12 @@ function Jogo() {
       {tela.tipo === 'inicio' && (
         <>
           <GloboDecorativo />
+          <button type="button" className="menu-busca" aria-label={TEXTOS.busca.titulo} title={TEXTOS.busca.titulo} onClick={() => setTela({ tipo: 'pesquisa' })}>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+              <circle cx="10.5" cy="10.5" r="6.5" />
+              <path d="M15.5 15.5 21 21" />
+            </svg>
+          </button>
           <button type="button" className="menu-config" aria-label={TEXTOS.configuracoes} onClick={() => setTela({ tipo: 'configuracoes' })}>
             <span />
             <span />
@@ -235,7 +241,6 @@ function Jogo() {
             <h1>{TEXTOS.titulo}</h1>
           </header>
           <div className="lista-botoes">
-            {botao(TEXTOS.busca.titulo, () => setTela({ tipo: 'pesquisa' }), '🔍')}
             {botao(TEXTOS.modoTreino, () => setTela({ tipo: 'treino' }), '🧭')}
             {botao(TEXTOS.modoEstudo, () => setTela({ tipo: 'estudo' }), iconeQuiz('estudo'))}
             {botao(TEXTOS.desafioDiario, () => setTela({ tipo: 'diario' }), iconeQuiz('diario'))}
@@ -259,36 +264,33 @@ function Jogo() {
       {tela.tipo === 'configuracoes' && (
         <>
           <CabecalhoTela titulo={TEXTOS.configuracoes} onVoltar={() => setTela({ tipo: 'inicio' })} />
-          <div className="grade-opcoes">
-            {botao(`${T.idioma}: ${T.nomesIdiomas[config.idioma]}`, () => mudarConfig({ ...config, idioma: IDIOMAS[(IDIOMAS.indexOf(config.idioma) + 1) % IDIOMAS.length] }))}
-            {botao(`${TEXTOS.tema}: ${nomeTema[config.tema]}`, () => mudarConfig({ ...config, tema: PROXIMO_TEMA[config.tema] }))}
-            {botao(`${TEXTOS.dificuldade}: ${TEXTOS.dificuldades[dificuldade]}`, () => mudarConfig({ ...config, dificuldade: DIFICULDADES[(DIFICULDADES.indexOf(dificuldade) + 1) % DIFICULDADES.length] }))}
-            <label className="opcao-caixa">
-              <input type="checkbox" role="switch" className="chave" checked={config.som} onChange={(e) => mudarConfig({ ...config, som: e.target.checked })} />
-              {TEXTOS.efeitoSonoro}
-            </label>
-            <label className="opcao-caixa">
-              <input type="checkbox" role="switch" className="chave" checked={config.daltonico} onChange={(e) => mudarConfig({ ...config, daltonico: e.target.checked })} />
-              {TEXTOS.daltonismo}
-            </label>
-            <label className="opcao-caixa">
-              <input type="checkbox" role="switch" className="chave" checked={config.realista} onChange={(e) => mudarConfig({ ...config, realista: e.target.checked })} />
-              {TEXTOS.mapaRealista}
-            </label>
-            <label className="opcao-caixa">
-              <input type="checkbox" role="switch" className="chave" checked={config.lupa} onChange={(e) => mudarConfig({ ...config, lupa: e.target.checked })} />
-              {TEXTOS.lupa}
-            </label>
-          </div>
-          <div className="lista-botoes">
-            {botao(TEXTOS.estatisticas, () => setTela({ tipo: 'estatisticas' }), iconeQuiz('estatisticas'))}
-            {botao(TEXTOS.exportar, baixarProgresso)}
-            <label className="botao-arquivo">
-              {TEXTOS.importar}
-              <input type="file" accept="application/json,.json" onChange={(e) => void restaurarProgresso(e.target.files?.[0])} />
-            </label>
-            {botao(TEXTOS.codigos, () => setTela({ tipo: 'codigos' }))}
-            {botao(TEXTOS.sobre, () => setTela({ tipo: 'sobre' }))}
+          <div className="ajustes">
+            <section className="ajustes-grupo">
+              <h3>{T.grupoJogo}</h3>
+              <Ajuste rotulo={TEXTOS.dificuldade} valor={TEXTOS.dificuldades[dificuldade]} onClick={() => mudarConfig({ ...config, dificuldade: DIFICULDADES[(DIFICULDADES.indexOf(dificuldade) + 1) % DIFICULDADES.length] })} />
+              <Chave rotulo={TEXTOS.efeitoSonoro} marcado={config.som} onChange={(v) => mudarConfig({ ...config, som: v })} />
+              <Chave rotulo={TEXTOS.lupa} marcado={config.lupa} onChange={(v) => mudarConfig({ ...config, lupa: v })} />
+              <Chave rotulo={TEXTOS.mapaRealista} marcado={config.realista} onChange={(v) => mudarConfig({ ...config, realista: v })} />
+            </section>
+            <section className="ajustes-grupo">
+              <h3>{T.grupoAparencia}</h3>
+              <Ajuste rotulo={T.idioma} valor={T.nomesIdiomas[config.idioma]} onClick={() => mudarConfig({ ...config, idioma: IDIOMAS[(IDIOMAS.indexOf(config.idioma) + 1) % IDIOMAS.length] })} />
+              <Ajuste rotulo={TEXTOS.tema} valor={nomeTema[config.tema]} onClick={() => mudarConfig({ ...config, tema: PROXIMO_TEMA[config.tema] })} />
+              <Chave rotulo={TEXTOS.daltonismo} marcado={config.daltonico} onChange={(v) => mudarConfig({ ...config, daltonico: v })} />
+            </section>
+            <section className="ajustes-grupo">
+              <h3>{T.grupoDados}</h3>
+              <Ajuste rotulo={TEXTOS.estatisticas} onClick={() => setTela({ tipo: 'estatisticas' })} />
+              <Ajuste rotulo={TEXTOS.exportar} onClick={baixarProgresso} />
+              <Ajuste rotulo={TEXTOS.importar}>
+                <input type="file" accept="application/json,.json" className="ajuste-arquivo" onChange={(e) => void restaurarProgresso(e.target.files?.[0])} />
+              </Ajuste>
+            </section>
+            <section className="ajustes-grupo">
+              <h3>{T.grupoSobre}</h3>
+              <Ajuste rotulo={TEXTOS.codigos} onClick={() => setTela({ tipo: 'codigos' })} />
+              <Ajuste rotulo={TEXTOS.sobre} onClick={() => setTela({ tipo: 'sobre' })} />
+            </section>
           </div>
           <p className="versao">v{pacote.version}</p>
         </>
@@ -488,5 +490,36 @@ function Jogo() {
       })()}
       </Suspense>
     </main>
+  )
+}
+
+// Linha de ajuste: rótulo à esquerda, valor ou controle à direita, sempre da mesma altura.
+function Ajuste({ rotulo, valor, onClick, children }: { rotulo: string; valor?: string; onClick?: () => void; children?: ReactNode }) {
+  const conteudo = (
+    <>
+      <span className="ajuste-rotulo">{rotulo}</span>
+      <span className="ajuste-valor">
+        {valor}
+        {onClick && <span aria-hidden="true"> ›</span>}
+        {children}
+      </span>
+    </>
+  )
+  return onClick ? (
+    <button type="button" className="ajuste" onClick={onClick}>
+      {conteudo}
+    </button>
+  ) : (
+    // Sem clique: é o campo de arquivo (Importar), que precisa ser um rótulo para abrir ao tocar.
+    <label className="ajuste">{conteudo}</label>
+  )
+}
+
+function Chave({ rotulo, marcado, onChange }: { rotulo: string; marcado: boolean; onChange: (v: boolean) => void }) {
+  return (
+    <label className="ajuste">
+      <span className="ajuste-rotulo">{rotulo}</span>
+      <input type="checkbox" role="switch" className="chave" checked={marcado} onChange={(e) => onChange(e.target.checked)} />
+    </label>
   )
 }

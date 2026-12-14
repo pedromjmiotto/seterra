@@ -554,7 +554,7 @@ button:hover {
 }
 
 /* Chave liga/desliga: bolinha à esquerda desligada, à direita ligada. */
-.opcao-caixa input.chave {
+input.chave {
   appearance: none;
   flex: none;
   width: 44px;
@@ -569,7 +569,94 @@ button:hover {
   cursor: pointer;
 }
 
-.opcao-caixa input.chave:checked {
+input.chave:checked {
   border-color: var(--cor-certo);
   background: radial-gradient(circle closest-side, #fff 80%, transparent 85%) right / 20px 20px no-repeat var(--cor-certo);
 }
+
+/* Lupa de pesquisa na tela inicial: ao lado do botão de configurações. */
+.menu-busca {
+  position: fixed;
+  top: 12px;
+  right: 64px;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  background: var(--cor-marca);
+  border: 0;
+  border-radius: 10px;
+  z-index: 2;
+}
+
+/* Configurações: grupos de linhas de mesma altura e largura, com o valor alinhado à direita. */
+.ajustes {
+  padding-top: var(--espaco-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-4);
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.ajustes-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-2);
+}
+
+.ajustes-grupo h3 {
+  margin: 0 0 var(--espaco-1);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--cor-texto-suave);
+}
+
+.ajuste {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-3);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 52px;
+  margin: 0;
+  padding: 0 var(--espaco-4);
+  font: inherit;
+  font-size: 16px;
+  text-align: left;
+  color: var(--cor-texto);
+  background: var(--cor-botao);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  cursor: pointer;
+}
+
+.ajuste-rotulo {
+  flex: 1;
+  min-width: 0;
+}
+
+.ajuste-valor {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-1);
+  color: var(--cor-texto-suave);
+  white-space: nowrap;
+}
+
+.ajuste-arquivo {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+label.ajuste {
+  cursor: pointer;
+}
+
