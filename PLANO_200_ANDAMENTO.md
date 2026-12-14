@@ -6,8 +6,8 @@ Feitos até a 0.44.1: 21 itens. Pendentes: 183.
 
 ## Lote 1 (20 itens)
 - [x] 106. 🟡 Procurar "cidades" que são bairros ou povoados de uma casa só nas listas completadas.
-- [ ] 109. 🔴 Nomes de regiões agrupadas (Reino Unido, Itália, Espanha) sem tradução.
-- [ ] 110. 🟡 Nomes de estados em chinês transliterado, árabe e russo: conferir a grafia em português.
+- [ ] 109. 🔴 Nomes de regiões agrupadas (Reino Unido, Itália, Espanha) sem tradução. — **não reproduzido na 0.44.3**: os 198 países e os 3.121 estados têm nome em inglês e espanhol. Falta saber em que tela aparece.
+- [ ] 110. 🟡 Nomes de estados em chinês transliterado, árabe e russo: conferir a grafia em português. — **parcial na 0.44.4**: corrigidos Sichuan (era "Sujuão") e Abu Dhabi. Resto precisa de decisão: a fonte aberta (Wikidata) não bate com o mapa no Irã, Marrocos e Egito.
 - [x] 111. 🟡 Crimeia: decidir como mostrar e registrar a decisão.
 - [ ] 112. 🟡 Saara Ocidental, Palestina, Kosovo e Taiwan: conferir nomes, fronteiras e coerência entre os modos.
 - [ ] 115. 🟡 Unidades muito pequenas (distritos de San Marino, paróquias do Caribe): juntar quando inviáveis de tocar.

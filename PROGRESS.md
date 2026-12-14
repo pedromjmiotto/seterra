@@ -193,3 +193,6 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 ## 0.44.3
 - Crimeia e Sevastopol saem da lista da Rússia e passam para a Ucrânia (decisão do usuário, seguindo a visão da maioria dos países).
 - Povoados sem população: nenhuma tela mostra o número zero; conferido, nada a mudar (item 106).
+
+## 0.44.4
+- Nomes em português: Sichuan (era Sujuão) e Abu Dhabi (era Emirados Abu Dhabi).
