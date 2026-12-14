@@ -124,6 +124,7 @@ export const es: Textos = {
   temaEscuro: 'oscuro',
   daltonismo: 'Colores para daltonismo',
   mapaRealista: 'Mapa realista',
+  lupa: 'Lupa: agrandar países pequeños',
   ligado: 'activado',
   desligado: 'desactivado',
   idioma: 'Idioma',

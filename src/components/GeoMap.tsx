@@ -1,10 +1,10 @@
-import { memo, useEffect, useId, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
+import { memo, useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
 import { geoPath } from 'd3-geo'
 import { select } from 'd3-selection'
 import { zoom, zoomIdentity, zoomTransform, type ZoomBehavior } from 'd3-zoom'
 import type { Item } from '../data/geo'
 import { TEXTOS } from '../textos'
-import { ajustarVolta, ALTURA, enquadrarMapa, FIPS_HAVAI, LARGURA } from './mapaGeometria'
+import { ajustarVolta, ALTURA, ampliar, enquadrarMapa, FIPS_HAVAI, LARGURA, LUPA_MAXIMA, maiorParte, TAMANHO_AMPLIADO, TAMANHO_PEQUENO } from './mapaGeometria'
 import { geometriasLeves } from './mapaLeve'
 import { gerarRelevo, type Relevo } from './relevo'
 import { arrumarRotulos, pontosSob } from './rotulos'
@@ -48,6 +48,8 @@ interface GeoMapProps {
   telaCheia?: boolean
   // Id cujo nome aparece na frente da região (alvo revelado).
   mostrarNome?: string
+  // Id clicado por engano: o nome dele aparece enquanto está vermelho.
+  mostrarErro?: string
   // `sob`: pontos cobertos pelo ponto tocado.
   onClique?: (id: string, sob?: string[]) => void
 }
@@ -63,7 +65,7 @@ const COPIAS = [-1, 0, 1, 2]
 const ZOOM_INICIAL_CONTINENTE = 1.5
 const LIMITE_PEQUENA = 10
 
-function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PONTOS, contorno = SEM_ITENS, contexto = SEM_ITENS, estados = {}, cores, dificuldade = 'fronteiras', telaCheia = false, mostrarNome, onClique }: GeoMapProps) {
+function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PONTOS, contorno = SEM_ITENS, contexto = SEM_ITENS, estados = {}, cores, dificuldade = 'fronteiras', telaCheia = false, mostrarNome, mostrarErro, onClique }: GeoMapProps) {
   const svgRef = useRef<SVGSVGElement>(null)
   const gRef = useRef<SVGGElement>(null)
   const zoomRef = useRef<ZoomBehavior<SVGSVGElement, unknown> | null>(null)
@@ -73,8 +75,10 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
   const faixaRef = useRef<[number, number]>([0, 0])
   const vbWRef = useRef(LARGURA)
 
+  // Lido ao montar, como o mapa realista.
+  const lupa = document.documentElement.dataset.lupa === 'sim'
   // Caminhos calculados uma vez por dado; o zoom não recalcula nada.
-  const { faixa, regioes, alvos, pontosXY, faixaV, foco, contornoPath, contextoPath, desenho, quadro, periodo, limites, vbW, vbH, projecao, area } = useMemo(() => {
+  const { faixa, regioes, alvos, pontosXY, faixaV, foco, contornoPath, contextoPath, desenho, quadro, periodo, limites, vbW, vbH, projecao, area, escala } = useMemo(() => {
     const { projecao, havai, quadro, vbW, vbH, periodo, limites } = enquadrarMapa(features, enquadramento, contorno, centro)
     const caminho = geoPath(projecao)
     const caminhoHavai = havai ? geoPath(havai) : caminho
@@ -106,19 +110,33 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
       faixaV = { span: Math.abs(y1 - y0) }
       foco = projecao([lon, (faixaLat[0] + faixaLat[1]) / 2])!
     }
+    // Mapa que abre aproximado (continente) precisa de menos aumento: mede pela altura que aparece na tela.
+    const escala = faixaV && Number.isFinite(faixaV.span) ? Math.min(1.4, faixaV.span / 600) : 1
     // Faixa horizontal ocupada por uma volta do desenho: as cópias fora da tela não são mostradas.
     const [[fx0], [fx1]] = caminho.bounds({ type: 'FeatureCollection', features: [...features, ...contexto] })
     const area = caminho.bounds({ type: 'FeatureCollection', features: [...features, ...contexto, ...contorno] })
     return {
+      escala,
       projecao,
       area,
       faixa: [fx0, fx1] as [number, number],
+      // Os aumentados pela lupa vão por último, para ficarem por cima dos vizinhos.
       regioes: features.map((f) => {
-        const d = desenho(f.id)(f) ?? ''
+        const caminhoDe = desenho(f.id)
+        const [[a0, b0], [a1, b1]] = caminhoDe.bounds(maiorParte(f))
+        const tamanho = Math.max(a1 - a0, b1 - b0)
+        if (lupa && tamanho > 0 && tamanho < TAMANHO_PEQUENO * escala) {
+          const fator = Math.min(LUPA_MAXIMA, (TAMANHO_AMPLIADO * escala) / tamanho)
+          // Cada ilha cresce no próprio lugar.
+          const partes = f.geometry.type === 'MultiPolygon' ? f.geometry.coordinates.map((coordinates) => ({ type: 'Polygon' as const, coordinates })) : [f.geometry]
+          const d = partes.map((g) => ampliar(caminhoDe(g) ?? '', caminhoDe.centroid(g), fator)).join('')
+          return { id: f.id, d, dLeve: d, ampliado: true }
+        }
+        const d = caminhoDe(f) ?? ''
         // Só no mundo: contorno leve no zoom baixo; sem versão leve, fica o detalhado.
         const leve = enquadramento === 'mundo' ? geometriasLeves().get(f.id) : undefined
-        return { id: f.id, d, dLeve: leve ? (caminho({ ...f, geometry: leve }) ?? d) : d }
-      }),
+        return { id: f.id, d, dLeve: leve ? (caminho({ ...f, geometry: leve }) ?? d) : d, ampliado: false }
+      }).sort((a, b) => Number(a.ampliado) - Number(b.ampliado)),
       alvos,
       faixaV,
       foco,
@@ -133,7 +151,7 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
       vbH,
       limites,
     }
-  }, [features, enquadramento, centro, faixaLat, pontos, contorno, contexto])
+  }, [features, enquadramento, centro, faixaLat, pontos, contorno, contexto, lupa])
   // Lido ao montar: a chave fica nas Configurações, fora da tela do mapa.
   const realista = document.documentElement.dataset.realista === 'sim'
   const recorte = useId()
@@ -160,13 +178,22 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
     enquadramentoRef.current = enquadramento
   }, [enquadramento])
   // Nome revelado: só recalcula o ponto do rótulo, não as formas dos países.
-  const rotulo = useMemo(() => {
-    const regiao = features.find((f) => f.id === mostrarNome)
-    const c = regiao ? desenho(regiao.id).centroid(regiao) : undefined
-    const ponto = pontosXY.find((p) => p.id === mostrarNome)
-    if (regiao && c && Number.isFinite(c[0])) return { x: c[0], y: c[1], nome: regiao.properties.name }
-    return ponto ? { x: ponto.cx, y: ponto.cy, nome: ponto.nome } : undefined
-  }, [features, mostrarNome, pontosXY, desenho])
+  const nomeNoMapa = useCallback(
+    (id?: string) => {
+      const regiao = features.find((f) => f.id === id)
+      if (regiao) {
+        const parte = maiorParte(regiao)
+        const [x, y] = desenho(regiao.id).centroid(parte)
+        const [[x0, y0], [x1, y1]] = desenho(regiao.id).bounds(parte)
+        if (Number.isFinite(x)) return { x, y, nome: regiao.properties.name, minusculo: Math.max(x1 - x0, y1 - y0) < TAMANHO_PEQUENO * escala }
+      }
+      const ponto = pontosXY.find((p) => p.id === id)
+      return ponto ? { x: ponto.cx, y: ponto.cy, nome: ponto.nome, minusculo: false } : undefined
+    },
+    [features, pontosXY, desenho, escala],
+  )
+  const rotulo = useMemo(() => nomeNoMapa(mostrarNome), [nomeNoMapa, mostrarNome])
+  const errado = useMemo(() => nomeNoMapa(mostrarErro), [nomeNoMapa, mostrarErro])
   useEffect(() => {
     periodoRef.current = periodo
     faixaRef.current = faixa
@@ -210,7 +237,7 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
     }
     const svg = select(svgRef.current)
     const comportamento = zoom<SVGSVGElement, unknown>()
-      .scaleExtent([1, 40])
+      .scaleExtent([1, 200])
       .translateExtent([
         [-LARGURA, -ALTURA],
         [2 * LARGURA, 2 * ALTURA],
@@ -371,8 +398,19 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
                 {p.nome}
               </text>
             ))}
+          {errado && (
+            <text x={errado.x} y={errado.y} className="rotulo-mapa rotulo-errado" textAnchor="middle">
+              {errado.nome}
+            </text>
+          )}
+          {/* Seta apontando para o país minúsculo revelado, do mesmo tamanho em qualquer zoom. */}
+          {rotulo?.minusculo && (
+            <g transform={`translate(${rotulo.x} ${rotulo.y})`}>
+              <path className="seta" d="M-3,-46H3V-22H10L0,-6L-10,-22H-3Z" />
+            </g>
+          )}
           {rotulo && (
-            <text x={rotulo.x} y={rotulo.y} className="rotulo-mapa rotulo-revelado" textAnchor="middle">
+            <text x={rotulo.x} y={rotulo.y} className={`rotulo-mapa rotulo-revelado ${rotulo.minusculo ? 'com-seta' : ''}`} textAnchor="middle">
               {rotulo.nome}
             </text>
           )}

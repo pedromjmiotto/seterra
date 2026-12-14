@@ -8,13 +8,14 @@ export interface Config {
   tema: Tema
   daltonico: boolean
   realista: boolean
+  lupa: boolean
   idioma: Idioma
   som: boolean
   dificuldade: Dificuldade
 }
 
 const CHAVE = 'seterra:config'
-const PADRAO: Config = { tema: 'automatico', daltonico: false, realista: false, idioma: 'pt', som: false, dificuldade: 'fronteiras' }
+const PADRAO: Config = { tema: 'automatico', daltonico: false, realista: false, lupa: true, idioma: 'pt', som: false, dificuldade: 'fronteiras' }
 
 export function lerConfig(): Config {
   try {
@@ -34,6 +35,8 @@ export function aplicarConfig(c: Config): void {
   else delete el.dataset.daltonico
   if (c.realista) el.dataset.realista = 'sim'
   else delete el.dataset.realista
+  if (c.lupa) el.dataset.lupa = 'sim'
+  else delete el.dataset.lupa
 }
 
 export function salvarConfig(c: Config): void {

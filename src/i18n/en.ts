@@ -124,6 +124,7 @@ export const en: Textos = {
   temaEscuro: 'dark',
   daltonismo: 'Colour-blind colours',
   mapaRealista: 'Realistic map',
+  lupa: 'Magnifier: enlarge small countries',
   ligado: 'on',
   desligado: 'off',
   idioma: 'Language',

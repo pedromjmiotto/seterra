@@ -29,7 +29,7 @@ const LUGAR_DO_QUADRO: [number, number] = [-128, 26]
 const FOLGA_DO_QUADRO = 14
 
 // Só a maior parte: a cauda de ilhas Aleutas não encolhe o mapa inteiro.
-function maiorParte(f: Item): Item {
+export function maiorParte(f: Item): Item {
   if (f.geometry.type !== 'MultiPolygon') return f
   const partes = f.geometry.coordinates.map((coordinates) => ({ type: 'Polygon' as const, coordinates }))
   return { ...f, geometry: partes.reduce((a, b) => (geoArea(b) > geoArea(a) ? b : a)) }
@@ -113,4 +113,14 @@ export function enquadrarMapa(features: Item[], enquadramento: Enquadramento, co
 export function ajustarVolta(x: number, periodo: number, k: number): number {
   const volta = periodo * k
   return volta > 0 ? ((((x % volta) + volta) % volta) - volta) : x
+}
+
+// Lupa: país menor que TAMANHO_PEQUENO (unidades do desenho) cresce até TAMANHO_AMPLIADO, no máximo LUPA_MAXIMA vezes.
+export const TAMANHO_PEQUENO = 10
+export const TAMANHO_AMPLIADO = 22
+export const LUPA_MAXIMA = 14
+
+// Aumenta um caminho "M x,y L x,y Z" em volta de um centro: mesma forma, maior.
+export function ampliar(d: string, [cx, cy]: [number, number], f: number): string {
+  return d.replace(/(-?[\d.]+(?:e-?\d+)?),(-?[\d.]+(?:e-?\d+)?)/g, (_, x, y) => `${(cx + (Number(x) - cx) * f).toFixed(3)},${(cy + (Number(y) - cy) * f).toFixed(3)}`)
 }

@@ -124,6 +124,7 @@ export const pt = {
   temaEscuro: 'escuro',
   daltonismo: 'Cores para daltonismo',
   mapaRealista: 'Mapa realista',
+  lupa: 'Lupa: aumentar países pequenos',
   ligado: 'ligado',
   desligado: 'desligado',
   idioma: 'Idioma',

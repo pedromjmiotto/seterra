@@ -154,3 +154,9 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 ## 0.36.0
 - 1.034 cidades novas da Wikidata (abaixo de 50: de 505 para 478 unidades).
 - Quiz "Regiões pequenas": unidades com menos de 10 cidades jogam juntas (25 países).
+
+## 0.37.0
+- Zoom máximo 5x maior.
+- Lupa (ligada por padrão): países minúsculos aparecem aumentados, com a mesma forma.
+- Seta no país minúsculo revelado; nome no meio da maior ilha.
+- Nome do país clicado por engano aparece no mapa.

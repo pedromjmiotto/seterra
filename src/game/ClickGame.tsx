@@ -30,7 +30,8 @@ interface ClickGameProps {
   tituloQuiz?: string
 }
 
-const DURACAO_PISCAR_MS = 600
+// Tempo do vermelho e do nome de quem foi clicado por engano.
+const DURACAO_PISCAR_MS = 1500
 
 // Lista fixa: um [] novo a cada tique do cronômetro faria o mapa recalcular toda a geometria.
 const SEM_PONTOS: Ponto[] = []
@@ -165,6 +166,7 @@ export function ClickGame(props: ClickGameProps) {
         dificuldade={dificuldade}
         estados={estados}
         mostrarNome={estado.revelando ? alvo : undefined}
+        mostrarErro={piscando ?? undefined}
         onClique={clicarMapa}
       />
 

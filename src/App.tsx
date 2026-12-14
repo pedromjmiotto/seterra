@@ -275,6 +275,10 @@ function Jogo() {
               <input type="checkbox" role="switch" className="chave" checked={config.realista} onChange={(e) => mudarConfig({ ...config, realista: e.target.checked })} />
               {TEXTOS.mapaRealista}
             </label>
+            <label className="opcao-caixa">
+              <input type="checkbox" role="switch" className="chave" checked={config.lupa} onChange={(e) => mudarConfig({ ...config, lupa: e.target.checked })} />
+              {TEXTOS.lupa}
+            </label>
           </div>
           <div className="lista-botoes">
             {botao(TEXTOS.estatisticas, () => setTela({ tipo: 'estatisticas' }), iconeQuiz('estatisticas'))}

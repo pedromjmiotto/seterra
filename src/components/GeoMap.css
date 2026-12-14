@@ -241,3 +241,21 @@
   fill: var(--mapa-contexto);
   fill-opacity: 0.55;
 }
+
+.rotulo-errado {
+  font-size: calc(14px * var(--px, 1));
+  font-weight: 700;
+  translate: 0 calc(-10px * var(--px, 1));
+}
+
+.rotulo-revelado.com-seta {
+  translate: 0 calc(-54px * var(--px, 1));
+}
+
+.seta {
+  fill: var(--mapa-vermelho);
+  stroke: #fff;
+  stroke-width: 1.5px;
+  transform: scale(var(--px, 1));
+  pointer-events: none;
+}

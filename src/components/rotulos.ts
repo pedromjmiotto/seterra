@@ -39,7 +39,7 @@ export function arrumarRotulos(svg: SVGSVGElement) {
     let dx = 0
     if (naTela(c.left + c.width / 2, c.top + c.height / 2)) {
       dx = Math.max(0, mapa.x - c.left) - Math.max(0, c.right - mapa.x - mapa.w)
-      if (dx) revelado.style.translate = `${dx * px}px ${-14 * px}px`
+      if (dx) revelado.style.translate = `${dx * px}px ${(revelado.classList.contains('com-seta') ? -54 : -14) * px}px`
     }
     ocupadas.push({ x: c.left + dx, y: c.top, w: c.width, h: c.height })
   }
