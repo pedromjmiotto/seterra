@@ -262,6 +262,39 @@
   pointer-events: none;
 }
 
+/* No tema escuro o relevo fica mais apagado, para não brilhar sobre o fundo escuro. */
+html[data-tema='escuro'] .relevo {
+  opacity: 0.8;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-tema='claro']) .relevo {
+    opacity: 0.8;
+  }
+}
+
+/* Moldura fina em volta do mapa: mostra onde ele termina. */
+.geomap-svg {
+  outline: 1px solid var(--cor-texto-suave);
+  outline-offset: -1px;
+}
+
+/* Teclado: o mapa ganha foco e as setas arrastam. */
+.geomap-svg:focus-visible {
+  outline: 2px solid var(--cor-foco);
+  outline-offset: -2px;
+}
+
+/* Traços das fronteiras no tema claro com mais contraste. */
+html:not([data-tema='escuro']) .regiao:not(.ponto, .alvo, [class*='estado-']) {
+  stroke: #1e293b;
+}
+
+/* Estudo: fronteiras internas discretas, a costa continua forte. */
+.estudo-mapa .regiao:not(.ponto, .alvo, [class*='estado-']) {
+  stroke-opacity: 0.5;
+}
+
 .realista .regiao:not(.ponto, .alvo, .sem-relevo, [class*='estado-']) {
   fill: transparent;
   stroke: #33413a;

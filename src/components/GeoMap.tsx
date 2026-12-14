@@ -452,7 +452,9 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
       const agora = Date.now()
       // Dois toques seguidos no mesmo lugar: aproxima ali.
       if (agora - ultimo.t < 300 && Math.hypot(x - ultimo.x, y - ultimo.y) < 30) {
-        aproximarEm([x, y], 2)
+        // Com o mapa já aproximado, o toque duplo volta ao enquadramento inicial.
+        if (zoomTransform(no).k > 1.5) svg.call(comportamento.transform, inicialRef.current)
+        else aproximarEm([x, y], 2)
         ultimo = { t: 0, x: 0, y: 0 }
         if (dica) fecharDica()
       } else {
@@ -538,6 +540,15 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
     setPonto(`${grau(ll[1], 'N', 'S')}, ${grau(lon, TEXTOS.leste, TEXTOS.oeste)}`)
   }
 
+  // Setas do teclado arrastam o mapa (foco no mapa; Tab entra nele).
+  function teclaSetas(e: KeyboardEvent<SVGSVGElement>) {
+    const passo: Record<string, [number, number]> = { ArrowLeft: [40, 0], ArrowRight: [-40, 0], ArrowUp: [0, 40], ArrowDown: [0, -40] }
+    const d = passo[e.key]
+    if (!d || !svgRef.current || !zoomRef.current) return
+    e.preventDefault()
+    select(svgRef.current).call(zoomRef.current.translateBy, d[0], d[1])
+  }
+
   function clicar(id: string, sob?: string[]) {
     // Um arraste termina em clique no navegador; ignora para não marcar sem querer.
     if (arrastou.current) return
@@ -587,7 +598,7 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
       className={`geomap ${dificuldade === 'fronteiras' ? '' : dificuldade} ${telaCheia ? 'tela-cheia' : ''} ${relevo ? 'realista' : ''}`}
       style={telaCheia ? undefined : { maxWidth: `min(100%, ${((vbW / vbH) * 72).toFixed(1)}vh)` }}
     >
-      <svg ref={svgRef} className="geomap-svg" viewBox={`0 0 ${vbW} ${vbH}`} role="img" aria-label={TEXTOS.mapaInterativo} onClick={marcarPonto}>
+      <svg ref={svgRef} className="geomap-svg" viewBox={`0 0 ${vbW} ${vbH}`} role="img" aria-label={TEXTOS.mapaInterativo} tabIndex={0} onKeyDown={teclaSetas} onClick={marcarPonto}>
         {relevo && (
           // Recorte pela terra: o mar continua liso.
           <clipPath id={recorte}>
