@@ -1,5 +1,7 @@
 import type { Textos } from './pt'
 
+type D = { um: string; varios: string; f: boolean }
+
 export const en: Textos = {
   titulo: 'PeTerra',
   carregando: 'Loading data…',
@@ -52,9 +54,10 @@ export const en: Textos = {
   dominioAsia: 'Asia Domain',
   dominioOceania: 'Oceania Domain',
   dominioInstrucaoPais: 'Choose a country. The colour shows your mastery: grey not started, yellow partial, green complete.',
-  quizEstados: 'States quiz',
+  quizCapitais: (d: D) => `Capitals of the ${d.varios}`,
+  quizEstados: (d: D) => `${d.varios[0].toUpperCase()}${d.varios.slice(1)} quiz`,
   quizCidades: 'Cities quiz',
-  desbloqueioCidades: "Score at least 80% in the country's states quiz to unlock the cities.",
+  desbloqueioCidades: (d: D) => `Score at least 80% on the country’s ${d.varios} quiz to unlock the cities.`,
   faltamAcertos: (n: number) => `${n} correct answers to go.`,
   continuarPais: (nome: string) => `Continue: ${nome}`,
   soFalta: 'Only what is left',
@@ -101,8 +104,8 @@ export const en: Textos = {
   regioesPequenas: 'Small regions',
   nCidades: (n: number) => `${n} cities`,
   dominioInstrucao: 'Choose a state. The colour shows your mastery: grey no progress, yellow partial, green complete.',
-  cidadesDisponiveis: (n: number) => `This state has ${n} cities in the data.`,
-  avisoAjuste: (n: number) => `This state has only ${n} cities; the quiz uses all of them.`,
+  cidadesDisponiveis: (n: number, d: D) => `This ${d.um} has ${n} cities in the data.`,
+  avisoAjuste: (n: number, d: D) => `This ${d.um} has only ${n} cities; the quiz uses all of them.`,
   nivelCidades: (n: number) => `Top ${n} cities`,
   semProgresso: 'No progress',
   melhorTempo: 'best time',

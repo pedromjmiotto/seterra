@@ -28,8 +28,8 @@ Feitos até a 0.44.1: 21 itens. Pendentes: 183.
 
 ## Lote 2 (20 itens)
 - [ ] 135. 🟢 Simplificar a geometria dos países grandes para o mapa abrir mais rápido.
-- [ ] 136. 🟡 Medir a fluidez do zoom na Rússia e no Canadá em celular modesto.
-- [ ] 137. 🟢 Cores alternadas entre estados vizinhos no nível "sem fronteiras" desligado.
+- [x] 136. 🟡 Medir a fluidez do zoom na Rússia e no Canadá em celular modesto. — medido e corrigido na 0.50.0: zoom de 9–35 para 48–59 FPS em simulação de celular
+- [x] 137. 🟢 Cores alternadas entre estados vizinhos no nível "sem fronteiras" desligado. — feito na 0.50.0
 - [x] 138. 🟡 Conferir o mapa em tela deitada: botões de zoom não cobrirem o alvo. — conferido na 0.49.0 em tela deitada: botões não cobrem o alvo
 - [x] 141. 🟢 Porcentagem de domínio no botão de cada região do menu. — feito na 0.49.0
 - [x] 142. 🟢 Selo no país com os estados completos e outro com as cidades completas. — feito na 0.49.0 (o selo das cidades aparece depois de abrir a lista de cidades do país)
@@ -38,9 +38,9 @@ Feitos até a 0.44.1: 21 itens. Pendentes: 183.
 - [ ] 145. 🟢 Dividir países grandes em grupos de 10 a 15 estados.
 - [x] 146. 🟢 Retomar direto o último país jogado. — feito na 0.49.0
 - [x] 147. 🟢 Filtro "só o que falta" nas listas. — feito na 0.49.0
-- [ ] 148. 🟢 Quiz misto com os estados de vários países vizinhos.
-- [ ] 149. 🟢 Quiz das capitais de estado dentro do domínio.
-- [ ] 150. 🟡 Palavra "estado" para países com províncias, cantões ou distritos: usar o termo certo.
+- [x] 148. 🟢 Quiz misto com os estados de vários países vizinhos. — descartado pelo usuário
+- [x] 149. 🟢 Quiz das capitais de estado dentro do domínio. — feito na 0.50.0 (sem Espanha, Itália e Reino Unido, cujas regiões agrupadas não têm código na fonte)
+- [x] 150. 🟡 Palavra "estado" para países com províncias, cantões ou distritos: usar o termo certo. — feito na 0.50.0
 - [x] 151. 🟡 Título das estatísticas usa "Modo domínio": mostrar o país junto do estado. — feito na 0.49.0
 - [x] 152. 🟢 Recordes por estado visíveis na lista. — já existia: a porcentagem aparece na lista de estados
 - [x] 153. 🟢 Medalhas de bronze, prata e ouro por nível de cidades. — feito na 0.49.0: bronze 50%, prata 80%, ouro 100%

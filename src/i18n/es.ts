@@ -1,5 +1,7 @@
 import type { Textos } from './pt'
 
+type D = { um: string; varios: string; f: boolean }
+
 export const es: Textos = {
   titulo: 'PeTerra',
   carregando: 'Cargando datos…',
@@ -52,9 +54,10 @@ export const es: Textos = {
   dominioAsia: 'Dominio de Asia',
   dominioOceania: 'Dominio de Oceanía',
   dominioInstrucaoPais: 'Elige un país. El color muestra el dominio: gris sin progreso, amarillo parcial, verde completo.',
-  quizEstados: 'Quiz de estados',
+  quizCapitais: (d: D) => `Capitales de ${d.f ? 'las' : 'los'} ${d.varios}`,
+  quizEstados: (d: D) => `Quiz de ${d.varios}`,
   quizCidades: 'Quiz de ciudades',
-  desbloqueioCidades: 'Acierta al menos el 80% del quiz de estados del país para desbloquear las ciudades.',
+  desbloqueioCidades: (d: D) => `Consigue al menos un 80% en el quiz de ${d.varios} del país para desbloquear las ciudades.`,
   faltamAcertos: (n: number) => `Faltan ${n} aciertos.`,
   continuarPais: (nome: string) => `Continuar: ${nome}`,
   soFalta: 'Solo lo que falta',
@@ -101,8 +104,8 @@ export const es: Textos = {
   regioesPequenas: 'Regiones pequeñas',
   nCidades: (n: number) => `${n} ciudades`,
   dominioInstrucao: 'Elige un estado. El color muestra el dominio: gris sin progreso, amarillo parcial, verde completo.',
-  cidadesDisponiveis: (n: number) => `Este estado tiene ${n} ciudades en los datos.`,
-  avisoAjuste: (n: number) => `Este estado tiene solo ${n} ciudades; el quiz usa todas.`,
+  cidadesDisponiveis: (n: number, d: D) => `Est${d.f ? 'a' : 'e'} ${d.um} tiene ${n} ciudades en los datos.`,
+  avisoAjuste: (n: number, d: D) => `Est${d.f ? 'a' : 'e'} ${d.um} solo tiene ${n} ciudades; el quiz las usa todas.`,
   nivelCidades: (n: number) => `Top ${n} ciudades`,
   semProgresso: 'Sin progreso',
   melhorTempo: 'mejor tiempo',

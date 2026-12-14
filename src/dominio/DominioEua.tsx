@@ -1,3 +1,4 @@
+import { divisao } from './divisoes'
 import { MiniMapa } from '../components/MiniMapa'
 import { CabecalhoTela } from '../components/Cabecalho'
 import { useState } from 'react'
@@ -72,7 +73,7 @@ export function DominioEua({ estados, paises, onVoltar, inicial }: DominioEuaPro
         <div className="lista-botoes">
           {(['clicar', 'digitar'] as const).map((modo) => (
             <button key={modo} type="button" onClick={() => setTela({ t: 'quizEstados', modo })}>
-              {TEXTOS.quizEstados} · {modo === 'clicar' ? TEXTOS.modoClicar : TEXTOS.modoDigitar} <small>{placarTexto(CHAVE_ESTADOS)}</small>
+              {TEXTOS.quizEstados(divisao('US', IDIOMA))} · {modo === 'clicar' ? TEXTOS.modoClicar : TEXTOS.modoDigitar} <small>{placarTexto(CHAVE_ESTADOS)}</small>
             </button>
           ))}
           <button type="button" disabled={!libera} onClick={() => setTela({ t: 'estados' })}>
@@ -80,7 +81,7 @@ export function DominioEua({ estados, paises, onVoltar, inicial }: DominioEuaPro
             {TEXTOS.quizCidades}
           </button>
         </div>
-        {!libera && <p className="dominio-aviso">{TEXTOS.desbloqueioCidades}</p>}
+        {!libera && <p className="dominio-aviso">{TEXTOS.desbloqueioCidades(divisao('US', IDIOMA))}</p>}
       </section>
     )
   }
@@ -138,8 +139,8 @@ export function DominioEua({ estados, paises, onVoltar, inicial }: DominioEuaPro
       <section className="dominio">
         <VoltarTopo onClick={() => setTela({ t: 'estados' })} />
         <h2>{nomeDe(tela.fips)}</h2>
-        <p>{TEXTOS.cidadesDisponiveis(disponiveis)}</p>
-        {ajustado && <p className="dominio-aviso">{TEXTOS.avisoAjuste(disponiveis)}</p>}
+        <p>{TEXTOS.cidadesDisponiveis(disponiveis, divisao('US', IDIOMA))}</p>
+        {ajustado && <p className="dominio-aviso">{TEXTOS.avisoAjuste(disponiveis, divisao('US', IDIOMA))}</p>}
         <div className="lista-botoes">
           {opcoes.map((o) => (
             <button key={o.pedido} type="button" onClick={() => setTela({ t: 'modo', fips: tela.fips, pedido: o.pedido })}>

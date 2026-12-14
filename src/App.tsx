@@ -31,6 +31,7 @@ import { nomeEstadoAmerica } from './data/nomesEstadosAmerica'
 import { nomeDoPais } from './data/nomesPaises'
 import NOMES_AMERICA from './data/estadosAmericaPaises.json'
 import countries from 'i18n-iso-countries'
+import { divisao } from './dominio/divisoes'
 import { dominioRegiao, porcento } from './game/dominio'
 import { podeSair } from './components/voltaAndroid'
 import { registrarPartida } from './game/estatisticas'
@@ -132,7 +133,8 @@ function tituloEstatistica(id: string, idioma: Idioma): string {
     const pais = a2 && (NOMES_AMERICA as Record<string, string>)[a2]
     return pais ? `${nomeDoPais(a2, pais, idioma)} · ${estado}` : `${TEXTOS.modoDominio} · ${estado}`
   }
-  return `${TEXTOS.quizEstados} · ${nomeDoPais(lugar, lugar === 'US' ? 'Estados Unidos' : ((NOMES_AMERICA as Record<string, string>)[lugar] ?? lugar), idioma)}`
+  const d = divisao(lugar, idioma)
+  return `${tipo === 'capitais' ? TEXTOS.quizCapitais(d) : TEXTOS.quizEstados(d)} · ${nomeDoPais(lugar, lugar === 'US' ? 'Estados Unidos' : ((NOMES_AMERICA as Record<string, string>)[lugar] ?? lugar), idioma)}`
 }
 
 // Nome do botão com a porcentagem de domínio da região.

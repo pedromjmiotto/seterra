@@ -8,6 +8,7 @@ import { ajustarVolta, ALTURA, enquadrarMapa, FIPS_HAVAI, LARGURA, LUPA_MAXIMA, 
 import { geometriasLeves } from './mapaLeve'
 import { gerarRelevo, type Relevo } from './relevo'
 import { arrumarRotulos, pontosSob } from './rotulos'
+import { tonsVizinhos } from './tons'
 import './GeoMap.css'
 
 // 'parcial': acertou depois de errar. 'piscar': alvo revelado após 3 erros, pisca até ser clicado.
@@ -191,6 +192,8 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
     }
   }, [mostrarRios])
   const riosPath = useMemo(() => (riosDados ? riosDados.map((r) => desenho('')({ type: 'Feature', geometry: r.geometry, properties: {} }) ?? '').join('') : ''), [riosDados, desenho])
+  // Só nos mapas de estados (ids FIPS ou com traço): nos de países o mar e os vizinhos já separam.
+  const tons = useMemo(() => (enquadramento === 'eua' || features.every((f) => String(f.id).includes('-')) ? tonsVizinhos(features) : {}), [features, enquadramento])
   const recorte = useId()
   const [relevo, setRelevo] = useState<Relevo>()
   useEffect(() => {
@@ -254,10 +257,43 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
     if (!svgRef.current) return
     let pendente: { k: number; x: number; y: number } | null = null
     let agendado = false
+    // Redesenhar o mapa a cada quadro da pinça derruba o FPS (medido: 9 no mundo). Durante o gesto só a
+    // imagem pronta é ampliada (CSS, feito pela placa de vídeo); o mapa é redesenhado quando o dedo solta.
+    let desenhado: { k: number; x: number; y: number } | null = null
+    let emGesto = false
+    let ctmParado: DOMMatrix | null = null
+    const no = svgRef.current
+    const ctmOriginal = no.getScreenCTM.bind(no)
+    // O d3 mede o toque pelo CTM do svg: enquanto ele está ampliado, vale o de antes da ampliação.
+    no.getScreenCTM = () => ctmParado ?? ctmOriginal()
+    const ampliarImagem = (t: { k: number; x: number; y: number }) => {
+      const d = desenhado
+      if (!d) return false
+      const r = t.k / d.k
+      // Ampliação grande demais fica borrada ou deixa o mapa sem bordas: redesenha no meio do gesto.
+      if (Math.abs(r - 1) < 1e-6 || r > 3 || r < 0.6) return false
+      const m = (ctmParado ??= ctmOriginal())
+      if (!m) return false
+      const caixa = no.getBoundingClientRect()
+      const escala = m.a
+      // Canto do viewBox dentro do svg, em px, sem a ampliação em curso.
+      const vb = no.viewBox.baseVal
+      const ox = (no.clientWidth || caixa.width) / 2 - (vb.width * escala) / 2
+      const oy = (no.clientHeight || caixa.height) / 2 - (vb.height * escala) / 2
+      no.style.transformOrigin = '0 0'
+      no.style.transform = `translate(${(1 - r) * ox + escala * (t.x - r * d.x)}px, ${(1 - r) * oy + escala * (t.y - r * d.y)}px) scale(${r})`
+      return true
+    }
     const aplicar = () => {
       agendado = false
       const t = pendente
       if (!t) return
+      if (emGesto && ampliarImagem(t)) return
+      if (ctmParado) {
+        no.style.transform = ''
+        ctmParado = null
+      }
+      desenhado = { k: t.k, x: t.x, y: t.y }
       const k = t.k
       // Histerese: entra no contorno leve abaixo de 3x e volta ao detalhado acima de 3,5x, sem piscar na fronteira.
       const deveLeve = enquadramentoRef.current === 'mundo' && (k < 3 || (k < 3.5 && leveRef.current))
@@ -316,8 +352,17 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
         [-LARGURA, -ALTURA],
         [2 * LARGURA, 2 * ALTURA],
       ])
-      .on('start', () => {
+      .on('start', (e) => {
         arrastou.current = false
+        if (e.sourceEvent) emGesto = true
+      })
+      .on('end', () => {
+        if (!emGesto) return
+        emGesto = false
+        if (!agendado) {
+          agendado = true
+          requestAnimationFrame(aplicar)
+        }
       })
       .on('zoom', (e) => {
         // Sem re-render do React. Gestos chegam mais rápido que a tela: aplica só o último, uma vez por quadro.
@@ -383,6 +428,7 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
       clearTimeout(rotulosTimer)
       svg.on('.zoom', null)
       svg.on('.gesto', null)
+      no.getScreenCTM = ctmOriginal
       window.clearTimeout(segurar)
     }
   }, [])
@@ -517,7 +563,7 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
                 <rect key={q.id} x={q.caixa[0]} y={q.caixa[1]} width={q.caixa[2]} height={q.caixa[3]} className="quadro" onClick={regioes.some((r) => r.id === q.id) ? () => clicar(q.id) : undefined} />
               ))}
               {regioes.map((r, n) => (
-                <path key={r.id} {...teclado(r.id, n, j === 0)} data-id={r.id} d={leve ? r.dLeve : r.d} transform={r.tf} style={cores?.[r.id] ? { fill: cores[r.id] } : undefined} className={`regiao ${r.miudo ? 'miudo' : ''} ${quadros.some((q) => q.id === r.id) ? 'sem-relevo' : ''} ${classe(r.id)}`} onClick={() => clicar(r.id)} />
+                <path key={r.id} {...teclado(r.id, n, j === 0)} data-id={r.id} d={leve ? r.dLeve : r.d} transform={r.tf} style={cores?.[r.id] ? { fill: cores[r.id] } : undefined} className={`regiao ${r.miudo ? 'miudo' : ''} ${quadros.some((q) => q.id === r.id) ? 'sem-relevo' : ''} ${tons[r.id] ? `tom-${tons[r.id]}` : ''} ${classe(r.id)}`} onClick={() => clicar(r.id)} />
               ))}
               {contornoPath.map((c) => (
                 <path key={`c-${c.id}`} d={c.d} className="contorno" />

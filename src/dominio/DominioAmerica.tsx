@@ -15,6 +15,8 @@ import { ClickGame } from '../game/ClickGame'
 import { aliasesCidades, aliasesSemTipo, corDominio, dominioEstado, lerProgresso, fracao, opcoesNivel, porcento, placarTexto, registrarProgresso, faltamParaLiberar, medalha, LIMITE_DESBLOQUEIO } from '../game/dominio'
 import { registrarResposta } from '../game/leitner'
 import { MiniMapa } from '../components/MiniMapa'
+import CAPITAIS from '../data/capitaisEstados.json'
+import { divisao } from './divisoes'
 import { juntarPequenas } from '../game/pequenas'
 import type { Modo } from '../game/recordes'
 import { registrarPartida } from '../game/estatisticas'
@@ -83,6 +85,13 @@ const nomeDe = (id: string) => (id.endsWith('-pequenas') ? TEXTOS.regioesPequena
 const comNome = (item: Item): Item => ({ ...item, properties: { name: nomeDe(item.id) } })
 const porNome = (a: EstadoAm, b: EstadoAm) => nomeDe(a.id).localeCompare(nomeDe(b.id), IDIOMA)
 
+const capitalDe = (id: string) => (CAPITAIS as Record<string, Record<typeof IDIOMA, string>>)[id]?.[IDIOMA]
+// Só entram capitais com nome que não se repete no país: digitar um nome repetido seria ambíguo.
+function comCapital(lista: Carregado[]): Item[] {
+  const nomes = lista.map((e) => capitalDe(e.estado.id))
+  return lista.flatMap((e, i) => (nomes[i] && nomes.indexOf(nomes[i]) === nomes.lastIndexOf(nomes[i]) ? [{ ...e.item, properties: { name: nomes[i]! } }] : []))
+}
+
 // Progresso do quiz dos estados de um país, guardado como nível 0 da chave "estados:<país>".
 const chavePais = (alpha2: string) => `estados:${alpha2}`
 function fracaoEstados(alpha2: string): number {
@@ -95,7 +104,7 @@ const desbloqueado = (alpha2: string) => POR_PAIS.get(alpha2)!.length < 2 || fra
 type Tela =
   | { t: 'paises' }
   | { t: 'pais'; pais: string }
-  | { t: 'quizEstados'; pais: string; modo: Modo }
+  | { t: 'quizEstados'; pais: string; modo: Modo; capitais?: boolean }
   | { t: 'cidades'; pais: string }
   | { t: 'niveis'; pais: string; id: string }
   | { t: 'modo'; pais: string; id: string; pedido: number }
@@ -215,6 +224,7 @@ export function DominioAmerica({ regiao, paises, onVoltar, onEua, inicial }: Dom
       </section>
     )
   const doPais = POR_PAIS.get(tela.pais)!
+  const termo = divisao(tela.pais, IDIOMA)
 
   if (tela.t === 'pais' || (tela.t === 'cidades' && !desbloqueado(tela.pais))) {
     const { pais } = tela
@@ -226,7 +236,12 @@ export function DominioAmerica({ regiao, paises, onVoltar, onEua, inicial }: Dom
         <div className="lista-botoes">
           {(doPais.length < 2 ? [] : (['clicar', 'digitar'] as const)).map((modo) => (
             <button key={modo} type="button" onClick={() => setTela({ t: 'quizEstados', pais, modo })}>
-              {TEXTOS.quizEstados} · {modo === 'clicar' ? TEXTOS.modoClicar : TEXTOS.modoDigitar} <small>{placarTexto(chavePais(pais))}</small>
+              {TEXTOS.quizEstados(termo)} · {modo === 'clicar' ? TEXTOS.modoClicar : TEXTOS.modoDigitar} <small>{placarTexto(chavePais(pais))}</small>
+            </button>
+          ))}
+          {(comCapital(doPais).length < 2 ? [] : (['clicar', 'digitar'] as const)).map((modo) => (
+            <button key={`c-${modo}`} type="button" onClick={() => setTela({ t: 'quizEstados', pais, modo, capitais: true })}>
+              {TEXTOS.quizCapitais(termo)} · {modo === 'clicar' ? TEXTOS.modoClicar : TEXTOS.modoDigitar} <small>{placarTexto(`capitais:${pais}`)}</small>
             </button>
           ))}
           <button type="button" disabled={!libera} onClick={() => setTela({ t: 'cidades', pais })}>
@@ -236,14 +251,14 @@ export function DominioAmerica({ regiao, paises, onVoltar, onEua, inicial }: Dom
         </div>
         {!libera && (
           <p className="dominio-aviso">
-            {TEXTOS.desbloqueioCidades} {TEXTOS.faltamAcertos(faltamParaLiberar(lerProgresso(chavePais(pais), 0), doPais.length))}
+            {TEXTOS.desbloqueioCidades(termo)} {TEXTOS.faltamAcertos(faltamParaLiberar(lerProgresso(chavePais(pais), 0), doPais.length))}
           </p>
         )}
         <button
           type="button"
           onClick={() => {
             if (!confirm(TEXTOS.reiniciarPaisConfirma(nomePais(pais)))) return
-            const ids = [chavePais(pais), idPequenas(pais), ...doPais.map((e) => e.estado.id)]
+            const ids = [chavePais(pais), `capitais:${pais}`, idPequenas(pais), ...doPais.map((e) => e.estado.id)]
             for (const k of Object.keys(localStorage)) if (ids.some((i) => k.startsWith(`seterra:dominio:${i}:`))) localStorage.removeItem(k)
             localStorage.removeItem(`seterra:cidadesCompletas:${pais}`)
             setVersao((v) => v + 1)
@@ -257,8 +272,9 @@ export function DominioAmerica({ regiao, paises, onVoltar, onEua, inicial }: Dom
   }
 
   if (tela.t === 'quizEstados') {
-    const { pais, modo } = tela
-    const itens = doPais.map((e) => comNome(e.item))
+    const { pais, modo, capitais } = tela
+    const itens = capitais ? comCapital(doPais) : doPais.map((e) => comNome(e.item))
+    const chaveQuiz = capitais ? `capitais:${pais}` : chavePais(pais)
     const Jogo = modo === 'clicar' ? ClickGame : TypeGame
     return (
       <div className="jogo-tela ajustada">
@@ -267,14 +283,14 @@ export function DominioAmerica({ regiao, paises, onVoltar, onEua, inicial }: Dom
         </button>
         <MiniMapa paises={paises} pais={pais} />
         <Jogo
-          key={`e-${pais}-${modo}`}
+          key={`e-${chaveQuiz}-${modo}`}
           features={itens}
-          contexto={paises.filter((f) => f.id !== pais)}
+          contexto={[...paises.filter((f) => f.id !== pais), ...doPais.filter((e) => !itens.some((i) => i.id === e.estado.id)).map((e) => e.item)]}
           enquadramento="continente" faixaLat={MAPA_INTEIRO}
           aliases={aliasesSemTipo(itens.map((i) => ({ id: i.id, nome: i.properties.name })))}
           onFim={(tempoMs: number, acertos: number, completo: boolean, valeTempo: boolean = true, depois: number = 0) => {
-            registrarProgresso(chavePais(pais), 0, { acertos, depois, total: itens.length, tempoMs, completo: completo && valeTempo })
-            registrarPartida(`dom:estados:${pais}`, modo, { tempoMs, acertos, total: itens.length, completo, valeTempo })
+            registrarProgresso(chaveQuiz, 0, { acertos, depois, total: itens.length, tempoMs, completo: completo && valeTempo })
+            registrarPartida(capitais ? `dom:capitais:${pais}` : `dom:estados:${pais}`, modo, { tempoMs, acertos, total: itens.length, completo, valeTempo })
             setVersao((v) => v + 1)
           }}
         />
@@ -328,9 +344,9 @@ export function DominioAmerica({ regiao, paises, onVoltar, onEua, inicial }: Dom
         <h2>
           {nomeDe(id)} ({nomePais(pais)})
         </h2>
-        <p>{TEXTOS.cidadesDisponiveis(disponiveis)}</p>
+        <p>{TEXTOS.cidadesDisponiveis(disponiveis, termo)}</p>
         {juntas.length > 0 && <p className="dominio-aviso">{juntas.map(nomeDe).join(', ')}</p>}
-        {ajustado && <p className="dominio-aviso">{TEXTOS.avisoAjuste(disponiveis)}</p>}
+        {ajustado && <p className="dominio-aviso">{TEXTOS.avisoAjuste(disponiveis, termo)}</p>}
         <div className="lista-botoes">
           {opcoes.map((o) => (
             <button key={o.pedido} type="button" onClick={() => setTela({ t: 'modo', pais, id, pedido: o.pedido })}>

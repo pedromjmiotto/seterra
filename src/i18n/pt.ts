@@ -1,4 +1,6 @@
 // Textos da interface em português do Brasil (idioma de referência: en e es têm as mesmas chaves).
+type D = { um: string; varios: string; f: boolean }
+
 export const pt = {
   titulo: 'PeTerra',
   carregando: 'Carregando dados…',
@@ -52,9 +54,10 @@ export const pt = {
   dominioAsia: 'Domínio Ásia',
   dominioOceania: 'Domínio Oceania',
   dominioInstrucaoPais: 'Escolha um país. A cor mostra o domínio: cinza sem progresso, amarelo parcial, verde completo.',
-  quizEstados: 'Quiz dos estados',
+  quizCapitais: (d: D) => `Capitais d${d.f ? 'as' : 'os'} ${d.varios}`,
+  quizEstados: (d: D) => `Quiz d${d.f ? 'as' : 'os'} ${d.varios}`,
   quizCidades: 'Quiz das cidades',
-  desbloqueioCidades: 'Faça pelo menos 80% no quiz dos estados do país para desbloquear as cidades.',
+  desbloqueioCidades: (d: D) => `Faça pelo menos 80% no quiz d${d.f ? 'as' : 'os'} ${d.varios} do país para desbloquear as cidades.`,
   faltamAcertos: (n: number) => `Faltam ${n} acertos.`,
   continuarPais: (nome: string) => `Continuar: ${nome}`,
   soFalta: 'Só o que falta',
@@ -101,8 +104,8 @@ export const pt = {
   regioesPequenas: 'Regiões pequenas',
   nCidades: (n: number) => `${n} cidades`,
   dominioInstrucao: 'Escolha um estado. A cor mostra o domínio: cinza sem progresso, amarelo parcial, verde completo.',
-  cidadesDisponiveis: (n: number) => `Este estado tem ${n} cidades no dado.`,
-  avisoAjuste: (n: number) => `Este estado tem só ${n} cidades; o quiz usa todas elas.`,
+  cidadesDisponiveis: (n: number, d: D) => `Est${d.f ? 'a' : 'e'} ${d.um} tem ${n} cidades no dado.`,
+  avisoAjuste: (n: number, d: D) => `Est${d.f ? 'a' : 'e'} ${d.um} tem só ${n} cidades; o quiz usa todas elas.`,
   nivelCidades: (n: number) => `Top ${n} cidades`,
   semProgresso: 'Sem progresso',
   melhorTempo: 'melhor tempo',

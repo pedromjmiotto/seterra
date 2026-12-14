@@ -1,6 +1,7 @@
+import { divisao } from '../dominio/divisoes'
 import { CabecalhoTela } from '../components/Cabecalho'
 import type { Dificuldade } from '../components/GeoMap'
-import { TEXTOS } from '../textos'
+import { IDIOMA, TEXTOS } from '../textos'
 
 export const MODOS = ['mapa', 'capital-pais', 'pais-capital', 'bandeira-pais', 'pais-bandeira', 'contorno'] as const
 export type ModoBusca = (typeof MODOS)[number]
@@ -54,7 +55,7 @@ export function Pesquisa({ filtros, onFiltros, dificuldade, onDificuldade, resul
       <Escolha titulo={T.resposta} valor={resposta} onEscolher={(v) => onFiltros({ ...filtros, resposta: v })} opcoes={[{ v: 'clicar', rotulo: TEXTOS.modoClicar }, { v: 'digitar', rotulo: TEXTOS.modoDigitar, desligada: modo === 'pais-bandeira' }]} />
       {modo === 'mapa' && <Escolha titulo={TEXTOS.dificuldade} valor={dificuldade} onEscolher={onDificuldade} opcoes={(['fronteiras', 'sem-fronteiras', 'sem-pistas'] as const).map((v) => ({ v, rotulo: TEXTOS.dificuldades[v] }))} />}
       <h2>{T.resultados(achados.length)}</h2>
-      {lugar !== 'pais' && <p className="dominio-aviso">{lugar === 'cidade' ? TEXTOS.desbloqueioCidades : T.escolhaPais}</p>}
+      {lugar !== 'pais' && <p className="dominio-aviso">{lugar === 'cidade' ? TEXTOS.desbloqueioCidades(divisao('US', IDIOMA)) : T.escolhaPais}</p>}
       <div className="grade-opcoes">
         {achados.map((r) => (
           <button key={r.id} type="button" onClick={r.abrir}>

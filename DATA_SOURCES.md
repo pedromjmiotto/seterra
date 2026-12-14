@@ -214,3 +214,7 @@ Pendências de dados do mundo (ver `REVISAO_MUNDO.md`):
 
 ## Nomes de regiões em português: consenso (0.45.1)
 - Para os estados da China, Rússia e dos países árabes: nome em português usado quando GeoNames (alternateNamesV2, CC-BY 4.0, baixado em 2026-12-13) e Wikidata (CC0, mesma data) concordam entre si e com nada do nome atual. Aplicado por `scripts/comparar-nomes-regiao.mjs`. Os nomes "Oblast de…" e "Governamento de…" vêm dessas fontes e precisam de revisão de estilo.
+
+## Capitais dos estados e tipo de divisão (0.50.0)
+- Capitais (`src/data/capitaisEstados.json`): Wikidata (CC0), propriedade P36 pelo código ISO 3166-2 (P300), baixado em 2026-12-14 por `scripts/build-capitais-estados.mjs`. Sem capital ou com mais de uma: fora do quiz. Nomes marcados para revisão.
+- Tipo da divisão (`src/data/tiposDivisao.json`): campo `type_en` mais comum de cada país no Natural Earth admin-1 (domínio público) já no projeto. A tradução do termo é texto de interface.

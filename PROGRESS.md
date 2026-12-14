@@ -230,3 +230,8 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Porcentagem de domínio no menu, selos por país, quantos acertos faltam, filtro "Só o que falta" e "Continuar" no último país (141-143, 146, 147).
 - Medalhas por nível, "Todas as cidades" abaixo de 50, nomes dos estados sem cidades, reiniciar o progresso de um país (153-156).
 - Estatísticas mostram o país junto do estado (151).
+
+## 0.50.0
+- Zoom com dois dedos amplia a imagem e redesenha ao soltar: 48–59 FPS em simulação (antes 9–35) (136).
+- Celular só em pé.
+- Tons alternados entre estados vizinhos (137), nome certo da divisão (150) e quiz das capitais de estado (149).

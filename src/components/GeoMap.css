@@ -317,3 +317,21 @@
 .geomap:not(.tela-cheia) .escala-mapa {
   bottom: 68px;
 }
+
+/* A imagem ampliada durante a pinça não pode passar por cima do resto da tela. */
+.geomap {
+  overflow: hidden;
+}
+
+/* Estados vizinhos em tons diferentes, só com fronteiras visíveis e antes de responder. */
+.geomap:not(.sem-fronteiras, .sem-pistas, .realista) .regiao.tom-1:not([class*='estado-']) {
+  fill: color-mix(in srgb, var(--mapa-neutro) 82%, white);
+}
+
+.geomap:not(.sem-fronteiras, .sem-pistas, .realista) .regiao.tom-2:not([class*='estado-']) {
+  fill: color-mix(in srgb, var(--mapa-neutro) 82%, black);
+}
+
+.geomap:not(.sem-fronteiras, .sem-pistas, .realista) .regiao.tom-3:not([class*='estado-']) {
+  fill: color-mix(in srgb, var(--mapa-neutro) 68%, #e8d98a);
+}

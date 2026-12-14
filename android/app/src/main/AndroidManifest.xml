@@ -19,6 +19,9 @@
                 android:name="android.support.customtabs.trusted.DEFAULT_URL"
                 android:value="https://pedromjmiotto.github.io/seterra/" />
             <meta-data
+                android:name="android.support.customtabs.trusted.SCREEN_ORIENTATION"
+                android:value="portrait" />
+            <meta-data
                 android:name="android.support.customtabs.trusted.STATUS_BAR_COLOR"
                 android:resource="@color/cor_marca" />
             <meta-data
