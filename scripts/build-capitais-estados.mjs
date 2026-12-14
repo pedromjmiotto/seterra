@@ -21,8 +21,18 @@ for (const arquivo of readdirSync('src/data/estadosAmerica')) {
 }
 writeFileSync('src/data/tiposDivisao.json', JSON.stringify(tipos) + '\n')
 
-const codigos = [...idPorIso.keys()]
-const capitais = {}
+// EUA: o id é o FIPS; o código ISO vem da consulta guardada no projeto.
+const lerJson = (c) => JSON.parse(readFileSync(c, 'utf8'))
+const fips = Object.entries(lerJson('src/data/estadosEua.json'))
+for (const b of lerJson('src/data/source/us-states-wikidata.json').results.bindings) {
+  const par = fips.find(([, nome]) => nome === b.en.value)
+  if (par) idPorIso.set(b.iso.value, par[0])
+}
+
+// Com um prefixo ISO ("US-"), atualiza só esses e mantém o resto do arquivo.
+const so = process.argv[2]
+const codigos = [...idPorIso.keys()].filter((c) => !so || c.startsWith(so))
+const capitais = so ? lerJson('src/data/capitaisEstados.json') : {}
 for (let i = 0; i < codigos.length; i += 100) {
   const valores = codigos.slice(i, i + 100).map((c) => `"${c}"`).join(' ')
   const consulta = `SELECT ?code ?pt ?en ?es WHERE { VALUES ?code { ${valores} } ?e wdt:P300 ?code; p:P36 ?s. ?s ps:P36 ?c; a wikibase:BestRank.

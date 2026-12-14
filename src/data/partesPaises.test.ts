@@ -20,6 +20,6 @@ test('partes de cada país estão em dia com os dados', async () => {
       cidades: [...estados.filter((e) => e.cidades.length > 0 && !juntas?.ids.includes(e.id)).map((e) => e.id), ...(juntas ? [`${pais}-pequenas`] : [])],
     }
   }
-  partes.US = { estados: true, capitais: false, cidades: [...CIDADES_POR_FIPS.keys()].filter((f) => f in ESTADOS_EN).sort() }
+  partes.US = { estados: true, capitais: true, cidades: [...CIDADES_POR_FIPS.keys()].filter((f) => f in ESTADOS_EN).sort() }
   await expect(JSON.stringify(partes) + '\n').toMatchFileSnapshot('./partesPaises.json')
 })

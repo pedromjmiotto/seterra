@@ -30,5 +30,5 @@ const TERMOS: Record<string, Record<Idioma, Termo>> = {
 const PADRAO = TERMOS.Region
 
 export function divisao(pais: string, idioma: Idioma): Termo {
-  return (TERMOS[(TIPOS as Record<string, string>)[pais]] ?? PADRAO)[idioma]
+  return (TERMOS[pais === 'US' ? 'State' : (TIPOS as Record<string, string>)[pais]] ?? PADRAO)[idioma]
 }

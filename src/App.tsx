@@ -9,7 +9,6 @@ const PaginaDev = import.meta.env.DEV ? lazy(() => import('./dev/PaginaDev')) : 
 // Telas pesadas (dados de cidades e de estudo) carregam só quando abertas.
 import type { Regiao } from './dominio/DominioAmerica'
 const DominioAmerica = lazy(() => import('./dominio/DominioAmerica').then((m) => ({ default: m.DominioAmerica })))
-const DominioEua = lazy(() => import('./dominio/DominioEua').then((m) => ({ default: m.DominioEua })))
 const Perguntas = lazy(() => import('./perguntas/Perguntas').then((m) => ({ default: m.Perguntas })))
 const Extras = lazy(() => import('./extras/Extras').then((m) => ({ default: m.Extras })))
 const Estudo = lazy(() => import('./estudo/Estudo').then((m) => ({ default: m.Estudo })))
@@ -61,7 +60,6 @@ type Tela =
   | { tipo: 'mundo' }
   | { tipo: 'pesquisa' }
   | { tipo: 'perguntaDireta'; modo: TipoPergunta; alvos: string[]; resposta: Modo }
-  | { tipo: 'dominio'; pai?: Tela; inicial?: { t: 'estados' } | { t: 'quizEstados'; modo: Modo } }
   | { tipo: 'dominioAmerica'; regiao: Regiao; pai?: Tela; inicial?: { t: 'pais' | 'cidades'; pais: string } | { t: 'quizEstados'; pais: string; modo: Modo } }
   | { tipo: 'perguntas' }
   | { tipo: 'mapas' }
@@ -97,7 +95,6 @@ const CARGA: Record<keyof Dados, (idioma: Idioma) => Promise<Item[]>> = {
 }
 
 function necessarios(t: Tela): (keyof Dados)[] {
-  if (t.tipo === 'dominio') return ['estadosLonLat', 'paises']
   if (t.tipo === 'jogo') return infoQuiz(t.quizId).estados ? ['estadosLonLat', 'paises'] : ['paises']
   if (['mundo', 'continente', 'modo', 'estudo', 'dominioAmerica', 'perguntaDireta', 'extras'].includes(t.tipo)) return ['paises']
   return []
@@ -242,7 +239,6 @@ function Jogo() {
         id: a,
         nome,
         abrir: () => {
-          if (a === 'US') return setTela({ tipo: 'dominio', pai: eu, inicial: lugar === 'cidade' ? { t: 'estados' } : { t: 'quizEstados', modo: resposta } })
           const regiao = MUNDO.find((c) => c.subregioes.some((s) => s.paises.some((p) => p.alpha2 === a)))!.continente as Regiao
           setTela({ tipo: 'dominioAmerica', regiao, pai: eu, inicial: lugar === 'cidade' ? { t: 'cidades', pais: a } : { t: 'quizEstados', pais: a, modo: resposta } })
         },
@@ -366,7 +362,6 @@ function Jogo() {
               {botao(comDominio(TEXTOS.dominioAfrica, 'África'), () => setTela({ tipo: 'dominioAmerica', regiao: 'África' }), '🌍')}
               {botao(comDominio(TEXTOS.dominioAsia, 'Ásia'), () => setTela({ tipo: 'dominioAmerica', regiao: 'Ásia' }), '🌏')}
               {botao(comDominio(TEXTOS.dominioOceania, 'Oceania'), () => setTela({ tipo: 'dominioAmerica', regiao: 'Oceania' }), '🌏')}
-              {botao(`${TEXTOS.dominioEua} — ${porcento(dominioRegiao(['US']))}`, () => setTela({ tipo: 'dominio' }), iconeQuiz('dominio'))}
             </div>
           )}
         </>
@@ -393,10 +388,7 @@ function Jogo() {
       {tela.tipo === 'capitais' && <Perguntas tipos={TIPOS_CAPITAL} titulo={TEXTOS.treinoCapitais} onVoltar={() => setTela({ tipo: 'treino' })} />}
 
       {tela.tipo === 'dominioAmerica' && (
-        <DominioAmerica key={tela.regiao} regiao={tela.regiao} inicial={tela.inicial} paises={dados.paises ?? []} onEua={() => setTela({ tipo: 'dominio', pai: tela })} onVoltar={() => setTela(tela.pai ?? { tipo: 'mapas' })} />
-      )}
-      {tela.tipo === 'dominio' && (
-        <DominioEua inicial={tela.inicial} estados={dados.estadosLonLat ?? []} paises={dados.paises ?? []} onVoltar={() => setTela(tela.pai ?? { tipo: 'mapas' })} />
+        <DominioAmerica key={tela.regiao} regiao={tela.regiao} inicial={tela.inicial} paises={dados.paises ?? []} onVoltar={() => setTela(tela.pai ?? { tipo: 'mapas' })} />
       )}
 
       {tela.tipo === 'perguntas' && <Perguntas onVoltar={() => setTela({ tipo: 'inicio' })} />}

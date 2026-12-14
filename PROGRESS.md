@@ -244,3 +244,6 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 
 ## 0.52.0 (2026-12-14)
 - Porcentagem do país no modo domínio é a média de todos os quizzes (estados e capitais em clicar e digitar, e cidades); clicar e digitar têm progresso separado; sem selos. Lixeira também nos EUA. Voltar do Android sobe um nível.
+
+## 0.53.0 (2026-12-14)
+- Estados Unidos dentro do Domínio América, com as mesmas telas dos outros países e quiz das capitais; a tela separada dos EUA saiu. Progresso antigo mantido.

@@ -8,7 +8,8 @@ import { podeSair, useVoltaAndroid } from '../components/voltaAndroid'
 import NOMES_CIDADES from '../data/nomesCidades.json'
 import NOMES_PAISES from '../data/estadosAmericaPaises.json'
 import MUNDO from '../data/world.json'
-import type { Item } from '../data/geo'
+import { carregarEstadosLonLat, nomeEstado, type Item } from '../data/geo'
+import { SIGLAS_EUA } from '../data/siglasEua'
 import { nomeDoPais } from '../data/nomesPaises'
 import { nomeEstadoAmerica } from '../data/nomesEstadosAmerica'
 import { ClickGame } from '../game/ClickGame'
@@ -26,7 +27,7 @@ import { formatarTempo } from '../game/tempo'
 import { TypeGame } from '../game/TypeGame'
 import { IDIOMA, TEXTOS } from '../textos'
 
-// Estados e províncias dos países do mundo (os EUA têm o modo próprio). Cidades: as mais populosas de cada estado.
+// Estados e províncias dos países do mundo. Cidades: as mais populosas de cada estado.
 interface CidadeAm {
   nome: string
   lat: number
@@ -44,7 +45,9 @@ interface EstadoAm {
   cidades: CidadeAm[]
   geo: { type: 'Feature'; geometry: Item['geometry'] }
 }
-const PAISES = NOMES_PAISES as Record<string, string>
+// Os EUA têm os dados em outros arquivos (us-atlas e Census), com o FIPS como id.
+const PAISES: Record<string, string> = { ...NOMES_PAISES, US: 'Estados Unidos' }
+let anoCidadesEua = 0
 // Um arquivo por país, carregado só quando o país é aberto.
 const ARQUIVOS = import.meta.glob<{ estados: EstadoAm[] }>('../data/estadosAmerica/*.json', { import: 'default' })
 
@@ -67,8 +70,19 @@ const POR_ID = new Map<string, Carregado>()
 const PEQUENAS = new Map<string, string[]>()
 const idPequenas = (alpha2: string) => `${alpha2}-pequenas`
 
+async function estadosEua(): Promise<EstadoAm[]> {
+  const [itens, { CIDADES_POR_FIPS, ANO_CIDADES }] = await Promise.all([carregarEstadosLonLat(IDIOMA), import('../data/cidadesEua')])
+  anoCidadesEua = ANO_CIDADES
+  return itens.map((i) => ({
+    id: i.id,
+    nome: i.properties.name,
+    cidades: (CIDADES_POR_FIPS.get(i.id)?.cidades ?? []).map((c) => ({ nome: c.nome, lat: c.lat, lon: c.lon, pop: c.populacao })),
+    geo: { type: 'Feature', geometry: i.geometry },
+  }))
+}
+
 async function carregarPais(alpha2: string): Promise<void> {
-  const { estados } = await ARQUIVOS[`../data/estadosAmerica/${alpha2}.json`]()
+  const estados = alpha2 === 'US' ? await estadosEua() : (await ARQUIVOS[`../data/estadosAmerica/${alpha2}.json`]()).estados
   const lista = estados.map((estado) => ({ estado, item: { type: 'Feature', id: estado.id, properties: { name: estado.nome }, geometry: estado.geo.geometry } as Item }))
   POR_PAIS.set(alpha2, lista)
   for (const e of lista) POR_ID.set(e.estado.id, e)
@@ -83,7 +97,7 @@ async function carregarPais(alpha2: string): Promise<void> {
 
 // Funções, não constantes: o idioma pode mudar depois que este arquivo carrega.
 const nomePais = (alpha2: string) => nomeDoPais(alpha2, PAISES[alpha2])
-const nomeDe = (id: string) => (id.endsWith('-pequenas') ? TEXTOS.regioesPequenas : nomeEstadoAmerica(id, IDIOMA))
+const nomeDe = (id: string) => (id.endsWith('-pequenas') ? TEXTOS.regioesPequenas : /^\d\d$/.test(id) ? nomeEstado(id, IDIOMA) : nomeEstadoAmerica(id, IDIOMA))
 const comNome = (item: Item): Item => ({ ...item, properties: { name: nomeDe(item.id) } })
 const porNome = (a: EstadoAm, b: EstadoAm) => nomeDe(a.id).localeCompare(nomeDe(b.id), IDIOMA)
 
@@ -122,8 +136,6 @@ interface DominioAmericaProps {
   // Países do mundo (geometria): os da América são clicáveis; os demais aparecem em verde escuro.
   paises: Item[]
   onVoltar: () => void
-  // Os EUA têm o modo Domínio próprio.
-  onEua: () => void
   // Vindo da pesquisa: abre direto numa tela do país.
   inicial?: { t: 'pais' | 'cidades'; pais: string } | { t: 'quizEstados'; pais: string; modo: Modo }
 }
@@ -141,8 +153,7 @@ function progressoTexto(id: string, nivel: number): string {
   return `${porcento(fracao(p))}${melhor}`
 }
 
-export function DominioAmerica({ regiao, paises, onVoltar, onEua, inicial }: DominioAmericaProps) {
-  const comEua = regiao === 'Américas'
+export function DominioAmerica({ regiao, paises, onVoltar, inicial }: DominioAmericaProps) {
   const daRegiao = Object.keys(PAISES).filter((a) => CONTINENTE.get(a) === regiao)
   const [tela, setTela] = useState<Tela>(inicial ?? { t: 'paises' })
   useVoltaAndroid(tela, setTela)
@@ -167,19 +178,20 @@ export function DominioAmerica({ regiao, paises, onVoltar, onEua, inicial }: Dom
   const paisesOrdenados = [...daRegiao].sort((a, b) => nomePais(a).localeCompare(nomePais(b), IDIOMA))
   // Credita o OpenStreetMap só onde há cidade dele.
   const usaOsm = tela.t !== 'paises' && POR_PAIS.get(tela.pais)?.some((e) => e.estado.cidades.some((c) => c.o))
+  // As cidades do Havaí vêm do GeoNames; as dos outros estados dos EUA, do Census.
+  const doCensus = tela.t !== 'paises' && tela.pais === 'US' && !('id' in tela && tela.id === '15')
   const rodape = (
     <p className="dominio-rodape">
-      {TEXTOS.fonteCidadesGeoNames}
+      {doCensus ? TEXTOS.fonteCidades(anoCidadesEua) : TEXTOS.fonteCidadesGeoNames}
       {usaOsm && ` ${TEXTOS.fonteOsm}`}
     </p>
   )
 
   if (tela.t === 'paises') {
-    const clicaveis = paises.filter((f) => daRegiao.includes(f.id) || (comEua && f.id === 'US'))
-    const fracaoEua = fracaoPais('US')
+    const clicaveis = paises.filter((f) => daRegiao.includes(f.id))
     const cores: Record<string, string> = {}
     for (const f of clicaveis) cores[f.id] = corDominio(fracaoPais(f.id))
-    const abrir = (pais: string) => (pais === 'US' ? onEua() : setTela({ t: 'pais', pais }))
+    const abrir = (pais: string) => setTela({ t: 'pais', pais })
     const ultimo = localStorage.getItem(chaveUltimo)
     return (
       <section className="dominio">
@@ -194,11 +206,6 @@ export function DominioAmerica({ regiao, paises, onVoltar, onEua, inicial }: Dom
         )}
         {filtro}
         <div className="grade-opcoes grade-paises">
-          {comEua && !(soFalta && fracaoEua >= 1) && (
-            <button type="button" onClick={onEua}>
-              {nomeDoPais('US', 'Estados Unidos')} <small>— {porcento(fracaoEua)}</small>
-            </button>
-          )}
           {paisesOrdenados.filter((a) => !soFalta || fracaoPais(a) < 1).map((a) => (
             <button key={a} type="button" onClick={() => setTela({ t: 'pais', pais: a })}>
               {nomePais(a)} <small>— {porcento(fracaoPais(a))}</small>
@@ -220,6 +227,10 @@ export function DominioAmerica({ regiao, paises, onVoltar, onEua, inicial }: Dom
     )
   const doPais = POR_PAIS.get(tela.pais)!
   const termo = divisao(tela.pais, IDIOMA)
+  // Nos EUA o mapa leva o Alasca e o Havaí em quadros, só com Canadá e México em volta.
+  const eua = tela.pais === 'US'
+  const mapa = eua ? { enquadramento: 'eua' as const } : { enquadramento: 'continente' as const, faixaLat: MAPA_INTEIRO }
+  const deFora = paises.filter((f) => (eua ? f.id === 'CA' || f.id === 'MX' : f.id !== tela.pais))
 
   if (tela.t === 'pais' || (tela.t === 'cidades' && !desbloqueado(tela.pais))) {
     const { pais } = tela
@@ -252,7 +263,7 @@ export function DominioAmerica({ regiao, paises, onVoltar, onEua, inicial }: Dom
         <ApagarDados
           nome={nomePais(pais)}
           onApagar={() => {
-            apagarDadosPais(pais, [idPequenas(pais), ...doPais.map((e) => e.estado.id)], 'dom:am')
+            apagarDadosPais(pais, [idPequenas(pais), ...doPais.map((e) => e.estado.id)], eua ? 'dom:eua' : 'dom:am')
             setVersao((v) => v + 1)
           }}
         />
@@ -275,9 +286,9 @@ export function DominioAmerica({ regiao, paises, onVoltar, onEua, inicial }: Dom
         <Jogo
           key={`e-${chaveQuiz}`}
           features={itens}
-          contexto={[...paises.filter((f) => f.id !== pais), ...doPais.filter((e) => !itens.some((i) => i.id === e.estado.id)).map((e) => e.item)]}
-          enquadramento="continente" faixaLat={MAPA_INTEIRO}
-          aliases={aliasesSemTipo(itens.map((i) => ({ id: i.id, nome: i.properties.name })))}
+          contexto={[...deFora, ...doPais.filter((e) => !itens.some((i) => i.id === e.estado.id)).map((e) => e.item)]}
+          {...mapa}
+          aliases={{ ...aliasesSemTipo(itens.map((i) => ({ id: i.id, nome: i.properties.name }))), ...(eua && !capitais ? SIGLAS_EUA : {}) }}
           onFim={(tempoMs: number, acertos: number, completo: boolean, valeTempo: boolean = true, depois: number = 0) => {
             registrarProgresso(chaveQuiz, 0, { acertos, depois, total: itens.length, tempoMs, completo: completo && valeTempo })
             registrarPartida(capitais ? `dom:capitais:${pais}` : `dom:estados:${pais}`, modo, { tempoMs, acertos, total: itens.length, completo, valeTempo })
@@ -304,7 +315,7 @@ export function DominioAmerica({ regiao, paises, onVoltar, onEua, inicial }: Dom
         <h2>{TEXTOS.quizCidades}</h2>
         {doPais.length > comCidades.length && <p className="dominio-aviso">{TEXTOS.semCidadesNaFonte(semCidades.length)} {semCidades.join(', ')}</p>}
         {filtro}
-        <GeoMap features={itens} contexto={paises.filter((f) => f.id !== pais)} enquadramento="continente" faixaLat={MAPA_INTEIRO} cores={cores} onClique={(id) => setTela({ t: 'niveis', pais, id: alvo(id) })} />
+        <GeoMap features={itens} contexto={deFora} {...mapa} cores={cores} onClique={(id) => setTela({ t: 'niveis', pais, id: alvo(id) })} />
         <div className="lista-botoes">
           {listadas.filter((id) => !soFalta || dominioEstado(id) < 1).map((id) => (
             <button key={id} type="button" onClick={() => setTela({ t: 'niveis', pais, id })}>
@@ -380,12 +391,13 @@ export function DominioAmerica({ regiao, paises, onVoltar, onEua, inicial }: Dom
   const pontos: Ponto[] = cidades.map((c) => ({ id: c.nome, nome: nomeCidade(c), lon: c.lon, lat: c.lat }))
   const juntas = id === idPequenas(pais) ? PEQUENAS.get(pais)! : []
   const contorno = juntas.length ? juntas.map((j) => POR_ID.get(j)!.item) : [item]
-  const centro = geoCentroid({ type: 'FeatureCollection', features: contorno })
-  const vizinhos = [...paises.filter((f) => f.id !== pais), ...doPais.filter((e) => e.estado.id !== id && !juntas.includes(e.estado.id)).map((e) => e.item)]
+  const centro = eua ? undefined : geoCentroid({ type: 'FeatureCollection', features: contorno })
+  // O Havaí aparece sozinho no quadro dele.
+  const vizinhos = id === '15' ? [] : [...deFora, ...doPais.filter((e) => e.estado.id !== id && e.estado.id !== '15' && !juntas.includes(e.estado.id)).map((e) => e.item)]
   const aoCidade = (nome: string, acertou: boolean) => registrarResposta(`cidade:${id}:${nome}`, acertou)
   const aoFim = (tempoMs: number, acertos: number, completo: boolean, valeTempo: boolean = true, depois: number = 0) => {
     registrarProgresso(id, pedido, { acertos, depois, total: cidades.length, tempoMs, completo: completo && valeTempo })
-    registrarPartida(`dom:am:${id}`, modo, { tempoMs, acertos, total: cidades.length, completo, valeTempo })
+    registrarPartida(`dom:${eua ? 'eua' : 'am'}:${id}`, modo, { tempoMs, acertos, total: cidades.length, completo, valeTempo })
     setVersao((v) => v + 1)
   }
 
@@ -396,12 +408,12 @@ export function DominioAmerica({ regiao, paises, onVoltar, onEua, inicial }: Dom
       </button>
         <MiniMapa paises={paises} pais={pais} />
       {modo === 'clicar' ? (
-        <ClickGame key={`c-${id}-${pedido}`} features={[]} enquadramento="continente" faixaLat={MAPA_INTEIRO} centro={centro} pontos={pontos} contorno={contorno} contexto={vizinhos} aoItem={aoCidade} onFim={aoFim} />
+        <ClickGame key={`c-${id}-${pedido}`} features={[]} {...mapa} centro={centro} pontos={pontos} contorno={contorno} contexto={vizinhos} aoItem={aoCidade} onFim={aoFim} />
       ) : (
         <TypeGame
           key={`d-${id}-${pedido}`}
           features={[]}
-          enquadramento="continente" faixaLat={MAPA_INTEIRO}
+          {...mapa}
           centro={centro}
           pontos={pontos}
           contorno={contorno}

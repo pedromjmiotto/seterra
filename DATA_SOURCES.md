@@ -218,3 +218,5 @@ Pendências de dados do mundo (ver `REVISAO_MUNDO.md`):
 ## Capitais dos estados e tipo de divisão (0.50.0)
 - Capitais (`src/data/capitaisEstados.json`): Wikidata (CC0), propriedade P36 pelo código ISO 3166-2 (P300), baixado em 2026-12-14 por `scripts/build-capitais-estados.mjs`. Sem capital ou com mais de uma: fora do quiz. Nomes marcados para revisão.
 - Tipo da divisão (`src/data/tiposDivisao.json`): campo `type_en` mais comum de cada país no Natural Earth admin-1 (domínio público) já no projeto. A tradução do termo é texto de interface.
+
+- 0.53.0 (2026-12-14): capitais dos estados dos EUA pela mesma consulta ao Wikidata (CC0), id FIPS; 49 de 50 (Alasca fica de fora). Nomes marcados para revisão.
