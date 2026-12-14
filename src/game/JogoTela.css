@@ -6,7 +6,7 @@
   display: flex;
   flex-direction: column;
   overflow-y: auto;
-  background: var(--cor-fundo);
+  background: var(--mar);
 }
 
 .jogo-voltar {
@@ -112,8 +112,14 @@
   max-width: none;
 }
 
+/* O mar é o fundo da tela inteira: a área do desenho não tem caixa própria. */
 .jogo-tela .geomap.tela-cheia .geomap-svg {
   height: 100%;
+  background: var(--mar);
+}
+
+.jogo-tela .geomap.tela-cheia .mar-mapa {
+  display: none;
 }
 
 .jogo-tela .clicar-barra {
