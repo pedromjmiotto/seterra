@@ -179,3 +179,7 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 
 ## 0.43.0
 - Configurações: vibração ao errar (liga/desliga), reduzir animações, contraste alto, cor da terra no mapa (padrão, bege, cinza) e baixar só as estatísticas.
+
+## 0.44.0
+- Configurações: fonte para dislexia (OpenDyslexic, OFL).
+- Mapa: ao revelar um país, mostra também o nome oficial no idioma dele (Wikidata, CC0).

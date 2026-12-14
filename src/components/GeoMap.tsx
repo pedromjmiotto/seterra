@@ -188,7 +188,10 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
         const parte = maiorParte(regiao)
         const [x, y] = desenho(regiao.id).centroid(parte)
         const [[x0, y0], [x1, y1]] = desenho(regiao.id).bounds(parte)
-        if (Number.isFinite(x)) return { x, y, nome: regiao.properties.name, minusculo: Math.max(x1 - x0, y1 - y0) < TAMANHO_PEQUENO * escala }
+        const local = regiao.properties.local
+        const nome = local && local !== regiao.properties.name ? `${regiao.properties.name} · ${local}` : regiao.properties.name
+        if (Number.isFinite(x))
+          return { x, y, nome, minusculo: Math.max(x1 - x0, y1 - y0) < TAMANHO_PEQUENO * escala }
       }
       const ponto = pontosXY.find((p) => p.id === id)
       return ponto ? { x: ponto.cx, y: ponto.cy, nome: ponto.nome, minusculo: false } : undefined

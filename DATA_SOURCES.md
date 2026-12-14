@@ -205,3 +205,9 @@ Pendências de dados do mundo (ver `REVISAO_MUNDO.md`):
 
 ## Cidades da Wikidata (0.36.0)
 - Wikidata (CC0), consultada em 2026-12-13: povoações (Q486972) para completar as unidades com menos de 50 cidades; só nomes em alfabeto latino, dentro do polígono e a mais de 1 km das já listadas. Geração: `scripts/build-cidades-wikidata.mjs` → `src/data/source/wikidata-extra.txt`.
+
+## Fonte para dislexia (0.44.0)
+- OpenDyslexic, Regular (`OpenDyslexic-Regular.woff2`, 103 KB), de github.com/antijingoist/opendyslexic (arquivo `compiled/`), baixado em 2026-12-13. Licença: SIL Open Font License 1.1 (`OFL-1.1`, pode usar e redistribuir). Fica em `src/assets/fontes/`.
+
+## Nomes dos países na língua local (0.44.0)
+- Wikidata (CC0), propriedade P1705 (nome nativo), consultada em 2026-12-13 pelo `scripts/build-nomes-locais.mjs` → `src/data/nomesLocais.json`. Só entra o nome numa língua oficial do país (P37). São nomes **oficiais completos** (ex.: "Bundesrepublik Deutschland"), não os nomes curtos; alguns países não têm entrada. Marcado para revisão.

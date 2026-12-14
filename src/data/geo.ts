@@ -1,5 +1,6 @@
 // Carrega as geometrias dos pacotes locais (world-atlas, us-atlas). Nada vem de CDN.
 import { feature } from 'topojson-client'
+import nomesLocais from './nomesLocais.json'
 import { geoArea } from 'd3-geo'
 import type { Feature, FeatureCollection, Geometry } from 'geojson'
 import type { GeometryCollection, Topology } from 'topojson-specification'
@@ -7,7 +8,7 @@ import estadosEn from './estadosEua.json'
 import { countries } from './nomesPaises'
 import type { Idioma } from '../i18n/idiomas'
 
-export interface Item extends Feature<Geometry, { name: string }> {
+export interface Item extends Feature<Geometry, { name: string; local?: string }> {
   id: string
 }
 
@@ -110,7 +111,7 @@ export async function carregarPaises(idioma: Idioma): Promise<Item[]> {
       type: 'Feature',
       id,
       geometry: f.geometry,
-      properties: { name: (idioma === 'pt' ? undefined : countries.getName(id, idioma)) ?? countries.getName(id, 'pt') ?? nome },
+      properties: { name: (idioma === 'pt' ? undefined : countries.getName(id, idioma)) ?? countries.getName(id, 'pt') ?? nome, local: (nomesLocais as Record<string, { nome: string }>)[id]?.nome },
     }
     const atual = porId.get(id)
     if (!atual || geoArea(item) > geoArea(atual)) porId.set(id, item)

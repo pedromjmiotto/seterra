@@ -143,6 +143,7 @@ export const en: Textos = {
     corMapa: 'Land colour on map',
     coresMapa: { padrao: 'Default', bege: 'Beige', cinza: 'Grey' },
     exportarEstatisticas: 'Download statistics',
+    fonteDislexia: 'Dyslexia-friendly font',
   ligado: 'on',
   desligado: 'off',
   idioma: 'Language',

@@ -143,6 +143,7 @@ export const pt = {
     corMapa: 'Cor da terra no mapa',
     coresMapa: { padrao: 'Padrão', bege: 'Bege', cinza: 'Cinza' },
     exportarEstatisticas: 'Baixar estatísticas',
+    fonteDislexia: 'Fonte para dislexia',
   ligado: 'ligado',
   desligado: 'desligado',
   idioma: 'Idioma',

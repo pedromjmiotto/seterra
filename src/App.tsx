@@ -294,6 +294,7 @@ function Jogo() {
               <Chave rotulo={TEXTOS.mapaEscuro} marcado={config.mapaEscuro} onChange={(v) => mudarConfig({ ...config, mapaEscuro: v })} />
               <Ajuste rotulo={TEXTOS.corMapa} valor={TEXTOS.coresMapa[config.corMapa]} onClick={() => mudarConfig({ ...config, corMapa: CORES_MAPA[(CORES_MAPA.indexOf(config.corMapa) + 1) % CORES_MAPA.length] })} />
               <Chave rotulo={TEXTOS.contraste} marcado={config.contraste} onChange={(v) => mudarConfig({ ...config, contraste: v })} />
+              <Chave rotulo={TEXTOS.fonteDislexia} marcado={config.fonteDislexia} onChange={(v) => mudarConfig({ ...config, fonteDislexia: v })} />
             </section>
             <section className="ajustes-grupo">
               <h3>{T.grupoDados}</h3>

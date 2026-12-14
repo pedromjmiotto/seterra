@@ -1,0 +1,734 @@
+{
+ "AD": {
+  "nome": "Andorra",
+  "lingua": "ca"
+ },
+ "AE": {
+  "nome": "الإِمَارات العربِيَّة المُتَّحِدة",
+  "lingua": "ar"
+ },
+ "AF": {
+  "nome": "افغانستان",
+  "lingua": "ps"
+ },
+ "AG": {
+  "nome": "Antigua and Barbuda",
+  "lingua": "en"
+ },
+ "AL": {
+  "nome": "Republika e Shqipërisë",
+  "lingua": "sq"
+ },
+ "AM": {
+  "nome": "Հայաստան",
+  "lingua": "hy"
+ },
+ "AO": {
+  "nome": "República de Angola",
+  "lingua": "pt"
+ },
+ "AR": {
+  "nome": "República Argentina",
+  "lingua": "es"
+ },
+ "AT": {
+  "nome": "Republik Österreich",
+  "lingua": "de"
+ },
+ "AZ": {
+  "nome": "Azərbaycan",
+  "lingua": "az"
+ },
+ "BA": {
+  "nome": "Bosna i Hercegovina",
+  "lingua": "bs"
+ },
+ "BB": {
+  "nome": "Barbados",
+  "lingua": "en"
+ },
+ "BD": {
+  "nome": "গণপ্রজাতন্ত্রী বাংলাদেশ",
+  "lingua": "bn"
+ },
+ "BE": {
+  "nome": "Koninkrijk België",
+  "lingua": "nl"
+ },
+ "BG": {
+  "nome": "България",
+  "lingua": "bg"
+ },
+ "BI": {
+  "nome": "Uburundi",
+  "lingua": "rn"
+ },
+ "BN": {
+  "nome": "Brunei Darussalam",
+  "lingua": "ms"
+ },
+ "BO": {
+  "nome": "Estado Plurinacional de Bolivia",
+  "lingua": "es"
+ },
+ "BR": {
+  "nome": "República Federativa do Brasil",
+  "lingua": "pt"
+ },
+ "BS": {
+  "nome": "Commonwealth of the Bahamas",
+  "lingua": "en"
+ },
+ "BY": {
+  "nome": "Рэспубліка Беларусь",
+  "lingua": "be"
+ },
+ "BZ": {
+  "nome": "Belize",
+  "lingua": "en"
+ },
+ "CA": {
+  "nome": "Canada",
+  "lingua": "en"
+ },
+ "CD": {
+  "nome": "République démocratique du Congo",
+  "lingua": "fr"
+ },
+ "CF": {
+  "nome": "Republique Centrafricaine",
+  "lingua": "fr"
+ },
+ "CG": {
+  "nome": "République du Congo",
+  "lingua": "fr"
+ },
+ "CH": {
+  "nome": "Schweizerische Eidgenossenschaft",
+  "lingua": "de"
+ },
+ "CI": {
+  "nome": "République de Côte d'Ivoire",
+  "lingua": "fr"
+ },
+ "CL": {
+  "nome": "Chile",
+  "lingua": "es"
+ },
+ "CM": {
+  "nome": "République du Cameroun",
+  "lingua": "fr"
+ },
+ "CO": {
+  "nome": "Colombia",
+  "lingua": "es"
+ },
+ "CR": {
+  "nome": "República de Costa Rica",
+  "lingua": "es"
+ },
+ "CU": {
+  "nome": "República de Cuba",
+  "lingua": "es"
+ },
+ "CV": {
+  "nome": "República de Cabo Verde",
+  "lingua": "pt"
+ },
+ "CY": {
+  "nome": "Κυπριακή Δημοκρατία",
+  "lingua": "el"
+ },
+ "CZ": {
+  "nome": "Česko",
+  "lingua": "cs"
+ },
+ "DE": {
+  "nome": "Bundesrepublik Deutschland",
+  "lingua": "de"
+ },
+ "DJ": {
+  "nome": "République de Djibouti",
+  "lingua": "fr"
+ },
+ "DM": {
+  "nome": "Commonwealth of Dominica",
+  "lingua": "en"
+ },
+ "DO": {
+  "nome": "República Dominicana",
+  "lingua": "es"
+ },
+ "DZ": {
+  "nome": "الجزائر",
+  "lingua": "ar"
+ },
+ "EC": {
+  "nome": "República del Ecuador",
+  "lingua": "es"
+ },
+ "EE": {
+  "nome": "Eesti Vabariik",
+  "lingua": "et"
+ },
+ "EG": {
+  "nome": "مصر",
+  "lingua": "ar"
+ },
+ "ER": {
+  "nome": "إرترة",
+  "lingua": "ar"
+ },
+ "ES": {
+  "nome": "Reino de España",
+  "lingua": "es"
+ },
+ "ET": {
+  "nome": "የኢትዮጵያ ፌዴራላዊ ዲሞክራሲያዊ ሪፐብሊክ",
+  "lingua": "am"
+ },
+ "FI": {
+  "nome": "Suomi",
+  "lingua": "fi"
+ },
+ "FJ": {
+  "nome": "Viti",
+  "lingua": "fj"
+ },
+ "FM": {
+  "nome": "Federated States of Micronesia",
+  "lingua": "en"
+ },
+ "FR": {
+  "nome": "France",
+  "lingua": "fr"
+ },
+ "GA": {
+  "nome": "République gabonaise",
+  "lingua": "fr"
+ },
+ "GB": {
+  "nome": "United Kingdom of Great Britain and Northern Ireland",
+  "lingua": "en"
+ },
+ "GD": {
+  "nome": "State of Grenada",
+  "lingua": "en"
+ },
+ "GE": {
+  "nome": "საქართველო",
+  "lingua": "ka"
+ },
+ "GM": {
+  "nome": "Republic of The Gambia",
+  "lingua": "en"
+ },
+ "GN": {
+  "nome": "République de Guinée",
+  "lingua": "fr"
+ },
+ "GQ": {
+  "nome": "República da Guiné Equatorial",
+  "lingua": "pt"
+ },
+ "GR": {
+  "nome": "Ελληνική Δημοκρατία",
+  "lingua": "el"
+ },
+ "GT": {
+  "nome": "República de Guatemala",
+  "lingua": "es"
+ },
+ "GW": {
+  "nome": "República da Guiné-Bissau",
+  "lingua": "pt"
+ },
+ "GY": {
+  "nome": "Co-operative Republic of Guyana",
+  "lingua": "en"
+ },
+ "HN": {
+  "nome": "República de Honduras",
+  "lingua": "es"
+ },
+ "HR": {
+  "nome": "Hrvatska",
+  "lingua": "hr"
+ },
+ "HT": {
+  "nome": "Ayiti",
+  "lingua": "ht"
+ },
+ "HU": {
+  "nome": "Magyarország",
+  "lingua": "hu"
+ },
+ "ID": {
+  "nome": "Indonesia",
+  "lingua": "id"
+ },
+ "IE": {
+  "nome": "Ireland",
+  "lingua": "en"
+ },
+ "IL": {
+  "nome": "מְדִינַת יִשְׂרָאֵל",
+  "lingua": "he"
+ },
+ "IN": {
+  "nome": "भारत",
+  "lingua": "hi"
+ },
+ "IQ": {
+  "nome": "جمهورية العراق",
+  "lingua": "ar"
+ },
+ "IR": {
+  "nome": "ایران",
+  "lingua": "fa"
+ },
+ "IS": {
+  "nome": "Ísland",
+  "lingua": "is"
+ },
+ "IT": {
+  "nome": "Repubblica Italiana",
+  "lingua": "it"
+ },
+ "JM": {
+  "nome": "Jumieka",
+  "lingua": "jam"
+ },
+ "JO": {
+  "nome": "االْمَمْلَكَةُ الْأُرْدُنِيَةُ الْهَاشِمِيَة",
+  "lingua": "ar"
+ },
+ "JP": {
+  "nome": "日本",
+  "lingua": "ja"
+ },
+ "KE": {
+  "nome": "Jamhuri ya Kenya",
+  "lingua": "sw"
+ },
+ "KG": {
+  "nome": "Кыргызстан",
+  "lingua": "ky"
+ },
+ "KH": {
+  "nome": "កម្ពុជា",
+  "lingua": "km"
+ },
+ "KI": {
+  "nome": "Republic of Kiribati",
+  "lingua": "en"
+ },
+ "KM": {
+  "nome": "الاتحاد القمري",
+  "lingua": "ar"
+ },
+ "KN": {
+  "nome": "Federation of Saint Kitts and Nevis",
+  "lingua": "en"
+ },
+ "KP": {
+  "nome": "조선민주주의인민공화국",
+  "lingua": "ko-kp"
+ },
+ "KR": {
+  "nome": "대한민국",
+  "lingua": "ko"
+ },
+ "KW": {
+  "nome": "الكويت",
+  "lingua": "ar"
+ },
+ "KZ": {
+  "nome": "Қазақстан",
+  "lingua": "kk"
+ },
+ "LA": {
+  "nome": "ສາທາລະນະລັດ ປະຊາທິປະໄຕ ປະຊາຊົນລາວ",
+  "lingua": "lo"
+ },
+ "LB": {
+  "nome": "الجمهورية اللبنانية",
+  "lingua": "ar"
+ },
+ "LC": {
+  "nome": "Saint Lucia",
+  "lingua": "en"
+ },
+ "LI": {
+  "nome": "Fürstentum Liechtenstein",
+  "lingua": "de"
+ },
+ "LK": {
+  "nome": "ශ්රී ලංකා ප්රජාතාන්ත්රික සමාජවාදී ජනරජය",
+  "lingua": "si"
+ },
+ "LR": {
+  "nome": "Republic of Liberia",
+  "lingua": "en"
+ },
+ "LS": {
+  "nome": "Lesotho",
+  "lingua": "st"
+ },
+ "LT": {
+  "nome": "Lietuva",
+  "lingua": "lt"
+ },
+ "LU": {
+  "nome": "Lëtzebuerg",
+  "lingua": "lb"
+ },
+ "LV": {
+  "nome": "Latvija",
+  "lingua": "lv"
+ },
+ "LY": {
+  "nome": "دولة ليبيا",
+  "lingua": "ar"
+ },
+ "MA": {
+  "nome": "المملكة المغربية",
+  "lingua": "ar"
+ },
+ "MC": {
+  "nome": "Monaco",
+  "lingua": "fr"
+ },
+ "MD": {
+  "nome": "Republica Moldova",
+  "lingua": "ro"
+ },
+ "ME": {
+  "nome": "Crna Gora",
+  "lingua": "cnr"
+ },
+ "MG": {
+  "nome": "République de Madagascar",
+  "lingua": "fr"
+ },
+ "MH": {
+  "nome": "Aolepān Aorōkin Ṃajeḷ",
+  "lingua": "mh"
+ },
+ "MK": {
+  "nome": "Република Северна Македонија",
+  "lingua": "mk"
+ },
+ "ML": {
+  "nome": "Mali",
+  "lingua": "bm"
+ },
+ "MM": {
+  "nome": "မြန်မာနိုင်ငံ",
+  "lingua": "my"
+ },
+ "MN": {
+  "nome": "ᠮᠣᠩᠭᠣᠯ ᠤᠯᠤᠰ",
+  "lingua": "mn"
+ },
+ "MR": {
+  "nome": "الجمهورية الإسلامية الموريتانية",
+  "lingua": "ar"
+ },
+ "MT": {
+  "nome": "Malta",
+  "lingua": "mt"
+ },
+ "MU": {
+  "nome": "République de Maurice",
+  "lingua": "fr"
+ },
+ "MV": {
+  "nome": "ދިވެހިރާއްޖެ",
+  "lingua": "dv"
+ },
+ "MW": {
+  "nome": "Republic of Malawi",
+  "lingua": "en"
+ },
+ "MX": {
+  "nome": "México",
+  "lingua": "es"
+ },
+ "MY": {
+  "nome": "Malaysia",
+  "lingua": "ms"
+ },
+ "MZ": {
+  "nome": "República de Moçambique",
+  "lingua": "pt"
+ },
+ "NA": {
+  "nome": "Republic of Namibia",
+  "lingua": "en"
+ },
+ "NE": {
+  "nome": "Nijar",
+  "lingua": "ha"
+ },
+ "NI": {
+  "nome": "República de Nicaragua",
+  "lingua": "es"
+ },
+ "NL": {
+  "nome": "Koninkrijk der Nederlanden",
+  "lingua": "nl"
+ },
+ "NO": {
+  "nome": "Kongeriket Noreg",
+  "lingua": "nn"
+ },
+ "NP": {
+  "nome": "नेपाल",
+  "lingua": "ne"
+ },
+ "NR": {
+  "nome": "Ripublik Naoero",
+  "lingua": "na"
+ },
+ "NZ": {
+  "nome": "Aotearoa",
+  "lingua": "mi"
+ },
+ "OM": {
+  "nome": "سلطنة عُمان",
+  "lingua": "ar"
+ },
+ "PA": {
+  "nome": "República de Panamá",
+  "lingua": "es"
+ },
+ "PE": {
+  "nome": "República del Perú",
+  "lingua": "es"
+ },
+ "PG": {
+  "nome": "Independen Stet bilong Papua Niugini",
+  "lingua": "tpi"
+ },
+ "PH": {
+  "nome": "Philippines",
+  "lingua": "en"
+ },
+ "PK": {
+  "nome": "پاکستان",
+  "lingua": "ur"
+ },
+ "PL": {
+  "nome": "Polska",
+  "lingua": "pl"
+ },
+ "PS": {
+  "nome": "دولة فلسطين",
+  "lingua": "ar"
+ },
+ "PT": {
+  "nome": "Portugal",
+  "lingua": "pt"
+ },
+ "PW": {
+  "nome": "Republic of Palau",
+  "lingua": "en"
+ },
+ "PY": {
+  "nome": "República del Paraguay",
+  "lingua": "es"
+ },
+ "RO": {
+  "nome": "România",
+  "lingua": "ro"
+ },
+ "RS": {
+  "nome": "Србија",
+  "lingua": "sr"
+ },
+ "RU": {
+  "nome": "Россия",
+  "lingua": "ru"
+ },
+ "RW": {
+  "nome": "Repubulika y'u Rwanda",
+  "lingua": "rw"
+ },
+ "SA": {
+  "nome": "السعودية",
+  "lingua": "ar"
+ },
+ "SB": {
+  "nome": "Solomon Islands",
+  "lingua": "en"
+ },
+ "SC": {
+  "nome": "République des Seychelles",
+  "lingua": "fr"
+ },
+ "SD": {
+  "nome": "جمهورية السودان",
+  "lingua": "ar"
+ },
+ "SE": {
+  "nome": "Sverige",
+  "lingua": "sv"
+ },
+ "SG": {
+  "nome": "Republik Singapura",
+  "lingua": "ms"
+ },
+ "SI": {
+  "nome": "Slovenija",
+  "lingua": "sl"
+ },
+ "SK": {
+  "nome": "Slovenská republika",
+  "lingua": "sk"
+ },
+ "SL": {
+  "nome": "Republic of Sierra Leone",
+  "lingua": "en"
+ },
+ "SM": {
+  "nome": "San Marco",
+  "lingua": "it"
+ },
+ "SN": {
+  "nome": "Senegaal",
+  "lingua": "wo"
+ },
+ "SO": {
+  "nome": "Soomaaliya",
+  "lingua": "so"
+ },
+ "SR": {
+  "nome": "Republiek Suriname",
+  "lingua": "nl"
+ },
+ "SS": {
+  "nome": "Republic of South Sudan",
+  "lingua": "en"
+ },
+ "ST": {
+  "nome": "República Democrática de São Tomé e Príncipe",
+  "lingua": "pt"
+ },
+ "SV": {
+  "nome": "República de El Salvador",
+  "lingua": "es"
+ },
+ "SY": {
+  "nome": "الجمهورية العربية السورية",
+  "lingua": "ar"
+ },
+ "SZ": {
+  "nome": "Umbuso weSwatini",
+  "lingua": "ss"
+ },
+ "TD": {
+  "nome": "جُمْهُورِيَّة تشاد",
+  "lingua": "ar"
+ },
+ "TH": {
+  "nome": "ราชอาณาจักรไทย",
+  "lingua": "th"
+ },
+ "TJ": {
+  "nome": "Тоҷикистон",
+  "lingua": "tg"
+ },
+ "TL": {
+  "nome": "República Democrática de Timor-Leste",
+  "lingua": "pt"
+ },
+ "TM": {
+  "nome": "Türkmenistan",
+  "lingua": "tk"
+ },
+ "TN": {
+  "nome": "الجمهورية التونسية",
+  "lingua": "ar"
+ },
+ "TO": {
+  "nome": "Tonga",
+  "lingua": "to"
+ },
+ "TR": {
+  "nome": "Türkiye",
+  "lingua": "tr"
+ },
+ "TT": {
+  "nome": "Republic of Trinidad and Tobago",
+  "lingua": "en"
+ },
+ "TW": {
+  "nome": "taiwan",
+  "lingua": "pwn"
+ },
+ "TZ": {
+  "nome": "Jamhuri ya Muungano wa Tanzania",
+  "lingua": "sw"
+ },
+ "UA": {
+  "nome": "Україна",
+  "lingua": "uk"
+ },
+ "UG": {
+  "nome": "Jamhuri ya Uganda",
+  "lingua": "sw"
+ },
+ "US": {
+  "nome": "Estados Unidos de América",
+  "lingua": "es"
+ },
+ "UZ": {
+  "nome": "Oʻzbekiston Respublikasi",
+  "lingua": "uz"
+ },
+ "VA": {
+  "nome": "Città del Vaticano",
+  "lingua": "it"
+ },
+ "VC": {
+  "nome": "Saint Vincent and the Grenadines",
+  "lingua": "en"
+ },
+ "VE": {
+  "nome": "Venezuela",
+  "lingua": "es"
+ },
+ "VN": {
+  "nome": "Việt Nam",
+  "lingua": "vi"
+ },
+ "VU": {
+  "nome": "Republic of Vanuatu",
+  "lingua": "en"
+ },
+ "WS": {
+  "nome": "Independent State of Samoa",
+  "lingua": "en"
+ },
+ "XK": {
+  "nome": "Republika e Kosovës",
+  "lingua": "sq"
+ },
+ "YE": {
+  "nome": "الجمهوريّة اليمنية",
+  "lingua": "ar"
+ },
+ "ZA": {
+  "nome": "Afurika Tshipembe",
+  "lingua": "ve"
+ },
+ "ZM": {
+  "nome": "Republic of Zambia",
+  "lingua": "en"
+ },
+ "ZW": {
+  "nome": "Zimbabwe",
+  "lingua": "sn"
+ }
+}
