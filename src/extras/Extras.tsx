@@ -10,6 +10,9 @@ import FISICA from '../data/fisica.json'
 import PONTOS from '../data/pontos.json'
 import RIOS from '../data/rios.json'
 import LUGARES_NE from '../data/lugares.json'
+import CAPITAIS from '../data/capitaisRegioes.json'
+import BANDEIRAS_REG from '../data/bandeirasRegioes.json'
+import ILHAS_GREGAS from '../data/ilhasGregas.json'
 import PAISES_FONTE from '../data/source/countries.json'
 import type { Item } from '../data/geo'
 import { nomeDoPais } from '../data/nomesPaises'
@@ -21,7 +24,7 @@ import '../perguntas/Perguntas.css'
 import { distancias, perguntaVizinho, sortearRota, type Vizinhos } from './logica'
 
 const RODADA = 10
-const TIPOS = ['vizinhos', 'maior', 'nomear', 'rota', 'ordem', 'rios', 'montanhas', 'desertos', 'mares', 'lagos', 'cordilheiras', 'penisulas', 'golfos', 'ilhasCaribe', 'ilhasPacifico', 'ilhasIndonesia', 'moedas', 'idiomas', 'pontos', 'bandeirasEstados'] as const
+const TIPOS = ['vizinhos', 'maior', 'nomear', 'rota', 'ordem', 'rios', 'montanhas', 'desertos', 'mares', 'lagos', 'cordilheiras', 'penisulas', 'golfos', 'ilhasCaribe', 'ilhasPacifico', 'ilhasIndonesia', 'capitaisBR', 'capitaisCA', 'capitaisAU', 'capitaisRU', 'capitaisAR', 'bandeirasCA', 'bandeirasIT', 'ilhasGregas', 'moedas', 'idiomas', 'pontos', 'bandeirasEstados'] as const
 type Tipo = (typeof TIPOS)[number]
 // Quizzes com tela própria, fora da lista de perguntas.
 const PROPRIOS = ['rota', 'ordem'] as const
@@ -48,6 +51,7 @@ interface Pergunta {
 }
 
 const IMAGENS = import.meta.glob<string>('../assets/bandeiras-estados/*.png', { eager: true, query: '?url', import: 'default' })
+const IMAGENS_REG = import.meta.glob<string>('../assets/bandeiras-regioes/*.png', { eager: true, query: '?url', import: 'default' })
 const ESTADOS = BANDEIRAS_ESTADOS as Record<string, { pt: string; en: string; es: string }>
 const pais = (a: string): Opcao => ({ id: a, rotulo: nome(a) })
 
@@ -77,10 +81,16 @@ function quatro(certa: Opcao, todas: Opcao[], tambemCertas: Opcao[] = []): Opcao
 }
 
 // Lugares com forma no mapa: rios e relevo do projeto, e lagos, ilhas etc. do Natural Earth.
-const LUGARES = { rios: RIOS, montanhas: FISICA.montanhas, desertos: FISICA.desertos, mares: FISICA.mares, ...LUGARES_NE } as unknown as Record<string, { id: string; pt: string; en: string; es: string; geometry: Item['geometry'] }[]>
+const LUGARES = { rios: RIOS, montanhas: FISICA.montanhas, desertos: FISICA.desertos, mares: FISICA.mares, ...LUGARES_NE, ilhasGregas: ILHAS_GREGAS } as unknown as Record<string, { id: string; pt: string; en: string; es: string; geometry: Item['geometry'] }[]>
 
 function montar(tipo: Exclude<Tipo, (typeof PROPRIOS)[number]>, formas: Map<string, Item>): Pergunta[] {
   const T = TEXTOS.extras
+  // Capital de cada estado ou província (Wikidata, CC0): pergunta em texto, sem mapa.
+  if (tipo.startsWith('capitais')) {
+    const dados = CAPITAIS[tipo.slice(8) as keyof typeof CAPITAIS] as { id: string; regiao: Record<'pt' | 'en' | 'es', string>; capital: Record<'pt' | 'en' | 'es', string> }[]
+    const todas = dados.map((x) => ({ id: x.id, rotulo: x.capital[IDIOMA] }))
+    return embaralhar(dados).slice(0, RODADA).map((x) => ({ texto: T.qualCapitalRegiao(x.regiao[IDIOMA]), opcoes: quatro({ id: x.id, rotulo: x.capital[IDIOMA] }, todas), certo: x.id }))
+  }
   if (tipo in LUGARES) {
     const itens = LUGARES[tipo].map((x) => ({ id: x.id, rotulo: x[IDIOMA], lugar: { type: 'Feature', id: x.id, properties: { name: x[IDIOMA] }, geometry: x.geometry } as unknown as Item }))
     // Lugar vizinho ou contido no certo (Alto Atlas no Atlas) não entra como opção errada.
@@ -102,6 +112,11 @@ function montar(tipo: Exclude<Tipo, (typeof PROPRIOS)[number]>, formas: Map<stri
     return embaralhar(validos)
       .slice(0, RODADA)
       .map((p) => ({ texto: T.ondeFica(p[IDIOMA]), opcoes: quatro(pais(p.pais), doContinente(POR_CODIGO.get(p.pais)!.continente).map(pais)), certo: p.pais }))
+  }
+  if (tipo === 'bandeirasCA' || tipo === 'bandeirasIT') {
+    const dados = BANDEIRAS_REG.filter((x) => x.pais === tipo.slice(-2))
+    const todos = dados.map((x) => ({ id: x.id, rotulo: x[IDIOMA] }))
+    return embaralhar(todos).slice(0, RODADA).map((e) => ({ texto: T.qualRegiaoBandeira, opcoes: quatro(e, todos), certo: e.id, imagem: IMAGENS_REG[`../assets/bandeiras-regioes/${e.id}.png`] }))
   }
   if (tipo === 'bandeirasEstados') {
     const todos = Object.entries(ESTADOS).map(([id, e]) => ({ id, rotulo: e[IDIOMA] }))

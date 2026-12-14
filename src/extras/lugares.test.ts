@@ -12,3 +12,18 @@ describe('lugares do mapa (Natural Earth)', () => {
     }
   })
 })
+
+import CAPITAIS from '../data/capitaisRegioes.json'
+import BANDEIRAS_REG from '../data/bandeirasRegioes.json'
+
+describe('capitais e bandeiras de regiões', () => {
+  it('cada região tem capital e nome em português', () => {
+    for (const [pais, lista] of Object.entries(CAPITAIS)) {
+      expect(lista.length, pais).toBeGreaterThan(0)
+      for (const x of lista) expect(x.capital.pt && x.regiao.pt, pais).toBeTruthy()
+    }
+  })
+  it('cada bandeira tem arquivo de país CA ou IT', () => {
+    expect(BANDEIRAS_REG.every((x) => ['CA', 'IT'].includes(x.pais) && x.pt)).toBe(true)
+  })
+})

@@ -544,3 +544,16 @@ Aprovado pelo usuário em 2026-12-14. Nada disto está implementado ainda.
   - Sem fronteiras e sem dica: 100%.
 - **Itens que eu tinha marcado como "não recomendo agora" (183, 185 e 178):** o usuário quer ver a proposta de novo, com mais detalhes. Motivo anotado antes, de forma vaga: 183 e 185 dependem de dados novos de fonte aberta (população e moeda), que ainda não estão no projeto; 178 (jogar só com teclado) mexe em todas as telas e é trabalho grande.
 - **155 (dica da primeira letra no digitar)** e **156 (dica de região no clicar, 2 por partida)**: implementados, sem publicar (2026-12-14). Dica usada tira o fator de pontos.
+
+## Atualização 2026-12-14 (itens 201 a 221)
+- ✅ 211 lagos, 212 cordilheiras, 214 penínsulas, 215 golfos e baías, 216 ilhas do Caribe (só 7 itens), 217 ilhas do Pacífico, 219 ilhas da Indonésia: feitos na 0.69.0.
+- ✅ 201 (bandeiras de estados do Brasil) e 203 (bandeiras de estados dos EUA): já existiam no quiz de bandeiras de estados.
+- ✅ 220 (desertos): já existia.
+- ⏳ 218 ilhas gregas: a fonte tem só 3 ilhas; falta decidir.
+- ⏳ 213 vulcões ativos, 221 florestas tropicais, 202, 204 e 205 (bandeiras de províncias), 206 a 210 (capitais de estados e províncias): precisam de decisão ou de download.
+
+## Atualização 2026-12-14 (0.70.0)
+- ✅ 206 a 210 capitais de estados e províncias; ✅ 202 bandeiras de províncias do Canadá; ✅ 204 bandeiras de regiões da Itália; ✅ 218 ilhas gregas (14 itens).
+- ⏳ 205 bandeiras da China: Wikidata não tem bandeiras para as províncias.
+- ⏳ 213 vulcões: fonte é o GVP (Smithsonian); licença a confirmar, e precisa decidir o que é "ativo".
+- ⏳ 221 florestas tropicais: a fonte mais completa (WWF ecoregions) tem licença restrita.

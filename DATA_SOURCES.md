@@ -239,3 +239,16 @@ src/data/source/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR 
 
 ## Fonte: lugares do mapa (2026-12-14)
 - `src/data/lugares.json` (gerado por `scripts/build-lugares.mjs`): de `ne_10m_geography_regions_polys` (Range/mtn, Pen/cape, Peninsula, ilhas de West Indies, Polynesia/Micronesia e Malay Archipelago), `ne_10m_lakes` (lagos com nome) e `ne_50m_geography_marine_polys` (gulf e bay). Natural Earth v5.1.2, domínio público. Nomes em português vêm do NAME_PT; golfos e baías só têm nome em inglês, que vale para os três idiomas até haver tradução.
+
+## Capitais de estados e províncias (2026-12-14)
+- `src/data/capitaisRegioes.json` (gerado por `scripts/build-capitais-regioes.mjs` a partir da consulta SPARQL ao Wikidata, feita em 2026-12-14): Brasil (estados), Canadá (províncias e territórios), Austrália (estados e territórios), Rússia (regiões) e Argentina (províncias). Wikidata é CC0. Filtros: sem territórios externos, províncias extintas nem ilhas externas. Nomes em português e inglês do Wikidata; espanhol usa o inglês quando falta.
+- Saída: 26 estados brasileiros, 13 províncias do Canadá, 8 estados australianos, 87 regiões russas (inclui oblasts históricos — revisar), 23 províncias argentinas.
+- ⚠ Marcado para revisão: as regiões russas têm nomes que o Wikidata pode trazer fora de uso (ex.: "Cacássia"). Revisar antes do uso amplo.
+
+## Bandeiras de províncias do Canadá e regiões da Itália (2026-12-14)
+- `src/assets/bandeiras-regioes/*.png` e `src/data/bandeirasRegioes.json` (gerado por `scripts/build-bandeiras-regioes.mjs`). Lista de arquivos vem da propriedade P41 do Wikidata (CC0); as imagens são do Wikimedia Commons, baixadas como PNG (512 px). 13 bandeiras do Canadá e 20 da Itália. Licença de cada arquivo: a conferir no Commons (muitas são domínio público, mas algumas são CC BY-SA). ⚠ Revisar antes de considerar esta fonte definitiva.
+- Itália: a bandeira de Emília-Romanha é "de facto" (licença a conferir no arquivo do Commons).
+- China: sem bandeiras encontradas no Wikidata com as consultas feitas. Item 205 não feito.
+
+## Ilhas gregas (2026-12-14)
+- `src/data/ilhasGregas.json` (gerado por `scripts/build-ilhas-gregas.mjs`). Formas: Natural Earth 10m (domínio público): `ne_10m_minor_islands` (sem nome) e `ne_10m_geography_regions_polys` (Creta, Rodes, Lesbos). Nomes e coordenadas: Wikidata (CC0), ligados à forma mais próxima (até ~0,03°). Só 14 itens; a fonte tem poucas ilhas gregas com nome. ⚠ Revisar: "Strongyli" e "Strongili" podem ser a mesma ilha.

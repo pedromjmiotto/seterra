@@ -327,3 +327,7 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 
 ## 0.69.0 (2026-12-14)
 - Quizzes novos de mapa: lagos, cordilheiras, penínsulas, golfos e baías, ilhas do Caribe, do Pacífico e da Indonésia (itens 211, 212, 214, 215, 216, 217 e 219 do plano).
+
+## 0.70.0 (2026-12-14)
+- Quizzes novos: capitais de estados brasileiros, províncias do Canadá, estados australianos, regiões russas e províncias argentinas (itens 206 a 210); bandeiras de províncias do Canadá (202) e de regiões da Itália (204); ilhas gregas (218, 14 itens).
+- Não feitos: 205 bandeiras da China (sem dados), 213 vulcões, 221 florestas tropicais (fonte com licença pendente).
