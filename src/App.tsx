@@ -14,6 +14,7 @@ const Extras = lazy(() => import('./extras/Extras').then((m) => ({ default: m.Ex
 const Estudo = lazy(() => import('./estudo/Estudo').then((m) => ({ default: m.Estudo })))
 const Diario = lazy(() => import('./diario/Diario').then((m) => ({ default: m.Diario })))
 const Sobre = lazy(() => import('./components/Sobre').then((m) => ({ default: m.Sobre })))
+const Ajuda = lazy(() => import('./ajuda/Ajuda').then((m) => ({ default: m.Ajuda })))
 const Codigos = lazy(() => import('./components/Codigos').then((m) => ({ default: m.Codigos })))
 const Estatisticas = lazy(() => import('./estatisticas/Estatisticas').then((m) => ({ default: m.Estatisticas })))
 import { Pesquisa, FILTROS_INICIAIS, type Filtros } from './pesquisa/Pesquisa'
@@ -62,6 +63,7 @@ type Tela =
   | { tipo: 'inicio' }
   | { tipo: 'mundo' }
   | { tipo: 'pesquisa' }
+  | { tipo: 'ajuda' }
   | { tipo: 'perguntaDireta'; modo: TipoPergunta; alvos: string[]; resposta: Modo }
   | { tipo: 'dominioAmerica'; regiao: Regiao; pai?: Tela; inicial?: { t: 'pais' | 'cidades'; pais: string } | { t: 'quizEstados'; pais: string; modo: Modo } }
   | { tipo: 'perguntas' }
@@ -273,6 +275,7 @@ function Jogo() {
               <path d="M15.5 15.5 21 21" />
             </svg>
           </button>
+          <button type="button" className="menu-ajuda" aria-label={TEXTOS.ajuda.botao} title={TEXTOS.ajuda.botao} onClick={() => setTela({ tipo: 'ajuda' })}>?</button>
           <button type="button" className="menu-config" aria-label={TEXTOS.configuracoes} onClick={() => setTela({ tipo: 'configuracoes' })}>
             <span />
             <span />
@@ -421,6 +424,7 @@ function Jogo() {
 
       {tela.tipo === 'polar' && <MapaPolar polo={tela.polo} onVoltar={() => setTela({ tipo: 'mapas' })} />}
       {tela.tipo === 'usuarios' && <TelaUsuarios usuarios={usuarios} onMudar={atualizarUsuarios} onVoltar={() => setTela({ tipo: 'configuracoes' })} />}
+      {tela.tipo === 'ajuda' && <Ajuda onVoltar={() => setTela({ tipo: 'inicio' })} />}
       {tela.tipo === 'sobre' && <Sobre onVoltar={() => setTela({ tipo: 'configuracoes' })} />}
 
       {tela.tipo === 'codigos' && <Codigos onVoltar={() => setTela({ tipo: 'configuracoes' })} />}

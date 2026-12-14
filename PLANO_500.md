@@ -562,3 +562,8 @@ Aprovado pelo usuário em 2026-12-14. Nada disto está implementado ainda.
 - ✅ 213 vulcões: quiz "todos" e quiz "ativos" (última erupção em 2025 ou depois). Fonte: Live Atlas (CC BY 4.0) a partir do Smithsonian GVP.
 - ⏳ 205 China: Commons tem só poucas bandeiras de províncias (Tibete, Xinjiang, Hainan, Hong Kong, Macau).
 - ⏳ 221 florestas: a fonte aberta é raster (GFW, CC BY 4.0), não polígonos.
+
+- ❌ 221 florestas tropicais: cortado pelo usuário em 2026-12-14.
+
+- ✅ Aba de ajuda (botão ?): feita na 0.72.0. Planejamento em PLANO_AJUDA.md.
+- ⏳ 205: só Hong Kong e Macau (licença a conferir); Tibete, Xinjiang e Hainan fora.

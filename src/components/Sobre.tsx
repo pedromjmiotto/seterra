@@ -16,6 +16,7 @@ export function Sobre({ onVoltar }: { onVoltar: () => void }) {
     ['flag-icons', t.bandeiras, 'MIT'],
     ['i18n-iso-countries', t.nomes, 'MIT'],
     ['Fraunces, Atkinson Hyperlegible', t.letras, 'SIL OFL 1.1'],
+    ['Live Atlas (dados do Smithsonian GVP)', t.nomes, 'CC BY 4.0'],
   ]
   return (
     <section className="sobre">

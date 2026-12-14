@@ -334,3 +334,6 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 
 ## 0.71.0 (2026-12-14)
 - Quizzes de vulcões: todos (471) e ativos (63, última erupção em 2025 ou depois).
+
+## 0.72.0 (2026-12-14)
+- Aba de ajuda: botão "?" ao lado da lupa no menu inicial, com a explicação de cada parte do jogo.

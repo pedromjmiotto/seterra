@@ -116,6 +116,21 @@ export const es: Textos = {
   campoCodigo: 'Escribe un código',
   codigoDesconhecido: 'Código desconocido.',
   perguntaContorno: '¿De qué país es esta silueta?',
+  ajuda: {
+    titulo: "Ayuda",
+    botao: "Ayuda",
+    itens: [
+      { titulo: "Modo entrenamiento", texto: "Quizzes de clic o escritura sobre el mapa. Elige el quiz y el modo; los aciertos suman puntos." },
+      { titulo: "Cuenta regresiva", texto: "Se desbloquea al completar un quiz. Ganas si superas tu propio mejor tiempo." },
+      { titulo: "Puntuación", texto: "Cada acierto vale 10 puntos. Las pistas y el modo con fronteras reducen su valor." },
+      { titulo: "Pistas", texto: "En cada partida hay pistas: la primera letra al escribir, y la región al hacer clic." },
+      { titulo: "Quizzes extra", texto: "Vecinos, el mayor, nombrar en el mapa, orden por población, rutas, capitales, banderas, volcanes y más." },
+      { titulo: "Mapa", texto: "Pellizca para ampliar y arrastra para mover. Con teclado, usa las flechas y Enter." },
+      { titulo: "Progreso y récords", texto: "Se guardan en este dispositivo. En Configuración puedes borrar los datos." },
+      { titulo: "Idiomas", texto: "En Configuración eliges portugués, inglés o español." },
+      { titulo: "Créditos", texto: "Fuentes y licencias de los datos están en la pantalla Acerca de, en Configuración." },
+    ],
+  },
   busca: {
     titulo: 'Buscar quiz',
     campo: 'Buscar lugar',

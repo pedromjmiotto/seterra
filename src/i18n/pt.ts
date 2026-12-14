@@ -116,6 +116,21 @@ export const pt = {
   campoCodigo: 'Digite um código',
   codigoDesconhecido: 'Código desconhecido.',
   perguntaContorno: 'De que país é este contorno?',
+  ajuda: {
+    titulo: "Ajuda",
+    botao: "Ajuda",
+    itens: [
+      { titulo: "Modo treino", texto: "Quizzes de clicar ou digitar sobre o mapa. Escolha o quiz e o modo; acertos somam pontos." },
+      { titulo: "Contagem regressiva", texto: "Libera depois de você completar um quiz. Vence quem bate o próprio recorde de tempo." },
+      { titulo: "Pontuação", texto: "Cada acerto vale 10 pontos. Dica e modo com fronteiras reduzem o valor do acerto." },
+      { titulo: "Dicas", texto: "Em cada partida há dicas: a primeira letra no digitar, e a região no clicar." },
+      { titulo: "Quizzes extras", texto: "Vizinhos, maior, nomear no mapa, ordem por população, rotas, capitais, bandeiras, vulcões e outros." },
+      { titulo: "Mapa", texto: "Pinça para ampliar e arrastar para mover. Com teclado, use as setas e Enter." },
+      { titulo: "Progresso e recordes", texto: "Ficam salvos neste aparelho. Em Configurações você pode apagar os dados." },
+      { titulo: "Idiomas", texto: "Em Configurações você escolhe português, inglês ou espanhol." },
+      { titulo: "Créditos", texto: "Fontes e licenças dos dados estão na tela Sobre, em Configurações." },
+    ],
+  },
   busca: {
     titulo: 'Pesquisar quiz',
     campo: 'Buscar lugar',

@@ -116,6 +116,21 @@ export const en: Textos = {
   campoCodigo: 'Type a code',
   codigoDesconhecido: 'Unknown code.',
   perguntaContorno: 'Which country has this outline?',
+  ajuda: {
+    titulo: "Help",
+    botao: "Help",
+    itens: [
+      { titulo: "Training mode", texto: "Click or type quizzes on the map. Pick the quiz and the mode; correct answers earn points." },
+      { titulo: "Countdown", texto: "Unlocks after you finish a quiz. You win by beating your own best time." },
+      { titulo: "Scoring", texto: "Each correct answer is worth 10 points. Hints and the borders mode reduce its value." },
+      { titulo: "Hints", texto: "Each match has hints: the first letter when typing, and the region when clicking." },
+      { titulo: "Extra quizzes", texto: "Neighbours, biggest, name it on the map, population order, routes, capitals, flags, volcanoes and more." },
+      { titulo: "Map", texto: "Pinch to zoom and drag to move. With a keyboard, use the arrows and Enter." },
+      { titulo: "Progress and records", texto: "Saved on this device. In Settings you can erase the data." },
+      { titulo: "Languages", texto: "In Settings you choose Portuguese, English or Spanish." },
+      { titulo: "Credits", texto: "Data sources and licenses are on the About screen, in Settings." },
+    ],
+  },
   busca: {
     titulo: 'Find a quiz',
     campo: 'Search place',

@@ -643,6 +643,24 @@ input.chave:checked {
   z-index: 2;
 }
 
+/* Botão de ajuda (?): ao lado da lupa. */
+.menu-ajuda {
+  position: fixed;
+  top: 12px;
+  right: 116px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #ffffff;
+  background: var(--cor-marca);
+  border: 0;
+  border-radius: 10px;
+  z-index: 2;
+}
+
 /* Configurações: grupos de linhas de mesma altura e largura, com o valor alinhado à direita. */
 .ajustes {
   padding-top: var(--espaco-2);
