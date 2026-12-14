@@ -13,7 +13,8 @@ import { nomeDoPais } from '../data/nomesPaises'
 import { nomeEstadoAmerica } from '../data/nomesEstadosAmerica'
 import { ClickGame } from '../game/ClickGame'
 import { aliasesCidades, aliasesSemTipo, corDominio, dominioEstado, lerProgresso, fracao, opcoesNivel, porcento, placarTexto, registrarProgresso, faltamParaLiberar, medalha, LIMITE_DESBLOQUEIO } from '../game/dominio'
-import { registrarResposta } from '../game/leitner'
+import { esquecerRevisao, registrarResposta } from '../game/leitner'
+import { zerarQuiz } from '../game/zerar'
 import { MiniMapa } from '../components/MiniMapa'
 import CAPITAIS from '../data/capitaisEstados.json'
 import { divisao } from './divisoes'
@@ -109,6 +110,16 @@ type Tela =
   | { t: 'niveis'; pais: string; id: string }
   | { t: 'modo'; pais: string; id: string; pedido: number }
   | { t: 'jogo'; pais: string; id: string; pedido: number; modo: Modo }
+
+// Progresso, estatísticas e revisão de todos os quizzes do país.
+function apagarDadosPais(pais: string, doPais: Carregado[]) {
+  const unidades = [idPequenas(pais), ...doPais.map((e) => e.estado.id)]
+  const progresso = [chavePais(pais), `capitais:${pais}`, ...unidades]
+  for (const k of Object.keys(localStorage)) if (progresso.some((i) => k.startsWith(`seterra:dominio:${i}:`))) localStorage.removeItem(k)
+  localStorage.removeItem(`seterra:cidadesCompletas:${pais}`)
+  for (const q of [`dom:estados:${pais}`, `dom:capitais:${pais}`, ...unidades.map((i) => `dom:am:${i}`)]) zerarQuiz(q)
+  esquecerRevisao(unidades.map((i) => `cidade:${i}:`))
+}
 
 // Continentes como em world.json.
 export type Regiao = 'Américas' | 'Europa' | 'Ásia' | 'África' | 'Oceania'
@@ -254,18 +265,30 @@ export function DominioAmerica({ regiao, paises, onVoltar, onEua, inicial }: Dom
             {TEXTOS.desbloqueioCidades(termo)} {TEXTOS.faltamAcertos(faltamParaLiberar(lerProgresso(chavePais(pais), 0), doPais.length))}
           </p>
         )}
-        <button
-          type="button"
-          onClick={() => {
-            if (!confirm(TEXTOS.reiniciarPaisConfirma(nomePais(pais)))) return
-            const ids = [chavePais(pais), `capitais:${pais}`, idPequenas(pais), ...doPais.map((e) => e.estado.id)]
-            for (const k of Object.keys(localStorage)) if (ids.some((i) => k.startsWith(`seterra:dominio:${i}:`))) localStorage.removeItem(k)
-            localStorage.removeItem(`seterra:cidadesCompletas:${pais}`)
-            setVersao((v) => v + 1)
-          }}
-        >
-          {TEXTOS.reiniciarPais}
+        <button type="button" className="lixeira" aria-label={TEXTOS.reiniciarPais} title={TEXTOS.reiniciarPais} onClick={(e) => (e.currentTarget.nextElementSibling as HTMLDialogElement).showModal()}>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+            <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5" />
+          </svg>
         </button>
+        <dialog className="apagar-dados">
+          <h3>{TEXTOS.apagarTitulo}</h3>
+          <p>{TEXTOS.reiniciarPaisConfirma(nomePais(pais))}</p>
+          <form method="dialog">
+            <button
+              type="submit"
+              className="apagar"
+              onClick={() => {
+                apagarDadosPais(pais, doPais)
+                setVersao((v) => v + 1)
+              }}
+            >
+              {TEXTOS.apagar}
+            </button>
+            <button type="submit" autoFocus>
+              {TEXTOS.sair}
+            </button>
+          </form>
+        </dialog>
         {rodape}
       </section>
     )

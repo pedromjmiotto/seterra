@@ -45,3 +45,12 @@ export function registrarResposta(id: string, acertou: boolean, agora = Date.now
     // armazenamento indisponível: segue sem gravar
   }
 }
+
+export function esquecerRevisao(prefixos: string[]): void {
+  try {
+    const regs = Object.entries(lerRegistros()).filter(([id]) => !prefixos.some((p) => id.startsWith(p)))
+    salvar(CHAVE, JSON.stringify(Object.fromEntries(regs)))
+  } catch {
+    // armazenamento indisponível: nada a apagar
+  }
+}

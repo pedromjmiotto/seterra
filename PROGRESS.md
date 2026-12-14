@@ -238,3 +238,6 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 
 ## 0.50.1
 - Correções da lista de bugs do PLANO_500 (7, 8, 9, 14, 20, 22, 23, 38, 43, 50, 58).
+
+## 0.51.0 (2026-12-14)
+- Fontes dos dados em letra pequena no fim da tela; reiniciar país virou lixeira vermelha com aviso, e agora apaga também estatísticas e revisão do país.
