@@ -12,8 +12,8 @@ Feitos até a 0.44.1: 21 itens. Pendentes: 183.
 - [x] 112. 🟡 Saara Ocidental, Palestina, Kosovo e Taiwan: conferir nomes, fronteiras e coerência entre os modos. — decidido: Saara Ocidental, Palestina, Kosovo e Taiwan ficam na versão final
 - [x] 115. 🟡 Unidades muito pequenas (distritos de San Marino, paróquias do Caribe): juntar quando inviáveis de tocar. — feito na 0.46.0 pelo zoom máximo de 1000 vezes (opção B, escolhida pelo usuário)
 - [x] 121. 🟡 Rússia aparece muito pequena no celular: abrir aproximado na parte europeia, com botão para ver tudo. — descartado pelo usuário (já corrigido).
-- [x] 122. 🟡 Canadá, Noruega e Indonésia: conferir o enquadramento inicial no celular. — feito na 0.46.0: faixa de progresso não corta mais o norte do mapa
-- [ ] 123. 🟡 Oceania: ilhas minúsculas quase invisíveis; desenhar um círculo de toque em cada uma.
+- [x] 122. 🟡 Canadá, Noruega e Indonésia: conferir o enquadramento inicial no celular. — feito na 0.46.0: faixa de progresso não corta mais o norte do mapa; 0.46.1: norte da Noruega voltou a aparecer no quiz da Europa
+- [x] 123. 🟡 Oceania: ilhas minúsculas quase invisíveis; desenhar um círculo de toque em cada uma. — feito na 0.46.1: cada ilha pequena de país espalhado ganha um alvo de toque
 - [ ] 124. 🟡 Fiji e Aleutas: conferir se algum estado fica partido nas duas bordas.
 - [ ] 125. 🟢 Quadro separado para ilhas distantes (Canárias, Açores), como no Havaí.
 - [ ] 126. 🟢 Zoom automático na área do estado ao abrir o quiz de cidades muito juntas.

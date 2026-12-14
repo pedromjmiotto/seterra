@@ -47,8 +47,8 @@ const dados = mundo as Cont[]
 const CENTROS = enquadramentos as Record<string, { centro: number[] }>
 const SEM_FORMA = semGeometria as { alpha2: string; nome: string; capital: { lat: number; lon: number } }[]
 
-// Europa abre da ponta da Itália (Sicília) até o meio da Rússia; o resto a pessoa alcança com zoom.
-export const FAIXA_LAT_EUROPA: [number, number] = [36, 60]
+// Europa abre da ponta da Itália (Sicília) até o norte da Noruega (71°N); o resto a pessoa alcança com zoom.
+export const FAIXA_LAT_EUROPA: [number, number] = [36, 72]
 const FAIXA_LAT: Record<string, [number, number]> = { 'cont:Europa': FAIXA_LAT_EUROPA }
 
 const quiz = (id: string, titulo: string, chave: string, itens: string[]): QuizMundo => ({

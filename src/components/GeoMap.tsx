@@ -65,7 +65,8 @@ const SEM_ITENS: Item[] = []
 const COPIAS = [-1, 0, 1, 2]
 // Continente abre aproximado; a pessoa afasta até a área inteira do quiz, e arrasta para ver os extremos.
 const ZOOM_INICIAL_CONTINENTE = 1.5
-const LIMITE_PEQUENA = 10
+// Ilhas menores que isto (em pixels do mapa) ganham um círculo de toque transparente, para o dedo acertar.
+const LIMITE_PEQUENA = 20
 
 function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PONTOS, contorno = SEM_ITENS, contexto = SEM_ITENS, estados = {}, cores, dificuldade = 'fronteiras', telaCheia = false, mostrarNome, mostrarErro, onClique, centralizarEm }: GeoMapProps) {
   const svgRef = useRef<SVGSVGElement>(null)
@@ -87,10 +88,23 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
     const desenho = (id: string) => (id === FIPS_HAVAI ? caminhoHavai : caminho)
     // Região pequena (ex.: Mônaco) ganha um alvo de clique invisível no centro: ela aparece só no contorno.
     const alvos = features.flatMap((f) => {
-      const [[x0, y0], [x1, y1]] = desenho(f.id).bounds(f)
-      if (!(x1 - x0 < LIMITE_PEQUENA && y1 - y0 < LIMITE_PEQUENA)) return []
-      const c = desenho(f.id).centroid(f)
-      return Number.isFinite(c[0]) ? [{ id: f.id, cx: c[0], cy: c[1] }] : []
+      const d = desenho(f.id)
+      const pequeno = ([[x0, y0], [x1, y1]]: [[number, number], [number, number]]) => x1 - x0 < LIMITE_PEQUENA && y1 - y0 < LIMITE_PEQUENA
+      const ponto = (cx: number, cy: number) => (Number.isFinite(cx) && Number.isFinite(cy) ? [{ id: f.id, cx, cy }] : [])
+      const [[x0, y0], [x1, y1]] = d.bounds(f)
+      if (pequeno([[x0, y0], [x1, y1]])) {
+        const c = d.centroid(f)
+        return ponto(Number.isFinite(c[0]) ? c[0] : (x0 + x1) / 2, Number.isFinite(c[1]) ? c[1] : (y0 + y1) / 2)
+      }
+      // País de várias ilhas espalhadas (ex.: Kiribati): cada ilha pequena ganha o seu alvo.
+      if (f.geometry.type !== 'MultiPolygon') return []
+      return f.geometry.coordinates.flatMap((poly) => {
+        const p = { type: 'Feature' as const, properties: {}, geometry: { type: 'Polygon' as const, coordinates: poly } }
+        const b = d.bounds(p)
+        if (!pequeno(b)) return []
+        const c = d.centroid(p)
+        return ponto(c[0], c[1])
+      })
     })
     const xy = pontos.flatMap((p) => {
       // Cidades do Havaí vão para o quadro.
@@ -474,7 +488,7 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
           ))}
           {riosPath && <path d={riosPath} className="rio" />}
           {alvos.map((a) => (
-            <circle key={`a-${a.id}`} cx={a.cx} cy={a.cy} className="regiao alvo" onClick={() => clicar(a.id)} />
+            <circle key={`a-${a.id}-${a.cx}-${a.cy}`} cx={a.cx} cy={a.cy} className="regiao alvo" onClick={() => clicar(a.id)} />
           ))}
           {/* O alvo que pisca é desenhado por último, por cima dos vizinhos. */}
           {pontosXY
