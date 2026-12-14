@@ -247,3 +247,6 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 
 ## 0.53.0 (2026-12-14)
 - Estados Unidos dentro do Domínio América, com as mesmas telas dos outros países e quiz das capitais; a tela separada dos EUA saiu. Progresso antigo mantido.
+
+## 0.54.0 (2026-12-14)
+- Itens 144 e 145: países com 20 estados ou mais têm grupos de 10 a 15, com quizzes próprios; 80% no quiz dos estados de um grupo libera as cidades dele. 6 capitais que faltavam, com Juneau.

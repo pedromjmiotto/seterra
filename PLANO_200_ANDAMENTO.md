@@ -34,8 +34,8 @@ Feitos até a 0.44.1: 21 itens. Pendentes: 183.
 - [x] 141. 🟢 Porcentagem de domínio no botão de cada região do menu. — feito na 0.49.0
 - [x] 142. 🟢 Selo no país com os estados completos e outro com as cidades completas. — feito na 0.49.0 (o selo das cidades aparece depois de abrir a lista de cidades do país)
 - [x] 143. 🟢 Mostrar quantos acertos faltam para liberar as cidades. — feito na 0.49.0
-- [ ] 144. 🟡 Liberar as cidades com 80% num país de 100 estados é difícil: liberar por blocos.
-- [ ] 145. 🟢 Dividir países grandes em grupos de 10 a 15 estados.
+- [x] 144. 🟡 Liberar as cidades com 80% num país de 100 estados é difícil: liberar por blocos. — feito na 0.54.0 (grupos de 10 a 15 vizinhos; países com 20 estados ou mais)
+- [x] 145. 🟢 Dividir países grandes em grupos de 10 a 15 estados. — feito na 0.54.0 (grupos de 10 a 15 vizinhos; países com 20 estados ou mais)
 - [x] 146. 🟢 Retomar direto o último país jogado. — feito na 0.49.0
 - [x] 147. 🟢 Filtro "só o que falta" nas listas. — feito na 0.49.0
 - [x] 148. 🟢 Quiz misto com os estados de vários países vizinhos. — descartado pelo usuário

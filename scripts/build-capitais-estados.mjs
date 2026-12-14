@@ -35,9 +35,10 @@ const codigos = [...idPorIso.keys()].filter((c) => !so || c.startsWith(so))
 const capitais = so ? lerJson('src/data/capitaisEstados.json') : {}
 for (let i = 0; i < codigos.length; i += 100) {
   const valores = codigos.slice(i, i + 100).map((c) => `"${c}"`).join(' ')
-  const consulta = `SELECT ?code ?pt ?en ?es WHERE { VALUES ?code { ${valores} } ?e wdt:P300 ?code; p:P36 ?s. ?s ps:P36 ?c; a wikibase:BestRank.
+  const consulta = `SELECT ?code ?pt ?en ?es ?mul WHERE { VALUES ?code { ${valores} } ?e wdt:P300 ?code; p:P36 ?s. ?s ps:P36 ?c; a wikibase:BestRank.
     FILTER NOT EXISTS { ?s pq:P582 ?fim }
-    OPTIONAL { ?c rdfs:label ?pt FILTER(lang(?pt)="pt") } OPTIONAL { ?c rdfs:label ?en FILTER(lang(?en)="en") } OPTIONAL { ?c rdfs:label ?es FILTER(lang(?es)="es") } }`
+    OPTIONAL { ?c rdfs:label ?pt FILTER(lang(?pt)="pt") } OPTIONAL { ?c rdfs:label ?en FILTER(lang(?en)="en") } OPTIONAL { ?c rdfs:label ?es FILTER(lang(?es)="es") }
+    OPTIONAL { ?c rdfs:label ?mul FILTER(lang(?mul)="mul") } }`
   let r
   for (let tentativa = 0; tentativa < 6 && !r?.ok; tentativa++) {
     if (tentativa) await new Promise((ok) => setTimeout(ok, 5000 * tentativa))
@@ -54,9 +55,10 @@ for (let i = 0; i < codigos.length; i += 100) {
     // Mais de uma capital (sede dividida): fica de fora, para não cobrar uma resposta duvidosa.
     if (ls.length !== 1) continue
     const [b] = ls
-    const en = b.en?.value
-    const pt = b.pt?.value ?? en
-    if (pt) capitais[idPorIso.get(code)] = { pt, en: en ?? pt, es: b.es?.value ?? en ?? pt }
+    // "mul": nome que o Wikidata guarda uma vez só para todos os idiomas.
+    const en = b.en?.value ?? b.mul?.value
+    const pt = b.pt?.value ?? b.mul?.value ?? en
+    if (pt) capitais[idPorIso.get(code)] = { pt, en: en ?? pt, es: b.es?.value ?? b.mul?.value ?? en ?? pt }
   }
   await new Promise((ok) => setTimeout(ok, 1000))
 }

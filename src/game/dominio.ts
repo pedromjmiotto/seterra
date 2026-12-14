@@ -4,7 +4,11 @@ import PARTES from '../data/partesPaises.json'
 // Lógica pura e progresso do modo Domínio EUA. Progresso por estado e por nível fica no localStorage.
 export const NIVEIS = [5, 10, 20, 50]
 
-type Partes = Record<string, { estados: boolean; capitais: boolean; cidades: string[] }>
+type Parte = { estados: boolean; capitais: boolean; cidades: string[]; grupos?: string[][]; gruposCapitais?: number[] }
+type Partes = Record<string, Parte>
+export const gruposDe = (pais: string): string[][] => (PARTES as Partes)[pais]?.grupos ?? []
+// Quiz de um grupo de estados: 'estados:BR:g1'.
+export const chaveGrupo = (quiz: string, grupo?: number) => (grupo === undefined ? quiz : `${quiz}:g${grupo + 1}`)
 
 export interface OpcaoNivel {
   pedido: number
@@ -137,10 +141,32 @@ export const chaveModo = (quiz: string, modo: string) => (modo === 'digitar' ? `
 const feito = (chaveQuiz: string) => fracaoDominio([lerProgresso(chaveQuiz, 0)].flatMap((p) => p ?? []))
 const media = (l: number[]) => (l.length ? l.reduce((s, f) => s + f, 0) / l.length : 0)
 
-// O melhor dos dois modos do quiz dos estados: é o que libera as cidades.
-export function progressoEstados(pais: string): Progresso | null {
-  const lidos = ['clicar', 'digitar'].flatMap((m) => lerProgresso(chaveModo(`estados:${pais}`, m), 0) ?? [])
+// O melhor dos dois modos do quiz dos estados (do país ou de um grupo): é o que libera as cidades.
+export function progressoEstados(pais: string, grupo?: number): Progresso | null {
+  const quiz = chaveGrupo(`estados:${pais}`, grupo)
+  const lidos = ['clicar', 'digitar'].flatMap((m) => lerProgresso(chaveModo(quiz, m), 0) ?? [])
   return lidos.sort((a, b) => fracao(b) - fracao(a))[0] ?? null
+}
+
+const passou = (p: Progresso | null) => !!p && fracao(p) >= LIMITE_DESBLOQUEIO
+
+// Estados com as cidades abertas: todos (80% no quiz do país, ou país de um estado só) ou os dos grupos com 80%.
+export function cidadesLiberadas(pais: string, ids: string[]): Set<string> {
+  if (ids.length < 2 || passou(progressoEstados(pais))) return new Set(ids)
+  return new Set(gruposDe(pais).flatMap((g, i) => (passou(progressoEstados(pais, i)) ? g : [])))
+}
+
+// Quiz do país: vale o melhor entre o quiz inteiro e a soma dos grupos, cada um com o peso do seu tamanho.
+function feitoQuiz(quiz: string, modo: string, pesos: number[]): number {
+  const total = pesos.reduce((s, n) => s + n, 0)
+  const porGrupos = total ? pesos.reduce((s, n, i) => s + n * feito(chaveModo(chaveGrupo(quiz, i), modo)), 0) / total : 0
+  return Math.max(feito(chaveModo(quiz, modo)), porGrupos)
+}
+
+// Domínio de um grupo: média dos quizzes dos estados e das capitais, nos dois modos.
+export function fracaoGrupo(pais: string, grupo: number): number {
+  const quizzes = [`estados:${pais}`, ...((PARTES as Partes)[pais]?.gruposCapitais?.[grupo] ? [`capitais:${pais}`] : [])]
+  return media(quizzes.flatMap((q) => ['clicar', 'digitar'].map((m) => feito(chaveModo(chaveGrupo(q, grupo), m)))))
 }
 
 export const fracaoCidades = (pais: string) => media(((PARTES as Partes)[pais]?.cidades ?? []).map(dominioEstado))
@@ -149,8 +175,11 @@ export const fracaoCidades = (pais: string) => media(((PARTES as Partes)[pais]?.
 export function fracaoPais(pais: string): number {
   const p = (PARTES as Partes)[pais]
   if (!p) return 0
-  const quizzes = [...(p.estados ? [`estados:${pais}`] : []), ...(p.capitais ? [`capitais:${pais}`] : [])]
-  return media([...quizzes.flatMap((q) => [feito(q), feito(chaveModo(q, 'digitar'))]), ...(p.cidades.length ? [fracaoCidades(pais)] : [])])
+  const quizzes: [string, number[]][] = [
+    ...(p.estados ? [[`estados:${pais}`, p.grupos?.map((g) => g.length) ?? []] as [string, number[]]] : []),
+    ...(p.capitais ? [[`capitais:${pais}`, p.gruposCapitais ?? []] as [string, number[]]] : []),
+  ]
+  return media([...quizzes.flatMap(([q, pesos]) => ['clicar', 'digitar'].map((m) => feitoQuiz(q, m, pesos))), ...(p.cidades.length ? [fracaoCidades(pais)] : [])])
 }
 
 export const dominioRegiao = (paises: string[]) => media(paises.map(fracaoPais))

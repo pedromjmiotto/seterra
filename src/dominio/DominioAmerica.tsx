@@ -13,7 +13,7 @@ import { SIGLAS_EUA } from '../data/siglasEua'
 import { nomeDoPais } from '../data/nomesPaises'
 import { nomeEstadoAmerica } from '../data/nomesEstadosAmerica'
 import { ClickGame } from '../game/ClickGame'
-import { aliasesCidades, aliasesSemTipo, corDominio, dominioEstado, lerProgresso, fracao, opcoesNivel, porcento, placarTexto, registrarProgresso, faltamParaLiberar, medalha, LIMITE_DESBLOQUEIO, chaveModo, progressoEstados, fracaoPais, fracaoCidades } from '../game/dominio'
+import { aliasesCidades, aliasesSemTipo, corDominio, dominioEstado, lerProgresso, fracao, opcoesNivel, porcento, placarTexto, registrarProgresso, faltamParaLiberar, medalha, chaveModo, chaveGrupo, gruposDe, cidadesLiberadas, fracaoGrupo, progressoEstados, fracaoPais, fracaoCidades } from '../game/dominio'
 import { registrarResposta } from '../game/leitner'
 import { apagarDadosPais } from '../game/apagarPais'
 import { ApagarDados } from './ApagarDados'
@@ -109,13 +109,13 @@ function comCapital(lista: Carregado[]): Item[] {
 }
 
 const chavePais = (alpha2: string) => `estados:${alpha2}`
-// País de uma unidade só não tem quiz dos estados: as cidades já vêm abertas.
-const desbloqueado = (alpha2: string) => POR_PAIS.get(alpha2)!.length < 2 || fracao(progressoEstados(alpha2) ?? { acertos: 0, total: 0 }) >= LIMITE_DESBLOQUEIO
+const liberadas = (alpha2: string) => cidadesLiberadas(alpha2, POR_PAIS.get(alpha2)!.map((e) => e.estado.id))
 
 type Tela =
   | { t: 'paises' }
-  | { t: 'pais'; pais: string }
-  | { t: 'quizEstados'; pais: string; modo: Modo; capitais?: boolean }
+  // 'grupo': em país grande, um dos grupos de 10 a 15 estados.
+  | { t: 'pais'; pais: string; grupo?: number }
+  | { t: 'quizEstados'; pais: string; modo: Modo; capitais?: boolean; grupo?: number }
   | { t: 'cidades'; pais: string }
   | { t: 'niveis'; pais: string; id: string }
   | { t: 'modo'; pais: string; id: string; pedido: number }
@@ -232,54 +232,89 @@ export function DominioAmerica({ regiao, paises, onVoltar, inicial }: DominioAme
   const mapa = eua ? { enquadramento: 'eua' as const } : { enquadramento: 'continente' as const, faixaLat: MAPA_INTEIRO }
   const deFora = paises.filter((f) => (eua ? f.id === 'CA' || f.id === 'MX' : f.id !== tela.pais))
 
-  if (tela.t === 'pais' || (tela.t === 'cidades' && !desbloqueado(tela.pais))) {
+  if (tela.t === 'pais' || (tela.t === 'cidades' && !liberadas(tela.pais).size)) {
     const { pais } = tela
-    const libera = desbloqueado(pais)
+    const grupo = tela.t === 'pais' ? tela.grupo : undefined
+    const grupos = gruposDe(pais)
+    const libera = liberadas(pais).size > 0
+    const doGrupo = grupo === undefined ? doPais : doPais.filter((e) => grupos[grupo].includes(e.estado.id))
+    const comCapitais = comCapital(doPais).filter((i) => doGrupo.some((e) => e.estado.id === i.id))
+    // Fora do objeto quando não há grupo, para o voltar reconhecer a tela.
+    const noGrupo = grupo === undefined ? {} : { grupo }
+    const faltam = faltamParaLiberar(progressoEstados(pais, grupo), doGrupo.length)
     return (
       <section className="dominio">
-        <VoltarTopo onClick={() => setTela({ t: 'paises' })} />
-        <h2>{nomePais(pais)}</h2>
+        <VoltarTopo onClick={() => setTela(grupo === undefined ? { t: 'paises' } : { t: 'pais', pais })} />
+        <h2>
+          {nomePais(pais)}
+          {grupo !== undefined && ` · ${TEXTOS.grupo(grupo + 1)}`}
+        </h2>
+        {grupo !== undefined && <p className="dominio-aviso">{doGrupo.map((e) => nomeDe(e.estado.id)).join(', ')}</p>}
         <div className="lista-botoes">
-          {(doPais.length < 2 ? [] : (['clicar', 'digitar'] as const)).map((modo) => (
-            <button key={modo} type="button" onClick={() => setTela({ t: 'quizEstados', pais, modo })}>
-              {TEXTOS.quizEstados(termo)} · {modo === 'clicar' ? TEXTOS.modoClicar : TEXTOS.modoDigitar} <small>{placarTexto(chaveModo(chavePais(pais), modo))}</small>
+          {(doGrupo.length < 2 ? [] : (['clicar', 'digitar'] as const)).map((modo) => (
+            <button key={modo} type="button" onClick={() => setTela({ t: 'quizEstados', pais, modo, ...noGrupo })}>
+              {TEXTOS.quizEstados(termo)} · {modo === 'clicar' ? TEXTOS.modoClicar : TEXTOS.modoDigitar} <small>{placarTexto(chaveModo(chaveGrupo(chavePais(pais), grupo), modo))}</small>
             </button>
           ))}
-          {(comCapital(doPais).length < 2 ? [] : (['clicar', 'digitar'] as const)).map((modo) => (
-            <button key={`c-${modo}`} type="button" onClick={() => setTela({ t: 'quizEstados', pais, modo, capitais: true })}>
-              {TEXTOS.quizCapitais(termo)} · {modo === 'clicar' ? TEXTOS.modoClicar : TEXTOS.modoDigitar} <small>{placarTexto(chaveModo(`capitais:${pais}`, modo))}</small>
+          {(comCapitais.length < 2 ? [] : (['clicar', 'digitar'] as const)).map((modo) => (
+            <button key={`c-${modo}`} type="button" onClick={() => setTela({ t: 'quizEstados', pais, modo, capitais: true, ...noGrupo })}>
+              {TEXTOS.quizCapitais(termo)} · {modo === 'clicar' ? TEXTOS.modoClicar : TEXTOS.modoDigitar} <small>{placarTexto(chaveModo(chaveGrupo(`capitais:${pais}`, grupo), modo))}</small>
             </button>
           ))}
-          <button type="button" disabled={!libera} onClick={() => setTela({ t: 'cidades', pais })}>
-            {libera ? '' : '🔒 '}
-            {TEXTOS.quizCidades} <small>— {porcento(fracaoCidades(pais))}</small>
-          </button>
+          {grupo === undefined && (
+            <button type="button" disabled={!libera} onClick={() => setTela({ t: 'cidades', pais })}>
+              {libera ? '' : '🔒 '}
+              {TEXTOS.quizCidades} <small>— {porcento(fracaoCidades(pais))}</small>
+            </button>
+          )}
         </div>
-        {!libera && (
+        {!libera && grupo === undefined && !grupos.length && (
           <p className="dominio-aviso">
-            {TEXTOS.desbloqueioCidades(termo)} {TEXTOS.faltamAcertos(faltamParaLiberar(progressoEstados(pais), doPais.length))}
+            {TEXTOS.desbloqueioCidades(termo)} {TEXTOS.faltamAcertos(faltam)}
           </p>
         )}
-        <ApagarDados
-          nome={nomePais(pais)}
-          onApagar={() => {
-            apagarDadosPais(pais, [idPequenas(pais), ...doPais.map((e) => e.estado.id)], eua ? 'dom:eua' : 'dom:am')
-            setVersao((v) => v + 1)
-          }}
-        />
+        {grupos.length > 0 && faltam > 0 && (
+          <p className="dominio-aviso">
+            {TEXTOS.desbloqueioGrupos(termo)} {grupo !== undefined && TEXTOS.faltamAcertos(faltam)}
+          </p>
+        )}
+        {grupo === undefined && grupos.length > 0 && (
+          <>
+            <h3>{TEXTOS.porGrupos}</h3>
+            <div className="lista-botoes">
+              {grupos.map((ids, i) => (
+                <button key={i} type="button" onClick={() => setTela({ t: 'pais', pais, grupo: i })}>
+                  {TEXTOS.grupo(i + 1)} <small>— {porcento(fracaoGrupo(pais, i))}</small>
+                  <br />
+                  <small>{ids.map(nomeDe).join(', ')}</small>
+                </button>
+              ))}
+            </div>
+          </>
+        )}
+        {grupo === undefined && (
+          <ApagarDados
+            nome={nomePais(pais)}
+            onApagar={() => {
+              apagarDadosPais(pais, [idPequenas(pais), ...doPais.map((e) => e.estado.id)], eua ? 'dom:eua' : 'dom:am')
+              setVersao((v) => v + 1)
+            }}
+          />
+        )}
         {rodape}
       </section>
     )
   }
 
   if (tela.t === 'quizEstados') {
-    const { pais, modo, capitais } = tela
-    const itens = capitais ? comCapital(doPais) : doPais.map((e) => comNome(e.item))
-    const chaveQuiz = chaveModo(capitais ? `capitais:${pais}` : chavePais(pais), modo)
+    const { pais, modo, capitais, grupo } = tela
+    const ids = grupo === undefined ? null : gruposDe(pais)[grupo]
+    const itens = (capitais ? comCapital(doPais) : doPais.map((e) => comNome(e.item))).filter((i) => !ids || ids.includes(i.id))
+    const chaveQuiz = chaveModo(chaveGrupo(capitais ? `capitais:${pais}` : chavePais(pais), grupo), modo)
     const Jogo = modo === 'clicar' ? ClickGame : TypeGame
     return (
       <div className="jogo-tela ajustada">
-        <button type="button" className="jogo-voltar" aria-label={TEXTOS.voltar} onClick={() => podeSair() && setTela({ t: 'pais', pais })}>
+        <button type="button" className="jogo-voltar" aria-label={TEXTOS.voltar} onClick={() => podeSair() && setTela({ t: 'pais', pais, ...(grupo === undefined ? {} : { grupo }) })}>
           ←
         </button>
         <MiniMapa paises={paises} pais={pais} />
@@ -305,6 +340,8 @@ export function DominioAmerica({ regiao, paises, onVoltar, inicial }: DominioAme
     const cores: Record<string, string> = {}
     const juntas = PEQUENAS.get(pais) ?? []
     const alvo = (id: string) => (juntas.includes(id) ? idPequenas(pais) : id)
+    const abertas = liberadas(pais)
+    const aberta = (id: string) => (id === idPequenas(pais) ? juntas.some((j) => abertas.has(j)) : abertas.has(id))
     for (const e of comCidades) cores[e.id] = corDominio(dominioEstado(alvo(e.id)))
     const listadas = [...comCidades.filter((e) => !juntas.includes(e.id)).map((e) => e.id), ...(juntas.length ? [idPequenas(pais)] : [])]
     const itens = doPais.filter((e) => e.estado.cidades.length > 0).map((e) => comNome(e.item))
@@ -315,10 +352,11 @@ export function DominioAmerica({ regiao, paises, onVoltar, inicial }: DominioAme
         <h2>{TEXTOS.quizCidades}</h2>
         {doPais.length > comCidades.length && <p className="dominio-aviso">{TEXTOS.semCidadesNaFonte(semCidades.length)} {semCidades.join(', ')}</p>}
         {filtro}
-        <GeoMap features={itens} contexto={deFora} {...mapa} cores={cores} onClique={(id) => setTela({ t: 'niveis', pais, id: alvo(id) })} />
+        <GeoMap features={itens} contexto={deFora} {...mapa} cores={cores} onClique={(id) => aberta(alvo(id)) && setTela({ t: 'niveis', pais, id: alvo(id) })} />
         <div className="lista-botoes">
           {listadas.filter((id) => !soFalta || dominioEstado(id) < 1).map((id) => (
-            <button key={id} type="button" onClick={() => setTela({ t: 'niveis', pais, id })}>
+            <button key={id} type="button" disabled={!aberta(id)} onClick={() => setTela({ t: 'niveis', pais, id })}>
+              {aberta(id) ? '' : '🔒 '}
               {nomeDe(id)} <small>— {porcento(dominioEstado(id))}</small>
             </button>
           ))}

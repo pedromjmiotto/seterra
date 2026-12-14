@@ -220,3 +220,5 @@ Pendências de dados do mundo (ver `REVISAO_MUNDO.md`):
 - Tipo da divisão (`src/data/tiposDivisao.json`): campo `type_en` mais comum de cada país no Natural Earth admin-1 (domínio público) já no projeto. A tradução do termo é texto de interface.
 
 - 0.53.0 (2026-12-14): capitais dos estados dos EUA pela mesma consulta ao Wikidata (CC0), id FIPS; 49 de 50 (Alasca fica de fora). Nomes marcados para revisão.
+
+- 0.54.0 (2026-12-14): consulta das capitais passou a ler o rótulo "mul" do Wikidata; 6 capitais novas (Cúcuta, Ciego de Ávila, Nakuru, Toliara, Barcelona, Juneau). Grupos de estados são calculados pela posição de cada estado (src/game/grupos.ts), não vêm de fonte.
