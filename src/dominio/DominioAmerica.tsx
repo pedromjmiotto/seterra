@@ -1,5 +1,8 @@
 import { salvar } from '../game/salvar'
 import { geoCentroid } from 'd3-geo'
+import { feature } from 'topojson-client'
+import type { GeometryCollection, Topology } from 'topojson-specification'
+import { geometriasSimples } from '../components/simplificar'
 import { useEffect, useState } from 'react'
 import { CabecalhoTela } from '../components/Cabecalho'
 import { GeoMap, type Ponto } from '../components/GeoMap'
@@ -44,12 +47,14 @@ interface EstadoAm {
   nome: string
   cidades: CidadeAm[]
   geo: { type: 'Feature'; geometry: Item['geometry'] }
+  leve?: Item['geometry']
 }
 // Os EUA têm os dados em outros arquivos (us-atlas e Census), com o FIPS como id.
 const PAISES: Record<string, string> = { ...NOMES_PAISES, US: 'Estados Unidos' }
 let anoCidadesEua = 0
 // Um arquivo por país, carregado só quando o país é aberto.
-const ARQUIVOS = import.meta.glob<{ estados: EstadoAm[] }>('../data/estadosAmerica/*.json', { import: 'default' })
+// No build, o contorno vem em 'topo' (ver vite.config.ts); no desenvolvimento, em 'geo'.
+const ARQUIVOS = import.meta.glob<{ estados: EstadoAm[]; topo?: Topology }>('../data/estadosAmerica/*.json', { import: 'default' })
 
 // O mapa 'continente' abre com zoom; com a faixa de latitude inteira ele abre mostrando tudo.
 // Constante de módulo: um array novo a cada render reposicionaria o mapa.
@@ -78,12 +83,24 @@ async function estadosEua(): Promise<EstadoAm[]> {
     nome: i.properties.name,
     cidades: (CIDADES_POR_FIPS.get(i.id)?.cidades ?? []).map((c) => ({ nome: c.nome, lat: c.lat, lon: c.lon, pop: c.populacao })),
     geo: { type: 'Feature', geometry: i.geometry },
+    leve: i.leve,
   }))
 }
 
+// Contorno de cada estado e, no build, a versão leve para o mapa afastado.
+async function lerArquivo(alpha2: string): Promise<EstadoAm[]> {
+  const { estados, topo } = await ARQUIVOS[`../data/estadosAmerica/${alpha2}.json`]()
+  if (!topo) return estados
+  const objeto = topo.objects.e as GeometryCollection
+  const formas = feature(topo, objeto).features
+  const [x0, y0, x1, y1] = topo.bbox!
+  const leves = geometriasSimples(topo, 'e', Math.max(x1 - x0, y1 - y0) / 1500)
+  return estados.map((e, i) => ({ ...e, geo: { type: 'Feature', geometry: formas[i].geometry as Item['geometry'] }, leve: (leves[i] ?? undefined) as Item['geometry'] | undefined }))
+}
+
 async function carregarPais(alpha2: string): Promise<void> {
-  const estados = alpha2 === 'US' ? await estadosEua() : (await ARQUIVOS[`../data/estadosAmerica/${alpha2}.json`]()).estados
-  const lista = estados.map((estado) => ({ estado, item: { type: 'Feature', id: estado.id, properties: { name: estado.nome }, geometry: estado.geo.geometry } as Item }))
+  const estados = alpha2 === 'US' ? await estadosEua() : await lerArquivo(alpha2)
+  const lista = estados.map((estado) => ({ estado, item: { type: 'Feature', id: estado.id, properties: { name: estado.nome }, geometry: estado.geo.geometry, leve: estado.leve } as Item }))
   POR_PAIS.set(alpha2, lista)
   for (const e of lista) POR_ID.set(e.estado.id, e)
   const juntas = juntarPequenas(estados)

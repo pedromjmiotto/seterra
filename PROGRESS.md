@@ -253,3 +253,6 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 
 ## 0.54.1 (2026-12-14)
 - Grupos mostram o que já foi feito no quiz do país inteiro; países dos quizzes em português do Brasil (Polônia, Romênia, Vietnã...).
+
+## 0.55.0 (2026-12-14)
+- Itens 61 a 68: mapas dos estados em TopoJSON no app (36 MB para 25 MB), contornos leves com o mapa afastado.

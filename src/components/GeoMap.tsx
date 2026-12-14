@@ -88,6 +88,21 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
     const caminho = geoPath(projecao)
     const caminhos = new Map(quadros.map((q) => [q.id, geoPath(q.projecao)]))
     const desenho = (id: string) => caminhos.get(id) ?? caminho
+    // Contorno detalhado (d) e leve (dLeve), cada um calculado só quando é usado. No mundo, o leve é o mapa 110m.
+    const caminhosDe = (f: Item, caminhoDe: typeof caminho) => {
+      const leve = (enquadramento === 'mundo' ? geometriasLeves().get(f.id) : undefined) ?? f.leve
+      let d: string | undefined
+      let dLeve: string | undefined
+      const detalhado = () => (d ??= caminhoDe(f) ?? '')
+      return {
+        get d() {
+          return detalhado()
+        },
+        get dLeve() {
+          return (dLeve ??= leve ? (caminhoDe({ ...f, geometry: leve }) ?? detalhado()) : detalhado())
+        },
+      }
+    }
     const havai = quadros.find((q) => q.id === FIPS_HAVAI)?.projecao
     // Região pequena (ex.: Mônaco) ganha um alvo de clique invisível no centro: ela aparece só no contorno.
     const alvos = features.flatMap((f) => {
@@ -158,17 +173,15 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
           const d = caminhoDe(f) ?? ''
           return { id: f.id, d, dLeve: d, tf, miudo, ampliado: true }
         }
-        const d = caminhoDe(f) ?? ''
-        // Só no mundo: contorno leve no zoom baixo; sem versão leve, fica o detalhado.
-        const leve = enquadramento === 'mundo' ? geometriasLeves().get(f.id) : undefined
-        return { id: f.id, d, dLeve: leve ? (caminho({ ...f, geometry: leve }) ?? d) : d, tf: undefined, miudo, ampliado: false }
+        // assign, e não espalhar: espalhar calcularia os dois contornos já.
+        return Object.assign(caminhosDe(f, caminhoDe), { id: f.id, tf: undefined, miudo, ampliado: false })
       }),
       alvos,
       faixaV,
       foco,
       pontosXY: xy,
       contornoPath: contorno.map((f) => ({ id: f.id, d: desenho(f.id)(f) ?? '' })),
-      contextoPath: contexto.map((f) => desenho(f.id)(f) ?? ''),
+      contextoPath: contexto.map((f) => caminhosDe(f, desenho(f.id))),
       desenho,
       quadros,
       caixaPontos,
@@ -221,12 +234,16 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
     setDica(false)
     salvar('seterra:dicaZoom', '1')
   }, [])
-  const [leve, setLeve] = useState(false)
-  const leveRef = useRef(false)
+  // Mapa com contornos leves já abre neles: os detalhados só são calculados se a pessoa aproximar.
+  const temLeve = enquadramento === 'mundo' || features.some((f) => f.leve)
+  const [leve, setLeve] = useState(temLeve)
+  const leveRef = useRef(temLeve)
+  const temLeveRef = useRef(temLeve)
   const enquadramentoRef = useRef(enquadramento)
   useEffect(() => {
     enquadramentoRef.current = enquadramento
-  }, [enquadramento])
+    temLeveRef.current = temLeve
+  }, [enquadramento, temLeve])
   // Nome revelado: só recalcula o ponto do rótulo, não as formas dos países.
   const nomeNoMapa = useCallback(
     (id?: string) => {
@@ -297,7 +314,7 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
       desenhado = { k: t.k, x: t.x, y: t.y }
       const k = t.k
       // Histerese: entra no contorno leve abaixo de 3x e volta ao detalhado acima de 3,5x, sem piscar na fronteira.
-      const deveLeve = enquadramentoRef.current === 'mundo' && (k < 3 || (k < 3.5 && leveRef.current))
+      const deveLeve = temLeveRef.current && (k < 3 || (k < 3.5 && leveRef.current))
       if (deveLeve !== leveRef.current) {
         leveRef.current = deveLeve
         setLeve(deveLeve)
@@ -540,8 +557,8 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
         {relevo && (
           // Recorte pela terra: o mar continua liso.
           <clipPath id={recorte}>
-            {contextoPath.map((d, i) => (
-              <path key={`k-${i}`} d={d} />
+            {contextoPath.map((c, i) => (
+              <path key={`k-${i}`} d={c.d} />
             ))}
             {regioes.filter((r) => !quadros.some((q) => q.id === r.id)).map((r) => (
               <path key={`r-${r.id}`} d={r.d} transform={r.tf} />
@@ -557,8 +574,8 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
             <g key={j} ref={(el) => { copiasRef.current[i] = el }} transform={`translate(${j * periodo} 0)`}>
               {/* Por baixo das regiões, que ficam transparentes. */}
               {relevo && <image {...relevo} preserveAspectRatio="none" clipPath={`url(#${recorte})`} className="relevo" />}
-              {contextoPath.map((d, i) => (
-                <path key={`x-${i}`} d={d} className="contexto" />
+              {contextoPath.map((c, i) => (
+                <path key={`x-${i}`} d={leve ? c.dLeve : c.d} className="contexto" />
               ))}
               {quadros.map((q) => (
                 <rect key={q.id} x={q.caixa[0]} y={q.caixa[1]} width={q.caixa[2]} height={q.caixa[3]} className="quadro" onClick={regioes.some((r) => r.id === q.id) ? () => clicar(q.id) : undefined} />

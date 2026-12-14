@@ -4,6 +4,7 @@ import nomesLocais from './nomesLocais.json'
 import { geoArea } from 'd3-geo'
 import type { Feature, FeatureCollection, Geometry } from 'geojson'
 import type { GeometryCollection, Topology } from 'topojson-specification'
+import { geometriasSimples } from '../components/simplificar'
 import estadosEn from './estadosEua.json'
 import MUNDO from './world.json'
 import { countries } from './nomesPaises'
@@ -11,6 +12,8 @@ import type { Idioma } from '../i18n/idiomas'
 
 export interface Item extends Feature<Geometry, { name: string; local?: string }> {
   id: string
+  // Contorno simplificado, para o mapa afastado.
+  leve?: Geometry
 }
 
 // Entidades sem código numérico ISO no world-atlas, casadas pelo nome presente no dado.
@@ -108,7 +111,8 @@ export async function carregarPaises(idioma: Idioma): Promise<Item[]> {
   const topo = (await import('world-atlas/countries-50m.json')).default as unknown as Topology
   const fc = feature(topo, topo.objects.countries as GeometryCollection) as FeatureCollection<Geometry, { name: string }>
   const porId = new Map<string, Item>()
-  for (const f of fc.features) {
+  const leves = geometriasSimples(topo, 'countries', 0.05)
+  for (const [i, f] of fc.features.entries()) {
     const nome = f.properties?.name ?? ''
     const id =
       (f.id != null ? countries.numericToAlpha2(String(f.id).padStart(3, '0')) : undefined) ?? NOME_PARA_ID[nome]
@@ -117,6 +121,7 @@ export async function carregarPaises(idioma: Idioma): Promise<Item[]> {
       type: 'Feature',
       id,
       geometry: f.geometry,
+      leve: leves[i] ?? undefined,
       properties: { name: (idioma === 'pt' ? NOMES_BR.get(id) : countries.getName(id, idioma)) ?? countries.getName(id, 'pt') ?? nome, local: (nomesLocais as Record<string, { nome: string }>)[id]?.nome },
     }
     const atual = porId.get(id)
@@ -129,10 +134,12 @@ export async function carregarPaises(idioma: Idioma): Promise<Item[]> {
 export async function carregarEstadosLonLat(idioma: Idioma): Promise<Item[]> {
   const topo = (await import('us-atlas/states-10m.json')).default as unknown as Topology
   const fc = feature(topo, topo.objects.states as GeometryCollection) as FeatureCollection<Geometry, { name: string }>
+  const leves = geometriasSimples(topo, 'states', 0.05)
   return fc.features
+    .map((f, i) => ({ ...f, leve: leves[i] ?? undefined }))
     .filter((f) => String(f.id) in ESTADOS_EN) // só os 50 estados: sem DC e sem territórios
     .map((f) => {
       const id = String(f.id)
-      return { type: 'Feature', id, geometry: f.geometry, properties: { name: nomeEstado(id, idioma) } }
+      return { type: 'Feature', id, geometry: f.geometry, leve: f.leve, properties: { name: nomeEstado(id, idioma) } }
     })
 }

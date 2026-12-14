@@ -1,4 +1,7 @@
 import react from '@vitejs/plugin-react'
+import type { Feature } from 'geojson'
+// @ts-expect-error: o pacote não traz tipos
+import { topology } from 'topojson-server'
 import { defineConfig, type Plugin } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
@@ -8,6 +11,20 @@ const scriptClassico: Plugin = {
   transformIndexHtml: (html) => html.replace(/ type="module"/g, ' defer').replace(/ crossorigin/g, ''),
 }
 
+// Mapas dos estados em TopoJSON no app: divisa guardada uma vez só e coordenadas em inteiros (menos da metade do tamanho).
+// Os arquivos do projeto continuam em GeoJSON.
+const estadosCompactos: Plugin = {
+  name: 'seterra-estados-compactos',
+  apply: 'build',
+  enforce: 'pre',
+  transform(codigo, id) {
+    if (!/estadosAmerica[\\/]\w+\.json$/.test(id)) return
+    const { estados } = JSON.parse(codigo) as { estados: { geo: Feature }[] }
+    const topo = topology({ e: { type: 'FeatureCollection', features: estados.map((e) => e.geo) } }, 1e6)
+    return { code: JSON.stringify({ estados: estados.map((e) => ({ ...e, geo: undefined })), topo }), map: null }
+  },
+}
+
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
   const electron = mode === 'electron'
@@ -15,6 +32,7 @@ export default defineConfig(({ mode }) => {
     base: './',
     plugins: [
       react(),
+      estadosCompactos,
       // PWA instalável e offline: tudo do build (dados, bandeiras, telas) fica no cache do navegador.
       electron
         ? scriptClassico

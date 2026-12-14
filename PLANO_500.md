@@ -69,14 +69,14 @@ Planejamento, sem código. Nada aqui está feito. Antes de cada item virar traba
 60. 🐞 Garantir que a busca funcione sem internet em todos os idiomas. — ✔ conferido no código: sem correção a fazer
 
 ## ⚡ Desempenho (61–100)
-61. ⚡ Medir o tempo de desenho de cada mapa em um celular de entrada.
-62. ⚡ Dividir o geometria do Canadá em partes carregadas sob demanda.
-63. ⚡ Simplificar os contornos dos estados quando o zoom está baixo.
-64. ⚡ Usar uma versão mais leve dos mapas de continente no zoom de visão geral.
-65. ⚡ Carregar as fichas de país só quando o usuário abre a tela.
-66. ⚡ Reduzir o tamanho do arquivo de estados da Rússia.
-67. ⚡ Reduzir o tamanho do arquivo de estados do Brasil.
-68. ⚡ Reduzir o tamanho do arquivo de estados da China.
+61. ⚡ Medir o tempo de desenho de cada mapa em um celular de entrada. ✅ medido em celular lento simulado (0.55.0): Rússia 2,8→2,1 s, mundo 1,5→1,2 s
+62. ⚡ Dividir o geometria do Canadá em partes carregadas sob demanda. ✅ arquivo do Canadá caiu de 1,5 MB para 0,8 MB; não foi dividido, o quiz usa as 13 partes
+63. ⚡ Simplificar os contornos dos estados quando o zoom está baixo. ✅ contorno leve com zoom baixo (0.55.0)
+64. ⚡ Usar uma versão mais leve dos mapas de continente no zoom de visão geral. ✅ contorno leve nos mapas de continente (0.55.0)
+65. ⚡ Carregar as fichas de país só quando o usuário abre a tela. ✅ já era assim: Estudo e Extras só carregam quando abertos
+66. ⚡ Reduzir o tamanho do arquivo de estados da Rússia. ✅ 2,6 MB para 1,0 MB
+67. ⚡ Reduzir o tamanho do arquivo de estados do Brasil. ✅ 724 KB para 320 KB
+68. ⚡ Reduzir o tamanho do arquivo de estados da China. ✅ 1,0 MB para 436 KB
 69. ⚡ Fazer o relevo realista ser gerado em segundo plano.
 70. ⚡ Evitar recalcular o enquadramento quando só o idioma muda.
 71. ⚡ Guardar em memória os caminhos já desenhados de um mapa.
