@@ -295,3 +295,6 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 
 ## 0.64.1 (2026-12-14)
 - Correção: o mar é o fundo da tela inteira no quiz (sem faixa), e o zoom mínimo do mundo é a tela de início.
+
+## 0.64.2 (2026-12-14)
+- Correção: o arrasto do mapa-múndi para nas cópias desenhadas, sem borda lateral.

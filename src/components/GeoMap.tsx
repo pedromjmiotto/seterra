@@ -484,8 +484,8 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
     if (!zoomRef.current || !svgRef.current) return
     zoomRef.current.translateExtent(
       enquadramento === 'mundo'
-        // Na vertical, a faixa do próprio mapa (sem mar acima e abaixo); na horizontal, o mundo repete.
-        ? [[-1e7, limites[0][1]], [1e7, limites[1][1]]]
+        // Na vertical, a faixa do próprio mapa; na horizontal, só até onde há cópias do mundo desenhadas (sem borda).
+        ? [[faixa[0] - periodo, limites[0][1]], [faixa[1] + 2 * periodo, limites[1][1]]]
         : enquadramento === 'continente'
           ? limites
           : [[-LARGURA, -ALTURA], [2 * LARGURA, 2 * ALTURA]],
@@ -512,7 +512,7 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
       if (k > 1.8) inicialRef.current = zoomIdentity.translate(vbW / 2, vbH / 2).scale(k).translate(-(x0 + x1) / 2, -(y0 + y1) / 2)
     }
     select(svgRef.current).call(zoomRef.current.transform, inicialRef.current)
-  }, [enquadramento, limites, vbW, vbH, faixaV, foco, caixaPontos])
+  }, [enquadramento, limites, vbW, vbH, faixaV, foco, caixaPontos, faixa, periodo])
 
   useEffect(() => {
     if (svgRef.current) arrumarRotulos(svgRef.current)
