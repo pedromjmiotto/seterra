@@ -192,3 +192,10 @@ Pendências de dados do mundo (ver `REVISAO_MUNDO.md`):
 - Fonte: GeoNames, `export/dump/alternatenames/{AE,BY,CN,DZ,MA,MK,RU,YE}.zip`, CC BY 4.0, baixado em 2026-12-13.
 - Uso: nome em pt/en/es das cidades cujo nome original não usa alfabeto latino; sem nome na fonte, fica a forma latina do GeoNames.
 - Geração: `scripts/build-nomes-cidades.mjs` → `src/data/nomesCidades.json`.
+
+## Geografia física, pontos turísticos e bandeiras de estados (0.33.0)
+- Natural Earth (domínio público), baixado em 2026-12-13: `ne_10m_geography_regions_polys`, `ne_50m_geography_marine_polys`.
+- Wikidata (CC0): Patrimônios Mundiais (pontos turísticos) e nomes dos estados.
+- Wikimedia Commons: bandeiras dos estados do Brasil e dos EUA, só as marcadas como domínio público ou CC0; arquivo e licença de cada uma em `src/data/bandeirasEstados.json`. Mississippi ficou de fora (outra licença).
+- Moedas e idiomas: `countries.json` (mledoze/countries, ODbL), nomes traduzidos pelo CLDR do navegador.
+- Geração: `scripts/build-extras.mjs`.

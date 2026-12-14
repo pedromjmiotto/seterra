@@ -1,0 +1,576 @@
+{
+ "BR-AC": {
+  "arquivo": "Bandeira do Acre.svg",
+  "licenca": "Public domain",
+  "pt": "Acre",
+  "en": "Acre",
+  "es": "Acre"
+ },
+ "BR-AL": {
+  "arquivo": "Bandeira de Alagoas.svg",
+  "licenca": "Public domain",
+  "pt": "Alagoas",
+  "en": "Alagoas",
+  "es": "Alagoas"
+ },
+ "BR-AM": {
+  "arquivo": "Bandeira do Amazonas.svg",
+  "licenca": "Public domain",
+  "pt": "Amazonas",
+  "en": "Amazonas",
+  "es": "Amazonas"
+ },
+ "BR-AP": {
+  "arquivo": "Bandeira do Amapá.svg",
+  "licenca": "Public domain",
+  "pt": "Amapá",
+  "en": "Amapá",
+  "es": "Amapá"
+ },
+ "BR-BA": {
+  "arquivo": "Bandeira da Bahia.svg",
+  "licenca": "Public domain",
+  "pt": "Bahia",
+  "en": "Bahia",
+  "es": "Bahía"
+ },
+ "BR-CE": {
+  "arquivo": "Bandeira do Ceará.svg",
+  "licenca": "Public domain",
+  "pt": "Ceará",
+  "en": "Ceará",
+  "es": "Ceará"
+ },
+ "BR-DF": {
+  "arquivo": "Bandeira do Distrito Federal (Brasil).svg",
+  "licenca": "Public domain",
+  "pt": "Distrito Federal",
+  "en": "Federal District",
+  "es": "Distrito Federal"
+ },
+ "BR-ES": {
+  "arquivo": "Bandeira do Espírito Santo.svg",
+  "licenca": "Public domain",
+  "pt": "Espírito Santo",
+  "en": "Espírito Santo",
+  "es": "Espírito Santo"
+ },
+ "BR-GO": {
+  "arquivo": "Flag of Goiás.svg",
+  "licenca": "Public domain",
+  "pt": "Goiás",
+  "en": "Goiás",
+  "es": "Goiás"
+ },
+ "BR-MA": {
+  "arquivo": "Bandeira do Maranhão.svg",
+  "licenca": "Public domain",
+  "pt": "Maranhão",
+  "en": "Maranhão",
+  "es": "Maranhão"
+ },
+ "BR-MG": {
+  "arquivo": "Bandeira de Minas Gerais.svg",
+  "licenca": "Public domain",
+  "pt": "Minas Gerais",
+  "en": "Minas Gerais",
+  "es": "Minas Gerais"
+ },
+ "BR-MS": {
+  "arquivo": "Bandeira de Mato Grosso do Sul.svg",
+  "licenca": "Public domain",
+  "pt": "Mato Grosso do Sul",
+  "en": "Mato Grosso do Sul",
+  "es": "Mato Grosso del Sur"
+ },
+ "BR-MT": {
+  "arquivo": "Bandeira de Mato Grosso.svg",
+  "licenca": "Public domain",
+  "pt": "Mato Grosso",
+  "en": "Mato Grosso",
+  "es": "Mato Grosso"
+ },
+ "BR-PA": {
+  "arquivo": "Bandeira do Pará.svg",
+  "licenca": "Public domain",
+  "pt": "Pará",
+  "en": "Pará",
+  "es": "Pará"
+ },
+ "BR-PB": {
+  "arquivo": "Bandeira da Paraíba.svg",
+  "licenca": "Public domain",
+  "pt": "Paraíba",
+  "en": "Paraíba",
+  "es": "Paraíba"
+ },
+ "BR-PE": {
+  "arquivo": "Bandeira de Pernambuco.svg",
+  "licenca": "Public domain",
+  "pt": "Pernambuco",
+  "en": "Pernambuco",
+  "es": "Pernambuco"
+ },
+ "BR-PI": {
+  "arquivo": "Bandeira do Piauí.svg",
+  "licenca": "Public domain",
+  "pt": "Piauí",
+  "en": "Piauí",
+  "es": "Piauí"
+ },
+ "BR-PR": {
+  "arquivo": "Bandeira do Paraná.svg",
+  "licenca": "Public domain",
+  "pt": "Paraná",
+  "en": "Paraná",
+  "es": "Paraná"
+ },
+ "BR-RJ": {
+  "arquivo": "Bandeira do estado do Rio de Janeiro.svg",
+  "licenca": "Public domain",
+  "pt": "Rio de Janeiro",
+  "en": "Rio de Janeiro",
+  "es": "Río de Janeiro"
+ },
+ "BR-RN": {
+  "arquivo": "Bandeira do Rio Grande do Norte.svg",
+  "licenca": "Public domain",
+  "pt": "Rio Grande do Norte",
+  "en": "Rio Grande do Norte",
+  "es": "Río Grande del Norte"
+ },
+ "BR-RO": {
+  "arquivo": "Bandeira de Rondônia.svg",
+  "licenca": "Public domain",
+  "pt": "Rondônia",
+  "en": "Rondônia",
+  "es": "Rondônia"
+ },
+ "BR-RR": {
+  "arquivo": "Bandeira de Roraima.svg",
+  "licenca": "Public domain",
+  "pt": "Roraima",
+  "en": "Roraima",
+  "es": "Roraima"
+ },
+ "BR-RS": {
+  "arquivo": "Bandeira do Rio Grande do Sul.svg",
+  "licenca": "Public domain",
+  "pt": "Rio Grande do Sul",
+  "en": "Rio Grande do Sul",
+  "es": "Río Grande del Sur"
+ },
+ "BR-SC": {
+  "arquivo": "Bandeira de Santa Catarina.svg",
+  "licenca": "Public domain",
+  "pt": "Santa Catarina",
+  "en": "Santa Catarina",
+  "es": "Santa Catarina"
+ },
+ "BR-SE": {
+  "arquivo": "Bandeira de Sergipe.svg",
+  "licenca": "Public domain",
+  "pt": "Sergipe",
+  "en": "Sergipe",
+  "es": "Sergipe"
+ },
+ "BR-SP": {
+  "arquivo": "Bandeira do estado de São Paulo.svg",
+  "licenca": "Public domain",
+  "pt": "São Paulo",
+  "en": "São Paulo",
+  "es": "São Paulo"
+ },
+ "BR-TO": {
+  "arquivo": "Bandeira do Tocantins.svg",
+  "licenca": "Public domain",
+  "pt": "Tocantins",
+  "en": "Tocantins",
+  "es": "Tocantins"
+ },
+ "US-AK": {
+  "arquivo": "Flag of Alaska.svg",
+  "licenca": "Public domain",
+  "pt": "Alasca",
+  "en": "Alaska",
+  "es": "Alaska"
+ },
+ "US-AL": {
+  "arquivo": "Flag of Alabama.svg",
+  "licenca": "Public domain",
+  "pt": "Alabama",
+  "en": "Alabama",
+  "es": "Alabama"
+ },
+ "US-AR": {
+  "arquivo": "Flag of Arkansas.svg",
+  "licenca": "Public domain",
+  "pt": "Arkansas",
+  "en": "Arkansas",
+  "es": "Arkansas"
+ },
+ "US-AS": {
+  "arquivo": "Flag of American Samoa.svg",
+  "licenca": "Public domain",
+  "pt": "Samoa Americana",
+  "en": "American Samoa",
+  "es": "Samoa Americana"
+ },
+ "US-AZ": {
+  "arquivo": "Flag of Arizona.svg",
+  "licenca": "Public domain",
+  "pt": "Arizona",
+  "en": "Arizona",
+  "es": "Arizona"
+ },
+ "US-CA": {
+  "arquivo": "Flag of California.svg",
+  "licenca": "Public domain",
+  "pt": "Califórnia",
+  "en": "California",
+  "es": "California"
+ },
+ "US-CO": {
+  "arquivo": "Flag of Colorado.svg",
+  "licenca": "Public domain",
+  "pt": "Colorado",
+  "en": "Colorado",
+  "es": "Colorado"
+ },
+ "US-CT": {
+  "arquivo": "Flag of Connecticut.svg",
+  "licenca": "Public domain",
+  "pt": "Connecticut",
+  "en": "Connecticut",
+  "es": "Connecticut"
+ },
+ "US-DE": {
+  "arquivo": "Flag of Delaware.svg",
+  "licenca": "Public domain",
+  "pt": "Delaware",
+  "en": "Delaware",
+  "es": "Delaware"
+ },
+ "US-FL": {
+  "arquivo": "Flag of Florida.svg",
+  "licenca": "Public domain",
+  "pt": "Flórida",
+  "en": "Florida",
+  "es": "Florida"
+ },
+ "US-GA": {
+  "arquivo": "Flag of the State of Georgia.svg",
+  "licenca": "Public domain",
+  "pt": "Geórgia",
+  "en": "Georgia",
+  "es": "Georgia"
+ },
+ "US-GU": {
+  "arquivo": "Flag of Guam.svg",
+  "licenca": "Public domain",
+  "pt": "Guam",
+  "en": "Guam",
+  "es": "Guam"
+ },
+ "US-HI": {
+  "arquivo": "Flag of Hawaii.svg",
+  "licenca": "Public domain",
+  "pt": "Havaí",
+  "en": "Hawaii",
+  "es": "Hawái"
+ },
+ "US-IA": {
+  "arquivo": "Flag of Iowa.svg",
+  "licenca": "Public domain",
+  "pt": "Iowa",
+  "en": "Iowa",
+  "es": "Iowa"
+ },
+ "US-ID": {
+  "arquivo": "Flag of Idaho.svg",
+  "licenca": "Public domain",
+  "pt": "Idaho",
+  "en": "Idaho",
+  "es": "Idaho"
+ },
+ "US-IL": {
+  "arquivo": "Flag of Illinois.svg",
+  "licenca": "Public domain",
+  "pt": "Illinois",
+  "en": "Illinois",
+  "es": "Illinois"
+ },
+ "US-IN": {
+  "arquivo": "Flag of Indiana.svg",
+  "licenca": "Public domain",
+  "pt": "Indiana",
+  "en": "Indiana",
+  "es": "Indiana"
+ },
+ "US-KS": {
+  "arquivo": "Flag of Kansas.svg",
+  "licenca": "Public domain",
+  "pt": "Kansas",
+  "en": "Kansas",
+  "es": "Kansas"
+ },
+ "US-KY": {
+  "arquivo": "Flag of Kentucky.svg",
+  "licenca": "Public domain",
+  "pt": "Kentucky",
+  "en": "Kentucky",
+  "es": "Kentucky"
+ },
+ "US-LA": {
+  "arquivo": "Flag of Louisiana.svg",
+  "licenca": "Public domain",
+  "pt": "Luisiana",
+  "en": "Louisiana",
+  "es": "Luisiana"
+ },
+ "US-MA": {
+  "arquivo": "Flag of Massachusetts.svg",
+  "licenca": "Public domain",
+  "pt": "Massachusetts",
+  "en": "Massachusetts",
+  "es": "Massachusetts"
+ },
+ "US-MD": {
+  "arquivo": "Flag of Maryland.svg",
+  "licenca": "Public domain",
+  "pt": "Maryland",
+  "en": "Maryland",
+  "es": "Maryland"
+ },
+ "US-ME": {
+  "arquivo": "Flag of Maine.svg",
+  "licenca": "Public domain",
+  "pt": "Maine",
+  "en": "Maine",
+  "es": "Maine"
+ },
+ "US-MI": {
+  "arquivo": "Flag of Michigan.svg",
+  "licenca": "Public domain",
+  "pt": "Michigan",
+  "en": "Michigan",
+  "es": "Míchigan"
+ },
+ "US-MN": {
+  "arquivo": "Flag of Minnesota.svg",
+  "licenca": "Public domain",
+  "pt": "Minnesota",
+  "en": "Minnesota",
+  "es": "Minnesota"
+ },
+ "US-MO": {
+  "arquivo": "Flag of Missouri.svg",
+  "licenca": "Public domain",
+  "pt": "Missouri",
+  "en": "Missouri",
+  "es": "Misuri"
+ },
+ "US-MP": {
+  "arquivo": "Flag of the Northern Mariana Islands.svg",
+  "licenca": "Public domain",
+  "pt": "Marianas Setentrionais",
+  "en": "Northern Mariana Islands",
+  "es": "Islas Marianas del Norte"
+ },
+ "US-MT": {
+  "arquivo": "Flag of Montana.svg",
+  "licenca": "Public domain",
+  "pt": "Montana",
+  "en": "Montana",
+  "es": "Montana"
+ },
+ "US-NC": {
+  "arquivo": "Flag of North Carolina.svg",
+  "licenca": "Public domain",
+  "pt": "Carolina do Norte",
+  "en": "North Carolina",
+  "es": "Carolina del Norte"
+ },
+ "US-ND": {
+  "arquivo": "Flag of North Dakota.svg",
+  "licenca": "Public domain",
+  "pt": "Dakota do Norte",
+  "en": "North Dakota",
+  "es": "Dakota del Norte"
+ },
+ "US-NE": {
+  "arquivo": "Flag of Nebraska.svg",
+  "licenca": "Public domain",
+  "pt": "Nebraska",
+  "en": "Nebraska",
+  "es": "Nebraska"
+ },
+ "US-NH": {
+  "arquivo": "Flag of New Hampshire.svg",
+  "licenca": "Public domain",
+  "pt": "Nova Hampshire",
+  "en": "New Hampshire",
+  "es": "Nuevo Hampshire"
+ },
+ "US-NJ": {
+  "arquivo": "Flag of New Jersey.svg",
+  "licenca": "Public domain",
+  "pt": "Nova Jérsia",
+  "en": "New Jersey",
+  "es": "Nueva Jersey"
+ },
+ "US-NM": {
+  "arquivo": "Flag of New Mexico.svg",
+  "licenca": "Public domain",
+  "pt": "Novo México",
+  "en": "New Mexico",
+  "es": "Nuevo México"
+ },
+ "US-NV": {
+  "arquivo": "Flag of Nevada.svg",
+  "licenca": "Public domain",
+  "pt": "Nevada",
+  "en": "Nevada",
+  "es": "Nevada"
+ },
+ "US-NY": {
+  "arquivo": "Flag of New York.svg",
+  "licenca": "Public domain",
+  "pt": "Nova Iorque",
+  "en": "New York",
+  "es": "Nueva York"
+ },
+ "US-OH": {
+  "arquivo": "Flag of Ohio.svg",
+  "licenca": "Public domain",
+  "pt": "Ohio",
+  "en": "Ohio",
+  "es": "Ohio"
+ },
+ "US-OK": {
+  "arquivo": "Flag of Oklahoma.svg",
+  "licenca": "Public domain",
+  "pt": "Oklahoma",
+  "en": "Oklahoma",
+  "es": "Oklahoma"
+ },
+ "US-OR": {
+  "arquivo": "Flag of Oregon.svg",
+  "licenca": "Public domain",
+  "pt": "Óregon",
+  "en": "Oregon",
+  "es": "Oregón"
+ },
+ "US-PA": {
+  "arquivo": "Flag of Pennsylvania.svg",
+  "licenca": "Public domain",
+  "pt": "Pensilvânia",
+  "en": "Pennsylvania",
+  "es": "Pensilvania"
+ },
+ "US-PR": {
+  "arquivo": "Flag of Puerto Rico.svg",
+  "licenca": "Public domain",
+  "pt": "Porto Rico",
+  "en": "Puerto Rico",
+  "es": "Puerto Rico"
+ },
+ "US-RI": {
+  "arquivo": "Flag of Rhode Island.svg",
+  "licenca": "Public domain",
+  "pt": "Rhode Island",
+  "en": "Rhode Island",
+  "es": "Rhode Island"
+ },
+ "US-SC": {
+  "arquivo": "Flag of South Carolina.svg",
+  "licenca": "Public domain",
+  "pt": "Carolina do Sul",
+  "en": "South Carolina",
+  "es": "Carolina del Sur"
+ },
+ "US-SD": {
+  "arquivo": "Flag of South Dakota.svg",
+  "licenca": "Public domain",
+  "pt": "Dakota do Sul",
+  "en": "South Dakota",
+  "es": "Dakota del Sur"
+ },
+ "US-TN": {
+  "arquivo": "Flag of Tennessee.svg",
+  "licenca": "Public domain",
+  "pt": "Tennessee",
+  "en": "Tennessee",
+  "es": "Tennessee"
+ },
+ "US-TX": {
+  "arquivo": "Flag of Texas.svg",
+  "licenca": "Public domain",
+  "pt": "Texas",
+  "en": "Texas",
+  "es": "Texas"
+ },
+ "US-UM": {
+  "arquivo": "Flag of the United States.svg",
+  "licenca": "Public domain",
+  "pt": "Ilhas Menores Distantes dos Estados Unidos",
+  "en": "United States Minor Outlying Islands",
+  "es": "Islas ultramarinas de Estados Unidos"
+ },
+ "US-UT": {
+  "arquivo": "Flag of Utah.svg",
+  "licenca": "Public domain",
+  "pt": "Utah",
+  "en": "Utah",
+  "es": "Utah"
+ },
+ "US-VA": {
+  "arquivo": "Flag of Virginia.svg",
+  "licenca": "Public domain",
+  "pt": "Virgínia",
+  "en": "Virginia",
+  "es": "Virginia"
+ },
+ "US-VI": {
+  "arquivo": "Flag of the United States Virgin Islands.svg",
+  "licenca": "Public domain",
+  "pt": "Ilhas Virgens Americanas",
+  "en": "United States Virgin Islands",
+  "es": "Islas Vírgenes de los Estados Unidos"
+ },
+ "US-VT": {
+  "arquivo": "Flag of Vermont.svg",
+  "licenca": "Public domain",
+  "pt": "Vermont",
+  "en": "Vermont",
+  "es": "Vermont"
+ },
+ "US-WA": {
+  "arquivo": "Flag of Washington.svg",
+  "licenca": "Public domain",
+  "pt": "Washington",
+  "en": "Washington",
+  "es": "Washington"
+ },
+ "US-WI": {
+  "arquivo": "Flag of Wisconsin.svg",
+  "licenca": "Public domain",
+  "pt": "Wisconsin",
+  "en": "Wisconsin",
+  "es": "Wisconsin"
+ },
+ "US-WV": {
+  "arquivo": "Flag of West Virginia.svg",
+  "licenca": "Public domain",
+  "pt": "Virgínia Ocidental",
+  "en": "West Virginia",
+  "es": "Virginia Occidental"
+ },
+ "US-WY": {
+  "arquivo": "Flag of Wyoming.svg",
+  "licenca": "Public domain",
+  "pt": "Wyoming",
+  "en": "Wyoming",
+  "es": "Wyoming"
+ }
+}

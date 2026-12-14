@@ -1,11 +1,15 @@
-import { geoCentroid, geoMercator, geoPath } from 'd3-geo'
+import { geoCentroid, geoDistance, geoEqualEarth, geoMercator, geoPath } from 'd3-geo'
 import { useState } from 'react'
 import { CabecalhoTela } from '../components/Cabecalho'
 import { VoltarTopo } from '../components/VoltarTopo'
+import BANDEIRAS_ESTADOS from '../data/bandeirasEstados.json'
 import FICHAS from '../data/fichasPaises.json'
+import FISICA from '../data/fisica.json'
+import PONTOS from '../data/pontos.json'
+import PAISES_FONTE from '../data/source/countries.json'
 import type { Item } from '../data/geo'
 import { nomeDoPais } from '../data/nomesPaises'
-import { PAISES, type Pais } from '../data/paises'
+import { PAISES } from '../data/paises'
 import { embaralhar } from '../game/perguntas'
 import { tocar } from '../game/som'
 import { IDIOMA, TEXTOS } from '../textos'
@@ -13,7 +17,7 @@ import '../perguntas/Perguntas.css'
 import { distancias, perguntaVizinho, sortearRota, type Vizinhos } from './logica'
 
 const RODADA = 10
-const TIPOS = ['vizinhos', 'maior', 'nomear', 'rota'] as const
+const TIPOS = ['vizinhos', 'maior', 'nomear', 'rota', 'montanhas', 'desertos', 'mares', 'moedas', 'idiomas', 'pontos', 'bandeirasEstados'] as const
 type Tipo = (typeof TIPOS)[number]
 
 const POR_CODIGO = new Map(PAISES.map((p) => [p.alpha2, p]))
@@ -23,29 +27,112 @@ const VIZINHOS: Vizinhos = Object.fromEntries(PAISES.map((p) => [p.alpha2, (fich
 const nome = (a: string) => nomeDoPais(a, POR_CODIGO.get(a)!.nome)
 const doContinente = (c: string) => PAISES.filter((p) => p.continente === c).map((p) => p.alpha2)
 
+interface Opcao {
+  id: string
+  rotulo: string
+}
 interface Pergunta {
-  alvo: Pais
   texto: string
-  opcoes: string[]
+  opcoes: Opcao[]
   certo: string
   detalhe?: string
+  marcado?: string
+  lugar?: Item
+  imagem?: string
+}
+
+const IMAGENS = import.meta.glob<string>('../assets/bandeiras-estados/*.png', { eager: true, query: '?url', import: 'default' })
+const ESTADOS = BANDEIRAS_ESTADOS as Record<string, { pt: string; en: string; es: string }>
+const pais = (a: string): Opcao => ({ id: a, rotulo: nome(a) })
+
+// Moedas e idiomas de cada país (códigos da fonte), com o nome no idioma do app (CLDR).
+function codigosDe(campo: 'currencies' | 'languages'): Map<string, Opcao[]> {
+  const nomes = new Intl.DisplayNames(IDIOMA, { type: campo === 'currencies' ? 'currency' : 'language', fallback: 'none' })
+  return new Map(
+    (PAISES_FONTE as unknown as { cca2: string; currencies: object; languages: object }[])
+      .filter((p) => POR_CODIGO.has(p.cca2))
+      .map((p) => [p.cca2, Object.keys(p[campo] ?? {}).flatMap((c) => {
+        let rotulo: string | undefined
+        try {
+          rotulo = nomes.of(c)
+        } catch {
+          // código fora do padrão: fica de fora
+        }
+        return rotulo ? [{ id: c, rotulo }] : []
+      })]),
+  )
+}
+
+// Certa mais três erradas, sem repetir e sem outra que também estaria certa.
+function quatro(certa: Opcao, todas: Opcao[], tambemCertas: Opcao[] = []): Opcao[] {
+  const fora = new Set([certa, ...tambemCertas].map((o) => o.rotulo))
+  const erradas = [...new Map(embaralhar(todas).filter((o) => !fora.has(o.rotulo)).map((o) => [o.rotulo, o])).values()].slice(0, 3)
+  return embaralhar([certa, ...erradas])
 }
 
 function montar(tipo: Exclude<Tipo, 'rota'>, formas: Map<string, Item>): Pergunta[] {
+  const T = TEXTOS.extras
+  if (tipo === 'montanhas' || tipo === 'desertos' || tipo === 'mares') {
+    const itens = FISICA[tipo].map((x) => ({ id: x.id, rotulo: x[IDIOMA], lugar: { type: 'Feature', id: x.id, properties: { name: x[IDIOMA] }, geometry: x.geometry } as unknown as Item }))
+    // Lugar vizinho ou contido no certo (Alto Atlas no Atlas) não entra como opção errada.
+    const perto = (a: Item, b: Item) => geoDistance(geoCentroid(a), geoCentroid(b)) < 0.15
+    return embaralhar(itens).slice(0, RODADA).map((x) => ({ texto: T.qualLugar[tipo], opcoes: quatro(x, itens, itens.filter((o) => perto(o.lugar, x.lugar))), certo: x.id, lugar: x.lugar }))
+  }
+  if (tipo === 'moedas' || tipo === 'idiomas') {
+    const porPais = codigosDe(tipo === 'moedas' ? 'currencies' : 'languages')
+    const todas = [...porPais.values()].flat()
+    return embaralhar([...porPais].filter(([, o]) => o.length))
+      .slice(0, RODADA)
+      .map(([a, certas]) => {
+        const certa = embaralhar(certas)[0]
+        return { texto: tipo === 'moedas' ? T.qualMoeda(nome(a)) : T.qualIdioma(nome(a)), opcoes: quatro(certa, todas, certas), certo: certa.id }
+      })
+  }
+  if (tipo === 'pontos') {
+    const validos = PONTOS.filter((p) => POR_CODIGO.has(p.pais))
+    return embaralhar(validos)
+      .slice(0, RODADA)
+      .map((p) => ({ texto: T.ondeFica(p[IDIOMA]), opcoes: quatro(pais(p.pais), doContinente(POR_CODIGO.get(p.pais)!.continente).map(pais)), certo: p.pais }))
+  }
+  if (tipo === 'bandeirasEstados') {
+    const todos = Object.entries(ESTADOS).map(([id, e]) => ({ id, rotulo: e[IDIOMA] }))
+    return embaralhar(todos)
+      .slice(0, RODADA)
+      .map((e) => ({ texto: T.qualEstado, opcoes: quatro(e, todos.filter((x) => x.id.slice(0, 2) === e.id.slice(0, 2))), certo: e.id, imagem: IMAGENS[`../assets/bandeiras-estados/${e.id}.png`] }))
+  }
   const elegiveis = PAISES.filter((p) => (tipo === 'vizinhos' ? VIZINHOS[p.alpha2].length : tipo === 'maior' ? ficha[p.alpha2]?.populacao : formas.has(p.alpha2)))
   return embaralhar(elegiveis)
     .slice(0, RODADA)
     .map((alvo) => {
       const a = alvo.alpha2
-      if (tipo === 'vizinhos') return { alvo, texto: TEXTOS.extras.quemFaz(nome(a)), ...perguntaVizinho(VIZINHOS, a, doContinente(alvo.continente)) }
+      if (tipo === 'vizinhos') {
+        const p = perguntaVizinho(VIZINHOS, a, doContinente(alvo.continente))
+        return { texto: T.quemFaz(nome(a)), opcoes: p.opcoes.map(pais), certo: p.certo }
+      }
       if (tipo === 'maior') {
         const outro = embaralhar(elegiveis.filter((p) => p.continente === alvo.continente && p.alpha2 !== a))[0].alpha2
         const pop = (c: string) => ficha[c].populacao!
-        return { alvo, texto: TEXTOS.extras.quemTemMais, opcoes: embaralhar([a, outro]), certo: pop(a) >= pop(outro) ? a : outro, detalhe: [a, outro].map((c) => `${nome(c)}: ${pop(c).toLocaleString(IDIOMA)}`).join(' · ') }
+        return { texto: T.quemTemMais, opcoes: embaralhar([a, outro]).map(pais), certo: pop(a) >= pop(outro) ? a : outro, detalhe: [a, outro].map((c) => `${nome(c)}: ${pop(c).toLocaleString(IDIOMA)}`).join(' · ') }
       }
-      const outros = embaralhar(doContinente(alvo.continente).filter((c) => c !== a)).slice(0, 3)
-      return { alvo, texto: TEXTOS.extras.qualMarcado, opcoes: embaralhar([a, ...outros]), certo: a }
+      return { texto: T.qualMarcado, opcoes: quatro(pais(a), doContinente(alvo.continente).map(pais)), certo: a, marcado: a }
     })
+}
+
+// Mapa com o mundo ao fundo e a montanha, o deserto ou o mar em destaque.
+function Destaque({ lugar, formas }: { lugar: Item; formas: Map<string, Item> }) {
+  const [lon, lat] = geoCentroid(lugar)
+  const projecao = geoEqualEarth().rotate([-lon, 0]).center([0, lat]).fitExtent([[60, 40], [240, 180]], lugar)
+  // Lugar pequeno não pode ampliar até sumir a referência dos países.
+  projecao.scale(Math.min(projecao.scale(), 600)).translate([150, 110])
+  const caminho = geoPath(projecao)
+  return (
+    <svg viewBox="0 0 300 220" style={{ width: '100%', maxWidth: 420, background: 'var(--mar)' }} aria-hidden="true">
+      {[...formas].map(([id, x]) => (
+        <path key={id} d={caminho(x) ?? ''} fill="var(--mapa-terra, #9bb59f)" stroke="#fff" strokeWidth="0.5" />
+      ))}
+      <path d={caminho(lugar) ?? ''} fill="#dc2626" fillOpacity="0.7" stroke="#dc2626" />
+    </svg>
+  )
 }
 
 // Mapa em volta do país marcado: os demais ficam ao fundo.
@@ -95,16 +182,18 @@ function Escolhas({ tipo, formas, onSair }: { tipo: Exclude<Tipo, 'rota'>; forma
         <span>{TEXTOS.acertos}: {acertos}</span>
       </div>
       <h2>{p.texto}</h2>
-      {tipo === 'nomear' && <Localizador alvo={p.alvo.alpha2} formas={formas} />}
+      {p.marcado && <Localizador alvo={p.marcado} formas={formas} />}
+      {p.lugar && <Destaque lugar={p.lugar} formas={formas} />}
+      {p.imagem && <img className="perg-bandeira-grande" src={p.imagem} alt="" />}
       <div className="perg-opcoes">
-        {p.opcoes.map((o) => (
-          <button key={o} type="button" disabled={escolhido !== null} className={escolhido === null ? '' : o === p.certo ? 'certa' : o === escolhido ? 'errada' : ''} onClick={() => {
-            setEscolhido(o)
-            tocar(o === p.certo ? 'acerto' : 'erro')
-            if (o === p.certo) setAcertos(acertos + 1)
+        {p.opcoes.map(({ id, rotulo }) => (
+          <button key={id} type="button" disabled={escolhido !== null} className={escolhido === null ? '' : id === p.certo ? 'certa' : id === escolhido ? 'errada' : ''} onClick={() => {
+            setEscolhido(id)
+            tocar(id === p.certo ? 'acerto' : 'erro')
+            if (id === p.certo) setAcertos(acertos + 1)
           }}>
-            {escolhido !== null && o === p.certo ? '✓ ' : escolhido === o ? '✗ ' : ''}
-            {nome(o)}
+            {escolhido !== null && id === p.certo ? '✓ ' : escolhido === id ? '✗ ' : ''}
+            {rotulo}
           </button>
         ))}
       </div>

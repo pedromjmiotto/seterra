@@ -137,3 +137,7 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 
 ## 0.32.0
 - "Mais quizzes" no modo treino: vizinhos, qual é maior, nomear no mapa e rota entre países.
+
+## 0.33.0
+- Mais quizzes: montanhas, desertos, oceanos e mares, moedas, idiomas, pontos turísticos e bandeiras de estados (Brasil e EUA, sem Mississippi).
+- Falta o quiz de rios: a fonte baixada não traz os nomes em português.
