@@ -1,0 +1,31 @@
+/* Mapas polares: só para ver a região; não é quiz. */
+.mapa-polar svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.polar-mar {
+  fill: var(--mar);
+}
+
+.polar-grade {
+  fill: none;
+  stroke: var(--cor-texto-suave);
+  stroke-width: 0.5px;
+  opacity: 0.5;
+}
+
+.polar-terra {
+  fill: var(--mapa-neutro);
+  stroke: var(--contorno);
+  stroke-width: 0.5px;
+}
+
+.polar-aviso {
+  font-size: 0.85rem;
+  text-align: center;
+  opacity: 0.85;
+}

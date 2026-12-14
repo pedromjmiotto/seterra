@@ -277,3 +277,6 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 
 ## 0.61.0 (2026-12-14)
 - Mapa e visual, itens 121 a 150: mapa limpo (sem nomes) nas Configurações e posição do usuário no modo estudo (com permissão).
+
+## 0.62.0 (2026-12-14)
+- Mapa e visual: mapas polares do Ártico e da Antártida (com aviso de escala), margem maior nos continentes (Amapá sem encostar na borda).

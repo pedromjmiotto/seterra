@@ -24,6 +24,7 @@ import { TypeGame } from './game/TypeGame'
 import { lerContrarrelogio, lerRecorde, registrarContrarrelogio, registrarRecorde, type Modo } from './game/recordes'
 import { lerUsuarios, registrarHistorico, trocarUsuario, type Usuarios } from './game/usuarios'
 import { Historico, PrimeiroNome, TelaUsuarios } from './usuarios/Usuarios'
+import { MapaPolar } from './mapas/MapaPolar'
 import { registrarResposta } from './game/leitner'
 import { diasFeitos, sequenciaAtual } from './game/diario'
 import { exportarProgresso, importarProgresso } from './game/backup'
@@ -69,6 +70,7 @@ type Tela =
   | { tipo: 'configuracoes' }
   | { tipo: 'zerar' }
   | { tipo: 'usuarios' }
+  | { tipo: 'polar'; polo: 'norte' | 'sul' }
   | { tipo: 'bandeiras' }
   | { tipo: 'capitais' }
   | { tipo: 'estudo' }
@@ -373,6 +375,8 @@ function Jogo() {
               {botao(tr('Europa'), () => abrir('cont:Europa', tela), iconeQuiz('europa'))}
               {['África', 'Ásia', 'Oceania'].map((nome) => botao(tr(nome), () => abrir(`cont:${nome}`, tela), iconeQuiz(`cont:${nome}`)))}
               {botao(TEXTOS.quizzes['estados-eua'], () => abrir('estados-eua', tela), iconeQuiz('estados-eua'))}
+              {botao(TEXTOS.polarNorte, () => setTela({ tipo: 'polar', polo: 'norte' }), iconeQuiz('mundo'))}
+              {botao(TEXTOS.polarSul, () => setTela({ tipo: 'polar', polo: 'sul' }), iconeQuiz('mundo'))}
             </div>
           ) : (
             <div className="lista-botoes">
@@ -416,6 +420,7 @@ function Jogo() {
 
       {tela.tipo === 'estatisticas' && <Estatisticas tituloDe={(id) => tituloEstatistica(id, idioma)} onVoltar={() => setTela({ tipo: 'configuracoes' })} />}
 
+      {tela.tipo === 'polar' && <MapaPolar polo={tela.polo} onVoltar={() => setTela({ tipo: 'mapas' })} />}
       {tela.tipo === 'usuarios' && <TelaUsuarios usuarios={usuarios} onMudar={atualizarUsuarios} onVoltar={() => setTela({ tipo: 'configuracoes' })} />}
       {tela.tipo === 'sobre' && <Sobre onVoltar={() => setTela({ tipo: 'configuracoes' })} />}
 
