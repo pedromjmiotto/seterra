@@ -259,3 +259,9 @@
   transform: scale(var(--px, 1));
   pointer-events: none;
 }
+
+/* Ilhas miúdas: traço fino, que engrossa com o zoom (até 2 px), para não cobrir a própria ilha. */
+.geomap .regiao.miudo,
+.geomap .regiao.miudo[class*='estado-'] {
+  stroke-width: clamp(0.2px, calc(0.2px / var(--px, 1)), 2px);
+}

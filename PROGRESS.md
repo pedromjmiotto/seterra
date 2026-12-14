@@ -160,3 +160,6 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Lupa (ligada por padrão): países minúsculos aparecem aumentados, com a mesma forma.
 - Seta no país minúsculo revelado; nome no meio da maior ilha.
 - Nome do país clicado por engano aparece no mapa.
+
+## 0.38.0
+- Ilhas miúdas com traço fino, que engrossa com o zoom.
