@@ -311,7 +311,8 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
       if (!d) return false
       const r = t.k / d.k
       // Ampliação grande demais fica borrada ou deixa o mapa sem bordas: redesenha no meio do gesto.
-      if (Math.abs(r - 1) < 1e-6 || r > 3 || r < 0.6) return false
+      // Afastar nunca é feito por CSS: a imagem encolhida some fora do quadro do svg. Afastando, redesenha.
+      if (Math.abs(r - 1) < 1e-6 || r > 3 || r < 1) return false
       const m = (ctmParado ??= ctmOriginal())
       if (!m) return false
       const caixa = no.getBoundingClientRect()

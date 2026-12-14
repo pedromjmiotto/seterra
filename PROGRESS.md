@@ -280,3 +280,6 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 
 ## 0.62.0 (2026-12-14)
 - Mapa e visual: mapas polares do Ártico e da Antártida (com aviso de escala), margem maior nos continentes (Amapá sem encostar na borda).
+
+## 0.62.1 (2026-12-14)
+- Correção: ao afastar o zoom, o mapa não encolhe mais por CSS (sumia para fora do quadro). Contorno de grupo mais fino (1 px).
