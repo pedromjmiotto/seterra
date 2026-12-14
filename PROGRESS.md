@@ -360,3 +360,7 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 
 ## 0.78.0 (2026-12-14)
 - Quizzes: ferrovias famosas (280, 40 linhas, filtradas), estreitos (276, só 3 com um país só), esportes nacionais (253), instrumentos típicos (254), danças típicas (255), moedas antigas (256), nomes antigos (257), países que mudaram de nome (258), países que surgiram após 1990 (259) e países extintos (260). Os itens de 253 a 260 são de memória, para revisão.
+
+## 0.79.0 (2026-12-14)
+- Quizzes: pontos turísticos famosos (249) e sítios do Patrimônio Mundial (250), de memória, conferidos em artigos da Wikipedia (40 de 40 com país no texto, exceto Cristo Redentor e Kremlin, para revisão).
+- Removida Hula dos EUA dos dados de dança (fonte diz que os EUA não têm dança nacional).

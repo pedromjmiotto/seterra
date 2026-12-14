@@ -299,3 +299,9 @@ src/data/source/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR 
 ## Estreitos famosos (2026-12-14, item 276)
 - `src/data/source/wikidata-lote3/estreitos.json`: Wikidata (CC0). Consulta de itens P31 = Q37901 (strait) com P17 (país), resolvida por `scripts/lote3/resolver-estreitos.mjs` (nomes em pt ou en, ISO do país P297). 162 itens.
 - ⚠ Só 3 estreitos entram no quiz: Bósforo, Dardanelos e Estreito de Cook, que ficam em um único país. Os outros têm mais de um país e o quiz de "em que país fica" ficaria ambíguo. A escolha dos três é do modelo, para revisão.
+
+## Pontos turísticos e Patrimônio Mundial (2026-12-14, itens 249 e 250)
+- Exceção do usuário (2026-12-14): dados de memória. Dados em `src/data/lote3Memoria.json` (chaves `pontos` e `sitios`), gerados por `scripts/build-lote3-memoria.mjs`.
+- Conferência: cada item foi conferido no artigo da Wikipedia em inglês do próprio ponto ou sítio (intro), verificando se o nome do país aparece no texto. Resultado em scripts/_l3/verif249.out (temporário).
+- ⚠ Cristo Redentor: a intro da Wikipedia não cita o Brasil, mas o item é do Rio de Janeiro. Revisar.
+- ⚠ Revisar a lista: 20 pontos e 20 sítios escolhidos de memória. Nomes em português; os textos em inglês e espanhol usam o mesmo nome.

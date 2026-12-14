@@ -263,8 +263,8 @@ Planejamento, sem código. Nada aqui está feito. Antes de cada item virar traba
 246. 🧩 Quiz de deltas famosos no mapa.
 247. ✅ 🧩 Quiz de montanhas mais altas por país.
 248. ✅ 🧩 Quiz de picos de cada continente.
-249. 🧩 Quiz de pontos turísticos famosos no mapa.
-250. 🧩 Quiz de sítios do Patrimônio Mundial no mapa.
+249. ✅ 🧩 Quiz de pontos turísticos famosos no mapa.
+250. ✅ 🧩 Quiz de sítios do Patrimônio Mundial no mapa.
 251. ✅ 🧩 Quiz de comidas típicas por país.
 252. ✅ 🧩 Quiz de animais símbolo por país.
 253. ✅ 🧩 Quiz de esportes nacionais por país.
