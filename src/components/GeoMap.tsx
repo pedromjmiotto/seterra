@@ -583,7 +583,18 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
       tabIndex: 0,
       role: 'button',
       'aria-label': TEXTOS.regiaoN(n + 1),
-      onKeyDown: (e: KeyboardEvent) => {
+      onKeyDown: (e: KeyboardEvent<SVGElement>) => {
+        // Setas andam para o país seguinte ou anterior da lista; Enter ou espaço escolhe.
+        const passo = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]
+        if (passo) {
+          e.preventDefault()
+          // Sem isto, a seta também panorama o mapa (o svg ouve o mesmo evento).
+          e.stopPropagation()
+          const todos = [...(e.currentTarget.ownerSVGElement?.querySelectorAll<SVGElement>('[role="button"][data-id]') ?? [])]
+          const i = todos.indexOf(e.currentTarget as SVGElement)
+          todos[(i + passo + todos.length) % todos.length]?.focus()
+          return
+        }
         if (e.key !== 'Enter' && e.key !== ' ') return
         e.preventDefault()
         onClique(id)

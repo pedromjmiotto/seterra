@@ -525,3 +525,21 @@ Planejamento, sem código. Nada aqui está feito. Antes de cada item virar traba
 498. 🎮 Revisar os atalhos de teclado já existentes.
 499. 🎮 Revisar o texto de todos os erros do app para ficar claro.
 500. 🎮 Fazer uma revisão geral de todas as telas antes de qualquer versão maior.
+
+## Aprovações do usuário (bloco 151–200 e pontuação)
+
+Aprovado pelo usuário em 2026-12-14. Nada disto está implementado ainda.
+
+- **151, 153, 154, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 168, 169, 170, 172, 173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200: aprovados.**
+- **152 (contagem regressiva), com regra nova:** só fica disponível depois que a pessoa completa o quiz inteiro pelo menos uma vez. Depois, o desafio é terminar o quiz mais rápido do que o recorde pessoal dela. Não usar tempo fixo.
+- **155, 156, 161, 165, 166, 168, 169 (ajuda e dificuldade):** aprovados.
+- **167 (nível fácil com menos opções):** reprovado.
+- **171, 172, 173, 170 (revisão e estudo):** aprovados.
+- **158, 159, 179 (pontuação e motivação):** aprovados.
+- **182, 183, 184, 185, 186, 187, 194, 195 (novos quizzes):** aprovados.
+- **Nova ideia de pontuação, aprovada como princípio (valores são exemplo, não regra):** o total de pontos depende dos recursos usados:
+  - Com fronteiras e com dica: 25% dos pontos.
+  - Com fronteiras e sem dica: 50%.
+  - Sem fronteiras e com dica: 75%.
+  - Sem fronteiras e sem dica: 100%.
+- **Itens que eu tinha marcado como "não recomendo agora" (183, 185 e 178):** o usuário quer ver a proposta de novo, com mais detalhes. Motivo anotado antes, de forma vaga: 183 e 185 dependem de dados novos de fonte aberta (população e moeda), que ainda não estão no projeto; 178 (jogar só com teclado) mexe em todas as telas e é trabalho grande.

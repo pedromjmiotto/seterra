@@ -304,3 +304,8 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 
 ## 0.65.1 (2026-12-14)
 - Correção: fenda de água entre Índia e Bangladesh no mapa afastado (versão de 110 mil). Índia e Bangladesh usam o desenho detalhado.
+
+## 0.66.0 (2026-12-14)
+- Novo quiz "Ordem por população" em Mais quizzes: tocar do país mais populoso ao menos populoso (183).
+- Jogar só com teclado no mapa: setas vão para o país seguinte ou anterior; Enter ou espaço escolhe (178).
+- Moedas (185) já existia nas listas; nada novo.

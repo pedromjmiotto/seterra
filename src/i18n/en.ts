@@ -89,7 +89,12 @@ export const en: Textos = {
   fonteOsm: 'Some cities: © OpenStreetMap contributors (ODbL).',
   extras: {
     titulo: 'More quizzes',
-    tipos: { vizinhos: 'Neighbours', maior: 'Which is bigger', nomear: 'Name it on the map', rota: 'Route between countries', rios: 'Rivers', montanhas: 'Mountains', desertos: 'Deserts', mares: 'Oceans and seas', moedas: 'Currencies', idiomas: 'Languages', pontos: 'Landmarks', bandeirasEstados: 'State flags' },
+    tipos: { vizinhos: 'Neighbours', maior: 'Which is bigger', nomear: 'Name it on the map', rota: 'Route between countries', ordem: 'Population order', rios: 'Rivers', montanhas: 'Mountains', desertos: 'Deserts', mares: 'Oceans and seas', moedas: 'Currencies', idiomas: 'Languages', pontos: 'Landmarks', bandeirasEstados: 'State flags' },
+    ordemTitulo: "Population order",
+    ordemInstrucao: "Tap the countries from the most populous to the least.",
+    ordemCerta: "Right order!",
+    ordemErrada: "Not yet: that is not the next one.",
+    ordemResposta: "Right order: ",
     qualLugar: { rios: 'Which river is this?', montanhas: 'Which mountain range is this?', desertos: 'Which desert is this?', mares: 'Which sea or ocean is this?' },
     qualMoeda: (p: string) => `What is the currency of ${p}?`,
     qualIdioma: (p: string) => `Which language is official in ${p}?`,

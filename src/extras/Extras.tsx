@@ -20,8 +20,10 @@ import '../perguntas/Perguntas.css'
 import { distancias, perguntaVizinho, sortearRota, type Vizinhos } from './logica'
 
 const RODADA = 10
-const TIPOS = ['vizinhos', 'maior', 'nomear', 'rota', 'rios', 'montanhas', 'desertos', 'mares', 'moedas', 'idiomas', 'pontos', 'bandeirasEstados'] as const
+const TIPOS = ['vizinhos', 'maior', 'nomear', 'rota', 'ordem', 'rios', 'montanhas', 'desertos', 'mares', 'moedas', 'idiomas', 'pontos', 'bandeirasEstados'] as const
 type Tipo = (typeof TIPOS)[number]
+// Quizzes com tela própria, fora da lista de perguntas.
+const PROPRIOS = ['rota', 'ordem'] as const
 
 const POR_CODIGO = new Map(PAISES.map((p) => [p.alpha2, p]))
 const ficha = FICHAS as unknown as Record<string, { vizinhos?: string[]; populacao?: number | null }>
@@ -73,7 +75,7 @@ function quatro(certa: Opcao, todas: Opcao[], tambemCertas: Opcao[] = []): Opcao
   return embaralhar([certa, ...erradas])
 }
 
-function montar(tipo: Exclude<Tipo, 'rota'>, formas: Map<string, Item>): Pergunta[] {
+function montar(tipo: Exclude<Tipo, (typeof PROPRIOS)[number]>, formas: Map<string, Item>): Pergunta[] {
   const T = TEXTOS.extras
   if (tipo === 'rios' || tipo === 'montanhas' || tipo === 'desertos' || tipo === 'mares') {
     const itens = (tipo === 'rios' ? RIOS : FISICA[tipo]).map((x) => ({ id: x.id, rotulo: x[IDIOMA], lugar: { type: 'Feature', id: x.id, properties: { name: x[IDIOMA] }, geometry: x.geometry } as unknown as Item }))
@@ -166,7 +168,7 @@ function Localizador({ alvo, formas }: { alvo: string; formas: Map<string, Item>
   )
 }
 
-function Escolhas({ tipo, formas, onSair }: { tipo: Exclude<Tipo, 'rota'>; formas: Map<string, Item>; onSair: () => void }) {
+function Escolhas({ tipo, formas, onSair }: { tipo: Exclude<Tipo, (typeof PROPRIOS)[number]>; formas: Map<string, Item>; onSair: () => void }) {
   const [rodada, setRodada] = useState(() => montar(tipo, formas))
   const [i, setI] = useState(0)
   const [acertos, setAcertos] = useState(0)
@@ -263,12 +265,73 @@ function Rota({ onSair }: { onSair: () => void }) {
   )
 }
 
+// Quatro países com população conhecida; o jogador toca do mais populoso ao menos populoso.
+const POPULOSOS = PAISES.filter((p) => ficha[p.alpha2]?.populacao)
+function Ordem({ onSair }: { onSair: () => void }) {
+  const sortear = () => embaralhar(POPULOSOS).slice(0, 4)
+  const [grupo, setGrupo] = useState(sortear)
+  const [feitos, setFeitos] = useState<string[]>([])
+  const [erro, setErro] = useState<string | null>(null)
+  const [rodadas, setRodadas] = useState({ rodada: 1, acertos: 0, tentativas: 0 })
+  const pop = (a: string) => ficha[a].populacao!
+  const certa = [...grupo].sort((a, b) => pop(b.alpha2) - pop(a.alpha2))
+  const pronta = feitos.length === 4
+  const tocarPais = (a: string) => {
+    if (pronta || feitos.includes(a)) return
+    const acertou = a === certa[feitos.length].alpha2
+    tocar(acertou ? 'acerto' : 'erro')
+    setErro(acertou ? null : a)
+    setRodadas((r) => ({ ...r, acertos: r.acertos + (acertou ? 1 : 0), tentativas: r.tentativas + 1 }))
+    if (acertou) setFeitos([...feitos, a])
+  }
+  const proxima = () => { setGrupo(sortear()); setFeitos([]); setErro(null); setRodadas((r) => ({ ...r, rodada: r.rodada + 1 })) }
+  if (rodadas.rodada > RODADA)
+    return (
+      <section className="perg">
+        <VoltarTopo onClick={onSair} />
+        <h2>{TEXTOS.fimDeJogo}</h2>
+        <p>{TEXTOS.resultadoPerguntas(rodadas.acertos, rodadas.tentativas)}</p>
+        <button type="button" onClick={() => { setGrupo(sortear()); setFeitos([]); setErro(null); setRodadas({ rodada: 1, acertos: 0, tentativas: 0 }) }}>
+          {TEXTOS.jogarDeNovoPerguntas}
+        </button>
+      </section>
+    )
+  return (
+    <section className="perg">
+      <VoltarTopo onClick={onSair} />
+      <div className="perg-barra">
+        <span>{rodadas.rodada}/{RODADA}</span>
+        <span>{TEXTOS.acertos}: {rodadas.acertos}</span>
+      </div>
+      <h2>{TEXTOS.extras.ordemTitulo}</h2>
+      <p>{TEXTOS.extras.ordemInstrucao}</p>
+      <p>{feitos.map((a, i) => `${i + 1}. ${nome(a)}`).join(' · ')}</p>
+      <div className="perg-opcoes">
+        {grupo.map((p) => (
+          <button key={p.alpha2} type="button" disabled={feitos.includes(p.alpha2) || pronta} className={feitos.includes(p.alpha2) ? 'certa' : erro === p.alpha2 ? 'errada' : ''} onClick={() => tocarPais(p.alpha2)}>
+            {nome(p.alpha2)}
+          </button>
+        ))}
+      </div>
+      {erro && <p className="perg-msg">{TEXTOS.extras.ordemErrada}</p>}
+      {pronta && (
+        <>
+          <p className="perg-msg certo">{TEXTOS.extras.ordemCerta}</p>
+          <p>{certa.map((p) => `${nome(p.alpha2)}: ${pop(p.alpha2).toLocaleString(IDIOMA)}`).join(' · ')}</p>
+          <button type="button" onClick={proxima}>{TEXTOS.proxima}</button>
+        </>
+      )}
+    </section>
+  )
+}
+
 export function Extras({ paises, onVoltar }: { paises: Item[]; onVoltar: () => void }) {
   const [tipo, setTipo] = useState<Tipo | null>(null)
   const [formas] = useState(() => new Map(paises.filter((f) => POR_CODIGO.has(f.id) || f.id === 'AQ').map((f) => [f.id, f])))
   const sair = () => setTipo(null)
   useVoltaNivel(tipo !== null, sair)
   if (tipo === 'rota') return <Rota onSair={sair} />
+  if (tipo === 'ordem') return <Ordem onSair={sair} />
   if (tipo) return <Escolhas key={tipo} tipo={tipo} formas={formas} onSair={sair} />
   return (
     <section>

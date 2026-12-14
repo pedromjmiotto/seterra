@@ -89,7 +89,12 @@ export const es: Textos = {
   fonteOsm: 'Algunas ciudades: © colaboradores de OpenStreetMap (ODbL).',
   extras: {
     titulo: 'Más quizzes',
-    tipos: { vizinhos: 'Vecinos', maior: 'Cuál es mayor', nomear: 'Nombrar en el mapa', rota: 'Ruta entre países', rios: 'Ríos', montanhas: 'Montañas', desertos: 'Desiertos', mares: 'Océanos y mares', moedas: 'Monedas', idiomas: 'Idiomas', pontos: 'Lugares turísticos', bandeirasEstados: 'Banderas de estados' },
+    tipos: { vizinhos: 'Vecinos', maior: 'Cuál es mayor', nomear: 'Nombrar en el mapa', rota: 'Ruta entre países', ordem: 'Orden por población', rios: 'Ríos', montanhas: 'Montañas', desertos: 'Desiertos', mares: 'Océanos y mares', moedas: 'Monedas', idiomas: 'Idiomas', pontos: 'Lugares turísticos', bandeirasEstados: 'Banderas de estados' },
+    ordemTitulo: "Orden por población",
+    ordemInstrucao: "Toca los países del que tiene más habitantes al que tiene menos.",
+    ordemCerta: "¡Orden correcto!",
+    ordemErrada: "Todavía no: ese no es el siguiente.",
+    ordemResposta: "Orden correcto: ",
     qualLugar: { rios: '¿Qué río es este?', montanhas: '¿Qué cordillera es esta?', desertos: '¿Qué desierto es este?', mares: '¿Qué mar u océano es este?' },
     qualMoeda: (p: string) => `${p}: ¿cuál es la moneda?`,
     qualIdioma: (p: string) => `${p}: ¿cuál de estos idiomas es oficial?`,
