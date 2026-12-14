@@ -193,6 +193,7 @@ export const en: Textos = {
   certoSemPonto: 'Right, but not on the first try: no point.',
   regiaoN: (n: number) => `Region ${n}`,
   aproximar: 'Zoom in',
+  centralizar: 'Center on target',
   afastar: 'Zoom out',
   treinarErros: 'Practice mistakes',
   confirmarSaida: 'Leave the game? Your progress will be lost.',

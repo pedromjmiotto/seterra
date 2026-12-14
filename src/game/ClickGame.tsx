@@ -166,6 +166,7 @@ export function ClickGame(props: ClickGameProps) {
         dificuldade={dificuldade}
         estados={estados}
         mostrarNome={estado.revelando ? alvo : undefined}
+        centralizarEm={alvo ?? undefined}
         mostrarErro={piscando ?? undefined}
         onClique={clicarMapa}
       />

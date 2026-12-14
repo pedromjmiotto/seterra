@@ -52,6 +52,8 @@ interface GeoMapProps {
   mostrarErro?: string
   // `sob`: pontos cobertos pelo ponto tocado.
   onClique?: (id: string, sob?: string[]) => void
+  // Alvo do quiz: o botão de centralizar leva o mapa até ele, sem mostrar o nome.
+  centralizarEm?: string
 }
 
 // Só redesenha quando os dados ou o estado das regiões mudam; o cronômetro do jogo não força nova geometria.
@@ -65,7 +67,7 @@ const COPIAS = [-1, 0, 1, 2]
 const ZOOM_INICIAL_CONTINENTE = 1.5
 const LIMITE_PEQUENA = 10
 
-function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PONTOS, contorno = SEM_ITENS, contexto = SEM_ITENS, estados = {}, cores, dificuldade = 'fronteiras', telaCheia = false, mostrarNome, mostrarErro, onClique }: GeoMapProps) {
+function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PONTOS, contorno = SEM_ITENS, contexto = SEM_ITENS, estados = {}, cores, dificuldade = 'fronteiras', telaCheia = false, mostrarNome, mostrarErro, onClique, centralizarEm }: GeoMapProps) {
   const svgRef = useRef<SVGSVGElement>(null)
   const gRef = useRef<SVGGElement>(null)
   const zoomRef = useRef<ZoomBehavior<SVGSVGElement, unknown> | null>(null)
@@ -333,6 +335,15 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
   }
 
   // Botões de zoom: aproximar, afastar e voltar ao enquadramento inicial.
+  function centralizar() {
+    if (!centralizarEm || !svgRef.current || !zoomRef.current) return
+    const f = features.find((x) => x.id === centralizarEm)
+    const q = pontosXY.find((x) => x.id === centralizarEm)
+    const p = f ? desenho(f.id).centroid(maiorParte(f)) : q ? [q.cx, q.cy] : undefined
+    if (!p || !Number.isFinite(p[0])) return
+    select(svgRef.current).call(zoomRef.current.translateTo, p[0], p[1])
+  }
+
   function aproximar(fator?: number) {
     if (!svgRef.current || !zoomRef.current) return
     const svg = select(svgRef.current)
@@ -439,6 +450,7 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
         <button type="button" aria-label={TEXTOS.aproximar} onClick={() => aproximar(1.6)}>+</button>
         <button type="button" aria-label={TEXTOS.afastar} onClick={() => aproximar(1 / 1.6)}>−</button>
         <button type="button" aria-label={TEXTOS.resetarZoom} onClick={() => aproximar()}>⟲</button>
+        {centralizarEm && <button type="button" aria-label={TEXTOS.centralizar} title={TEXTOS.centralizar} onClick={centralizar}>◎</button>}
       </div>
     </div>
   )

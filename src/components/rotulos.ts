@@ -66,10 +66,15 @@ export function arrumarRotulos(svg: SVGSVGElement) {
 // Ids dos pontos que o ponto tocado cobre (centro dentro dele): sem isso, a cidade de baixo não dá para tocar.
 export function pontosSob(tocado: SVGElement): string[] {
   const t = tocado.getBoundingClientRect()
-  return [...(tocado.ownerSVGElement?.querySelectorAll<SVGCircleElement>('circle.ponto') ?? [])]
-    .filter((c) => {
+  // Entre as bolinhas sob o dedo, vale só a mais perto do centro do toque.
+  const cx = t.left + t.width / 2
+  const cy = t.top + t.height / 2
+  const sob = [...(tocado.ownerSVGElement?.querySelectorAll<SVGCircleElement>('circle.ponto') ?? [])]
+    .map((c) => {
       const r = c.getBoundingClientRect()
-      return Math.hypot(r.left - t.left, r.top - t.top) < t.width * 0.6
+      return { id: c.dataset.id!, d: Math.hypot(r.left + r.width / 2 - cx, r.top + r.height / 2 - cy), toque: Math.hypot(r.left - t.left, r.top - t.top) < t.width * 0.6 }
     })
-    .map((c) => c.dataset.id!)
+    .filter((x) => x.toque)
+    .sort((a, b) => a.d - b.d)
+  return sob.slice(0, 1).map((x) => x.id)
 }

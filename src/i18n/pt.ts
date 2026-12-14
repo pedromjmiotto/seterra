@@ -193,6 +193,7 @@ export const pt = {
   certoSemPonto: 'Certo, mas não de primeira: não conta ponto.',
   regiaoN: (n: number) => `Região ${n}`,
   aproximar: 'Aproximar',
+  centralizar: 'Centralizar no alvo',
   afastar: 'Afastar',
   treinarErros: 'Treinar só os erros',
   confirmarSaida: 'Sair da partida? O andamento será perdido.',

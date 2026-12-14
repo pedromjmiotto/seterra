@@ -196,3 +196,7 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 
 ## 0.44.4
 - Nomes em português: Sichuan (era Sujuão) e Abu Dhabi (era Emirados Abu Dhabi).
+
+## 0.45.0
+- Toque em bolinhas sobrepostas: vale só a mais perto do dedo (item 128).
+- Botão ◎ para centralizar o mapa no alvo do quiz, sem mostrar o nome (item 129).

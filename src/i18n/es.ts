@@ -193,6 +193,7 @@ export const es: Textos = {
   certoSemPonto: 'Correcto, pero no a la primera: no suma punto.',
   regiaoN: (n: number) => `Región ${n}`,
   aproximar: 'Acercar',
+  centralizar: 'Centrar en el objetivo',
   afastar: 'Alejar',
   treinarErros: 'Practicar los errores',
   confirmarSaida: '¿Salir de la partida? Se perderá el avance.',
