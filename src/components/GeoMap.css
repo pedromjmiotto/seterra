@@ -6,11 +6,15 @@
   width: 100%;
 }
 
+.mar-mapa {
+  fill: var(--mar);
+}
+
 .geomap-svg {
   display: block;
   width: 100%;
   height: auto;
-  background: var(--mar);
+  background: transparent;
   touch-action: none;
   user-select: none;
   border-radius: var(--raio);

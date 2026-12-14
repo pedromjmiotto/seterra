@@ -603,6 +603,8 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
       style={telaCheia ? undefined : { maxWidth: `min(100%, ${((vbW / vbH) * 72).toFixed(1)}vh)` }}
     >
       <svg ref={svgRef} className="geomap-svg" viewBox={`0 0 ${vbW} ${vbH}`} role="img" aria-label={TEXTOS.mapaInterativo} tabIndex={0} onKeyDown={teclaSetas} onClick={marcarPonto}>
+        {/* O mar é só a área do desenho: fora dela, a tela fica sem cor de mar. */}
+        <rect x={0} y={0} width={vbW} height={vbH} className="mar-mapa" />
         {relevo && (
           // Recorte pela terra: o mar continua liso.
           <clipPath id={recorte}>

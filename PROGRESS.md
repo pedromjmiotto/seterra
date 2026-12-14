@@ -286,3 +286,6 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 
 ## 0.62.2 (2026-12-14)
 - Correção: o mapa-múndi não mostra mais mar acima e abaixo do desenho; o zoom mínimo é a faixa do mapa.
+
+## 0.63.0 (2026-12-14)
+- Mapa ocupa a tela inteira no quiz de clicar; barra e resposta ficam por cima. O mar aparece só dentro da área do desenho.
