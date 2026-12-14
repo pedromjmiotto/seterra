@@ -142,7 +142,8 @@ export function enquadrarMapa(features: Item[], enquadramento: Enquadramento, co
   )
   let vbW = LARGURA
   let vbH = ALTURA
-  if (enquadramento === 'continente') {
+  // Mundo e continente: a tela mostra só a área do desenho (sem mar extra acima e abaixo).
+  if (enquadramento === 'continente' || enquadramento === 'mundo') {
     const [[x0, y0], [x1, y1]] = geoPath(projecao).bounds(colecao)
     vbW = x1 - x0 + 2 * MARGEM_CONTINENTE
     vbH = y1 - y0 + 2 * MARGEM_CONTINENTE

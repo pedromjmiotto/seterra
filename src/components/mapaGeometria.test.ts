@@ -69,9 +69,11 @@ describe('mapa-múndi: repete a cada volta', () => {
   it('a volta do globo tem largura positiva', () => {
     const e = enquadrarMapa(paises, 'mundo')
     expect(e.periodo).toBeGreaterThan(0)
+    // A área do mapa é só a faixa do desenho: menor que a caixa de 600 px, sem mar acima e abaixo.
+    expect(e.vbH).toBeLessThan(600)
     expect(e.limites).toEqual([
       [0, 0],
-      [960, 600],
+      [e.vbW, e.vbH],
     ])
   })
 })

@@ -283,3 +283,6 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 
 ## 0.62.1 (2026-12-14)
 - Correção: ao afastar o zoom, o mapa não encolhe mais por CSS (sumia para fora do quadro). Contorno de grupo mais fino (1 px).
+
+## 0.62.2 (2026-12-14)
+- Correção: o mapa-múndi não mostra mais mar acima e abaixo do desenho; o zoom mínimo é a faixa do mapa.

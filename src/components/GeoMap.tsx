@@ -484,7 +484,8 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
     if (!zoomRef.current || !svgRef.current) return
     zoomRef.current.translateExtent(
       enquadramento === 'mundo'
-        ? [[-1e7, -ALTURA], [1e7, 2 * ALTURA]]
+        // Na vertical, a faixa do próprio mapa (sem mar acima e abaixo); na horizontal, o mundo repete.
+        ? [[-1e7, limites[0][1]], [1e7, limites[1][1]]]
         : enquadramento === 'continente'
           ? limites
           : [[-LARGURA, -ALTURA], [2 * LARGURA, 2 * ALTURA]],
