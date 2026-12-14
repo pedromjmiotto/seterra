@@ -202,3 +202,6 @@ Pendências de dados do mundo (ver `REVISAO_MUNDO.md`):
 - Rios (0.34.0): Natural Earth `ne_10m_rivers_lake_centerlines` (domínio público, 2026-12-13); nomes pt/en/es da Wikidata (CC0), casados pelo artigo em inglês com conferência de tipo e posição. Geração: `scripts/build-rios.mjs` → `src/data/rios.json`.
 - Mapa realista (0.35.0): Natural Earth I com relevo (`NE1_50M_SR_W`, naciscdn.org, domínio público) e `ne_50m_urban_areas`, baixados em 2026-12-13. O TIFF de 175 MB não fica no projeto; `scripts/build-relevo.ps1` gera `src/assets/relevo.jpg`.
 - Bandeira do Mississippi (0.35.0): Wikimedia Commons, "Copyrighted free use" (livre para qualquer uso).
+
+## Cidades da Wikidata (0.36.0)
+- Wikidata (CC0), consultada em 2026-12-13: povoações (Q486972) para completar as unidades com menos de 50 cidades; só nomes em alfabeto latino, dentro do polígono e a mais de 1 km das já listadas. Geração: `scripts/build-cidades-wikidata.mjs` → `src/data/source/wikidata-extra.txt`.

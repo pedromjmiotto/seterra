@@ -13,6 +13,7 @@ import { nomeEstadoAmerica } from '../data/nomesEstadosAmerica'
 import { ClickGame } from '../game/ClickGame'
 import { aliasesCidades, aliasesSemTipo, corDominio, dominioEstado, lerProgresso, fracao, opcoesNivel, porcento, placarTexto, registrarProgresso } from '../game/dominio'
 import { registrarResposta } from '../game/leitner'
+import { juntarPequenas } from '../game/pequenas'
 import type { Modo } from '../game/recordes'
 import { registrarPartida } from '../game/estatisticas'
 import { formatarTempo } from '../game/tempo'
@@ -28,6 +29,8 @@ interface CidadeAm {
   // Grafia alternativa (GeoNames) e origem OpenStreetMap.
   a?: string
   o?: 1
+  // Unidade de origem, no quiz das regiões pequenas.
+  u?: string
 }
 interface EstadoAm {
   id: string
@@ -57,16 +60,27 @@ interface Carregado {
 const POR_PAIS = new Map<string, Carregado[]>()
 const POR_ID = new Map<string, Carregado>()
 
+// Países com o quiz das regiões pequenas: ids das unidades juntadas.
+const PEQUENAS = new Map<string, string[]>()
+const idPequenas = (alpha2: string) => `${alpha2}-pequenas`
+
 async function carregarPais(alpha2: string): Promise<void> {
   const { estados } = await ARQUIVOS[`../data/estadosAmerica/${alpha2}.json`]()
   const lista = estados.map((estado) => ({ estado, item: { type: 'Feature', id: estado.id, properties: { name: estado.nome }, geometry: estado.geo.geometry } as Item }))
   POR_PAIS.set(alpha2, lista)
   for (const e of lista) POR_ID.set(e.estado.id, e)
+  const juntas = juntarPequenas(estados)
+  if (!juntas) return
+  PEQUENAS.set(alpha2, juntas.ids)
+  // Unidade de faz de conta: só as cidades e o id são usados; o contorno vem das unidades juntadas.
+  const id = idPequenas(alpha2)
+  const primeira = POR_ID.get(juntas.ids[0])!
+  POR_ID.set(id, { estado: { ...primeira.estado, id, cidades: juntas.cidades }, item: primeira.item })
 }
 
 // Funções, não constantes: o idioma pode mudar depois que este arquivo carrega.
 const nomePais = (alpha2: string) => nomeDoPais(alpha2, PAISES[alpha2])
-const nomeDe = (id: string) => nomeEstadoAmerica(id, IDIOMA)
+const nomeDe = (id: string) => (id.endsWith('-pequenas') ? TEXTOS.regioesPequenas : nomeEstadoAmerica(id, IDIOMA))
 const comNome = (item: Item): Item => ({ ...item, properties: { name: nomeDe(item.id) } })
 const porNome = (a: EstadoAm, b: EstadoAm) => nomeDe(a.id).localeCompare(nomeDe(b.id), IDIOMA)
 
@@ -237,18 +251,21 @@ export function DominioAmerica({ regiao, paises, onVoltar, onEua, inicial }: Dom
     const { pais } = tela
     const comCidades = doPais.map((e) => e.estado).filter((e) => e.cidades.length > 0).sort(porNome)
     const cores: Record<string, string> = {}
-    for (const e of comCidades) cores[e.id] = corDominio(dominioEstado(e.id))
+    const juntas = PEQUENAS.get(pais) ?? []
+    const alvo = (id: string) => (juntas.includes(id) ? idPequenas(pais) : id)
+    for (const e of comCidades) cores[e.id] = corDominio(dominioEstado(alvo(e.id)))
+    const listadas = [...comCidades.filter((e) => !juntas.includes(e.id)).map((e) => e.id), ...(juntas.length ? [idPequenas(pais)] : [])]
     const itens = doPais.filter((e) => e.estado.cidades.length > 0).map((e) => comNome(e.item))
     return (
       <section className="dominio">
         <VoltarTopo onClick={() => setTela({ t: 'pais', pais })} />
         <h2>{TEXTOS.quizCidades}</h2>
         {doPais.length > comCidades.length && <p className="dominio-aviso">{TEXTOS.semCidadesNaFonte(doPais.length - comCidades.length)}</p>}
-        <GeoMap features={itens} contexto={paises.filter((f) => f.id !== pais)} enquadramento="continente" faixaLat={MAPA_INTEIRO} cores={cores} onClique={(id) => setTela({ t: 'niveis', pais, id })} />
+        <GeoMap features={itens} contexto={paises.filter((f) => f.id !== pais)} enquadramento="continente" faixaLat={MAPA_INTEIRO} cores={cores} onClique={(id) => setTela({ t: 'niveis', pais, id: alvo(id) })} />
         <div className="lista-botoes">
-          {comCidades.map((e) => (
-            <button key={e.id} type="button" onClick={() => setTela({ t: 'niveis', pais, id: e.id })}>
-              {nomeDe(e.id)} <small>— {porcento(dominioEstado(e.id))}</small>
+          {listadas.map((id) => (
+            <button key={id} type="button" onClick={() => setTela({ t: 'niveis', pais, id })}>
+              {nomeDe(id)} <small>— {porcento(dominioEstado(id))}</small>
             </button>
           ))}
         </div>
@@ -264,6 +281,9 @@ export function DominioAmerica({ regiao, paises, onVoltar, onEua, inicial }: Dom
     // Níveis acima do total do estado viram o mesmo quiz: mostra só o primeiro deles.
     const opcoes = opcoesNivel(disponiveis).filter((o, i, a) => i === 0 || o.efetivo !== a[i - 1].efetivo)
     const ajustado = opcoes.some((o) => o.ajustado)
+    const juntas = id === idPequenas(pais) ? PEQUENAS.get(pais)! : []
+    // Juntas passando de 50: dá para jogar todas também.
+    if (juntas.length && disponiveis > 50) opcoes.push({ pedido: disponiveis, efetivo: disponiveis, ajustado: false })
     return (
       <section className="dominio">
         <VoltarTopo onClick={() => setTela({ t: 'cidades', pais })} />
@@ -271,11 +291,12 @@ export function DominioAmerica({ regiao, paises, onVoltar, onEua, inicial }: Dom
           {nomeDe(id)} ({nomePais(pais)})
         </h2>
         <p>{TEXTOS.cidadesDisponiveis(disponiveis)}</p>
+        {juntas.length > 0 && <p className="dominio-aviso">{juntas.map(nomeDe).join(', ')}</p>}
         {ajustado && <p className="dominio-aviso">{TEXTOS.avisoAjuste(disponiveis)}</p>}
         <div className="lista-botoes">
           {opcoes.map((o) => (
             <button key={o.pedido} type="button" onClick={() => setTela({ t: 'modo', pais, id, pedido: o.pedido })}>
-              {rotuloNivel(estado.cidades, o.efetivo)} <small>— {progressoTexto(id, o.pedido)}</small>
+              {o.efetivo > 50 ? TEXTOS.todasCidades(o.efetivo) : rotuloNivel(estado.cidades, o.efetivo)} <small>— {progressoTexto(id, o.pedido)}</small>
             </button>
           ))}
         </div>
@@ -312,11 +333,12 @@ export function DominioAmerica({ regiao, paises, onVoltar, onEua, inicial }: Dom
   const { estado, item } = POR_ID.get(id)!
   const cidades = estado.cidades.slice(0, pedido)
   // Cidades de outro alfabeto têm o nome no idioma escolhido, quando a fonte traz; o id continua o do dado.
-  const nomeCidade = (c: CidadeAm) => (NOMES_CIDADES as Record<string, Partial<Record<typeof IDIOMA, string>>>)[`${id}:${c.nome}`]?.[IDIOMA] ?? c.nome
+  const nomeCidade = (c: CidadeAm) => (NOMES_CIDADES as Record<string, Partial<Record<typeof IDIOMA, string>>>)[`${c.u ?? id}:${c.nome}`]?.[IDIOMA] ?? c.nome
   const pontos: Ponto[] = cidades.map((c) => ({ id: c.nome, nome: nomeCidade(c), lon: c.lon, lat: c.lat }))
-  const contorno = [item]
-  const centro = geoCentroid(item)
-  const vizinhos = [...paises.filter((f) => f.id !== pais), ...doPais.filter((e) => e.estado.id !== id).map((e) => e.item)]
+  const juntas = id === idPequenas(pais) ? PEQUENAS.get(pais)! : []
+  const contorno = juntas.length ? juntas.map((j) => POR_ID.get(j)!.item) : [item]
+  const centro = geoCentroid({ type: 'FeatureCollection', features: contorno })
+  const vizinhos = [...paises.filter((f) => f.id !== pais), ...doPais.filter((e) => e.estado.id !== id && !juntas.includes(e.estado.id)).map((e) => e.item)]
   const aoCidade = (nome: string, acertou: boolean) => registrarResposta(`cidade:${id}:${nome}`, acertou)
   const aoFim = (tempoMs: number, acertos: number, completo: boolean, valeTempo: boolean = true, depois: number = 0) => {
     registrarProgresso(id, pedido, { acertos, depois, total: cidades.length, tempoMs, completo: completo && valeTempo })

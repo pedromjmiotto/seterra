@@ -93,6 +93,7 @@ export const pt = {
   semCidadesNaFonte: (n: number) => `Sem cidades na fonte: ${n} (fora deste quiz).`,
   avisoTerritorios: 'Territórios distantes, como a Guiana Francesa, não entram neste modo.',
   todasCidades: (n: number) => `Todas as cidades (${n})`,
+  regioesPequenas: 'Regiões pequenas',
   nCidades: (n: number) => `${n} cidades`,
   dominioInstrucao: 'Escolha um estado. A cor mostra o domínio: cinza sem progresso, amarelo parcial, verde completo.',
   cidadesDisponiveis: (n: number) => `Este estado tem ${n} cidades no dado.`,

@@ -93,6 +93,7 @@ export const en: Textos = {
   semCidadesNaFonte: (n: number) => `No cities in the source: ${n} (left out of this quiz).`,
   avisoTerritorios: 'Distant territories, such as French Guiana, are not part of this mode.',
   todasCidades: (n: number) => `All cities (${n})`,
+  regioesPequenas: 'Small regions',
   nCidades: (n: number) => `${n} cities`,
   dominioInstrucao: 'Choose a state. The colour shows your mastery: grey no progress, yellow partial, green complete.',
   cidadesDisponiveis: (n: number) => `This state has ${n} cities in the data.`,

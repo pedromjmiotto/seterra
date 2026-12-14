@@ -150,3 +150,7 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Chave "Mapa realista" nas Configurações (desligada por padrão): relevo, vegetação, desertos e áreas urbanas.
 - Chaves liga/desliga nas Configurações.
 - Bandeira do Mississippi no quiz de bandeiras de estados.
+
+## 0.36.0
+- 1.034 cidades novas da Wikidata (abaixo de 50: de 505 para 478 unidades).
+- Quiz "Regiões pequenas": unidades com menos de 10 cidades jogam juntas (25 países).
