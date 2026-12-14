@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { aliasesCidades, fracaoDominio, opcoesNivel, variantesCidade, aliasesSemTipo, lerProgresso, registrarProgresso, fracao, porcento } from './dominio'
+import { aliasesCidades, fracaoDominio, opcoesNivel, variantesCidade, aliasesSemTipo, lerProgresso, registrarProgresso, fracao, porcento, faltamParaLiberar, medalha } from './dominio'
 import { indiceNomes, normalizar } from './typeMode'
 
 describe('opcoesNivel', () => {
@@ -57,5 +57,16 @@ describe('porcentagem', () => {
     expect(porcento(fracao({ acertos: 99, depois: 1, total: 100 }))).toBe('99,5%')
     expect(porcento(fracao({ acertos: 47, depois: 3, total: 50 }))).toBe('97%')
     expect(porcento(fracao({ acertos: 2999, depois: 0, total: 3000 }))).toBe('99,9%')
+  })
+})
+
+describe('desbloqueio e medalhas', () => {
+  it('conta os acertos que faltam para os 80%', () => {
+    expect(faltamParaLiberar(null, 10)).toBe(8)
+    expect(faltamParaLiberar({ acertos: 6, depois: 2, total: 10, melhorTempoMs: null }, 10)).toBe(1)
+    expect(faltamParaLiberar({ acertos: 9, total: 10, melhorTempoMs: null }, 10)).toBe(0)
+  })
+  it('dá medalha a partir de 50%, 80% e 100%', () => {
+    expect([0.49, 0.5, 0.8, 1].map(medalha)).toEqual(['', '🥉', '🥈', '🥇'])
   })
 })

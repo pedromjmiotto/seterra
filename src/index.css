@@ -708,3 +708,10 @@ html[data-cor-mapa='cinza'] { --mapa-neutro: #8a8f98; }
 html[data-fonte='dislexia'] {
   --fonte: 'OpenDyslexic', system-ui, sans-serif;
 }
+
+.filtro-falta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}

@@ -114,3 +114,26 @@ export function corDominio(fracao: number): string {
   if (fracao <= 0) return 'var(--dominio-nenhum)'
   return fracao >= 1 ? 'var(--dominio-completo)' : 'var(--dominio-parcial)'
 }
+
+// Desbloqueio do quiz das cidades: fração de acertos no quiz dos estados do país.
+export const LIMITE_DESBLOQUEIO = 0.8
+
+// Quantos acertos de primeira ainda faltam para o desbloqueio.
+export function faltamParaLiberar(p: Progresso | null, total: number): number {
+  const pontos = p ? p.acertos + (p.depois ?? 0) / 2 : 0
+  return Math.max(0, Math.ceil(total * LIMITE_DESBLOQUEIO - pontos - 1e-9))
+}
+
+export function medalha(f: number): string {
+  return f >= 1 ? '🥇' : f >= 0.8 ? '🥈' : f >= 0.5 ? '🥉' : ''
+}
+
+// Países de uma unidade só: não têm quiz dos estados e não entram na média da região.
+const SEM_QUIZ_ESTADOS = ['EH', 'KI', 'MC']
+
+// Domínio de uma região: média do quiz dos estados dos países dela.
+export function dominioRegiao(paises: string[]): number {
+  const lista = paises.filter((a) => !SEM_QUIZ_ESTADOS.includes(a))
+  const soma = lista.reduce((s, a) => s + fracaoDominio([lerProgresso(`estados:${a}`, 0)].flatMap((p) => p ?? [])), 0)
+  return lista.length ? soma / lista.length : 0
+}

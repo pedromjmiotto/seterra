@@ -30,6 +30,8 @@ import { SIGLAS_EUA } from './data/siglasEua'
 import { nomeEstadoAmerica } from './data/nomesEstadosAmerica'
 import { nomeDoPais } from './data/nomesPaises'
 import NOMES_AMERICA from './data/estadosAmericaPaises.json'
+import countries from 'i18n-iso-countries'
+import { dominioRegiao, porcento } from './game/dominio'
 import { podeSair } from './components/voltaAndroid'
 import { registrarPartida } from './game/estatisticas'
 import { Estatisticas } from './estatisticas/Estatisticas'
@@ -122,8 +124,21 @@ function tituloEstatistica(id: string, idioma: Idioma): string {
   if (!id.startsWith('dom:')) return infoQuiz(id).titulo
   const [, tipo, lugar] = id.split(':')
   if (tipo === 'eua') return `${TEXTOS.dominioEua} · ${lugar in ESTADOS_EN ? nomeEstado(lugar, idioma) : lugar}`
-  if (tipo === 'am') return `${TEXTOS.modoDominio} · ${nomeEstadoAmerica(lugar, idioma)}`
+  if (tipo === 'am') {
+    // O começo do id diz o país: "BRA-1311" ou "ES-R-...".
+    const prefixo = lugar.split('-')[0]
+    const a2 = prefixo.length === 3 ? countries.alpha3ToAlpha2(prefixo) : prefixo
+    const estado = lugar.endsWith('-pequenas') ? TEXTOS.regioesPequenas : nomeEstadoAmerica(lugar, idioma)
+    const pais = a2 && (NOMES_AMERICA as Record<string, string>)[a2]
+    return pais ? `${nomeDoPais(a2, pais, idioma)} · ${estado}` : `${TEXTOS.modoDominio} · ${estado}`
+  }
   return `${TEXTOS.quizEstados} · ${nomeDoPais(lugar, lugar === 'US' ? 'Estados Unidos' : ((NOMES_AMERICA as Record<string, string>)[lugar] ?? lugar), idioma)}`
+}
+
+// Nome do botão com a porcentagem de domínio da região.
+function comDominio(nome: string, continente: string): string {
+  const paises = CONTINENTES.find((c) => c.nome === continente)?.quiz.itens ?? []
+  return `${nome} — ${porcento(dominioRegiao(paises.filter((a) => a in NOMES_AMERICA || a === 'US')))}`
 }
 
 const CORES_MAPA: Config['corMapa'][] = ['padrao', 'bege', 'cinza']
@@ -340,12 +355,12 @@ function Jogo() {
             </div>
           ) : (
             <div className="lista-botoes">
-              {botao(TEXTOS.dominioAmerica, () => setTela({ tipo: 'dominioAmerica', regiao: 'Américas' }), '🌎')}
-              {botao(TEXTOS.dominioEuropa, () => setTela({ tipo: 'dominioAmerica', regiao: 'Europa' }), '🌍')}
-              {botao(TEXTOS.dominioAfrica, () => setTela({ tipo: 'dominioAmerica', regiao: 'África' }), '🌍')}
-              {botao(TEXTOS.dominioAsia, () => setTela({ tipo: 'dominioAmerica', regiao: 'Ásia' }), '🌏')}
-              {botao(TEXTOS.dominioOceania, () => setTela({ tipo: 'dominioAmerica', regiao: 'Oceania' }), '🌏')}
-              {botao(TEXTOS.dominioEua, () => setTela({ tipo: 'dominio' }), iconeQuiz('dominio'))}
+              {botao(comDominio(TEXTOS.dominioAmerica, 'Américas'), () => setTela({ tipo: 'dominioAmerica', regiao: 'Américas' }), '🌎')}
+              {botao(comDominio(TEXTOS.dominioEuropa, 'Europa'), () => setTela({ tipo: 'dominioAmerica', regiao: 'Europa' }), '🌍')}
+              {botao(comDominio(TEXTOS.dominioAfrica, 'África'), () => setTela({ tipo: 'dominioAmerica', regiao: 'África' }), '🌍')}
+              {botao(comDominio(TEXTOS.dominioAsia, 'Ásia'), () => setTela({ tipo: 'dominioAmerica', regiao: 'Ásia' }), '🌏')}
+              {botao(comDominio(TEXTOS.dominioOceania, 'Oceania'), () => setTela({ tipo: 'dominioAmerica', regiao: 'Oceania' }), '🌏')}
+              {botao(`${TEXTOS.dominioEua} — ${porcento(dominioRegiao(['US']))}`, () => setTela({ tipo: 'dominio' }), iconeQuiz('dominio'))}
             </div>
           )}
         </>

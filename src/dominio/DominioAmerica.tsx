@@ -1,3 +1,4 @@
+import { salvar } from '../game/salvar'
 import { geoCentroid } from 'd3-geo'
 import { useEffect, useState } from 'react'
 import { CabecalhoTela } from '../components/Cabecalho'
@@ -11,7 +12,7 @@ import type { Item } from '../data/geo'
 import { nomeDoPais } from '../data/nomesPaises'
 import { nomeEstadoAmerica } from '../data/nomesEstadosAmerica'
 import { ClickGame } from '../game/ClickGame'
-import { aliasesCidades, aliasesSemTipo, corDominio, dominioEstado, lerProgresso, fracao, opcoesNivel, porcento, placarTexto, registrarProgresso } from '../game/dominio'
+import { aliasesCidades, aliasesSemTipo, corDominio, dominioEstado, lerProgresso, fracao, opcoesNivel, porcento, placarTexto, registrarProgresso, faltamParaLiberar, medalha, LIMITE_DESBLOQUEIO } from '../game/dominio'
 import { registrarResposta } from '../game/leitner'
 import { MiniMapa } from '../components/MiniMapa'
 import { juntarPequenas } from '../game/pequenas'
@@ -49,9 +50,6 @@ const MAPA_INTEIRO: [number, number] = [-90, 90]
 // Europa: abre no continente, sem a Sibéria e as ilhas árticas esticarem o mapa.
 const FAIXA_EUROPA: [number, number] = [34, 71]
 const CONTINENTE = new Map(MUNDO.flatMap((c) => c.subregioes.flatMap((s) => s.paises.map((p) => [p.alpha2, c.continente] as const))))
-
-// Desbloqueio do quiz das cidades: fração de acertos no quiz dos estados do país.
-const LIMITE_DESBLOQUEIO = 0.8
 
 interface Carregado {
   estado: EstadoAm
@@ -126,7 +124,7 @@ interface DominioAmericaProps {
 
 // "Maiores" só quando todas as do nível têm população na fonte.
 function rotuloNivel(cidades: CidadeAm[], n: number): string {
-  if (n < 10 && n === cidades.length) return TEXTOS.todasCidades(n)
+  if (n < 50 && n === cidades.length) return TEXTOS.todasCidades(n)
   return cidades.slice(0, n).every((c) => c.pop > 0) ? TEXTOS.nivelCidades(n) : TEXTOS.nCidades(n)
 }
 
@@ -146,6 +144,16 @@ export function DominioAmerica({ regiao, paises, onVoltar, onEua, inicial }: Dom
   const [, setVersao] = useState(0)
   const paisAberto = tela.t === 'paises' ? null : tela.pais
   const [falhou, setFalhou] = useState(false)
+  const [soFalta, setSoFalta] = useState(false)
+  const chaveUltimo = `seterra:ultimoPais:${regiao}`
+  useEffect(() => {
+    if (paisAberto) salvar(chaveUltimo, paisAberto)
+  }, [paisAberto, chaveUltimo])
+  const filtro = (
+    <label className="filtro-falta">
+      <input type="checkbox" className="chave" checked={soFalta} onChange={(e) => setSoFalta(e.target.checked)} /> {TEXTOS.soFalta}
+    </label>
+  )
   useEffect(() => {
     if (paisAberto && !POR_PAIS.has(paisAberto)) carregarPais(paisAberto).then(() => setVersao((v) => v + 1), () => setFalhou(true))
   }, [paisAberto])
@@ -166,21 +174,30 @@ export function DominioAmerica({ regiao, paises, onVoltar, onEua, inicial }: Dom
     const cores: Record<string, string> = {}
     for (const f of clicaveis) cores[f.id] = corDominio(fracaoEstados(f.id))
     const abrir = (pais: string) => (pais === 'US' ? onEua() : setTela({ t: 'pais', pais }))
+    const ultimo = localStorage.getItem(chaveUltimo)
+    // ✅ estados completos; 🏙️ cidades completas.
+    const selos = (p: string) => `${fracaoEstados(p) >= 1 ? ' ✅' : ''}${localStorage.getItem(`seterra:cidadesCompletas:${p}`) === '1' ? ' 🏙️' : ''}`
     return (
       <section className="dominio">
         <CabecalhoTela titulo={TELAS[regiao].titulo()} icone={TELAS[regiao].icone} onVoltar={onVoltar} />
         <p>{TEXTOS.dominioInstrucaoPais}</p>
         {regiao === 'Europa' && <p className="dominio-aviso">{TEXTOS.avisoTerritorios}</p>}
         <GeoMap features={clicaveis} contexto={paises.filter((f) => !clicaveis.includes(f))} enquadramento="continente" faixaLat={regiao === 'Europa' ? FAIXA_EUROPA : MAPA_INTEIRO} cores={cores} onClique={abrir} />
+        {ultimo && daRegiao.includes(ultimo) && (
+          <button type="button" onClick={() => abrir(ultimo)}>
+            {TEXTOS.continuarPais(nomePais(ultimo))}
+          </button>
+        )}
+        {filtro}
         <div className="grade-opcoes grade-paises">
-          {comEua && (
+          {comEua && !(soFalta && fracaoEua >= 1) && (
             <button type="button" onClick={onEua}>
               {nomeDoPais('US', 'Estados Unidos')} <small>— {porcento(fracaoEua)}</small>
             </button>
           )}
-          {paisesOrdenados.map((a) => (
+          {paisesOrdenados.filter((a) => !soFalta || fracaoEstados(a) < 1).map((a) => (
             <button key={a} type="button" onClick={() => setTela({ t: 'pais', pais: a })}>
-              {nomePais(a)} <small>— {porcento(fracaoEstados(a))}</small>
+              {nomePais(a)} <small>— {porcento(fracaoEstados(a))}{selos(a)}</small>
             </button>
           ))}
         </div>
@@ -217,7 +234,23 @@ export function DominioAmerica({ regiao, paises, onVoltar, onEua, inicial }: Dom
             {TEXTOS.quizCidades}
           </button>
         </div>
-        {!libera && <p className="dominio-aviso">{TEXTOS.desbloqueioCidades}</p>}
+        {!libera && (
+          <p className="dominio-aviso">
+            {TEXTOS.desbloqueioCidades} {TEXTOS.faltamAcertos(faltamParaLiberar(lerProgresso(chavePais(pais), 0), doPais.length))}
+          </p>
+        )}
+        <button
+          type="button"
+          onClick={() => {
+            if (!confirm(TEXTOS.reiniciarPaisConfirma(nomePais(pais)))) return
+            const ids = [chavePais(pais), idPequenas(pais), ...doPais.map((e) => e.estado.id)]
+            for (const k of Object.keys(localStorage)) if (ids.some((i) => k.startsWith(`seterra:dominio:${i}:`))) localStorage.removeItem(k)
+            localStorage.removeItem(`seterra:cidadesCompletas:${pais}`)
+            setVersao((v) => v + 1)
+          }}
+        >
+          {TEXTOS.reiniciarPais}
+        </button>
         {rodape}
       </section>
     )
@@ -258,14 +291,17 @@ export function DominioAmerica({ regiao, paises, onVoltar, onEua, inicial }: Dom
     for (const e of comCidades) cores[e.id] = corDominio(dominioEstado(alvo(e.id)))
     const listadas = [...comCidades.filter((e) => !juntas.includes(e.id)).map((e) => e.id), ...(juntas.length ? [idPequenas(pais)] : [])]
     const itens = doPais.filter((e) => e.estado.cidades.length > 0).map((e) => comNome(e.item))
+    const semCidades = doPais.filter((e) => e.estado.cidades.length === 0).map((e) => nomeDe(e.estado.id))
+    if (listadas.length > 0 && listadas.every((id) => dominioEstado(id) >= 1)) salvar(`seterra:cidadesCompletas:${pais}`, '1')
     return (
       <section className="dominio">
         <VoltarTopo onClick={() => setTela({ t: 'pais', pais })} />
         <h2>{TEXTOS.quizCidades}</h2>
-        {doPais.length > comCidades.length && <p className="dominio-aviso">{TEXTOS.semCidadesNaFonte(doPais.length - comCidades.length)}</p>}
+        {doPais.length > comCidades.length && <p className="dominio-aviso">{TEXTOS.semCidadesNaFonte(semCidades.length)} {semCidades.join(', ')}</p>}
+        {filtro}
         <GeoMap features={itens} contexto={paises.filter((f) => f.id !== pais)} enquadramento="continente" faixaLat={MAPA_INTEIRO} cores={cores} onClique={(id) => setTela({ t: 'niveis', pais, id: alvo(id) })} />
         <div className="lista-botoes">
-          {listadas.map((id) => (
+          {listadas.filter((id) => !soFalta || dominioEstado(id) < 1).map((id) => (
             <button key={id} type="button" onClick={() => setTela({ t: 'niveis', pais, id })}>
               {nomeDe(id)} <small>— {porcento(dominioEstado(id))}</small>
             </button>
@@ -298,7 +334,7 @@ export function DominioAmerica({ regiao, paises, onVoltar, onEua, inicial }: Dom
         <div className="lista-botoes">
           {opcoes.map((o) => (
             <button key={o.pedido} type="button" onClick={() => setTela({ t: 'modo', pais, id, pedido: o.pedido })}>
-              {o.efetivo > 50 ? TEXTOS.todasCidades(o.efetivo) : rotuloNivel(estado.cidades, o.efetivo)} <small>— {progressoTexto(id, o.pedido)}</small>
+              {o.efetivo > 50 ? TEXTOS.todasCidades(o.efetivo) : rotuloNivel(estado.cidades, o.efetivo)} <small>— {progressoTexto(id, o.pedido)} {medalha(fracao(lerProgresso(id, o.pedido) ?? { acertos: 0, total: 0 }))}</small>
             </button>
           ))}
         </div>

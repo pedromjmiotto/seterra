@@ -225,3 +225,8 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Nome escondido aparece ao tocar na bolinha respondida (131).
 - Escala de distância no mapa (132).
 - Mini-mapa nos quizzes de dentro de um país (133).
+
+## 0.49.0
+- Porcentagem de domínio no menu, selos por país, quantos acertos faltam, filtro "Só o que falta" e "Continuar" no último país (141-143, 146, 147).
+- Medalhas por nível, "Todas as cidades" abaixo de 50, nomes dos estados sem cidades, reiniciar o progresso de um país (153-156).
+- Estatísticas mostram o país junto do estado (151).
