@@ -250,3 +250,6 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 
 ## 0.54.0 (2026-12-14)
 - Itens 144 e 145: países com 20 estados ou mais têm grupos de 10 a 15, com quizzes próprios; 80% no quiz dos estados de um grupo libera as cidades dele. 6 capitais que faltavam, com Juneau.
+
+## 0.54.1 (2026-12-14)
+- Grupos mostram o que já foi feito no quiz do país inteiro; países dos quizzes em português do Brasil (Polônia, Romênia, Vietnã...).

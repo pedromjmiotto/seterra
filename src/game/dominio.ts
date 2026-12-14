@@ -163,10 +163,14 @@ function feitoQuiz(quiz: string, modo: string, pesos: number[]): number {
   return Math.max(feito(chaveModo(quiz, modo)), porGrupos)
 }
 
+// Quem fez o quiz do país inteiro já fez o de cada grupo: vale o melhor dos dois.
+export const fracaoNoGrupo = (quiz: string, modo: string, grupo?: number) =>
+  Math.max(feito(chaveModo(quiz, modo)), feito(chaveModo(chaveGrupo(quiz, grupo), modo)))
+
 // Domínio de um grupo: média dos quizzes dos estados e das capitais, nos dois modos.
 export function fracaoGrupo(pais: string, grupo: number): number {
   const quizzes = [`estados:${pais}`, ...((PARTES as Partes)[pais]?.gruposCapitais?.[grupo] ? [`capitais:${pais}`] : [])]
-  return media(quizzes.flatMap((q) => ['clicar', 'digitar'].map((m) => feito(chaveModo(chaveGrupo(q, grupo), m)))))
+  return media(quizzes.flatMap((q) => ['clicar', 'digitar'].map((m) => fracaoNoGrupo(q, m, grupo))))
 }
 
 export const fracaoCidades = (pais: string) => media(((PARTES as Partes)[pais]?.cidades ?? []).map(dominioEstado))

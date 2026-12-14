@@ -5,6 +5,7 @@ import { geoArea } from 'd3-geo'
 import type { Feature, FeatureCollection, Geometry } from 'geojson'
 import type { GeometryCollection, Topology } from 'topojson-specification'
 import estadosEn from './estadosEua.json'
+import MUNDO from './world.json'
 import { countries } from './nomesPaises'
 import type { Idioma } from '../i18n/idiomas'
 
@@ -16,6 +17,11 @@ export interface Item extends Feature<Geometry, { name: string; local?: string }
 const NOME_PARA_ID: Record<string, string> = { Kosovo: 'XK' }
 
 // Nome oficial em inglês dos 50 estados (Census).
+// Nomes no português do Brasil (world.json); o pacote de idiomas usa a grafia de Portugal ("Polónia").
+const NOMES_BR = new Map(MUNDO.flatMap((c) => c.subregioes.flatMap((s) => s.paises.map((p) => [p.alpha2, p.nome] as const))))
+// A fonte traz "Ilha Formosa".
+NOMES_BR.set('TW', 'Taiwan')
+
 export const ESTADOS_EN: Record<string, string> = estadosEn
 
 // Nomes em espanhol (conhecimento do modelo, não há fonte no projeto; marcados para revisão em DATA_SOURCES.md).
@@ -111,7 +117,7 @@ export async function carregarPaises(idioma: Idioma): Promise<Item[]> {
       type: 'Feature',
       id,
       geometry: f.geometry,
-      properties: { name: (idioma === 'pt' ? undefined : countries.getName(id, idioma)) ?? countries.getName(id, 'pt') ?? nome, local: (nomesLocais as Record<string, { nome: string }>)[id]?.nome },
+      properties: { name: (idioma === 'pt' ? NOMES_BR.get(id) : countries.getName(id, idioma)) ?? countries.getName(id, 'pt') ?? nome, local: (nomesLocais as Record<string, { nome: string }>)[id]?.nome },
     }
     const atual = porId.get(id)
     if (!atual || geoArea(item) > geoArea(atual)) porId.set(id, item)

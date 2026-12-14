@@ -13,7 +13,7 @@ import { SIGLAS_EUA } from '../data/siglasEua'
 import { nomeDoPais } from '../data/nomesPaises'
 import { nomeEstadoAmerica } from '../data/nomesEstadosAmerica'
 import { ClickGame } from '../game/ClickGame'
-import { aliasesCidades, aliasesSemTipo, corDominio, dominioEstado, lerProgresso, fracao, opcoesNivel, porcento, placarTexto, registrarProgresso, faltamParaLiberar, medalha, chaveModo, chaveGrupo, gruposDe, cidadesLiberadas, fracaoGrupo, progressoEstados, fracaoPais, fracaoCidades } from '../game/dominio'
+import { aliasesCidades, aliasesSemTipo, corDominio, dominioEstado, lerProgresso, fracao, opcoesNivel, porcento, registrarProgresso, faltamParaLiberar, medalha, chaveModo, chaveGrupo, gruposDe, cidadesLiberadas, fracaoGrupo, fracaoNoGrupo, progressoEstados, fracaoPais, fracaoCidades } from '../game/dominio'
 import { registrarResposta } from '../game/leitner'
 import { apagarDadosPais } from '../game/apagarPais'
 import { ApagarDados } from './ApagarDados'
@@ -253,12 +253,12 @@ export function DominioAmerica({ regiao, paises, onVoltar, inicial }: DominioAme
         <div className="lista-botoes">
           {(doGrupo.length < 2 ? [] : (['clicar', 'digitar'] as const)).map((modo) => (
             <button key={modo} type="button" onClick={() => setTela({ t: 'quizEstados', pais, modo, ...noGrupo })}>
-              {TEXTOS.quizEstados(termo)} · {modo === 'clicar' ? TEXTOS.modoClicar : TEXTOS.modoDigitar} <small>{placarTexto(chaveModo(chaveGrupo(chavePais(pais), grupo), modo))}</small>
+              {TEXTOS.quizEstados(termo)} · {modo === 'clicar' ? TEXTOS.modoClicar : TEXTOS.modoDigitar} <small>— {porcento(fracaoNoGrupo(chavePais(pais), modo, grupo))}</small>
             </button>
           ))}
           {(comCapitais.length < 2 ? [] : (['clicar', 'digitar'] as const)).map((modo) => (
             <button key={`c-${modo}`} type="button" onClick={() => setTela({ t: 'quizEstados', pais, modo, capitais: true, ...noGrupo })}>
-              {TEXTOS.quizCapitais(termo)} · {modo === 'clicar' ? TEXTOS.modoClicar : TEXTOS.modoDigitar} <small>{placarTexto(chaveModo(chaveGrupo(`capitais:${pais}`, grupo), modo))}</small>
+              {TEXTOS.quizCapitais(termo)} · {modo === 'clicar' ? TEXTOS.modoClicar : TEXTOS.modoDigitar} <small>— {porcento(fracaoNoGrupo(`capitais:${pais}`, modo, grupo))}</small>
             </button>
           ))}
           {grupo === undefined && (
