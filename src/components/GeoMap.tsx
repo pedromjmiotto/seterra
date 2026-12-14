@@ -1,10 +1,10 @@
-import { Fragment, memo, useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
+import { memo, useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
 import { geoPath } from 'd3-geo'
 import { select } from 'd3-selection'
 import { zoom, zoomIdentity, zoomTransform, type ZoomBehavior } from 'd3-zoom'
 import type { Item } from '../data/geo'
 import { TEXTOS } from '../textos'
-import { ajustarVolta, ALTURA, ampliar, enquadrarMapa, FIPS_HAVAI, LARGURA, LUPA_MAXIMA, maiorParte, separarMiudos, TAMANHO_AMPLIADO, TAMANHO_PEQUENO } from './mapaGeometria'
+import { ajustarVolta, ALTURA, enquadrarMapa, FIPS_HAVAI, LARGURA, LUPA_MAXIMA, maiorParte, TAMANHO_AMPLIADO, TAMANHO_PEQUENO } from './mapaGeometria'
 import { geometriasLeves } from './mapaLeve'
 import { gerarRelevo, type Relevo } from './relevo'
 import { arrumarRotulos, pontosSob } from './rotulos'
@@ -123,25 +123,22 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
       // Os aumentados pela lupa vão por último, para ficarem por cima dos vizinhos.
       regioes: features.map((f) => {
         const caminhoDe = desenho(f.id)
-        const [[a0, b0], [a1, b1]] = caminhoDe.bounds(maiorParte(f))
+        const [[a0, b0], [a1, b1]] = caminhoDe.bounds(f)
         const tamanho = Math.max(a1 - a0, b1 - b0)
-        if (lupa && tamanho > 0 && tamanho < TAMANHO_PEQUENO * escala) {
+        // País inteiro pequeno (ilha, microestado): fino, e a lupa aumenta ele no próprio lugar, com a forma preservada.
+        const miudo = tamanho > 0 && tamanho < TAMANHO_PEQUENO * escala
+        if (lupa && miudo) {
           const fator = Math.min(LUPA_MAXIMA, (TAMANHO_AMPLIADO * escala) / tamanho)
-          // Cada ilha cresce no próprio lugar.
-          const partes = f.geometry.type === 'MultiPolygon' ? f.geometry.coordinates.map((coordinates) => ({ type: 'Polygon' as const, coordinates })) : [f.geometry]
-          const d = partes.map((g) => ampliar(caminhoDe(g) ?? '', caminhoDe.centroid(g), fator)).join('')
-          return { id: f.id, d, dLeve: d, ampliado: true }
+          const cx = (a0 + a1) / 2
+          const cy = (b0 + b1) / 2
+          const tf = `translate(${cx} ${cy}) scale(${fator.toFixed(3)}) translate(${-cx} ${-cy})`
+          const d = caminhoDe(f) ?? ''
+          return { id: f.id, d, dLeve: d, tf, miudo, ampliado: true }
         }
         const d = caminhoDe(f) ?? ''
         // Só no mundo: contorno leve no zoom baixo; sem versão leve, fica o detalhado.
         const leve = enquadramento === 'mundo' ? geometriasLeves().get(f.id) : undefined
-        return { id: f.id, d, dLeve: leve ? (caminho({ ...f, geometry: leve }) ?? d) : d, ampliado: false }
-      }).sort((a, b) => Number(a.ampliado) - Number(b.ampliado)).map((r) => {
-        // Aumentado pela lupa continua sendo pequeno: traço fino em tudo.
-        const limite = r.ampliado ? Infinity : 16 * escala
-        const [d, miudo] = separarMiudos(r.d, limite)
-        const [dLeve, miudoLeve] = separarMiudos(r.dLeve, limite)
-        return { ...r, d, miudo, dLeve, miudoLeve }
+        return { id: f.id, d, dLeve: leve ? (caminho({ ...f, geometry: leve }) ?? d) : d, tf: undefined, miudo, ampliado: false }
       }),
       alvos,
       faixaV,
@@ -363,8 +360,14 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
         {relevo && (
           // Recorte pela terra: o mar continua liso.
           <clipPath id={recorte}>
-            {[...contextoPath, ...regioes.filter((r) => r.id !== FIPS_HAVAI).map((r) => r.d + r.miudo), ...contornoPath.map((c) => c.d)].map((d, i) => (
-              <path key={i} d={d} />
+            {contextoPath.map((d, i) => (
+              <path key={`k-${i}`} d={d} />
+            ))}
+            {regioes.filter((r) => r.id !== FIPS_HAVAI).map((r) => (
+              <path key={`r-${r.id}`} d={r.d} transform={r.tf} />
+            ))}
+            {contornoPath.map((c) => (
+              <path key={`c-${c.id}`} d={c.d} />
             ))}
           </clipPath>
         )}
@@ -379,10 +382,7 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
               ))}
               {quadro && <rect x={quadro[0]} y={quadro[1]} width={quadro[2]} height={quadro[3]} className="quadro" onClick={regioes.some((r) => r.id === FIPS_HAVAI) ? () => clicar(FIPS_HAVAI) : undefined} />}
               {regioes.map((r, n) => (
-                <Fragment key={r.id}>
-                  <path {...teclado(r.id, n, j === 0)} data-id={r.id} d={leve ? r.dLeve : r.d} style={cores?.[r.id] ? { fill: cores[r.id] } : undefined} className={`regiao ${r.id === FIPS_HAVAI ? 'sem-relevo' : ''} ${classe(r.id)}`} onClick={() => clicar(r.id)} />
-                  <path data-id={r.id} d={leve ? r.miudoLeve : r.miudo} style={cores?.[r.id] ? { fill: cores[r.id] } : undefined} className={`regiao miudo ${r.id === FIPS_HAVAI ? 'sem-relevo' : ''} ${classe(r.id)}`} onClick={() => clicar(r.id)} />
-                </Fragment>
+                <path key={r.id} {...teclado(r.id, n, j === 0)} data-id={r.id} d={leve ? r.dLeve : r.d} transform={r.tf} style={cores?.[r.id] ? { fill: cores[r.id] } : undefined} className={`regiao ${r.miudo ? 'miudo' : ''} ${r.id === FIPS_HAVAI ? 'sem-relevo' : ''} ${classe(r.id)}`} onClick={() => clicar(r.id)} />
               ))}
               {contornoPath.map((c) => (
                 <path key={`c-${c.id}`} d={c.d} className="contorno" />

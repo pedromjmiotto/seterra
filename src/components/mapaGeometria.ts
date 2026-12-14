@@ -120,21 +120,4 @@ export const TAMANHO_PEQUENO = 10
 export const TAMANHO_AMPLIADO = 22
 export const LUPA_MAXIMA = 14
 
-// Aumenta um caminho "M x,y L x,y Z" em volta de um centro: mesma forma, maior.
-export function ampliar(d: string, [cx, cy]: [number, number], f: number): string {
-  return d.replace(/(-?[\d.]+(?:e-?\d+)?),(-?[\d.]+(?:e-?\d+)?)/g, (_, x, y) => `${(cx + (Number(x) - cx) * f).toFixed(3)},${(cy + (Number(y) - cy) * f).toFixed(3)}`)
-}
 
-// Separa os anéis miúdos (maior lado menor que o limite): o traço deles é mais fino.
-export function separarMiudos(d: string, limite: number): [string, string] {
-  let grandes = ''
-  let miudos = ''
-  for (const anel of d.split(/(?<=Z)/)) {
-    const v = [...anel.matchAll(/(-?[\d.]+(?:e-?\d+)?),(-?[\d.]+(?:e-?\d+)?)/g)]
-    const xs = v.map((m) => Number(m[1]))
-    const ys = v.map((m) => Number(m[2]))
-    if (Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)) < limite) miudos += anel
-    else grandes += anel
-  }
-  return [grandes, miudos]
-}

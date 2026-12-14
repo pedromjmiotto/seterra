@@ -166,3 +166,6 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 
 ## 0.39.0
 - O app procura atualização também ao voltar para ele.
+
+## 0.40.0
+- Corrigido: países pequenos aumentados pela lupa mantêm a forma (sem partes soltas, linhas cruzadas nem áreas vazias); traço igual para todos os países do mesmo tamanho.
