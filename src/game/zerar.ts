@@ -1,5 +1,5 @@
 // Zera recordes (tempo e contrarrelógio) e estatísticas de um só quiz. Não mexe nos outros quizzes.
-const PREFIXOS = (quizId: string) => [`seterra:recorde:${quizId}:`, `seterra:relogio:${quizId}:`]
+const PREFIXOS = (quizId: string) => [`seterra:recorde:${quizId}:`, `seterra:relogio:${quizId}:`, `seterra:hist:${quizId}:`]
 const ESTATISTICAS = 'seterra:estatisticas'
 
 export function zerarQuiz(quizId: string, armazenamento: Storage = localStorage): void {

@@ -22,6 +22,8 @@ import MUNDO from './data/world.json'
 import { ClickGame } from './game/ClickGame'
 import { TypeGame } from './game/TypeGame'
 import { lerContrarrelogio, lerRecorde, registrarContrarrelogio, registrarRecorde, type Modo } from './game/recordes'
+import { lerUsuarios, registrarHistorico, trocarUsuario, type Usuarios } from './game/usuarios'
+import { Historico, PrimeiroNome, TelaUsuarios } from './usuarios/Usuarios'
 import { registrarResposta } from './game/leitner'
 import { diasFeitos, sequenciaAtual } from './game/diario'
 import { exportarProgresso, importarProgresso } from './game/backup'
@@ -66,6 +68,7 @@ type Tela =
   | { tipo: 'treino' }
   | { tipo: 'configuracoes' }
   | { tipo: 'zerar' }
+  | { tipo: 'usuarios' }
   | { tipo: 'bandeiras' }
   | { tipo: 'capitais' }
   | { tipo: 'estudo' }
@@ -177,6 +180,8 @@ export default function App() {
 function Jogo() {
   const [dados, setDados] = useState<Dados>({})
   const [erro, setErro] = useState(false)
+  const [usuarios, setUsuarios] = useState<Usuarios>(lerUsuarios)
+  const atualizarUsuarios = () => setUsuarios(lerUsuarios())
   const [tela, setTela] = useState<Tela>({ tipo: 'inicio' })
   useVoltaAndroid(tela, setTela)
   const [config, setConfig] = useState<Config>(lerConfig)
@@ -210,6 +215,8 @@ function Jogo() {
         <button type="button" onClick={() => location.reload()}>{TEXTOS.tentarDeNovo}</button>
       </div>
     )
+  // Primeira abertura: sem nome salvo, o app pede o nome antes de qualquer tela.
+  if (usuarios.lista.length === 0) return <div className="app"><PrimeiroNome onFeito={atualizarUsuarios} /></div>
   if (necessarios(tela).some((k) => !dados[k])) return <p className="app">{TEXTOS.carregando}</p>
 
   const mudarConfig = (c: Config) => {
@@ -326,6 +333,7 @@ function Jogo() {
               <Ajuste rotulo={TEXTOS.estatisticas} onClick={() => setTela({ tipo: 'estatisticas' })} />
               <Ajuste rotulo={TEXTOS.exportar} onClick={baixarProgresso} />
               <Ajuste rotulo={TEXTOS.exportarEstatisticas} onClick={baixarEstatisticas} />
+              <Ajuste rotulo={TEXTOS.usuarios} valor={usuarios.lista[usuarios.atual]} onClick={() => setTela({ tipo: 'usuarios' })} />
               <Ajuste rotulo={TEXTOS.zerarQuiz} onClick={() => setTela({ tipo: 'zerar' })} />
               <Ajuste rotulo={TEXTOS.importar}>
                 <input type="file" accept="application/json,.json" className="ajuste-arquivo" onChange={(e) => {
@@ -407,6 +415,7 @@ function Jogo() {
 
       {tela.tipo === 'estatisticas' && <Estatisticas tituloDe={(id) => tituloEstatistica(id, idioma)} onVoltar={() => setTela({ tipo: 'configuracoes' })} />}
 
+      {tela.tipo === 'usuarios' && <TelaUsuarios usuarios={usuarios} onMudar={atualizarUsuarios} onVoltar={() => setTela({ tipo: 'configuracoes' })} />}
       {tela.tipo === 'sobre' && <Sobre onVoltar={() => setTela({ tipo: 'configuracoes' })} />}
 
       {tela.tipo === 'codigos' && <Codigos onVoltar={() => setTela({ tipo: 'configuracoes' })} />}
@@ -444,6 +453,11 @@ function Jogo() {
       {tela.tipo === 'modo' && (
         <>
           <CabecalhoTela titulo={infoQuiz(tela.quizId).titulo} icone={iconeQuiz(tela.quizId === 'cont:Europa' ? 'europa' : tela.quizId === 'cont:Américas' ? 'america' : tela.quizId)} onVoltar={() => setTela(tela.pai)} />
+          {usuarios.lista.length > 1 && (
+            <button type="button" className="jogando-como" onClick={() => { trocarUsuario((usuarios.atual + 1) % usuarios.lista.length); atualizarUsuarios() }}>
+              {TEXTOS.jogandoComo}: {usuarios.lista[usuarios.atual]}
+            </button>
+          )}
           <p>{TEXTOS.dificuldade}</p>
           <div className="lista-botoes">
             {DIFICULDADES.map((d) => (
@@ -470,6 +484,7 @@ function Jogo() {
               <small> — {TEXTOS.recorde}: {lerContrarrelogio(tela.quizId, dificuldade)}</small>
             </button>
           </div>
+          <Historico quizId={tela.quizId} dificuldade={dificuldade} usuarios={usuarios} />
         </>
       )}
 
@@ -488,10 +503,14 @@ function Jogo() {
         const aoFim = (ms: number, acertos: number, completo: boolean, valeTempo = true) => {
           if (tela.modo === 'relogio') {
             registrarContrarrelogio(tela.quizId, dificuldade, acertos)
+            if (acertos > 0) registrarHistorico(tela.quizId, 'relogio', dificuldade, acertos)
             setVersaoRecordes((v) => v + 1)
             return
           }
-          if (completo && valeTempo) registrarRecorde(tela.quizId, tela.modo, ms, dificuldade)
+          if (completo && valeTempo) {
+            registrarRecorde(tela.quizId, tela.modo, ms, dificuldade)
+            registrarHistorico(tela.quizId, tela.modo, dificuldade, ms)
+          }
           registrarPartida(tela.quizId, tela.modo, { tempoMs: ms, acertos, total, completo, valeTempo })
           setVersaoRecordes((v) => v + 1)
         }

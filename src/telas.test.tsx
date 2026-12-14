@@ -24,6 +24,8 @@ let tela: HTMLElement
 
 beforeEach(async () => {
   localStorage.clear()
+  // Usuário já cadastrado: os testes começam depois da primeira abertura.
+  localStorage.setItem('seterra:usuarios', JSON.stringify({ lista: ['Teste'], atual: 0 }))
   tela = document.body.appendChild(document.createElement('div'))
   raiz = createRoot(tela)
   await act(async () => raiz.render(<App />))
@@ -111,4 +113,12 @@ describe('telas', { timeout: 30_000 }, () => {
     await tocar('Sobre')
     await ver('GeoNames')
   })
+})
+
+it('primeira abertura pede o nome antes de qualquer tela', async () => {
+  localStorage.removeItem('seterra:usuarios')
+  await act(async () => raiz.unmount())
+  raiz = createRoot(tela)
+  await act(async () => raiz.render(<App />))
+  expect(tela.textContent).toContain('Qual é o seu nome?')
 })

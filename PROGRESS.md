@@ -268,3 +268,6 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 
 ## 0.58.0 (2026-12-14)
 - Item 103: Saara Ocidental inteiro e Crimeia na Ucrânia por padrão; opção Ponto de vista do mapa (ONU, quem controla, país do idioma).
+
+## 0.59.0 (2026-12-14)
+- Usuários: primeiro nome ao abrir, até 5 pessoas (Configurações > Usuários), troca na tela do quiz e os 10 últimos resultados de cada quiz com o nome de quem jogou.

@@ -1,0 +1,47 @@
+/* Primeiro nome, tela de usuários e histórico dos 10 últimos resultados. */
+.primeiro-nome {
+  display: grid;
+  gap: 12px;
+  max-width: 420px;
+  margin: 12vh auto 0;
+  padding: 16px;
+}
+
+.primeiro-nome input,
+.adicionar-usuario input {
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid var(--cor-texto-suave);
+  border-radius: var(--raio);
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+}
+
+.adicionar-usuario {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.adicionar-usuario input {
+  flex: 1 1 160px;
+}
+
+.erro-nome {
+  color: var(--mapa-vermelho);
+  margin: 0;
+  width: 100%;
+}
+
+.jogando-como {
+  margin-bottom: 12px;
+}
+
+.historico ol {
+  padding-left: 20px;
+}
+
+.historico li {
+  margin: 6px 0;
+}
