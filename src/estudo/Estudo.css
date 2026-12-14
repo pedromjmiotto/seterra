@@ -164,3 +164,12 @@
 .ficha-numeros dd {
   margin: 0 0 var(--espaco-2);
 }
+
+/* Modo estudo: o mapa ocupa a altura da tela; a lista de países vem depois, ao rolar. */
+.estudo-mapa .geomap.tela-cheia {
+  height: 100dvh;
+}
+
+.estudo-mapa .geomap.tela-cheia .geomap-svg {
+  height: 100%;
+}

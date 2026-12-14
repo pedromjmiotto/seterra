@@ -123,6 +123,7 @@ function Mapa({ sub, paises, regs, selecionado, onSelecionar }: { sub: SubEstudo
     <>
       <div className="estudo-mapa">
       <GeoMap
+        telaCheia
         features={features}
         contexto={contexto}
         faixaLat={faixa}

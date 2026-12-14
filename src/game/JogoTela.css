@@ -85,9 +85,20 @@
 
 /* Quiz de clicar: o mapa ocupa a tela inteira, e barra e resposta ficam por cima dele.
    O mapa se ajusta ao tamanho da tela de quem está usando (sem medidas fixas de aparelho). */
-.jogo-tela > .clicar {
+.jogo-tela > .clicar,
+.jogo-tela > .digitar {
   position: absolute;
   inset: 0;
+}
+
+.jogo-tela .digitar-barra,
+.jogo-tela .digitar-form {
+  position: relative;
+  z-index: 3;
+}
+
+.jogo-tela .digitar-form {
+  margin-top: auto;
 }
 
 .jogo-tela .geomap.tela-cheia {
