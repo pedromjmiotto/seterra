@@ -6,6 +6,7 @@ import BANDEIRAS_ESTADOS from '../data/bandeirasEstados.json'
 import FICHAS from '../data/fichasPaises.json'
 import FISICA from '../data/fisica.json'
 import PONTOS from '../data/pontos.json'
+import RIOS from '../data/rios.json'
 import PAISES_FONTE from '../data/source/countries.json'
 import type { Item } from '../data/geo'
 import { nomeDoPais } from '../data/nomesPaises'
@@ -17,7 +18,7 @@ import '../perguntas/Perguntas.css'
 import { distancias, perguntaVizinho, sortearRota, type Vizinhos } from './logica'
 
 const RODADA = 10
-const TIPOS = ['vizinhos', 'maior', 'nomear', 'rota', 'montanhas', 'desertos', 'mares', 'moedas', 'idiomas', 'pontos', 'bandeirasEstados'] as const
+const TIPOS = ['vizinhos', 'maior', 'nomear', 'rota', 'rios', 'montanhas', 'desertos', 'mares', 'moedas', 'idiomas', 'pontos', 'bandeirasEstados'] as const
 type Tipo = (typeof TIPOS)[number]
 
 const POR_CODIGO = new Map(PAISES.map((p) => [p.alpha2, p]))
@@ -72,8 +73,8 @@ function quatro(certa: Opcao, todas: Opcao[], tambemCertas: Opcao[] = []): Opcao
 
 function montar(tipo: Exclude<Tipo, 'rota'>, formas: Map<string, Item>): Pergunta[] {
   const T = TEXTOS.extras
-  if (tipo === 'montanhas' || tipo === 'desertos' || tipo === 'mares') {
-    const itens = FISICA[tipo].map((x) => ({ id: x.id, rotulo: x[IDIOMA], lugar: { type: 'Feature', id: x.id, properties: { name: x[IDIOMA] }, geometry: x.geometry } as unknown as Item }))
+  if (tipo === 'rios' || tipo === 'montanhas' || tipo === 'desertos' || tipo === 'mares') {
+    const itens = (tipo === 'rios' ? RIOS : FISICA[tipo]).map((x) => ({ id: x.id, rotulo: x[IDIOMA], lugar: { type: 'Feature', id: x.id, properties: { name: x[IDIOMA] }, geometry: x.geometry } as unknown as Item }))
     // Lugar vizinho ou contido no certo (Alto Atlas no Atlas) não entra como opção errada.
     const perto = (a: Item, b: Item) => geoDistance(geoCentroid(a), geoCentroid(b)) < 0.15
     return embaralhar(itens).slice(0, RODADA).map((x) => ({ texto: T.qualLugar[tipo], opcoes: quatro(x, itens, itens.filter((o) => perto(o.lugar, x.lugar))), certo: x.id, lugar: x.lugar }))
@@ -130,7 +131,8 @@ function Destaque({ lugar, formas }: { lugar: Item; formas: Map<string, Item> })
       {[...formas].map(([id, x]) => (
         <path key={id} d={caminho(x) ?? ''} fill="var(--mapa-terra, #9bb59f)" stroke="#fff" strokeWidth="0.5" />
       ))}
-      <path d={caminho(lugar) ?? ''} fill="#dc2626" fillOpacity="0.7" stroke="#dc2626" />
+      {/* Rio é linha: sem preenchimento e mais grosso. */}
+      <path d={caminho(lugar) ?? ''} fill={lugar.geometry.type === 'MultiLineString' ? 'none' : '#dc2626'} fillOpacity="0.7" stroke="#dc2626" strokeWidth={lugar.geometry.type === 'MultiLineString' ? 2.5 : 1} />
     </svg>
   )
 }
@@ -254,7 +256,7 @@ function Rota({ onSair }: { onSair: () => void }) {
 
 export function Extras({ paises, onVoltar }: { paises: Item[]; onVoltar: () => void }) {
   const [tipo, setTipo] = useState<Tipo | null>(null)
-  const [formas] = useState(() => new Map(paises.filter((f) => POR_CODIGO.has(f.id)).map((f) => [f.id, f])))
+  const [formas] = useState(() => new Map(paises.filter((f) => POR_CODIGO.has(f.id) || f.id === 'AQ').map((f) => [f.id, f])))
   const sair = () => setTipo(null)
   if (tipo === 'rota') return <Rota onSair={sair} />
   if (tipo) return <Escolhas key={tipo} tipo={tipo} formas={formas} onSair={sair} />

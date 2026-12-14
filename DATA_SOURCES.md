@@ -199,3 +199,4 @@ Pendências de dados do mundo (ver `REVISAO_MUNDO.md`):
 - Wikimedia Commons: bandeiras dos estados do Brasil e dos EUA, só as marcadas como domínio público ou CC0; arquivo e licença de cada uma em `src/data/bandeirasEstados.json`. Mississippi ficou de fora (outra licença).
 - Moedas e idiomas: `countries.json` (mledoze/countries, ODbL), nomes traduzidos pelo CLDR do navegador.
 - Geração: `scripts/build-extras.mjs`.
+- Rios (0.34.0): Natural Earth `ne_10m_rivers_lake_centerlines` (domínio público, 2026-12-13); nomes pt/en/es da Wikidata (CC0), casados pelo artigo em inglês com conferência de tipo e posição. Geração: `scripts/build-rios.mjs` → `src/data/rios.json`.

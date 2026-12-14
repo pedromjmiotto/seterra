@@ -60,8 +60,8 @@ export const pt = {
   fonteOsm: 'Algumas cidades vêm de © colaboradores do OpenStreetMap (ODbL).',
   extras: {
     titulo: 'Mais quizzes',
-    tipos: { vizinhos: 'Vizinhos', maior: 'Qual é maior', nomear: 'Nomear no mapa', rota: 'Rota entre países', montanhas: 'Montanhas', desertos: 'Desertos', mares: 'Oceanos e mares', moedas: 'Moedas', idiomas: 'Idiomas', pontos: 'Pontos turísticos', bandeirasEstados: 'Bandeiras de estados' },
-    qualLugar: { montanhas: 'Que cadeia de montanhas é essa?', desertos: 'Que deserto é esse?', mares: 'Que mar ou oceano é esse?' },
+    tipos: { vizinhos: 'Vizinhos', maior: 'Qual é maior', nomear: 'Nomear no mapa', rota: 'Rota entre países', rios: 'Rios', montanhas: 'Montanhas', desertos: 'Desertos', mares: 'Oceanos e mares', moedas: 'Moedas', idiomas: 'Idiomas', pontos: 'Pontos turísticos', bandeirasEstados: 'Bandeiras de estados' },
+    qualLugar: { rios: 'Que rio é esse?', montanhas: 'Que cadeia de montanhas é essa?', desertos: 'Que deserto é esse?', mares: 'Que mar ou oceano é esse?' },
     qualMoeda: (p: string) => `${p}: qual é a moeda?`,
     qualIdioma: (p: string) => `${p}: qual destes idiomas é oficial?`,
     ondeFica: (x: string) => `Em que país fica: ${x}?`,

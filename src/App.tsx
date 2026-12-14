@@ -422,7 +422,7 @@ function Jogo() {
         const features = ((info.estados ? dados.estadosLonLat : dados.paises) ?? []).filter((f) => info.itens.includes(f.id))
         const enquadramento: Enquadramento = info.estados ? 'eua' : tela.quizId === 'mundo' ? 'mundo' : 'continente'
         // Continente: países vizinhos. Estados: os outros estados, para mostrar as fronteiras em volta do estado sorteado.
-        const contexto = enquadramento === 'continente' ? (dados.paises ?? []).filter((f) => !info.itens.includes(f.id)) : info.estados ? (dados.paises ?? []).filter((f) => f.id === 'CA' || f.id === 'MX') : undefined
+        const contexto = enquadramento === 'continente' ? (dados.paises ?? []).filter((f) => !info.itens.includes(f.id)) : info.estados ? (dados.paises ?? []).filter((f) => f.id === 'CA' || f.id === 'MX') : (dados.paises ?? []).filter((f) => f.id === 'AQ')
         // Só partida concluída conta como recorde; desistir no modo digitar não grava tempo.
         const total = features.length + info.pontos.length
         // Países alimentam a revisão do dia. No digitar, só os acertos (desistir marcaria o mapa inteiro como erro).

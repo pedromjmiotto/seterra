@@ -141,3 +141,7 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 ## 0.33.0
 - Mais quizzes: montanhas, desertos, oceanos e mares, moedas, idiomas, pontos turísticos e bandeiras de estados (Brasil e EUA, sem Mississippi).
 - Falta o quiz de rios: a fonte baixada não traz os nomes em português.
+
+## 0.34.0
+- Quiz de rios (48 rios).
+- Antártida no mapa-múndi e no fundo dos quizzes.
