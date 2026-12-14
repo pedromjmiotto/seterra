@@ -20,6 +20,7 @@ import RELIGIAO from '../data/religiaoMajoritaria.json'
 import IDIOMAS_PAISES from '../data/paisesIdiomas.json'
 import VIZINHOS_ALVO from '../data/vizinhosAlvo.json'
 import LOTE3 from '../data/lote3.json'
+import MEMORIA from '../data/lote3Memoria.json'
 import PAISES_FONTE from '../data/source/countries.json'
 import type { Item } from '../data/geo'
 import { nomeDoPais } from '../data/nomesPaises'
@@ -31,7 +32,7 @@ import '../perguntas/Perguntas.css'
 import { distancias, perguntaVizinho, sortearRota, type Vizinhos } from './logica'
 
 const RODADA = 10
-const TIPOS = ['vizinhos', 'maior', 'nomear', 'rota', 'ordem', 'rios', 'montanhas', 'desertos', 'mares', 'lagos', 'cordilheiras', 'penisulas', 'golfos', 'ilhasCaribe', 'ilhasPacifico', 'ilhasIndonesia', 'capitaisBR', 'capitaisCA', 'capitaisAU', 'capitaisRU', 'capitaisAR', 'bandeirasCA', 'bandeirasIT', 'ilhasGregas', 'vulcoes', 'vulcoesAtivos', 'fusos', 'governo', 'anoCriacao', 'orgs', 'membroUE', 'membroMercosul', 'membroOPEP', 'semSaida', 'religiao', 'fronteiras', 'idiomaPor', 'idiomaFra', 'idiomaAra', 'idiomaSpa', 'doisIdiomas', 'maisDeTresIdiomas', 'moedas', 'idiomas', 'pontos', 'bandeirasEstados', 'fronteiraBR', 'fronteiraCN', 'fronteiraRU', 'fronteiraIN', 'fronteiraDE', 'montanhaAlta', 'picoContinente', 'canalPais', 'pratoTipico', 'animalSimbolo'] as const
+const TIPOS = ['vizinhos', 'maior', 'nomear', 'rota', 'ordem', 'rios', 'montanhas', 'desertos', 'mares', 'lagos', 'cordilheiras', 'penisulas', 'golfos', 'ilhasCaribe', 'ilhasPacifico', 'ilhasIndonesia', 'capitaisBR', 'capitaisCA', 'capitaisAU', 'capitaisRU', 'capitaisAR', 'bandeirasCA', 'bandeirasIT', 'ilhasGregas', 'vulcoes', 'vulcoesAtivos', 'fusos', 'governo', 'anoCriacao', 'orgs', 'membroUE', 'membroMercosul', 'membroOPEP', 'semSaida', 'religiao', 'fronteiras', 'idiomaPor', 'idiomaFra', 'idiomaAra', 'idiomaSpa', 'doisIdiomas', 'maisDeTresIdiomas', 'moedas', 'idiomas', 'pontos', 'bandeirasEstados', 'fronteiraBR', 'fronteiraCN', 'fronteiraRU', 'fronteiraIN', 'fronteiraDE', 'montanhaAlta', 'picoContinente', 'canalPais', 'pratoTipico', 'animalSimbolo', 'ferrovias', 'estreitos', 'esportes', 'instrumentos', 'dancas', 'moedaAntiga', 'nomesAntigos', 'mudouNome', 'fronteirasMudaram', 'extintos'] as const
 type Tipo = (typeof TIPOS)[number]
 // Quizzes com tela própria, fora da lista de perguntas.
 const PROPRIOS = ['rota', 'ordem', 'membroUE', 'membroMercosul', 'membroOPEP', 'fronteiraBR', 'fronteiraCN', 'fronteiraRU', 'fronteiraIN', 'fronteiraDE'] as const
@@ -160,9 +161,29 @@ function montar(tipo: Exclude<Tipo, (typeof PROPRIOS)[number]>, formas: Map<stri
     const todas = LOTE3.continentes.map((y) => ({ id: y.montanha, rotulo: y.montanha }))
     return embaralhar(LOTE3.continentes).map((x) => ({ texto: T.quizPaises.picoContinente(x.continente), opcoes: quatro({ id: x.montanha, rotulo: x.montanha }, todas), certo: x.montanha }))
   }
-  if (tipo === 'canalPais') {
+  if (tipo === 'esportes' || tipo === 'instrumentos' || tipo === 'dancas' || tipo === 'moedaAntiga' || tipo === 'nomesAntigos') {
+    const lista = tipo === 'esportes' ? MEMORIA.esportes : tipo === 'instrumentos' ? MEMORIA.instrumentos : tipo === 'dancas' ? MEMORIA.dancas : tipo === 'moedaAntiga' ? MEMORIA.moedas : MEMORIA.nomesAntigos
+    const texto = tipo === 'esportes' ? T.quizPaises.esporte : tipo === 'instrumentos' ? T.quizPaises.instrumento : tipo === 'dancas' ? T.quizPaises.danca : tipo === 'moedaAntiga' ? T.quizPaises.moedaAntiga : T.quizPaises.nomeAntigo
+    const todas = lista.map((y) => ({ id: y.valor, rotulo: y.valor }))
+    return embaralhar(lista.filter((x) => POR_CODIGO.has(x.iso))).slice(0, RODADA).map((x) => ({ texto: texto(nome(x.iso)), opcoes: quatro({ id: x.valor, rotulo: x.valor }, todas), certo: x.valor }))
+  }
+  if (tipo === 'mudouNome') {
+    const todas = MEMORIA.mudouNome.map((y) => ({ id: y.atual, rotulo: y.atual }))
+    return embaralhar(MEMORIA.mudouNome).map((x) => ({ texto: T.quizPaises.nomeAtual(x.antigo), opcoes: quatro({ id: x.atual, rotulo: x.atual }, todas), certo: x.atual }))
+  }
+  if (tipo === 'fronteirasMudaram') {
+    const origens = [...new Set(MEMORIA.fronteirasMudaram.map((y) => y.origem))].map((o) => ({ id: o, rotulo: o }))
+    return embaralhar(MEMORIA.fronteirasMudaram).map((x) => ({ texto: T.quizPaises.origemDe(x.novo), opcoes: quatro({ id: x.origem, rotulo: x.origem }, origens), certo: x.origem }))
+  }
+  if (tipo === 'extintos') {
+    const atuais = Array.from(POR_CODIGO.keys())
+    return embaralhar(MEMORIA.extintos).slice(0, RODADA).map((d) => ({ texto: T.quizPaises.extinto, opcoes: embaralhar([{ id: d, rotulo: d }, ...embaralhar(atuais).slice(0, 3).map(pais)]), certo: d }))
+  }
+  if (tipo === 'canalPais' || tipo === 'ferrovias' || tipo === 'estreitos') {
     const todas = Array.from(POR_CODIGO.keys()).map(pais)
-    return embaralhar(LOTE3.canais.filter((x) => POR_CODIGO.has(x.iso))).slice(0, RODADA).map((x) => ({ texto: T.quizPaises.canalPais(x.nome), opcoes: quatro(pais(x.iso), todas), certo: x.iso }))
+    const lista = tipo === 'canalPais' ? LOTE3.canais : tipo === 'ferrovias' ? LOTE3.ferrovias : LOTE3.estreitos
+    const texto = tipo === 'canalPais' ? T.quizPaises.canalPais : tipo === 'ferrovias' ? T.quizPaises.ferroviaPais : T.quizPaises.estreitoPais
+    return embaralhar(lista.filter((x) => POR_CODIGO.has(x.iso))).slice(0, RODADA).map((x) => ({ texto: texto(x.nome), opcoes: quatro(pais(x.iso), todas), certo: x.iso }))
   }
   if (tipo === 'pratoTipico' || tipo === 'animalSimbolo') {
     const chave = tipo === 'pratoTipico' ? 'prato' : 'animal'

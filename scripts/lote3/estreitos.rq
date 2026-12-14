@@ -1,1 +1,1 @@
-SELECT ?iso ?xLabel ?s WHERE { ?x wdt:P31 wd:Q45776; wdt:P17 ?k; wikibase:sitelinks ?s . ?k wdt:P297 ?iso . FILTER(?s >= 15) SERVICE wikibase:label { bd:serviceParam wikibase:language "pt,en". } } ORDER BY DESC(?s) LIMIT 60
+SELECT ?x ?k WHERE { ?x wdt:P31 wd:Q37901; wdt:P17 ?k . } LIMIT 200

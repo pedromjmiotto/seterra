@@ -357,3 +357,6 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 ## 0.77.0 (2026-12-14)
 - Quizzes: montanha mais alta por país (247), ponto mais alto de cada continente (248, sem Oceania), canais artificiais (277), prato típico (251) e animal símbolo (252).
 - Lote 3 ainda incompleto: 249, 250, 253 a 276, 278 a 280 pendentes (ver PLANO_PENDENTE.md).
+
+## 0.78.0 (2026-12-14)
+- Quizzes: ferrovias famosas (280, 40 linhas, filtradas), estreitos (276, só 3 com um país só), esportes nacionais (253), instrumentos típicos (254), danças típicas (255), moedas antigas (256), nomes antigos (257), países que mudaram de nome (258), países que surgiram após 1990 (259) e países extintos (260). Os itens de 253 a 260 são de memória, para revisão.

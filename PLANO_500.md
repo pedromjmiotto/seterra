@@ -267,14 +267,14 @@ Planejamento, sem código. Nada aqui está feito. Antes de cada item virar traba
 250. 🧩 Quiz de sítios do Patrimônio Mundial no mapa.
 251. ✅ 🧩 Quiz de comidas típicas por país.
 252. ✅ 🧩 Quiz de animais símbolo por país.
-253. 🧩 Quiz de esportes nacionais por país.
-254. 🧩 Quiz de instrumentos musicais típicos por país.
-255. 🧩 Quiz de danças típicas por país.
-256. 🧩 Quiz de moedas antigas de países que mudaram de nome.
-257. 🧩 Quiz de nomes antigos de países.
-258. 🧩 Quiz de países que mudaram de nome nos últimos 50 anos.
-259. 🧩 Quiz de fronteiras que mudaram depois de 1990.
-260. 🧩 Quiz de países que deixaram de existir.
+253. ✅ 🧩 Quiz de esportes nacionais por país.
+254. ✅ 🧩 Quiz de instrumentos musicais típicos por país.
+255. ✅ 🧩 Quiz de danças típicas por país.
+256. ✅ 🧩 Quiz de moedas antigas de países que mudaram de nome.
+257. ✅ 🧩 Quiz de nomes antigos de países.
+258. ✅ 🧩 Quiz de países que mudaram de nome nos últimos 50 anos.
+259. ✅ 🧩 Quiz de fronteiras que mudaram depois de 1990.
+260. ✅ 🧩 Quiz de países que deixaram de existir.
 261. 🧩 Quiz de territórios dependentes no mapa.
 262. 🧩 Quiz de territórios ultramarinos da França no mapa.
 263. 🧩 Quiz de territórios do Reino Unido no mapa.
@@ -290,11 +290,11 @@ Planejamento, sem código. Nada aqui está feito. Antes de cada item virar traba
 273. 🧩 Quiz de países com costa no mar Negro.
 274. 🧩 Quiz de países com costa no mar do Caribe.
 275. 🧩 Quiz de países com costa no mar Báltico.
-276. 🧩 Quiz de estreitos famosos no mapa.
+276. ✅ 🧩 Quiz de estreitos famosos no mapa.
 277. ✅ 🧩 Quiz de canais artificiais no mapa.
 278. 🧩 Quiz de cidades portuárias mais movimentadas.
 279. 🧩 Quiz de aeroportos internacionais por cidade.
-280. 🧩 Quiz de ferrovias famosas no mapa.
+280. ✅ 🧩 Quiz de ferrovias famosas no mapa.
 
 ## 📚 Dados e fontes (281–320)
 281. 📚 Verificar a população de cada país contra uma fonte oficial e registrar a data.

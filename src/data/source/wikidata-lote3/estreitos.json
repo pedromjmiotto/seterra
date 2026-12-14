@@ -1,1002 +1,650 @@
 [
  {
-  "iso": "VN",
-  "s": "84",
-  "xLabel": "Son Doong"
+  "nome": "Murray Channel",
+  "iso": "CL"
  },
  {
-  "iso": "VN",
-  "s": "84",
-  "xLabel": "Son Doong"
+  "nome": "Ekarma Strait",
+  "iso": "RU"
  },
  {
-  "iso": "IN",
-  "s": "83",
-  "xLabel": "Grutas de Ajanta"
+  "nome": "Estreito de Clarence",
+  "iso": "AU"
  },
  {
-  "iso": "IN",
-  "s": "77",
-  "xLabel": "Grutas de Ellora"
+  "nome": "Etolin Strait",
+  "iso": "US"
  },
  {
-  "iso": "ES",
-  "s": "76",
-  "xLabel": "Caverna de Altamira"
+  "nome": "Peril Strait",
+  "iso": "US"
  },
  {
-  "iso": "FR",
-  "s": "69",
-  "xLabel": "Lascaux"
+  "nome": "Amukta Pass",
+  "iso": "US"
  },
  {
-  "iso": "VN",
-  "s": "67",
-  "xLabel": "Gruta de Thien Duong"
+  "nome": "Cozumel Channel",
+  "iso": "MX"
  },
  {
-  "iso": "VN",
-  "s": "67",
-  "xLabel": "Gruta de Thien Duong"
+  "nome": "Estreito de Honguedo",
+  "iso": "CA"
  },
  {
-  "iso": "CN",
-  "s": "66",
-  "xLabel": "Grutas de Mogao"
+  "nome": "Estreito de Dundas",
+  "iso": "AU"
  },
  {
-  "iso": "IN",
-  "s": "59",
-  "xLabel": "Abrigos na Rocha de Bhimbetka"
+  "nome": "Estreito de Jacques Cartier",
+  "iso": "CA"
  },
  {
-  "iso": "FR",
-  "s": "59",
-  "xLabel": "Caverna de Chauvet"
+  "nome": "Kitan Strait",
+  "iso": "JP"
  },
  {
-  "iso": "IN",
-  "s": "59",
-  "xLabel": "Abrigos na Rocha de Bhimbetka"
+  "nome": "Maclean Strait",
+  "iso": "CA"
  },
  {
-  "iso": "IN",
-  "s": "57",
-  "xLabel": "Grutas de Elephanta"
+  "nome": "Penang Strait",
+  "iso": "MY"
  },
  {
-  "iso": "AR",
-  "s": "56",
-  "xLabel": "Cueva de las Manos"
+  "nome": "Estreito de Rae",
+  "iso": "CA"
  },
  {
-  "iso": "AR",
-  "s": "56",
-  "xLabel": "Cueva de las Manos"
+  "nome": "Sado Strait",
+  "iso": "JP"
  },
  {
-  "iso": "US",
-  "s": "55",
-  "xLabel": "Parque Nacional de Mammoth Cave"
+  "nome": "Geographer Strait",
+  "iso": "AU"
  },
  {
-  "iso": "CN",
-  "s": "52",
-  "xLabel": "Grutas de Longmen"
+  "nome": "Yevgenov Strait",
+  "iso": "RU"
  },
  {
-  "iso": "CN",
-  "s": "52",
-  "xLabel": "Grutas de Yungang"
+  "nome": "Ha'ava",
+  "iso": "FR"
  },
  {
-  "iso": "SI",
-  "s": "52",
-  "xLabel": "Caverna de Postojna"
+  "nome": "Srednji kanal",
+  "iso": "HR"
  },
  {
-  "iso": "SI",
-  "s": "52",
-  "xLabel": "Caverna de Postojna"
+  "nome": "Vinodol Channel",
+  "iso": "HR"
  },
  {
-  "iso": "US",
-  "s": "51",
-  "xLabel": "Parque Nacional das Cavernas de Carlsbad"
+  "nome": "Mala vrata",
+  "iso": "HR"
  },
  {
-  "iso": "SI",
-  "s": "48",
-  "xLabel": "Grutas de Škocjan"
+  "nome": "Pašman Channel",
+  "iso": "HR"
  },
  {
-  "iso": "SI",
-  "s": "48",
-  "xLabel": "Grutas de Škocjan"
+  "nome": "Olib Channel",
+  "iso": "HR"
  },
  {
-  "iso": "SA",
-  "s": "46",
-  "xLabel": "Hira"
+  "nome": "Krušija Channel",
+  "iso": "HR"
  },
  {
-  "iso": "MY",
-  "s": "45",
-  "xLabel": "Batu Caves"
+  "nome": "Maun Channel",
+  "iso": "HR"
  },
  {
-  "iso": "IQ",
-  "s": "42",
-  "xLabel": "Caverna Shanidar"
+  "nome": "Pohlib Channel",
+  "iso": "HR"
  },
  {
-  "iso": "KR",
-  "s": "41",
-  "xLabel": "Gruta de Seokguram"
+  "nome": "Silbanski kanal",
+  "iso": "HR"
  },
  {
-  "iso": "IT",
-  "s": "39",
-  "xLabel": "Gruta Azul (Capri)"
+  "nome": "Barbatski kanal",
+  "iso": "HR"
  },
  {
-  "iso": "GE",
-  "s": "39",
-  "xLabel": "Caverna Voronya"
+  "nome": "Ilovička vrata",
+  "iso": "HR"
  },
  {
-  "iso": "IT",
-  "s": "39",
-  "xLabel": "Gruta Azul (Capri)"
+  "nome": "Unije Channel",
+  "iso": "HR"
  },
  {
-  "iso": "RU",
-  "s": "38",
-  "xLabel": "Caverna de Kapova"
+  "nome": "Lauttasaarensalmi",
+  "iso": "FI"
  },
  {
-  "iso": "RU",
-  "s": "38",
-  "xLabel": "Caverna de Kapova"
+  "nome": "Estreito de Dampier",
+  "iso": "ID"
  },
  {
-  "iso": "GB",
-  "s": "37",
-  "xLabel": "Caverna de Gorham"
+  "nome": "Tacoma Narrows",
+  "iso": "US"
  },
  {
-  "iso": "GB",
-  "s": "37",
-  "xLabel": "Caverna de Gorham"
+  "nome": "Balintang Channel",
+  "iso": "PH"
  },
  {
-  "iso": "GB",
-  "s": "36",
-  "xLabel": "Gruta de Fingal"
+  "nome": "Inocentes Channel",
+  "iso": "CL"
  },
  {
-  "iso": "CA",
-  "s": "36",
-  "xLabel": "Precipício de Bisontes de Head-Smashed-In"
+  "nome": "Estreitos de Moyle",
+  "iso": "GB"
  },
  {
-  "iso": "GB",
-  "s": "36",
-  "xLabel": "Gruta de Fingal"
+  "nome": "Ruotsinsalmi",
+  "iso": "FI"
  },
  {
-  "iso": "AU",
-  "s": "36",
-  "xLabel": "Naracoorte"
+  "nome": "Risøysundet",
+  "iso": "NO"
  },
  {
-  "iso": "US",
-  "s": "35",
-  "xLabel": "Horse Cave"
+  "nome": "Passage de la Déroute",
+  "iso": "FR"
  },
  {
-  "iso": "TZ",
-  "s": "34",
-  "xLabel": "Sítio de Arte Rupestre de Kondoa"
+  "nome": "Passage de la Teignouse",
+  "iso": "FR"
  },
  {
-  "iso": "AT",
-  "s": "34",
-  "xLabel": "Eisriesenwelt"
+  "nome": "Geographe Channel",
+  "iso": "AU"
  },
  {
-  "iso": "ZA",
-  "s": "33",
-  "xLabel": "Sterkfontein"
+  "nome": "Naturaliste Channel",
+  "iso": "AU"
  },
  {
-  "iso": "RU",
-  "s": "33",
-  "xLabel": "Caverna Denisova"
+  "nome": "Blind Strait",
+  "iso": "AU"
  },
  {
-  "iso": "RU",
-  "s": "33",
-  "xLabel": "Caverna Denisova"
+  "nome": "pertuis Breton",
+  "iso": "FR"
  },
  {
-  "iso": "CN",
-  "s": "33",
-  "xLabel": "Paisagem Cultural Artística Rupestre de Zuojiang Huashan"
+  "nome": "Pertuis de Maumusson",
+  "iso": "FR"
  },
  {
-  "iso": "MX",
-  "s": "32",
-  "xLabel": "Caverna dos Cristais"
+  "nome": "Alderney Race",
+  "iso": "GG"
  },
  {
-  "iso": "CN",
-  "s": "31",
-  "xLabel": "Bezeklik Thousand Buddha Caves"
+  "nome": "Klara Sjö",
+  "iso": "SE"
  },
  {
-  "iso": "MY",
-  "s": "31",
-  "xLabel": "Niah Caves"
+  "nome": "Rivière Salée",
+  "iso": "FR"
  },
  {
-  "iso": "AZ",
-  "s": "31",
-  "xLabel": "Azykh Cave"
+  "nome": "Langenuen",
+  "iso": "NO"
  },
  {
-  "iso": "CN",
-  "s": "31",
-  "xLabel": "Bezeklik Thousand Buddha Caves"
+  "nome": "Frøysjøen",
+  "iso": "NO"
  },
  {
-  "iso": "MY",
-  "s": "31",
-  "xLabel": "Niah Caves"
+  "nome": "Ticao Pass",
+  "iso": "PH"
  },
  {
-  "iso": "LB",
-  "s": "30",
-  "xLabel": "Gruta de Jeita"
+  "nome": "Clarence Strait",
+  "iso": "IR"
  },
  {
-  "iso": "PL",
-  "s": "29",
-  "xLabel": "Optymistychna Cave"
+  "nome": "Estreito de Osumi",
+  "iso": "JP"
  },
  {
-  "iso": "UA",
-  "s": "29",
-  "xLabel": "Optymistychna Cave"
+  "nome": "The Narrows",
+  "iso": "KN"
  },
  {
-  "iso": "BG",
-  "s": "29",
-  "xLabel": "Magura Cave"
+  "nome": "Velho Canal das Bahamas",
+  "iso": "CU"
  },
  {
-  "iso": "BG",
-  "s": "29",
-  "xLabel": "Magura Cave"
+  "nome": "Voosi kurk",
+  "iso": "EE"
  },
  {
-  "iso": "BA",
-  "s": "29",
-  "xLabel": "Vjetrenica"
+  "nome": "Väike Strait",
+  "iso": "EE"
  },
  {
-  "iso": "PL",
-  "s": "29",
-  "xLabel": "Optymistychna Cave"
+  "nome": "Suur Strait",
+  "iso": "EE"
  },
  {
-  "iso": "UA",
-  "s": "29",
-  "xLabel": "Optymistychna Cave"
+  "nome": "Kurkse Strait",
+  "iso": "EE"
  },
  {
-  "iso": "BG",
-  "s": "29",
-  "xLabel": "Magura Cave"
+  "nome": "Hari kurk",
+  "iso": "EE"
  },
  {
-  "iso": "SK",
-  "s": "28",
-  "xLabel": "Dobšinská Ice Cave"
+  "nome": "The Little Minch",
+  "iso": "GB"
  },
  {
-  "iso": "CN",
-  "s": "28",
-  "xLabel": "Kizil Caves"
+  "nome": "Barnhusviken",
+  "iso": "SE"
  },
  {
-  "iso": "SK",
-  "s": "28",
-  "xLabel": "Dobšinská Ice Cave"
+  "nome": "Te Aumiti / French Pass",
+  "iso": "NZ"
  },
  {
-  "iso": "IN",
-  "s": "27",
-  "xLabel": "Kanheri Caves"
+  "nome": "Canal de Nicolas",
+  "iso": "BS"
  },
  {
-  "iso": "ZA",
-  "s": "27",
-  "xLabel": "Caverna Blombos"
+  "nome": "Sovetsky Strait",
+  "iso": "RU"
  },
  {
-  "iso": "GR",
-  "s": "27",
-  "xLabel": "Caverna do Apocalipse"
+  "nome": "Revillagigedo Channel",
+  "iso": "US"
  },
  {
-  "iso": "ES",
-  "s": "27",
-  "xLabel": "Caverna de Altamira e arte rupestre paleolítica do norte da Espanha"
+  "nome": "Yuny Strait",
+  "iso": "RU"
  },
  {
-  "iso": "ZA",
-  "s": "27",
-  "xLabel": "Caverna Blombos"
+  "nome": "Hauensuoli",
+  "iso": "FI"
  },
  {
-  "iso": "RO",
-  "s": "26",
-  "xLabel": "Caverna de Movile"
+  "nome": "English Narrows",
+  "iso": "CL"
  },
  {
-  "iso": "GR",
-  "s": "26",
-  "xLabel": "Petralona cave"
+  "nome": "Salue Timpaus Strait",
+  "iso": "ID"
  },
  {
-  "iso": "MT",
-  "s": "25",
-  "xLabel": "Għar Dalam"
+  "nome": "Austrian Strait",
+  "iso": "RU"
  },
  {
-  "iso": "SK",
-  "s": "25",
-  "xLabel": "Domica"
+  "nome": "Björkösund",
+  "iso": "RU"
  },
  {
-  "iso": "LV",
-  "s": "25",
-  "xLabel": "Gutmanis Cave"
+  "nome": "Strait of Jubal",
+  "iso": "EG"
  },
  {
-  "iso": "SK",
-  "s": "25",
-  "xLabel": "Ochtinská Aragonite Cave"
+  "nome": "Kamchatka Strait",
+  "iso": "RU"
  },
  {
-  "iso": "GE",
-  "s": "25",
-  "xLabel": "Veryovkina Cave"
+  "nome": "Kizhsky Strait",
+  "iso": "RU"
  },
  {
-  "iso": "IT",
-  "s": "25",
-  "xLabel": "Neptune's Grotto"
+  "nome": "Lengo Channel",
+  "iso": "SB"
  },
  {
-  "iso": "RU",
-  "s": "25",
-  "xLabel": "Kungur Ice Cave"
+  "nome": "Nggela Channel",
+  "iso": "SB"
  },
  {
-  "iso": "IT",
-  "s": "25",
-  "xLabel": "Neptune's Grotto"
+  "nome": "Olkhon Gate",
+  "iso": "RU"
  },
  {
-  "iso": "SK",
-  "s": "25",
-  "xLabel": "Domica"
+  "nome": "Proliv Pevek",
+  "iso": "RU"
  },
  {
-  "iso": "SK",
-  "s": "25",
-  "xLabel": "Ochtinská Aragonite Cave"
+  "nome": "Pomorsky Strait",
+  "iso": "RU"
  },
  {
-  "iso": "FR",
-  "s": "25",
-  "xLabel": "Grutas decoradas do vale do Vézère"
+  "nome": "Baggensstäket",
+  "iso": "SE"
  },
  {
-  "iso": "US",
-  "s": "24",
-  "xLabel": "Lechuguilla Cave"
+  "nome": "Estreito do Almirante Kuznetsov",
+  "iso": "RU"
  },
  {
-  "iso": "XK",
-  "s": "24",
-  "xLabel": "Marble Cave"
+  "nome": "Radzeevsky Strait",
+  "iso": "RU"
  },
  {
-  "iso": "UZ",
-  "s": "24",
-  "xLabel": "Teshik-Tash"
+  "nome": "Rikord Strait",
+  "iso": "RU"
  },
  {
-  "iso": "IL",
-  "s": "24",
-  "xLabel": "Caverna de Kebara"
+  "nome": "Kurochkin Strait",
+  "iso": "RU"
  },
  {
-  "iso": "UA",
-  "s": "24",
-  "xLabel": "Marmurova Pechera"
+  "nome": "Sterlegov Strait",
+  "iso": "RU"
  },
  {
-  "iso": "IL",
-  "s": "24",
-  "xLabel": "Caverna de Kebara"
+  "nome": "Senyavin Strait",
+  "iso": "RU"
  },
  {
-  "iso": "FR",
-  "s": "24",
-  "xLabel": "Cro-Magnon rock shelter"
+  "nome": "Addu Kandu",
+  "iso": "MV"
  },
  {
-  "iso": "IT",
-  "s": "23",
-  "xLabel": "Lupercal"
+  "nome": "Huvadhu Kandu",
+  "iso": "MV"
  },
  {
-  "iso": "IN",
-  "s": "23",
-  "xLabel": "Cavernas de Marabar"
+  "nome": "Estreito de Clarence",
+  "iso": "US"
  },
  {
-  "iso": "IN",
-  "s": "23",
-  "xLabel": "Karla Caves"
+  "nome": "Severny Strait",
+  "iso": "RU"
  },
  {
-  "iso": "GR",
-  "s": "23",
-  "xLabel": "Caverna de Psicro"
+  "nome": "Severnyy Proliv",
+  "iso": "RU"
  },
  {
-  "iso": "CZ",
-  "s": "23",
-  "xLabel": "Moravian Karst"
+  "nome": "Semiostrovskiy Reid",
+  "iso": "RU"
  },
  {
-  "iso": "GR",
-  "s": "23",
-  "xLabel": "Cave of Euripides"
+  "nome": "Sealark Channel",
+  "iso": "SB"
  },
  {
-  "iso": "MT",
-  "s": "23",
-  "xLabel": "Gruta Azul (Malta)"
+  "nome": "Taymyr Strait",
+  "iso": "RU"
  },
  {
-  "iso": "GR",
-  "s": "23",
-  "xLabel": "Caverna de Psicro"
+  "nome": "Proliv Urup",
+  "iso": "RU"
  },
  {
-  "iso": "MX",
-  "s": "23",
-  "xLabel": "Caverna das Andorinhas"
+  "nome": "Forlandsundet",
+  "iso": "NO"
  },
  {
-  "iso": "IT",
-  "s": "23",
-  "xLabel": "Grutas de Frasassi"
+  "nome": "Estreito de Henichesk",
+  "iso": "UA"
  },
  {
-  "iso": "GE",
-  "s": "23",
-  "xLabel": "Caverna de Nova Atos"
+  "nome": "Tasmanian Passage",
+  "iso": "AU"
  },
  {
-  "iso": "FR",
-  "s": "23",
-  "xLabel": "Caverna de Font de Gaume"
+  "nome": "Pertuis d'Antioche",
+  "iso": "FR"
  },
  {
-  "iso": "FR",
-  "s": "23",
-  "xLabel": "Caverna de Font de Gaume"
+  "nome": "Canal de Malta",
+  "iso": "MT"
  },
  {
-  "iso": "AT",
-  "s": "22",
-  "xLabel": "Spannagel Cave"
+  "nome": "Estreito de Badung",
+  "iso": "ID"
  },
  {
-  "iso": "ES",
-  "s": "22",
-  "xLabel": "Cueva de los Verdes"
+  "nome": "Estreito de Lütke",
+  "iso": "RU"
  },
  {
-  "iso": "AM",
-  "s": "22",
-  "xLabel": "Areni-1"
+  "nome": "Pitsundet",
+  "iso": "SE"
  },
  {
-  "iso": "ES",
-  "s": "22",
-  "xLabel": "Caverna de El Castillo"
+  "nome": "Erik Eriksenstretet",
+  "iso": "NO"
  },
  {
-  "iso": "AT",
-  "s": "22",
-  "xLabel": "Spannagel Cave"
+  "nome": "Selat Semau",
+  "iso": "ID"
  },
  {
-  "iso": "ES",
-  "s": "22",
-  "xLabel": "Cueva de los Verdes"
+  "nome": "Shokalsky Strait",
+  "iso": "RU"
  },
  {
-  "iso": "FR",
-  "s": "22",
-  "xLabel": "Caverna de Cosquer"
+  "nome": "Tjuvholmsundet",
+  "iso": "SE"
  },
  {
-  "iso": "ES",
-  "s": "22",
-  "xLabel": "Caverna de El Castillo"
+  "nome": "Estreito de Sape",
+  "iso": "ID"
  },
  {
-  "iso": "GR",
-  "s": "21",
-  "xLabel": "Caverna Franchthi"
+  "nome": "Tjeldsundet",
+  "iso": "NO"
  },
  {
-  "iso": "IT",
-  "s": "21",
-  "xLabel": "Ear of Dionysius"
+  "nome": "Estreito de Alas",
+  "iso": "ID"
  },
  {
-  "iso": "US",
-  "s": "21",
-  "xLabel": "Privi Mirko"
+  "nome": "Passagem Amchitka",
+  "iso": "US"
  },
  {
-  "iso": "IL",
-  "s": "21",
-  "xLabel": "Caverna Tabun"
+  "nome": "Cymyran Strait",
+  "iso": "GB"
  },
  {
-  "iso": "BG",
-  "s": "21",
-  "xLabel": "Bacho Kiro cave"
+  "nome": "Freemansundet",
+  "iso": "NO"
  },
  {
-  "iso": "IT",
-  "s": "21",
-  "xLabel": "Coreca Caves"
+  "nome": "Maliku Kandu",
+  "iso": "MV"
  },
  {
-  "iso": "BG",
-  "s": "21",
-  "xLabel": "Bacho Kiro cave"
+  "nome": "Raz de Sein",
+  "iso": "FR"
  },
  {
-  "iso": "IL",
-  "s": "21",
-  "xLabel": "Rosh HaNikra grottoes"
+  "nome": "Snou Strait",
+  "iso": "RU"
  },
  {
-  "iso": "CN",
-  "s": "21",
-  "xLabel": "Maijishan Grottoes"
+  "nome": "Diana Strait",
+  "iso": "RU"
  },
  {
-  "iso": "ES",
-  "s": "21",
-  "xLabel": "Coves del Drach"
+  "nome": "Novsko Ždrilo",
+  "iso": "HR"
  },
  {
-  "iso": "ZA",
-  "s": "21",
-  "xLabel": "Cavernas do Cango"
+  "nome": "Izmena Strait",
+  "iso": "RU"
  },
  {
-  "iso": "IL",
-  "s": "21",
-  "xLabel": "Caverna Tabun"
+  "nome": "Passagem Duncan",
+  "iso": "IN"
  },
  {
-  "iso": "HU",
-  "s": "20",
-  "xLabel": "Baradla cave"
+  "nome": "Bird Sound",
+  "iso": "GB"
  },
  {
-  "iso": "SK",
-  "s": "20",
-  "xLabel": "Baradla cave"
+  "nome": "Estreito dos Tigres",
+  "iso": "AO"
  },
  {
-  "iso": "IL",
-  "s": "20",
-  "xLabel": "Caverna Skhul"
+  "nome": "Babuyan Channel",
+  "iso": "PH"
  },
  {
-  "iso": "BZ",
-  "s": "20",
-  "xLabel": "Actun Tunichil Muknal"
+  "nome": "Svartösundet",
+  "iso": "SE"
  },
  {
-  "iso": "RO",
-  "s": "20",
-  "xLabel": "Peştera cu Oase"
+  "nome": "Douglas Strait",
+  "iso": "GB"
  },
  {
-  "iso": "AZ",
-  "s": "20",
-  "xLabel": "Tağlar Cave"
+  "nome": "Hauge Strait",
+  "iso": "GB"
  },
  {
-  "iso": "RU",
-  "s": "20",
-  "xLabel": "Kinderle Cave"
+  "nome": "Stewart Strait",
+  "iso": "GB"
  },
  {
-  "iso": "GR",
-  "s": "20",
-  "xLabel": "Theopetra Cave"
+  "nome": "Maurice Channel",
+  "iso": "GB"
  },
  {
-  "iso": "ES",
-  "s": "20",
-  "xLabel": "Grutas do Conventico"
+  "nome": "Stocksundet",
+  "iso": "SE"
  },
  {
-  "iso": "HR",
-  "s": "20",
-  "xLabel": "Gruta Azul (Biševo)"
+  "nome": "Arthur Kill",
+  "iso": "US"
  },
  {
-  "iso": "ES",
-  "s": "20",
-  "xLabel": "Caverna de Nerja"
+  "nome": "Canal de Colombo",
+  "iso": "TT"
  },
  {
-  "iso": "GE",
-  "s": "20",
-  "xLabel": "Prometheus Cave"
+  "nome": "Lady Franklin Bay",
+  "iso": "CA"
  },
  {
-  "iso": "GR",
-  "s": "20",
-  "xLabel": "Theopetra Cave"
+  "nome": "Estreito de Lamakera",
+  "iso": "ID"
  },
  {
-  "iso": "ES",
-  "s": "20",
-  "xLabel": "Caverna de Nerja"
+  "nome": "Moraleda Channel",
+  "iso": "CL"
  },
  {
-  "iso": "GE",
-  "s": "20",
-  "xLabel": "Prometheus Cave"
+  "nome": "Canal de São Jorge",
+  "iso": "PG"
  },
  {
-  "iso": "HU",
-  "s": "20",
-  "xLabel": "Baradla cave"
+  "nome": "Canal de Caronte",
+  "iso": "FR"
  },
  {
-  "iso": "SK",
-  "s": "20",
-  "xLabel": "Baradla cave"
+  "nome": "Darwin Channel",
+  "iso": "CL"
  },
  {
-  "iso": "HR",
-  "s": "20",
-  "xLabel": "Gruta Azul (Biševo)"
+  "nome": "Lembeh Strait",
+  "iso": "ID"
  },
  {
-  "iso": "IL",
-  "s": "20",
-  "xLabel": "Caverna Skhul"
+  "nome": "Skagerrak",
+  "iso": "DK"
  },
  {
-  "iso": "HR",
-  "s": "19",
-  "xLabel": "Vindija Cave"
+  "nome": "Estreito de Geórgia",
+  "iso": "US"
  },
  {
-  "iso": "CH",
-  "s": "19",
-  "xLabel": "Hölloch Cave"
+  "nome": "Estreito de Cook",
+  "iso": "NZ"
  },
  {
-  "iso": "IS",
-  "s": "19",
-  "xLabel": "Surtshellir"
+  "nome": "Dardanelos",
+  "iso": "TR"
  },
  {
-  "iso": "ZA",
-  "s": "19",
-  "xLabel": "Sistema de Cavernas Estrela Ascendente"
+  "nome": "Estreito de Bering",
+  "iso": "RU"
  },
  {
-  "iso": "FI",
-  "s": "19",
-  "xLabel": "Wolf Cave"
+  "nome": "D'Entrecasteaux Channel",
+  "iso": "AU"
  },
  {
-  "iso": "ZA",
-  "s": "19",
-  "xLabel": "Diepkloof Rock Shelter"
+  "nome": "Canal da Mancha",
+  "iso": "GB"
  },
  {
-  "iso": "GR",
-  "s": "19",
-  "xLabel": "Caverna Apidima"
+  "nome": "Bósforo",
+  "iso": "TR"
  },
  {
-  "iso": "FR",
-  "s": "19",
-  "xLabel": "Caverna de Pech Merle"
+  "nome": "Estreito de Gibraltar",
+  "iso": "MA"
  },
  {
-  "iso": "BE",
-  "s": "19",
-  "xLabel": "Grutas de Han"
+  "nome": "M'Clintock Channel",
+  "iso": "CA"
  },
  {
-  "iso": "GB",
-  "s": "19",
-  "xLabel": "Grutas de São Miguel"
+  "nome": "Strait of Canso",
+  "iso": "CA"
  },
  {
-  "iso": "FR",
-  "s": "19",
-  "xLabel": "Caverna de Pech Merle"
+  "nome": "Estreito de Malaca",
+  "iso": "TH"
  },
  {
-  "iso": "ZA",
-  "s": "19",
-  "xLabel": "Diepkloof Rock Shelter"
+  "nome": "Estreito de Magalhães",
+  "iso": "CL"
  },
  {
-  "iso": "NA",
-  "s": "18",
-  "xLabel": "Drachenhauchloch"
+  "nome": "Estreito da Coreia",
+  "iso": "KR"
  },
  {
-  "iso": "ZA",
-  "s": "18",
-  "xLabel": "Sibudu Cave"
+  "nome": "Western Channel",
+  "iso": "KR"
  },
  {
-  "iso": "CZ",
-  "s": "18",
-  "xLabel": "Macocha Gorge"
+  "nome": "Estreito de Tsushima",
+  "iso": "KR"
  },
  {
-  "iso": "FR",
-  "s": "18",
-  "xLabel": "Caverna de Les Trois-Frères"
+  "nome": "Estreito de Ormuz",
+  "iso": "AE"
  },
  {
-  "iso": "MA",
-  "s": "18",
-  "xLabel": "Gruta de Taforalt"
+  "nome": "Santa Barbara Channel",
+  "iso": "US"
  },
  {
-  "iso": "PH",
-  "s": "18",
-  "xLabel": "Tabon Caves"
+  "nome": "Estreito do Fram",
+  "iso": "GL"
  },
  {
-  "iso": "TR",
-  "s": "18",
-  "xLabel": "Karain Cave"
+  "nome": "Gniloy Ruchey",
+  "iso": "RU"
  },
  {
-  "iso": "BG",
-  "s": "18",
-  "xLabel": "Saeva dupka cave"
+  "nome": "Öresund",
+  "iso": "DK"
  },
  {
-  "iso": "IN",
-  "s": "18",
-  "xLabel": "Udayagiri and Khandagiri Caves"
+  "nome": "Estreito da Tartária",
+  "iso": "RU"
  },
  {
-  "iso": "MA",
-  "s": "18",
-  "xLabel": "Caves of Hercules"
- },
- {
-  "iso": "BG",
-  "s": "18",
-  "xLabel": "Saeva dupka cave"
- },
- {
-  "iso": "TR",
-  "s": "18",
-  "xLabel": "Karain Cave"
- },
- {
-  "iso": "LB",
-  "s": "18",
-  "xLabel": "Baatara gorge waterfall"
- },
- {
-  "iso": "CZ",
-  "s": "18",
-  "xLabel": "Macocha Gorge"
- },
- {
-  "iso": "FR",
-  "s": "18",
-  "xLabel": "Cave of Niaux"
- },
- {
-  "iso": "FR",
-  "s": "18",
-  "xLabel": "Rouffignac Cave"
- },
- {
-  "iso": "FR",
-  "s": "18",
-  "xLabel": "Cave of Niaux"
- },
- {
-  "iso": "FR",
-  "s": "18",
-  "xLabel": "Rouffignac Cave"
- },
- {
-  "iso": "FR",
-  "s": "18",
-  "xLabel": "Abri de la Madeleine"
- },
- {
-  "iso": "FR",
-  "s": "18",
-  "xLabel": "Caverna de Les Trois-Frères"
- },
- {
-  "iso": "ZA",
-  "s": "18",
-  "xLabel": "Sibudu Cave"
- },
- {
-  "iso": "ES",
-  "s": "18",
-  "xLabel": "Caverna de La Pasiega"
- },
- {
-  "iso": "MY",
-  "s": "17",
-  "xLabel": "Gruta de Sarawak"
- },
- {
-  "iso": "PE",
-  "s": "17",
-  "xLabel": "Caverna Toquepala"
- },
- {
-  "iso": "ES",
-  "s": "17",
-  "xLabel": "Cave of El Soplao"
- },
- {
-  "iso": "RU",
-  "s": "17",
-  "xLabel": "Mezmaiskaya cave"
- },
- {
-  "iso": "IT",
-  "s": "17",
-  "xLabel": "Cave of Dogs"
- },
- {
-  "iso": "AU",
-  "s": "17",
-  "xLabel": "Jenolan Caves"
- },
- {
-  "iso": "BG",
-  "s": "17",
-  "xLabel": "Kozarnika, Dimovo Municipality"
- },
- {
-  "iso": "IL",
-  "s": "17",
-  "xLabel": "Qafzeh Cave"
- },
- {
-  "iso": "BE",
-  "s": "17",
-  "xLabel": "Caverna de Spy"
- },
- {
-  "iso": "RU",
-  "s": "17",
-  "xLabel": "Orda Cave"
- },
- {
-  "iso": "FR",
-  "s": "17",
-  "xLabel": "Caverna de Les Combarelles"
- },
- {
-  "iso": "BG",
-  "s": "17",
-  "xLabel": "Kozarnika, Dimovo Municipality"
- },
- {
-  "iso": "RU",
-  "s": "17",
-  "xLabel": "Mezmaiskaya cave"
- },
- {
-  "iso": "ES",
-  "s": "17",
-  "xLabel": "Cave of El Soplao"
- },
- {
-  "iso": "PE",
-  "s": "17",
-  "xLabel": "Caverna Toquepala"
- },
- {
-  "iso": "FR",
-  "s": "17",
-  "xLabel": "Caverna de Les Combarelles"
- },
- {
-  "iso": "IL",
-  "s": "17",
-  "xLabel": "Qafzeh Cave"
- },
- {
-  "iso": "ES",
-  "s": "16",
-  "xLabel": "Sidrón Cave"
- },
- {
-  "iso": "CZ",
-  "s": "16",
-  "xLabel": "Hranice Abyss"
- },
- {
-  "iso": "PE",
-  "s": "16",
-  "xLabel": "Cueva del Guitarrero"
- },
- {
-  "iso": "EG",
-  "s": "16",
-  "xLabel": "Caverna dos Nadadores"
- },
- {
-  "iso": "AT",
-  "s": "16",
-  "xLabel": "Lamprechtsofen"
- },
- {
-  "iso": "MX",
-  "s": "16",
-  "xLabel": "Grutas de Juxtlahuaca"
- },
- {
-  "iso": "SK",
-  "s": "16",
-  "xLabel": "Gombasek Cave"
- },
- {
-  "iso": "TR",
-  "s": "16",
-  "xLabel": "Caverna de Damlataş"
- },
- {
-  "iso": "ZA",
-  "s": "16",
-  "xLabel": "Malapa Fossil Site, Cradle of Humankind"
+  "nome": "Kattegat",
+  "iso": "DK"
  }
 ]

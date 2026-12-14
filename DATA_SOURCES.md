@@ -286,3 +286,16 @@ src/data/source/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR 
 - ⚠ Canais: filtro por nome começando com "Canal ". Revisar a lista (57 nomes).
 - 251 e 252: prato típico e animal símbolo vêm de `src/data/simbolosPaises.json` (ver a seção de 2026-12-13). Exceção de 2026-12-13 do CLAUDE.md.
 - `scripts/build-lote3.mjs` gera `src/data/lote3.json`.
+
+## Ferrovias famosas (2026-12-14, item 280)
+- `src/data/source/wikidata-lote3/ferrovias.json`: Wikidata (CC0), consulta de linhas ferroviárias (P31/P279* Q728937) com P17, ordenadas por número de páginas (sitelinks). Consultado em 2026-12-14.
+- ⚠ Filtro por nome (`scripts/build-lote3.mjs`) remove metrô, bonde e similares, e ficam as 40 primeiras. Revisar a lista.
+
+## Itens 253 a 260 do lote 3 (2026-12-14): conhecimento do modelo, para revisão
+- Exceção do usuário (2026-12-14, registrada no CLAUDE.md). Dados em `src/data/lote3Memoria.json`, gerados por `scripts/build-lote3-memoria.mjs`. Nenhum arquivo de fonte.
+- 253 esportes nacionais (12), 254 instrumentos típicos (12), 255 danças típicas (8), 256 moedas antigas (3), 257 nomes antigos (9), 258 mudaram de nome nos últimos 50 anos (5), 259 países que surgiram de outro após 1990 (9), 260 países extintos (7).
+- ⚠ Todos para revisão. Os esportes e as danças nacionais são de conhecimento geral, mas alguns países têm mais de um esporte ou dança.
+
+## Estreitos famosos (2026-12-14, item 276)
+- `src/data/source/wikidata-lote3/estreitos.json`: Wikidata (CC0). Consulta de itens P31 = Q37901 (strait) com P17 (país), resolvida por `scripts/lote3/resolver-estreitos.mjs` (nomes em pt ou en, ISO do país P297). 162 itens.
+- ⚠ Só 3 estreitos entram no quiz: Bósforo, Dardanelos e Estreito de Cook, que ficam em um único país. Os outros têm mais de um país e o quiz de "em que país fica" ficaria ambíguo. A escolha dos três é do modelo, para revisão.
