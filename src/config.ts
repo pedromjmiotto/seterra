@@ -16,13 +16,14 @@ export interface Config {
   contraste: boolean
   corMapa: 'padrao' | 'bege' | 'cinza'
   fonteDislexia: boolean
+  mostrarRios: boolean
   idioma: Idioma
   som: boolean
   dificuldade: Dificuldade
 }
 
 const CHAVE = 'seterra:config'
-const PADRAO: Config = { tema: 'automatico', daltonico: false, realista: false, lupa: true, tamanhoTexto: 'normal', mapaEscuro: false, vibracao: true, reduzirMovimento: false, contraste: false, corMapa: 'padrao', fonteDislexia: false, idioma: 'pt', som: false, dificuldade: 'fronteiras' }
+const PADRAO: Config = { tema: 'automatico', daltonico: false, realista: false, lupa: true, tamanhoTexto: 'normal', mapaEscuro: false, vibracao: true, reduzirMovimento: false, contraste: false, corMapa: 'padrao', fonteDislexia: false, mostrarRios: false, idioma: 'pt', som: false, dificuldade: 'fronteiras' }
 
 export function lerConfig(): Config {
   try {
@@ -52,6 +53,8 @@ export function aplicarConfig(c: Config): void {
   else delete el.dataset.reduzirMovimento
   if (c.contraste) el.dataset.contraste = 'sim'
   else delete el.dataset.contraste
+  if (c.mostrarRios) el.dataset.rios = 'sim'
+  else delete el.dataset.rios
   if (c.fonteDislexia) el.dataset.fonte = 'dislexia'
   else delete el.dataset.fonte
   if (c.corMapa === 'padrao') delete el.dataset.corMapa

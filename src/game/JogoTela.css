@@ -49,6 +49,9 @@
   width: 100%;
   max-width: none;
   margin: 0;
+  /* Espaço para a faixa de progresso no topo: o mapa inteiro, sem cortar o norte. */
+  padding-top: 48px;
+  box-sizing: border-box;
 }
 
 .jogo-tela .geomap.tela-cheia .geomap-svg {

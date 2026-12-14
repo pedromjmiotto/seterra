@@ -203,3 +203,9 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 
 ## 0.45.1
 - Nomes em português de estados da China, Rússia e países árabes: 61 trocados pelo consenso de GeoNames e Wikidata (item 110).
+
+## 0.46.0
+- Zoom máximo sobe para 1000 vezes, para tocar distritos pequenos (item 115).
+- Segurar o dedo aproxima no ponto tocado; toque duplo aproxima, com dica na primeira vez (127, 130).
+- Rios e lagos no mapa, opcional (134).
+- Faixa de progresso não corta mais o norte do mapa (122).

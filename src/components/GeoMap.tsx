@@ -1,6 +1,6 @@
 import { memo, useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
 import { geoPath } from 'd3-geo'
-import { select } from 'd3-selection'
+import { pointer, select } from 'd3-selection'
 import { zoom, zoomIdentity, zoomTransform, type ZoomBehavior } from 'd3-zoom'
 import type { Item } from '../data/geo'
 import { TEXTOS } from '../textos'
@@ -159,6 +159,18 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
   }, [features, enquadramento, centro, faixaLat, pontos, contorno, contexto, lupa])
   // Lido ao montar: a chave fica nas Configurações, fora da tela do mapa.
   const realista = document.documentElement.dataset.realista === 'sim'
+  // Rios e lagos: a chave fica nas Configurações e o arquivo só é carregado quando ela está ligada.
+  const mostrarRios = document.documentElement.dataset.rios === 'sim'
+  const [riosDados, setRiosDados] = useState<Item[]>()
+  useEffect(() => {
+    if (!mostrarRios) return
+    let vivo = true
+    import('../data/rios.json').then((m) => vivo && setRiosDados(m.default as unknown as Item[]))
+    return () => {
+      vivo = false
+    }
+  }, [mostrarRios])
+  const riosPath = useMemo(() => (riosDados ? riosDados.map((r) => desenho('')({ type: 'Feature', geometry: r.geometry, properties: {} }) ?? '').join('') : ''), [riosDados, desenho])
   const recorte = useId()
   const [relevo, setRelevo] = useState<Relevo>()
   useEffect(() => {
@@ -176,6 +188,11 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
     }
   }, [realista, projecao, area])
   const inicialRef = useRef(zoomIdentity)
+  const [dica, setDica] = useState(() => !localStorage.getItem('seterra:dicaZoom'))
+  const fecharDica = useCallback(() => {
+    setDica(false)
+    localStorage.setItem('seterra:dicaZoom', '1')
+  }, [])
   const [leve, setLeve] = useState(false)
   const leveRef = useRef(false)
   const enquadramentoRef = useRef(enquadramento)
@@ -251,7 +268,8 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
     }
     const svg = select(svgRef.current)
     const comportamento = zoom<SVGSVGElement, unknown>()
-      .scaleExtent([1, 200])
+      // Zoom alto: distritos pequenos (ex.: San Marino) precisam de muito aumento para o dedo acertar.
+      .scaleExtent([1, 1000])
       .translateExtent([
         [-LARGURA, -ALTURA],
         [2 * LARGURA, 2 * ALTURA],
@@ -270,7 +288,49 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
         }
       })
     svg.call(comportamento)
+    // Toque duplo e segurar são feitos aqui, para funcionar no celular; o duplo clique padrão sai.
+    svg.on('dblclick.zoom', null)
     zoomRef.current = comportamento
+    let ultimo = { t: 0, x: 0, y: 0 }
+    let inicio = { x: 0, y: 0 }
+    let segurar: number | undefined
+    let movido = false
+    const aproximarEm = (p: [number, number], fator: number) => svg.call(comportamento.scaleBy, fator, p)
+    svg.on('pointerdown.gesto', (e: PointerEvent) => {
+      const [x, y] = pointer(e, svg.node())
+      inicio = { x, y }
+      movido = false
+      arrastou.current = false
+      window.clearTimeout(segurar)
+      // Segurar o dedo aproxima bem mais, no ponto tocado (lupa).
+      segurar = window.setTimeout(() => {
+        if (movido) return
+        arrastou.current = true
+        aproximarEm([x, y], 2.5)
+        if (navigator.vibrate) navigator.vibrate(15)
+      }, 500)
+    })
+    svg.on('pointermove.gesto', (e: PointerEvent) => {
+      const [x, y] = pointer(e, svg.node())
+      if (Math.hypot(x - inicio.x, y - inicio.y) > 10) {
+        movido = true
+        window.clearTimeout(segurar)
+      }
+    })
+    svg.on('pointerup.gesto', (e: PointerEvent) => {
+      window.clearTimeout(segurar)
+      if (movido || arrastou.current) return
+      const [x, y] = pointer(e, svg.node())
+      const agora = Date.now()
+      // Dois toques seguidos no mesmo lugar: aproxima ali.
+      if (agora - ultimo.t < 300 && Math.hypot(x - ultimo.x, y - ultimo.y) < 30) {
+        aproximarEm([x, y], 2)
+        ultimo = { t: 0, x: 0, y: 0 }
+        if (dica) fecharDica()
+      } else {
+        ultimo = { t: agora, x, y }
+      }
+    })
     // Antes de qualquer gesto, já esconde as cópias que estão fora da tela (sem isso, parado pinta as 4 cópias).
     pendente = { k: 1, x: 0, y: 0 }
     aplicar()
@@ -280,6 +340,8 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
       observador.disconnect()
       clearTimeout(rotulosTimer)
       svg.on('.zoom', null)
+      svg.on('.gesto', null)
+      window.clearTimeout(segurar)
     }
   }, [])
 
@@ -410,6 +472,7 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
               ))}
             </g>
           ))}
+          {riosPath && <path d={riosPath} className="rio" />}
           {alvos.map((a) => (
             <circle key={`a-${a.id}`} cx={a.cx} cy={a.cy} className="regiao alvo" onClick={() => clicar(a.id)} />
           ))}
@@ -446,6 +509,11 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
           )}
         </g>
       </svg>
+      {dica && (
+        <button type="button" className="dica-zoom" onClick={fecharDica}>
+          {TEXTOS.dicaZoom}
+        </button>
+      )}
       <div className="geomap-zoom">
         <button type="button" aria-label={TEXTOS.aproximar} onClick={() => aproximar(1.6)}>+</button>
         <button type="button" aria-label={TEXTOS.afastar} onClick={() => aproximar(1 / 1.6)}>−</button>

@@ -265,3 +265,29 @@
 .geomap .regiao.miudo[class*='estado-'] {
   stroke-width: clamp(0.2px, calc(0.2px / var(--px, 1)), 2px);
 }
+
+/* Dica de gestos, mostrada na primeira vez que um mapa aparece; some ao tocar. */
+.dica-zoom {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  z-index: 3;
+  max-width: 70%;
+  padding: 6px 10px;
+  font-size: 13px;
+  color: #ffffff;
+  background: rgb(0 0 0 / 0.7);
+  border: 0;
+  border-radius: 8px;
+  min-height: 0;
+  min-width: 0;
+}
+
+/* Rios e lagos (desligados por padrão): traço fino em qualquer zoom, sem toque. */
+.rio {
+  fill: none;
+  stroke: #5ea8e0;
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
