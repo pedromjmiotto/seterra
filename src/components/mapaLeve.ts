@@ -8,6 +8,8 @@ import { countries } from '../data/nomesPaises'
 
 let cache: Map<string, Geometry> | undefined
 
+export const SEM_LEVE = new Set(['IN', 'BD'])
+
 export function geometriasLeves(): Map<string, Geometry> {
   if (cache) return cache
   const topo = topo110 as unknown as Topology
@@ -15,7 +17,8 @@ export function geometriasLeves(): Map<string, Geometry> {
   cache = new Map()
   for (const f of fc.features) {
     const id = f.id != null ? countries.numericToAlpha2(String(f.id).padStart(3, '0')) : undefined
-    if (id && f.geometry) cache.set(id, f.geometry)
+    // Índia e Bangladesh: a versão de 110 mil deixa uma fenda de água entre as duas. Usam o desenho detalhado.
+    if (id && f.geometry && !SEM_LEVE.has(id)) cache.set(id, f.geometry)
   }
   return cache
 }

@@ -231,3 +231,6 @@ src/data/source/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR 
 
 ## Países que o world-atlas não traz (2026-12-14)
 - Gibraltar (GI), Ilhas Menores Distantes dos EUA (UM) e Tuvalu (TV): `src/data/paisesFaltantes.json`, gerado por `scripts/build-paises-faltantes.mjs` a partir de `src/data/source/ne_10m_admin_0_countries.geojson` (Natural Earth 10m, v5.1.2, domínio público), baixado de https://github.com/nvkelso/natural-earth-vector em 2026-12-14. Autorizado pela pessoa.
+
+## Ilhas, lagos e costa (2026-12-14, autorizado pela pessoa)
+- `src/data/source/ne_10m_minor_islands.geojson` (1,3 MB), `ne_10m_lakes.geojson` (5,0 MB) e `ne_10m_coastline.geojson` (10,1 MB): Natural Earth 10m, v5.1.2, domínio público, baixados de https://github.com/nvkelso/natural-earth-vector em 2026-12-14.

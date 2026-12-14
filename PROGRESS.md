@@ -301,3 +301,6 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 
 ## 0.65.0 (2026-12-14)
 - Tuvalu, Gibraltar e Ilhas Menores Distantes dos EUA com o contorno real (Natural Earth 10m). Linhas de grupo com a mesma espessura das fronteiras.
+
+## 0.65.1 (2026-12-14)
+- Correção: fenda de água entre Índia e Bangladesh no mapa afastado (versão de 110 mil). Índia e Bangladesh usam o desenho detalhado.

@@ -5,6 +5,7 @@ import { geoArea, geoContains } from 'd3-geo'
 import type { Feature, FeatureCollection, Geometry } from 'geojson'
 import type { GeometryCollection, Topology } from 'topojson-specification'
 import { geometriasSimples } from '../components/simplificar'
+import { SEM_LEVE } from '../components/mapaLeve'
 import estadosEn from './estadosEua.json'
 import MUNDO from './world.json'
 import { countries } from './nomesPaises'
@@ -141,7 +142,7 @@ export async function carregarPaises(idioma: Idioma, vista: 'onu' | 'controle' |
       type: 'Feature',
       id,
       geometry: f.geometry,
-      leve: leves[i] ?? undefined,
+      leve: SEM_LEVE.has(id) ? undefined : leves[i] ?? undefined,
       properties: { name: (idioma === 'pt' ? NOMES_BR.get(id) : countries.getName(id, idioma)) ?? countries.getName(id, 'pt') ?? nome, local: (nomesLocais as Record<string, { nome: string }>)[id]?.nome },
     }
     const atual = porId.get(id)
