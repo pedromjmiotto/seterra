@@ -236,3 +236,6 @@ src/data/source/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR 
 - `src/data/source/ne_10m_minor_islands.geojson` (1,3 MB), `ne_10m_lakes.geojson` (5,0 MB) e `ne_10m_coastline.geojson` (10,1 MB): Natural Earth 10m, v5.1.2, domínio público, baixados de https://github.com/nvkelso/natural-earth-vector em 2026-12-14.
 
 - `src/data/ilhasPequenas.json` (gerado por `scripts/build-ilhas-pequenas.mjs`): partes de `src/data/source/ne_10m_admin_0_countries.geojson` (Natural Earth 10m, v5.1.2, domínio público) que não estão no world-atlas 50m, só de países com área total abaixo de 50 mil km². 52 países, 618 partes. Usado para o contorno e o mapa afastado. Gerado em 2026-12-14.
+
+## Fonte: lugares do mapa (2026-12-14)
+- `src/data/lugares.json` (gerado por `scripts/build-lugares.mjs`): de `ne_10m_geography_regions_polys` (Range/mtn, Pen/cape, Peninsula, ilhas de West Indies, Polynesia/Micronesia e Malay Archipelago), `ne_10m_lakes` (lagos com nome) e `ne_50m_geography_marine_polys` (gulf e bay). Natural Earth v5.1.2, domínio público. Nomes em português vêm do NAME_PT; golfos e baías só têm nome em inglês, que vale para os três idiomas até haver tradução.

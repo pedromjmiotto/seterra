@@ -9,6 +9,7 @@ import FICHAS from '../data/fichasPaises.json'
 import FISICA from '../data/fisica.json'
 import PONTOS from '../data/pontos.json'
 import RIOS from '../data/rios.json'
+import LUGARES_NE from '../data/lugares.json'
 import PAISES_FONTE from '../data/source/countries.json'
 import type { Item } from '../data/geo'
 import { nomeDoPais } from '../data/nomesPaises'
@@ -20,7 +21,7 @@ import '../perguntas/Perguntas.css'
 import { distancias, perguntaVizinho, sortearRota, type Vizinhos } from './logica'
 
 const RODADA = 10
-const TIPOS = ['vizinhos', 'maior', 'nomear', 'rota', 'ordem', 'rios', 'montanhas', 'desertos', 'mares', 'moedas', 'idiomas', 'pontos', 'bandeirasEstados'] as const
+const TIPOS = ['vizinhos', 'maior', 'nomear', 'rota', 'ordem', 'rios', 'montanhas', 'desertos', 'mares', 'lagos', 'cordilheiras', 'penisulas', 'golfos', 'ilhasCaribe', 'ilhasPacifico', 'ilhasIndonesia', 'moedas', 'idiomas', 'pontos', 'bandeirasEstados'] as const
 type Tipo = (typeof TIPOS)[number]
 // Quizzes com tela própria, fora da lista de perguntas.
 const PROPRIOS = ['rota', 'ordem'] as const
@@ -75,13 +76,16 @@ function quatro(certa: Opcao, todas: Opcao[], tambemCertas: Opcao[] = []): Opcao
   return embaralhar([certa, ...erradas])
 }
 
+// Lugares com forma no mapa: rios e relevo do projeto, e lagos, ilhas etc. do Natural Earth.
+const LUGARES = { rios: RIOS, montanhas: FISICA.montanhas, desertos: FISICA.desertos, mares: FISICA.mares, ...LUGARES_NE } as unknown as Record<string, { id: string; pt: string; en: string; es: string; geometry: Item['geometry'] }[]>
+
 function montar(tipo: Exclude<Tipo, (typeof PROPRIOS)[number]>, formas: Map<string, Item>): Pergunta[] {
   const T = TEXTOS.extras
-  if (tipo === 'rios' || tipo === 'montanhas' || tipo === 'desertos' || tipo === 'mares') {
-    const itens = (tipo === 'rios' ? RIOS : FISICA[tipo]).map((x) => ({ id: x.id, rotulo: x[IDIOMA], lugar: { type: 'Feature', id: x.id, properties: { name: x[IDIOMA] }, geometry: x.geometry } as unknown as Item }))
+  if (tipo in LUGARES) {
+    const itens = LUGARES[tipo].map((x) => ({ id: x.id, rotulo: x[IDIOMA], lugar: { type: 'Feature', id: x.id, properties: { name: x[IDIOMA] }, geometry: x.geometry } as unknown as Item }))
     // Lugar vizinho ou contido no certo (Alto Atlas no Atlas) não entra como opção errada.
     const perto = (a: Item, b: Item) => geoDistance(geoCentroid(a), geoCentroid(b)) < 0.15
-    return embaralhar(itens).slice(0, RODADA).map((x) => ({ texto: T.qualLugar[tipo], opcoes: quatro(x, itens, itens.filter((o) => perto(o.lugar, x.lugar))), certo: x.id, lugar: x.lugar }))
+    return embaralhar(itens).slice(0, RODADA).map((x) => ({ texto: T.qualLugar[tipo as keyof typeof T.qualLugar], opcoes: quatro(x, itens, itens.filter((o) => perto(o.lugar, x.lugar))), certo: x.id, lugar: x.lugar }))
   }
   if (tipo === 'moedas' || tipo === 'idiomas') {
     const porPais = codigosDe(tipo === 'moedas' ? 'currencies' : 'languages')

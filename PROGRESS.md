@@ -324,3 +324,6 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 
 ## 0.68.2 (2026-12-14)
 - Mapa em gesto: o desenho não é mais cortado na caixa do svg durante a ampliação. A moldura fina sai da tela cheia.
+
+## 0.69.0 (2026-12-14)
+- Quizzes novos de mapa: lagos, cordilheiras, penínsulas, golfos e baías, ilhas do Caribe, do Pacífico e da Indonésia (itens 211, 212, 214, 215, 216, 217 e 219 do plano).
