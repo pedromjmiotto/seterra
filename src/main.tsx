@@ -43,6 +43,13 @@ if (navigator.serviceWorker?.controller) {
   )
 }
 
+// O navegador só procura versão nova ao abrir o app; aqui procura também ao voltar para ele.
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'visible') return
+  // Sem internet a procura falha: tenta de novo na próxima volta.
+  void navigator.serviceWorker?.getRegistration().then((r) => r?.update()).catch(() => {})
+})
+
 // Pronto para usar: some a tela de carregamento.
 requestAnimationFrame(() => {
   const splash = document.getElementById('splash')

@@ -163,3 +163,6 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 
 ## 0.38.0
 - Ilhas miúdas com traço fino, que engrossa com o zoom.
+
+## 0.39.0
+- O app procura atualização também ao voltar para ele.
