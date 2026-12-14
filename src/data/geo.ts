@@ -8,6 +8,7 @@ import { geometriasSimples } from '../components/simplificar'
 import estadosEn from './estadosEua.json'
 import MUNDO from './world.json'
 import { countries } from './nomesPaises'
+import PAISES_FALTANTES from './paisesFaltantes.json'
 import type { Idioma } from '../i18n/idiomas'
 
 export interface Item extends Feature<Geometry, { name: string; local?: string }> {
@@ -145,6 +146,11 @@ export async function carregarPaises(idioma: Idioma, vista: 'onu' | 'controle' |
     }
     const atual = porId.get(id)
     if (!atual || geoArea(item) > geoArea(atual)) porId.set(id, item)
+  }
+  // Países que o world-atlas não traz (Tuvalu, Gibraltar, Ilhas Menores Distantes dos EUA): do Natural Earth 10m.
+  for (const [id, geometry] of Object.entries(PAISES_FALTANTES)) {
+    if (porId.has(id)) continue
+    porId.set(id, { type: 'Feature', id, geometry: geometry as Geometry, properties: { name: (idioma === 'pt' ? NOMES_BR.get(id) : countries.getName(id, idioma)) ?? countries.getName(id, 'pt') ?? id } })
   }
   if (vista !== 'controle') await aplicarPontoDeVista(porId)
   return [...porId.values()]

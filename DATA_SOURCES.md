@@ -228,3 +228,6 @@ src/data/ilhasOceania.json: nomes e posição das 8 maiores ilhas, gerado por sc
 
 ## Pontos de vista do mapa (baixado em 2026-12-14)
 src/data/source/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR de ne_10m_admin_0_countries_bra.geojson, Natural Earth v5.1.2 (domínio público), https://github.com/nvkelso/natural-earth-vector/tree/v5.1.2/geojson. As versões _esp e _usa trazem as mesmas três feições. Gerado: src/data/pontosDeVista.json (scripts/build-pontos-de-vista.mjs). A opção "ONU" usa esse contorno: o Natural Earth não publica um arquivo próprio da ONU.
+
+## Países que o world-atlas não traz (2026-12-14)
+- Gibraltar (GI), Ilhas Menores Distantes dos EUA (UM) e Tuvalu (TV): `src/data/paisesFaltantes.json`, gerado por `scripts/build-paises-faltantes.mjs` a partir de `src/data/source/ne_10m_admin_0_countries.geojson` (Natural Earth 10m, v5.1.2, domínio público), baixado de https://github.com/nvkelso/natural-earth-vector em 2026-12-14. Autorizado pela pessoa.
