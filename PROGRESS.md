@@ -337,3 +337,8 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 
 ## 0.72.0 (2026-12-14)
 - Aba de ajuda: botão "?" ao lado da lupa no menu inicial, com a explicação de cada parte do jogo.
+
+## 0.73.0 (2026-12-14)
+- Quizzes de países: forma de governo (225), ano de criação (226), organizações (227), membros da UE, Mercosul e OPEP (228 a 230, em sim/não, sem mapa), sem saída para o mar (231), religião majoritária (224).
+- 222 (idioma oficial) já existia como quiz de idiomas.
+- 223 não feito: sem fonte.

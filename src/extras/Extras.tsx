@@ -14,6 +14,8 @@ import CAPITAIS from '../data/capitaisRegioes.json'
 import BANDEIRAS_REG from '../data/bandeirasRegioes.json'
 import ILHAS_GREGAS from '../data/ilhasGregas.json'
 import VULCOES from '../data/vulcoes.json'
+import QUIZ_PAISES from '../data/quizPaises.json'
+import RELIGIAO from '../data/religiaoMajoritaria.json'
 import PAISES_FONTE from '../data/source/countries.json'
 import type { Item } from '../data/geo'
 import { nomeDoPais } from '../data/nomesPaises'
@@ -25,7 +27,7 @@ import '../perguntas/Perguntas.css'
 import { distancias, perguntaVizinho, sortearRota, type Vizinhos } from './logica'
 
 const RODADA = 10
-const TIPOS = ['vizinhos', 'maior', 'nomear', 'rota', 'ordem', 'rios', 'montanhas', 'desertos', 'mares', 'lagos', 'cordilheiras', 'penisulas', 'golfos', 'ilhasCaribe', 'ilhasPacifico', 'ilhasIndonesia', 'capitaisBR', 'capitaisCA', 'capitaisAU', 'capitaisRU', 'capitaisAR', 'bandeirasCA', 'bandeirasIT', 'ilhasGregas', 'vulcoes', 'vulcoesAtivos', 'moedas', 'idiomas', 'pontos', 'bandeirasEstados'] as const
+const TIPOS = ['vizinhos', 'maior', 'nomear', 'rota', 'ordem', 'rios', 'montanhas', 'desertos', 'mares', 'lagos', 'cordilheiras', 'penisulas', 'golfos', 'ilhasCaribe', 'ilhasPacifico', 'ilhasIndonesia', 'capitaisBR', 'capitaisCA', 'capitaisAU', 'capitaisRU', 'capitaisAR', 'bandeirasCA', 'bandeirasIT', 'ilhasGregas', 'vulcoes', 'vulcoesAtivos', 'governo', 'anoCriacao', 'orgs', 'membroUE', 'membroMercosul', 'membroOPEP', 'semSaida', 'religiao', 'moedas', 'idiomas', 'pontos', 'bandeirasEstados'] as const
 type Tipo = (typeof TIPOS)[number]
 // Quizzes com tela própria, fora da lista de perguntas.
 const PROPRIOS = ['rota', 'ordem'] as const
@@ -107,6 +109,40 @@ function montar(tipo: Exclude<Tipo, (typeof PROPRIOS)[number]>, formas: Map<stri
         const certa = embaralhar(certas)[0]
         return { texto: tipo === 'moedas' ? T.qualMoeda(nome(a)) : T.qualIdioma(nome(a)), opcoes: quatro(certa, todas, certas), certo: certa.id }
       })
+  }
+  // Dados de quizPaises.json (Wikidata CC0 e countries.json). Forma de governo, ano de criação, organizações e sem saída para o mar.
+  const Q = T.quizPaises
+  const validosQP = QUIZ_PAISES.filter((p) => POR_CODIGO.has(p.cca2))
+  if (tipo === 'governo') {
+    const validos = validosQP.filter((p) => p.governo.length)
+    const todas = [...new Set(validos.flatMap((p) => p.governo))].map((g) => ({ id: g, rotulo: g }))
+    return embaralhar(validos).slice(0, RODADA).map((p) => {
+      const certo = embaralhar(p.governo)[0]
+      return { texto: Q.governo(nome(p.cca2)), opcoes: quatro({ id: certo, rotulo: certo }, todas, p.governo.map((g) => ({ id: g, rotulo: g }))), certo }
+    })
+  }
+  if (tipo === 'anoCriacao') {
+    const validos = validosQP.filter((p) => p.inicio && p.inicio >= 1800)
+    const anos = validos.map((p) => ({ id: String(p.inicio), rotulo: String(p.inicio) }))
+    return embaralhar(validos).slice(0, RODADA).map((p) => ({ texto: Q.ano(nome(p.cca2)), opcoes: quatro({ id: String(p.inicio), rotulo: String(p.inicio) }, anos), certo: String(p.inicio) }))
+  }
+  if (tipo === 'orgs') {
+    const orgs = [{ id: 'ue', rotulo: Q.org.ue }, { id: 'mercosul', rotulo: Q.org.mercosul }, { id: 'opep', rotulo: Q.org.opep }]
+    return embaralhar(validosQP.filter((p) => p.orgs.length)).slice(0, RODADA).map((p) => ({ texto: Q.orgPergunta, opcoes: embaralhar(orgs), certo: p.orgs[0] }))
+  }
+  if (tipo === 'membroUE' || tipo === 'membroMercosul' || tipo === 'membroOPEP') {
+    const org = tipo.slice(6).toLowerCase()
+    const rotulo = Q.org[org as 'ue' | 'mercosul' | 'opep']
+    const sim = { id: 'sim', rotulo: Q.sim }, nao = { id: 'nao', rotulo: Q.nao }
+    return embaralhar(validosQP).slice(0, RODADA).map((p) => ({ texto: Q.membro(nome(p.cca2), rotulo), opcoes: [sim, nao], certo: p.orgs.includes(org) ? 'sim' : 'nao' }))
+  }
+  if (tipo === 'religiao') {
+    const todas = [...new Set(RELIGIAO.map((r) => r.pt))].map((r) => ({ id: r, rotulo: r }))
+    return embaralhar(RELIGIAO.filter((r) => POR_CODIGO.has(r.cca2))).slice(0, RODADA).map((r) => ({ texto: T.quizPaises.religiao(nome(r.cca2)), opcoes: quatro({ id: r.pt, rotulo: r.pt }, todas), certo: r.pt }))
+  }
+  if (tipo === 'semSaida') {
+    const sim = { id: 'sim', rotulo: Q.sim }, nao = { id: 'nao', rotulo: Q.nao }
+    return embaralhar(validosQP).slice(0, RODADA).map((p) => ({ texto: Q.semSaida(nome(p.cca2)), opcoes: [sim, nao], certo: p.semSaida ? 'sim' : 'nao' }))
   }
   if (tipo === 'vulcoes' || tipo === 'vulcoesAtivos') {
     const validos = VULCOES.filter((v) => POR_CODIGO.has(v.pais) && (tipo === 'vulcoes' || v.ativo))

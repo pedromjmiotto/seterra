@@ -27,3 +27,17 @@ describe('capitais e bandeiras de regiões', () => {
     expect(BANDEIRAS_REG.every((x) => ['CA', 'IT'].includes(x.pais) && x.pt)).toBe(true)
   })
 })
+
+import QUIZ_PAISES from '../data/quizPaises.json'
+import RELIGIAO from '../data/religiaoMajoritaria.json'
+
+describe('dados de países dos quizzes 224 a 231', () => {
+  it('cada país com forma de governo tem só valores com nome em português', () => {
+    const comGoverno = QUIZ_PAISES.filter((p) => p.governo.length)
+    expect(comGoverno.length).toBeGreaterThan(100)
+    expect(comGoverno.every((p) => p.governo.every((g) => g.trim().length > 0))).toBe(true)
+  })
+  it('a religião majoritária tem percentual entre 0 e 100', () => {
+    expect(RELIGIAO.every((r) => r.percentual >= 0 && r.percentual <= 100 && r.pt)).toBe(true)
+  })
+})

@@ -567,3 +567,8 @@ Aprovado pelo usuário em 2026-12-14. Nada disto está implementado ainda.
 
 - ✅ Aba de ajuda (botão ?): feita na 0.72.0. Planejamento em PLANO_AJUDA.md.
 - ⏳ 205: só Hong Kong e Macau (licença a conferir); Tibete, Xinjiang e Hainan fora.
+
+## Lote 222–231 (2026-12-14)
+- ✅ 222 idioma oficial (já existia). ✅ 224 religião majoritária (2010, Pew via CC BY). ✅ 225 forma de governo. ✅ 226 ano de criação (P571, não é data de independência). ✅ 227 organizações. ✅ 231 sem saída para o mar.
+- ⚠ 228, 229, 230: feitos como sim/não em texto, não no mapa (não deu para fazer quiz de mapa agora).
+- ❌ 223 idiomas mais falados por continente: sem fonte aberta.

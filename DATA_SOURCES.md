@@ -258,3 +258,10 @@ src/data/source/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR 
 - "Ativo" = última erupção (campo `last_eruption_year`) em 2025 ou depois. 471 vulcões com país; 63 ativos. 4 vulcões sem país reconhecido ficaram de fora (Heard, Undersea Features, Geórgia do Sul, Santa Helena).
 - Nomes dos vulcões: em inglês (nome próprio), igual nos três idiomas.
 - País por nome em inglês (Intl.DisplayNames), com 4 ajustes manuais (EUA, China, RD Congo, São Vicente e Granadinas).
+
+## Dados de países dos quizzes 224 a 231 (2026-12-14)
+- `src/data/quizPaises.json` (gerado por `scripts/build-quiz-paises.mjs`): forma de governo (Wikidata P122, CC0; só valores com rótulo em português), ano de criação (Wikidata P571, CC0; é a data de criação/formação do país, não de independência), membros de UE (Q458), OPEP (Q7795) e Mercosul (Q4264) (Wikidata P463, CC0), e país sem saída para o mar (`landlocked` de `src/data/source/countries.json`, mledoze/restcountries, ODbL).
+- ⚠ Revisar: forma de governo tem 44 valores no Wikidata; o quiz usa só os valores com nome em português. Uma fonte só para governo.
+- `src/data/religiaoMajoritaria.json` (gerado por `scripts/build-religiao-majoritaria.mjs`): religião majoritária em 2010, das projeções do Pew Research Center, via `datasets/world-religion-projections` (CC BY 4.0). Arquivo baixado: `src/data/source/world-religion-projections-rounded_percentage.csv`. Só uma fonte; 25 nomes de país sem código ficaram de fora. Atribuição ao Pew é obrigatória.
+- Nomes das categorias de religião em português são tradução do app (não vêm da fonte). ⚠ Revisar.
+- 223 (idiomas mais falados por continente): não achei fonte aberta com contagem de falantes e licença CC BY. Não feito.
