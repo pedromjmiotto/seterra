@@ -4,6 +4,7 @@ import type { Item } from '../data/geo'
 import { TEXTOS } from '../textos'
 import { desistir, concluido, faltantes, iniciarDigitar, tentar, type EstadoDigitar } from './typeMode'
 import { formatarTempo } from './tempo'
+import { fatorPontos, pontuar } from './pontos'
 import { ALIASES } from '../data/aliases'
 import { BotaoCompartilhar } from '../components/Compartilhar'
 import { useAvisarSaida } from '../components/voltaAndroid'
@@ -167,7 +168,7 @@ export function TypeGame(props: TypeGameProps) {
 
       {concluido(estado) && (
         <p className="digitar-fim">
-          {TEXTOS.concluidoEm} {formatarTempo(tempo)}.
+          {TEXTOS.concluidoEm} {formatarTempo(tempo)}. {TEXTOS.pontos}: {pontuar(estado.encontrados.length, dificuldade)} · {TEXTOS.pontosFator(Math.round(fatorPontos(dificuldade) * 100))}
         </p>
       )}
 

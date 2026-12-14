@@ -165,9 +165,10 @@
   margin: 0 0 var(--espaco-2);
 }
 
-/* Modo estudo: o mapa ocupa a altura da tela; a lista de países vem depois, ao rolar. */
+/* Modo estudo: mapa quadrado, para a tela continuar rolando. Mapa alto demais prendia o dedo e escondia a ficha. */
 .estudo-mapa .geomap.tela-cheia {
-  height: 100dvh;
+  height: auto;
+  aspect-ratio: 1 / 1;
 }
 
 .estudo-mapa .geomap.tela-cheia .geomap-svg {

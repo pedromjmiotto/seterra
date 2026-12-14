@@ -309,3 +309,9 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Novo quiz "Ordem por população" em Mais quizzes: tocar do país mais populoso ao menos populoso (183).
 - Jogar só com teclado no mapa: setas vão para o país seguinte ou anterior; Enter ou espaço escolhe (178).
 - Moedas (185) já existia nas listas; nada novo.
+
+## 0.67.0 (2026-12-14)
+- Contagem regressiva (152): liberada depois de um quiz completo; o limite é o recorde de tempo do modo clicar.
+- Pontuação por recursos usados: 10 pontos por acerto, com fator de fronteiras e dica (exemplo aprovado).
+- Ilhas pequenas de 52 países pequenos, do Natural Earth 10m (Tuvalu, Maldivas e outros).
+- Modo de estudo: mapa quadrado, para a página rolar; mar cresce com o zoom em tela cheia.

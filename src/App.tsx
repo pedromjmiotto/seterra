@@ -21,7 +21,7 @@ import { PAISES } from './data/paises'
 import MUNDO from './data/world.json'
 import { ClickGame } from './game/ClickGame'
 import { TypeGame } from './game/TypeGame'
-import { lerContrarrelogio, lerRecorde, registrarContrarrelogio, registrarRecorde, type Modo } from './game/recordes'
+import { lerRecorde, registrarRecorde, type Modo } from './game/recordes'
 import { lerUsuarios, registrarHistorico, trocarUsuario, type Usuarios } from './game/usuarios'
 import { Historico, PrimeiroNome, TelaUsuarios } from './usuarios/Usuarios'
 import { MapaPolar } from './mapas/MapaPolar'
@@ -85,7 +85,6 @@ type Tela =
 
 const DIFICULDADES: Dificuldade[] = ['fronteiras', 'sem-fronteiras', 'sem-pistas']
 
-const LIMITE_RELOGIO_MS = 60_000
 
 const modos = (): { modo: Modo; rotulo: string }[] => [
   { modo: 'clicar', rotulo: TEXTOS.modoClicar },
@@ -456,7 +455,10 @@ function Jogo() {
         )
       })()}
 
-      {tela.tipo === 'modo' && (
+      {tela.tipo === 'modo' && (() => {
+        // Recorde de tempo do quiz: é o limite da contagem regressiva.
+        const recordeTempo = lerRecorde(tela.quizId, 'clicar', dificuldade)
+        return (
         <>
           <CabecalhoTela titulo={infoQuiz(tela.quizId).titulo} icone={iconeQuiz(tela.quizId === 'cont:Europa' ? 'europa' : tela.quizId === 'cont:Américas' ? 'america' : tela.quizId)} onVoltar={() => setTela(tela.pai)} />
           {usuarios.lista.length > 1 && (
@@ -485,14 +487,16 @@ function Jogo() {
                 <small> — {textoRecorde(tela.quizId, modo, dificuldade)}</small>
               </button>
             ))}
-            <button type="button" onClick={() => setTela({ tipo: 'jogo', quizId: tela.quizId, modo: 'relogio', pai: tela.pai })}>
+            {/* Só libera depois de concluir o quiz uma vez: o recorde de tempo vira o limite. */}
+            <button type="button" disabled={recordeTempo === null} onClick={() => setTela({ tipo: 'jogo', quizId: tela.quizId, modo: 'relogio', pai: tela.pai })}>
               {TEXTOS.contrarrelogio}
-              <small> — {TEXTOS.recorde}: {lerContrarrelogio(tela.quizId, dificuldade)}</small>
+              <small> — {recordeTempo === null ? TEXTOS.contrarrelogioBloqueado : `${TEXTOS.contrarrelogioDica}: ${formatarTempo(recordeTempo)}`}</small>
             </button>
           </div>
           <Historico quizId={tela.quizId} dificuldade={dificuldade} usuarios={usuarios} />
         </>
-      )}
+        )
+      })()}
 
       {tela.tipo === 'jogo' && (() => {
         const info = infoQuiz(tela.quizId)
@@ -508,8 +512,8 @@ function Jogo() {
         }
         const aoFim = (ms: number, acertos: number, completo: boolean, valeTempo = true) => {
           if (tela.modo === 'relogio') {
-            registrarContrarrelogio(tela.quizId, dificuldade, acertos)
-            if (acertos > 0) registrarHistorico(tela.quizId, 'relogio', dificuldade, acertos)
+            // Terminar dentro do recorde também melhora o recorde de tempo.
+            if (completo && valeTempo) registrarRecorde(tela.quizId, 'clicar', ms, dificuldade)
             setVersaoRecordes((v) => v + 1)
             return
           }
@@ -528,7 +532,7 @@ function Jogo() {
             {tela.modo !== 'digitar' ? (
               <ClickGame
                 key={`c-${tela.quizId}-${tela.modo}`}
-                limiteMs={tela.modo === 'relogio' ? LIMITE_RELOGIO_MS : undefined}
+                limiteMs={tela.modo === 'relogio' ? lerRecorde(tela.quizId, 'clicar', dificuldade) ?? undefined : undefined}
                 aoItem={aoItem}
                 features={features}
                 enquadramento={enquadramento}

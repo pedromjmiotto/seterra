@@ -10,6 +10,7 @@ import estadosEn from './estadosEua.json'
 import MUNDO from './world.json'
 import { countries } from './nomesPaises'
 import PAISES_FALTANTES from './paisesFaltantes.json'
+import ILHAS_PEQUENAS from './ilhasPequenas.json'
 import type { Idioma } from '../i18n/idiomas'
 
 export interface Item extends Feature<Geometry, { name: string; local?: string }> {
@@ -152,6 +153,14 @@ export async function carregarPaises(idioma: Idioma, vista: 'onu' | 'controle' |
   for (const [id, geometry] of Object.entries(PAISES_FALTANTES)) {
     if (porId.has(id)) continue
     porId.set(id, { type: 'Feature', id, geometry: geometry as Geometry, properties: { name: (idioma === 'pt' ? NOMES_BR.get(id) : countries.getName(id, idioma)) ?? countries.getName(id, 'pt') ?? id } })
+  }
+  // Ilhas pequenas de países pequenos (Natural Earth 10m): entram no contorno e no mapa afastado.
+  for (const [id, ilhas] of Object.entries(ILHAS_PEQUENAS as Record<string, { type: 'MultiPolygon'; coordinates: number[][][][] }>)) {
+    const item = porId.get(id)
+    if (!item) continue
+    const junta = (g: Geometry | undefined): Geometry | undefined =>
+      g && (g.type === 'Polygon' || g.type === 'MultiPolygon') ? { type: 'MultiPolygon', coordinates: [...(g.type === 'Polygon' ? [g.coordinates] : g.coordinates), ...ilhas.coordinates] } : g
+    porId.set(id, { ...item, geometry: junta(item.geometry)!, leve: junta(item.leve) })
   }
   if (vista !== 'controle') await aplicarPontoDeVista(porId)
   return [...porId.values()]
