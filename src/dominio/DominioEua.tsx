@@ -6,7 +6,7 @@ import { GeoMap, type Ponto } from '../components/GeoMap'
 import { ANO_CIDADES, CIDADES_POR_FIPS } from '../data/cidadesEua'
 import type { Item } from '../data/geo'
 import { ClickGame } from '../game/ClickGame'
-import { aliasesCidades, corDominio, dominioEstado, lerProgresso, fracao, opcoesNivel, porcento, placarTexto, registrarProgresso } from '../game/dominio'
+import { aliasesCidades, corDominio, dominioEstado, lerProgresso, fracao, opcoesNivel, porcento, placarTexto, registrarProgresso, chaveModo, progressoEstados, fracaoCidades, LIMITE_DESBLOQUEIO } from '../game/dominio'
 import type { Modo } from '../game/recordes'
 import { registrarPartida } from '../game/estatisticas'
 import { formatarTempo } from '../game/tempo'
@@ -16,10 +16,12 @@ import { SIGLAS_EUA } from '../data/siglasEua'
 import { VoltarTopo } from '../components/VoltarTopo'
 import { podeSair, useVoltaAndroid } from '../components/voltaAndroid'
 import { registrarResposta } from '../game/leitner'
+import { apagarDadosPais } from '../game/apagarPais'
+import { ApagarDados } from './ApagarDados'
+import { nomeDoPais } from '../data/nomesPaises'
 
 // Como nos outros países: as cidades só abrem depois do quiz dos estados.
 const CHAVE_ESTADOS = 'estados:US'
-const LIMITE_DESBLOQUEIO = 0.8
 
 type Tela =
   | { t: 'pais' }
@@ -59,29 +61,31 @@ export function DominioEua({ estados, paises, onVoltar, inicial }: DominioEuaPro
   // As cidades do Havaí vêm do GeoNames.
   const rodape = <p className="dominio-rodape">{'fips' in tela && tela.fips === '15' ? TEXTOS.fonteCidadesGeoNames : TEXTOS.fonteCidades(ANO_CIDADES)}</p>
 
-  const liberado = () => {
-    const p = lerProgresso(CHAVE_ESTADOS, 0)
-    return !!p && fracao(p) >= LIMITE_DESBLOQUEIO
-  }
+  const liberado = () => fracao(progressoEstados('US') ?? { acertos: 0, total: 0 }) >= LIMITE_DESBLOQUEIO
   if (tela.t === 'pais' || (tela.t === 'estados' && !liberado())) {
-    const p = lerProgresso(CHAVE_ESTADOS, 0)
-    const pontos = p ? fracao(p) : 0
-    const libera = pontos >= LIMITE_DESBLOQUEIO
+    const libera = liberado()
     return (
       <section className="dominio">
         <CabecalhoTela titulo={TEXTOS.dominioEua} icone="🗺️" onVoltar={onVoltar} />
         <div className="lista-botoes">
           {(['clicar', 'digitar'] as const).map((modo) => (
             <button key={modo} type="button" onClick={() => setTela({ t: 'quizEstados', modo })}>
-              {TEXTOS.quizEstados(divisao('US', IDIOMA))} · {modo === 'clicar' ? TEXTOS.modoClicar : TEXTOS.modoDigitar} <small>{placarTexto(CHAVE_ESTADOS)}</small>
+              {TEXTOS.quizEstados(divisao('US', IDIOMA))} · {modo === 'clicar' ? TEXTOS.modoClicar : TEXTOS.modoDigitar} <small>{placarTexto(chaveModo(CHAVE_ESTADOS, modo))}</small>
             </button>
           ))}
           <button type="button" disabled={!libera} onClick={() => setTela({ t: 'estados' })}>
             {libera ? '' : '🔒 '}
-            {TEXTOS.quizCidades}
+            {TEXTOS.quizCidades} <small>— {porcento(fracaoCidades('US'))}</small>
           </button>
         </div>
         {!libera && <p className="dominio-aviso">{TEXTOS.desbloqueioCidades(divisao('US', IDIOMA))}</p>}
+        <ApagarDados
+          nome={nomeDoPais('US', 'Estados Unidos')}
+          onApagar={() => {
+            apagarDadosPais('US', estados.map((e) => e.id), 'dom:eua')
+            setVersao((v) => v + 1)
+          }}
+        />
       </section>
     )
   }
@@ -102,7 +106,7 @@ export function DominioEua({ estados, paises, onVoltar, inicial }: DominioEuaPro
           enquadramento="eua"
           aliases={SIGLAS_EUA}
           onFim={(tempoMs: number, acertos: number, completo: boolean, valeTempo: boolean = true, depois: number = 0) => {
-            registrarProgresso(CHAVE_ESTADOS, 0, { acertos, depois, total: estados.length, tempoMs, completo: completo && valeTempo })
+            registrarProgresso(chaveModo(CHAVE_ESTADOS, modo), 0, { acertos, depois, total: estados.length, tempoMs, completo: completo && valeTempo })
             registrarPartida('dom:estados:US', modo, { tempoMs, acertos, total: estados.length, completo, valeTempo })
             setVersao((v) => v + 1)
           }}

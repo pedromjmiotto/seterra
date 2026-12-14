@@ -1,7 +1,10 @@
 import { salvar } from './salvar'
 import { IDIOMA } from '../textos'
+import PARTES from '../data/partesPaises.json'
 // Lógica pura e progresso do modo Domínio EUA. Progresso por estado e por nível fica no localStorage.
 export const NIVEIS = [5, 10, 20, 50]
+
+type Partes = Record<string, { estados: boolean; capitais: boolean; cidades: string[] }>
 
 export interface OpcaoNivel {
   pedido: number
@@ -128,12 +131,26 @@ export function medalha(f: number): string {
   return f >= 1 ? '🥇' : f >= 0.8 ? '🥈' : f >= 0.5 ? '🥉' : ''
 }
 
-// Países de uma unidade só: não têm quiz dos estados e não entram na média da região.
-const SEM_QUIZ_ESTADOS = ['EH', 'KI', 'MC']
+// Cada modo tem o seu progresso. O 'clicar' fica na chave antiga, de quando os dois dividiam uma.
+export const chaveModo = (quiz: string, modo: string) => (modo === 'digitar' ? `${quiz}:digitar` : quiz)
 
-// Domínio de uma região: média do quiz dos estados dos países dela.
-export function dominioRegiao(paises: string[]): number {
-  const lista = paises.filter((a) => !SEM_QUIZ_ESTADOS.includes(a))
-  const soma = lista.reduce((s, a) => s + fracaoDominio([lerProgresso(`estados:${a}`, 0)].flatMap((p) => p ?? [])), 0)
-  return lista.length ? soma / lista.length : 0
+const feito = (chaveQuiz: string) => fracaoDominio([lerProgresso(chaveQuiz, 0)].flatMap((p) => p ?? []))
+const media = (l: number[]) => (l.length ? l.reduce((s, f) => s + f, 0) / l.length : 0)
+
+// O melhor dos dois modos do quiz dos estados: é o que libera as cidades.
+export function progressoEstados(pais: string): Progresso | null {
+  const lidos = ['clicar', 'digitar'].flatMap((m) => lerProgresso(chaveModo(`estados:${pais}`, m), 0) ?? [])
+  return lidos.sort((a, b) => fracao(b) - fracao(a))[0] ?? null
 }
+
+export const fracaoCidades = (pais: string) => media(((PARTES as Partes)[pais]?.cidades ?? []).map(dominioEstado))
+
+// Média dos quizzes que o país tem: estados e capitais (clicar e digitar) e cidades.
+export function fracaoPais(pais: string): number {
+  const p = (PARTES as Partes)[pais]
+  if (!p) return 0
+  const quizzes = [...(p.estados ? [`estados:${pais}`] : []), ...(p.capitais ? [`capitais:${pais}`] : [])]
+  return media([...quizzes.flatMap((q) => [feito(q), feito(chaveModo(q, 'digitar'))]), ...(p.cidades.length ? [fracaoCidades(pais)] : [])])
+}
+
+export const dominioRegiao = (paises: string[]) => media(paises.map(fracaoPais))

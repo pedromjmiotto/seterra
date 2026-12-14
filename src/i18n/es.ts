@@ -57,7 +57,7 @@ export const es: Textos = {
   quizCapitais: (d: D) => `Capitales de ${d.f ? 'las' : 'los'} ${d.varios}`,
   quizEstados: (d: D) => `Quiz de ${d.varios}`,
   quizCidades: 'Quiz de ciudades',
-  desbloqueioCidades: (d: D) => `Consigue al menos un 80% en el quiz de ${d.varios} del país para desbloquear las ciudades.`,
+  desbloqueioCidades: (d: D) => `Consigue al menos un 80% en el quiz de ${d.varios} del país para desbloquear las ciudades. Solo cuenta ese quiz: el de capitales no.`,
   faltamAcertos: (n: number) => `Faltan ${n} aciertos.`,
   continuarPais: (nome: string) => `Continuar: ${nome}`,
   soFalta: 'Solo lo que falta',

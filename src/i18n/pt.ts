@@ -57,7 +57,7 @@ export const pt = {
   quizCapitais: (d: D) => `Capitais d${d.f ? 'as' : 'os'} ${d.varios}`,
   quizEstados: (d: D) => `Quiz d${d.f ? 'as' : 'os'} ${d.varios}`,
   quizCidades: 'Quiz das cidades',
-  desbloqueioCidades: (d: D) => `Faça pelo menos 80% no quiz d${d.f ? 'as' : 'os'} ${d.varios} do país para desbloquear as cidades.`,
+  desbloqueioCidades: (d: D) => `Faça pelo menos 80% no quiz d${d.f ? 'as' : 'os'} ${d.varios} do país para desbloquear as cidades. Só esse quiz conta: o das capitais não libera.`,
   faltamAcertos: (n: number) => `Faltam ${n} acertos.`,
   continuarPais: (nome: string) => `Continuar: ${nome}`,
   soFalta: 'Só o que falta',

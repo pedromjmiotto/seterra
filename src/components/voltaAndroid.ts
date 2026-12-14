@@ -18,15 +18,24 @@ export function useAvisarSaida(ativo: boolean) {
 interface Entrada {
   viva: () => boolean
   restaurar: () => void
+  // Tela para a qual esta entrada volta, e de quem ela é.
+  dono?: object
+  chave?: string
 }
 
 const pilha: Entrada[] = []
 let instalado = false
+let ignorar = 0
+const chaveDe = (t: unknown) => JSON.stringify(t && typeof t === 'object' ? Object.entries(t).sort() : t)
 
 function instalar() {
   if (instalado) return
   instalado = true
   window.addEventListener('popstate', () => {
+    if (ignorar > 0) {
+      ignorar--
+      return
+    }
     if (!podeSair()) {
       history.pushState({ tela: pilha.length }, '')
       return
@@ -58,14 +67,26 @@ export function useVoltaAndroid<T>(tela: T, setTela: (t: T) => void) {
     // Volta pelo botão já deixa anterior.current igual à tela restaurada: não gera nova entrada.
     if (Object.is(anterior.current, tela)) return
     const antes = anterior.current
+    anterior.current = tela
+    // Voltou pelo botão da tela para uma que já estava no caminho: encurta o caminho em vez de somar um passo.
+    const chave = chaveDe(tela)
+    const i = pilha.map((e) => e.dono === anterior && e.chave === chave).lastIndexOf(true)
+    if (i >= 0) {
+      const passos = pilha.length - i
+      pilha.length = i
+      ignorar++
+      history.go(-passos)
+      return
+    }
     pilha.push({
+      dono: anterior,
+      chave: chaveDe(antes),
       viva: () => viva.current,
       restaurar: () => {
         anterior.current = antes
         setTela(antes)
       },
     })
-    anterior.current = tela
     history.pushState({ tela: pilha.length }, '')
   }, [tela])
 }

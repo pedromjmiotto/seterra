@@ -57,7 +57,7 @@ export const en: Textos = {
   quizCapitais: (d: D) => `Capitals of the ${d.varios}`,
   quizEstados: (d: D) => `${d.varios[0].toUpperCase()}${d.varios.slice(1)} quiz`,
   quizCidades: 'Cities quiz',
-  desbloqueioCidades: (d: D) => `Score at least 80% on the country’s ${d.varios} quiz to unlock the cities.`,
+  desbloqueioCidades: (d: D) => `Score at least 80% on the country’s ${d.varios} quiz to unlock the cities. Only that quiz counts: the capitals quiz doesn’t.`,
   faltamAcertos: (n: number) => `${n} correct answers to go.`,
   continuarPais: (nome: string) => `Continue: ${nome}`,
   soFalta: 'Only what is left',
