@@ -5,7 +5,7 @@ let contexto: AudioContext | undefined
 // Sons gerados na hora, sem arquivos: acerto sobe, erro desce. Só toca se a opção estiver ligada.
 export function tocar(tipo: 'acerto' | 'erro'): void {
   if (!lerConfig().som) return
-  if (tipo === 'erro') navigator.vibrate?.(60)
+  if (tipo === 'erro' && lerConfig().vibracao) navigator.vibrate?.(60)
   try {
     const ctx = (contexto ??= new AudioContext())
     const agora = ctx.currentTime

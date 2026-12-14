@@ -176,3 +176,6 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 
 ## 0.42.0
 - Configurações: tamanho do texto (normal/grande), mapa com fundo escuro (opcional, desligado de padrão) e zerar progresso de um quiz com confirmação.
+
+## 0.43.0
+- Configurações: vibração ao errar (liga/desliga), reduzir animações, contraste alto, cor da terra no mapa (padrão, bege, cinza) e baixar só as estatísticas.

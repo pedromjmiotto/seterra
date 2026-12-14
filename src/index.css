@@ -673,3 +673,27 @@ html[data-texto='grande'] {
 html[data-mapa-escuro='sim'] .geomap-svg {
   background: #0b1f33;
 }
+
+/* Reduzir movimento: desliga transições e animações do app. */
+html[data-reduzir-movimento='sim'] *,
+html[data-reduzir-movimento='sim'] *::before,
+html[data-reduzir-movimento='sim'] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+/* Contraste alto: bordas e textos mais fortes nos botões e campos. */
+html[data-contraste='sim'] {
+  --cor-borda: #000000;
+  --cor-texto-suave: #1f2937;
+}
+html[data-contraste='sim'][data-tema='escuro'],
+html[data-contraste='sim'][data-tema='escuro'] body {
+  --cor-borda: #ffffff;
+  --cor-texto-suave: #e5e7eb;
+}
+
+/* Cor da terra no mapa. */
+html[data-cor-mapa='bege'] { --mapa-neutro: #c9b78f; }
+html[data-cor-mapa='cinza'] { --mapa-neutro: #8a8f98; }

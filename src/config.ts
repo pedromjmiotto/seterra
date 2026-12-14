@@ -11,13 +11,17 @@ export interface Config {
   lupa: boolean
   tamanhoTexto: 'normal' | 'grande'
   mapaEscuro: boolean
+  vibracao: boolean
+  reduzirMovimento: boolean
+  contraste: boolean
+  corMapa: 'padrao' | 'bege' | 'cinza'
   idioma: Idioma
   som: boolean
   dificuldade: Dificuldade
 }
 
 const CHAVE = 'seterra:config'
-const PADRAO: Config = { tema: 'automatico', daltonico: false, realista: false, lupa: true, tamanhoTexto: 'normal', mapaEscuro: false, idioma: 'pt', som: false, dificuldade: 'fronteiras' }
+const PADRAO: Config = { tema: 'automatico', daltonico: false, realista: false, lupa: true, tamanhoTexto: 'normal', mapaEscuro: false, vibracao: true, reduzirMovimento: false, contraste: false, corMapa: 'padrao', idioma: 'pt', som: false, dificuldade: 'fronteiras' }
 
 export function lerConfig(): Config {
   try {
@@ -43,6 +47,12 @@ export function aplicarConfig(c: Config): void {
   else delete el.dataset.texto
   if (c.mapaEscuro) el.dataset.mapaEscuro = 'sim'
   else delete el.dataset.mapaEscuro
+  if (c.reduzirMovimento) el.dataset.reduzirMovimento = 'sim'
+  else delete el.dataset.reduzirMovimento
+  if (c.contraste) el.dataset.contraste = 'sim'
+  else delete el.dataset.contraste
+  if (c.corMapa === 'padrao') delete el.dataset.corMapa
+  else el.dataset.corMapa = c.corMapa
 }
 
 export function salvarConfig(c: Config): void {

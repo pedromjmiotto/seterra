@@ -126,6 +126,15 @@ function tituloEstatistica(id: string, idioma: Idioma): string {
   return `${TEXTOS.quizEstados} · ${nomeDoPais(lugar, lugar === 'US' ? 'Estados Unidos' : ((NOMES_AMERICA as Record<string, string>)[lugar] ?? lugar), idioma)}`
 }
 
+const CORES_MAPA: Config['corMapa'][] = ['padrao', 'bege', 'cinza']
+function baixarEstatisticas() {
+  const a = document.createElement('a')
+  a.href = URL.createObjectURL(new Blob([localStorage.getItem('seterra:estatisticas') ?? '{}'], { type: 'application/json' }))
+  a.download = 'peterra-estatisticas.json'
+  a.click()
+  setTimeout(() => URL.revokeObjectURL(a.href), 10_000)
+}
+
 function baixarProgresso() {
   const a = document.createElement('a')
   a.href = URL.createObjectURL(new Blob([exportarProgresso()], { type: 'application/json' }))
@@ -271,6 +280,8 @@ function Jogo() {
               <h3>{T.grupoJogo}</h3>
               <Ajuste rotulo={TEXTOS.dificuldade} valor={TEXTOS.dificuldades[dificuldade]} onClick={() => mudarConfig({ ...config, dificuldade: DIFICULDADES[(DIFICULDADES.indexOf(dificuldade) + 1) % DIFICULDADES.length] })} />
               <Chave rotulo={TEXTOS.efeitoSonoro} marcado={config.som} onChange={(v) => mudarConfig({ ...config, som: v })} />
+              <Chave rotulo={TEXTOS.vibracao} marcado={config.vibracao} onChange={(v) => mudarConfig({ ...config, vibracao: v })} />
+              <Chave rotulo={TEXTOS.reduzirMovimento} marcado={config.reduzirMovimento} onChange={(v) => mudarConfig({ ...config, reduzirMovimento: v })} />
               <Chave rotulo={TEXTOS.lupa} marcado={config.lupa} onChange={(v) => mudarConfig({ ...config, lupa: v })} />
               <Chave rotulo={TEXTOS.mapaRealista} marcado={config.realista} onChange={(v) => mudarConfig({ ...config, realista: v })} />
             </section>
@@ -281,11 +292,14 @@ function Jogo() {
               <Ajuste rotulo={TEXTOS.tamanhoTexto} valor={config.tamanhoTexto === 'grande' ? TEXTOS.textoGrande : TEXTOS.textoNormal} onClick={() => mudarConfig({ ...config, tamanhoTexto: config.tamanhoTexto === 'grande' ? 'normal' : 'grande' })} />
               <Chave rotulo={TEXTOS.daltonismo} marcado={config.daltonico} onChange={(v) => mudarConfig({ ...config, daltonico: v })} />
               <Chave rotulo={TEXTOS.mapaEscuro} marcado={config.mapaEscuro} onChange={(v) => mudarConfig({ ...config, mapaEscuro: v })} />
+              <Ajuste rotulo={TEXTOS.corMapa} valor={TEXTOS.coresMapa[config.corMapa]} onClick={() => mudarConfig({ ...config, corMapa: CORES_MAPA[(CORES_MAPA.indexOf(config.corMapa) + 1) % CORES_MAPA.length] })} />
+              <Chave rotulo={TEXTOS.contraste} marcado={config.contraste} onChange={(v) => mudarConfig({ ...config, contraste: v })} />
             </section>
             <section className="ajustes-grupo">
               <h3>{T.grupoDados}</h3>
               <Ajuste rotulo={TEXTOS.estatisticas} onClick={() => setTela({ tipo: 'estatisticas' })} />
               <Ajuste rotulo={TEXTOS.exportar} onClick={baixarProgresso} />
+              <Ajuste rotulo={TEXTOS.exportarEstatisticas} onClick={baixarEstatisticas} />
               <Ajuste rotulo={TEXTOS.zerarQuiz} onClick={() => setTela({ tipo: 'zerar' })} />
               <Ajuste rotulo={TEXTOS.importar}>
                 <input type="file" accept="application/json,.json" className="ajuste-arquivo" onChange={(e) => void restaurarProgresso(e.target.files?.[0])} />
