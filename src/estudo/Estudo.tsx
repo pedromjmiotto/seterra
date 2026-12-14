@@ -1,3 +1,4 @@
+import ILHAS from '../data/ilhasOceania.json'
 import { CabecalhoTela } from '../components/Cabecalho'
 import { VoltarTopo } from '../components/VoltarTopo'
 import { useMemo, useState, type FormEvent } from 'react'
@@ -107,6 +108,8 @@ function Mapa({ sub, paises, regs, selecionado, onSelecionar }: { sub: SubEstudo
     [paises, ids],
   )
   const { contexto, faixa } = useMemo(() => vizinhos(ids, paises), [ids, paises])
+  // Austrália e Nova Zelândia só aparecem juntas nas regiões da Oceania.
+  const oceania = ids.has('AU') || ids.has('FJ') || ids.has('PG')
   const cores: Record<string, string> = {}
   const estados: Record<string, EstadoRegiao> = {}
   for (const id of ids) {
@@ -124,9 +127,14 @@ function Mapa({ sub, paises, regs, selecionado, onSelecionar }: { sub: SubEstudo
         estados={estados}
         mostrarNome={selecionado ?? undefined}
         onClique={onSelecionar}
+        coordenadas
+        nomes={oceania ? ILHAS.map((i) => ({ lon: i.lon, lat: i.lat, nome: i[IDIOMA] })) : undefined}
       />
       </div>
-      <p className="legenda-mapa">{TEXTOS.legendaDominio}</p>
+      <details className="legenda-mapa">
+        <summary>{TEXTOS.legenda}</summary>
+        {TEXTOS.legendaDominio}
+      </details>
     </>
   )
 }

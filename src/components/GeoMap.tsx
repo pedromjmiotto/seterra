@@ -3,7 +3,7 @@ import { geoDistance, geoPath } from 'd3-geo'
 import { pointer, select } from 'd3-selection'
 import { zoom, zoomIdentity, zoomTransform, type ZoomBehavior } from 'd3-zoom'
 import type { Item } from '../data/geo'
-import { TEXTOS } from '../textos'
+import { IDIOMA, TEXTOS } from '../textos'
 import { ajustarVolta, ALTURA, enquadrarMapa, FIPS_HAVAI, LARGURA, LUPA_MAXIMA, maiorParte, TAMANHO_AMPLIADO, TAMANHO_PEQUENO } from './mapaGeometria'
 import { geometriasLeves } from './mapaLeve'
 import { gerarRelevo, type Relevo } from './relevo'
@@ -56,6 +56,10 @@ interface GeoMapProps {
   onClique?: (id: string, sob?: string[]) => void
   // Alvo do quiz: o botão de centralizar leva o mapa até ele, sem mostrar o nome.
   centralizarEm?: string
+  // Modo estudo: mostra a latitude e a longitude do ponto tocado.
+  coordenadas?: boolean
+  // Nomes fixos sobre o mapa (ilhas, no estudo).
+  nomes?: { lon: number; lat: number; nome: string }[]
 }
 
 // Só redesenha quando os dados ou o estado das regiões mudam; o cronômetro do jogo não força nova geometria.
@@ -70,7 +74,7 @@ const ZOOM_INICIAL_CONTINENTE = 1.5
 // Ilhas menores que isto (em pixels do mapa) ganham um círculo de toque transparente, para o dedo acertar.
 const LIMITE_PEQUENA = 20
 
-function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PONTOS, contorno = SEM_ITENS, contexto = SEM_ITENS, estados = {}, cores, dificuldade = 'fronteiras', telaCheia = false, mostrarNome, mostrarErro, onClique, centralizarEm }: GeoMapProps) {
+function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PONTOS, contorno = SEM_ITENS, contexto = SEM_ITENS, estados = {}, cores, dificuldade = 'fronteiras', telaCheia = false, mostrarNome, mostrarErro, onClique, centralizarEm, coordenadas, nomes }: GeoMapProps) {
   const svgRef = useRef<SVGSVGElement>(null)
   const gRef = useRef<SVGGElement>(null)
   const zoomRef = useRef<ZoomBehavior<SVGSVGElement, unknown> | null>(null)
@@ -243,6 +247,7 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
   // Bolinha já respondida que foi tocada: o nome dela aparece mesmo com o mapa cheio.
   const [tocado, setTocado] = useState<string>()
   const escalaRef = useRef<HTMLDivElement>(null)
+  const [ponto, setPonto] = useState<string>()
   const projecaoRef = useRef(projecao)
   const [dica, setDica] = useState(() => !localStorage.getItem('seterra:dicaZoom'))
   const fecharDica = useCallback(() => {
@@ -522,6 +527,17 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
     if (!visivel) select(svg).call(zoomRef.current.translateTo, rotulo.x, rotulo.y)
   }, [rotulo, vbW, vbH])
 
+  function marcarPonto(e: React.MouseEvent) {
+    if (!coordenadas || arrastou.current || !gRef.current) return
+    const [x, y] = pointer(e, gRef.current)
+    const P = periodoRef.current
+    const ll = projecao.invert?.([x, y])
+    if (!ll || !Number.isFinite(ll[0]) || Math.abs(ll[1]) > 90) return
+    const lon = P > 0 ? ((((ll[0] + 180) % 360) + 360) % 360) - 180 : ll[0]
+    const grau = (v: number, mais: string, menos: string) => `${Math.abs(v).toLocaleString(IDIOMA, { maximumFractionDigits: 1 })}° ${v >= 0 ? mais : menos}`
+    setPonto(`${grau(ll[1], 'N', 'S')}, ${grau(lon, TEXTOS.leste, TEXTOS.oeste)}`)
+  }
+
   function clicar(id: string, sob?: string[]) {
     // Um arraste termina em clique no navegador; ignora para não marcar sem querer.
     if (arrastou.current) return
@@ -571,7 +587,7 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
       className={`geomap ${dificuldade === 'fronteiras' ? '' : dificuldade} ${telaCheia ? 'tela-cheia' : ''} ${relevo ? 'realista' : ''}`}
       style={telaCheia ? undefined : { maxWidth: `min(100%, ${((vbW / vbH) * 72).toFixed(1)}vh)` }}
     >
-      <svg ref={svgRef} className="geomap-svg" viewBox={`0 0 ${vbW} ${vbH}`} role="img" aria-label={TEXTOS.mapaInterativo}>
+      <svg ref={svgRef} className="geomap-svg" viewBox={`0 0 ${vbW} ${vbH}`} role="img" aria-label={TEXTOS.mapaInterativo} onClick={marcarPonto}>
         {relevo && (
           // Recorte pela terra: o mar continua liso.
           <clipPath id={recorte}>
@@ -626,6 +642,14 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
                 {p.nome}
               </text>
             ))}
+          {nomes?.map((n) => {
+            const p = projecao([n.lon, n.lat])
+            return p ? (
+              <text key={n.nome} x={p[0]} y={p[1]} className="rotulo-mapa rotulo-ilha" textAnchor="middle">
+                {n.nome}
+              </text>
+            ) : null
+          })}
           {errado && (
             <text x={errado.x} y={errado.y} className="rotulo-mapa rotulo-errado" textAnchor="middle">
               {errado.nome}
@@ -645,6 +669,8 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
         </g>
       </svg>
       <div ref={escalaRef} className="escala-mapa" aria-hidden="true" hidden />
+      <div className="bussola" aria-hidden="true">▲<br />N</div>
+      {ponto && <output className="coordenadas">{ponto}</output>}
       {dica && (
         <button type="button" className="dica-zoom" onClick={fecharDica}>
           {TEXTOS.dicaZoom}

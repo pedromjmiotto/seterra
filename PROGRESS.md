@@ -262,3 +262,6 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 
 ## 0.56.1 (2026-12-14)
 - Itens 81 a 100: telas pouco usadas carregam sob demanda, bandeiras da lista sob demanda, áudio para em segundo plano.
+
+## 0.57.0 (2026-12-14)
+- Itens 101 a 120 (103 pendente): marcador só em país minúsculo, vizinhos escuros nos extras, bússola, coordenadas e ilhas no estudo, legenda recolhida, tamanho do marcador.

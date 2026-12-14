@@ -1,3 +1,4 @@
+import { maiorParte } from '../components/mapaGeometria'
 import { geoCentroid, geoDistance, geoEqualEarth, geoMercator, geoPath } from 'd3-geo'
 import { useState } from 'react'
 import { useVoltaNivel } from '../components/voltaAndroid'
@@ -132,7 +133,7 @@ function Destaque({ lugar, formas }: { lugar: Item; formas: Map<string, Item> })
   return (
     <svg viewBox="0 0 300 220" style={{ width: '100%', maxWidth: 420, background: 'var(--mar)' }} aria-hidden="true">
       {[...formas].map(([id, x]) => (
-        <path key={id} d={caminho(x) ?? ''} fill="var(--mapa-terra, #9bb59f)" stroke="#fff" strokeWidth="0.5" />
+        <path key={id} d={caminho(x) ?? ''} fill="var(--mapa-contexto)" stroke="#fff" strokeWidth="0.5" />
       ))}
       {/* Rio é linha: sem preenchimento e mais grosso. */}
       <path d={caminho(lugar) ?? ''} fill={lugar.geometry.type === 'MultiLineString' ? 'none' : '#dc2626'} fillOpacity="0.7" stroke="#dc2626" strokeWidth={lugar.geometry.type === 'MultiLineString' ? 2.5 : 1} />
@@ -149,13 +150,18 @@ function Localizador({ alvo, formas }: { alvo: string; formas: Map<string, Item>
   projecao.scale(Math.min(projecao.scale(), 900)).translate([150, 110])
   projecao.center([0, lat])
   const caminho = geoPath(projecao)
+  // Marcador só quando nem a maior parte do país dá para ver; envolve todas as ilhas dele.
+  const [[a0, b0], [a1, b1]] = caminho.bounds(maiorParte(f))
+  const [[x0, y0], [x1, y1]] = caminho.bounds(f)
+  const minusculo = Math.max(a1 - a0, b1 - b0) < 12
   return (
     <svg viewBox="0 0 300 220" style={{ width: '100%', maxWidth: 420, background: 'var(--mar)' }} aria-hidden="true">
       {[...formas].map(([id, x]) => (
-        <path key={id} d={caminho(x) ?? ''} fill={id === alvo ? '#dc2626' : 'var(--mapa-terra, #9bb59f)'} stroke="#fff" strokeWidth="0.5" />
+        <path key={id} d={caminho(x) ?? ''} fill={id === alvo ? '#dc2626' : 'var(--mapa-contexto)'} stroke="#fff" strokeWidth="0.5" />
       ))}
-      {/* Anel para achar país minúsculo. */}
-      <circle cx={projecao([lon, lat])![0]} cy={projecao([lon, lat])![1]} r="14" fill="none" stroke="#dc2626" strokeWidth="2" />
+      {minusculo && (
+        <circle cx={(x0 + x1) / 2} cy={(y0 + y1) / 2} style={{ r: `calc(${Math.max(12, Math.hypot(x1 - x0, y1 - y0) / 2 + 4)}px * var(--marcador, 1))` }} fill="none" stroke="#dc2626" strokeWidth="2" strokeDasharray="2 4" strokeLinecap="round" />
+      )}
     </svg>
   )
 }

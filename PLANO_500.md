@@ -111,26 +111,26 @@ Planejamento, sem código. Nada aqui está feito. Antes de cada item virar traba
 100. ⚡ Medir o tempo de exportação de progresso com muitos dados. ✅ medido: 19 ms com 3000 registros
 
 ## 🗺️ Mapa e visual (101–150)
-101. 🗺️ Revisar as fronteiras que aparecem com círculo vermelho nas fotos enviadas (Saara Ocidental, Peru).
-102. 🗺️ Descobrir por que o círculo vermelho aparece em volta do país alvo e decidir se fica.
-103. 🗺️ Corrigir a fronteira entre Marrocos e Saara Ocidental.
-104. 🗺️ Corrigir a fronteira entre Peru e Bolívia no mapa da América do Sul.
-105. 🗺️ Revisar as fronteiras com linhas grossas e finas misturadas.
-106. 🗺️ Revisar países com vazio no meio, como se fosse mar.
-107. 🗺️ Mostrar a legenda de cores só quando o usuário pede.
-108. 🗺️ Adicionar uma bússola discreta no mapa.
-109. 🗺️ Adicionar escala de distância no mapa de estados.
-110. 🗺️ Mostrar a latitude e longitude do ponto tocado, em modo estudo.
-111. 🗺️ Deixar o mar com uma cor diferente da terra no tema claro.
-112. 🗺️ Adicionar um contorno mais forte para o país que o usuário toca.
-113. 🗺️ Destacar o continente inteiro quando o quiz é de continente.
-114. 🗺️ Mostrar os vizinhos em verde escuro em todos os mapas de quiz.
-115. 🗺️ Revisar a cor dos vizinhos no modo daltonismo.
-116. 🗺️ Mostrar um marcador para países muito pequenos, sem círculo solto.
-117. 🗺️ Trocar o círculo de marcação por um contorno pontilhado.
-118. 🗺️ Permitir escolher o tamanho do marcador de país pequeno.
-119. 🗺️ Mostrar os nomes das ilhas maiores em mapa de Oceania.
-120. 🗺️ Revisar o enquadramento inicial da Oceania para não cortar a Nova Zelândia.
+101. 🗺️ Revisar as fronteiras que aparecem com círculo vermelho nas fotos enviadas (Saara Ocidental, Peru). ✅ o círculo era o marcador do "Qual é o país marcado?"; agora só aparece em país minúsculo (0.57.0)
+102. 🗺️ Descobrir por que o círculo vermelho aparece em volta do país alvo e decidir se fica. ✅ marcador de país pequeno aparecia em todos; agora só nos minúsculos (0.57.0)
+103. 🗺️ Corrigir a fronteira entre Marrocos e Saara Ocidental. — pendente: o mapa atual mostra só a parte fora do controle do Marrocos; o contorno completo precisa de um arquivo novo do Natural Earth (autorização para baixar)
+104. 🗺️ Corrigir a fronteira entre Peru e Bolívia no mapa da América do Sul. ✅ a fronteira está certa; o que cortava era o círculo
+105. 🗺️ Revisar as fronteiras com linhas grossas e finas misturadas. ✅ o contorno preso no toque já tinha sido corrigido
+106. 🗺️ Revisar países com vazio no meio, como se fosse mar. ✅ conferido nos dados: não há vazio, só o do polo
+107. 🗺️ Mostrar a legenda de cores só quando o usuário pede. ✅ 0.57.0
+108. 🗺️ Adicionar uma bússola discreta no mapa. ✅ 0.57.0
+109. 🗺️ Adicionar escala de distância no mapa de estados. ✅ já existia
+110. 🗺️ Mostrar a latitude e longitude do ponto tocado, em modo estudo. ✅ 0.57.0
+111. 🗺️ Deixar o mar com uma cor diferente da terra no tema claro. ✅ já era assim
+112. 🗺️ Adicionar um contorno mais forte para o país que o usuário toca. ✅ 0.57.0
+113. 🗺️ Destacar o continente inteiro quando o quiz é de continente. ✅ já era assim: o resto fica em verde escuro
+114. 🗺️ Mostrar os vizinhos em verde escuro em todos os mapas de quiz. ✅ completado nos quizzes extras (0.57.0)
+115. 🗺️ Revisar a cor dos vizinhos no modo daltonismo. ✅ conferido nas cores, sem mudança
+116. 🗺️ Mostrar um marcador para países muito pequenos, sem círculo solto. ✅ já era assim: seta no país revelado
+117. 🗺️ Trocar o círculo de marcação por um contorno pontilhado. ✅ 0.57.0
+118. 🗺️ Permitir escolher o tamanho do marcador de país pequeno. ✅ 0.57.0
+119. 🗺️ Mostrar os nomes das ilhas maiores em mapa de Oceania. ✅ no modo estudo (no quiz entregaria respostas) (0.57.0)
+120. 🗺️ Revisar o enquadramento inicial da Oceania para não cortar a Nova Zelândia. ✅ conferido: a Nova Zelândia aparece inteira
 121. 🗺️ Revisar o enquadramento inicial da Europa para não cortar Islândia.
 122. 🗺️ Revisar o enquadramento do Canadá para mostrar todos os territórios.
 123. 🗺️ Mostrar o Ártico em mapa separado.

@@ -34,10 +34,49 @@
   }
 }
 
+/* Contorno mais forte na região enquanto é tocada. */
+.regiao:active:not(.alvo, .ponto) {
+  stroke: var(--mapa-traco);
+  stroke-width: 3px;
+}
+
+.rotulo-ilha {
+  font-size: calc(11px * var(--px, 1));
+  font-style: italic;
+}
+
+.bussola,
+.coordenadas {
+  position: absolute;
+  left: 8px;
+  padding: 2px 6px;
+  font-size: 11px;
+  line-height: 12px;
+  text-align: center;
+  color: var(--cor-texto);
+  background: color-mix(in srgb, var(--cor-fundo) 70%, transparent);
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+.bussola {
+  top: 8px;
+  opacity: 0.75;
+}
+
+.coordenadas {
+  top: 46px;
+}
+
+/* No jogo o botão de voltar ocupa o canto de cima. */
+.geomap.tela-cheia .bussola {
+  top: 44px;
+}
+
 /* Alvo de clique invisível: só para tocar em país pequeno. Não ganha a cor da resposta;
    só aparece piscando, senão um microestado revelado não seria achado. */
 .alvo {
-  r: calc(12px / var(--k, 1));
+  r: calc(12px * var(--marcador, 1) / var(--k, 1));
 }
 
 .regiao.alvo:not(.estado-piscar) {
@@ -256,7 +295,7 @@
   fill: var(--mapa-vermelho);
   stroke: #fff;
   stroke-width: 1.5px;
-  transform: scale(var(--px, 1));
+  transform: scale(calc(var(--px, 1) * var(--marcador, 1)));
   pointer-events: none;
 }
 

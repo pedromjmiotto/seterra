@@ -222,3 +222,6 @@ Pendências de dados do mundo (ver `REVISAO_MUNDO.md`):
 - 0.53.0 (2026-12-14): capitais dos estados dos EUA pela mesma consulta ao Wikidata (CC0), id FIPS; 49 de 50 (Alasca fica de fora). Nomes marcados para revisão.
 
 - 0.54.0 (2026-12-14): consulta das capitais passou a ler o rótulo "mul" do Wikidata; 6 capitais novas (Cúcuta, Ciego de Ávila, Nakuru, Toliara, Barcelona, Juneau). Grupos de estados são calculados pela posição de cada estado (src/game/grupos.ts), não vêm de fonte.
+
+## Ilhas da Oceania (2026-12-14)
+src/data/ilhasOceania.json: nomes e posição das 8 maiores ilhas, gerado por scripts/build-ilhas.mjs a partir de ne_10m_geography_regions_polys (Natural Earth, domínio público, já registrado).
