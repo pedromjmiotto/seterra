@@ -13,6 +13,7 @@ import LUGARES_NE from '../data/lugares.json'
 import CAPITAIS from '../data/capitaisRegioes.json'
 import BANDEIRAS_REG from '../data/bandeirasRegioes.json'
 import ILHAS_GREGAS from '../data/ilhasGregas.json'
+import VULCOES from '../data/vulcoes.json'
 import PAISES_FONTE from '../data/source/countries.json'
 import type { Item } from '../data/geo'
 import { nomeDoPais } from '../data/nomesPaises'
@@ -24,7 +25,7 @@ import '../perguntas/Perguntas.css'
 import { distancias, perguntaVizinho, sortearRota, type Vizinhos } from './logica'
 
 const RODADA = 10
-const TIPOS = ['vizinhos', 'maior', 'nomear', 'rota', 'ordem', 'rios', 'montanhas', 'desertos', 'mares', 'lagos', 'cordilheiras', 'penisulas', 'golfos', 'ilhasCaribe', 'ilhasPacifico', 'ilhasIndonesia', 'capitaisBR', 'capitaisCA', 'capitaisAU', 'capitaisRU', 'capitaisAR', 'bandeirasCA', 'bandeirasIT', 'ilhasGregas', 'moedas', 'idiomas', 'pontos', 'bandeirasEstados'] as const
+const TIPOS = ['vizinhos', 'maior', 'nomear', 'rota', 'ordem', 'rios', 'montanhas', 'desertos', 'mares', 'lagos', 'cordilheiras', 'penisulas', 'golfos', 'ilhasCaribe', 'ilhasPacifico', 'ilhasIndonesia', 'capitaisBR', 'capitaisCA', 'capitaisAU', 'capitaisRU', 'capitaisAR', 'bandeirasCA', 'bandeirasIT', 'ilhasGregas', 'vulcoes', 'vulcoesAtivos', 'moedas', 'idiomas', 'pontos', 'bandeirasEstados'] as const
 type Tipo = (typeof TIPOS)[number]
 // Quizzes com tela própria, fora da lista de perguntas.
 const PROPRIOS = ['rota', 'ordem'] as const
@@ -106,6 +107,12 @@ function montar(tipo: Exclude<Tipo, (typeof PROPRIOS)[number]>, formas: Map<stri
         const certa = embaralhar(certas)[0]
         return { texto: tipo === 'moedas' ? T.qualMoeda(nome(a)) : T.qualIdioma(nome(a)), opcoes: quatro(certa, todas, certas), certo: certa.id }
       })
+  }
+  if (tipo === 'vulcoes' || tipo === 'vulcoesAtivos') {
+    const validos = VULCOES.filter((v) => POR_CODIGO.has(v.pais) && (tipo === 'vulcoes' || v.ativo))
+    return embaralhar(validos)
+      .slice(0, RODADA)
+      .map((v) => ({ texto: T.paisDoVulcao(v.nome), opcoes: quatro(pais(v.pais), doContinente(POR_CODIGO.get(v.pais)!.continente).map(pais)), certo: v.pais }))
   }
   if (tipo === 'pontos') {
     const validos = PONTOS.filter((p) => POR_CODIGO.has(p.pais))

@@ -557,3 +557,8 @@ Aprovado pelo usuário em 2026-12-14. Nada disto está implementado ainda.
 - ⏳ 205 bandeiras da China: Wikidata não tem bandeiras para as províncias.
 - ⏳ 213 vulcões: fonte é o GVP (Smithsonian); licença a confirmar, e precisa decidir o que é "ativo".
 - ⏳ 221 florestas tropicais: a fonte mais completa (WWF ecoregions) tem licença restrita.
+
+## Atualização 2026-12-14 (0.71.0)
+- ✅ 213 vulcões: quiz "todos" e quiz "ativos" (última erupção em 2025 ou depois). Fonte: Live Atlas (CC BY 4.0) a partir do Smithsonian GVP.
+- ⏳ 205 China: Commons tem só poucas bandeiras de províncias (Tibete, Xinjiang, Hainan, Hong Kong, Macau).
+- ⏳ 221 florestas: a fonte aberta é raster (GFW, CC BY 4.0), não polígonos.

@@ -252,3 +252,9 @@ src/data/source/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR 
 
 ## Ilhas gregas (2026-12-14)
 - `src/data/ilhasGregas.json` (gerado por `scripts/build-ilhas-gregas.mjs`). Formas: Natural Earth 10m (domínio público): `ne_10m_minor_islands` (sem nome) e `ne_10m_geography_regions_polys` (Creta, Rodes, Lesbos). Nomes e coordenadas: Wikidata (CC0), ligados à forma mais próxima (até ~0,03°). Só 14 itens; a fonte tem poucas ilhas gregas com nome. ⚠ Revisar: "Strongyli" e "Strongili" podem ser a mesma ilha.
+
+## Vulcões com erupções desde 1900 (2026-12-14)
+- `src/data/vulcoes.json` (gerado por `scripts/build-vulcoes.mjs`) a partir de `volcanoes_erupted_since_1900.csv` do projeto Live Atlas (github.com/liveatlasearth/most-active-volcanoes-since-1900), licença CC BY 4.0. Os dados são do Smithsonian Global Volcanism Program (GVP), que pede citação: Global Volcanism Program, Volcanoes of the World (v. 5.4.x), Smithsonian. Crédito a incluir na tela Sobre.
+- "Ativo" = última erupção (campo `last_eruption_year`) em 2025 ou depois. 471 vulcões com país; 63 ativos. 4 vulcões sem país reconhecido ficaram de fora (Heard, Undersea Features, Geórgia do Sul, Santa Helena).
+- Nomes dos vulcões: em inglês (nome próprio), igual nos três idiomas.
+- País por nome em inglês (Intl.DisplayNames), com 4 ajustes manuais (EUA, China, RD Congo, São Vicente e Granadinas).
