@@ -183,3 +183,6 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 ## 0.44.0
 - Configurações: fonte para dislexia (OpenDyslexic, OFL).
 - Mapa: ao revelar um país, mostra também o nome oficial no idioma dele (Wikidata, CC0).
+
+## 0.44.1
+- Mapa: reposicionar os nomes só quando o zoom ou arraste para, em vez de a cada quadro (menos travamento nos mapas com muitas cidades e fronteiras, como Canadá, Oceania e Europa).

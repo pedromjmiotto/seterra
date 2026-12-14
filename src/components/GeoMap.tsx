@@ -239,7 +239,13 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
         const el = copiasRef.current[i]
         if (el) el.style.display = P === 0 || (b + j * P >= esq && a + j * P <= dir) ? '' : 'none'
       })
-      if (svgRef.current) arrumarRotulos(svgRef.current)
+      agendarRotulos()
+    }
+    // Reposicionar os nomes mede cada rótulo na tela (força o navegador a recalcular o layout): faz só quando o gesto para.
+    let rotulosTimer = 0
+    const agendarRotulos = () => {
+      clearTimeout(rotulosTimer)
+      rotulosTimer = window.setTimeout(() => svgRef.current && arrumarRotulos(svgRef.current), 120)
     }
     const svg = select(svgRef.current)
     const comportamento = zoom<SVGSVGElement, unknown>()
@@ -270,6 +276,7 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
     observador.observe(svgRef.current)
     return () => {
       observador.disconnect()
+      clearTimeout(rotulosTimer)
       svg.on('.zoom', null)
     }
   }, [])
