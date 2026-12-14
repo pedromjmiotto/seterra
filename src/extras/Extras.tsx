@@ -1,5 +1,6 @@
 import { geoCentroid, geoDistance, geoEqualEarth, geoMercator, geoPath } from 'd3-geo'
 import { useState } from 'react'
+import { useVoltaNivel } from '../components/voltaAndroid'
 import { CabecalhoTela } from '../components/Cabecalho'
 import { VoltarTopo } from '../components/VoltarTopo'
 import BANDEIRAS_ESTADOS from '../data/bandeirasEstados.json'
@@ -102,6 +103,7 @@ function montar(tipo: Exclude<Tipo, 'rota'>, formas: Map<string, Item>): Pergunt
       .map((e) => ({ texto: T.qualEstado, opcoes: quatro(e, todos.filter((x) => x.id.slice(0, 2) === e.id.slice(0, 2))), certo: e.id, imagem: IMAGENS[`../assets/bandeiras-estados/${e.id}.png`] }))
   }
   const elegiveis = PAISES.filter((p) => (tipo === 'vizinhos' ? VIZINHOS[p.alpha2].length : tipo === 'maior' ? ficha[p.alpha2]?.populacao : formas.has(p.alpha2)))
+  const pares = new Set<string>()
   return embaralhar(elegiveis)
     .slice(0, RODADA)
     .map((alvo) => {
@@ -111,7 +113,8 @@ function montar(tipo: Exclude<Tipo, 'rota'>, formas: Map<string, Item>): Pergunt
         return { texto: T.quemFaz(nome(a)), opcoes: p.opcoes.map(pais), certo: p.certo }
       }
       if (tipo === 'maior') {
-        const outro = embaralhar(elegiveis.filter((p) => p.continente === alvo.continente && p.alpha2 !== a))[0].alpha2
+        const outro = embaralhar(elegiveis.filter((p) => p.continente === alvo.continente && p.alpha2 !== a && !pares.has([a, p.alpha2].sort().join())))[0].alpha2
+        pares.add([a, outro].sort().join())
         const pop = (c: string) => ficha[c].populacao!
         return { texto: T.quemTemMais, opcoes: embaralhar([a, outro]).map(pais), certo: pop(a) >= pop(outro) ? a : outro, detalhe: [a, outro].map((c) => `${nome(c)}: ${pop(c).toLocaleString(IDIOMA)}`).join(' · ') }
       }
@@ -258,6 +261,7 @@ export function Extras({ paises, onVoltar }: { paises: Item[]; onVoltar: () => v
   const [tipo, setTipo] = useState<Tipo | null>(null)
   const [formas] = useState(() => new Map(paises.filter((f) => POR_CODIGO.has(f.id) || f.id === 'AQ').map((f) => [f.id, f])))
   const sair = () => setTipo(null)
+  useVoltaNivel(tipo !== null, sair)
   if (tipo === 'rota') return <Rota onSair={sair} />
   if (tipo) return <Escolhas key={tipo} tipo={tipo} formas={formas} onSair={sair} />
   return (

@@ -49,7 +49,7 @@ export function Pesquisa({ filtros, onFiltros, dificuldade, onDificuldade, resul
   return (
     <section className="busca">
       <CabecalhoTela titulo={T.titulo} icone="🔍" onVoltar={onVoltar} />
-      <input type="search" value={texto} placeholder={T.campo} aria-label={T.campo} onChange={(e) => onFiltros({ ...filtros, texto: e.target.value })} />
+      <input type="search" maxLength={60} value={texto} placeholder={T.campo} aria-label={T.campo} onChange={(e) => onFiltros({ ...filtros, texto: e.target.value })} />
       <Escolha titulo={T.tipo} valor={modo} onEscolher={mudarModo} opcoes={MODOS.map((v) => ({ v, rotulo: T.modos[v] }))} />
       <Escolha titulo={T.lugar} valor={lugar} onEscolher={(v) => onFiltros({ ...filtros, lugar: v })} opcoes={(['pais', 'estado', 'cidade'] as const).map((v) => ({ v, rotulo: T.lugares[v], desligada: v !== 'pais' && modo !== 'mapa' }))} />
       <Escolha titulo={T.resposta} valor={resposta} onEscolher={(v) => onFiltros({ ...filtros, resposta: v })} opcoes={[{ v: 'clicar', rotulo: TEXTOS.modoClicar }, { v: 'digitar', rotulo: TEXTOS.modoDigitar, desligada: modo === 'pais-bandeira' }]} />

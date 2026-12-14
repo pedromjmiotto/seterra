@@ -235,3 +235,6 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Zoom com dois dedos amplia a imagem e redesenha ao soltar: 48–59 FPS em simulação (antes 9–35) (136).
 - Celular só em pé.
 - Tons alternados entre estados vizinhos (137), nome certo da divisão (150) e quiz das capitais de estado (149).
+
+## 0.50.1
+- Correções da lista de bugs do PLANO_500 (7, 8, 9, 14, 20, 22, 23, 38, 43, 50, 58).

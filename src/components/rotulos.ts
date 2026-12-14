@@ -37,11 +37,13 @@ export function arrumarRotulos(svg: SVGSVGElement) {
     revelado.style.translate = ''
     const c = revelado.getBoundingClientRect()
     let dx = 0
+    let dy = 0
     if (naTela(c.left + c.width / 2, c.top + c.height / 2)) {
       dx = Math.max(0, mapa.x - c.left) - Math.max(0, c.right - mapa.x - mapa.w)
-      if (dx) revelado.style.translate = `${dx * px}px ${(revelado.classList.contains('com-seta') ? -54 : -14) * px}px`
+      dy = Math.max(0, mapa.y - c.top) - Math.max(0, c.bottom - mapa.y - mapa.h)
+      if (dx || dy) revelado.style.translate = `${dx * px}px ${(dy + (revelado.classList.contains('com-seta') ? -54 : -14)) * px}px`
     }
-    ocupadas.push({ x: c.left + dx, y: c.top, w: c.width, h: c.height })
+    ocupadas.push({ x: c.left + dx, y: c.top + dy, w: c.width, h: c.height })
   }
 
   const pontos = new Map([...svg.querySelectorAll<SVGCircleElement>('circle.ponto')].map((c) => [c.dataset.id, c]))

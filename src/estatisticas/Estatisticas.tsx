@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { lerEstatisticas, conquistas, CONQUISTAS, precisao } from '../game/estatisticas'
 import { diasFeitos } from '../game/diario'
 import { formatarTempo } from '../game/tempo'
-import { TEXTOS } from '../textos'
+import { IDIOMA, TEXTOS } from '../textos'
 import { CabecalhoTela } from '../components/Cabecalho'
 import { iconeQuiz } from '../components/icones'
 import './Estatisticas.css'
@@ -21,7 +21,7 @@ export function Estatisticas({ tituloDe, onVoltar }: { tituloDe: (quizId: string
   const partidas = linhas.reduce((soma, [, e]) => soma + e.partidas, 0)
   const acertos = linhas.reduce((soma, [, e]) => soma + e.acertos, 0)
   const total = linhas.reduce((soma, [, e]) => soma + e.total, 0)
-  const precisaoMedia = total === 0 ? 0 : Math.round((acertos / total) * 100)
+  const precisaoMedia = total === 0 ? 0 : Math.floor((acertos / total) * 100 + 1e-9)
 
   return (
     <section className="estatisticas">
@@ -33,7 +33,7 @@ export function Estatisticas({ tituloDe, onVoltar }: { tituloDe: (quizId: string
         <>
           <div className="resumo">
             <div className="cartao-numero">
-              <span className="numero">{partidas}</span>
+              <span className="numero">{partidas.toLocaleString(IDIOMA)}</span>
               <span className="rotulo">{TEXTOS.partidasTotal}</span>
             </div>
             <div className="cartao-numero">
@@ -54,7 +54,7 @@ export function Estatisticas({ tituloDe, onVoltar }: { tituloDe: (quizId: string
                   const corte = chave.lastIndexOf(':')
                   const quizId = chave.slice(0, corte)
                   const modo = chave.slice(corte + 1)
-                  const pct = Math.round(precisao(e) * 100)
+                  const pct = Math.floor(precisao(e) * 100 + 1e-9)
                   return (
                     <li key={chave} className="linha-quiz">
                       <span className="icone" aria-hidden="true">

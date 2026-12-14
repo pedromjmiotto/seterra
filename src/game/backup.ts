@@ -18,8 +18,9 @@ export function importarProgresso(texto: string, armazenamento: Storage = localS
     const pares = Object.entries(j.dados)
     const valido = ([k, v]: [string, unknown]) => {
       if (!k.startsWith(PREFIXO) || typeof v !== 'string') return false
-      JSON.parse(v)
-      return true
+      let negativo = false
+      JSON.parse(v, (_, x) => ((negativo ||= typeof x === 'number' && x < 0), x))
+      return !negativo
     }
     if (pares.length === 0 || !pares.every(valido)) return false
     for (const [k, v] of pares) armazenamento.setItem(k, v as string)

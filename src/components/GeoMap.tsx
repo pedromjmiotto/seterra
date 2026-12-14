@@ -9,6 +9,7 @@ import { geometriasLeves } from './mapaLeve'
 import { gerarRelevo, type Relevo } from './relevo'
 import { arrumarRotulos, pontosSob } from './rotulos'
 import { tonsVizinhos } from './tons'
+import { salvar } from '../game/salvar'
 import './GeoMap.css'
 
 // 'parcial': acertou depois de errar. 'piscar': alvo revelado após 3 erros, pisca até ser clicado.
@@ -218,7 +219,7 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
   const [dica, setDica] = useState(() => !localStorage.getItem('seterra:dicaZoom'))
   const fecharDica = useCallback(() => {
     setDica(false)
-    localStorage.setItem('seterra:dicaZoom', '1')
+    salvar('seterra:dicaZoom', '1')
   }, [])
   const [leve, setLeve] = useState(false)
   const leveRef = useRef(false)

@@ -21,3 +21,8 @@ describe('cópia do progresso', () => {
     expect(destino.length).toBe(0)
   })
 })
+
+it('recusa cópia com número negativo', () => {
+  const texto = JSON.stringify({ app: 'peterra', dados: { 'seterra:x': JSON.stringify({ partidas: -1 }) } })
+  expect(importarProgresso(texto, {} as Storage)).toBe(false)
+})

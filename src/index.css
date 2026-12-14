@@ -715,3 +715,10 @@ html[data-fonte='dislexia'] {
   gap: 8px;
   min-height: 44px;
 }
+
+h1,
+h2,
+h3,
+button {
+  overflow-wrap: break-word;
+}

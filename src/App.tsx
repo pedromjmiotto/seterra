@@ -162,7 +162,8 @@ function baixarProgresso() {
 
 async function restaurarProgresso(arquivo: File | undefined) {
   if (!arquivo || !window.confirm(TEXTOS.confirmarImportar)) return
-  if (importarProgresso(await arquivo.text())) location.reload()
+  // Arquivo que sumiu ou não abre cai no mesmo aviso de arquivo inválido.
+  if (importarProgresso(await arquivo.text().catch(() => ''))) location.reload()
   else window.alert(TEXTOS.arquivoInvalido)
 }
 
@@ -321,7 +322,10 @@ function Jogo() {
               <Ajuste rotulo={TEXTOS.exportarEstatisticas} onClick={baixarEstatisticas} />
               <Ajuste rotulo={TEXTOS.zerarQuiz} onClick={() => setTela({ tipo: 'zerar' })} />
               <Ajuste rotulo={TEXTOS.importar}>
-                <input type="file" accept="application/json,.json" className="ajuste-arquivo" onChange={(e) => void restaurarProgresso(e.target.files?.[0])} />
+                <input type="file" accept="application/json,.json" className="ajuste-arquivo" onChange={(e) => {
+                  void restaurarProgresso(e.target.files?.[0])
+                  e.target.value = ''
+                }} />
               </Ajuste>
             </section>
             <section className="ajustes-grupo">
@@ -573,7 +577,7 @@ function TelaZerar({ onVoltar }: { onVoltar: () => void }) {
       <p>{TEXTOS.zerarExplica}</p>
       {feito && <p className="dominio-aviso">{feito}</p>}
       <div className="lista-botoes">
-        {QUIZZES_MUNDO.map((q) => {
+        {[...QUIZZES_MUNDO, { id: 'estados-eua' }].map((q) => {
           const nome = infoQuiz(q.id).titulo
           return (
             <button key={q.id} type="button" onClick={() => window.confirm(TEXTOS.zerarConfirma(nome)) && (zerarQuiz(q.id), setFeito(TEXTOS.zerado(nome)))}>

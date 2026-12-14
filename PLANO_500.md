@@ -7,66 +7,66 @@ Planejamento, sem código. Nada aqui está feito. Antes de cada item virar traba
 - Regra do projeto: dado novo só entra com fonte aberta registrada em `DATA_SOURCES.md`.
 
 ## 🐞 Correções de bug (1–60)
-1. 🐞 Revisar o cálculo de acerto quando o usuário toca duas vezes rápido no mesmo país.
-2. 🐞 Impedir que o cronômetro continue depois de o quiz terminar pelo botão de voltar.
-3. 🐞 Garantir que o progresso não duplique quando o usuário recarrega a página no meio de um quiz.
-4. 🐞 Conferir o contador de acertos ao trocar a dificuldade no meio de uma partida.
-5. 🐞 Tratar o caso de lista de respostas vazia nos quizzes de capitais.
-6. 🐞 Corrigir a ordem das opções quando o idioma muda no meio do quiz.
-7. 🐞 Evitar que o botão "Voltar" do Android feche o app dentro de um quiz sem perguntar.
-8. 🐞 Revisar o arredondamento das porcentagens na tela de estatísticas.
-9. 🐞 Impedir que a importação de progresso aceite números negativos.
-10. 🐞 Conferir o recorde quando dois tempos são iguais.
-11. 🐞 Corrigir sobreposição do nome do país com o botão de voltar em telas estreitas.
-12. 🐞 Garantir que o desafio diário sorteie o mesmo quiz para todos no mesmo dia.
-13. 🐞 Revisar o fuso horário usado para virar o dia do desafio diário.
-14. 🐞 Conferir a sequência de dias quando o usuário joga à meia-noite.
-15. 🐞 Impedir que o modo de digitação aceite espaço extra no início do nome.
-16. 🐞 Tratar acentos ao comparar respostas digitadas (ex.: "Sao Paulo" e "São Paulo").
-17. 🐞 Corrigir o foco do teclado depois de fechar uma caixa de confirmação.
-18. 🐞 Garantir que a tecla Esc feche todas as janelas abertas, não só a última.
-19. 🐞 Revisar o texto quando a lista de quizzes do domínio está vazia.
-20. 🐞 Corrigir a exibição de nomes muito longos no cabeçalho de telas pequenas.
-21. 🐞 Impedir que a tela de estudo seja trocada enquanto uma ficha está carregando.
-22. 🐞 Evitar erro quando o localStorage está cheio no celular.
-23. 🐞 Mostrar aviso claro quando o arquivo de importação não existe mais.
-24. 🐞 Conferir o ícone de cada quiz no tema escuro.
-25. 🐞 Corrigir o contraste de texto pequeno sobre o mapa realista.
-26. 🐞 Revisar a rolagem das listas longas em telas com barra de navegação do Android.
-27. 🐞 Conferir se o service worker limpa o cache antigo após atualização.
-28. 🐞 Impedir que o banner de nova versão apareça duas vezes.
-29. 🐞 Tratar erro de rede ao baixar uma ficha que não está no cache offline.
-30. 🐞 Corrigir a tradução de textos que ainda aparecem em português na versão em espanhol.
-31. 🐞 Corrigir a tradução de textos que ainda aparecem em português na versão em inglês.
-32. 🐞 Revisar nomes de estados brasileiros nos três idiomas.
-33. 🐞 Conferir a ordem alfabética das listas de nomes em cada idioma.
-34. 🐞 Impedir que o zoom do mapa saia do limite ao girar o celular.
-35. 🐞 Garantir que a lupa não aumente a fronteira além do vizinho nos casos de ilhas juntas.
-36. 🐞 Corrigir o traço de ilhas que some em alguns zooms intermediários.
-37. 🐞 Revisar a seta de rótulo quando o país está na borda do mapa.
-38. 🐞 Impedir que o rótulo revelado fique fora da tela em países do Pacífico.
-39. 🐞 Corrigir o cálculo do centro de países partidos pela linha de data.
-40. 🐞 Revisar a cópia do mapa mundial quando a janela é muito estreita.
-41. 🐞 Conferir o clique em regiões de geometria inválida nos dados de origem.
-42. 🐞 Corrigir a seleção de vizinhos quando um país não tem fronteira terrestre.
-43. 🐞 Impedir que a pergunta "qual é o maior" repita dois países iguais.
-44. 🐞 Garantir que a rota mais curta não use o mesmo ponto de partida e chegada.
-45. 🐞 Revisar a distância usada na pergunta de rota para países muito pequenos.
-46. 🐞 Corrigir o texto do botão "Próximo" em espanhol.
-47. 🐞 Impedir que a tecla de volume mude o som do jogo sem aviso.
-48. 🐞 Revisar a animação de piscar quando o erro é repetido seguido.
-49. 🐞 Corrigir o registro de estatística quando o quiz é abandonado no meio.
-50. 🐞 Garantir que "zerar progresso" também limpe o recorde de contrarrelógio.
-51. 🐞 Conferir o botão de compartilhar em navegadores sem suporte à API.
-52. 🐞 Impedir que o modo tela cheia fique preso depois de sair do quiz.
-53. 🐞 Corrigir a leitura de números grandes nas estatísticas (separador de milhar).
-54. 🐞 Revisar o texto de "nenhum dado" quando um continente não tem cidades.
-55. 🐞 Garantir que o tamanho grande do texto não corte botões.
-56. 🐞 Conferir o contraste do modo daltonismo nos rótulos de vizinhos.
-57. 🐞 Tratar nome de arquivo inválido na exportação de progresso.
-58. 🐞 Revisar o limite de caracteres do campo de busca.
-59. 🐞 Corrigir a busca que ignora acentos maiúsculos.
-60. 🐞 Garantir que a busca funcione sem internet em todos os idiomas.
+1. 🐞 Revisar o cálculo de acerto quando o usuário toca duas vezes rápido no mesmo país. — ✔ conferido no código: sem correção a fazer
+2. 🐞 Impedir que o cronômetro continue depois de o quiz terminar pelo botão de voltar. — ✔ conferido no código: sem correção a fazer
+3. 🐞 Garantir que o progresso não duplique quando o usuário recarrega a página no meio de um quiz. — ✔ conferido no código: sem correção a fazer
+4. 🐞 Conferir o contador de acertos ao trocar a dificuldade no meio de uma partida. — ✔ conferido no código: sem correção a fazer
+5. 🐞 Tratar o caso de lista de respostas vazia nos quizzes de capitais. — ✔ conferido no código: sem correção a fazer
+6. 🐞 Corrigir a ordem das opções quando o idioma muda no meio do quiz. — ✔ conferido no código: sem correção a fazer
+7. 🐞 Evitar que o botão "Voltar" do Android feche o app dentro de um quiz sem perguntar. — ✅ corrigido na 0.50.1
+8. 🐞 Revisar o arredondamento das porcentagens na tela de estatísticas. — ✅ corrigido na 0.50.1
+9. 🐞 Impedir que a importação de progresso aceite números negativos. — ✅ corrigido na 0.50.1
+10. 🐞 Conferir o recorde quando dois tempos são iguais. — ✔ conferido no código: sem correção a fazer
+11. 🐞 Corrigir sobreposição do nome do país com o botão de voltar em telas estreitas. — ✔ conferido no código: sem correção a fazer
+12. 🐞 Garantir que o desafio diário sorteie o mesmo quiz para todos no mesmo dia. — ✔ conferido no código: sem correção a fazer
+13. 🐞 Revisar o fuso horário usado para virar o dia do desafio diário. — ✔ conferido no código: sem correção a fazer
+14. 🐞 Conferir a sequência de dias quando o usuário joga à meia-noite. — ✅ corrigido na 0.50.1
+15. 🐞 Impedir que o modo de digitação aceite espaço extra no início do nome. — ✔ conferido no código: sem correção a fazer
+16. 🐞 Tratar acentos ao comparar respostas digitadas (ex.: "Sao Paulo" e "São Paulo"). — ✔ conferido no código: sem correção a fazer
+17. 🐞 Corrigir o foco do teclado depois de fechar uma caixa de confirmação. — ✔ conferido no código: sem correção a fazer
+18. 🐞 Garantir que a tecla Esc feche todas as janelas abertas, não só a última. — ✔ conferido no código: sem correção a fazer
+19. 🐞 Revisar o texto quando a lista de quizzes do domínio está vazia. — ✔ conferido no código: sem correção a fazer
+20. 🐞 Corrigir a exibição de nomes muito longos no cabeçalho de telas pequenas. — ✅ corrigido na 0.50.1
+21. 🐞 Impedir que a tela de estudo seja trocada enquanto uma ficha está carregando. — ✔ conferido no código: sem correção a fazer
+22. 🐞 Evitar erro quando o localStorage está cheio no celular. — ✅ corrigido na 0.50.1
+23. 🐞 Mostrar aviso claro quando o arquivo de importação não existe mais. — ✅ corrigido na 0.50.1
+24. 🐞 Conferir o ícone de cada quiz no tema escuro. — ⏳ só dá para conferir olhando no celular
+25. 🐞 Corrigir o contraste de texto pequeno sobre o mapa realista. — ⏳ só dá para conferir olhando no celular
+26. 🐞 Revisar a rolagem das listas longas em telas com barra de navegação do Android. — ⏳ só dá para conferir olhando no celular
+27. 🐞 Conferir se o service worker limpa o cache antigo após atualização. — ✔ conferido no código: sem correção a fazer
+28. 🐞 Impedir que o banner de nova versão apareça duas vezes. — ✔ conferido no código: sem correção a fazer
+29. 🐞 Tratar erro de rede ao baixar uma ficha que não está no cache offline. — ✔ conferido no código: sem correção a fazer
+30. 🐞 Corrigir a tradução de textos que ainda aparecem em português na versão em espanhol. — ✔ conferido no código: sem correção a fazer
+31. 🐞 Corrigir a tradução de textos que ainda aparecem em português na versão em inglês. — ✔ conferido no código: sem correção a fazer
+32. 🐞 Revisar nomes de estados brasileiros nos três idiomas. — ✔ conferido no código: sem correção a fazer
+33. 🐞 Conferir a ordem alfabética das listas de nomes em cada idioma. — ✔ conferido no código: sem correção a fazer
+34. 🐞 Impedir que o zoom do mapa saia do limite ao girar o celular. — ✔ conferido no código: sem correção a fazer
+35. 🐞 Garantir que a lupa não aumente a fronteira além do vizinho nos casos de ilhas juntas. — ⏳ só dá para conferir olhando no celular
+36. 🐞 Corrigir o traço de ilhas que some em alguns zooms intermediários. — ⏳ só dá para conferir olhando no celular
+37. 🐞 Revisar a seta de rótulo quando o país está na borda do mapa. — ✔ conferido no código: sem correção a fazer
+38. 🐞 Impedir que o rótulo revelado fique fora da tela em países do Pacífico. — ✅ corrigido na 0.50.1
+39. 🐞 Corrigir o cálculo do centro de países partidos pela linha de data. — ✔ conferido no código: sem correção a fazer
+40. 🐞 Revisar a cópia do mapa mundial quando a janela é muito estreita. — ⏳ só dá para conferir olhando no celular
+41. 🐞 Conferir o clique em regiões de geometria inválida nos dados de origem. — ✔ conferido no código: sem correção a fazer
+42. 🐞 Corrigir a seleção de vizinhos quando um país não tem fronteira terrestre. — ✔ conferido no código: sem correção a fazer
+43. 🐞 Impedir que a pergunta "qual é o maior" repita dois países iguais. — ✅ corrigido na 0.50.1
+44. 🐞 Garantir que a rota mais curta não use o mesmo ponto de partida e chegada. — ✔ conferido no código: sem correção a fazer
+45. 🐞 Revisar a distância usada na pergunta de rota para países muito pequenos. — ✔ conferido no código: sem correção a fazer
+46. 🐞 Corrigir o texto do botão "Próximo" em espanhol. — ✔ conferido no código: sem correção a fazer
+47. 🐞 Impedir que a tecla de volume mude o som do jogo sem aviso. — ✔ conferido no código: sem correção a fazer
+48. 🐞 Revisar a animação de piscar quando o erro é repetido seguido. — ✔ conferido no código: sem correção a fazer
+49. 🐞 Corrigir o registro de estatística quando o quiz é abandonado no meio. — ✔ conferido no código: sem correção a fazer
+50. 🐞 Garantir que "zerar progresso" também limpe o recorde de contrarrelógio. — ✅ corrigido na 0.50.1
+51. 🐞 Conferir o botão de compartilhar em navegadores sem suporte à API. — ✔ conferido no código: sem correção a fazer
+52. 🐞 Impedir que o modo tela cheia fique preso depois de sair do quiz. — ✔ conferido no código: sem correção a fazer
+53. 🐞 Corrigir a leitura de números grandes nas estatísticas (separador de milhar). — ✔ conferido no código: sem correção a fazer
+54. 🐞 Revisar o texto de "nenhum dado" quando um continente não tem cidades. — ✔ conferido no código: sem correção a fazer
+55. 🐞 Garantir que o tamanho grande do texto não corte botões. — ⏳ só dá para conferir olhando no celular
+56. 🐞 Conferir o contraste do modo daltonismo nos rótulos de vizinhos. — ⏳ só dá para conferir olhando no celular
+57. 🐞 Tratar nome de arquivo inválido na exportação de progresso. — ✔ conferido no código: sem correção a fazer
+58. 🐞 Revisar o limite de caracteres do campo de busca. — ✅ corrigido na 0.50.1
+59. 🐞 Corrigir a busca que ignora acentos maiúsculos. — ✔ conferido no código: sem correção a fazer
+60. 🐞 Garantir que a busca funcione sem internet em todos os idiomas. — ✔ conferido no código: sem correção a fazer
 
 ## ⚡ Desempenho (61–100)
 61. ⚡ Medir o tempo de desenho de cada mapa em um celular de entrada.
