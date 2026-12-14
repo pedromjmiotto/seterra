@@ -7,19 +7,19 @@ Feitos até a 0.44.1: 21 itens. Pendentes: 183.
 ## Lote 1 (20 itens)
 - [x] 106. 🟡 Procurar "cidades" que são bairros ou povoados de uma casa só nas listas completadas.
 - [ ] 109. 🔴 Nomes de regiões agrupadas (Reino Unido, Itália, Espanha) sem tradução. — **não reproduzido na 0.44.3**: os 198 países e os 3.121 estados têm nome em inglês e espanhol. Falta saber em que tela aparece.
-- [ ] 110. 🟡 Nomes de estados em chinês transliterado, árabe e russo: conferir a grafia em português. — **parcial na 0.44.4**: corrigidos Sichuan (era "Sujuão") e Abu Dhabi. Resto precisa de decisão: a fonte aberta (Wikidata) não bate com o mapa no Irã, Marrocos e Egito.
+- [x] 110. 🟡 Nomes de estados em chinês transliterado, árabe e russo: conferir a grafia em português. — feito na 0.45.1: 61 nomes trocados pelo consenso de GeoNames e Wikidata, com o nome atual como terceiro voto.
 - [x] 111. 🟡 Crimeia: decidir como mostrar e registrar a decisão.
-- [ ] 112. 🟡 Saara Ocidental, Palestina, Kosovo e Taiwan: conferir nomes, fronteiras e coerência entre os modos.
+- [x] 112. 🟡 Saara Ocidental, Palestina, Kosovo e Taiwan: conferir nomes, fronteiras e coerência entre os modos. — decidido: Saara Ocidental, Palestina, Kosovo e Taiwan ficam na versão final
 - [ ] 115. 🟡 Unidades muito pequenas (distritos de San Marino, paróquias do Caribe): juntar quando inviáveis de tocar.
-- [ ] 121. 🟡 Rússia aparece muito pequena no celular: abrir aproximado na parte europeia, com botão para ver tudo.
+- [x] 121. 🟡 Rússia aparece muito pequena no celular: abrir aproximado na parte europeia, com botão para ver tudo. — descartado pelo usuário (já corrigido).
 - [ ] 122. 🟡 Canadá, Noruega e Indonésia: conferir o enquadramento inicial no celular.
 - [ ] 123. 🟡 Oceania: ilhas minúsculas quase invisíveis; desenhar um círculo de toque em cada uma.
 - [ ] 124. 🟡 Fiji e Aleutas: conferir se algum estado fica partido nas duas bordas.
 - [ ] 125. 🟢 Quadro separado para ilhas distantes (Canárias, Açores), como no Havaí.
 - [ ] 126. 🟢 Zoom automático na área do estado ao abrir o quiz de cidades muito juntas.
 - [ ] 127. 🟢 Lupa ao segurar o dedo sobre área densa.
-- [ ] 128. 🟢 Lista de escolha quando o toque pega várias bolinhas.
-- [ ] 129. 🟢 Botão para centralizar no alvo, sem revelar qual é.
+- [x] 128. 🟢 Lista de escolha quando o toque pega várias bolinhas. — feito na 0.45.0
+- [x] 129. 🟢 Botão para centralizar no alvo, sem revelar qual é. — feito na 0.45.0
 - [ ] 130. 🟢 Gesto de dois toques para aproximar, com indicação na primeira vez.
 - [ ] 131. 🟡 Nomes escondidos por falta de espaço: mostrar ao tocar na bolinha já respondida.
 - [ ] 132. 🟢 Escala de distância no canto do mapa.

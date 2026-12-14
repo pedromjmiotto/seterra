@@ -211,3 +211,6 @@ Pendências de dados do mundo (ver `REVISAO_MUNDO.md`):
 
 ## Nomes dos países na língua local (0.44.0)
 - Wikidata (CC0), propriedade P1705 (nome nativo), consultada em 2026-12-13 pelo `scripts/build-nomes-locais.mjs` → `src/data/nomesLocais.json`. Só entra o nome numa língua oficial do país (P37). São nomes **oficiais completos** (ex.: "Bundesrepublik Deutschland"), não os nomes curtos; alguns países não têm entrada. Marcado para revisão.
+
+## Nomes de regiões em português: consenso (0.45.1)
+- Para os estados da China, Rússia e dos países árabes: nome em português usado quando GeoNames (alternateNamesV2, CC-BY 4.0, baixado em 2026-12-13) e Wikidata (CC0, mesma data) concordam entre si e com nada do nome atual. Aplicado por `scripts/comparar-nomes-regiao.mjs`. Os nomes "Oblast de…" e "Governamento de…" vêm dessas fontes e precisam de revisão de estilo.
