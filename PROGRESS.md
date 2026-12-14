@@ -274,3 +274,6 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 
 ## 0.60.0 (2026-12-14)
 - Mapa e visual, itens 121 a 150 (parcial): cor de erro mais suave, relevo apagado no escuro, moldura, traço mais forte no claro, setas do teclado, toque duplo volta ao início.
+
+## 0.61.0 (2026-12-14)
+- Mapa e visual, itens 121 a 150: mapa limpo (sem nomes) nas Configurações e posição do usuário no modo estudo (com permissão).

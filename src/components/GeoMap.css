@@ -273,6 +273,20 @@ html[data-tema='escuro'] .relevo {
   }
 }
 
+/* Mapa limpo: nenhum nome escrito sobre o mapa. */
+html[data-mapa-limpo='sim'] .rotulo-mapa {
+  display: none;
+}
+
+/* Posição do usuário (modo estudo): ponto azul com contorno branco, do mesmo tamanho em qualquer zoom. */
+.minha-posicao {
+  fill: #2563eb;
+  stroke: #fff;
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
 /* Moldura fina em volta do mapa: mostra onde ele termina. */
 .geomap-svg {
   outline: 1px solid var(--cor-texto-suave);

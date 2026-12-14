@@ -58,6 +58,8 @@ interface GeoMapProps {
   centralizarEm?: string
   // Modo estudo: mostra a latitude e a longitude do ponto tocado.
   coordenadas?: boolean
+  // Posição do usuário [lon, lat], desenhada como ponto azul (modo estudo).
+  posicao?: [number, number]
   // Nomes fixos sobre o mapa (ilhas, no estudo).
   nomes?: { lon: number; lat: number; nome: string }[]
 }
@@ -74,7 +76,7 @@ const ZOOM_INICIAL_CONTINENTE = 1.5
 // Ilhas menores que isto (em pixels do mapa) ganham um círculo de toque transparente, para o dedo acertar.
 const LIMITE_PEQUENA = 20
 
-function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PONTOS, contorno = SEM_ITENS, contexto = SEM_ITENS, estados = {}, cores, dificuldade = 'fronteiras', telaCheia = false, mostrarNome, mostrarErro, onClique, centralizarEm, coordenadas, nomes }: GeoMapProps) {
+function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PONTOS, contorno = SEM_ITENS, contexto = SEM_ITENS, estados = {}, cores, dificuldade = 'fronteiras', telaCheia = false, mostrarNome, mostrarErro, onClique, centralizarEm, coordenadas, nomes, posicao }: GeoMapProps) {
   const svgRef = useRef<SVGSVGElement>(null)
   const gRef = useRef<SVGGElement>(null)
   const zoomRef = useRef<ZoomBehavior<SVGSVGElement, unknown> | null>(null)
@@ -666,6 +668,7 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
               {errado.nome}
             </text>
           )}
+          {posicao && projecao(posicao) && <circle cx={projecao(posicao)![0]} cy={projecao(posicao)![1]} r={6} className="minha-posicao" />}
           {/* Seta apontando para o país minúsculo revelado, do mesmo tamanho em qualquer zoom. */}
           {rotulo?.minusculo && (
             <g transform={`translate(${rotulo.x} ${rotulo.y})`}>

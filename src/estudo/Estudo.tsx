@@ -101,6 +101,10 @@ function vizinhos(ids: Set<string>, paises: Item[]): { contexto: Item[]; faixa?:
 }
 
 function Mapa({ sub, paises, regs, selecionado, onSelecionar }: { sub: SubEstudo; paises: Item[]; regs: ReturnType<typeof lerRegistros>; selecionado: string | null; onSelecionar: (id: string) => void }) {
+  // Posição só quando a pessoa pede: o navegador pergunta a permissão na hora.
+  const [posicao, setPosicao] = useState<[number, number]>()
+  const [semPosicao, setSemPosicao] = useState(false)
+  const pedirPosicao = () => navigator.geolocation.getCurrentPosition((p) => setPosicao([p.coords.longitude, p.coords.latitude]), () => setSemPosicao(true))
   const ids = useMemo(() => new Set(sub.paises.map((p) => p.alpha2)), [sub])
   // Nome do país em português no mapa (o do arquivo de geometria vem em inglês).
   const features = useMemo(
@@ -128,9 +132,12 @@ function Mapa({ sub, paises, regs, selecionado, onSelecionar }: { sub: SubEstudo
         mostrarNome={selecionado ?? undefined}
         onClique={onSelecionar}
         coordenadas
+        posicao={posicao}
         nomes={oceania ? ILHAS.map((i) => ({ lon: i.lon, lat: i.lat, nome: i[IDIOMA] })) : undefined}
       />
       </div>
+      <button type="button" onClick={pedirPosicao} disabled={!navigator.geolocation}>{TEXTOS.minhaPosicao}</button>
+      {semPosicao && <p className="legenda-mapa">{TEXTOS.posicaoIndisponivel}</p>}
       <details className="legenda-mapa">
         <summary>{TEXTOS.legenda}</summary>
         {TEXTOS.legendaDominio}
