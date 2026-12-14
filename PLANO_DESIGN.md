@@ -1,0 +1,39 @@
+# Plano de design: aparência, intuitividade e início fácil
+
+Objetivo: uma pessoa leiga abre o app e começa um quiz sem ajuda.
+Enquanto este plano está ativo, não se adiciona conteúdo novo (quizzes, dados). Só se mexe em design, textos da interface e fluxo.
+
+Regra de versão: cada bloco sai como uma versão MINOR (0.X.0). Cada bloco fecha com build, lint, testes e checagem no tamanho de celular.
+
+## Bloco 1: começar em 10 segundos (versão 0.80.0) ✅
+- [x] Botão "Começar" na tela inicial, que abre o mapa do mundo.
+- [x] Descrição curta embaixo de Treino, Estudo e Desafio diário.
+- [x] Rótulos em texto embaixo da lupa (Buscar), do "?" (Ajuda) e do menu (Ajustes).
+- [x] Testes de tela ajustados ao novo botão "Começar".
+- [ ] Captura de tela no tamanho de celular (ainda não feita).
+- [ ] Teste com uma pessoa leiga (ver bloco 5).
+
+## Bloco 2: reduzir a escolha (próxima versão)
+- [ ] Agrupar os quizzes do Treino por assunto: Mapas, Países, Cultura, Curiosidades. Cada grupo mostra quantos quizzes tem.
+- [ ] Cartão de quiz com uma frase do que ele pergunta e quantas perguntas tem.
+- [ ] Barra de progresso ou contagem "3 de 10 feitos" em cada cartão.
+- [ ] Recomendação simples depois do primeiro quiz: "Continue com a África" ou "Tente de novo: você errou em Ásia".
+
+## Bloco 3: aparência e identidade visual
+- [ ] Definir 3 a 4 cores da marca e usar só elas. Conferir contraste de 4,5:1 no texto.
+- [ ] Trocar os emojis por um conjunto de ícones SVG com o mesmo traço e tamanho.
+- [ ] Hierarquia de texto: um título, um subtítulo e um texto de corpo. Corpo com pelo menos 16 px.
+- [ ] Usar o globo decorativo como imagem principal da tela inicial.
+
+## Bloco 4: retorno depois da resposta
+- [ ] Depois de errar, o país certo pisca em verde no mapa, com uma frase curta de explicação.
+- [ ] Animação só como resposta a uma ação (acerto, erro). Sem animação de entrada em todas as telas.
+
+## Bloco 5: testar com leigos
+- [ ] Testar com 5 pessoas que nunca usaram o app. Pedir para começar um quiz e anotar onde hesitam.
+- [ ] Alvos de toque de pelo menos 44 px em todos os botões.
+- [ ] Opção de reduzir animações nas configurações.
+- [ ] Mensagens de erro em linguagem simples: o que aconteceu e o que fazer.
+
+## Depois do redesenho (conteúdo volta depois destes blocos)
+- Lote 3 restante (276 a 280 e itens 261 a 275, 278 e 279), itens de memória conferidos (253 a 260) e revisões de dados em `DATA_SOURCES.md`.

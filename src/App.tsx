@@ -232,10 +232,10 @@ function Jogo() {
   const nomeTema: Record<Tema, string> = { automatico: TEXTOS.temaAutomatico, claro: TEXTOS.temaClaro, escuro: TEXTOS.temaEscuro }
 
   const abrir = (quizId: string, pai: Tela) => setTela({ tipo: 'modo', quizId, pai })
-  const botao = (rotulo: string, aoClicar: () => void, icone?: ReactNode) => (
+  const botao = (rotulo: string, aoClicar: () => void, icone?: ReactNode, descricao?: string) => (
     <button key={rotulo} type="button" onClick={aoClicar}>
       {icone && <span className="icone-tile" aria-hidden="true">{icone}</span>}
-      {rotulo}
+      {descricao ? <span className="botao-texto">{rotulo}<small>{descricao}</small></span> : rotulo}
     </button>
   )
 
@@ -275,19 +275,23 @@ function Jogo() {
               <path d="M15.5 15.5 21 21" />
             </svg>
           </button>
+          <span className="menu-rotulo menu-rotulo-busca">{TEXTOS.rotuloBusca}</span>
           <button type="button" className="menu-ajuda" aria-label={TEXTOS.ajuda.botao} title={TEXTOS.ajuda.botao} onClick={() => setTela({ tipo: 'ajuda' })}>?</button>
+          <span className="menu-rotulo menu-rotulo-ajuda">{TEXTOS.ajuda.botao}</span>
           <button type="button" className="menu-config" aria-label={TEXTOS.configuracoes} onClick={() => setTela({ tipo: 'configuracoes' })}>
             <span />
             <span />
             <span />
           </button>
+          <span className="menu-rotulo menu-rotulo-ajustes">{TEXTOS.rotuloAjustes}</span>
           <header className="hero">
             <h1>{TEXTOS.titulo}</h1>
           </header>
           <div className="lista-botoes">
-            {botao(TEXTOS.modoTreino, () => setTela({ tipo: 'treino' }), '🧭')}
-            {botao(TEXTOS.modoEstudo, () => setTela({ tipo: 'estudo' }), iconeQuiz('estudo'))}
-            {botao(TEXTOS.desafioDiario, () => setTela({ tipo: 'diario' }), iconeQuiz('diario'))}
+            {botao(TEXTOS.comecar, () => setTela({ tipo: 'mundo' }), '▶️', TEXTOS.descComecar)}
+            {botao(TEXTOS.modoTreino, () => setTela({ tipo: 'treino' }), '🧭', TEXTOS.descTreino)}
+            {botao(TEXTOS.modoEstudo, () => setTela({ tipo: 'estudo' }), iconeQuiz('estudo'), TEXTOS.descEstudo)}
+            {botao(TEXTOS.desafioDiario, () => setTela({ tipo: 'diario' }), iconeQuiz('diario'), TEXTOS.descDiario)}
             {sequenciaAtual(diasFeitos()) > 0 && <p className="versao">🔥 {TEXTOS.sequencia(sequenciaAtual(diasFeitos()))}</p>}
           </div>
         </>

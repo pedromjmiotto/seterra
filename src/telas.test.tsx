@@ -68,7 +68,7 @@ describe('telas', { timeout: 30_000 }, () => {
   })
 
   it('faz o desafio do dia', async () => {
-    for (const t of ['Desafio diário', 'Começar']) await tocar(t)
+    for (const t of ['Desafio diário', 'Começar desafio']) await tocar(t)
     for (let i = 0; i < 10; i++) {
       const escolha = tela.querySelector<HTMLButtonElement>('.perg-opcoes button')
       if (escolha) await act(async () => escolha.click())

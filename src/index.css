@@ -784,3 +784,34 @@ h3,
 button {
   overflow-wrap: break-word;
 }
+
+/* Rótulos embaixo dos botões do topo (lupa, ?, ajustes): leigo entende sem adivinhar. */
+.menu-rotulo {
+  position: fixed;
+  top: 58px;
+  width: 44px;
+  text-align: center;
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--cor-texto);
+  z-index: 2;
+  pointer-events: none;
+}
+.menu-rotulo-busca { right: 64px; }
+.menu-rotulo-ajuda { right: 116px; }
+.menu-rotulo-ajustes { right: 12px; }
+
+/* Texto do botão com descrição curta embaixo do nome. */
+.botao-texto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  text-align: left;
+}
+.botao-texto small {
+  font-size: 0.82rem;
+  font-weight: 400;
+  opacity: 0.85;
+}

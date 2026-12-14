@@ -364,3 +364,6 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 ## 0.79.0 (2026-12-14)
 - Quizzes: pontos turísticos famosos (249) e sítios do Patrimônio Mundial (250), de memória, conferidos em artigos da Wikipedia (40 de 40 com país no texto, exceto Cristo Redentor e Kremlin, para revisão).
 - Removida Hula dos EUA dos dados de dança (fonte diz que os EUA não têm dança nacional).
+
+## 0.80.0 (2026-12-14)
+- Design, bloco 1 de PLANO_DESIGN.md: botão "Começar" na tela inicial, descrição curta nos modos, rótulos de texto nos ícones do topo.
