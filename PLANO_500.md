@@ -147,7 +147,7 @@ Planejamento, sem código. Nada aqui está feito. Antes de cada item virar traba
 134. 🗺️ Revisar a sombra do relevo nas montanhas. — não feito: exige processar a imagem de relevo
 135. 🗺️ Mostrar rios só depois do primeiro acerto de rios. — não feito
 136. 🗺️ Mostrar a costa com traço mais fino no zoom alto. ✅ já era assim: o traço da costa não engrossa com o zoom
-137. 🗺️ Revisar o estilo dos oceanos em mapa de estados.
+137. 🗺️ Revisar o estilo dos oceanos em mapa de estados. — não feito: não conferido ainda
 138. 🗺️ Mostrar o traço das fronteiras internas mais discreto no modo estudo. ✅ fronteiras internas discretas no estudo (0.60.0)
 139. 🗺️ Revisar o tamanho do texto de rótulo em telas pequenas. — não feito
 140. 🗺️ Trocar o nome de país que sai do mapa por um pequeno aviso embaixo. — não feito
