@@ -543,3 +543,4 @@ Aprovado pelo usuário em 2026-12-14. Nada disto está implementado ainda.
   - Sem fronteiras e com dica: 75%.
   - Sem fronteiras e sem dica: 100%.
 - **Itens que eu tinha marcado como "não recomendo agora" (183, 185 e 178):** o usuário quer ver a proposta de novo, com mais detalhes. Motivo anotado antes, de forma vaga: 183 e 185 dependem de dados novos de fonte aberta (população e moeda), que ainda não estão no projeto; 178 (jogar só com teclado) mexe em todas as telas e é trabalho grande.
+- **155 (dica da primeira letra no digitar)** e **156 (dica de região no clicar, 2 por partida)**: implementados, sem publicar (2026-12-14). Dica usada tira o fator de pontos.

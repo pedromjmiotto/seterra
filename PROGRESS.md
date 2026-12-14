@@ -315,3 +315,6 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Pontuação por recursos usados: 10 pontos por acerto, com fator de fronteiras e dica (exemplo aprovado).
 - Ilhas pequenas de 52 países pequenos, do Natural Earth 10m (Tuvalu, Maldivas e outros).
 - Modo de estudo: mapa quadrado, para a página rolar; mar cresce com o zoom em tela cheia.
+
+## 0.68.0 (2026-12-14)
+- Dica da primeira letra no digitar (155). Dica de região no clicar, 2 por partida (156). Dica usada tira o fator de pontos.
