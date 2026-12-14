@@ -89,7 +89,7 @@ const modos = (): { modo: Modo; rotulo: string }[] => [
 
 // Dados geográficos por tela: cada um vem do pacote local só quando a tela precisa.
 type Dados = { paises?: Item[]; estadosLonLat?: Item[] }
-const CARGA: Record<keyof Dados, (idioma: Idioma) => Promise<Item[]>> = {
+const CARGA: Record<keyof Dados, (idioma: Idioma, vista: Config['vista']) => Promise<Item[]>> = {
   paises: carregarPaises,
   estadosLonLat: carregarEstadosLonLat,
 }
@@ -190,9 +190,9 @@ function Jogo() {
 
   useEffect(() => {
     for (const k of necessarios(tela)) {
-      if (!dados[k]) CARGA[k](idioma).then((v) => setDados((d) => ({ ...d, [k]: v }))).catch(() => setErro(true))
+      if (!dados[k]) CARGA[k](idioma, config.vista).then((v) => setDados((d) => ({ ...d, [k]: v }))).catch(() => setErro(true))
     }
-  }, [tela, dados, idioma])
+  }, [tela, dados, idioma, config.vista])
 
   // Com o app parado, já traz o mapa do mundo e o modo domínio, para o primeiro quiz abrir sem espera.
   useEffect(() => {
@@ -214,7 +214,7 @@ function Jogo() {
 
   const mudarConfig = (c: Config) => {
     // Nomes de países vêm do dado no idioma: ao trocar, recarrega.
-    if (c.idioma !== config.idioma) setDados({})
+    if (c.idioma !== config.idioma || c.vista !== config.vista) setDados({})
     setConfig(c)
     salvarConfig(c)
     aplicarConfig(c)
@@ -311,6 +311,7 @@ function Jogo() {
               <h3>{T.grupoAparencia}</h3>
               <Ajuste rotulo={T.idioma} valor={T.nomesIdiomas[config.idioma]} onClick={() => mudarConfig({ ...config, idioma: IDIOMAS[(IDIOMAS.indexOf(config.idioma) + 1) % IDIOMAS.length] })} />
               <Ajuste rotulo={TEXTOS.marcador} valor={TEXTOS.marcadores[config.marcador]} onClick={() => mudarConfig({ ...config, marcador: ({ pequeno: 'medio', medio: 'grande', grande: 'pequeno' } as const)[config.marcador] })} />
+              <Ajuste rotulo={TEXTOS.vista} valor={TEXTOS.vistas[config.vista]} onClick={() => mudarConfig({ ...config, vista: ({ onu: 'controle', controle: 'idioma', idioma: 'onu' } as const)[config.vista] })} />
               <Ajuste rotulo={TEXTOS.tema} valor={nomeTema[config.tema]} onClick={() => mudarConfig({ ...config, tema: PROXIMO_TEMA[config.tema] })} />
               <Ajuste rotulo={TEXTOS.tamanhoTexto} valor={config.tamanhoTexto === 'grande' ? TEXTOS.textoGrande : TEXTOS.textoNormal} onClick={() => mudarConfig({ ...config, tamanhoTexto: config.tamanhoTexto === 'grande' ? 'normal' : 'grande' })} />
               <Chave rotulo={TEXTOS.daltonismo} marcado={config.daltonico} onChange={(v) => mudarConfig({ ...config, daltonico: v })} />

@@ -297,6 +297,8 @@ export const pt = {
   legenda: 'Legenda de cores',
   leste: 'L',
   oeste: 'O',
+  vista: 'Ponto de vista do mapa',
+  vistas: { onu: 'ONU', controle: 'Quem controla', idioma: 'País do idioma' },
   legendaDominio: 'Sem dados: cinza · aprendendo: amarelo · dominado: verde.',
   novo: 'novo',
   aprendendo: 'aprendendo',

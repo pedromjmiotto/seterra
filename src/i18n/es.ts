@@ -296,6 +296,8 @@ export const es: Textos = {
   legenda: 'Leyenda de colores',
   leste: 'E',
   oeste: 'O',
+  vista: 'Punto de vista del mapa',
+  vistas: { onu: 'ONU', controle: 'Quién controla', idioma: 'País del idioma' },
   legendaDominio: 'Sin datos: gris · aprendiendo: amarillo · dominado: verde.',
   novo: 'nuevo',
   aprendendo: 'aprendiendo',

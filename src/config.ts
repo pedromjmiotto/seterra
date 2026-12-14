@@ -18,13 +18,15 @@ export interface Config {
   fonteDislexia: boolean
   mostrarRios: boolean
   marcador: 'pequeno' | 'medio' | 'grande'
+  // Fronteiras em disputa: visão da ONU, de quem controla ou do país do idioma.
+  vista: 'onu' | 'controle' | 'idioma'
   idioma: Idioma
   som: boolean
   dificuldade: Dificuldade
 }
 
 const CHAVE = 'seterra:config'
-const PADRAO: Config = { tema: 'automatico', daltonico: false, realista: false, lupa: true, tamanhoTexto: 'normal', mapaEscuro: false, vibracao: true, reduzirMovimento: false, contraste: false, corMapa: 'padrao', fonteDislexia: false, mostrarRios: false, marcador: 'medio', idioma: 'pt', som: false, dificuldade: 'fronteiras' }
+const PADRAO: Config = { tema: 'automatico', daltonico: false, realista: false, lupa: true, tamanhoTexto: 'normal', mapaEscuro: false, vibracao: true, reduzirMovimento: false, contraste: false, corMapa: 'padrao', fonteDislexia: false, mostrarRios: false, marcador: 'medio', vista: 'onu', idioma: 'pt', som: false, dificuldade: 'fronteiras' }
 
 export function lerConfig(): Config {
   try {

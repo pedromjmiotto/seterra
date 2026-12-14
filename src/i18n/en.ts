@@ -296,6 +296,8 @@ export const en: Textos = {
   legenda: 'Color key',
   leste: 'E',
   oeste: 'W',
+  vista: 'Map point of view',
+  vistas: { onu: 'UN', controle: 'Who controls it', idioma: 'Country of the language' },
   legendaDominio: 'No data: grey · learning: yellow · mastered: green.',
   novo: 'new',
   aprendendo: 'learning',

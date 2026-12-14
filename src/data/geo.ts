@@ -1,7 +1,7 @@
 // Carrega as geometrias dos pacotes locais (world-atlas, us-atlas). Nada vem de CDN.
 import { feature } from 'topojson-client'
 import nomesLocais from './nomesLocais.json'
-import { geoArea } from 'd3-geo'
+import { geoArea, geoContains } from 'd3-geo'
 import type { Feature, FeatureCollection, Geometry } from 'geojson'
 import type { GeometryCollection, Topology } from 'topojson-specification'
 import { geometriasSimples } from '../components/simplificar'
@@ -14,6 +14,8 @@ export interface Item extends Feature<Geometry, { name: string; local?: string }
   id: string
   // Contorno simplificado, para o mapa afastado.
   leve?: Geometry
+  // Contorno trocado pelo ponto de vista: o mapa leve 110m não vale para ele.
+  proprio?: boolean
 }
 
 // Entidades sem código numérico ISO no world-atlas, casadas pelo nome presente no dado.
@@ -107,7 +109,24 @@ export const ESTADOS_PT: Record<string, string> = {
 // Países: id ISO alpha-2, nome em português pelo i18n-iso-countries.
 // Em caso de geometrias duplicadas para o mesmo id (ex.: Ilha Ashmore e Cartier e Austrália),
 // fica a de maior área.
-export async function carregarPaises(idioma: Idioma): Promise<Item[]> {
+async function aplicarPontoDeVista(porId: Map<string, Item>) {
+  const trocas = (await import('./pontosDeVista.json')).default as unknown as Record<string, Geometry>
+  for (const [id, geometry] of Object.entries(trocas)) {
+    const item = porId.get(id)
+    if (item) porId.set(id, { ...item, geometry, leve: undefined, proprio: true })
+  }
+  // A Crimeia já vem no contorno da Ucrânia: sai da Rússia.
+  const russia = porId.get('RU')
+  if (russia?.geometry.type === 'MultiPolygon') {
+    const coordinates = russia.geometry.coordinates.filter((p) => !geoContains({ type: 'Polygon', coordinates: p }, [34.2, 45.2]))
+    const leve = russia.leve?.type === 'MultiPolygon' ? { ...russia.leve, coordinates: russia.leve.coordinates.filter((p) => !geoContains({ type: 'Polygon', coordinates: p }, [34.2, 45.2])) } : russia.leve
+    porId.set('RU', { ...russia, geometry: { type: 'MultiPolygon', coordinates }, leve, proprio: true })
+  }
+}
+
+// vista: fora de 'controle' (quem controla, o padrão do world-atlas), Saara Ocidental inteiro e Crimeia na Ucrânia.
+// Pelos arquivos do Natural Earth, Brasil, Espanha e EUA desenham igual, então 'idioma' coincide com 'onu'.
+export async function carregarPaises(idioma: Idioma, vista: 'onu' | 'controle' | 'idioma' = 'onu'): Promise<Item[]> {
   const topo = (await import('world-atlas/countries-50m.json')).default as unknown as Topology
   const fc = feature(topo, topo.objects.countries as GeometryCollection) as FeatureCollection<Geometry, { name: string }>
   const porId = new Map<string, Item>()
@@ -127,6 +146,7 @@ export async function carregarPaises(idioma: Idioma): Promise<Item[]> {
     const atual = porId.get(id)
     if (!atual || geoArea(item) > geoArea(atual)) porId.set(id, item)
   }
+  if (vista !== 'controle') await aplicarPontoDeVista(porId)
   return [...porId.values()]
 }
 

@@ -113,7 +113,7 @@ Planejamento, sem código. Nada aqui está feito. Antes de cada item virar traba
 ## 🗺️ Mapa e visual (101–150)
 101. 🗺️ Revisar as fronteiras que aparecem com círculo vermelho nas fotos enviadas (Saara Ocidental, Peru). ✅ o círculo era o marcador do "Qual é o país marcado?"; agora só aparece em país minúsculo (0.57.0)
 102. 🗺️ Descobrir por que o círculo vermelho aparece em volta do país alvo e decidir se fica. ✅ marcador de país pequeno aparecia em todos; agora só nos minúsculos (0.57.0)
-103. 🗺️ Corrigir a fronteira entre Marrocos e Saara Ocidental. — pendente: o mapa atual mostra só a parte fora do controle do Marrocos; o contorno completo precisa de um arquivo novo do Natural Earth (autorização para baixar)
+103. 🗺️ Corrigir a fronteira entre Marrocos e Saara Ocidental. ✅ Saara Ocidental inteiro, com opção de ponto de vista (0.58.0)
 104. 🗺️ Corrigir a fronteira entre Peru e Bolívia no mapa da América do Sul. ✅ a fronteira está certa; o que cortava era o círculo
 105. 🗺️ Revisar as fronteiras com linhas grossas e finas misturadas. ✅ o contorno preso no toque já tinha sido corrigido
 106. 🗺️ Revisar países com vazio no meio, como se fosse mar. ✅ conferido nos dados: não há vazio, só o do polo

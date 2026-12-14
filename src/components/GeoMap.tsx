@@ -94,7 +94,7 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
     const desenho = (id: string) => caminhos.get(id) ?? caminho
     // Contorno detalhado (d) e leve (dLeve), cada um calculado só quando é usado. No mundo, o leve é o mapa 110m.
     const caminhosDe = (f: Item, caminhoDe: typeof caminho) => {
-      const leve = (enquadramento === 'mundo' ? geometriasLeves().get(f.id) : undefined) ?? f.leve
+      const leve = (enquadramento === 'mundo' && !f.proprio ? geometriasLeves().get(f.id) : undefined) ?? f.leve
       let d: string | undefined
       let dLeve: string | undefined
       const detalhado = () => (d ??= caminhoDe(f) ?? '')

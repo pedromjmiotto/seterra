@@ -265,3 +265,6 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 
 ## 0.57.0 (2026-12-14)
 - Itens 101 a 120 (103 pendente): marcador só em país minúsculo, vizinhos escuros nos extras, bússola, coordenadas e ilhas no estudo, legenda recolhida, tamanho do marcador.
+
+## 0.58.0 (2026-12-14)
+- Item 103: Saara Ocidental inteiro e Crimeia na Ucrânia por padrão; opção Ponto de vista do mapa (ONU, quem controla, país do idioma).
