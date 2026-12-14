@@ -1,0 +1,67 @@
+{
+ "BR": [
+  "AR",
+  "BO",
+  "CO",
+  "GF",
+  "GY",
+  "PE",
+  "PY",
+  "SR",
+  "UY",
+  "VE"
+ ],
+ "CN": [
+  "AF",
+  "BT",
+  "HK",
+  "IN",
+  "KG",
+  "KP",
+  "KZ",
+  "LA",
+  "MM",
+  "MN",
+  "MO",
+  "NP",
+  "PK",
+  "RU",
+  "TJ",
+  "VN"
+ ],
+ "RU": [
+  "AZ",
+  "BY",
+  "CN",
+  "EE",
+  "FI",
+  "GE",
+  "KP",
+  "KZ",
+  "LT",
+  "LV",
+  "MN",
+  "NO",
+  "PL",
+  "UA"
+ ],
+ "IN": [
+  "BD",
+  "BT",
+  "CN",
+  "MM",
+  "NP",
+  "PK"
+ ],
+ "DE": [
+  "AT",
+  "BE",
+  "CH",
+  "CZ",
+  "DK",
+  "FR",
+  "LU",
+  "NL",
+  "PL"
+ ]
+}

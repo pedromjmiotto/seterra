@@ -280,11 +280,11 @@ Planejamento, sem código. Nada aqui está feito. Antes de cada item virar traba
 263. 🧩 Quiz de territórios do Reino Unido no mapa.
 264. 🧩 Quiz de ilhas que pertencem a outro país.
 265. 🧩 Quiz de países sem exército.
-266. 🧩 Quiz de países com fronteira com o Brasil.
-267. 🧩 Quiz de países com fronteira com a China.
-268. 🧩 Quiz de países com fronteira com a Rússia.
-269. 🧩 Quiz de países com fronteira com a Índia.
-270. 🧩 Quiz de países com fronteira com a Alemanha.
+266. ✅ 🧩 Quiz de países com fronteira com o Brasil.
+267. ✅ 🧩 Quiz de países com fronteira com a China.
+268. ✅ 🧩 Quiz de países com fronteira com a Rússia.
+269. ✅ 🧩 Quiz de países com fronteira com a Índia.
+270. ✅ 🧩 Quiz de países com fronteira com a Alemanha.
 271. 🧩 Quiz de países com costa no mar Mediterrâneo.
 272. 🧩 Quiz de países com costa no oceano Índico.
 273. 🧩 Quiz de países com costa no mar Negro.

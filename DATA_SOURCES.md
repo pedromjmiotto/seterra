@@ -274,3 +274,8 @@ src/data/source/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR 
 - `src/data/source/iana-zone.tab`: tz database da IANA (zone.tab), domínio público, baixado de github.com/eggert/tz em 2026-12-14.
 - `src/data/fusosPaises.json` (gerado por `scripts/build-fusos.mjs`): número de deslocamentos UTC distintos de cada país em 14/12/2026, calculado pelo Intl a partir das zonas da IANA. Ex.: Brasil 4, EUA 6, Rússia 11.
 - ⚠ Tentei cruzar com o Wikidata (P421), mas a contagem é de outro tipo (itens de fuso, não de deslocamento): só 42 de 200 países batem. Por isso o cruzamento não serve; a definição usada é a de deslocamento UTC. Uma fonte só, com definição própria.
+
+## Vizinhos de Brasil, China, Rússia, Índia e Alemanha (2026-12-14, itens 266 a 270)
+- `src/data/vizinhosAlvo.json` (gerado por `scripts/build-vizinhos-alvo.mjs`): países que fazem fronteira terrestre com cada um dos cinco, a partir do campo `borders` de `src/data/source/countries.json` (mledoze/restcountries, ODbL), convertido de ISO3 para cca2.
+- Contagens: BR 10, CN 16, RU 14, IN 6, DE 9.
+- ⚠ Fonte única. Revisar se a lista deve incluir Hong Kong e Macau como "países" na China (a fonte os trata como fronteira da China).

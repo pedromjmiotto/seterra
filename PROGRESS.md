@@ -349,3 +349,7 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 ## 0.75.0 (2026-12-14)
 - Quiz no mapa: clique em um país membro da UE (228), do Mercosul (229) e da OPEP (230). Substitui a versão sim/não.
 - Países com mais fusos horários (233), pela tz database da IANA.
+
+## 0.76.0 (2026-12-14)
+- Quiz no mapa: toque em um país que faz fronteira com Brasil, China, Rússia, Índia ou Alemanha (266 a 270). Dados de `countries.json` (ODbL).
+- Lote 3 (246 a 280): só 266 a 270 feitos. Os outros precisam de fonte que ainda não está no projeto ou de decisão sua (ver PLANO_PENDENTE.md).
