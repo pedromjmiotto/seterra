@@ -318,3 +318,6 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 
 ## 0.68.0 (2026-12-14)
 - Dica da primeira letra no digitar (155). Dica de região no clicar, 2 por partida (156). Dica usada tira o fator de pontos.
+
+## 0.68.1 (2026-12-14)
+- Correção: o botão de dica de região ficava por cima do nome do país no quiz de clicar. Agora fica embaixo.

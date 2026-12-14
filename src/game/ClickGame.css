@@ -27,3 +27,12 @@
   border: 1px solid var(--cor-borda);
   border-radius: 8px;
 }
+
+/* Dica de região: fica embaixo do nome do país, em letra menor. */
+.clicar-alvo button,
+.clicar-alvo p {
+  display: block;
+  margin: 6px auto 0;
+  font-size: 0.9rem;
+  font-weight: 400;
+}
