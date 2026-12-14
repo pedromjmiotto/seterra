@@ -321,3 +321,6 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 
 ## 0.68.1 (2026-12-14)
 - Correção: o botão de dica de região ficava por cima do nome do país no quiz de clicar. Agora fica embaixo.
+
+## 0.68.2 (2026-12-14)
+- Mapa em gesto: o desenho não é mais cortado na caixa do svg durante a ampliação. A moldura fina sai da tela cheia.

@@ -425,3 +425,13 @@ html:not([data-tema='escuro']) .regiao:not(.ponto, .alvo, [class*='estado-']) {
 .geomap:not(.sem-fronteiras, .sem-pistas, .realista) .regiao.tom-3:not([class*='estado-']) {
   fill: color-mix(in srgb, var(--mapa-neutro) 68%, #e8d98a);
 }
+
+/* O mapa que está sendo ampliado por CSS no gesto não pode ser cortado na caixa do svg.
+   O corte fica no .geomap (overflow hidden). A moldura só aparece fora da tela cheia. */
+.geomap-svg {
+  overflow: visible;
+}
+
+.geomap.tela-cheia .geomap-svg {
+  outline: none;
+}
