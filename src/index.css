@@ -552,3 +552,24 @@ button:hover {
   color: #1b2430;
   font-weight: 700;
 }
+
+/* Chave liga/desliga: bolinha à esquerda desligada, à direita ligada. */
+.opcao-caixa input.chave {
+  appearance: none;
+  flex: none;
+  width: 44px;
+  height: 24px;
+  min-height: 24px;
+  min-width: 44px;
+  padding: 0;
+  margin: 0;
+  border-radius: 12px !important;
+  border: 2px solid var(--cor-texto-suave);
+  background: radial-gradient(circle closest-side, var(--cor-texto-suave) 80%, transparent 85%) left / 20px 20px no-repeat;
+  cursor: pointer;
+}
+
+.opcao-caixa input.chave:checked {
+  border-color: var(--cor-certo);
+  background: radial-gradient(circle closest-side, #fff 80%, transparent 85%) right / 20px 20px no-repeat var(--cor-certo);
+}

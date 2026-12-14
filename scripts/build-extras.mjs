@@ -74,8 +74,8 @@ for (const [cod, arq] of [...arquivos].sort()) {
   const api = await baixar(`https://commons.wikimedia.org/w/api.php?action=query&format=json&titles=${encodeURIComponent('File:' + arq)}&prop=imageinfo&iiprop=extmetadata|url&iiurlwidth=320`)
   const info = Object.values(api.query.pages)[0].imageinfo?.[0]
   const licenca = info?.extmetadata.LicenseShortName?.value ?? ''
-  // Só domínio público ou CC0; outra licença fica de fora.
-  if (!/public domain|cc0/i.test(licenca)) { console.log('sem licença livre:', cod, arq, licenca); continue }
+  // Só licença livre para qualquer uso (domínio público, CC0, "copyrighted free use").
+  if (!/public domain|cc0|copyrighted free use/i.test(licenca)) { console.log('sem licença livre:', cod, arq, licenca); continue }
   writeFileSync(`src/assets/bandeiras-estados/${cod}.png`, await baixar(info.thumburl, 'bin'))
   licencas[cod] = { arquivo: arq, licenca, ...nomes.get(cod) }
 }

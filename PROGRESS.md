@@ -145,3 +145,8 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 ## 0.34.0
 - Quiz de rios (48 rios).
 - Antártida no mapa-múndi e no fundo dos quizzes.
+
+## 0.35.0
+- Chave "Mapa realista" nas Configurações (desligada por padrão): relevo, vegetação, desertos e áreas urbanas.
+- Chaves liga/desliga nas Configurações.
+- Bandeira do Mississippi no quiz de bandeiras de estados.

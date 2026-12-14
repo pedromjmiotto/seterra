@@ -122,6 +122,7 @@ export const pt = {
   temaClaro: 'claro',
   temaEscuro: 'escuro',
   daltonismo: 'Cores para daltonismo',
+  mapaRealista: 'Mapa realista',
   ligado: 'ligado',
   desligado: 'desligado',
   idioma: 'Idioma',

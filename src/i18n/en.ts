@@ -122,6 +122,7 @@ export const en: Textos = {
   temaClaro: 'light',
   temaEscuro: 'dark',
   daltonismo: 'Colour-blind colours',
+  mapaRealista: 'Realistic map',
   ligado: 'on',
   desligado: 'off',
   idioma: 'Language',

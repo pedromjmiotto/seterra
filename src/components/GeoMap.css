@@ -217,3 +217,27 @@
   justify-content: flex-end;
   margin: 8px 0;
 }
+
+/* Mapa realista: o relevo aparece através das regiões; as cores de resposta continuam opacas. */
+.relevo {
+  pointer-events: none;
+}
+
+.realista .regiao:not(.ponto, .alvo, .sem-relevo, [class*='estado-']) {
+  fill: transparent;
+  stroke: #33413a;
+}
+
+.realista.sem-fronteiras .regiao:not(.ponto, .alvo, .sem-relevo, [class*='estado-']) {
+  stroke: transparent;
+}
+
+.realista .contorno {
+  fill: transparent;
+}
+
+/* Vizinhos vêm depois do relevo na tela: um véu verde escuro, sem esconder o terreno. */
+.realista .contexto {
+  fill: var(--mapa-contexto);
+  fill-opacity: 0.55;
+}

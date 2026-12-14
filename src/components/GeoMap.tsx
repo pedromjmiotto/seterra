@@ -1,4 +1,4 @@
-import { memo, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
+import { memo, useEffect, useId, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
 import { geoPath } from 'd3-geo'
 import { select } from 'd3-selection'
 import { zoom, zoomIdentity, zoomTransform, type ZoomBehavior } from 'd3-zoom'
@@ -6,6 +6,7 @@ import type { Item } from '../data/geo'
 import { TEXTOS } from '../textos'
 import { ajustarVolta, ALTURA, enquadrarMapa, FIPS_HAVAI, LARGURA } from './mapaGeometria'
 import { geometriasLeves } from './mapaLeve'
+import { gerarRelevo, type Relevo } from './relevo'
 import { arrumarRotulos, pontosSob } from './rotulos'
 import './GeoMap.css'
 
@@ -73,7 +74,7 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
   const vbWRef = useRef(LARGURA)
 
   // Caminhos calculados uma vez por dado; o zoom não recalcula nada.
-  const { faixa, regioes, alvos, pontosXY, faixaV, foco, contornoPath, contextoPath, desenho, quadro, periodo, limites, vbW, vbH } = useMemo(() => {
+  const { faixa, regioes, alvos, pontosXY, faixaV, foco, contornoPath, contextoPath, desenho, quadro, periodo, limites, vbW, vbH, projecao, area } = useMemo(() => {
     const { projecao, havai, quadro, vbW, vbH, periodo, limites } = enquadrarMapa(features, enquadramento, contorno, centro)
     const caminho = geoPath(projecao)
     const caminhoHavai = havai ? geoPath(havai) : caminho
@@ -107,7 +108,10 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
     }
     // Faixa horizontal ocupada por uma volta do desenho: as cópias fora da tela não são mostradas.
     const [[fx0], [fx1]] = caminho.bounds({ type: 'FeatureCollection', features: [...features, ...contexto] })
+    const area = caminho.bounds({ type: 'FeatureCollection', features: [...features, ...contexto, ...contorno] })
     return {
+      projecao,
+      area,
       faixa: [fx0, fx1] as [number, number],
       regioes: features.map((f) => {
         const d = desenho(f.id)(f) ?? ''
@@ -130,6 +134,24 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
       limites,
     }
   }, [features, enquadramento, centro, faixaLat, pontos, contorno, contexto])
+  // Lido ao montar: a chave fica nas Configurações, fora da tela do mapa.
+  const realista = document.documentElement.dataset.realista === 'sim'
+  const recorte = useId()
+  const [relevo, setRelevo] = useState<Relevo>()
+  useEffect(() => {
+    const [[x0, y0], [x1, y1]] = area
+    if (!realista || !(x1 > x0 && y1 > y0)) return
+    let vivo = true
+    const caixa: [[number, number], [number, number]] = [
+      [Math.max(x0, -LARGURA), Math.max(y0, -ALTURA)],
+      [Math.min(x1, 2 * LARGURA), Math.min(y1, 2 * ALTURA)],
+    ]
+    // Se a imagem falhar, o mapa continua no desenho normal.
+    gerarRelevo(projecao, caixa).then((r) => vivo && setRelevo(r), () => {})
+    return () => {
+      vivo = false
+    }
+  }, [realista, projecao, area])
   const inicialRef = useRef(zoomIdentity)
   const [leve, setLeve] = useState(false)
   const leveRef = useRef(false)
@@ -301,20 +323,30 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
   return (
     // Altura limitada pela tela: no computador, um continente alto não ocupa a página inteira.
     <div
-      className={`geomap ${dificuldade === 'fronteiras' ? '' : dificuldade} ${telaCheia ? 'tela-cheia' : ''}`}
+      className={`geomap ${dificuldade === 'fronteiras' ? '' : dificuldade} ${telaCheia ? 'tela-cheia' : ''} ${relevo ? 'realista' : ''}`}
       style={telaCheia ? undefined : { maxWidth: `min(100%, ${((vbW / vbH) * 72).toFixed(1)}vh)` }}
     >
       <svg ref={svgRef} className="geomap-svg" viewBox={`0 0 ${vbW} ${vbH}`} role="img" aria-label={TEXTOS.mapaInterativo}>
+        {relevo && (
+          // Recorte pela terra: o mar continua liso.
+          <clipPath id={recorte}>
+            {[...contextoPath, ...regioes.filter((r) => r.id !== FIPS_HAVAI).map((r) => r.d), ...contornoPath.map((c) => c.d)].map((d, i) => (
+              <path key={i} d={d} />
+            ))}
+          </clipPath>
+        )}
         <g ref={gRef} style={{ '--k': 1 } as CSSProperties}>
           {/* Mapa-múndi e continentes: cópias lado a lado para o que cruza a linha de data aparecer inteiro. */}
           {(periodo > 0 ? COPIAS : [0]).map((j, i) => (
             <g key={j} ref={(el) => { copiasRef.current[i] = el }} transform={`translate(${j * periodo} 0)`}>
+              {/* Por baixo das regiões, que ficam transparentes. */}
+              {relevo && <image {...relevo} preserveAspectRatio="none" clipPath={`url(#${recorte})`} className="relevo" />}
               {contextoPath.map((d, i) => (
                 <path key={`x-${i}`} d={d} className="contexto" />
               ))}
               {quadro && <rect x={quadro[0]} y={quadro[1]} width={quadro[2]} height={quadro[3]} className="quadro" onClick={regioes.some((r) => r.id === FIPS_HAVAI) ? () => clicar(FIPS_HAVAI) : undefined} />}
               {regioes.map((r, n) => (
-                <path key={r.id} {...teclado(r.id, n, j === 0)} data-id={r.id} d={leve ? r.dLeve : r.d} style={cores?.[r.id] ? { fill: cores[r.id] } : undefined} className={`regiao ${classe(r.id)}`} onClick={() => clicar(r.id)} />
+                <path key={r.id} {...teclado(r.id, n, j === 0)} data-id={r.id} d={leve ? r.dLeve : r.d} style={cores?.[r.id] ? { fill: cores[r.id] } : undefined} className={`regiao ${r.id === FIPS_HAVAI ? 'sem-relevo' : ''} ${classe(r.id)}`} onClick={() => clicar(r.id)} />
               ))}
               {contornoPath.map((c) => (
                 <path key={`c-${c.id}`} d={c.d} className="contorno" />

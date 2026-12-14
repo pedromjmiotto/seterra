@@ -264,12 +264,16 @@ function Jogo() {
             {botao(`${TEXTOS.tema}: ${nomeTema[config.tema]}`, () => mudarConfig({ ...config, tema: PROXIMO_TEMA[config.tema] }))}
             {botao(`${TEXTOS.dificuldade}: ${TEXTOS.dificuldades[dificuldade]}`, () => mudarConfig({ ...config, dificuldade: DIFICULDADES[(DIFICULDADES.indexOf(dificuldade) + 1) % DIFICULDADES.length] }))}
             <label className="opcao-caixa">
-              <input type="checkbox" checked={config.som} onChange={(e) => mudarConfig({ ...config, som: e.target.checked })} />
+              <input type="checkbox" role="switch" className="chave" checked={config.som} onChange={(e) => mudarConfig({ ...config, som: e.target.checked })} />
               {TEXTOS.efeitoSonoro}
             </label>
             <label className="opcao-caixa">
-              <input type="checkbox" checked={config.daltonico} onChange={(e) => mudarConfig({ ...config, daltonico: e.target.checked })} />
+              <input type="checkbox" role="switch" className="chave" checked={config.daltonico} onChange={(e) => mudarConfig({ ...config, daltonico: e.target.checked })} />
               {TEXTOS.daltonismo}
+            </label>
+            <label className="opcao-caixa">
+              <input type="checkbox" role="switch" className="chave" checked={config.realista} onChange={(e) => mudarConfig({ ...config, realista: e.target.checked })} />
+              {TEXTOS.mapaRealista}
             </label>
           </div>
           <div className="lista-botoes">
