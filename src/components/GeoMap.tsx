@@ -81,11 +81,12 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
   // Lido ao montar, como o mapa realista.
   const lupa = document.documentElement.dataset.lupa === 'sim'
   // Caminhos calculados uma vez por dado; o zoom não recalcula nada.
-  const { faixa, regioes, alvos, pontosXY, faixaV, foco, contornoPath, contextoPath, desenho, quadro, periodo, limites, vbW, vbH, projecao, area, escala } = useMemo(() => {
-    const { projecao, havai, quadro, vbW, vbH, periodo, limites } = enquadrarMapa(features, enquadramento, contorno, centro)
+  const { faixa, regioes, alvos, pontosXY, faixaV, foco, contornoPath, contextoPath, desenho, quadros, caixaPontos, periodo, limites, vbW, vbH, projecao, area, escala } = useMemo(() => {
+    const { projecao, quadros = [], vbW, vbH, periodo, limites } = enquadrarMapa(features, enquadramento, contorno, centro)
     const caminho = geoPath(projecao)
-    const caminhoHavai = havai ? geoPath(havai) : caminho
-    const desenho = (id: string) => (id === FIPS_HAVAI ? caminhoHavai : caminho)
+    const caminhos = new Map(quadros.map((q) => [q.id, geoPath(q.projecao)]))
+    const desenho = (id: string) => caminhos.get(id) ?? caminho
+    const havai = quadros.find((q) => q.id === FIPS_HAVAI)?.projecao
     // Região pequena (ex.: Mônaco) ganha um alvo de clique invisível no centro: ela aparece só no contorno.
     const alvos = features.flatMap((f) => {
       const d = desenho(f.id)
@@ -111,6 +112,10 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
       const q = (havai && p.lon < -150 && p.lat < 25 ? havai : projecao)([p.lon, p.lat])
       return q && Number.isFinite(q[0]) ? [{ ...p, cx: q[0], cy: q[1] }] : []
     })
+    // Quiz de cidades muito juntas num estado grande: guarda a caixa delas para abrir já aproximado.
+    const caixaPontos = features.length === 0 && xy.length > 1
+      ? [Math.min(...xy.map((p) => p.cx)), Math.min(...xy.map((p) => p.cy)), Math.max(...xy.map((p) => p.cx)), Math.max(...xy.map((p) => p.cy))]
+      : undefined
     // Zoom inicial de continente: com faixa de latitude, abre mostrando só essa faixa (ex.: Europa).
     // Faixa de latitude: o zoom inicial mostra essa altura na tela (medida no efeito de zoom).
     let faixaV: { span: number } | undefined
@@ -163,7 +168,8 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
       contornoPath: contorno.map((f) => ({ id: f.id, d: desenho(f.id)(f) ?? '' })),
       contextoPath: contexto.map((f) => desenho(f.id)(f) ?? ''),
       desenho,
-      quadro,
+      quadros,
+      caixaPontos,
       // Mapa que abre inteiro não repete o desenho na horizontal: os pontos (cidades) não têm cópia e sumiriam.
       periodo: faixaV?.span === Infinity ? 0 : periodo,
       vbW,
@@ -371,7 +377,9 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
     )
     if (enquadramento === 'continente') {
       // Zoom inicial centrado no quiz; o limite de afastamento continua sendo a área do quiz.
-      let k = ZOOM_INICIAL_CONTINENTE
+      // Celular em pé: abre com o continente inteiro na largura; aproximado, cortava os lados (ex.: Indonésia).
+      const tela = svgRef.current.getBoundingClientRect()
+      let k = tela.width < tela.height ? 1 : ZOOM_INICIAL_CONTINENTE
       if (faixaV && svgRef.current) {
         // Tela medida: com o desenho em "caber" (meet), a altura visível em unidades é altura da tela / escala base.
         const r = svgRef.current.getBoundingClientRect()
@@ -382,8 +390,14 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
     } else {
       inicialRef.current = zoomIdentity
     }
+    if (caixaPontos) {
+      const [x0, y0, x1, y1] = caixaPontos
+      // 2: folga em volta das cidades, para o contorno ainda dar noção de lugar. Só aproxima quando elas ocupam bem menos que o mapa.
+      const k = Math.min(3, vbW / ((x1 - x0) * 2), vbH / ((y1 - y0) * 2))
+      if (k > 1.8) inicialRef.current = zoomIdentity.translate(vbW / 2, vbH / 2).scale(k).translate(-(x0 + x1) / 2, -(y0 + y1) / 2)
+    }
     select(svgRef.current).call(zoomRef.current.transform, inicialRef.current)
-  }, [enquadramento, limites, vbW, vbH, faixaV, foco])
+  }, [enquadramento, limites, vbW, vbH, faixaV, foco, caixaPontos])
 
   useEffect(() => {
     if (svgRef.current) arrumarRotulos(svgRef.current)
@@ -460,7 +474,7 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
             {contextoPath.map((d, i) => (
               <path key={`k-${i}`} d={d} />
             ))}
-            {regioes.filter((r) => r.id !== FIPS_HAVAI).map((r) => (
+            {regioes.filter((r) => !quadros.some((q) => q.id === r.id)).map((r) => (
               <path key={`r-${r.id}`} d={r.d} transform={r.tf} />
             ))}
             {contornoPath.map((c) => (
@@ -477,9 +491,11 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
               {contextoPath.map((d, i) => (
                 <path key={`x-${i}`} d={d} className="contexto" />
               ))}
-              {quadro && <rect x={quadro[0]} y={quadro[1]} width={quadro[2]} height={quadro[3]} className="quadro" onClick={regioes.some((r) => r.id === FIPS_HAVAI) ? () => clicar(FIPS_HAVAI) : undefined} />}
+              {quadros.map((q) => (
+                <rect key={q.id} x={q.caixa[0]} y={q.caixa[1]} width={q.caixa[2]} height={q.caixa[3]} className="quadro" onClick={regioes.some((r) => r.id === q.id) ? () => clicar(q.id) : undefined} />
+              ))}
               {regioes.map((r, n) => (
-                <path key={r.id} {...teclado(r.id, n, j === 0)} data-id={r.id} d={leve ? r.dLeve : r.d} transform={r.tf} style={cores?.[r.id] ? { fill: cores[r.id] } : undefined} className={`regiao ${r.miudo ? 'miudo' : ''} ${r.id === FIPS_HAVAI ? 'sem-relevo' : ''} ${classe(r.id)}`} onClick={() => clicar(r.id)} />
+                <path key={r.id} {...teclado(r.id, n, j === 0)} data-id={r.id} d={leve ? r.dLeve : r.d} transform={r.tf} style={cores?.[r.id] ? { fill: cores[r.id] } : undefined} className={`regiao ${r.miudo ? 'miudo' : ''} ${quadros.some((q) => q.id === r.id) ? 'sem-relevo' : ''} ${classe(r.id)}`} onClick={() => clicar(r.id)} />
               ))}
               {contornoPath.map((c) => (
                 <path key={`c-${c.id}`} d={c.d} className="contorno" />

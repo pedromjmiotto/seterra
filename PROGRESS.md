@@ -213,3 +213,9 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 ## 0.46.1
 - Quiz da Europa abre até o norte da Noruega (122).
 - Ilhas pequenas da Oceania e de países espalhados ganham alvo de toque (123).
+
+## 0.47.0
+- Celular em pé: continente abre inteiro na largura; a Indonésia não é mais cortada (122).
+- Canárias, Açores e Madeira em quadros próprios nos quizzes de regiões de Espanha e Portugal (125).
+- Quiz de cidades muito juntas abre aproximado (126).
+- Fiji, Rússia e Alasca conferidos: nada partido nas bordas (124).

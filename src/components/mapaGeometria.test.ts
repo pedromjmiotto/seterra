@@ -78,7 +78,7 @@ describe('estados dos EUA: sem repetição horizontal', () => {
 describe('EUA: Alasca no lugar verdadeiro e Havaí num quadro', () => {
   it('cabe tudo na tela, com o Alasca a noroeste e o quadro a sudoeste', () => {
     const e = enquadrarMapa(estados, 'eua')
-    const [x, y, w, h] = e.quadro!
+    const [x, y, w, h] = e.quadros![0].caixa
     expect(x).toBeGreaterThanOrEqual(0)
     expect(y + h).toBeLessThanOrEqual(e.vbH)
     const centro = (id: string) => geoPath(e.projecao).centroid(estados.find((f) => f.id === id)!)
@@ -86,7 +86,7 @@ describe('EUA: Alasca no lugar verdadeiro e Havaí num quadro', () => {
     const alasca = centro('02')
     expect(alasca[0]).toBeLessThan(california[0])
     expect(alasca[1]).toBeLessThan(california[1])
-    const [[hx0, hy0], [hx1, hy1]] = geoPath(e.havai!).bounds(estados.find((f) => f.id === '15')!)
+    const [[hx0, hy0], [hx1, hy1]] = geoPath(e.quadros![0].projecao).bounds(estados.find((f) => f.id === '15')!)
     expect(hx0).toBeGreaterThan(x)
     expect(hx1).toBeLessThan(x + w)
     expect(hy0).toBeGreaterThan(y)
@@ -112,4 +112,23 @@ describe('ajustarVolta: o desenho repetido fica igual a cada volta', () => {
   it('sem repetição (período 0), mantém o valor', () => {
     expect(ajustarVolta(-123, 0, 2)).toBe(-123)
   })
+})
+
+it('Portugal: Açores e Madeira em quadros próprios, dentro do mapa e sem cobrir o continente', () => {
+  const caixa = (x: number, y: number): Item['geometry'] => ({ type: 'Polygon', coordinates: [[[x, y], [x, y + 2], [x + 2, y + 2], [x + 2, y], [x, y]]] })
+  const itens: Item[] = [
+    { type: 'Feature', id: 'PRT-1', properties: { name: 'continente' }, geometry: caixa(-9, 38) },
+    { type: 'Feature', id: 'PRT-735', properties: { name: 'Açores' }, geometry: caixa(-29, 37) },
+    { type: 'Feature', id: 'PRT-736', properties: { name: 'Madeira' }, geometry: caixa(-17, 31) },
+  ]
+  const e = enquadrarMapa(itens, 'continente')
+  const [, [, fundo]] = geoPath(e.projecao).bounds(itens[0])
+  expect(e.quadros!.map((q) => q.id)).toEqual(['PRT-735', 'PRT-736'])
+  for (const q of e.quadros!) {
+    const [x, y, w, h] = q.caixa
+    expect(x).toBeGreaterThanOrEqual(0)
+    expect(x + w).toBeLessThanOrEqual(e.vbW)
+    expect(y).toBeGreaterThan(fundo)
+    expect(y + h).toBeLessThanOrEqual(e.vbH)
+  }
 })
