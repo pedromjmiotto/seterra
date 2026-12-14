@@ -1,5 +1,5 @@
 import { maiorParte } from '../components/mapaGeometria'
-import { geoCentroid, geoDistance, geoEqualEarth, geoMercator, geoPath } from 'd3-geo'
+import { geoCentroid, geoDistance, geoEqualEarth, geoMercator, geoNaturalEarth1, geoPath } from 'd3-geo'
 import { useState } from 'react'
 import { useVoltaNivel } from '../components/voltaAndroid'
 import { CabecalhoTela } from '../components/Cabecalho'
@@ -15,6 +15,7 @@ import BANDEIRAS_REG from '../data/bandeirasRegioes.json'
 import ILHAS_GREGAS from '../data/ilhasGregas.json'
 import VULCOES from '../data/vulcoes.json'
 import QUIZ_PAISES from '../data/quizPaises.json'
+import FUSOS from '../data/fusosPaises.json'
 import RELIGIAO from '../data/religiaoMajoritaria.json'
 import IDIOMAS_PAISES from '../data/paisesIdiomas.json'
 import PAISES_FONTE from '../data/source/countries.json'
@@ -28,10 +29,10 @@ import '../perguntas/Perguntas.css'
 import { distancias, perguntaVizinho, sortearRota, type Vizinhos } from './logica'
 
 const RODADA = 10
-const TIPOS = ['vizinhos', 'maior', 'nomear', 'rota', 'ordem', 'rios', 'montanhas', 'desertos', 'mares', 'lagos', 'cordilheiras', 'penisulas', 'golfos', 'ilhasCaribe', 'ilhasPacifico', 'ilhasIndonesia', 'capitaisBR', 'capitaisCA', 'capitaisAU', 'capitaisRU', 'capitaisAR', 'bandeirasCA', 'bandeirasIT', 'ilhasGregas', 'vulcoes', 'vulcoesAtivos', 'governo', 'anoCriacao', 'orgs', 'membroUE', 'membroMercosul', 'membroOPEP', 'semSaida', 'religiao', 'fronteiras', 'idiomaPor', 'idiomaFra', 'idiomaAra', 'idiomaSpa', 'doisIdiomas', 'maisDeTresIdiomas', 'moedas', 'idiomas', 'pontos', 'bandeirasEstados'] as const
+const TIPOS = ['vizinhos', 'maior', 'nomear', 'rota', 'ordem', 'rios', 'montanhas', 'desertos', 'mares', 'lagos', 'cordilheiras', 'penisulas', 'golfos', 'ilhasCaribe', 'ilhasPacifico', 'ilhasIndonesia', 'capitaisBR', 'capitaisCA', 'capitaisAU', 'capitaisRU', 'capitaisAR', 'bandeirasCA', 'bandeirasIT', 'ilhasGregas', 'vulcoes', 'vulcoesAtivos', 'fusos', 'governo', 'anoCriacao', 'orgs', 'membroUE', 'membroMercosul', 'membroOPEP', 'semSaida', 'religiao', 'fronteiras', 'idiomaPor', 'idiomaFra', 'idiomaAra', 'idiomaSpa', 'doisIdiomas', 'maisDeTresIdiomas', 'moedas', 'idiomas', 'pontos', 'bandeirasEstados'] as const
 type Tipo = (typeof TIPOS)[number]
 // Quizzes com tela própria, fora da lista de perguntas.
-const PROPRIOS = ['rota', 'ordem'] as const
+const PROPRIOS = ['rota', 'ordem', 'membroUE', 'membroMercosul', 'membroOPEP'] as const
 
 const POR_CODIGO = new Map(PAISES.map((p) => [p.alpha2, p]))
 const ficha = FICHAS as unknown as Record<string, { vizinhos?: string[]; populacao?: number | null }>
@@ -131,12 +132,6 @@ function montar(tipo: Exclude<Tipo, (typeof PROPRIOS)[number]>, formas: Map<stri
     const orgs = [{ id: 'ue', rotulo: Q.org.ue }, { id: 'mercosul', rotulo: Q.org.mercosul }, { id: 'opep', rotulo: Q.org.opep }]
     return embaralhar(validosQP.filter((p) => p.orgs.length)).slice(0, RODADA).map((p) => ({ texto: Q.orgPergunta, opcoes: embaralhar(orgs), certo: p.orgs[0] }))
   }
-  if (tipo === 'membroUE' || tipo === 'membroMercosul' || tipo === 'membroOPEP') {
-    const org = tipo.slice(6).toLowerCase()
-    const rotulo = Q.org[org as 'ue' | 'mercosul' | 'opep']
-    const sim = { id: 'sim', rotulo: Q.sim }, nao = { id: 'nao', rotulo: Q.nao }
-    return embaralhar(validosQP).slice(0, RODADA).map((p) => ({ texto: Q.membro(nome(p.cca2), rotulo), opcoes: [sim, nao], certo: p.orgs.includes(org) ? 'sim' : 'nao' }))
-  }
   // Fronteiras e idiomas oficiais de countries.json (mledoze/restcountries, ODbL).
   const dadosIdioma = IDIOMAS_PAISES.filter((p) => POR_CODIGO.has(p.cca2))
   if (tipo === 'fronteiras') {
@@ -162,6 +157,21 @@ function montar(tipo: Exclude<Tipo, (typeof PROPRIOS)[number]>, formas: Map<stri
     const bcp: Record<string, string> = { por: 'pt', fra: 'fr', ara: 'ar', spa: 'es' }
     const rotulo = new Intl.DisplayNames(IDIOMA, { type: 'language', fallback: 'none' }).of(bcp[codigo]) ?? codigo
     return embaralhar(dadosIdioma).slice(0, RODADA).map((p) => ({ texto: T.quizPaises.idioma(nome(p.cca2), rotulo), opcoes: [sim, nao], certo: p.idiomas.includes(codigo) ? 'sim' : 'nao' }))
+  }
+  if (tipo === 'fusos') {
+    const lista = FUSOS.filter((p) => POR_CODIGO.has(p.cca2) && p.fusos > 0)
+    const achar = (): typeof lista | null => {
+      for (let t = 0; t < 200; t++) {
+        const quatroPaises = embaralhar(lista).slice(0, 4)
+        const max = Math.max(...quatroPaises.map((p) => p.fusos))
+        if (quatroPaises.filter((p) => p.fusos === max).length === 1) return quatroPaises
+      }
+      return null
+    }
+    return Array.from({ length: RODADA }, () => achar()).filter((c): c is typeof lista => c !== null).map((c) => {
+      const certo = c.reduce((a, b) => (b.fusos > a.fusos ? b : a))
+      return { texto: T.quizPaises.maisFusos, opcoes: embaralhar(c.map((p) => pais(p.cca2))), certo: certo.cca2 }
+    })
   }
   if (tipo === 'religiao') {
     const todas = [...new Set(RELIGIAO.map((r) => r.pt))].map((r) => ({ id: r, rotulo: r }))
@@ -414,6 +424,58 @@ function Ordem({ onSair }: { onSair: () => void }) {
   )
 }
 
+// Quiz no mapa: toque em um país que é membro da organização. Erro não encerra a rodada.
+function Membros({ org, formas, onSair }: { org: 'ue' | 'mercosul' | 'opep'; formas: Map<string, Item>; onSair: () => void }) {
+  const T2 = TEXTOS.extras.quizPaises
+  const [rodada, setRodada] = useState(1)
+  const [acertos, setAcertos] = useState(0)
+  const [tentativas, setTentativas] = useState(0)
+  const [achou, setAchou] = useState<string | null>(null)
+  const [erro, setErro] = useState<string | null>(null)
+  const membro = (a: string) => QUIZ_PAISES.find((p) => p.cca2 === a)?.orgs.includes(org) ?? false
+  const proj = geoNaturalEarth1().fitExtent([[2, 2], [298, 218]], { type: 'Sphere' })
+  const caminho = geoPath(proj)
+  const clicar = (a: string) => {
+    if (achou) return
+    const acertou = membro(a)
+    tocar(acertou ? 'acerto' : 'erro')
+    setTentativas((n) => n + 1)
+    if (acertou) { setAcertos((n) => n + 1); setAchou(a); setErro(null) } else setErro(a)
+  }
+  const proxima = () => { setAchou(null); setErro(null); setRodada((r) => r + 1) }
+  if (rodada > RODADA)
+    return (
+      <section className="perg">
+        <VoltarTopo onClick={onSair} />
+        <h2>{TEXTOS.fimDeJogo}</h2>
+        <p>{TEXTOS.resultadoPerguntas(acertos, tentativas)}</p>
+        <button type="button" onClick={() => { setRodada(1); setAcertos(0); setTentativas(0); setAchou(null); setErro(null) }}>{TEXTOS.jogarDeNovoPerguntas}</button>
+      </section>
+    )
+  return (
+    <section className="perg">
+      <VoltarTopo onClick={onSair} />
+      <div className="perg-barra">
+        <span>{rodada}/{RODADA}</span>
+        <span>{TEXTOS.acertos}: {acertos}</span>
+      </div>
+      <h2>{T2.mapa(T2.orgMapa[org])}</h2>
+      <svg viewBox="0 0 300 220" style={{ width: '100%', maxWidth: 520, background: 'var(--mar)' }} role="img" aria-label={T2.mapa(T2.orgMapa[org])}>
+        {[...formas].map(([a, f]) => (
+          <path key={a} d={caminho(f) ?? ''} onClick={() => clicar(a)} fill={a === achou ? '#16a34a' : a === erro ? '#dc2626' : 'var(--mapa-contexto)'} stroke="#fff" strokeWidth="0.4" style={{ cursor: 'pointer' }} />
+        ))}
+      </svg>
+      {erro && <p className="perg-msg">{T2.mapaErrado}</p>}
+      {achou && (
+        <>
+          <p className="perg-msg certo">{T2.mapaCerto} ({nome(achou)})</p>
+          <button type="button" onClick={proxima}>{TEXTOS.proxima}</button>
+        </>
+      )}
+    </section>
+  )
+}
+
 export function Extras({ paises, onVoltar }: { paises: Item[]; onVoltar: () => void }) {
   const [tipo, setTipo] = useState<Tipo | null>(null)
   const [formas] = useState(() => new Map(paises.filter((f) => POR_CODIGO.has(f.id) || f.id === 'AQ').map((f) => [f.id, f])))
@@ -421,6 +483,7 @@ export function Extras({ paises, onVoltar }: { paises: Item[]; onVoltar: () => v
   useVoltaNivel(tipo !== null, sair)
   if (tipo === 'rota') return <Rota onSair={sair} />
   if (tipo === 'ordem') return <Ordem onSair={sair} />
+  if (tipo === 'membroUE' || tipo === 'membroMercosul' || tipo === 'membroOPEP') return <Membros org={tipo.slice(6).toLowerCase() as 'ue' | 'mercosul' | 'opep'} formas={formas} onSair={sair} />
   if (tipo) return <Escolhas key={tipo} tipo={tipo} formas={formas} onSair={sair} />
   return (
     <section>

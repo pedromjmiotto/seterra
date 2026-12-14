@@ -51,3 +51,12 @@ describe('fronteiras e idiomas (countries.json)', () => {
     expect(IDIOMAS_PAISES.find((p) => p.cca2 === 'BR')?.idiomas).toContain('por')
   })
 })
+
+import FUSOS from '../data/fusosPaises.json'
+
+describe('fusos horários (IANA)', () => {
+  it('Rússia tem 11 deslocamentos e o Brasil tem 4', () => {
+    expect(FUSOS.find((p) => p.cca2 === 'RU')?.fusos).toBe(11)
+    expect(FUSOS.find((p) => p.cca2 === 'BR')?.fusos).toBe(4)
+  })
+})

@@ -577,3 +577,7 @@ Aprovado pelo usuário em 2026-12-14. Nada disto está implementado ainda.
 - ✅ 232, 234, 235, 236, 237, 238, 239 feitos na 0.74.0 (dados de countries.json, uma fonte).
 - ⏳ 233 fusos horários: countries.json não tem o campo; precisa de fonte.
 - ⏳ 240 a 245: a fazer no próximo lote (cidades, capitais históricas, rios).
+
+- ✅ 228, 229, 230: quiz no mapa (clique em um membro), na 0.75.0.
+- ✅ 233 fusos: fonte IANA (domínio público), na 0.75.0.
+- ℹ️ 223: exceção registrada no CLAUDE.md em 2026-12-14; ainda não feito.

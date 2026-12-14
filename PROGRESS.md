@@ -345,3 +345,7 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 
 ## 0.74.0 (2026-12-14)
 - Quizzes de países: país com mais vizinhos (232), idiomas oficiais português, francês, árabe e espanhol (234 a 237), dois idiomas oficiais (238) e mais de três (239).
+
+## 0.75.0 (2026-12-14)
+- Quiz no mapa: clique em um país membro da UE (228), do Mercosul (229) e da OPEP (230). Substitui a versão sim/não.
+- Países com mais fusos horários (233), pela tz database da IANA.

@@ -269,3 +269,8 @@ src/data/source/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR 
 ## Fronteiras e idiomas oficiais (2026-12-14)
 - `src/data/paisesIdiomas.json` (gerado por `scripts/build-paises-idiomas.mjs`) de `src/data/source/countries.json` (mledoze/restcountries, ODbL): número de vizinhos terrestres (`borders`) e idiomas oficiais (`languages`). Usado pelos quizzes 232 e 234 a 239. Uma fonte só.
 - Nomes dos idiomas vêm do Intl (CLDR) no idioma do app.
+
+## Fusos horários por país (2026-12-14, item 233)
+- `src/data/source/iana-zone.tab`: tz database da IANA (zone.tab), domínio público, baixado de github.com/eggert/tz em 2026-12-14.
+- `src/data/fusosPaises.json` (gerado por `scripts/build-fusos.mjs`): número de deslocamentos UTC distintos de cada país em 14/12/2026, calculado pelo Intl a partir das zonas da IANA. Ex.: Brasil 4, EUA 6, Rússia 11.
+- ⚠ Tentei cruzar com o Wikidata (P421), mas a contagem é de outro tipo (itens de fuso, não de deslocamento): só 42 de 200 países batem. Por isso o cruzamento não serve; a definição usada é a de deslocamento UTC. Uma fonte só, com definição própria.
