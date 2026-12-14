@@ -291,3 +291,29 @@
   vector-effect: non-scaling-stroke;
   pointer-events: none;
 }
+
+/* Escala de distância no canto: a largura da barra é a distância escrita. */
+.escala-mapa {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  border: 2px solid var(--cor-texto);
+  border-top: 0;
+  height: 14px;
+  font-size: 11px;
+  line-height: 12px;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--cor-texto);
+  background: color-mix(in srgb, var(--cor-fundo) 80%, transparent);
+  pointer-events: none;
+}
+
+.escala-mapa + .dica-zoom {
+  bottom: 32px;
+}
+
+/* Fora do jogo os botões ficam embaixo do mapa: a escala sobe junto. */
+.geomap:not(.tela-cheia) .escala-mapa {
+  bottom: 68px;
+}

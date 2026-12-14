@@ -45,7 +45,9 @@ export function arrumarRotulos(svg: SVGSVGElement) {
   }
 
   const pontos = new Map([...svg.querySelectorAll<SVGCircleElement>('circle.ponto')].map((c) => [c.dataset.id, c]))
-  for (const texto of svg.querySelectorAll<SVGTextElement>('.rotulo-cidade')) {
+  // O nome que a pessoa tocou é posicionado primeiro e nunca some.
+  const textos = [...svg.querySelectorAll<SVGTextElement>('.rotulo-cidade')].sort((a, b) => Number('tocado' in b.dataset) - Number('tocado' in a.dataset))
+  for (const texto of textos) {
     texto.style.visibility = ''
     const c = pontos.get(texto.dataset.id)?.getBoundingClientRect()
     if (!c) continue
@@ -54,7 +56,7 @@ export function arrumarRotulos(svg: SVGSVGElement) {
     const t = texto.getBoundingClientRect()
     const lugar = lugarDoRotulo(centro, t.width, t.height, mapa, ocupadas)
     if (!lugar) {
-      texto.style.visibility = 'hidden'
+      if (!('tocado' in texto.dataset)) texto.style.visibility = 'hidden'
       continue
     }
     ocupadas.push(lugar.caixa)

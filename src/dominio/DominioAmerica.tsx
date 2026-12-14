@@ -13,6 +13,7 @@ import { nomeEstadoAmerica } from '../data/nomesEstadosAmerica'
 import { ClickGame } from '../game/ClickGame'
 import { aliasesCidades, aliasesSemTipo, corDominio, dominioEstado, lerProgresso, fracao, opcoesNivel, porcento, placarTexto, registrarProgresso } from '../game/dominio'
 import { registrarResposta } from '../game/leitner'
+import { MiniMapa } from '../components/MiniMapa'
 import { juntarPequenas } from '../game/pequenas'
 import type { Modo } from '../game/recordes'
 import { registrarPartida } from '../game/estatisticas'
@@ -231,6 +232,7 @@ export function DominioAmerica({ regiao, paises, onVoltar, onEua, inicial }: Dom
         <button type="button" className="jogo-voltar" aria-label={TEXTOS.voltar} onClick={() => podeSair() && setTela({ t: 'pais', pais })}>
           ←
         </button>
+        <MiniMapa paises={paises} pais={pais} />
         <Jogo
           key={`e-${pais}-${modo}`}
           features={itens}
@@ -351,6 +353,7 @@ export function DominioAmerica({ regiao, paises, onVoltar, onEua, inicial }: Dom
       <button type="button" className="jogo-voltar" aria-label={TEXTOS.voltar} onClick={() => podeSair() && setTela({ t: 'modo', pais, id, pedido })}>
         ←
       </button>
+        <MiniMapa paises={paises} pais={pais} />
       {modo === 'clicar' ? (
         <ClickGame key={`c-${id}-${pedido}`} features={[]} enquadramento="continente" faixaLat={MAPA_INTEIRO} centro={centro} pontos={pontos} contorno={contorno} contexto={vizinhos} aoItem={aoCidade} onFim={aoFim} />
       ) : (

@@ -79,9 +79,15 @@ function enquadrarEua(itens: Item[]): Enquadrado {
 }
 
 // Ilhas longe do resto do país: sem o quadro, encolheriam o mapa inteiro no quiz das regiões.
-const ILHAS_DISTANTES = new Set(['ES-R-Canary Is.', 'PRT-735', 'PRT-736'])
+// Cada quadro fica num ponto de mar (longitude, latitude do mapa principal), perto do litoral e na direção
+// verdadeira da ilha: Canárias e Madeira a sudoeste, Açores a oeste. O teste confere que não cobre terra.
+const LUGAR_DAS_ILHAS: Record<string, [number, number]> = {
+  'ES-R-Canary Is.': [-12, 34.5],
+  'PRT-735': [-14.5, 39.5],
+  'PRT-736': [-12.5, 35],
+}
 
-// Continente em cima; cada arquipélago num quadro embaixo, na mesma escala, como o Havaí.
+// País no lugar; cada arquipélago num quadro sobre o mar, na mesma escala.
 function enquadrarComQuadros(perto: Item[], longe: Item[], contorno: Item[]): Enquadrado {
   const colecao: FeatureCollection = { type: 'FeatureCollection', features: [...perto, ...contorno] }
   const centro = geoCentroid({ type: 'MultiPoint', coordinates: perto.map((f) => geoCentroid(f)) })
@@ -94,32 +100,34 @@ function enquadrarComQuadros(perto: Item[], longe: Item[], contorno: Item[]): En
       ],
       colecao,
     )
-  const [[x0, y0], [x1, y1]] = geoPath(projecao).bounds(colecao)
-  const ilhas = longe.map((f) => {
+  const quadros: Quadro[] = longe.map((f) => {
     const p = geoNaturalEarth1().rotate([-geoCentroid(f)[0], 0]).scale(projecao.scale()).translate([0, 0])
     const [[a, b], [c, d]] = geoPath(p).bounds(f)
-    return { id: f.id, projecao: p, a, b, w: c - a + 2 * FOLGA_DO_QUADRO, h: d - b + 2 * FOLGA_DO_QUADRO }
+    const [lx, ly] = projecao(LUGAR_DAS_ILHAS[f.id])!
+    p.translate([lx - (a + c) / 2, ly - (b + d) / 2])
+    const w = c - a + 2 * FOLGA_DO_QUADRO
+    const h = d - b + 2 * FOLGA_DO_QUADRO
+    return { id: f.id, projecao: p, caixa: [lx - w / 2, ly - h / 2, w, h] }
   })
-  const fila = ilhas.reduce((s, i) => s + i.w, 0) + FOLGA_DO_QUADRO * (ilhas.length - 1)
-  const vbW = Math.max(x1 - x0, fila) + 2 * MARGEM_CONTINENTE
-  const topo = y1 - y0 + MARGEM_CONTINENTE + FOLGA_DO_QUADRO
-  const vbH = topo + Math.max(...ilhas.map((i) => i.h)) + MARGEM_CONTINENTE
-  const [tx, ty] = projecao.translate()
-  projecao.translate([tx - x0 + (vbW - (x1 - x0)) / 2, ty - y0 + MARGEM_CONTINENTE])
-  let x = (vbW - fila) / 2
-  const quadros = ilhas.map((i) => {
-    i.projecao.translate([x + FOLGA_DO_QUADRO - i.a, topo + FOLGA_DO_QUADRO - i.b])
-    const caixa: Quadro['caixa'] = [x, topo, i.w, i.h]
-    x += i.w + FOLGA_DO_QUADRO
-    return { id: i.id, projecao: i.projecao, caixa }
-  })
+  const [[x0, y0], [x1, y1]] = geoPath(projecao).bounds(colecao)
+  const esq = Math.min(x0, ...quadros.map((q) => q.caixa[0]))
+  const topo = Math.min(y0, ...quadros.map((q) => q.caixa[1]))
+  const vbW = Math.max(x1, ...quadros.map((q) => q.caixa[0] + q.caixa[2])) - esq + 2 * MARGEM_CONTINENTE
+  const vbH = Math.max(y1, ...quadros.map((q) => q.caixa[1] + q.caixa[3])) - topo + 2 * MARGEM_CONTINENTE
+  const dx = MARGEM_CONTINENTE - esq
+  const dy = MARGEM_CONTINENTE - topo
+  for (const p of [projecao, ...quadros.map((q) => q.projecao)]) {
+    const [tx, ty] = p.translate()
+    p.translate([tx + dx, ty + dy])
+  }
+  for (const q of quadros) q.caixa = [q.caixa[0] + dx, q.caixa[1] + dy, q.caixa[2], q.caixa[3]]
   return { projecao, quadros, vbW, vbH, periodo: 0, limites: [[0, 0], [vbW, vbH]] }
 }
 
 export function enquadrarMapa(features: Item[], enquadramento: Enquadramento, contorno: Item[] = [], centro?: [number, number]): Enquadrado {
   if (enquadramento === 'eua') return enquadrarEua([...features, ...contorno])
-  const longe = features.filter((f) => ILHAS_DISTANTES.has(f.id))
-  if (longe.length && longe.length < features.length) return enquadrarComQuadros(features.filter((f) => !ILHAS_DISTANTES.has(f.id)), longe, contorno)
+  const longe = features.filter((f) => f.id in LUGAR_DAS_ILHAS)
+  if (longe.length && longe.length < features.length) return enquadrarComQuadros(features.filter((f) => !(f.id in LUGAR_DAS_ILHAS)), longe, contorno)
   const colecao: FeatureCollection = { type: 'FeatureCollection', features: [...features, ...contorno] }
   // Sem centro definido (quiz de continente), o mapa abre no meio dos países: cada país pesa igual.
   const centroMapa = centro ?? geoCentroid({ type: 'MultiPoint', coordinates: features.map((ft) => geoCentroid(ft)) })

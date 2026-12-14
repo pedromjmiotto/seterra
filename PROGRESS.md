@@ -219,3 +219,9 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Canárias, Açores e Madeira em quadros próprios nos quizzes de regiões de Espanha e Portugal (125).
 - Quiz de cidades muito juntas abre aproximado (126).
 - Fiji, Rússia e Alasca conferidos: nada partido nas bordas (124).
+
+## 0.48.0
+- Quadros de Canárias, Açores e Madeira sobre o mar, na direção verdadeira (125).
+- Nome escondido aparece ao tocar na bolinha respondida (131).
+- Escala de distância no mapa (132).
+- Mini-mapa nos quizzes de dentro de um país (133).

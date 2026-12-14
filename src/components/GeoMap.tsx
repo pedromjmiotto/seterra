@@ -1,5 +1,5 @@
 import { memo, useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
-import { geoPath } from 'd3-geo'
+import { geoDistance, geoPath } from 'd3-geo'
 import { pointer, select } from 'd3-selection'
 import { zoom, zoomIdentity, zoomTransform, type ZoomBehavior } from 'd3-zoom'
 import type { Item } from '../data/geo'
@@ -208,6 +208,10 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
     }
   }, [realista, projecao, area])
   const inicialRef = useRef(zoomIdentity)
+  // Bolinha já respondida que foi tocada: o nome dela aparece mesmo com o mapa cheio.
+  const [tocado, setTocado] = useState<string>()
+  const escalaRef = useRef<HTMLDivElement>(null)
+  const projecaoRef = useRef(projecao)
   const [dica, setDica] = useState(() => !localStorage.getItem('seterra:dicaZoom'))
   const fecharDica = useCallback(() => {
     setDica(false)
@@ -243,7 +247,8 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
     periodoRef.current = periodo
     faixaRef.current = faixa
     vbWRef.current = vbW
-  }, [periodo, faixa, vbW])
+    projecaoRef.current = projecao
+  }, [periodo, faixa, vbW, projecao])
 
   useEffect(() => {
     if (!svgRef.current) return
@@ -279,6 +284,23 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
         if (el) el.style.display = P === 0 || (b + j * P >= esq && a + j * P <= dir) ? '' : 'none'
       })
       agendarRotulos()
+      // Escala de distância: quantos km cabem em até 80 px no meio da tela, arredondado para 1, 2 ou 5.
+      const barra = escalaRef.current
+      if (barra && vb && escala > 0) {
+        const cx = (vbWRef.current / 2 - x) / k
+        const cy = (vb.height / 2 - t.y) / k
+        const a = projecaoRef.current.invert?.([cx - 50, cy])
+        const b = projecaoRef.current.invert?.([cx + 50, cy])
+        const kmPorPx = a && b ? (geoDistance(a, b) * 6371) / 100 / (escala * k) : 0
+        barra.hidden = !(kmPorPx > 0)
+        if (kmPorPx > 0) {
+          const maximo = kmPorPx * 80
+          const base = 10 ** Math.floor(Math.log10(maximo))
+          const km = (maximo >= 5 * base ? 5 : maximo >= 2 * base ? 2 : 1) * base
+          barra.style.width = `${km / kmPorPx}px`
+          barra.textContent = `${Number(km.toPrecision(1))} km`
+        }
+      }
     }
     // Reposicionar os nomes mede cada rótulo na tela (força o navegador a recalcular o layout): faz só quando o gesto para.
     let rotulosTimer = 0
@@ -401,7 +423,7 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
 
   useEffect(() => {
     if (svgRef.current) arrumarRotulos(svgRef.current)
-  }, [estados, rotulo, pontosXY])
+  }, [estados, rotulo, pontosXY, tocado])
 
   // Alvo revelado fora da tela (mapa aproximado): leva o mapa até ele.
   useEffect(() => {
@@ -511,13 +533,16 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
             .map((p, n) => [p, n] as const)
             .sort(([a], [b]) => Number(estados[a.id] === 'piscar') - Number(estados[b.id] === 'piscar'))
             .map(([p, n]) => (
-            <circle key={`p-${p.id}`} data-id={p.id} {...teclado(p.id, regioes.length + n, true)} cx={p.cx} cy={p.cy} className={`regiao ponto ${classe(p.id)}`} onClick={(e) => clicar(p.id, pontosSob(e.currentTarget))} />
+            <circle key={`p-${p.id}`} data-id={p.id} {...teclado(p.id, regioes.length + n, true)} cx={p.cx} cy={p.cy} className={`regiao ponto ${classe(p.id)}`} onClick={(e) => {
+              if (estados[p.id] === 'correto' || estados[p.id] === 'parcial') setTocado(p.id)
+              clicar(p.id, pontosSob(e.currentTarget))
+            }} />
           ))}
           {/* Nome só depois do acerto (cidades) e no alvo revelado. Nunca no hover, para não entregar a resposta. */}
           {pontosXY
             .filter((p) => dificuldade !== 'sem-pistas' && (estados[p.id] === 'correto' || estados[p.id] === 'parcial'))
             .map((p) => (
-              <text key={`t-${p.id}`} data-id={p.id} x={p.cx} y={p.cy} className="rotulo-mapa rotulo-cidade">
+              <text key={`t-${p.id}`} data-id={p.id} data-tocado={p.id === tocado ? '' : undefined} x={p.cx} y={p.cy} className="rotulo-mapa rotulo-cidade">
                 {p.nome}
               </text>
             ))}
@@ -539,6 +564,7 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
           )}
         </g>
       </svg>
+      <div ref={escalaRef} className="escala-mapa" aria-hidden="true" hidden />
       {dica && (
         <button type="button" className="dica-zoom" onClick={fecharDica}>
           {TEXTOS.dicaZoom}

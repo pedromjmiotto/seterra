@@ -1,7 +1,14 @@
+import type { FeatureCollection } from 'geojson'
+import type { GeometryCollection, Topology } from 'topojson-specification'
+import { feature } from 'topojson-client'
+import mundo from 'world-atlas/countries-50m.json'
+import { geoContains } from 'd3-geo'
 import { beforeAll, describe, expect, it } from 'vitest'
 import { geoPath } from 'd3-geo'
 import { carregarEstadosLonLat, carregarPaises, type Item } from '../data/geo'
 import { QUIZZES } from '../data/quizzes'
+import es from '../data/estadosAmerica/ES.json'
+import pt from '../data/estadosAmerica/PT.json'
 import { ajustarVolta, enquadrarMapa } from './mapaGeometria'
 
 let paises: Item[]
@@ -114,21 +121,25 @@ describe('ajustarVolta: o desenho repetido fica igual a cada volta', () => {
   })
 })
 
-it('Portugal: Açores e Madeira em quadros próprios, dentro do mapa e sem cobrir o continente', () => {
-  const caixa = (x: number, y: number): Item['geometry'] => ({ type: 'Polygon', coordinates: [[[x, y], [x, y + 2], [x + 2, y + 2], [x + 2, y], [x, y]]] })
-  const itens: Item[] = [
-    { type: 'Feature', id: 'PRT-1', properties: { name: 'continente' }, geometry: caixa(-9, 38) },
-    { type: 'Feature', id: 'PRT-735', properties: { name: 'Açores' }, geometry: caixa(-29, 37) },
-    { type: 'Feature', id: 'PRT-736', properties: { name: 'Madeira' }, geometry: caixa(-17, 31) },
-  ]
-  const e = enquadrarMapa(itens, 'continente')
-  const [, [, fundo]] = geoPath(e.projecao).bounds(itens[0])
-  expect(e.quadros!.map((q) => q.id)).toEqual(['PRT-735', 'PRT-736'])
-  for (const q of e.quadros!) {
-    const [x, y, w, h] = q.caixa
-    expect(x).toBeGreaterThanOrEqual(0)
-    expect(x + w).toBeLessThanOrEqual(e.vbW)
-    expect(y).toBeGreaterThan(fundo)
-    expect(y + h).toBeLessThanOrEqual(e.vbH)
+it('quadros das ilhas: sobre o mar, sem cobrir uns aos outros, na direção verdadeira', () => {
+  const terra = feature(mundo as unknown as Topology, (mundo as unknown as Topology).objects.land as GeometryCollection) as FeatureCollection
+  for (const [pais, ilhas] of [[es, ['ES-R-Canary Is.']], [pt, ['PRT-735', 'PRT-736']]] as const) {
+    const dados = pais as unknown as { estados: { id: string; geo: Item }[] }
+    const itens: Item[] = dados.estados.map((e) => ({ type: 'Feature', id: e.id, properties: { name: e.id }, geometry: e.geo.geometry }))
+    const e = enquadrarMapa(itens, 'continente')
+    const [[x0, y0], [, y1]] = geoPath(e.projecao).bounds({ type: 'FeatureCollection', features: itens.filter((f) => !(ilhas as readonly string[]).includes(f.id)) })
+    expect(e.quadros!.map((q) => q.id).sort()).toEqual([...ilhas].sort())
+    for (const q of e.quadros!) {
+      const [x, y, w, h] = q.caixa
+      // Todas ficam a oeste do país; as do sul (Canárias, Madeira) também abaixo do meio dele.
+      expect(x + w / 2).toBeLessThan(x0 + w / 2)
+      if (q.id !== 'PRT-735') expect(y + h / 2).toBeGreaterThan((y0 + y1) / 2)
+      for (let i = 0; i <= 8; i++)
+        for (let k = 0; k <= 8; k++) expect(geoContains(terra, e.projecao.invert!([x + (w * i) / 8, y + (h * k) / 8])!)).toBe(false)
+      for (const o of e.quadros!.filter((o) => o !== q)) {
+        const [a, b, c, d] = o.caixa
+        expect(x < a + c && a < x + w && y < b + d && b < y + h).toBe(false)
+      }
+    }
   }
-})
+}, 30000)

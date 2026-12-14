@@ -1,3 +1,4 @@
+import { MiniMapa } from '../components/MiniMapa'
 import { CabecalhoTela } from '../components/Cabecalho'
 import { useState } from 'react'
 import { GeoMap, type Ponto } from '../components/GeoMap'
@@ -92,6 +93,7 @@ export function DominioEua({ estados, paises, onVoltar, inicial }: DominioEuaPro
         <button type="button" className="jogo-voltar" aria-label={TEXTOS.voltar} onClick={() => podeSair() && setTela({ t: 'pais' })}>
           ←
         </button>
+        <MiniMapa paises={paises} pais="US" />
         <Jogo
           key={`e-${modo}`}
           features={estados}
@@ -190,6 +192,7 @@ export function DominioEua({ estados, paises, onVoltar, inicial }: DominioEuaPro
       <button type="button" className="jogo-voltar" aria-label={TEXTOS.voltar} onClick={() => podeSair() && setTela({ t: 'modo', fips, pedido })}>
         ←
       </button>
+        <MiniMapa paises={paises} pais="US" />
       {modo === 'clicar' ? (
         <ClickGame key={`c-${fips}-${pedido}`} features={[]} enquadramento="eua" pontos={pontos} contorno={contorno} contexto={vizinhos} aoItem={aoCidade} onFim={aoFim} />
       ) : (

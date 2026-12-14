@@ -15,15 +15,15 @@ Feitos até a 0.44.1: 21 itens. Pendentes: 183.
 - [x] 122. 🟡 Canadá, Noruega e Indonésia: conferir o enquadramento inicial no celular. — feito na 0.46.0: faixa de progresso não corta mais o norte do mapa; 0.46.1: norte da Noruega voltou a aparecer no quiz da Europa; 0.47.0: no celular em pé o continente abre inteiro na largura (Indonésia deixou de ser cortada)
 - [x] 123. 🟡 Oceania: ilhas minúsculas quase invisíveis; desenhar um círculo de toque em cada uma. — feito na 0.46.1: cada ilha pequena de país espalhado ganha um alvo de toque
 - [x] 124. 🟡 Fiji e Aleutas: conferir se algum estado fica partido nas duas bordas. — conferido na 0.47.0: Fiji, Rússia e Alasca não ficam partidos
-- [x] 125. 🟢 Quadro separado para ilhas distantes (Canárias, Açores), como no Havaí. — feito na 0.47.0: Canárias, Açores e Madeira em quadros nos quizzes de regiões
+- [x] 125. 🟢 Quadro separado para ilhas distantes (Canárias, Açores), como no Havaí. — feito na 0.47.0: Canárias, Açores e Madeira em quadros nos quizzes de regiões; 0.48.0: quadros sobre o mar, na direção de cada ilha
 - [x] 126. 🟢 Zoom automático na área do estado ao abrir o quiz de cidades muito juntas. — feito na 0.47.0: quiz de cidades abre aproximado quando elas são muito juntas (até 3 vezes)
 - [x] 127. 🟢 Lupa ao segurar o dedo sobre área densa. — feito na 0.46.0: segurar o dedo aproxima 2,5 vezes no ponto tocado
 - [x] 128. 🟢 Lista de escolha quando o toque pega várias bolinhas. — feito na 0.45.0
 - [x] 129. 🟢 Botão para centralizar no alvo, sem revelar qual é. — feito na 0.45.0
 - [x] 130. 🟢 Gesto de dois toques para aproximar, com indicação na primeira vez. — feito na 0.46.0: toque duplo aproxima 2 vezes, com dica na primeira vez
-- [ ] 131. 🟡 Nomes escondidos por falta de espaço: mostrar ao tocar na bolinha já respondida.
-- [ ] 132. 🟢 Escala de distância no canto do mapa.
-- [ ] 133. 🟢 Mini-mapa mostrando onde o país fica no mundo.
+- [x] 131. 🟡 Nomes escondidos por falta de espaço: mostrar ao tocar na bolinha já respondida. — feito na 0.48.0: tocar na bolinha respondida mostra o nome
+- [x] 132. 🟢 Escala de distância no canto do mapa. — feito na 0.48.0: barra de distância em km no canto do mapa
+- [x] 133. 🟢 Mini-mapa mostrando onde o país fica no mundo. — feito na 0.48.0: mini-mapa nos quizzes de dentro de um país (nos quizzes de países entregaria a resposta)
 - [x] 134. 🟢 Opção de mostrar rios e lagos como referência, desligada por padrão. — feito na 0.46.0: rios e lagos em Configurações, desligados por padrão
 
 ## Lote 2 (20 itens)
