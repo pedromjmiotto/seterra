@@ -265,3 +265,7 @@ src/data/source/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR 
 - `src/data/religiaoMajoritaria.json` (gerado por `scripts/build-religiao-majoritaria.mjs`): religião majoritária em 2010, das projeções do Pew Research Center, via `datasets/world-religion-projections` (CC BY 4.0). Arquivo baixado: `src/data/source/world-religion-projections-rounded_percentage.csv`. Só uma fonte; 25 nomes de país sem código ficaram de fora. Atribuição ao Pew é obrigatória.
 - Nomes das categorias de religião em português são tradução do app (não vêm da fonte). ⚠ Revisar.
 - 223 (idiomas mais falados por continente): não achei fonte aberta com contagem de falantes e licença CC BY. Não feito.
+
+## Fronteiras e idiomas oficiais (2026-12-14)
+- `src/data/paisesIdiomas.json` (gerado por `scripts/build-paises-idiomas.mjs`) de `src/data/source/countries.json` (mledoze/restcountries, ODbL): número de vizinhos terrestres (`borders`) e idiomas oficiais (`languages`). Usado pelos quizzes 232 e 234 a 239. Uma fonte só.
+- Nomes dos idiomas vêm do Intl (CLDR) no idioma do app.

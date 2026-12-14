@@ -41,3 +41,13 @@ describe('dados de países dos quizzes 224 a 231', () => {
     expect(RELIGIAO.every((r) => r.percentual >= 0 && r.percentual <= 100 && r.pt)).toBe(true)
   })
 })
+
+import IDIOMAS_PAISES from '../data/paisesIdiomas.json'
+
+describe('fronteiras e idiomas (countries.json)', () => {
+  it('cada país tem contagem de fronteiras e lista de idiomas', () => {
+    expect(IDIOMAS_PAISES.length).toBeGreaterThan(200)
+    expect(IDIOMAS_PAISES.every((p) => p.fronteiras >= 0 && Array.isArray(p.idiomas))).toBe(true)
+    expect(IDIOMAS_PAISES.find((p) => p.cca2 === 'BR')?.idiomas).toContain('por')
+  })
+})

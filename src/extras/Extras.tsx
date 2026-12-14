@@ -16,6 +16,7 @@ import ILHAS_GREGAS from '../data/ilhasGregas.json'
 import VULCOES from '../data/vulcoes.json'
 import QUIZ_PAISES from '../data/quizPaises.json'
 import RELIGIAO from '../data/religiaoMajoritaria.json'
+import IDIOMAS_PAISES from '../data/paisesIdiomas.json'
 import PAISES_FONTE from '../data/source/countries.json'
 import type { Item } from '../data/geo'
 import { nomeDoPais } from '../data/nomesPaises'
@@ -27,7 +28,7 @@ import '../perguntas/Perguntas.css'
 import { distancias, perguntaVizinho, sortearRota, type Vizinhos } from './logica'
 
 const RODADA = 10
-const TIPOS = ['vizinhos', 'maior', 'nomear', 'rota', 'ordem', 'rios', 'montanhas', 'desertos', 'mares', 'lagos', 'cordilheiras', 'penisulas', 'golfos', 'ilhasCaribe', 'ilhasPacifico', 'ilhasIndonesia', 'capitaisBR', 'capitaisCA', 'capitaisAU', 'capitaisRU', 'capitaisAR', 'bandeirasCA', 'bandeirasIT', 'ilhasGregas', 'vulcoes', 'vulcoesAtivos', 'governo', 'anoCriacao', 'orgs', 'membroUE', 'membroMercosul', 'membroOPEP', 'semSaida', 'religiao', 'moedas', 'idiomas', 'pontos', 'bandeirasEstados'] as const
+const TIPOS = ['vizinhos', 'maior', 'nomear', 'rota', 'ordem', 'rios', 'montanhas', 'desertos', 'mares', 'lagos', 'cordilheiras', 'penisulas', 'golfos', 'ilhasCaribe', 'ilhasPacifico', 'ilhasIndonesia', 'capitaisBR', 'capitaisCA', 'capitaisAU', 'capitaisRU', 'capitaisAR', 'bandeirasCA', 'bandeirasIT', 'ilhasGregas', 'vulcoes', 'vulcoesAtivos', 'governo', 'anoCriacao', 'orgs', 'membroUE', 'membroMercosul', 'membroOPEP', 'semSaida', 'religiao', 'fronteiras', 'idiomaPor', 'idiomaFra', 'idiomaAra', 'idiomaSpa', 'doisIdiomas', 'maisDeTresIdiomas', 'moedas', 'idiomas', 'pontos', 'bandeirasEstados'] as const
 type Tipo = (typeof TIPOS)[number]
 // Quizzes com tela própria, fora da lista de perguntas.
 const PROPRIOS = ['rota', 'ordem'] as const
@@ -135,6 +136,32 @@ function montar(tipo: Exclude<Tipo, (typeof PROPRIOS)[number]>, formas: Map<stri
     const rotulo = Q.org[org as 'ue' | 'mercosul' | 'opep']
     const sim = { id: 'sim', rotulo: Q.sim }, nao = { id: 'nao', rotulo: Q.nao }
     return embaralhar(validosQP).slice(0, RODADA).map((p) => ({ texto: Q.membro(nome(p.cca2), rotulo), opcoes: [sim, nao], certo: p.orgs.includes(org) ? 'sim' : 'nao' }))
+  }
+  // Fronteiras e idiomas oficiais de countries.json (mledoze/restcountries, ODbL).
+  const dadosIdioma = IDIOMAS_PAISES.filter((p) => POR_CODIGO.has(p.cca2))
+  if (tipo === 'fronteiras') {
+    const lista = dadosIdioma.filter((p) => p.fronteiras > 0)
+    const achar = (): typeof lista | null => {
+      for (let t = 0; t < 200; t++) {
+        const quatroPaises = embaralhar(lista).slice(0, 4)
+        const max = Math.max(...quatroPaises.map((p) => p.fronteiras))
+        if (quatroPaises.filter((p) => p.fronteiras === max).length === 1) return quatroPaises
+      }
+      return null
+    }
+    return Array.from({ length: RODADA }, () => achar()).filter((c): c is typeof lista => c !== null).map((c) => {
+      const certo = c.reduce((a, b) => (b.fronteiras > a.fronteiras ? b : a))
+      return { texto: T.quizPaises.maisFronteiras, opcoes: embaralhar(c.map((p) => pais(p.cca2))), certo: certo.cca2 }
+    })
+  }
+  if (['idiomaPor', 'idiomaFra', 'idiomaAra', 'idiomaSpa', 'doisIdiomas', 'maisDeTresIdiomas'].includes(tipo)) {
+    const sim = { id: 'sim', rotulo: T.quizPaises.sim }, nao = { id: 'nao', rotulo: T.quizPaises.nao }
+    if (tipo === 'doisIdiomas') return embaralhar(dadosIdioma).slice(0, RODADA).map((p) => ({ texto: T.quizPaises.dois(nome(p.cca2)), opcoes: [sim, nao], certo: p.idiomas.length === 2 ? 'sim' : 'nao' }))
+    if (tipo === 'maisDeTresIdiomas') return embaralhar(dadosIdioma).slice(0, RODADA).map((p) => ({ texto: T.quizPaises.tres(nome(p.cca2)), opcoes: [sim, nao], certo: p.idiomas.length > 3 ? 'sim' : 'nao' }))
+    const codigo = ({ idiomaPor: 'por', idiomaFra: 'fra', idiomaAra: 'ara', idiomaSpa: 'spa' } as Record<string, string>)[tipo]
+    const bcp: Record<string, string> = { por: 'pt', fra: 'fr', ara: 'ar', spa: 'es' }
+    const rotulo = new Intl.DisplayNames(IDIOMA, { type: 'language', fallback: 'none' }).of(bcp[codigo]) ?? codigo
+    return embaralhar(dadosIdioma).slice(0, RODADA).map((p) => ({ texto: T.quizPaises.idioma(nome(p.cca2), rotulo), opcoes: [sim, nao], certo: p.idiomas.includes(codigo) ? 'sim' : 'nao' }))
   }
   if (tipo === 'religiao') {
     const todas = [...new Set(RELIGIAO.map((r) => r.pt))].map((r) => ({ id: r, rotulo: r }))

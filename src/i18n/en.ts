@@ -89,7 +89,7 @@ export const en: Textos = {
   fonteOsm: 'Some cities: © OpenStreetMap contributors (ODbL).',
   extras: {
     titulo: 'More quizzes',
-    tipos: { vizinhos: 'Neighbours', maior: 'Which is bigger', nomear: 'Name it on the map', rota: 'Route between countries', ordem: 'Population order', rios: 'Rivers', montanhas: 'Mountains', desertos: 'Deserts', mares: 'Oceans and seas', moedas: 'Currencies', idiomas: 'Languages', pontos: 'Landmarks', bandeirasEstados: 'State flags', lagos: "Lakes", cordilheiras: "Mountain ranges", penisulas: "Peninsulas", golfos: "Gulfs and bays", ilhasCaribe: "Caribbean islands", ilhasPacifico: "Pacific islands", ilhasIndonesia: "Indonesian islands", capitaisBR: "Capitais de estados do Brasil", capitaisCA: "Capitais de províncias do Canadá", capitaisAU: "Capitais de estados australianos", capitaisRU: "Capitais de regiões da Rússia", capitaisAR: "Capitais de províncias da Argentina", bandeirasCA: "Bandeiras de províncias do Canadá", bandeirasIT: "Bandeiras de regiões da Itália", ilhasGregas: "Greek islands", vulcoes: "Volcanoes (all)", vulcoesAtivos: "Active volcanoes (erupted in 2025 or 2026)", governo: "Form of government", anoCriacao: "Year the country was founded", orgs: "Organization of each country", membroUE: "European Union members", membroMercosul: "Mercosur members", membroOPEP: "OPEC members", semSaida: "Landlocked countries", religiao: "Majority religion" },
+    tipos: { vizinhos: 'Neighbours', maior: 'Which is bigger', nomear: 'Name it on the map', rota: 'Route between countries', ordem: 'Population order', rios: 'Rivers', montanhas: 'Mountains', desertos: 'Deserts', mares: 'Oceans and seas', moedas: 'Currencies', idiomas: 'Languages', pontos: 'Landmarks', bandeirasEstados: 'State flags', lagos: "Lakes", cordilheiras: "Mountain ranges", penisulas: "Peninsulas", golfos: "Gulfs and bays", ilhasCaribe: "Caribbean islands", ilhasPacifico: "Pacific islands", ilhasIndonesia: "Indonesian islands", capitaisBR: "Capitais de estados do Brasil", capitaisCA: "Capitais de províncias do Canadá", capitaisAU: "Capitais de estados australianos", capitaisRU: "Capitais de regiões da Rússia", capitaisAR: "Capitais de províncias da Argentina", bandeirasCA: "Bandeiras de províncias do Canadá", bandeirasIT: "Bandeiras de regiões da Itália", ilhasGregas: "Greek islands", vulcoes: "Volcanoes (all)", vulcoesAtivos: "Active volcanoes (erupted in 2025 or 2026)", governo: "Form of government", anoCriacao: "Year the country was founded", orgs: "Organization of each country", membroUE: "European Union members", membroMercosul: "Mercosur members", membroOPEP: "OPEC members", semSaida: "Landlocked countries", religiao: "Majority religion", fronteiras: "Countries with most neighbours", idiomaFalado: "Countries with an official language", doisIdiomas: "Countries with two official languages", maisDeTresIdiomas: "Countries with more than three official languages", idiomaPor: "Portuguese as official language", idiomaFra: "French as official language", idiomaAra: "Arabic as official language", idiomaSpa: "Spanish as official language" },
     ordemTitulo: "Population order",
     ordemInstrucao: "Tap the countries from the most populous to the least.",
     ordemCerta: "Right order!",
@@ -98,6 +98,10 @@ export const en: Textos = {
     qualRegiaoBandeira: "Which region or province is this flag?",
     paisDoVulcao: (n: string) => `In which country is the volcano ${n}?`,
     quizPaises: {
+      maisFronteiras: "Which of these countries borders the most countries?",
+      idioma: (n: string, i: string) => `Is ${i} an official language of ${n}?`,
+      dois: (n: string) => `Does ${n} have two official languages?`,
+      tres: (n: string) => `Does ${n} have more than three official languages?`,
       religiao: (n: string) => `What is the majority religion of ${n}? (2010)`,
       sim: "Yes",
       nao: "No",

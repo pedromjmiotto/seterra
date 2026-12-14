@@ -572,3 +572,8 @@ Aprovado pelo usuário em 2026-12-14. Nada disto está implementado ainda.
 - ✅ 222 idioma oficial (já existia). ✅ 224 religião majoritária (2010, Pew via CC BY). ✅ 225 forma de governo. ✅ 226 ano de criação (P571, não é data de independência). ✅ 227 organizações. ✅ 231 sem saída para o mar.
 - ⚠ 228, 229, 230: feitos como sim/não em texto, não no mapa (não deu para fazer quiz de mapa agora).
 - ❌ 223 idiomas mais falados por continente: sem fonte aberta.
+
+## Lote 232–245 (parte 1, 2026-12-14)
+- ✅ 232, 234, 235, 236, 237, 238, 239 feitos na 0.74.0 (dados de countries.json, uma fonte).
+- ⏳ 233 fusos horários: countries.json não tem o campo; precisa de fonte.
+- ⏳ 240 a 245: a fazer no próximo lote (cidades, capitais históricas, rios).
