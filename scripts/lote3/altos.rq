@@ -1,0 +1,1 @@
+SELECT ?iso ?cLabel ?pLabel ?alt WHERE { ?c wdt:P31 wd:Q6256; wdt:P297 ?iso; wdt:P610 ?p . ?p wdt:P2044 ?alt . SERVICE wikibase:label { bd:serviceParam wikibase:language "pt,en". } }

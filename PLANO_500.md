@@ -261,12 +261,12 @@ Planejamento, sem código. Nada aqui está feito. Antes de cada item virar traba
 244. 🧩 Quiz de rios mais longos por continente.
 245. 🧩 Quiz de rios que passam por mais de um país.
 246. 🧩 Quiz de deltas famosos no mapa.
-247. 🧩 Quiz de montanhas mais altas por país.
-248. 🧩 Quiz de picos de cada continente.
+247. ✅ 🧩 Quiz de montanhas mais altas por país.
+248. ✅ 🧩 Quiz de picos de cada continente.
 249. 🧩 Quiz de pontos turísticos famosos no mapa.
 250. 🧩 Quiz de sítios do Patrimônio Mundial no mapa.
-251. 🧩 Quiz de comidas típicas por país.
-252. 🧩 Quiz de animais símbolo por país.
+251. ✅ 🧩 Quiz de comidas típicas por país.
+252. ✅ 🧩 Quiz de animais símbolo por país.
 253. 🧩 Quiz de esportes nacionais por país.
 254. 🧩 Quiz de instrumentos musicais típicos por país.
 255. 🧩 Quiz de danças típicas por país.
@@ -291,7 +291,7 @@ Planejamento, sem código. Nada aqui está feito. Antes de cada item virar traba
 274. 🧩 Quiz de países com costa no mar do Caribe.
 275. 🧩 Quiz de países com costa no mar Báltico.
 276. 🧩 Quiz de estreitos famosos no mapa.
-277. 🧩 Quiz de canais artificiais no mapa.
+277. ✅ 🧩 Quiz de canais artificiais no mapa.
 278. 🧩 Quiz de cidades portuárias mais movimentadas.
 279. 🧩 Quiz de aeroportos internacionais por cidade.
 280. 🧩 Quiz de ferrovias famosas no mapa.

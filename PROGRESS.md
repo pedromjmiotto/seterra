@@ -353,3 +353,7 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 ## 0.76.0 (2026-12-14)
 - Quiz no mapa: toque em um país que faz fronteira com Brasil, China, Rússia, Índia ou Alemanha (266 a 270). Dados de `countries.json` (ODbL).
 - Lote 3 (246 a 280): só 266 a 270 feitos. Os outros precisam de fonte que ainda não está no projeto ou de decisão sua (ver PLANO_PENDENTE.md).
+
+## 0.77.0 (2026-12-14)
+- Quizzes: montanha mais alta por país (247), ponto mais alto de cada continente (248, sem Oceania), canais artificiais (277), prato típico (251) e animal símbolo (252).
+- Lote 3 ainda incompleto: 249, 250, 253 a 276, 278 a 280 pendentes (ver PLANO_PENDENTE.md).

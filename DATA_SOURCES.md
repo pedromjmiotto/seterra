@@ -279,3 +279,10 @@ src/data/source/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR 
 - `src/data/vizinhosAlvo.json` (gerado por `scripts/build-vizinhos-alvo.mjs`): países que fazem fronteira terrestre com cada um dos cinco, a partir do campo `borders` de `src/data/source/countries.json` (mledoze/restcountries, ODbL), convertido de ISO3 para cca2.
 - Contagens: BR 10, CN 16, RU 14, IN 6, DE 9.
 - ⚠ Fonte única. Revisar se a lista deve incluir Hong Kong e Macau como "países" na China (a fonte os trata como fronteira da China).
+
+## Quizzes do lote 3 (2026-12-14, itens 247, 248, 251, 252, 277)
+- `src/data/source/wikidata-lote3/altos.json`, `continentes.json` e `canais.json`: resultados brutos do Wikidata (CC0), consultados em 2026-12-14 com as consultas em `scripts/lote3/` (ponto mais alto de cada país via P610/P2044; ponto mais alto de cada continente via P610; canais via P31/P279* com P17).
+- ⚠ Continentes: o Wikidata não trouxe a Oceania. Ficou de fora, para buscar em fonte oficial.
+- ⚠ Canais: filtro por nome começando com "Canal ". Revisar a lista (57 nomes).
+- 251 e 252: prato típico e animal símbolo vêm de `src/data/simbolosPaises.json` (ver a seção de 2026-12-13). Exceção de 2026-12-13 do CLAUDE.md.
+- `scripts/build-lote3.mjs` gera `src/data/lote3.json`.

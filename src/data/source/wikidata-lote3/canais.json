@@ -1,0 +1,1002 @@
+[
+ {
+  "iso": "EG",
+  "s": "177",
+  "xLabel": "Canal de Suez"
+ },
+ {
+  "iso": "PA",
+  "s": "162",
+  "xLabel": "Canal do Panamá"
+ },
+ {
+  "iso": "DE",
+  "s": "67",
+  "xLabel": "Canal de Kiel"
+ },
+ {
+  "iso": "DE",
+  "s": "67",
+  "xLabel": "Canal de Kiel"
+ },
+ {
+  "iso": "US",
+  "s": "65",
+  "xLabel": "Canal de Erie"
+ },
+ {
+  "iso": "GR",
+  "s": "63",
+  "xLabel": "Canal de Corinto"
+ },
+ {
+  "iso": "NL",
+  "s": "60",
+  "xLabel": "Rio Amstel"
+ },
+ {
+  "iso": "FR",
+  "s": "58",
+  "xLabel": "Canal do Midi"
+ },
+ {
+  "iso": "IT",
+  "s": "54",
+  "xLabel": "Grande Canal de Veneza"
+ },
+ {
+  "iso": "RU",
+  "s": "51",
+  "xLabel": "Canal Mar Branco–Báltico"
+ },
+ {
+  "iso": "DE",
+  "s": "49",
+  "xLabel": "Canal Meno-Danúbio"
+ },
+ {
+  "iso": "RU",
+  "s": "46",
+  "xLabel": "Canal Volga-Don"
+ },
+ {
+  "iso": "RU",
+  "s": "42",
+  "xLabel": "Canal de Moscou"
+ },
+ {
+  "iso": "TM",
+  "s": "42",
+  "xLabel": "Canal de Karakum"
+ },
+ {
+  "iso": "GB",
+  "s": "42",
+  "xLabel": "Aqueduto de Pontcysyllte"
+ },
+ {
+  "iso": "OM",
+  "s": "41",
+  "xLabel": "Sistemas de Irrigação Aflaj"
+ },
+ {
+  "iso": "SE",
+  "s": "40",
+  "xLabel": "Canal de Göta"
+ },
+ {
+  "iso": "CA",
+  "s": "39",
+  "xLabel": "Canal Rideau"
+ },
+ {
+  "iso": "CN",
+  "s": "38",
+  "xLabel": "Sistema de irrigação de Dujiangyan"
+ },
+ {
+  "iso": "FR",
+  "s": "38",
+  "xLabel": "Canal Saint-Martin"
+ },
+ {
+  "iso": "GB",
+  "s": "37",
+  "xLabel": "Canal Caledoniano"
+ },
+ {
+  "iso": "RU",
+  "s": "37",
+  "xLabel": "North Crimean Canal"
+ },
+ {
+  "iso": "UA",
+  "s": "37",
+  "xLabel": "North Crimean Canal"
+ },
+ {
+  "iso": "BE",
+  "s": "36",
+  "xLabel": "canal Alberto"
+ },
+ {
+  "iso": "RU",
+  "s": "34",
+  "xLabel": "Volga–Baltic Waterway"
+ },
+ {
+  "iso": "GB",
+  "s": "33",
+  "xLabel": "Canal de Navios de Manchester"
+ },
+ {
+  "iso": "RO",
+  "s": "33",
+  "xLabel": "Canal Danúbio-Mar Negro"
+ },
+ {
+  "iso": "DE",
+  "s": "33",
+  "xLabel": "Ponte Aquífera de Magdeburgo"
+ },
+ {
+  "iso": "DE",
+  "s": "33",
+  "xLabel": "Ponte Aquífera de Magdeburgo"
+ },
+ {
+  "iso": "PL",
+  "s": "32",
+  "xLabel": "Augustów Canal"
+ },
+ {
+  "iso": "BY",
+  "s": "32",
+  "xLabel": "Augustów Canal"
+ },
+ {
+  "iso": "FI",
+  "s": "31",
+  "xLabel": "Canal de Saimaa"
+ },
+ {
+  "iso": "RU",
+  "s": "31",
+  "xLabel": "Canal de Saimaa"
+ },
+ {
+  "iso": "DK",
+  "s": "30",
+  "xLabel": "Nyhavn"
+ },
+ {
+  "iso": "DE",
+  "s": "30",
+  "xLabel": "Mittellandkanal"
+ },
+ {
+  "iso": "CA",
+  "s": "29",
+  "xLabel": "Welland Canal"
+ },
+ {
+  "iso": "RU",
+  "s": "28",
+  "xLabel": "Canal Griboiedov"
+ },
+ {
+  "iso": "BY",
+  "s": "27",
+  "xLabel": "Dnieper–Bug Canal"
+ },
+ {
+  "iso": "NL",
+  "s": "26",
+  "xLabel": "Amsterdam–Rhine Canal"
+ },
+ {
+  "iso": "EG",
+  "s": "25",
+  "xLabel": "Canal dos Faraós"
+ },
+ {
+  "iso": "FR",
+  "s": "24",
+  "xLabel": "Canal de l'Ourcq"
+ },
+ {
+  "iso": "NL",
+  "s": "24",
+  "xLabel": "North Sea Canal"
+ },
+ {
+  "iso": "BE",
+  "s": "23",
+  "xLabel": "Canal do Centro (Bélgica)"
+ },
+ {
+  "iso": "HU",
+  "s": "23",
+  "xLabel": "Sió"
+ },
+ {
+  "iso": "BY",
+  "s": "23",
+  "xLabel": "Oginski Canal"
+ },
+ {
+  "iso": "PL",
+  "s": "23",
+  "xLabel": "Elbląg Canal"
+ },
+ {
+  "iso": "DE",
+  "s": "23",
+  "xLabel": "Dortmund–Ems Canal"
+ },
+ {
+  "iso": "EG",
+  "s": "22",
+  "xLabel": "Bahr Yussef"
+ },
+ {
+  "iso": "DE",
+  "s": "22",
+  "xLabel": "Elbe–Havel Canal"
+ },
+ {
+  "iso": "EG",
+  "s": "22",
+  "xLabel": "New Suez Canal"
+ },
+ {
+  "iso": "DE",
+  "s": "22",
+  "xLabel": "Elbe–Lübeck Canal"
+ },
+ {
+  "iso": "CN",
+  "s": "21",
+  "xLabel": "Lingqu"
+ },
+ {
+  "iso": "GR",
+  "s": "21",
+  "xLabel": "Canal de Xerxes"
+ },
+ {
+  "iso": "BE",
+  "s": "21",
+  "xLabel": "Ghent–Terneuzen Canal"
+ },
+ {
+  "iso": "NL",
+  "s": "21",
+  "xLabel": "Ghent–Terneuzen Canal"
+ },
+ {
+  "iso": "DE",
+  "s": "21",
+  "xLabel": "Landwehrkanal"
+ },
+ {
+  "iso": "GB",
+  "s": "21",
+  "xLabel": "Bridgewater Canal"
+ },
+ {
+  "iso": "DE",
+  "s": "21",
+  "xLabel": "Ludwig-Donau-Main-Kanal"
+ },
+ {
+  "iso": "CN",
+  "s": "21",
+  "xLabel": "Parque Olímpico Shunyi"
+ },
+ {
+  "iso": "FR",
+  "s": "20",
+  "xLabel": "Canal de Garonne"
+ },
+ {
+  "iso": "US",
+  "s": "20",
+  "xLabel": "Intracoastal Waterway"
+ },
+ {
+  "iso": "GB",
+  "s": "20",
+  "xLabel": "Grand Union Canal"
+ },
+ {
+  "iso": "GB",
+  "s": "20",
+  "xLabel": "Forth and Clyde Canal"
+ },
+ {
+  "iso": "BE",
+  "s": "20",
+  "xLabel": "Canal marítimo Bruxelas-Escalda"
+ },
+ {
+  "iso": "DE",
+  "s": "19",
+  "xLabel": "Oder–Havel Canal"
+ },
+ {
+  "iso": "RS",
+  "s": "19",
+  "xLabel": "Danube–Tisa–Danube Canal"
+ },
+ {
+  "iso": "PL",
+  "s": "19",
+  "xLabel": "Canal de Gliwice"
+ },
+ {
+  "iso": "KZ",
+  "s": "19",
+  "xLabel": "Irtysh–Karaganda Canal"
+ },
+ {
+  "iso": "GB",
+  "s": "19",
+  "xLabel": "Regent's Canal"
+ },
+ {
+  "iso": "GB",
+  "s": "19",
+  "xLabel": "Leeds and Liverpool Canal"
+ },
+ {
+  "iso": "US",
+  "s": "19",
+  "xLabel": "Canal de Cape Cod"
+ },
+ {
+  "iso": "PL",
+  "s": "19",
+  "xLabel": "Canal Vístula Spit"
+ },
+ {
+  "iso": "MG",
+  "s": "18",
+  "xLabel": "Canal des Pangalanes"
+ },
+ {
+  "iso": "CH",
+  "s": "18",
+  "xLabel": "Upper Rhine"
+ },
+ {
+  "iso": "FR",
+  "s": "18",
+  "xLabel": "Upper Rhine"
+ },
+ {
+  "iso": "DE",
+  "s": "18",
+  "xLabel": "Upper Rhine"
+ },
+ {
+  "iso": "NL",
+  "s": "18",
+  "xLabel": "Bergse Maas"
+ },
+ {
+  "iso": "IE",
+  "s": "18",
+  "xLabel": "Q1542268"
+ },
+ {
+  "iso": "RU",
+  "s": "18",
+  "xLabel": "Ladoga Canal"
+ },
+ {
+  "iso": "DE",
+  "s": "18",
+  "xLabel": "Oder–Spree Canal"
+ },
+ {
+  "iso": "SE",
+  "s": "18",
+  "xLabel": "Trollhätte kanal"
+ },
+ {
+  "iso": "NL",
+  "s": "18",
+  "xLabel": "Nieuwe Waterweg"
+ },
+ {
+  "iso": "IN",
+  "s": "18",
+  "xLabel": "Indira Gandhi Canal"
+ },
+ {
+  "iso": "FR",
+  "s": "17",
+  "xLabel": "Canal du Centre"
+ },
+ {
+  "iso": "FR",
+  "s": "17",
+  "xLabel": "Deûle"
+ },
+ {
+  "iso": "DE",
+  "s": "17",
+  "xLabel": "Berlin-Spandau Ship Canal"
+ },
+ {
+  "iso": "FR",
+  "s": "17",
+  "xLabel": "Grande Canal da Alsácia"
+ },
+ {
+  "iso": "UZ",
+  "s": "17",
+  "xLabel": "Great Farg'ona Canal"
+ },
+ {
+  "iso": "KG",
+  "s": "17",
+  "xLabel": "Great Farg'ona Canal"
+ },
+ {
+  "iso": "TJ",
+  "s": "17",
+  "xLabel": "Great Farg'ona Canal"
+ },
+ {
+  "iso": "IT",
+  "s": "17",
+  "xLabel": "Giudecca Canal"
+ },
+ {
+  "iso": "FR",
+  "s": "17",
+  "xLabel": "Canal de Bourgogne"
+ },
+ {
+  "iso": "NL",
+  "s": "16",
+  "xLabel": "Afgedamde Maas"
+ },
+ {
+  "iso": "FR",
+  "s": "16",
+  "xLabel": "Canal Saint-Denis"
+ },
+ {
+  "iso": "PL",
+  "s": "16",
+  "xLabel": "Bydgoszcz Canal"
+ },
+ {
+  "iso": "DE",
+  "s": "16",
+  "xLabel": "Eider Canal"
+ },
+ {
+  "iso": "IE",
+  "s": "16",
+  "xLabel": "Grand Canal"
+ },
+ {
+  "iso": "RU",
+  "s": "16",
+  "xLabel": "Deyma"
+ },
+ {
+  "iso": "BE",
+  "s": "16",
+  "xLabel": "Canal Bruxelas-Charleroi"
+ },
+ {
+  "iso": "IQ",
+  "s": "16",
+  "xLabel": "Canal Naravan"
+ },
+ {
+  "iso": "RU",
+  "s": "16",
+  "xLabel": "Canal Kuma-Manych"
+ },
+ {
+  "iso": "NL",
+  "s": "16",
+  "xLabel": "Singel"
+ },
+ {
+  "iso": "NO",
+  "s": "15",
+  "xLabel": "Telemark Canal"
+ },
+ {
+  "iso": "IN",
+  "s": "15",
+  "xLabel": "Ganges Canal"
+ },
+ {
+  "iso": "AF",
+  "s": "15",
+  "xLabel": "Qosh Tepa Canal"
+ },
+ {
+  "iso": "BR",
+  "s": "15",
+  "xLabel": "Estádio de Canoagem Slalom"
+ },
+ {
+  "iso": "ES",
+  "s": "15",
+  "xLabel": "Canal de Castela"
+ },
+ {
+  "iso": "FR",
+  "s": "15",
+  "xLabel": "Briare Canal"
+ },
+ {
+  "iso": "ES",
+  "s": "15",
+  "xLabel": "Canal de Castela"
+ },
+ {
+  "iso": "US",
+  "s": "14",
+  "xLabel": "Canal de Chesapeake e Ohio"
+ },
+ {
+  "iso": "GB",
+  "s": "14",
+  "xLabel": "Crinan Canal"
+ },
+ {
+  "iso": "GB",
+  "s": "14",
+  "xLabel": "Kennet and Avon Canal"
+ },
+ {
+  "iso": "RU",
+  "s": "14",
+  "xLabel": "Obvodny Canal"
+ },
+ {
+  "iso": "PL",
+  "s": "14",
+  "xLabel": "Masurian Canal"
+ },
+ {
+  "iso": "RU",
+  "s": "14",
+  "xLabel": "Masurian Canal"
+ },
+ {
+  "iso": "FR",
+  "s": "14",
+  "xLabel": "Canal de l'Est"
+ },
+ {
+  "iso": "BE",
+  "s": "14",
+  "xLabel": "Zuid-Willemsvaart"
+ },
+ {
+  "iso": "NL",
+  "s": "14",
+  "xLabel": "Zuid-Willemsvaart"
+ },
+ {
+  "iso": "CZ",
+  "s": "14",
+  "xLabel": "Čertovka"
+ },
+ {
+  "iso": "DE",
+  "s": "14",
+  "xLabel": "Finow Canal"
+ },
+ {
+  "iso": "FR",
+  "s": "14",
+  "xLabel": "Rhone–Rhine Canal"
+ },
+ {
+  "iso": "BE",
+  "s": "14",
+  "xLabel": "Damme Canal"
+ },
+ {
+  "iso": "NL",
+  "s": "14",
+  "xLabel": "Damme Canal"
+ },
+ {
+  "iso": "US",
+  "s": "14",
+  "xLabel": "Chicago Sanitary and Ship Canal"
+ },
+ {
+  "iso": "BE",
+  "s": "14",
+  "xLabel": "Bruges-Ostend Canal"
+ },
+ {
+  "iso": "JP",
+  "s": "14",
+  "xLabel": "Takase River"
+ },
+ {
+  "iso": "RU",
+  "s": "14",
+  "xLabel": "Krjukov Canal"
+ },
+ {
+  "iso": "GB",
+  "s": "14",
+  "xLabel": "Lee Valley White Water Centre"
+ },
+ {
+  "iso": "FR",
+  "s": "14",
+  "xLabel": "Nantes-Brest canal"
+ },
+ {
+  "iso": "FR",
+  "s": "14",
+  "xLabel": "Marne–Rhine Canal"
+ },
+ {
+  "iso": "GB",
+  "s": "14",
+  "xLabel": "Canal da União"
+ },
+ {
+  "iso": "GB",
+  "s": "14",
+  "xLabel": "Barton Swing Aqueduct"
+ },
+ {
+  "iso": "SE",
+  "s": "13",
+  "xLabel": "Canal de Södertälje"
+ },
+ {
+  "iso": "NL",
+  "s": "13",
+  "xLabel": "Fossa Corbulonis"
+ },
+ {
+  "iso": "GB",
+  "s": "13",
+  "xLabel": "Llangollen Canal"
+ },
+ {
+  "iso": "RU",
+  "s": "13",
+  "xLabel": "Ob–Yenisei Canal"
+ },
+ {
+  "iso": "CN",
+  "s": "13",
+  "xLabel": "Zhengguo Canal"
+ },
+ {
+  "iso": "FR",
+  "s": "13",
+  "xLabel": "Canal des Ardennes"
+ },
+ {
+  "iso": "DE",
+  "s": "13",
+  "xLabel": "Teltow Canal"
+ },
+ {
+  "iso": "DE",
+  "s": "13",
+  "xLabel": "Fossa Carolina"
+ },
+ {
+  "iso": "JO",
+  "s": "13",
+  "xLabel": "King Abdullah Canal"
+ },
+ {
+  "iso": "CN",
+  "s": "13",
+  "xLabel": "Pinglu Canal"
+ },
+ {
+  "iso": "NO",
+  "s": "13",
+  "xLabel": "Stad Ship Tunnel"
+ },
+ {
+  "iso": "FR",
+  "s": "13",
+  "xLabel": "Canal des Ardennes"
+ },
+ {
+  "iso": "FR",
+  "s": "12",
+  "xLabel": "Canal de Saint-Quentin"
+ },
+ {
+  "iso": "FR",
+  "s": "12",
+  "xLabel": "Canal du Loing"
+ },
+ {
+  "iso": "SE",
+  "s": "12",
+  "xLabel": "Canal da Dalsland"
+ },
+ {
+  "iso": "NL",
+  "s": "12",
+  "xLabel": "Noordhollandsch Kanaal"
+ },
+ {
+  "iso": "FR",
+  "s": "12",
+  "xLabel": "Bassin de la Villette"
+ },
+ {
+  "iso": "FR",
+  "s": "12",
+  "xLabel": "Canal du Nord"
+ },
+ {
+  "iso": "NL",
+  "s": "12",
+  "xLabel": "Schie"
+ },
+ {
+  "iso": "NL",
+  "s": "12",
+  "xLabel": "Twentekanaal"
+ },
+ {
+  "iso": "GB",
+  "s": "12",
+  "xLabel": "Trent and Mersey Canal"
+ },
+ {
+  "iso": "PL",
+  "s": "12",
+  "xLabel": "Piast Canal"
+ },
+ {
+  "iso": "GB",
+  "s": "12",
+  "xLabel": "Oxford Canal"
+ },
+ {
+  "iso": "DE",
+  "s": "12",
+  "xLabel": "Elbe Lateral Canal"
+ },
+ {
+  "iso": "RU",
+  "s": "12",
+  "xLabel": "Nevinnomyssk Canal"
+ },
+ {
+  "iso": "NL",
+  "s": "12",
+  "xLabel": "Juliana Canal"
+ },
+ {
+  "iso": "BE",
+  "s": "12",
+  "xLabel": "Scheldt–Rhine Canal"
+ },
+ {
+  "iso": "NL",
+  "s": "12",
+  "xLabel": "Scheldt–Rhine Canal"
+ },
+ {
+  "iso": "NL",
+  "s": "12",
+  "xLabel": "Pannerdens Kanaal"
+ },
+ {
+  "iso": "BE",
+  "s": "12",
+  "xLabel": "Canal de Furnes"
+ },
+ {
+  "iso": "FR",
+  "s": "12",
+  "xLabel": "Canal de Furnes"
+ },
+ {
+  "iso": "IT",
+  "s": "12",
+  "xLabel": "Canale di Cannaregio"
+ },
+ {
+  "iso": "NL",
+  "s": "12",
+  "xLabel": "Leidse Rijn"
+ },
+ {
+  "iso": "JP",
+  "s": "12",
+  "xLabel": "Lake Biwa Canal"
+ },
+ {
+  "iso": "RU",
+  "s": "12",
+  "xLabel": "Winter Canal"
+ },
+ {
+  "iso": "FR",
+  "s": "12",
+  "xLabel": "Canal de Brienne"
+ },
+ {
+  "iso": "CO",
+  "s": "12",
+  "xLabel": "Canal del Dique"
+ },
+ {
+  "iso": "US",
+  "s": "12",
+  "xLabel": "Lake Washington Ship Canal"
+ },
+ {
+  "iso": "RU",
+  "s": "12",
+  "xLabel": "Great Stavropol Canal"
+ },
+ {
+  "iso": "RU",
+  "s": "12",
+  "xLabel": "Vyshny Volochyok Waterway"
+ },
+ {
+  "iso": "FR",
+  "s": "12",
+  "xLabel": "Canal de Saint-Quentin"
+ },
+ {
+  "iso": "FR",
+  "s": "12",
+  "xLabel": "Malpas Tunnel"
+ },
+ {
+  "iso": "IR",
+  "s": "12",
+  "xLabel": "Persian Qanat"
+ },
+ {
+  "iso": "TH",
+  "s": "12",
+  "xLabel": "Khlong Saen Saep"
+ },
+ {
+  "iso": "UA",
+  "s": "11",
+  "xLabel": "Siverskyi Donets – Donbas Canal"
+ },
+ {
+  "iso": "FR",
+  "s": "11",
+  "xLabel": "Canal de Caen"
+ },
+ {
+  "iso": "FR",
+  "s": "11",
+  "xLabel": "Canal latéral à la Loire"
+ },
+ {
+  "iso": "NL",
+  "s": "11",
+  "xLabel": "Eemskanaal"
+ },
+ {
+  "iso": "SE",
+  "s": "11",
+  "xLabel": "Strömsholm Canal"
+ },
+ {
+  "iso": "NL",
+  "s": "11",
+  "xLabel": "Maas–Waal Canal"
+ },
+ {
+  "iso": "NL",
+  "s": "11",
+  "xLabel": "Winschoterdiep"
+ },
+ {
+  "iso": "US",
+  "s": "11",
+  "xLabel": "Houston Ship Channel"
+ },
+ {
+  "iso": "FR",
+  "s": "11",
+  "xLabel": "Canal du Nivernais"
+ },
+ {
+  "iso": "DE",
+  "s": "11",
+  "xLabel": "Luisenstadt Canal"
+ },
+ {
+  "iso": "DE",
+  "s": "11",
+  "xLabel": "Havel Canal"
+ },
+ {
+  "iso": "NL",
+  "s": "11",
+  "xLabel": "Canal through Walcheren"
+ },
+ {
+  "iso": "RU",
+  "s": "11",
+  "xLabel": "Northern Dvina Canal"
+ },
+ {
+  "iso": "RU",
+  "s": "11",
+  "xLabel": "Onega Canal"
+ },
+ {
+  "iso": "EG",
+  "s": "11",
+  "xLabel": "Ibrahimiya Canal"
+ },
+ {
+  "iso": "KH",
+  "s": "11",
+  "xLabel": "Funan Techo Canal"
+ },
+ {
+  "iso": "BE",
+  "s": "11",
+  "xLabel": "Leopold Canal"
+ },
+ {
+  "iso": "FR",
+  "s": "10",
+  "xLabel": "Canal d'Orléans"
+ },
+ {
+  "iso": "CH",
+  "s": "10",
+  "xLabel": "Nidau-Büren Canal"
+ },
+ {
+  "iso": "US",
+  "s": "10",
+  "xLabel": "Illinois and Michigan Canal"
+ },
+ {
+  "iso": "FR",
+  "s": "10",
+  "xLabel": "Canal du Rhône à Sète"
+ },
+ {
+  "iso": "RU",
+  "s": "10",
+  "xLabel": "Bolaq"
+ },
+ {
+  "iso": "SE",
+  "s": "10",
+  "xLabel": "Djurgårdsbrunnskanalen"
+ },
+ {
+  "iso": "FR",
+  "s": "10",
+  "xLabel": "Canal de Berry"
+ }
+]

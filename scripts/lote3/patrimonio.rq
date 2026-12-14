@@ -1,0 +1,1 @@
+SELECT ?iso ?xLabel WHERE { ?x wdt:P1435 wd:Q9259; wdt:P17 ?k . ?k wdt:P297 ?iso . SERVICE wikibase:label { bd:serviceParam wikibase:language "pt,en". } } LIMIT 1500

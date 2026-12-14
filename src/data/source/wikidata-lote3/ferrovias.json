@@ -1,0 +1,1002 @@
+[
+ {
+  "iso": "RU",
+  "s": "95",
+  "xLabel": "Transiberiana"
+ },
+ {
+  "iso": "AT",
+  "s": "50",
+  "xLabel": "Via Férrea de Semmering"
+ },
+ {
+  "iso": "CN",
+  "s": "48",
+  "xLabel": "Ferrovia Qinghai-Tibete"
+ },
+ {
+  "iso": "GB",
+  "s": "47",
+  "xLabel": "Docklands Light Railway"
+ },
+ {
+  "iso": "GB",
+  "s": "47",
+  "xLabel": "Victoria line"
+ },
+ {
+  "iso": "GB",
+  "s": "47",
+  "xLabel": "Central Line"
+ },
+ {
+  "iso": "GB",
+  "s": "46",
+  "xLabel": "Metropolitan line"
+ },
+ {
+  "iso": "GB",
+  "s": "46",
+  "xLabel": "Metropolitan line"
+ },
+ {
+  "iso": "RU",
+  "s": "45",
+  "xLabel": "Linha ferroviária Baikal-Amur"
+ },
+ {
+  "iso": "GB",
+  "s": "45",
+  "xLabel": "Bakerloo line"
+ },
+ {
+  "iso": "TR",
+  "s": "44",
+  "xLabel": "Marmaray"
+ },
+ {
+  "iso": "GB",
+  "s": "44",
+  "xLabel": "Circle line"
+ },
+ {
+  "iso": "GB",
+  "s": "44",
+  "xLabel": "Circle line"
+ },
+ {
+  "iso": "GB",
+  "s": "44",
+  "xLabel": "Jubilee line"
+ },
+ {
+  "iso": "GB",
+  "s": "44",
+  "xLabel": "Circle line"
+ },
+ {
+  "iso": "JP",
+  "s": "43",
+  "xLabel": "Tokaido Shinkansen"
+ },
+ {
+  "iso": "GB",
+  "s": "43",
+  "xLabel": "Piccadilly line"
+ },
+ {
+  "iso": "GB",
+  "s": "43",
+  "xLabel": "Waterloo & City line"
+ },
+ {
+  "iso": "GB",
+  "s": "43",
+  "xLabel": "Northern line"
+ },
+ {
+  "iso": "GB",
+  "s": "43",
+  "xLabel": "Piccadilly line"
+ },
+ {
+  "iso": "GB",
+  "s": "43",
+  "xLabel": "Waterloo & City line"
+ },
+ {
+  "iso": "GB",
+  "s": "43",
+  "xLabel": "Northern line"
+ },
+ {
+  "iso": "IN",
+  "s": "42",
+  "xLabel": "Darjeeling Himalayan Railway"
+ },
+ {
+  "iso": "IN",
+  "s": "42",
+  "xLabel": "Darjeeling Himalayan Railway"
+ },
+ {
+  "iso": "IN",
+  "s": "42",
+  "xLabel": "Darjeeling Himalayan Railway"
+ },
+ {
+  "iso": "GB",
+  "s": "42",
+  "xLabel": "District line"
+ },
+ {
+  "iso": "GB",
+  "s": "42",
+  "xLabel": "Hammersmith & City line"
+ },
+ {
+  "iso": "GB",
+  "s": "42",
+  "xLabel": "District line"
+ },
+ {
+  "iso": "GB",
+  "s": "42",
+  "xLabel": "Hammersmith & City line"
+ },
+ {
+  "iso": "JO",
+  "s": "41",
+  "xLabel": "Linha ferroviária do Hejaz"
+ },
+ {
+  "iso": "SA",
+  "s": "41",
+  "xLabel": "Linha ferroviária do Hejaz"
+ },
+ {
+  "iso": "SY",
+  "s": "41",
+  "xLabel": "Linha ferroviária do Hejaz"
+ },
+ {
+  "iso": "TR",
+  "s": "39",
+  "xLabel": "Ferrovia Berlim-Bagdá"
+ },
+ {
+  "iso": "IQ",
+  "s": "39",
+  "xLabel": "Ferrovia Berlim-Bagdá"
+ },
+ {
+  "iso": "SY",
+  "s": "39",
+  "xLabel": "Ferrovia Berlim-Bagdá"
+ },
+ {
+  "iso": "PL",
+  "s": "38",
+  "xLabel": "Rail Baltica"
+ },
+ {
+  "iso": "LT",
+  "s": "38",
+  "xLabel": "Rail Baltica"
+ },
+ {
+  "iso": "EE",
+  "s": "38",
+  "xLabel": "Rail Baltica"
+ },
+ {
+  "iso": "LV",
+  "s": "38",
+  "xLabel": "Rail Baltica"
+ },
+ {
+  "iso": "RU",
+  "s": "38",
+  "xLabel": "Linha Socolhnitcheskaia"
+ },
+ {
+  "iso": "FR",
+  "s": "38",
+  "xLabel": "Linha 1"
+ },
+ {
+  "iso": "FR",
+  "s": "38",
+  "xLabel": "Linha 1"
+ },
+ {
+  "iso": "NL",
+  "s": "36",
+  "xLabel": "Amsterdam Centraal"
+ },
+ {
+  "iso": "RU",
+  "s": "36",
+  "xLabel": "Linha Arbatsko-Pokrovskaia"
+ },
+ {
+  "iso": "RU",
+  "s": "36",
+  "xLabel": "Linha Kolhtsevaia"
+ },
+ {
+  "iso": "RU",
+  "s": "36",
+  "xLabel": "Linha Zamoskvoretskaia"
+ },
+ {
+  "iso": "UZ",
+  "s": "34",
+  "xLabel": "Ferrovia Trans-Caspiana"
+ },
+ {
+  "iso": "TM",
+  "s": "34",
+  "xLabel": "Ferrovia Trans-Caspiana"
+ },
+ {
+  "iso": "RU",
+  "s": "34",
+  "xLabel": "Linha Filiovskaia"
+ },
+ {
+  "iso": "RU",
+  "s": "34",
+  "xLabel": "Linha Filiovskaia"
+ },
+ {
+  "iso": "FR",
+  "s": "34",
+  "xLabel": "Linha 2"
+ },
+ {
+  "iso": "IN",
+  "s": "33",
+  "xLabel": "Kalka–Shimla Railway"
+ },
+ {
+  "iso": "IN",
+  "s": "33",
+  "xLabel": "Kalka–Shimla Railway"
+ },
+ {
+  "iso": "IN",
+  "s": "33",
+  "xLabel": "Kalka–Shimla Railway"
+ },
+ {
+  "iso": "RU",
+  "s": "33",
+  "xLabel": "Linha Kalujsko-Rijskaia"
+ },
+ {
+  "iso": "FR",
+  "s": "33",
+  "xLabel": "Linha 3"
+ },
+ {
+  "iso": "IN",
+  "s": "32",
+  "xLabel": "Nilgiri Mountain Railway"
+ },
+ {
+  "iso": "IN",
+  "s": "32",
+  "xLabel": "Nilgiri Mountain Railway"
+ },
+ {
+  "iso": "CN",
+  "s": "32",
+  "xLabel": "Ferrovia de alta velocidade Pequim–Xangai"
+ },
+ {
+  "iso": "IN",
+  "s": "32",
+  "xLabel": "Nilgiri Mountain Railway"
+ },
+ {
+  "iso": "TH",
+  "s": "32",
+  "xLabel": "Bangkok Skytrain"
+ },
+ {
+  "iso": "RU",
+  "s": "32",
+  "xLabel": "Linha Liublinsko-Dmitrovskaia"
+ },
+ {
+  "iso": "RU",
+  "s": "32",
+  "xLabel": "Linha Serpukhovsko-Timiriasevskaia"
+ },
+ {
+  "iso": "FR",
+  "s": "32",
+  "xLabel": "Linha 14"
+ },
+ {
+  "iso": "JP",
+  "s": "31",
+  "xLabel": "Linha Yamanote"
+ },
+ {
+  "iso": "IR",
+  "s": "31",
+  "xLabel": "Ferrovia Trans-iraniana"
+ },
+ {
+  "iso": "US",
+  "s": "31",
+  "xLabel": "Primeira Ferrovia Transcontinental"
+ },
+ {
+  "iso": "FR",
+  "s": "31",
+  "xLabel": "Linha 7"
+ },
+ {
+  "iso": "FR",
+  "s": "31",
+  "xLabel": "Linha 13"
+ },
+ {
+  "iso": "JP",
+  "s": "31",
+  "xLabel": "Linha Yamanote"
+ },
+ {
+  "iso": "US",
+  "s": "31",
+  "xLabel": "Primeira Ferrovia Transcontinental"
+ },
+ {
+  "iso": "JP",
+  "s": "31",
+  "xLabel": "Linha Yamanote"
+ },
+ {
+  "iso": "RU",
+  "s": "31",
+  "xLabel": "Linha Tagansko-Krasnopresnenskaia"
+ },
+ {
+  "iso": "FR",
+  "s": "31",
+  "xLabel": "Linha 3 bis"
+ },
+ {
+  "iso": "FR",
+  "s": "31",
+  "xLabel": "Linha 5"
+ },
+ {
+  "iso": "FR",
+  "s": "31",
+  "xLabel": "Linha 7"
+ },
+ {
+  "iso": "FR",
+  "s": "31",
+  "xLabel": "Linha 12"
+ },
+ {
+  "iso": "FR",
+  "s": "31",
+  "xLabel": "Linha 13"
+ },
+ {
+  "iso": "FR",
+  "s": "31",
+  "xLabel": "Linha 4"
+ },
+ {
+  "iso": "US",
+  "s": "30",
+  "xLabel": "High Line"
+ },
+ {
+  "iso": "CN",
+  "s": "30",
+  "xLabel": "Ferrovia Trans-Manchuriana"
+ },
+ {
+  "iso": "RU",
+  "s": "30",
+  "xLabel": "Ferrovia Trans-Manchuriana"
+ },
+ {
+  "iso": "JP",
+  "s": "30",
+  "xLabel": "Tōhoku Shinkansen"
+ },
+ {
+  "iso": "US",
+  "s": "30",
+  "xLabel": "High Line"
+ },
+ {
+  "iso": "FR",
+  "s": "30",
+  "xLabel": "Linha 10"
+ },
+ {
+  "iso": "JP",
+  "s": "30",
+  "xLabel": "Tōhoku Shinkansen"
+ },
+ {
+  "iso": "RU",
+  "s": "30",
+  "xLabel": "Linha Butovskaia"
+ },
+ {
+  "iso": "FR",
+  "s": "30",
+  "xLabel": "Linha 6"
+ },
+ {
+  "iso": "FR",
+  "s": "30",
+  "xLabel": "Linha 8"
+ },
+ {
+  "iso": "FR",
+  "s": "30",
+  "xLabel": "Linha 10"
+ },
+ {
+  "iso": "FR",
+  "s": "30",
+  "xLabel": "Linha 11"
+ },
+ {
+  "iso": "CH",
+  "s": "29",
+  "xLabel": "Caminho de Ferro do Jungfrau"
+ },
+ {
+  "iso": "MM",
+  "s": "29",
+  "xLabel": "Ferrovia da Birmânia"
+ },
+ {
+  "iso": "TH",
+  "s": "29",
+  "xLabel": "Ferrovia da Birmânia"
+ },
+ {
+  "iso": "JP",
+  "s": "29",
+  "xLabel": "Sanyō Shinkansen"
+ },
+ {
+  "iso": "CN",
+  "s": "29",
+  "xLabel": "Transrapid de Xangai"
+ },
+ {
+  "iso": "RU",
+  "s": "29",
+  "xLabel": "Via ferroviária Turquestão–Sibéria"
+ },
+ {
+  "iso": "KZ",
+  "s": "29",
+  "xLabel": "Via ferroviária Turquestão–Sibéria"
+ },
+ {
+  "iso": "KG",
+  "s": "29",
+  "xLabel": "Via ferroviária Turquestão–Sibéria"
+ },
+ {
+  "iso": "UA",
+  "s": "29",
+  "xLabel": "Tunnel of Love"
+ },
+ {
+  "iso": "BE",
+  "s": "29",
+  "xLabel": "Coast Tram"
+ },
+ {
+  "iso": "RU",
+  "s": "29",
+  "xLabel": "Bolshaya Koltsevaya Line"
+ },
+ {
+  "iso": "CN",
+  "s": "29",
+  "xLabel": "Transrapid de Xangai"
+ },
+ {
+  "iso": "FR",
+  "s": "29",
+  "xLabel": "Linha 9"
+ },
+ {
+  "iso": "TR",
+  "s": "29",
+  "xLabel": "Tünel"
+ },
+ {
+  "iso": "CN",
+  "s": "28",
+  "xLabel": "Ferrovia Trans-Mongoliana"
+ },
+ {
+  "iso": "RU",
+  "s": "28",
+  "xLabel": "Ferrovia Trans-Mongoliana"
+ },
+ {
+  "iso": "MN",
+  "s": "28",
+  "xLabel": "Ferrovia Trans-Mongoliana"
+ },
+ {
+  "iso": "IL",
+  "s": "28",
+  "xLabel": "Carmelit"
+ },
+ {
+  "iso": "IT",
+  "s": "28",
+  "xLabel": "Linha da Bernina"
+ },
+ {
+  "iso": "CH",
+  "s": "28",
+  "xLabel": "Linha da Bernina"
+ },
+ {
+  "iso": "TZ",
+  "s": "28",
+  "xLabel": "Caminho de Ferro Tanzânia–Zâmbia"
+ },
+ {
+  "iso": "ZM",
+  "s": "28",
+  "xLabel": "Caminho de Ferro Tanzânia–Zâmbia"
+ },
+ {
+  "iso": "RU",
+  "s": "28",
+  "xLabel": "Moscow Monorail"
+ },
+ {
+  "iso": "FR",
+  "s": "28",
+  "xLabel": "Linha 7 bis"
+ },
+ {
+  "iso": "SA",
+  "s": "27",
+  "xLabel": "Ferrovia de alta velocidade Haramain"
+ },
+ {
+  "iso": "US",
+  "s": "27",
+  "xLabel": "Sistema de carros de cabo de São Francisco"
+ },
+ {
+  "iso": "JP",
+  "s": "27",
+  "xLabel": "Linha Ginza"
+ },
+ {
+  "iso": "JP",
+  "s": "27",
+  "xLabel": "Metro de Yokohama"
+ },
+ {
+  "iso": "PE",
+  "s": "27",
+  "xLabel": "Metrô de Lima"
+ },
+ {
+  "iso": "DE",
+  "s": "27",
+  "xLabel": "U1"
+ },
+ {
+  "iso": "DE",
+  "s": "27",
+  "xLabel": "U2"
+ },
+ {
+  "iso": "JP",
+  "s": "27",
+  "xLabel": "Linha Ginza"
+ },
+ {
+  "iso": "JP",
+  "s": "26",
+  "xLabel": "Kyūshū Shinkansen"
+ },
+ {
+  "iso": "RU",
+  "s": "26",
+  "xLabel": "Moscow-Saint Petersburg Railway"
+ },
+ {
+  "iso": "JP",
+  "s": "26",
+  "xLabel": "Linha Marunouchi"
+ },
+ {
+  "iso": "JP",
+  "s": "26",
+  "xLabel": "Kyūshū Shinkansen"
+ },
+ {
+  "iso": "RU",
+  "s": "26",
+  "xLabel": "Nekrasovskaya Line"
+ },
+ {
+  "iso": "DE",
+  "s": "26",
+  "xLabel": "U3"
+ },
+ {
+  "iso": "RU",
+  "s": "26",
+  "xLabel": "Linha 1"
+ },
+ {
+  "iso": "JP",
+  "s": "26",
+  "xLabel": "Linha Marunouchi"
+ },
+ {
+  "iso": "GB",
+  "s": "25",
+  "xLabel": "Via Férrea de Talyllyn"
+ },
+ {
+  "iso": "CH",
+  "s": "25",
+  "xLabel": "Linha de Albula"
+ },
+ {
+  "iso": "NO",
+  "s": "25",
+  "xLabel": "Bergen Line"
+ },
+ {
+  "iso": "GB",
+  "s": "25",
+  "xLabel": "Via Férrea de Talyllyn"
+ },
+ {
+  "iso": "TW",
+  "s": "25",
+  "xLabel": "Ferrovia de alta velocidade de Taiwan"
+ },
+ {
+  "iso": "IT",
+  "s": "25",
+  "xLabel": "transporte ferroviário no Vaticano"
+ },
+ {
+  "iso": "VA",
+  "s": "25",
+  "xLabel": "transporte ferroviário no Vaticano"
+ },
+ {
+  "iso": "GB",
+  "s": "25",
+  "xLabel": "Liverpool and Manchester Railway"
+ },
+ {
+  "iso": "FR",
+  "s": "25",
+  "xLabel": "Linha B do RER"
+ },
+ {
+  "iso": "GB",
+  "s": "25",
+  "xLabel": "Via Férrea de Talyllyn"
+ },
+ {
+  "iso": "DE",
+  "s": "25",
+  "xLabel": "U4"
+ },
+ {
+  "iso": "SG",
+  "s": "25",
+  "xLabel": "North–South Line"
+ },
+ {
+  "iso": "JP",
+  "s": "25",
+  "xLabel": "Linha Hibiya"
+ },
+ {
+  "iso": "GB",
+  "s": "24",
+  "xLabel": "Stockton and Darlington Railway"
+ },
+ {
+  "iso": "PA",
+  "s": "24",
+  "xLabel": "Ferrovia do Panamá"
+ },
+ {
+  "iso": "GB",
+  "s": "24",
+  "xLabel": "Crossrail"
+ },
+ {
+  "iso": "PT",
+  "s": "24",
+  "xLabel": "Elevador da Glória"
+ },
+ {
+  "iso": "CH",
+  "s": "24",
+  "xLabel": "Linha do Gotardo"
+ },
+ {
+  "iso": "DE",
+  "s": "24",
+  "xLabel": "Comboio de alta velocidade Colônia - Francoforte"
+ },
+ {
+  "iso": "GB",
+  "s": "24",
+  "xLabel": "East London line"
+ },
+ {
+  "iso": "FR",
+  "s": "24",
+  "xLabel": "Linha A do RER"
+ },
+ {
+  "iso": "SG",
+  "s": "24",
+  "xLabel": "East–West Line"
+ },
+ {
+  "iso": "PA",
+  "s": "24",
+  "xLabel": "Ferrovia do Panamá"
+ },
+ {
+  "iso": "SG",
+  "s": "24",
+  "xLabel": "East–West Line"
+ },
+ {
+  "iso": "DE",
+  "s": "24",
+  "xLabel": "U5"
+ },
+ {
+  "iso": "JP",
+  "s": "24",
+  "xLabel": "Linha Tozai"
+ },
+ {
+  "iso": "HU",
+  "s": "23",
+  "xLabel": "Budapest Castle Hill Funicular"
+ },
+ {
+  "iso": "BA",
+  "s": "23",
+  "xLabel": "Belgrade–Bar railway"
+ },
+ {
+  "iso": "ME",
+  "s": "23",
+  "xLabel": "Belgrade–Bar railway"
+ },
+ {
+  "iso": "RS",
+  "s": "23",
+  "xLabel": "Belgrade–Bar railway"
+ },
+ {
+  "iso": "SE",
+  "s": "23",
+  "xLabel": "Linha de Bótnia"
+ },
+ {
+  "iso": "HU",
+  "s": "23",
+  "xLabel": "Budapest Castle Hill Funicular"
+ },
+ {
+  "iso": "JP",
+  "s": "23",
+  "xLabel": "Hokuriku Shinkansen"
+ },
+ {
+  "iso": "SE",
+  "s": "23",
+  "xLabel": "Linha de Bótnia"
+ },
+ {
+  "iso": "JP",
+  "s": "23",
+  "xLabel": "Linha principal Tōkaidō"
+ },
+ {
+  "iso": "JP",
+  "s": "23",
+  "xLabel": "Hokuriku Shinkansen"
+ },
+ {
+  "iso": "JP",
+  "s": "23",
+  "xLabel": "Linha principal Tōkaidō"
+ },
+ {
+  "iso": "ES",
+  "s": "23",
+  "xLabel": "Linha 1"
+ },
+ {
+  "iso": "JP",
+  "s": "23",
+  "xLabel": "Linha principal Tōkaidō"
+ },
+ {
+  "iso": "DE",
+  "s": "23",
+  "xLabel": "U6"
+ },
+ {
+  "iso": "DE",
+  "s": "23",
+  "xLabel": "U7"
+ },
+ {
+  "iso": "DE",
+  "s": "23",
+  "xLabel": "U9"
+ },
+ {
+  "iso": "RU",
+  "s": "23",
+  "xLabel": "Linha Kalininskaia"
+ },
+ {
+  "iso": "HU",
+  "s": "23",
+  "xLabel": "Budapest Metro Line 1"
+ },
+ {
+  "iso": "RU",
+  "s": "22",
+  "xLabel": "Amur Yakutsk Mainline"
+ },
+ {
+  "iso": "IT",
+  "s": "22",
+  "xLabel": "Brenner Railway"
+ },
+ {
+  "iso": "AT",
+  "s": "22",
+  "xLabel": "Brenner Railway"
+ },
+ {
+  "iso": "CN",
+  "s": "22",
+  "xLabel": "Beijing–Tianjin intercity railway"
+ },
+ {
+  "iso": "JP",
+  "s": "22",
+  "xLabel": "Hokkaidō Shinkansen"
+ },
+ {
+  "iso": "GB",
+  "s": "22",
+  "xLabel": "High Speed 1"
+ },
+ {
+  "iso": "AO",
+  "s": "22",
+  "xLabel": "Caminho de Ferro de Benguela"
+ },
+ {
+  "iso": "CD",
+  "s": "22",
+  "xLabel": "Caminho de Ferro de Benguela"
+ },
+ {
+  "iso": "KR",
+  "s": "22",
+  "xLabel": "Linha 2 do Metrô de Seul"
+ },
+ {
+  "iso": "JP",
+  "s": "22",
+  "xLabel": "Hokkaidō Shinkansen"
+ },
+ {
+  "iso": "GB",
+  "s": "22",
+  "xLabel": "West Coast Main Line"
+ },
+ {
+  "iso": "DE",
+  "s": "22",
+  "xLabel": "U8"
+ },
+ {
+  "iso": "JP",
+  "s": "22",
+  "xLabel": "Linha Karasuma"
+ },
+ {
+  "iso": "RU",
+  "s": "22",
+  "xLabel": "Linha Kakhovskaia"
+ },
+ {
+  "iso": "KR",
+  "s": "22",
+  "xLabel": "Linha 2 do Metrô de Seul"
+ },
+ {
+  "iso": "DE",
+  "s": "21",
+  "xLabel": "Berlin Ringbahn"
+ },
+ {
+  "iso": "TR",
+  "s": "21",
+  "xLabel": "Baku–Tbilisi–Kars railway"
+ },
+ {
+  "iso": "AZ",
+  "s": "21",
+  "xLabel": "Baku–Tbilisi–Kars railway"
+ },
+ {
+  "iso": "GE",
+  "s": "21",
+  "xLabel": "Baku–Tbilisi–Kars railway"
+ },
+ {
+  "iso": "CH",
+  "s": "21",
+  "xLabel": "Caminho de ferro de Gornergrat"
+ },
+ {
+  "iso": "JP",
+  "s": "21",
+  "xLabel": "Linha Asakusa"
+ },
+ {
+  "iso": "JP",
+  "s": "21",
+  "xLabel": "Chuō Shinkansen"
+ },
+ {
+  "iso": "JP",
+  "s": "21",
+  "xLabel": "Jōetsu Shinkansen"
+ },
+ {
+  "iso": "RU",
+  "s": "21",
+  "xLabel": "Salekhard–Igarka Railway"
+ },
+ {
+  "iso": "SU",
+  "s": "21",
+  "xLabel": "Salekhard–Igarka Railway"
+ }
+]

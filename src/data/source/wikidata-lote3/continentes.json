@@ -1,0 +1,44 @@
+[
+ {
+  "c": "http://www.wikidata.org/entity/Q48",
+  "p": "http://www.wikidata.org/entity/Q513",
+  "alt": "8848.86",
+  "cLabel": "Ásia",
+  "pLabel": "Evereste"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q18",
+  "p": "http://www.wikidata.org/entity/Q39739",
+  "alt": "6962",
+  "cLabel": "América do Sul",
+  "pLabel": "Aconcágua"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q46",
+  "p": "http://www.wikidata.org/entity/Q43105",
+  "alt": "5642",
+  "cLabel": "Europa",
+  "pLabel": "Monte Elbrus"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q49",
+  "p": "http://www.wikidata.org/entity/Q130018",
+  "alt": "6190",
+  "cLabel": "América do Norte",
+  "pLabel": "Monte Denali"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q51",
+  "p": "http://www.wikidata.org/entity/Q163758",
+  "alt": "4892",
+  "cLabel": "Antártida",
+  "pLabel": "Maciço Vinson"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q15",
+  "p": "http://www.wikidata.org/entity/Q1394606",
+  "alt": "5895",
+  "cLabel": "África",
+  "pLabel": "Kibo"
+ }
+]
