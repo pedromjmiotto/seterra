@@ -2,12 +2,16 @@ import { lerConfig } from '../config'
 
 let contexto: AudioContext | undefined
 
+// Com o app em segundo plano, o áudio para; volta no próximo som.
+if (typeof document !== 'undefined') document.addEventListener('visibilitychange', () => document.hidden && void contexto?.suspend())
+
 // Sons gerados na hora, sem arquivos: acerto sobe, erro desce. Só toca se a opção estiver ligada.
 export function tocar(tipo: 'acerto' | 'erro'): void {
   if (!lerConfig().som) return
   if (tipo === 'erro' && lerConfig().vibracao) navigator.vibrate?.(60)
   try {
     const ctx = (contexto ??= new AudioContext())
+    if (ctx.state === 'suspended') void ctx.resume()
     const agora = ctx.currentTime
     const notas = tipo === 'acerto' ? [660, 880] : [330, 220]
     notas.forEach((freq, i) => {

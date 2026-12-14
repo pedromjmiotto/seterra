@@ -243,7 +243,7 @@ function Identidades({ sub, paises, regs }: { sub: SubEstudo; paises: Item[]; re
         {lista.map((p) => (
           <li key={p.alpha2}>
             <button type="button" className="estudo-cartao-pais" onClick={() => setFicha(p.alpha2)}>
-              <img src={BANDEIRAS[p.alpha2]} alt="" />
+              <img loading="lazy" src={BANDEIRAS[p.alpha2]} alt="" />
               <strong>{nomeDoPais(p.alpha2, p.nome)}</strong>
               <small>{nomesCapitais(p).join(', ') || TEXTOS.semCapital}</small>
               <CartaoNomes pais={p} />

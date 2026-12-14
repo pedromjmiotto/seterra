@@ -259,3 +259,6 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 
 ## 0.56.0 (2026-12-14)
 - Itens 69 a 80 (78 não): relevo em pedaços, will-change só no gesto, pré-carregamento com o app parado, vizinhos num desenho só.
+
+## 0.56.1 (2026-12-14)
+- Itens 81 a 100: telas pouco usadas carregam sob demanda, bandeiras da lista sob demanda, áudio para em segundo plano.

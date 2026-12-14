@@ -13,6 +13,9 @@ const Perguntas = lazy(() => import('./perguntas/Perguntas').then((m) => ({ defa
 const Extras = lazy(() => import('./extras/Extras').then((m) => ({ default: m.Extras })))
 const Estudo = lazy(() => import('./estudo/Estudo').then((m) => ({ default: m.Estudo })))
 const Diario = lazy(() => import('./diario/Diario').then((m) => ({ default: m.Diario })))
+const Sobre = lazy(() => import('./components/Sobre').then((m) => ({ default: m.Sobre })))
+const Codigos = lazy(() => import('./components/Codigos').then((m) => ({ default: m.Codigos })))
+const Estatisticas = lazy(() => import('./estatisticas/Estatisticas').then((m) => ({ default: m.Estatisticas })))
 import { Pesquisa, FILTROS_INICIAIS, type Filtros } from './pesquisa/Pesquisa'
 import { PAISES } from './data/paises'
 import MUNDO from './data/world.json'
@@ -22,8 +25,6 @@ import { lerContrarrelogio, lerRecorde, registrarContrarrelogio, registrarRecord
 import { registrarResposta } from './game/leitner'
 import { diasFeitos, sequenciaAtual } from './game/diario'
 import { exportarProgresso, importarProgresso } from './game/backup'
-import { Sobre } from './components/Sobre'
-import { Codigos } from './components/Codigos'
 import { ESTADOS_EN, nomeEstado } from './data/geo'
 import { SIGLAS_EUA } from './data/siglasEua'
 import { nomeEstadoAmerica } from './data/nomesEstadosAmerica'
@@ -34,7 +35,6 @@ import { divisao } from './dominio/divisoes'
 import { dominioRegiao, porcento } from './game/dominio'
 import { podeSair } from './components/voltaAndroid'
 import { registrarPartida } from './game/estatisticas'
-import { Estatisticas } from './estatisticas/Estatisticas'
 import { CabecalhoTela } from './components/Cabecalho'
 import { GloboDecorativo } from './components/GloboDecorativo'
 import { iconeQuiz } from './components/icones'

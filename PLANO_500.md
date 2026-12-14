@@ -89,26 +89,26 @@ Planejamento, sem código. Nada aqui está feito. Antes de cada item virar traba
 78. ⚡ Agrupar cidades muito próximas em um só ponto no zoom baixo. — não feito: juntar cidades esconderia o alvo do quiz; tocar em pontos sobrepostos já funciona
 79. ⚡ Evitar que o clique espere o desenho terminar. ✅ medido: 27 ms em celular lento simulado
 80. ⚡ Usar `requestIdleCallback` para tarefas que não são urgentes. ✅ usado no pré-carregamento (0.56.0)
-81. ⚡ Revisar o tamanho dos arquivos JSON usados na tela inicial.
-82. ⚡ Comprimir os arquivos de dados no build (gzip ou brotli).
-83. ⚡ Medir o tempo de abertura do app do zero, sem cache.
-84. ⚡ Reduzir o tamanho do pacote inicial separando as telas raramente usadas.
-85. ⚡ Carregar a fonte de dislexia só quando ela é ativada.
-86. ⚡ Carregar as imagens de bandeira só quando aparecem.
-87. ⚡ Converter imagens de bandeira para formato mais leve.
-88. ⚡ Revisar o cache do service worker para não baixar tudo de novo a cada versão.
-89. ⚡ Baixar só as partes da atualização, não o app inteiro.
-90. ⚡ Reduzir o pré-cache de 36 MB para só o essencial.
-91. ⚡ Deixar o modo offline funcionar com os dados já baixados quando a rede cai.
-92. ⚡ Medir os quadros por segundo no gesto de arraste.
-93. ⚡ Evitar eventos repetidos de redimensionamento da janela.
-94. ⚡ Usar debounce na busca enquanto o usuário digita.
-95. ⚡ Limitar a quantidade de animações ao mesmo tempo.
-96. ⚡ Desligar o globo animado quando a tela não está visível.
-97. ⚡ Parar o som quando a aba está em segundo plano.
-98. ⚡ Revisar o uso de `localStorage` em laço, que é lento.
-99. ⚡ Guardar as estatísticas em um único registro, em vez de muitos.
-100. ⚡ Medir o tempo de exportação de progresso com muitos dados.
+81. ⚡ Revisar o tamanho dos arquivos JSON usados na tela inicial. ✅ revisado; telas de estatísticas, Sobre e códigos saíram do arquivo inicial (0.56.1)
+82. ⚡ Comprimir os arquivos de dados no build (gzip ou brotli). ✅ já era assim: o app publicado sai minificado, mapas em TopoJSON
+83. ⚡ Medir o tempo de abertura do app do zero, sem cache. ✅ medido em celular lento simulado: primeira tela em 0,3 s sem cache, servidor local
+84. ⚡ Reduzir o tamanho do pacote inicial separando as telas raramente usadas. ✅ 0.56.1
+85. ⚡ Carregar a fonte de dislexia só quando ela é ativada. ✅ já era assim: o navegador só lê a fonte quando ligada (mas ela fica guardada para usar sem internet)
+86. ⚡ Carregar as imagens de bandeira só quando aparecem. ✅ as bandeiras da lista só carregam quando aparecem (0.56.1)
+87. ⚡ Converter imagens de bandeira para formato mais leve. — não feito: as bandeiras são SVG e já viajam compactadas; converter precisa de ferramenta nova
+88. ⚡ Revisar o cache do service worker para não baixar tudo de novo a cada versão. ✅ já era assim: só os arquivos que mudam são baixados de novo
+89. ⚡ Baixar só as partes da atualização, não o app inteiro. ✅ já era assim no site e no APK; o .exe baixa inteiro
+90. ⚡ Reduzir o pré-cache de 36 MB para só o essencial. — não feito: baixar menos quebra o uso sem internet; precisa de decisão do usuário
+91. ⚡ Deixar o modo offline funcionar com os dados já baixados quando a rede cai. ✅ já era assim
+92. ⚡ Medir os quadros por segundo no gesto de arraste. ✅ medido no Galaxy M32: 57 a 60 quadros por segundo
+93. ⚡ Evitar eventos repetidos de redimensionamento da janela. ✅ já era assim: o mapa reage uma vez por quadro
+94. ⚡ Usar debounce na busca enquanto o usuário digita. — não precisa: a busca filtra uma lista curta na hora
+95. ⚡ Limitar a quantidade de animações ao mesmo tempo. — não precisa: há só duas animações curtas
+96. ⚡ Desligar o globo animado quando a tela não está visível. ✅ já era assim: o globo é um desenho parado
+97. ⚡ Parar o som quando a aba está em segundo plano. ✅ 0.56.1
+98. ⚡ Revisar o uso de `localStorage` em laço, que é lento. — não precisa: cada resposta grava um registro pequeno
+99. ⚡ Guardar as estatísticas em um único registro, em vez de muitos. ✅ já era assim: um registro só
+100. ⚡ Medir o tempo de exportação de progresso com muitos dados. ✅ medido: 19 ms com 3000 registros
 
 ## 🗺️ Mapa e visual (101–150)
 101. 🗺️ Revisar as fronteiras que aparecem com círculo vermelho nas fotos enviadas (Saara Ocidental, Peru).
