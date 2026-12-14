@@ -186,3 +186,6 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 
 ## 0.44.1
 - Mapa: reposicionar os nomes só quando o zoom ou arraste para, em vez de a cada quadro (menos travamento nos mapas com muitas cidades e fronteiras, como Canadá, Oceania e Europa).
+
+## 0.44.2
+- Mapa: removido o círculo vermelho que aparecia em volta do país errado ou revelado; o país continua piscando sozinho.

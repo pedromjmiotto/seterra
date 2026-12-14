@@ -400,7 +400,7 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
             </g>
           ))}
           {alvos.map((a) => (
-            <circle key={`a-${a.id}`} cx={a.cx} cy={a.cy} className={`regiao alvo ${classe(a.id)}`} onClick={() => clicar(a.id)} />
+            <circle key={`a-${a.id}`} cx={a.cx} cy={a.cy} className="regiao alvo" onClick={() => clicar(a.id)} />
           ))}
           {/* O alvo que pisca é desenhado por último, por cima dos vizinhos. */}
           {pontosXY
