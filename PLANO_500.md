@@ -77,18 +77,18 @@ Planejamento, sem código. Nada aqui está feito. Antes de cada item virar traba
 66. ⚡ Reduzir o tamanho do arquivo de estados da Rússia. ✅ 2,6 MB para 1,0 MB
 67. ⚡ Reduzir o tamanho do arquivo de estados do Brasil. ✅ 724 KB para 320 KB
 68. ⚡ Reduzir o tamanho do arquivo de estados da China. ✅ 1,0 MB para 436 KB
-69. ⚡ Fazer o relevo realista ser gerado em segundo plano.
-70. ⚡ Evitar recalcular o enquadramento quando só o idioma muda.
-71. ⚡ Guardar em memória os caminhos já desenhados de um mapa.
-72. ⚡ Trocar o recálculo de rótulos por cálculo só nos rótulos visíveis.
-73. ⚡ Usar `will-change` só durante o gesto, para não gastar memória à toa.
-74. ⚡ Medir a memória usada depois de abrir vários quizzes em sequência.
-75. ⚡ Liberar a memória do mapa anterior ao trocar de quiz.
-76. ⚡ Pré-carregar o próximo quiz em segundo plano.
-77. ⚡ Reduzir o número de nós SVG do mapa de cidades.
-78. ⚡ Agrupar cidades muito próximas em um só ponto no zoom baixo.
-79. ⚡ Evitar que o clique espere o desenho terminar.
-80. ⚡ Usar `requestIdleCallback` para tarefas que não são urgentes.
+69. ⚡ Fazer o relevo realista ser gerado em segundo plano. ✅ feito em pedaços, sem travar o toque (0.56.0)
+70. ⚡ Evitar recalcular o enquadramento quando só o idioma muda. ✅ já era assim: o idioma se troca fora do mapa
+71. ⚡ Guardar em memória os caminhos já desenhados de um mapa. ✅ já era assim enquanto o mapa está aberto; entre telas não guarda
+72. ⚡ Trocar o recálculo de rótulos por cálculo só nos rótulos visíveis. ✅ já era assim: só mede os nomes das cidades que estão na tela
+73. ⚡ Usar `will-change` só durante o gesto, para não gastar memória à toa. ✅ 0.56.0
+74. ⚡ Medir a memória usada depois de abrir vários quizzes em sequência. ✅ medido: cerca de 36 MB estáveis depois de 3 rodadas de quizzes
+75. ⚡ Liberar a memória do mapa anterior ao trocar de quiz. ✅ conferido: a memória volta, sem vazamento
+76. ⚡ Pré-carregar o próximo quiz em segundo plano. ✅ o app parado traz o mapa do mundo e o modo domínio (0.56.0)
+77. ⚡ Reduzir o número de nós SVG do mapa de cidades. ✅ vizinhos num desenho só (0.56.0)
+78. ⚡ Agrupar cidades muito próximas em um só ponto no zoom baixo. — não feito: juntar cidades esconderia o alvo do quiz; tocar em pontos sobrepostos já funciona
+79. ⚡ Evitar que o clique espere o desenho terminar. ✅ medido: 27 ms em celular lento simulado
+80. ⚡ Usar `requestIdleCallback` para tarefas que não são urgentes. ✅ usado no pré-carregamento (0.56.0)
 81. ⚡ Revisar o tamanho dos arquivos JSON usados na tela inicial.
 82. ⚡ Comprimir os arquivos de dados no build (gzip ou brotli).
 83. ⚡ Medir o tempo de abertura do app do zero, sem cache.

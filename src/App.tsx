@@ -194,6 +194,14 @@ function Jogo() {
     }
   }, [tela, dados, idioma])
 
+  // Com o app parado, já traz o mapa do mundo e o modo domínio, para o primeiro quiz abrir sem espera.
+  useEffect(() => {
+    const trazer = () => void Promise.all([import('world-atlas/countries-50m.json'), import('./dominio/DominioAmerica')]).catch(() => {})
+    if (!window.requestIdleCallback) return
+    const id = window.requestIdleCallback(trazer, { timeout: 4000 })
+    return () => window.cancelIdleCallback(id)
+  }, [])
+
   // Recarregar é o que refaz um import que falhou (o navegador guarda a falha).
   if (erro)
     return (

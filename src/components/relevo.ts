@@ -52,11 +52,18 @@ export async function gerarRelevo(projecao: GeoProjection, [[x0, y0], [x1, y1]]:
   const saida = ctx.createImageData(tela.width, tela.height)
   const de = new Uint32Array(src.data.buffer)
   const para = new Uint32Array(saida.data.buffer)
-  for (let j = 0; j < tela.height; j++)
+  // Em pedaços de ~8 ms, para o toque e o zoom não travarem enquanto a imagem é feita.
+  let inicio = performance.now()
+  for (let j = 0; j < tela.height; j++) {
+    if (performance.now() - inicio > 8) {
+      await new Promise((ok) => setTimeout(ok))
+      inicio = performance.now()
+    }
     for (let i = 0; i < tela.width; i++) {
       const p = projecao.invert!([x0 + (i + 0.5) / s, y0 + (j + 0.5) / s])
       if (p && Number.isFinite(p[0]) && Number.isFinite(p[1])) para[j * tela.width + i] = de[pixelDaFonte(p[0], p[1], src.width, src.height)]
     }
+  }
   ctx.putImageData(saida, 0, 0)
   return { href: tela.toDataURL('image/jpeg', 0.85), x: x0, y: y0, width: tela.width / s, height: tela.height / s }
 }

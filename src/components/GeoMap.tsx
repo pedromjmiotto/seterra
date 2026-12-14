@@ -133,6 +133,20 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
     const caixaPontos = features.length === 0 && xy.length > 1
       ? [Math.min(...xy.map((p) => p.cx)), Math.min(...xy.map((p) => p.cy)), Math.max(...xy.map((p) => p.cx)), Math.max(...xy.map((p) => p.cy))]
       : undefined
+    const juntar = (lista: { d: string; dLeve: string }[]) => {
+      let d: string | undefined
+      let dLeve: string | undefined
+      return {
+        // Um por um, para o recorte do relevo: o navegador erra ao unir um desenho só muito complexo.
+        lista,
+        get d() {
+          return (d ??= lista.map((c) => c.d).join(''))
+        },
+        get dLeve() {
+          return (dLeve ??= lista.map((c) => c.dLeve).join(''))
+        },
+      }
+    }
     // Zoom inicial de continente: com faixa de latitude, abre mostrando só essa faixa (ex.: Europa).
     // Faixa de latitude: o zoom inicial mostra essa altura na tela (medida no efeito de zoom).
     let faixaV: { span: number } | undefined
@@ -181,7 +195,8 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
       foco,
       pontosXY: xy,
       contornoPath: contorno.map((f) => ({ id: f.id, d: desenho(f.id)(f) ?? '' })),
-      contextoPath: contexto.map((f) => caminhosDe(f, desenho(f.id))),
+      // Vizinhos num desenho só: eram centenas de elementos, vezes as quatro cópias do mundo.
+      contextoPath: juntar(contexto.map((f) => caminhosDe(f, desenho(f.id)))),
       desenho,
       quadros,
       caixaPontos,
@@ -298,6 +313,8 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
       const vb = no.viewBox.baseVal
       const ox = (no.clientWidth || caixa.width) / 2 - (vb.width * escala) / 2
       const oy = (no.clientHeight || caixa.height) / 2 - (vb.height * escala) / 2
+      // Camada própria na placa de vídeo só durante o gesto: fixa, gastaria memória.
+      no.style.willChange = 'transform'
       no.style.transformOrigin = '0 0'
       no.style.transform = `translate(${(1 - r) * ox + escala * (t.x - r * d.x)}px, ${(1 - r) * oy + escala * (t.y - r * d.y)}px) scale(${r})`
       return true
@@ -309,6 +326,7 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
       if (emGesto && ampliarImagem(t)) return
       if (ctmParado) {
         no.style.transform = ''
+        no.style.willChange = ''
         ctmParado = null
       }
       desenhado = { k: t.k, x: t.x, y: t.y }
@@ -557,7 +575,7 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
         {relevo && (
           // Recorte pela terra: o mar continua liso.
           <clipPath id={recorte}>
-            {contextoPath.map((c, i) => (
+            {contextoPath.lista.map((c, i) => (
               <path key={`k-${i}`} d={c.d} />
             ))}
             {regioes.filter((r) => !quadros.some((q) => q.id === r.id)).map((r) => (
@@ -574,9 +592,7 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
             <g key={j} ref={(el) => { copiasRef.current[i] = el }} transform={`translate(${j * periodo} 0)`}>
               {/* Por baixo das regiões, que ficam transparentes. */}
               {relevo && <image {...relevo} preserveAspectRatio="none" clipPath={`url(#${recorte})`} className="relevo" />}
-              {contextoPath.map((c, i) => (
-                <path key={`x-${i}`} d={leve ? c.dLeve : c.d} className="contexto" />
-              ))}
+              {contexto.length > 0 && <path d={leve ? contextoPath.dLeve : contextoPath.d} className="contexto" />}
               {quadros.map((q) => (
                 <rect key={q.id} x={q.caixa[0]} y={q.caixa[1]} width={q.caixa[2]} height={q.caixa[3]} className="quadro" onClick={regioes.some((r) => r.id === q.id) ? () => clicar(q.id) : undefined} />
               ))}
