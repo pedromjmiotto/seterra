@@ -109,6 +109,11 @@ describe('telas', { timeout: 30_000 }, () => {
     expect(botao('Estados dos EUA')).toBeUndefined()
   })
 
+  it('abre as bandeiras de estados pelo seletor da aba Bandeiras', async () => {
+    for (const t of ['Modo treino', 'Bandeiras', 'Estados']) await tocar(t)
+    await vi.waitFor(() => expect(tela.querySelector('.perg-bandeira-grande')).toBeTruthy(), 10_000)
+  })
+
   it('abre os dois modos: estados e domínio (cidades)', async () => {
     await ativarComplexo()
     for (const t of ['Modo treino', 'Mapas', 'Estados', 'Domínio América', 'Brasil', 'Quiz dos estados · Clicar']) await tocar(t)

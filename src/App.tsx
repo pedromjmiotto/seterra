@@ -11,6 +11,7 @@ import type { Regiao } from './dominio/DominioAmerica'
 const DominioAmerica = lazy(() => import('./dominio/DominioAmerica').then((m) => ({ default: m.DominioAmerica })))
 const Perguntas = lazy(() => import('./perguntas/Perguntas').then((m) => ({ default: m.Perguntas })))
 const Extras = lazy(() => import('./extras/Extras').then((m) => ({ default: m.Extras })))
+const BandeirasEstados = lazy(() => import('./extras/Extras').then((m) => ({ default: m.BandeirasEstados })))
 const Estudo = lazy(() => import('./estudo/Estudo').then((m) => ({ default: m.Estudo })))
 const Diario = lazy(() => import('./diario/Diario').then((m) => ({ default: m.Diario })))
 const Sobre = lazy(() => import('./components/Sobre').then((m) => ({ default: m.Sobre })))
@@ -59,6 +60,17 @@ const TIPOS_BANDEIRA: TipoSessao[] = ['bandeira-pais', 'pais-bandeira']
 const TIPOS_CAPITAL: TipoSessao[] = ['capital-pais', 'pais-capital']
 
 // Países: quizzes de mapa. Estados: quiz de estados por país. Domínio: cidades, liberadas pelos estados.
+// Aba de bandeiras: países (grupos de região) ou estados, províncias e regiões.
+const seletorBandeiras = (ativo: 'paises' | 'estados', mudar: (t: Tela) => void) => (
+  <div className="seletor-modo">
+    <button type="button" aria-pressed={ativo === 'paises'} className={ativo === 'paises' ? 'ativo' : ''} onClick={() => mudar({ tipo: 'bandeiras' })}>
+      {TEXTOS.modoPaises}
+    </button>
+    <button type="button" aria-pressed={ativo === 'estados'} className={ativo === 'estados' ? 'ativo' : ''} onClick={() => mudar({ tipo: 'bandeirasEstados' })}>
+      {TEXTOS.modoEstados}
+    </button>
+  </div>
+)
 const MODOS_MAPAS = ['paises', 'estados', 'dominio'] as const
 
 const PROXIMO_TEMA: Record<Tema, Tema> = { automatico: 'claro', claro: 'escuro', escuro: 'automatico' }
@@ -77,6 +89,7 @@ type Tela =
   | { tipo: 'zerar' }
   | { tipo: 'usuarios' }
   | { tipo: 'bandeiras' | 'capitais'; grupo?: number }
+  | { tipo: 'bandeirasEstados' }
   | { tipo: 'estudo' }
   | { tipo: 'diario' }
   | { tipo: 'estatisticas' }
@@ -421,7 +434,19 @@ function Jogo() {
       )}
 
       {(tela.tipo === 'bandeiras' || tela.tipo === 'capitais') && tela.grupo === undefined && (
-        <GruposRegiao titulo={tela.tipo === 'bandeiras' ? TEXTOS.treinoBandeiras : TEXTOS.treinoCapitais} onVoltar={() => setTela({ tipo: 'treino' })} onEscolher={(grupo) => setTela({ tipo: tela.tipo, grupo })} />
+        <GruposRegiao
+          titulo={tela.tipo === 'bandeiras' ? TEXTOS.treinoBandeiras : TEXTOS.treinoCapitais}
+          onVoltar={() => setTela({ tipo: 'treino' })}
+          onEscolher={(grupo) => setTela({ tipo: tela.tipo, grupo })}
+          topo={tela.tipo === 'bandeiras' ? seletorBandeiras('paises', setTela) : undefined}
+        />
+      )}
+      {tela.tipo === 'bandeirasEstados' && (
+        <>
+          <CabecalhoTela titulo={TEXTOS.treinoBandeiras} onVoltar={() => setTela({ tipo: 'treino' })} />
+          {seletorBandeiras('estados', setTela)}
+          <BandeirasEstados onVoltar={() => setTela({ tipo: 'bandeiras' })} />
+        </>
       )}
       {(tela.tipo === 'bandeiras' || tela.tipo === 'capitais') && tela.grupo !== undefined && (
         <Perguntas

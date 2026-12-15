@@ -385,6 +385,9 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 ## 0.83.1 (2026-12-15)
 - Mapas de continente: o zoom mínimo é o enquadramento inicial (não afasta mais). A altura de polo a polo cabe na tela, a largura pode passar e o jogador arrasta na horizontal. O centro fica no meio dos países do quiz.
 
+## 0.87.0 (2026-12-15)
+- Aba de Bandeiras ganha o seletor Países | Estados. Em Estados, o quiz junta bandeiras de estados, províncias e regiões (Canadá e Itália); a opção errada é sempre do mesmo país.
+
 ## 0.86.0 (2026-12-15)
 - Mapas: o modo treino virou Países. Os quizzes ficam com o nome do grupo + países (Mundo, Europa, África, Ásia, Oceania). As Américas viraram dois quizzes: América do Norte e Central, e América do Sul e Caribe.
 - Novo modo Estados (entre Países e Domínio): quizzes de estados, territórios e províncias de cada país. Inclui Estados dos EUA.

@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 // Escolha de um dos 7 grupos de região para o treino de bandeiras e capitais (grupos em scripts/build-grupos-regiao.mjs).
 import { CabecalhoTela } from '../components/Cabecalho'
 import GRUPO_DE from '../data/gruposRegiao.json'
@@ -9,10 +10,11 @@ export function paisesDoGrupo(grupo: number): Pais[] {
   return PAISES.filter((p) => (GRUPO_DE as Record<string, number>)[p.alpha2] === grupo)
 }
 
-export function GruposRegiao({ titulo, onVoltar, onEscolher }: { titulo: string; onVoltar: () => void; onEscolher: (grupo: number) => void }) {
+export function GruposRegiao({ titulo, onVoltar, onEscolher, topo }: { titulo: string; onVoltar: () => void; onEscolher: (grupo: number) => void; topo?: ReactNode }) {
   return (
     <section className="perg">
       <CabecalhoTela titulo={titulo} icone="🏳️" onVoltar={onVoltar} />
+      {topo}
       <div className="lista-botoes">
         {TEXTOS.gruposRegiao.map((nome, i) => (
           <button key={nome} type="button" onClick={() => onEscolher(i + 1)}>

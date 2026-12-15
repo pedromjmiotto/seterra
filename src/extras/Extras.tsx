@@ -4,6 +4,8 @@ import { useState } from 'react'
 import { useVoltaNivel } from '../components/voltaAndroid'
 import { CabecalhoTela } from '../components/Cabecalho'
 import { VoltarTopo } from '../components/VoltarTopo'
+import BANDEIRAS_ESTADOS from '../data/bandeirasEstados.json'
+import BANDEIRAS_REG from '../data/bandeirasRegioes.json'
 import FICHAS from '../data/fichasPaises.json'
 import FISICA from '../data/fisica.json'
 import PONTOS from '../data/pontos.json'
@@ -65,6 +67,11 @@ interface Pergunta {
   imagem?: string
 }
 
+const IMAGENS = import.meta.glob<string>('../assets/bandeiras-estados/*.png', { eager: true, query: '?url', import: 'default' })
+const IMAGENS_REG = import.meta.glob<string>('../assets/bandeiras-regioes/*.png', { eager: true, query: '?url', import: 'default' })
+const ESTADOS = BANDEIRAS_ESTADOS as Record<string, { pt: string; en: string; es: string }>
+// Bandeiras de estados, províncias e regiões: quiz à parte, aberto pela aba de bandeiras.
+type TipoEscolha = Exclude<Tipo, (typeof PROPRIOS)[number]> | 'bandeirasEstados'
 const pais = (a: string): Opcao => ({ id: a, rotulo: nome(a) })
 
 // Moedas e idiomas de cada país (códigos da fonte), com o nome no idioma do app (CLDR).
@@ -95,7 +102,7 @@ function quatro(certa: Opcao, todas: Opcao[], tambemCertas: Opcao[] = []): Opcao
 // Lugares com forma no mapa: rios e relevo do projeto, e lagos, ilhas etc. do Natural Earth.
 const LUGARES = { rios: RIOS, montanhas: FISICA.montanhas, desertos: FISICA.desertos, mares: FISICA.mares, ...LUGARES_NE, ilhasGregas: ILHAS_GREGAS } as unknown as Record<string, { id: string; pt: string; en: string; es: string; geometry: Item['geometry'] }[]>
 
-function montar(tipo: Exclude<Tipo, (typeof PROPRIOS)[number]>, formas: Map<string, Item>): Pergunta[] {
+function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[] {
   const T = TEXTOS.extras
   if (tipo in LUGARES) {
     const itens = LUGARES[tipo].map((x) => ({ id: x.id, rotulo: x[IDIOMA], lugar: { type: 'Feature', id: x.id, properties: { name: x[IDIOMA] }, geometry: x.geometry } as unknown as Item }))
@@ -238,6 +245,14 @@ function montar(tipo: Exclude<Tipo, (typeof PROPRIOS)[number]>, formas: Map<stri
       .slice(0, RODADA)
       .map((p) => ({ texto: T.ondeFica(p[IDIOMA]), opcoes: quatro(pais(p.pais), doContinente(POR_CODIGO.get(p.pais)!.continente).map(pais)), certo: p.pais }))
   }
+  if (tipo === 'bandeirasEstados') {
+    // A opção errada é do mesmo país: estado contra estado, região contra região.
+    const todos = [
+      ...Object.entries(ESTADOS).map(([id, e]) => ({ id, pais: id.slice(0, 2), rotulo: e[IDIOMA], imagem: IMAGENS[`../assets/bandeiras-estados/${id}.png`] })),
+      ...BANDEIRAS_REG.map((x) => ({ id: x.id, pais: x.pais, rotulo: x[IDIOMA], imagem: IMAGENS_REG[`../assets/bandeiras-regioes/${x.id}.png`] })),
+    ]
+    return embaralhar(todos).slice(0, RODADA).map((e) => ({ texto: T.qualEstado, opcoes: quatro(e, todos.filter((x) => x.pais === e.pais)), certo: e.id, imagem: e.imagem }))
+  }
   const elegiveis = PAISES.filter((p) => (tipo === 'vizinhos' ? VIZINHOS[p.alpha2].length : tipo === 'maior' ? ficha[p.alpha2]?.populacao : formas.has(p.alpha2)))
   const pares = new Set<string>()
   return embaralhar(elegiveis)
@@ -301,7 +316,7 @@ function Localizador({ alvo, formas }: { alvo: string; formas: Map<string, Item>
   )
 }
 
-function Escolhas({ tipo, formas, onSair }: { tipo: Exclude<Tipo, (typeof PROPRIOS)[number]>; formas: Map<string, Item>; onSair: () => void }) {
+function Escolhas({ tipo, formas, onSair }: { tipo: TipoEscolha; formas: Map<string, Item>; onSair: () => void }) {
   const [rodada, setRodada] = useState(() => montar(tipo, formas))
   const [i, setI] = useState(0)
   const [acertos, setAcertos] = useState(0)
@@ -507,6 +522,11 @@ function Membros({ titulo, certo, formas, onSair }: { titulo: string; certo: (a:
       )}
     </section>
   )
+}
+
+// Quiz de bandeiras de estados e regiões: a aba de bandeiras abre aqui.
+export function BandeirasEstados({ onVoltar }: { onVoltar: () => void }) {
+  return <Escolhas tipo='bandeirasEstados' formas={new Map()} onSair={onVoltar} />
 }
 
 export function Extras({ paises, onVoltar }: { paises: Item[]; onVoltar: () => void }) {
