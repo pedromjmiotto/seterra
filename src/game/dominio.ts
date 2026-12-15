@@ -156,6 +156,14 @@ export function cidadesLiberadas(pais: string, ids: string[]): Set<string> {
   return new Set(gruposDe(pais).flatMap((g, i) => (passou(progressoEstados(pais, i)) ? g : [])))
 }
 
+// País com alguma cidade liberada (sem carregar o contorno): um estado só, ou 80% no quiz do país ou de um grupo.
+export function paisLiberado(pais: string): boolean {
+  const p = (PARTES as Partes)[pais]
+  if (!p) return false
+  if (!p.estados) return true
+  return passou(progressoEstados(pais)) || gruposDe(pais).some((_, i) => passou(progressoEstados(pais, i)))
+}
+
 // Quiz do país: vale o melhor entre o quiz inteiro e a soma dos grupos, cada um com o peso do seu tamanho.
 function feitoQuiz(quiz: string, modo: string, pesos: number[]): number {
   const total = pesos.reduce((s, n) => s + n, 0)

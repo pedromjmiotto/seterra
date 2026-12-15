@@ -16,7 +16,7 @@ import { SIGLAS_EUA } from '../data/siglasEua'
 import { nomeDoPais } from '../data/nomesPaises'
 import { nomeEstadoAmerica } from '../data/nomesEstadosAmerica'
 import { ClickGame } from '../game/ClickGame'
-import { aliasesCidades, aliasesSemTipo, corDominio, dominioEstado, lerProgresso, fracao, opcoesNivel, porcento, registrarProgresso, faltamParaLiberar, medalha, chaveModo, chaveGrupo, gruposDe, cidadesLiberadas, fracaoGrupo, fracaoNoGrupo, progressoEstados, fracaoPais } from '../game/dominio'
+import { aliasesCidades, aliasesSemTipo, corDominio, dominioEstado, lerProgresso, fracao, opcoesNivel, porcento, registrarProgresso, faltamParaLiberar, medalha, chaveModo, chaveGrupo, gruposDe, cidadesLiberadas, fracaoGrupo, fracaoNoGrupo, progressoEstados, fracaoPais, paisLiberado } from '../game/dominio'
 import { registrarResposta } from '../game/leitner'
 import { apagarDadosPais } from '../game/apagarPais'
 import { ApagarDados } from './ApagarDados'
@@ -211,7 +211,12 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
     const clicaveis = paises.filter((f) => daRegiao.includes(f.id))
     const cores: Record<string, string> = {}
     for (const f of clicaveis) cores[f.id] = corDominio(fracaoPais(f.id, soCidades))
-    const abrir = (pais: string) => setTela(soCidades ? { t: 'cidades', pais } : { t: 'pais', pais })
+    // No modo cidades, país sem nenhuma cidade liberada fica bloqueado: não abre e vai para o fim da lista.
+    const liberado = (a: string) => !soCidades || paisLiberado(a)
+    const abrir = (pais: string) => {
+      if (liberado(pais)) setTela(soCidades ? { t: 'cidades', pais } : { t: 'pais', pais })
+    }
+    const ordenados = [...paisesOrdenados].sort((a, b) => Number(liberado(b)) - Number(liberado(a)))
     const ultimo = localStorage.getItem(chaveUltimo)
     return (
       <section className="dominio">
@@ -219,15 +224,16 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
         <p>{TEXTOS.dominioInstrucaoPais}</p>
         {regiao === 'Europa' && <p className="dominio-aviso">{TEXTOS.avisoTerritorios}</p>}
         <GeoMap features={clicaveis} contexto={paises.filter((f) => !clicaveis.includes(f))} enquadramento="continente" faixaLat={regiao === 'Europa' ? FAIXA_EUROPA : MAPA_INTEIRO} cores={cores} onClique={abrir} />
-        {ultimo && daRegiao.includes(ultimo) && (
+        {ultimo && daRegiao.includes(ultimo) && liberado(ultimo) && (
           <button type="button" onClick={() => abrir(ultimo)}>
             {TEXTOS.continuarPais(nomePais(ultimo))}
           </button>
         )}
         {filtro}
         <div className="grade-opcoes grade-paises">
-          {paisesOrdenados.filter((a) => !soFalta || fracaoPais(a, soCidades) < 1).map((a) => (
-            <button key={a} type="button" onClick={() => abrir(a)}>
+          {ordenados.filter((a) => !soFalta || fracaoPais(a, soCidades) < 1).map((a) => (
+            <button key={a} type="button" disabled={!liberado(a)} onClick={() => abrir(a)}>
+              {!liberado(a) && '🔒 '}
               {nomePais(a)} <small>— {porcento(fracaoPais(a, soCidades))}</small>
             </button>
           ))}
@@ -345,7 +351,8 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
     const abertas = liberadas(pais)
     const aberta = (id: string) => (id === idPequenas(pais) ? juntas.some((j) => abertas.has(j)) : abertas.has(id))
     for (const e of comCidades) cores[e.id] = corDominio(dominioEstado(alvo(e.id)))
-    const listadas = [...comCidades.filter((e) => !juntas.includes(e.id)).map((e) => e.id), ...(juntas.length ? [idPequenas(pais)] : [])]
+    // Desbloqueadas primeiro; dentro de cada grupo, a ordem do alfabeto.
+    const listadas = [...comCidades.filter((e) => !juntas.includes(e.id)).map((e) => e.id), ...(juntas.length ? [idPequenas(pais)] : [])].sort((a, b) => Number(aberta(b)) - Number(aberta(a)))
     const itens = doPais.filter((e) => e.estado.cidades.length > 0).map((e) => comNome(e.item))
     const semCidades = doPais.filter((e) => e.estado.cidades.length === 0).map((e) => nomeDe(e.estado.id))
     return (

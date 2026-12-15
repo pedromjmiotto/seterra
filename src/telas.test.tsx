@@ -121,12 +121,23 @@ describe('telas', { timeout: 30_000 }, () => {
     await act(async () => tela.querySelector<HTMLButtonElement>('.jogo-voltar')!.click())
     await ativarComplexo()
     for (const t of ['Modo treino', 'Mapas', 'Modo domínio']) await tocar(t)
-    await tocar('Domínio América')
+    // Sem nenhum país com 80%, a América está bloqueada.
+    expect(botao('Domínio América')!.disabled).toBe(true)
+    localStorage.setItem('seterra:dominio:estados:US:0', JSON.stringify({ acertos: 40, total: 50 }))
+    await ativarComplexo()
+    for (const t of ['Modo treino', 'Mapas', 'Modo domínio', 'Domínio América']) await tocar(t)
+    // Os EUA estão liberados e vão para o topo; o Brasil segue com cadeado.
+    await vi.waitFor(async () => {
+      await act(async () => {})
+      expect(tela.querySelector('.grade-paises button')).toBeTruthy()
+    }, 10_000)
+    expect(tela.querySelector('.grade-paises button')!.textContent).toContain('Estados Unidos')
+    expect([...tela.querySelectorAll<HTMLButtonElement>('.grade-paises button')].find((b) => b.textContent!.includes('Brasil'))!.disabled).toBe(true)
     await tocar('Estados Unidos')
     await ver('Quiz das cidades')
-    expect([...tela.querySelectorAll<HTMLButtonElement>('.lista-botoes button')].find((b) => b.textContent!.includes('Califórnia'))!.disabled).toBe(true)
+    // Com os EUA liberados, as cidades de todos os estados estão abertas.
+    expect([...tela.querySelectorAll<HTMLButtonElement>('.lista-botoes button')].find((b) => b.textContent!.includes('Califórnia'))!.disabled).toBe(false)
     await act(async () => tela.querySelector<HTMLButtonElement>('.voltar-topo')!.click())
-    localStorage.setItem('seterra:dominio:estados:US:0', JSON.stringify({ acertos: 40, total: 50 }))
     for (const t of ['Estados Unidos', 'Califórnia', 'Top 5', 'Digitar']) await tocar(t)
     await ver('0/5')
   })

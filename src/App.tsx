@@ -36,7 +36,7 @@ import { nomeDoPais } from './data/nomesPaises'
 import NOMES_AMERICA from './data/estadosAmericaPaises.json'
 import countries from 'i18n-iso-countries'
 import { divisao } from './dominio/divisoes'
-import { dominioRegiao, porcento } from './game/dominio'
+import { dominioRegiao, paisLiberado, porcento } from './game/dominio'
 import { podeSair } from './components/voltaAndroid'
 import { registrarPartida } from './game/estatisticas'
 import { CabecalhoTela } from './components/Cabecalho'
@@ -155,10 +155,12 @@ function tituloEstatistica(id: string, idioma: Idioma): string {
   return `${tipo === 'capitais' ? TEXTOS.quizCapitais(d) : TEXTOS.quizEstados(d)} · ${nomeDoPais(lugar, lugar === 'US' ? 'Estados Unidos' : ((NOMES_AMERICA as Record<string, string>)[lugar] ?? lugar), idioma)}`
 }
 
+const paisesDoContinente = (continente: string): string[] =>
+  (CONTINENTES.find((c) => c.nome === continente)?.quiz.itens ?? []).filter((a) => a in NOMES_AMERICA || a === 'US')
+
 // Nome do botão com a porcentagem de domínio da região.
 function comDominio(nome: string, continente: string, cidades: boolean): string {
-  const paises = CONTINENTES.find((c) => c.nome === continente)?.quiz.itens ?? []
-  return `${nome} — ${porcento(dominioRegiao(paises.filter((a) => a in NOMES_AMERICA || a === 'US'), cidades))}`
+  return `${nome} — ${porcento(dominioRegiao(paisesDoContinente(continente), cidades))}`
 }
 
 const CORES_MAPA: Config['corMapa'][] = ['padrao', 'bege', 'cinza']
@@ -247,8 +249,9 @@ function Jogo() {
   const nomeTema: Record<Tema, string> = { automatico: TEXTOS.temaAutomatico, claro: TEXTOS.temaClaro, escuro: TEXTOS.temaEscuro }
 
   const abrir = (quizId: string, pai: Tela) => setTela({ tipo: 'modo', quizId, pai })
-  const botao = (rotulo: string, aoClicar: () => void, icone?: ReactNode, descricao?: string) => (
-    <button key={rotulo} type="button" onClick={aoClicar}>
+  const botao = (rotulo: string, aoClicar: () => void, icone?: ReactNode, descricao?: string, bloqueado = false) => (
+    <button key={rotulo} type="button" onClick={aoClicar} disabled={bloqueado}>
+      {bloqueado && '🔒 '}
       {icone && <span className="icone-tile" aria-hidden="true">{icone}</span>}
       {descricao ? <span className="botao-texto">{rotulo}<small>{descricao}</small></span> : rotulo}
     </button>
@@ -407,11 +410,12 @@ function Jogo() {
             </div>
           ) : (
             <div className="lista-botoes">
-              {botao(comDominio(TEXTOS.dominioAmerica, 'Américas', true), () => setTela({ tipo: 'dominioAmerica', regiao: 'Américas', modo: 'cidades' }), '🌎')}
-              {botao(comDominio(TEXTOS.dominioEuropa, 'Europa', true), () => setTela({ tipo: 'dominioAmerica', regiao: 'Europa', modo: 'cidades' }), '🌍')}
-              {botao(comDominio(TEXTOS.dominioAfrica, 'África', true), () => setTela({ tipo: 'dominioAmerica', regiao: 'África', modo: 'cidades' }), '🌍')}
-              {botao(comDominio(TEXTOS.dominioAsia, 'Ásia', true), () => setTela({ tipo: 'dominioAmerica', regiao: 'Ásia', modo: 'cidades' }), '🌏')}
-              {botao(comDominio(TEXTOS.dominioOceania, 'Oceania', true), () => setTela({ tipo: 'dominioAmerica', regiao: 'Oceania', modo: 'cidades' }), '🌏')}
+              {/* Continente bloqueado enquanto nenhum país dele tiver cidades liberadas. */}
+              {botao(comDominio(TEXTOS.dominioAmerica, 'Américas', true), () => setTela({ tipo: 'dominioAmerica', regiao: 'Américas', modo: 'cidades' }), '🌎', undefined, !paisesDoContinente('Américas').some((a) => paisLiberado(a)))}
+              {botao(comDominio(TEXTOS.dominioEuropa, 'Europa', true), () => setTela({ tipo: 'dominioAmerica', regiao: 'Europa', modo: 'cidades' }), '🌍', undefined, !paisesDoContinente('Europa').some((a) => paisLiberado(a)))}
+              {botao(comDominio(TEXTOS.dominioAfrica, 'África', true), () => setTela({ tipo: 'dominioAmerica', regiao: 'África', modo: 'cidades' }), '🌍', undefined, !paisesDoContinente('África').some((a) => paisLiberado(a)))}
+              {botao(comDominio(TEXTOS.dominioAsia, 'Ásia', true), () => setTela({ tipo: 'dominioAmerica', regiao: 'Ásia', modo: 'cidades' }), '🌏', undefined, !paisesDoContinente('Ásia').some((a) => paisLiberado(a)))}
+              {botao(comDominio(TEXTOS.dominioOceania, 'Oceania', true), () => setTela({ tipo: 'dominioAmerica', regiao: 'Oceania', modo: 'cidades' }), '🌏', undefined, !paisesDoContinente('Oceania').some((a) => paisLiberado(a)))}
             </div>
           )}
         </>
