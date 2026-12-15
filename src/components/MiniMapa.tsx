@@ -8,13 +8,10 @@ export const MiniMapa = memo(function MiniMapa({ paises, pais }: { paises: Item[
   const caminho = geoPath(geoNaturalEarth1().fitSize([120, 62], { type: 'Sphere' })).digits(1)
   const alvo = paises.find((f) => f.id === pais)
   if (!alvo) return null
-  const [x, y] = caminho.centroid(alvo)
   return (
     <svg className="mini-mapa" viewBox="0 0 120 62" aria-hidden="true">
       <path className="mini-terra" d={paises.map((f) => caminho(f) ?? '').join('')} />
       <path className="mini-pais" d={caminho(alvo) ?? ''} />
-      {/* Círculo em volta: país pequeno não se veria só pela cor. */}
-      <circle className="mini-marca" cx={x} cy={y} r="5" />
     </svg>
   )
 })

@@ -49,7 +49,6 @@
   font-style: italic;
 }
 
-.bussola,
 .coordenadas {
   position: absolute;
   left: 8px;
@@ -63,20 +62,11 @@
   pointer-events: none;
 }
 
-.bussola {
-  top: 8px;
-  opacity: 0.75;
-}
-
 .coordenadas {
   top: 46px;
 }
 
 /* No jogo o botão de voltar ocupa o canto de cima. */
-.geomap.tela-cheia .bussola {
-  top: 44px;
-}
-
 /* Alvo de clique invisível: só para tocar em país pequeno. Não ganha a cor da resposta;
    só aparece piscando, senão um microestado revelado não seria achado. */
 .alvo {

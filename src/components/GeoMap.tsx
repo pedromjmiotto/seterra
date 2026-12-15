@@ -699,7 +699,6 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
         </g>
       </svg>
       <div ref={escalaRef} className="escala-mapa" aria-hidden="true" hidden />
-      <div className="bussola" aria-hidden="true">▲<br />N</div>
       {ponto && <output className="coordenadas">{ponto}</output>}
       {dica && (
         <button type="button" className="dica-zoom" onClick={fecharDica}>

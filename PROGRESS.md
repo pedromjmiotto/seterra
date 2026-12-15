@@ -373,3 +373,6 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 
 ## 0.82.0 (2026-12-14)
 - Design, bloco 3: ícones SVG no lugar dos emojis da tela inicial, Treino e quizzes; descrições em 16 px; rótulos do topo em branco.
+
+## 0.82.1 (2026-12-14)
+- Correção na tela de mapa: a seta de voltar fica visível, a bússola saiu, a escala e a dica foram para o topo, e o mini-mapa perdeu o anel em volta do país.
