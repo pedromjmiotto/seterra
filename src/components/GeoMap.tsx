@@ -260,6 +260,8 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
     }
   }, [realista, projecao, area])
   const inicialRef = useRef(zoomIdentity)
+// Continente no zoom mínimo: só arrasta na horizontal (o mar em cima e embaixo não aparece).
+const travarVertical = useRef(false)
   // Bolinha já respondida que foi tocada: o nome dela aparece mesmo com o mapa cheio.
   const [tocado, setTocado] = useState<string>()
   const escalaRef = useRef<HTMLDivElement>(null)
@@ -418,6 +420,10 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
         }
       })
       .on('zoom', (e) => {
+        if (travarVertical.current && e.sourceEvent && e.transform.k <= inicialRef.current.k + 1e-9 && e.transform.y !== inicialRef.current.y) {
+          select(svgRef.current!).call(zoomRef.current!.transform, zoomIdentity.translate(e.transform.x, inicialRef.current.y).scale(e.transform.k))
+          return
+        }
         // Sem re-render do React. Gestos chegam mais rápido que a tela: aplica só o último, uma vez por quadro.
         // Enquadramento feito pelo código também gera 'zoom' (sem sourceEvent): não conta como arraste.
         if (e.sourceEvent) arrastou.current = true
@@ -498,6 +504,7 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
           ? limites
           : [[-LARGURA, -ALTURA], [2 * LARGURA, 2 * ALTURA]],
     )
+    travarVertical.current = enquadramento === 'continente'
     if (enquadramento === 'continente') {
       // Zoom inicial centrado no quiz; o limite de afastamento continua sendo a área do quiz.
       // Celular em pé: abre com o continente inteiro na largura; aproximado, cortava os lados (ex.: Indonésia).
