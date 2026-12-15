@@ -98,7 +98,7 @@ describe('telas', { timeout: 30_000 }, () => {
     await ativarComplexo()
     for (const t of ['Modo treino', 'Mapas']) await tocar(t)
     const nomes = [...tela.querySelectorAll('.lista-botoes button')].map((b) => b.lastChild!.textContent)
-    expect(nomes).toEqual(['Mundo', 'Américas', 'Europa', 'África', 'Ásia', 'Oceania', 'Estados dos EUA', 'Ártico', 'Antártida'])
+    expect(nomes).toEqual(['Mundo', 'Américas', 'Europa', 'África', 'Ásia', 'Oceania', 'Estados dos EUA'])
   })
 
   it('no modo simples, esconde estados, domínio e extras', async () => {
