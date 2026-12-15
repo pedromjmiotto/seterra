@@ -46,8 +46,6 @@ export function TypeGame(props: TypeGameProps) {
   const [estado, setEstado] = useState<EstadoDigitar>(() => iniciarDigitar(itens, aliases))
   const [texto, setTexto] = useState('')
   const [mensagem, setMensagem] = useState('')
-  // Países já dicados: a dica usada tira o fator de pontos.
-  const [dicados, setDicados] = useState<string[]>([])
   const [inicio, setInicio] = useState(() => Date.now())
   const [fim, setFim] = useState<number | null>(null)
   const [agora, setAgora] = useState(() => Date.now())
@@ -138,13 +136,6 @@ export function TypeGame(props: TypeGameProps) {
             autoComplete="off"
             aria-label={TEXTOS.campoNome}
           />
-          <button type="button" disabled={!faltantes(estado).some((i) => !dicados.includes(i))} onClick={() => {
-            const id = faltantes(estado).find((i) => !dicados.includes(i))!
-            setDicados([...dicados, id])
-            setMensagem(TEXTOS.dicaLetra(nomes.get(id)![0].toLocaleUpperCase()))
-          }}>
-            {TEXTOS.dicaLetraBotao}
-          </button>
           <button type="submit">{TEXTOS.enviar}</button>
           <button type="button" onClick={clicarDesistir}>
             {TEXTOS.desistir}
@@ -177,7 +168,7 @@ export function TypeGame(props: TypeGameProps) {
 
       {concluido(estado) && (
         <p className="digitar-fim">
-          {TEXTOS.concluidoEm} {formatarTempo(tempo)}. {TEXTOS.pontos}: {pontuar(estado.encontrados.length, dificuldade, dicados.length > 0)} · {TEXTOS.pontosFator(Math.round(fatorPontos(dificuldade, dicados.length > 0) * 100))}
+          {TEXTOS.concluidoEm} {formatarTempo(tempo)}. {TEXTOS.pontos}: {pontuar(estado.encontrados.length, dificuldade)} · {TEXTOS.pontosFator(Math.round(fatorPontos(dificuldade) * 100))}
         </p>
       )}
 

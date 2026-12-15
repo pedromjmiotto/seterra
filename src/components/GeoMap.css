@@ -347,21 +347,6 @@ html:not([data-tema='escuro']) .regiao:not(.ponto, .alvo, [class*='estado-']) {
 }
 
 /* Dica de gestos, mostrada na primeira vez que um mapa aparece; some ao tocar. */
-.dica-zoom {
-  position: absolute;
-  left: 8px;
-  bottom: 8px;
-  z-index: 3;
-  max-width: 70%;
-  padding: 6px 10px;
-  font-size: 13px;
-  color: #ffffff;
-  background: rgb(0 0 0 / 0.7);
-  border: 0;
-  border-radius: 8px;
-  min-height: 0;
-  min-width: 0;
-}
 
 /* Rios e lagos (desligados por padrão): traço fino em qualquer zoom, sem toque. */
 .rio {
@@ -389,9 +374,6 @@ html:not([data-tema='escuro']) .regiao:not(.ponto, .alvo, [class*='estado-']) {
   pointer-events: none;
 }
 
-.escala-mapa + .dica-zoom {
-  bottom: 32px;
-}
 
 /* Fora do jogo os botões ficam embaixo do mapa: a escala sobe junto. */
 .geomap:not(.tela-cheia) .escala-mapa {

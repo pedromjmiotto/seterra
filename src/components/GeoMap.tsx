@@ -1,5 +1,5 @@
 import { memo, useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
-import { geoDistance, geoPath } from 'd3-geo'
+import { geoBounds, geoDistance, geoPath } from 'd3-geo'
 import { pointer, select } from 'd3-selection'
 import { zoom, zoomIdentity, zoomTransform, type ZoomBehavior } from 'd3-zoom'
 import type { Item } from '../data/geo'
@@ -9,7 +9,6 @@ import { geometriasLeves } from './mapaLeve'
 import { gerarRelevo, type Relevo } from './relevo'
 import { arrumarRotulos, pontosSob } from './rotulos'
 import { tonsVizinhos } from './tons'
-import { salvar } from '../game/salvar'
 import './GeoMap.css'
 
 // 'parcial': acertou depois de errar. 'piscar': alvo revelado após 3 erros, pisca até ser clicado.
@@ -54,8 +53,6 @@ interface GeoMapProps {
   mostrarErro?: string
   // `sob`: pontos cobertos pelo ponto tocado.
   onClique?: (id: string, sob?: string[]) => void
-  // Alvo do quiz: o botão de centralizar leva o mapa até ele, sem mostrar o nome.
-  centralizarEm?: string
   // Modo estudo: mostra a latitude e a longitude do ponto tocado.
   coordenadas?: boolean
   // Posição do usuário [lon, lat], desenhada como ponto azul (modo estudo).
@@ -76,7 +73,20 @@ const ZOOM_INICIAL_CONTINENTE = 1.5
 // Ilhas menores que isto (em pixels do mapa) ganham um círculo de toque transparente, para o dedo acertar.
 const LIMITE_PEQUENA = 20
 
-function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PONTOS, contorno = SEM_ITENS, contexto = SEM_ITENS, estados = {}, cores, dificuldade = 'fronteiras', telaCheia = false, mostrarNome, mostrarErro, onClique, centralizarEm, coordenadas, nomes, posicao }: GeoMapProps) {
+// Faixa de latitude do quiz: do polo sul (a Antártida fica reta lá embaixo) se o quiz chega perto dele, senão a menor latitude do quiz; até um pouco acima da maior.
+function faixaDosItens(features: Item[]): [number, number] | undefined {
+  let sul = 90
+  let norte = -90
+  for (const f of features) {
+    const [[, a], [, b]] = geoBounds(f)
+    sul = Math.min(sul, a)
+    norte = Math.max(norte, b)
+  }
+  if (!Number.isFinite(sul) || !Number.isFinite(norte)) return undefined
+  return [sul < -50 ? -90 : Math.floor(sul) - 2, Math.min(90, Math.ceil(norte) + 1)]
+}
+
+function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PONTOS, contorno = SEM_ITENS, contexto = SEM_ITENS, estados = {}, cores, dificuldade = 'fronteiras', telaCheia = false, mostrarNome, mostrarErro, onClique, coordenadas, nomes, posicao }: GeoMapProps) {
   const svgRef = useRef<SVGSVGElement>(null)
   const gRef = useRef<SVGGElement>(null)
   const zoomRef = useRef<ZoomBehavior<SVGSVGElement, unknown> | null>(null)
@@ -89,7 +99,7 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
   // Lido ao montar, como o mapa realista.
   const lupa = document.documentElement.dataset.lupa === 'sim'
   // Caminhos calculados uma vez por dado; o zoom não recalcula nada.
-  const { faixa, regioes, alvos, pontosXY, faixaV, foco, contornoPath, contextoPath, desenho, quadros, caixaPontos, periodo, limites, vbW, vbH, projecao, area, escala } = useMemo(() => {
+  const { faixa, larguraQuiz, regioes, alvos, pontosXY, faixaV, foco, contornoPath, contextoPath, desenho, quadros, caixaPontos, periodo, limites, vbW, vbH, projecao, area, escala } = useMemo(() => {
     const { projecao, quadros = [], vbW, vbH, periodo, limites } = enquadrarMapa(features, enquadramento, contorno, centro)
     const caminho = geoPath(projecao)
     const caminhos = new Map(quadros.map((q) => [q.id, geoPath(q.projecao)]))
@@ -157,27 +167,31 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
     // Faixa de latitude: o zoom inicial mostra essa altura na tela (medida no efeito de zoom).
     let faixaV: { span: number } | undefined
     let foco: [number, number] = [vbW / 2, vbH / 2]
-    if (enquadramento === 'continente' && faixaLat && faixaLat[1] - faixaLat[0] >= 180) {
+    const faixa = faixaLat ?? (enquadramento === 'continente' ? faixaDosItens(features) : undefined)
+    if (enquadramento === 'continente' && faixa && faixa[1] - faixa[0] >= 180) {
       // Faixa inteira: abre mostrando o desenho todo, sem zoom nem deslocamento (span infinito dá k = 1).
       faixaV = { span: Infinity }
-    } else if (enquadramento === 'continente' && faixaLat) {
+    } else if (enquadramento === 'continente' && faixa) {
       // A projeção já gira pela longitude do meio do quiz (com ou sem centro definido).
       const lon = -(projecao as { rotate(): number[] }).rotate()[0]
-      const y0 = projecao([lon, faixaLat[0]])![1]
-      const y1 = projecao([lon, faixaLat[1]])![1]
+      const y0 = projecao([lon, faixa[0]])![1]
+      const y1 = projecao([lon, faixa[1]])![1]
       faixaV = { span: Math.abs(y1 - y0) }
-      foco = projecao([lon, (faixaLat[0] + faixaLat[1]) / 2])!
+      foco = projecao([lon, (faixa[0] + faixa[1]) / 2])!
     }
     // Mapa que abre aproximado (continente) precisa de menos aumento: mede pela altura que aparece na tela.
     const escala = faixaV && Number.isFinite(faixaV.span) ? Math.min(1.4, faixaV.span / 600) : 1
     // Faixa horizontal ocupada por uma volta do desenho: as cópias fora da tela não são mostradas.
     const [[fx0], [fx1]] = caminho.bounds({ type: 'FeatureCollection', features: [...features, ...contexto] })
+    // Largura só dos países do quiz: o zoom inicial precisa caber nela, sem cortar os lados.
+    const [[qx0], [qx1]] = caminho.bounds({ type: 'FeatureCollection', features })
     const area = caminho.bounds({ type: 'FeatureCollection', features: [...features, ...contexto, ...contorno] })
     return {
       escala,
       projecao,
       area,
       faixa: [fx0, fx1] as [number, number],
+      larguraQuiz: qx1 - qx0,
       // Os aumentados pela lupa vão por último, para ficarem por cima dos vizinhos.
       regioes: features.map((f) => {
         const caminhoDe = desenho(f.id)
@@ -251,11 +265,6 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
   const escalaRef = useRef<HTMLDivElement>(null)
   const [ponto, setPonto] = useState<string>()
   const projecaoRef = useRef(projecao)
-  const [dica, setDica] = useState(() => !localStorage.getItem('seterra:dicaZoom'))
-  const fecharDica = useCallback(() => {
-    setDica(false)
-    salvar('seterra:dicaZoom', '1')
-  }, [])
   // Mapa com contornos leves já abre neles: os detalhados só são calculados se a pessoa aproximar.
   const temLeve = enquadramento === 'mundo' || features.some((f) => f.leve)
   const [leve, setLeve] = useState(temLeve)
@@ -459,7 +468,6 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
         if (zoomTransform(no).k > 1.5) svg.call(comportamento.transform, inicialRef.current)
         else aproximarEm([x, y], 2)
         ultimo = { t: 0, x: 0, y: 0 }
-        if (dica) fecharDica()
       } else {
         ultimo = { t: agora, x, y }
       }
@@ -499,7 +507,9 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
         // Tela medida: com o desenho em "caber" (meet), a altura visível em unidades é altura da tela / escala base.
         const r = svgRef.current.getBoundingClientRect()
         const escala = Math.min(r.width / vbW, r.height / vbH)
-        k = Math.max(1, r.height / (escala * faixaV.span))
+        // 72% da altura: sobra folga em cima (cabeçalho) e embaixo (resposta), para o Canadá e a Antártida não ficarem cobertos.
+        const larguraOk = (r.width * 0.92) / (escala * larguraQuiz)
+        k = Math.max(1, Math.min((r.height * 0.72) / (escala * faixaV.span), larguraOk))
       }
       inicialRef.current = zoomIdentity.translate(vbW / 2, vbH / 2).scale(k).translate(-foco[0], -foco[1])
     } else {
@@ -512,7 +522,7 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
       if (k > 1.8) inicialRef.current = zoomIdentity.translate(vbW / 2, vbH / 2).scale(k).translate(-(x0 + x1) / 2, -(y0 + y1) / 2)
     }
     select(svgRef.current).call(zoomRef.current.transform, inicialRef.current)
-  }, [enquadramento, limites, vbW, vbH, faixaV, foco, caixaPontos, faixa, periodo])
+  }, [enquadramento, limites, vbW, vbH, faixaV, foco, caixaPontos, faixa, larguraQuiz, periodo])
 
   useEffect(() => {
     if (svgRef.current) arrumarRotulos(svgRef.current)
@@ -560,15 +570,6 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
   }
 
   // Botões de zoom: aproximar, afastar e voltar ao enquadramento inicial.
-  function centralizar() {
-    if (!centralizarEm || !svgRef.current || !zoomRef.current) return
-    const f = features.find((x) => x.id === centralizarEm)
-    const q = pontosXY.find((x) => x.id === centralizarEm)
-    const p = f ? desenho(f.id).centroid(maiorParte(f)) : q ? [q.cx, q.cy] : undefined
-    if (!p || !Number.isFinite(p[0])) return
-    select(svgRef.current).call(zoomRef.current.translateTo, p[0], p[1])
-  }
-
   function aproximar(fator?: number) {
     if (!svgRef.current || !zoomRef.current) return
     const svg = select(svgRef.current)
@@ -700,16 +701,10 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
       </svg>
       <div ref={escalaRef} className="escala-mapa" aria-hidden="true" hidden />
       {ponto && <output className="coordenadas">{ponto}</output>}
-      {dica && (
-        <button type="button" className="dica-zoom" onClick={fecharDica}>
-          {TEXTOS.dicaZoom}
-        </button>
-      )}
       <div className="geomap-zoom">
         <button type="button" aria-label={TEXTOS.aproximar} onClick={() => aproximar(1.6)}>+</button>
         <button type="button" aria-label={TEXTOS.afastar} onClick={() => aproximar(1 / 1.6)}>−</button>
         <button type="button" aria-label={TEXTOS.resetarZoom} onClick={() => aproximar()}>⟲</button>
-        {centralizarEm && <button type="button" aria-label={TEXTOS.centralizar} title={TEXTOS.centralizar} onClick={centralizar}>◎</button>}
       </div>
     </div>
   )

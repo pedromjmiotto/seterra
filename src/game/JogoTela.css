@@ -26,15 +26,9 @@
   box-shadow: 0 2px 8px rgb(0 0 0 / 0.18);
 }
 
-/* Escala e dica sobem para o topo: embaixo ficam a resposta e os botões de zoom. */
+/* Escala sobe para o topo: embaixo ficam a resposta e os botões de zoom. */
 .jogo-tela .escala-mapa {
   top: 58px;
-  bottom: auto;
-}
-
-.jogo-tela .dica-zoom,
-.jogo-tela .escala-mapa + .dica-zoom {
-  top: 92px;
   bottom: auto;
 }
 

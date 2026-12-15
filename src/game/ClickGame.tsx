@@ -4,7 +4,6 @@ import type { Item } from '../data/geo'
 import { tocar } from './som'
 import { fracao, porcento } from './dominio'
 import { fatorPontos, pontuar } from './pontos'
-import { PAISES } from '../data/paises'
 import { TEXTOS } from '../textos'
 import { alvoAtual, clicar, concluido, iniciarClicar, itensErrados, progresso, type EstadoClicar } from './clickMode'
 import { useAvisarSaida } from '../components/voltaAndroid'
@@ -32,11 +31,6 @@ interface ClickGameProps {
   tituloQuiz?: string
 }
 
-// Dicas de região por partida (valor de exemplo).
-const DICAS_POR_PARTIDA = 2
-
-// Continente do país alvo; fora dos países (estados, cidades) não há dica de região.
-const continenteDo = (id: string) => PAISES.find((p) => p.alpha2 === id)?.continente
 
 // Tempo do vermelho e do nome de quem foi clicado por engano.
 const DURACAO_PISCAR_MS = 1500
@@ -62,9 +56,6 @@ export function ClickGame(props: ClickGameProps) {
   const [fim, setFim] = useState<number | null>(null)
   const [agora, setAgora] = useState(() => Date.now())
   const [piscando, setPiscando] = useState<string | null>(null)
-  // Dica de região: no máximo DICAS_POR_PARTIDA por partida; a dica mostrada vale só para o alvo em que foi pedida.
-  const [dicasUsadas, setDicasUsadas] = useState(0)
-  const [dicaMostrada, setDicaMostrada] = useState<{ alvo: string; texto: string } | null>(null)
   const timerPiscar = useRef<number | undefined>(undefined)
 
   // Treino só dos erros: não grava resultado.
@@ -177,7 +168,6 @@ export function ClickGame(props: ClickGameProps) {
         dificuldade={dificuldade}
         estados={estados}
         mostrarNome={estado.revelando ? alvo : undefined}
-        centralizarEm={alvo ?? undefined}
         mostrarErro={piscando ?? undefined}
         onClique={clicarMapa}
       />
@@ -185,15 +175,6 @@ export function ClickGame(props: ClickGameProps) {
       {!terminou && alvo && (
         <div className="clicar-alvo" aria-live="polite">
           {nomes.get(alvo)}
-          {continenteDo(alvo) && dicasUsadas < DICAS_POR_PARTIDA && (
-            <button type="button" onClick={() => {
-              setDicasUsadas(dicasUsadas + 1)
-              setDicaMostrada({ alvo, texto: TEXTOS.dicaRegiao(TEXTOS.regioes[continenteDo(alvo)!] ?? continenteDo(alvo)!) })
-            }}>
-              {TEXTOS.dicaRegiaoBotao} ({DICAS_POR_PARTIDA - dicasUsadas})
-            </button>
-          )}
-          {dicaMostrada?.alvo === alvo && <p>{dicaMostrada.texto}</p>}
         </div>
       )}
 
@@ -203,7 +184,7 @@ export function ClickGame(props: ClickGameProps) {
           <p>
             {TEXTOS.tempo}: {formatarTempo(tempo)} · {TEXTOS.erros}: {estado.erros}
           </p>
-          <p>{TEXTOS.pontos}: {pontuar(contar(estado).primeira, dificuldade, dicasUsadas > 0)} · {TEXTOS.pontosFator(Math.round(fatorPontos(dificuldade, dicasUsadas > 0) * 100))}</p>
+          <p>{TEXTOS.pontos}: {pontuar(contar(estado).primeira, dificuldade)} · {TEXTOS.pontosFator(Math.round(fatorPontos(dificuldade) * 100))}</p>
           {limiteMs !== undefined && <p>{concluido(estado) ? TEXTOS.contrarrelogioVenceu : TEXTOS.contrarrelogioPerdeu}</p>}
           <p className="clicar-pontos">{porcento(fracao({ ...contar(estado), acertos: contar(estado).primeira, total: ids.length }))}</p>
           {errados.length === 0 ? (
