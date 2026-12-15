@@ -99,7 +99,7 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
   // Lido ao montar, como o mapa realista.
   const lupa = document.documentElement.dataset.lupa === 'sim'
   // Caminhos calculados uma vez por dado; o zoom não recalcula nada.
-  const { faixa, larguraQuiz, regioes, alvos, pontosXY, faixaV, foco, contornoPath, contextoPath, desenho, quadros, caixaPontos, periodo, limites, vbW, vbH, projecao, area, escala } = useMemo(() => {
+  const { faixa, regioes, alvos, pontosXY, faixaV, foco, contornoPath, contextoPath, desenho, quadros, caixaPontos, periodo, limites, vbW, vbH, projecao, area, escala } = useMemo(() => {
     const { projecao, quadros = [], vbW, vbH, periodo, limites } = enquadrarMapa(features, enquadramento, contorno, centro)
     const caminho = geoPath(projecao)
     const caminhos = new Map(quadros.map((q) => [q.id, geoPath(q.projecao)]))
@@ -165,6 +165,8 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
     }
     // Zoom inicial de continente: com faixa de latitude, abre mostrando só essa faixa (ex.: Europa).
     // Faixa de latitude: o zoom inicial mostra essa altura na tela (medida no efeito de zoom).
+    // Centro horizontal: o meio dos países do quiz.
+    const [[qx0], [qx1]] = caminho.bounds({ type: 'FeatureCollection', features })
     let faixaV: { span: number } | undefined
     let foco: [number, number] = [vbW / 2, vbH / 2]
     const faixa = faixaLat ?? (enquadramento === 'continente' ? faixaDosItens(features) : undefined)
@@ -177,21 +179,19 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
       const y0 = projecao([lon, faixa[0]])![1]
       const y1 = projecao([lon, faixa[1]])![1]
       faixaV = { span: Math.abs(y1 - y0) }
-      foco = projecao([lon, (faixa[0] + faixa[1]) / 2])!
+      // Centro horizontal: o meio dos países do quiz, para as duas pontas (oeste e leste) ficarem nas bordas.
+      foco = [(qx0 + qx1) / 2, projecao([lon, (faixa[0] + faixa[1]) / 2])![1]]
     }
     // Mapa que abre aproximado (continente) precisa de menos aumento: mede pela altura que aparece na tela.
     const escala = faixaV && Number.isFinite(faixaV.span) ? Math.min(1.4, faixaV.span / 600) : 1
     // Faixa horizontal ocupada por uma volta do desenho: as cópias fora da tela não são mostradas.
     const [[fx0], [fx1]] = caminho.bounds({ type: 'FeatureCollection', features: [...features, ...contexto] })
-    // Largura só dos países do quiz: o zoom inicial precisa caber nela, sem cortar os lados.
-    const [[qx0], [qx1]] = caminho.bounds({ type: 'FeatureCollection', features })
     const area = caminho.bounds({ type: 'FeatureCollection', features: [...features, ...contexto, ...contorno] })
     return {
       escala,
       projecao,
       area,
       faixa: [fx0, fx1] as [number, number],
-      larguraQuiz: qx1 - qx0,
       // Os aumentados pela lupa vão por último, para ficarem por cima dos vizinhos.
       regioes: features.map((f) => {
         const caminhoDe = desenho(f.id)
@@ -507,9 +507,8 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
         // Tela medida: com o desenho em "caber" (meet), a altura visível em unidades é altura da tela / escala base.
         const r = svgRef.current.getBoundingClientRect()
         const escala = Math.min(r.width / vbW, r.height / vbH)
-        // 72% da altura: sobra folga em cima (cabeçalho) e embaixo (resposta), para o Canadá e a Antártida não ficarem cobertos.
-        const larguraOk = (r.width * 0.92) / (escala * larguraQuiz)
-        k = Math.max(1, Math.min((r.height * 0.72) / (escala * faixaV.span), larguraOk))
+        // Altura de polo a polo cabe na tela. A largura pode passar: a pessoa move o mapa na horizontal para ver as pontas.
+        k = Math.max(1, (r.height * 0.9) / (escala * faixaV.span))
       }
       inicialRef.current = zoomIdentity.translate(vbW / 2, vbH / 2).scale(k).translate(-foco[0], -foco[1])
     } else {
@@ -521,8 +520,10 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
       const k = Math.min(3, vbW / ((x1 - x0) * 2), vbH / ((y1 - y0) * 2))
       if (k > 1.8) inicialRef.current = zoomIdentity.translate(vbW / 2, vbH / 2).scale(k).translate(-(x0 + x1) / 2, -(y0 + y1) / 2)
     }
+    // O zoom inicial é o mínimo: a pessoa não afasta além do enquadramento do quiz (não aparece mar extra).
+    zoomRef.current.scaleExtent([inicialRef.current.k, 1000])
     select(svgRef.current).call(zoomRef.current.transform, inicialRef.current)
-  }, [enquadramento, limites, vbW, vbH, faixaV, foco, caixaPontos, faixa, larguraQuiz, periodo])
+  }, [enquadramento, limites, vbW, vbH, faixaV, foco, caixaPontos, faixa, periodo])
 
   useEffect(() => {
     if (svgRef.current) arrumarRotulos(svgRef.current)

@@ -381,3 +381,6 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Mapas: tiradas as dicas (região no clicar, primeira letra no digitar, dica de zoom) e o botão de centralizar no alvo; a pontuação não depende mais de dica.
 - Mapas: o zoom inicial de continente mostra o continente inteiro, com o polo sul reto embaixo e pouco acima do ponto mais alto no topo; sem oceano grande em cima e embaixo.
 - Mapas: o anel laranja do mini-mapa e a bússola saíram; a seta de voltar fica visível e a escala fica no topo.
+
+## 0.83.1 (2026-12-15)
+- Mapas de continente: o zoom mínimo é o enquadramento inicial (não afasta mais). A altura de polo a polo cabe na tela, a largura pode passar e o jogador arrasta na horizontal. O centro fica no meio dos países do quiz.
