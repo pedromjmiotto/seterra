@@ -170,7 +170,7 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
     let faixaV: { span: number } | undefined
     let foco: [number, number] = [vbW / 2, vbH / 2]
     const faixa = faixaLat ?? (enquadramento === 'continente' ? faixaDosItens(features) : undefined)
-    if (enquadramento === 'continente' && faixa && faixa[1] - faixa[0] >= 180) {
+    if (enquadramento === 'continente' && faixa && faixa[1] - faixa[0] > 180) {
       // Faixa inteira: abre mostrando o desenho todo, sem zoom nem deslocamento (span infinito dá k = 1).
       faixaV = { span: Infinity }
     } else if (enquadramento === 'continente' && faixa) {
@@ -420,7 +420,7 @@ const travarVertical = useRef(false)
         }
       })
       .on('zoom', (e) => {
-        if (travarVertical.current && e.sourceEvent && e.transform.k <= inicialRef.current.k + 1e-9 && e.transform.y !== inicialRef.current.y) {
+        if (travarVertical.current && e.transform.k <= inicialRef.current.k + 1e-9 && e.transform.y !== inicialRef.current.y) {
           select(svgRef.current!).call(zoomRef.current!.transform, zoomIdentity.translate(e.transform.x, inicialRef.current.y).scale(e.transform.k))
           return
         }
@@ -500,9 +500,7 @@ const travarVertical = useRef(false)
       enquadramento === 'mundo'
         // Na vertical, a faixa do próprio mapa; na horizontal, só até onde há cópias do mundo desenhadas (sem borda).
         ? [[faixa[0] - periodo, limites[0][1]], [faixa[1] + 2 * periodo, limites[1][1]]]
-        : enquadramento === 'continente'
-          ? limites
-          : [[-LARGURA, -ALTURA], [2 * LARGURA, 2 * ALTURA]],
+        : [[-LARGURA, -ALTURA], [2 * LARGURA, 2 * ALTURA]],
     )
     travarVertical.current = enquadramento === 'continente'
     if (enquadramento === 'continente') {
@@ -656,6 +654,12 @@ const travarVertical = useRef(false)
               {contornoPath.map((c) => (
                 <path key={`c-${c.id}`} d={c.d} className="contorno" />
               ))}
+              {/* Polo Norte: só rótulo, no topo de cada volta do mapa; não recebe toque. */}
+              {enquadramento !== 'eua' && projecao([0, 90]) && (
+                <text x={projecao([0, 90])![0]} y={projecao([0, 90])![1] + 14} className="rotulo-mapa rotulo-ilha" textAnchor="middle" pointerEvents="none">
+                  {TEXTOS.poloNorte}
+                </text>
+              )}
             </g>
           ))}
           {riosPath && <path d={riosPath} className="rio" />}

@@ -48,8 +48,28 @@ const CENTROS = enquadramentos as Record<string, { centro: number[] }>
 const SEM_FORMA = semGeometria as { alpha2: string; nome: string; capital: { lat: number; lon: number } }[]
 
 // Europa abre da ponta da Itália (Sicília) até o norte da Noruega (71°N); o resto a pessoa alcança com zoom.
-export const FAIXA_LAT_EUROPA: [number, number] = [36, 72]
-const FAIXA_LAT: Record<string, [number, number]> = { 'cont:Europa': FAIXA_LAT_EUROPA }
+export const FAIXA_LAT_EUROPA: [number, number] = [36, 90]
+// Faixa de latitude de cada mapa (sul, norte), calculada das partes principais dos países (sem ilhas distantes, como a Terra Adélie da França). Sul abaixo de -50 vira polo sul.
+const FAIXA_LAT: Record<string, [number, number]> = {
+  'cont:Europa': FAIXA_LAT_EUROPA,
+  'sub:Europa Ocidental': [25, 90],
+  'sub:Europa Oriental': [39, 90],
+  'sub:Ásia do Sul': [1, 90],
+  'sub:Ásia Ocidental': [10, 90],
+  'sub:Sudeste Asiático': [-13, 90],
+  'sub:Ásia Oriental': [16, 90],
+  'sub:Ásia Central': [33, 90],
+  'sub:África (do centro ao norte)': [-20, 90],
+  'sub:África (do centro ao sul)': [-49, 90],
+  'sub:América do Sul': [-90, 90],
+  'sub:América Central (incl. Caribe)': [5, 90],
+  'sub:América do Norte': [22, 90],
+  'sub:Oceania': [-90, 90],
+  'cont:Ásia': [-13, 90],
+  'cont:África': [-49, 90],
+  'cont:Américas': [-90, 90],
+  'cont:Oceania': [-90, 90],
+}
 
 const quiz = (id: string, titulo: string, chave: string, itens: string[]): QuizMundo => ({
   id,

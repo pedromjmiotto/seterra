@@ -291,7 +291,7 @@ export const en: Textos = {
   acertos: 'Correct',
   certoSemPonto: 'Right, but not on the first try: no point.',
   regiaoN: (n: number) => `Region ${n}`,
-  aproximar: 'Zoom in',
+  aproximar: 'Zoom in',
   afastar: 'Zoom out',
   treinarErros: 'Practice mistakes',
   confirmarSaida: 'Leave the game? Your progress will be lost.',
@@ -347,6 +347,7 @@ export const en: Textos = {
   jogarDeNovoPerguntas: 'New round',
   bandeiraDe: 'Flag',
   mapaInterativo: 'Interactive map',
+  poloNorte: 'North Pole',
   resetarZoom: 'Reset zoom',
   progresso: 'Progress',
   erros: 'Mistakes',

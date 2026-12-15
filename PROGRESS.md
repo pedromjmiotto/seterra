@@ -385,5 +385,8 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 ## 0.83.1 (2026-12-15)
 - Mapas de continente: o zoom mínimo é o enquadramento inicial (não afasta mais). A altura de polo a polo cabe na tela, a largura pode passar e o jogador arrasta na horizontal. O centro fica no meio dos países do quiz.
 
+## 0.83.3 (2026-12-15)
+- Mapas: o Polo Norte entra no enquadramento do mundo e dos continentes, com o rótulo "Polo Norte" no topo, como o polo sul (Antártida) fica embaixo. Faixas de latitude dos continentes e sub-regiões vão até 90° N.
+
 ## 0.83.2 (2026-12-15)
 - Mapas de continente no zoom mínimo: só arrasta na horizontal. Ao aproximar, a vertical volta.

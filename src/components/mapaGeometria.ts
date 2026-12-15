@@ -130,6 +130,8 @@ export function enquadrarMapa(features: Item[], enquadramento: Enquadramento, co
   const longe = features.filter((f) => f.id in LUGAR_DAS_ILHAS)
   if (longe.length && longe.length < features.length) return enquadrarComQuadros(features.filter((f) => !(f.id in LUGAR_DAS_ILHAS)), longe, contorno)
   const colecao: FeatureCollection = { type: 'FeatureCollection', features: [...features, ...contorno] }
+  // Polo Norte entra no enquadramento do mundo e dos continentes (só para medir a tela, não é desenhado).
+  const comPolo: FeatureCollection = { type: 'FeatureCollection', features: [...colecao.features, { type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [0, 90] } }] }
   // Sem centro definido (quiz de continente), o mapa abre no meio dos países: cada país pesa igual.
   const centroMapa = centro ?? geoCentroid({ type: 'MultiPoint', coordinates: features.map((ft) => geoCentroid(ft)) })
   const projecao = geoNaturalEarth1().rotate([-centroMapa[0], 0])
@@ -138,13 +140,13 @@ export function enquadrarMapa(features: Item[], enquadramento: Enquadramento, co
       [MARGEM, MARGEM],
       [LARGURA - MARGEM, ALTURA - MARGEM],
     ],
-    colecao,
+    comPolo,
   )
   let vbW = LARGURA
   let vbH = ALTURA
   // Mundo e continente: a tela mostra só a área do desenho (sem mar extra acima e abaixo).
   if (enquadramento === 'continente' || enquadramento === 'mundo') {
-    const [[x0, y0], [x1, y1]] = geoPath(projecao).bounds(colecao)
+    const [[x0, y0], [x1, y1]] = geoPath(projecao).bounds(comPolo)
     vbW = x1 - x0 + 2 * MARGEM_CONTINENTE
     vbH = y1 - y0 + 2 * MARGEM_CONTINENTE
     projecao.fitExtent(
@@ -152,7 +154,7 @@ export function enquadrarMapa(features: Item[], enquadramento: Enquadramento, co
         [MARGEM_CONTINENTE, MARGEM_CONTINENTE],
         [vbW - MARGEM_CONTINENTE, vbH - MARGEM_CONTINENTE],
       ],
-      colecao,
+      comPolo,
     )
   }
   const semGiro = geoNaturalEarth1().scale(projecao.scale())

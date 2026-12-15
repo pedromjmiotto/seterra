@@ -290,7 +290,7 @@ export const pt = {
   acertos: 'Acertos',
   certoSemPonto: 'Certo, mas não de primeira: não conta ponto.',
   regiaoN: (n: number) => `Região ${n}`,
-  aproximar: 'Aproximar',
+  aproximar: 'Aproximar',
   afastar: 'Afastar',
   treinarErros: 'Treinar só os erros',
   confirmarSaida: 'Sair da partida? O andamento será perdido.',
@@ -346,6 +346,7 @@ export const pt = {
   jogarDeNovoPerguntas: 'Nova rodada',
   bandeiraDe: 'Bandeira',
   mapaInterativo: 'Mapa interativo',
+  poloNorte: 'Polo Norte',
   resetarZoom: 'Resetar zoom',
   progresso: 'Progresso',
   erros: 'Erros',

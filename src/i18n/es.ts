@@ -291,7 +291,7 @@ export const es: Textos = {
   acertos: 'Aciertos',
   certoSemPonto: 'Correcto, pero no a la primera: no suma punto.',
   regiaoN: (n: number) => `Región ${n}`,
-  aproximar: 'Acercar',
+  aproximar: 'Acercar',
   afastar: 'Alejar',
   treinarErros: 'Practicar los errores',
   confirmarSaida: '¿Salir de la partida? Se perderá el avance.',
@@ -347,6 +347,7 @@ export const es: Textos = {
   jogarDeNovoPerguntas: 'Nueva ronda',
   bandeiraDe: 'Bandera',
   mapaInterativo: 'Mapa interactivo',
+  poloNorte: 'Polo Norte',
   resetarZoom: 'Restablecer zoom',
   progresso: 'Progreso',
   erros: 'Errores',
