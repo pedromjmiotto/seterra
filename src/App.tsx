@@ -41,6 +41,7 @@ import { podeSair } from './components/voltaAndroid'
 import { registrarPartida } from './game/estatisticas'
 import { CabecalhoTela } from './components/Cabecalho'
 import { GloboDecorativo } from './components/GloboDecorativo'
+import { IconeInicio } from './components/IconesInicio'
 import { iconeQuiz } from './components/icones'
 import { formatarTempo } from './game/tempo'
 import type { Dificuldade, Enquadramento, Ponto } from './components/GeoMap'
@@ -288,10 +289,10 @@ function Jogo() {
             <h1>{TEXTOS.titulo}</h1>
           </header>
           <div className="lista-botoes">
-            {botao(TEXTOS.comecar, () => setTela({ tipo: 'mundo' }), '▶️', TEXTOS.descComecar)}
-            {botao(TEXTOS.modoTreino, () => setTela({ tipo: 'treino' }), '🧭', TEXTOS.descTreino)}
-            {botao(TEXTOS.modoEstudo, () => setTela({ tipo: 'estudo' }), iconeQuiz('estudo'), TEXTOS.descEstudo)}
-            {botao(TEXTOS.desafioDiario, () => setTela({ tipo: 'diario' }), iconeQuiz('diario'), TEXTOS.descDiario)}
+            {botao(TEXTOS.comecar, () => setTela({ tipo: 'mundo' }), <IconeInicio nome="comecar" />, TEXTOS.descComecar)}
+            {botao(TEXTOS.modoTreino, () => setTela({ tipo: 'treino' }), <IconeInicio nome="treino" />, TEXTOS.descTreino)}
+            {botao(TEXTOS.modoEstudo, () => setTela({ tipo: 'estudo' }), <IconeInicio nome="estudo" />, TEXTOS.descEstudo)}
+            {botao(TEXTOS.desafioDiario, () => setTela({ tipo: 'diario' }), <IconeInicio nome="diario" />, TEXTOS.descDiario)}
             {sequenciaAtual(diasFeitos()) > 0 && <p className="versao">🔥 {TEXTOS.sequencia(sequenciaAtual(diasFeitos()))}</p>}
           </div>
         </>
@@ -302,8 +303,8 @@ function Jogo() {
           <CabecalhoTela titulo={TEXTOS.modoTreino} onVoltar={() => setTela({ tipo: 'inicio' })} />
           <div className="grade-inicio">
             {botao(TEXTOS.treinoMapas, () => setTela({ tipo: 'mapas' }), iconeQuiz('mundo'))}
-            {botao(TEXTOS.treinoBandeiras, () => setTela({ tipo: 'bandeiras' }), '🏳️')}
-            {botao(TEXTOS.treinoCapitais, () => setTela({ tipo: 'capitais' }), '🏛️')}
+            {botao(TEXTOS.treinoBandeiras, () => setTela({ tipo: 'bandeiras' }), iconeQuiz('perguntas'))}
+            {botao(TEXTOS.treinoCapitais, () => setTela({ tipo: 'capitais' }), <IconeInicio nome="predio" />)}
             {botao(TEXTOS.extras.titulo, () => setTela({ tipo: 'extras' }), '🧩')}
           </div>
         </>

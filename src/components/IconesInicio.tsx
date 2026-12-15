@@ -1,0 +1,24 @@
+import type { CSSProperties } from 'react'
+
+// Ícones de traço do app: desenhados aqui, sem arquivos externos (funciona offline).
+export type NomeIcone = 'comecar' | 'treino' | 'estudo' | 'diario' | 'globo' | 'mapa' | 'bandeira' | 'predio' | 'grafico'
+
+const CAMINHOS: Record<NomeIcone, string> = {
+  comecar: 'M8 5v14l11-7z',
+  treino: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm4.5 4.5-2.5 6-6 2.5 2.5-6z',
+  estudo: 'M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z',
+  diario: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',
+  globo: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c-3 3-3 15 0 18M12 3c3 3 3 15 0 18',
+  mapa: 'M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14',
+  bandeira: 'M5 21V4M5 4h12l-2 4 2 4H5',
+  predio: 'M3 10 12 4l9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18',
+  grafico: 'M4 20h16M7 16v-5M12 16V7M17 16v-9',
+}
+
+export function IconeInicio({ nome, style }: { nome: NomeIcone; style?: CSSProperties }) {
+  return (
+    <svg className="icone-inicio" viewBox="0 0 24 24" aria-hidden="true" focusable="false" style={style}>
+      <path d={CAMINHOS[nome]} fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+    </svg>
+  )
+}

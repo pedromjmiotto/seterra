@@ -370,3 +370,6 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 
 ## 0.81.0 (2026-12-14)
 - Design, bloco 2: "Mais quizzes" agrupado em 6 assuntos, com teste de cobertura.
+
+## 0.82.0 (2026-12-14)
+- Design, bloco 3: ícones SVG no lugar dos emojis da tela inicial, Treino e quizzes; descrições em 16 px; rótulos do topo em branco.

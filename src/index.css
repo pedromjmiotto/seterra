@@ -791,10 +791,10 @@ button {
   top: 58px;
   width: 44px;
   text-align: center;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 600;
   line-height: 1.1;
-  color: var(--cor-texto);
+  color: #fff;
   z-index: 2;
   pointer-events: none;
 }
@@ -811,7 +811,7 @@ button {
   text-align: left;
 }
 .botao-texto small {
-  font-size: 0.82rem;
+  font-size: 1rem;
   font-weight: 400;
   opacity: 0.85;
 }
@@ -820,4 +820,10 @@ button {
   margin: 1rem 0 0.35rem;
   font-size: 1rem;
   text-align: left;
+}
+
+.icone-inicio {
+  width: 1.4em;
+  height: 1.4em;
+  display: block;
 }

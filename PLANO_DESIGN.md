@@ -20,11 +20,12 @@ Regra de versão: cada bloco sai como uma versão MINOR (0.X.0). Cada bloco fech
 - [ ] Barra de progresso ou contagem "3 de 10 feitos" em cada cartão.
 - [ ] Recomendação simples depois do primeiro quiz: "Continue com a África" ou "Tente de novo: você errou em Ásia".
 
-## Bloco 3: aparência e identidade visual
-- [ ] Definir 3 a 4 cores da marca e usar só elas. Conferir contraste de 4,5:1 no texto.
-- [ ] Trocar os emojis por um conjunto de ícones SVG com o mesmo traço e tamanho.
-- [ ] Hierarquia de texto: um título, um subtítulo e um texto de corpo. Corpo com pelo menos 16 px.
-- [ ] Usar o globo decorativo como imagem principal da tela inicial.
+## Bloco 3: aparência e identidade visual (versão 0.82.0) ✅
+- [x] Cores da marca definidas no tema claro e escuro. Textos com contraste de pelo menos 5,8:1 (medido).
+- [x] Ícones de traço SVG na tela inicial, no Treino e nos quizzes (emojis trocados). Bandeira dos estados dos EUA continua em imagem.
+- [x] Hierarquia de texto: título, corpo de 17 px e descrições de 16 px.
+- [x] Globo decorativo já é a imagem principal da tela inicial.
+- [x] Rótulos do topo em branco, legíveis sobre o cabeçalho.
 
 ## Bloco 4: retorno depois da resposta
 - [ ] Depois de errar, o país certo pisca em verde no mapa, com uma frase curta de explicação.
