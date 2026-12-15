@@ -176,14 +176,15 @@ export function fracaoGrupo(pais: string, grupo: number): number {
 export const fracaoCidades = (pais: string) => media(((PARTES as Partes)[pais]?.cidades ?? []).map(dominioEstado))
 
 // Média dos quizzes que o país tem: estados e capitais (clicar e digitar) e cidades.
-export function fracaoPais(pais: string): number {
+// 'cidades' false: só os quizzes de estados e capitais (modo Estados).
+export function fracaoPais(pais: string, cidades = true): number {
   const p = (PARTES as Partes)[pais]
   if (!p) return 0
   const quizzes: [string, number[]][] = [
     ...(p.estados ? [[`estados:${pais}`, p.grupos?.map((g) => g.length) ?? []] as [string, number[]]] : []),
     ...(p.capitais ? [[`capitais:${pais}`, p.gruposCapitais ?? []] as [string, number[]]] : []),
   ]
-  return media([...quizzes.flatMap(([q, pesos]) => ['clicar', 'digitar'].map((m) => feitoQuiz(q, m, pesos))), ...(p.cidades.length ? [fracaoCidades(pais)] : [])])
+  return media([...quizzes.flatMap(([q, pesos]) => ['clicar', 'digitar'].map((m) => feitoQuiz(q, m, pesos))), ...(cidades && p.cidades.length ? [fracaoCidades(pais)] : [])])
 }
 
-export const dominioRegiao = (paises: string[]) => media(paises.map(fracaoPais))
+export const dominioRegiao = (paises: string[], cidades = true) => media(paises.map((a) => fracaoPais(a, cidades)))

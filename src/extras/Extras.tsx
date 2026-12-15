@@ -4,14 +4,11 @@ import { useState } from 'react'
 import { useVoltaNivel } from '../components/voltaAndroid'
 import { CabecalhoTela } from '../components/Cabecalho'
 import { VoltarTopo } from '../components/VoltarTopo'
-import BANDEIRAS_ESTADOS from '../data/bandeirasEstados.json'
 import FICHAS from '../data/fichasPaises.json'
 import FISICA from '../data/fisica.json'
 import PONTOS from '../data/pontos.json'
 import RIOS from '../data/rios.json'
 import LUGARES_NE from '../data/lugares.json'
-import CAPITAIS from '../data/capitaisRegioes.json'
-import BANDEIRAS_REG from '../data/bandeirasRegioes.json'
 import ILHAS_GREGAS from '../data/ilhasGregas.json'
 import VULCOES from '../data/vulcoes.json'
 import QUIZ_PAISES from '../data/quizPaises.json'
@@ -32,7 +29,7 @@ import '../perguntas/Perguntas.css'
 import { distancias, perguntaVizinho, sortearRota, type Vizinhos } from './logica'
 
 const RODADA = 10
-export const TIPOS = ['vizinhos', 'maior', 'nomear', 'rota', 'ordem', 'rios', 'montanhas', 'desertos', 'mares', 'lagos', 'cordilheiras', 'penisulas', 'golfos', 'ilhasCaribe', 'ilhasPacifico', 'ilhasIndonesia', 'capitaisBR', 'capitaisCA', 'capitaisAU', 'capitaisRU', 'capitaisAR', 'bandeirasCA', 'bandeirasIT', 'ilhasGregas', 'vulcoes', 'vulcoesAtivos', 'fusos', 'governo', 'anoCriacao', 'orgs', 'membroUE', 'membroMercosul', 'membroOPEP', 'semSaida', 'religiao', 'fronteiras', 'idiomaPor', 'idiomaFra', 'idiomaAra', 'idiomaSpa', 'doisIdiomas', 'maisDeTresIdiomas', 'moedas', 'idiomas', 'pontos', 'bandeirasEstados', 'fronteiraBR', 'fronteiraCN', 'fronteiraRU', 'fronteiraIN', 'fronteiraDE', 'montanhaAlta', 'picoContinente', 'canalPais', 'pratoTipico', 'animalSimbolo', 'ferrovias', 'estreitos', 'esportes', 'instrumentos', 'dancas', 'moedaAntiga', 'nomesAntigos', 'mudouNome', 'fronteirasMudaram', 'extintos', 'pontosFamosos', 'sitiosPatrimonio'] as const
+export const TIPOS = ['vizinhos', 'maior', 'nomear', 'rota', 'ordem', 'rios', 'montanhas', 'desertos', 'mares', 'lagos', 'cordilheiras', 'penisulas', 'golfos', 'ilhasCaribe', 'ilhasPacifico', 'ilhasIndonesia', 'ilhasGregas', 'vulcoes', 'vulcoesAtivos', 'fusos', 'governo', 'anoCriacao', 'orgs', 'membroUE', 'membroMercosul', 'membroOPEP', 'semSaida', 'religiao', 'fronteiras', 'idiomaPor', 'idiomaFra', 'idiomaAra', 'idiomaSpa', 'doisIdiomas', 'maisDeTresIdiomas', 'moedas', 'idiomas', 'pontos', 'fronteiraBR', 'fronteiraCN', 'fronteiraRU', 'fronteiraIN', 'fronteiraDE', 'montanhaAlta', 'picoContinente', 'canalPais', 'pratoTipico', 'animalSimbolo', 'ferrovias', 'estreitos', 'esportes', 'instrumentos', 'dancas', 'moedaAntiga', 'nomesAntigos', 'mudouNome', 'fronteirasMudaram', 'extintos', 'pontosFamosos', 'sitiosPatrimonio'] as const
 type Tipo = (typeof TIPOS)[number]
 // Quizzes com tela própria, fora da lista de perguntas.
 const PROPRIOS = ['rota', 'ordem', 'membroUE', 'membroMercosul', 'membroOPEP', 'fronteiraBR', 'fronteiraCN', 'fronteiraRU', 'fronteiraIN', 'fronteiraDE'] as const
@@ -40,8 +37,7 @@ const PROPRIOS = ['rota', 'ordem', 'membroUE', 'membroMercosul', 'membroOPEP', '
 export const GRUPOS = {
   mapas: ['vizinhos', 'nomear', 'rota', 'fronteiras', 'semSaida', 'fronteiraBR', 'fronteiraCN', 'fronteiraRU', 'fronteiraIN', 'fronteiraDE', 'membroUE', 'membroMercosul', 'membroOPEP'],
   fisica: ['rios', 'montanhas', 'montanhaAlta', 'picoContinente', 'desertos', 'mares', 'lagos', 'cordilheiras', 'penisulas', 'golfos', 'ilhasCaribe', 'ilhasPacifico', 'ilhasIndonesia', 'ilhasGregas', 'vulcoes', 'vulcoesAtivos', 'canalPais', 'estreitos', 'ferrovias', 'fusos'],
-  capitais: ['capitaisBR', 'capitaisCA', 'capitaisAU', 'capitaisRU', 'capitaisAR', 'bandeirasCA', 'bandeirasIT', 'bandeirasEstados', 'maior', 'ordem'],
-  paises: ['governo', 'anoCriacao', 'orgs', 'moedas', 'idiomas', 'idiomaPor', 'idiomaFra', 'idiomaAra', 'idiomaSpa', 'doisIdiomas', 'maisDeTresIdiomas', 'religiao'],
+  paises: ['maior', 'ordem', 'governo', 'anoCriacao', 'orgs', 'moedas', 'idiomas', 'idiomaPor', 'idiomaFra', 'idiomaAra', 'idiomaSpa', 'doisIdiomas', 'maisDeTresIdiomas', 'religiao'],
   cultura: ['pontos', 'pontosFamosos', 'sitiosPatrimonio', 'pratoTipico', 'animalSimbolo', 'esportes', 'instrumentos', 'dancas'],
   historico: ['moedaAntiga', 'nomesAntigos', 'mudouNome', 'fronteirasMudaram', 'extintos'],
 } as const satisfies Record<string, readonly Tipo[]>
@@ -69,9 +65,6 @@ interface Pergunta {
   imagem?: string
 }
 
-const IMAGENS = import.meta.glob<string>('../assets/bandeiras-estados/*.png', { eager: true, query: '?url', import: 'default' })
-const IMAGENS_REG = import.meta.glob<string>('../assets/bandeiras-regioes/*.png', { eager: true, query: '?url', import: 'default' })
-const ESTADOS = BANDEIRAS_ESTADOS as Record<string, { pt: string; en: string; es: string }>
 const pais = (a: string): Opcao => ({ id: a, rotulo: nome(a) })
 
 // Moedas e idiomas de cada país (códigos da fonte), com o nome no idioma do app (CLDR).
@@ -104,12 +97,6 @@ const LUGARES = { rios: RIOS, montanhas: FISICA.montanhas, desertos: FISICA.dese
 
 function montar(tipo: Exclude<Tipo, (typeof PROPRIOS)[number]>, formas: Map<string, Item>): Pergunta[] {
   const T = TEXTOS.extras
-  // Capital de cada estado ou província (Wikidata, CC0): pergunta em texto, sem mapa.
-  if (tipo.startsWith('capitais')) {
-    const dados = CAPITAIS[tipo.slice(8) as keyof typeof CAPITAIS] as { id: string; regiao: Record<'pt' | 'en' | 'es', string>; capital: Record<'pt' | 'en' | 'es', string> }[]
-    const todas = dados.map((x) => ({ id: x.id, rotulo: x.capital[IDIOMA] }))
-    return embaralhar(dados).slice(0, RODADA).map((x) => ({ texto: T.qualCapitalRegiao(x.regiao[IDIOMA]), opcoes: quatro({ id: x.id, rotulo: x.capital[IDIOMA] }, todas), certo: x.id }))
-  }
   if (tipo in LUGARES) {
     const itens = LUGARES[tipo].map((x) => ({ id: x.id, rotulo: x[IDIOMA], lugar: { type: 'Feature', id: x.id, properties: { name: x[IDIOMA] }, geometry: x.geometry } as unknown as Item }))
     // Lugar vizinho ou contido no certo (Alto Atlas no Atlas) não entra como opção errada.
@@ -250,17 +237,6 @@ function montar(tipo: Exclude<Tipo, (typeof PROPRIOS)[number]>, formas: Map<stri
     return embaralhar(validos)
       .slice(0, RODADA)
       .map((p) => ({ texto: T.ondeFica(p[IDIOMA]), opcoes: quatro(pais(p.pais), doContinente(POR_CODIGO.get(p.pais)!.continente).map(pais)), certo: p.pais }))
-  }
-  if (tipo === 'bandeirasCA' || tipo === 'bandeirasIT') {
-    const dados = BANDEIRAS_REG.filter((x) => x.pais === tipo.slice(-2))
-    const todos = dados.map((x) => ({ id: x.id, rotulo: x[IDIOMA] }))
-    return embaralhar(todos).slice(0, RODADA).map((e) => ({ texto: T.qualRegiaoBandeira, opcoes: quatro(e, todos), certo: e.id, imagem: IMAGENS_REG[`../assets/bandeiras-regioes/${e.id}.png`] }))
-  }
-  if (tipo === 'bandeirasEstados') {
-    const todos = Object.entries(ESTADOS).map(([id, e]) => ({ id, rotulo: e[IDIOMA] }))
-    return embaralhar(todos)
-      .slice(0, RODADA)
-      .map((e) => ({ texto: T.qualEstado, opcoes: quatro(e, todos.filter((x) => x.id.slice(0, 2) === e.id.slice(0, 2))), certo: e.id, imagem: IMAGENS[`../assets/bandeiras-estados/${e.id}.png`] }))
   }
   const elegiveis = PAISES.filter((p) => (tipo === 'vizinhos' ? VIZINHOS[p.alpha2].length : tipo === 'maior' ? ficha[p.alpha2]?.populacao : formas.has(p.alpha2)))
   const pares = new Set<string>()

@@ -3,6 +3,7 @@
 import mundo from './world.json'
 import enquadramentos from './enquadramentos.json'
 import semGeometria from './semGeometria.json'
+import gruposRegiao from './gruposRegiao.json'
 import type { Ponto } from '../components/GeoMap'
 import { nomeDoPais } from './nomesPaises'
 
@@ -68,6 +69,8 @@ const FAIXA_LAT: Record<string, [number, number]> = {
   'cont:Ásia': [-13, 90],
   'cont:África': [-49, 90],
   'cont:Américas': [-90, 90],
+  'grupo:norte-central': [5, 90],
+  'grupo:sul-caribe': [-90, 90],
   'cont:Oceania': [-90, 90],
 }
 
@@ -98,6 +101,14 @@ export const CONTINENTES: Continente[] = ORDEM_CONTINENTES.map((nome) => {
     subregioes,
   }
 })
+
+// Américas em dois quizzes de países, pelos grupos de gruposRegiao.json (1 = norte e centro; 2 e 3 = sul e Caribe).
+const GRUPO_REGIAO = gruposRegiao as Record<string, number>
+const doGrupos = (...g: number[]) => Object.keys(GRUPO_REGIAO).filter((a) => g.includes(GRUPO_REGIAO[a]))
+export const QUIZZES_AMERICAS: QuizMundo[] = [
+  quiz('grupo:norte-central', 'América do Norte e Central', 'Américas', doGrupos(1)),
+  quiz('grupo:sul-caribe', 'América do Sul e Caribe', 'Américas', doGrupos(2, 3)),
+]
 
 // Pontos de capital para os países sem forma no countries-50m que pertencem ao quiz.
 export function pontosDe(q: QuizMundo): Ponto[] {

@@ -65,7 +65,7 @@ async function ver(texto: string) {
 describe('telas', { timeout: 30_000 }, () => {
   it('joga um quiz de mapa até o fim', async () => {
     await ativarComplexo()
-    for (const t of ['Modo treino', 'Mapas', 'Estados dos EUA', 'Clicar']) await tocar(t)
+    for (const t of ['Modo treino', 'Mapas', 'Estados', 'Estados dos EUA', 'Clicar']) await tocar(t)
     await ver('0/50')
     for (let i = 0; i < 50; i++) {
       const alvo = tela.querySelector('.clicar-alvo')!.firstChild!.textContent
@@ -98,7 +98,7 @@ describe('telas', { timeout: 30_000 }, () => {
     await ativarComplexo()
     for (const t of ['Modo treino', 'Mapas']) await tocar(t)
     const nomes = [...tela.querySelectorAll('.lista-botoes button')].map((b) => b.lastChild!.textContent)
-    expect(nomes).toEqual(['Mundo', 'Américas', 'Europa', 'África', 'Ásia', 'Oceania', 'Estados dos EUA'])
+    expect(nomes).toEqual(['Mundo · países', 'América do Norte e Central · países', 'América do Sul e Caribe · países', 'Europa · países', 'África · países', 'Ásia · países', 'Oceania · países'])
   })
 
   it('no modo simples, esconde estados, domínio e extras', async () => {
@@ -109,18 +109,20 @@ describe('telas', { timeout: 30_000 }, () => {
     expect(botao('Estados dos EUA')).toBeUndefined()
   })
 
-  it('abre os dois modos Domínio', async () => {
+  it('abre os dois modos: estados e domínio (cidades)', async () => {
     await ativarComplexo()
-    for (const t of ['Modo treino', 'Mapas', 'Modo domínio', 'Domínio América', 'Brasil', 'Quiz dos estados · Clicar']) await tocar(t)
+    for (const t of ['Modo treino', 'Mapas', 'Estados', 'Domínio América', 'Brasil', 'Quiz dos estados · Clicar']) await tocar(t)
     await ver('0/27')
     await act(async () => tela.querySelector<HTMLButtonElement>('.jogo-voltar')!.click())
-    await act(async () => tela.querySelector<HTMLButtonElement>('.voltar-topo')!.click())
+    await ativarComplexo()
+    for (const t of ['Modo treino', 'Mapas', 'Modo domínio']) await tocar(t)
+    await tocar('Domínio América')
     await tocar('Estados Unidos')
     await ver('Quiz das cidades')
-    expect(botao('Quiz das cidades')!.hasAttribute('disabled')).toBe(true)
+    expect([...tela.querySelectorAll<HTMLButtonElement>('.lista-botoes button')].find((b) => b.textContent!.includes('Califórnia'))!.disabled).toBe(true)
     await act(async () => tela.querySelector<HTMLButtonElement>('.voltar-topo')!.click())
     localStorage.setItem('seterra:dominio:estados:US:0', JSON.stringify({ acertos: 40, total: 50 }))
-    for (const t of ['Estados Unidos', 'Quiz das cidades', 'Califórnia', 'Top 5', 'Digitar']) await tocar(t)
+    for (const t of ['Estados Unidos', 'Califórnia', 'Top 5', 'Digitar']) await tocar(t)
     await ver('0/5')
   })
 
