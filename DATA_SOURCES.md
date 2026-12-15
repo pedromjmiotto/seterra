@@ -16,6 +16,7 @@ Todo dado do jogo vem de arquivo de fonte aberta guardado no projeto. Esta lista
 
 | Arquivo | Origem | Licença | Baixado em | Uso |
 |---|---|---|---|---|
+| `src/data/source/ne_10m_oceano_artico.json` | Natural Earth 10m, `ne_10m_geography_marine_polys` (feição "ARCTIC OCEAN"), baixado de https://d2ad6b4ur7yvpq.cloudfront.net/naturalearth-3.3.0/ne_10m_geography_marine_polys.geojson | Domínio público (Natural Earth) | 2026-12-15 | gelo do Polo Norte no mapa do mundo e dos continentes (`GeoMap.tsx`, classe `.gelo`) |
 | `src/data/source/countries.json` | https://raw.githubusercontent.com/mledoze/countries/master/countries.json (projeto mledoze/countries) | ODbL 1.0 (ver LICENSE do repositório) | 2026-12-11 | Membro dos quizzes de países: campos `region`, `subregion`, `independent`, `cca2`. Usado para gerar `src/data/quizzes.ts`. |
 | `src/data/source/us-states-wikidata.json` e `us-states-pt.rq` | Wikidata SPARQL (https://query.wikidata.org), consulta: estados (Q35657) com P300 `US-XX` e rótulos pt/en | CC0 (dados estruturados do Wikidata) | 2026-12-11 | Nomes em português dos 50 estados (`ESTADOS_PT` em `geo.ts`). 49 rótulos pt vieram do Wikidata. |
 

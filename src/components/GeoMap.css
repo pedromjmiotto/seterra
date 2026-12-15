@@ -162,6 +162,14 @@
   pointer-events: none;
 }
 
+/* Gelo do Polo Norte: mesmo papel da Antártida, mas é mar congelado, não terra. */
+.gelo {
+  fill: #ffffff;
+  stroke: var(--contorno);
+  stroke-width: 0.5px;
+  vector-effect: non-scaling-stroke;
+}
+
 .contorno {
   fill: var(--mapa-neutro);
   stroke: var(--contorno);

@@ -4,6 +4,7 @@ import { pointer, select } from 'd3-selection'
 import { zoom, zoomIdentity, zoomTransform, type ZoomBehavior } from 'd3-zoom'
 import type { Item } from '../data/geo'
 import { IDIOMA, TEXTOS } from '../textos'
+import OCEANO_ARTICO from '../data/source/ne_10m_oceano_artico.json'
 import { ajustarVolta, ALTURA, enquadrarMapa, FIPS_HAVAI, LARGURA, LUPA_MAXIMA, maiorParte, TAMANHO_AMPLIADO, TAMANHO_PEQUENO } from './mapaGeometria'
 import { geometriasLeves } from './mapaLeve'
 import { gerarRelevo, type Relevo } from './relevo'
@@ -99,7 +100,7 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
   // Lido ao montar, como o mapa realista.
   const lupa = document.documentElement.dataset.lupa === 'sim'
   // Caminhos calculados uma vez por dado; o zoom não recalcula nada.
-  const { faixa, regioes, alvos, pontosXY, faixaV, foco, contornoPath, contextoPath, desenho, quadros, caixaPontos, periodo, limites, vbW, vbH, projecao, area, escala } = useMemo(() => {
+  const { faixa, regioes, alvos, pontosXY, faixaV, foco, contornoPath, contextoPath, artico, desenho, quadros, caixaPontos, periodo, limites, vbW, vbH, projecao, area, escala } = useMemo(() => {
     const { projecao, quadros = [], vbW, vbH, periodo, limites } = enquadrarMapa(features, enquadramento, contorno, centro)
     const caminho = geoPath(projecao)
     const caminhos = new Map(quadros.map((q) => [q.id, geoPath(q.projecao)]))
@@ -217,6 +218,8 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
       contornoPath: contorno.map((f) => ({ id: f.id, d: desenho(f.id)(f) ?? '' })),
       // Vizinhos num desenho só: eram centenas de elementos, vezes as quatro cópias do mundo.
       contextoPath: juntar(contexto.map((f) => caminhosDe(f, desenho(f.id)))),
+      // Gelo do Polo Norte: o oceano Ártico (Natural Earth) chega ao polo, como a Antártida chega ao polo sul.
+      artico: enquadramento === 'eua' ? '' : (caminho(OCEANO_ARTICO.features[0] as Parameters<typeof caminho>[0]) ?? ''),
       desenho,
       quadros,
       caixaPontos,
@@ -644,6 +647,7 @@ const travarVertical = useRef(false)
             <g key={j} ref={(el) => { copiasRef.current[i] = el }} transform={`translate(${j * periodo} 0)`}>
               {/* Por baixo das regiões, que ficam transparentes. */}
               {relevo && <image {...relevo} preserveAspectRatio="none" clipPath={`url(#${recorte})`} className="relevo" />}
+              {artico && <path d={artico} className="gelo" />}
               {contexto.length > 0 && <path d={leve ? contextoPath.dLeve : contextoPath.d} className="contexto" />}
               {quadros.map((q) => (
                 <rect key={q.id} x={q.caixa[0]} y={q.caixa[1]} width={q.caixa[2]} height={q.caixa[3]} className="quadro" onClick={regioes.some((r) => r.id === q.id) ? () => clicar(q.id) : undefined} />
@@ -654,12 +658,6 @@ const travarVertical = useRef(false)
               {contornoPath.map((c) => (
                 <path key={`c-${c.id}`} d={c.d} className="contorno" />
               ))}
-              {/* Polo Norte: só rótulo, no topo de cada volta do mapa; não recebe toque. */}
-              {enquadramento !== 'eua' && projecao([0, 90]) && (
-                <text x={projecao([0, 90])![0]} y={projecao([0, 90])![1] + 14} className="rotulo-mapa rotulo-ilha" textAnchor="middle" pointerEvents="none">
-                  {TEXTOS.poloNorte}
-                </text>
-              )}
             </g>
           ))}
           {riosPath && <path d={riosPath} className="rio" />}
