@@ -385,6 +385,9 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 ## 0.83.1 (2026-12-15)
 - Mapas de continente: o zoom mínimo é o enquadramento inicial (não afasta mais). A altura de polo a polo cabe na tela, a largura pode passar e o jogador arrasta na horizontal. O centro fica no meio dos países do quiz.
 
+## 0.85.0 (2026-12-15)
+- Treino de bandeiras e capitais: antes de cada quiz, escolha um dos 7 grupos: América do Norte e Central, América do Sul, Caribe, Europa, Ásia, Oceania e África. Grupos gerados por scripts/build-grupos-regiao.mjs (world.json e UN M49).
+
 ## 0.84.1 (2026-12-15)
 - Mapas de treino: saíram os botões Ártico e Antártida. Eram só imagens estáticas, sem nada para clicar.
 

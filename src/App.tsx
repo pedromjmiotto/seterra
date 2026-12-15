@@ -39,6 +39,7 @@ import { dominioRegiao, porcento } from './game/dominio'
 import { podeSair } from './components/voltaAndroid'
 import { registrarPartida } from './game/estatisticas'
 import { CabecalhoTela } from './components/Cabecalho'
+import { GruposRegiao, paisesDoGrupo } from './perguntas/GruposRegiao'
 import { GloboDecorativo } from './components/GloboDecorativo'
 import { IconeInicio } from './components/IconesInicio'
 import { iconeQuiz } from './components/icones'
@@ -72,8 +73,7 @@ type Tela =
   | { tipo: 'configuracoes' }
   | { tipo: 'zerar' }
   | { tipo: 'usuarios' }
-  | { tipo: 'bandeiras' }
-  | { tipo: 'capitais' }
+  | { tipo: 'bandeiras' | 'capitais'; grupo?: number }
   | { tipo: 'estudo' }
   | { tipo: 'diario' }
   | { tipo: 'estatisticas' }
@@ -411,9 +411,18 @@ const MODOS_MAPAS = ['treino', 'dominio'] as const
         />
       )}
 
-      {tela.tipo === 'bandeiras' && <Perguntas tipos={TIPOS_BANDEIRA} titulo={TEXTOS.treinoBandeiras} onVoltar={() => setTela({ tipo: 'treino' })} />}
+      {(tela.tipo === 'bandeiras' || tela.tipo === 'capitais') && tela.grupo === undefined && (
+        <GruposRegiao titulo={tela.tipo === 'bandeiras' ? TEXTOS.treinoBandeiras : TEXTOS.treinoCapitais} onVoltar={() => setTela({ tipo: 'treino' })} onEscolher={(grupo) => setTela({ tipo: tela.tipo, grupo })} />
+      )}
+      {(tela.tipo === 'bandeiras' || tela.tipo === 'capitais') && tela.grupo !== undefined && (
+        <Perguntas
+          alvos={paisesDoGrupo(tela.grupo)}
+          tipos={tela.tipo === 'bandeiras' ? TIPOS_BANDEIRA : TIPOS_CAPITAL}
+          titulo={`${tela.tipo === 'bandeiras' ? TEXTOS.treinoBandeiras : TEXTOS.treinoCapitais} · ${TEXTOS.gruposRegiao[tela.grupo - 1]}`}
+          onVoltar={() => setTela({ tipo: tela.tipo })}
+        />
+      )}
 
-      {tela.tipo === 'capitais' && <Perguntas tipos={TIPOS_CAPITAL} titulo={TEXTOS.treinoCapitais} onVoltar={() => setTela({ tipo: 'treino' })} />}
 
       {tela.tipo === 'dominioAmerica' && (
         <DominioAmerica key={tela.regiao} regiao={tela.regiao} inicial={tela.inicial} paises={dados.paises ?? []} onVoltar={() => setTela(tela.pai ?? { tipo: 'mapas' })} />

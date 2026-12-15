@@ -198,6 +198,7 @@ export const pt = {
   modoDominio: 'Modo domínio',
   treinoMapas: 'Mapas',
   treinoBandeiras: 'Bandeiras',
+  gruposRegiao: ['América do Norte e Central', 'América do Sul', 'Caribe', 'Europa', 'Ásia', 'Oceania', 'África'],
   treinoCapitais: 'Capitais',
   efeitoSonoro: 'Efeito sonoro',
   diaFeito: 'Dia feito',

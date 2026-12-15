@@ -138,15 +138,17 @@ interface PerguntasProps {
   // Treino separado: só bandeiras ou só capitais, com título próprio.
   tipos?: TipoSessao[]
   titulo?: string
+  // Só estes países (um grupo de região); as opções de resposta também saem deles.
+  alvos?: Pais[]
   // Vindo da pesquisa: começa direto, com o tipo, os países e o jeito de responder escolhidos.
   direto?: { tipo: TipoPergunta; alvos: Pais[]; resposta: 'clicar' | 'digitar'; formas?: Map<string, Item> }
 }
 
-export function Perguntas({ onVoltar, rodadaFixa, aoFim, aoResposta, inicio, tipos, titulo, direto }: PerguntasProps) {
+export function Perguntas({ onVoltar, rodadaFixa, aoFim, aoResposta, inicio, tipos, titulo, alvos, direto }: PerguntasProps) {
   const novaDireta = (): Fase => ({ t: 'jogo', tipo: direto!.tipo, rodada: rodadaDe(direto!.alvos, PAISES, direto!.tipo, RODADA), i: 0, acertos: 0 })
   const [fase, setFase] = useState<Fase>(() => (direto ? novaDireta() : rodadaFixa ? { t: 'jogo', tipo: 'misto', rodada: rodadaFixa, i: inicio?.i ?? 0, acertos: inicio?.acertos ?? 0 } : { t: 'menu' }))
 
-  const iniciar = (tipo: TipoSessao) => setFase(direto ? novaDireta() : { t: 'jogo', tipo, rodada: montarRodada(PAISES, tipo, RODADA), i: 0, acertos: 0 })
+  const iniciar = (tipo: TipoSessao) => setFase(direto ? novaDireta() : { t: 'jogo', tipo, rodada: montarRodada(alvos ?? PAISES, tipo, RODADA), i: 0, acertos: 0 })
 
   useVoltaNivel(!rodadaFixa && !direto && fase.t !== 'menu', () => setFase({ t: 'menu' }))
 

@@ -199,6 +199,7 @@ export const es: Textos = {
   modoDominio: 'Modo dominio',
   treinoMapas: 'Mapas',
   treinoBandeiras: 'Banderas',
+  gruposRegiao: ['América del Norte y Central', 'América del Sur', 'Caribe', 'Europa', 'Asia', 'Oceanía', 'África'],
   treinoCapitais: 'Capitales',
   efeitoSonoro: 'Efectos de sonido',
   diaFeito: 'Día completado',

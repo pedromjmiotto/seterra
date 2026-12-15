@@ -199,6 +199,7 @@ export const en: Textos = {
   modoDominio: 'Mastery mode',
   treinoMapas: 'Maps',
   treinoBandeiras: 'Flags',
+  gruposRegiao: ['North and Central America', 'South America', 'Caribbean', 'Europe', 'Asia', 'Oceania', 'Africa'],
   treinoCapitais: 'Capitals',
   efeitoSonoro: 'Sound effects',
   diaFeito: 'Day completed',
