@@ -215,6 +215,7 @@ export const en: Textos = {
   temaEscuro: 'dark',
   daltonismo: 'Colour-blind colours',
   mapaRealista: 'Realistic map',
+  modoComplexo: 'Complex mode (states, islands, territories and other quizzes)',
   lupa: 'Magnifier: enlarge small countries',
   grupoJogo: 'Play',
   grupoAparencia: 'Appearance',

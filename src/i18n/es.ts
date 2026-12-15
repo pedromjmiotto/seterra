@@ -215,6 +215,7 @@ export const es: Textos = {
   temaEscuro: 'oscuro',
   daltonismo: 'Colores para daltonismo',
   mapaRealista: 'Mapa realista',
+  modoComplexo: 'Modo complejo (estados, islas, territorios y otros quizzes)',
   lupa: 'Lupa: agrandar países pequeños',
   grupoJogo: 'Juego',
   grupoAparencia: 'Apariencia',

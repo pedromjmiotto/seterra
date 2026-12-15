@@ -36,6 +36,14 @@ afterEach(async () => {
   tela.remove()
 })
 
+// O app lê as Configurações ao abrir: ativa o modo complexo e abre o app de novo.
+async function ativarComplexo() {
+  await act(async () => raiz.unmount())
+  localStorage.setItem('seterra:config', JSON.stringify({ modoComplexo: true }))
+  raiz = createRoot(tela)
+  await act(async () => raiz.render(<App />))
+}
+
 const botao = (texto: string) => [...tela.querySelectorAll('button')].find((b) => b.textContent?.includes(texto))
 
 // Telas e dados carregam sob demanda: espera o botão aparecer.
@@ -56,6 +64,7 @@ async function ver(texto: string) {
 
 describe('telas', { timeout: 30_000 }, () => {
   it('joga um quiz de mapa até o fim', async () => {
+    await ativarComplexo()
     for (const t of ['Modo treino', 'Mapas', 'Estados dos EUA', 'Clicar']) await tocar(t)
     await ver('0/50')
     for (let i = 0; i < 50; i++) {
@@ -86,12 +95,22 @@ describe('telas', { timeout: 30_000 }, () => {
   })
 
   it('mostra os quizzes de mapa na ordem pedida', async () => {
+    await ativarComplexo()
     for (const t of ['Modo treino', 'Mapas']) await tocar(t)
     const nomes = [...tela.querySelectorAll('.lista-botoes button')].map((b) => b.lastChild!.textContent)
     expect(nomes).toEqual(['Mundo', 'Américas', 'Europa', 'África', 'Ásia', 'Oceania', 'Estados dos EUA', 'Ártico', 'Antártida'])
   })
 
+  it('no modo simples, esconde estados, domínio e extras', async () => {
+    await tocar('Modo treino')
+    expect(botao('Extras')).toBeUndefined()
+    await tocar('Mapas')
+    expect(botao('Modo domínio')).toBeUndefined()
+    expect(botao('Estados dos EUA')).toBeUndefined()
+  })
+
   it('abre os dois modos Domínio', async () => {
+    await ativarComplexo()
     for (const t of ['Modo treino', 'Mapas', 'Modo domínio', 'Domínio América', 'Brasil', 'Quiz dos estados · Clicar']) await tocar(t)
     await ver('0/27')
     await act(async () => tela.querySelector<HTMLButtonElement>('.jogo-voltar')!.click())

@@ -385,6 +385,9 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 ## 0.83.1 (2026-12-15)
 - Mapas de continente: o zoom mínimo é o enquadramento inicial (não afasta mais). A altura de polo a polo cabe na tela, a largura pode passar e o jogador arrasta na horizontal. O centro fica no meio dos países do quiz.
 
+## 0.84.0 (2026-12-15)
+- Configurações: novo interruptor "Modo complexo" (desligado por padrão). Desligado, o treino mostra só países, continentes e bandeiras; sem estados EUA, domínio e extras. Ligado, mostra tudo.
+
 ## 0.83.5 (2026-12-15)
 - Mapas: tirado o gelo do Polo Norte da 0.83.4. O Ártico é mar, não terra, então não há forma para pôr em verde como a Antártida; a versão mantém o enquadramento que inclui o polo.
 

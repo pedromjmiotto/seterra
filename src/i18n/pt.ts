@@ -214,6 +214,7 @@ export const pt = {
   temaEscuro: 'escuro',
   daltonismo: 'Cores para daltonismo',
   mapaRealista: 'Mapa realista',
+  modoComplexo: 'Modo complexo (estados, ilhas, territórios e outros quizzes)',
   lupa: 'Lupa: aumentar países pequenos',
   grupoJogo: 'Jogo',
   grupoAparencia: 'Aparência',

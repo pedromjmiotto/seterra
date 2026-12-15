@@ -25,10 +25,12 @@ export interface Config {
   idioma: Idioma
   som: boolean
   dificuldade: Dificuldade
+  // Desligado (padrão): só países, continentes e bandeiras. Ligado: estados, ilhas, territórios e outros quizzes.
+  modoComplexo: boolean
 }
 
 const CHAVE = 'seterra:config'
-const PADRAO: Config = { tema: 'automatico', daltonico: false, realista: false, lupa: true, tamanhoTexto: 'normal', mapaEscuro: false, vibracao: true, reduzirMovimento: false, contraste: false, corMapa: 'padrao', fonteDislexia: false, mostrarRios: false, marcador: 'medio', vista: 'onu', mapaLimpo: false, idioma: 'pt', som: false, dificuldade: 'fronteiras' }
+const PADRAO: Config = { tema: 'automatico', daltonico: false, realista: false, lupa: true, tamanhoTexto: 'normal', mapaEscuro: false, vibracao: true, reduzirMovimento: false, contraste: false, corMapa: 'padrao', fonteDislexia: false, mostrarRios: false, marcador: 'medio', vista: 'onu', mapaLimpo: false, idioma: 'pt', som: false, dificuldade: 'fronteiras', modoComplexo: false }
 
 export function lerConfig(): Config {
   try {

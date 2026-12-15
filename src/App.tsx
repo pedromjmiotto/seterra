@@ -193,6 +193,7 @@ function Jogo() {
   const dificuldade = config.dificuldade
   // Seletor da tela de mapas; guardado aqui para o "voltar" retornar ao mesmo modo.
   const [modoMapas, setModoMapas] = useState<'treino' | 'dominio'>('treino')
+const MODOS_MAPAS = ['treino', 'dominio'] as const
   const [filtros, setFiltros] = useState<Filtros>(FILTROS_INICIAIS)
   // Força nova leitura dos recordes depois de uma partida.
   const [, setVersaoRecordes] = useState(0)
@@ -305,7 +306,7 @@ function Jogo() {
             {botao(TEXTOS.treinoMapas, () => setTela({ tipo: 'mapas' }), iconeQuiz('mundo'))}
             {botao(TEXTOS.treinoBandeiras, () => setTela({ tipo: 'bandeiras' }), iconeQuiz('perguntas'))}
             {botao(TEXTOS.treinoCapitais, () => setTela({ tipo: 'capitais' }), <IconeInicio nome="predio" />)}
-            {botao(TEXTOS.extras.titulo, () => setTela({ tipo: 'extras' }), '🧩')}
+            {config.modoComplexo && botao(TEXTOS.extras.titulo, () => setTela({ tipo: 'extras' }), '🧩')}
           </div>
         </>
       )}
@@ -322,6 +323,7 @@ function Jogo() {
               <Chave rotulo={TEXTOS.reduzirMovimento} marcado={config.reduzirMovimento} onChange={(v) => mudarConfig({ ...config, reduzirMovimento: v })} />
               <Chave rotulo={TEXTOS.lupa} marcado={config.lupa} onChange={(v) => mudarConfig({ ...config, lupa: v })} />
               <Chave rotulo={TEXTOS.mapaRealista} marcado={config.realista} onChange={(v) => mudarConfig({ ...config, realista: v })} />
+              <Chave rotulo={TEXTOS.modoComplexo} marcado={config.modoComplexo} onChange={(v) => mudarConfig({ ...config, modoComplexo: v })} />
             </section>
             <section className="ajustes-grupo">
               <h3>{T.grupoAparencia}</h3>
@@ -368,20 +370,20 @@ function Jogo() {
         <>
           <CabecalhoTela titulo={TEXTOS.treinoMapas} onVoltar={() => setTela({ tipo: 'treino' })} />
           <div className="seletor-modo">
-            {(['treino', 'dominio'] as const).map((m) => (
+            {(config.modoComplexo ? MODOS_MAPAS : MODOS_MAPAS.slice(0, 1)).map((m) => (
               <button key={m} type="button" aria-pressed={modoMapas === m} className={modoMapas === m ? 'ativo' : ''} onClick={() => setModoMapas(m)}>
                 {m === 'treino' ? TEXTOS.modoTreino : TEXTOS.modoDominio}
               </button>
             ))}
           </div>
-          {modoMapas === 'treino' ? (
+          {(config.modoComplexo ? modoMapas : 'treino') === 'treino' ? (
             <div className="lista-botoes">
               {/* Ordem pedida: Mundo, América, Europa, África, Ásia, Oceania. */}
               {botao(TEXTOS.mundo, () => setTela({ tipo: 'mundo' }), iconeQuiz('mundo'))}
               {botao(tr('Américas'), () => abrir('cont:Américas', tela), iconeQuiz('america'))}
               {botao(tr('Europa'), () => abrir('cont:Europa', tela), iconeQuiz('europa'))}
               {['África', 'Ásia', 'Oceania'].map((nome) => botao(tr(nome), () => abrir(`cont:${nome}`, tela), iconeQuiz(`cont:${nome}`)))}
-              {botao(TEXTOS.quizzes['estados-eua'], () => abrir('estados-eua', tela), iconeQuiz('estados-eua'))}
+              {config.modoComplexo && botao(TEXTOS.quizzes['estados-eua'], () => abrir('estados-eua', tela), iconeQuiz('estados-eua'))}
               {botao(TEXTOS.polarNorte, () => setTela({ tipo: 'polar', polo: 'norte' }), iconeQuiz('mundo'))}
               {botao(TEXTOS.polarSul, () => setTela({ tipo: 'polar', polo: 'sul' }), iconeQuiz('mundo'))}
             </div>
