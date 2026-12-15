@@ -32,10 +32,20 @@ import '../perguntas/Perguntas.css'
 import { distancias, perguntaVizinho, sortearRota, type Vizinhos } from './logica'
 
 const RODADA = 10
-const TIPOS = ['vizinhos', 'maior', 'nomear', 'rota', 'ordem', 'rios', 'montanhas', 'desertos', 'mares', 'lagos', 'cordilheiras', 'penisulas', 'golfos', 'ilhasCaribe', 'ilhasPacifico', 'ilhasIndonesia', 'capitaisBR', 'capitaisCA', 'capitaisAU', 'capitaisRU', 'capitaisAR', 'bandeirasCA', 'bandeirasIT', 'ilhasGregas', 'vulcoes', 'vulcoesAtivos', 'fusos', 'governo', 'anoCriacao', 'orgs', 'membroUE', 'membroMercosul', 'membroOPEP', 'semSaida', 'religiao', 'fronteiras', 'idiomaPor', 'idiomaFra', 'idiomaAra', 'idiomaSpa', 'doisIdiomas', 'maisDeTresIdiomas', 'moedas', 'idiomas', 'pontos', 'bandeirasEstados', 'fronteiraBR', 'fronteiraCN', 'fronteiraRU', 'fronteiraIN', 'fronteiraDE', 'montanhaAlta', 'picoContinente', 'canalPais', 'pratoTipico', 'animalSimbolo', 'ferrovias', 'estreitos', 'esportes', 'instrumentos', 'dancas', 'moedaAntiga', 'nomesAntigos', 'mudouNome', 'fronteirasMudaram', 'extintos', 'pontosFamosos', 'sitiosPatrimonio'] as const
+export const TIPOS = ['vizinhos', 'maior', 'nomear', 'rota', 'ordem', 'rios', 'montanhas', 'desertos', 'mares', 'lagos', 'cordilheiras', 'penisulas', 'golfos', 'ilhasCaribe', 'ilhasPacifico', 'ilhasIndonesia', 'capitaisBR', 'capitaisCA', 'capitaisAU', 'capitaisRU', 'capitaisAR', 'bandeirasCA', 'bandeirasIT', 'ilhasGregas', 'vulcoes', 'vulcoesAtivos', 'fusos', 'governo', 'anoCriacao', 'orgs', 'membroUE', 'membroMercosul', 'membroOPEP', 'semSaida', 'religiao', 'fronteiras', 'idiomaPor', 'idiomaFra', 'idiomaAra', 'idiomaSpa', 'doisIdiomas', 'maisDeTresIdiomas', 'moedas', 'idiomas', 'pontos', 'bandeirasEstados', 'fronteiraBR', 'fronteiraCN', 'fronteiraRU', 'fronteiraIN', 'fronteiraDE', 'montanhaAlta', 'picoContinente', 'canalPais', 'pratoTipico', 'animalSimbolo', 'ferrovias', 'estreitos', 'esportes', 'instrumentos', 'dancas', 'moedaAntiga', 'nomesAntigos', 'mudouNome', 'fronteirasMudaram', 'extintos', 'pontosFamosos', 'sitiosPatrimonio'] as const
 type Tipo = (typeof TIPOS)[number]
 // Quizzes com tela própria, fora da lista de perguntas.
 const PROPRIOS = ['rota', 'ordem', 'membroUE', 'membroMercosul', 'membroOPEP', 'fronteiraBR', 'fronteiraCN', 'fronteiraRU', 'fronteiraIN', 'fronteiraDE'] as const
+// Agrupa os quizzes da lista por assunto (ver src/extras/grupos.test.ts).
+export const GRUPOS = {
+  mapas: ['vizinhos', 'nomear', 'rota', 'fronteiras', 'semSaida', 'fronteiraBR', 'fronteiraCN', 'fronteiraRU', 'fronteiraIN', 'fronteiraDE', 'membroUE', 'membroMercosul', 'membroOPEP'],
+  fisica: ['rios', 'montanhas', 'montanhaAlta', 'picoContinente', 'desertos', 'mares', 'lagos', 'cordilheiras', 'penisulas', 'golfos', 'ilhasCaribe', 'ilhasPacifico', 'ilhasIndonesia', 'ilhasGregas', 'vulcoes', 'vulcoesAtivos', 'canalPais', 'estreitos', 'ferrovias', 'fusos'],
+  capitais: ['capitaisBR', 'capitaisCA', 'capitaisAU', 'capitaisRU', 'capitaisAR', 'bandeirasCA', 'bandeirasIT', 'bandeirasEstados', 'maior', 'ordem'],
+  paises: ['governo', 'anoCriacao', 'orgs', 'moedas', 'idiomas', 'idiomaPor', 'idiomaFra', 'idiomaAra', 'idiomaSpa', 'doisIdiomas', 'maisDeTresIdiomas', 'religiao'],
+  cultura: ['pontos', 'pontosFamosos', 'sitiosPatrimonio', 'pratoTipico', 'animalSimbolo', 'esportes', 'instrumentos', 'dancas'],
+  historico: ['moedaAntiga', 'nomesAntigos', 'mudouNome', 'fronteirasMudaram', 'extintos'],
+} as const satisfies Record<string, readonly Tipo[]>
+
 const ALVO_FRONTEIRA: Record<string, 'BR' | 'CN' | 'RU' | 'IN' | 'DE'> = { fronteiraBR: 'BR', fronteiraCN: 'CN', fronteiraRU: 'RU', fronteiraIN: 'IN', fronteiraDE: 'DE' }
 
 const POR_CODIGO = new Map(PAISES.map((p) => [p.alpha2, p]))
@@ -542,13 +552,18 @@ export function Extras({ paises, onVoltar }: { paises: Item[]; onVoltar: () => v
   return (
     <section>
       <CabecalhoTela titulo={TEXTOS.extras.titulo} icone="🧩" onVoltar={onVoltar} />
-      <div className="lista-botoes">
-        {TIPOS.map((t) => (
-          <button key={t} type="button" onClick={() => setTipo(t)}>
-            {TEXTOS.extras.tipos[t]}
-          </button>
-        ))}
-      </div>
+      {(Object.keys(GRUPOS) as (keyof typeof GRUPOS)[]).map((g) => (
+        <div key={g}>
+          <h3 className="grupo-titulo">{TEXTOS.extras.grupos[g]}</h3>
+          <div className="lista-botoes">
+            {GRUPOS[g].map((t) => (
+              <button key={t} type="button" onClick={() => setTipo(t)}>
+                {TEXTOS.extras.tipos[t]}
+              </button>
+            ))}
+          </div>
+        </div>
+      ))}
     </section>
   )
 }

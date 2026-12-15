@@ -13,8 +13,9 @@ Regra de versão: cada bloco sai como uma versão MINOR (0.X.0). Cada bloco fech
 - [ ] Captura de tela no tamanho de celular (ainda não feita).
 - [ ] Teste com uma pessoa leiga (ver bloco 5).
 
-## Bloco 2: reduzir a escolha (próxima versão)
-- [ ] Agrupar os quizzes do Treino por assunto: Mapas, Países, Cultura, Curiosidades. Cada grupo mostra quantos quizzes tem.
+## Bloco 2: reduzir a escolha (versão 0.81.0) ✅
+- [x] Agrupar os quizzes de "Mais quizzes" por assunto em 6 grupos. Teste confere que cada quiz está em um só grupo.
+- [ ] Cada grupo mostrar quantos quizzes tem (adiado: exige contagem por grupo).
 - [ ] Cartão de quiz com uma frase do que ele pergunta e quantas perguntas tem.
 - [ ] Barra de progresso ou contagem "3 de 10 feitos" em cada cartão.
 - [ ] Recomendação simples depois do primeiro quiz: "Continue com a África" ou "Tente de novo: você errou em Ásia".

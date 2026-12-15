@@ -367,3 +367,6 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 
 ## 0.80.0 (2026-12-14)
 - Design, bloco 1 de PLANO_DESIGN.md: botão "Começar" na tela inicial, descrição curta nos modos, rótulos de texto nos ícones do topo.
+
+## 0.81.0 (2026-12-14)
+- Design, bloco 2: "Mais quizzes" agrupado em 6 assuntos, com teste de cobertura.

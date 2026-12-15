@@ -815,3 +815,9 @@ button {
   font-weight: 400;
   opacity: 0.85;
 }
+
+.grupo-titulo {
+  margin: 1rem 0 0.35rem;
+  font-size: 1rem;
+  text-align: left;
+}
