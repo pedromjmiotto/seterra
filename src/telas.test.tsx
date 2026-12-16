@@ -65,7 +65,7 @@ async function ver(texto: string) {
 describe('telas', { timeout: 30_000 }, () => {
   it('joga um quiz de mapa até o fim', async () => {
     await ativarComplexo()
-    for (const t of ['Modo treino', 'Mapas', 'Estados', 'Estados dos EUA', 'Clicar']) await tocar(t)
+    for (const t of ['Modo treino', 'Mapas', 'Estados', 'Domínio América', 'Estados Unidos', 'Quiz dos estados · Clicar']) await tocar(t)
     await ver('0/50')
     for (let i = 0; i < 50; i++) {
       const alvo = tela.querySelector('.clicar-alvo')!.firstChild!.textContent
@@ -122,7 +122,11 @@ describe('telas', { timeout: 30_000 }, () => {
     await ativarComplexo()
     for (const t of ['Modo treino', 'Mapas', 'Modo domínio']) await tocar(t)
     // Sem nenhum país com 80%, a América está bloqueada.
-    expect(botao('Domínio América')!.disabled).toBe(true)
+    expect(botao('Domínio América')!.classList.contains('bloqueado')).toBe(true)
+    // Toque em bloqueado: aviso curto explicando o motivo, e o botão não abre.
+    await act(async () => botao('Domínio América')!.click())
+    expect(tela.querySelector('.bloqueio-caixa')?.textContent).toContain('Nenhum país deste continente')
+    await act(async () => tela.querySelector<HTMLButtonElement>('.bloqueio-caixa button')!.click())
     localStorage.setItem('seterra:dominio:estados:US:0', JSON.stringify({ acertos: 40, total: 50 }))
     await ativarComplexo()
     for (const t of ['Modo treino', 'Mapas', 'Modo domínio', 'Domínio América']) await tocar(t)
@@ -132,7 +136,7 @@ describe('telas', { timeout: 30_000 }, () => {
       expect(tela.querySelector('.grade-paises button')).toBeTruthy()
     }, 10_000)
     expect(tela.querySelector('.grade-paises button')!.textContent).toContain('Estados Unidos')
-    expect([...tela.querySelectorAll<HTMLButtonElement>('.grade-paises button')].find((b) => b.textContent!.includes('Brasil'))!.disabled).toBe(true)
+    expect([...tela.querySelectorAll<HTMLButtonElement>('.grade-paises button')].find((b) => b.textContent!.includes('Brasil'))!.classList.contains('bloqueado')).toBe(true)
     await tocar('Estados Unidos')
     await ver('Quiz das cidades')
     // Com os EUA liberados, as cidades de todos os estados estão abertas.

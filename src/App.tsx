@@ -1,6 +1,7 @@
 import { zerarQuiz } from './game/zerar'
 import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react'
 import { useVoltaAndroid } from './components/voltaAndroid'
+import { AvisoBloqueio, useBloqueio } from './components/Bloqueado'
 import { carregarEstadosLonLat, carregarPaises, type Item } from './data/geo'
 import { QUIZZES } from './data/quizzes'
 import { CONTINENTES, FAIXA_LAT_EUROPA, QUIZ_MUNDO, QUIZZES_AMERICAS, pontosDe, type QuizMundo } from './data/quizzesMundo'
@@ -157,6 +158,8 @@ function tituloEstatistica(id: string, idioma: Idioma): string {
 
 const paisesDoContinente = (continente: string): string[] =>
   (CONTINENTES.find((c) => c.nome === continente)?.quiz.itens ?? []).filter((a) => a in NOMES_AMERICA || a === 'US')
+// Motivo do bloqueio do continente, ou undefined quando algum país dele está liberado.
+const motivoContinente = (continente: string) => (paisesDoContinente(continente).some((a) => paisLiberado(a)) ? undefined : TEXTOS.bloqueadoContinente)
 
 // Nome do botão com a porcentagem de domínio da região.
 function comDominio(nome: string, continente: string, cidades: boolean): string {
@@ -200,6 +203,7 @@ export default function App() {
 function Jogo() {
   const [dados, setDados] = useState<Dados>({})
   const [erro, setErro] = useState(false)
+  const avisos = useBloqueio()
   const [usuarios, setUsuarios] = useState<Usuarios>(lerUsuarios)
   const atualizarUsuarios = () => setUsuarios(lerUsuarios())
   const [tela, setTela] = useState<Tela>({ tipo: 'inicio' })
@@ -249,9 +253,15 @@ function Jogo() {
   const nomeTema: Record<Tema, string> = { automatico: TEXTOS.temaAutomatico, claro: TEXTOS.temaClaro, escuro: TEXTOS.temaEscuro }
 
   const abrir = (quizId: string, pai: Tela) => setTela({ tipo: 'modo', quizId, pai })
-  const botao = (rotulo: string, aoClicar: () => void, icone?: ReactNode, descricao?: string, bloqueado = false) => (
-    <button key={rotulo} type="button" onClick={aoClicar} disabled={bloqueado}>
-      {bloqueado && '🔒 '}
+  // Com motivo, o botão fica bloqueado: toque mostra o aviso em vez de abrir.
+  const botao = (rotulo: string, aoClicar: () => void, icone?: ReactNode, descricao?: string, motivo?: string) => (
+    <button
+      key={rotulo}
+      type="button"
+      className={motivo ? (avisos.piscando === rotulo ? 'bloqueado piscar' : 'bloqueado') : undefined}
+      onClick={motivo ? () => avisos.tocar(rotulo, motivo) : aoClicar}
+    >
+      {motivo && '🔒 '}
       {icone && <span className="icone-tile" aria-hidden="true">{icone}</span>}
       {descricao ? <span className="botao-texto">{rotulo}<small>{descricao}</small></span> : rotulo}
     </button>
@@ -401,7 +411,6 @@ function Jogo() {
             </div>
           ) : modoMapas === 'estados' ? (
             <div className="lista-botoes">
-              {config.modoComplexo && botao(TEXTOS.quizzes['estados-eua'], () => abrir('estados-eua', tela), iconeQuiz('estados-eua'))}
               {botao(comDominio(TEXTOS.dominioAmerica, 'Américas', false), () => setTela({ tipo: 'dominioAmerica', regiao: 'Américas', modo: 'estados' }), '🌎')}
               {botao(comDominio(TEXTOS.dominioEuropa, 'Europa', false), () => setTela({ tipo: 'dominioAmerica', regiao: 'Europa', modo: 'estados' }), '🌍')}
               {botao(comDominio(TEXTOS.dominioAfrica, 'África', false), () => setTela({ tipo: 'dominioAmerica', regiao: 'África', modo: 'estados' }), '🌍')}
@@ -411,13 +420,14 @@ function Jogo() {
           ) : (
             <div className="lista-botoes">
               {/* Continente bloqueado enquanto nenhum país dele tiver cidades liberadas. */}
-              {botao(comDominio(TEXTOS.dominioAmerica, 'Américas', true), () => setTela({ tipo: 'dominioAmerica', regiao: 'Américas', modo: 'cidades' }), '🌎', undefined, !paisesDoContinente('Américas').some((a) => paisLiberado(a)))}
-              {botao(comDominio(TEXTOS.dominioEuropa, 'Europa', true), () => setTela({ tipo: 'dominioAmerica', regiao: 'Europa', modo: 'cidades' }), '🌍', undefined, !paisesDoContinente('Europa').some((a) => paisLiberado(a)))}
-              {botao(comDominio(TEXTOS.dominioAfrica, 'África', true), () => setTela({ tipo: 'dominioAmerica', regiao: 'África', modo: 'cidades' }), '🌍', undefined, !paisesDoContinente('África').some((a) => paisLiberado(a)))}
-              {botao(comDominio(TEXTOS.dominioAsia, 'Ásia', true), () => setTela({ tipo: 'dominioAmerica', regiao: 'Ásia', modo: 'cidades' }), '🌏', undefined, !paisesDoContinente('Ásia').some((a) => paisLiberado(a)))}
-              {botao(comDominio(TEXTOS.dominioOceania, 'Oceania', true), () => setTela({ tipo: 'dominioAmerica', regiao: 'Oceania', modo: 'cidades' }), '🌏', undefined, !paisesDoContinente('Oceania').some((a) => paisLiberado(a)))}
+              {botao(comDominio(TEXTOS.dominioAmerica, 'Américas', true), () => setTela({ tipo: 'dominioAmerica', regiao: 'Américas', modo: 'cidades' }), '🌎', undefined, motivoContinente('Américas'))}
+              {botao(comDominio(TEXTOS.dominioEuropa, 'Europa', true), () => setTela({ tipo: 'dominioAmerica', regiao: 'Europa', modo: 'cidades' }), '🌍', undefined, motivoContinente('Europa'))}
+              {botao(comDominio(TEXTOS.dominioAfrica, 'África', true), () => setTela({ tipo: 'dominioAmerica', regiao: 'África', modo: 'cidades' }), '🌍', undefined, motivoContinente('África'))}
+              {botao(comDominio(TEXTOS.dominioAsia, 'Ásia', true), () => setTela({ tipo: 'dominioAmerica', regiao: 'Ásia', modo: 'cidades' }), '🌏', undefined, motivoContinente('Ásia'))}
+              {botao(comDominio(TEXTOS.dominioOceania, 'Oceania', true), () => setTela({ tipo: 'dominioAmerica', regiao: 'Oceania', modo: 'cidades' }), '🌏', undefined, motivoContinente('Oceania'))}
             </div>
           )}
+          {avisos.aviso && <AvisoBloqueio texto={avisos.aviso} onFechar={avisos.fechar} />}
         </>
       )}
 

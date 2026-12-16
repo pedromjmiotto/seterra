@@ -29,6 +29,7 @@ import { registrarPartida } from '../game/estatisticas'
 import { formatarTempo } from '../game/tempo'
 import { TypeGame } from '../game/TypeGame'
 import { IDIOMA, TEXTOS } from '../textos'
+import { AvisoBloqueio, useBloqueio } from '../components/Bloqueado'
 
 // Estados e províncias dos países do mundo. Cidades: as mais populosas de cada estado.
 interface CidadeAm {
@@ -182,6 +183,7 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
   const paisAberto = tela.t === 'paises' ? null : tela.pais
   const [falhou, setFalhou] = useState(false)
   const [soFalta, setSoFalta] = useState(false)
+  const bloqueio = useBloqueio()
   const chaveUltimo = `seterra:ultimoPais:${regiao}`
   useEffect(() => {
     if (paisAberto) salvar(chaveUltimo, paisAberto)
@@ -223,7 +225,8 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
         <CabecalhoTela titulo={TELAS[regiao].titulo()} icone={TELAS[regiao].icone} onVoltar={onVoltar} />
         <p>{TEXTOS.dominioInstrucaoPais}</p>
         {regiao === 'Europa' && <p className="dominio-aviso">{TEXTOS.avisoTerritorios}</p>}
-        <GeoMap features={clicaveis} contexto={paises.filter((f) => !clicaveis.includes(f))} enquadramento="continente" faixaLat={regiao === 'Europa' ? FAIXA_EUROPA : MAPA_INTEIRO} cores={cores} onClique={abrir} />
+        <GeoMap features={clicaveis} contexto={paises.filter((f) => !clicaveis.includes(f))} enquadramento="continente" faixaLat={regiao === 'Europa' ? FAIXA_EUROPA : MAPA_INTEIRO} cores={cores} onClique={(a) => (liberado(a) ? abrir(a) : bloqueio.tocar(a, TEXTOS.bloqueadoPais(nomePais(a))))} />
+        {bloqueio.aviso && <AvisoBloqueio texto={bloqueio.aviso} onFechar={bloqueio.fechar} />}
         {ultimo && daRegiao.includes(ultimo) && liberado(ultimo) && (
           <button type="button" onClick={() => abrir(ultimo)}>
             {TEXTOS.continuarPais(nomePais(ultimo))}
@@ -232,13 +235,14 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
         {filtro}
         <div className="grade-opcoes grade-paises">
           {ordenados.filter((a) => !soFalta || fracaoPais(a, soCidades) < 1).map((a) => (
-            <button key={a} type="button" disabled={!liberado(a)} onClick={() => abrir(a)}>
+            <button key={a} type="button" className={liberado(a) ? undefined : bloqueio.piscando === a ? 'bloqueado piscar' : 'bloqueado'} onClick={() => (liberado(a) ? abrir(a) : bloqueio.tocar(a, TEXTOS.bloqueadoPais(nomePais(a))))}>
               {!liberado(a) && '🔒 '}
               {nomePais(a)} <small>— {porcento(fracaoPais(a, soCidades))}</small>
             </button>
           ))}
         </div>
         {rodape}
+        {bloqueio.aviso && <AvisoBloqueio texto={bloqueio.aviso} onFechar={bloqueio.fechar} />}
       </section>
     )
   }
@@ -369,12 +373,18 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
         <GeoMap features={itens} contexto={deFora} {...mapa} cores={cores} onClique={(id) => aberta(alvo(id)) && setTela({ t: 'niveis', pais, id: alvo(id) })} />
         <div className="lista-botoes">
           {listadas.filter((id) => !soFalta || dominioEstado(id) < 1).map((id) => (
-            <button key={id} type="button" disabled={!aberta(id)} onClick={() => setTela({ t: 'niveis', pais, id })}>
+            <button
+              key={id}
+              type="button"
+              className={aberta(id) ? undefined : bloqueio.piscando === id ? 'bloqueado piscar' : 'bloqueado'}
+              onClick={() => (aberta(id) ? setTela({ t: 'niveis', pais, id }) : bloqueio.tocar(id, `${TEXTOS.desbloqueioCidades(termo)} ${TEXTOS.faltamAcertos(faltamParaLiberar(progressoEstados(pais), doPais.length))}`))}
+            >
               {aberta(id) ? '' : '🔒 '}
               {nomeDe(id)} <small>— {porcento(dominioEstado(id))}</small>
             </button>
           ))}
         </div>
+        {bloqueio.aviso && <AvisoBloqueio texto={bloqueio.aviso} onFechar={bloqueio.fechar} />}
         {rodape}
       </section>
     )
