@@ -858,3 +858,15 @@ button {
   height: 1.4em;
   display: block;
 }
+
+.dica-modo {
+  font-size: 0.9rem;
+  opacity: 0.75;
+  margin: var(--espaco-1) 0 var(--espaco-2);
+}
+
+.botao-principal.jogar {
+  display: block;
+  width: 100%;
+  margin-top: var(--espaco-3);
+}

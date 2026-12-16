@@ -98,7 +98,7 @@ type Tela =
   | { tipo: 'codigos' }
   | { tipo: 'extras' }
   | { tipo: 'continente'; nome: string }
-  | { tipo: 'modo'; quizId: string; pai: Tela }
+  | { tipo: 'modo'; quizId: string; pai: Tela; escolhido?: Modo | 'relogio' }
   | { tipo: 'jogo'; quizId: string; modo: Modo | 'relogio'; pai: Tela }
 
 const DIFICULDADES: Dificuldade[] = ['fronteiras', 'sem-fronteiras', 'sem-pistas']
@@ -521,6 +521,7 @@ function Jogo() {
       {tela.tipo === 'modo' && (() => {
         // Recorde de tempo do quiz: é o limite da contagem regressiva.
         const recordeTempo = lerRecorde(tela.quizId, 'clicar', dificuldade)
+        const escolhido: Modo | 'relogio' = tela.escolhido ?? 'clicar'
         return (
         <>
           <CabecalhoTela titulo={infoQuiz(tela.quizId).titulo} icone={iconeQuiz(tela.quizId === 'cont:Europa' ? 'europa' : tela.quizId === 'cont:Américas' ? 'america' : tela.quizId)} onVoltar={() => setTela(tela.pai)} />
@@ -529,34 +530,26 @@ function Jogo() {
               {TEXTOS.jogandoComo}: {usuarios.lista[usuarios.atual]}
             </button>
           )}
-          <p>{TEXTOS.dificuldade}</p>
-          <div className="lista-botoes">
-            {DIFICULDADES.map((d) => (
-              <button key={d} type="button" className={d === dificuldade ? 'ativo' : ''} onClick={() => mudarConfig({ ...config, dificuldade: d })}>
-                {TEXTOS.dificuldades[d]}
-              </button>
-            ))}
-          </div>
+          {/* Dificuldade fica nas configurações; aqui só o modo, o recorde dele e o botão de jogar. */}
           <p>{TEXTOS.escolhaModo}</p>
+          <p className="dica-modo">{TEXTOS.tocarParaEscolher}</p>
           <div className="lista-botoes">
             {modos().map(({ modo, rotulo }) => (
-              <button
-                key={modo}
-                type="button"
-                className={modo === 'clicar' ? 'botao-principal' : ''}
-                onClick={() => setTela({ tipo: 'jogo', quizId: tela.quizId, modo, pai: tela.pai })}
-              >
+              <button key={modo} type="button" aria-pressed={modo === escolhido} className={modo === escolhido ? 'ativo' : ''} onClick={() => setTela({ ...tela, escolhido: modo })}>
                 {rotulo}
                 <small> — {textoRecorde(tela.quizId, modo, dificuldade)}</small>
               </button>
             ))}
             {/* Só libera depois de concluir o quiz uma vez: o recorde de tempo vira o limite. */}
-            <button type="button" disabled={recordeTempo === null} onClick={() => setTela({ tipo: 'jogo', quizId: tela.quizId, modo: 'relogio', pai: tela.pai })}>
+            <button type="button" aria-pressed={escolhido === 'relogio'} className={escolhido === 'relogio' ? 'ativo' : ''} disabled={recordeTempo === null} onClick={() => setTela({ ...tela, escolhido: 'relogio' })}>
               {TEXTOS.contrarrelogio}
               <small> — {recordeTempo === null ? TEXTOS.contrarrelogioBloqueado : `${TEXTOS.contrarrelogioDica}: ${formatarTempo(recordeTempo)}`}</small>
             </button>
           </div>
-          <Historico quizId={tela.quizId} dificuldade={dificuldade} usuarios={usuarios} />
+          <button type="button" className="botao-principal jogar" disabled={escolhido === 'relogio' && recordeTempo === null} onClick={() => setTela({ tipo: 'jogo', quizId: tela.quizId, modo: escolhido, pai: tela.pai })}>
+            {TEXTOS.jogar}
+          </button>
+          <Historico quizId={tela.quizId} dificuldade={dificuldade} usuarios={usuarios} modoFixo={escolhido} />
         </>
         )
       })()}

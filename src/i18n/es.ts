@@ -12,6 +12,8 @@ export const es: Textos = {
   pratoTipico: 'Plato típico',
   escolhaQuiz: 'Elige un quiz',
   escolhaModo: 'Elige el modo',
+  jogar: "Jugar",
+  tocarParaEscolher: "Toca un modo para elegirlo. Jugar empieza con el modo marcado.",
   modoClicar: 'Hacer clic',
   modoDigitar: 'Escribir',
   voltar: 'Volver',

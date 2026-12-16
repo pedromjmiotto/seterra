@@ -12,6 +12,8 @@ export const en: Textos = {
   pratoTipico: 'Typical dish',
   escolhaQuiz: 'Choose a quiz',
   escolhaModo: 'Choose the mode',
+  jogar: "Play",
+  tocarParaEscolher: "Tap a mode to choose it. Play starts with the selected mode.",
   modoClicar: 'Click',
   modoDigitar: 'Type',
   voltar: 'Back',
