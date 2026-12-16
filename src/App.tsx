@@ -332,7 +332,7 @@ function Jogo() {
             {botao(TEXTOS.treinoMapas, () => setTela({ tipo: 'mapas' }), iconeQuiz('mundo'))}
             {botao(TEXTOS.treinoBandeiras, () => setTela({ tipo: 'bandeiras' }), iconeQuiz('perguntas'))}
             {botao(TEXTOS.treinoCapitais, () => setTela({ tipo: 'capitais' }), <IconeInicio nome="predio" />)}
-            {config.modoComplexo && botao(TEXTOS.extras.titulo, () => setTela({ tipo: 'extras' }), '🧩')}
+            {config.modoComplexo && botao(TEXTOS.extras.titulo, () => setTela({ tipo: 'extras' }), <IconeInicio nome="quebraCabeca" />)}
           </div>
         </>
       )}

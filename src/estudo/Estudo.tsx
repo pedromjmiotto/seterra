@@ -13,6 +13,7 @@ const CARTOES = CARTOES_JSON as Record<string, { en: string; nativo: string; moe
 import { CONTINENTES_ESTUDO, SUBREGIOES_ESTUDO, type ItemEstudo, type SubEstudo } from '../data/study'
 import './Estudo.css'
 import FICHAS_JSON from '../data/fichasPaises.json'
+import DISPUTAS from '../data/disputas.json'
 import SIMBOLOS_JSON from '../data/simbolosPaises.json'
 import { useEsc } from '../components/useEsc'
 import { useVoltaAndroid } from '../components/voltaAndroid'
@@ -223,6 +224,11 @@ function Ficha({ pais, item, onFechar }: { pais: Pais; item: ItemEstudo; onFecha
         </button>
         <h3>{nomeDoPais(pais.alpha2, pais.nome)}</h3>
         <p>{nomesCapitais(pais).join(', ') || TEXTOS.semCapital}</p>
+        {DISPUTAS.filter((d) => d.paises.includes(pais.alpha2)).map((d) => (
+          <p key={d.nome} className="ficha-disputa">
+            <strong>{d.nome}.</strong> {d.nota}
+          </p>
+        ))}
         <Numeros alpha2={pais.alpha2} />
         {pistas.length > 0 && (
           <>

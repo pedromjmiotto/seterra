@@ -323,3 +323,8 @@ src/data/source/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR 
 - `src/data/capitaisRegioes.json` (gerado por `scripts/build-capitais-regioes.mjs`, Wikidata CC0): 86 regiões. Retirada a República Autônoma Socialista de Gorno-Altaisk (Q1330803), república soviética extinta; a atual é o Altai (Q5971).
 - Nomes: pt e en conferidos no Wikidata (rótulos atuais, sem data de fim, em 2026-12-16).
 - ⚠ Para decisão: Crimeia (Q15966495), Donetsk (Q16150196), Lugansk (Q16746854), Zaporíjia (Q114333615) e Quérson (Q114331288) estão como sujeitos da Rússia no Wikidata. Pelo direito internacional e pela maioria das fontes, são território ucraniano. Sevastopol não está na lista.
+
+## Territórios disputados (2026-12-16, 0.90.0)
+- `src/data/disputas.json` (gerado por `scripts/build-disputas.mjs`): 29 territórios com reivindicação de 2 ou mais países. Conhecimento do modelo, pedido do usuário em 2026-12-16; sem arquivo de fonte.
+- ⚠ Para revisão. Notas só em português.
+- Sebastopol (Q7525) foi acrescentada às regiões russas em `scripts/build-capitais-regioes.mjs`.

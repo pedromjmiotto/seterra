@@ -385,6 +385,12 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 ## 0.83.1 (2026-12-15)
 - Mapas de continente: o zoom mínimo é o enquadramento inicial (não afasta mais). A altura de polo a polo cabe na tela, a largura pode passar e o jogador arrasta na horizontal. O centro fica no meio dos países do quiz.
 
+## 0.90.0 (2026-12-16) — ícone novo e disputas
+- Ícone de traço do quebra-cabeça no lugar do emoji em Mais quizzes.
+- Territórios disputados (29, para revisão): nota na ficha de estudo de cada país envolvido, com o território dividido ou reivindicado.
+- Sebastopol incluída nas regiões russas (nota de disputa).
+- Dados de disputas são conhecimento do modelo, sem arquivo de fonte.
+
 ## 0.89.2 (2026-12-16) — dados pendentes
 - Data de independência de 198 países (item 226, conhecimento do modelo, para revisão).
 - Licença das bandeiras de Hong Kong e Macau conferida no Commons (domínio público).

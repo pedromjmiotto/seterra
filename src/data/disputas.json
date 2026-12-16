@@ -1,0 +1,243 @@
+[
+  {
+    "nome": "Caxemira",
+    "paises": [
+      "IN",
+      "PK",
+      "CN"
+    ],
+    "nota": "Em conflito. O território está dividido: a Índia controla a maior parte, o Paquistão a região oeste e a China o Aksai Chin."
+  },
+  {
+    "nome": "Arunachal Pradesh",
+    "paises": [
+      "IN",
+      "CN"
+    ],
+    "nota": "Em conflito. A Índia administra o estado, e a China o reivindica como parte do Tibete."
+  },
+  {
+    "nome": "Essequibo",
+    "paises": [
+      "GY",
+      "VE"
+    ],
+    "nota": "Em conflito. A Guiana administra a região, e a Venezuela a reivindica."
+  },
+  {
+    "nome": "Malvinas, Geórgia do Sul e Sandwich do Sul",
+    "paises": [
+      "GB",
+      "AR"
+    ],
+    "nota": "Em conflito. O Reino Unido administra os territórios, e a Argentina os reivindica."
+  },
+  {
+    "nome": "Gibraltar",
+    "paises": [
+      "GB",
+      "ES"
+    ],
+    "nota": "Em conflito. O Reino Unido administra o território, e a Espanha o reivindica."
+  },
+  {
+    "nome": "Ilhas Kurilas",
+    "paises": [
+      "RU",
+      "JP"
+    ],
+    "nota": "Em conflito. A Rússia administra as ilhas, e o Japão reivindica as do sul."
+  },
+  {
+    "nome": "Dokdo (Takeshima)",
+    "paises": [
+      "KR",
+      "JP"
+    ],
+    "nota": "Em conflito. A Coreia do Sul administra as ilhas, e o Japão as reivindica."
+  },
+  {
+    "nome": "Ilhas Senkaku (Diaoyu)",
+    "paises": [
+      "JP",
+      "CN",
+      "TW"
+    ],
+    "nota": "Em conflito. O Japão administra as ilhas; a China e Taiwan as reivindicam."
+  },
+  {
+    "nome": "Taiwan",
+    "paises": [
+      "TW",
+      "CN"
+    ],
+    "nota": "Em conflito. Taiwan se governa por conta própria, e a China o reivindica como parte do seu território."
+  },
+  {
+    "nome": "Mar da China Meridional (Spratly, Paracel e Scarborough)",
+    "paises": [
+      "CN",
+      "VN",
+      "PH",
+      "MY",
+      "BN",
+      "TW"
+    ],
+    "nota": "Em conflito. Vários países reivindicam ilhas e recifes; a China reivindica a maior parte do mar."
+  },
+  {
+    "nome": "Colinas de Golã",
+    "paises": [
+      "IL",
+      "SY"
+    ],
+    "nota": "Em conflito. Israel administra a maior parte do Golã, e a Síria o reivindica."
+  },
+  {
+    "nome": "Cisjordânia e Faixa de Gaza",
+    "paises": [
+      "IL",
+      "PS"
+    ],
+    "nota": "Em conflito. Israel controla a maior parte desses territórios, e a Palestina os reivindica."
+  },
+  {
+    "nome": "Chipre do Norte",
+    "paises": [
+      "CY",
+      "TR"
+    ],
+    "nota": "Em conflito. A Turquia controla o norte da ilha, e o Chipre reivindica todo o território."
+  },
+  {
+    "nome": "Transnístria",
+    "paises": [
+      "MD"
+    ],
+    "nota": "Em conflito. Região separatista de fato independente, sem reconhecimento de país membro da ONU; a Moldávia a reivindica."
+  },
+  {
+    "nome": "Abecásia e Ossétia do Sul",
+    "paises": [
+      "GE",
+      "RU"
+    ],
+    "nota": "Em conflito. A Geórgia as reivindica; a Rússia as reconhece como países independentes."
+  },
+  {
+    "nome": "Nagorno-Karabakh",
+    "paises": [
+      "AZ",
+      "AM"
+    ],
+    "nota": "Em conflito. O Azerbaijão reivindica a região, que era controlada por separatistas armênios até 2023."
+  },
+  {
+    "nome": "Kosovo",
+    "paises": [
+      "XK",
+      "RS"
+    ],
+    "nota": "Em conflito. O Kosovo declarou independência em 2008, e a Sérvia não reconhece."
+  },
+  {
+    "nome": "Saara Ocidental",
+    "paises": [
+      "MA",
+      "EH"
+    ],
+    "nota": "Em conflito. Marrocos controla a maior parte; a Frente Polisário reivindica a independência."
+  },
+  {
+    "nome": "Ceuta e Melilha",
+    "paises": [
+      "ES",
+      "MA"
+    ],
+    "nota": "Em conflito. A Espanha administra as cidades, e Marrocos as reivindica."
+  },
+  {
+    "nome": "Triângulo de Halaib",
+    "paises": [
+      "EG",
+      "SD"
+    ],
+    "nota": "Em conflito. Egito e Sudão reivindicam a região."
+  },
+  {
+    "nome": "Abyei",
+    "paises": [
+      "SS",
+      "SD"
+    ],
+    "nota": "Em conflito. Região disputada entre o Sudão do Sul e o Sudão."
+  },
+  {
+    "nome": "Ilha Navassa",
+    "paises": [
+      "US",
+      "HT"
+    ],
+    "nota": "Em conflito. Os Estados Unidos administram a ilha, e o Haiti a reivindica."
+  },
+  {
+    "nome": "Belize e Guatemala",
+    "paises": [
+      "BZ",
+      "GT"
+    ],
+    "nota": "Em conflito. A Guatemala reivindica parte do território de Belize."
+  },
+  {
+    "nome": "Ilhas Abu Musa e Tunbs",
+    "paises": [
+      "IR",
+      "AE"
+    ],
+    "nota": "Em conflito. O Irã controla as ilhas, e os Emirados Árabes Unidos as reivindicam."
+  },
+  {
+    "nome": "Ilhotas Imia (Kardak)",
+    "paises": [
+      "GR",
+      "TR"
+    ],
+    "nota": "Em conflito. As ilhotas do mar Egeu são reivindicadas pelos dois países."
+  },
+  {
+    "nome": "Antártida (reivindicações sobrepostas)",
+    "paises": [
+      "AR",
+      "CL",
+      "GB",
+      "NZ",
+      "AU",
+      "NO",
+      "FR"
+    ],
+    "nota": "Reivindicações sobrepostas. O Tratado da Antártida (1959) suspende essas reivindicações."
+  },
+  {
+    "nome": "Somalilândia",
+    "paises": [
+      "SO"
+    ],
+    "nota": "Em conflito. Região que se declarou independente em 1991, sem reconhecimento de nenhum país; a Somália a reivindica."
+  },
+  {
+    "nome": "Crimeia e Sebastopol",
+    "paises": [
+      "RU",
+      "UA"
+    ],
+    "nota": "Em conflito. A Rússia controla o território desde 2014, e a Ucrânia o reivindica."
+  },
+  {
+    "nome": "Donetsk, Lugansk, Zaporíjia e Quérson",
+    "paises": [
+      "RU",
+      "UA"
+    ],
+    "nota": "Em conflito. Parte do território é controlada pela Rússia desde 2022, e a Ucrânia o reivindica."
+  }
+]

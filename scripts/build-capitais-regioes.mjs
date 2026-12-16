@@ -29,5 +29,7 @@ for (const b of r.results.bindings) {
     capital: { pt: v(b, 'capitalPT'), en: v(b, 'capitalEN') ?? v(b, 'capitalPT'), es: v(b, 'capitalES') ?? v(b, 'capitalPT') },
   })
 }
+// Sebastopol (Q7525) não vem na consulta: é cidade federal reivindicada pela Rússia e pela Ucrânia (ver disputas.json).
+;(saida.RU ??= []).push({ id: 'Q7525', regiao: { pt: 'Sebastopol', en: 'Sevastopol', es: 'Sebastopol' }, capital: { pt: 'Sebastopol', en: 'Sevastopol', es: 'Sebastopol' } })
 writeFileSync('src/data/capitaisRegioes.json', JSON.stringify(saida) + '\n')
 console.log(Object.entries(saida).map(([k, v]) => `${k}:${v.length}`).join(' '))

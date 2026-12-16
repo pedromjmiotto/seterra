@@ -6,6 +6,7 @@ import { CabecalhoTela } from '../components/Cabecalho'
 import { VoltarTopo } from '../components/VoltarTopo'
 import BANDEIRAS_ESTADOS from '../data/bandeirasEstados.json'
 import BANDEIRAS_REG from '../data/bandeirasRegioes.json'
+import { IconeInicio } from '../components/IconesInicio'
 import FICHAS from '../data/fichasPaises.json'
 import FISICA from '../data/fisica.json'
 import PONTOS from '../data/pontos.json'
@@ -547,7 +548,7 @@ export function Extras({ paises, onVoltar }: { paises: Item[]; onVoltar: () => v
   if (tipo) return <Escolhas key={tipo} tipo={tipo} formas={formas} onSair={sair} />
   return (
     <section>
-      <CabecalhoTela titulo={TEXTOS.extras.titulo} icone="🧩" onVoltar={onVoltar} />
+      <CabecalhoTela titulo={TEXTOS.extras.titulo} icone={<IconeInicio nome="quebraCabeca" />} onVoltar={onVoltar} />
       {(Object.keys(GRUPOS) as (keyof typeof GRUPOS)[]).map((g) => (
         <div key={g}>
           <h3 className="grupo-titulo">{TEXTOS.extras.grupos[g]}</h3>

@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react'
 
 // Ícones de traço do app: desenhados aqui, sem arquivos externos (funciona offline).
-export type NomeIcone = 'comecar' | 'treino' | 'estudo' | 'diario' | 'globo' | 'mapa' | 'bandeira' | 'predio' | 'grafico'
+export type NomeIcone = 'comecar' | 'treino' | 'estudo' | 'diario' | 'globo' | 'mapa' | 'bandeira' | 'predio' | 'grafico' | 'quebraCabeca'
 
 const CAMINHOS: Record<NomeIcone, string> = {
   comecar: 'M8 5v14l11-7z',
@@ -13,6 +13,7 @@ const CAMINHOS: Record<NomeIcone, string> = {
   bandeira: 'M5 21V4M5 4h12l-2 4 2 4H5',
   predio: 'M3 10 12 4l9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18',
   grafico: 'M4 20h16M7 16v-5M12 16V7M17 16v-9',
+  quebraCabeca: 'M4 9h5a3 3 0 0 1 6 0h5v5a3 3 0 0 1 0 6v4H4v-5a3 3 0 0 0 0-6z',
 }
 
 export function IconeInicio({ nome, style }: { nome: NomeIcone; style?: CSSProperties }) {
