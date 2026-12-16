@@ -244,6 +244,7 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
   // Só nos mapas de estados (ids FIPS ou com traço): nos de países o mar e os vizinhos já separam.
   const tons = useMemo(() => (enquadramento === 'eua' || features.every((f) => String(f.id).includes('-')) ? tonsVizinhos(features) : {}), [features, enquadramento])
   const recorte = useId()
+  const moldura = useId()
   const [relevo, setRelevo] = useState<Relevo>()
   useEffect(() => {
     const [[x0, y0], [x1, y1]] = area
@@ -500,7 +501,11 @@ const travarVertical = useRef(false)
       enquadramento === 'mundo'
         // Na vertical, a faixa do próprio mapa; na horizontal, só até onde há cópias do mundo desenhadas (sem borda).
         ? [[faixa[0] - periodo, limites[0][1]], [faixa[1] + 2 * periodo, limites[1][1]]]
-        : [[-LARGURA, -ALTURA], [2 * LARGURA, 2 * ALTURA]],
+        : quadros.length || caixaPontos
+          // Mapas com quadros (ilhas afastadas) ou de cidades: o desenho pode sair do quadro principal, então o arraste fica livre.
+          ? [[-LARGURA, -ALTURA], [2 * LARGURA, 2 * ALTURA]]
+          // Continente: o arraste fica na área do desenho (e do mar em volta), sem ir além dela.
+          : [[Math.min(0, area[0][0]) - 20, Math.min(0, area[0][1]) - 20], [Math.max(vbW, area[1][0]) + 20, Math.max(vbH, area[1][1]) + 20]],
     )
     travarVertical.current = enquadramento === 'continente'
     if (enquadramento === 'continente') {
@@ -528,7 +533,7 @@ const travarVertical = useRef(false)
     // O zoom inicial é o mínimo: a pessoa não afasta além do enquadramento do quiz (não aparece mar extra).
     zoomRef.current.scaleExtent([inicialRef.current.k, 1000])
     select(svgRef.current).call(zoomRef.current.transform, inicialRef.current)
-  }, [enquadramento, limites, vbW, vbH, faixaV, foco, caixaPontos, faixa, periodo])
+  }, [enquadramento, limites, vbW, vbH, faixaV, foco, caixaPontos, faixa, periodo, quadros, area])
 
   useEffect(() => {
     if (svgRef.current) arrumarRotulos(svgRef.current)
@@ -621,6 +626,12 @@ const travarVertical = useRef(false)
       style={telaCheia ? undefined : { maxWidth: `min(100%, ${((vbW / vbH) * 72).toFixed(1)}vh)` }}
     >
       <svg ref={svgRef} className="geomap-svg" viewBox={`0 0 ${vbW} ${vbH}`} role="img" aria-label={TEXTOS.mapaInterativo} tabIndex={0} onKeyDown={teclaSetas} onClick={marcarPonto}>
+        <clipPath id={moldura}>
+          <rect width={vbW} height={vbH} />
+        </clipPath>
+        {/* Só o que cabe no quadro aparece: o resto (ex.: a Antártida) fica cortado, como numa máscara. */}
+        {/* Em tela cheia o mar e o desenho passam da moldura de propósito: só os mapas com quadro são cortados. */}
+        <g clipPath={telaCheia ? undefined : `url(#${moldura})`}>
         {/* O mar é só a área do desenho: fora dela, a tela fica sem cor de mar. */}
         {/* Em tela cheia, o mar é maior que o desenho: cresce com o zoom e cobre a tela. Nos outros mapas, só a área do desenho. */}
         <rect x={telaCheia ? -vbW * 20 : 0} y={telaCheia ? -vbH * 20 : 0} width={telaCheia ? vbW * 41 : vbW} height={telaCheia ? vbH * 41 : vbH} className="mar-mapa" />
@@ -703,6 +714,7 @@ const travarVertical = useRef(false)
               {rotulo.nome}
             </text>
           )}
+        </g>
         </g>
       </svg>
       <div ref={escalaRef} className="escala-mapa" aria-hidden="true" hidden />

@@ -385,6 +385,11 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 ## 0.83.1 (2026-12-15)
 - Mapas de continente: o zoom mínimo é o enquadramento inicial (não afasta mais). A altura de polo a polo cabe na tela, a largura pode passar e o jogador arrasta na horizontal. O centro fica no meio dos países do quiz.
 
+## 0.89.1 (2026-12-15) — mapas: corte, arraste e margem nos continentes
+- Mapas de continente: só o que passa da moldura é cortado (sem Antártida invadindo o quadro); arraste limitado à área do desenho.
+- Margem vertical dos mapas de continente subiu para 40 (Canadá não encosta mais no topo).
+- Revisados: Domínio América, quiz de países da Ásia e da Europa, estados do Brasil e da França, estudo por subregião.
+
 ## 0.89.0 (2026-12-16)
 - Domínio, botões de país no modo cidades: antes de liberar, "Libera com 80% dos estados · faltam N" e barra com a marca em 80%; depois, "Cidades — X%" com a barra do próprio quiz de cidades. Dados em partesPaises.json ganham o total de estados (gerado pelo teste).
 
