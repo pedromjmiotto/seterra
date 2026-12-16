@@ -55,7 +55,7 @@ for (const [fips, lista] of porEstado) {
   if (!sigla) throw new Error(`estado ${fips} sem cidades`)
   const vistos = new Set()
   const cidades = readFileSync('src/data/source/geonames-cities500.txt', 'utf8').split('\n').map((l) => l.split('\t'))
-    .filter((c) => c[8] === 'US' && c[10] === sigla && ['PPL', 'PPLA', 'PPLA2'].includes(c[7]) && !/[\/]| - |Base|Barracks|Wheeler/.test(c[2]))
+    .filter((c) => c[8] === 'US' && c[10] === sigla && ['PPL', 'PPLA', 'PPLA2'].includes(c[7]) && !/[/]| - |Base|Barracks|Wheeler/.test(c[2]))
     .map((c) => ({ nome: c[2].replace(/['`]/g, ''), populacao: +c[14], lat: +c[4], lon: +c[5] }))
     .sort((a, b) => b.populacao - a.populacao || a.nome.localeCompare(b.nome))
     .filter((c) => !vistos.has(c.nome) && vistos.add(c.nome))

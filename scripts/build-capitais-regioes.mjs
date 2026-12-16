@@ -9,6 +9,8 @@ const EXCLUIR = {
   BR: /^(Província|Território)|^São Pedro do Rio Grande|^Distrito Federal$/,
   AU: /^(Ilha |Ilhas |Território de Nova Guiné)/,
   CA: /^Saguenay/,
+  // República Socialista Soviética (1922–1991), extinta; a república atual é o Altai (Q5971).
+  RU: /^República Autónoma Socialista/,
 }
 const saida = {}
 const vistos = new Set()

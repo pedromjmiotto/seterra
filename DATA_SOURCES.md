@@ -305,3 +305,21 @@ src/data/source/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR 
 - Conferência: cada item foi conferido no artigo da Wikipedia em inglês do próprio ponto ou sítio (intro), verificando se o nome do país aparece no texto. Resultado em scripts/_l3/verif249.out (temporário).
 - ⚠ Cristo Redentor: a intro da Wikipedia não cita o Brasil, mas o item é do Rio de Janeiro. Revisar.
 - ⚠ Revisar a lista: 20 pontos e 20 sítios escolhidos de memória. Nomes em português; os textos em inglês e espanhol usam o mesmo nome.
+
+## Data de independência (2026-12-16, item 226)
+- `src/data/independencia.json` (gerado por `scripts/build-independencia.mjs`): data de independência de cada um dos 198 países da lista. Conhecimento do modelo, autorizado pelo usuário em 2026-12-16 (CLAUDE.md). Sem arquivo de fonte.
+- ⚠ Para revisão. Casos sem data consensual ficam vazios com nota: Palestina, Saara Ocidental, Taiwan, Tailândia, Japão, Etiópia (sem colonização).
+- Datas de criação e de reino (ex.: França 987, Espanha 1479, Andorra 1278) são as da nota, não de independência moderna.
+
+## Licença das bandeiras de Hong Kong e Macau (2026-12-16)
+- Wikimedia Commons (API, consulta em 2026-12-16): `File:Flag of Hong Kong.svg` e `File:Flag of Macau.svg`, licença "Public domain" (campo LicenseShortName).
+- Autorização do usuário em 2026-12-16 para usar conhecimento do modelo em conferências de licença; a consulta acima confirmou a licença, então não foi necessário.
+
+## Item 205 (bandeiras de províncias da China): bloqueado
+- Wikidata: só 3 itens com bandeira (Hong Kong, Macau; as províncias não têm P41). Commons: nomes "Flag of <província>.svg" testados (Guangdong, Jiangsu, Zhejiang, Sichuan, Fujian, Hainan, Yunnan): não existem. Taiwan Province (PD) existe, mas é a bandeira da província de 1949 (ROC), sem uso decidido.
+- Consulta da categoria no Commons foi bloqueada por limite de requisições. Sem fonte de imagem confirmada; nenhuma bandeira foi adicionada.
+
+## Regiões russas (2026-12-16)
+- `src/data/capitaisRegioes.json` (gerado por `scripts/build-capitais-regioes.mjs`, Wikidata CC0): 86 regiões. Retirada a República Autônoma Socialista de Gorno-Altaisk (Q1330803), república soviética extinta; a atual é o Altai (Q5971).
+- Nomes: pt e en conferidos no Wikidata (rótulos atuais, sem data de fim, em 2026-12-16).
+- ⚠ Para decisão: Crimeia (Q15966495), Donetsk (Q16150196), Lugansk (Q16746854), Zaporíjia (Q114333615) e Quérson (Q114331288) estão como sujeitos da Rússia no Wikidata. Pelo direito internacional e pela maioria das fontes, são território ucraniano. Sevastopol não está na lista.

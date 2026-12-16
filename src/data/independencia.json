@@ -1,0 +1,794 @@
+{
+  "AL": {
+    "data": "1912-11-28",
+    "nota": ""
+  },
+  "DE": {
+    "data": "1871-01-18",
+    "nota": "Unificação alemã (Império)"
+  },
+  "AD": {
+    "data": "1278",
+    "nota": "Principado tradicional; Constituição de 1993"
+  },
+  "AT": {
+    "data": "1918-11-12",
+    "nota": "República; soberania plena em 1955"
+  },
+  "BE": {
+    "data": "1830-10-04",
+    "nota": "Reconhecida em 1839"
+  },
+  "BA": {
+    "data": "1992-03-03",
+    "nota": ""
+  },
+  "VA": {
+    "data": "1929-02-11",
+    "nota": "Tratado de Latrão"
+  },
+  "HR": {
+    "data": "1991-06-25",
+    "nota": ""
+  },
+  "DK": {
+    "data": "1849-06-05",
+    "nota": "Monarquia constitucional"
+  },
+  "SI": {
+    "data": "1991-06-25",
+    "nota": ""
+  },
+  "ES": {
+    "data": "1479",
+    "nota": "Unificação dos reinos"
+  },
+  "EE": {
+    "data": "1918-02-24",
+    "nota": ""
+  },
+  "FI": {
+    "data": "1917-12-06",
+    "nota": ""
+  },
+  "FR": {
+    "data": "987",
+    "nota": "Dinastia capetíngia"
+  },
+  "GR": {
+    "data": "1830-02-03",
+    "nota": "Reconhecida pelo Protocolo de Londres"
+  },
+  "NL": {
+    "data": "1648-01-30",
+    "nota": "Paz de Vestfália"
+  },
+  "IE": {
+    "data": "1922-12-06",
+    "nota": ""
+  },
+  "IS": {
+    "data": "1944-06-17",
+    "nota": ""
+  },
+  "IT": {
+    "data": "1861-03-17",
+    "nota": "Reino da Itália"
+  },
+  "XK": {
+    "data": "2008-02-17",
+    "nota": "Não reconhecido por todos"
+  },
+  "LV": {
+    "data": "1918-11-18",
+    "nota": ""
+  },
+  "LI": {
+    "data": "1719",
+    "nota": "Principado"
+  },
+  "LT": {
+    "data": "1918-02-16",
+    "nota": ""
+  },
+  "LU": {
+    "data": "1839-04-19",
+    "nota": "Tratado de Londres"
+  },
+  "MK": {
+    "data": "1991-09-08",
+    "nota": ""
+  },
+  "MT": {
+    "data": "1964-09-21",
+    "nota": ""
+  },
+  "MC": {
+    "data": "1297",
+    "nota": "Principado"
+  },
+  "ME": {
+    "data": "2006-06-03",
+    "nota": ""
+  },
+  "NO": {
+    "data": "1905-06-07",
+    "nota": ""
+  },
+  "PT": {
+    "data": "1143-10-05",
+    "nota": "Tratado de Zamora"
+  },
+  "GB": {
+    "data": "1707-05-01",
+    "nota": "União da Inglaterra e Escócia"
+  },
+  "SM": {
+    "data": "301",
+    "nota": "Tradição"
+  },
+  "RS": {
+    "data": "2006-06-05",
+    "nota": ""
+  },
+  "SE": {
+    "data": "1523-06-06",
+    "nota": "Gustavo Vasa"
+  },
+  "CH": {
+    "data": "1648-10-24",
+    "nota": "Vestfália; confederação desde 1291"
+  },
+  "BY": {
+    "data": "1991-08-25",
+    "nota": ""
+  },
+  "BG": {
+    "data": "1908-10-05",
+    "nota": ""
+  },
+  "SK": {
+    "data": "1993-01-01",
+    "nota": ""
+  },
+  "HU": {
+    "data": "1000",
+    "nota": "Reino; república em 1946"
+  },
+  "MD": {
+    "data": "1991-08-27",
+    "nota": ""
+  },
+  "PL": {
+    "data": "1918-11-11",
+    "nota": ""
+  },
+  "RO": {
+    "data": "1878-03-26",
+    "nota": "Reconhecida no Tratado de Berlim"
+  },
+  "RU": {
+    "data": "1991-12-25",
+    "nota": ""
+  },
+  "CZ": {
+    "data": "1993-01-01",
+    "nota": ""
+  },
+  "UA": {
+    "data": "1991-08-24",
+    "nota": ""
+  },
+  "AF": {
+    "data": "1919-08-19",
+    "nota": ""
+  },
+  "BD": {
+    "data": "1971-03-26",
+    "nota": ""
+  },
+  "BT": {
+    "data": "1907-12-17",
+    "nota": "Monarquia desde 1907"
+  },
+  "IN": {
+    "data": "1947-08-15",
+    "nota": ""
+  },
+  "IR": {
+    "data": "1979-04-01",
+    "nota": "República islâmica"
+  },
+  "MV": {
+    "data": "1965-07-26",
+    "nota": ""
+  },
+  "NP": {
+    "data": "2008-05-28",
+    "nota": "República; monarquia desde 1768"
+  },
+  "PK": {
+    "data": "1947-08-14",
+    "nota": ""
+  },
+  "LK": {
+    "data": "1948-02-04",
+    "nota": ""
+  },
+  "SA": {
+    "data": "1932-09-23",
+    "nota": ""
+  },
+  "AM": {
+    "data": "1991-09-21",
+    "nota": ""
+  },
+  "AZ": {
+    "data": "1991-08-30",
+    "nota": ""
+  },
+  "BH": {
+    "data": "1971-08-15",
+    "nota": ""
+  },
+  "QA": {
+    "data": "1971-09-03",
+    "nota": ""
+  },
+  "CY": {
+    "data": "1960-08-16",
+    "nota": ""
+  },
+  "AE": {
+    "data": "1971-12-02",
+    "nota": ""
+  },
+  "GE": {
+    "data": "1991-04-09",
+    "nota": ""
+  },
+  "YE": {
+    "data": "1990-05-22",
+    "nota": "Unificação"
+  },
+  "IQ": {
+    "data": "1932-10-03",
+    "nota": ""
+  },
+  "IL": {
+    "data": "1948-05-14",
+    "nota": ""
+  },
+  "JO": {
+    "data": "1946-05-25",
+    "nota": ""
+  },
+  "KW": {
+    "data": "1961-06-19",
+    "nota": ""
+  },
+  "LB": {
+    "data": "1943-11-22",
+    "nota": ""
+  },
+  "OM": {
+    "data": "1650",
+    "nota": "Dinastia Al Bu Said"
+  },
+  "PS": {
+    "data": null,
+    "nota": "Sem data consensual; não reconhecida por todos"
+  },
+  "SY": {
+    "data": "1946-04-17",
+    "nota": ""
+  },
+  "TR": {
+    "data": "1923-10-29",
+    "nota": ""
+  },
+  "BN": {
+    "data": "1984-01-01",
+    "nota": ""
+  },
+  "KH": {
+    "data": "1953-11-09",
+    "nota": ""
+  },
+  "PH": {
+    "data": "1946-07-04",
+    "nota": ""
+  },
+  "ID": {
+    "data": "1945-08-17",
+    "nota": ""
+  },
+  "LA": {
+    "data": "1953-10-22",
+    "nota": ""
+  },
+  "MY": {
+    "data": "1957-08-31",
+    "nota": ""
+  },
+  "MM": {
+    "data": "1948-01-04",
+    "nota": ""
+  },
+  "SG": {
+    "data": "1965-08-09",
+    "nota": ""
+  },
+  "TH": {
+    "data": null,
+    "nota": "Nunca colonizada"
+  },
+  "TL": {
+    "data": "2002-05-20",
+    "nota": ""
+  },
+  "VN": {
+    "data": "1945-09-02",
+    "nota": "Declaração de independência"
+  },
+  "CN": {
+    "data": "1949-10-01",
+    "nota": "República Popular; república desde 1912"
+  },
+  "KP": {
+    "data": "1948-09-09",
+    "nota": ""
+  },
+  "KR": {
+    "data": "1948-08-15",
+    "nota": ""
+  },
+  "TW": {
+    "data": null,
+    "nota": "Status político disputado"
+  },
+  "JP": {
+    "data": null,
+    "nota": "Estado antigo"
+  },
+  "MN": {
+    "data": "1911-12-29",
+    "nota": "Separação da China"
+  },
+  "KZ": {
+    "data": "1991-12-16",
+    "nota": ""
+  },
+  "KG": {
+    "data": "1991-08-31",
+    "nota": ""
+  },
+  "TJ": {
+    "data": "1991-09-09",
+    "nota": ""
+  },
+  "TM": {
+    "data": "1991-10-27",
+    "nota": ""
+  },
+  "UZ": {
+    "data": "1991-08-31",
+    "nota": ""
+  },
+  "AO": {
+    "data": "1975-11-11",
+    "nota": ""
+  },
+  "DZ": {
+    "data": "1962-07-05",
+    "nota": ""
+  },
+  "BJ": {
+    "data": "1960-08-01",
+    "nota": ""
+  },
+  "BF": {
+    "data": "1960-08-05",
+    "nota": ""
+  },
+  "CV": {
+    "data": "1975-07-05",
+    "nota": ""
+  },
+  "CM": {
+    "data": "1960-01-01",
+    "nota": ""
+  },
+  "TD": {
+    "data": "1960-08-11",
+    "nota": ""
+  },
+  "CG": {
+    "data": "1960-08-15",
+    "nota": ""
+  },
+  "CI": {
+    "data": "1960-08-07",
+    "nota": ""
+  },
+  "EG": {
+    "data": "1922-02-28",
+    "nota": ""
+  },
+  "GA": {
+    "data": "1960-08-17",
+    "nota": ""
+  },
+  "GM": {
+    "data": "1965-02-18",
+    "nota": ""
+  },
+  "GH": {
+    "data": "1957-03-06",
+    "nota": ""
+  },
+  "GN": {
+    "data": "1958-10-02",
+    "nota": ""
+  },
+  "GQ": {
+    "data": "1968-10-12",
+    "nota": ""
+  },
+  "GW": {
+    "data": "1974-09-10",
+    "nota": ""
+  },
+  "LR": {
+    "data": "1847-07-26",
+    "nota": ""
+  },
+  "LY": {
+    "data": "1951-12-24",
+    "nota": ""
+  },
+  "ML": {
+    "data": "1960-09-22",
+    "nota": ""
+  },
+  "MA": {
+    "data": "1956-03-02",
+    "nota": ""
+  },
+  "MR": {
+    "data": "1960-11-28",
+    "nota": ""
+  },
+  "NE": {
+    "data": "1960-08-03",
+    "nota": ""
+  },
+  "NG": {
+    "data": "1960-10-01",
+    "nota": ""
+  },
+  "CF": {
+    "data": "1960-08-13",
+    "nota": ""
+  },
+  "CD": {
+    "data": "1960-06-30",
+    "nota": ""
+  },
+  "EH": {
+    "data": null,
+    "nota": "Território disputado"
+  },
+  "ST": {
+    "data": "1975-07-12",
+    "nota": ""
+  },
+  "SN": {
+    "data": "1960-04-04",
+    "nota": ""
+  },
+  "SL": {
+    "data": "1961-04-27",
+    "nota": ""
+  },
+  "SD": {
+    "data": "1956-01-01",
+    "nota": ""
+  },
+  "TG": {
+    "data": "1960-04-27",
+    "nota": ""
+  },
+  "TN": {
+    "data": "1956-03-20",
+    "nota": ""
+  },
+  "ZA": {
+    "data": "1910-05-31",
+    "nota": "União da África do Sul"
+  },
+  "BW": {
+    "data": "1966-09-30",
+    "nota": ""
+  },
+  "BI": {
+    "data": "1962-07-01",
+    "nota": ""
+  },
+  "KM": {
+    "data": "1975-07-06",
+    "nota": ""
+  },
+  "DJ": {
+    "data": "1977-06-27",
+    "nota": ""
+  },
+  "ER": {
+    "data": "1993-05-24",
+    "nota": ""
+  },
+  "SZ": {
+    "data": "1968-09-06",
+    "nota": ""
+  },
+  "ET": {
+    "data": null,
+    "nota": "Nunca colonizada (ocupação italiana de 1936 a 1941)"
+  },
+  "LS": {
+    "data": "1966-10-04",
+    "nota": ""
+  },
+  "MG": {
+    "data": "1960-06-26",
+    "nota": ""
+  },
+  "MW": {
+    "data": "1964-07-06",
+    "nota": ""
+  },
+  "MU": {
+    "data": "1968-03-12",
+    "nota": ""
+  },
+  "MZ": {
+    "data": "1975-06-25",
+    "nota": ""
+  },
+  "NA": {
+    "data": "1990-03-21",
+    "nota": ""
+  },
+  "KE": {
+    "data": "1963-12-12",
+    "nota": ""
+  },
+  "RW": {
+    "data": "1962-07-01",
+    "nota": ""
+  },
+  "SC": {
+    "data": "1976-06-29",
+    "nota": ""
+  },
+  "SO": {
+    "data": "1960-07-01",
+    "nota": ""
+  },
+  "SS": {
+    "data": "2011-07-09",
+    "nota": ""
+  },
+  "TZ": {
+    "data": "1961-12-09",
+    "nota": "Tanganica"
+  },
+  "UG": {
+    "data": "1962-10-09",
+    "nota": ""
+  },
+  "ZM": {
+    "data": "1964-10-24",
+    "nota": ""
+  },
+  "ZW": {
+    "data": "1980-04-18",
+    "nota": ""
+  },
+  "AR": {
+    "data": "1816-07-09",
+    "nota": ""
+  },
+  "BO": {
+    "data": "1825-08-06",
+    "nota": ""
+  },
+  "BR": {
+    "data": "1822-09-07",
+    "nota": ""
+  },
+  "CL": {
+    "data": "1818-02-12",
+    "nota": ""
+  },
+  "CO": {
+    "data": "1810-07-20",
+    "nota": "Grito de independência"
+  },
+  "EC": {
+    "data": "1822-05-24",
+    "nota": ""
+  },
+  "GY": {
+    "data": "1966-05-26",
+    "nota": ""
+  },
+  "PY": {
+    "data": "1811-05-14",
+    "nota": ""
+  },
+  "PE": {
+    "data": "1821-07-28",
+    "nota": ""
+  },
+  "SR": {
+    "data": "1975-11-25",
+    "nota": ""
+  },
+  "UY": {
+    "data": "1825-08-25",
+    "nota": ""
+  },
+  "VE": {
+    "data": "1811-07-05",
+    "nota": ""
+  },
+  "AG": {
+    "data": "1981-11-01",
+    "nota": ""
+  },
+  "BS": {
+    "data": "1973-07-10",
+    "nota": ""
+  },
+  "BB": {
+    "data": "1966-11-30",
+    "nota": ""
+  },
+  "BZ": {
+    "data": "1981-09-21",
+    "nota": ""
+  },
+  "CR": {
+    "data": "1821-09-15",
+    "nota": ""
+  },
+  "CU": {
+    "data": "1902-05-20",
+    "nota": ""
+  },
+  "DM": {
+    "data": "1978-11-03",
+    "nota": ""
+  },
+  "SV": {
+    "data": "1821-09-15",
+    "nota": ""
+  },
+  "GD": {
+    "data": "1974-02-07",
+    "nota": ""
+  },
+  "GT": {
+    "data": "1821-09-15",
+    "nota": ""
+  },
+  "HT": {
+    "data": "1804-01-01",
+    "nota": ""
+  },
+  "HN": {
+    "data": "1821-09-15",
+    "nota": ""
+  },
+  "JM": {
+    "data": "1962-08-06",
+    "nota": ""
+  },
+  "MX": {
+    "data": "1821-09-27",
+    "nota": ""
+  },
+  "NI": {
+    "data": "1821-09-15",
+    "nota": ""
+  },
+  "PA": {
+    "data": "1903-11-03",
+    "nota": ""
+  },
+  "DO": {
+    "data": "1844-02-27",
+    "nota": ""
+  },
+  "LC": {
+    "data": "1979-02-22",
+    "nota": ""
+  },
+  "KN": {
+    "data": "1983-09-19",
+    "nota": ""
+  },
+  "VC": {
+    "data": "1979-10-27",
+    "nota": ""
+  },
+  "TT": {
+    "data": "1962-08-31",
+    "nota": ""
+  },
+  "CA": {
+    "data": "1867-07-01",
+    "nota": "Confederação"
+  },
+  "US": {
+    "data": "1776-07-04",
+    "nota": ""
+  },
+  "AU": {
+    "data": "1901-01-01",
+    "nota": "Federação"
+  },
+  "FJ": {
+    "data": "1970-10-10",
+    "nota": ""
+  },
+  "MH": {
+    "data": "1986-10-21",
+    "nota": ""
+  },
+  "SB": {
+    "data": "1978-07-07",
+    "nota": ""
+  },
+  "KI": {
+    "data": "1979-07-12",
+    "nota": ""
+  },
+  "FM": {
+    "data": "1986-11-03",
+    "nota": ""
+  },
+  "NR": {
+    "data": "1968-01-31",
+    "nota": ""
+  },
+  "NZ": {
+    "data": "1907-09-26",
+    "nota": "Domínio; soberania plena em 1947"
+  },
+  "PW": {
+    "data": "1994-10-01",
+    "nota": ""
+  },
+  "PG": {
+    "data": "1975-09-16",
+    "nota": ""
+  },
+  "WS": {
+    "data": "1962-01-01",
+    "nota": ""
+  },
+  "TO": {
+    "data": "1970-06-04",
+    "nota": ""
+  },
+  "TV": {
+    "data": "1978-10-01",
+    "nota": ""
+  },
+  "VU": {
+    "data": "1980-07-30",
+    "nota": ""
+  }
+}

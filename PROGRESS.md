@@ -385,6 +385,13 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 ## 0.83.1 (2026-12-15)
 - Mapas de continente: o zoom mínimo é o enquadramento inicial (não afasta mais). A altura de polo a polo cabe na tela, a largura pode passar e o jogador arrasta na horizontal. O centro fica no meio dos países do quiz.
 
+## 0.89.2 (2026-12-16) — dados pendentes
+- Data de independência de 198 países (item 226, conhecimento do modelo, para revisão).
+- Licença das bandeiras de Hong Kong e Macau conferida no Commons (domínio público).
+- Regiões russas: retirada a república soviética extinta (Gorno-Altaisk). Crimeia, Donetsk, Lugansk, Zaporíjia e Quérson para decisão.
+- Item 205 (bandeiras de províncias chinesas) segue bloqueado: sem fonte de imagem confirmada.
+- Aviso de escape no script de cidades corrigido.
+
 ## 0.89.1 (2026-12-15) — mapas: corte, arraste e margem nos continentes
 - Mapas de continente: só o que passa da moldura é cortado (sem Antártida invadindo o quadro); arraste limitado à área do desenho.
 - Margem vertical dos mapas de continente subiu para 40 (Canadá não encosta mais no topo).
