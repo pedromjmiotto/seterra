@@ -72,6 +72,10 @@ const COPIAS = [-1, 0, 1, 2]
 const ZOOM_INICIAL_CONTINENTE = 1.5
 // Ilhas menores que isto (em pixels do mapa) ganham um círculo de toque transparente, para o dedo acertar.
 const LIMITE_PEQUENA = 20
+// Microestados encravados num vizinho (Vaticano e San Marino, dentro da Itália): a lupa vale mesmo tocando o vizinho.
+const ENCRAVADOS = new Set(['VA', 'SM'])
+// Caixa do país em graus: dois países se tocam se as caixas se cruzam.
+const cruzam = (a: [[number, number], [number, number]], b: [[number, number], [number, number]]) => a[0][0] <= b[1][0] && b[0][0] <= a[1][0] && a[0][1] <= b[1][1] && b[0][1] <= a[1][1]
 
 // Faixa de latitude do quiz: do polo sul (a Antártida fica reta lá embaixo) se o quiz chega perto dele, senão a menor latitude do quiz; até um pouco acima da maior.
 function faixaDosItens(features: Item[]): [number, number] | undefined {
@@ -187,6 +191,8 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
     // Faixa horizontal ocupada por uma volta do desenho: as cópias fora da tela não são mostradas.
     const [[fx0], [fx1]] = caminho.bounds({ type: 'FeatureCollection', features: [...features, ...contexto] })
     const area = caminho.bounds({ type: 'FeatureCollection', features: [...features, ...contexto, ...contorno] })
+    const todosItens = [...features, ...contexto, ...contorno]
+    const caixas = new Map(todosItens.map((g) => [g, geoBounds(g)]))
     return {
       escala,
       projecao,
@@ -194,12 +200,15 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
       faixa: [fx0, fx1] as [number, number],
       // Os aumentados pela lupa vão por último, para ficarem por cima dos vizinhos.
       regioes: features.map((f) => {
+        // A lupa só age em ilha que não encosta em outra terra, ou em microestado encravado.
+        const caixa = caixas.get(f) ?? geoBounds(f)
+        const isolada = !todosItens.some((g) => g !== f && cruzam(caixa, caixas.get(g) ?? geoBounds(g)))
         const caminhoDe = desenho(f.id)
         const [[a0, b0], [a1, b1]] = caminhoDe.bounds(f)
         const tamanho = Math.max(a1 - a0, b1 - b0)
         // País inteiro pequeno (ilha, microestado): fino, e a lupa aumenta ele no próprio lugar, com a forma preservada.
         const miudo = tamanho > 0 && tamanho < TAMANHO_PEQUENO * escala
-        if (lupa && miudo) {
+        if (lupa && miudo && (isolada || ENCRAVADOS.has(f.id))) {
           const fator = Math.min(LUPA_MAXIMA, (TAMANHO_AMPLIADO * escala) / tamanho)
           const cx = (a0 + a1) / 2
           const cy = (b0 + b1) / 2

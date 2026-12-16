@@ -385,6 +385,10 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 ## 0.83.1 (2026-12-15)
 - Mapas de continente: o zoom mínimo é o enquadramento inicial (não afasta mais). A altura de polo a polo cabe na tela, a largura pode passar e o jogador arrasta na horizontal. O centro fica no meio dos países do quiz.
 
+## 0.91.1 (2026-12-16) — lupa só em ilhas isoladas e microestados
+- A lupa (aumento de países pequenos) só age em ilha que não encosta em outra terra, e em Vaticano e San Marino (encravados na Itália).
+- Países pequenos encostados em vizinhos (Mônaco, Andorra, Liechtenstein) deixam de ser aumentados e voltam ao tamanho real.
+
 ## 0.91.0 (2026-12-16) — tela de modos
 - Dificuldade sai da tela de modos (continua nas configurações).
 - Clicar, Digitar e Contagem regressiva são selecionáveis; o recorde mostrado é o do modo marcado. Jogar começa com o modo marcado (padrão: Clicar).
