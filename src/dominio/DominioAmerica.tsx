@@ -16,7 +16,7 @@ import { SIGLAS_EUA } from '../data/siglasEua'
 import { nomeDoPais } from '../data/nomesPaises'
 import { nomeEstadoAmerica } from '../data/nomesEstadosAmerica'
 import { ClickGame } from '../game/ClickGame'
-import { aliasesCidades, aliasesSemTipo, corDominio, dominioEstado, lerProgresso, fracao, opcoesNivel, porcento, registrarProgresso, faltamParaLiberar, medalha, chaveModo, chaveGrupo, gruposDe, cidadesLiberadas, fracaoGrupo, fracaoNoGrupo, progressoEstados, fracaoPais, paisLiberado } from '../game/dominio'
+import { aliasesCidades, aliasesSemTipo, corDominio, dominioEstado, lerProgresso, fracao, opcoesNivel, porcento, registrarProgresso, faltamParaLiberar, medalha, chaveModo, chaveGrupo, gruposDe, cidadesLiberadas, fracaoGrupo, fracaoNoGrupo, progressoEstados, fracaoPais, paisLiberado, fracaoEstados, fracaoCidades, totalEstados } from '../game/dominio'
 import { registrarResposta } from '../game/leitner'
 import { apagarDadosPais } from '../game/apagarPais'
 import { ApagarDados } from './ApagarDados'
@@ -237,7 +237,17 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
           {ordenados.filter((a) => !soFalta || fracaoPais(a, soCidades) < 1).map((a) => (
             <button key={a} type="button" className={liberado(a) ? undefined : bloqueio.piscando === a ? 'bloqueado piscar' : 'bloqueado'} onClick={() => (liberado(a) ? abrir(a) : bloqueio.tocar(a, TEXTOS.bloqueadoPais(nomePais(a))))}>
               {!liberado(a) && '🔒 '}
-              {nomePais(a)} <small>— {porcento(fracaoPais(a, soCidades))}</small>
+              {nomePais(a)}{soCidades ? <br /> : " "}
+              {soCidades ? (
+                <small>{liberado(a) ? `${TEXTOS.cidadesRotulo} — ${porcento(fracaoCidades(a))}` : TEXTOS.liberaCom(faltamParaLiberar(progressoEstados(a), totalEstados(a)))}</small>
+              ) : (
+                <small>— {porcento(fracaoPais(a, false))}</small>
+              )}
+              {soCidades && (
+                <span className={liberado(a) ? "barra-desbloqueio sem-marca" : "barra-desbloqueio"} aria-hidden="true">
+                  <span style={{ width: `${(liberado(a) ? fracaoCidades(a) : fracaoEstados(a)) * 100}%` }} />
+                </span>
+              )}
             </button>
           ))}
         </div>

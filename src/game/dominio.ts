@@ -4,7 +4,7 @@ import PARTES from '../data/partesPaises.json'
 // Lógica pura e progresso do modo Domínio EUA. Progresso por estado e por nível fica no localStorage.
 export const NIVEIS = [5, 10, 20, 50]
 
-type Parte = { estados: boolean; capitais: boolean; cidades: string[]; grupos?: string[][]; gruposCapitais?: number[] }
+type Parte = { estados: boolean; total: number; capitais: boolean; cidades: string[]; grupos?: string[][]; gruposCapitais?: number[] }
 type Partes = Record<string, Parte>
 export const gruposDe = (pais: string): string[][] => (PARTES as Partes)[pais]?.grupos ?? []
 // Quiz de um grupo de estados: 'estados:BR:g1'.
@@ -146,6 +146,15 @@ export function progressoEstados(pais: string, grupo?: number): Progresso | null
   const quiz = chaveGrupo(`estados:${pais}`, grupo)
   const lidos = ['clicar', 'digitar'].flatMap((m) => lerProgresso(chaveModo(quiz, m), 0) ?? [])
   return lidos.sort((a, b) => fracao(b) - fracao(a))[0] ?? null
+}
+
+export const totalEstados = (pais: string) => (PARTES as Partes)[pais]?.total ?? 0
+
+// Quanto do quiz de estados do país já foi feito (0 a 1), para a barra até o desbloqueio.
+export function fracaoEstados(pais: string): number {
+  const vazio = { acertos: 0, total: 0 }
+  if (!(PARTES as Partes)[pais]?.estados) return 1 // país de um estado só: já liberado
+  return Math.max(fracao(progressoEstados(pais) ?? vazio), ...gruposDe(pais).map((_, i) => fracao(progressoEstados(pais, i) ?? vazio)))
 }
 
 const passou = (p: Progresso | null) => !!p && fracao(p) >= LIMITE_DESBLOQUEIO

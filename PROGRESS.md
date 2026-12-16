@@ -385,6 +385,9 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 ## 0.83.1 (2026-12-15)
 - Mapas de continente: o zoom mínimo é o enquadramento inicial (não afasta mais). A altura de polo a polo cabe na tela, a largura pode passar e o jogador arrasta na horizontal. O centro fica no meio dos países do quiz.
 
+## 0.89.0 (2026-12-16)
+- Domínio, botões de país no modo cidades: antes de liberar, "Libera com 80% dos estados · faltam N" e barra com a marca em 80%; depois, "Cidades — X%" com a barra do próprio quiz de cidades. Dados em partesPaises.json ganham o total de estados (gerado pelo teste).
+
 ## 0.88.1 (2026-12-15)
 - Mapas: o botão Estados dos EUA saiu da aba Estados, porque o quiz de Domínio América tem o mesmo mapa com capitais, grupos e cidades. Botões bloqueados piscam ao toque e um aviso curto explica o motivo (país, continente ou cidade).
 

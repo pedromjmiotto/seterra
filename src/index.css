@@ -440,6 +440,37 @@ button:hover {
   box-shadow: 0 2px 8px rgb(0 0 0 / 0.18);
 }
 
+/* Barra até o desbloqueio das cidades: a marca fina em 80% é o limite. */
+.barra-desbloqueio {
+  position: relative;
+  display: block;
+  height: 6px;
+  margin-top: var(--espaco-1);
+  border-radius: 3px;
+  background: var(--cor-borda);
+}
+
+.barra-desbloqueio > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--cor-sucesso);
+}
+
+.barra-desbloqueio.sem-marca::after {
+  display: none;
+}
+
+.barra-desbloqueio::after {
+  content: "";
+  position: absolute;
+  left: 80%;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  background: var(--cor-texto);
+}
+
 /* Lista de países do Domínio América: sempre dois por linha. */
 .grade-opcoes.grade-paises {
   grid-template-columns: 1fr 1fr;

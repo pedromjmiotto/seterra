@@ -16,7 +16,7 @@ const ARQUIVOS = import.meta.glob<Arquivo>('./estadosAmerica/*.json', { eager: t
 
 // partesPaises.json é gerado daqui (npx vitest run partesPaises -u): quais quizzes cada país tem no modo domínio.
 test('partes de cada país estão em dia com os dados', async () => {
-  type Parte = { estados: boolean; capitais: boolean; cidades: string[]; grupos?: string[][]; gruposCapitais?: number[] }
+  type Parte = { estados: boolean; total: number; capitais: boolean; cidades: string[]; grupos?: string[][]; gruposCapitais?: number[] }
   const partes: Record<string, Parte> = {}
   // Capitais de cada grupo, para o peso dele na porcentagem.
   const comGrupos = (parte: Parte, grupos: string[][], temCapital: (id: string) => boolean) => {
@@ -28,6 +28,7 @@ test('partes de cada país estão em dia com os dados', async () => {
     const nomes = estados.map((e) => (CAPITAIS as Record<string, { pt: string }>)[e.id]?.pt)
     partes[pais] = {
       estados: estados.length > 1,
+      total: estados.length,
       capitais: nomes.filter((n) => n && nomes.indexOf(n) === nomes.lastIndexOf(n)).length > 1,
       cidades: [...estados.filter((e) => e.cidades.length > 0 && !juntas?.ids.includes(e.id)).map((e) => e.id), ...(juntas ? [`${pais}-pequenas`] : [])],
     }
@@ -37,8 +38,9 @@ test('partes de cada país estão em dia com os dados', async () => {
     }
     comGrupos(partes[pais], agrupar(estados.map((e) => ponto(e.id, e.geo.geometry))), unica)
   }
-  partes.US = { estados: true, capitais: true, cidades: [...CIDADES_POR_FIPS.keys()].filter((f) => f in ESTADOS_EN).sort() }
+  partes.US = { estados: true, total: 0, capitais: true, cidades: [...CIDADES_POR_FIPS.keys()].filter((f) => f in ESTADOS_EN).sort() }
   const eua = await carregarEstadosLonLat('pt')
   comGrupos(partes.US, agrupar(eua.map((e) => ponto(e.id, e.geometry))), (id) => id in CAPITAIS)
+  partes.US.total = eua.length
   await expect(JSON.stringify(partes) + '\n').toMatchFileSnapshot('./partesPaises.json')
 })
