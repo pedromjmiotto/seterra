@@ -334,6 +334,17 @@ button:hover {
   outline-offset: 2px;
 }
 
+/* Modos lado a lado, do mesmo tamanho. */
+.modos-linha {
+  display: flex;
+  gap: var(--espaco-2);
+}
+
+.modos-linha button {
+  flex: 1 1 0;
+  width: auto;
+}
+
 .opcoes {
   display: flex;
   flex-wrap: wrap;

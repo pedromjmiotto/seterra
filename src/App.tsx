@@ -45,7 +45,6 @@ import { GruposRegiao, paisesDoGrupo } from './perguntas/GruposRegiao'
 import { GloboDecorativo } from './components/GloboDecorativo'
 import { IconeInicio } from './components/IconesInicio'
 import { iconeQuiz } from './components/icones'
-import { formatarTempo } from './game/tempo'
 import type { Dificuldade, Enquadramento, Ponto } from './components/GeoMap'
 import { TEXTOS } from './textos'
 import { aplicarConfig, lerConfig, salvarConfig, type Config, type Tema } from './config'
@@ -132,11 +131,6 @@ function infoQuiz(quizId: string): { titulo: string; itens: string[]; estados: b
   // Títulos de continente e do mundo são montados aqui, no idioma atual.
   const titulo = m.id === 'mundo' ? T.mundoInteiro : m.id.startsWith('cont:') ? `${tr(m.titulo)} · ${T.continenteInteiro}` : tr(m.titulo)
   return { titulo, itens: m.itens, estados: false, centro: m.centro, faixaLat: m.faixaLat, pontos: pontosDe(m) }
-}
-
-function textoRecorde(quizId: string, modo: Modo, dificuldade: Dificuldade): string {
-  const r = lerRecorde(quizId, modo, dificuldade)
-  return `${TEXTOS.recorde}: ${r === null ? TEXTOS.semRecorde : formatarTempo(r)}`
 }
 
 // Nome nas estatísticas: os modos Domínio usam ids "dom:<tipo>:<lugar>".
@@ -533,18 +527,18 @@ function Jogo() {
           {/* Dificuldade fica nas configurações; aqui só o modo, o recorde dele e o botão de jogar. */}
           <p>{TEXTOS.escolhaModo}</p>
           <p className="dica-modo">{TEXTOS.tocarParaEscolher}</p>
-          <div className="lista-botoes">
+          <div className="lista-botoes modos-linha">
             {modos().map(({ modo, rotulo }) => (
               <button key={modo} type="button" aria-pressed={modo === escolhido} className={modo === escolhido ? 'ativo' : ''} onClick={() => setTela({ ...tela, escolhido: modo })}>
                 {rotulo}
-                <small> — {textoRecorde(tela.quizId, modo, dificuldade)}</small>
               </button>
             ))}
-            {/* Só libera depois de concluir o quiz uma vez: o recorde de tempo vira o limite. */}
-            <button type="button" aria-pressed={escolhido === 'relogio'} className={escolhido === 'relogio' ? 'ativo' : ''} disabled={recordeTempo === null} onClick={() => setTela({ ...tela, escolhido: 'relogio' })}>
-              {TEXTOS.contrarrelogio}
-              <small> — {recordeTempo === null ? TEXTOS.contrarrelogioBloqueado : `${TEXTOS.contrarrelogioDica}: ${formatarTempo(recordeTempo)}`}</small>
-            </button>
+            {/* Só aparece depois de concluir o quiz uma vez: o recorde de tempo vira o limite. */}
+            {recordeTempo !== null && (
+              <button type="button" aria-pressed={escolhido === 'relogio'} className={escolhido === 'relogio' ? 'ativo' : ''} onClick={() => setTela({ ...tela, escolhido: 'relogio' })}>
+                {TEXTOS.contrarrelogio}
+              </button>
+            )}
           </div>
           <button type="button" className="botao-principal jogar" disabled={escolhido === 'relogio' && recordeTempo === null} onClick={() => setTela({ tipo: 'jogo', quizId: tela.quizId, modo: escolhido, pai: tela.pai })}>
             {TEXTOS.jogar}
