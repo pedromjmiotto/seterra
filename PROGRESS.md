@@ -385,6 +385,13 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 ## 0.83.1 (2026-12-15)
 - Mapas de continente: o zoom mínimo é o enquadramento inicial (não afasta mais). A altura de polo a polo cabe na tela, a largura pode passar e o jogador arrasta na horizontal. O centro fica no meio dos países do quiz.
 
+## 0.92.0 (2026-12-17) — cidades só com 80% no quiz de todos os estados
+
+- Cidades e país só liberam com 80% no quiz de todos os estados; quiz de grupo é só treino (legenda na tela).
+- Aviso de bloqueio ganha o botão "Ir para o quiz de estados" do país.
+- Lista de estados das cidades em 2 colunas.
+- Notas de disputa depois das perguntas e tradução de disputas, capital da Guiné Equatorial (Cidade da Paz, conhecimento do modelo, para revisão).
+
 ## 0.91.2 (2026-12-16) — botões de modo sem recorde
 - Os botões de modo mostram só o nome, lado a lado: Clicar, Digitar e Contra o tempo.
 - Contra o tempo só aparece depois da primeira conclusão do quiz.

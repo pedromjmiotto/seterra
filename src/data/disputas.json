@@ -1,243 +1,263 @@
 [
   {
     "nome": "Caxemira",
-    "paises": [
-      "IN",
-      "PK",
-      "CN"
-    ],
-    "nota": "Em conflito. O território está dividido: a Índia controla a maior parte, o Paquistão a região oeste e a China o Aksai Chin."
+    "nomeEn": "Kashmir",
+    "nomeEs": "Cachemira",
+    "paises": ["IN", "PK", "CN"],
+    "nota": "Em conflito. O território está dividido: a Índia controla a maior parte, o Paquistão a região oeste e a China o Aksai Chin.",
+    "notaEn": "Disputed. The territory is divided: India controls most of it, Pakistan the western region and China Aksai Chin.",
+    "notaEs": "En conflicto. El territorio está dividido: la India controla la mayor parte, Pakistán la región oeste y China el Aksai Chin."
   },
   {
     "nome": "Arunachal Pradesh",
-    "paises": [
-      "IN",
-      "CN"
-    ],
-    "nota": "Em conflito. A Índia administra o estado, e a China o reivindica como parte do Tibete."
+    "nomeEn": "Arunachal Pradesh",
+    "nomeEs": "Arunachal Pradesh",
+    "paises": ["IN", "CN"],
+    "nota": "Em conflito. A Índia administra o estado, e a China o reivindica como parte do Tibete.",
+    "notaEn": "Disputed. India administers the state, and China claims it as part of Tibet.",
+    "notaEs": "En conflicto. La India administra el estado, y China lo reclama como parte del Tíbet."
   },
   {
     "nome": "Essequibo",
-    "paises": [
-      "GY",
-      "VE"
-    ],
-    "nota": "Em conflito. A Guiana administra a região, e a Venezuela a reivindica."
+    "nomeEn": "Essequibo",
+    "nomeEs": "Esequibo",
+    "paises": ["GY", "VE"],
+    "nota": "Em conflito. A Guiana administra a região, e a Venezuela a reivindica.",
+    "notaEn": "Disputed. Guyana administers the region, and Venezuela claims it.",
+    "notaEs": "En conflicto. Guyana administra la región, y Venezuela la reclama."
   },
   {
     "nome": "Malvinas, Geórgia do Sul e Sandwich do Sul",
-    "paises": [
-      "GB",
-      "AR"
-    ],
-    "nota": "Em conflito. O Reino Unido administra os territórios, e a Argentina os reivindica."
+    "nomeEn": "Falkland Islands, South Georgia and South Sandwich Islands",
+    "nomeEs": "Islas Malvinas, Georgias del Sur y Sandwich del Sur",
+    "paises": ["GB", "AR"],
+    "nota": "Em conflito. O Reino Unido administra os territórios, e a Argentina os reivindica.",
+    "notaEn": "Disputed. The United Kingdom administers the territories, and Argentina claims them.",
+    "notaEs": "En conflicto. El Reino Unido administra los territorios, y la Argentina los reclama."
   },
   {
     "nome": "Gibraltar",
-    "paises": [
-      "GB",
-      "ES"
-    ],
-    "nota": "Em conflito. O Reino Unido administra o território, e a Espanha o reivindica."
+    "nomeEn": "Gibraltar",
+    "nomeEs": "Gibraltar",
+    "paises": ["GB", "ES"],
+    "nota": "Em conflito. O Reino Unido administra o território, e a Espanha o reivindica.",
+    "notaEn": "Disputed. The United Kingdom administers the territory, and Spain claims it.",
+    "notaEs": "En conflicto. El Reino Unido administra el territorio, y España lo reclama."
   },
   {
     "nome": "Ilhas Kurilas",
-    "paises": [
-      "RU",
-      "JP"
-    ],
-    "nota": "Em conflito. A Rússia administra as ilhas, e o Japão reivindica as do sul."
+    "nomeEn": "Kuril Islands",
+    "nomeEs": "Islas Kuriles",
+    "paises": ["RU", "JP"],
+    "nota": "Em conflito. A Rússia administra as ilhas, e o Japão reivindica as do sul.",
+    "notaEn": "Disputed. Russia administers the islands, and Japan claims the southern ones.",
+    "notaEs": "En conflicto. Rusia administra las islas, y Japón reclama las del sur."
   },
   {
     "nome": "Dokdo (Takeshima)",
-    "paises": [
-      "KR",
-      "JP"
-    ],
-    "nota": "Em conflito. A Coreia do Sul administra as ilhas, e o Japão as reivindica."
+    "nomeEn": "Dokdo (Takeshima)",
+    "nomeEs": "Dokdo (Takeshima)",
+    "paises": ["KR", "JP"],
+    "nota": "Em conflito. A Coreia do Sul administra as ilhas, e o Japão as reivindica.",
+    "notaEn": "Disputed. South Korea administers the islands, and Japan claims them.",
+    "notaEs": "En conflicto. Corea del Sur administra las islas, y Japón las reclama."
   },
   {
     "nome": "Ilhas Senkaku (Diaoyu)",
-    "paises": [
-      "JP",
-      "CN",
-      "TW"
-    ],
-    "nota": "Em conflito. O Japão administra as ilhas; a China e Taiwan as reivindicam."
+    "nomeEn": "Senkaku (Diaoyu) Islands",
+    "nomeEs": "Islas Senkaku (Diaoyu)",
+    "paises": ["JP", "CN", "TW"],
+    "nota": "Em conflito. O Japão administra as ilhas; a China e Taiwan as reivindicam.",
+    "notaEn": "Disputed. Japan administers the islands; China and Taiwan claim them.",
+    "notaEs": "En conflicto. Japón administra las islas; China y Taiwán las reclaman."
   },
   {
     "nome": "Taiwan",
-    "paises": [
-      "TW",
-      "CN"
-    ],
-    "nota": "Em conflito. Taiwan se governa por conta própria, e a China o reivindica como parte do seu território."
+    "nomeEn": "Taiwan",
+    "nomeEs": "Taiwán",
+    "paises": ["TW", "CN"],
+    "nota": "Em conflito. Taiwan se governa por conta própria, e a China o reivindica como parte do seu território.",
+    "notaEn": "Disputed. Taiwan governs itself, and China claims it as part of its territory.",
+    "notaEs": "En conflicto. Taiwán se gobierna por su cuenta, y China lo reclama como parte de su territorio."
   },
   {
     "nome": "Mar da China Meridional (Spratly, Paracel e Scarborough)",
-    "paises": [
-      "CN",
-      "VN",
-      "PH",
-      "MY",
-      "BN",
-      "TW"
-    ],
-    "nota": "Em conflito. Vários países reivindicam ilhas e recifes; a China reivindica a maior parte do mar."
+    "nomeEn": "South China Sea (Spratly, Paracel and Scarborough)",
+    "nomeEs": "Mar de China Meridional (Spratly, Paracel y Scarborough)",
+    "paises": ["CN", "VN", "PH", "MY", "BN", "TW"],
+    "nota": "Em conflito. Vários países reivindicam ilhas e recifes; a China reivindica a maior parte do mar.",
+    "notaEn": "Disputed. Several countries claim islands and reefs; China claims most of the sea.",
+    "notaEs": "En conflicto. Varios países reclaman islas y arrecifes; China reclama la mayor parte del mar."
   },
   {
     "nome": "Colinas de Golã",
-    "paises": [
-      "IL",
-      "SY"
-    ],
-    "nota": "Em conflito. Israel administra a maior parte do Golã, e a Síria o reivindica."
+    "nomeEn": "Golan Heights",
+    "nomeEs": "Altos del Golán",
+    "paises": ["IL", "SY"],
+    "nota": "Em conflito. Israel administra a maior parte do Golã, e a Síria o reivindica.",
+    "notaEn": "Disputed. Israel administers most of the Golan, and Syria claims it.",
+    "notaEs": "En conflicto. Israel administra la mayor parte del Golán, y Siria lo reclama."
   },
   {
     "nome": "Cisjordânia e Faixa de Gaza",
-    "paises": [
-      "IL",
-      "PS"
-    ],
-    "nota": "Em conflito. Israel controla a maior parte desses territórios, e a Palestina os reivindica."
+    "nomeEn": "West Bank and Gaza Strip",
+    "nomeEs": "Cisjordania y Franja de Gaza",
+    "paises": ["IL", "PS"],
+    "nota": "Em conflito. Israel controla a maior parte desses territórios, e a Palestina os reivindica.",
+    "notaEn": "Disputed. Israel controls most of these territories, and Palestine claims them.",
+    "notaEs": "En conflicto. Israel controla la mayor parte de estos territorios, y Palestina los reclama."
   },
   {
     "nome": "Chipre do Norte",
-    "paises": [
-      "CY",
-      "TR"
-    ],
-    "nota": "Em conflito. A Turquia controla o norte da ilha, e o Chipre reivindica todo o território."
+    "nomeEn": "Northern Cyprus",
+    "nomeEs": "Chipre del Norte",
+    "paises": ["CY", "TR"],
+    "nota": "Em conflito. A Turquia controla o norte da ilha, e o Chipre reivindica todo o território.",
+    "notaEn": "Disputed. Turkey controls the north of the island, and Cyprus claims the whole territory.",
+    "notaEs": "En conflicto. Turquía controla el norte de la isla, y Chipre reclama todo el territorio."
   },
   {
     "nome": "Transnístria",
-    "paises": [
-      "MD"
-    ],
-    "nota": "Em conflito. Região separatista de fato independente, sem reconhecimento de país membro da ONU; a Moldávia a reivindica."
+    "nomeEn": "Transnistria",
+    "nomeEs": "Transnistria",
+    "paises": ["MD"],
+    "nota": "Em conflito. Região separatista de fato independente, sem reconhecimento de país membro da ONU; a Moldávia a reivindica.",
+    "notaEn": "Disputed. A separatist region that is de facto independent, recognized by no UN member state; Moldova claims it.",
+    "notaEs": "En conflicto. Región separatista de hecho independiente, sin reconocimiento de ningún país miembro de la ONU; Moldavia la reclama."
   },
   {
     "nome": "Abecásia e Ossétia do Sul",
-    "paises": [
-      "GE",
-      "RU"
-    ],
-    "nota": "Em conflito. A Geórgia as reivindica; a Rússia as reconhece como países independentes."
+    "nomeEn": "Abkhazia and South Ossetia",
+    "nomeEs": "Abjasia y Osetia del Sur",
+    "paises": ["GE", "RU"],
+    "nota": "Em conflito. A Geórgia as reivindica; a Rússia as reconhece como países independentes.",
+    "notaEn": "Disputed. Georgia claims them; Russia recognizes them as independent countries.",
+    "notaEs": "En conflicto. Georgia las reclama; Rusia las reconoce como países independientes."
   },
   {
     "nome": "Nagorno-Karabakh",
-    "paises": [
-      "AZ",
-      "AM"
-    ],
-    "nota": "Em conflito. O Azerbaijão reivindica a região, que era controlada por separatistas armênios até 2023."
+    "nomeEn": "Nagorno-Karabakh",
+    "nomeEs": "Nagorno Karabaj",
+    "paises": ["AZ", "AM"],
+    "nota": "Em conflito. O Azerbaijão reivindica a região, que era controlada por separatistas armênios até 2023.",
+    "notaEn": "Disputed. Azerbaijan claims the region, which was controlled by Armenian separatists until 2023.",
+    "notaEs": "En conflicto. Azerbaiyán reclama la región, que estuvo controlada por separatistas armenios hasta 2023."
   },
   {
     "nome": "Kosovo",
-    "paises": [
-      "XK",
-      "RS"
-    ],
-    "nota": "Em conflito. O Kosovo declarou independência em 2008, e a Sérvia não reconhece."
+    "nomeEn": "Kosovo",
+    "nomeEs": "Kosovo",
+    "paises": ["XK", "RS"],
+    "nota": "Em conflito. O Kosovo declarou independência em 2008, e a Sérvia não reconhece.",
+    "notaEn": "Disputed. Kosovo declared independence in 2008, and Serbia does not recognize it.",
+    "notaEs": "En conflicto. Kosovo declaró su independencia en 2008, y Serbia no la reconoce."
   },
   {
     "nome": "Saara Ocidental",
-    "paises": [
-      "MA",
-      "EH"
-    ],
-    "nota": "Em conflito. Marrocos controla a maior parte; a Frente Polisário reivindica a independência."
+    "nomeEn": "Western Sahara",
+    "nomeEs": "Sahara Occidental",
+    "paises": ["MA", "EH"],
+    "nota": "Em conflito. Marrocos controla a maior parte; a Frente Polisário reivindica a independência.",
+    "notaEn": "Disputed. Morocco controls most of it; the Polisario Front claims independence.",
+    "notaEs": "En conflicto. Marruecos controla la mayor parte; el Frente Polisario reclama la independencia."
   },
   {
     "nome": "Ceuta e Melilha",
-    "paises": [
-      "ES",
-      "MA"
-    ],
-    "nota": "Em conflito. A Espanha administra as cidades, e Marrocos as reivindica."
+    "nomeEn": "Ceuta and Melilla",
+    "nomeEs": "Ceuta y Melilla",
+    "paises": ["ES", "MA"],
+    "nota": "Em conflito. A Espanha administra as cidades, e Marrocos as reivindica.",
+    "notaEn": "Disputed. Spain administers the cities, and Morocco claims them.",
+    "notaEs": "En conflicto. España administra las ciudades, y Marruecos las reclama."
   },
   {
     "nome": "Triângulo de Halaib",
-    "paises": [
-      "EG",
-      "SD"
-    ],
-    "nota": "Em conflito. Egito e Sudão reivindicam a região."
+    "nomeEn": "Halaib Triangle",
+    "nomeEs": "Triángulo de Halaib",
+    "paises": ["EG", "SD"],
+    "nota": "Em conflito. Egito e Sudão reivindicam a região.",
+    "notaEn": "Disputed. Egypt and Sudan claim the region.",
+    "notaEs": "En conflicto. Egipto y Sudán reclaman la región."
   },
   {
     "nome": "Abyei",
-    "paises": [
-      "SS",
-      "SD"
-    ],
-    "nota": "Em conflito. Região disputada entre o Sudão do Sul e o Sudão."
+    "nomeEn": "Abyei",
+    "nomeEs": "Abyei",
+    "paises": ["SS", "SD"],
+    "nota": "Em conflito. Região disputada entre o Sudão do Sul e o Sudão.",
+    "notaEn": "Disputed. A region disputed between South Sudan and Sudan.",
+    "notaEs": "En conflicto. Región disputada entre Sudán del Sur y Sudán."
   },
   {
     "nome": "Ilha Navassa",
-    "paises": [
-      "US",
-      "HT"
-    ],
-    "nota": "Em conflito. Os Estados Unidos administram a ilha, e o Haiti a reivindica."
+    "nomeEn": "Navassa Island",
+    "nomeEs": "Isla Navaza",
+    "paises": ["US", "HT"],
+    "nota": "Em conflito. Os Estados Unidos administram a ilha, e o Haiti a reivindica.",
+    "notaEn": "Disputed. The United States administers the island, and Haiti claims it.",
+    "notaEs": "En conflicto. Estados Unidos administra la isla, y Haití la reclama."
   },
   {
     "nome": "Belize e Guatemala",
-    "paises": [
-      "BZ",
-      "GT"
-    ],
-    "nota": "Em conflito. A Guatemala reivindica parte do território de Belize."
+    "nomeEn": "Belize and Guatemala",
+    "nomeEs": "Belice y Guatemala",
+    "paises": ["BZ", "GT"],
+    "nota": "Em conflito. A Guatemala reivindica parte do território de Belize.",
+    "notaEn": "Disputed. Guatemala claims part of Belize's territory.",
+    "notaEs": "En conflicto. Guatemala reclama parte del territorio de Belice."
   },
   {
     "nome": "Ilhas Abu Musa e Tunbs",
-    "paises": [
-      "IR",
-      "AE"
-    ],
-    "nota": "Em conflito. O Irã controla as ilhas, e os Emirados Árabes Unidos as reivindicam."
+    "nomeEn": "Abu Musa and Tunbs Islands",
+    "nomeEs": "Islas Abu Musa y Tunbs",
+    "paises": ["IR", "AE"],
+    "nota": "Em conflito. O Irã controla as ilhas, e os Emirados Árabes Unidos as reivindicam.",
+    "notaEn": "Disputed. Iran controls the islands, and the United Arab Emirates claim them.",
+    "notaEs": "En conflicto. Irán controla las islas, y los Emiratos Árabes Unidos las reclaman."
   },
   {
     "nome": "Ilhotas Imia (Kardak)",
-    "paises": [
-      "GR",
-      "TR"
-    ],
-    "nota": "Em conflito. As ilhotas do mar Egeu são reivindicadas pelos dois países."
+    "nomeEn": "Imia (Kardak) islets",
+    "nomeEs": "Islotes Imia (Kardak)",
+    "paises": ["GR", "TR"],
+    "nota": "Em conflito. As ilhotas do mar Egeu são reivindicadas pelos dois países.",
+    "notaEn": "Disputed. Both countries claim the islets in the Aegean Sea.",
+    "notaEs": "En conflicto. Ambos países reclaman los islotes del mar Egeo."
   },
   {
     "nome": "Antártida (reivindicações sobrepostas)",
-    "paises": [
-      "AR",
-      "CL",
-      "GB",
-      "NZ",
-      "AU",
-      "NO",
-      "FR"
-    ],
-    "nota": "Reivindicações sobrepostas. O Tratado da Antártida (1959) suspende essas reivindicações."
+    "nomeEn": "Antarctica (overlapping claims)",
+    "nomeEs": "Antártida (reclamaciones superpuestas)",
+    "paises": ["AR", "CL", "GB", "NZ", "AU", "NO", "FR"],
+    "nota": "Reivindicações sobrepostas. O Tratado da Antártida (1959) suspende essas reivindicações.",
+    "notaEn": "Overlapping claims. The Antarctic Treaty (1959) suspends these claims.",
+    "notaEs": "Reclamaciones superpuestas. El Tratado Antártico (1959) suspende estas reclamaciones."
   },
   {
     "nome": "Somalilândia",
-    "paises": [
-      "SO"
-    ],
-    "nota": "Em conflito. Região que se declarou independente em 1991, sem reconhecimento de nenhum país; a Somália a reivindica."
+    "nomeEn": "Somaliland",
+    "nomeEs": "Somalilandia",
+    "paises": ["SO"],
+    "nota": "Em conflito. Região que se declarou independente em 1991, sem reconhecimento de nenhum país; a Somália a reivindica.",
+    "notaEn": "Disputed. A region that declared independence in 1991, recognized by no country; Somalia claims it.",
+    "notaEs": "En conflicto. Región que se declaró independiente en 1991, sin reconocimiento de ningún país; Somalia la reclama."
   },
   {
     "nome": "Crimeia e Sebastopol",
-    "paises": [
-      "RU",
-      "UA"
-    ],
-    "nota": "Em conflito. A Rússia controla o território desde 2014, e a Ucrânia o reivindica."
+    "nomeEn": "Crimea and Sevastopol",
+    "nomeEs": "Crimea y Sebastopol",
+    "paises": ["RU", "UA"],
+    "nota": "Em conflito. A Rússia controla o território desde 2014, e a Ucrânia o reivindica.",
+    "notaEn": "Disputed. Russia has controlled the territory since 2014, and Ukraine claims it.",
+    "notaEs": "En conflicto. Rusia controla el territorio desde 2014, y Ucrania lo reclama."
   },
   {
     "nome": "Donetsk, Lugansk, Zaporíjia e Quérson",
-    "paises": [
-      "RU",
-      "UA"
-    ],
-    "nota": "Em conflito. Parte do território é controlada pela Rússia desde 2022, e a Ucrânia o reivindica."
+    "nomeEn": "Donetsk, Luhansk, Zaporizhzhia and Kherson",
+    "nomeEs": "Donetsk, Lugansk, Zaporiyia y Jersón",
+    "paises": ["RU", "UA"],
+    "nota": "Em conflito. Parte do território é controlada pela Rússia desde 2022, e a Ucrânia o reivindica.",
+    "notaEn": "Disputed. Part of the territory has been controlled by Russia since 2022, and Ukraine claims it.",
+    "notaEs": "En conflicto. Parte del territorio está controlada por Rusia desde 2022, y Ucrania lo reclama."
   }
 ]

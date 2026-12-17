@@ -328,3 +328,10 @@ src/data/source/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR 
 - `src/data/disputas.json` (gerado por `scripts/build-disputas.mjs`): 29 territórios com reivindicação de 2 ou mais países. Conhecimento do modelo, pedido do usuário em 2026-12-16; sem arquivo de fonte.
 - ⚠ Para revisão. Notas só em português.
 - Sebastopol (Q7525) foi acrescentada às regiões russas em `scripts/build-capitais-regioes.mjs`.
+
+## Capital da Guiné Equatorial (Cidade da Paz)
+- Fonte da mudança: notícias de janeiro de 2026 sobre o decreto que transferiu a capital de Malabo para Ciudad de la Paz (Africanews, 5 jan. 2026; AllAfrica). Conferido em 2026-12-16.
+- Ciudad de la Paz (en/es) já estava em `src/data/capitaisIdiomas.json`; o nome em português `nomePt` foi ajustado para "Cidade da Paz" em `src/data/world.json` a partir do conhecimento do modelo. **Marcado para revisão.**
+
+## Conferência visual do antimeridiano (item 5, 2026-12-16)
+- Conferido no app em desenvolvimento: Fiji (Melanésia), Kiribati (Micronésia) e a Rússia (Chukotka) no mapa do mundo. Nenhum fragmento solto ou forma cortada apareceu no zoom padrão. Não foi feita checagem com zoom aproximado.

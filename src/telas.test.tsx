@@ -140,7 +140,7 @@ describe('telas', { timeout: 30_000 }, () => {
     await tocar('Estados Unidos')
     await ver('Quiz das cidades')
     // Com os EUA liberados, as cidades de todos os estados estão abertas.
-    expect([...tela.querySelectorAll<HTMLButtonElement>('.lista-botoes button')].find((b) => b.textContent!.includes('Califórnia'))!.disabled).toBe(false)
+    expect([...tela.querySelectorAll<HTMLButtonElement>('.grade-paises button')].find((b) => b.textContent!.includes('Califórnia'))!.disabled).toBe(false)
     await act(async () => tela.querySelector<HTMLButtonElement>('.voltar-topo')!.click())
     for (const t of ['Estados Unidos', 'Califórnia', 'Top 5', 'Digitar']) await tocar(t)
     await ver('0/5')

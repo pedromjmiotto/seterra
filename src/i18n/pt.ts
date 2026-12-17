@@ -79,6 +79,8 @@ export const pt = {
   bloqueadoPais: (pais: string) => `${pais} está bloqueado. Faça pelo menos 80% no quiz de estados do país para liberar as cidades dele.`,
   bloqueadoContinente: "Nenhum país deste continente tem cidades liberadas ainda. Faça pelo menos 80% no quiz de estados de um país para liberar.",
   entendi: "Entendi",
+  irQuiz: "Ir para o quiz de estados",
+  treinoGrupo: "Quiz de grupo é só treino. Para liberar as cidades, faça o quiz de todos os estados.",
   liberaCom: (n: number) => `Libera com 80% dos estados · faltam ${n}`,
   cidadesRotulo: "Cidades",
   continuarPais: (nome: string) => `Continuar: ${nome}`,

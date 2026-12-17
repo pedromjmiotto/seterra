@@ -29,7 +29,7 @@ import { registrarPartida } from '../game/estatisticas'
 import { formatarTempo } from '../game/tempo'
 import { TypeGame } from '../game/TypeGame'
 import { IDIOMA, TEXTOS } from '../textos'
-import { AvisoBloqueio, useBloqueio } from '../components/Bloqueado'
+import { AvisoBloqueio, useBloqueio, type Acao } from '../components/Bloqueado'
 
 // Estados e províncias dos países do mundo. Cidades: as mais populosas de cada estado.
 interface CidadeAm {
@@ -184,6 +184,8 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
   const [falhou, setFalhou] = useState(false)
   const [soFalta, setSoFalta] = useState(false)
   const bloqueio = useBloqueio()
+  // Aviso de país bloqueado: o botão leva ao quiz de estados dele, que é o que libera.
+  const irQuizEstados = (pais: string): Acao => ({ rotulo: TEXTOS.irQuiz, fazer: () => setTela({ t: 'quizEstados', pais, modo: 'clicar' }) })
   const chaveUltimo = `seterra:ultimoPais:${regiao}`
   useEffect(() => {
     if (paisAberto) salvar(chaveUltimo, paisAberto)
@@ -225,8 +227,8 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
         <CabecalhoTela titulo={TELAS[regiao].titulo()} icone={TELAS[regiao].icone} onVoltar={onVoltar} />
         <p>{TEXTOS.dominioInstrucaoPais}</p>
         {regiao === 'Europa' && <p className="dominio-aviso">{TEXTOS.avisoTerritorios}</p>}
-        <GeoMap features={clicaveis} contexto={paises.filter((f) => !clicaveis.includes(f))} enquadramento="continente" faixaLat={regiao === 'Europa' ? FAIXA_EUROPA : MAPA_INTEIRO} cores={cores} onClique={(a) => (liberado(a) ? abrir(a) : bloqueio.tocar(a, TEXTOS.bloqueadoPais(nomePais(a))))} />
-        {bloqueio.aviso && <AvisoBloqueio texto={bloqueio.aviso} onFechar={bloqueio.fechar} />}
+        <GeoMap features={clicaveis} contexto={paises.filter((f) => !clicaveis.includes(f))} enquadramento="continente" faixaLat={regiao === 'Europa' ? FAIXA_EUROPA : MAPA_INTEIRO} cores={cores} onClique={(a) => (liberado(a) ? abrir(a) : bloqueio.tocar(a, TEXTOS.bloqueadoPais(nomePais(a)), irQuizEstados(a)))} />
+        {bloqueio.aviso && <AvisoBloqueio texto={bloqueio.aviso} acao={bloqueio.acao} onFechar={bloqueio.fechar} />}
         {ultimo && daRegiao.includes(ultimo) && liberado(ultimo) && (
           <button type="button" onClick={() => abrir(ultimo)}>
             {TEXTOS.continuarPais(nomePais(ultimo))}
@@ -235,7 +237,7 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
         {filtro}
         <div className="grade-opcoes grade-paises">
           {ordenados.filter((a) => !soFalta || fracaoPais(a, soCidades) < 1).map((a) => (
-            <button key={a} type="button" className={liberado(a) ? undefined : bloqueio.piscando === a ? 'bloqueado piscar' : 'bloqueado'} onClick={() => (liberado(a) ? abrir(a) : bloqueio.tocar(a, TEXTOS.bloqueadoPais(nomePais(a))))}>
+            <button key={a} type="button" className={liberado(a) ? undefined : bloqueio.piscando === a ? 'bloqueado piscar' : 'bloqueado'} onClick={() => (liberado(a) ? abrir(a) : bloqueio.tocar(a, TEXTOS.bloqueadoPais(nomePais(a)), irQuizEstados(a)))}>
               {!liberado(a) && '🔒 '}
               {nomePais(a)}{soCidades ? <br /> : " "}
               {soCidades ? (
@@ -252,7 +254,7 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
           ))}
         </div>
         {rodape}
-        {bloqueio.aviso && <AvisoBloqueio texto={bloqueio.aviso} onFechar={bloqueio.fechar} />}
+        {bloqueio.aviso && <AvisoBloqueio texto={bloqueio.aviso} acao={bloqueio.acao} onFechar={bloqueio.fechar} />}
       </section>
     )
   }
@@ -300,6 +302,7 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
             </button>
           ))}
         </div>
+        {grupo !== undefined && <p className="dominio-rodape">{TEXTOS.treinoGrupo}</p>}
         {grupo === undefined && grupos.length > 0 && (
           <>
             <h3>{TEXTOS.porGrupos}</h3>
@@ -339,6 +342,7 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
         <button type="button" className="jogo-voltar" aria-label={TEXTOS.voltar} onClick={() => podeSair() && setTela({ t: 'pais', pais, ...(grupo === undefined ? {} : { grupo }) })}>
           ←
         </button>
+        {grupo !== undefined && <p className="dominio-rodape">{TEXTOS.treinoGrupo}</p>}
         <MiniMapa paises={paises} pais={pais} />
         <Jogo
           key={`e-${chaveQuiz}`}
@@ -381,20 +385,20 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
         {doPais.length > comCidades.length && <p className="dominio-aviso">{TEXTOS.semCidadesNaFonte(semCidades.length)} {semCidades.join(', ')}</p>}
         {filtro}
         <GeoMap features={itens} contexto={deFora} {...mapa} cores={cores} onClique={(id) => aberta(alvo(id)) && setTela({ t: 'niveis', pais, id: alvo(id) })} />
-        <div className="lista-botoes">
+        <div className="grade-opcoes grade-paises">
           {listadas.filter((id) => !soFalta || dominioEstado(id) < 1).map((id) => (
             <button
               key={id}
               type="button"
               className={aberta(id) ? undefined : bloqueio.piscando === id ? 'bloqueado piscar' : 'bloqueado'}
-              onClick={() => (aberta(id) ? setTela({ t: 'niveis', pais, id }) : bloqueio.tocar(id, `${TEXTOS.desbloqueioCidades(termo)} ${TEXTOS.faltamAcertos(faltamParaLiberar(progressoEstados(pais), doPais.length))}`))}
+              onClick={() => (aberta(id) ? setTela({ t: 'niveis', pais, id }) : bloqueio.tocar(id, `${TEXTOS.desbloqueioCidades(termo)} ${TEXTOS.faltamAcertos(faltamParaLiberar(progressoEstados(pais), doPais.length))}`, irQuizEstados(pais)))}
             >
               {aberta(id) ? '' : '🔒 '}
               {nomeDe(id)} <small>— {porcento(dominioEstado(id))}</small>
             </button>
           ))}
         </div>
-        {bloqueio.aviso && <AvisoBloqueio texto={bloqueio.aviso} onFechar={bloqueio.fechar} />}
+        {bloqueio.aviso && <AvisoBloqueio texto={bloqueio.aviso} acao={bloqueio.acao} onFechar={bloqueio.fechar} />}
         {rodape}
       </section>
     )

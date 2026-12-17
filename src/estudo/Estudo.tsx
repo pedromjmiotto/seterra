@@ -226,7 +226,7 @@ function Ficha({ pais, item, onFechar }: { pais: Pais; item: ItemEstudo; onFecha
         <p>{nomesCapitais(pais).join(', ') || TEXTOS.semCapital}</p>
         {DISPUTAS.filter((d) => d.paises.includes(pais.alpha2)).map((d) => (
           <p key={d.nome} className="ficha-disputa">
-            <strong>{d.nome}.</strong> {d.nota}
+            <strong>{IDIOMA === 'en' ? d.nomeEn : IDIOMA === 'es' ? d.nomeEs : d.nome}.</strong> {IDIOMA === 'en' ? d.notaEn : IDIOMA === 'es' ? d.notaEs : d.nota}
           </p>
         ))}
         <Numeros alpha2={pais.alpha2} />

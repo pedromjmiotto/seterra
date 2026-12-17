@@ -79,6 +79,8 @@ export const en: Textos = {
   bloqueadoPais: (pais: string) => `${pais} is locked. Score at least 80% on its states quiz to unlock its cities.`,
   bloqueadoContinente: "No country in this continent has unlocked cities yet. Score at least 80% on a states quiz to unlock one.",
   entendi: "Got it",
+  irQuiz: "Go to the states quiz",
+  treinoGrupo: "Group quizzes are practice only. To unlock the cities, play the all-states quiz.",
   liberaCom: (n: number) => `Unlocks at 80% of states · ${n} to go`,
   cidadesRotulo: "Cities",
   continuarPais: (nome: string) => `Continue: ${nome}`,

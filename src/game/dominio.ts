@@ -152,25 +152,22 @@ export const totalEstados = (pais: string) => (PARTES as Partes)[pais]?.total ??
 
 // Quanto do quiz de estados do país já foi feito (0 a 1), para a barra até o desbloqueio.
 export function fracaoEstados(pais: string): number {
-  const vazio = { acertos: 0, total: 0 }
   if (!(PARTES as Partes)[pais]?.estados) return 1 // país de um estado só: já liberado
-  return Math.max(fracao(progressoEstados(pais) ?? vazio), ...gruposDe(pais).map((_, i) => fracao(progressoEstados(pais, i) ?? vazio)))
+  return fracao(progressoEstados(pais) ?? { acertos: 0, total: 0 })
 }
 
 const passou = (p: Progresso | null) => !!p && fracao(p) >= LIMITE_DESBLOQUEIO
 
-// Estados com as cidades abertas: todos (80% no quiz do país, ou país de um estado só) ou os dos grupos com 80%.
+// Só o quiz de todos os estados libera as cidades; os de grupo são treino. País de um estado só já está liberado.
 export function cidadesLiberadas(pais: string, ids: string[]): Set<string> {
-  if (ids.length < 2 || passou(progressoEstados(pais))) return new Set(ids)
-  return new Set(gruposDe(pais).flatMap((g, i) => (passou(progressoEstados(pais, i)) ? g : [])))
+  return ids.length < 2 || passou(progressoEstados(pais)) ? new Set(ids) : new Set()
 }
 
-// País com alguma cidade liberada (sem carregar o contorno): um estado só, ou 80% no quiz do país ou de um grupo.
+// País com cidades liberadas (sem carregar o contorno): um estado só, ou 80% no quiz de todos os estados.
 export function paisLiberado(pais: string): boolean {
   const p = (PARTES as Partes)[pais]
   if (!p) return false
-  if (!p.estados) return true
-  return passou(progressoEstados(pais)) || gruposDe(pais).some((_, i) => passou(progressoEstados(pais, i)))
+  return !p.estados || passou(progressoEstados(pais))
 }
 
 // Quiz do país: vale o melhor entre o quiz inteiro e a soma dos grupos, cada um com o peso do seu tamanho.

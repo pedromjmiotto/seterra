@@ -2,23 +2,39 @@ import { useState } from 'react'
 import { TEXTOS } from '../textos'
 import './Bloqueado.css'
 
+// Botão do aviso que leva ao quiz que desbloqueia (ex.: quiz de estados do país).
+export type Acao = { rotulo: string; fazer: () => void }
+
 // Toque em algo bloqueado: o botão pisca rapidinho e um aviso curto explica o motivo.
 export function useBloqueio() {
   const [aviso, setAviso] = useState<string | null>(null)
+  const [acao, setAcao] = useState<Acao | undefined>(undefined)
   const [piscando, setPiscando] = useState<string | null>(null)
-  const tocar = (id: string, texto: string) => {
+  const tocar = (id: string, texto: string, ir?: Acao) => {
     setAviso(texto)
+    setAcao(ir)
     setPiscando(id)
     setTimeout(() => setPiscando(null), 400)
   }
-  return { aviso, piscando, tocar, fechar: () => setAviso(null) }
+  return { aviso, acao, piscando, tocar, fechar: () => setAviso(null) }
 }
 
-export function AvisoBloqueio({ texto, onFechar }: { texto: string; onFechar: () => void }) {
+export function AvisoBloqueio({ texto, acao, onFechar }: { texto: string; acao?: Acao; onFechar: () => void }) {
   return (
     <div className="bloqueio-fundo" onClick={onFechar}>
       <div className="bloqueio-caixa" role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
         <p>{texto}</p>
+        {acao && (
+          <button
+            type="button"
+            onClick={() => {
+              onFechar()
+              acao.fazer()
+            }}
+          >
+            {acao.rotulo}
+          </button>
+        )}
         <button type="button" onClick={onFechar}>
           {TEXTOS.entendi}
         </button>

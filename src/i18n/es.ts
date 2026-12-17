@@ -79,6 +79,8 @@ export const es: Textos = {
   bloqueadoPais: (pais: string) => `${pais} está bloqueado. Consigue al menos un 80% en su quiz de estados para desbloquear sus ciudades.`,
   bloqueadoContinente: "Ningún país de este continente tiene ciudades desbloqueadas todavía. Consigue al menos un 80% en un quiz de estados para desbloquear.",
   entendi: "Entendido",
+  irQuiz: "Ir al quiz de estados",
+  treinoGrupo: "Los quizzes de grupo son solo práctica. Para desbloquear las ciudades, haz el quiz de todos los estados.",
   liberaCom: (n: number) => `Se libera con 80% de los estados · faltan ${n}`,
   cidadesRotulo: "Ciudades",
   continuarPais: (nome: string) => `Continuar: ${nome}`,
