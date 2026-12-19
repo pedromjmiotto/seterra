@@ -203,3 +203,10 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/i18n/ro.ts`.
 - **Verificação:** `npm run check` passou.
 - **Commit:** "Romeno: Ordinea corectă".
+
+### Rodada 23 — Espanhol: "Animal nacional por país" no menu
+- **O que mudou:** em `src/i18n/es.ts`, o nome do quiz de animal símbolo estava igual ao português ("Animal símbolo por país"). Em espanhol o normal é "Animal nacional", e a pergunta do próprio quiz já usava essa forma (rodada 5). Agora o menu diz "Animal nacional por país".
+- **Como achei:** listei as frases do espanhol idênticas às do português (12). As outras 11 valem nos dois idiomas ("Últimos 10 resultados", "Mapa realista", "Capital → país" etc.).
+- **Arquivos:** `src/i18n/es.ts`.
+- **Verificação:** `npm run check` passou. Escrito por mim; espera revisão de falante nativo.
+- **Commit:** "Espanhol: Animal nacional por país".
