@@ -324,3 +324,10 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/i18n/hu.ts`, `id.ts`, `az.ts`, `uz.ts`, `fil.ts`.
 - **Verificação:** `npm run check` passou. Frases escritas por mim, sem revisão nativa.
 - **Commit:** "Sem saída para o mar: pergunta direta em mais 5 idiomas".
+
+### Rodada 38 — PROGRESS.md em dia
+- **O que mudou:** acrescentei ao `PROGRESS.md` (seção "Sem versão ainda") um resumo das correções das rodadas 26 a 37, que ainda não estavam lá.
+- **Por quê:** a regra 7 do projeto pede o progresso atualizado.
+- **Arquivos:** `PROGRESS.md`, `docs/DIARIO_DE_MUDANCAS.md`.
+- **Verificação:** só texto; sem mudança de código.
+- **Commit:** "PROGRESS: correções das rodadas 26 a 37".

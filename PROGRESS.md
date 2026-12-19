@@ -475,3 +475,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 
 ## 0.83.2 (2026-12-15)
 - Mapas de continente no zoom mínimo: só arrasta na horizontal. Ao aproximar, a vertical volta.
+- Mais correções do loop da noite (rodadas 26 a 37): listas de nomes antigos (13) e mudanças de nome (14) ampliadas; opções erradas de estreitos e vulcões só de países com costa/vulcão; pergunta de ferrovias sem a palavra repetida; pergunta "sem saída para o mar" direta em 15 idiomas (faltam sw, ha, yo). Tudo registrado em `docs/DIARIO_DE_MUDANCAS.md`.
