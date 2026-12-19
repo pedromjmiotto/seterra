@@ -1,0 +1,56 @@
+[
+ {
+  "a": "http://www.wikidata.org/entity/Q161885",
+  "b": "http://www.wikidata.org/entity/Q174193",
+  "aLabel": "Reino da Grã-Bretanha",
+  "bLabel": "Reino Unido da Grã-Bretanha e Irlanda"
+ },
+ {
+  "a": "http://www.wikidata.org/entity/Q203493",
+  "b": "http://www.wikidata.org/entity/Q2507497",
+  "aLabel": "Reino da Romênia",
+  "bLabel": "Estado Nacional Legionário"
+ },
+ {
+  "a": "http://www.wikidata.org/entity/Q203493",
+  "b": "http://www.wikidata.org/entity/Q2685298",
+  "aLabel": "Reino da Romênia",
+  "bLabel": "República Popular da Romênia"
+ },
+ {
+  "a": "http://www.wikidata.org/entity/Q229",
+  "b": "http://www.wikidata.org/entity/Q4307316",
+  "aLabel": "Chipre",
+  "bLabel": "Turkish Cypriot General Committee"
+ },
+ {
+  "a": "http://www.wikidata.org/entity/Q235",
+  "b": "http://www.wikidata.org/entity/Q12898672",
+  "aLabel": "Mónaco",
+  "bLabel": "Alpes-Maritimes"
+ },
+ {
+  "a": "http://www.wikidata.org/entity/Q34266",
+  "b": "http://www.wikidata.org/entity/Q139319",
+  "aLabel": "Império Russo",
+  "bLabel": "República Russa"
+ },
+ {
+  "a": "http://www.wikidata.org/entity/Q750",
+  "b": "http://www.wikidata.org/entity/Q27495564",
+  "aLabel": "Bolívia",
+  "bLabel": "Território Federal do Acre"
+ },
+ {
+  "a": "http://www.wikidata.org/entity/Q756617",
+  "b": "http://www.wikidata.org/entity/Q3591815",
+  "aLabel": "Reino da Dinamarca",
+  "bLabel": "Governorate of Iceland"
+ },
+ {
+  "a": "http://www.wikidata.org/entity/Q4212235",
+  "b": "http://www.wikidata.org/entity/Q1099731",
+  "aLabel": "Kangar Union",
+  "bLabel": "Oghuz Yabgu State"
+ }
+]

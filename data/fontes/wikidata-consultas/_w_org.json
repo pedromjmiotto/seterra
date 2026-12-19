@@ -1,0 +1,386 @@
+{
+  "head" : {
+    "vars" : [ "iso", "org" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "org" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q458"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "IE"
+      }
+    }, {
+      "org" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q458"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "HU"
+      }
+    }, {
+      "org" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q458"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES"
+      }
+    }, {
+      "org" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q458"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "BE"
+      }
+    }, {
+      "org" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q458"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "LU"
+      }
+    }, {
+      "org" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q458"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "FI"
+      }
+    }, {
+      "org" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q458"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "SE"
+      }
+    }, {
+      "org" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q458"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "DK"
+      }
+    }, {
+      "org" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q458"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "PL"
+      }
+    }, {
+      "org" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q458"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "LT"
+      }
+    }, {
+      "org" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q458"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "IT"
+      }
+    }, {
+      "org" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q458"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "AT"
+      }
+    }, {
+      "org" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q458"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "GR"
+      }
+    }, {
+      "org" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q458"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "PT"
+      }
+    }, {
+      "org" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q458"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "NL"
+      }
+    }, {
+      "org" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q458"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "FR"
+      }
+    }, {
+      "org" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q458"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "GB"
+      }
+    }, {
+      "org" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q458"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "DE"
+      }
+    }, {
+      "org" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q458"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "EE"
+      }
+    }, {
+      "org" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q458"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "LV"
+      }
+    }, {
+      "org" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q458"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "CZ"
+      }
+    }, {
+      "org" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q458"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "SK"
+      }
+    }, {
+      "org" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q458"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "SI"
+      }
+    }, {
+      "org" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q458"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "RO"
+      }
+    }, {
+      "org" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q458"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "BG"
+      }
+    }, {
+      "org" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q458"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "HR"
+      }
+    }, {
+      "org" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q458"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "CY"
+      }
+    }, {
+      "org" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q458"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "MT"
+      }
+    }, {
+      "org" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7795"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "ID"
+      }
+    }, {
+      "org" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7795"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "DZ"
+      }
+    }, {
+      "org" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7795"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "VE"
+      }
+    }, {
+      "org" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7795"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "IR"
+      }
+    }, {
+      "org" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7795"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "IQ"
+      }
+    }, {
+      "org" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7795"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "KW"
+      }
+    }, {
+      "org" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7795"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "SA"
+      }
+    }, {
+      "org" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7795"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "AE"
+      }
+    }, {
+      "org" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7795"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "AO"
+      }
+    }, {
+      "org" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7795"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "CG"
+      }
+    }, {
+      "org" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7795"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "GQ"
+      }
+    }, {
+      "org" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7795"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "GA"
+      }
+    }, {
+      "org" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7795"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "LY"
+      }
+    }, {
+      "org" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7795"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "NG"
+      }
+    } ]
+  }
+}

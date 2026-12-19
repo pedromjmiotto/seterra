@@ -1,4 +1,4 @@
-// Estrutura do modo estudo (src/data/study/*.json), gerada por scripts/build-study.mjs a partir da divisão oficial da ONU (M49).
+// Estrutura do modo estudo (src/data/study/*.json), gerada por scripts/dados/build-study.mjs a partir da divisão oficial da ONU (M49).
 // Conteúdo de mnemônicos e curiosidades é escrito pelo usuário.
 
 export interface ItemEstudo {

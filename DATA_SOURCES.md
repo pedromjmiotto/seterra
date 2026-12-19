@@ -12,12 +12,12 @@ Todo dado do jogo vem de arquivo de fonte aberta guardado no projeto. Esta lista
 | Biblioteca de geometria/zoom | `d3-geo`, `d3-zoom`, `d3-selection`, `topojson-client` | ver package.json | ISC / BSD-3 (topojson-client) | 2026-12-11 | código |
 | Bandeiras SVG | `flag-icons` | 7.8.0 | MIT | 2026-12-11 | ainda não usado |
 
-## Arquivos baixados para `src/data/source/`
+## Arquivos baixados para `data/fontes/`
 
 | Arquivo | Origem | Licença | Baixado em | Uso |
 |---|---|---|---|---|
-| `src/data/source/countries.json` | https://raw.githubusercontent.com/mledoze/countries/master/countries.json (projeto mledoze/countries) | ODbL 1.0 (ver LICENSE do repositório) | 2026-12-11 | Membro dos quizzes de países: campos `region`, `subregion`, `independent`, `cca2`. Usado para gerar `src/data/quizzes.ts`. |
-| `src/data/source/us-states-wikidata.json` e `us-states-pt.rq` | Wikidata SPARQL (https://query.wikidata.org), consulta: estados (Q35657) com P300 `US-XX` e rótulos pt/en | CC0 (dados estruturados do Wikidata) | 2026-12-11 | Nomes em português dos 50 estados (`ESTADOS_PT` em `geo.ts`). 49 rótulos pt vieram do Wikidata. |
+| `src/data/fontes/countries.json` | https://raw.githubusercontent.com/mledoze/countries/master/countries.json (projeto mledoze/countries) | ODbL 1.0 (ver LICENSE do repositório) | 2026-12-11 | Membro dos quizzes de países: campos `region`, `subregion`, `independent`, `cca2`. Usado para gerar `src/data/quizzes.ts`. |
+| `src/data/fontes/us-states-wikidata.json` e `us-states-pt.rq` | Wikidata SPARQL (https://query.wikidata.org), consulta: estados (Q35657) com P300 `US-XX` e rótulos pt/en | CC0 (dados estruturados do Wikidata) | 2026-12-11 | Nomes em português dos 50 estados (`ESTADOS_PT` em `geo.ts`). 49 rótulos pt vieram do Wikidata. |
 
 ## Entradas manuais (com justificativa)
 
@@ -43,19 +43,19 @@ Todo dado do jogo vem de arquivo de fonte aberta guardado no projeto. Esta lista
 
 | Dado | Origem | Licença | Obtido em (UTC) | Uso |
 |---|---|---|---|---|
-| Lista de países e nomes em português (`translations.por`), código ISO numérico, alfa-2 e alfa-3, região | `src/data/source/countries.json` (mledoze/countries, já baixado) | ODbL 1.0 | 2026-12-11 | `scripts/build-world.mjs` → `src/data/world.json`. Obs.: marca o Vaticano como membro da ONU; o script o exclui da lista de 193. |
-| Sub-região M49 (base da classificação) | `src/data/source/m49-iso.csv`, https://raw.githubusercontent.com/lukes/ISO-3166-Countries-with-Regional-Codes/master/all/all.csv | **Licença não identificada** (repositório marca "NOASSERTION") | 2026-12-11 | Agrupamento por sub-região. Pendente: trocar pela tabela oficial da ONU (unstats M49) ou confirmar a licença antes de publicar. |
-| Divisão do modo estudo (ONU M49: 5 continentes e 22 sub-regiões) | Nomes conferidos em https://unstats.un.org/unsd/methodology/m49/ (página oficial da ONU). Países vêm de `src/data/source/m49-iso.csv` (acima) | Página oficial da ONU (uso público) | 2026-12-12 | `scripts/build-study.mjs` → `src/data/study/*.json`. Nomes em português são tradução nossa, a revisar. |
-| Capitais: nome em inglês e coordenadas | `src/data/source/ne_10m_populated_places_simple.geojson` (Natural Earth 10m, populated places, de https://github.com/nvkelso/natural-earth-vector) | Domínio público (Natural Earth) | 2026-12-11 | Campo `capitais` de cada país. Filtro: `featurecla == "Admin-0 capital"`. O arquivo não traz nomes em português. |
+| Lista de países e nomes em português (`translations.por`), código ISO numérico, alfa-2 e alfa-3, região | `src/data/fontes/countries.json` (mledoze/countries, já baixado) | ODbL 1.0 | 2026-12-11 | `scripts/dados/build-world.mjs` → `src/data/world.json`. Obs.: marca o Vaticano como membro da ONU; o script o exclui da lista de 193. |
+| Sub-região M49 (base da classificação) | `data/fontes/m49-iso.csv`, https://raw.githubusercontent.com/lukes/ISO-3166-Countries-with-Regional-Codes/master/all/all.csv | **Licença não identificada** (repositório marca "NOASSERTION") | 2026-12-11 | Agrupamento por sub-região. Pendente: trocar pela tabela oficial da ONU (unstats M49) ou confirmar a licença antes de publicar. |
+| Divisão do modo estudo (ONU M49: 5 continentes e 22 sub-regiões) | Nomes conferidos em https://unstats.un.org/unsd/methodology/m49/ (página oficial da ONU). Países vêm de `data/fontes/m49-iso.csv` (acima) | Página oficial da ONU (uso público) | 2026-12-12 | `scripts/dados/build-study.mjs` → `src/data/study/*.json`. Nomes em português são tradução nossa, a revisar. |
+| Capitais: nome em inglês e coordenadas | `data/fontes/ne_10m_populated_places_simple.geojson` (Natural Earth 10m, populated places, de https://github.com/nvkelso/natural-earth-vector) | Domínio público (Natural Earth) | 2026-12-11 | Campo `capitais` de cada país. Filtro: `featurecla == "Admin-0 capital"`. O arquivo não traz nomes em português. |
 
-Pendências de dados do mundo (ver `REVISAO_MUNDO.md`):
+Pendências de dados do mundo (ver `docs/planos/REVISAO_MUNDO.md`):
 - Nome em português das capitais: a Natural Earth não traz; ficam pendentes.
 - Capitais com mais de uma entrada na Natural Earth: Bolívia (Sucre, La Paz), Costa do Marfim (Yamoussoukro, Abidjan), Mianmar (Naypyidaw, Yangon), África do Sul (4 entradas). Nauru e Palestina não têm capital na fonte.
 - Bandeiras: pacote `flag-icons` 7.8.0 (MIT), arquivos `flags/4x3/<alfa-2>.svg`. Conferidos para os 195 países em 2026-12-11.
 - Obs.: a capital de Cazaquistão vem como "Nur-Sultan" na Natural Earth (nome antigo). Confirmar antes de publicar.
 
 ## Decisões de 2026-12-11 (respostas do usuário)
-- **Nomes das capitais em português:** escritos a partir do conhecimento do modelo, autorizados pelo usuário. Arquivo: `scripts/capitais-pt.mjs`. Revisar antes de publicar.
+- **Nomes das capitais em português:** escritos a partir do conhecimento do modelo, autorizados pelo usuário. Arquivo: `scripts/dados/capitais-pt.mjs`. Revisar antes de publicar.
 - **Astana:** nome oficial, substitui "Nur-Sultan" da Natural Earth.
 - **Johannesburg:** excluída. A Natural Earth a traz como capital, mas a África do Sul tem três capitais: Pretória, Cidade do Cabo e Bloemfontein.
 - **Nauru e Palestina:** marcados como `capitalInexistente`, sem capital inventada.
@@ -63,27 +63,27 @@ Pendências de dados do mundo (ver `REVISAO_MUNDO.md`):
 - **Pendências a revisar com a fonte:** a Natural Earth lista Dar es Salaam como capital da Tanzânia, Cotonu como capital do Benin e Yamoussoukro como capital da Costa do Marfim. Não alterei esses dados.
 
 ## Correções de capitais oficiais e mapa-mundo (Parte 6/7)
-- Capitais corrigidas para as oficiais (`CAPITAIS_OFICIAIS` em `scripts/build-world.mjs`): Benin (Porto-Novo), Tanzânia (Dodoma), Costa do Marfim (Yamoussoukro), Mianmar (Naypyidaw), Sri Lanka (Sri Jayawardenepura Kotte), Burundi (Gitega), Andorra (Andorra la Vella), Palau (Ngerulmud).
+- Capitais corrigidas para as oficiais (`CAPITAIS_OFICIAIS` em `scripts/dados/build-world.mjs`): Benin (Porto-Novo), Tanzânia (Dodoma), Costa do Marfim (Yamoussoukro), Mianmar (Naypyidaw), Sri Lanka (Sri Jayawardenepura Kotte), Burundi (Gitega), Andorra (Andorra la Vella), Palau (Ngerulmud).
 - Coordenadas: vêm da Natural Earth. Andorra usa o ponto "Andorra" da Natural Earth, que é a própria capital. Palau usa o ponto "Melekeok" (cidade-estado onde fica Ngerulmud), porque a Natural Earth não traz Ngerulmud. Revisar.
 - África do Sul (três capitais) e Bolívia (duas capitais: Sucre e La Paz) mantêm as duas/três como oficiais.
 - Israel mantém Jerusalém, como vem da Natural Earth. Revisar a posição oficial.
-- Enquadramento por sub-região: `src/data/enquadramentos.json`, gerado por `scripts/build-mapa.mjs` a partir da geometria (centro = média de um voto por país). A escala vem do ajuste automático da projeção.
+- Enquadramento por sub-região: `src/data/enquadramentos.json`, gerado por `scripts/dados/build-mapa.mjs` a partir da geometria (centro = média de um voto por país). A escala vem do ajuste automático da projeção.
 - Países sem forma no countries-50m: só Tuvalu. Marcador na capital (Funafuti). Lista em `src/data/semGeometria.json`.
 
 ## Apelidos (aliases.ts) conferidos
-- Cada apelido de `scripts/apelidos-candidatos.json` foi consultado na API da Wikipédia em português (`scripts/conferir-aliases.mjs`, 2026-12-11). Só entra em `src/data/aliases.ts` se cair no mesmo artigo do nome oficial de `world.json`. Resultado: 28 de 32 confirmados (`scripts/apelidos-confirmados.json`).
+- Cada apelido de `scripts/dados/apelidos-candidatos.json` foi consultado na API da Wikipédia em português (`scripts/validacao/conferir-aliases.mjs`, 2026-12-11). Só entra em `src/data/aliases.ts` se cair no mesmo artigo do nome oficial de `world.json`. Resultado: 28 de 32 confirmados (`scripts/dados/apelidos-confirmados.json`).
 - Ficaram de fora por não caírem no mesmo artigo: "Timor Oriental", "Estados Federados da Micronésia", "RDC" e "Congo-Brazzaville". Para o Congo a Wikipédia separa República do Congo e República Democrática do Congo; não aceitamos apelidos ambíguos.
 - Projeção dos EUA: o dado Albers já vem com o eixo certo; removido o espelhamento vertical que deixava o mapa de cabeça para baixo.
 
 ## Cidades dos EUA (src/data/cities/)
-- **Gazetteer de lugares 2024** (US Census Bureau, domínio público). Arquivo: `https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_Gaz_place_national.zip`, baixado em 2026-12-11. Cópia bruta: `data/raw/2024_Gaz_place_national.zip` e `data/raw/2024_Gaz_place_national.txt`. Usado para nome, tipo (LSAD) e coordenadas (INTPTLAT/INTPTLONG).
-- **Estimativas de população por município 2024** (US Census Bureau, Vintage 2024, população em 1º/07/2024). Arquivo: `https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/cities/totals/sub-est2024.csv`, baixado em 2026-12-11. Cópia bruta: `data/raw/sub-est2024.csv`. Campo usado: POPESTIMATE2024.
+- **Gazetteer de lugares 2024** (US Census Bureau, domínio público). Arquivo: `https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_Gaz_place_national.zip`, baixado em 2026-12-11. Cópia bruta: `data/fontes/censo/2024_Gaz_place_national.zip` e `data/fontes/censo/2024_Gaz_place_national.txt`. Usado para nome, tipo (LSAD) e coordenadas (INTPTLAT/INTPTLONG).
+- **Estimativas de população por município 2024** (US Census Bureau, Vintage 2024, população em 1º/07/2024). Arquivo: `https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/cities/totals/sub-est2024.csv`, baixado em 2026-12-11. Cópia bruta: `data/fontes/censo/sub-est2024.csv`. Campo usado: POPESTIMATE2024.
 - Contornos dos estados para `validate:cities`: `us-atlas` (states-10m.json), dados do Census, domínio público.
 - Regra: cidade = município incorporado com LSAD 21 (borough), 25 (city), 43 (town), 47 (village). Exclui CDP (57), comunidades e zonas urbanas de Porto Rico (55, 62) e 'metro township' (35). Não usa distrito de Columbia nem Porto Rico.
 - Casos especiais incluídos e marcados com o campo `especial` (para conferência): Anchorage (municipalidade), Juneau, Sitka e Wrangell (cidade e borough), Bethel Park, Monroeville e Murrysville (municipalidade), Milford, Indianapolis, Augusta, Athens, Macon-Bibb, Louisville/Jefferson, Lexington-Fayette, Butte-Silver Bow, Anaconda-Deer Lodge, Carson City, Princeton, Nashville-Davidson (parte 'balance' de governo consolidado: a população é da parte que o Census publica), Ranson (corporação), Greeley, Cusseta-Chattahoochee, Georgetown-Quitman, Webster, Echols.
 - Lugares incorporados dos 50 estados sem estimativa de população no arquivo do Census: 35, excluídos e não conferidos um a um (o script imprime a contagem).
 - Ano da fonte: 2024 (campo `ano` em cada cidade).
-- Coordenadas do Census são pontos internos ("internal point"): alguns caem sobre água ou fora do polígono de terra do estado. `validate:cities` os aponta; não foram alterados. Decisão do usuário: manter. Lista em `scripts/excecoes-cidades.json` (9 casos); qualquer outro ponto fora do polígono faz o script falhar.
+- Coordenadas do Census são pontos internos ("internal point"): alguns caem sobre água ou fora do polígono de terra do estado. `validate:cities` os aponta; não foram alterados. Decisão do usuário: manter. Lista em `scripts/validacao/excecoes-cidades.json` (9 casos); qualquer outro ponto fora do polígono faz o script falhar.
 
 ## Domínio EUA (uso das cidades)
 - Estados em longitude/latitude: `us-atlas/states-10m.json` (domínio público, US Census Bureau), via pacote `us-atlas`.
@@ -95,7 +95,7 @@ Pendências de dados do mundo (ver `REVISAO_MUNDO.md`):
 - Ícones public/icon-192.png e public/icon-512.png: gerados em código sem fonte externa (círculo branco e faixa verde sobre azul). Sem licença de terceiros.
 
 ## Parte 13 — Idiomas, estatísticas e publicação
-- **Nomes oficiais em inglês dos estados:** `src/data/estadosEua.json`, gerado por `scripts/build-estados-en.mjs` a partir de `data/raw/sub-est2024.csv` (US Census Bureau, Vintage 2024, domínio público). Uso em todos os idiomas.
+- **Nomes oficiais em inglês dos estados:** `src/data/estadosEua.json`, gerado por `scripts/dados/build-estados-en.mjs` a partir de `data/fontes/censo/sub-est2024.csv` (US Census Bureau, Vintage 2024, domínio público). Uso em todos os idiomas.
 - **Nomes de países em en e es:** pacote i18n-iso-countries (MIT), arquivos `langs/en.json` e `langs/es.json`. Registrados em `src/data/nomesPaises.ts`.
 - **Textos da interface em en e es:** `src/i18n/en.ts` e `src/i18n/es.ts`, escritos neste projeto (sem fonte externa).
 - **Nomes de sub-regiões e continentes em en e es:** rótulos deste projeto, em `src/i18n/`.
@@ -116,21 +116,21 @@ Pendências de dados do mundo (ver `REVISAO_MUNDO.md`):
 - Centro do mapa dos quizzes de continente: calculado a partir dos próprios países do quiz (centroide de cada país, pesos iguais). Nenhum dado novo.
 
 ## Inclusão de Taiwan, Kosovo e Saara Ocidental (0.10.2)
-- Fonte dos países: `src/data/source/countries.json` (mledoze). Geometria: `world-atlas/countries-50m.json` (já usada).
+- Fonte dos países: `src/data/fontes/countries.json` (mledoze). Geometria: `world-atlas/countries-50m.json` (já usada).
 - Capitais: Taipei e Pristina vêm da `ne_10m_populated_places_simple.geojson` (Natural Earth). El Aaiún vem de Laayoune, ponto da Natural Earth, lido pelo código do Marrocos (`coordenadaDe`).
 - Nomes em português de Taipei (Taipé), Pristina e El Aaiún: do conhecimento do modelo, com exceção registrada no CLAUDE.md. **A revisar.**
 - Região: Taiwan e Kosovo não têm linha na divisão M49 (`m49-iso.csv`). Classificação manual em `build-world.mjs` e `build-study.mjs`: Taiwan = Ásia Oriental, Kosovo = Europa Meridional (agrupado em Europa Ocidental). Saara Ocidental já vem na M49 (África Setentrional). **A revisar.**
 
 ## Domínio América (0.11.1)
-- Estados e províncias: `src/data/source/ne_10m_admin_1_states_provinces.geojson` (Natural Earth 10m admin-1, domínio público), baixado de https://github.com/nvkelso/natural-earth-vector em 2026-12-12.
-- Cidades: `src/data/source/ne_10m_populated_places_simple.geojson` (Natural Earth 10m populated places, domínio público). Cada cidade vai ao estado que a contém (point-in-polygon); ficam as 50 mais populosas, sem repetir nome no mesmo estado por estado.
-- Saída: `src/data/estadosAmerica.json`, gerada por `scripts/build-estados-america.mjs`. Países: América do Sul, Central e do Norte, sem o Caribe e sem os EUA (que têm o modo próprio).
+- Estados e províncias: `data/fontes/ne_10m_admin_1_states_provinces.geojson` (Natural Earth 10m admin-1, domínio público), baixado de https://github.com/nvkelso/natural-earth-vector em 2026-12-12.
+- Cidades: `data/fontes/ne_10m_populated_places_simple.geojson` (Natural Earth 10m populated places, domínio público). Cada cidade vai ao estado que a contém (point-in-polygon); ficam as 50 mais populosas, sem repetir nome no mesmo estado por estado.
+- Saída: `src/data/estadosAmerica.json`, gerada por `scripts/dados/build-estados-america.mjs`. Países: América do Sul, Central e do Norte, sem o Caribe e sem os EUA (que têm o modo próprio).
 - Nomes em inglês/local, como vêm da fonte. Não há nomes em português.
 
 ## Domínio América por estado: cidades GeoNames (0.13.0)
-- Cidades: GeoNames, `src/data/source/geonames-cities500.txt` (arquivo `cities500.zip`, baixado de https://download.geonames.org/export/dump/ em 2026-12-13). Licença: Creative Commons Attribution 4.0 (CC BY 4.0), exigindo atribuição (já mostrada no modo). Usa-se cidades com pelo menos 500 habitantes, ordenadas por população.
+- Cidades: GeoNames, `data/fontes/geonames-cities500.txt` (arquivo `cities500.zip`, baixado de https://download.geonames.org/export/dump/ em 2026-12-13). Licença: Creative Commons Attribution 4.0 (CC BY 4.0), exigindo atribuição (já mostrada no modo). Usa-se cidades com pelo menos 500 habitantes, ordenadas por população.
 - Estados: Natural Earth 10m admin-1 (`ne_10m_admin_1_states_provinces.geojson`, domínio público), baixado em 2026-12-12. Cada cidade vai ao estado em que cai (ponto dentro do polígono).
-- Saída: `src/data/estadosAmerica.json`, gerada por `scripts/build-estados-america.mjs`.
+- Saída: `src/data/estadosAmerica.json`, gerada por `scripts/dados/build-estados-america.mjs`.
 - Cobertura: 381 estados; 102 têm 50 cidades ou mais. Os demais têm menos cidades na fonte, e o modo mostra só as que existem. Não completei com cidades de memória, por regra do projeto.
 
 ## Modo Américas por país, quiz dos estados e cadeado (0.14.0)
@@ -142,7 +142,7 @@ Pendências de dados do mundo (ver `REVISAO_MUNDO.md`):
 - Ajustes no script: preposição inicial retirada ("de Antofagasta"); quando a tradução só corta o nome local, repete outro estado do país ou troca o nome (San Andrés y Providencia), fica o nome local.
 
 ## Apelidos em inglês e espanhol (0.16.0)
-- `scripts/apelidos-candidatos-idiomas.json` conferido por `scripts/conferir-aliases-idiomas.mjs` nas Wikipédias en e es (consulta em 2026-12-13): só entra o que cai no mesmo artigo do nome oficial (i18n-iso-countries). Saída: `src/data/aliasesIdiomas.json`.
+- `scripts/dados/apelidos-candidatos-idiomas.json` conferido por `scripts/validacao/conferir-aliases-idiomas.mjs` nas Wikipédias en e es (consulta em 2026-12-13): só entra o que cai no mesmo artigo do nome oficial (i18n-iso-countries). Saída: `src/data/aliasesIdiomas.json`.
 
 ## Revisão dos nomes vindos do modelo (0.16.0, Wikidata, CC0, consulta em 2026-12-13)
 - Capitais (P36): diferenças são quase todas grafias aceitas (ex.: Banguecoque/Bangcoque); nada foi alterado.
@@ -151,34 +151,34 @@ Pendências de dados do mundo (ver `REVISAO_MUNDO.md`):
 - Nome nativo: Bolívia, Suíça, Noruega, Peru e Paraguai usam o idioma principal entre os do mledoze. Moeda da Micronésia (USD) vem da Wikidata (P38).
 
 ## Ficha do país (0.19.0)
-- Área, idiomas e fronteiras: `src/data/source/countries.json` (mledoze, ODbL).
-- População (P1082, valor preferido ou maior) e ponto mais alto dos países da América do Sul (P610 + P2044, em metros): Wikidata, CC0, salvos em `src/data/source/wikidata-paises.json` (data no arquivo).
-- Saída: `src/data/fichasPaises.json`, gerada por `scripts/build-fichas.mjs`. O ponto mais alto serve de curiosidade enquanto o usuário não escreve a sua.
+- Área, idiomas e fronteiras: `src/data/fontes/countries.json` (mledoze, ODbL).
+- População (P1082, valor preferido ou maior) e ponto mais alto dos países da América do Sul (P610 + P2044, em metros): Wikidata, CC0, salvos em `data/fontes/wikidata-paises.json` (data no arquivo).
+- Saída: `src/data/fichasPaises.json`, gerada por `scripts/dados/build-fichas.mjs`. O ponto mais alto serve de curiosidade enquanto o usuário não escreve a sua.
 
 ## Mapas dos EUA (0.19.0)
 - Estados: `us-atlas/states-10m.json`; Canadá e México: `world-atlas`. Alasca na posição verdadeira (projeção Albers dos estados contíguos); Havaí na mesma escala, dentro de um quadro deslocado para perto da Califórnia.
 
 ## Domínio América dividido por país (0.20.0)
-- `scripts/build-estados-america.mjs` passa a gravar `src/data/estadosAmerica/<país>.json` e `src/data/estadosAmericaPaises.json`. Mesmas fontes.
+- `scripts/dados/build-estados-america.mjs` passa a gravar `src/data/estadosAmerica/<país>.json` e `src/data/estadosAmericaPaises.json`. Mesmas fontes.
 
 ## Cidades do Havaí (0.20.1)
-- O Havaí não tem município incorporado no Census, então suas 50 cidades vêm de `src/data/source/geonames-cities500.txt` (GeoNames, CC BY 4.0), gerado por `scripts/build-cities.mjs`.
+- O Havaí não tem município incorporado no Census, então suas 50 cidades vêm de `data/fontes/geonames-cities500.txt` (GeoNames, CC BY 4.0), gerado por `scripts/dados/build-cities.mjs`.
 
 ## Animal símbolo e prato típico (0.23.0)
-- Listas "List of national animals" e "National dish" da Wikipédia em inglês (CC BY-SA 4.0); nomes em pt/es pelos artigos correspondentes e, quando o artigo tem o nome científico, pelo rótulo da Wikidata (CC0). Consulta salva em `src/data/source/wikipedia-simbolos.json` (data no arquivo).
-- Saída: `src/data/simbolosPaises.json`, gerada por `scripts/build-simbolos.mjs`. Países fora das listas ficam sem o campo.
+- Listas "List of national animals" e "National dish" da Wikipédia em inglês (CC BY-SA 4.0); nomes em pt/es pelos artigos correspondentes e, quando o artigo tem o nome científico, pelo rótulo da Wikidata (CC0). Consulta salva em `data/fontes/wikipedia-simbolos.json` (data no arquivo).
+- Saída: `src/data/simbolosPaises.json`, gerada por `scripts/dados/build-simbolos.mjs`. Países fora das listas ficam sem o campo.
 - **Para revisão:** nem toda escolha é oficial; alguns nomes sem artigo em português ficam em inglês ou com o nome científico.
 
 ### Revisão do animal e prato (0.23.1)
-- `src/data/source/simbolos-revisao.json` vem do **conhecimento do modelo** (autorizado em 2026-12-13): preenche o que faltava e corrige nomes. Sobrepõe a Wikipédia. **Tudo marcado para revisão**: muitos países não têm animal nem prato oficial.
+- `data/fontes/simbolos-revisao.json` vem do **conhecimento do modelo** (autorizado em 2026-12-13): preenche o que faltava e corrige nomes. Sobrepõe a Wikipédia. **Tudo marcado para revisão**: muitos países não têm animal nem prato oficial.
 
 ## Domínio Europa e Caribe (0.24.0)
-- Mesmas fontes da América: Natural Earth 10m admin-1 (domínio público) e GeoNames cities500 (CC BY 4.0), por `scripts/build-estados-america.mjs`. `topojson-server` (ISC, devDependency) une os polígonos.
+- Mesmas fontes da América: Natural Earth 10m admin-1 (domínio público) e GeoNames cities500 (CC BY 4.0), por `scripts/dados/build-estados-america.mjs`. `topojson-server` (ISC, devDependency) une os polígonos.
 - Europa: França, Itália, Espanha, Reino Unido, Irlanda, Eslovênia, Letônia, Malta, Macedônia do Norte e Kosovo agrupados pelo campo `region` (nomes sem tradução). Territórios distantes ficam de fora. Vaticano e Mônaco não têm unidades para um quiz.
 - A fonte atribui a Crimeia à Rússia; o GeoNames atribui as cidades à Ucrânia, então a Crimeia não tem quiz de cidades.
 
 ## 50 cidades por estado e Domínio Ásia, África e Oceania (0.25.0)
-- `src/data/source/geonames-extra.txt`: localidades dos arquivos completos por país do GeoNames (https://download.geonames.org/export/dump/, CC BY 4.0, baixados em 2026-12-13), só as que completam as 50 de cada estado. Gerado por `scripts/build-cidades-extra.mjs`.
+- `data/fontes/geonames-extra.txt`: localidades dos arquivos completos por país do GeoNames (https://download.geonames.org/export/dump/, CC BY 4.0, baixados em 2026-12-13), só as que completam as 50 de cada estado. Gerado por `scripts/dados/build-cidades-extra.mjs`.
 - Onde ainda há menos de 50, o GeoNames não tem mais localidades dentro do polígono; nada foi preenchido de memória.
 - Muitas não têm população na fonte; a ordem entre elas é por sede administrativa e quantidade de nomes alternativos.
 - Agrupados por região (campo `region`): além dos europeus, Filipinas, Tailândia, Azerbaijão e Uganda.
@@ -186,37 +186,37 @@ Pendências de dados do mundo (ver `REVISAO_MUNDO.md`):
 ## Lugares do OpenStreetMap (0.27.0)
 - Fonte: OpenStreetMap via Overpass API (overpass-api.de). © colaboradores do OpenStreetMap, licença ODbL. Baixado em 2026-12-13.
 - Uso: completar estados/províncias que o GeoNames deixou abaixo de 50 cidades (place=city|town|village|hamlet, só nomes em alfabeto latino, ignorando lugares a menos de 1 km de um já listado).
-- Geração: `scripts/build-cidades-osm.mjs` → `src/data/source/osm-extra.txt`.
+- Geração: `scripts/dados/build-cidades-osm.mjs` → `data/fontes/osm-extra.txt`.
 
 ## Nomes de cidades por idioma (0.31.0)
 - Fonte: GeoNames, `export/dump/alternatenames/{AE,BY,CN,DZ,MA,MK,RU,YE}.zip`, CC BY 4.0, baixado em 2026-12-13.
 - Uso: nome em pt/en/es das cidades cujo nome original não usa alfabeto latino; sem nome na fonte, fica a forma latina do GeoNames.
-- Geração: `scripts/build-nomes-cidades.mjs` → `src/data/nomesCidades.json`.
+- Geração: `scripts/dados/build-nomes-cidades.mjs` → `src/data/nomesCidades.json`.
 
 ## Geografia física, pontos turísticos e bandeiras de estados (0.33.0)
 - Natural Earth (domínio público), baixado em 2026-12-13: `ne_10m_geography_regions_polys`, `ne_50m_geography_marine_polys`.
 - Wikidata (CC0): Patrimônios Mundiais (pontos turísticos) e nomes dos estados.
 - Wikimedia Commons: bandeiras dos estados do Brasil e dos EUA, só as marcadas como domínio público ou CC0; arquivo e licença de cada uma em `src/data/bandeirasEstados.json`. Mississippi ficou de fora (outra licença).
 - Moedas e idiomas: `countries.json` (mledoze/countries, ODbL), nomes traduzidos pelo CLDR do navegador.
-- Geração: `scripts/build-extras.mjs`.
-- Rios (0.34.0): Natural Earth `ne_10m_rivers_lake_centerlines` (domínio público, 2026-12-13); nomes pt/en/es da Wikidata (CC0), casados pelo artigo em inglês com conferência de tipo e posição. Geração: `scripts/build-rios.mjs` → `src/data/rios.json`.
-- Mapa realista (0.35.0): Natural Earth I com relevo (`NE1_50M_SR_W`, naciscdn.org, domínio público) e `ne_50m_urban_areas`, baixados em 2026-12-13. O TIFF de 175 MB não fica no projeto; `scripts/build-relevo.ps1` gera `src/assets/relevo.jpg`.
+- Geração: `scripts/dados/build-extras.mjs`.
+- Rios (0.34.0): Natural Earth `ne_10m_rivers_lake_centerlines` (domínio público, 2026-12-13); nomes pt/en/es da Wikidata (CC0), casados pelo artigo em inglês com conferência de tipo e posição. Geração: `scripts/dados/build-rios.mjs` → `src/data/rios.json`.
+- Mapa realista (0.35.0): Natural Earth I com relevo (`NE1_50M_SR_W`, naciscdn.org, domínio público) e `ne_50m_urban_areas`, baixados em 2026-12-13. O TIFF de 175 MB não fica no projeto; `scripts/dados/build-relevo.ps1` gera `src/assets/relevo.jpg`.
 - Bandeira do Mississippi (0.35.0): Wikimedia Commons, "Copyrighted free use" (livre para qualquer uso).
 
 ## Cidades da Wikidata (0.36.0)
-- Wikidata (CC0), consultada em 2026-12-13: povoações (Q486972) para completar as unidades com menos de 50 cidades; só nomes em alfabeto latino, dentro do polígono e a mais de 1 km das já listadas. Geração: `scripts/build-cidades-wikidata.mjs` → `src/data/source/wikidata-extra.txt`.
+- Wikidata (CC0), consultada em 2026-12-13: povoações (Q486972) para completar as unidades com menos de 50 cidades; só nomes em alfabeto latino, dentro do polígono e a mais de 1 km das já listadas. Geração: `scripts/dados/build-cidades-wikidata.mjs` → `data/fontes/wikidata-extra.txt`.
 
 ## Fonte para dislexia (0.44.0)
 - OpenDyslexic, Regular (`OpenDyslexic-Regular.woff2`, 103 KB), de github.com/antijingoist/opendyslexic (arquivo `compiled/`), baixado em 2026-12-13. Licença: SIL Open Font License 1.1 (`OFL-1.1`, pode usar e redistribuir). Fica em `src/assets/fontes/`.
 
 ## Nomes dos países na língua local (0.44.0)
-- Wikidata (CC0), propriedade P1705 (nome nativo), consultada em 2026-12-13 pelo `scripts/build-nomes-locais.mjs` → `src/data/nomesLocais.json`. Só entra o nome numa língua oficial do país (P37). São nomes **oficiais completos** (ex.: "Bundesrepublik Deutschland"), não os nomes curtos; alguns países não têm entrada. Marcado para revisão.
+- Wikidata (CC0), propriedade P1705 (nome nativo), consultada em 2026-12-13 pelo `scripts/dados/build-nomes-locais.mjs` → `src/data/nomesLocais.json`. Só entra o nome numa língua oficial do país (P37). São nomes **oficiais completos** (ex.: "Bundesrepublik Deutschland"), não os nomes curtos; alguns países não têm entrada. Marcado para revisão.
 
 ## Nomes de regiões em português: consenso (0.45.1)
-- Para os estados da China, Rússia e dos países árabes: nome em português usado quando GeoNames (alternateNamesV2, CC-BY 4.0, baixado em 2026-12-13) e Wikidata (CC0, mesma data) concordam entre si e com nada do nome atual. Aplicado por `scripts/comparar-nomes-regiao.mjs`. Os nomes "Oblast de…" e "Governamento de…" vêm dessas fontes e precisam de revisão de estilo.
+- Para os estados da China, Rússia e dos países árabes: nome em português usado quando GeoNames (alternateNamesV2, CC-BY 4.0, baixado em 2026-12-13) e Wikidata (CC0, mesma data) concordam entre si e com nada do nome atual. Aplicado por `scripts/dados/comparar-nomes-regiao.mjs`. Os nomes "Oblast de…" e "Governamento de…" vêm dessas fontes e precisam de revisão de estilo.
 
 ## Capitais dos estados e tipo de divisão (0.50.0)
-- Capitais (`src/data/capitaisEstados.json`): Wikidata (CC0), propriedade P36 pelo código ISO 3166-2 (P300), baixado em 2026-12-14 por `scripts/build-capitais-estados.mjs`. Sem capital ou com mais de uma: fora do quiz. Nomes marcados para revisão.
+- Capitais (`src/data/capitaisEstados.json`): Wikidata (CC0), propriedade P36 pelo código ISO 3166-2 (P300), baixado em 2026-12-14 por `scripts/dados/build-capitais-estados.mjs`. Sem capital ou com mais de uma: fora do quiz. Nomes marcados para revisão.
 - Tipo da divisão (`src/data/tiposDivisao.json`): campo `type_en` mais comum de cada país no Natural Earth admin-1 (domínio público) já no projeto. A tradução do termo é texto de interface.
 
 - 0.53.0 (2026-12-14): capitais dos estados dos EUA pela mesma consulta ao Wikidata (CC0), id FIPS; 49 de 50 (Alasca fica de fora). Nomes marcados para revisão.
@@ -224,90 +224,90 @@ Pendências de dados do mundo (ver `REVISAO_MUNDO.md`):
 - 0.54.0 (2026-12-14): consulta das capitais passou a ler o rótulo "mul" do Wikidata; 6 capitais novas (Cúcuta, Ciego de Ávila, Nakuru, Toliara, Barcelona, Juneau). Grupos de estados são calculados pela posição de cada estado (src/game/grupos.ts), não vêm de fonte.
 
 ## Ilhas da Oceania (2026-12-14)
-src/data/ilhasOceania.json: nomes e posição das 8 maiores ilhas, gerado por scripts/build-ilhas.mjs a partir de ne_10m_geography_regions_polys (Natural Earth, domínio público, já registrado).
+src/data/ilhasOceania.json: nomes e posição das 8 maiores ilhas, gerado por scripts/dados/build-ilhas.mjs a partir de ne_10m_geography_regions_polys (Natural Earth, domínio público, já registrado).
 
 ## Pontos de vista do mapa (baixado em 2026-12-14)
-src/data/source/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR de ne_10m_admin_0_countries_bra.geojson, Natural Earth v5.1.2 (domínio público), https://github.com/nvkelso/natural-earth-vector/tree/v5.1.2/geojson. As versões _esp e _usa trazem as mesmas três feições. Gerado: src/data/pontosDeVista.json (scripts/build-pontos-de-vista.mjs). A opção "ONU" usa esse contorno: o Natural Earth não publica um arquivo próprio da ONU.
+data/fontes/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR de ne_10m_admin_0_countries_bra.geojson, Natural Earth v5.1.2 (domínio público), https://github.com/nvkelso/natural-earth-vector/tree/v5.1.2/geojson. As versões _esp e _usa trazem as mesmas três feições. Gerado: src/data/pontosDeVista.json (scripts/dados/build-pontos-de-vista.mjs). A opção "ONU" usa esse contorno: o Natural Earth não publica um arquivo próprio da ONU.
 
 ## Países que o world-atlas não traz (2026-12-14)
-- Gibraltar (GI), Ilhas Menores Distantes dos EUA (UM) e Tuvalu (TV): `src/data/paisesFaltantes.json`, gerado por `scripts/build-paises-faltantes.mjs` a partir de `src/data/source/ne_10m_admin_0_countries.geojson` (Natural Earth 10m, v5.1.2, domínio público), baixado de https://github.com/nvkelso/natural-earth-vector em 2026-12-14. Autorizado pela pessoa.
+- Gibraltar (GI), Ilhas Menores Distantes dos EUA (UM) e Tuvalu (TV): `src/data/paisesFaltantes.json`, gerado por `scripts/dados/build-paises-faltantes.mjs` a partir de `data/fontes/ne_10m_admin_0_countries.geojson` (Natural Earth 10m, v5.1.2, domínio público), baixado de https://github.com/nvkelso/natural-earth-vector em 2026-12-14. Autorizado pela pessoa.
 
 ## Ilhas, lagos e costa (2026-12-14, autorizado pela pessoa)
-- `src/data/source/ne_10m_minor_islands.geojson` (1,3 MB), `ne_10m_lakes.geojson` (5,0 MB) e `ne_10m_coastline.geojson` (10,1 MB): Natural Earth 10m, v5.1.2, domínio público, baixados de https://github.com/nvkelso/natural-earth-vector em 2026-12-14.
+- `data/fontes/ne_10m_minor_islands.geojson` (1,3 MB), `ne_10m_lakes.geojson` (5,0 MB) e `ne_10m_coastline.geojson` (10,1 MB): Natural Earth 10m, v5.1.2, domínio público, baixados de https://github.com/nvkelso/natural-earth-vector em 2026-12-14.
 
-- `src/data/ilhasPequenas.json` (gerado por `scripts/build-ilhas-pequenas.mjs`): partes de `src/data/source/ne_10m_admin_0_countries.geojson` (Natural Earth 10m, v5.1.2, domínio público) que não estão no world-atlas 50m, só de países com área total abaixo de 50 mil km². 52 países, 618 partes. Usado para o contorno e o mapa afastado. Gerado em 2026-12-14.
+- `src/data/ilhasPequenas.json` (gerado por `scripts/dados/build-ilhas-pequenas.mjs`): partes de `data/fontes/ne_10m_admin_0_countries.geojson` (Natural Earth 10m, v5.1.2, domínio público) que não estão no world-atlas 50m, só de países com área total abaixo de 50 mil km². 52 países, 618 partes. Usado para o contorno e o mapa afastado. Gerado em 2026-12-14.
 
 ## Fonte: lugares do mapa (2026-12-14)
-- `src/data/lugares.json` (gerado por `scripts/build-lugares.mjs`): de `ne_10m_geography_regions_polys` (Range/mtn, Pen/cape, Peninsula, ilhas de West Indies, Polynesia/Micronesia e Malay Archipelago), `ne_10m_lakes` (lagos com nome) e `ne_50m_geography_marine_polys` (gulf e bay). Natural Earth v5.1.2, domínio público. Nomes em português vêm do NAME_PT; golfos e baías só têm nome em inglês, que vale para os três idiomas até haver tradução.
+- `src/data/lugares.json` (gerado por `scripts/dados/build-lugares.mjs`): de `ne_10m_geography_regions_polys` (Range/mtn, Pen/cape, Peninsula, ilhas de West Indies, Polynesia/Micronesia e Malay Archipelago), `ne_10m_lakes` (lagos com nome) e `ne_50m_geography_marine_polys` (gulf e bay). Natural Earth v5.1.2, domínio público. Nomes em português vêm do NAME_PT; golfos e baías só têm nome em inglês, que vale para os três idiomas até haver tradução.
 
 ## Capitais de estados e províncias (2026-12-14)
-- `src/data/capitaisRegioes.json` (gerado por `scripts/build-capitais-regioes.mjs` a partir da consulta SPARQL ao Wikidata, feita em 2026-12-14): Brasil (estados), Canadá (províncias e territórios), Austrália (estados e territórios), Rússia (regiões) e Argentina (províncias). Wikidata é CC0. Filtros: sem territórios externos, províncias extintas nem ilhas externas. Nomes em português e inglês do Wikidata; espanhol usa o inglês quando falta.
+- `src/data/capitaisRegioes.json` (gerado por `scripts/dados/build-capitais-regioes.mjs` a partir da consulta SPARQL ao Wikidata, feita em 2026-12-14): Brasil (estados), Canadá (províncias e territórios), Austrália (estados e territórios), Rússia (regiões) e Argentina (províncias). Wikidata é CC0. Filtros: sem territórios externos, províncias extintas nem ilhas externas. Nomes em português e inglês do Wikidata; espanhol usa o inglês quando falta.
 - Saída: 26 estados brasileiros, 13 províncias do Canadá, 8 estados australianos, 87 regiões russas (inclui oblasts históricos — revisar), 23 províncias argentinas.
 - ⚠ Marcado para revisão: as regiões russas têm nomes que o Wikidata pode trazer fora de uso (ex.: "Cacássia"). Revisar antes do uso amplo.
 
 ## Bandeiras de províncias do Canadá e regiões da Itália (2026-12-14)
-- `src/assets/bandeiras-regioes/*.png` e `src/data/bandeirasRegioes.json` (gerado por `scripts/build-bandeiras-regioes.mjs`). Lista de arquivos vem da propriedade P41 do Wikidata (CC0); as imagens são do Wikimedia Commons, baixadas como PNG (512 px). 13 bandeiras do Canadá e 20 da Itália. Licença de cada arquivo: a conferir no Commons (muitas são domínio público, mas algumas são CC BY-SA). ⚠ Revisar antes de considerar esta fonte definitiva.
+- `src/assets/bandeiras-regioes/*.png` e `src/data/bandeirasRegioes.json` (gerado por `scripts/dados/build-bandeiras-regioes.mjs`). Lista de arquivos vem da propriedade P41 do Wikidata (CC0); as imagens são do Wikimedia Commons, baixadas como PNG (512 px). 13 bandeiras do Canadá e 20 da Itália. Licença de cada arquivo: a conferir no Commons (muitas são domínio público, mas algumas são CC BY-SA). ⚠ Revisar antes de considerar esta fonte definitiva.
 - Itália: a bandeira de Emília-Romanha é "de facto" (licença a conferir no arquivo do Commons).
 - China: sem bandeiras encontradas no Wikidata com as consultas feitas. Item 205 não feito.
 
 ## Ilhas gregas (2026-12-14)
-- `src/data/ilhasGregas.json` (gerado por `scripts/build-ilhas-gregas.mjs`). Formas: Natural Earth 10m (domínio público): `ne_10m_minor_islands` (sem nome) e `ne_10m_geography_regions_polys` (Creta, Rodes, Lesbos). Nomes e coordenadas: Wikidata (CC0), ligados à forma mais próxima (até ~0,03°). Só 14 itens; a fonte tem poucas ilhas gregas com nome. ⚠ Revisar: "Strongyli" e "Strongili" podem ser a mesma ilha.
+- `src/data/ilhasGregas.json` (gerado por `scripts/dados/build-ilhas-gregas.mjs`). Formas: Natural Earth 10m (domínio público): `ne_10m_minor_islands` (sem nome) e `ne_10m_geography_regions_polys` (Creta, Rodes, Lesbos). Nomes e coordenadas: Wikidata (CC0), ligados à forma mais próxima (até ~0,03°). Só 14 itens; a fonte tem poucas ilhas gregas com nome. ⚠ Revisar: "Strongyli" e "Strongili" podem ser a mesma ilha.
 
 ## Vulcões com erupções desde 1900 (2026-12-14)
-- `src/data/vulcoes.json` (gerado por `scripts/build-vulcoes.mjs`) a partir de `volcanoes_erupted_since_1900.csv` do projeto Live Atlas (github.com/liveatlasearth/most-active-volcanoes-since-1900), licença CC BY 4.0. Os dados são do Smithsonian Global Volcanism Program (GVP), que pede citação: Global Volcanism Program, Volcanoes of the World (v. 5.4.x), Smithsonian. Crédito a incluir na tela Sobre.
+- `src/data/vulcoes.json` (gerado por `scripts/dados/build-vulcoes.mjs`) a partir de `volcanoes_erupted_since_1900.csv` do projeto Live Atlas (github.com/liveatlasearth/most-active-volcanoes-since-1900), licença CC BY 4.0. Os dados são do Smithsonian Global Volcanism Program (GVP), que pede citação: Global Volcanism Program, Volcanoes of the World (v. 5.4.x), Smithsonian. Crédito a incluir na tela Sobre.
 - "Ativo" = última erupção (campo `last_eruption_year`) em 2025 ou depois. 471 vulcões com país; 63 ativos. 4 vulcões sem país reconhecido ficaram de fora (Heard, Undersea Features, Geórgia do Sul, Santa Helena).
 - Nomes dos vulcões: em inglês (nome próprio), igual nos três idiomas.
 - País por nome em inglês (Intl.DisplayNames), com 4 ajustes manuais (EUA, China, RD Congo, São Vicente e Granadinas).
 
 ## Dados de países dos quizzes 224 a 231 (2026-12-14)
-- `src/data/quizPaises.json` (gerado por `scripts/build-quiz-paises.mjs`): forma de governo (Wikidata P122, CC0; só valores com rótulo em português), ano de criação (Wikidata P571, CC0; é a data de criação/formação do país, não de independência), membros de UE (Q458), OPEP (Q7795) e Mercosul (Q4264) (Wikidata P463, CC0), e país sem saída para o mar (`landlocked` de `src/data/source/countries.json`, mledoze/restcountries, ODbL).
+- `src/data/quizPaises.json` (gerado por `scripts/dados/build-quiz-paises.mjs`): forma de governo (Wikidata P122, CC0; só valores com rótulo em português), ano de criação (Wikidata P571, CC0; é a data de criação/formação do país, não de independência), membros de UE (Q458), OPEP (Q7795) e Mercosul (Q4264) (Wikidata P463, CC0), e país sem saída para o mar (`landlocked` de `src/data/fontes/countries.json`, mledoze/restcountries, ODbL).
 - ⚠ Revisar: forma de governo tem 44 valores no Wikidata; o quiz usa só os valores com nome em português. Uma fonte só para governo.
-- `src/data/religiaoMajoritaria.json` (gerado por `scripts/build-religiao-majoritaria.mjs`): religião majoritária em 2010, das projeções do Pew Research Center, via `datasets/world-religion-projections` (CC BY 4.0). Arquivo baixado: `src/data/source/world-religion-projections-rounded_percentage.csv`. Só uma fonte; 25 nomes de país sem código ficaram de fora. Atribuição ao Pew é obrigatória.
+- `src/data/religiaoMajoritaria.json` (gerado por `scripts/dados/build-religiao-majoritaria.mjs`): religião majoritária em 2010, das projeções do Pew Research Center, via `datasets/world-religion-projections` (CC BY 4.0). Arquivo baixado: `data/fontes/world-religion-projections-rounded_percentage.csv`. Só uma fonte; 25 nomes de país sem código ficaram de fora. Atribuição ao Pew é obrigatória.
 - Nomes das categorias de religião em português são tradução do app (não vêm da fonte). ⚠ Revisar.
 - 223 (idiomas mais falados por continente): não achei fonte aberta com contagem de falantes e licença CC BY. Não feito.
 
 ## Fronteiras e idiomas oficiais (2026-12-14)
-- `src/data/paisesIdiomas.json` (gerado por `scripts/build-paises-idiomas.mjs`) de `src/data/source/countries.json` (mledoze/restcountries, ODbL): número de vizinhos terrestres (`borders`) e idiomas oficiais (`languages`). Usado pelos quizzes 232 e 234 a 239. Uma fonte só.
+- `src/data/paisesIdiomas.json` (gerado por `scripts/dados/build-paises-idiomas.mjs`) de `src/data/fontes/countries.json` (mledoze/restcountries, ODbL): número de vizinhos terrestres (`borders`) e idiomas oficiais (`languages`). Usado pelos quizzes 232 e 234 a 239. Uma fonte só.
 - Nomes dos idiomas vêm do Intl (CLDR) no idioma do app.
 
 ## Fusos horários por país (2026-12-14, item 233)
-- `src/data/source/iana-zone.tab`: tz database da IANA (zone.tab), domínio público, baixado de github.com/eggert/tz em 2026-12-14.
-- `src/data/fusosPaises.json` (gerado por `scripts/build-fusos.mjs`): número de deslocamentos UTC distintos de cada país em 14/12/2026, calculado pelo Intl a partir das zonas da IANA. Ex.: Brasil 4, EUA 6, Rússia 11.
+- `data/fontes/iana-zone.tab`: tz database da IANA (zone.tab), domínio público, baixado de github.com/eggert/tz em 2026-12-14.
+- `src/data/fusosPaises.json` (gerado por `scripts/dados/build-fusos.mjs`): número de deslocamentos UTC distintos de cada país em 14/12/2026, calculado pelo Intl a partir das zonas da IANA. Ex.: Brasil 4, EUA 6, Rússia 11.
 - ⚠ Tentei cruzar com o Wikidata (P421), mas a contagem é de outro tipo (itens de fuso, não de deslocamento): só 42 de 200 países batem. Por isso o cruzamento não serve; a definição usada é a de deslocamento UTC. Uma fonte só, com definição própria.
 
 ## Vizinhos de Brasil, China, Rússia, Índia e Alemanha (2026-12-14, itens 266 a 270)
-- `src/data/vizinhosAlvo.json` (gerado por `scripts/build-vizinhos-alvo.mjs`): países que fazem fronteira terrestre com cada um dos cinco, a partir do campo `borders` de `src/data/source/countries.json` (mledoze/restcountries, ODbL), convertido de ISO3 para cca2.
+- `src/data/vizinhosAlvo.json` (gerado por `scripts/dados/build-vizinhos-alvo.mjs`): países que fazem fronteira terrestre com cada um dos cinco, a partir do campo `borders` de `src/data/fontes/countries.json` (mledoze/restcountries, ODbL), convertido de ISO3 para cca2.
 - Contagens: BR 10, CN 16, RU 14, IN 6, DE 9.
 - ⚠ Fonte única. Revisar se a lista deve incluir Hong Kong e Macau como "países" na China (a fonte os trata como fronteira da China).
 
 ## Quizzes do lote 3 (2026-12-14, itens 247, 248, 251, 252, 277)
-- `src/data/source/wikidata-lote3/altos.json`, `continentes.json` e `canais.json`: resultados brutos do Wikidata (CC0), consultados em 2026-12-14 com as consultas em `scripts/lote3/` (ponto mais alto de cada país via P610/P2044; ponto mais alto de cada continente via P610; canais via P31/P279* com P17).
+- `data/fontes/wikidata-lote3/altos.json`, `continentes.json` e `canais.json`: resultados brutos do Wikidata (CC0), consultados em 2026-12-14 com as consultas em `scripts/dados/lote3/` (ponto mais alto de cada país via P610/P2044; ponto mais alto de cada continente via P610; canais via P31/P279* com P17).
 - ⚠ Continentes: o Wikidata não trouxe a Oceania. Ficou de fora, para buscar em fonte oficial.
 - ⚠ Canais: filtro por nome começando com "Canal ". Revisar a lista (57 nomes).
 - 251 e 252: prato típico e animal símbolo vêm de `src/data/simbolosPaises.json` (ver a seção de 2026-12-13). Exceção de 2026-12-13 do CLAUDE.md.
-- `scripts/build-lote3.mjs` gera `src/data/lote3.json`.
+- `scripts/dados/build-lote3.mjs` gera `src/data/lote3.json`.
 
 ## Ferrovias famosas (2026-12-14, item 280)
-- `src/data/source/wikidata-lote3/ferrovias.json`: Wikidata (CC0), consulta de linhas ferroviárias (P31/P279* Q728937) com P17, ordenadas por número de páginas (sitelinks). Consultado em 2026-12-14.
-- ⚠ Filtro por nome (`scripts/build-lote3.mjs`) remove metrô, bonde e similares, e ficam as 40 primeiras. Revisar a lista.
+- `data/fontes/wikidata-lote3/ferrovias.json`: Wikidata (CC0), consulta de linhas ferroviárias (P31/P279* Q728937) com P17, ordenadas por número de páginas (sitelinks). Consultado em 2026-12-14.
+- ⚠ Filtro por nome (`scripts/dados/build-lote3.mjs`) remove metrô, bonde e similares, e ficam as 40 primeiras. Revisar a lista.
 
 ## Itens 253 a 260 do lote 3 (2026-12-14): conhecimento do modelo, para revisão
-- Exceção do usuário (2026-12-14, registrada no CLAUDE.md). Dados em `src/data/lote3Memoria.json`, gerados por `scripts/build-lote3-memoria.mjs`. Nenhum arquivo de fonte.
+- Exceção do usuário (2026-12-14, registrada no CLAUDE.md). Dados em `src/data/lote3Memoria.json`, gerados por `scripts/dados/build-lote3-memoria.mjs`. Nenhum arquivo de fonte.
 - 253 esportes nacionais (12), 254 instrumentos típicos (12), 255 danças típicas (8), 256 moedas antigas (3), 257 nomes antigos (9), 258 mudaram de nome nos últimos 50 anos (5), 259 países que surgiram de outro após 1990 (9), 260 países extintos (7).
 - ⚠ Todos para revisão. Os esportes e as danças nacionais são de conhecimento geral, mas alguns países têm mais de um esporte ou dança.
 
 ## Estreitos famosos (2026-12-14, item 276)
-- `src/data/source/wikidata-lote3/estreitos.json`: Wikidata (CC0). Consulta de itens P31 = Q37901 (strait) com P17 (país), resolvida por `scripts/lote3/resolver-estreitos.mjs` (nomes em pt ou en, ISO do país P297). 162 itens.
+- `data/fontes/wikidata-lote3/estreitos.json`: Wikidata (CC0). Consulta de itens P31 = Q37901 (strait) com P17 (país), resolvida por `scripts/dados/lote3/resolver-estreitos.mjs` (nomes em pt ou en, ISO do país P297). 162 itens.
 - ⚠ Só 3 estreitos entram no quiz: Bósforo, Dardanelos e Estreito de Cook, que ficam em um único país. Os outros têm mais de um país e o quiz de "em que país fica" ficaria ambíguo. A escolha dos três é do modelo, para revisão.
 
 ## Pontos turísticos e Patrimônio Mundial (2026-12-14, itens 249 e 250)
-- Exceção do usuário (2026-12-14): dados de memória. Dados em `src/data/lote3Memoria.json` (chaves `pontos` e `sitios`), gerados por `scripts/build-lote3-memoria.mjs`.
-- Conferência: cada item foi conferido no artigo da Wikipedia em inglês do próprio ponto ou sítio (intro), verificando se o nome do país aparece no texto. Resultado em scripts/_l3/verif249.out (temporário).
+- Exceção do usuário (2026-12-14): dados de memória. Dados em `src/data/lote3Memoria.json` (chaves `pontos` e `sitios`), gerados por `scripts/dados/build-lote3-memoria.mjs`.
+- Conferência: cada item foi conferido no artigo da Wikipedia em inglês do próprio ponto ou sítio (intro), verificando se o nome do país aparece no texto. Resultado em data/fontes/wikidata-consultas/_l3/verif249.out (temporário).
 - ⚠ Cristo Redentor: a intro da Wikipedia não cita o Brasil, mas o item é do Rio de Janeiro. Revisar.
 - ⚠ Revisar a lista: 20 pontos e 20 sítios escolhidos de memória. Nomes em português; os textos em inglês e espanhol usam o mesmo nome.
 
 ## Data de independência (2026-12-16, item 226)
-- `src/data/independencia.json` (gerado por `scripts/build-independencia.mjs`): data de independência de cada um dos 198 países da lista. Conhecimento do modelo, autorizado pelo usuário em 2026-12-16 (CLAUDE.md). Sem arquivo de fonte.
+- `src/data/independencia.json` (gerado por `scripts/dados/build-independencia.mjs`): data de independência de cada um dos 198 países da lista. Conhecimento do modelo, autorizado pelo usuário em 2026-12-16 (CLAUDE.md). Sem arquivo de fonte.
 - ⚠ Para revisão. Casos sem data consensual ficam vazios com nota: Palestina, Saara Ocidental, Taiwan, Tailândia, Japão, Etiópia (sem colonização).
 - Datas de criação e de reino (ex.: França 987, Espanha 1479, Andorra 1278) são as da nota, não de independência moderna.
 
@@ -320,14 +320,14 @@ src/data/source/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR 
 - Consulta da categoria no Commons foi bloqueada por limite de requisições. Sem fonte de imagem confirmada; nenhuma bandeira foi adicionada.
 
 ## Regiões russas (2026-12-16)
-- `src/data/capitaisRegioes.json` (gerado por `scripts/build-capitais-regioes.mjs`, Wikidata CC0): 86 regiões. Retirada a República Autônoma Socialista de Gorno-Altaisk (Q1330803), república soviética extinta; a atual é o Altai (Q5971).
+- `src/data/capitaisRegioes.json` (gerado por `scripts/dados/build-capitais-regioes.mjs`, Wikidata CC0): 86 regiões. Retirada a República Autônoma Socialista de Gorno-Altaisk (Q1330803), república soviética extinta; a atual é o Altai (Q5971).
 - Nomes: pt e en conferidos no Wikidata (rótulos atuais, sem data de fim, em 2026-12-16).
 - ⚠ Para decisão: Crimeia (Q15966495), Donetsk (Q16150196), Lugansk (Q16746854), Zaporíjia (Q114333615) e Quérson (Q114331288) estão como sujeitos da Rússia no Wikidata. Pelo direito internacional e pela maioria das fontes, são território ucraniano. Sevastopol não está na lista.
 
 ## Territórios disputados (2026-12-16, 0.90.0)
-- `src/data/disputas.json` (gerado por `scripts/build-disputas.mjs`): 29 territórios com reivindicação de 2 ou mais países. Conhecimento do modelo, pedido do usuário em 2026-12-16; sem arquivo de fonte.
+- `src/data/disputas.json` (gerado por `scripts/dados/build-disputas.mjs`): 29 territórios com reivindicação de 2 ou mais países. Conhecimento do modelo, pedido do usuário em 2026-12-16; sem arquivo de fonte.
 - ⚠ Para revisão. Notas só em português.
-- Sebastopol (Q7525) foi acrescentada às regiões russas em `scripts/build-capitais-regioes.mjs`.
+- Sebastopol (Q7525) foi acrescentada às regiões russas em `scripts/dados/build-capitais-regioes.mjs`.
 
 ## Capital da Guiné Equatorial (Cidade da Paz)
 - Fonte da mudança: notícias de janeiro de 2026 sobre o decreto que transferiu a capital de Malabo para Ciudad de la Paz (Africanews, 5 jan. 2026; AllAfrica). Conferido em 2026-12-16.
@@ -335,3 +335,18 @@ src/data/source/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR 
 
 ## Conferência visual do antimeridiano (item 5, 2026-12-16)
 - Conferido no app em desenvolvimento: Fiji (Melanésia), Kiribati (Micronésia) e a Rússia (Chukotka) no mapa do mundo. Nenhum fragmento solto ou forma cortada apareceu no zoom padrão. Não foi feita checagem com zoom aproximado.
+
+## Nomes por idioma novo: capitais, estados e disputas (2026-12-17)
+- Idiomas: fr, de, it, nl, pl, ro, cs, sv, hu, id, sw, ha, yo, az, uz, fil.
+- Capitais dos países (`src/data/capitaisIdiomas.json`) e capitais dos estados (`src/data/capitaisEstados.json`): Wikidata (CC0), propriedade P36 (capital), consultada em 2026-12-17 por `scripts/dados/build-nomes-idiomas.mjs`. Só entra o nome quando a quantidade de capitais é a mesma da lista em inglês; sem rótulo na língua, cai no inglês. Estados com mais de uma capital atual ficam sem tradução. Rótulos com ", país" depois do nome são cortados.
+- Filipino (fil): o Wikidata não aceita o código `fil` na consulta; usa-se o rótulo `tl` (Tagalog), a mesma língua padrão.
+- Nomes de estados da América (`src/data/estadosAmericaNomes.json`): primeiro o campo `name_xx` da Natural Earth 10m admin-1 (domínio público, já registrada); sem ele, o rótulo do item Wikidata (CC0) pelo campo `wikidataid` da mesma fonte. Os 173 estados de grupos por região não têm id Wikidata e ficam só com pt/en/es.
+- Cache das consultas: `data/fontes/wikidata-idiomas-rotulos.json` e `data/fontes/wikidata-idiomas-p36.json`.
+- ⚠ Marcado para revisão: os nomes de capitais e estados nos idiomas novos vêm do Wikidata sem conferência de falante nativo; alguns rótulos podem usar grafia de outra língua (ex.: "Brazíliaváros", "Bràsílíà").
+- Disputas (`src/data/disputas.json`, `scripts/dados/disputas-traducoes.mjs`): nome e nota traduzidos pelo modelo para os 16 idiomas novos, a partir dos textos pt/en/es já registrados (conhecimento do modelo, pedido do usuário em 2026-12-16). **Marcado para revisão** por falantes nativos.
+
+## Fontes para os idiomas médios e muito difíceis (2026-12-17)
+- Noto Sans (Google Fonts, licença SIL Open Font License 1.1, `OFL-1.1`), empacotada pelo npm `@fontsource` (pacotes MIT, com os arquivos woff2), versão 5.3.x, instalada em 2026-12-17 como devDependencies. Peso 400 apenas (`import '@fontsource/<pacote>/400.css'` em `src/main.tsx`).
+- Pacotes: noto-sans (latino, cirílico, grego, vietnamita), arabic, hebrew, devanagari, bengali, gurmukhi, gujarati, telugu, tamil, kannada, malayalam, oriya, thai, ethiopic, myanmar, sc, jp, kr.
+- Ficam em `node_modules` e são empacotadas pelo Vite em `dist/assets` (cerca de 8,7 MB de woff2, todos no precache do service worker para funcionar offline).
+- Pilha de fontes: `--fonte-escritas` em `src/index.css`. O CJK (sc, jp, kr) fica por último; kanji japonês sai com a forma chinesa (Noto Sans SC) até o app definir o atributo `lang` do documento.

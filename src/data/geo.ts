@@ -89,7 +89,7 @@ export const ESTADOS_ES: Record<string, string> = {
 
 // Nome do estado no idioma escolhido.
 export function nomeEstado(id: string, idioma: Idioma): string {
-  const mapa = idioma === 'pt' ? ESTADOS_PT : idioma === 'es' ? ESTADOS_ES : ESTADOS_EN
+  const mapa = idioma === 'pt' ? ESTADOS_PT : idioma === 'es' ? ESTADOS_ES : ESTADOS_EN // outros idiomas: nome em inglês até haver dado
   return mapa[id] ?? ESTADOS_EN[id] ?? ''
 }
 

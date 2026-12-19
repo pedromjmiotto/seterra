@@ -1,5 +1,5 @@
 .digitar {
-  font-family: system-ui, sans-serif;
+  font-family: system-ui, var(--fonte-escritas), sans-serif;
 }
 
 .digitar-barra {

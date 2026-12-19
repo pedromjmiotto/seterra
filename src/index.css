@@ -12,8 +12,10 @@
   --espaco-4: 16px;
   --espaco-6: 24px;
   --raio: 8px;
-  --fonte: 'Atkinson Hyperlegible', system-ui, sans-serif;
-  --fonte-titulo: 'Fraunces Variable', Georgia, serif;
+  /* Escritas de outros alfabetos: o navegador usa cada fonte só para os caracteres que ela tem. CJK por último. */
+  --fonte-escritas: 'Noto Sans', 'Noto Sans Arabic', 'Noto Sans Hebrew', 'Noto Sans Devanagari', 'Noto Sans Bengali', 'Noto Sans Gurmukhi', 'Noto Sans Gujarati', 'Noto Sans Telugu', 'Noto Sans Tamil', 'Noto Sans Kannada', 'Noto Sans Malayalam', 'Noto Sans Oriya', 'Noto Sans Thai', 'Noto Sans Ethiopic', 'Noto Sans Myanmar', 'Noto Sans SC', 'Noto Sans JP', 'Noto Sans KR';
+  --fonte: 'Atkinson Hyperlegible', var(--fonte-escritas), system-ui, sans-serif;
+  --fonte-titulo: 'Fraunces Variable', var(--fonte-escritas), Georgia, serif;
   --texto-s: 14px;
   --texto-p: 17px;
   --texto-g: 21px;

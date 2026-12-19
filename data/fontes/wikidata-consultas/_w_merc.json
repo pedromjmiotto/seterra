@@ -1,0 +1,71 @@
+{
+  "head" : {
+    "vars" : [ "iso", "org" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "org" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4264"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "UY"
+      }
+    }, {
+      "org" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4264"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "MX"
+      }
+    }, {
+      "org" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4264"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "BR"
+      }
+    }, {
+      "org" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4264"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "AR"
+      }
+    }, {
+      "org" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4264"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "VE"
+      }
+    }, {
+      "org" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4264"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "PY"
+      }
+    }, {
+      "org" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4264"
+      },
+      "iso" : {
+        "type" : "literal",
+        "value" : "BO"
+      }
+    } ]
+  }
+}

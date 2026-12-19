@@ -1,0 +1,758 @@
+[
+ {
+  "c": "http://www.wikidata.org/entity/Q774",
+  "nomeAnt": "República da Guatemala",
+  "ini": "1821-01-01T00:00:00Z",
+  "cLabel": "Guatemala"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q778",
+  "nomeAnt": "Comunidades das Bahamas",
+  "ini": "1973-07-10T00:00:00Z",
+  "cLabel": "Bahamas"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q783",
+  "nomeAnt": "República de Honduras",
+  "ini": "1821-01-01T00:00:00Z",
+  "cLabel": "Honduras"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q784",
+  "nomeAnt": "Comunidade da Dominica",
+  "ini": "1978-01-01T00:00:00Z",
+  "cLabel": "Dominica"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q790",
+  "nomeAnt": "República do Haiti",
+  "ini": "1804-01-01T00:00:00Z",
+  "cLabel": "Haiti"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q792",
+  "nomeAnt": "República de El Salvador",
+  "ini": "1841-02-02T00:00:00Z",
+  "cLabel": "El Salvador"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q796",
+  "nomeAnt": "República do Iraque",
+  "ini": "1932-01-01T00:00:00Z",
+  "cLabel": "Iraque"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q800",
+  "nomeAnt": "República da Costa Rica",
+  "ini": "1821-01-01T00:00:00Z",
+  "cLabel": "Costa Rica"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q801",
+  "nomeAnt": "Estado de Israel",
+  "ini": "1948-05-14T00:00:00Z",
+  "cLabel": "Israel"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q804",
+  "nomeAnt": "República do Panamá",
+  "ini": "1903-01-01T00:00:00Z",
+  "cLabel": "Panamá"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q805",
+  "nomeAnt": "República do Iêmen",
+  "ini": "1990-05-22T00:00:00Z",
+  "cLabel": "Iémen"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q811",
+  "nomeAnt": "República da Nicarágua",
+  "ini": "1821-01-01T00:00:00Z",
+  "cLabel": "Nicarágua"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q813",
+  "nomeAnt": "República Quirguiz",
+  "ini": "1991-01-01T00:00:00Z",
+  "cLabel": "Quirguistão"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q817",
+  "nomeAnt": "Estado do Kuwait",
+  "ini": "1991-02-26T00:00:00Z",
+  "cLabel": "Kuwait"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q819",
+  "nomeAnt": "República Democrática Popular do Laos",
+  "ini": "1949-01-01T00:00:00Z",
+  "cLabel": "Laos"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q822",
+  "nomeAnt": "República Libanesa",
+  "ini": "1943-11-22T00:00:00Z",
+  "cLabel": "Líbano"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q826",
+  "nomeAnt": "República das Maldivas",
+  "ini": "1965-07-26T00:00:00Z",
+  "cLabel": "Maldivas"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q826",
+  "nomeAnt": "República das Maldivas",
+  "ini": "1968-11-11T00:00:00Z",
+  "cLabel": "Maldivas"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q96",
+  "nomeAnt": "Estados Unidos Mexicanos",
+  "ini": "1810-09-16T00:00:00Z",
+  "cLabel": "México"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q115",
+  "nomeAnt": "República Federal Democrática da Etiópia",
+  "ini": "1995-08-21T00:00:00Z",
+  "cLabel": "Etiópia"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q117",
+  "nomeAnt": "República de Gana",
+  "ini": "1957-01-01T00:00:00Z",
+  "cLabel": "Gana"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q155",
+  "nomeAnt": "República Federativa do Brasil",
+  "ini": "1822-09-07T00:00:00Z",
+  "cLabel": "Brasil"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q191",
+  "nomeAnt": "República da Estônia",
+  "ini": "1918-02-24T00:00:00Z",
+  "cLabel": "Estónia"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q211",
+  "nomeAnt": "República da Letônia",
+  "ini": "1918-11-18T00:00:00Z",
+  "cLabel": "Letónia"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q215",
+  "nomeAnt": "República da Eslovênia",
+  "ini": "1991-06-25T00:00:00Z",
+  "cLabel": "Eslovénia"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q219",
+  "nomeAnt": "República da Bulgária",
+  "ini": "1878-07-13T00:00:00Z",
+  "cLabel": "Bulgária"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q221",
+  "nomeAnt": "República da Macedónia",
+  "ini": "1991-01-01T00:00:00Z",
+  "cLabel": "Macedónia do Norte"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q221",
+  "nomeAnt": "República da Macedónia do Norte",
+  "ini": "1991-01-01T00:00:00Z",
+  "cLabel": "Macedónia do Norte"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q229",
+  "nomeAnt": "República de Chipre",
+  "ini": "1960-08-16T00:00:00Z",
+  "cLabel": "Chipre"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q32",
+  "nomeAnt": "Grão-Ducado de Luxemburgo",
+  "ini": "1815-01-01T00:00:00Z",
+  "cLabel": "Luxemburgo"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q34",
+  "nomeAnt": "Reino da Suécia",
+  "ini": "0900-01-01T00:00:00Z",
+  "cLabel": "Suécia"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q35",
+  "nomeAnt": "Reino da Dinamarca",
+  "ini": "0800-01-01T00:00:00Z",
+  "cLabel": "Dinamarca"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q37",
+  "nomeAnt": "República da Lituânia",
+  "ini": "1990-03-11T00:00:00Z",
+  "cLabel": "Lituânia"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q38",
+  "nomeAnt": "República Italiana",
+  "ini": "1946-06-18T00:00:00Z",
+  "cLabel": "Itália"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q39",
+  "nomeAnt": "Confederação Suíça",
+  "ini": "1848-09-12T00:00:00Z",
+  "cLabel": "Suíça"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q41",
+  "nomeAnt": "República Helênica",
+  "ini": "1821-04-06T00:00:00Z",
+  "cLabel": "Grécia"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q43",
+  "nomeAnt": "República da Turquia",
+  "ini": "1923-10-29T00:00:00Z",
+  "cLabel": "Turquia"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q45",
+  "nomeAnt": "Portugal",
+  "ini": "1128-07-01T00:00:00Z",
+  "cLabel": "Portugal"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q45",
+  "nomeAnt": "República Portuguesa",
+  "ini": "1128-07-01T00:00:00Z",
+  "cLabel": "Portugal"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q45",
+  "nomeAnt": "Portugal",
+  "ini": "1139-08-01T00:00:00Z",
+  "cLabel": "Portugal"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q45",
+  "nomeAnt": "República Portuguesa",
+  "ini": "1139-08-01T00:00:00Z",
+  "cLabel": "Portugal"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q45",
+  "nomeAnt": "Portugal",
+  "ini": "1179-05-30T00:00:00Z",
+  "cLabel": "Portugal"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q45",
+  "nomeAnt": "República Portuguesa",
+  "ini": "1179-05-30T00:00:00Z",
+  "cLabel": "Portugal"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q842",
+  "nomeAnt": "Sultanato de Omã",
+  "ini": "1970-07-23T00:00:00Z",
+  "cLabel": "Omã"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q846",
+  "nomeAnt": "Estado do Catar",
+  "ini": "1870-01-01T00:00:00Z",
+  "cLabel": "Catar"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q858",
+  "nomeAnt": "República Árabe Síria",
+  "ini": "1920-03-08T00:00:00Z",
+  "cLabel": "Síria"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q869",
+  "nomeAnt": "Reino da Tailândia",
+  "ini": "1238-01-01T00:00:00Z",
+  "cLabel": "Tailândia"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q869",
+  "nomeAnt": "Reino da Tailândia",
+  "ini": "1768-12-28T00:00:00Z",
+  "cLabel": "Tailândia"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q881",
+  "nomeAnt": "República Socialista do Vietnã",
+  "ini": "1976-07-02T00:00:00Z",
+  "cLabel": "Vietname"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q889",
+  "nomeAnt": "República Islâmica do Afeganistão",
+  "ini": "1709-01-01T00:00:00Z",
+  "cLabel": "Afeganistão"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q889",
+  "nomeAnt": "República Islâmica do Afeganistão",
+  "ini": "1747-06-19T00:00:00Z",
+  "cLabel": "Afeganistão"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q889",
+  "nomeAnt": "República Islâmica do Afeganistão",
+  "ini": "1823-01-01T00:00:00Z",
+  "cLabel": "Afeganistão"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q889",
+  "nomeAnt": "República Islâmica do Afeganistão",
+  "ini": "1926-01-01T00:00:00Z",
+  "cLabel": "Afeganistão"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q889",
+  "nomeAnt": "República Islâmica do Afeganistão",
+  "ini": "1973-01-01T00:00:00Z",
+  "cLabel": "Afeganistão"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q889",
+  "nomeAnt": "República Islâmica do Afeganistão",
+  "ini": "1978-01-01T00:00:00Z",
+  "cLabel": "Afeganistão"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q889",
+  "nomeAnt": "República Islâmica do Afeganistão",
+  "ini": "1992-01-01T00:00:00Z",
+  "cLabel": "Afeganistão"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q889",
+  "nomeAnt": "República Islâmica do Afeganistão",
+  "ini": "1996-01-01T00:00:00Z",
+  "cLabel": "Afeganistão"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q889",
+  "nomeAnt": "República Islâmica do Afeganistão",
+  "ini": "2002-01-01T00:00:00Z",
+  "cLabel": "Afeganistão"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q889",
+  "nomeAnt": "República Islâmica do Afeganistão",
+  "ini": "2004-01-01T00:00:00Z",
+  "cLabel": "Afeganistão"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q889",
+  "nomeAnt": "República Islâmica do Afeganistão",
+  "ini": "2021-01-01T00:00:00Z",
+  "cLabel": "Afeganistão"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q912",
+  "nomeAnt": "República do Mali",
+  "ini": "1960-09-22T00:00:00Z",
+  "cLabel": "Mali"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q916",
+  "nomeAnt": "República Popular de Angola",
+  "ini": "1992-08-25T00:00:00Z",
+  "cLabel": "Angola"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q916",
+  "nomeAnt": "República de Angola",
+  "ini": "1992-08-25T00:00:00Z",
+  "cLabel": "Angola"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q921",
+  "nomeAnt": "Estado do Brunei Darussalã",
+  "ini": "1368-01-01T00:00:00Z",
+  "cLabel": "Brunei"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q921",
+  "nomeAnt": "Estado do Brunei Darussalã",
+  "ini": "1888-09-17T00:00:00Z",
+  "cLabel": "Brunei"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q921",
+  "nomeAnt": "Estado do Brunei Darussalã",
+  "ini": "1984-01-01T00:00:00Z",
+  "cLabel": "Brunei"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q924",
+  "nomeAnt": "República Unida da Tanzânia",
+  "ini": "1964-04-26T00:00:00Z",
+  "cLabel": "Tanzânia"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q928",
+  "nomeAnt": "República das Filipinas",
+  "ini": "1946-07-04T00:00:00Z",
+  "cLabel": "Filipinas"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q945",
+  "nomeAnt": "República Togolesa",
+  "ini": "1960-04-27T00:00:00Z",
+  "cLabel": "Togo"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q948",
+  "nomeAnt": "República Tunisina",
+  "ini": "1956-03-20T00:00:00Z",
+  "cLabel": "Tunísia"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q1027",
+  "nomeAnt": "República de Maurício",
+  "ini": "1968-03-12T00:00:00Z",
+  "cLabel": "Maurícia"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q1028",
+  "nomeAnt": "Reino do Marrocos",
+  "ini": "0789-01-01T00:00:00Z",
+  "cLabel": "Marrocos"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q1029",
+  "nomeAnt": "República de Moçambique",
+  "ini": "1975-06-25T00:00:00Z",
+  "cLabel": "Moçambique"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q1030",
+  "nomeAnt": "República da Namíbia",
+  "ini": "1990-01-01T00:00:00Z",
+  "cLabel": "Namíbia"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q1033",
+  "nomeAnt": "República Federal da Nigéria",
+  "ini": "1963-10-01T00:00:00Z",
+  "cLabel": "Nigéria"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q1036",
+  "nomeAnt": "República de Uganda",
+  "ini": "1962-01-01T00:00:00Z",
+  "cLabel": "Uganda"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q1039",
+  "nomeAnt": "República Democrática de São Tomé e Príncipe",
+  "ini": "1975-07-12T00:00:00Z",
+  "cLabel": "São Tomé e Príncipe"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q1039",
+  "nomeAnt": "São Tomé e Príncipe",
+  "ini": "1975-07-12T00:00:00Z",
+  "cLabel": "São Tomé e Príncipe"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q1044",
+  "nomeAnt": "República de Serra Leoa",
+  "ini": "1971-04-19T00:00:00Z",
+  "cLabel": "Serra Leoa"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q1045",
+  "nomeAnt": "República Federal da Somália",
+  "ini": "1960-01-01T00:00:00Z",
+  "cLabel": "Somália"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q232",
+  "nomeAnt": "República do Cazaquistão",
+  "ini": "1991-01-01T00:00:00Z",
+  "cLabel": "Cazaquistão"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q235",
+  "nomeAnt": "Principado de Mônaco",
+  "ini": "1297-01-15T00:00:00Z",
+  "cLabel": "Mónaco"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q241",
+  "nomeAnt": "República de Cuba",
+  "ini": "1898-12-10T00:00:00Z",
+  "cLabel": "Cuba"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q252",
+  "nomeAnt": "República da Indonésia",
+  "ini": "1945-08-17T00:00:00Z",
+  "cLabel": "Indonésia"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q258",
+  "nomeAnt": "República da África do Sul",
+  "ini": "1910-05-31T00:00:00Z",
+  "cLabel": "África do Sul"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q298",
+  "nomeAnt": "República do Chile",
+  "ini": "1810-09-18T00:00:00Z",
+  "cLabel": "Chile"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q399",
+  "nomeAnt": "República da Armênia",
+  "ini": "1991-09-23T00:00:00Z",
+  "cLabel": "Arménia"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q403",
+  "nomeAnt": "República da Sérvia",
+  "ini": "2006-01-01T00:00:00Z",
+  "cLabel": "Sérvia"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q419",
+  "nomeAnt": "República do Peru",
+  "ini": "1821-07-28T00:00:00Z",
+  "cLabel": "Peru"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q424",
+  "nomeAnt": "Reino do Camboja",
+  "ini": "1953-11-09T00:00:00Z",
+  "cLabel": "Camboja"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q953",
+  "nomeAnt": "República da Zâmbia",
+  "ini": "1964-10-24T00:00:00Z",
+  "cLabel": "Zâmbia"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q954",
+  "nomeAnt": "República do Zimbábue",
+  "ini": "1980-04-18T00:00:00Z",
+  "cLabel": "Zimbábue"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q958",
+  "nomeAnt": "República do Sudão do Sul",
+  "ini": "2011-07-09T00:00:00Z",
+  "cLabel": "Sudão do Sul"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q963",
+  "nomeAnt": "República de Botsuana",
+  "ini": "1966-09-30T00:00:00Z",
+  "cLabel": "Botsuana"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q967",
+  "nomeAnt": "República do Burundi",
+  "ini": "1962-07-01T00:00:00Z",
+  "cLabel": "Burundi"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q970",
+  "nomeAnt": "União das Comores",
+  "ini": "1975-07-06T00:00:00Z",
+  "cLabel": "Comores"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q983",
+  "nomeAnt": "República da Guiné Equatorial",
+  "ini": "1968-10-12T00:00:00Z",
+  "cLabel": "Guiné Equatorial"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q986",
+  "nomeAnt": "Estado da Eritreia",
+  "ini": "1993-05-24T00:00:00Z",
+  "cLabel": "Eritreia"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q1000",
+  "nomeAnt": "República Gabonesa",
+  "ini": "1960-01-01T00:00:00Z",
+  "cLabel": "Gabão"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q1006",
+  "nomeAnt": "República da Guiné",
+  "ini": "1958-10-02T00:00:00Z",
+  "cLabel": "Guiné"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q1007",
+  "nomeAnt": "Guiné-Bissau",
+  "ini": "1974-01-01T00:00:00Z",
+  "cLabel": "Guiné-Bissau"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q1007",
+  "nomeAnt": "República da Guiné-Bissau",
+  "ini": "1974-01-01T00:00:00Z",
+  "cLabel": "Guiné-Bissau"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q1008",
+  "nomeAnt": "República da Costa do Marfim",
+  "ini": "1960-01-01T00:00:00Z",
+  "cLabel": "Costa do Marfim"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q1009",
+  "nomeAnt": "República de Camarões",
+  "ini": "1960-01-01T00:00:00Z",
+  "cLabel": "Camarões"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q1011",
+  "nomeAnt": "República de Cabo Verde",
+  "ini": "1975-07-05T00:00:00Z",
+  "cLabel": "Cabo Verde"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q1013",
+  "nomeAnt": "Reino do Lesoto",
+  "ini": "1966-01-01T00:00:00Z",
+  "cLabel": "Lesoto"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q1014",
+  "nomeAnt": "República da Libéria",
+  "ini": "1822-01-07T00:00:00Z",
+  "cLabel": "Libéria"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q1016",
+  "nomeAnt": "Estado da Líbia",
+  "ini": "1951-12-24T00:00:00Z",
+  "cLabel": "Líbia"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q1019",
+  "nomeAnt": "República de Madagascar",
+  "ini": "1960-01-01T00:00:00Z",
+  "cLabel": "Madagáscar"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q1025",
+  "nomeAnt": "República Islâmica da Mauritânia",
+  "ini": "1960-11-28T00:00:00Z",
+  "cLabel": "Mauritânia"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q574",
+  "nomeAnt": "República Democrática de Timor-Leste",
+  "ini": "1975-11-28T00:00:00Z",
+  "cLabel": "Timor-Leste"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q574",
+  "nomeAnt": "Timor-Leste",
+  "ini": "1975-11-28T00:00:00Z",
+  "cLabel": "Timor-Leste"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q657",
+  "nomeAnt": "República do Chade",
+  "ini": "1960-08-11T00:00:00Z",
+  "cLabel": "Chade"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q678",
+  "nomeAnt": "Reino de Tonga",
+  "ini": "1970-01-01T00:00:00Z",
+  "cLabel": "Tonga"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q683",
+  "nomeAnt": "Estado Independente de Samoa",
+  "ini": "1962-01-01T00:00:00Z",
+  "cLabel": "Samoa"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q686",
+  "nomeAnt": "República de Vanuatu",
+  "ini": "1980-07-30T00:00:00Z",
+  "cLabel": "Vanuatu"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q695",
+  "nomeAnt": "República de Palau",
+  "ini": "1994-10-01T00:00:00Z",
+  "cLabel": "Palau"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q702",
+  "nomeAnt": "Estados Federados da Micronésia",
+  "ini": "1986-11-03T00:00:00Z",
+  "cLabel": "Micronésia"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q712",
+  "nomeAnt": "República de Fiji",
+  "ini": "1970-10-10T00:00:00Z",
+  "cLabel": "Fiji"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q717",
+  "nomeAnt": "República Bolivariana da Venezuela",
+  "ini": "1811-07-05T00:00:00Z",
+  "cLabel": "Venezuela"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q717",
+  "nomeAnt": "República Bolivariana da Venezuela",
+  "ini": "1845-03-30T00:00:00Z",
+  "cLabel": "Venezuela"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q730",
+  "nomeAnt": "República do Suriname",
+  "ini": "1975-11-25T00:00:00Z",
+  "cLabel": "Suriname"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q733",
+  "nomeAnt": "República do Paraguai",
+  "ini": "1811-01-01T00:00:00Z",
+  "cLabel": "Paraguai"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q734",
+  "nomeAnt": "República Cooperativa da Guiana",
+  "ini": "1966-01-01T00:00:00Z",
+  "cLabel": "Guiana"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q739",
+  "nomeAnt": "República da Colômbia",
+  "ini": "1810-01-01T00:00:00Z",
+  "cLabel": "Colômbia"
+ },
+ {
+  "c": "http://www.wikidata.org/entity/Q750",
+  "nomeAnt": "Estado Plurinacional da Bolívia",
+  "ini": "1825-01-01T00:00:00Z",
+  "cLabel": "Bolívia"
+ }
+]

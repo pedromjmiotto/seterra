@@ -29,6 +29,7 @@ import { registrarPartida } from '../game/estatisticas'
 import { formatarTempo } from '../game/tempo'
 import { TypeGame } from '../game/TypeGame'
 import { IDIOMA, TEXTOS } from '../textos'
+import { porIdioma, type Idioma } from '../i18n/idiomas'
 import { AvisoBloqueio, useBloqueio, type Acao } from '../components/Bloqueado'
 
 // Estados e províncias dos países do mundo. Cidades: as mais populosas de cada estado.
@@ -119,7 +120,8 @@ const nomeDe = (id: string) => (id.endsWith('-pequenas') ? TEXTOS.regioesPequena
 const comNome = (item: Item): Item => ({ ...item, properties: { name: nomeDe(item.id) } })
 const porNome = (a: EstadoAm, b: EstadoAm) => nomeDe(a.id).localeCompare(nomeDe(b.id), IDIOMA)
 
-const capitalDe = (id: string) => (CAPITAIS as Record<string, Record<typeof IDIOMA, string>>)[id]?.[IDIOMA]
+// Sem nome no idioma atual, cai no inglês (porIdioma), como nos demais dados.
+const capitalDe = (id: string) => porIdioma((CAPITAIS as Record<string, Partial<Record<Idioma, string>>>)[id] ?? {})
 // Só entram capitais com nome que não se repete no país: digitar um nome repetido seria ambíguo.
 function comCapital(lista: Carregado[]): Item[] {
   const nomes = lista.map((e) => capitalDe(e.estado.id))

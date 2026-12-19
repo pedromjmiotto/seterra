@@ -28,9 +28,9 @@ Abra o endereço que o terminal mostrar (normalmente http://localhost:5173).
 | `npm run electron:dev` | Gera o build do Electron e abre o app no Electron |
 | `npm run dist` | Gera o executável portátil do Windows em `release/` |
 | `npm run versao -- 1.2.3` | Atualiza a versão em todos os arquivos |
-| `npm run apk` | Gera o APK assinado (variáveis de ambiente em `scripts/gerar-apk.sh`) |
+| `npm run apk` | Gera o APK assinado (variáveis de ambiente em `scripts/release/gerar-apk.sh`) |
 | `npm run build:electron` | Só o build do Electron: site em `dist-electron/app`, processo principal em `dist-electron/main.js` |
-| `npm run build:cities` | Regenera `src/data/cities/` a partir dos arquivos do Census em `data/raw/` |
+| `npm run build:cities` | Regenera `src/data/cities/` a partir dos arquivos do Census em `data/fontes/censo/` |
 
 ### Instalar como aplicativo
 

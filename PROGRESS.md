@@ -30,7 +30,7 @@ Status das partes do projeto. Atualizar ao fim de cada parte.
 - [x] Parte 24 — Continentes: terra de fora do quiz em verde escuro, sem clique (0.3.0).
 - [x] Parte 25 — Quizzes de mapa em tela cheia (sem caixa, sem botão de resetar, botão de voltar flutuante); continentes abrem com zoom 1,5 e arrasto livre dentro da área do quiz (0.4.0).
 - [x] Parte 26 — Ferramentas temporárias de medição: contador de FPS (?fps) e benchmark de 10 quizzes (?bench). Versão mantida em 0.4.0 (não é release).
-- [x] Parte 27 — Desempenho do mapa: cópias do mundo só quando aparecem na tela, uma aplicação de zoom por quadro, hover sem filtro. Medição antes em medicoes/fps-antes.md (0.4.1).
+- [x] Parte 27 — Desempenho do mapa: cópias do mundo só quando aparecem na tela, uma aplicação de zoom por quadro, hover sem filtro. Medição antes em docs/medicoes/fps-antes.md (0.4.1).
 
 As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no Git (`git log`).
 
@@ -39,22 +39,22 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Corrigidos os mapas de estados e cidades (antes de cabeça para baixo na 0.14.0).
 - Pendente: traduzir nomes dos estados.
 
-## 0.15.1 — correções (Bloco 1 do PLANO_50.md)
+## 0.15.1 — correções (Bloco 1 do docs/planos/PLANO_50.md)
 - Revisão de cidades da América; cidades sem nome repetido por estado; fontes no cache offline; "sem pistas" sem destaque.
 - Voltar do Android nos modos Domínio, perguntas e desafio; mapa não volta ao zoom inicial no fim da partida.
 - Ponto só para acerto de primeira; desafio do dia pela metade é retomado; recorde por dificuldade e sem itens revelados.
 
-## 0.16.0 — idiomas (Bloco 2 do PLANO_50.md)
+## 0.16.0 — idiomas (Bloco 2 do docs/planos/PLANO_50.md)
 - Estados da América, países do Domínio América, capitais-ponto e calendário no idioma escolhido.
 - Apelidos em inglês e espanhol conferidos na Wikipédia; nomes nativos e moeda da Micronésia revistos.
 - Pendente: capital da Guiné Equatorial (Malabo no projeto, Ciudad de la Paz na Wikidata).
 
-## 0.17.0 — mapas e jogo (Bloco 3 do PLANO_50.md)
+## 0.17.0 — mapas e jogo (Bloco 3 do docs/planos/PLANO_50.md)
 - EUA clicáveis no mapa das Américas; Canadá e México nos mapas dos EUA; botões de zoom; digitar no quiz dos estados.
 - Pular, treinar erros, confirmar saída, vibração, dificuldade lembrada, contrarrelógio de 60 s.
 - Capital da Guiné Equatorial: Ciudad de la Paz.
 
-## 0.18.0 — telas e usabilidade (Bloco 4 do PLANO_50.md)
+## 0.18.0 — telas e usabilidade (Bloco 4 do docs/planos/PLANO_50.md)
 - Uma entrada só para Europa e Américas; Domínio EUA no mesmo visual; modos Domínio nas estatísticas; quizzes de país alimentam a revisão.
 - Exportar e importar progresso, tela Sobre, aviso de nova versão, teclado no mapa, Esc nas janelas, cores de domínio no modo daltonismo, sequência de dias.
 
@@ -62,7 +62,7 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Alasca na posição verdadeira e Havaí num quadro, na mesma escala.
 - Ficha do país com população, área, idiomas e vizinhos; aba de pistas escondida quando vazia; curiosidade (ponto mais alto) na América do Sul.
 
-## 0.20.0 — desempenho e manutenção (Bloco 6 do PLANO_50.md)
+## 0.20.0 — desempenho e manutenção (Bloco 6 do docs/planos/PLANO_50.md)
 - Domínio América carrega um país por vez; publicação só depois de `npm run check`; ferramentas de medição fora do app publicado.
 - `npm run versao`, `npm run apk`, testes das telas (jsdom), README atualizado, .exe gerado.
 - Pendente de autorização: apagar arquivos antigos (item 49).
@@ -81,7 +81,7 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 
 ## 0.22.0 — tela de mapas
 - Seletor Modo treino / Modo domínio no topo; quizzes na ordem Mundo, Américas, Europa, África, Ásia, Oceania, Estados dos EUA.
-- PLANO_100.md com as próximas 100 coisas.
+- docs/planos/PLANO_100.md com as próximas 100 coisas.
 
 ## 0.22.1 (PLANO_100, itens 1 a 4)
 - Alvo que pisca fora da tela: o mapa vai até ele.
@@ -130,7 +130,7 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 
 ## 0.30.0
 - Aba Códigos nas configurações, com dois personagens desenhados.
-- Cidades repostas nas vagas abertas pela limpeza de nomes repetidos (GeoNames e OpenStreetMap). Lista em ESTADOS_ABAIXO_DE_50.md.
+- Cidades repostas nas vagas abertas pela limpeza de nomes repetidos (GeoNames e OpenStreetMap). Lista em docs/planos/ESTADOS_ABAIXO_DE_50.md.
 
 ## 0.31.0
 - Cidades de outros alfabetos com nome em português, inglês ou espanhol, quando o GeoNames traz.
@@ -352,11 +352,11 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 
 ## 0.76.0 (2026-12-14)
 - Quiz no mapa: toque em um país que faz fronteira com Brasil, China, Rússia, Índia ou Alemanha (266 a 270). Dados de `countries.json` (ODbL).
-- Lote 3 (246 a 280): só 266 a 270 feitos. Os outros precisam de fonte que ainda não está no projeto ou de decisão sua (ver PLANO_PENDENTE.md).
+- Lote 3 (246 a 280): só 266 a 270 feitos. Os outros precisam de fonte que ainda não está no projeto ou de decisão sua (ver docs/planos/PLANO_PENDENTE.md).
 
 ## 0.77.0 (2026-12-14)
 - Quizzes: montanha mais alta por país (247), ponto mais alto de cada continente (248, sem Oceania), canais artificiais (277), prato típico (251) e animal símbolo (252).
-- Lote 3 ainda incompleto: 249, 250, 253 a 276, 278 a 280 pendentes (ver PLANO_PENDENTE.md).
+- Lote 3 ainda incompleto: 249, 250, 253 a 276, 278 a 280 pendentes (ver docs/planos/PLANO_PENDENTE.md).
 
 ## 0.78.0 (2026-12-14)
 - Quizzes: ferrovias famosas (280, 40 linhas, filtradas), estreitos (276, só 3 com um país só), esportes nacionais (253), instrumentos típicos (254), danças típicas (255), moedas antigas (256), nomes antigos (257), países que mudaram de nome (258), países que surgiram após 1990 (259) e países extintos (260). Os itens de 253 a 260 são de memória, para revisão.
@@ -366,7 +366,7 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Removida Hula dos EUA dos dados de dança (fonte diz que os EUA não têm dança nacional).
 
 ## 0.80.0 (2026-12-14)
-- Design, bloco 1 de PLANO_DESIGN.md: botão "Começar" na tela inicial, descrição curta nos modos, rótulos de texto nos ícones do topo.
+- Design, bloco 1 de docs/planos/PLANO_DESIGN.md: botão "Começar" na tela inicial, descrição curta nos modos, rótulos de texto nos ícones do topo.
 
 ## 0.81.0 (2026-12-14)
 - Design, bloco 2: "Mais quizzes" agrupado em 6 assuntos, com teste de cobertura.
@@ -443,7 +443,7 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Mais quizzes: só curiosidades. Saíram os quizzes de capitais e bandeiras de estados e regiões, que já estão no modo Estados ou ficaram sem lugar.
 
 ## 0.85.0 (2026-12-15)
-- Treino de bandeiras e capitais: antes de cada quiz, escolha um dos 7 grupos: América do Norte e Central, América do Sul, Caribe, Europa, Ásia, Oceania e África. Grupos gerados por scripts/build-grupos-regiao.mjs (world.json e UN M49).
+- Treino de bandeiras e capitais: antes de cada quiz, escolha um dos 7 grupos: América do Norte e Central, América do Sul, Caribe, Europa, Ásia, Oceania e África. Grupos gerados por scripts/dados/build-grupos-regiao.mjs (world.json e UN M49).
 
 ## 0.84.1 (2026-12-15)
 - Mapas de treino: saíram os botões Ártico e Antártida. Eram só imagens estáticas, sem nada para clicar.
@@ -455,7 +455,7 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Mapas: tirado o gelo do Polo Norte da 0.83.4. O Ártico é mar, não terra, então não há forma para pôr em verde como a Antártida; a versão mantém o enquadramento que inclui o polo.
 
 ## 0.83.4 (2026-12-15)
-- Mapas: o Polo Norte ganha gelo, como a Antártida embaixo. A forma vem do oceano Ártico (Natural Earth, domínio público, em `src/data/source/ne_10m_oceano_artico.json`) e fica branca. O rótulo de texto da 0.83.3 saiu.
+- Mapas: o Polo Norte ganha gelo, como a Antártida embaixo. A forma vem do oceano Ártico (Natural Earth, domínio público, em `data/fontes/ne_10m_oceano_artico.json`) e fica branca. O rótulo de texto da 0.83.3 saiu.
 - Mapas: o enquadramento do mundo e dos continentes inclui o polo; faixas de latitude vão até 90° N.
 
 ## 0.83.3 (2026-12-15)

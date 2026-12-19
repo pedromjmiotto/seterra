@@ -1,0 +1,1 @@
+SELECT ?c ?cLabel ?p ?pLabel ?alt WHERE { VALUES ?c { wd:Q15 wd:Q18 wd:Q46 wd:Q51 wd:Q48 wd:Q49 wd:Q538 } ?c wdt:P610 ?p . OPTIONAL { ?p wdt:P2044 ?alt } SERVICE wikibase:label { bd:serviceParam wikibase:language "pt,en". } }

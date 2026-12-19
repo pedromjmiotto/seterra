@@ -49,7 +49,7 @@ import type { Dificuldade, Enquadramento, Ponto } from './components/GeoMap'
 import { TEXTOS } from './textos'
 import { aplicarConfig, lerConfig, salvarConfig, type Config, type Tema } from './config'
 import { aliasesDe } from './data/aliases'
-import { IDIOMAS, TEXTOS as T, type Idioma } from './i18n/idiomas'
+import { IDIOMAS, NOMES_IDIOMAS, TEXTOS as T, type Idioma } from './i18n/idiomas'
 import pacote from '../package.json'
 import type { TipoPergunta, TipoSessao } from './game/perguntas'
 
@@ -347,7 +347,16 @@ function Jogo() {
             </section>
             <section className="ajustes-grupo">
               <h3>{T.grupoAparencia}</h3>
-              <Ajuste rotulo={T.idioma} valor={T.nomesIdiomas[config.idioma]} onClick={() => mudarConfig({ ...config, idioma: IDIOMAS[(IDIOMAS.indexOf(config.idioma) + 1) % IDIOMAS.length] })} />
+              <label className="ajuste">
+                <span className="ajuste-rotulo">{T.idioma}</span>
+                <select className="ajuste-valor" value={config.idioma} onChange={(e) => mudarConfig({ ...config, idioma: e.target.value as Idioma })}>
+                  {IDIOMAS.map((i) => (
+                    <option key={i} value={i}>
+                      {NOMES_IDIOMAS[i]}
+                    </option>
+                  ))}
+                </select>
+              </label>
               <Ajuste rotulo={TEXTOS.marcador} valor={TEXTOS.marcadores[config.marcador]} onClick={() => mudarConfig({ ...config, marcador: ({ pequeno: 'medio', medio: 'grande', grande: 'pequeno' } as const)[config.marcador] })} />
               <Ajuste rotulo={TEXTOS.vista} valor={TEXTOS.vistas[config.vista]} onClick={() => mudarConfig({ ...config, vista: ({ onu: 'controle', controle: 'idioma', idioma: 'onu' } as const)[config.vista] })} />
               <Ajuste rotulo={TEXTOS.tema} valor={nomeTema[config.tema]} onClick={() => mudarConfig({ ...config, tema: PROXIMO_TEMA[config.tema] })} />

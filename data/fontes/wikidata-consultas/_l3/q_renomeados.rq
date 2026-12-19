@@ -1,0 +1,1 @@
+SELECT ?c ?cLabel ?nomeAnt ?ini WHERE { ?c wdt:P31 wd:Q6256; wdt:P1448 ?nomeAnt . FILTER(LANG(?nomeAnt)="pt" || LANG(?nomeAnt)="") OPTIONAL { ?c wdt:P571 ?ini } SERVICE wikibase:label { bd:serviceParam wikibase:language "pt,en". } } LIMIT 500

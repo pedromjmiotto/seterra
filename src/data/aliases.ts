@@ -2,7 +2,7 @@ import OUTROS from './aliasesIdiomas.json'
 import type { Idioma } from '../i18n/idiomas'
 
 // Apelidos aceitos na resposta, apontando para o id do item (ISO alpha-2).
-// Cada um foi conferido na Wikipédia em português (scripts/conferir-aliases.mjs): cai no mesmo artigo do nome oficial.
+// Cada um foi conferido na Wikipédia em português (scripts/validacao/conferir-aliases.mjs): cai no mesmo artigo do nome oficial.
 const ALIASES_PT: Record<string, string> = {
   Holanda: 'NL',
   EUA: 'US',
@@ -36,7 +36,7 @@ const ALIASES_PT: Record<string, string> = {
 
 export const ALIASES = ALIASES_PT
 
-// Apelidos no idioma do jogo (en e es: scripts/conferir-aliases-idiomas.mjs).
+// Apelidos no idioma do jogo (en e es: scripts/validacao/conferir-aliases-idiomas.mjs).
 export function aliasesDe(idioma: Idioma): Record<string, string> {
-  return idioma === 'pt' ? ALIASES_PT : (OUTROS as Record<'en' | 'es', Record<string, string>>)[idioma]
+  return idioma === 'pt' ? ALIASES_PT : (OUTROS as Partial<Record<Idioma, Record<string, string>>>)[idioma] ?? {}
 }

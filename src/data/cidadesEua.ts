@@ -1,4 +1,4 @@
-// Cidades dos EUA geradas por scripts/build-cities.mjs (Census Bureau, domínio público), uma por estado.
+// Cidades dos EUA geradas por scripts/dados/build-cities.mjs (Census Bureau, domínio público), uma por estado.
 import type { Cidade } from './cidadesEua.tipos'
 
 export interface DadosEstado {

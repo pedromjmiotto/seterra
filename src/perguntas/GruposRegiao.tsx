@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-// Escolha de um dos 7 grupos de região para o treino de bandeiras e capitais (grupos em scripts/build-grupos-regiao.mjs).
+// Escolha de um dos 7 grupos de região para o treino de bandeiras e capitais (grupos em scripts/dados/build-grupos-regiao.mjs).
 import { CabecalhoTela } from '../components/Cabecalho'
 import GRUPO_DE from '../data/gruposRegiao.json'
 import { PAISES, type Pais } from '../data/paises'

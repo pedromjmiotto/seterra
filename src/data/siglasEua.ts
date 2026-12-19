@@ -1,5 +1,5 @@
 import { ESTADOS_EN } from './geo'
-import WIKIDATA_EUA from './source/us-states-wikidata.json'
+import WIKIDATA_EUA from './fontes/us-states-wikidata.json'
 
 // Modo digitar dos estados: a sigla (CA, NY) também vale. Vem do código ISO 3166-2 da fonte.
 export const SIGLAS_EUA: Record<string, string> = Object.fromEntries(

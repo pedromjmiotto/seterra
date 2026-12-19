@@ -1,5 +1,5 @@
 // Quizzes do jogo. Ids: código ISO 3166-1 alpha-2 para países (XK para Kosovo, código de uso comum sem ISO oficial) e FIPS de 2 dígitos para estados.
-// Listas geradas a partir de src/data/source/countries.json (mledoze/countries, ODbL) e de us-atlas; ver DATA_SOURCES.md.
+// Listas geradas a partir de src/data/fontes/countries.json (mledoze/countries, ODbL) e de us-atlas; ver DATA_SOURCES.md.
 export interface Quiz {
   id: string
   itens: string[]

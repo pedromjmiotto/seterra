@@ -1,0 +1,2308 @@
+{
+  "head" : {
+    "vars" : [ "iso", "ind" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "iso" : {
+        "type" : "literal",
+        "value" : "NL"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1815-03-16T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "NU"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1974-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "PS"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1988-11-15T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "FM"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1986-11-03T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "MH"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1986-10-21T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "KI"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1979-07-12T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "MN"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1992-02-12T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "FJ"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1970-10-10T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "VE"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1811-07-05T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "VE"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1845-03-30T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "SR"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1975-11-25T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "PY"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1811-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "GY"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1966-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "EC"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1840-02-16T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "CO"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1810-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "BO"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1825-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "CA"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1867-07-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "JP"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1947-05-03T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "NO"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "0900-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "NO"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1814-05-17T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "NO"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1905-06-07T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "NO"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1905-10-26T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "IE"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1937-12-29T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "HU"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1000-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1516-03-24T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1715-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1812-03-19T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1931-12-09T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "ES"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1978-12-29T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "US"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1784-05-12T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "BE"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1830-10-04T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "LU"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1815-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "FI"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1917-12-06T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "SE"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "0900-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "DK"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "0800-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "PL"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1918-11-11T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "LT"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1990-03-11T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "IT"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1946-06-18T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "CH"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1848-09-12T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "AT"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1918-11-12T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "GR"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1821-04-06T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "TR"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1923-10-29T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "PT"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1128-07-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "PT"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1139-08-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "PT"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1179-05-30T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "NL"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1795-01-19T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "NL"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1954-12-29T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "UY"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1825-08-25T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "EG"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1922-02-28T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "MX"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1810-09-16T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "KE"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1963-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "ET"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1995-08-21T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "GH"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1957-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "FR"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1792-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "GB"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1921-12-06T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "CN"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1949-10-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "BR"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1822-09-07T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "RU"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1263-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "DE"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1949-05-23T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "BY"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1991-08-25T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "IS"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1944-06-17T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "EE"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1918-02-24T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "LV"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1918-11-18T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "UA"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1991-08-24T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "CZ"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1993-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "SK"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1993-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "SI"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1991-06-25T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "MD"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1991-08-27T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "RO"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1330-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "BG"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1878-07-13T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "MK"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1991-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "AL"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1912-11-28T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "HR"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1991-06-25T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "BA"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1992-03-06T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "AZ"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1991-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "AD"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1278-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "AD"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1715-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "AD"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1993-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "CY"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1960-08-16T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "GE"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1991-12-25T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "KZ"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1991-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "MT"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1964-09-21T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "MC"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1297-01-15T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "ME"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2006-06-03T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "VA"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1929-02-11T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "SM"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "0301-09-04T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "CU"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1898-12-10T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "BZ"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1981-09-21T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "BB"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1623-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "ID"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1945-08-17T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "ZA"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1910-05-31T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "DZ"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1962-07-03T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "UZ"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1991-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "CL"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1810-09-18T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "SG"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1965-08-09T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "LI"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1806-07-12T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "BH"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1971-08-14T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "AM"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1991-09-23T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "RS"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2006-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "AU"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1901-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "AR"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1816-07-09T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "PE"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1821-07-28T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "KP"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1948-09-09T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "KH"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1953-11-09T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "TL"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1975-11-28T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "TD"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1960-08-11T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "NZ"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1907-09-26T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "IN"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1947-08-15T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "TV"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1978-10-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "TO"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1970-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "WS"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1962-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "SB"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1978-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "VU"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1980-07-30T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "PG"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1975-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "PW"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1994-10-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "NR"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1968-01-31T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "UG"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1962-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "RW"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1962-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "ST"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1975-07-12T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "SN"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1960-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "SC"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1976-06-29T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "SL"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1971-04-19T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "SO"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1960-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "SD"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1956-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "SZ"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1968-09-06T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "XK"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2008-02-17T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "AW"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1986-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "CW"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1954-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "SX"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2010-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "CK"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1965-08-04T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "TT"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1976-08-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "VC"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1979-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "LC"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1967-03-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "LC"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1979-02-22T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "KN"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1967-02-27T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "JM"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1962-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "GD"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1974-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "GT"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1821-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "BS"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1973-07-10T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "AG"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1981-11-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "HN"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1821-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "DM"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1978-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "DO"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1844-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "HT"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1804-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "SV"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1841-02-02T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "IR"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1979-04-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "IQ"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1932-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "CR"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1821-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "IL"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1948-05-14T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "PA"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1903-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "YE"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1990-05-22T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "JO"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1946-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "NI"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1821-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "KG"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1991-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "KW"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1991-02-26T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "LA"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1949-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "LB"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1943-11-22T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "MV"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1965-07-26T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "MV"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1968-11-11T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "MY"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1963-09-16T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "MM"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1948-01-04T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "NP"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2008-05-28T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "OM"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1970-07-23T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "PK"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1947-08-14T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "QA"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1870-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "SA"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1727-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "LK"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1972-05-22T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "SY"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1920-03-08T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "TJ"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1991-09-09T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "TH"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1238-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "TH"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1768-12-28T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "TM"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1991-10-27T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "AE"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1971-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "VN"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1976-07-02T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "KR"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1948-08-15T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "AF"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1709-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "AF"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1747-06-19T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "AF"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1823-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "AF"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1926-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "AF"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1973-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "AF"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1978-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "AF"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1992-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "AF"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1996-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "AF"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2002-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "AF"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2004-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "AF"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2021-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "BD"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1971-03-26T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "ML"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1960-09-22T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "AO"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1992-08-25T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "BT"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1949-08-08T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "BN"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1368-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "BN"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1888-09-17T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "BN"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1984-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "TZ"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1964-04-26T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "PH"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1946-07-04T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "CF"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1960-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "TG"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1960-04-27T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "TN"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1956-03-20T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "ZM"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1964-10-24T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "ZW"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1980-04-18T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "SS"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2011-07-09T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "BJ"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1960-08-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "BW"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1966-09-30T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "BF"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1960-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "BI"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1962-07-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "KM"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1975-07-06T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "CG"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1960-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "CD"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1960-06-30T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "DJ"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1977-06-23T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "GQ"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1968-10-12T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "ER"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1993-05-24T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "GA"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1960-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "GM"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1965-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "GN"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1958-10-02T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "GW"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1974-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "CI"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1960-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "CM"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1960-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "CV"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1975-07-05T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "LS"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1966-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "LR"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1822-01-07T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "LY"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1951-12-24T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "MG"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1960-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "MW"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1964-07-06T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "MR"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1960-11-28T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "MU"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1968-03-12T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "MA"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "0789-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "MZ"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1975-06-25T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "NA"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1990-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "NE"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1960-01-01T00:00:00Z"
+      }
+    }, {
+      "iso" : {
+        "type" : "literal",
+        "value" : "NG"
+      },
+      "ind" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1963-10-01T00:00:00Z"
+      }
+    } ]
+  }
+}

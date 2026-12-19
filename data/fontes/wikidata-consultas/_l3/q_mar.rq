@@ -1,0 +1,1 @@
+SELECT ?c ?cLabel ?m ?mLabel WHERE { ?c wdt:P31 wd:Q6256; wdt:P206 ?m . VALUES ?m { wd:Q4918 wd:Q5496 wd:Q6502 wd:Q7725 wd:Q6599 } SERVICE wikibase:label { bd:serviceParam wikibase:language "pt,en". } }

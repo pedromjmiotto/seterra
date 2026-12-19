@@ -1,0 +1,463 @@
+{
+  "head" : {
+    "vars" : [ "x", "pt" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "x" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q458"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "União Europeia"
+      }
+    }, {
+      "x" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1348"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Calcutá"
+      }
+    }, {
+      "x" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7174"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "democracia"
+      }
+    }, {
+      "x" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7269"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "monarquia"
+      }
+    }, {
+      "x" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7270"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "república"
+      }
+    }, {
+      "x" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7795"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Organização dos Países Exportadores de Petróleo"
+      }
+    }, {
+      "x" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11409"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "apartheid"
+      }
+    }, {
+      "x" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q41614"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "monarquia constitucional"
+      }
+    }, {
+      "x" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q43702"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "federação"
+      }
+    }, {
+      "x" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q44405"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "teocracia"
+      }
+    }, {
+      "x" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q48349"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "império"
+      }
+    }, {
+      "x" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q49890"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "semipresidencialismo"
+      }
+    }, {
+      "x" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q49892"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "presidencialismo"
+      }
+    }, {
+      "x" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q50686"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "unipartidarismo"
+      }
+    }, {
+      "x" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q166747"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "sistema parlamentarista"
+      }
+    }, {
+      "x" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q59281"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "governo provisório"
+      }
+    }, {
+      "x" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q179164"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Estado unitário"
+      }
+    }, {
+      "x" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q181800"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Juche"
+      }
+    }, {
+      "x" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q188759"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "democracia representativa"
+      }
+    }, {
+      "x" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q184558"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "monarquia absoluta"
+      }
+    }, {
+      "x" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q310988"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "democracia participativa"
+      }
+    }, {
+      "x" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q465613"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "república popular"
+      }
+    }, {
+      "x" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q189898"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "emirado"
+      }
+    }, {
+      "x" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q512187"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "república federal"
+      }
+    }, {
+      "x" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q584683"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "monarquia eletiva"
+      }
+    }, {
+      "x" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q672729"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "República islâmica"
+      }
+    }, {
+      "x" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q720477"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Sistema Westminster"
+      }
+    }, {
+      "x" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q842112"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Estado socialista"
+      }
+    }, {
+      "x" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q849242"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "monarquia hereditária"
+      }
+    }, {
+      "x" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q936648"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "diarquia"
+      }
+    }, {
+      "x" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1520223"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "república constitucional"
+      }
+    }, {
+      "x" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2523556"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "sistema diretorial"
+      }
+    }, {
+      "x" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3043547"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "democracia parlamentar"
+      }
+    }, {
+      "x" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3208952"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "monarquia federal"
+      }
+    }, {
+      "x" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3330103"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "monarquia parlamentarista"
+      }
+    }, {
+      "x" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4198907"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "república parlamentarista"
+      }
+    }, {
+      "x" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4204060"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Estado islâmico"
+      }
+    }, {
+      "x" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4446300"
+      }
+    }, {
+      "x" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5255892"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "república democrática"
+      }
+    }, {
+      "x" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5433328"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "ditadura familiar"
+      }
+    }, {
+      "x" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5440547"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "república federal parlamentarista"
+      }
+    }, {
+      "x" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q117405807"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "ditadura comunista"
+      }
+    }, {
+      "x" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q138567551"
+      }
+    }, {
+      "x" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12774933"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Papado"
+      }
+    }, {
+      "x" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q17023307"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Democracia Herrenvolk"
+      }
+    }, {
+      "x" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q20105434"
+      }
+    }, {
+      "x" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q25424534"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Junta militar"
+      }
+    } ]
+  }
+}

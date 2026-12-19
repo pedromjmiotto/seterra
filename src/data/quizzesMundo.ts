@@ -1,5 +1,5 @@
 // Quizzes do mundo, gerados de world.json: um por sub-região, um por continente e um com o mundo inteiro.
-// Centro de cada quiz vem de enquadramentos.json (scripts/build-mapa.mjs). Países sem forma usam ponto na capital.
+// Centro de cada quiz vem de enquadramentos.json (scripts/dados/build-mapa.mjs). Países sem forma usam ponto na capital.
 import mundo from './world.json'
 import enquadramentos from './enquadramentos.json'
 import semGeometria from './semGeometria.json'

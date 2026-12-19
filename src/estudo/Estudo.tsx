@@ -23,7 +23,8 @@ import { montarRodada, opcoesEscolha, type Pergunta } from '../game/perguntas'
 import { separarVencidos, fipsECidade } from '../game/revisao'
 import { desistir, concluido, iniciarDigitar, tentar, type EstadoDigitar } from '../game/typeMode'
 import { Perguntas } from '../perguntas/Perguntas'
-import { IDIOMA, TEXTOS } from '../textos'
+import { IDIOMA, TEXTOS, textoDe } from '../textos'
+import { campoDisputa } from '../components/NotasDisputa'
 
 type Etapa = 'identidades' | 'pistas' | 'curiosidades' | 'desafio'
 const ETAPAS: Etapa[] = ['identidades', 'pistas', 'curiosidades', 'desafio']
@@ -135,7 +136,7 @@ function Mapa({ sub, paises, regs, selecionado, onSelecionar }: { sub: SubEstudo
         onClique={onSelecionar}
         coordenadas
         posicao={posicao}
-        nomes={oceania ? ILHAS.map((i) => ({ lon: i.lon, lat: i.lat, nome: i[IDIOMA] })) : undefined}
+        nomes={oceania ? ILHAS.map((i) => ({ lon: i.lon, lat: i.lat, nome: textoDe(i) })) : undefined}
       />
       </div>
       <button type="button" onClick={pedirPosicao} disabled={!navigator.geolocation}>{TEXTOS.minhaPosicao}</button>
@@ -181,7 +182,7 @@ const nomeDe = (alpha2: string) => nomeDoPais(alpha2, PAISES.find((p) => p.alpha
 // Curiosidade escrita para o país; sem ela, o ponto mais alto (quando há na fonte).
 function curiosidadeDe(e: ItemEstudo): string {
   const pico = FICHAS[e.alpha2]?.pontoMaisAlto
-  return e.curiosidade || (pico ? TEXTOS.pontoMaisAlto(pico[IDIOMA], pico.alt.toLocaleString(IDIOMA)) : '')
+  return e.curiosidade || (pico ? TEXTOS.pontoMaisAlto(textoDe(pico), pico.alt.toLocaleString(IDIOMA)) : '')
 }
 
 // População, área, idiomas e vizinhos.
@@ -194,8 +195,8 @@ function Numeros({ alpha2 }: { alpha2: string }) {
     [TEXTOS.area, f.area ? `${f.area.toLocaleString(IDIOMA)} km²` : ''],
     [TEXTOS.idiomas, f.idiomas.map(([codigo, ingles]) => lingua.of(codigo) ?? ingles).join(', ')],
     [TEXTOS.vizinhos, f.vizinhos.map(nomeDe).join(', ')],
-    [TEXTOS.animalSimbolo, SIMBOLOS[alpha2]?.animal?.[IDIOMA] ?? ''],
-    [TEXTOS.pratoTipico, SIMBOLOS[alpha2]?.pratos?.map((p) => p[IDIOMA]).join(', ') ?? ''],
+    [TEXTOS.animalSimbolo, (SIMBOLOS[alpha2]?.animal ? textoDe(SIMBOLOS[alpha2].animal) : '')],
+    [TEXTOS.pratoTipico, SIMBOLOS[alpha2]?.pratos?.map((p) => textoDe(p)).join(', ') ?? ''],
   ]
   return (
     <dl className="ficha-numeros">
@@ -226,7 +227,7 @@ function Ficha({ pais, item, onFechar }: { pais: Pais; item: ItemEstudo; onFecha
         <p>{nomesCapitais(pais).join(', ') || TEXTOS.semCapital}</p>
         {DISPUTAS.filter((d) => d.paises.includes(pais.alpha2)).map((d) => (
           <p key={d.nome} className="ficha-disputa">
-            <strong>{IDIOMA === 'en' ? d.nomeEn : IDIOMA === 'es' ? d.nomeEs : d.nome}.</strong> {IDIOMA === 'en' ? d.notaEn : IDIOMA === 'es' ? d.notaEs : d.nota}
+            <strong>{campoDisputa(d, 'nome')}.</strong> {campoDisputa(d, 'nota')}
           </p>
         ))}
         <Numeros alpha2={pais.alpha2} />

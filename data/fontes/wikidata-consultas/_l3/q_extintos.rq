@@ -1,0 +1,1 @@
+SELECT ?c ?cLabel ?fim WHERE { ?c wdt:P31 wd:Q3624078; wdt:P576 ?fim . FILTER(YEAR(?fim) > 1900) SERVICE wikibase:label { bd:serviceParam wikibase:language "pt,en". } }

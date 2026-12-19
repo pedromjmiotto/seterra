@@ -1,0 +1,1 @@
+SELECT ?c ?cLabel ?fim ?ini WHERE { ?c wdt:P31/wdt:P279* wd:Q3024240; wdt:P576 ?fim . OPTIONAL { ?c wdt:P571 ?ini } SERVICE wikibase:label { bd:serviceParam wikibase:language "pt,en". } }

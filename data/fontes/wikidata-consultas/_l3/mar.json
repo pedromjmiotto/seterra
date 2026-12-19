@@ -1,0 +1,128 @@
+[
+ {
+  "m": "http://www.wikidata.org/entity/Q4918",
+  "c": "http://www.wikidata.org/entity/Q29",
+  "cLabel": "Espanha",
+  "mLabel": "Mar Mediterrâneo"
+ },
+ {
+  "m": "http://www.wikidata.org/entity/Q4918",
+  "c": "http://www.wikidata.org/entity/Q38",
+  "cLabel": "Itália",
+  "mLabel": "Mar Mediterrâneo"
+ },
+ {
+  "m": "http://www.wikidata.org/entity/Q4918",
+  "c": "http://www.wikidata.org/entity/Q41",
+  "cLabel": "Grécia",
+  "mLabel": "Mar Mediterrâneo"
+ },
+ {
+  "m": "http://www.wikidata.org/entity/Q4918",
+  "c": "http://www.wikidata.org/entity/Q43",
+  "cLabel": "Turquia",
+  "mLabel": "Mar Mediterrâneo"
+ },
+ {
+  "m": "http://www.wikidata.org/entity/Q4918",
+  "c": "http://www.wikidata.org/entity/Q801",
+  "cLabel": "Israel",
+  "mLabel": "Mar Mediterrâneo"
+ },
+ {
+  "m": "http://www.wikidata.org/entity/Q4918",
+  "c": "http://www.wikidata.org/entity/Q822",
+  "cLabel": "Líbano",
+  "mLabel": "Mar Mediterrâneo"
+ },
+ {
+  "m": "http://www.wikidata.org/entity/Q4918",
+  "c": "http://www.wikidata.org/entity/Q858",
+  "cLabel": "Síria",
+  "mLabel": "Mar Mediterrâneo"
+ },
+ {
+  "m": "http://www.wikidata.org/entity/Q4918",
+  "c": "http://www.wikidata.org/entity/Q79",
+  "cLabel": "Egito",
+  "mLabel": "Mar Mediterrâneo"
+ },
+ {
+  "m": "http://www.wikidata.org/entity/Q4918",
+  "c": "http://www.wikidata.org/entity/Q142",
+  "cLabel": "França",
+  "mLabel": "Mar Mediterrâneo"
+ },
+ {
+  "m": "http://www.wikidata.org/entity/Q4918",
+  "c": "http://www.wikidata.org/entity/Q262",
+  "cLabel": "Argélia",
+  "mLabel": "Mar Mediterrâneo"
+ },
+ {
+  "m": "http://www.wikidata.org/entity/Q4918",
+  "c": "http://www.wikidata.org/entity/Q948",
+  "cLabel": "Tunísia",
+  "mLabel": "Mar Mediterrâneo"
+ },
+ {
+  "m": "http://www.wikidata.org/entity/Q4918",
+  "c": "http://www.wikidata.org/entity/Q1016",
+  "cLabel": "Líbia",
+  "mLabel": "Mar Mediterrâneo"
+ },
+ {
+  "m": "http://www.wikidata.org/entity/Q4918",
+  "c": "http://www.wikidata.org/entity/Q1028",
+  "cLabel": "Marrocos",
+  "mLabel": "Mar Mediterrâneo"
+ },
+ {
+  "m": "http://www.wikidata.org/entity/Q4918",
+  "c": "http://www.wikidata.org/entity/Q219060",
+  "cLabel": "Estado da Palestina",
+  "mLabel": "Mar Mediterrâneo"
+ },
+ {
+  "m": "http://www.wikidata.org/entity/Q4918",
+  "c": "http://www.wikidata.org/entity/Q215",
+  "cLabel": "Eslovénia",
+  "mLabel": "Mar Mediterrâneo"
+ },
+ {
+  "m": "http://www.wikidata.org/entity/Q4918",
+  "c": "http://www.wikidata.org/entity/Q222",
+  "cLabel": "Albânia",
+  "mLabel": "Mar Mediterrâneo"
+ },
+ {
+  "m": "http://www.wikidata.org/entity/Q4918",
+  "c": "http://www.wikidata.org/entity/Q225",
+  "cLabel": "Bósnia e Herzegovina",
+  "mLabel": "Mar Mediterrâneo"
+ },
+ {
+  "m": "http://www.wikidata.org/entity/Q4918",
+  "c": "http://www.wikidata.org/entity/Q229",
+  "cLabel": "Chipre",
+  "mLabel": "Mar Mediterrâneo"
+ },
+ {
+  "m": "http://www.wikidata.org/entity/Q4918",
+  "c": "http://www.wikidata.org/entity/Q233",
+  "cLabel": "Malta",
+  "mLabel": "Mar Mediterrâneo"
+ },
+ {
+  "m": "http://www.wikidata.org/entity/Q4918",
+  "c": "http://www.wikidata.org/entity/Q235",
+  "cLabel": "Mónaco",
+  "mLabel": "Mar Mediterrâneo"
+ },
+ {
+  "m": "http://www.wikidata.org/entity/Q4918",
+  "c": "http://www.wikidata.org/entity/Q236",
+  "cLabel": "Montenegro",
+  "mLabel": "Mar Mediterrâneo"
+ }
+]

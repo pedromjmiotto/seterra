@@ -1,0 +1,1072 @@
+{
+  "head" : {
+    "vars" : [ "pais", "r", "pt", "en", "es", "bandeira" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "r" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1216"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Piamonte"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Piedmont"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Piemonte"
+      },
+      "pais" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q38"
+      },
+      "bandeira" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20Piedmont.svg"
+      }
+    }, {
+      "r" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1210"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Lombardía"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Lombardy"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Lombardia"
+      },
+      "pais" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q38"
+      },
+      "bandeira" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20Lombardy.svg"
+      }
+    }, {
+      "r" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q176"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Quebec"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Quebec"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Quebec"
+      },
+      "pais" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16"
+      },
+      "bandeira" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20Quebec.svg"
+      }
+    }, {
+      "r" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1222"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Valle de Aosta"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Aosta Valley"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Vale de Aosta"
+      },
+      "pais" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q38"
+      },
+      "bandeira" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20Valle%20d%27Aosta.svg"
+      }
+    }, {
+      "r" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1243"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Véneto"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Veneto"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Véneto"
+      },
+      "pais" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q38"
+      },
+      "bandeira" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20Veneto.svg"
+      }
+    }, {
+      "r" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1237"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Trentino-Alto Adigio/Südtirol"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Trentino-South Tyrol"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Trentino-Alto Ádige"
+      },
+      "pais" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q38"
+      },
+      "bandeira" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20Trentino-South%20Tyrol.svg"
+      }
+    }, {
+      "r" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1250"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Friul-Venecia Julia"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Friuli Venezia Giulia"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Friul-Veneza Júlia"
+      },
+      "pais" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q38"
+      },
+      "bandeira" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20Friuli-Venezia%20Giulia.svg"
+      }
+    }, {
+      "r" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1256"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Liguria"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Liguria"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Ligúria"
+      },
+      "pais" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q38"
+      },
+      "bandeira" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20Liguria.svg"
+      }
+    }, {
+      "r" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1279"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Marcas"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Marche"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Marcas"
+      },
+      "pais" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q38"
+      },
+      "bandeira" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20Marche.svg"
+      }
+    }, {
+      "r" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1282"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Lacio"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Lazio"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Lácio"
+      },
+      "pais" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q38"
+      },
+      "bandeira" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20Lazio.svg"
+      }
+    }, {
+      "r" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1284"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Abruzos"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Abruzzo"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Abruzos"
+      },
+      "pais" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q38"
+      },
+      "bandeira" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20Abruzzo.svg"
+      }
+    }, {
+      "r" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1280"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Umbría"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Umbria"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Úmbria"
+      },
+      "pais" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q38"
+      },
+      "bandeira" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20Umbria.svg"
+      }
+    }, {
+      "r" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1273"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Toscana"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Tuscany"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Toscana"
+      },
+      "pais" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q38"
+      },
+      "bandeira" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20Tuscany.svg"
+      }
+    }, {
+      "r" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1263"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Emilia-Romaña"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Emilia-Romagna"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Emília-Romanha"
+      },
+      "pais" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q38"
+      },
+      "bandeira" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20Emilia-Romagna%20%28de%20facto%29.svg"
+      }
+    }, {
+      "r" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1458"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Calabria"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Calabria"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Calábria"
+      },
+      "pais" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q38"
+      },
+      "bandeira" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20Calabria.svg"
+      }
+    }, {
+      "r" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1460"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Sicilia"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Sicily"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Sicília"
+      },
+      "pais" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q38"
+      },
+      "bandeira" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20Sicily%20%28revised%29.svg"
+      }
+    }, {
+      "r" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1443"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Molise"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Molise"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Molise"
+      },
+      "pais" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q38"
+      },
+      "bandeira" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20Molise.svg"
+      }
+    }, {
+      "r" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1452"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Basilicata"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Basilicata"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Basilicata"
+      },
+      "pais" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q38"
+      },
+      "bandeira" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20Basilicata.svg"
+      }
+    }, {
+      "r" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1951"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Alberta"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Alberta"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Alberta"
+      },
+      "pais" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16"
+      },
+      "bandeira" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20Alberta.svg"
+      }
+    }, {
+      "r" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1447"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Apulia"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Apulia"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Apúlia"
+      },
+      "pais" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q38"
+      },
+      "bandeira" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20Apulia.svg"
+      }
+    }, {
+      "r" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1438"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Campania"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Campania"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Campânia"
+      },
+      "pais" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q38"
+      },
+      "bandeira" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20Campania.svg"
+      }
+    }, {
+      "r" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1965"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Nuevo Brunswick"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "New Brunswick"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Novo Brunswick"
+      },
+      "pais" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16"
+      },
+      "bandeira" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20New%20Brunswick.svg"
+      }
+    }, {
+      "r" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1973"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Columbia Británica"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "British Columbia"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Colúmbia Britânica"
+      },
+      "pais" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16"
+      },
+      "bandeira" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20British%20Columbia.svg"
+      }
+    }, {
+      "r" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1462"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Cerdeña"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Sardinia"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Sardenha"
+      },
+      "pais" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q38"
+      },
+      "bandeira" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20Sardinia%2C%20Italy.svg"
+      }
+    }, {
+      "r" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1978"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Isla del Príncipe Eduardo"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Prince Edward Island"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Ilha do Príncipe Eduardo"
+      },
+      "pais" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16"
+      },
+      "bandeira" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20Prince%20Edward%20Island.svg"
+      }
+    }, {
+      "r" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1989"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Saskatchewan"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Saskatchewan"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Saskatchewan"
+      },
+      "pais" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16"
+      },
+      "bandeira" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20Saskatchewan.svg"
+      }
+    }, {
+      "r" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1952"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Nueva Escocia"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nova Scotia"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Nova Escócia"
+      },
+      "pais" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16"
+      },
+      "bandeira" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20Nova%20Scotia.svg"
+      }
+    }, {
+      "r" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1904"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Ontario"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ontario"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Ontário"
+      },
+      "pais" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16"
+      },
+      "bandeira" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20Ontario.svg"
+      }
+    }, {
+      "r" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1948"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Manitoba"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Manitoba"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Manitoba"
+      },
+      "pais" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16"
+      },
+      "bandeira" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20the%20Province%20of%20Manitoba.svg"
+      }
+    }, {
+      "r" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2007"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Territorios del Noroeste"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Northwest Territories"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Territórios do Noroeste"
+      },
+      "pais" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16"
+      },
+      "bandeira" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20the%20Northwest%20Territories.svg"
+      }
+    }, {
+      "r" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2003"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Terranova y Labrador"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Newfoundland and Labrador"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Terra Nova e Labrador"
+      },
+      "pais" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16"
+      },
+      "bandeira" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20Newfoundland%20and%20Labrador.svg"
+      }
+    }, {
+      "r" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2009"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Yukón"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Yukon"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Yukon"
+      },
+      "pais" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16"
+      },
+      "bandeira" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20Yukon.svg"
+      }
+    }, {
+      "r" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2023"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Nunavut"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nunavut"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Nunavut"
+      },
+      "pais" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16"
+      },
+      "bandeira" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20Nunavut.svg"
+      }
+    }, {
+      "r" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q615914"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Saguenay–Lac-Saint-Jean"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Saguenay–Lac-Saint-Jean"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Saguenay–Lac-Saint-Jean"
+      },
+      "pais" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16"
+      },
+      "bandeira" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20Saguenay-Lac-Saint-Jean.svg"
+      }
+    }, {
+      "r" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1231403"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "principado episcopal de Trento"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Prince-Bishopric of Trent"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Principado Episcopal de Trento"
+      },
+      "pais" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q38"
+      },
+      "bandeira" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20the%20Prince-Bishopric%20of%20Trent%20%281801-1802%29.svg"
+      }
+    }, {
+      "r" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1231403"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "principado episcopal de Trento"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Prince-Bishopric of Trent"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Principado Episcopal de Trento"
+      },
+      "pais" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q38"
+      },
+      "bandeira" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20the%20Prince-Bishopric%20of%20Trent.svg"
+      }
+    }, {
+      "r" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1231403"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "principado episcopal de Trento"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Prince-Bishopric of Trent"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Principado Episcopal de Trento"
+      },
+      "pais" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q38"
+      },
+      "bandeira" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20the%20Prince-Bishopric%20of%20Trent%20%281801-1802%29.svg"
+      }
+    }, {
+      "r" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1231403"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "principado episcopal de Trento"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Prince-Bishopric of Trent"
+      },
+      "pt" : {
+        "xml:lang" : "pt",
+        "type" : "literal",
+        "value" : "Principado Episcopal de Trento"
+      },
+      "pais" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q38"
+      },
+      "bandeira" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20the%20Prince-Bishopric%20of%20Trent.svg"
+      }
+    } ]
+  }
+}

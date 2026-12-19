@@ -1,11 +1,12 @@
 // TEMPORÁRIO: roteiro completo de desempenho só no quiz do mundo inteiro (zoom, arraste, cliques, combinações).
 // Ativado com ?bench na URL. Remover depois dos testes.
 import { useState } from 'react'
+import pacote from '../../package.json'
 import { ClickGame } from '../game/ClickGame'
 import { carregarPaises, type Item } from '../data/geo'
 import { QUIZ_MUNDO } from '../data/quizzesMundo'
 
-const VERSAO = '0.33.0'
+const VERSAO = pacote.version
 
 interface Resultado {
   cenario: string

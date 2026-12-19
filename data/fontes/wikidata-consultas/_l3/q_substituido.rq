@@ -1,0 +1,1 @@
+SELECT ?a ?aLabel ?b ?bLabel ?data WHERE { ?a wdt:P31 wd:Q3624078; p:P1366 ?st . ?st ps:P1366 ?b . OPTIONAL { ?st pq:P580 ?data } SERVICE wikibase:label { bd:serviceParam wikibase:language "pt,en". } }

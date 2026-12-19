@@ -34,3 +34,8 @@ release
 
 # Build do Electron
 dist-electron
+
+# Capturas de conferência e cache local
+capturas
+.vitest
+release-novo

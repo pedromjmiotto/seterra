@@ -1,0 +1,1 @@
+SELECT ?c ?cLabel WHERE { ?c wdt:P31 wd:Q6256 . SERVICE wikibase:label { bd:serviceParam wikibase:language "pt,en". } } LIMIT 1
