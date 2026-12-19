@@ -100,3 +100,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/index.css`.
 - **Verificação:** `npm run check` passou (42 arquivos de teste, 192 testes, build ok); confirmei na tela o seletor claro no tema claro e escuro no tema escuro. O servidor de teste que eu abri foi encerrado.
 - **Commit:** "Tema automático: controles nativos escuros só com o sistema escuro".
+
+### Rodada 10 — Ícones iguais nos quizzes de países da lista de Mapas
+- **O que mudou:** na lista de Mapas > Países, três quizzes (América do Norte e Central, América do Sul e Caribe, Europa) apareciam com o ícone de mapa dobrado, enquanto Mundo, África, Ásia e Oceania usavam o globo. Agora todos usam o globo. A tela da Europa já usava o globo no cabeçalho, então a lista estava inconsistente com ela.
+- **Por quê:** os ícones estavam ligados a nomes antigos de quiz (`europa`, `america`); os nomes atuais (`cont:Europa`, `grupo:norte-central`, `grupo:sul-caribe`) caíam no ícone padrão. A tela de estatísticas usa a mesma função e também fica certa.
+- **Como achei:** abri o app em tamanho de celular (375 pixels) no navegador do app e olhei as telas inicial, Modo treino e Mapas.
+- **Arquivos:** `src/components/icones.ts`.
+- **Verificação:** `npm run check` passou (42 arquivos de teste, 192 testes, build ok) e conferi na tela depois da mudança. O navegador voltou ao tamanho normal e o servidor de teste que eu abri foi encerrado.
+- **Commit:** "Ícone de globo nos quizzes de Europa e Américas".

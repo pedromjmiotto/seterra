@@ -9,6 +9,9 @@ const ICONES: Record<string, ReactNode> = {
   // Bandeira de estado dos EUA: foto da bandeira, porque o Windows não desenha o emoji de bandeira (mostra "US").
   'estados-eua': createElement('img', { src: bandeiraEua, alt: '', className: 'icone-bandeira' }),
   mundo: createElement(IconeInicio, { nome: 'globo' }),
+  'cont:Europa': createElement(IconeInicio, { nome: 'globo' }),
+  'grupo:norte-central': createElement(IconeInicio, { nome: 'globo' }),
+  'grupo:sul-caribe': createElement(IconeInicio, { nome: 'globo' }),
   'cont:África': createElement(IconeInicio, { nome: 'globo' }),
   'cont:Ásia': createElement(IconeInicio, { nome: 'globo' }),
   'cont:Oceania': createElement(IconeInicio, { nome: 'globo' }),
