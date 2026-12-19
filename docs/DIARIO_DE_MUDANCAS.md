@@ -303,3 +303,10 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** só `docs/DIARIO_DE_MUDANCAS.md`.
 - **Verificação:** sem mudança de código; o `npm run check` da rodada 33 passou.
 - **Commit:** "Diário: conferências da rodada 34".
+
+### Rodada 35 — Conferência sem mudança
+- **O que mudou:** nada. Procurei o tipo de quiz "capitalMaior", que apareceu vazio numa amostra. Ele não existe no código: o nome veio de uma lista de teste minha, então não é defeito.
+- **Por quê:** os defeitos fáceis de achar nos quizzes já foram corrigidos nas rodadas 28 a 33. O que sobra pede dado de fonte ou decisão do usuário (nomes de desertos, lagos e rios sem tradução, lista de moedas antigas, dicionários de mais idiomas).
+- **Arquivos:** só `docs/DIARIO_DE_MUDANCAS.md`.
+- **Verificação:** sem mudança de código.
+- **Commit:** "Diário: conferências da rodada 35".
