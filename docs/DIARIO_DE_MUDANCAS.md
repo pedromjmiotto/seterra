@@ -146,3 +146,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/extras/rodadas.test.ts`.
 - **Verificação:** `npm run check` passou.
 - **Commit:** "Teste: sem texto quebrado nas perguntas extras".
+
+### Rodada 16 — Quais quizzes extras ficam de fora do teste geral (só leitura)
+- **O que mudou:** nada no app. Só este registro.
+- **Por quê:** o teste da rodada 14 ignora quizzes que dão erro sem o mapa. Quis saber se algum erro escondia um defeito de verdade.
+- **Resultado:** 11 quizzes dão rodada vazia só porque dependem do mapa (Nomear no mapa, Rota, Ordem e os de fronteira/membros: UE, Mercosul, OPEP, Brasil, China, Rússia, Índia, Alemanha). Isso é esperado. Nenhum quiz dá erro de programa.
+- **Para olhar depois (não mexi):** três quizzes têm poucas perguntas por rodada, por terem lista curta de dados: Estreitos (3), Moedas antigas (3) e Países que mudaram de nome (5). Não é bug, mas a rodada acaba cedo; ampliar exige novos dados de fonte registrada.
+- **Arquivos:** `docs/DIARIO_DE_MUDANCAS.md`. Usei um teste temporário e apaguei em seguida.
+- **Verificação:** sem mudança de código, então não rodei o `npm run check` de novo (o da rodada 15 passou).
+- **Commit:** "Diário: conferências da rodada 16".
