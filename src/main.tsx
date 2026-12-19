@@ -29,8 +29,7 @@ import { aplicarConfig, lerConfig } from './config'
 import App from './App.tsx'
 import { TEXTOS } from './textos'
 
-// Medições (?bench e ?fps): só no servidor de desenvolvimento.
-const Benchmark = import.meta.env.DEV ? lazy(() => import('./dev/Benchmark').then((m) => ({ default: m.Benchmark }))) : null
+// Medição de FPS (?fps): só no servidor de desenvolvimento.
 const MedidorFps = import.meta.env.DEV ? lazy(() => import('./dev/MedidorFps').then((m) => ({ default: m.MedidorFps }))) : null
 const opcoes = new URLSearchParams(location.search)
 
@@ -40,7 +39,7 @@ aplicarConfig(lerConfig())
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <Suspense>
-      {Benchmark && opcoes.has('bench') ? <Benchmark /> : <App />}
+      <App />
       {MedidorFps && opcoes.has('fps') && <MedidorFps />}
     </Suspense>
   </StrictMode>,

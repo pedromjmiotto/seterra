@@ -35,3 +35,10 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `PROGRESS.md`, `docs/DIARIO_DE_MUDANCAS.md`.
 - **Verificação:** só texto mudou; `npm run check` rodado no fim da rodada.
 - **Commit:** "Registra no PROGRESS o trabalho de idiomas e a reorganização".
+
+### Rodada 2 — Remoção da página temporária de benchmark
+- **O que mudou:** apaguei `src/dev/Benchmark.tsx`, a página que rodava um roteiro de desempenho do mapa-múndi (aberta com `?bench`). O contador de FPS (`?fps`) continua.
+- **Por quê:** o próprio arquivo dizia "TEMPORÁRIO… remover depois dos testes", só funcionava no modo de desenvolvimento e ninguém mais usava. Menos código para manter.
+- **Arquivos:** `src/dev/Benchmark.tsx` (apagado), `src/main.tsx`.
+- **Verificação:** `npm run check` passou (40 arquivos de teste, 150 testes, build ok). O arquivo está no Git e pode ser recuperado se for preciso.
+- **Commit:** "Remove a página temporária de benchmark".
