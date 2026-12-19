@@ -42,3 +42,10 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/dev/Benchmark.tsx` (apagado), `src/main.tsx`.
 - **Verificação:** `npm run check` passou (40 arquivos de teste, 150 testes, build ok). O arquivo está no Git e pode ser recuperado se for preciso.
 - **Commit:** "Remove a página temporária de benchmark".
+
+### Rodada 3 — Limpeza de aviso no script de vulcões
+- **O que mudou:** tirei duas variáveis (`lat` e `lon`) que o script `build-vulcoes.mjs` declarava e nunca usava.
+- **Por quê:** eram os únicos avisos de lint que eram lixo de verdade. Os outros avisos (efeitos de React com lista de dependências curta, e arquivos que exportam mais que componentes) são intencionais e mudá-los poderia quebrar o jogo, então deixei como estão.
+- **Arquivos:** `scripts/dados/build-vulcoes.mjs`.
+- **Verificação:** `npm run check` passou (40 arquivos de teste, 150 testes, build ok).
+- **Commit:** "Tira variáveis sem uso do script de vulcões".

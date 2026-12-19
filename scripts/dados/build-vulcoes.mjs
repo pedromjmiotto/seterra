@@ -15,7 +15,7 @@ const sem = new Set()
 const saida = []
 for (const l of linhas) {
   const c = l.split(',')
-  const [, , nome, pais, , lat, lon, , , , , ultimo] = c
+  const [, , nome, pais, , , , , , , , ultimo] = c
   const codigo = porNome.get(pais) ?? MANUAL[pais]
   if (!codigo) { sem.add(pais); continue }
   saida.push({ id: c[1], nome, pais: codigo, ativo: Number(ultimo) >= 2025 })
