@@ -188,3 +188,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/i18n/en.ts`, `src/i18n/es.ts`.
 - **Verificação:** `npm run check` passou. Não vi na tela. As duas traduções novas foram escritas por mim e esperam sua revisão.
 - **Commit:** "Fonte das cidades traduzida em inglês e espanhol".
+
+### Rodada 21 — Teste permanente: frase longa não pode ficar em português em outro idioma
+- **O que mudou:** novo teste `src/i18n/copias.test.ts`. Em 17 idiomas (todos menos português e espanhol), nenhuma frase longa pode ser igual à do português. Nomes de fontes de dados (Natural Earth, Wikidata etc.) e links ficam de fora.
+- **Por quê:** nas rodadas 19 e 20 achei textos que ficaram em português no inglês e no espanhol. Com isso virando teste, o `npm run check` pega o próximo caso sozinho.
+- **Limite:** o espanhol fica de fora porque coincide de verdade com o português em frases curtas; ele continua conferido à mão. Frases curtas também não entram.
+- **Arquivos:** `src/i18n/copias.test.ts`.
+- **Verificação:** `npm run check` passou.
+- **Commit:** "Teste: frases longas não ficam em português em outros idiomas".
