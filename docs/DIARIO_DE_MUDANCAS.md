@@ -155,3 +155,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `docs/DIARIO_DE_MUDANCAS.md`. Usei um teste temporário e apaguei em seguida.
 - **Verificação:** sem mudança de código, então não rodei o `npm run check` de novo (o da rodada 15 passou).
 - **Commit:** "Diário: conferências da rodada 16".
+
+### Rodada 17 — Teste: toda pergunta traduzida cita o país
+- **O que mudou:** novo teste `src/i18n/perguntas.test.ts`. Para cada um dos 19 idiomas, ele chama cada pergunta com nome de país dos quizzes de países e confere que o nome aparece no texto.
+- **Por quê:** as traduções foram feitas em lote para 19 idiomas. Uma pergunta que esquecesse o nome do país ("Em que ano … se tornou independente?") seria um quiz impossível de entender, e ninguém notaria sem falar o idioma.
+- **Resultado:** nenhum defeito achado; as perguntas de todos os idiomas citam o país.
+- **Arquivos:** `src/i18n/perguntas.test.ts`.
+- **Verificação:** `npm run check` passou.
+- **Commit:** "Teste: perguntas traduzidas citam o país".
