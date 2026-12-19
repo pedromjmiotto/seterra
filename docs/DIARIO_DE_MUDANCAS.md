@@ -83,3 +83,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `docs/DIARIO_DE_MUDANCAS.md`.
 - **Verificação:** nenhuma mudança de código; o último `npm run check` (rodada 6) passou.
 - **Commit:** "Diário: conferências da rodada 7".
+
+### Rodada 8 — Quiz novo: "Ano de independência do país"
+- **O que mudou:** novo quiz em "Mais quizzes", grupo "Países e governo". A pergunta é "Em que ano {país} se tornou independente?", com quatro anos como opção. Usa os 156 países de `independencia.json` que têm data e nenhuma observação especial (países com datas ambíguas, como França, Portugal ou Hungria, ficam de fora de propósito). O nome do quiz e a pergunta foram escritos nos 19 idiomas do app.
+- **Por quê:** o arquivo de datas de independência (item 226) existia mas nenhum quiz o usava. É um quiz a mais sem precisar de dado novo.
+- **Arquivos:** `src/extras/Extras.tsx`, `src/i18n/*.ts` (19), `src/data/independencia.test.ts` (novo), `DATA_SOURCES.md`, `PROGRESS.md`.
+- **Verificação:** `npm run check` passou (42 arquivos de teste, 192 testes, build ok). O teste novo confere o formato e a faixa dos anos, e que o quiz tem pelo menos 100 países e 30 anos diferentes.
+- **Atenção:** as datas vêm do conhecimento do modelo (exceção que você autorizou em 2026-12-16) e continuam marcadas para sua revisão. As frases nos 16 idiomas novos foram escritas pelo modelo e precisam de revisão de falantes nativos. Não abri o app para ver o quiz na tela.
+- **Commit:** "Novo quiz: ano de independência do país".

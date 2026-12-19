@@ -308,6 +308,7 @@ data/fontes/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR de n
 
 ## Data de independência (2026-12-16, item 226)
 - `src/data/independencia.json` (gerado por `scripts/dados/build-independencia.mjs`): data de independência de cada um dos 198 países da lista. Conhecimento do modelo, autorizado pelo usuário em 2026-12-16 (CLAUDE.md). Sem arquivo de fonte.
+  - 2026-12-19: o quiz "Ano de independência do país" (aba Mais quizzes, grupo Países e governo) usa só os países desta lista que têm data e nenhuma observação. Continua marcado para revisão do usuário.
 - ⚠ Para revisão. Casos sem data consensual ficam vazios com nota: Palestina, Saara Ocidental, Taiwan, Tailândia, Japão, Etiópia (sem colonização).
 - Datas de criação e de reino (ex.: França 987, Espanha 1479, Andorra 1278) são as da nota, não de independência moderna.
 
