@@ -108,3 +108,10 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/icones.ts`.
 - **Verificação:** `npm run check` passou (42 arquivos de teste, 192 testes, build ok) e conferi na tela depois da mudança. O navegador voltou ao tamanho normal e o servidor de teste que eu abri foi encerrado.
 - **Commit:** "Ícone de globo nos quizzes de Europa e Américas".
+
+### Rodada 11 — Anos em ordem nos quizzes de ano
+- **O que mudou:** nos quizzes "Ano de criação do país" e "Ano de independência do país", as quatro opções agora aparecem em ordem cronológica (por exemplo 1948, 1960, 1964, 1991) em vez de embaralhadas.
+- **Por quê:** com anos, a ordem natural ajuda a comparar e a raciocinar ("foi antes ou depois da Segunda Guerra?"). Embaralhado, o jogador perde tempo só lendo.
+- **Arquivos:** `src/extras/Extras.tsx`.
+- **Verificação:** `npm run check` passou (42 arquivos de teste, 192 testes, build ok). Não conferi na tela desta vez; a mudança é uma ordenação simples e o tipo foi checado pelo build.
+- **Commit:** "Opções de ano em ordem cronológica".

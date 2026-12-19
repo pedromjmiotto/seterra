@@ -101,6 +101,9 @@ function quatro(certa: Opcao, todas: Opcao[], tambemCertas: Opcao[] = []): Opcao
   return embaralhar([certa, ...erradas])
 }
 
+// Opções de ano em ordem cronológica, mais fáceis de comparar do que embaralhadas.
+const emOrdemDeAno = (o: Opcao[]) => [...o].sort((x, y) => Number(x.id) - Number(y.id))
+
 // Lugares com forma no mapa: rios e relevo do projeto, e lagos, ilhas etc. do Natural Earth.
 const LUGARES = { rios: RIOS, montanhas: FISICA.montanhas, desertos: FISICA.desertos, mares: FISICA.mares, ...LUGARES_NE, ilhasGregas: ILHAS_GREGAS } as unknown as Record<string, { id: string; pt: string; en: string; es: string; geometry: Item['geometry'] }[]>
 
@@ -136,13 +139,13 @@ function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[] {
   if (tipo === 'anoCriacao') {
     const validos = validosQP.filter((p) => p.inicio && p.inicio >= 1800)
     const anos = validos.map((p) => ({ id: String(p.inicio), rotulo: String(p.inicio) }))
-    return embaralhar(validos).slice(0, RODADA).map((p) => ({ texto: Q.ano(nome(p.cca2)), opcoes: quatro({ id: String(p.inicio), rotulo: String(p.inicio) }, anos), certo: String(p.inicio) }))
+    return embaralhar(validos).slice(0, RODADA).map((p) => ({ texto: Q.ano(nome(p.cca2)), opcoes: emOrdemDeAno(quatro({ id: String(p.inicio), rotulo: String(p.inicio) }, anos)), certo: String(p.inicio) }))
   }
   // Data de independência (src/data/independencia.json, conhecimento do modelo, marcado para revisão). Só países sem observação.
   if (tipo === 'anoIndependencia') {
     const validos = Object.entries(INDEPENDENCIA).flatMap(([a, x]) => (x.data && !x.nota && POR_CODIGO.has(a) ? [{ a, ano: x.data.slice(0, 4) }] : []))
     const anos = validos.map((p) => ({ id: p.ano, rotulo: p.ano }))
-    return embaralhar(validos).slice(0, RODADA).map((p) => ({ texto: Q.anoInd(nome(p.a)), opcoes: quatro({ id: p.ano, rotulo: p.ano }, anos), certo: p.ano }))
+    return embaralhar(validos).slice(0, RODADA).map((p) => ({ texto: Q.anoInd(nome(p.a)), opcoes: emOrdemDeAno(quatro({ id: p.ano, rotulo: p.ano }, anos)), certo: p.ano }))
   }
   if (tipo === 'orgs') {
     const orgs = [{ id: 'ue', rotulo: Q.org.ue }, { id: 'mercosul', rotulo: Q.org.mercosul }, { id: 'opep', rotulo: Q.org.opep }]
