@@ -236,3 +236,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/build-lote3-memoria.mjs`, `src/data/lote3Memoria.json`, `DATA_SOURCES.md`.
 - **Verificação:** `npm run check` passou, incluindo o teste geral das rodadas. Só as três listas mudaram (conferi lista por lista). Não vi na tela.
 - **Commit:** "Mais perguntas em moedas antigas, nomes antigos e mudanças de nome".
+
+### Rodada 27 — Correção de um erro meu da rodada 26 (moedas antigas)
+- **O que mudou:** na rodada 26 eu tinha colocado 9 moedas antigas no quiz "Moeda antiga". Ao olhar uma rodada de perguntas montada, vi que a pergunta diz "Qual era a moeda de X **antes da mudança de nome**?". Isso serve para Zimbábue, Sri Lanka e Gana, mas fica errado para Alemanha, França, Itália, Espanha, Portugal, Países Baixos, Grécia e Irlanda, que passaram ao euro sem mudar de nome. Tirei essas oito. Ficou o Zaire (a República Democrática do Congo mudou de nome em 1997), e o quiz agora tem 4 moedas.
+- **Por quê:** pergunta com enunciado errado é pior do que rodada curta.
+- **Para olhar depois:** o quiz de moedas continua curto (4). Para crescer sem erro, a pergunta teria de mudar nos 19 idiomas (por exemplo "Qual era a moeda de X antes da atual?"). Não fiz agora porque é uma tradução em lote.
+- **Arquivos:** `scripts/dados/build-lote3-memoria.mjs`, `src/data/lote3Memoria.json`, `DATA_SOURCES.md`.
+- **Verificação:** `npm run check` passou. As listas de nomes antigos (13) e de mudança de nome (14) da rodada 26 ficaram como estavam; conferi uma rodada de cada e as perguntas fazem sentido.
+- **Commit:** "Moedas antigas: só países que mudaram de nome".

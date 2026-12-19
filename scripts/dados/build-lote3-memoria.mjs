@@ -22,9 +22,7 @@ const M = {
   ],
   moedas: [
     { iso: 'ZW', valor: 'Dólar rodesiano' }, { iso: 'LK', valor: 'Rúpia do Ceilão' }, { iso: 'GH', valor: 'Libra da Costa do Ouro' },
-    { iso: 'DE', valor: 'Marco alemão' }, { iso: 'FR', valor: 'Franco francês' }, { iso: 'IT', valor: 'Lira italiana' },
-    { iso: 'ES', valor: 'Peseta' }, { iso: 'PT', valor: 'Escudo português' }, { iso: 'NL', valor: 'Florim holandês' },
-    { iso: 'GR', valor: 'Dracma' }, { iso: 'IE', valor: 'Libra irlandesa' }, { iso: 'CD', valor: 'Zaire' },
+    { iso: 'CD', valor: 'Zaire' },
   ],
   nomesAntigos: [
     { iso: 'LK', valor: 'Ceilão' }, { iso: 'ZW', valor: 'Rodésia do Sul' }, { iso: 'MM', valor: 'Birmânia' },
