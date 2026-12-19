@@ -269,3 +269,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `docs/DIARIO_DE_MUDANCAS.md`.
 - **Verificação:** sem mudança de código; o `npm run check` da rodada 29 passou.
 - **Commit:** "Diário: conferências da rodada 30".
+
+### Rodada 31 — Quiz de ferrovias: palavra "ferrovia" repetida na pergunta
+- **O que mudou:** a pergunta do quiz de ferrovias saía como "Em que país fica a ferrovia **Ferrovia** Trans-iraniana?", porque muitos nomes de ferrovia já começam com "Ferrovia" e o modelo da pergunta também diz "ferrovia". Agora o código tira a palavra repetida do começo do nome: "Em que país fica a ferrovia Trans-iraniana?" (e "a ferrovia do Panamá", "a ferrovia de alta velocidade Pequim–Xangai"). Em `src/extras/Extras.tsx`.
+- **Como achei:** olhei perguntas reais de 12 quizzes montados (método da rodada 28). Os outros 11 estavam bem.
+- **Teste novo:** `src/extras/rodadas.test.ts` confere, em 20 rodadas, que a pergunta nunca repete "ferrovia ferrovia".
+- **Para olhar depois (não mexi):** alguns nomes de ferrovia vêm do Wikidata em inglês ("Darjeeling Himalayan Railway", "Belgrade–Bar railway") e continuam assim; o nome "Primeira Ferrovia Transcontinental" ainda repete a palavra no meio. Também vi, só para revisão sua, que o animal símbolo da Costa Rica aparece como "Cariacu" (nome pouco comum) e o de San Marino como "Águia".
+- **Arquivos:** `src/extras/Extras.tsx`, `src/extras/rodadas.test.ts`.
+- **Verificação:** `npm run check` passou (46 arquivos, 254 testes). Não vi na tela.
+- **Commit:** "Ferrovias: pergunta sem a palavra repetida".

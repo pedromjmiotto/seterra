@@ -206,7 +206,8 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
     const todas = Array.from(POR_CODIGO.keys()).filter((c) => tipo !== 'estreitos' || !semCosta.has(c)).map(pais)
     const lista = tipo === 'canalPais' ? LOTE3.canais : tipo === 'ferrovias' ? LOTE3.ferrovias : LOTE3.estreitos
     const texto = tipo === 'canalPais' ? T.quizPaises.canalPais : tipo === 'ferrovias' ? T.quizPaises.ferroviaPais : T.quizPaises.estreitoPais
-    return embaralhar(lista.filter((x) => POR_CODIGO.has(x.iso))).slice(0, RODADA).map((x) => ({ texto: texto(x.nome), opcoes: quatro(pais(x.iso), todas), certo: x.iso }))
+    // O modelo da pergunta já diz "ferrovia"; tira a palavra repetida no começo do nome ("Ferrovia Trans-iraniana").
+    return embaralhar(lista.filter((x) => POR_CODIGO.has(x.iso))).slice(0, RODADA).map((x) => ({ texto: texto(tipo === 'ferrovias' ? x.nome.replace(/^Ferrovia\s+/, '') : x.nome), opcoes: quatro(pais(x.iso), todas), certo: x.iso }))
   }
   if (tipo === 'pratoTipico' || tipo === 'animalSimbolo') {
     const chave = tipo === 'pratoTipico' ? 'prato' : 'animal'

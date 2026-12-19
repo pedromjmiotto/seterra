@@ -49,3 +49,9 @@ describe('quiz de estreitos', () => {
     for (const p of rodada) for (const o of p.opcoes) expect(semCosta.has(o.id), `${p.texto}: ${o.rotulo}`).toBe(false)
   })
 })
+
+describe('quiz de ferrovias', () => {
+  it('a pergunta não repete a palavra "ferrovia"', () => {
+    for (let i = 0; i < 20; i++) for (const p of montar('ferrovias', new Map())) expect(p.texto).not.toMatch(/ferrovia\s+ferrovia/i)
+  })
+})
