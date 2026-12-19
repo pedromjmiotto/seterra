@@ -17,6 +17,8 @@ describe('rodadas dos quizzes extras', () => {
         const ids = p.opcoes.map((o) => o.id)
         expect(ids, `${tipo}: ${p.texto}`).toContain(p.certo)
         expect(new Set(ids).size, `${tipo}: ${p.texto}`).toBe(ids.length)
+        // texto e rótulos não vazios e sem sobras de programação
+        for (const s of [p.texto, ...p.opcoes.map((o) => o.rotulo)]) expect(s, tipo).toMatch(/^(?!.*(undefined|NaN|\[object)).+$/)
       }
     }
     expect(verificados).toBeGreaterThanOrEqual(40)

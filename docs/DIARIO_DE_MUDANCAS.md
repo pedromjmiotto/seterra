@@ -138,3 +138,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/extras/rodadas.test.ts`, `src/extras/Extras.tsx`.
 - **Verificação:** a primeira tentativa falhou no `npm run check` (erro de tipo no teste, nada foi commitado); corrigi e o check passou. Nenhum problema de dados apareceu.
 - **Commit:** "Teste geral das rodadas dos quizzes extras".
+
+### Rodada 15 — Teste também pega texto quebrado nas perguntas
+- **O que mudou:** o teste geral das rodadas (`src/extras/rodadas.test.ts`) agora também confere que o texto da pergunta e o rótulo de cada opção não estão vazios e não contêm "undefined", "NaN" nem "[object".
+- **Por quê:** esses são os sinais típicos de um dado faltando ou de um texto mal montado, e apareceriam só para o jogador. Agora o `npm run check` avisa antes.
+- **Resultado:** nenhum problema encontrado nos quizzes verificados.
+- **Arquivos:** `src/extras/rodadas.test.ts`.
+- **Verificação:** `npm run check` passou.
+- **Commit:** "Teste: sem texto quebrado nas perguntas extras".
