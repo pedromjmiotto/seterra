@@ -107,7 +107,7 @@ const emOrdemDeAno = (o: Opcao[]) => [...o].sort((x, y) => Number(x.id) - Number
 // Lugares com forma no mapa: rios e relevo do projeto, e lagos, ilhas etc. do Natural Earth.
 const LUGARES = { rios: RIOS, montanhas: FISICA.montanhas, desertos: FISICA.desertos, mares: FISICA.mares, ...LUGARES_NE, ilhasGregas: ILHAS_GREGAS } as unknown as Record<string, { id: string; pt: string; en: string; es: string; geometry: Item['geometry'] }[]>
 
-function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[] {
+export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[] {
   const T = TEXTOS.extras
   if (tipo in LUGARES) {
     const itens = LUGARES[tipo].map((x) => ({ id: x.id, rotulo: textoDe(x), lugar: { type: 'Feature', id: x.id, properties: { name: textoDe(x) }, geometry: x.geometry } as unknown as Item }))

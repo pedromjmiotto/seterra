@@ -130,3 +130,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/data/independencia.test.ts`.
 - **Verificação:** `npm run check` passou (42 arquivos, 193 testes, build ok).
 - **Commit:** "Teste: datas de independência conhecidas".
+
+### Rodada 14 — Teste geral das rodadas dos quizzes extras
+- **O que mudou:** novo teste `src/extras/rodadas.test.ts`. Ele monta uma rodada de cada um dos quizzes extras e confere, em cada pergunta, que a resposta certa está entre as opções e que não há opções repetidas. Para isso a função `montar` em `src/extras/Extras.tsx` passou a ser exportada (nenhuma outra mudança no app).
+- **Por quê:** são 61 tipos de quiz e só alguns tinham teste. Um erro de dados que repetisse uma opção ou perdesse a resposta certa passaria despercebido. Agora o `npm run check` pega isso.
+- **Limite honesto:** os quizzes que precisam das formas do mapa (como "Nomear no mapa") não entram, porque o teste não carrega o mapa; ele exige que pelo menos 40 dos 61 sejam verificados, para não passar vazio.
+- **Arquivos:** `src/extras/rodadas.test.ts`, `src/extras/Extras.tsx`.
+- **Verificação:** a primeira tentativa falhou no `npm run check` (erro de tipo no teste, nada foi commitado); corrigi e o check passou. Nenhum problema de dados apareceu.
+- **Commit:** "Teste geral das rodadas dos quizzes extras".
