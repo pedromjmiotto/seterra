@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import QUIZ_PAISES from '../data/quizPaises.json'
 import { montar, TIPOS } from './Extras'
 
 // Verificação geral: toda rodada de todo quiz extra tem a resposta certa entre as opções, sem opções repetidas.
@@ -38,4 +39,13 @@ describe('quizzes de ano', () => {
       }
     })
   }
+})
+
+describe('quiz de estreitos', () => {
+  it('opções erradas só de países com costa', () => {
+    const rodada = montar('estreitos', new Map())
+    expect(rodada.length).toBeGreaterThan(0)
+    const semCosta = new Set(QUIZ_PAISES.filter((p) => p.semSaida).map((p) => p.cca2))
+    for (const p of rodada) for (const o of p.opcoes) expect(semCosta.has(o.id), `${p.texto}: ${o.rotulo}`).toBe(false)
+  })
 })

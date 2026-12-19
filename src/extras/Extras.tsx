@@ -201,7 +201,9 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
     return embaralhar(lista.filter((x) => POR_CODIGO.has(x.iso))).slice(0, RODADA).map((x) => ({ texto: texto(x.nome), opcoes: quatro(pais(x.iso), todas), certo: x.iso }))
   }
   if (tipo === 'canalPais' || tipo === 'ferrovias' || tipo === 'estreitos') {
-    const todas = Array.from(POR_CODIGO.keys()).map(pais)
+    // Estreito fica no mar: as opções erradas só vêm de países com costa (sem os sem saída para o mar, que seriam descartados de cara).
+    const semCosta = new Set(QUIZ_PAISES.filter((p) => p.semSaida).map((p) => p.cca2))
+    const todas = Array.from(POR_CODIGO.keys()).filter((c) => tipo !== 'estreitos' || !semCosta.has(c)).map(pais)
     const lista = tipo === 'canalPais' ? LOTE3.canais : tipo === 'ferrovias' ? LOTE3.ferrovias : LOTE3.estreitos
     const texto = tipo === 'canalPais' ? T.quizPaises.canalPais : tipo === 'ferrovias' ? T.quizPaises.ferroviaPais : T.quizPaises.estreitoPais
     return embaralhar(lista.filter((x) => POR_CODIGO.has(x.iso))).slice(0, RODADA).map((x) => ({ texto: texto(x.nome), opcoes: quatro(pais(x.iso), todas), certo: x.iso }))
