@@ -310,3 +310,10 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** só `docs/DIARIO_DE_MUDANCAS.md`.
 - **Verificação:** sem mudança de código.
 - **Commit:** "Diário: conferências da rodada 35".
+
+### Rodada 36 — Procura de pendências no código (sem mudança)
+- **O que mudou:** nada. Procurei marcas de "TODO", "FIXME" e "XXX" em `src/` (fora dos dicionários de idiomas) e não achei nenhuma. A árvore de trabalho está limpa.
+- **Por quê:** confirmar que não há trabalho esquecido no código antes de seguir.
+- **Arquivos:** só `docs/DIARIO_DE_MUDANCAS.md`.
+- **Verificação:** sem mudança de código.
+- **Commit:** "Diário: conferências da rodada 36".
