@@ -295,3 +295,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/i18n/pt.ts`, `es.ts`, `fr.ts`, `de.ts`, `it.ts`, `nl.ts`, `pl.ts`, `ro.ts`, `cs.ts`, `sv.ts`.
 - **Verificação:** `npm run check` passou (46 arquivos, 255 testes). Frases escritas por mim, sem revisão nativa. Não vi na tela.
 - **Commit:** "Pergunta de país sem saída para o mar sem dupla negação".
+
+### Rodada 34 — Conferi os nomes dos desertos "Erg" (sem mudança)
+- **O que mudou:** nada no código. Investiguei por que "Grande Erg Oriental" e "Grand Erg Ocidental" aparecem escritos de forma diferente no quiz de desertos.
+- **O que achei:** os nomes vêm direto dos rótulos do Wikidata em `src/data/fisica.json`, que mistura grafias ("Grand Erg Occidental", "Gran Erg Oriental", "Grande Erg Oriental"...). Não há script que gere esses nomes, e corrigir à mão seria alterar dado de fonte, o que a regra 1 do projeto proíbe.
+- **Para o usuário decidir:** autorizar uma lista de nomes em português revisada para desertos, marcada para revisão.
+- **Arquivos:** só `docs/DIARIO_DE_MUDANCAS.md`.
+- **Verificação:** sem mudança de código; o `npm run check` da rodada 33 passou.
+- **Commit:** "Diário: conferências da rodada 34".
