@@ -142,7 +142,7 @@ export const sv = {
       governo: (n: string) => `Vilket av dessa är ett statsskick i ${n}?`,
       ano: (n: string) => `Vilket år grundades ${n}?`,
       anoInd: (n: string) => `Vilket år fick ${n} sin självständighet?`,
-      semSaida: (n: string) => `Har ${n} ingen havskust?`,
+      semSaida: (n: string) => `Är ${n} ett land utan kust?`,
       membro: (n: string, o: string) => `Är ${n} medlem i ${o}?`,
       orgPergunta: 'Vilken av dessa organisationer tillhör landet?',
     },

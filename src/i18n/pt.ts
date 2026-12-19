@@ -142,7 +142,7 @@ export const pt = {
       governo: (n: string) => `Qual destas é uma forma de governo de ${n}?`,
       ano: (n: string) => `Em que ano ${n} foi criado?`,
       anoInd: (n: string) => `Em que ano ${n} se tornou independente?`,
-      semSaida: (n: string) => `${n} não tem saída para o mar?`,
+      semSaida: (n: string) => `${n} é um país sem saída para o mar?`,
       membro: (n: string, o: string) => `${n} é membro da ${o}?`,
       orgPergunta: "A qual destas organizações este país pertence?",
     },

@@ -142,7 +142,7 @@ export const es: Textos = {
       governo: (n: string) => `¿Cuál de estas es una forma de gobierno de ${n}?`,
       ano: (n: string) => `¿En qué año se creó ${n}?`,
       anoInd: (n: string) => `¿En qué año se independizó ${n}?`,
-      semSaida: (n: string) => `¿${n} no tiene salida al mar?`,
+      semSaida: (n: string) => `¿${n} es un país sin salida al mar?`,
       membro: (n: string, o: string) => `¿${n} es miembro de ${o}?`,
       orgPergunta: "¿A cuál de estas organizaciones pertenece este país?",
     },

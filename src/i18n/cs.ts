@@ -142,7 +142,7 @@ export const cs = {
       governo: (n: string) => `Která z těchto forem vlády platí v ${n}?`,
       ano: (n: string) => `V kterém roce vznikl ${n}?`,
       anoInd: (n: string) => `V jakém roce získal nezávislost stát ${n}?`,
-      semSaida: (n: string) => `Nemá ${n} přístup k moři?`,
+      semSaida: (n: string) => `Je ${n} vnitrozemský stát?`,
       membro: (n: string, o: string) => `Je ${n} členem: ${o}?`,
       orgPergunta: 'Do které z těchto organizací tato země patří?',
     },

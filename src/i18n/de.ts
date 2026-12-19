@@ -142,7 +142,7 @@ export const de = {
       governo: (n: string) => `Welche dieser Regierungsformen hat ${n}?`,
       ano: (n: string) => `In welchem Jahr wurde ${n} gegründet?`,
       anoInd: (n: string) => `In welchem Jahr wurde ${n} unabhängig?`,
-      semSaida: (n: string) => `Hat ${n} keinen Zugang zum Meer?`,
+      semSaida: (n: string) => `Ist ${n} ein Binnenstaat?`,
       membro: (n: string, o: string) => `Ist ${n} Mitglied ${o}?`,
       orgPergunta: 'Zu welcher dieser Organisationen gehört dieses Land?',
     },

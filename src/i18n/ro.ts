@@ -142,7 +142,7 @@ export const ro = {
       governo: (n: string) => `Care dintre acestea este o formă de guvernare a ${n}?`,
       ano: (n: string) => `În ce an a fost înființat ${n}?`,
       anoInd: (n: string) => `În ce an și-a câștigat independența ${n}?`,
-      semSaida: (n: string) => `${n} nu are ieșire la mare?`,
+      semSaida: (n: string) => `Este ${n} o țară fără ieșire la mare?`,
       membro: (n: string, o: string) => `${n} este membră ${o}?`,
       orgPergunta: 'Căreia dintre aceste organizații îi aparține această țară?',
     },

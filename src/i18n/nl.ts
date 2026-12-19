@@ -142,7 +142,7 @@ export const nl = {
       governo: (n: string) => `Welke hiervan is een staatsvorm van ${n}?`,
       ano: (n: string) => `In welk jaar is ${n} opgericht?`,
       anoInd: (n: string) => `In welk jaar werd ${n} onafhankelijk?`,
-      semSaida: (n: string) => `Heeft ${n} geen toegang tot de zee?`,
+      semSaida: (n: string) => `Is ${n} een land zonder zeekust?`,
       membro: (n: string, o: string) => `Is ${n} lid ${o}?`,
       orgPergunta: 'Bij welke van deze organisaties hoort dit land?',
     },

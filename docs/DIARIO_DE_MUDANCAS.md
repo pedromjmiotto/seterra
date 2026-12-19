@@ -287,3 +287,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/extras/Extras.tsx`, `src/extras/rodadas.test.ts`.
 - **Verificação:** `npm run check` passou (46 arquivos, 255 testes). Não vi na tela.
 - **Commit:** "Vulcões: opções só de países com vulcão".
+
+### Rodada 33 — Pergunta de "sem saída para o mar" sem dupla negação
+- **O que mudou:** a pergunta do quiz "Países sem saída para o mar" era "X não tem saída para o mar?" com Sim/Não. Quem respondia "Não" estava dizendo "tem saída", uma dupla negação que confunde. Reescrevi de forma direta em 10 idiomas: português ("X é um país sem saída para o mar?"), espanhol, francês, alemão, italiano, holandês, polonês, romeno, tcheco e sueco. O inglês já era direto ("Is X landlocked?").
+- **O que não muda:** a resposta certa continua a mesma ("Sim" quando o país não tem mar); só o enunciado ficou mais claro.
+- **Não fiz:** os outros oito idiomas (húngaro, indonésio, suaíli, hauçá, iorubá, azeri, uzbeque e filipino) continuam na forma antiga, porque não tenho certeza de uma frase direta e natural neles. Fica para revisão de falante nativo.
+- **Arquivos:** `src/i18n/pt.ts`, `es.ts`, `fr.ts`, `de.ts`, `it.ts`, `nl.ts`, `pl.ts`, `ro.ts`, `cs.ts`, `sv.ts`.
+- **Verificação:** `npm run check` passou (46 arquivos, 255 testes). Frases escritas por mim, sem revisão nativa. Não vi na tela.
+- **Commit:** "Pergunta de país sem saída para o mar sem dupla negação".
