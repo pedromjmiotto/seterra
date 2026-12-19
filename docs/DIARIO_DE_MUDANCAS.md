@@ -163,3 +163,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/i18n/perguntas.test.ts`.
 - **Verificação:** `npm run check` passou.
 - **Commit:** "Teste: perguntas traduzidas citam o país".
+
+### Rodada 18 — Teste: nomes de quiz únicos e não vazios em cada idioma
+- **O que mudou:** novo teste `src/i18n/titulos.test.ts`. Em cada um dos 19 idiomas, confere que os nomes dos quizzes extras no menu não estão vazios e que nenhum nome se repete.
+- **Por quê:** com tradução em lote, dois quizzes podiam acabar com o mesmo nome (por exemplo, duas formas de dizer "Rios"). No menu o jogador não saberia qual é qual.
+- **Resultado:** nenhum problema; todos os nomes são distintos em todos os idiomas.
+- **Arquivos:** `src/i18n/titulos.test.ts`.
+- **Verificação:** `npm run check` passou.
+- **Commit:** "Teste: nomes de quiz únicos em cada idioma".
