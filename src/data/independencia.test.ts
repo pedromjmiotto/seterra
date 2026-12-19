@@ -20,4 +20,9 @@ describe('independência dos países', () => {
     for (const x of limpos) expect(Number(x.data.slice(0, 4)), x.a).toBeGreaterThanOrEqual(1700) // datas muito antigas têm observação e ficam fora do quiz
     expect(new Set(limpos.map((x) => x.data.slice(0, 4))).size).toBeGreaterThanOrEqual(30)
   })
+
+  it('datas muito conhecidas estão certas', () => {
+    const conhecidas: Record<string, string> = { BR: '1822', US: '1776', IN: '1947', MX: '1821', AR: '1816', NG: '1960', KE: '1963', PK: '1947', UA: '1991', AO: '1975' }
+    for (const [a, ano] of Object.entries(conhecidas)) expect(INDEPENDENCIA[a as keyof typeof INDEPENDENCIA].data?.slice(0, 4), a).toBe(ano)
+  })
 })

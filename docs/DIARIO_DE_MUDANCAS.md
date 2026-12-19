@@ -123,3 +123,10 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `docs/DIARIO_DE_MUDANCAS.md`.
 - **Verificação:** só leitura; não mudei código, então não precisei rodar o `npm run check` de novo (o último, da rodada 11, passou).
 - **Commit:** "Diário: conferências da rodada 12".
+
+### Rodada 13 — Teste com datas de independência bem conhecidas
+- **O que mudou:** novo teste em `src/data/independencia.test.ts` que confere o ano de 10 países cuja data todo mundo sabe (Brasil 1822, EUA 1776, Índia 1947, México 1821, Argentina 1816, Nigéria 1960, Quênia 1963, Paquistão 1947, Ucrânia 1991, Angola 1975).
+- **Por quê:** os dados do quiz vêm do conhecimento do modelo e esperam revisão sua. Esse teste impede que uma edição futura estrague as datas mais óbvias sem ninguém notar. Conferi os dez valores antes: estão certos.
+- **Arquivos:** `src/data/independencia.test.ts`.
+- **Verificação:** `npm run check` passou (42 arquivos, 193 testes, build ok).
+- **Commit:** "Teste: datas de independência conhecidas".
