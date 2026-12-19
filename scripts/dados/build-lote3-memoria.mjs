@@ -22,16 +22,23 @@ const M = {
   ],
   moedas: [
     { iso: 'ZW', valor: 'Dólar rodesiano' }, { iso: 'LK', valor: 'Rúpia do Ceilão' }, { iso: 'GH', valor: 'Libra da Costa do Ouro' },
+    { iso: 'DE', valor: 'Marco alemão' }, { iso: 'FR', valor: 'Franco francês' }, { iso: 'IT', valor: 'Lira italiana' },
+    { iso: 'ES', valor: 'Peseta' }, { iso: 'PT', valor: 'Escudo português' }, { iso: 'NL', valor: 'Florim holandês' },
+    { iso: 'GR', valor: 'Dracma' }, { iso: 'IE', valor: 'Libra irlandesa' }, { iso: 'CD', valor: 'Zaire' },
   ],
   nomesAntigos: [
     { iso: 'LK', valor: 'Ceilão' }, { iso: 'ZW', valor: 'Rodésia do Sul' }, { iso: 'MM', valor: 'Birmânia' },
     { iso: 'TH', valor: 'Sião' }, { iso: 'IR', valor: 'Pérsia' }, { iso: 'GH', valor: 'Costa do Ouro' },
     { iso: 'ZM', valor: 'Rodésia do Norte' }, { iso: 'ET', valor: 'Abissínia' }, { iso: 'BF', valor: 'Alto Volta' },
+    { iso: 'CD', valor: 'Zaire' }, { iso: 'BJ', valor: 'Daomé' }, { iso: 'LS', valor: 'Basutolândia' }, { iso: 'BW', valor: 'Bechuanalândia' },
   ],
   mudouNome: [
     { antigo: 'Rodésia do Sul', atual: 'Zimbábue' }, { antigo: 'Birmânia', atual: 'Mianmar' },
     { antigo: 'Suazilândia', atual: 'Eswatini' }, { antigo: 'Macedônia', atual: 'Macedônia do Norte' },
     { antigo: 'Alto Volta', atual: 'Burkina Faso' },
+    { antigo: 'Ceilão', atual: 'Sri Lanka' }, { antigo: 'Pérsia', atual: 'Irã' }, { antigo: 'Sião', atual: 'Tailândia' },
+    { antigo: 'Costa do Ouro', atual: 'Gana' }, { antigo: 'Rodésia do Norte', atual: 'Zâmbia' }, { antigo: 'Daomé', atual: 'Benim' },
+    { antigo: 'Zaire', atual: 'República Democrática do Congo' }, { antigo: 'Basutolândia', atual: 'Lesoto' }, { antigo: 'Bechuanalândia', atual: 'Botsuana' },
   ],
   fronteirasMudaram: [
     { novo: 'Eslováquia', origem: 'Tchecoslováquia' }, { novo: 'Tchéquia', origem: 'Tchecoslováquia' },

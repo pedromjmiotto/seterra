@@ -224,3 +224,15 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/extras/rodadas.test.ts`.
 - **Verificação:** `npm run check` passou.
 - **Commit:** "Teste: opções dos quizzes de ano em ordem".
+
+### Rodada 26 — Quizzes de moedas antigas, nomes antigos e países que mudaram de nome ficaram maiores
+- **O que mudou:** em `scripts/dados/build-lote3-memoria.mjs` (e no `src/data/lote3Memoria.json` regenerado), as listas curtas ganharam fatos muito conhecidos:
+  - Moedas antigas: de 3 para 12 (marco alemão, franco francês, lira italiana, peseta, escudo português, florim holandês, dracma, libra irlandesa, zaire).
+  - Nomes antigos: de 9 para 13 (Zaire, Daomé, Basutolândia, Bechuanalândia).
+  - Países que mudaram de nome: de 5 para 14 (Ceilão, Pérsia, Sião, Costa do Ouro, Rodésia do Norte, Daomé, Zaire, Basutolândia, Bechuanalândia).
+- **Por quê:** a rodada 16 mostrou que esses três quizzes só tinham 3 a 5 perguntas, e a partida acabava cedo.
+- **Fonte:** conhecimento do modelo, permitido pela exceção do usuário de 2026-12-14 (itens 256, 257 e 258 do CLAUDE.md), registrado em `DATA_SOURCES.md` e marcado para revisão sua.
+- **Para olhar depois:** esses valores ficam em português dentro do dado, nos 19 idiomas (limite que já existia nas listas antigas).
+- **Arquivos:** `scripts/dados/build-lote3-memoria.mjs`, `src/data/lote3Memoria.json`, `DATA_SOURCES.md`.
+- **Verificação:** `npm run check` passou, incluindo o teste geral das rodadas. Só as três listas mudaram (conferi lista por lista). Não vi na tela.
+- **Commit:** "Mais perguntas em moedas antigas, nomes antigos e mudanças de nome".

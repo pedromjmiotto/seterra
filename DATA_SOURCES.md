@@ -293,7 +293,7 @@ data/fontes/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR de n
 
 ## Itens 253 a 260 do lote 3 (2026-12-14): conhecimento do modelo, para revisão
 - Exceção do usuário (2026-12-14, registrada no CLAUDE.md). Dados em `src/data/lote3Memoria.json`, gerados por `scripts/dados/build-lote3-memoria.mjs`. Nenhum arquivo de fonte.
-- 253 esportes nacionais (12), 254 instrumentos típicos (12), 255 danças típicas (8), 256 moedas antigas (3), 257 nomes antigos (9), 258 mudaram de nome nos últimos 50 anos (5), 259 países que surgiram de outro após 1990 (9), 260 países extintos (7).
+- 253 esportes nacionais (12), 254 instrumentos típicos (12), 255 danças típicas (8), 256 moedas antigas (12), 257 nomes antigos (13), 258 mudaram de nome (14; 2026-12-19: listas ampliadas com fatos muito conhecidos, ex. Zaire, Ceilão, Pérsia, Sião, Costa do Ouro, marco alemão, peseta, lira), 259 países que surgiram de outro após 1990 (9), 260 países extintos (7).
 - ⚠ Todos para revisão. Os esportes e as danças nacionais são de conhecimento geral, mas alguns países têm mais de um esporte ou dança.
 
 ## Estreitos famosos (2026-12-14, item 276)
