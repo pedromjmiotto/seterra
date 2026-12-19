@@ -17,3 +17,21 @@ describe('nomes dos quizzes extras no menu', () => {
     })
   }
 })
+
+// Português, inglês e espanhol são escritos à mão e já saíram trocados entre si (capitais e bandeiras de regiões).
+describe('nomes dos quizzes não são cópia de outro idioma', () => {
+  it('o inglês não repete o português nem o espanhol (pt e es podem coincidir de verdade)', () => {
+    const nomes = (i: 'pt' | 'en' | 'es') => {
+      definirIdioma(i)
+      return { ...TEXTOS.extras.tipos } as Record<string, string>
+    }
+    const pt = nomes('pt')
+    const en = nomes('en')
+    const es = nomes('es')
+    definirIdioma('pt')
+    for (const k of Object.keys(pt).filter((x) => pt[x].includes(' '))) { // palavras soltas ("Idiomas") podem coincidir de verdade
+      expect(en[k], `en=pt em ${k}`).not.toBe(pt[k])
+      expect(es[k], `es=en em ${k}`).not.toBe(en[k])
+    }
+  })
+})

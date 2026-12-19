@@ -171,3 +171,13 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/i18n/titulos.test.ts`.
 - **Verificação:** `npm run check` passou.
 - **Commit:** "Teste: nomes de quiz únicos em cada idioma".
+
+### Rodada 19 — Bug: nomes de 6 quizzes saíam no idioma errado (português, inglês e espanhol)
+- **O que mudou:** em `src/i18n/pt.ts`, `en.ts` e `es.ts`, seis nomes de quiz estavam trocados: Capitais de províncias do Canadá, de estados australianos, de regiões da Rússia e de províncias da Argentina, e Bandeiras de províncias do Canadá e de regiões da Itália. Quem usava o app em português via esses seis em **espanhol**; quem usava em inglês ou em espanhol via em **português**. Agora cada idioma mostra o seu (o inglês ganhou tradução nova, por exemplo "Capitals of Canadian provinces").
+- **Como achei:** comparei os nomes de quiz do inglês com os dos outros idiomas e vi seis iguais ao espanhol.
+- **Por quê importa:** é a primeira coisa que a pessoa lê no menu, e o idioma principal do app (português) estava errado nesses seis.
+- **Teste novo:** `src/i18n/titulos.test.ts` agora garante que o nome em inglês nunca repete o do português nem o do espanhol (nomes de uma palavra só ficam de fora, porque podem coincidir de verdade).
+- **Arquivos:** `src/i18n/pt.ts`, `src/i18n/en.ts`, `src/i18n/es.ts`, `src/i18n/titulos.test.ts`.
+- **Verificação:** `npm run check` passou. Não vi na tela; a conferência foi pelos textos e pelo teste.
+- **Para revisão sua:** as seis traduções em inglês foram escritas por mim.
+- **Commit:** "Corrige nomes de 6 quizzes trocados entre pt, en e es".
