@@ -55,7 +55,7 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Por quê:** o nome vem do Natural Earth já com o erro, e no modo digitar quem escreve com um espaço só não acertaria.
 - **Arquivos:** `scripts/dados/build-lugares.mjs`, `src/data/lugares.json`.
 - **Verificação:** comparei o arquivo novo com o anterior e só esse nome mudou; `npm run check` passou (40 arquivos de teste, 150 testes, build ok).
-- **Para olhar depois (não mexi):** há lagos e cordilheiras com o mesmo nome em lugares diferentes (por exemplo "Grand Lake", "Serra Nevada", "Cordilheira Ocidental"). Em quizzes de digitar isso pode confundir; vale decidir se eles devem ter o país no nome ou sair do quiz.
+- **Nomes repetidos (resolvido na rodada 7):** lagos e cordilheiras com o mesmo nome em lugares diferentes não geram problema no quiz; ver a rodada 7.
 - **Commit:** "Limpa espaços repetidos nos nomes de lugares".
 
 ### Rodada 5 — Conferência dos dicionários de idiomas e "animal nacional" em espanhol
@@ -73,3 +73,13 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Verificação:** o teste passa nos 40 arquivos de dados e o `npm run check` completo passou (41 arquivos de teste, 190 testes, build ok).
 - **Tropeço desta rodada:** a primeira versão do teste usava `node:fs`, e o build recusou porque o app não tem os tipos do Node. Eu commitei sem olhar o resultado final do check, então esse commit saiu com o build quebrado. Corrigi logo em seguida trocando por `import.meta.glob` do Vite, e passei a olhar o código de saída do check antes de commitar.
 - **Commits:** "Teste: nomes dos dados sem espaço duplo" (com o build quebrado) e "Teste de nomes: lê os JSON pelo Vite" (corrige).
+
+### Rodada 7 — Conferência de três pontos, sem mudar código
+- **O que mudou:** nada no código. Conferi três coisas e anotei o resultado.
+  1. **Idioma da página:** o app já atualiza o atributo `lang` do HTML a cada troca de idioma (`src/config.ts`). Isso ajuda leitores de tela e a escolha certa da fonte. Está certo.
+  2. **Nomes repetidos em lagos e cordilheiras:** a função que sorteia as quatro opções (`quatro`, em `src/extras/Extras.tsx`) já tira das opções erradas qualquer lugar com o mesmo nome da resposta certa. Então "Grand Lake" ou "Serra Nevada" nunca aparecem duas vezes na mesma pergunta. Não precisa de correção.
+  3. **Peso das fontes:** as fontes para escritas ainda sem idioma no jogo (árabe, hebraico, indianas, tailandesa, chinesa, japonesa, coreana etc.) somam cerca de 8,7 MB e entram no pacote que o app guarda para funcionar sem internet. Hoje ninguém consegue escolher esses idiomas, então é peso sem uso por enquanto. Não removi, porque foi pedido instalar essas fontes para quando os idiomas chegarem. Se esses idiomas demorarem, vale tirar.
+- **Por quê:** evitar "consertar" o que já funciona e deixar registrado o que foi checado.
+- **Arquivos:** `docs/DIARIO_DE_MUDANCAS.md`.
+- **Verificação:** nenhuma mudança de código; o último `npm run check` (rodada 6) passou.
+- **Commit:** "Diário: conferências da rodada 7".
