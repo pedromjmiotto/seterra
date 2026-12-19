@@ -57,3 +57,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Verificação:** comparei o arquivo novo com o anterior e só esse nome mudou; `npm run check` passou (40 arquivos de teste, 150 testes, build ok).
 - **Para olhar depois (não mexi):** há lagos e cordilheiras com o mesmo nome em lugares diferentes (por exemplo "Grand Lake", "Serra Nevada", "Cordilheira Ocidental"). Em quizzes de digitar isso pode confundir; vale decidir se eles devem ter o país no nome ou sair do quiz.
 - **Commit:** "Limpa espaços repetidos nos nomes de lugares".
+
+### Rodada 5 — Conferência dos dicionários de idiomas e "animal nacional" em espanhol
+- **O que mudou:** conferi os 18 dicionários (os 16 novos, mais en e es) contra o português: nenhum texto ficou vazio e nenhum dos 16 novos ficou igual ao português. Em espanhol, "Animal símbolo" (jeito português de dizer) virou "Animal nacional", e a pergunta ficou "¿Cuál es el animal nacional de …?".
+- **Por quê:** o texto antigo era compreensível, mas soava como português; "animal nacional" é o termo natural em espanhol.
+- **Arquivos:** `src/i18n/es.ts`.
+- **Verificação:** `npm run check` passou (40 arquivos de teste, 150 testes, build ok).
+- **Limite da conferência:** ela só mostra texto não traduzido ou vazio; não mede se a tradução está boa. Isso ainda precisa de falantes nativos.
+- **Commit:** "Espanhol: animal nacional no lugar de animal símbolo".
