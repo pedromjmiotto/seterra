@@ -70,5 +70,6 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **O que mudou:** novo teste `src/data/nomesLimpos.test.ts`. Ele abre todos os arquivos JSON de dados e falha se algum nome (`pt`, `en` ou `es`) tiver espaço duplo ou espaço no começo ou no fim.
 - **Por quê:** o erro "Lago de  Erepecu" (rodada 4) veio de uma fonte aberta. Sem o teste, ele poderia voltar na próxima vez que um script de dados for rodado de novo.
 - **Arquivos:** `src/data/nomesLimpos.test.ts` (novo).
-- **Verificação:** o teste passa nos 40 arquivos de dados; `npm run check` completo registrado abaixo na linha de commit.
-- **Commit:** "Teste: nomes dos dados sem espaço duplo".
+- **Verificação:** o teste passa nos 40 arquivos de dados e o `npm run check` completo passou (41 arquivos de teste, 190 testes, build ok).
+- **Tropeço desta rodada:** a primeira versão do teste usava `node:fs`, e o build recusou porque o app não tem os tipos do Node. Eu commitei sem olhar o resultado final do check, então esse commit saiu com o build quebrado. Corrigi logo em seguida trocando por `import.meta.glob` do Vite, e passei a olhar o código de saída do check antes de commitar.
+- **Commits:** "Teste: nomes dos dados sem espaço duplo" (com o build quebrado) e "Teste de nomes: lê os JSON pelo Vite" (corrige).

@@ -1,10 +1,9 @@
-import { readdirSync, readFileSync } from 'node:fs'
-import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 // Nomes vêm de fontes abertas (Natural Earth, Wikidata) e às vezes trazem espaço duplo ou sobrando.
 // No modo digitar, quem escreve com um espaço só não acertaria.
 const NOMES = new Set(['pt', 'en', 'es'])
+const ARQUIVOS = import.meta.glob<string>('./*.json', { query: '?raw', import: 'default', eager: true })
 
 function achar(no: unknown, caminho: string, ruins: string[]) {
   if (Array.isArray(no)) no.forEach((x, i) => achar(x, `${caminho}[${i}]`, ruins))
@@ -17,17 +16,14 @@ function achar(no: unknown, caminho: string, ruins: string[]) {
 }
 
 describe('nomes nos dados', () => {
-  const pasta = join(process.cwd(), 'src', 'data')
-  const arquivos = readdirSync(pasta).filter((n) => n.endsWith('.json'))
-
   it('há arquivos de dados para conferir', () => {
-    expect(arquivos.length).toBeGreaterThan(10)
+    expect(Object.keys(ARQUIVOS).length).toBeGreaterThan(10)
   })
 
-  for (const arq of arquivos) {
+  for (const [arq, texto] of Object.entries(ARQUIVOS)) {
     it(`${arq}: nomes sem espaço duplo ou sobrando`, () => {
       const ruins: string[] = []
-      achar(JSON.parse(readFileSync(join(pasta, arq), 'utf8')), '', ruins)
+      achar(JSON.parse(texto), '', ruins)
       expect(ruins.slice(0, 5)).toEqual([])
     })
   }
