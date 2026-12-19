@@ -10,7 +10,8 @@ const marinhas = ler('ne_50m_geography_marine_polys')
 const reg = (f) => f.properties.FEATURECLA
 // Duas casas decimais (~1 km): o mini mapa não precisa de mais, e o arquivo fica pequeno.
 const arredonda = (g) => JSON.parse(JSON.stringify(g), (k, v) => (typeof v === 'number' ? +v.toFixed(2) : v))
-const nomes = (p, base) => ({ pt: p[`NAME_PT`] ?? base, en: p.NAME_EN ?? base, es: p.NAME_ES ?? base })
+const lim = (s) => (typeof s === 'string' ? s.replace(/\s+/g, ' ').trim() : s)
+const nomes = (p, base) => ({ pt: lim(p[`NAME_PT`] ?? base), en: lim(p.NAME_EN ?? base), es: lim(p.NAME_ES ?? base) })
 const item = (id, f, base) => ({ id, ...nomes(f.properties, base), geometry: arredonda(f.geometry) })
 const ilhas = (sub) => regioes.filter((f) => /Island/.test(reg(f)) && reg(f) !== 'Island group' && sub.test(f.properties.SUBREGION ?? ''))
 

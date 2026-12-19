@@ -49,3 +49,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/build-vulcoes.mjs`.
 - **Verificação:** `npm run check` passou (40 arquivos de teste, 150 testes, build ok).
 - **Commit:** "Tira variáveis sem uso do script de vulcões".
+
+### Rodada 4 — Auditoria dos dados dos quizzes e correção de um nome de lago
+- **O que mudou:** rodei uma auditoria em todos os arquivos de dados dos quizzes (nomes vazios, repetidos, com espaços sobrando, sem tradução). O único erro real era o lago "Lago de  Erepecu", com dois espaços no nome. O script `build-lugares.mjs` agora limpa espaços repetidos nos nomes (pt, en e es) e o `lugares.json` foi gerado de novo; só esse nome mudou.
+- **Por quê:** o nome vem do Natural Earth já com o erro, e no modo digitar quem escreve com um espaço só não acertaria.
+- **Arquivos:** `scripts/dados/build-lugares.mjs`, `src/data/lugares.json`.
+- **Verificação:** comparei o arquivo novo com o anterior e só esse nome mudou; `npm run check` passou (40 arquivos de teste, 150 testes, build ok).
+- **Para olhar depois (não mexi):** há lagos e cordilheiras com o mesmo nome em lugares diferentes (por exemplo "Grand Lake", "Serra Nevada", "Cordilheira Ocidental"). Em quizzes de digitar isso pode confundir; vale decidir se eles devem ter o país no nome ou sair do quiz.
+- **Commit:** "Limpa espaços repetidos nos nomes de lugares".
