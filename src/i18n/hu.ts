@@ -142,7 +142,7 @@ export const hu = {
       governo: (n: string) => `Melyik ez a kormányzati forma ${n} területén?`,
       ano: (n: string) => `Melyik évben alapult ${n}?`,
       anoInd: (n: string) => `Melyik évben lett független ${n}?`,
-      semSaida: (n: string) => `${n} nem rendelkezik tengerparttal?`,
+      semSaida: (n: string) => `${n} tengerparttal nem rendelkező ország?`,
       membro: (n: string, o: string) => `${n} tagja ennek: ${o}?`,
       orgPergunta: 'Melyik szervezethez tartozik ez az ország?',
     },

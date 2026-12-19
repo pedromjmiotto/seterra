@@ -142,7 +142,7 @@ export const az = {
       governo: (n: string) => `Bunlardan hansı ${n} ölkəsinin idarəetmə formasıdır?`,
       ano: (n: string) => `${n} hansı ildə yaradılıb?`,
       anoInd: (n: string) => `${n} hansı ildə müstəqillik əldə edib?`,
-      semSaida: (n: string) => `${n} dənizə çıxışı yoxdur?`,
+      semSaida: (n: string) => `${n} dənizə çıxışı olmayan ölkədir?`,
       membro: (n: string, o: string) => `${n} ${o} üzvüdür?`,
       orgPergunta: 'Bu ölkə bunlardan hansı təşkilata aiddir?',
     },

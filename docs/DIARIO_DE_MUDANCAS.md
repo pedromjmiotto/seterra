@@ -317,3 +317,10 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** só `docs/DIARIO_DE_MUDANCAS.md`.
 - **Verificação:** sem mudança de código.
 - **Commit:** "Diário: conferências da rodada 36".
+
+### Rodada 37 — Pergunta de "sem saída para o mar" direta em mais 5 idiomas
+- **O que mudou:** continuação da rodada 33. Reescrevi a pergunta sem dupla negação em húngaro, indonésio, azeri, uzbeque e filipino ("Apakah X negara tanpa akses ke laut?" etc.). Ficam na forma antiga só suaíli, hauçá e iorubá.
+- **Por quê:** "X não tem saída para o mar?" com Sim/Não confunde; a forma direta evita erro de resposta.
+- **Arquivos:** `src/i18n/hu.ts`, `id.ts`, `az.ts`, `uz.ts`, `fil.ts`.
+- **Verificação:** `npm run check` passou. Frases escritas por mim, sem revisão nativa.
+- **Commit:** "Sem saída para o mar: pergunta direta em mais 5 idiomas".

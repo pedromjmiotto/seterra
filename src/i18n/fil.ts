@@ -142,7 +142,7 @@ export const fil = {
       governo: (n: string) => `Alin dito ang anyo ng pamahalaan ng ${n}?`,
       ano: (n: string) => `Anong taon itinatag ang ${n}?`,
       anoInd: (n: string) => `Anong taon naging malaya ang ${n}?`,
-      semSaida: (n: string) => `Walang baybayin ba ang ${n}?`,
+      semSaida: (n: string) => `Ang ${n} ba ay bansang walang daan patungong dagat?`,
       membro: (n: string, o: string) => `Miyembro ba ng ${o} ang ${n}?`,
       orgPergunta: 'Kabilang ang bansang ito sa alin sa mga organisasyong ito?',
     },

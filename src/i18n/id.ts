@@ -142,7 +142,7 @@ export const id = {
       governo: (n: string) => `Manakah bentuk pemerintahan ${n}?`,
       ano: (n: string) => `Pada tahun berapa ${n} didirikan?`,
       anoInd: (n: string) => `Pada tahun berapa ${n} merdeka?`,
-      semSaida: (n: string) => `Apakah ${n} tidak memiliki laut?`,
+      semSaida: (n: string) => `Apakah ${n} negara tanpa akses ke laut?`,
       membro: (n: string, o: string) => `Apakah ${n} anggota ${o}?`,
       orgPergunta: 'Negara ini termasuk organisasi yang mana?',
     },

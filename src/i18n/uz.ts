@@ -142,7 +142,7 @@ export const uz = {
       governo: (n: string) => `Bular orasida qaysi biri ${n} ning boshqaruv shakli?`,
       ano: (n: string) => `${n} qaysi yili tashkil topgan?`,
       anoInd: (n: string) => `${n} qaysi yilda mustaqillikka erishgan?`,
-      semSaida: (n: string) => `${n} ning dengizga chiqishi yo‘qmi?`,
+      semSaida: (n: string) => `${n} dengizga chiqishi yo‘q davlatmi?`,
       membro: (n: string, o: string) => `${n} ${o} a’zosimi?`,
       orgPergunta: 'Bu davlat bular orasidagi qaysi tashkilotga kiradi?',
     },
