@@ -249,9 +249,15 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
   }
   if (tipo === 'vulcoes' || tipo === 'vulcoesAtivos') {
     const validos = VULCOES.filter((v) => POR_CODIGO.has(v.pais) && (tipo === 'vulcoes' || v.ativo))
+    // Opções erradas só de países que também têm vulcão no quiz (sem isso, Catar ou Jordânia entregavam a resposta).
+    const comVulcao = new Set(validos.map((v) => v.pais))
     return embaralhar(validos)
       .slice(0, RODADA)
-      .map((v) => ({ texto: T.paisDoVulcao(v.nome), opcoes: quatro(pais(v.pais), doContinente(POR_CODIGO.get(v.pais)!.continente).map(pais)), certo: v.pais }))
+      .map((v) => {
+        const doMesmo = doContinente(POR_CODIGO.get(v.pais)!.continente).filter((c) => comVulcao.has(c))
+        const pool = doMesmo.length >= 4 ? doMesmo : [...comVulcao] // shortcut: poucos países com vulcão no continente, usa o mundo todo
+        return { texto: T.paisDoVulcao(v.nome), opcoes: quatro(pais(v.pais), pool.map(pais)), certo: v.pais }
+      })
   }
   if (tipo === 'pontos') {
     const validos = PONTOS.filter((p) => POR_CODIGO.has(p.pais))

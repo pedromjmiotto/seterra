@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import QUIZ_PAISES from '../data/quizPaises.json'
+import VULCOES from '../data/vulcoes.json'
 import { montar, TIPOS } from './Extras'
 
 // Verificação geral: toda rodada de todo quiz extra tem a resposta certa entre as opções, sem opções repetidas.
@@ -53,5 +54,15 @@ describe('quiz de estreitos', () => {
 describe('quiz de ferrovias', () => {
   it('a pergunta não repete a palavra "ferrovia"', () => {
     for (let i = 0; i < 20; i++) for (const p of montar('ferrovias', new Map())) expect(p.texto).not.toMatch(/ferrovia\s+ferrovia/i)
+  })
+})
+
+describe('quizzes de vulcões', () => {
+  it('toda opção é um país que tem vulcão no quiz', () => {
+    for (const tipo of ['vulcoes', 'vulcoesAtivos'] as const) {
+      const rodadas = Array.from({ length: 10 }, () => montar(tipo, new Map())).flat()
+      const certos = new Set(rodadas.map((p) => p.certo))
+      for (const p of rodadas) for (const o of p.opcoes) expect(certos.has(o.id) || VULCOES.some((v) => v.pais === o.id), `${tipo}: ${p.texto}: ${o.rotulo}`).toBe(true)
+    }
   })
 })

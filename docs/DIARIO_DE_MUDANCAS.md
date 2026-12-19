@@ -278,3 +278,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/extras/Extras.tsx`, `src/extras/rodadas.test.ts`.
 - **Verificação:** `npm run check` passou (46 arquivos, 254 testes). Não vi na tela.
 - **Commit:** "Ferrovias: pergunta sem a palavra repetida".
+
+### Rodada 32 — Quizzes de vulcões: opções erradas só de países que têm vulcão
+- **O que mudou:** em "Em que país fica o vulcão X?" (vulcões e vulcões ativos), as opções erradas vinham de qualquer país do mesmo continente. Para o Krakatau apareciam Catar, Jordânia e Coreia do Sul; para o Akan, Emirados Árabes e Israel. Países sem vulcão entregavam a resposta. Agora as opções erradas vêm só de países que têm algum vulcão no quiz (do mesmo continente quando há pelo menos 4; senão, do mundo). Em `src/extras/Extras.tsx`.
+- **Como achei:** olhei uma pergunta de cada um dos 36 quizzes ainda não lidos, o mesmo método das rodadas 28 e 31.
+- **Teste novo:** `src/extras/rodadas.test.ts` confere que toda opção desses dois quizzes é país com vulcão.
+- **Para olhar depois (não mexi):** (1) nos quizzes de lagos, golfos e rios, muitos nomes vêm em inglês, francês ou russo ("Sturgeon Lake", "Gulf of Finland", "Golfe du Lion"), sem tradução; corrigir pede tradução de nomes com fonte, fora do alcance de uma rodada; (2) "Grande Erg Oriental" e "Grand Erg Ocidental" estão escritos de forma diferente nos desertos; (3) a pergunta "X não tem saída para o mar?" com Sim/Não pode confundir pela dupla negação.
+- **Arquivos:** `src/extras/Extras.tsx`, `src/extras/rodadas.test.ts`.
+- **Verificação:** `npm run check` passou (46 arquivos, 255 testes). Não vi na tela.
+- **Commit:** "Vulcões: opções só de países com vulcão".
