@@ -255,10 +255,17 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Commit:** "Diário: conferências da rodada 28".
 
 ### Rodada 29 — Quiz de estreitos: opções erradas só de países com costa
-- **O que mudou:** no quiz "Estreitos" (`src/extras/Extras.tsx`), as três opções erradas agora vêm só de países que têm costa. Antes podiam aparecer países sem saída para o mar (Eslováquia, Bielorrússia, Quênia não, mas Eslováquia e Bielorrússia sim), que ninguém escolheria para um estreito.
+- **O que mudou:** no quiz "Estreitos" (`src/extras/Extras.tsx`), as três opções erradas agora vêm só de países que têm costa. Antes podiam aparecer países sem saída para o mar (por exemplo Eslováquia e Bielorrússia), que ninguém escolheria para um estreito.
 - **Por quê:** achei isso na rodada 28 lendo uma pergunta real: "Em que país fica o Dardanelos?" com países sem mar entre as opções, o que entregava a resposta.
 - **Teste novo:** `src/extras/rodadas.test.ts` confere que nenhuma opção do quiz de estreitos é país sem saída para o mar. Dados de "sem saída" vêm do `quizPaises.json` (Wikidata), já registrado.
 - **Não resolvido:** o quiz continua com 3 estreitos; ampliar exige fonte ou exceção autorizada.
 - **Arquivos:** `src/extras/Extras.tsx`, `src/extras/rodadas.test.ts`.
 - **Verificação:** `npm run check` passou. Não vi na tela.
 - **Commit:** "Estreitos: opções só de países com costa".
+
+### Rodada 30 — Arrumei uma frase confusa do diário e conferi os dois "Congo"
+- **O que mudou:** só texto. Reescrevi uma frase da rodada 29 que citava o Quênia como exemplo e se corrigia no meio. Agora diz apenas "por exemplo Eslováquia e Bielorrússia".
+- **Conferência:** no quiz "Tem dois idiomas oficiais?", os dois países chamados Congo aparecem com nomes diferentes ("Congo" e "República Democrática do Congo"), então a pergunta não fica ambígua. Amostrei uma rodada inteira e as 10 perguntas estão bem formadas.
+- **Arquivos:** `docs/DIARIO_DE_MUDANCAS.md`.
+- **Verificação:** sem mudança de código; o `npm run check` da rodada 29 passou.
+- **Commit:** "Diário: conferências da rodada 30".
