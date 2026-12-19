@@ -244,3 +244,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/build-lote3-memoria.mjs`, `src/data/lote3Memoria.json`, `DATA_SOURCES.md`.
 - **Verificação:** `npm run check` passou. As listas de nomes antigos (13) e de mudança de nome (14) da rodada 26 ficaram como estavam; conferi uma rodada de cada e as perguntas fazem sentido.
 - **Commit:** "Moedas antigas: só países que mudaram de nome".
+
+### Rodada 28 — Leitura de perguntas reais de oito quizzes (só leitura)
+- **O que mudou:** nada no app. Só este registro.
+- **Por quê:** na rodada 27 achei um erro de enunciado só olhando uma rodada montada. Repeti o método em mais oito quizzes: esportes, instrumentos, danças, fronteiras que mudaram, países extintos, estreitos, "dois idiomas oficiais" e canal-país.
+- **Resultado:** todas as perguntas amostradas têm enunciado coerente e a resposta certa fica entre as opções (ex.: "Qual é o instrumento típico de Argentina?" com Bandoneón; "De qual país surgiu Eritreia?" com Etiópia). Nenhum erro de dado.
+- **Observações pequenas (não mexi):** (1) o estreito de Dardanelos aparece com países sem costa entre as opções (Eslováquia, Bielorrússia), o que facilita o acerto; escolher só países com costa seria melhor; (2) os nomes de país continuam sem artigo ("de Mongólia").
+- **Arquivos:** `docs/DIARIO_DE_MUDANCAS.md`. Usei um teste temporário e apaguei em seguida.
+- **Verificação:** sem mudança de código, então não rodei o `npm run check` (o da rodada 27 passou).
+- **Commit:** "Diário: conferências da rodada 28".
