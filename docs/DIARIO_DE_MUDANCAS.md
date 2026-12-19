@@ -65,3 +65,10 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Verificação:** `npm run check` passou (40 arquivos de teste, 150 testes, build ok).
 - **Limite da conferência:** ela só mostra texto não traduzido ou vazio; não mede se a tradução está boa. Isso ainda precisa de falantes nativos.
 - **Commit:** "Espanhol: animal nacional no lugar de animal símbolo".
+
+### Rodada 6 — Teste que impede nomes com espaço duplo
+- **O que mudou:** novo teste `src/data/nomesLimpos.test.ts`. Ele abre todos os arquivos JSON de dados e falha se algum nome (`pt`, `en` ou `es`) tiver espaço duplo ou espaço no começo ou no fim.
+- **Por quê:** o erro "Lago de  Erepecu" (rodada 4) veio de uma fonte aberta. Sem o teste, ele poderia voltar na próxima vez que um script de dados for rodado de novo.
+- **Arquivos:** `src/data/nomesLimpos.test.ts` (novo).
+- **Verificação:** o teste passa nos 40 arquivos de dados; `npm run check` completo registrado abaixo na linha de commit.
+- **Commit:** "Teste: nomes dos dados sem espaço duplo".
