@@ -104,7 +104,7 @@ export const ro = {
     ordemInstrucao: 'Atinge țările de la cea mai populată la cea mai puțin populată.',
     ordemCerta: 'Ordine corectă!',
     ordemErrada: 'Încă nu: nu este următoarea.',
-    ordemResposta: 'Ordine corectă: ',
+    ordemResposta: 'Ordinea corectă: ',
     qualRegiaoBandeira: 'Din ce regiune sau provincie este acest steag?',
     paisDoVulcao: (n: string) => `În ce țară se află vulcanul ${n}?`,
     quizPaises: {

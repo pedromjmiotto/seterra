@@ -196,3 +196,10 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/i18n/copias.test.ts`.
 - **Verificação:** `npm run check` passou.
 - **Commit:** "Teste: frases longas não ficam em português em outros idiomas".
+
+### Rodada 22 — Varredura de textos quebrados em todos os idiomas e um acerto em romeno
+- **O que mudou:** varri os textos dos 19 idiomas atrás de sobras de programação (`{`, `}`, `$`, "undefined", "TODO"), espaços duplos e textos vazios. Não achei nenhum problema. O único item que apareceu é `ordemResposta`, que termina com espaço de propósito ("Ordem certa: "), e é assim em todos os idiomas.
+- **Acerto pequeno:** em romeno, "Ordine corectă:" virou "Ordinea corectă:" (forma com artigo, a que um falante usaria). Escrito por mim; espera revisão de um falante.
+- **Arquivos:** `src/i18n/ro.ts`.
+- **Verificação:** `npm run check` passou.
+- **Commit:** "Romeno: Ordinea corectă".
