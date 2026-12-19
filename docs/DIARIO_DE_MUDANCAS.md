@@ -115,3 +115,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/extras/Extras.tsx`.
 - **Verificação:** `npm run check` passou (42 arquivos de teste, 192 testes, build ok). Não conferi na tela desta vez; a mudança é uma ordenação simples e o tipo foi checado pelo build.
 - **Commit:** "Opções de ano em ordem cronológica".
+
+### Rodada 12 — Procura por código e dados sem uso (nada para apagar)
+- **O que mudou:** nada no app. Só este registro.
+- **Por quê:** o objetivo pede apagar o que não é necessário. Procurei arquivos de código que ninguém importa e arquivos de dados que ninguém cita.
+- **Resultado:** o único arquivo de código sem importador é `src/main.tsx`, que é a entrada do app (normal). Os arquivos de dados "sem citação" (`cities/`, `estadosAmerica/`, `study/`) são carregados em bloco por `import.meta.glob`, então estão em uso. Os avisos do lint que sobram são os já conhecidos e intencionais.
+- **Arquivos:** `docs/DIARIO_DE_MUDANCAS.md`.
+- **Verificação:** só leitura; não mudei código, então não precisei rodar o `npm run check` de novo (o último, da rodada 11, passou).
+- **Commit:** "Diário: conferências da rodada 12".
