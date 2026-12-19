@@ -52,7 +52,7 @@ export const es: Textos = {
     Ásia: 'Asia',
     Oceania: 'Oceanía',
     'América do Sul': 'América del Sur',
-    'América Central (incl. Caribe)': 'América Central (incl. Caribe)',
+    'América Central (incl. Caribe)': 'América Central (incl. el Caribe)',
     'América do Norte': 'América del Norte',
     'Europa Ocidental': 'Europa Occidental',
     'Europa Oriental': 'Europa Oriental',
@@ -93,7 +93,7 @@ export const es: Textos = {
   apagarTitulo: '¿Seguro que quieres borrar tus datos?',
   apagar: 'Borrar',
   sair: 'Salir',
-  fonteCidadesNE: 'Fonte: Natural Earth 10m, cidades mais populosas de cada país (domínio público).',
+  fonteCidadesNE: 'Fuente: Natural Earth 10m, ciudades más pobladas de cada país (dominio público).',
   fonteCidadesGeoNames: 'Fuente de las ciudades: GeoNames (CC BY 4.0).',
   fonteOsm: 'Algunas ciudades: © colaboradores de OpenStreetMap (ODbL).',
   extras: {

@@ -181,3 +181,10 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Verificação:** `npm run check` passou. Não vi na tela; a conferência foi pelos textos e pelo teste.
 - **Para revisão sua:** as seis traduções em inglês foram escritas por mim.
 - **Commit:** "Corrige nomes de 6 quizzes trocados entre pt, en e es".
+
+### Rodada 20 — Mais um texto em português nos idiomas inglês e espanhol
+- **O que mudou:** a linha de fonte das cidades ("Fonte: Natural Earth 10m, cidades mais populosas de cada país (domínio público).") aparecia em **português** também no inglês e no espanhol. Agora o inglês diz "Source: Natural Earth 10m, most populous cities of each country (public domain)." e o espanhol "Fuente: Natural Earth 10m, ciudades más pobladas de cada país (dominio público).". Também ajustei no espanhol "América Central (incl. Caribe)" para "(incl. el Caribe)".
+- **Como achei:** comparei todos os textos de cada idioma com os do português e listei os que eram idênticos e longos. Os outros 16 idiomas estão limpos; no espanhol sobraram só frases que valem nos dois idiomas.
+- **Arquivos:** `src/i18n/en.ts`, `src/i18n/es.ts`.
+- **Verificação:** `npm run check` passou. Não vi na tela. As duas traduções novas foram escritas por mim e esperam sua revisão.
+- **Commit:** "Fonte das cidades traduzida em inglês e espanhol".

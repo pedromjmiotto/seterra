@@ -93,7 +93,7 @@ export const en: Textos = {
   apagarTitulo: 'Are you sure you want to delete your data?',
   apagar: 'Delete',
   sair: 'Cancel',
-  fonteCidadesNE: 'Fonte: Natural Earth 10m, cidades mais populosas de cada país (domínio público).',
+  fonteCidadesNE: 'Source: Natural Earth 10m, most populous cities of each country (public domain).',
   fonteCidadesGeoNames: 'City data: GeoNames (CC BY 4.0).',
   fonteOsm: 'Some cities: © OpenStreetMap contributors (ODbL).',
   extras: {
