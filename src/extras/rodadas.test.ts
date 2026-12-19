@@ -24,3 +24,18 @@ describe('rodadas dos quizzes extras', () => {
     expect(verificados).toBeGreaterThanOrEqual(40)
   })
 })
+
+describe('quizzes de ano', () => {
+  for (const tipo of ['anoCriacao', 'anoIndependencia'] as const) {
+    it(`${tipo}: opções em ordem cronológica, 4 anos diferentes`, () => {
+      const rodada = montar(tipo, new Map())
+      expect(rodada.length).toBeGreaterThanOrEqual(5)
+      for (const p of rodada) {
+        const anos = p.opcoes.map((o) => Number(o.id))
+        expect(anos, p.texto).toHaveLength(4)
+        expect(anos, p.texto).toEqual([...anos].sort((a, b) => a - b))
+        expect(new Set(anos).size, p.texto).toBe(4)
+      }
+    })
+  }
+})

@@ -217,3 +217,10 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `PROGRESS.md`.
 - **Verificação:** só texto; `npm run check` passou mesmo assim.
 - **Commit:** "PROGRESS: correções e testes do loop da noite".
+
+### Rodada 25 — Teste que prova a ordem dos anos (rodada 11)
+- **O que mudou:** o arquivo `src/extras/rodadas.test.ts` ganhou um teste para os dois quizzes de ano (criação e independência): cada pergunta tem 4 opções, todas com anos diferentes, em ordem crescente.
+- **Por quê:** na rodada 11 mudei a ordem das opções sem ver na tela. Agora a mudança está provada por teste e não volta a quebrar sem aviso.
+- **Arquivos:** `src/extras/rodadas.test.ts`.
+- **Verificação:** `npm run check` passou.
+- **Commit:** "Teste: opções dos quizzes de ano em ordem".
