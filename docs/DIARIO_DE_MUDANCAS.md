@@ -91,3 +91,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Verificação:** `npm run check` passou (42 arquivos de teste, 192 testes, build ok). O teste novo confere o formato e a faixa dos anos, e que o quiz tem pelo menos 100 países e 30 anos diferentes.
 - **Atenção:** as datas vêm do conhecimento do modelo (exceção que você autorizou em 2026-12-16) e continuam marcadas para sua revisão. As frases nos 16 idiomas novos foram escritas pelo modelo e precisam de revisão de falantes nativos. Não abri o app para ver o quiz na tela.
 - **Commit:** "Novo quiz: ano de independência do país".
+
+### Rodada 9 — Controles nativos escuros no tema claro (corrigido) e teste do quiz novo na tela
+- **O que mudou:** corrigi um defeito visual em `src/index.css`. Com o tema em "automático" e o computador no modo claro, o app marcava os controles do navegador como escuros. Resultado: o seletor de Idioma nas Configurações aparecia como uma caixa escura com texto cinza, quase ilegível (e a barra de rolagem também escurecia). Agora o escurecimento automático só vale quando o sistema está mesmo no modo escuro; o tema escuro escolhido à mão continua igual.
+- **Como achei:** abri o app no navegador do app (servidor de desenvolvimento), liguei o "Modo complexo" e olhei as Configurações com uma captura de tela.
+- **Teste na tela do quiz da rodada 8:** apareceu em "Mais quizzes" com o nome "Ano de independência do país". A pergunta saiu certa ("Em que ano Bielorrússia se tornou independente?"), com quatro anos diferentes e boa aparência.
+- **Para olhar depois (não mexi):** as perguntas usam o nome do país sem artigo ("Bielorrússia" em vez de "a Bielorrússia"). Esse é o padrão que os outros quizzes já têm; arrumar bem exige uma regra de artigos por país e idioma.
+- **Arquivos:** `src/index.css`.
+- **Verificação:** `npm run check` passou (42 arquivos de teste, 192 testes, build ok); confirmei na tela o seletor claro no tema claro e escuro no tema escuro. O servidor de teste que eu abri foi encerrado.
+- **Commit:** "Tema automático: controles nativos escuros só com o sistema escuro".
