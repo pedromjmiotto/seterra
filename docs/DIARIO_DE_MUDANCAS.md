@@ -210,3 +210,10 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/i18n/es.ts`.
 - **Verificação:** `npm run check` passou. Escrito por mim; espera revisão de falante nativo.
 - **Commit:** "Espanhol: Animal nacional por país".
+
+### Rodada 24 — PROGRESS.md em dia
+- **O que mudou:** a seção "Sem versão ainda" do `PROGRESS.md` ganhou duas linhas: as correções que o loop fez (seletor de idioma, ícones, anos em ordem, nomes de quiz e textos no idioma errado) e os testes novos.
+- **Por quê:** a regra do projeto pede `PROGRESS.md` atualizado; sem isso, quem abrir o projeto não saberia dessas mudanças.
+- **Arquivos:** `PROGRESS.md`.
+- **Verificação:** só texto; `npm run check` passou mesmo assim.
+- **Commit:** "PROGRESS: correções e testes do loop da noite".

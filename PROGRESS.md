@@ -393,6 +393,8 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Repositório reorganizado: dados brutos em `data/fontes/`, insumos do Wikidata em `data/fontes/wikidata-consultas/`, scripts em `scripts/dados`, `scripts/validacao` e `scripts/release`, planos em `docs/planos/`.
 - Pendente: dicionários dos idiomas restantes, direção da direita para a esquerda, revisão de nativos, conferência visual das fontes.
 - Novo quiz "Ano de independência do país" (Mais quizzes > Países e governo), com 156 países que têm data e nenhuma observação; textos nos 19 idiomas e testes dos dados.
+- Correções do loop da noite: seletor de idioma legível no tema claro; ícones de globo na lista de Mapas; anos em ordem nos quizzes de ano; seis nomes de quiz que estavam no idioma errado (pt/en/es) e dois textos em português no inglês e no espanhol.
+- Testes novos: rodadas dos quizzes extras (resposta certa, opções únicas, sem texto quebrado), perguntas traduzidas citam o país, nomes de quiz únicos, frases longas não ficam em português em outros idiomas.
 - Tudo o que o loop da noite faz está em `docs/DIARIO_DE_MUDANCAS.md`.
 
 ## 0.92.0 (2026-12-17) — cidades só com 80% no quiz de todos os estados
