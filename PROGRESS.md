@@ -385,6 +385,15 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 ## 0.83.1 (2026-12-15)
 - Mapas de continente: o zoom mínimo é o enquadramento inicial (não afasta mais). A altura de polo a polo cabe na tela, a largura pode passar e o jogador arrasta na horizontal. O centro fica no meio dos países do quiz.
 
+## Sem versão ainda (2026-12-17 a 2026-12-19), branch melhorias-noite
+
+- Interface em 16 idiomas novos: fr, de, it, nl, pl, ro, cs, sv, hu, id, sw, ha, yo, az, uz e fil (textos escritos pelo modelo; precisam de revisão de falantes nativos, sobretudo yo, ha, uz, az, sw e fil).
+- Capitais dos países, capitais e nomes de estados e notas de disputa traduzidos para esses idiomas (Wikidata CC0 e Natural Earth). Quando falta o nome, o app usa o inglês. Fonte e data em DATA_SOURCES.md.
+- Fontes Noto Sans para árabe, hebraico, indianas, tailandesa, etíope, birmanesa e chinesa, japonesa e coreana. Ainda não há dicionário de interface para esses idiomas.
+- Repositório reorganizado: dados brutos em `data/fontes/`, insumos do Wikidata em `data/fontes/wikidata-consultas/`, scripts em `scripts/dados`, `scripts/validacao` e `scripts/release`, planos em `docs/planos/`.
+- Pendente: dicionários dos idiomas restantes, direção da direita para a esquerda, revisão de nativos, conferência visual das fontes.
+- Tudo o que o loop da noite faz está em `docs/DIARIO_DE_MUDANCAS.md`.
+
 ## 0.92.0 (2026-12-17) — cidades só com 80% no quiz de todos os estados
 
 - Cidades e país só liberam com 80% no quiz de todos os estados; quiz de grupo é só treino (legenda na tela).
