@@ -1147,3 +1147,13 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/conferir-vulcoes.mjs` (novo), `scripts/dados/build-vulcoes.mjs`, `data/fontes/wikidata-vulcoes.json` (novo), `src/data/vulcoes.json`, `src/extras/Extras.tsx`, `src/extras/rodadas.test.ts`, `DATA_SOURCES.md`.
 - **Verificação:** o país de cada vulcão foi comparado com a Wikidata, pelo número do Smithsonian. Ficaram 396 dos 471. Um teste novo confere os códigos, o limite por país e que os dois quizzes montam 10 perguntas. Todas as etapas do `npm run check` passaram (331 testes). Não abri o quiz no navegador depois da mudança.
 - **Commit:** "Vulcões que faltavam e respostas ambíguas".
+
+### Rodada 132 — Países que faltavam no quiz de religião
+- **O que mudou:**
+  - Entraram 15 países que nunca apareciam: França, Reino Unido, Rússia, Turquia, Sérvia, Macedônia do Norte, Myanmar, Timor-Leste, Benim, Burkina Faso, Trinidad e Tobago, Micronésia, São Cristóvão e Nevis, São Vicente e Granadinas e São Tomé e Príncipe.
+  - Saíram 9 em que nenhuma religião passa de 50%: Nigéria, Vietnã, Coreia do Sul, Taiwan, Singapura, Costa do Marfim, Guiné-Bissau, Togo e Maurício.
+  - "Religiões populares" deixou de ser opção de resposta, porque não é maioria em nenhum país que ficou.
+- **Por quê:** o script trocava o código de alguns países por códigos antigos e não reconhecia outros nomes da fonte. E a pergunta "qual é a religião majoritária?" não tem resposta certa onde ninguém tem maioria.
+- **Arquivos:** `scripts/dados/build-religiao-majoritaria.mjs`, `src/data/religiaoMajoritaria.json`, `src/extras/religiao.test.ts`, `DATA_SOURCES.md`.
+- **Verificação:** o script foi rodado de novo, e os países que já existiam e ficaram não mudaram. Um teste novo confere que todo país do jogo está na lista, menos os 9. Joguei no navegador uma rodada de religião e uma de cada quiz de vulcões, que não tinham sido abertos na rodada 131. Todas as etapas do `npm run check` passaram (332 testes).
+- **Commit:** "Países que faltavam no quiz de religião".

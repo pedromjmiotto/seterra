@@ -1,5 +1,6 @@
 import { afterEach, expect, it } from 'vitest'
 import RELIGIAO from '../data/religiaoMajoritaria.json'
+import MUNDO from '../data/world.json'
 import { definirIdioma, IDIOMAS, TEXTOS } from '../i18n/idiomas'
 import { montar } from './Extras'
 
@@ -23,4 +24,12 @@ it('toda religião da fonte tem nome próprio em cada idioma', () => {
     expect(nomes.every(Boolean), idioma).toBe(true)
     expect(new Set(nomes).size, idioma).toBe(categorias.length)
   }
+})
+
+it('religião: nenhum país do jogo some por código antigo, e só entra quem tem maioria', () => {
+  const codigos = new Set(RELIGIAO.map((r) => r.cca2))
+  const semMaioria = ['CI', 'GW', 'KR', 'MU', 'NG', 'SG', 'TG', 'TW', 'VN']
+  const doJogo = MUNDO.flatMap((c) => c.subregioes.flatMap((s) => s.paises.map((p) => p.alpha2)))
+  expect(doJogo.filter((a) => !codigos.has(a)).sort()).toEqual(semMaioria)
+  expect(RELIGIAO.filter((r) => r.percentual <= 50)).toEqual([])
 })

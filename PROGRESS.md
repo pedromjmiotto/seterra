@@ -558,3 +558,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Singular e plural certos nos textos com números, e tela inicial e abas ajustadas para celulares muito estreitos (320 px).
 - Quiz "Ilhas da Indonésia" sem as 9 ilhas das Filipinas. Nomes de vulcões sem "Mount" e "Volcano".
 - Quizzes de vulcões: Rússia e França voltaram a aparecer, saíram os vulcões de fronteira e os de nome técnico, e cada rodada tem no máximo dois por país.
+- Quiz de religião majoritária com 15 países que faltavam (França, Reino Unido, Rússia, Turquia...) e sem os 9 em que nenhuma religião passa de 50%.
