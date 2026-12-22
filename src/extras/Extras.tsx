@@ -12,6 +12,7 @@ import FISICA from '../data/fisica.json'
 import PONTOS from '../data/pontos.json'
 import RIOS from '../data/rios.json'
 import NOMES_LUGARES from '../data/nomesLugares.json'
+import NOMES_VIAS from '../data/nomesVias.json'
 import LUGARES_NE from '../data/lugares.json'
 import ILHAS_GREGAS from '../data/ilhasGregas.json'
 import VULCOES from '../data/vulcoes.json'
@@ -306,10 +307,19 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
     // Estreito fica no mar: as opções erradas só vêm de países com costa (sem os sem saída para o mar, que seriam descartados de cara).
     const semCosta = new Set(QUIZ_PAISES.filter((p) => p.semSaida).map((p) => p.cca2))
     const erradas = (a: string) => doContinente(POR_CODIGO.get(a)!.continente).filter((c) => tipo !== 'estreitos' || !semCosta.has(c)).map(pais)
-    const lista: { nome: string; iso: string; tambem?: string[] }[] = tipo === 'canalPais' ? LOTE3.canais : tipo === 'ferrovias' ? LOTE3.ferrovias : LOTE3.estreitos
-    const texto = tipo === 'canalPais' ? T.quizPaises.canalPais : tipo === 'ferrovias' ? T.quizPaises.ferroviaPais : T.quizPaises.estreitoPais
-    // O modelo da pergunta já diz "ferrovia"; tira a palavra repetida no começo do nome ("Ferrovia Trans-iraniana").
-    return embaralhar(lista.filter((x) => POR_CODIGO.has(x.iso) && ![x.iso, ...(x.tambem ?? [])].some((a) => POR_CODIGO.has(a) && entregaPais(x.nome, a)))).slice(0, RODADA).map((x) => ({ texto: texto(tipo === 'ferrovias' ? x.nome.replace(/^Ferrovia\s+/, '') : x.nome), opcoes: quatro(pais(x.iso), erradas(x.iso), (x.tambem ?? []).map(pais)), certo: x.iso }))
+    const base: { nome: string; iso: string; tambem?: string[] }[] = tipo === 'canalPais' ? LOTE3.canais : tipo === 'ferrovias' ? LOTE3.ferrovias : LOTE3.estreitos
+    const lista = base.flatMap((x) => {
+      const nomes = (NOMES_VIAS as Record<string, object>)[x.nome]
+      const rotulo = nomes && textoDe({ pt: x.nome, ...nomes } as Parameters<typeof textoDe>[0])
+      const certos = [x.iso, ...(x.tambem ?? [])].filter((a) => POR_CODIGO.has(a))
+      return rotulo && POR_CODIGO.has(x.iso) ? [{ ...x, rotulo, certos }] : []
+    })
+    const semDica = lista.filter((x) => !x.certos.some((a) => entregaPais(x.nome, a) || entregaPais(x.rotulo, a)))
+    return embaralhar(semDica).slice(0, RODADA).map((x) => {
+      // Há canais de mesmo nome em países diferentes (Canal du Centre: França e Bélgica).
+      const tambem = lista.filter((o) => o.rotulo === x.rotulo).flatMap((o) => o.certos)
+      return { texto: T.ondeFica(x.rotulo), opcoes: quatro(pais(x.iso), erradas(x.iso), tambem.map(pais)), certo: x.iso }
+    })
   }
   if (tipo === 'pratoTipico' || tipo === 'animalSimbolo') {
     const chave = tipo === 'pratoTipico' ? 'prato' : 'animal'

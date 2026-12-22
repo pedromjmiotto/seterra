@@ -496,3 +496,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Modo digitar: aceita outros nomes de países nos 16 idiomas novos e a letra simples no lugar da especial ("Bialorus" para "Białoruś").
 - Rios e pontos turísticos com nome no idioma do app (Wikidata, CC0). Pontos que traziam o nome do país na pergunta saíram do quiz.
 - Perguntas que entregavam a resposta no nome ("Chile: qual é a moeda?" → "Peso chileno") saíram de moedas, idiomas, montanhas, canais, ferrovias, vulcões, pontos, sítios, pratos e animais.
+- Canais, ferrovias e estreitos com nome no idioma do app (Wikidata, CC0), usando a pergunta "Em que país fica: …?".

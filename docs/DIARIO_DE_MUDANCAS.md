@@ -582,3 +582,13 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/extras/entrega.ts` e `entrega.test.ts` (novos), `src/extras/Extras.tsx`, `PROGRESS.md`.
 - **Verificação:** todas as etapas do `npm run check` passaram (54 arquivos, 291 testes). Li uma amostra das rodadas de moedas e idiomas, mas não vi na tela.
 - **Commit:** "Perguntas não entregam mais o país no nome da resposta".
+
+### Rodada 72 — Canais, ferrovias e estreitos no idioma do app
+- **O problema:** os nomes só existiam em português, e a pergunta em inglês saía "In which country is the do Panamá railway?".
+- **O que mudou:** 97 dos 98 lugares usam o nome do Wikidata em cada idioma ("Nord-Ostsee-Kanal", "Ligne de Semmering").
+- **Pergunta:** os três quizzes usam agora "Em que país fica: …?", que já existia nos 19 idiomas. Evita artigo errado e "Railway railway". Os três moldes antigos foram apagados.
+- **Segunda resposta certa:** há um "Canal du Centre" na França e outro na Bélgica. Um não aparece mais como erro do outro.
+- **Limite:** onde o Wikidata não tem o nome, aparece em inglês (quase todos em filipino, iorubá, hauçá e suaíli). O "Canal through Walcheren" saiu, por não ter sido achado. Estreitos continua com 3 perguntas.
+- **Arquivos:** `scripts/dados/build-nomes-vias.mjs`, `src/data/nomesVias.json`, `data/fontes/wikidata-lote3/nomes-vias.json`, `src/extras/nomesVias.test.ts` (novos), `src/extras/Extras.tsx`, `src/extras/rodadas.test.ts`, os 19 arquivos de `src/i18n/`, `DATA_SOURCES.md`, `PROGRESS.md`.
+- **Verificação:** todas as etapas do `npm run check` passaram (55 arquivos, 293 testes). Li amostras em português, inglês, polonês e suaíli, mas não vi na tela.
+- **Commit:** "Canais, ferrovias e estreitos no idioma do app".

@@ -54,12 +54,6 @@ describe('quiz de estreitos', () => {
   })
 })
 
-describe('quiz de ferrovias', () => {
-  it('a pergunta não repete a palavra "ferrovia"', () => {
-    for (let i = 0; i < 20; i++) for (const p of montar('ferrovias', new Map())) expect(p.texto).not.toMatch(/ferrovia\s+ferrovia/i)
-  })
-})
-
 describe('quizzes de vulcões', () => {
   it('toda opção é um país que tem vulcão no quiz', () => {
     for (const tipo of ['vulcoes', 'vulcoesAtivos'] as const) {

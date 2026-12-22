@@ -1,0 +1,1946 @@
+{
+ "consultadoEm": "2026-12-22",
+ "achados": [
+  {
+   "nome": "Canal de Suez",
+   "iso": "EG",
+   "id": "Q899",
+   "paginas": 177
+  },
+  {
+   "nome": "Canal do Panamá",
+   "iso": "PA",
+   "id": "Q7350",
+   "paginas": 163
+  },
+  {
+   "nome": "Canal de Kiel",
+   "iso": "DE",
+   "id": "Q144825",
+   "paginas": 67
+  },
+  {
+   "nome": "Canal Meno-Danúbio",
+   "iso": "DE",
+   "id": "Q153085",
+   "paginas": 49
+  },
+  {
+   "nome": "Canal de Erie",
+   "iso": "US",
+   "id": "Q459578",
+   "paginas": 65
+  },
+  {
+   "nome": "Canal do Midi",
+   "iso": "FR",
+   "id": "Q202494",
+   "paginas": 58
+  },
+  {
+   "nome": "Canal de Corinto",
+   "iso": "GR",
+   "id": "Q182873",
+   "paginas": 63
+  },
+  {
+   "nome": "Canal Mar Branco–Báltico",
+   "iso": "RU",
+   "id": "Q461457",
+   "paginas": 51
+  },
+  {
+   "nome": "Canal de Moscou",
+   "iso": "RU",
+   "id": "Q741351",
+   "paginas": 42
+  },
+  {
+   "nome": "Canal Volga-Don",
+   "iso": "RU",
+   "id": "Q827505",
+   "paginas": 46
+  },
+  {
+   "nome": "Canal de Göta",
+   "iso": "SE",
+   "id": "Q431863",
+   "paginas": 40
+  },
+  {
+   "nome": "Canal Saint-Martin",
+   "iso": "FR",
+   "id": "Q60292406",
+   "paginas": 0
+  },
+  {
+   "nome": "Canal Caledoniano",
+   "iso": "GB",
+   "id": "Q909073",
+   "paginas": 37
+  },
+  {
+   "nome": "Canal de Navios de Manchester",
+   "iso": "GB",
+   "id": "Q935570",
+   "paginas": 33
+  },
+  {
+   "nome": "Canal Danúbio-Mar Negro",
+   "iso": "RO",
+   "id": "Q592260",
+   "paginas": 33
+  },
+  {
+   "nome": "Canal dos Faraós",
+   "iso": "EG",
+   "id": "Q959073",
+   "paginas": 25
+  },
+  {
+   "nome": "Canal Rideau",
+   "iso": "CA",
+   "id": "Q651323",
+   "paginas": 39
+  },
+  {
+   "nome": "Canal de Karakum",
+   "iso": "TM",
+   "id": "Q224919",
+   "paginas": 42
+  },
+  {
+   "nome": "Canal Saint-Martin",
+   "iso": "FR",
+   "id": "Q860172",
+   "paginas": 38
+  },
+  {
+   "nome": "Canal de Saimaa",
+   "iso": "RU",
+   "id": "Q1129324",
+   "paginas": 31
+  },
+  {
+   "nome": "Canal Griboiedov",
+   "iso": "RU",
+   "id": "Q1137992",
+   "paginas": 28
+  },
+  {
+   "nome": "Canal du Centre",
+   "iso": "FR",
+   "id": "Q49244023",
+   "paginas": 1
+  },
+  {
+   "nome": "Canal de l'Ourcq",
+   "iso": "FR",
+   "id": "Q60291953",
+   "paginas": 0
+  },
+  {
+   "nome": "Canal de Gliwice",
+   "iso": "PL",
+   "id": "Q450876",
+   "paginas": 19
+  },
+  {
+   "nome": "Canal Vístula Spit",
+   "iso": "PL",
+   "id": "Q11734885",
+   "paginas": 19
+  },
+  {
+   "nome": "Canal de Cape Cod",
+   "iso": "US",
+   "id": "Q2936092",
+   "paginas": 19
+  },
+  {
+   "nome": "Canal des Pangalanes",
+   "iso": "MG",
+   "id": "Q1032650",
+   "paginas": 18
+  },
+  {
+   "nome": "Canal de l'Ourcq",
+   "iso": "FR",
+   "id": "Q1032646",
+   "paginas": 24
+  },
+  {
+   "nome": "Canal du Centre",
+   "iso": "FR",
+   "id": "Q1032663",
+   "paginas": 17
+  },
+  {
+   "nome": "Canal do Centro (Bélgica)",
+   "iso": "BE",
+   "id": "Q1032687",
+   "paginas": 23
+  },
+  {
+   "nome": "Canal marítimo Bruxelas-Escalda",
+   "iso": "BE",
+   "id": "Q2117579",
+   "paginas": 20
+  },
+  {
+   "nome": "Canal de Garonne",
+   "iso": "FR",
+   "id": "Q1032707",
+   "paginas": 20
+  },
+  {
+   "nome": "Canal de Xerxes",
+   "iso": "GR",
+   "id": "Q974205",
+   "paginas": 21
+  },
+  {
+   "nome": "Canal de Södertälje",
+   "iso": "SE",
+   "id": "Q950985",
+   "paginas": 13
+  },
+  {
+   "nome": "Canal Saint-Denis",
+   "iso": "FR",
+   "id": "Q736458",
+   "paginas": 16
+  },
+  {
+   "nome": "Canal da União",
+   "iso": "GB",
+   "id": "Q940770",
+   "paginas": 14
+  },
+  {
+   "nome": "Canal Saint-Denis",
+   "iso": "FR",
+   "id": "Q28732992",
+   "paginas": 2
+  },
+  {
+   "nome": "Canal de Chesapeake e Ohio",
+   "iso": "US",
+   "id": "Q1070564",
+   "paginas": 14
+  },
+  {
+   "nome": "Canal de l'Est",
+   "iso": "FR",
+   "id": "Q135388",
+   "paginas": 14
+  },
+  {
+   "nome": "Canal Naravan",
+   "iso": "IQ",
+   "id": "Q1963721",
+   "paginas": 16
+  },
+  {
+   "nome": "Canal Bruxelas-Charleroi",
+   "iso": "BE",
+   "id": "Q1723575",
+   "paginas": 16
+  },
+  {
+   "nome": "Canal de Bourgogne",
+   "iso": "FR",
+   "id": "Q1032571",
+   "paginas": 17
+  },
+  {
+   "nome": "Canal Kuma-Manych",
+   "iso": "RU",
+   "id": "Q2450944",
+   "paginas": 16
+  },
+  {
+   "nome": "Canal de Castela",
+   "iso": "ES",
+   "id": "Q1032560",
+   "paginas": 15
+  },
+  {
+   "nome": "Canal del Dique",
+   "iso": "CO",
+   "id": "Q2936078",
+   "paginas": 12
+  },
+  {
+   "nome": "Canal da Dalsland",
+   "iso": "SE",
+   "id": "Q1158084",
+   "paginas": 12
+  },
+  {
+   "nome": "Canal des Ardennes",
+   "iso": "FR",
+   "id": "Q328903",
+   "paginas": 13
+  },
+  {
+   "nome": "Canal du Nord",
+   "iso": "FR",
+   "id": "Q838591",
+   "paginas": 12
+  },
+  {
+   "nome": "Canal du Loing",
+   "iso": "FR",
+   "id": "Q1032662",
+   "paginas": 12
+  },
+  {
+   "nome": "Canal latéral à la Loire",
+   "iso": "FR",
+   "id": "Q1032697",
+   "paginas": 11
+  },
+  {
+   "nome": "Canal de Brienne",
+   "iso": "FR",
+   "id": "Q2935989",
+   "paginas": 12
+  },
+  {
+   "nome": "Canal de Saint-Quentin",
+   "iso": "FR",
+   "id": "Q1032591",
+   "paginas": 12
+  },
+  {
+   "nome": "Canal de Caen",
+   "iso": "FR",
+   "id": "Q1032553",
+   "paginas": 11
+  },
+  {
+   "nome": "Canal de Furnes",
+   "iso": "FR",
+   "id": "Q2123210",
+   "paginas": 12
+  },
+  {
+   "nome": "Marmaray",
+   "iso": "TR",
+   "id": "Q497844",
+   "paginas": 44
+  },
+  {
+   "nome": "Canal d'Orléans",
+   "iso": "FR",
+   "id": "Q639370",
+   "paginas": 10
+  },
+  {
+   "nome": "Canal de Berry",
+   "iso": "FR",
+   "id": "Q905682",
+   "paginas": 10
+  },
+  {
+   "nome": "Canal du Nivernais",
+   "iso": "FR",
+   "id": "Q135479",
+   "paginas": 11
+  },
+  {
+   "nome": "Ferrovia Qinghai-Tibete",
+   "iso": "CN",
+   "id": "Q233754",
+   "paginas": 48
+  },
+  {
+   "nome": "Via Férrea de Semmering",
+   "iso": "AT",
+   "id": "Q259313",
+   "paginas": 50
+  },
+  {
+   "nome": "Transiberiana",
+   "iso": "RU",
+   "id": "Q58767",
+   "paginas": 95
+  },
+  {
+   "nome": "Canal du Rhône à Sète",
+   "iso": "FR",
+   "id": "Q1032673",
+   "paginas": 10
+  },
+  {
+   "nome": "Linha ferroviária Baikal-Amur",
+   "iso": "RU",
+   "id": "Q377967",
+   "paginas": 45
+  },
+  {
+   "nome": "Kalka–Shimla Railway",
+   "iso": "IN",
+   "id": "Q7171560",
+   "paginas": 33
+  },
+  {
+   "nome": "Rail Baltica",
+   "iso": "LV",
+   "id": "Q581518",
+   "paginas": 38
+  },
+  {
+   "nome": "Ferrovia Berlim-Bagdá",
+   "iso": "SY",
+   "id": "Q639128",
+   "paginas": 39
+  },
+  {
+   "nome": "Linha ferroviária do Hejaz",
+   "iso": "SY",
+   "id": "Q924225",
+   "paginas": 41
+  },
+  {
+   "nome": "Ferrovia Trans-iraniana",
+   "iso": "IR",
+   "id": "Q162835",
+   "paginas": 31
+  },
+  {
+   "nome": "Ferrovia de alta velocidade Pequim–Xangai",
+   "iso": "CN",
+   "id": "Q913275",
+   "paginas": 32
+  },
+  {
+   "nome": "Darjeeling Himalayan Railway",
+   "iso": "IN",
+   "id": "Q463874",
+   "paginas": 42
+  },
+  {
+   "nome": "Nilgiri Mountain Railway",
+   "iso": "IN",
+   "id": "Q463735",
+   "paginas": 32
+  },
+  {
+   "nome": "Tokaido Shinkansen",
+   "iso": "JP",
+   "id": "Q660895",
+   "paginas": 43
+  },
+  {
+   "nome": "Ferrovia Trans-Caspiana",
+   "iso": "TM",
+   "id": "Q1977526",
+   "paginas": 34
+  },
+  {
+   "nome": "Sanyō Shinkansen",
+   "iso": "JP",
+   "id": "Q615964",
+   "paginas": 29
+  },
+  {
+   "nome": "Ferrovia Trans-Mongoliana",
+   "iso": "MN",
+   "id": "Q559037",
+   "paginas": 28
+  },
+  {
+   "nome": "Tōhoku Shinkansen",
+   "iso": "JP",
+   "id": "Q900665",
+   "paginas": 30
+  },
+  {
+   "nome": "Transrapid de Xangai",
+   "iso": "CN",
+   "id": "Q769591",
+   "paginas": 29
+  },
+  {
+   "nome": "Ferrovia Trans-Manchuriana",
+   "iso": "RU",
+   "id": "Q39158",
+   "paginas": 30
+  },
+  {
+   "nome": "Primeira Ferrovia Transcontinental",
+   "iso": "US",
+   "id": "Q1753108",
+   "paginas": 31
+  },
+  {
+   "nome": "Ferrovia da Birmânia",
+   "iso": "TH",
+   "id": "Q11718",
+   "paginas": 29
+  },
+  {
+   "nome": "Via ferroviária Turquestão–Sibéria",
+   "iso": "KG",
+   "id": "Q1421980",
+   "paginas": 29
+  },
+  {
+   "nome": "Linha da Bernina",
+   "iso": "CH",
+   "id": "Q277177",
+   "paginas": 28
+  },
+  {
+   "nome": "Caminho de Ferro do Jungfrau",
+   "iso": "CH",
+   "id": "Q616970",
+   "paginas": 29
+  },
+  {
+   "nome": "Ferrovia de alta velocidade Haramain",
+   "iso": "SA",
+   "id": "Q737791",
+   "paginas": 27
+  },
+  {
+   "nome": "Moscow-Saint Petersburg Railway",
+   "iso": "RU",
+   "id": "Q4178843",
+   "paginas": 26
+  },
+  {
+   "nome": "Via Férrea de Talyllyn",
+   "iso": "GB",
+   "id": "Q648932",
+   "paginas": 25
+  },
+  {
+   "nome": "Ferrovia de alta velocidade de Taiwan",
+   "iso": "TW",
+   "id": "Q706198",
+   "paginas": 25
+  },
+  {
+   "nome": "Comboio de alta velocidade Colônia - Francoforte",
+   "iso": "DE",
+   "id": "Q311661",
+   "paginas": 24
+  },
+  {
+   "nome": "Ferrovia do Panamá",
+   "iso": "PA",
+   "id": "Q649965",
+   "paginas": 24
+  },
+  {
+   "nome": "Kyūshū Shinkansen",
+   "iso": "JP",
+   "id": "Q935099",
+   "paginas": 4
+  },
+  {
+   "nome": "Kyūshū Shinkansen",
+   "iso": "JP",
+   "id": "Q11370254",
+   "paginas": 26
+  },
+  {
+   "nome": "Linha do Gotardo",
+   "iso": "CH",
+   "id": "Q223656",
+   "paginas": 24
+  },
+  {
+   "nome": "Linha de Albula",
+   "iso": "CH",
+   "id": "Q680834",
+   "paginas": 25
+  },
+  {
+   "nome": "Caminho de Ferro Tanzânia–Zâmbia",
+   "iso": "ZM",
+   "id": "Q1432750",
+   "paginas": 28
+  },
+  {
+   "nome": "Amur Yakutsk Mainline",
+   "iso": "RU",
+   "id": "Q481698",
+   "paginas": 22
+  },
+  {
+   "nome": "Dardanelos",
+   "iso": "TR",
+   "id": "Q6514",
+   "paginas": 108
+  },
+  {
+   "nome": "Bósforo",
+   "iso": "TR",
+   "id": "Q35958",
+   "paginas": 133
+  },
+  {
+   "nome": "Linha principal Tōkaidō",
+   "iso": "JP",
+   "id": "Q1190152",
+   "paginas": 23
+  },
+  {
+   "nome": "Linha de Bótnia",
+   "iso": "SE",
+   "id": "Q3289",
+   "paginas": 23
+  },
+  {
+   "nome": "Belgrade–Bar railway",
+   "iso": "RS",
+   "id": "Q792406",
+   "paginas": 23
+  },
+  {
+   "nome": "Hokuriku Shinkansen",
+   "iso": "JP",
+   "id": "Q1037409",
+   "paginas": 23
+  },
+  {
+   "nome": "Estreito de Cook",
+   "iso": "NZ",
+   "id": "Q5023",
+   "paginas": 72
+  }
+ ],
+ "rotulos": {
+  "Q899": {
+   "de": "Suezkanal",
+   "it": "canale di Suez",
+   "fr": "canal de Suez",
+   "es": "canal de Suez",
+   "nl": "Suezkanaal",
+   "az": "Süveyş kanalı",
+   "cs": "Suezský průplav",
+   "hu": "Szuezi-csatorna",
+   "id": "Terusan Suez",
+   "pl": "Kanał Sueski",
+   "pt": "Canal de Suez",
+   "ro": "Canalul Suez",
+   "sv": "Suezkanalen",
+   "sw": "Mfereji wa Suez",
+   "yo": "Ìladò Suez",
+   "pt-br": "Canal de Suez",
+   "en": "Suez Canal",
+   "uz": "Suvaysh kanali",
+   "ha": "Suez canal",
+   "descricao": "artificial sea-level waterway in Egypt"
+  },
+  "Q7350": {
+   "en": "Panama Canal",
+   "fr": "canal de Panama",
+   "it": "canale di Panama",
+   "de": "Panamakanal",
+   "az": "Panama kanalı",
+   "cs": "Panamský průplav",
+   "es": "Canal de Panamá",
+   "hu": "Panama-csatorna",
+   "id": "Terusan Panama",
+   "nl": "Panamakanaal",
+   "pl": "Kanał Panamski",
+   "pt": "Canal do Panamá",
+   "pt-br": "Canal do Panamá",
+   "ro": "Canalul Panama",
+   "sv": "Panamakanalen",
+   "sw": "Mfereji wa Panama",
+   "yo": "Ìladò Panamá",
+   "uz": "Panama kanali",
+   "descricao": "large canal in Panama"
+  },
+  "Q144825": {
+   "pl": "Kanał Kiloński",
+   "fr": "canal de Kiel",
+   "es": "Canal de Kiel",
+   "hu": "Kieli-csatorna",
+   "it": "Canale di Kiel",
+   "de": "Nord-Ostsee-Kanal",
+   "id": "Terusan Kiel",
+   "sv": "Kielkanalen",
+   "nl": "Noord-Oostzeekanaal",
+   "pt": "Canal de Kiel",
+   "en": "Kiel Canal",
+   "cs": "Kielský průplav",
+   "ro": "Canalul Kiel",
+   "pt-br": "Canal de Kiel",
+   "az": "Kil kanalı",
+   "descricao": "canal in the German state of Schleswig-Holstein"
+  },
+  "Q153085": {
+   "pl": "Kanał Men-Dunaj",
+   "fr": "canal Rhin-Main-Danube",
+   "es": "Canal Rin-Meno-Danubio",
+   "hu": "Rajna–Majna–Duna-csatorna",
+   "it": "Canale Reno-Meno-Danubio",
+   "de": "Main-Donau-Kanal",
+   "en": "Rhine-Main-Danube Canal",
+   "sv": "Europakanalen",
+   "nl": "Main-Donaukanaal",
+   "pt": "Canal Meno-Danúbio",
+   "ro": "Canalul Main-Dunăre",
+   "cs": "Průplav Rýn–Mohan–Dunaj",
+   "pt-br": "Canal Meno-Danúbio",
+   "id": "Kanal Rhine–Main–Danube",
+   "mul": "Main-Donau-Kanal",
+   "descricao": "canal in Bavaria, Germany which connects the Main and the Danube rivers across the European Watershed"
+  },
+  "Q459578": {
+   "pl": "Kanał Erie",
+   "fr": "canal Érié",
+   "es": "Canal de Erie",
+   "it": "Canale Erie",
+   "id": "Kanal Erie",
+   "de": "Eriekanal",
+   "en": "Erie Canal",
+   "sv": "Eriekanalen",
+   "nl": "Eriekanaal",
+   "pt": "Canal de Erie",
+   "cs": "Erijský kanál",
+   "hu": "Erie-csatorna",
+   "az": "Eri Kanalı",
+   "ro": "Canalul Erie",
+   "uz": "Eri kanal",
+   "descricao": "canal in New York State"
+  },
+  "Q202494": {
+   "pl": "Kanał Południowy",
+   "fr": "canal du Midi",
+   "es": "Canal del Mediodía",
+   "hu": "Canal du Midi",
+   "it": "canal du Midi",
+   "de": "Canal du Midi",
+   "id": "Canal du Midi",
+   "nl": "Canal du Midi",
+   "sv": "Canal du Midi",
+   "pt": "Canal do Midi",
+   "en": "Canal du Midi",
+   "ro": "Canal du Midi",
+   "cs": "Canal du Midi",
+   "pt-br": "Canal do Midi",
+   "mul": "Canal du Midi",
+   "descricao": "canal in Southern France"
+  },
+  "Q182873": {
+   "pl": "Kanał Koryncki",
+   "fr": "canal de Corinthe",
+   "es": "Canal de Corinto",
+   "hu": "Korinthoszi-csatorna",
+   "it": "Canale di Corinto",
+   "de": "Kanal von Korinth",
+   "id": "Terusan Korintus",
+   "sv": "Korinthkanalen",
+   "nl": "Kanaal van Korinthe",
+   "pt": "Canal de Corinto",
+   "en": "Corinth Canal",
+   "ro": "Canalul Corint",
+   "cs": "Korintský průplav",
+   "az": "Korinf kanalı",
+   "descricao": "canal in Peloponnese, Greece"
+  },
+  "Q461457": {
+   "pl": "Kanał Białomorsko-Bałtycki",
+   "fr": "canal de la mer Blanche",
+   "es": "Canal Mar Blanco-Báltico",
+   "it": "canale Mar Bianco-Mar Baltico",
+   "de": "Weißmeer-Ostsee-Kanal",
+   "sv": "Vitahavskanalen",
+   "nl": "Witte Zeekanaal",
+   "pt": "Canal Mar Branco–Báltico",
+   "en": "White Sea – Baltic Canal",
+   "ro": "Canalul Marea Albă-Marea Baltică",
+   "cs": "Bělomořsko-baltský kanál",
+   "id": "Terusan Laut Putih–Baltik",
+   "hu": "Balti–Fehér-tenger-csatorna",
+   "az": "Ağ dəniz-Baltik kanalı",
+   "descricao": "canal in Russia"
+  },
+  "Q741351": {
+   "pt": "Canal de Moscou",
+   "pl": "Kanał im. Moskwy",
+   "fr": "canal de Moscou",
+   "es": "Canal de Moscú",
+   "en": "Moscow Canal",
+   "it": "Canale di Mosca",
+   "de": "Moskau-Wolga-Kanal",
+   "sv": "Moskvakanalen",
+   "nl": "Moskoukanaal",
+   "id": "Kanal Moskow",
+   "cs": "Moskevský průplav",
+   "ro": "Canalul Moscova",
+   "descricao": "Waterway in Russia"
+  },
+  "Q827505": {
+   "pt": "Canal Volga-Don",
+   "pl": "Kanał Wołga-Don",
+   "fr": "canal Don-Volga",
+   "es": "Canal Volga-Don",
+   "en": "Volga–Don Canal",
+   "it": "Canale Volga-Don",
+   "de": "Wolga-Don-Kanal",
+   "sv": "Volga–Donkanalen",
+   "nl": "Wolga-Donkanaal",
+   "cs": "Volžsko-donský průplav",
+   "uz": "Volga-don kema qatnovi kanali",
+   "az": "Volqa-Don kanalı",
+   "ro": "Canalul Volga-Don",
+   "descricao": "canal in Volgograd and Rostov Oblasts, Russia"
+  },
+  "Q431863": {
+   "it": "Canale di Göta",
+   "de": "Göta-Kanal",
+   "en": "Göta Canal",
+   "fr": "canal Göta",
+   "nl": "Götakanaal",
+   "pl": "Kanał Gotyjski",
+   "pt": "Canal de Göta",
+   "sv": "Göta kanal",
+   "es": "Canal Göta",
+   "mul": "Göta kanal",
+   "descricao": "waterway in southern Sweden"
+  },
+  "Q60292406": {
+   "en": "Canal Saint-Martin",
+   "fr": "Canal Saint-Martin",
+   "descricao": "\"Histoire de Paris\" panel in Paris 10th arrondissement"
+  },
+  "Q909073": {
+   "pl": "Kanał Kaledoński",
+   "fr": "canal calédonien",
+   "es": "Canal de Caledonia",
+   "en": "Caledonian Canal",
+   "hu": "Kaledóniai-csatorna",
+   "it": "Canale di Caledonia",
+   "de": "Kaledonischer Kanal",
+   "cs": "Kaledonský kanál",
+   "sv": "Caledonian Canal",
+   "nl": "Caledonisch Kanaal",
+   "az": "Kaledon kanalı",
+   "pt": "Canal Caledoniano",
+   "ha": "Tashar Caledonia",
+   "descricao": "canal in Scotland, UK"
+  },
+  "Q935570": {
+   "pl": "Kanał Manchesterski",
+   "fr": "Manchester Ship Canal",
+   "en": "Manchester Ship Canal",
+   "hu": "Manchesteri hajócsatorna",
+   "de": "Manchester Ship Canal",
+   "sv": "Manchesterkanalen",
+   "nl": "Manchester Ship Canal",
+   "ro": "Manchester Ship Canal",
+   "es": "Canal de Barco de Manchester",
+   "it": "Canale marittimo di Manchester",
+   "id": "Terusan Manchester",
+   "cs": "Manchesterský průplav",
+   "pt": "Canal de Navios de Manchester",
+   "descricao": "UK canal linking Manchester to the coast"
+  },
+  "Q592260": {
+   "hu": "Duna–Fekete-tenger-csatorna",
+   "cs": "Kanál Dunaj-Černé moře",
+   "de": "Donau-Schwarzmeer-Kanal",
+   "en": "Danube – Black Sea Canal",
+   "it": "Canale Danubio-Mar Nero",
+   "nl": "Donau-Zwarte Zeekanaal",
+   "ro": "Canalul Dunăre-Marea Neagră",
+   "fr": "canal Danube-Mer Noire",
+   "pl": "Kanał Dunaj–Morze Czarne",
+   "az": "Dunay-Qara dəniz kanalı",
+   "es": "Canal Danubio–Mar Negro",
+   "pt": "Canal Danúbio-Mar Negro",
+   "sv": "Donau–Svartahavskanalen",
+   "descricao": "navigable canal on the Danube river in Romania"
+  },
+  "Q959073": {
+   "es": "Canal de los Faraones",
+   "de": "Bubastis-Kanal",
+   "en": "Canal of the Pharaohs",
+   "fr": "canal des pharaons",
+   "pt": "Canal dos Faraós",
+   "nl": "Canal of the Pharaohs",
+   "sv": "Nechos kanal",
+   "az": "Fironlar kanalı",
+   "id": "Terusan Para Firaun",
+   "ha": "Hanyar Fir'auna",
+   "pl": "Kanał Faraonów",
+   "descricao": "Forerunner of the Suez Canal"
+  },
+  "Q651323": {
+   "pl": "Kanał Rideau",
+   "fr": "canal Rideau",
+   "es": "Canal Rideau",
+   "hu": "Rideau-csatorna",
+   "it": "Canale Rideau",
+   "de": "Rideau-Kanal",
+   "nl": "Rideau Canal",
+   "sv": "Rideaukanalen",
+   "pt": "Canal Rideau",
+   "en": "Rideau Canal",
+   "cs": "Rideau Canal",
+   "ro": "Canalul Rideau",
+   "descricao": "canal between Ottawa and Kingston, Canada"
+  },
+  "Q224919": {
+   "pl": "Kanał Karakumski",
+   "fr": "canal du Karakoum",
+   "es": "Canal de Karakum",
+   "it": "Canale del Karakum",
+   "de": "Karakumkanal",
+   "cs": "Karakumský kanál",
+   "sv": "Karakumkanalen",
+   "en": "Karakum Canal",
+   "nl": "Karakumkanaal",
+   "uz": "Qoraqum kanali",
+   "az": "Qaraqum kanalı",
+   "pt": "Canal de Karakum",
+   "ro": "Canalul Karakum",
+   "descricao": "canal"
+  },
+  "Q860172": {
+   "pt": "Canal Saint-Martin",
+   "pl": "Kanał Saint Martin",
+   "fr": "canal Saint-Martin",
+   "es": "Canal Saint-Martin",
+   "en": "Canal Saint-Martin",
+   "it": "Canal Saint-Martin",
+   "de": "Canal Saint-Martin",
+   "cs": "Canal Saint-Martin",
+   "sv": "Saint-Martin-kanalen",
+   "nl": "Canal Saint-Martin",
+   "id": "Canal Saint-Martin",
+   "descricao": "canal in Paris"
+  },
+  "Q1129324": {
+   "pt": "Canal de Saimaa",
+   "pl": "Kanał Saimiański",
+   "fr": "canal de Saimaa",
+   "en": "Saimaa Canal",
+   "id": "Terusan Saimaa",
+   "de": "Saimaakanal",
+   "sv": "Saima kanal",
+   "nl": "Saimaakanaal",
+   "hu": "Saimaa-csatorna",
+   "descricao": "canal in Russia and Finland"
+  },
+  "Q1137992": {
+   "pl": "Kanał Gribojedowa",
+   "fr": "canal Griboïedov",
+   "es": "Canal Griboedova",
+   "en": "Griboyedov Canal",
+   "it": "Canale Griboedova",
+   "de": "Gribojedow-Kanal",
+   "nl": "Kanal Griboedova",
+   "pt": "Canal Griboiedov",
+   "sv": "Gribojedovkanalen",
+   "descricao": "canal in Saint Petersburg, Russia"
+  },
+  "Q49244023": {
+   "en": "Canal du Centre",
+   "de": "Canal du Centre",
+   "fr": "Canal du Centre",
+   "mul": "Canal du Centre",
+   "descricao": "canal near Bordeaux in France"
+  },
+  "Q60291953": {
+   "en": "Canal de l'Ourcq",
+   "fr": "Canal de l'Ourcq",
+   "descricao": "\"Histoire de Paris\" panel in Paris 19th arrondissement"
+  },
+  "Q450876": {
+   "de": "Gleiwitzer Kanal",
+   "pl": "Kanał Gliwicki",
+   "en": "Gliwice Canal",
+   "nl": "Gliwice-kanaal",
+   "hu": "Gliwice-csatorna",
+   "cs": "Gliwický průplav",
+   "pt": "Canal de Gliwice",
+   "it": "Canale di Gliwice",
+   "sv": "Gliwicekanalen",
+   "fr": "canal de Gliwice",
+   "descricao": "architectural structure in Poland"
+  },
+  "Q11734885": {
+   "pl": "Kanał żeglugowy na Mierzei Wiślanej",
+   "fr": "canal de la presqu'île de la Vistule",
+   "en": "Vistula Spit canal",
+   "de": "Kanal durch die Frische Nehrung",
+   "cs": "Viselský průplav",
+   "nl": "Wislaschoorwalkanaal",
+   "pt": "Canal Vístula Spit",
+   "descricao": "Canal in Poland"
+  },
+  "Q2936092": {
+   "fr": "canal du Cap-Cod",
+   "en": "Cape Cod Canal",
+   "de": "Cape Cod Canal",
+   "it": "Canale di Capo Cod",
+   "nl": "Cape Cod Canal",
+   "az": "Keyp-Kod kanalı",
+   "pl": "Cape Cod Canal",
+   "pt": "Canal de Cape Cod",
+   "mul": "Cape Cod Canal",
+   "descricao": "artificial waterway in Massachusetts, USA, connecting Cape Cod Bay to Buzzards Bay"
+  },
+  "Q1032650": {
+   "fr": "canal des Pangalanes",
+   "en": "Canal des Pangalanes",
+   "de": "Canal des Pangalanes",
+   "it": "Canal des Pangalanes",
+   "nl": "Canal des Pangalanes",
+   "ro": "Canal des Pangalanes",
+   "cs": "Canal des Pangalanes",
+   "es": "Canal de los Pangalanes",
+   "descricao": "canal"
+  },
+  "Q1032646": {
+   "fr": "canal de l'Ourcq",
+   "en": "Canal de l'Ourcq",
+   "nl": "Canal de l'Ourcq",
+   "cs": "Canal de l'Ourcq",
+   "de": "Canal de l’Ourcq",
+   "it": "Canale dell'Ourcq",
+   "es": "Canal de l’Ourcq",
+   "id": "Canal de l'Ourcq",
+   "descricao": "canal"
+  },
+  "Q1032663": {
+   "fr": "canal du Centre",
+   "en": "Canal du Centre",
+   "de": "Canal du Centre",
+   "sv": "Canal du centre (Frankrike)",
+   "es": "Canal Central (Francia)",
+   "nl": "Canal du Centre",
+   "pl": "Kanał Centralny",
+   "az": "Mərkəzi Kanal (Fransa)",
+   "mul": "Canal du Centre",
+   "descricao": "canal connecting Loire and Saône in France"
+  },
+  "Q1032687": {
+   "fr": "canal du Centre",
+   "en": "Canal du Centre",
+   "nl": "Centrumkanaal",
+   "pt": "Canal do Centro (Bélgica)",
+   "de": "Canal du Centre",
+   "sv": "Canal du centre",
+   "cs": "Canal du Centre",
+   "es": "Canal du Centre",
+   "pl": "Kanał Centralny",
+   "it": "Canal du Centre",
+   "ro": "Canal du Centre (Belgia)",
+   "descricao": "canal in Belgium"
+  },
+  "Q2117579": {
+   "pt": "Canal marítimo Bruxelas-Escalda",
+   "de": "Seekanal Brüssel-Schelde",
+   "fr": "canal maritime de Bruxelles à l'Escaut",
+   "en": "Brussels–Scheldt Maritime Canal",
+   "nl": "Zeekanaal Brussel-Schelde",
+   "es": "Canal Marítimo Bruselas-Escalda",
+   "id": "Kanal Maritim Brussel–Scheldt",
+   "sv": "Kanaal van Willebroek",
+   "it": "canale marittimo da Bruxelles alla Schelda",
+   "ro": "Canalul maritim Bruxelles-Escaut",
+   "descricao": "canal in Belgium"
+  },
+  "Q1032707": {
+   "fr": "canal latéral à la Garonne",
+   "en": "Canal de Garonne",
+   "nl": "Canal de Garonne",
+   "de": "Canal latéral à la Garonne",
+   "es": "Canal de Garona",
+   "it": "Canale della Garonna",
+   "id": "Terusan Garonne",
+   "descricao": "canal"
+  },
+  "Q974205": {
+   "de": "Xerxes-Kanal",
+   "es": "Canal de Jerjes",
+   "fr": "canal de Xerxès",
+   "it": "Canale di Serse",
+   "ro": "Canalul lui Xerxes",
+   "en": "Xerxes Canal",
+   "nl": "Xerxes Canal",
+   "pt": "Canal de Xerxes",
+   "id": "Kanal Xerxes",
+   "descricao": "ancient canal cutting Athos peninsula"
+  },
+  "Q950985": {
+   "nl": "Södertäljekanaal",
+   "en": "Södertälje Canal",
+   "pt": "Canal de Södertälje",
+   "sv": "Södertälje kanal",
+   "fr": "canal de Södertälje",
+   "descricao": "canal"
+  },
+  "Q736458": {
+   "fr": "canal Saint-Denis",
+   "cs": "Canal Saint-Denis",
+   "de": "Canal Saint-Denis",
+   "en": "Canal Saint-Denis",
+   "nl": "Canal Saint-Denis",
+   "sv": "Canal Saint-Denis",
+   "es": "Canal Saint-Denis",
+   "it": "Canale Saint-Denis",
+   "ro": "Canalul Saint-Denis",
+   "descricao": "French canal"
+  },
+  "Q940770": {
+   "it": "Union Canal",
+   "en": "Edinburgh and Glasgow Union Canal",
+   "fr": "canal d'union",
+   "nl": "Union Canal",
+   "pt": "Canal da União",
+   "de": "Union Canal",
+   "pt-br": "Canal da União",
+   "sv": "Union Canal",
+   "descricao": "canal in Scotland, running from Falkirk to Edinburgh"
+  },
+  "Q28732992": {
+   "fr": "Canal Saint-Denis",
+   "en": "Canal Saint-Denis",
+   "de": "Canal Saint-Denis",
+   "es": "Canal Saint-Denis",
+   "descricao": "Tram stop"
+  },
+  "Q1070564": {
+   "fr": "Chesapeake and Ohio Canal",
+   "en": "Chesapeake and Ohio Canal",
+   "nl": "Chesapeake and Ohio Canal",
+   "de": "Chesapeake and Ohio Canal",
+   "pl": "Chesapeake and Ohio Canal",
+   "es": "Canal Chesapeake y Ohio",
+   "mul": "Chesapeake and Ohio Canal",
+   "pt": "Canal de Chesapeake e Ohio",
+   "descricao": "canal in Washington, D.C. and Maryland, United States"
+  },
+  "Q135388": {
+   "de": "Canal de l’Est",
+   "fr": "canal de l'Est",
+   "en": "Canal de l'Est",
+   "nl": "Canal de l'Est",
+   "es": "Canal del Este",
+   "descricao": "canal"
+  },
+  "Q1963721": {
+   "de": "Nahrawan-Kanal",
+   "en": "Nahrawan Canal",
+   "pt": "Canal Naravan",
+   "es": "Canal de Nahrawan",
+   "id": "Bendungan Nahrawan",
+   "fr": "canal de Nahrawan",
+   "descricao": "ancient Persian irrigation system in modern-day Iraq"
+  },
+  "Q1723575": {
+   "fr": "canal Charleroi-Bruxelles",
+   "en": "Brussels–Charleroi Canal",
+   "pt": "Canal Bruxelas-Charleroi",
+   "nl": "Kanaal Charleroi-Brussel",
+   "de": "Kanal Charleroi-Brüssel",
+   "it": "Canale Bruxelles-Charleroi",
+   "pl": "Kanał Charleroi–Bruksela",
+   "ro": "Canalul Charleroi-Bruxelles",
+   "sv": "Canal de Charleroi à Bruxelles",
+   "descricao": "canal in Belgium"
+  },
+  "Q1032571": {
+   "fr": "canal de Bourgogne",
+   "en": "Canal de Bourgogne",
+   "nl": "Bourgondisch Kanaal",
+   "de": "Canal de Bourgogne",
+   "sv": "Canal de Bourgogne",
+   "es": "Canal de Borgoña",
+   "pl": "Kanał Burgundzki",
+   "hu": "Burgundiai-csatorna",
+   "ro": "Canalul Burgundiei",
+   "descricao": "canal in France"
+  },
+  "Q2450944": {
+   "pt": "Canal Kuma-Manych",
+   "pl": "Kanał Kumsko-Manycki",
+   "en": "Kuma–Manych Canal",
+   "es": "Canal Kuma-Manych",
+   "nl": "Koemo-Manitsjskiy kanal",
+   "it": "Canale Kuma-Manyč",
+   "fr": "canal Kuma-Manych",
+   "descricao": "canal in Stavropol Krai, Russia"
+  },
+  "Q1032560": {
+   "en": "Canal de Castilla",
+   "de": "Canal de Castilla",
+   "es": "Canal de Castilla",
+   "pt": "Canal de Castela",
+   "nl": "Canal de Castilla",
+   "fr": "canal de Castille",
+   "sv": "Canal de Castilla",
+   "descricao": "canal in the north of Spain"
+  },
+  "Q2936078": {
+   "fr": "canal del Dique",
+   "en": "Canal del Dique",
+   "es": "Canal del Dique",
+   "nl": "Canal del Dique",
+   "sv": "Canal del Dique",
+   "de": "Canal del Dique",
+   "cs": "Canal del Dique",
+   "descricao": "canal in Colombia"
+  },
+  "Q1158084": {
+   "en": "Dalsland Canal",
+   "pt": "Canal da Dalsland",
+   "de": "Dalsland-Kanal",
+   "sv": "Dalslands kanal",
+   "pl": "Kanał Dalslandzki",
+   "fr": "canal de Dalsland",
+   "descricao": "canal in Dalsland, Sweden"
+  },
+  "Q328903": {
+   "de": "Canal des Ardennes",
+   "fr": "canal des Ardennes",
+   "en": "Canal des Ardennes",
+   "nl": "Canal des Ardennes",
+   "es": "Canal de las Ardenas",
+   "descricao": "canal"
+  },
+  "Q838591": {
+   "de": "Canal du Nord",
+   "fr": "canal du Nord",
+   "en": "Canal du Nord",
+   "nl": "Canal du Nord",
+   "it": "canale del Nord",
+   "descricao": "canal"
+  },
+  "Q1032662": {
+   "fr": "canal du Loing",
+   "en": "Canal du Loing",
+   "de": "Canal du Loing",
+   "es": "Canal du Loing",
+   "nl": "Canal du Loing",
+   "it": "Canale del Loing",
+   "sv": "Loingkanalen",
+   "descricao": "canal"
+  },
+  "Q1032697": {
+   "fr": "canal latéral à la Loire",
+   "en": "Canal latéral à la Loire",
+   "nl": "Canal latéral à la Loire",
+   "de": "Canal latéral à la Loire",
+   "es": "Canal lateral al Loira",
+   "descricao": "canal in France"
+  },
+  "Q2935989": {
+   "en": "Canal de Brienne",
+   "fr": "canal de Brienne",
+   "es": "Canal de Brienne",
+   "nl": "Canal de Brienne",
+   "de": "Canal de Brienne",
+   "descricao": "canal in the centre of Toulouse, French"
+  },
+  "Q1032591": {
+   "en": "Canal de Saint-Quentin",
+   "nl": "Kanaal van Saint-Quentin",
+   "fr": "canal de Saint-Quentin",
+   "de": "Canal de Saint-Quentin",
+   "it": "Canale di San Quintino",
+   "es": "Canal de San Quintín",
+   "descricao": "canal"
+  },
+  "Q1032553": {
+   "fr": "canal de Caen à la mer",
+   "en": "Canal de Caen à la Mer",
+   "de": "Canal de Caen à la Mer",
+   "nl": "Canal de Caen à la Mer",
+   "pt": "Canal de Caen",
+   "pt-br": "Canal de Caen",
+   "descricao": "canal in Calvados, France"
+  },
+  "Q2123210": {
+   "nl": "Kanaal Nieuwpoort-Duinkerke",
+   "en": "Canal de Furnes",
+   "fr": "canal Nieuport-Dunkerque",
+   "sv": "Kanaal Nieuwpoort-Duinkerke",
+   "descricao": "canal in Belgium and France"
+  },
+  "Q497844": {
+   "pt": "Marmaray",
+   "pl": "Marmaray",
+   "fr": "Marmaray",
+   "en": "Marmaray",
+   "hu": "Marmaray alagút",
+   "it": "Marmaray",
+   "de": "Marmaray",
+   "nl": "Marmaray",
+   "sv": "Marmaray",
+   "uz": "Marmaray",
+   "es": "Marmaray",
+   "pt-br": "Marmaray",
+   "az": "Marmaray",
+   "id": "Marmaray",
+   "cs": "Marmaray",
+   "ro": "Marmaray",
+   "descricao": "commuter rail system operating in Istanbul and Kocaeli, passing under the Istanbul Bosphorus"
+  },
+  "Q639370": {
+   "de": "Canal d’Orléans",
+   "fr": "canal d'Orléans",
+   "en": "Canal d'Orléans",
+   "nl": "Canal d'Orléans",
+   "es": "Canal de Orleans",
+   "descricao": "canal"
+  },
+  "Q905682": {
+   "de": "Canal de Berry",
+   "fr": "canal de Berry",
+   "en": "Canal de Berry",
+   "sv": "Canal de Berry",
+   "nl": "Canal de Berry",
+   "it": "Canale di Berry",
+   "descricao": "canal"
+  },
+  "Q135479": {
+   "de": "Canal du Nivernais",
+   "fr": "canal du Nivernais",
+   "en": "Canal du Nivernais",
+   "nl": "Canal du Nivernais",
+   "sv": "Nivernaiskanalen",
+   "descricao": "canal"
+  },
+  "Q233754": {
+   "pl": "Kolej tybetańska",
+   "fr": "ligne ferroviaire Qing-Zang",
+   "es": "Ferrocarril Qinghai–Tíbet",
+   "hu": "Csinghaj–Tibet-vasútvonal",
+   "it": "ferrovia del Qingzang",
+   "id": "Jalur kereta api Qingzang",
+   "de": "Lhasa-Bahn",
+   "en": "Qingzang railway",
+   "nl": "Peking-Lhasa-spoorlijn",
+   "sv": "Qingzang-järnvägen",
+   "pt": "Ferrovia Qinghai-Tibete",
+   "ro": "Calea ferată Lhasa",
+   "cs": "železniční trať Golmud - Lhasa",
+   "descricao": "railway line"
+  },
+  "Q259313": {
+   "cs": "Horská dráha Semmering",
+   "de": "Semmeringbahn",
+   "en": "Semmering railway",
+   "es": "Ferrocarril de Semmering",
+   "fr": "ligne de Semmering",
+   "hu": "Semmeringi vasút",
+   "it": "ferrovia del Semmering",
+   "nl": "Semmeringspoorlijn",
+   "pt": "Via Férrea de Semmering",
+   "ro": "Calea ferată Semmering",
+   "sv": "Semmeringbanan",
+   "id": "Jalur kereta api Semmering",
+   "pl": "linia kolejowa Semmering",
+   "descricao": "railway line in Austria"
+  },
+  "Q58767": {
+   "pl": "Kolej Transsyberyjska",
+   "es": "Transiberiano",
+   "hu": "Transzszibériai vasútvonal",
+   "nl": "Trans-Siberische spoorlijn",
+   "sv": "Transsibiriska järnvägen",
+   "pt": "Transiberiana",
+   "fr": "ligne du Transsibérien",
+   "it": "ferrovia Transiberiana",
+   "de": "Transsibirische Eisenbahn",
+   "id": "jalur kereta api Trans-Siberia",
+   "en": "Trans-Siberian railway",
+   "ro": "Calea ferată transsiberiană",
+   "cs": "Transsibiřská magistrála",
+   "pt-br": "Ferrovia transiberiana",
+   "az": "Trans-Sibir dəmir yolu",
+   "descricao": "railway line between Moscow, the Russian Far East and the Sea of Japan"
+  },
+  "Q1032673": {
+   "fr": "canal du Rhône à Sète",
+   "en": "Canal du Rhône à Sète",
+   "de": "Canal du Rhône à Sète",
+   "nl": "Canal du Rhône à Sète",
+   "sv": "Canal du Rhône à Sète",
+   "descricao": "canal"
+  },
+  "Q377967": {
+   "hu": "Bajkál–Amur-vasútvonal",
+   "az": "Baykal-Amur magistralı",
+   "cs": "Bajkalsko-amurská magistrála",
+   "de": "Baikal-Amur-Magistrale",
+   "en": "Baikal-Amur Mainline",
+   "es": "Ferrocarril Baikal-Amur",
+   "fr": "Magistrale Baïkal-Amour",
+   "it": "ferrovia Bajkal-Amur",
+   "nl": "Baikal-Amoerspoorweg",
+   "pl": "Kolej Bajkalsko-Amurska",
+   "sv": "Bajkal–Amur-magistral",
+   "pt": "Linha ferroviária Baikal-Amur",
+   "uz": "Baykal-Amur magistrali",
+   "id": "Jalur Baikal-Amur",
+   "descricao": "railway line in Russia"
+  },
+  "Q7171560": {
+   "en": "Kalka–Shimla Railway",
+   "de": "Kalka–Shimla Eisenbahn",
+   "sv": "Kalka–Shimla Railway",
+   "es": "Ferrocarril de Kalka-Shimla",
+   "nl": "spoorlijn Kalka - Shimla",
+   "fr": "chemin de fer de Kalka à Shimla",
+   "pl": "kolej wąskotorowa Kalka – Shimla",
+   "descricao": "Heritage rail line in India"
+  },
+  "Q581518": {
+   "pl": "Rail Baltica",
+   "fr": "Rail Baltica",
+   "en": "Rail Baltica",
+   "hu": "Rail Baltica",
+   "de": "Rail Baltica",
+   "nl": "Rail Baltica",
+   "sv": "Rail Baltica",
+   "es": "Rail Baltica",
+   "cs": "Rail Baltica",
+   "az": "Rail Baltica",
+   "it": "Rail Baltica",
+   "ro": "Rail Baltica",
+   "pt": "Rail Baltica",
+   "mul": "Rail Baltica",
+   "id": "Jalur Kereta Baltica",
+   "descricao": "railway network across the Baltic nations"
+  },
+  "Q639128": {
+   "pt": "Ferrovia Berlim-Bagdá",
+   "fr": "chemin de fer Berlin-Bagdad",
+   "en": "Baghdad Railway",
+   "it": "ferrovia Berlino-Baghdad",
+   "de": "Bagdadbahn",
+   "es": "Ferrocarril de Bagdad",
+   "nl": "Bagdadspoorweg",
+   "cs": "Bagdádská dráha",
+   "uz": "Bag‘dod temir yo‘li",
+   "id": "Jalur kereta api Baghdad",
+   "ro": "calea ferată Berlin-Bagdad",
+   "hu": "Bagdad-vasút",
+   "az": "Bağdad dəmir yolu",
+   "sv": "Bagdadbanan",
+   "descricao": "railway line built in the Ottoman Empire"
+  },
+  "Q924225": {
+   "fr": "chemin de fer du Hedjaz",
+   "en": "Hejaz Railway",
+   "es": "Ferrocarril del Hiyaz",
+   "it": "ferrovia dell'Hegiaz",
+   "id": "Jalur kereta api Hijaz",
+   "de": "Hedschasbahn",
+   "nl": "Hidjazspoorweg",
+   "cs": "Hidžázská dráha",
+   "pl": "Kolej Hidżaska",
+   "pt": "Linha ferroviária do Hejaz",
+   "hu": "Hejaz vasútvonal",
+   "ha": "Hanyar Jirgin Kasa ta Hejaz",
+   "descricao": "railway line built in the Ottoman Empire"
+  },
+  "Q162835": {
+   "de": "Transiranische Eisenbahn",
+   "en": "Trans-Iranian railway",
+   "fr": "chemin de fer transiranien",
+   "pt": "Ferrovia Trans-iraniana",
+   "hu": "Transziráni vasút",
+   "cs": "Transíránská železnice",
+   "id": "Jalur kereta api Trans-Iran",
+   "nl": "Trans-Iraanse Spoorlijn",
+   "it": "Ferrovia trans-iraniana",
+   "pl": "kolej transirańska",
+   "sv": "Transiranska järnvägen",
+   "descricao": "railway in Iran"
+  },
+  "Q913275": {
+   "pl": "Szybka kolej Pekin-Szanghaj",
+   "fr": "LGV Pékin - Shanghai",
+   "en": "Beijing–Shanghai high-speed railway",
+   "es": "Línea de Alta Velocidad Pekín-Shanghái",
+   "hu": "Peking–Sanghaj nagysebességű vasútvonal",
+   "it": "Ferrovia Pechino-Shanghai",
+   "de": "Schnellfahrstrecke Peking–Shanghai",
+   "cs": "vysokorychlostní trať Peking - Šanghaj",
+   "nl": "Hogesnelheidslijn Peking-Shanghai",
+   "id": "Kereta kecepatan tinggi Beijing–Shanghai",
+   "pt": "Ferrovia de alta velocidade Pequim–Xangai",
+   "descricao": "railway line of China"
+  },
+  "Q463874": {
+   "en": "Darjeeling Himalayan Railway",
+   "fr": "chemin de fer himalayen de Darjeeling",
+   "nl": "Darjeelingspoorweg",
+   "de": "Darjeeling Himalayan Railway",
+   "sv": "Darjeeling Himalayan Railway",
+   "ro": "Calea ferată Darjeeling",
+   "es": "Ferrocarril Darjeeling del Himalaya",
+   "pl": "Himalajska Kolej Dardżylińska",
+   "ha": "Jirgin kasa na Darjeeling Himalayan",
+   "descricao": "Heritage railway between New Jalpaiguri and Darjeeling, India, also known as the Toy Train"
+  },
+  "Q463735": {
+   "en": "Nilgiri Mountain Railway",
+   "fr": "Nilgiri Mountain Railway",
+   "de": "Nilgiri Mountain Railway",
+   "sv": "Nilgiri Mountain Railway",
+   "es": "Ferrocarril de la montaña Nilgiri",
+   "nl": "Nilgiri Mountain Railway",
+   "ha": "Jirgin kasa na Dutsen Nilgiri",
+   "descricao": "Heritage rail line in India"
+  },
+  "Q660895": {
+   "hu": "Tókaidó Sinkanszen",
+   "de": "Tōkaidō-Shinkansen",
+   "en": "Tōkaidō Shinkansen",
+   "es": "Tōkaidō Shinkansen",
+   "fr": "ligne Shinkansen Tōkaidō",
+   "id": "Tōkaidō Shinkansen",
+   "it": "Tōkaidō Shinkansen",
+   "nl": "Tokaido Shinkansen",
+   "pl": "Tōkaidō Shinkansen",
+   "pt": "Tokaido Shinkansen",
+   "ro": "Tōkaidō Shinkansen",
+   "sv": "Tokaido Shinkansen",
+   "cs": "Tókaidó-šinkansen",
+   "descricao": "high-speed railway line in Japan servicing between Tokyo and Shin-Ōsaka (through to Hakata) stations"
+  },
+  "Q1977526": {
+   "pt": "Ferrovia Trans-Caspiana",
+   "en": "Trans-Caspian railway",
+   "es": "Ferrocarril Trans-Caspio",
+   "nl": "Trans-Kaspische spoorlijn",
+   "fr": "Transcaspien",
+   "sv": "Transkaspiska järnvägen",
+   "de": "Transkaspische Eisenbahn",
+   "it": "Ferrovia transcaspica",
+   "uz": "Trans-Kaspiy temir yo'li",
+   "az": "Trans-Xəzər dəmiryolu",
+   "id": "Jalur kereta api Trans-Kaspia",
+   "pl": "Kolej Transkaspijska",
+   "hu": "transz-kaszpi vasútvonal",
+   "descricao": "Central Asian Russian-built railway"
+  },
+  "Q615964": {
+   "hu": "Szanjó Sinkanszen",
+   "de": "San’yō-Shinkansen",
+   "en": "San'yō Shinkansen",
+   "fr": "ligne Shinkansen Sanyō",
+   "it": "Sanyō Shinkansen",
+   "nl": "Sanyo Shinkansen",
+   "pl": "San'yō Shinkansen",
+   "pt": "Sanyō Shinkansen",
+   "sv": "Sanyo Shinkansen",
+   "id": "Sanyō Shinkansen",
+   "es": "Sanyō Shinkansen",
+   "descricao": "high-speed railway line in Japan between Shin-Osaka and Hakata stations"
+  },
+  "Q559037": {
+   "pt": "Ferrovia Trans-Mongoliana",
+   "pl": "Kolej Transmongolska",
+   "fr": "Transmongol",
+   "es": "Transmongoliano",
+   "en": "Trans-Mongolian Railway",
+   "it": "ferrovia Transmongolica",
+   "de": "Transmongolische Eisenbahn",
+   "cs": "Transmongolská magistrála",
+   "nl": "Trans-Mongolische spoorlijn",
+   "ro": "Calea ferată transmongoliană",
+   "hu": "Transzmongol vasútvonal",
+   "id": "Jalur Trans Mongolia",
+   "descricao": "railway line"
+  },
+  "Q900665": {
+   "pt": "Tōhoku Shinkansen",
+   "pl": "Tōhoku Shinkansen",
+   "fr": "ligne Shinkansen Tōhoku",
+   "en": "Tōhoku Shinkansen",
+   "hu": "Tóhoku Sinkanszen",
+   "it": "Tōhoku Shinkansen",
+   "de": "Tōhoku-Shinkansen",
+   "nl": "Tohoku Shinkansen",
+   "sv": "Tohoku Shinkansen",
+   "es": "Tōhoku Shinkansen",
+   "id": "Tōhoku Shinkansen",
+   "cs": "Tóhoku šinkansen",
+   "descricao": "Japanese Shinkansen (high-speed railway) line"
+  },
+  "Q769591": {
+   "hu": "Sanghaj maglev vasút",
+   "cs": "Maglev v Šanghaji",
+   "de": "Transrapid Shanghai",
+   "en": "Shanghai maglev train",
+   "es": "Shanghai Maglev",
+   "fr": "Transrapid de Shanghai",
+   "it": "Transrapid di Shanghai",
+   "pl": "Transrapid Szanghaj",
+   "pt": "Transrapid de Xangai",
+   "sv": "Shanghais maglevtåg",
+   "nl": "Transrapid Shanghai",
+   "id": "Kereta Maglev Shanghai",
+   "descricao": "Maglev railway line in Shanghai"
+  },
+  "Q39158": {
+   "pt": "Ferrovia Trans-Manchuriana",
+   "pl": "Kolej Wschodniochińska",
+   "fr": "chemin de fer de l’Est chinois",
+   "en": "Chinese Eastern Railway",
+   "es": "Transmanchuriano",
+   "hu": "kínai keleti vasútvonal",
+   "id": "Jalur Timur Jauh Tiongkok",
+   "de": "Chinesische Osteisenbahn",
+   "nl": "Trans-Mantsjoerische spoorlijn",
+   "sv": "Östra kinesiska järnvägen",
+   "cs": "Čínská východní dráha",
+   "it": "Ferrovia Orientale Cinese",
+   "descricao": "historical railroad system in northeast China"
+  },
+  "Q1753108": {
+   "pt": "Primeira Ferrovia Transcontinental",
+   "pl": "Pierwsza Kolej Transkontynentalna",
+   "fr": "Premier chemin de fer transcontinental",
+   "es": "Primer ferrocarril transcontinental de Estados Unidos",
+   "en": "First Transcontinental Railroad",
+   "it": "First Transcontinental Railroad",
+   "sv": "Transamerikanska järnvägen",
+   "nl": "Transcontinental Railroad",
+   "de": "First Transcontinental Railroad",
+   "pt-br": "Primeira Ferrovia Transcontinental",
+   "hu": "első transzkontinentális vasútvonal",
+   "descricao": "first railroad in the United States to reach the Pacific coast from the eastern states"
+  },
+  "Q11718": {
+   "nl": "Birma-spoorlijn",
+   "fr": "voie ferrée de la mort",
+   "en": "Burma Railway",
+   "de": "Thailand-Burma-Eisenbahn",
+   "es": "Ferrocarril de Birmania",
+   "hu": "Thaiföld–Burma-vasútvonal",
+   "pl": "Kolej Śmierci",
+   "pt": "Ferrovia da Birmânia",
+   "ro": "Calea ferată a morții",
+   "cs": "Thajsko-barmská železnice",
+   "id": "Jalur kereta api Burma",
+   "it": "Ferrovia di Burma",
+   "descricao": "WW II Japanese Thai-Burma railway"
+  },
+  "Q1421980": {
+   "pt": "Via ferroviária Turquestão–Sibéria",
+   "fr": "Turksib",
+   "en": "Turkestan–Siberia Railway",
+   "es": "Ferrocarril Turquestán–Siberia",
+   "de": "Turkestan-Sibirische Eisenbahn",
+   "cs": "Turksib",
+   "nl": "Turkestan-Siberische spoorlijn",
+   "uz": "Turkiston-Sibir temir yoʻli",
+   "it": "Ferrovia Turkestan-Siberia",
+   "pl": "Kolej Turkiestańsko-Syberyjska",
+   "descricao": "railway line in Russia, Kazakhstan, and Kyrgyzstan"
+  },
+  "Q277177": {
+   "de": "Berninabahn",
+   "hu": "Bernina-vasút",
+   "it": "ferrovia del Bernina",
+   "nl": "Berninabahn",
+   "fr": "ligne de la Bernina",
+   "en": "Bernina railway line",
+   "pt": "Linha da Bernina",
+   "es": "Línea del Bernina",
+   "sv": "Berninabanan",
+   "pl": "kolej Bernina",
+   "cs": "železniční trať Svatý Mořic – Tirano",
+   "ro": "Calea ferată Bernina",
+   "descricao": "railway line in Switzerland and Italy"
+  },
+  "Q616970": {
+   "pt": "Caminho de Ferro do Jungfrau",
+   "de": "Jungfraubahn",
+   "pl": "Jungfraubahn",
+   "cs": "Jungfraubahn",
+   "fr": "ligne de la Jungfrau",
+   "ro": "Jungfraubahn",
+   "hu": "Jungfraubahn",
+   "it": "ferrovia della Jungfrau",
+   "nl": "Jungfraubahn",
+   "en": "Jungfrau railway",
+   "sv": "Jungfraubahn",
+   "es": "Ferrocarril de Jungfrau",
+   "descricao": "cog railway in Switzerland"
+  },
+  "Q737791": {
+   "fr": "LGV Haramain",
+   "en": "Haramain high-speed railway",
+   "hu": "Haramain HSR",
+   "id": "Kereta kecepatan tinggi Haramain",
+   "de": "Bahnstrecke Medina–Mekka",
+   "es": "Haramain High Speed Rail",
+   "ha": "Hanyar Jirgin Kasa Mai Saurin Tafiya ta Haramain",
+   "pt": "Ferrovia de alta velocidade Haramain",
+   "nl": "Haramain-hogesnelheidslijn",
+   "cs": "Vysokorychlostní trať Haramain",
+   "descricao": "high-speed rail line in Saudi Arabia"
+  },
+  "Q4178843": {
+   "en": "Moscow-Saint Petersburg Railway",
+   "cs": "železniční trať Petrohrad–Moskva",
+   "hu": "Moszkva–Szentpétervár-vasútvonal",
+   "fr": "ligne de Saint-Pétersbourg à Moscou",
+   "sv": "Sankt Petersburg–Moskva-banan",
+   "es": "Ferrocarril Moscú-San Petersburgo",
+   "de": "Bahnstrecke Sankt Petersburg–Moskau",
+   "pl": "linia kolejowa Moskwa – Petersburg",
+   "it": "ferrovia San Pietroburgo-Mosca",
+   "uz": "Sankt-Peterburg–Moskva temiryo'li",
+   "descricao": "Russian railway line"
+  },
+  "Q648932": {
+   "de": "Talyllyn Railway",
+   "cs": "železniční trať Tywyn - Nant Gwernol",
+   "en": "Talyllyn Railway",
+   "fr": "chemin de fer de Talyllyn",
+   "es": "Ferrocarril Talyllyn",
+   "nl": "Talyllyn spoorlijn",
+   "pt": "Via Férrea de Talyllyn",
+   "it": "Talyllyn Railway",
+   "descricao": "Narrow gauge railway in north Wales"
+  },
+  "Q706198": {
+   "pl": "Tajwańska kolej wysokich prędkości",
+   "fr": "ligne à grande vitesse de Taïwan",
+   "en": "Taiwan High Speed Rail",
+   "hu": "Tajvani nagysebességű vasút",
+   "it": "Ferrovia ad alta velocità di Taiwan",
+   "de": "Taiwan High Speed Rail",
+   "nl": "Taiwan High Speed Rail",
+   "es": "Tren de Alta Velocidad de Taiwán",
+   "id": "Kereta kecepatan tinggi Taiwan",
+   "sv": "Taiwan High Speed Rail",
+   "pt": "Ferrovia de alta velocidade de Taiwan",
+   "descricao": "high-speed railway line in Taiwan"
+  },
+  "Q311661": {
+   "pt": "Comboio de alta velocidade Colônia - Francoforte",
+   "pl": "linia kolei dużych prędkości Kolonia – Ren/Men",
+   "fr": "LGV Cologne - Francfort",
+   "en": "Köln–Frankfurt high-speed rail line",
+   "es": "Línea de alta velocidad Colonia-Fráncfort",
+   "hu": "Köln–Frankfurt nagysebességű vasútvonal",
+   "it": "ferrovia ad alta velocità Colonia-Francoforte",
+   "nl": "spoorlijn Keulen - Frankfurt",
+   "sv": "Höghastighetslinjen Köln–Frankfurt",
+   "de": "Schnellfahrstrecke Köln–Rhein/Main",
+   "descricao": "German high-speed rail line"
+  },
+  "Q649965": {
+   "it": "Panama Railway",
+   "en": "Panama Canal Railway",
+   "es": "Ferrocarril de Panamá",
+   "fr": "chemin de fer du Panama",
+   "nl": "Panamaspoorweg",
+   "pt": "Ferrovia do Panamá",
+   "pt-br": "Ferrovia do Panamá",
+   "de": "Panama Canal Railway",
+   "hu": "Panama-vasút",
+   "descricao": "railway line across Panama linking the Atlantic and Pacific Oceans"
+  },
+  "Q935099": {
+   "hu": "Kjúsú Sinkanszen",
+   "de": "Kyūshū-Shinkansen",
+   "en": "Kyushu Shinkansen",
+   "fr": "ligne Shinkansen Kyūshū",
+   "it": "Kyūshū Shinkansen",
+   "pl": "Kyūshū Shinkansen",
+   "pt": "Kyūshū Shinkansen",
+   "sv": "Kyushu Shinkansen",
+   "es": "Kyūshū Shinkansen",
+   "nl": "Kyushu Shinkansen",
+   "id": "Kyushu Shinkansen",
+   "descricao": "high-speed railway line in Japan"
+  },
+  "Q11370254": {
+   "en": "Kyushu Shinkansen",
+   "fr": "ligne Shinkansen Kyūshū",
+   "sv": "Kyushu Shinkansen",
+   "it": "Kyūshū Shinkansen",
+   "pt": "Kyūshū Shinkansen",
+   "es": "Kyūshū Shinkansen",
+   "descricao": "high-speed railway line in Japan, servicing between Hakata and Kagoshima-Chūō stations."
+  },
+  "Q223656": {
+   "hu": "Gotthárd-vasútvonal",
+   "de": "Gotthardbahn",
+   "en": "Gotthard railway",
+   "fr": "ligne du Gothard",
+   "it": "ferrovia del Gottardo",
+   "nl": "spoorlijn Immensee - Chiasso",
+   "pl": "Gotthardbahn",
+   "pt": "Linha do Gotardo",
+   "sv": "Sankt Gotthardsbanan",
+   "es": "Ferrocarril de San Gotardo",
+   "cs": "Gotthardská dráha",
+   "descricao": "railway line in Switzerland"
+  },
+  "Q680834": {
+   "de": "Albulabahn",
+   "fr": "ligne de l'Albula",
+   "en": "Albula Railway",
+   "nl": "Albulabahn",
+   "it": "ferrovia dell'Albula",
+   "pt": "Linha de Albula",
+   "hu": "Albulabahn",
+   "es": "Línea del Albula",
+   "sv": "Albulabanan",
+   "cs": "železniční trať Thusis – Svatý Mořic",
+   "descricao": "core Rhaetian railway line linking the towns of Thusis, Filisur, and St. Moritz in the canton of Grisons in eastern Switzerland"
+  },
+  "Q1432750": {
+   "pl": "Tazara",
+   "fr": "chemin de fer Tanzanie-Zambie",
+   "en": "TAZARA Railway",
+   "it": "TAZARA",
+   "sw": "TAZARA",
+   "de": "Tanzania–Zambia Railway",
+   "nl": "TAZARA",
+   "sv": "Tazara-järnvägen",
+   "cs": "TAZARA",
+   "pt": "Caminho de Ferro Tanzânia–Zâmbia",
+   "ha": "Jirgin kasan TAZARA",
+   "descricao": "railway in Tanzania and Zambia"
+  },
+  "Q481698": {
+   "fr": "Magistrale Amour-Iakoutie",
+   "en": "Amur Yakutsk Mainline",
+   "nl": "Amoer-Jakoetsk spoorlijn",
+   "de": "Amur-Jakutische-Magistrale",
+   "sv": "Amur–Jakutsk-magistral",
+   "cs": "Amursko-jakutská magistrála",
+   "pl": "Kolej Amursko-Jakucka",
+   "hu": "Amur–Jakutszk-vasútvonal",
+   "id": "Jalur Amur-Yakutsk",
+   "descricao": "partially complete railway in eastern Russia"
+  },
+  "Q6514": {
+   "en": "Dardanelles",
+   "de": "Dardanellen",
+   "cs": "Dardanely",
+   "es": "Dardanelos",
+   "fr": "détroit des Dardanelles",
+   "hu": "Dardanellák",
+   "id": "Selat Dardanelles",
+   "it": "Dardanelli",
+   "nl": "Dardanellen",
+   "pl": "Dardanele",
+   "pt": "Dardanelos",
+   "pt-br": "Dardanelos",
+   "ro": "Strâmtoarea Dardanele",
+   "sv": "Dardanellerna",
+   "sw": "Dardaneli",
+   "az": "Dardanel boğazı",
+   "uz": "Dardanell boʻgʻozi",
+   "descricao": "strait in northwestern Turkey"
+  },
+  "Q35958": {
+   "pl": "Bosfor",
+   "es": "Bósforo",
+   "hu": "Boszporusz",
+   "sw": "Bosporus",
+   "sv": "Bosporen",
+   "nl": "Bosporus",
+   "pt": "Bósforo",
+   "az": "Bosfor",
+   "fr": "Bosphore",
+   "it": "Bosforo",
+   "id": "Selat Bosporus",
+   "de": "Bosporus",
+   "en": "Bosporus Strait",
+   "ro": "Strâmtoarea Bosfor",
+   "cs": "Bospor",
+   "uz": "Bosfor",
+   "pt-br": "Bósforo",
+   "descricao": "narrow strait in northwestern Turkey"
+  },
+  "Q1190152": {
+   "fr": "ligne principale Tōkaidō",
+   "en": "Tōkaidō Main Line",
+   "it": "linea principale Tōkaidō",
+   "de": "Tōkaidō-Hauptlinie",
+   "id": "Jalur Utama Tōkaidō",
+   "sv": "Tokaidolinjen",
+   "nl": "Tōkaidō-lijn",
+   "es": "Línea principal Tōkaidō",
+   "pt": "Linha principal Tōkaidō",
+   "hu": "Tókaidó-vasútvonal",
+   "descricao": "railway line in Japan"
+  },
+  "Q3289": {
+   "de": "Botniabanan",
+   "pl": "Botniabanan",
+   "en": "Bothnia Line",
+   "hu": "Bothnia vasútvonal",
+   "nl": "spoorlijn Västeraspby - Umeå",
+   "sv": "Botniabanan",
+   "it": "Bothnia Line",
+   "es": "Botniabanan",
+   "fr": "ligne de Botnie",
+   "pt": "Linha de Bótnia",
+   "descricao": "high-speed railway line in Sweden"
+  },
+  "Q792406": {
+   "fr": "ligne de Belgrade à Bar",
+   "en": "Belgrade–Bar railway",
+   "de": "Bahnstrecke Belgrad–Bar",
+   "it": "ferrovia Belgrado-Antivari",
+   "hu": "Belgrád–Bar-vasútvonal",
+   "cs": "železniční trať Bělehrad–Bar",
+   "pl": "linia kolejowa Belgrad – Bar",
+   "nl": "Pruga Beograd—Bar",
+   "ro": "calea ferată Belgrad-Bar",
+   "sv": "järnvägslinjen Belgrad–Bar",
+   "es": "Línea Belgrado-Bar",
+   "descricao": "railway line in Serbia, Bosnia and Herzegovina and Montenegro"
+  },
+  "Q1037409": {
+   "fr": "ligne Shinkansen Hokuriku",
+   "en": "Hokuriku Shinkansen",
+   "pt": "Hokuriku Shinkansen",
+   "hu": "Hokuriku Sinkanszen",
+   "de": "Hokuriku-Shinkansen",
+   "it": "Hokuriku Shinkansen",
+   "nl": "Hokuriku Shinkansen",
+   "sv": "Hokuriku Shinkansen",
+   "es": "Hokuriku Shinkansen",
+   "id": "Hokuriku Shinkansen",
+   "descricao": "High-speed railway line in Japan"
+  },
+  "Q5023": {
+   "de": "Cookstraße",
+   "fr": "détroit de Cook",
+   "en": "Cook Strait",
+   "cs": "Cookův průliv",
+   "es": "Estrecho de Cook",
+   "it": "stretto di Cook",
+   "nl": "Straat Cook",
+   "pl": "Cieśnina Cooka",
+   "pt": "Estreito de Cook",
+   "pt-br": "Estreito de Cook",
+   "ro": "Strâmtoarea Cook",
+   "sv": "Cooksundet",
+   "uz": "Kuk boʻgʻozi",
+   "az": "Kuk boğazı",
+   "hu": "Cook-szoros",
+   "sw": "Mlangobahari wa Cook",
+   "id": "Selat Cook",
+   "descricao": "strait between the North and South Islands of New Zealand"
+  }
+ }
+}
