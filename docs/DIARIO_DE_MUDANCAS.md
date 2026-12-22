@@ -1115,3 +1115,13 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/game/estatisticas.ts` e o teste dele, `src/estatisticas/Estatisticas.tsx`, `src/estudo/Estudo.tsx`, `src/index.css`, os 19 arquivos de idioma em `src/i18n/`.
 - **Verificação:** um teste novo confere a contagem. No navegador, em tamanho de celular, abri as Estatísticas com dados de teste e depois devolvi os dados salvos. Conferi também os nomes do Sudão do Sul, da Palestina e de Mônaco, corrigidos na rodada 127. A largura de Configurações foi medida: 375 px numa tela de 375. Todas as etapas do `npm run check` passaram (327 testes). Só vi os textos em português; as formas novas em outros idiomas pedem revisão de falantes nativos.
 - **Commit:** "Contagem das conquistas e ajustes nas Estatísticas".
+
+### Rodada 129 — Plurais e telas muito estreitas
+- **O que mudou:**
+  - "1 itens vencidos" virou "1 item vencido", "Faltam 1 acertos" virou "Falta 1 acerto", e assim nos outros textos com números. Tcheco, polonês e romeno, que têm mais de um plural, também foram corrigidos.
+  - Em celulares muito estreitos (320 px), o nome "PeTerra" não passa mais por cima de "Ajuda".
+  - Nesses celulares, as abas "Países", "Estados" e "Modo domínio" não quebram mais no meio da palavra.
+- **Por quê:** a rodada 128 achou "1 partidas" e um deslize lateral. Esta conferiu o resto do jogo.
+- **Arquivos:** `src/index.css`, 14 arquivos de idioma em `src/i18n/`, `src/i18n/plurais.test.ts`.
+- **Verificação:** medi a largura de telas do Começar, do Modo treino e do Modo estudo em 320 e 360 px, e nenhuma desliza para o lado. Dos "Mais quizzes", medi os 14 primeiros. Um teste novo confere os plurais em português, tcheco, polonês e romeno. Todas as etapas do `npm run check` passaram (328 testes). Os textos novos não foram vistos na tela, e as formas em outros idiomas pedem revisão de falantes nativos.
+- **Commit:** "Plurais e telas muito estreitas".

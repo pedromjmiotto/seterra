@@ -588,6 +588,21 @@ button:hover {
   }
 }
 
+/* Tela muito estreita: o nome do jogo não passa por baixo do botão Ajuda, e as abas não quebram no meio da palavra. */
+@media (max-width: 359px) {
+  .seletor-modo button {
+    padding-inline: var(--espaco-1);
+  }
+
+  .hero:not(.hero-compacto) {
+    padding-inline: var(--espaco-4);
+  }
+
+  .hero:not(.hero-compacto) h1 {
+    font-size: 1.8rem;
+  }
+}
+
 .dominio > .cabecalho-tela + .lista-botoes,
 .dominio > header + .lista-botoes {
   margin-top: var(--espaco-4);
