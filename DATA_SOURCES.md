@@ -363,3 +363,5 @@ data/fontes/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR de n
 - **Quiz "Continente do país" (2026-12-22):** usa a classificação por continente que o projeto já tem em `src/data/paises.ts` (derivada de `m49-iso.csv`, já registrado). Nomes dos continentes vêm do dicionário `regioes` de cada idioma. Nenhum dado novo nem de memória.
 
 - **Quiz "Código ISO do país" (2026-12-22):** usa o código alfa-2 (ISO 3166-1) que o projeto já tem em `src/data/paises.ts`/`countries.json` (mledoze/countries, ODbL 1.0, já registrado). Kosovo (XK) fica de fora por não ter código ISO oficial. Nenhum dado de memória.
+
+- **Quiz "Quantos vizinhos" (2026-12-22):** conta os `borders` de `src/data/fontes/countries.json` (mledoze/countries, ODbL 1.0, já registrado), só entre países que estão no app. Nenhum dado de memória.

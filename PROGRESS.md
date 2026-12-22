@@ -482,3 +482,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Novo quiz "Qual fica mais ao norte" (Mais quizzes > Países e governo): compara a latitude de dois países do mesmo continente (`latlng` de `countries.json`), mostrada na resposta; textos nos 19 idiomas.
 - Novo quiz "Continente do país" (Mais quizzes > Países e governo): "Em que continente fica X?" com os cinco continentes como opções; textos nos 19 idiomas.
 - Novo quiz "Código ISO do país" (Mais quizzes > Países e governo): "Qual é o código ISO de duas letras de X?"; textos nos 19 idiomas.
+- Novo quiz "Quantos vizinhos" (Mais quizzes > Países e governo): "Com quantos países X faz fronteira?", opções numéricas em ordem; dados `borders` de `countries.json`; textos nos 19 idiomas.

@@ -395,3 +395,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/extras/Extras.tsx`, `src/i18n/*.ts` (19), `DATA_SOURCES.md`, `PROGRESS.md`.
 - **Verificação:** `npm run check` passou (46 arquivos, 258 testes). Vi 4 perguntas montadas, todas certas. Não vi na tela.
 - **Commit:** "Novo quiz: código ISO do país".
+
+### Rodada 51 — Quiz novo: quantos vizinhos tem o país
+- **O que mudou:** novo quiz "Quantos vizinhos" (Mais quizzes > Países e governo): "Com quantos países Ruanda faz fronteira?" com quatro números em ordem crescente. Conta os vizinhos por terra no campo `borders` de `countries.json`, só entre países que estão no app. Ilhas dão 0 (Singapura, Dominica).
+- **Por quê:** complementa o quiz "Países com mais vizinhos". Conferi à mão oito respostas montadas (Ruanda 4, Ucrânia 7, Tunísia 2, Nepal 2, Chade 6, Zimbabwe 4...) e todas batem com o que se sabe. Passa de 68 para 69 tipos.
+- **Textos:** título e pergunta nos 19 idiomas, escritos por mim; precisam de revisão nativa.
+- **Arquivos:** `src/extras/Extras.tsx`, `src/i18n/*.ts` (19), `DATA_SOURCES.md`, `PROGRESS.md`.
+- **Verificação:** `npm run check` passou (46 arquivos, 258 testes). Não vi na tela.
+- **Commit:** "Novo quiz: quantos vizinhos tem o país".
