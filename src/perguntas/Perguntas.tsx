@@ -1,4 +1,5 @@
 import { CabecalhoTela } from '../components/Cabecalho'
+import { IconeInicio } from '../components/IconesInicio'
 import { VoltarTopo } from '../components/VoltarTopo'
 import { useState, type FormEvent } from 'react'
 import { useVoltaNivel } from '../components/voltaAndroid'
@@ -7,7 +8,7 @@ import { montarRodada, rodadaDe, TIPOS_PERGUNTA, type Pergunta, type TipoPergunt
 import type { Item } from '../data/geo'
 import { Contorno } from './Contorno'
 import { registrarResposta } from '../game/leitner'
-import { desistir, concluido, faltantes, iniciarDigitar, tentar, type EstadoDigitar } from '../game/typeMode'
+import { desistir, concluido, iniciarDigitar, tentar, type EstadoDigitar } from '../game/typeMode'
 import { TEXTOS, IDIOMA } from '../textos'
 import { outrosNomesCapitais, nomeDoPais, nomesCapitais } from '../data/nomesPaises'
 import { aliasesDe } from '../data/aliases'
@@ -48,7 +49,7 @@ function PerguntaEscolha({ p, forma, onResposta, onProxima }: { p: Pergunta & { 
       <h2 ref={focar} tabIndex={-1}>{enunciado(p)}</h2>
       {bandeiraPergunta && <img className="perg-bandeira-grande" src={BANDEIRAS[p.alvo.alpha2]} alt="" />}
       {forma && <Contorno forma={forma} />}
-      <div className={p.tipo === 'pais-bandeira' ? 'perg-opcoes perg-opcoes-texto' : 'perg-opcoes'}>
+      <div className={p.tipo === 'pais-bandeira' ? 'perg-opcoes perg-opcoes-bandeira' : 'perg-opcoes'}>
         {p.opcoes!.map((o) => {
           const classe = !respondeu ? '' : o.alpha2 === certo ? 'certa' : o.alpha2 === escolhido ? 'errada' : ''
           return (
@@ -56,15 +57,17 @@ function PerguntaEscolha({ p, forma, onResposta, onProxima }: { p: Pergunta & { 
               setEscolhido(o.alpha2)
               onResposta(o.alpha2 === certo)
             }}>
+              {p.tipo === 'pais-bandeira' && <img className="perg-bandeira-opcao" src={BANDEIRAS[o.alpha2]} alt={respondeu ? '' : TEXTOS.bandeiraDe} />}
               {classe === 'certa' ? '✓ ' : classe === 'errada' ? '✗ ' : ''}
-              {p.tipo === 'pais-bandeira' ? <img className="perg-bandeira-opcao" src={BANDEIRAS[o.alpha2]} alt={TEXTOS.bandeiraDe} /> : p.tipo === 'pais-capital' ? nomesCapitais(o).join(', ') : nomeP(o)}
+              {/* Depois da resposta, cada bandeira ganha o nome: quem errou vê de quem era a que escolheu. */}
+              {p.tipo === 'pais-bandeira' ? respondeu && nomeP(o) : p.tipo === 'pais-capital' ? nomesCapitais(o).join(', ') : nomeP(o)}
             </button>
           )
         })}
       </div>
       {respondeu && (
         <>
-          <p className={`perg-msg ${escolhido === certo ? 'certo' : 'errado'}`}>{escolhido === certo ? `✓ ${TEXTOS.certo}` : `✗ ${TEXTOS.errado} ${TEXTOS.resposta(p.tipo === 'pais-capital' ? nomesCapitais(p.alvo).join(', ') : nomeP(p.alvo))}`}</p>
+          <p className={`perg-msg ${escolhido === certo ? 'certo' : 'errado'}`}>{escolhido === certo ? `✓ ${TEXTOS.certo}` : `✗ ${TEXTOS.errado} ${p.tipo === 'pais-bandeira' ? '' : TEXTOS.resposta(p.tipo === 'pais-capital' ? nomesCapitais(p.alvo).join(', ') : nomeP(p.alvo))}`}</p>
           <button ref={focar} type="button" onClick={onProxima}>
             {TEXTOS.proxima}
           </button>
@@ -120,7 +123,6 @@ function PerguntaDigitar({ p, forma, onResposta, onProxima }: { p: Pergunta; for
       {acabou && (
         <>
           <p className={`perg-msg ${concluido(estado) ? 'certo' : 'errado'}`}>{concluido(estado) ? `✓ ${errou ? TEXTOS.certoSemPonto : TEXTOS.certo}` : `✗ ${TEXTOS.errado} ${TEXTOS.resposta(resposta)}`}</p>
-          {estado.desistiu && faltantes(estado).length > 0 && <p>{TEXTOS.faltantes}: {resposta}</p>}
           <button ref={focar} type="button" onClick={onProxima}>
             {TEXTOS.proxima}
           </button>
@@ -160,7 +162,7 @@ export function Perguntas({ onVoltar, rodadaFixa, aoFim, aoResposta, inicio, tip
   if (fase.t === 'menu') {
     return (
       <section className="perg">
-        <CabecalhoTela titulo={titulo ?? TEXTOS.perguntasTitulo} icone="🏳️" onVoltar={onVoltar} />
+        <CabecalhoTela titulo={titulo ?? TEXTOS.perguntasTitulo} icone={<IconeInicio nome={tipos?.every((t) => t.includes('capital')) ? 'predio' : 'bandeira'} />} onVoltar={onVoltar} />
         <div className="lista-botoes">
           {(tipos ?? MENU).map((t) => (
             <button key={t} type="button" onClick={() => iniciar(t)}>

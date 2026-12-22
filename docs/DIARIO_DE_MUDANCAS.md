@@ -1037,3 +1037,14 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/build-world.mjs`, `src/data/world.json`, `src/data/quizzesMundo.test.ts`, `DATA_SOURCES.md`.
 - **Verificação:** rodei o script de novo e só Niamei mudou. Teste novo para ela. Todas as etapas do `npm run check` passaram (324 testes).
 - **Commit:** "Posição de Niamei corrigida".
+
+### Rodada 122 — Nome embaixo de cada bandeira depois da resposta
+- **O que mudou:**
+  - No quiz "País → bandeira", depois da resposta cada bandeira mostra o nome do país. O ✓ e o ✗ ficam ao lado do nome.
+  - As bandeiras das perguntas ganharam uma borda cinza fina.
+  - O treino de capitais mostra o ícone de prédio no cabeçalho, igual ao do menu, no lugar de uma bandeira.
+  - No quiz de digitar, quem desiste não lê mais a mesma resposta duas vezes ("Resposta: Asgabate" e "Faltantes: Asgabate").
+- **Por quê:** quem errava lia "Resposta: Kuwait", que já estava na pergunta, e não descobria de quem era a bandeira escolhida. O ✓ e o ✗ ficavam por cima da bandeira. A borda que existia era branca, e a parte branca de bandeiras como a do Japão sumia no botão.
+- **Arquivos:** `src/perguntas/Perguntas.tsx`, `src/perguntas/Perguntas.css`, `src/perguntas/GruposRegiao.tsx`, `src/App.tsx`.
+- **Verificação:** joguei no navegador, em tamanho de celular, os quizzes da Ásia de bandeiras (nos temas claro e escuro) e de "País → capital". A nota de disputa da rodada 120 também apareceu embaixo do botão nos dois. Não abri "Capital → país". Todas as etapas do `npm run check` passaram (324 testes).
+- **Commit:** "Nome embaixo de cada bandeira depois da resposta".

@@ -40,7 +40,7 @@
 .perg-bandeira-grande {
   width: 240px;
   max-width: 80%;
-  border: 1px solid var(--contorno, #ccc);
+  border: 1px solid var(--cor-borda);
 }
 
 .perg-opcoes {
@@ -70,9 +70,16 @@
   border: 3px solid var(--cor-errado);
 }
 
+/* Bandeira em cima e, depois da resposta, o nome do país embaixo. */
+.perg-opcoes-bandeira button {
+  flex-direction: column;
+  gap: 4px;
+}
+
 .perg-bandeira-opcao {
   width: 120px;
   max-width: 100%;
+  border: 1px solid var(--cor-borda);
 }
 
 .perg-msg {

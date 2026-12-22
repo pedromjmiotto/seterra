@@ -548,3 +548,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Quizzes de membros (UE, Mercosul) e de vizinhos no mapa com mapa mais alto: no celular, os países abrem com mais que o dobro do tamanho.
 - Notas de disputa depois do botão "Próxima" em todos os quizzes de pergunta: o botão não é mais empurrado para baixo.
 - Posição das capitais comparada com a Wikidata; a de Niamei (Níger) estava errada e foi corrigida.
+- Quiz "País → bandeira": depois da resposta, cada bandeira mostra o nome do país. Bandeiras com borda visível e ícone de prédio no treino de capitais.

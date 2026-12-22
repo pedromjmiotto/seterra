@@ -454,6 +454,7 @@ function Jogo() {
       {(tela.tipo === 'bandeiras' || tela.tipo === 'capitais') && tela.grupo === undefined && (
         <GruposRegiao
           titulo={tela.tipo === 'bandeiras' ? TEXTOS.treinoBandeiras : TEXTOS.treinoCapitais}
+          icone={tela.tipo === 'bandeiras' ? 'bandeira' : 'predio'}
           onVoltar={() => setTela({ tipo: 'treino' })}
           onEscolher={(grupo) => setTela({ tipo: tela.tipo, grupo })}
           topo={tela.tipo === 'bandeiras' ? seletorBandeiras('paises', setTela) : undefined}
