@@ -370,3 +370,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/extras/rodadas.test.ts`, `docs/DIARIO_DE_MUDANCAS.md`.
 - **Verificação:** `npm run check` passou (46 arquivos, 258 testes).
 - **Commit:** "Testes dos quizzes de área, latitude, domínio e código telefônico".
+
+### Rodada 48 — Conferência na tela dos quizzes novos
+- **O que mudou:** nada no código. Subi o app no navegador, liguei o "Modo complexo" e fui em Modo treino > Mais quizzes. Os três quizzes novos aparecem em "Países e governo" ("Qual tem maior área", "Qual fica mais ao norte", e os de ano/domínio/código mais abaixo). Abri "Qual fica mais ao norte?": a pergunta com dois botões (Dominica, Canadá), e depois de responder o Canadá apareceu o acerto, o ✓ e o detalhe "Dominica: 15,4° · Canadá: 60°".
+- **Por quê:** nas rodadas 43 a 46 eu só tinha visto as perguntas montadas em teste, não na tela do app.
+- **Observação:** o botão "Mais quizzes" fica dentro do Modo treino, e só aparece com o Modo complexo ligado (em Ajustes).
+- **Limpeza:** parei o servidor de teste que eu mesmo tinha iniciado (porta 5179).
+- **Arquivos:** só `docs/DIARIO_DE_MUDANCAS.md`.
+- **Verificação:** conferência visual; sem mudança de código.
+- **Commit:** "Diário: conferências da rodada 48".
