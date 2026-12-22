@@ -9,7 +9,7 @@ import { Contorno } from './Contorno'
 import { registrarResposta } from '../game/leitner'
 import { desistir, concluido, faltantes, iniciarDigitar, tentar, type EstadoDigitar } from '../game/typeMode'
 import { TEXTOS, IDIOMA } from '../textos'
-import { capitaisEmIngles, nomeDoPais, nomesCapitais } from '../data/nomesPaises'
+import { outrosNomesCapitais, nomeDoPais, nomesCapitais } from '../data/nomesPaises'
 import { aliasesDe } from '../data/aliases'
 import { tocar } from '../game/som'
 import { NotasDisputa } from '../components/NotasDisputa'
@@ -78,7 +78,7 @@ function PerguntaEscolha({ p, forma, onResposta, onProxima }: { p: Pergunta & { 
 function PerguntaDigitar({ p, forma, onResposta, onProxima }: { p: Pergunta; forma?: Item; onResposta: (acertou: boolean) => void; onProxima: () => void }) {
   const alvo = p.alvo
   const itens = p.tipo !== 'pais-capital' ? [{ id: alvo.alpha2, nome: nomeP(alvo) }] : nomesCapitais(alvo).map((c) => ({ id: c, nome: c }))
-  const [estado, setEstado] = useState<EstadoDigitar>(() => iniciarDigitar(itens, p.tipo === 'pais-capital' ? capitaisEmIngles(alvo) : aliasesDe(IDIOMA)))
+  const [estado, setEstado] = useState<EstadoDigitar>(() => iniciarDigitar(itens, p.tipo === 'pais-capital' ? outrosNomesCapitais(alvo) : aliasesDe(IDIOMA)))
   const [texto, setTexto] = useState('')
   const [mensagem, setMensagem] = useState('')
   // Só vale ponto quem acerta sem errar antes.

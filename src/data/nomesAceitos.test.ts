@@ -2,7 +2,7 @@ import { expect, it } from 'vitest'
 import { indiceNomes, iniciarDigitar, normalizar, tentar } from '../game/typeMode'
 import { IDIOMAS, type Idioma } from '../i18n/idiomas'
 import { aliasesDe } from './aliases'
-import { capitaisEmIngles, nomeDoPais, nomesCapitais } from './nomesPaises'
+import { outrosNomesCapitais, nomeDoPais, nomesCapitais } from './nomesPaises'
 import { PAISES } from './paises'
 
 const itens = (idioma: Idioma) => PAISES.map((p) => ({ id: p.alpha2, nome: nomeDoPais(p.alpha2, p.nome, idioma) }))
@@ -33,8 +33,18 @@ it('o nome em inglês vale em qualquer idioma', () => {
 
 it('país → capital aceita o nome em inglês, sem trocar uma capital pela outra', () => {
   for (const idioma of IDIOMAS)
-    for (const p of PAISES.filter((x) => x.capitais.length)) expect(() => iniciarDigitar(nomesCapitais(p, idioma).map((c) => ({ id: c, nome: c })), capitaisEmIngles(p, idioma)), `${idioma} ${p.alpha2}`).not.toThrow()
+    for (const p of PAISES.filter((x) => x.capitais.length)) expect(() => iniciarDigitar(nomesCapitais(p, idioma).map((c) => ({ id: c, nome: c })), outrosNomesCapitais(p, idioma)), `${idioma} ${p.alpha2}`).not.toThrow()
   const africa = PAISES.find((p) => p.alpha2 === 'ZA')!
-  const e = iniciarDigitar(africa.capitais.map((c) => ({ id: c, nome: c })), capitaisEmIngles(africa, 'pt'))
+  const e = iniciarDigitar(africa.capitais.map((c) => ({ id: c, nome: c })), outrosNomesCapitais(africa, 'pt'))
   expect(tentar(e, 'Cape Town').id).toBe('Cidade do Cabo')
+})
+
+it('capitais e países na forma brasileira, e a de Portugal continua valendo', () => {
+  const pt = (id: string) => PAISES.find((p) => p.alpha2 === id)!
+  expect(['RU', 'DK', 'IR', 'ES'].map((id) => pt(id).capitais[0])).toEqual(['Moscou', 'Copenhague', 'Teerã', 'Madri'])
+  expect(['TW', 'ZW', 'BW'].map((id) => pt(id).nome)).toEqual(['Taiwan', 'Zimbábue', 'Botsuana'])
+  const e = iniciarDigitar([{ id: 'Moscou', nome: 'Moscou' }], outrosNomesCapitais(pt('RU'), 'pt'))
+  for (const nome of ['Moscou', 'Moscovo', 'Moscow']) expect(tentar(e, nome).id, nome).toBe('Moscou')
+  for (const nome of ['Zimbabwe', 'Zimbábue']) expect(responde('pt', nome), nome).toBe('ZW')
+  expect(responde('pt', 'Países Baixos')).toBe('NL')
 })

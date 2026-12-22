@@ -9,6 +9,7 @@ import { PAISES } from './paises'
 // Cada um foi conferido na Wikipédia em português (scripts/validacao/conferir-aliases.mjs): cai no mesmo artigo do nome oficial.
 const ALIASES_PT: Record<string, string> = {
   Holanda: 'NL',
+  'Países Baixos': 'NL',
   EUA: 'US',
   'Estados Unidos da América': 'US',
   'Tchéquia': 'CZ',

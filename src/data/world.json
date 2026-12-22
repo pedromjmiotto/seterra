@@ -184,7 +184,7 @@
             "capitais": [
               {
                 "nome": "København",
-                "nomePt": "Copenhaga",
+                "nomePt": "Copenhague",
                 "lat": 55.68051,
                 "lon": 12.56154
               }
@@ -226,7 +226,7 @@
             "capitais": [
               {
                 "nome": "Madrid",
-                "nomePt": "Madrid",
+                "nomePt": "Madri",
                 "lat": 40.401972,
                 "lon": -3.685298
               }
@@ -268,7 +268,7 @@
             "capitais": [
               {
                 "nome": "Helsinki",
-                "nomePt": "Helsínquia",
+                "nomePt": "Helsinque",
                 "lat": 60.177509,
                 "lon": 24.932181
               }
@@ -331,7 +331,7 @@
             "capitais": [
               {
                 "nome": "Amsterdam",
-                "nomePt": "Amesterdão",
+                "nomePt": "Amsterdã",
                 "lat": 52.351915,
                 "lon": 4.914694
               }
@@ -478,7 +478,7 @@
             "capitais": [
               {
                 "nome": "Vilnius",
-                "nomePt": "Vílnius",
+                "nomePt": "Vilnius",
                 "lat": 54.683366,
                 "lon": 25.316635
               }
@@ -520,7 +520,7 @@
             "capitais": [
               {
                 "nome": "Skopje",
-                "nomePt": "Escópia",
+                "nomePt": "Skopje",
                 "lat": 42.000006,
                 "lon": 21.433462
               }
@@ -541,7 +541,7 @@
             "capitais": [
               {
                 "nome": "Valletta",
-                "nomePt": "Valletta",
+                "nomePt": "Valeta",
                 "lat": 35.899733,
                 "lon": 14.514711
               }
@@ -562,7 +562,7 @@
             "capitais": [
               {
                 "nome": "Monaco",
-                "nomePt": "Mónaco",
+                "nomePt": "Mônaco",
                 "lat": 43.739646,
                 "lon": 7.406913
               }
@@ -903,7 +903,7 @@
             "capitais": [
               {
                 "nome": "Moscow",
-                "nomePt": "Moscovo",
+                "nomePt": "Moscou",
                 "lat": 55.75411,
                 "lon": 37.613577
               }
@@ -1060,7 +1060,7 @@
             "capitais": [
               {
                 "nome": "Tehran",
-                "nomePt": "Teerão",
+                "nomePt": "Teerã",
                 "lat": 35.673889,
                 "lon": 51.422398
               }
@@ -1123,7 +1123,7 @@
             "capitais": [
               {
                 "nome": "Islamabad",
-                "nomePt": "Islamabade",
+                "nomePt": "Islamabad",
                 "lat": 33.701942,
                 "lon": 73.164689
               }
@@ -1836,27 +1836,6 @@
             "subregiaoM49": "Eastern Asia"
           },
           {
-            "numerico": "158",
-            "alpha2": "TW",
-            "alpha3": "TWN",
-            "nome": "Ilha Formosa",
-            "apelidos": [
-              "República da China"
-            ],
-            "capitais": [
-              {
-                "nome": "Taipei",
-                "nomePt": "Taipé",
-                "lat": 25.035833,
-                "lon": 121.568333
-              }
-            ],
-            "bandeira": "tw",
-            "continente": "Ásia",
-            "subregiao": "Ásia Oriental",
-            "subregiaoM49": "Eastern Asia"
-          },
-          {
             "numerico": "392",
             "alpha2": "JP",
             "alpha3": "JPN",
@@ -1894,6 +1873,27 @@
               }
             ],
             "bandeira": "mn",
+            "continente": "Ásia",
+            "subregiao": "Ásia Oriental",
+            "subregiaoM49": "Eastern Asia"
+          },
+          {
+            "numerico": "158",
+            "alpha2": "TW",
+            "alpha3": "TWN",
+            "nome": "Taiwan",
+            "apelidos": [
+              "República da China"
+            ],
+            "capitais": [
+              {
+                "nome": "Taipei",
+                "nomePt": "Taipé",
+                "lat": 25.035833,
+                "lon": 121.568333
+              }
+            ],
+            "bandeira": "tw",
             "continente": "Ásia",
             "subregiao": "Ásia Oriental",
             "subregiaoM49": "Eastern Asia"
@@ -2732,7 +2732,7 @@
             "numerico": "072",
             "alpha2": "BW",
             "alpha3": "BWA",
-            "nome": "Botswana",
+            "nome": "Botsuana",
             "apelidos": [
               "República do Botswana"
             ],
@@ -2795,7 +2795,7 @@
             "numerico": "262",
             "alpha2": "DJ",
             "alpha3": "DJI",
-            "nome": "Djibouti",
+            "nome": "Djibuti",
             "apelidos": [
               "República do Djibouti"
             ],
@@ -2921,7 +2921,7 @@
             "numerico": "454",
             "alpha2": "MW",
             "alpha3": "MWI",
-            "nome": "Malawi",
+            "nome": "Malaui",
             "apelidos": [
               "República do Malawi"
             ],
@@ -3173,7 +3173,7 @@
             "numerico": "716",
             "alpha2": "ZW",
             "alpha3": "ZWE",
-            "nome": "Zimbabwe",
+            "nome": "Zimbábue",
             "apelidos": [
               "República do Zimbabwe"
             ],
@@ -3427,7 +3427,7 @@
             "capitais": [
               {
                 "nome": "Montevideo",
-                "nomePt": "Montevideu",
+                "nomePt": "Montevidéu",
                 "lat": -34.856096,
                 "lon": -56.172998
               }
@@ -3621,7 +3621,7 @@
             "capitais": [
               {
                 "nome": "San Salvador",
-                "nomePt": "São Salvador",
+                "nomePt": "San Salvador",
                 "lat": 13.711948,
                 "lon": -89.204987
               }

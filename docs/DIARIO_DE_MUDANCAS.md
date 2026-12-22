@@ -766,3 +766,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Verificação:** todas as etapas do `npm run check` passaram (59 arquivos, 308 testes). Um teste avulso mostrou que os nomes em inglês de todos os países são aceitos em todos os idiomas. No navegador, testei três países e quatro capitais da Europa.
 - **Achado para a próxima rodada:** as capitais dos países estão na forma de Portugal ("Moscovo", "Copenhaga", "Teerão").
 - **Commit:** "Digitar países e capitais aceita o nome em inglês".
+
+### Rodada 92 — Capitais e países na forma brasileira
+- **O que mudou:** 13 capitais trocadas: Moscou, Copenhague, Helsinque, Amsterdã, Mônaco, Teerã, Madri, Islamabad, Montevidéu, San Salvador, Skopje, Valeta e Vilnius. Cinco países também: Taiwan (aparecia como "Ilha Formosa" em alguns quizzes), Botsuana, Malaui, Zimbábue e Djibuti.
+- **Por quê:** a fonte usa a grafia de Portugal, e o app é em português do Brasil.
+- **Digitar:** as formas antigas ("Moscovo", "Madrid", "Zimbabwe") continuam valendo, e agora também "Países Baixos", "Riad" e "Nova Délhi".
+- **Conserto junto:** o script que gera os dados dos países (`build-world.mjs`) estava quebrado, procurando um arquivo que mudou de pasta. Rodado de novo, mudou só esses nomes e a posição de Taiwan na ordem alfabética.
+- **Arquivos:** `scripts/dados/build-world.mjs`, `scripts/dados/capitais-pt.mjs`, `src/data/world.json`, `src/data/estadosAmericaPaises.json`, `src/data/geo.ts`, `src/data/aliases.ts`, `src/data/nomesPaises.ts`, `src/perguntas/Perguntas.tsx`, `src/data/nomesAceitos.test.ts`, `docs/planos/REVISAO_MUNDO.md`, `DATA_SOURCES.md`.
+- **Verificação:** todas as etapas do `npm run check` passaram (59 arquivos, 309 testes). No navegador, vi os cinco países com o nome novo e "Madrid" aceito para a Espanha; as outras capitais ficaram só nos testes.
+- **Commit:** "Capitais e países na forma brasileira".

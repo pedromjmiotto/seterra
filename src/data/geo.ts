@@ -27,8 +27,6 @@ const NOME_PARA_ID: Record<string, string> = { Kosovo: 'XK' }
 // Nome oficial em inglês dos 50 estados (Census).
 // Nomes no português do Brasil (world.json); o pacote de idiomas usa a grafia de Portugal ("Polónia").
 const NOMES_BR = new Map(MUNDO.flatMap((c) => c.subregioes.flatMap((s) => s.paises.map((p) => [p.alpha2, p.nome] as const))))
-// A fonte traz "Ilha Formosa".
-NOMES_BR.set('TW', 'Taiwan')
 
 export const ESTADOS_EN: Record<string, string> = estadosEn
 

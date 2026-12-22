@@ -117,9 +117,9 @@ Total: 198 países.
 | China | CHN | Eastern Asia | Beijing |
 | Coreia do Norte | PRK | Eastern Asia | Pyongyang |
 | Coreia do Sul | KOR | Eastern Asia | Seoul |
-| Ilha Formosa | TWN | Eastern Asia | Taipei |
 | Japão | JPN | Eastern Asia | Tokyo |
 | Mongólia | MNG | Eastern Asia | Ulaanbaatar |
+| Taiwan | TWN | Eastern Asia | Taipei |
 
 ## Ásia — Ásia Central (5)
 
@@ -173,16 +173,16 @@ Total: 198 países.
 | País | ISO3 | Sub-região M49 | Capitais (Natural Earth) |
 |---|---|---|---|
 | África do Sul | ZAF | Sub-Saharan Africa | Bloemfontein, Pretoria, Cape Town |
-| Botswana | BWA | Sub-Saharan Africa | Gaborone |
+| Botsuana | BWA | Sub-Saharan Africa | Gaborone |
 | Burundi | BDI | Sub-Saharan Africa | Gitega |
 | Comores | COM | Sub-Saharan Africa | Moroni |
-| Djibouti | DJI | Sub-Saharan Africa | Djibouti |
+| Djibuti | DJI | Sub-Saharan Africa | Djibouti |
 | Eritreia | ERI | Sub-Saharan Africa | Asmara |
 | Essuatíni | SWZ | Sub-Saharan Africa | Mbabane |
 | Etiópia | ETH | Sub-Saharan Africa | Addis Ababa |
 | Lesoto | LSO | Sub-Saharan Africa | Maseru |
 | Madagascar | MDG | Sub-Saharan Africa | Antananarivo |
-| Malawi | MWI | Sub-Saharan Africa | Lilongwe |
+| Malaui | MWI | Sub-Saharan Africa | Lilongwe |
 | Maurício | MUS | Sub-Saharan Africa | Port Louis |
 | Moçambique | MOZ | Sub-Saharan Africa | Maputo |
 | Namíbia | NAM | Sub-Saharan Africa | Windhoek |
@@ -194,7 +194,7 @@ Total: 198 países.
 | Tanzânia | TZA | Sub-Saharan Africa | Dodoma |
 | Uganda | UGA | Sub-Saharan Africa | Kampala |
 | Zâmbia | ZMB | Sub-Saharan Africa | Lusaka |
-| Zimbabwe | ZWE | Sub-Saharan Africa | Harare |
+| Zimbábue | ZWE | Sub-Saharan Africa | Harare |
 
 ## Américas — América do Sul (12)
 

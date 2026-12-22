@@ -27,9 +27,16 @@ export function nomesCapitais(p: { alpha2: string; capitais: string[] }, idioma:
   return (t && porIdioma(t, idioma)) ?? p.capitais
 }
 
+// Outras grafias em português que também valem no modo digitar (a de Portugal e as que variam no Brasil).
+const OUTRAS_GRAFIAS: Record<string, string> = {
+  Copenhaga: 'Copenhague', Madrid: 'Madri', 'Helsínquia': 'Helsinque', 'Amesterdão': 'Amsterdã', 'Escópia': 'Skopje', Valletta: 'Valeta', Moscovo: 'Moscou', 'Teerão': 'Teerã',
+  Islamabade: 'Islamabad', 'São Salvador': 'San Salvador', Riad: 'Riade', 'Nova Délhi': 'Nova Deli', Banguecoque: 'Bangcoque', 'São Domingos': 'Santo Domingo',
+}
+
 // Modo digitar: o nome em inglês da capital vale junto com o do idioma ("Moscow" para "Moscou").
 // País com mais de uma capital: só em português, em que a ordem é a mesma do inglês.
-export function capitaisEmIngles(p: { alpha2: string; capitais: string[] }, idioma: Idioma = IDIOMA): Record<string, string> {
+export function outrosNomesCapitais(p: { alpha2: string; capitais: string[] }, idioma: Idioma = IDIOMA): Record<string, string> {
   const nomes = nomesCapitais(p, idioma)
-  return nomes.length === 1 || idioma === 'pt' ? Object.fromEntries(nomesCapitais(p, 'en').map((c, i) => [c, nomes[i]])) : {}
+  const grafias = idioma === 'pt' ? Object.entries(OUTRAS_GRAFIAS).filter(([, c]) => nomes.includes(c)) : []
+  return nomes.length === 1 || idioma === 'pt' ? Object.fromEntries([...nomesCapitais(p, 'en').map((c, i) => [c, nomes[i]]), ...grafias]) : {}
 }

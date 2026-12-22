@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { CAPITAIS_PT } from './capitais-pt.mjs'
 
 // Correções da fonte: Astana é o nome oficial; Johannesburg não é capital; Nauru e Palestina não têm capital.
-const GRAFIA_BR = new Set(['SI','EE','LV','MK','MC','PL','RO','IR','VN','AM','AZ','YE','MG','KE','PE','CZ','BY','VC','TT'])
+const GRAFIA_BR = new Set(['SI','EE','LV','MK','MC','PL','RO','IR','VN','AM','AZ','YE','MG','KE','PE','CZ','BY','VC','TT','TW','BW','MW','ZW','DJ'])
 const NOME_CORRIGIDO = { 'Nur-Sultan': 'Astana' }
 const CAPITAL_EXCLUIDA = ['Johannesburg']
 const SEM_CAPITAL = ['NRU', 'PSE']
@@ -28,7 +28,7 @@ const CAPITAIS_OFICIAIS = {
 }
 
 const SRC = 'data/fontes'
-const paises = JSON.parse(readFileSync(`${SRC}/countries.json`, 'utf8'))
+const paises = JSON.parse(readFileSync('src/data/fontes/countries.json', 'utf8'))
 const cidades = JSON.parse(readFileSync(`${SRC}/ne_10m_populated_places_simple.geojson`, 'utf8')).features.map((f) => f.properties)
 
 // CSV simples com aspas (sem vírgulas dentro de campos, exceto entre aspas).
