@@ -98,14 +98,47 @@
   inset: 0;
 }
 
+/* Tudo que não é mapa fica na frente dele: sem isto, resumo, listas e botões finais somem atrás do mapa. */
 .jogo-tela .digitar-barra,
-.jogo-tela .digitar-form {
+.jogo-tela .digitar-painel,
+.jogo-tela .clicar-resumo {
   position: relative;
   z-index: 3;
 }
 
+.jogo-tela .digitar-painel,
+.jogo-tela .clicar-resumo {
+  box-sizing: border-box;
+  margin: auto auto 0;
+  max-height: 50%;
+  overflow-y: auto;
+  background: var(--cor-botao);
+  color: var(--cor-texto);
+}
+
+.jogo-tela .digitar-painel {
+  width: 100%;
+  padding: 8px 12px;
+  border-top: 1px solid var(--cor-borda);
+}
+
 .jogo-tela .digitar-form {
-  margin-top: auto;
+  margin: 0;
+}
+
+.jogo-tela .clicar-resumo {
+  width: min(480px, calc(100% - 16px));
+  margin-bottom: 10px;
+}
+
+/* Fim de jogo: o resumo ocupa a parte de baixo, então os botões de zoom sobem. */
+.jogo-tela > .clicar:has(.clicar-resumo) .geomap-zoom {
+  top: 58px;
+  bottom: auto;
+}
+
+.jogo-tela.ajustada > .clicar:has(.clicar-resumo) .geomap-zoom {
+  top: 118px;
 }
 
 .jogo-tela .geomap.tela-cheia {
@@ -168,7 +201,7 @@
 /* Digitar: o mapa fica entre a barra do topo e o campo. */
 .jogo-tela > .digitar .geomap.tela-cheia .geomap-svg {
   margin-top: 44px;
-  height: calc(100% - 128px);
+  height: calc(100% - 154px);
 }
 
 /* Digitar: embaixo os botões de zoom ficavam sob o Enviar (e o teclado do celular os cobria). */
@@ -180,4 +213,33 @@
 /* Com o mini-mapa no canto (quizzes de um país), os botões ficam abaixo dele. */
 .jogo-tela.ajustada > .digitar .geomap-zoom {
   top: 118px;
+}
+
+/* Nota de disputa do último país: uma linha embaixo da escala; aberta, rola dentro de si e deixa livres os botões de zoom. */
+.disputa-mapa {
+  position: absolute;
+  top: 92px;
+  left: 8px;
+  z-index: 3;
+  box-sizing: border-box;
+  max-width: min(420px, calc(100% - 72px));
+  max-height: 45%;
+  overflow-y: auto;
+  padding: 0 10px;
+  background: var(--cor-botao);
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  font-size: var(--texto-s);
+}
+
+.disputa-mapa summary {
+  padding: 10px 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.disputa-mapa[open] summary {
+  white-space: normal;
 }

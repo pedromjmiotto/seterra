@@ -30,6 +30,18 @@
   text-align: center;
 }
 
+.digitar-painel summary {
+  padding: 10px 0;
+  cursor: pointer;
+}
+
+.digitar-botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
 .digitar-faltantes {
   color: var(--cor-errado);
   font-weight: 600;

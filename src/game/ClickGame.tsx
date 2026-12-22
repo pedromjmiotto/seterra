@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { GeoMap, type Dificuldade, type EstadoRegiao, type Enquadramento, type Ponto } from '../components/GeoMap'
+import { DisputaNoMapa } from '../components/NotasDisputa'
 import type { Item } from '../data/geo'
 import { tocar } from './som'
 import { fracao, porcento } from './dominio'
@@ -133,6 +134,7 @@ export function ClickGame(props: ClickGameProps) {
   }, [estado, piscando, alvo])
 
   const { feitos, total } = progresso(estado)
+  const ultimo = Object.keys(estado.resolvidos).at(-1)
   const tempo = (fim ?? agora) - inicio
   const errados = itensErrados(estado)
 
@@ -171,6 +173,7 @@ export function ClickGame(props: ClickGameProps) {
         mostrarErro={piscando ?? undefined}
         onClique={clicarMapa}
       />
+      {ultimo && <DisputaNoMapa key={ultimo} alpha2={ultimo} nome={nomes.get(ultimo)!} />}
 
       {!terminou && alvo && (
         <div className={`clicar-alvo ${(nomes.get(alvo)?.length ?? 0) > 18 ? 'longo' : ''}`} aria-live="polite">

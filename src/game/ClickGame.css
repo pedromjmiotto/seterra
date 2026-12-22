@@ -36,3 +36,12 @@
   font-size: 0.9rem;
   font-weight: 400;
 }
+
+.clicar-resumo ul {
+  padding: 0;
+  list-style: none;
+}
+
+.clicar-resumo > button {
+  margin: 3px;
+}

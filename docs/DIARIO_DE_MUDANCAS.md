@@ -694,3 +694,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/extras/Extras.tsx`, `src/components/NotasDisputa.tsx`, `src/perguntas/Perguntas.tsx`, `src/extras/disputas.test.ts` (novo).
 - **Verificação:** todas as etapas do `npm run check` passaram (59 arquivos, 300 testes). O teste novo pegou três casos que eu tinha deixado passar (Ucrânia, Sudão do Sul e Irã). Vi no celular a Índia e a Rússia no mapa de vizinhos da China e a Malásia em "Países sem saída para o mar".
 - **Commit:** "Notas de território disputado em Mais quizzes".
+
+### Rodada 84 — Resumo final de volta e notas de disputa no mapa
+- **Erro grave corrigido (Clicar):** ao terminar um quiz de clicar no mapa, o resumo (tempo, pontos, erros, "Treinar só os erros", "Jogar de novo") ficava escondido atrás do mapa. Vem da versão 0.63.0, quando o mapa passou a ocupar a tela inteira. Agora aparece num cartão embaixo, e os botões de zoom sobem.
+- **Erro corrigido (Digitar):** a lista de países citados empurrava o campo de texto para o meio do mapa, e o aviso de nome errado, os faltantes e os botões finais ficavam atrás dele. Agora tudo isso fica num painel na frente. A lista de citados começa fechada, para não cobrir o mapa.
+- **Notas de disputa:** depois de acertar (ou ter revelado) um país com território disputado, aparece uma linha com os nomes das disputas; tocar nela abre a explicação. O jogo não para. Some quando o próximo país não tem disputa.
+- **Arquivos:** `src/game/ClickGame.tsx`, `src/game/TypeGame.tsx`, `src/components/NotasDisputa.tsx`, `src/game/JogoTela.css`, `src/game/ClickGame.css`, `src/game/TypeGame.css`.
+- **Verificação:** todas as etapas do `npm run check` passaram (59 arquivos, 300 testes). Nenhum teste automático confere sobreposição na tela; isso foi visto no navegador. No celular: América do Sul e Ásia no Clicar, Europa e Ásia no Digitar. No tamanho de computador: resumo da América do Sul e França no Digitar. "Treinar só os erros" recomeçou só com os 2 errados.
+- **Commit:** "Resumo final visível e notas de disputa nos quizzes de mapa".

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { GeoMap, type Dificuldade, type Enquadramento, type EstadoRegiao, type Ponto } from '../components/GeoMap'
+import { DisputaNoMapa } from '../components/NotasDisputa'
 import type { Item } from '../data/geo'
 import { TEXTOS } from '../textos'
 import { desistir, concluido, faltantes, iniciarDigitar, tentar, type EstadoDigitar } from './typeMode'
@@ -100,6 +101,7 @@ export function TypeGame(props: TypeGameProps) {
   }
 
   const faltando = faltantes(estado)
+  const ultimo = estado.encontrados.at(-1)
   const tempo = (fim ?? agora) - inicio
 
   // Cor: encontrada = verde; desistiu = faltantes em vermelho; resto = neutro.
@@ -123,61 +125,58 @@ export function TypeGame(props: TypeGameProps) {
       </div>
 
       <GeoMap telaCheia features={features} enquadramento={enquadramento} centro={centro} faixaLat={faixaLat} pontos={pontos} contorno={contorno} contexto={contexto} dificuldade={dificuldade} estados={estados} />
+      {ultimo && <DisputaNoMapa key={ultimo} alpha2={ultimo} nome={nomes.get(ultimo)!} />}
 
-      {!acabou && (
-        <form className="digitar-form" onSubmit={enviar}>
-          <input
-            ref={campo}
-            type="text"
-            value={texto}
-            onChange={(e) => setTexto(e.target.value)}
-            placeholder={TEXTOS.dicaCampo}
-            autoFocus
-            autoComplete="off"
-            aria-label={TEXTOS.campoNome}
-          />
-          <button type="submit">{TEXTOS.enviar}</button>
-          <button type="button" onClick={clicarDesistir}>
-            {TEXTOS.desistir}
-          </button>
-        </form>
-      )}
-      {!acabou && mensagem && <p className="digitar-msg">{mensagem}</p>}
+      <div className="digitar-painel">
+        {!acabou && (
+          <form className="digitar-form" onSubmit={enviar}>
+            <input
+              ref={campo}
+              type="text"
+              value={texto}
+              onChange={(e) => setTexto(e.target.value)}
+              placeholder={TEXTOS.dicaCampo}
+              autoFocus
+              autoComplete="off"
+              aria-label={TEXTOS.campoNome}
+            />
+            <button type="submit">{TEXTOS.enviar}</button>
+            <button type="button" onClick={clicarDesistir}>
+              {TEXTOS.desistir}
+            </button>
+          </form>
+        )}
+        {!acabou && mensagem && <p className="digitar-msg">{mensagem}</p>}
 
-      {estado.encontrados.length > 0 && (
-        <>
-          <h3>{TEXTOS.citados}</h3>
-          <ul className="digitar-lista">
-            {estado.encontrados.map((id) => (
-              <li key={id}>{nomes.get(id)}</li>
-            ))}
-          </ul>
-        </>
-      )}
+        {concluido(estado) && (
+          <p className="digitar-fim">
+            {TEXTOS.concluidoEm} {formatarTempo(tempo)}. {TEXTOS.pontos}: {pontuar(estado.encontrados.length, dificuldade)} · {TEXTOS.pontosFator(Math.round(fatorPontos(dificuldade) * 100))}
+          </p>
+        )}
+        {acabou && (
+          <div className="digitar-botoes">
+            <button type="button" onClick={jogarDeNovo}>
+              {TEXTOS.jogarDeNovo}
+            </button>
+            <BotaoCompartilhar texto={TEXTOS.textoQuiz(tituloQuiz, TEXTOS.modoDigitar, estado.encontrados.length, estado.ids.length, formatarTempo(tempo))} />
+          </div>
+        )}
 
-      {estado.desistiu && (
-        <>
-          <h3>{TEXTOS.faltantes}</h3>
-          <ul className="digitar-faltantes">
-            {faltando.map((id) => (
-              <li key={id}>{nomes.get(id)}</li>
-            ))}
-          </ul>
-        </>
-      )}
+        {estado.desistiu && (
+          <>
+            <h3>{TEXTOS.faltantes}</h3>
+            <p className="digitar-faltantes">{faltando.map((id) => nomes.get(id)).join(', ')}</p>
+          </>
+        )}
 
-      {concluido(estado) && (
-        <p className="digitar-fim">
-          {TEXTOS.concluidoEm} {formatarTempo(tempo)}. {TEXTOS.pontos}: {pontuar(estado.encontrados.length, dificuldade)} · {TEXTOS.pontosFator(Math.round(fatorPontos(dificuldade) * 100))}
-        </p>
-      )}
-
-      {acabou && (
-        <button type="button" onClick={jogarDeNovo}>
-          {TEXTOS.jogarDeNovo}
-        </button>
-      )}
-      {acabou && <BotaoCompartilhar texto={TEXTOS.textoQuiz(tituloQuiz, TEXTOS.modoDigitar, estado.encontrados.length, estado.ids.length, formatarTempo(tempo))} />}
+        {/* Fechada por padrão: a lista cresce a cada acerto e cobriria o mapa. */}
+        {estado.encontrados.length > 0 && (
+          <details>
+            <summary>{TEXTOS.citados}</summary>
+            <p>{estado.encontrados.map((id) => nomes.get(id)).join(', ')}</p>
+          </details>
+        )}
+      </div>
     </section>
   )
 }

@@ -508,3 +508,5 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - No mapa do quiz, nome comprido, botões de zoom, mini-mapa e barra do topo não se cobrem mais.
 - Tela de escolher quantas cidades: saíram duas frases que confundiam; os botões já dizem quantas cidades cada quiz usa.
 - Notas de território disputado também em "Mais quizzes" (perguntas de escolha, ordem de população, membros e vizinhos no mapa). Faltam os quizzes principais de clicar e digitar no mapa.
+- Resumo do fim do quiz de mapa voltou a aparecer (estava atrás do mapa desde a 0.63.0); no Digitar, campo, avisos, faltantes e botões ficam num painel na frente do mapa.
+- Notas de território disputado também nos quizzes principais de clicar e digitar no mapa.

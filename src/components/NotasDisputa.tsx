@@ -20,3 +20,15 @@ export function NotasDisputa({ paises }: { paises: string[] }) {
     </>
   )
 }
+
+// No quiz de mapa não há pausa entre as respostas: só os nomes das disputas do último país; tocar abre as notas.
+export function DisputaNoMapa({ alpha2, nome }: { alpha2: string; nome: string }) {
+  const disputas = DISPUTAS.filter((d) => d.paises.includes(alpha2))
+  if (disputas.length === 0) return null
+  return (
+    <details className="disputa-mapa">
+      <summary>ℹ {nome}: {disputas.map((d) => campoDisputa(d, 'nome')).join(', ')}</summary>
+      <NotasDisputa paises={[alpha2]} />
+    </details>
+  )
+}
