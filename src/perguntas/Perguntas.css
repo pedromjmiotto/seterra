@@ -3,7 +3,6 @@
   flex-direction: column;
   gap: 12px;
   align-items: center;
-  font-family: system-ui, var(--fonte-escritas), sans-serif;
   max-width: 640px;
   margin: 0 auto;
 }
@@ -20,9 +19,22 @@
   margin-top: 16px;
 }
 
+/* Placar no centro, com a seta de voltar na ponta esquerda. */
 .perg-barra {
+  position: relative;
   display: flex;
+  align-self: stretch;
+  align-items: center;
+  justify-content: center;
   gap: 24px;
+}
+.perg-barra:has(> .voltar-topo) {
+  min-height: 44px;
+}
+.perg-barra > .voltar-topo {
+  position: absolute;
+  left: 0;
+  margin: 0;
 }
 
 .perg-bandeira-grande {
@@ -70,4 +82,13 @@
 
 .perg-msg.errado {
   color: var(--cor-errado);
+}
+
+/* A pergunta fica dentro da tela mesmo com letra larga (dislexia, letra grande). */
+.perg > .perg,
+.perg .digitar-form {
+  width: 100%;
+}
+.perg h2 {
+  text-align: center;
 }

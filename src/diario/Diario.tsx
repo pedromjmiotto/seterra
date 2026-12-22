@@ -19,15 +19,17 @@ export function Diario({ onVoltar }: { onVoltar: () => void }) {
   const [hoje] = useState(() => new Date())
 
   const terminado = resultado !== undefined && completoNoDia(resultado)
-  useVoltaNivel(jogando && !terminado, () => {
+  // Relê o que já foi respondido: "Continuar" retoma na pergunta certa.
+  const parar = () => {
     setJogando(false)
     setResultado(lerDiario()[dia])
-  })
+  }
+  useVoltaNivel(jogando && !terminado, parar)
 
   if (jogando && !terminado) {
     return (
       <Perguntas
-        onVoltar={() => setJogando(false)}
+        onVoltar={parar}
         rodadaFixa={rodada}
         inicio={resultado && { i: resultado.respondidas ?? 0, acertos: resultado.acertos }}
         aoResposta={(acertos, respondidas, total) => registrarDiario(dia, { acertos, total, respondidas })}

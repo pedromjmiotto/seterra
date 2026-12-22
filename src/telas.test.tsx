@@ -109,6 +109,20 @@ describe('telas', { timeout: 30_000 }, () => {
     expect(botao('Estados dos EUA')).toBeUndefined()
   })
 
+  it('sai das perguntas pela seta, e o desafio do dia continua de onde parou', async () => {
+    const voltar = () => act(async () => tela.querySelector<HTMLButtonElement>('.voltar-topo')!.click())
+    for (const t of ['Modo treino', 'Bandeiras', 'Europa', 'Bandeira → país']) await tocar(t)
+    await ver('1/10')
+    await voltar()
+    await ver('País → bandeira')
+    for (let i = 0; i < 3; i++) await act(async () => tela.querySelector<HTMLButtonElement>('.botao-voltar')!.click())
+    for (const t of ['Desafio diário', 'Começar desafio']) await tocar(t)
+    await act(async () => (tela.querySelector<HTMLButtonElement>('.perg-opcoes button') ?? botao('Desistir')!).click())
+    await voltar()
+    await tocar('Continuar')
+    await ver('2/10')
+  })
+
   it('abre as bandeiras de estados pelo seletor da aba Bandeiras', async () => {
     for (const t of ['Modo treino', 'Bandeiras', 'Estados']) await tocar(t)
     await vi.waitFor(() => expect(tela.querySelector('.perg-bandeira-grande')).toBeTruthy(), 10_000)

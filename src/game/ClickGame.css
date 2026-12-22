@@ -1,7 +1,3 @@
-.clicar {
-  font-family: system-ui, var(--fonte-escritas), sans-serif;
-}
-
 .clicar-barra {
   display: flex;
   gap: 16px;

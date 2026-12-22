@@ -522,3 +522,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Capitais de estados sem palavra sobrando ("Limassol", não "Limassol Municipality"): 181 nomes limpos nos 19 idiomas.
 - Nomes de estados padronizados em 12 países ou mais, e o Digitar aceita o estado sem o tipo no começo ("Astracã" para "Oblast de Astracã").
 - Telas de menu revisadas no celular: ícone e nome na mesma linha em "Mapas", cabeçalho sem encostar na lista, e Bandeiras e Capitais na largura da tela.
+- Perguntas de bandeiras, capitais e do desafio diário com seta de voltar; a letra do app e a letra para dislexia valem também dentro dos quizzes.

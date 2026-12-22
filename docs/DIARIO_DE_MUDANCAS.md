@@ -806,3 +806,15 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Verificação:** todas as etapas do `npm run check` passaram (59 arquivos, 310 testes). No navegador, em 375x812, vi treino, Mapas, Bandeiras, estudo e desafio diário; em 1024x768, só Bandeiras. "Capitais" usa a mesma tela de Bandeiras, mas não a abri depois do conserto.
 - **Achado para a próxima rodada:** as telas de perguntas usam uma letra diferente do resto do app.
 - **Commit:** "Menus arrumados no celular".
+
+### Rodada 96 — Seta de voltar nas perguntas e letra certa nos quizzes
+- **O que mudou:**
+  - As perguntas de bandeiras, de capitais e do desafio diário ganharam a seta de voltar. Antes, na tela, só dava para sair respondendo as 10.
+  - No desafio diário, sair pela seta guarda o que já foi respondido, e "Continuar" retoma na pergunta seguinte.
+  - Os quizzes de clicar, de digitar e de perguntas usavam a letra do sistema. Agora usam a do app, e a opção de letra para dislexia, que não funcionava dentro deles, passou a funcionar.
+  - Com a letra para dislexia, o botão "Enviar" passava da borda no celular; agora cabe.
+  - O enunciado das perguntas ficou sempre no centro.
+- **Por quê:** a pessoa ficava presa na rodada, e a opção de acessibilidade não valia onde mais importa.
+- **Arquivos:** `src/perguntas/Perguntas.tsx`, `src/perguntas/Perguntas.css`, `src/diario/Diario.tsx`, `src/game/ClickGame.css`, `src/game/TypeGame.css`, `src/telas.test.tsx`.
+- **Verificação:** todas as etapas do `npm run check` passaram (59 arquivos, 311 testes), com um teste novo da seta e do desafio que continua. No navegador, em 375x812, vi bandeiras, capitais e Vizinhos, e as capitais também com a letra para dislexia. Os quizzes de mapa não foram abertos com a letra nova.
+- **Commit:** "Seta de voltar nas perguntas e letra do app nos quizzes".

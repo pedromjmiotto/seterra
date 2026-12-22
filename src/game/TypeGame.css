@@ -1,7 +1,3 @@
-.digitar {
-  font-family: system-ui, var(--fonte-escritas), sans-serif;
-}
-
 .digitar-barra {
   display: flex;
   gap: 16px;

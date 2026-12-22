@@ -154,6 +154,7 @@ export function Perguntas({ onVoltar, rodadaFixa, aoFim, aoResposta, inicio, tip
   const iniciar = (tipo: TipoSessao) => setFase(direto ? novaDireta() : { t: 'jogo', tipo, rodada: montarRodada(alvos ?? PAISES, tipo, RODADA), i: 0, acertos: 0 })
 
   useVoltaNivel(!rodadaFixa && !direto && fase.t !== 'menu', () => setFase({ t: 'menu' }))
+  const sair = () => (rodadaFixa || direto ? onVoltar() : setFase({ t: 'menu' }))
 
   if (fase.t === 'menu') {
     return (
@@ -173,7 +174,7 @@ export function Perguntas({ onVoltar, rodadaFixa, aoFim, aoResposta, inicio, tip
   if (fase.t === 'fim') {
     return (
       <section className="perg">
-        <VoltarTopo onClick={() => (rodadaFixa || direto ? onVoltar() : setFase({ t: 'menu' }))} />
+        <VoltarTopo onClick={sair} />
         <h2>{TEXTOS.fimDeJogo}</h2>
         <p>{TEXTOS.resultadoPerguntas(fase.acertos, fase.rodada.length)}</p>
         <div className="lista-botoes">
@@ -207,8 +208,8 @@ export function Perguntas({ onVoltar, rodadaFixa, aoFim, aoResposta, inicio, tip
 
   return (
     <section className="perg">
-      {direto && <VoltarTopo onClick={onVoltar} />}
       <div className="perg-barra">
+        <VoltarTopo onClick={sair} />
         <span>
           {fase.i + 1}/{fase.rodada.length}
         </span>
