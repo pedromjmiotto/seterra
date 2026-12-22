@@ -510,3 +510,5 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Notas de território disputado também em "Mais quizzes" (perguntas de escolha, ordem de população, membros e vizinhos no mapa). Faltam os quizzes principais de clicar e digitar no mapa.
 - Resumo do fim do quiz de mapa voltou a aparecer (estava atrás do mapa desde a 0.63.0); no Digitar, campo, avisos, faltantes e botões ficam num painel na frente do mapa.
 - Notas de território disputado também nos quizzes principais de clicar e digitar no mapa.
+- Regiões da Espanha, França, Itália, Reino Unido (parte), Uganda e Filipinas com nome no idioma do app (Wikidata); o Digitar aceita também o nome local.
+- Corrigido: em 22 países, o quiz de digitar os estados travava em alguns idiomas, porque dois estados ficavam com o mesmo nome.

@@ -702,3 +702,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/game/ClickGame.tsx`, `src/game/TypeGame.tsx`, `src/components/NotasDisputa.tsx`, `src/game/JogoTela.css`, `src/game/ClickGame.css`, `src/game/TypeGame.css`.
 - **Verificação:** todas as etapas do `npm run check` passaram (59 arquivos, 300 testes). Nenhum teste automático confere sobreposição na tela; isso foi visto no navegador. No celular: América do Sul e Ásia no Clicar, Europa e Ásia no Digitar. No tamanho de computador: resumo da América do Sul e França no Digitar. "Treinar só os erros" recomeçou só com os 2 errados.
 - **Commit:** "Resumo final visível e notas de disputa nos quizzes de mapa".
+
+### Rodada 85 — Nomes das regiões no idioma do app
+- **O que mudou:** as regiões da Espanha, França, Itália, Uganda, Filipinas e parte das do Reino Unido apareciam só no nome local ou em inglês ("Bretagne", "Cataluña", "Sicily"). Agora têm nome no idioma do app quando a fonte traz ("Bretanha", "Catalunha", "Sicília"). Nas Filipinas, português e italiano ficaram como estavam, porque os nomes da fonte são raros ou têm erro.
+- **Digitar:** aceita o nome traduzido e o local ("Bretanha" ou "Bretagne", "Madrid" para "Comunidade de Madrid").
+- **Erro antigo corrigido:** em 22 países (Argentina, Rússia, Ucrânia, Peru e outros), o quiz de digitar os estados travava ao abrir em alguns idiomas, porque dois estados tinham o mesmo nome. Português, inglês e espanhol não eram afetados. Nesses casos os dois usam agora o nome em inglês.
+- **O que ficou de fora:** 70 das 173 regiões não tiveram par confiável na fonte, e em países como Eslovênia e Irlanda só parte teve; continuam como estavam.
+- **Arquivos:** `scripts/dados/build-nomes-regioes.mjs` (novo), `data/fontes/wikidata-regioes.json` (novo), `src/data/estadosAmericaNomes.json`, `src/game/dominio.ts`, `src/data/estadosAmerica.test.ts`.
+- **Verificação:** todas as etapas do `npm run check` passaram (59 arquivos, 301 testes). Um teste novo abre o modo Digitar de todos os países nos 19 idiomas. No celular, digitei nomes nos quizzes da França e da Espanha.
+- **Commit:** "Nomes das regiões no idioma do app e fim dos estados repetidos".

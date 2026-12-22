@@ -1,3 +1,4 @@
+import { normalizar } from './normalizar'
 import { salvar } from './salvar'
 import { IDIOMA } from '../textos'
 import PARTES from '../data/partesPaises.json'
@@ -105,9 +106,15 @@ export function aliasesCidades(itens: { id: string; nome: string }[]): Record<st
 // Modo digitar: aceita a unidade sem o tipo ("Santa Maria" para "Santa Maria Parish"), se não ficar ambíguo.
 const TIPO = /\s+(Parish|Province|District|Governorate|Region|County|Department|Oblast|Kray|Prefecture|Division|Municipality)$/i
 export function aliasesSemTipo(itens: { id: string; nome: string }[]): Record<string, string> {
-  const curtos = itens.map((i) => ({ id: i.id, curto: i.nome.replace(TIPO, '') }))
-  const nomes = [...itens.map((i) => i.nome), ...curtos.map((c) => c.curto)]
-  return Object.fromEntries(curtos.filter((c, i) => c.curto !== itens[i].nome && nomes.filter((n) => n === c.curto).length === 1).map((c) => [c.curto, c.id]))
+  const curtos = itens.flatMap((i) => {
+    // Região agrupada traz o nome local no id ("FR-R-Bretagne"): vale junto com o traduzido ("Bretanha"), e sem o complemento entre parênteses.
+    const local = i.id.slice(2, 5) === '-R-' ? i.id.slice(5) : i.nome
+    return [...new Set([i.nome.replace(TIPO, ''), local, local.replace(/ \(.*/, '')])].filter((curto) => curto !== i.nome).map((curto) => ({ id: i.id, curto }))
+  })
+  // Compara como o jogo compara: dois donos para o mesmo nome travariam o modo digitar.
+  const nomes = [...itens.map((i) => ({ id: i.id, nome: normalizar(i.nome) })), ...curtos.map((c) => ({ id: c.id, nome: normalizar(c.curto) }))]
+  const deOutro = (c: { id: string; curto: string }) => nomes.some((o) => o.id !== c.id && o.nome === normalizar(c.curto))
+  return Object.fromEntries(curtos.filter((c) => !deOutro(c)).map((c) => [c.curto, c.id]))
 }
 
 export function placarTexto(id: string): string {

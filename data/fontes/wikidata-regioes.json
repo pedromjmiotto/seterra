@@ -1,0 +1,2048 @@
+{
+ "SI-R-Gorenjska": {
+  "q": "Q659845",
+  "provincias": 17,
+  "nomes": {
+   "pt": "Alta Carníola",
+   "en": "Upper Carniola Statistical Region",
+   "es": "Alta Carniola",
+   "de": "Gorenjska",
+   "it": "Alta Carniola",
+   "nl": "Gorenjska",
+   "pl": "Górna Kraina (region statystyczny)",
+   "cs": "Gorenjský region",
+   "hu": "Gorenjska statisztikai régió"
+  }
+ },
+ "SI-R-Goriška": {
+  "q": "Q858792",
+  "provincias": 12,
+  "nomes": {
+   "pt": "Goriška",
+   "en": "Gorizia Statistical Region",
+   "es": "Goriška",
+   "de": "Goriška",
+   "it": "Goriziano",
+   "nl": "Goriška",
+   "pl": "Gorycja (region statystyczny)",
+   "cs": "Gorický region",
+   "hu": "Goriška"
+  }
+ },
+ "SI-R-Savinjska": {
+  "q": "Q549369",
+  "provincias": 32,
+  "nomes": {
+   "pt": "Savinjska",
+   "en": "Savinjska",
+   "es": "Savinjska",
+   "fr": "Savinjska",
+   "de": "Savinjska",
+   "it": "Savinjska",
+   "nl": "Savinjska",
+   "pl": "Savinja",
+   "cs": "Savinjský region",
+   "hu": "Savinjska"
+  }
+ },
+ "ES-R-Andalucía": {
+  "q": "Q5783",
+  "provincias": 8,
+  "nomes": {
+   "pt": "Andaluzia",
+   "en": "Andalusia",
+   "es": "Andalucía",
+   "fr": "Andalousie",
+   "de": "Andalusien",
+   "it": "Andalusia",
+   "nl": "Andalusië",
+   "pl": "Andaluzja",
+   "ro": "Andaluzia",
+   "cs": "Andalusie",
+   "sv": "Andalusien",
+   "hu": "Andalúzia",
+   "id": "Andalusia",
+   "sw": "Andalusia",
+   "ha": "Andalusia",
+   "az": "Əndəlüs",
+   "uz": "Andalusiya",
+   "fil": "Andalucía"
+  }
+ },
+ "ES-R-Aragón": {
+  "q": "Q4040",
+  "provincias": 3,
+  "nomes": {
+   "pt": "Aragão",
+   "en": "Aragon",
+   "es": "Aragón",
+   "fr": "Aragon",
+   "de": "Aragonien",
+   "it": "Aragona",
+   "nl": "Aragón",
+   "pl": "Aragonia",
+   "ro": "Aragon",
+   "cs": "Aragonie",
+   "sv": "Aragonien",
+   "hu": "Aragónia",
+   "id": "Aragon",
+   "sw": "Aragon",
+   "az": "Araqon muxtar birliyi",
+   "uz": "Aragon",
+   "fil": "Aragón"
+  }
+ },
+ "ES-R-Asturias": {
+  "q": "Q3934",
+  "provincias": 1,
+  "nomes": {
+   "pt": "Astúrias",
+   "en": "Asturias",
+   "es": "Asturias",
+   "fr": "Asturies",
+   "de": "Asturien",
+   "it": "Asturie",
+   "nl": "Asturië",
+   "pl": "Asturia",
+   "ro": "Asturia",
+   "cs": "Asturie",
+   "sv": "Asturien",
+   "hu": "Asztúria",
+   "id": "Asturia",
+   "sw": "Asturias",
+   "az": "Asturiya",
+   "uz": "Asturiya",
+   "fil": "Asturias"
+  }
+ },
+ "ES-R-Canary Is.": {
+  "q": "Q5813",
+  "provincias": 2,
+  "nomes": {
+   "pt": "Canárias",
+   "en": "Canary Islands",
+   "es": "Canarias",
+   "fr": "îles Canaries",
+   "de": "Kanarische Inseln",
+   "it": "Isole Canarie",
+   "nl": "Canarische Eilanden",
+   "pl": "Wyspy Kanaryjskie",
+   "ro": "Insulele Canare",
+   "cs": "Kanárské ostrovy",
+   "sv": "Kanarieöarna",
+   "hu": "Kanári-szigetek",
+   "id": "Kepulauan Kanaria",
+   "sw": "Visiwa vya Kanari",
+   "ha": "Canary Islands",
+   "yo": "Àwọn Erékùṣù Kánárì",
+   "az": "Kanar adaları",
+   "uz": "Kanar orollari",
+   "fil": "Canarias"
+  }
+ },
+ "ES-R-Cantabria": {
+  "q": "Q3946",
+  "provincias": 1,
+  "nomes": {
+   "pt": "Cantábria",
+   "en": "Cantabria",
+   "es": "Cantabria",
+   "fr": "Cantabrie",
+   "de": "Kantabrien",
+   "it": "Cantabria",
+   "nl": "Cantabrië",
+   "pl": "Kantabria",
+   "ro": "Cantabria",
+   "cs": "Kantábrie",
+   "sv": "Kantabrien",
+   "hu": "Kantábria",
+   "id": "Kantabria",
+   "sw": "Cantabria",
+   "az": "Kantabriya",
+   "uz": "Cantabria",
+   "fil": "Cantabria"
+  }
+ },
+ "ES-R-Castilla y León": {
+  "q": "Q5739",
+  "provincias": 9,
+  "nomes": {
+   "pt": "Castela e Leão",
+   "en": "Castile and León",
+   "es": "Castilla y León",
+   "fr": "Castille-et-León",
+   "de": "Kastilien und León",
+   "it": "Castiglia e León",
+   "nl": "Castilië en León",
+   "pl": "Kastylia i León",
+   "ro": "Castilia și León",
+   "cs": "Kastilie a León",
+   "sv": "Kastilien och León",
+   "hu": "Kasztília és León",
+   "id": "Kastilia dan Leon",
+   "sw": "Castilia na León",
+   "az": "Kastiliya və Leon",
+   "uz": "Castilla y León",
+   "fil": "Castilla y León"
+  }
+ },
+ "ES-R-Castilla-La Mancha": {
+  "q": "Q5748",
+  "provincias": 5,
+  "nomes": {
+   "pt": "Castela-Mancha",
+   "en": "Castilla–La Mancha",
+   "es": "Castilla-La Mancha",
+   "fr": "Castille-La Manche",
+   "de": "Kastilien-La Mancha",
+   "it": "Castiglia-La Mancia",
+   "nl": "Castilië-La Mancha",
+   "pl": "Kastylia-La Mancha",
+   "ro": "Castilia-La Mancha",
+   "cs": "Kastilie – La Mancha",
+   "sv": "Kastilien-La Mancha",
+   "hu": "Kasztília-La Mancha",
+   "id": "Castilla-La Mancha",
+   "sw": "Castilla–La Mancha",
+   "az": "Kastiliya-La-Mança",
+   "uz": "Castilla-La Mancha",
+   "fil": "Castilla-La Mancha"
+  }
+ },
+ "ES-R-Cataluña": {
+  "q": "Q5705",
+  "provincias": 4,
+  "nomes": {
+   "pt": "Catalunha",
+   "en": "Catalonia",
+   "es": "Cataluña",
+   "fr": "Catalogne",
+   "de": "Katalonien",
+   "it": "Catalogna",
+   "nl": "Catalonië",
+   "pl": "Katalonia",
+   "ro": "Catalonia",
+   "cs": "Katalánsko",
+   "sv": "Katalonien",
+   "hu": "Katalónia",
+   "id": "Katalonia",
+   "sw": "Catalonia",
+   "ha": "Katalunya",
+   "az": "Kataloniya",
+   "uz": "Kataloniya",
+   "fil": "Catalunya"
+  }
+ },
+ "ES-R-Ceuta": {
+  "q": "Q5823",
+  "provincias": 1,
+  "nomes": {
+   "pt": "Ceuta",
+   "en": "Ceuta",
+   "es": "Ceuta",
+   "fr": "Ceuta",
+   "de": "Ceuta",
+   "it": "Ceuta",
+   "nl": "Ceuta",
+   "pl": "Ceuta",
+   "ro": "Ceuta",
+   "cs": "Ceuta",
+   "sv": "Ceuta",
+   "hu": "Ceuta",
+   "id": "Ceuta",
+   "sw": "Ceuta",
+   "ha": "Ceuta",
+   "yo": "Ceuta",
+   "az": "Seuta",
+   "uz": "Seuta",
+   "fil": "Ceuta"
+  }
+ },
+ "ES-R-Extremadura": {
+  "q": "Q5777",
+  "provincias": 2,
+  "nomes": {
+   "pt": "Estremadura",
+   "en": "Extremadura",
+   "es": "Extremadura",
+   "fr": "Estrémadure",
+   "de": "Extremadura",
+   "it": "Estremadura",
+   "nl": "Extremadura",
+   "pl": "Estremadura",
+   "ro": "Extremadura",
+   "cs": "Extremadura",
+   "sv": "Extremadura",
+   "hu": "Extremadura",
+   "id": "Extremadura",
+   "sw": "Extremadura",
+   "az": "Estremadura",
+   "uz": "Extremadura",
+   "fil": "Extremadura"
+  }
+ },
+ "ES-R-Foral de Navarra": {
+  "q": "Q4018",
+  "provincias": 1,
+  "nomes": {
+   "pt": "Navarra",
+   "en": "Navarre",
+   "es": "Navarra",
+   "fr": "Navarre",
+   "de": "Navarra",
+   "it": "Navarra",
+   "nl": "Navarra",
+   "pl": "Nawarra",
+   "ro": "Navarra",
+   "cs": "Navarra",
+   "sv": "Navarra",
+   "hu": "Navarra",
+   "id": "Navarra",
+   "sw": "Navarra",
+   "az": "Navarra muxtar birliyi",
+   "uz": "Navarra",
+   "fil": "Navarra"
+  }
+ },
+ "ES-R-Galicia": {
+  "q": "Q3908",
+  "provincias": 4,
+  "nomes": {
+   "pt": "Galiza",
+   "en": "Galicia",
+   "es": "Galicia",
+   "fr": "Galice",
+   "de": "Galicien",
+   "it": "Galizia",
+   "nl": "Galicië",
+   "pl": "Galicja",
+   "ro": "Galicia",
+   "cs": "Galicie",
+   "sv": "Galicien",
+   "hu": "Galicia",
+   "id": "Galisia",
+   "sw": "Galicia",
+   "ha": "Galicia",
+   "az": "Qalisiya",
+   "uz": "Galisiya",
+   "fil": "Galicia"
+  }
+ },
+ "ES-R-Islas Baleares": {
+  "q": "Q5765",
+  "provincias": 1,
+  "nomes": {
+   "pt": "Ilhas Baleares",
+   "en": "Balearic Islands",
+   "es": "Islas Baleares",
+   "fr": "îles Baléares",
+   "de": "Balearische Inseln",
+   "it": "isole Baleari",
+   "nl": "Balearen",
+   "pl": "Baleary",
+   "ro": "Insulele Baleare",
+   "cs": "Baleáry",
+   "sv": "Balearerna",
+   "hu": "Baleár-szigetek",
+   "id": "Kepulauan Balearik",
+   "sw": "Visiwa vya Baleari",
+   "az": "Balear adaları",
+   "uz": "Balear orollari",
+   "fil": "Kapuluan ng Baleares"
+  }
+ },
+ "ES-R-La Rioja": {
+  "q": "Q5727",
+  "provincias": 1,
+  "nomes": {
+   "pt": "La Rioja",
+   "en": "La Rioja",
+   "es": "La Rioja",
+   "fr": "La Rioja",
+   "de": "La Rioja",
+   "it": "La Rioja",
+   "nl": "La Rioja",
+   "pl": "La Rioja",
+   "ro": "La Rioja",
+   "cs": "La Rioja",
+   "sv": "La Rioja",
+   "hu": "La Rioja",
+   "id": "La Rioja",
+   "sw": "La Rioja",
+   "az": "Rioxa",
+   "uz": "La Rioja",
+   "fil": "La Rioja"
+  }
+ },
+ "ES-R-Madrid": {
+  "q": "Q5756",
+  "provincias": 1,
+  "nomes": {
+   "pt": "Comunidade de Madrid",
+   "en": "Community of Madrid",
+   "es": "Comunidad de Madrid",
+   "fr": "communauté de Madrid",
+   "de": "Autonome Gemeinschaft Madrid",
+   "it": "comunità di Madrid",
+   "nl": "Madrid",
+   "pl": "Madryt",
+   "ro": "Madrid",
+   "cs": "Madridské společenství",
+   "sv": "regionen Madrid",
+   "hu": "Madrid tartomány",
+   "id": "Comunidad de Madrid",
+   "sw": "Jimbo la Madrid",
+   "az": "Madrid muxtar birliyi",
+   "uz": "Madrid",
+   "fil": "Pamayanan ng Madrid"
+  }
+ },
+ "ES-R-Melilla": {
+  "q": "Q5831",
+  "provincias": 1,
+  "nomes": {
+   "pt": "Melilla",
+   "en": "Melilla",
+   "es": "Melilla",
+   "fr": "Melilla",
+   "de": "Melilla",
+   "it": "Melilla",
+   "nl": "Melilla",
+   "pl": "Melilla",
+   "ro": "Melilla",
+   "cs": "Melilla",
+   "sv": "Melilla",
+   "hu": "Melilla",
+   "id": "Melilla",
+   "sw": "Melilla",
+   "yo": "Melilla",
+   "az": "Melilya",
+   "fil": "Melilla"
+  }
+ },
+ "ES-R-Murcia": {
+  "q": "Q5772",
+  "provincias": 1,
+  "nomes": {
+   "pt": "Região de Múrcia",
+   "en": "Region of Murcia",
+   "es": "Región de Murcia",
+   "fr": "région de Murcie",
+   "de": "Region Murcia",
+   "it": "regione di Murcia",
+   "nl": "Murcia",
+   "pl": "Murcja",
+   "ro": "Regiunea Murcia",
+   "cs": "Murcie",
+   "sv": "Murcia",
+   "hu": "Murcia tartomány",
+   "id": "Murcia",
+   "sw": "Jimbo la Murcia",
+   "az": "Mursiya",
+   "uz": "Murcia",
+   "fil": "Rehiyon ng Murcia"
+  }
+ },
+ "ES-R-País Vasco": {
+  "q": "Q3995",
+  "provincias": 3,
+  "nomes": {
+   "pt": "Comunidade Autónoma do País Basco",
+   "en": "Basque Country",
+   "es": "País Vasco",
+   "fr": "Pays basque",
+   "de": "Baskenland",
+   "it": "Paesi Baschi",
+   "nl": "Baskenland",
+   "pl": "Kraj Basków",
+   "ro": "Comunitatea Autonomă a Țării Basce",
+   "cs": "Autonomní společenství Baskicko",
+   "sv": "Regionen Baskien",
+   "hu": "Baszkföld",
+   "id": "Komunitas Otonom Basque",
+   "az": "Basklar ölkəsi",
+   "uz": "Basklar mamlakati",
+   "fil": "Bayang Basko"
+  }
+ },
+ "ES-R-Valenciana": {
+  "q": "Q5720",
+  "provincias": 3,
+  "nomes": {
+   "pt": "Comunidade Valenciana",
+   "en": "Valencian Community",
+   "es": "Comunidad Valenciana",
+   "fr": "Communauté valencienne",
+   "de": "Valencianische Gemeinschaft",
+   "it": "Comunità Valenciana",
+   "nl": "Valenciaanse Gemeenschap",
+   "pl": "Walencja",
+   "ro": "Comunitatea Valenciană",
+   "cs": "Valencijské společenství",
+   "sv": "Valencia",
+   "hu": "Valencia",
+   "id": "Komunitas Valensia",
+   "sw": "Jimbo la Valencia",
+   "az": "Valensiya icması",
+   "uz": "Valencialar mamlakati",
+   "fil": "Comunidad Valenciana"
+  }
+ },
+ "FR-R-Auvergne-Rhône-Alpes": {
+  "q": "Q18338206",
+  "provincias": 12,
+  "nomes": {
+   "pt": "Auvérnia-Ródano-Alpes",
+   "en": "Auvergne-Rhône-Alpes",
+   "es": "Auvernia-Ródano-Alpes",
+   "fr": "Auvergne-Rhône-Alpes",
+   "de": "Auvergne-Rhône-Alpes",
+   "it": "Alvernia-Rodano-Alpi",
+   "nl": "Auvergne-Rhône-Alpes",
+   "pl": "Owernia-Rodan-Alpy",
+   "ro": "Auvergne-Ron-Alpi",
+   "cs": "Auvergne-Rhône-Alpes",
+   "sv": "Auvergne-Rhône-Alpes",
+   "hu": "Auvergne-Rhône-Alpes",
+   "id": "Auvergne-Rhône-Alpes",
+   "sw": "Auvergne-Rhône-Alpes",
+   "az": "Overn-Rona-Alp"
+  }
+ },
+ "FR-R-Bourgogne-Franche-Comté": {
+  "q": "Q18578267",
+  "provincias": 8,
+  "nomes": {
+   "pt": "Borgonha-Franco-Condado",
+   "en": "Bourgogne-Franche-Comté",
+   "es": "Borgoña-Franco Condado",
+   "fr": "Bourgogne-Franche-Comté",
+   "de": "Bourgogne-Franche-Comté",
+   "it": "Borgogna-Franca Contea",
+   "nl": "Bourgogne-Franche-Comté",
+   "pl": "Burgundia-Franche-Comté",
+   "ro": "Burgundia-Franche-Comté",
+   "cs": "Burgundsko-Franche-Comté",
+   "sv": "Bourgogne-Franche-Comté",
+   "hu": "Burgundia-Franche-Comté",
+   "id": "Bourgogne-Franche-Comté",
+   "ha": "Bourgogne-Franche-Comté",
+   "az": "Burqundiya—Franş—Konte"
+  }
+ },
+ "FR-R-Bretagne": {
+  "q": "Q12130",
+  "provincias": 4,
+  "nomes": {
+   "pt": "Bretanha",
+   "en": "Brittany",
+   "es": "Bretaña",
+   "fr": "Bretagne",
+   "de": "Bretagne",
+   "it": "Bretagna",
+   "nl": "Bretagne",
+   "pl": "Bretania",
+   "ro": "Bretania",
+   "cs": "Bretaň",
+   "sv": "Bretagne",
+   "hu": "Bretagne",
+   "id": "Bretonia",
+   "sw": "Bretagne",
+   "az": "Bretan",
+   "uz": "Bretan"
+  }
+ },
+ "FR-R-Centre-Val de Loire": {
+  "q": "Q13947",
+  "provincias": 6,
+  "nomes": {
+   "pt": "Centro-Vale do Loire",
+   "en": "Centre-Val de Loire",
+   "es": "Centro-Valle de Loira",
+   "fr": "Centre-Val de Loire",
+   "de": "Centre-Val de Loire",
+   "it": "Centro-Valle della Loira",
+   "nl": "Centre-Val de Loire",
+   "pl": "Region Centralny-Dolina Loary",
+   "ro": "Centre-Val de Loire",
+   "cs": "Centre-Val de Loire",
+   "sv": "Centre-Val de Loire",
+   "hu": "Centre-Val de Loire",
+   "id": "Centre",
+   "sw": "Mkoa wa Centre",
+   "az": "Sentr"
+  }
+ },
+ "FR-R-Corse": {
+  "q": "Q14112",
+  "provincias": 2,
+  "nomes": {
+   "pt": "Córsega",
+   "en": "Corsica",
+   "es": "Córcega",
+   "fr": "Corse",
+   "de": "Korsika",
+   "it": "Corsica",
+   "nl": "Corsica",
+   "pl": "Korsyka",
+   "ro": "Corsica",
+   "cs": "Korsika",
+   "sv": "Korsika",
+   "hu": "Korzika",
+   "id": "Korsika",
+   "sw": "Korsika",
+   "ha": "Korsika",
+   "az": "Korsika",
+   "uz": "Korsika",
+   "fil": "Corsica"
+  }
+ },
+ "FR-R-Grand Est": {
+  "q": "Q18677983",
+  "provincias": 10,
+  "nomes": {
+   "pt": "Grande Leste",
+   "en": "Grand Est",
+   "es": "Gran Este",
+   "fr": "Grand Est",
+   "de": "Grand Est",
+   "it": "Grand Est",
+   "nl": "Grand Est",
+   "pl": "Grand Est",
+   "ro": "Grand Est",
+   "cs": "Grand Est",
+   "sv": "Grand Est",
+   "hu": "Grand Est",
+   "id": "Grand Est",
+   "az": "Qrand Est"
+  }
+ },
+ "FR-R-Hauts-de-France": {
+  "q": "Q18677767",
+  "provincias": 5,
+  "nomes": {
+   "pt": "Altos da França",
+   "en": "Hauts-de-France",
+   "es": "Alta Francia",
+   "fr": "Hauts-de-France",
+   "de": "Hauts-de-France",
+   "it": "Alta Francia",
+   "nl": "Hauts-de-France",
+   "pl": "Hauts-de-France",
+   "ro": "Hauts-de-France",
+   "cs": "Hauts-de-France",
+   "sv": "Hauts-de-France",
+   "hu": "Hauts-de-France",
+   "id": "Hauts-de-France",
+   "az": "O-de-Frans"
+  }
+ },
+ "FR-R-Île-de-France": {
+  "q": "Q13917",
+  "provincias": 8,
+  "nomes": {
+   "pt": "Ilha de França",
+   "en": "Île-de-France",
+   "es": "Isla de Francia",
+   "fr": "Île-de-France",
+   "de": "Île-de-France",
+   "it": "Île-de-France",
+   "nl": "Île-de-France",
+   "pl": "Île-de-France",
+   "ro": "Île-de-France",
+   "cs": "Île-de-France",
+   "sv": "Île-de-France",
+   "hu": "Île-de-France",
+   "id": "Île-de-France",
+   "sw": "Île-de-France",
+   "az": "İl-de-Frans",
+   "uz": "Il-de-Frans",
+   "fil": "Île-de-France"
+  }
+ },
+ "FR-R-Normandie": {
+  "q": "Q18677875",
+  "provincias": 5,
+  "nomes": {
+   "pt": "Normandia",
+   "en": "Normandy",
+   "es": "Normandía",
+   "fr": "Normandie",
+   "de": "Normandie",
+   "it": "Normandia",
+   "nl": "Normandië",
+   "pl": "Normandia",
+   "ro": "Normandia",
+   "cs": "Normandie",
+   "sv": "Normandie",
+   "hu": "Normandia",
+   "id": "Normandia",
+   "ha": "Normandie",
+   "az": "Normandiya"
+  }
+ },
+ "FR-R-Nouvelle-Aquitaine": {
+  "q": "Q18678082",
+  "provincias": 12,
+  "nomes": {
+   "pt": "Nova Aquitânia",
+   "en": "Nouvelle-Aquitaine",
+   "es": "Nueva Aquitania",
+   "fr": "Nouvelle-Aquitaine",
+   "de": "Nouvelle-Aquitaine",
+   "it": "Nuova Aquitania",
+   "nl": "Nouvelle-Aquitaine",
+   "pl": "Nowa Akwitania",
+   "ro": "Nouvelle-Aquitaine",
+   "cs": "Nová Akvitánie",
+   "sv": "Nouvelle-Aquitaine",
+   "hu": "Új-Aquitania",
+   "id": "Aquitaine-Baru",
+   "az": "Yeni Akvitaniya",
+   "uz": "Yangi Akvitaniya"
+  }
+ },
+ "FR-R-Occitanie": {
+  "q": "Q18678265",
+  "provincias": 13,
+  "nomes": {
+   "pt": "Occitânia",
+   "en": "Occitania",
+   "es": "Occitania",
+   "fr": "Occitanie",
+   "de": "Okzitanien",
+   "it": "Occitania",
+   "nl": "Occitanië",
+   "pl": "Oksytania",
+   "ro": "Occitania",
+   "cs": "Okcitánie",
+   "sv": "Occitanien",
+   "hu": "Okcitánia",
+   "id": "Occitania",
+   "ha": "Occitanie",
+   "az": "Lanqedok-Russillyon-Midi-Pirenei"
+  }
+ },
+ "FR-R-Pays de la Loire": {
+  "q": "Q16994",
+  "provincias": 5,
+  "nomes": {
+   "pt": "País do Loire",
+   "en": "Pays de la Loire",
+   "es": "Países del Loira",
+   "fr": "Pays de la Loire",
+   "de": "Pays de la Loire",
+   "it": "Paesi della Loira",
+   "nl": "Pays de la Loire",
+   "pl": "Kraj Loary",
+   "ro": "Pays de la Loire",
+   "cs": "Pays de la Loire",
+   "sv": "Pays de la Loire",
+   "hu": "Loire mente",
+   "id": "Pays de la Loire",
+   "sw": "Pays de la Loire",
+   "ha": "Pays de la Loire",
+   "az": "Pei-de-la-Luar"
+  }
+ },
+ "FR-R-Provence-Alpes-Côte-d'Azur": {
+  "q": "Q15104",
+  "provincias": 6,
+  "nomes": {
+   "pt": "Provença-Alpes-Costa Azul",
+   "en": "Provence-Alpes-Côte d'Azur",
+   "es": "Provenza-Alpes-Costa Azul",
+   "fr": "Provence-Alpes-Côte d'Azur",
+   "de": "Provence-Alpes-Côte d’Azur",
+   "it": "Provenza-Alpi-Costa Azzurra",
+   "nl": "Provence-Alpes-Côte d'Azur",
+   "pl": "Prowansja-Alpy-Lazurowe Wybrzeże",
+   "ro": "Provența-Alpi-Coasta de Azur",
+   "cs": "Provence-Alpes-Côte d'Azur",
+   "sv": "Provence-Alpes-Côte d'Azur",
+   "hu": "Provence-Alpes-Côte d’Azur",
+   "id": "Provence-Alpes-Côte d'Azur",
+   "sw": "Provence-Alpes-Côte d'Azur",
+   "az": "Provans-Alp-Kot d'Azur"
+  }
+ },
+ "IE-R-Dublin": {
+  "q": "Q173500",
+  "provincias": 2,
+  "nomes": {
+   "pt": "Condado de Dublin",
+   "en": "County Dublin",
+   "es": "Condado de Dublín",
+   "fr": "comté de Dublin",
+   "de": "County Dublin",
+   "it": "contea di Dublino",
+   "nl": "County Dublin",
+   "pl": "Dublin",
+   "ro": "Comitatul Dublin",
+   "cs": "Hrabství Dublin",
+   "sv": "Dublin",
+   "id": "County Dublin",
+   "sw": "Wilaya ya Dublin",
+   "az": "Dublin qraflığı"
+  }
+ },
+ "IE-R-Midlands": {
+  "q": "Q1345331",
+  "provincias": 4,
+  "nomes": {
+   "en": "Midlands Region",
+   "fr": "Midlands d'Irlande",
+   "de": "Midlands",
+   "ro": "Midlands"
+  }
+ },
+ "IT-R-Abruzzo": {
+  "q": "Q1284",
+  "provincias": 4,
+  "nomes": {
+   "pt": "Abruzos",
+   "en": "Abruzzo",
+   "es": "Abruzos",
+   "fr": "Abruzzes",
+   "de": "Abruzzen",
+   "it": "Abruzzo",
+   "nl": "Abruzzen",
+   "pl": "Abruzja",
+   "ro": "Abruzzo",
+   "cs": "Abruzzo",
+   "sv": "Abruzzo",
+   "hu": "Abruzzo",
+   "id": "Abruzzo",
+   "sw": "Abruzzo",
+   "az": "Abruttso",
+   "fil": "Abruzzo"
+  }
+ },
+ "IT-R-Apulia": {
+  "q": "Q1447",
+  "provincias": 6,
+  "nomes": {
+   "pt": "Apúlia",
+   "en": "Apulia",
+   "es": "Apulia",
+   "fr": "Pouilles",
+   "de": "Apulien",
+   "it": "Puglia",
+   "nl": "Apulië",
+   "pl": "Apulia",
+   "ro": "Apulia",
+   "cs": "Apulie",
+   "sv": "Apulien",
+   "hu": "Puglia",
+   "id": "Puglia",
+   "sw": "Puglia",
+   "ha": "Apulia",
+   "az": "Apuliya",
+   "uz": "Apuliya",
+   "fil": "Apulia"
+  }
+ },
+ "IT-R-Basilicata": {
+  "q": "Q1452",
+  "provincias": 2,
+  "nomes": {
+   "pt": "Basilicata",
+   "en": "Basilicata",
+   "es": "Basilicata",
+   "fr": "Basilicate",
+   "de": "Basilikata",
+   "it": "Basilicata",
+   "nl": "Basilicata",
+   "pl": "Basilicata",
+   "ro": "Basilicata",
+   "cs": "Basilicata",
+   "sv": "Basilicata",
+   "hu": "Basilicata",
+   "id": "Basilicata",
+   "sw": "Basilicata",
+   "az": "Bazilikata",
+   "fil": "Basilicata"
+  }
+ },
+ "IT-R-Calabria": {
+  "q": "Q1458",
+  "provincias": 5,
+  "nomes": {
+   "pt": "Calábria",
+   "en": "Calabria",
+   "es": "Calabria",
+   "fr": "Calabre",
+   "de": "Kalabrien",
+   "it": "Calabria",
+   "nl": "Calabrië",
+   "pl": "Kalabria",
+   "ro": "Calabria",
+   "cs": "Kalábrie",
+   "sv": "Kalabrien",
+   "hu": "Calabria",
+   "id": "Calabria",
+   "sw": "Calabria",
+   "ha": "Calabria",
+   "az": "Kalabriya",
+   "uz": "Kalabriya",
+   "fil": "Calabria"
+  }
+ },
+ "IT-R-Campania": {
+  "q": "Q1438",
+  "provincias": 5,
+  "nomes": {
+   "pt": "Campânia",
+   "en": "Campania",
+   "es": "Campania",
+   "fr": "Campanie",
+   "de": "Kampanien",
+   "it": "Campania",
+   "nl": "Campanië",
+   "pl": "Kampania",
+   "ro": "Campania",
+   "cs": "Kampánie",
+   "sv": "Kampanien",
+   "hu": "Campania",
+   "id": "Campania",
+   "sw": "Campania",
+   "az": "Kampaniya",
+   "fil": "Campania"
+  }
+ },
+ "IT-R-Emilia-Romagna": {
+  "q": "Q1263",
+  "provincias": 9,
+  "nomes": {
+   "pt": "Emília-Romanha",
+   "en": "Emilia-Romagna",
+   "es": "Emilia-Romaña",
+   "fr": "Émilie-Romagne",
+   "de": "Emilia-Romagna",
+   "it": "Emilia-Romagna",
+   "nl": "Emilia-Romagna",
+   "pl": "Emilia-Romania",
+   "ro": "Emilia-Romagna",
+   "cs": "Emilia-Romagna",
+   "sv": "Emilia-Romagna",
+   "hu": "Emilia-Romagna",
+   "id": "Emilia-Romagna",
+   "sw": "Emilia-Romagna",
+   "az": "Emiliya-Romanya",
+   "fil": "Emilia-Romagna"
+  }
+ },
+ "IT-R-Friuli-Venezia Giulia": {
+  "q": "Q1250",
+  "provincias": 4,
+  "nomes": {
+   "pt": "Friul-Veneza Júlia",
+   "en": "Friuli Venezia Giulia",
+   "es": "Friul-Venecia Julia",
+   "fr": "Frioul-Vénétie Julienne",
+   "de": "Friaul-Julisch Venetien",
+   "it": "Friuli-Venezia Giulia",
+   "nl": "Friuli-Venezia Giulia",
+   "pl": "Friuli-Wenecja Julijska",
+   "ro": "Friuli-Veneția Giulia",
+   "cs": "Furlansko-Julské Benátsko",
+   "sv": "Friuli-Venezia Giulia",
+   "hu": "Friuli-Venezia Giulia",
+   "id": "Friuli Venezia Giulia",
+   "sw": "Friuli-Venezia Giulia",
+   "az": "Friuli-Venesiya-Culiya",
+   "fil": "Friuli-Venezia Giulia"
+  }
+ },
+ "IT-R-Lazio": {
+  "q": "Q1282",
+  "provincias": 5,
+  "nomes": {
+   "pt": "Lácio",
+   "en": "Lazio",
+   "es": "Lacio",
+   "fr": "Latium",
+   "de": "Latium",
+   "it": "Lazio",
+   "nl": "Lazio",
+   "pl": "Lacjum",
+   "ro": "Lazio",
+   "cs": "Lazio",
+   "sv": "Lazio",
+   "hu": "Lazio",
+   "id": "Lazio",
+   "sw": "Lazio",
+   "ha": "Lazio",
+   "az": "Latsio",
+   "fil": "Lazio"
+  }
+ },
+ "IT-R-Liguria": {
+  "q": "Q1256",
+  "provincias": 4,
+  "nomes": {
+   "pt": "Ligúria",
+   "en": "Liguria",
+   "es": "Liguria",
+   "fr": "Ligurie",
+   "de": "Ligurien",
+   "it": "Liguria",
+   "nl": "Ligurië",
+   "pl": "Liguria",
+   "ro": "Liguria",
+   "cs": "Ligurie",
+   "sv": "Ligurien",
+   "hu": "Liguria",
+   "id": "Liguria",
+   "sw": "Liguria",
+   "az": "Liquriya",
+   "fil": "Liguria"
+  }
+ },
+ "IT-R-Lombardia": {
+  "q": "Q1210",
+  "provincias": 12,
+  "nomes": {
+   "pt": "Lombardia",
+   "en": "Lombardy",
+   "es": "Lombardía",
+   "fr": "Lombardie",
+   "de": "Lombardei",
+   "it": "Lombardia",
+   "nl": "Lombardije",
+   "pl": "Lombardia",
+   "ro": "Lombardia",
+   "cs": "Lombardie",
+   "sv": "Lombardiet",
+   "hu": "Lombardia",
+   "id": "Lombardia",
+   "sw": "Lombardia",
+   "az": "Lombardiya",
+   "uz": "Lombardia",
+   "fil": "Lombardy"
+  }
+ },
+ "IT-R-Marche": {
+  "q": "Q1279",
+  "provincias": 5,
+  "nomes": {
+   "pt": "Marcas",
+   "en": "Marche",
+   "es": "Marcas",
+   "fr": "Marches",
+   "de": "Marken",
+   "it": "Marche",
+   "nl": "Marken",
+   "pl": "Marche",
+   "ro": "Marche",
+   "cs": "Marche",
+   "sv": "Marche",
+   "hu": "Marche",
+   "id": "Marche",
+   "sw": "Marche",
+   "az": "Marke",
+   "fil": "Marche"
+  }
+ },
+ "IT-R-Molise": {
+  "q": "Q1443",
+  "provincias": 2,
+  "nomes": {
+   "pt": "Molise",
+   "en": "Molise",
+   "es": "Molise",
+   "fr": "Molise",
+   "de": "Molise",
+   "it": "Molise",
+   "nl": "Molise",
+   "pl": "Molise",
+   "ro": "Molise",
+   "cs": "Molise",
+   "sv": "Molise",
+   "hu": "Molise",
+   "id": "Molise",
+   "sw": "Molise",
+   "az": "Molize",
+   "fil": "Molise"
+  }
+ },
+ "IT-R-Piemonte": {
+  "q": "Q1216",
+  "provincias": 8,
+  "nomes": {
+   "pt": "Piemonte",
+   "en": "Piedmont",
+   "es": "Piamonte",
+   "fr": "Piémont",
+   "de": "Piemont",
+   "it": "Piemonte",
+   "nl": "Piemonte",
+   "pl": "Piemont",
+   "ro": "Piemont",
+   "cs": "Piemont",
+   "sv": "Piemonte",
+   "hu": "Piemont",
+   "id": "Piemonte",
+   "sw": "Piemonte",
+   "az": "Pyemont",
+   "uz": "Piemont",
+   "fil": "Piemonte"
+  }
+ },
+ "IT-R-Sardegna": {
+  "q": "Q1462",
+  "provincias": 8,
+  "nomes": {
+   "pt": "Sardenha",
+   "en": "Sardinia",
+   "es": "Cerdeña",
+   "fr": "Sardaigne",
+   "de": "Sardinien",
+   "it": "Sardegna",
+   "nl": "Sardinië",
+   "pl": "Sardynia",
+   "ro": "Sardinia",
+   "cs": "Sardinie",
+   "sv": "Sardinien",
+   "hu": "Szardínia",
+   "id": "Sardinia",
+   "sw": "Sardinia",
+   "ha": "Sardiniya",
+   "az": "Sardiniya",
+   "uz": "Sardiniya",
+   "fil": "Sardinia"
+  }
+ },
+ "IT-R-Sicily": {
+  "q": "Q1460",
+  "provincias": 9,
+  "nomes": {
+   "pt": "Sicília",
+   "en": "Sicily",
+   "es": "Sicilia",
+   "fr": "Sicile",
+   "de": "Sizilien",
+   "it": "Sicilia",
+   "nl": "Sicilië",
+   "pl": "Sycylia",
+   "ro": "Sicilia",
+   "cs": "Sicílie",
+   "sv": "Sicilien",
+   "hu": "Szicília",
+   "id": "Sisilia",
+   "sw": "Sisilia",
+   "ha": "Sisiliya",
+   "yo": "Sicily",
+   "az": "Siciliya",
+   "uz": "Sitsiliya",
+   "fil": "Sicilia"
+  }
+ },
+ "IT-R-Toscana": {
+  "q": "Q1273",
+  "provincias": 10,
+  "nomes": {
+   "pt": "Toscana",
+   "en": "Tuscany",
+   "es": "Toscana",
+   "fr": "Toscane",
+   "de": "Toskana",
+   "it": "Toscana",
+   "nl": "Toscane",
+   "pl": "Toskania",
+   "ro": "Toscana",
+   "cs": "Toskánsko",
+   "sv": "Toscana",
+   "hu": "Toszkána",
+   "id": "Toscana",
+   "sw": "Toscana",
+   "az": "Toskana",
+   "fil": "Tuskanya"
+  }
+ },
+ "IT-R-Trentino-Alto Adige": {
+  "q": "Q1237",
+  "provincias": 2,
+  "nomes": {
+   "pt": "Trentino-Alto Ádige",
+   "en": "Trentino-South Tyrol",
+   "es": "Trentino-Alto Adigio/Südtirol",
+   "fr": "Trentin-Haut-Adige",
+   "de": "Trentino-Südtirol",
+   "it": "Trentino-Alto Adige/Südtirol",
+   "nl": "Trentino-Zuid-Tirol",
+   "pl": "Trydent-Górna Adyga",
+   "ro": "Trentino-Tirolul de Sud",
+   "cs": "Tridentsko-Horní Adiže",
+   "sv": "Trentino-Sydtyrolen",
+   "hu": "Trentino-Alto Adige",
+   "id": "Trentino-Tirol Selatan",
+   "sw": "Trentino-Alto Adige",
+   "az": "Trentino-Alto Adice",
+   "fil": "Trentino-Alto Adige/Südtirol"
+  }
+ },
+ "IT-R-Umbria": {
+  "q": "Q1280",
+  "provincias": 2,
+  "nomes": {
+   "pt": "Úmbria",
+   "en": "Umbria",
+   "es": "Umbría",
+   "fr": "Ombrie",
+   "de": "Umbrien",
+   "it": "Umbria",
+   "nl": "Umbrië",
+   "pl": "Umbria",
+   "ro": "Umbria",
+   "cs": "Umbrie",
+   "sv": "Umbrien",
+   "hu": "Umbria",
+   "id": "Umbra",
+   "sw": "Umbria",
+   "az": "Umbriya",
+   "fil": "Umbria"
+  }
+ },
+ "IT-R-Valle d'Aosta": {
+  "q": "Q1222",
+  "provincias": 1,
+  "nomes": {
+   "pt": "Vale de Aosta",
+   "en": "Aosta Valley",
+   "es": "Valle de Aosta",
+   "fr": "Vallée d'Aoste",
+   "de": "Aostatal",
+   "it": "Valle d'Aosta",
+   "nl": "Valle d'Aosta",
+   "pl": "Dolina Aosty",
+   "ro": "Valle d'Aosta",
+   "cs": "Údolí Aosty",
+   "sv": "Aostadalen",
+   "hu": "Valle d’Aosta",
+   "id": "Valle d'Aosta",
+   "sw": "Valle d'Aosta",
+   "az": "Valle-d'Aosta",
+   "fil": "Lambak Aosta"
+  }
+ },
+ "IT-R-Veneto": {
+  "q": "Q1243",
+  "provincias": 7,
+  "nomes": {
+   "pt": "Vêneto",
+   "en": "Veneto",
+   "es": "Véneto",
+   "fr": "Vénétie",
+   "de": "Venetien",
+   "it": "Veneto",
+   "nl": "Veneto",
+   "pl": "Wenecja Euganejska",
+   "ro": "Veneto",
+   "cs": "Benátsko",
+   "sv": "Veneto",
+   "hu": "Veneto",
+   "id": "Veneto",
+   "sw": "Veneto",
+   "az": "Veneto",
+   "fil": "Veneto"
+  }
+ },
+ "XK-R-Kosovska Mitrovica": {
+  "q": "Q2017517",
+  "provincias": 1,
+  "nomes": {
+   "en": "Kosovska Mitrovica District",
+   "fr": "Kosovska Mitrovica",
+   "de": "Okrug Kosovska Mitrovica",
+   "nl": "Kosovskomitrovački upravni okrug",
+   "cs": "Kosovskomitrovický okruh",
+   "id": "Distrik Kosovska Mitrovica"
+  }
+ },
+ "MK-R-Bosilovo": {
+  "q": "Q1779775",
+  "provincias": 1,
+  "nomes": {
+   "pt": "Município de Bosilovo",
+   "en": "Bosilovo Municipality",
+   "es": "Municipalidad de Bosilovo",
+   "fr": "Bosilovo",
+   "de": "Opština Bosilovo",
+   "it": "Bosilovo",
+   "nl": "Bosilovo",
+   "pl": "Gmina Bosiłowo",
+   "cs": "Opština Bosilovo",
+   "sv": "Bosilovo",
+   "id": "Kotamadya Bosilovo"
+  }
+ },
+ "MK-R-Drugovo": {
+  "q": "Q1996439",
+  "provincias": 1,
+  "nomes": {
+   "pt": "Município de Drugovo",
+   "en": "Drugovo Municipality",
+   "es": "Municipalidad de Drugovo",
+   "fr": "Drougovo",
+   "de": "Opština Drugovo",
+   "it": "Drugovo",
+   "nl": "Drugovo",
+   "pl": "Gmina Drugovo",
+   "sv": "Drugovo",
+   "id": "Kotamadya Drugovo"
+  }
+ },
+ "MK-R-Gevgelija": {
+  "q": "Q2018974",
+  "provincias": 1,
+  "nomes": {
+   "pt": "Município de Gevgelija",
+   "en": "Gevgelija Municipality",
+   "es": "Municipalidad de Gevgelija",
+   "fr": "Gevgelija",
+   "de": "Opština Gevgelija",
+   "it": "Gevgelija",
+   "nl": "Gevgelija",
+   "pl": "Gmina Gewgelija",
+   "ro": "Comuna Gevgelija",
+   "cs": "Opština Gevgelija",
+   "sv": "Gevgelija",
+   "id": "Munisipalitas Gevgelija"
+  }
+ },
+ "MK-R-Greater Skopje": {
+  "q": "Q2575820",
+  "provincias": 10,
+  "nomes": {
+   "en": "City of Skopje",
+   "fr": "Ville de Skopje",
+   "de": "Skopje (Verwaltungseinheit)",
+   "it": "Grande Skopje",
+   "nl": "Groot Skopje",
+   "pl": "Wielkie Skopje",
+   "ro": "Orașul Skopje"
+  }
+ },
+ "MK-R-Jegunovce": {
+  "q": "Q431908",
+  "provincias": 1,
+  "nomes": {
+   "pt": "Município de Jegunovce",
+   "en": "Jegunovce Municipality",
+   "es": "Municipalidad de Jegunovce",
+   "fr": "Jegunovce",
+   "de": "Opština Jegunovce",
+   "it": "Jegunovce",
+   "nl": "Jegunovce",
+   "pl": "Gmina Jegunovce",
+   "cs": "Opština Jegunovce",
+   "sv": "Jegunovce",
+   "id": "Kotamadya Jegunovce"
+  }
+ },
+ "MK-R-Mogila": {
+  "q": "Q1839369",
+  "provincias": 1,
+  "nomes": {
+   "pt": "Município de Mogila",
+   "en": "Mogila Municipality",
+   "es": "Municipalidad de Mogila",
+   "fr": "Mogila",
+   "de": "Opština Mogila",
+   "it": "Mogila",
+   "nl": "Mogila",
+   "pl": "Gmina Mogiła",
+   "cs": "Opština Mogila",
+   "sv": "Mogila",
+   "hu": "Mogila",
+   "id": "Munisipalitas Mogila"
+  }
+ },
+ "MK-R-Oslomej": {
+  "q": "Q2001785",
+  "provincias": 1,
+  "nomes": {
+   "pt": "Município de Oslomej",
+   "en": "Oslomej Municipality",
+   "es": "Municipalidad de Oslomej",
+   "fr": "Oslomej",
+   "de": "Opština Oslomej",
+   "it": "Oslomej",
+   "nl": "Oslomej",
+   "pl": "Gmina Osłomej",
+   "sv": "Opsjtina Oslomej",
+   "id": "Kotamadya Oslomej"
+  }
+ },
+ "MK-R-Pelagonia": {
+  "q": "Q1461478",
+  "provincias": 6,
+  "nomes": {
+   "pt": "Região Pelagonia",
+   "en": "Pelagonia Statistical Region",
+   "es": "Región de Pelagonia",
+   "fr": "Pélagonie",
+   "de": "Region Pelagonien",
+   "it": "Regione di Pelagonia",
+   "nl": "Pelagonia Statistical Region",
+   "pl": "Pelagonijski region statystyczny",
+   "ro": "Regiunea Statistică Pelagonia",
+   "cs": "Pelagonský region",
+   "sv": "Pelagonien",
+   "hu": "Pelagonijai körzet",
+   "id": "Wilayah Statistik Pelagonia"
+  }
+ },
+ "MK-R-Plasnica": {
+  "q": "Q2018921",
+  "provincias": 1,
+  "nomes": {
+   "pt": "Município de Plasnica",
+   "en": "Plasnica Municipality",
+   "es": "Municipalidad de Plasnica",
+   "fr": "Plasnica",
+   "de": "Opština Plasnica",
+   "it": "Plasnica",
+   "nl": "Plasnica",
+   "pl": "Gmina Plasnica",
+   "cs": "Opština Plasnica",
+   "sv": "Plasnica",
+   "id": "Kotamadya Plasnica"
+  }
+ },
+ "MK-R-Rosoman": {
+  "q": "Q2088585",
+  "provincias": 1,
+  "nomes": {
+   "pt": "Município de Rosoman",
+   "en": "Rosoman Municipality",
+   "es": "Municipalidad de Rosoman",
+   "fr": "Rosoman",
+   "de": "Opština Rosoman",
+   "it": "Rosoman",
+   "nl": "Rosoman",
+   "pl": "Gmina Rosoman",
+   "cs": "Opština Rosoman",
+   "sv": "Rosoman",
+   "id": "Munisipalitas Rosoman"
+  }
+ },
+ "MK-R-Staro Nagoričane": {
+  "q": "Q2128903",
+  "provincias": 1,
+  "nomes": {
+   "pt": "Município de Staro Nagoričane",
+   "en": "Staro Nagoričane Municipality",
+   "es": "Municipalidad de Staro Nagoričane",
+   "fr": "Staro Nagoričane",
+   "de": "Opština Staro Nagoričane",
+   "it": "Staro Nagoričane",
+   "nl": "Staro Nagoričane",
+   "pl": "Gmina Staro Nagoriczane",
+   "ro": "Staro Nagoričane",
+   "cs": "Opština Staro Nagoričane",
+   "sv": "Staro Nagoricane",
+   "id": "Munisipalitas Staro Nagoričane"
+  }
+ },
+ "MK-R-Strumitsa": {
+  "q": "Q2308287",
+  "provincias": 1,
+  "nomes": {
+   "pt": "Município de Strumica",
+   "en": "Strumica Municipality",
+   "es": "Municipalidad de Strumica",
+   "fr": "Strumica",
+   "de": "Opština Strumica",
+   "it": "Strumica",
+   "nl": "Strumica",
+   "pl": "Gmina Strumica",
+   "cs": "Opština Strumica",
+   "sv": "Strumica",
+   "id": "Kotamadya Strumica"
+  }
+ },
+ "MK-R-Tearce": {
+  "q": "Q2282274",
+  "provincias": 1,
+  "nomes": {
+   "pt": "Município de Tearce",
+   "en": "Tearce Municipality",
+   "es": "Municipalidad de Tearce",
+   "fr": "Tearce",
+   "de": "Opština Tearce",
+   "it": "Tearce",
+   "nl": "Tearce",
+   "pl": "Gmina Tearce",
+   "cs": "Opština Tearce",
+   "sv": "Tearce",
+   "id": "Kotamadya Tearce"
+  }
+ },
+ "MK-R-Tetovo": {
+  "q": "Q3245456",
+  "provincias": 1,
+  "nomes": {
+   "pt": "Município de Tetovo",
+   "en": "Tetovo Municipality",
+   "es": "Municipalidad de Tetovo",
+   "fr": "Tetovo",
+   "de": "Opština Tetovo",
+   "it": "Municipio di Tetovo",
+   "nl": "Tetovo",
+   "pl": "Gmina Tetowo",
+   "cs": "Opština Tetovo",
+   "sv": "Tetovo",
+   "id": "Kotamadya Tetovo"
+  }
+ },
+ "MK-R-Vrapcište": {
+  "q": "Q1996740",
+  "provincias": 1,
+  "nomes": {
+   "pt": "Município de Vrapčište",
+   "en": "Vrapčište Municipality",
+   "es": "Municipalidad de Vrapčište",
+   "fr": "Vrapčište",
+   "de": "Opština Vrapčište",
+   "it": "Vrapčište",
+   "nl": "Vrapčište",
+   "pl": "Gmina Wrapcziszte",
+   "cs": "Opština Vrapčište",
+   "sv": "Vrapcisjte",
+   "id": "Munisipalitas Vrapčište"
+  }
+ },
+ "MK-R-Zrnovci": {
+  "q": "Q950881",
+  "provincias": 1,
+  "nomes": {
+   "pt": "Município de Zrnovci",
+   "en": "Zrnovci Municipality",
+   "es": "Municipalidad de Zrnovci",
+   "fr": "Zrnovci",
+   "de": "Opština Zrnovci",
+   "it": "Zrnovci",
+   "nl": "Zrnovci",
+   "pl": "Gmina Zrnovci",
+   "sv": "Zrnovci",
+   "id": "Kotamadya Zrnovci"
+  }
+ },
+ "MT-R-Gozo": {
+  "q": "Q2054290",
+  "provincias": 13,
+  "nomes": {
+   "en": "Gozo Region",
+   "es": "Región de Gozo",
+   "fr": "Gozo",
+   "de": "Region Gozo",
+   "it": "regione di Gozo",
+   "nl": "Gozo",
+   "ro": "Regiunea Gozo",
+   "cs": "Region Gozo"
+  }
+ },
+ "GB-R-East": {
+  "q": "Q48006",
+  "provincias": 11,
+  "nomes": {
+   "pt": "Leste da Inglaterra",
+   "en": "East of England",
+   "es": "Este de Inglaterra",
+   "fr": "Angleterre de l'Est",
+   "de": "East of England",
+   "it": "Est dell'Inghilterra",
+   "nl": "East of England",
+   "pl": "Wschodnia Anglia",
+   "ro": "East of England",
+   "cs": "Východní Anglie",
+   "sv": "Östra England",
+   "hu": "Kelet-Anglia",
+   "id": "Inggris Timur",
+   "sw": "Uingereza Mashariki",
+   "az": "Şərqi İngiltərə"
+  }
+ },
+ "GB-R-East Midlands": {
+  "q": "Q47994",
+  "provincias": 9,
+  "nomes": {
+   "pt": "Midlands Orientais",
+   "en": "East Midlands",
+   "es": "Midlands del Este",
+   "fr": "Midlands de l'Est",
+   "de": "East Midlands",
+   "it": "Midlands Orientali",
+   "nl": "East Midlands",
+   "pl": "East Midlands",
+   "ro": "East Midlands",
+   "cs": "East Midlands",
+   "sv": "East Midlands",
+   "hu": "Kelet-Közép-Anglia",
+   "id": "East Midlands",
+   "sw": "Midlands Mashariki"
+  }
+ },
+ "GB-R-Greater London": {
+  "q": "Q23306",
+  "provincias": 33,
+  "nomes": {
+   "pt": "Grande Londres",
+   "en": "Greater London",
+   "es": "Gran Londres",
+   "fr": "Grand Londres",
+   "de": "Groß-London",
+   "it": "Grande Londra",
+   "nl": "Groot-Londen",
+   "pl": "Wielki Londyn",
+   "ro": "Londra Mare",
+   "cs": "Velký Londýn",
+   "sv": "Storlondon",
+   "hu": "Nagy-London",
+   "id": "London Raya",
+   "az": "Böyük London",
+   "fil": "Kalakhang Londres"
+  }
+ },
+ "GB-R-Northern Ireland": {
+  "q": "Q26",
+  "provincias": 26,
+  "nomes": {
+   "pt": "Irlanda do Norte",
+   "en": "Northern Ireland",
+   "es": "Irlanda del Norte",
+   "fr": "Irlande du Nord",
+   "de": "Nordirland",
+   "it": "Irlanda del Nord",
+   "nl": "Noord-Ierland",
+   "pl": "Irlandia Północna",
+   "ro": "Irlanda de Nord",
+   "cs": "Severní Irsko",
+   "sv": "Nordirland",
+   "hu": "Észak-Írország",
+   "id": "Irlandia Utara",
+   "sw": "Eire ya Kaskazini",
+   "ha": "Ireland ta Arewa",
+   "yo": "Írẹ́lándì Apáàríwá",
+   "az": "Şimali İrlandiya",
+   "uz": "Shimoliy Irlandiya",
+   "fil": "Hilagang Irlanda"
+  }
+ },
+ "GB-R-South East": {
+  "q": "Q48015",
+  "provincias": 19,
+  "nomes": {
+   "pt": "Sudeste da Inglaterra",
+   "en": "South East England",
+   "es": "Sudeste de Inglaterra",
+   "fr": "Angleterre du Sud-Est",
+   "de": "Südostengland",
+   "it": "Sud Est dell'Inghilterra",
+   "nl": "South East England",
+   "pl": "Południowo-wschodnia Anglia",
+   "ro": "South East England",
+   "cs": "Jihovýchodní Anglie",
+   "sv": "Sydöstra England",
+   "hu": "Délkelet-Anglia",
+   "id": "Inggris Tenggara",
+   "sw": "Uingereza Kusini-Mashariki",
+   "az": "Cənub-Şərqi İngiltərə"
+  }
+ },
+ "GB-R-South West": {
+  "q": "Q48026",
+  "provincias": 16,
+  "nomes": {
+   "pt": "Sudoeste da Inglaterra",
+   "en": "South West England",
+   "es": "Sudoeste de Inglaterra",
+   "fr": "Angleterre du Sud-Ouest",
+   "de": "Südwestengland",
+   "it": "Sud Ovest dell'Inghilterra",
+   "nl": "Zuidwest-Engeland",
+   "pl": "Południowo-zachodnia Anglia",
+   "ro": "South West England",
+   "cs": "Jihozápadní Anglie",
+   "sv": "Sydvästra England",
+   "hu": "Délnyugat-Anglia",
+   "id": "Inggris Barat Daya",
+   "sw": "Uingereza Kusini-Magharibi",
+   "az": "Cənub-Qərbi İngiltərə"
+  }
+ },
+ "GB-R-West Midlands": {
+  "q": "Q48038",
+  "provincias": 14,
+  "nomes": {
+   "pt": "Midlands Ocidentais",
+   "en": "West Midlands",
+   "es": "Midlands del Oeste",
+   "fr": "Midlands de l'Ouest",
+   "de": "West Midlands",
+   "it": "Midlands Occidentali",
+   "nl": "West Midlands",
+   "pl": "West Midlands",
+   "ro": "West Midlands",
+   "cs": "West Midlands",
+   "sv": "West Midlands",
+   "hu": "Nyugat-Közép-Anglia",
+   "id": "West Midlands",
+   "sw": "Midlands Magharibi",
+   "az": "Qərbi Mildlend"
+  }
+ },
+ "GB-R-Yorkshire and the Humber": {
+  "q": "Q48063",
+  "provincias": 15,
+  "nomes": {
+   "pt": "Yorkshire e Humber",
+   "en": "Yorkshire and the Humber",
+   "es": "Yorkshire y Humber",
+   "fr": "Yorkshire-et-Humber",
+   "de": "Yorkshire and the Humber",
+   "it": "Yorkshire e Humber",
+   "nl": "Yorkshire en Humber",
+   "pl": "Yorkshire and the Humber",
+   "ro": "Yorkshire and the Humber",
+   "cs": "Yorkshire a Humber",
+   "sv": "Yorkshire och Humber",
+   "hu": "Yorkshire és Humber",
+   "id": "Yorkshire dan Humber",
+   "sw": "Yorkshire na Humber",
+   "az": "Yorkşir və Hamber"
+  }
+ },
+ "MD-R-Rezina": {
+  "q": "Q878317",
+  "provincias": 1,
+  "nomes": {
+   "pt": "Rezina",
+   "en": "Rezina District",
+   "es": "Distrito de Rezina",
+   "fr": "Rezina",
+   "de": "Rajon Rezina",
+   "it": "distretto di Rezina",
+   "nl": "Rezina",
+   "pl": "Rejon Rezina",
+   "ro": "Raionul Rezina",
+   "cs": "Okres Rezina",
+   "sv": "Rezina",
+   "id": "Raionul Rezina"
+  }
+ },
+ "PH-R-Bicol (Region V)": {
+  "q": "Q13662",
+  "provincias": 6,
+  "nomes": {
+   "pt": "Região de Bicol",
+   "en": "Bicol Region",
+   "es": "Región de Bícol",
+   "fr": "Bicol",
+   "de": "Bicol-Region",
+   "it": "Bicol",
+   "nl": "Bicol Region",
+   "pl": "Bicol Region",
+   "sv": "Bikolregionen",
+   "id": "Bikol",
+   "fil": "Rehiyon ng Bikol"
+  }
+ },
+ "PH-R-Cagayan Valley (Region II)": {
+  "q": "Q13615",
+  "provincias": 5,
+  "nomes": {
+   "pt": "Vale de Cagaiã",
+   "en": "Cagayan Valley",
+   "es": "Valle del Cagayán",
+   "fr": "Vallée de Cagayan",
+   "de": "Cagayan Valley",
+   "it": "Valle del Cagayán",
+   "nl": "Cagayan Valley",
+   "pl": "Cagayan Valley",
+   "sv": "Cagayandalen",
+   "id": "Lembah Kagayan",
+   "fil": "Lambak ng Cagayan"
+  }
+ },
+ "PH-R-CALABARZON (Region IV-A)": {
+  "q": "Q13650",
+  "provincias": 5,
+  "nomes": {
+   "pt": "Calabarção",
+   "id": "Tagalog Selatan Daratan"
+  }
+ },
+ "PH-R-Central Luzon (Region III)": {
+  "q": "Q13617",
+  "provincias": 7,
+  "nomes": {
+   "pt": "Lução Central",
+   "en": "Central Luzon",
+   "es": "Luzón Central",
+   "fr": "Luçon centrale",
+   "de": "Central Luzon",
+   "it": "Luzon Centrale",
+   "nl": "Central Luzon",
+   "pl": "Luzon Środkowy",
+   "cs": "Střední Luzon",
+   "sv": "Centrala Luzon",
+   "id": "Luson Tengah",
+   "fil": "Gitnang Luzon"
+  }
+ },
+ "PH-R-Central Visayas (Region VII)": {
+  "q": "Q13669",
+  "provincias": 4,
+  "nomes": {
+   "pt": "Vissaias Centrais",
+   "en": "Central Visayas",
+   "es": "Bisayas Centrales",
+   "fr": "Visayas centrales",
+   "de": "Central Visayas",
+   "it": "Visayas Centrale",
+   "nl": "Central Visayas",
+   "pl": "Central Visayas",
+   "cs": "Střední Visayas",
+   "sv": "Centrala Visayas",
+   "id": "Bisayak Tengah",
+   "az": "Mərkəzi Visay",
+   "fil": "Gitnang Visayas"
+  }
+ },
+ "PH-R-Cordillera Administrative Region (CAR)": {
+  "q": "Q13606",
+  "provincias": 6,
+  "nomes": {
+   "pt": "Região Administrativa de Cordillera",
+   "en": "Cordillera Administrative Region",
+   "es": "La Cordillera",
+   "fr": "Région administrative de la Cordillère",
+   "de": "Cordillera Administrative Region",
+   "it": "La Cordigliera",
+   "nl": "Cordillera Administrative Region",
+   "pl": "Cordillera Administrative Region",
+   "sv": "Kordiljärernas administrativa region",
+   "id": "Region Administratif Cordillera",
+   "fil": "Rehiyong Administratibo ng Cordillera"
+  }
+ },
+ "PH-R-Davao (Region XI)": {
+  "q": "Q13694",
+  "provincias": 5,
+  "nomes": {
+   "pt": "Região de Davau",
+   "en": "Davao Region",
+   "es": "Región del Dávao",
+   "fr": "Davao",
+   "it": "Davai",
+   "nl": "Davao Region",
+   "pl": "Davao",
+   "sv": "Davaoregionen",
+   "id": "Kedabauan",
+   "fil": "Kadabawan"
+  }
+ },
+ "PH-R-Eastern Visayas (Region VIII)": {
+  "q": "Q13675",
+  "provincias": 6,
+  "nomes": {
+   "pt": "Vissaias Orientais",
+   "en": "Eastern Visayas",
+   "es": "Bisayas Orientales",
+   "fr": "Visayas orientales",
+   "de": "Eastern Visayas",
+   "it": "Visayas Orientale",
+   "nl": "Eastern Visayas",
+   "pl": "Eastern Visayas",
+   "sv": "Östra Visayas",
+   "id": "Bisayak Timur",
+   "az": "Şərqi Visay",
+   "fil": "Silangang Visayas"
+  }
+ },
+ "PH-R-Ilocos (Region I)": {
+  "q": "Q12933",
+  "provincias": 4,
+  "nomes": {
+   "pt": "Ilocândia",
+   "en": "Ilocos Region",
+   "es": "Ilocos",
+   "fr": "Ilocos",
+   "de": "Ilocos Region",
+   "it": "Ilocos",
+   "nl": "Ilocos Region",
+   "pl": "Ilocos",
+   "cs": "Ilocos",
+   "sv": "Ilocosregionen",
+   "id": "Kelusonan Barat Laut",
+   "fil": "Rehiyon ng Ilocos"
+  }
+ },
+ "PH-R-MIMAROPA (Region IV-B)": {
+  "q": "Q13658",
+  "provincias": 5,
+  "nomes": {
+   "pt": "Mimaropa",
+   "es": "Tagalas Sudoccidentales",
+   "id": "Tagalog Barat Daya"
+  }
+ },
+ "PH-R-National Capital Region": {
+  "q": "Q13580",
+  "provincias": 1,
+  "nomes": {
+   "pt": "Grande Manila",
+   "en": "Metro Manila",
+   "es": "Gran Manila",
+   "fr": "Grand Manille",
+   "de": "Metro Manila",
+   "it": "Grande Manila",
+   "nl": "National Capital Region",
+   "pl": "Region Stołeczny",
+   "cs": "Metro Manila",
+   "sv": "Metro Manila",
+   "id": "Manila Raya",
+   "fil": "Kalakhang Maynila"
+  }
+ },
+ "PH-R-Northern Mindanao (Region X)": {
+  "q": "Q13690",
+  "provincias": 5,
+  "nomes": {
+   "pt": "Mindanao Setentrional",
+   "en": "Northern Mindanao",
+   "es": "Mindanao del Norte",
+   "fr": "Mindanao du Nord",
+   "de": "Northern Mindanao",
+   "it": "Mindanao Settentrionale",
+   "nl": "Northern Mindanao",
+   "pl": "Mindanao Północne",
+   "cs": "Severní Mindanao",
+   "sv": "Norra Mindanao",
+   "id": "Kemindanauan Utara",
+   "fil": "Hilagang Mindanao"
+  }
+ },
+ "PH-R-SOCCSKSARGEN (Region XII)": {
+  "q": "Q13701",
+  "provincias": 4,
+  "nomes": {
+   "pt": "Soccsksargen",
+   "en": "Soccsksargen",
+   "es": "Mindanao Central",
+   "fr": "Soccsksargen",
+   "de": "Soccsksargen",
+   "it": "Soccsksargen",
+   "nl": "Soccsksargen",
+   "pl": "Soccsksargen",
+   "cs": "Soccsksargen",
+   "sv": "Soccsksargen",
+   "id": "Kemindanauan Tengah",
+   "fil": "Soccsksargen"
+  }
+ },
+ "PH-R-Western Visayas (Region VI)": {
+  "q": "Q13665",
+  "provincias": 6,
+  "nomes": {
+   "pt": "Vissaias Ocidentais",
+   "en": "Western Visayas",
+   "es": "Bisayas Occidentales",
+   "fr": "Visayas occidentales",
+   "de": "Western Visayas",
+   "it": "Visayas Occidentale",
+   "nl": "Western Visayas",
+   "pl": "Western Visayas",
+   "sv": "Västra Visayas",
+   "id": "Bisayak Barat",
+   "fil": "Kanlurang Visayas"
+  }
+ },
+ "PH-R-Zamboanga Peninsula (Region IX)": {
+  "q": "Q13682",
+  "provincias": 4,
+  "nomes": {
+   "pt": "Península de Zamboanga",
+   "en": "Zamboanga Peninsula",
+   "es": "Península de Zamboanga",
+   "fr": "péninsule de Zamboanga",
+   "de": "Zamboanga Peninsula",
+   "it": "Penisola di Zamboanga",
+   "nl": "Zamboanga Peninsula",
+   "pl": "Zamboanga Peninsula",
+   "cs": "Poloostrov Zamboanga",
+   "sv": "Zamboangahalvön",
+   "id": "semenanjung Sembuangan",
+   "fil": "Tangway ng Zamboanga"
+  }
+ },
+ "UG-R-Central": {
+  "q": "Q429685",
+  "provincias": 24,
+  "nomes": {
+   "pt": "Região Central",
+   "en": "Central Region",
+   "es": "Region Central",
+   "fr": "Centre",
+   "de": "Zentraluganda",
+   "it": "Regione Centrale",
+   "nl": "Central",
+   "id": "Region Tengah, Uganda",
+   "sw": "Mkoa wa Kati",
+   "az": "Mərkəz bölgəsi"
+  }
+ },
+ "UG-R-Eastern": {
+  "q": "Q2559220",
+  "provincias": 32,
+  "nomes": {
+   "pt": "Região Leste",
+   "en": "Eastern Region",
+   "es": "Región Oriental (Uganda)",
+   "fr": "Est",
+   "de": "Ostuganda",
+   "it": "Regione orientale",
+   "nl": "Eastern",
+   "ro": "Regiunea Estică",
+   "id": "Region Timur, Uganda",
+   "sw": "Mkoa wa Mashariki",
+   "az": "Şərq bölgəsi"
+  }
+ },
+ "UG-R-Northern": {
+  "q": "Q2559686",
+  "provincias": 30,
+  "nomes": {
+   "pt": "Região Norte",
+   "en": "Northern Region",
+   "es": "Región Norte de Uganda",
+   "fr": "Nord",
+   "de": "Norduganda",
+   "it": "Regione settentrionale",
+   "nl": "Northern",
+   "id": "Region Utara, Uganda",
+   "sw": "Mkoa wa Kaskazini",
+   "az": "Şimal bölgəsi"
+  }
+ },
+ "UG-R-Western": {
+  "q": "Q2559188",
+  "provincias": 26,
+  "nomes": {
+   "pt": "Região Oeste",
+   "en": "Western Region",
+   "es": "Región Occidental, Uganda",
+   "fr": "Ouest",
+   "de": "Westuganda",
+   "it": "Regione occidentale",
+   "nl": "Western",
+   "pl": "Region Zachodni",
+   "id": "Region Barat, Uganda",
+   "sw": "Mkoa wa Magharibi",
+   "az": "Qərb bölgəsi"
+  }
+ }
+}
