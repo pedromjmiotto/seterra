@@ -849,3 +849,13 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/game/pontos.ts`, `src/game/pontos.test.ts`, `src/game/ClickGame.tsx`, `src/game/ClickGame.css`, `src/game/TypeGame.tsx`, `src/i18n/*.ts` (texto antigo removido).
 - **Verificação:** todas as etapas do `npm run check` passaram (59 arquivos, 312 testes), com um teste novo do texto. No navegador, joguei América do Sul e Caribe em Clicar até o fim e vi o resumo no celular e no computador. O fim do Digitar e os outros idiomas não foram abertos na tela.
 - **Commit:** "Resumo do fim de jogo mais claro".
+
+### Rodada 100 — Mapa maior no modo Digitar do celular
+- **O que mudou:**
+  - No celular, o mapa do modo Digitar usa todo o espaço entre a barra do topo e o campo. A América do Sul abre quase duas vezes maior.
+  - Ao desistir, a lista de faltantes ocupa até metade da tela, e o mapa encolhe para caber na outra metade.
+- **Por quê:** uma regra antiga, de antes da tela cheia, limitava o mapa a 42% da altura. O continente ficava pequeno e sobrava uma faixa de mar vazia embaixo.
+- **O que conferi e não mudei:** país acertado de primeira fica branco no mapa. É a cor escolhida pelo usuário (Parte 19), então ficou.
+- **Arquivos:** `src/game/TypeGame.css`, `src/game/JogoTela.css`.
+- **Verificação:** todas as etapas do `npm run check` passaram (59 arquivos, 312 testes). No navegador, em 375x812, vi América do Sul, África e Europa abrindo, e a desistência na América do Sul. Também abri em 375x450, para imitar o teclado aberto. Não testei num celular de verdade nem os mapas de estados.
+- **Commit:** "Mapa maior no modo Digitar do celular".

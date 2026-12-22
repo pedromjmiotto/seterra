@@ -214,6 +214,11 @@
   height: calc(100% - 154px);
 }
 
+/* Desistiu: a lista de faltantes ocupa até metade da tela, e o mapa encolhe para a outra metade. */
+.jogo-tela > .digitar:has(.digitar-faltantes) .geomap.tela-cheia .geomap-svg {
+  height: calc(50% - 44px);
+}
+
 /* Digitar: embaixo os botões de zoom ficavam sob o Enviar (e o teclado do celular os cobria). */
 .jogo-tela > .digitar .geomap-zoom {
   top: var(--topo-mapa);
