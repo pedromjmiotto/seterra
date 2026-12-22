@@ -711,3 +711,14 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/build-nomes-regioes.mjs` (novo), `data/fontes/wikidata-regioes.json` (novo), `src/data/estadosAmericaNomes.json`, `src/game/dominio.ts`, `src/data/estadosAmerica.test.ts`.
 - **Verificação:** todas as etapas do `npm run check` passaram (59 arquivos, 301 testes). Um teste novo abre o modo Digitar de todos os países nos 19 idiomas. No celular, digitei nomes nos quizzes da França e da Espanha.
 - **Commit:** "Nomes das regiões no idioma do app e fim dos estados repetidos".
+
+### Rodada 86 — Capitais de estados trocadas
+- **O que mudou:** o quiz de capitais tinha a cidade errada em 34 estados, 27 deles no Irã (Teerã aparecia como capital de Hormozgan, e Xiraz como capital de Teerã). Os outros 7 ficam no Afeganistão (2), Bósnia, Laos, Peru, Sudão e Ilhas Salomão. Em outros 5 estados, só as traduções estavam erradas (Bélgica, Costa do Marfim, Nepal, Rússia e Togo).
+- **Por quê:** o Irã renumerou os códigos dos estados, e o mapa usa os antigos. Agora o script confere o código com o nome do estado.
+- **Capitais novas:** 29, em Marrocos, Bósnia, Guiné e outros.
+- **Capitais retiradas:** 8. Seis são de Madagascar: eram das províncias antigas, e a fonte não separa as regiões atuais. Por isso, Madagascar ficou sem quiz de capitais. Toamasina provavelmente estava certa, mas saiu junto. As outras duas eram de Moscou e da cidade de Port Louis, e foram para a região certa.
+- **Digitar:** duas capitais que só diferem no acento ("Gardez" e "Gardēz") travariam o quiz; agora contam como nome repetido e ficam fora.
+- **Nomes corrigidos em outros idiomas:** 7 estados, como o noroeste de Singapura, que em francês aparecia como "Angleterre du Nord-Ouest".
+- **Arquivos:** `scripts/dados/conferir-estados.mjs` (novo), `data/fontes/wikidata-estados-conferidos.json` (novo), `src/data/capitaisEstados.json`, `src/data/estadosAmericaNomes.json`, `src/data/partesPaises.json`, `src/game/dominio.ts`, `src/dominio/DominioAmerica.tsx`, `src/data/estadosAmerica.test.ts`.
+- **Verificação:** todas as etapas do `npm run check` passaram (59 arquivos, 303 testes). Dois testes novos: o quiz de capitais abre no modo Digitar em todos os países e idiomas, e cinco capitais corrigidas são conferidas. Não abri o app no navegador nesta rodada.
+- **Commit:** "Capitais de estados trocadas, principalmente no Irã".

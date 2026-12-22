@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest'
+import CAPITAIS from './capitaisEstados.json'
 import paises from './estadosAmericaPaises.json'
 import { nomeEstadoAmerica } from './nomesEstadosAmerica'
-import { aliasesSemTipo } from '../game/dominio'
+import { aliasesSemTipo, semRepetidos } from '../game/dominio'
 import { iniciarDigitar, tentar } from '../game/typeMode'
-import { IDIOMAS } from '../i18n/idiomas'
+import { IDIOMAS, porIdioma } from '../i18n/idiomas'
 
 type Arquivo = { estados: { id: string; nome: string; cidades: { nome: string }[] }[] }
 const arquivos = import.meta.glob<Arquivo>('./estadosAmerica/*.json', { eager: true, import: 'default' })
@@ -31,5 +32,19 @@ describe('estados da América', () => {
       }
     const franca = dados.paises.FR.estados.map((e) => ({ id: e.id, nome: nomeEstadoAmerica(e.id, 'pt') }))
     for (const nome of ['Bretanha', 'Bretagne']) expect(tentar(iniciarDigitar(franca, aliasesSemTipo(franca)), nome).id).toBe('FR-R-Bretagne')
+  })
+  it('o quiz de capitais abre no modo digitar em todo país e idioma', () => {
+    for (const idioma of IDIOMAS)
+      for (const p of Object.values(dados.paises)) {
+        const comCapital = p.estados.flatMap((e) => (e.id in CAPITAIS ? [{ id: e.id, properties: { name: porIdioma((CAPITAIS as Record<string, { pt: string; en: string; es: string }>)[e.id], idioma) as string } }] : []))
+        const itens = semRepetidos(comCapital).map((i) => ({ id: i.id, nome: i.properties.name }))
+        expect(() => iniciarDigitar(itens, aliasesSemTipo(itens)), `${p.nome} ${idioma}`).not.toThrow()
+      }
+  })
+  // O Irã renumerou os códigos ISO, e as capitais saíam trocadas.
+  it('a capital é a do próprio estado onde a fonte usa código antigo', () => {
+    const c = CAPITAIS as Record<string, { pt: string; en: string; es: string } | undefined>
+    for (const [id, en] of [['IRN-3216', 'Tehran'], ['IRN-3238', 'Tabriz'], ['IRN-3212', 'Shiraz'], ['AFG-3413', 'Gardez'], ['RUS-2399', 'Barnaul']]) expect(c[id]?.en, id).toBe(en)
+    expect(c['RUS-2365']).toBeUndefined()
   })
 })

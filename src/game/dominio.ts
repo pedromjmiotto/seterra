@@ -117,6 +117,12 @@ export function aliasesSemTipo(itens: { id: string; nome: string }[]): Record<st
   return Object.fromEntries(curtos.filter((c) => !deOutro(c)).map((c) => [c.curto, c.id]))
 }
 
+// Tira os itens de nome repetido, comparando como o jogo compara ("Gardez" e "Gardēz" são o mesmo nome).
+export function semRepetidos<T extends { properties: { name: string } }>(itens: T[]): T[] {
+  const nomes = itens.map((i) => normalizar(i.properties.name))
+  return itens.filter((_, k) => nomes.indexOf(nomes[k]) === nomes.lastIndexOf(nomes[k]))
+}
+
 export function placarTexto(id: string): string {
   const p = lerProgresso(id, 0)
   return `— ${porcento(p ? fracao(p) : 0)}`

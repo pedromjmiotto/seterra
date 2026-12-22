@@ -16,7 +16,7 @@ import { SIGLAS_EUA } from '../data/siglasEua'
 import { nomeDoPais } from '../data/nomesPaises'
 import { nomeEstadoAmerica } from '../data/nomesEstadosAmerica'
 import { ClickGame } from '../game/ClickGame'
-import { aliasesCidades, aliasesSemTipo, corDominio, dominioEstado, lerProgresso, fracao, opcoesNivel, porcento, registrarProgresso, faltamParaLiberar, medalha, chaveModo, chaveGrupo, gruposDe, cidadesLiberadas, fracaoGrupo, fracaoNoGrupo, progressoEstados, fracaoPais, paisLiberado, fracaoEstados, fracaoCidades, totalEstados } from '../game/dominio'
+import { aliasesCidades, aliasesSemTipo, semRepetidos, corDominio, dominioEstado, lerProgresso, fracao, opcoesNivel, porcento, registrarProgresso, faltamParaLiberar, medalha, chaveModo, chaveGrupo, gruposDe, cidadesLiberadas, fracaoGrupo, fracaoNoGrupo, progressoEstados, fracaoPais, paisLiberado, fracaoEstados, fracaoCidades, totalEstados } from '../game/dominio'
 import { registrarResposta } from '../game/leitner'
 import { apagarDadosPais } from '../game/apagarPais'
 import { ApagarDados } from './ApagarDados'
@@ -124,8 +124,7 @@ const porNome = (a: EstadoAm, b: EstadoAm) => nomeDe(a.id).localeCompare(nomeDe(
 const capitalDe = (id: string) => porIdioma((CAPITAIS as Record<string, Partial<Record<Idioma, string>>>)[id] ?? {})
 // Só entram capitais com nome que não se repete no país: digitar um nome repetido seria ambíguo.
 function comCapital(lista: Carregado[]): Item[] {
-  const nomes = lista.map((e) => capitalDe(e.estado.id))
-  return lista.flatMap((e, i) => (nomes[i] && nomes.indexOf(nomes[i]) === nomes.lastIndexOf(nomes[i]) ? [{ ...e.item, properties: { name: nomes[i]! } }] : []))
+  return semRepetidos(lista.flatMap((e) => { const name = capitalDe(e.estado.id); return name ? [{ ...e.item, properties: { name } }] : [] }))
 }
 
 const chavePais = (alpha2: string) => `estados:${alpha2}`

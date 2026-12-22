@@ -512,3 +512,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Notas de território disputado também nos quizzes principais de clicar e digitar no mapa.
 - Regiões da Espanha, França, Itália, Reino Unido (parte), Uganda e Filipinas com nome no idioma do app (Wikidata); o Digitar aceita também o nome local.
 - Corrigido: em 22 países, o quiz de digitar os estados travava em alguns idiomas, porque dois estados ficavam com o mesmo nome.
+- Corrigidas as capitais trocadas em 34 estados (27 no Irã) e acrescentadas 29, por conferência com a Wikidata. Madagascar ficou sem quiz de capitais.
