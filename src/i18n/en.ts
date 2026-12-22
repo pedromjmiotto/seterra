@@ -121,8 +121,6 @@ export const en: Textos = {
       nomeAtual: (a: string) => `What is the current name of ${a}?`,
       origemDe: (n: string) => `From which country did ${n} emerge?`,
       extinto: `Which of these countries no longer exists?`,
-      pontoPais: (c: string) => `In which country is the ${c}?`,
-      sitioPais: (c: string) => `In which country is the World Heritage site ${c}?`,
       mapaFronteira: (p: string) => `Tap a country that borders ${p}`,
       orgMapa: {"ue":"of the European Union","mercosul":"of Mercosur","opep":"of OPEC"},
       maisFronteiras: "Which of these countries borders the most countries?",

@@ -2,6 +2,7 @@
 // Fonte: rótulos do Wikidata (CC0), pelo código (Q...) que já está nos dados. A consulta fica salva em
 // data/fontes/wikidata-lote3/nomes-lugares.json; para consultar de novo, apague o arquivo.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { nomeWikidata } from './nome-wikidata.mjs'
 
 const FONTE = 'data/fontes/wikidata-lote3/nomes-lugares.json'
 const IDIOMAS = ['fr', 'de', 'it', 'nl', 'pl', 'ro', 'cs', 'sv', 'hu', 'id', 'sw', 'ha', 'yo', 'az', 'uz', 'fil']
@@ -26,7 +27,7 @@ const saida = {}
 for (const x of itens) {
   const nomes = {}
   for (const l of IDIOMAS) {
-    const n = rotulos[x.id]?.[l] ?? rotulos[x.id]?.mul
+    const n = nomeWikidata(rotulos[x.id], l)
     // Sem nome no idioma, o app usa o inglês; por isso só entra o que difere dele. O indonésio (id) fica em nomeId: id é o código do lugar.
     const nome = n && n[0].toUpperCase() + n.slice(1)
     if (nome && nome !== x.en) nomes[l === 'id' ? 'nomeId' : l] = nome

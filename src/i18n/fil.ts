@@ -121,8 +121,6 @@ export const fil = {
       nomeAtual: (a: string) => `Ano ang kasalukuyang pangalan ng ${a}?`,
       origemDe: (n: string) => `Mula sa aling bansa nagmula ang ${n}?`,
       extinto: 'Alin sa mga bansang ito ang wala na?',
-      pontoPais: (c: string) => `Sa aling bansa matatagpuan ang ${c}?`,
-      sitioPais: (c: string) => `Sa aling bansa matatagpuan ang ${c}?`,
       mapaFronteira: (p: string) => `I-tap ang bansang may hangganan sa ${p}`,
       orgMapa: { ue: 'ng European Union', mercosul: 'ng Mercosur', opep: 'ng OPEC' },
       maisFronteiras: 'Alin sa mga bansang ito ang may pinakamaraming kapitbahay?',

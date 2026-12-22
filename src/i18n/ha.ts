@@ -121,8 +121,6 @@ export const ha = {
       nomeAtual: (a: string) => `Menene sunan yanzu na ${a}?`,
       origemDe: (n: string) => `${n} ta fito daga wace ƙasa?`,
       extinto: 'Wane daga cikin waɗannan ƙasashe ba ya wanzu yanzu?',
-      pontoPais: (c: string) => `${c} yana cikin wace ƙasa?`,
-      sitioPais: (c: string) => `Wurin ${c} yana cikin wace ƙasa?`,
       mapaFronteira: (p: string) => `Taɓa ƙasar da take iyaka da ${p}`,
       orgMapa: { ue: 'na Tarayyar Turai', mercosul: 'na Mercosur', opep: 'na OPEC' },
       maisFronteiras: 'Wane daga cikin waɗannan ƙasashe ne yana da maƙwabta mafi yawa?',

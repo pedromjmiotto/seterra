@@ -1,6 +1,7 @@
 // Gera src/data/nomesPicos.json: nome de cada pico de lote3.json nos idiomas do app (rótulos do Wikidata, CC0).
 // A consulta fica salva em data/fontes/wikidata-lote3/nomes-picos.json; para consultar de novo, apague o arquivo.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { nomeWikidata } from './nome-wikidata.mjs'
 
 const FONTE = 'data/fontes/wikidata-lote3/nomes-picos.json'
 const IDIOMAS = ['en', 'es', 'fr', 'de', 'it', 'nl', 'pl', 'ro', 'cs', 'sv', 'hu', 'id', 'sw', 'ha', 'yo', 'az', 'uz', 'fil']
@@ -48,7 +49,7 @@ for (const x of [...altos.flatMap((a) => [a.montanha, ...(a.tambem ?? [])].map((
   const nomes = {}
   // Sem rótulo no idioma, o app usa o inglês; por isso só guarda o que difere dele.
   for (const l of IDIOMAS) {
-    const n = pico.nomes[l] ?? pico.nomes.mul
+    const n = nomeWikidata(pico.nomes, l)
     const nome = n && n[0].toUpperCase() + n.slice(1)
     if (nome && nome !== nomes.en) nomes[l] = nome
   }

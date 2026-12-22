@@ -121,8 +121,6 @@ export const id = {
       nomeAtual: (a: string) => `Apa nama sekarang dari ${a}?`,
       origemDe: (n: string) => `${n} berasal dari negara mana?`,
       extinto: 'Manakah dari negara ini yang sudah tidak ada?',
-      pontoPais: (c: string) => `${c} terletak di negara mana?`,
-      sitioPais: (c: string) => `Situs ${c} terletak di negara mana?`,
       mapaFronteira: (p: string) => `Ketuk negara yang berbatasan dengan ${p}`,
       orgMapa: { ue: 'Uni Eropa', mercosul: 'Mercosur', opep: 'OPEC' },
       maisFronteiras: 'Manakah dari negara ini yang memiliki tetangga terbanyak?',

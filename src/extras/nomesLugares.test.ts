@@ -4,18 +4,23 @@ import { montar } from './Extras'
 
 afterEach(() => definirIdioma('pt'))
 
-const rodadas = (tipo: 'rios' | 'pontos') => Array.from({ length: 60 }, () => montar(tipo, new Map())).flat()
+const rodadas = () => Array.from({ length: 60 }, () => montar('pontos', new Map())).flat()
+// Sorteia até achar (média de 17 rodadas): com número fixo de 60, um ponto entre 170 faltava em 3% das vezes.
+const aparece = (tipo: 'rios' | 'pontos', nomes: string[]) => {
+  for (let i = 0; i < 400; i++) if (montar(tipo, new Map()).some((p) => nomes.some((n) => p.texto.includes(n) || p.opcoes.some((o) => o.rotulo === n)))) return true
+  return false
+}
 
 it('rios e pontos turísticos saem no idioma do app', () => {
   definirIdioma('de')
-  expect(rodadas('rios').flatMap((p) => p.opcoes.map((o) => o.rotulo))).toContain('Donau')
-  expect(rodadas('pontos').some((p) => p.texto.includes('Freiheitsstatue'))).toBe(true)
+  expect(aparece('rios', ['Donau'])).toBe(true)
+  expect(aparece('pontos', ['Freiheitsstatue'])).toBe(true)
   definirIdioma('id')
-  expect(rodadas('pontos').some((p) => p.texto.includes('Patung Liberty') || p.texto.includes('Patung Libertas'))).toBe(true)
+  expect(aparece('pontos', ['Patung Liberty', 'Patung Libertas'])).toBe(true)
 })
 
 it('nenhum ponto turístico traz o nome do país na pergunta', () => {
-  const textos = rodadas('pontos').map((p) => p.texto).join('\n')
-  expect(textos).toContain('Taj Mahal')
+  expect(aparece('pontos', ['Taj Mahal'])).toBe(true)
+  const textos = rodadas().map((p) => p.texto).join('\n')
   for (const x of ['Grande Zimbabwe', 'Canal da China', 'Ilha de Moçambique']) expect(textos).not.toContain(x)
 })

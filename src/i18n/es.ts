@@ -121,8 +121,6 @@ export const es: Textos = {
       nomeAtual: (a: string) => `¿Cuál es el nombre actual de ${a}?`,
       origemDe: (n: string) => `¿De qué país surgió ${n}?`,
       extinto: `¿Cuál de estos países ya no existe?`,
-      pontoPais: (c: string) => `¿En qué país está el ${c}?`,
-      sitioPais: (c: string) => `¿En qué país está el sitio ${c}?`,
       mapaFronteira: (p: string) => `Toca un país que limita con ${p}`,
       orgMapa: {"ue":"de la Unión Europea","mercosul":"del Mercosur","opep":"de la OPEP"},
       maisFronteiras: "¿Cuál de estos países limita con más países?",

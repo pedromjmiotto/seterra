@@ -592,3 +592,14 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/build-nomes-vias.mjs`, `src/data/nomesVias.json`, `data/fontes/wikidata-lote3/nomes-vias.json`, `src/extras/nomesVias.test.ts` (novos), `src/extras/Extras.tsx`, `src/extras/rodadas.test.ts`, os 19 arquivos de `src/i18n/`, `DATA_SOURCES.md`, `PROGRESS.md`.
 - **Verificação:** todas as etapas do `npm run check` passaram (55 arquivos, 293 testes). Li amostras em português, inglês, polonês e suaíli, mas não vi na tela.
 - **Commit:** "Canais, ferrovias e estreitos no idioma do app".
+
+### Rodada 73 — Pontos famosos e Patrimônio Mundial no idioma do app
+- **O problema:** os dois quizzes mostravam os nomes em português em todos os idiomas.
+- **O que mudou:** 35 lugares usam o nome do Wikidata em cada idioma ("Eiffelturm", "Wieża Eiffla"). A pergunta também é agora "Em que país fica: …?", e os dois moldes antigos foram apagados.
+- **Centros históricos:** nos outros idiomas, vários aparecem com o nome da cidade ("Edinburgh"), porque o oficial fica vago ("Old Town").
+- **Erro meu corrigido:** desde as rodadas 65 e 70, Monte Fuji, Olímpia e Nessebar podiam aparecer em japonês, grego ou cirílico em suaíli, hauçá, iorubá, filipino, azerbaijano e uzbeque. Agora aparecem em inglês, e um teste impede a volta.
+- **Teste instável corrigido:** o teste da rodada 70 falhava ao acaso, por sortear poucas rodadas. Agora sorteia até achar o nome.
+- **Limites:** ficam 19 pontos e 17 sítios, por causa da regra da rodada 71. Onde falta o nome no idioma, aparece em inglês.
+- **Arquivos:** `scripts/dados/nome-wikidata.mjs` (novo), `build-nomes-vias.mjs`, `build-nomes-lugares.mjs`, `build-nomes-picos.mjs`, os três arquivos de nomes em `src/data/`, `data/fontes/wikidata-lote3/nomes-vias.json`, `src/extras/Extras.tsx`, `nomesVias.test.ts`, `nomesLugares.test.ts`, os 19 arquivos de `src/i18n/`, `DATA_SOURCES.md`, `PROGRESS.md`.
+- **Verificação:** todas as etapas do `npm run check` passaram (55 arquivos, 294 testes), e os testes de nomes passaram 8 vezes seguidas. Li todas as perguntas em português, inglês, alemão e filipino, mas não vi na tela.
+- **Commit:** "Pontos famosos e Patrimônio Mundial no idioma do app".

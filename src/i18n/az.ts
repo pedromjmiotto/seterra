@@ -121,8 +121,6 @@ export const az = {
       nomeAtual: (a: string) => `${a} bu gün necə adlanır?`,
       origemDe: (n: string) => `${n} hansı ölkədən yaranıb?`,
       extinto: 'Bunlardan hansı artıq mövcud deyil?',
-      pontoPais: (c: string) => `${c} hansı ölkədədir?`,
-      sitioPais: (c: string) => `${c} yeri hansı ölkədədir?`,
       mapaFronteira: (p: string) => `${p} ilə sərhədi olan ölkəyə toxunun`,
       orgMapa: { ue: 'Avropa Birliyinin', mercosul: 'Mercosur-un', opep: 'OPEC-in' },
       maisFronteiras: 'Bunlardan hansının ən çox qonşusu var?',

@@ -121,8 +121,6 @@ export const sv = {
       nomeAtual: (a: string) => `Vad heter ${a} i dag?`,
       origemDe: (n: string) => `Från vilket land kommer ${n}?`,
       extinto: 'Vilket av dessa länder finns inte längre?',
-      pontoPais: (c: string) => `I vilket land ligger ${c}?`,
-      sitioPais: (c: string) => `I vilket land ligger platsen ${c}?`,
       mapaFronteira: (p: string) => `Tryck på ett land som gränsar till ${p}`,
       orgMapa: { ue: 'i Europeiska unionen', mercosul: 'i Mercosur', opep: 'i OPEC' },
       maisFronteiras: 'Vilket av dessa länder har flest grannar?',

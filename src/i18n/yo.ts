@@ -121,8 +121,6 @@ export const yo = {
       nomeAtual: (a: string) => `Kí ni orúkọ ${a} lónìí?`,
       origemDe: (n: string) => `${n} jáde láti orílẹ̀-èdè wo?`,
       extinto: 'Èwo nínú àwọn orílẹ̀-èdè wọ̀nyí kò sí mọ́?',
-      pontoPais: (c: string) => `${c} wà ní orílẹ̀-èdè wo?`,
-      sitioPais: (c: string) => `Ibi ${c} wà ní orílẹ̀-èdè wo?`,
       mapaFronteira: (p: string) => `Tẹ orílẹ̀-èdè tó ní ààlà pẹ̀lú ${p}`,
       orgMapa: { ue: 'ti Àjọ Yúróòpù', mercosul: 'ti Mercosur', opep: 'ti OPEC' },
       maisFronteiras: 'Èwo nínú àwọn orílẹ̀-èdè wọ̀nyí ló ní aládùúgbò jù?',

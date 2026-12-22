@@ -121,8 +121,6 @@ export const sw = {
       nomeAtual: (a: string) => `Jina la sasa la ${a} ni lipi?`,
       origemDe: (n: string) => `${n} ilitokana na nchi gani?`,
       extinto: 'Ipi kati ya nchi hizi haipo tena?',
-      pontoPais: (c: string) => `${c} iko katika nchi gani?`,
-      sitioPais: (c: string) => `Eneo la ${c} liko katika nchi gani?`,
       mapaFronteira: (p: string) => `Gusa nchi inayopakana na ${p}`,
       orgMapa: { ue: 'ya Umoja wa Ulaya', mercosul: 'ya Mercosur', opep: 'ya OPEC' },
       maisFronteiras: 'Ipi kati ya nchi hizi ina majirani wengi zaidi?',

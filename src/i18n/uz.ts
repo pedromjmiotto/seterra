@@ -121,8 +121,6 @@ export const uz = {
       nomeAtual: (a: string) => `${a} ning hozirgi nomi qanday?`,
       origemDe: (n: string) => `${n} qaysi davlatdan kelib chiqqan?`,
       extinto: 'Bular orasida qaysi davlat endi mavjud emas?',
-      pontoPais: (c: string) => `${c} qaysi davlatda joylashgan?`,
-      sitioPais: (c: string) => `${c} joyi qaysi davlatda joylashgan?`,
       mapaFronteira: (p: string) => `${p} bilan chegaradosh davlatga bosing`,
       orgMapa: { ue: 'Yevropa Ittifoqi', mercosul: 'Mercosur', opep: 'OPEC' },
       maisFronteiras: 'Bular orasida qaysi davlatning eng ko‘p qo‘shnisi bor?',

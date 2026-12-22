@@ -121,8 +121,6 @@ export const hu = {
       nomeAtual: (a: string) => `Mi a jelenlegi neve ennek: ${a}?`,
       origemDe: (n: string) => `Melyik országból alakult ki ${n}?`,
       extinto: 'Melyik ország már nem létezik?',
-      pontoPais: (c: string) => `Melyik országban található ${c}?`,
-      sitioPais: (c: string) => `Melyik országban található a(z) ${c} helyszín?`,
       mapaFronteira: (p: string) => `Érintsd meg azt az országot, amely határos ${p} országgal`,
       orgMapa: { ue: 'az Európai Uniónak', mercosul: 'a Mercosurnak', opep: 'az OPEC-nek' },
       maisFronteiras: 'Melyik országnak van a legtöbb szomszédja?',

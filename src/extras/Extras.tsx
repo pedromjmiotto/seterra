@@ -298,16 +298,11 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
     const atuais = Array.from(POR_CODIGO.keys())
     return embaralhar(MEMORIA.extintos).slice(0, RODADA).map((d) => ({ texto: T.quizPaises.extinto, opcoes: embaralhar([{ id: d, rotulo: d }, ...embaralhar(atuais).slice(0, 3).map(pais)]), certo: d }))
   }
-  if (tipo === 'pontosFamosos' || tipo === 'sitiosPatrimonio') {
-    const lista = tipo === 'pontosFamosos' ? MEMORIA.pontos : MEMORIA.sitios
-    const texto = tipo === 'pontosFamosos' ? T.quizPaises.pontoPais : T.quizPaises.sitioPais
-    return embaralhar(lista.filter((x) => POR_CODIGO.has(x.iso) && !entregaPais(x.nome, x.iso))).slice(0, RODADA).map((x) => ({ texto: texto(x.nome), opcoes: quatro(pais(x.iso), doContinente(POR_CODIGO.get(x.iso)!.continente).map(pais)), certo: x.iso }))
-  }
-  if (tipo === 'canalPais' || tipo === 'ferrovias' || tipo === 'estreitos') {
+  if (tipo === 'canalPais' || tipo === 'ferrovias' || tipo === 'estreitos' || tipo === 'pontosFamosos' || tipo === 'sitiosPatrimonio') {
     // Estreito fica no mar: as opções erradas só vêm de países com costa (sem os sem saída para o mar, que seriam descartados de cara).
     const semCosta = new Set(QUIZ_PAISES.filter((p) => p.semSaida).map((p) => p.cca2))
     const erradas = (a: string) => doContinente(POR_CODIGO.get(a)!.continente).filter((c) => tipo !== 'estreitos' || !semCosta.has(c)).map(pais)
-    const base: { nome: string; iso: string; tambem?: string[] }[] = tipo === 'canalPais' ? LOTE3.canais : tipo === 'ferrovias' ? LOTE3.ferrovias : LOTE3.estreitos
+    const base: { nome: string; iso: string; tambem?: string[] }[] = { canalPais: LOTE3.canais, ferrovias: LOTE3.ferrovias, estreitos: LOTE3.estreitos, pontosFamosos: MEMORIA.pontos, sitiosPatrimonio: MEMORIA.sitios }[tipo]
     const lista = base.flatMap((x) => {
       const nomes = (NOMES_VIAS as Record<string, object>)[x.nome]
       const rotulo = nomes && textoDe({ pt: x.nome, ...nomes } as Parameters<typeof textoDe>[0])

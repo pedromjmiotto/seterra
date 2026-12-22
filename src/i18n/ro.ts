@@ -121,8 +121,6 @@ export const ro = {
       nomeAtual: (a: string) => `Care este numele actual al ${a}?`,
       origemDe: (n: string) => `Din ce țară a apărut ${n}?`,
       extinto: 'Care dintre aceste țări nu mai există?',
-      pontoPais: (c: string) => `În ce țară se află ${c}?`,
-      sitioPais: (c: string) => `În ce țară se află locul ${c}?`,
       mapaFronteira: (p: string) => `Atinge o țară care se învecinează cu ${p}`,
       orgMapa: { ue: 'din Uniunea Europeană', mercosul: 'din Mercosur', opep: 'din OPEC' },
       maisFronteiras: 'Care dintre aceste țări are cei mai mulți vecini?',

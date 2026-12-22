@@ -121,8 +121,6 @@ export const de = {
       nomeAtual: (a: string) => `Wie heißt ${a} heute?`,
       origemDe: (n: string) => `Aus welchem Land ging ${n} hervor?`,
       extinto: 'Welches dieser Länder existiert nicht mehr?',
-      pontoPais: (c: string) => `In welchem Land liegt ${c}?`,
-      sitioPais: (c: string) => `In welchem Land liegt die Stätte ${c}?`,
       mapaFronteira: (p: string) => `Tippe auf ein Land, das an ${p} grenzt`,
       orgMapa: { ue: 'der Europäischen Union', mercosul: 'des Mercosur', opep: 'der OPEC' },
       maisFronteiras: 'Welches dieser Länder hat die meisten Nachbarn?',

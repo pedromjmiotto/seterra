@@ -121,8 +121,6 @@ export const cs = {
       nomeAtual: (a: string) => `Jaký je dnešní název ${a}?`,
       origemDe: (n: string) => `Z jaké země vznikl ${n}?`,
       extinto: 'Která z těchto zemí už neexistuje?',
-      pontoPais: (c: string) => `V jaké zemi leží ${c}?`,
-      sitioPais: (c: string) => `V jaké zemi leží místo ${c}?`,
       mapaFronteira: (p: string) => `Klepněte na zemi, která hraničí s ${p}`,
       orgMapa: { ue: 'Evropské unie', mercosul: 'Mercosur', opep: 'OPEC' },
       maisFronteiras: 'Která z těchto zemí má nejvíce sousedů?',

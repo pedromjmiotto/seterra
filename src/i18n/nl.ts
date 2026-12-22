@@ -121,8 +121,6 @@ export const nl = {
       nomeAtual: (a: string) => `Wat is de huidige naam van ${a}?`,
       origemDe: (n: string) => `Uit welk land is ${n} ontstaan?`,
       extinto: 'Welk van deze landen bestaat niet meer?',
-      pontoPais: (c: string) => `In welk land ligt ${c}?`,
-      sitioPais: (c: string) => `In welk land ligt de locatie ${c}?`,
       mapaFronteira: (p: string) => `Tik op een land dat grenst aan ${p}`,
       orgMapa: { ue: 'van de Europese Unie', mercosul: 'van Mercosur', opep: 'van de OPEC' },
       maisFronteiras: 'Welk van deze landen heeft de meeste buurlanden?',
