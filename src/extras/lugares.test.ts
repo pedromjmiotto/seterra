@@ -50,6 +50,7 @@ describe('dados de países dos quizzes 224 a 231', () => {
   })
 })
 
+import { montar } from './Extras'
 import IDIOMAS_PAISES from '../data/paisesIdiomas.json'
 
 describe('fronteiras e idiomas (countries.json)', () => {
@@ -57,6 +58,21 @@ describe('fronteiras e idiomas (countries.json)', () => {
     expect(IDIOMAS_PAISES.length).toBeGreaterThan(200)
     expect(IDIOMAS_PAISES.every((p) => p.fronteiras >= 0 && Array.isArray(p.idiomas))).toBe(true)
     expect(IDIOMAS_PAISES.find((p) => p.cca2 === 'BR')?.idiomas).toContain('por')
+  })
+  it('idioma que só uma fonte traz não decide pergunta', () => {
+    const de = (a: string) => IDIOMAS_PAISES.find((p) => p.cca2 === a)!
+    // Mali, Burkina Faso e Níger tiraram o francês da lista de oficiais; countries.json ainda o traz.
+    for (const a of ['ML', 'BF', 'NE']) expect(de(a).duvida).toContain('fra')
+    expect(de('SG').idiomas).toContain('zho')
+    for (const p of IDIOMAS_PAISES) expect(p.duvida.filter((c) => p.idiomas.includes(c)), p.cca2).toEqual([])
+    for (const tipo of ['idiomaPor', 'idiomaFra', 'idiomaAra', 'idiomaSpa', 'doisIdiomas', 'maisDeTresIdiomas'] as const) {
+      const codigo = { idiomaPor: 'por', idiomaFra: 'fra', idiomaAra: 'ara', idiomaSpa: 'spa', doisIdiomas: '', maisDeTresIdiomas: '' }[tipo]
+      for (let i = 0; i < 30; i++) {
+        const rodada = montar(tipo, new Map())
+        expect(rodada, tipo).toHaveLength(10)
+        for (const q of rodada) if (codigo) expect(de(q.sobre![0]).duvida, q.texto).not.toContain(codigo)
+      }
+    }
   })
 })
 

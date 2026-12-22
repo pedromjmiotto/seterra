@@ -1,0 +1,4232 @@
+{
+ "consultadoEm": "2026-12-22",
+ "registros": [
+  {
+   "iso": "AC",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "AD",
+   "item": "Q7026",
+   "nome": "Catalan",
+   "codigos": [
+    "cat"
+   ]
+  },
+  {
+   "iso": "AE",
+   "item": "Q13955",
+   "nome": "Arabic",
+   "codigos": [
+    "ara"
+   ]
+  },
+  {
+   "iso": "AF",
+   "item": "Q13955",
+   "nome": "Arabic",
+   "codigos": [
+    "ara"
+   ]
+  },
+  {
+   "iso": "AF",
+   "item": "Q161804",
+   "nome": "Nuristani",
+   "codigos": []
+  },
+  {
+   "iso": "AF",
+   "item": "Q1772864",
+   "nome": "Pamir",
+   "codigos": []
+  },
+  {
+   "iso": "AF",
+   "item": "Q178440",
+   "nome": "Dari",
+   "codigos": [
+    "prs"
+   ]
+  },
+  {
+   "iso": "AF",
+   "item": "Q33049",
+   "nome": "Balochi",
+   "codigos": [
+    "bal"
+   ]
+  },
+  {
+   "iso": "AF",
+   "item": "Q36670",
+   "nome": "Pashayi",
+   "codigos": []
+  },
+  {
+   "iso": "AF",
+   "item": "Q58680",
+   "nome": "Pashto",
+   "codigos": [
+    "pus"
+   ]
+  },
+  {
+   "iso": "AF",
+   "item": "Q9264",
+   "nome": "Uzbek",
+   "codigos": [
+    "uzb"
+   ]
+  },
+  {
+   "iso": "AF",
+   "item": "Q9267",
+   "nome": "Turkmen",
+   "codigos": [
+    "tuk"
+   ]
+  },
+  {
+   "iso": "AG",
+   "item": "Q1321",
+   "nome": "Spanish",
+   "codigos": [
+    "spa"
+   ]
+  },
+  {
+   "iso": "AG",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "AI",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "AL",
+   "item": "Q8748",
+   "nome": "Albanian",
+   "codigos": [
+    "sqi",
+    "alb"
+   ]
+  },
+  {
+   "iso": "AM",
+   "item": "Q8785",
+   "nome": "Armenian",
+   "codigos": [
+    "hye",
+    "arm"
+   ]
+  },
+  {
+   "iso": "AO",
+   "item": "Q5146",
+   "nome": "Portuguese",
+   "codigos": [
+    "por"
+   ]
+  },
+  {
+   "iso": "AR",
+   "item": "Q1321",
+   "nome": "Spanish",
+   "codigos": [
+    "spa"
+   ]
+  },
+  {
+   "iso": "AS",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "AS",
+   "item": "Q34011",
+   "nome": "Samoan",
+   "codigos": [
+    "smo"
+   ]
+  },
+  {
+   "iso": "AT",
+   "item": "Q188",
+   "nome": "German",
+   "codigos": [
+    "deu",
+    "ger"
+   ]
+  },
+  {
+   "iso": "AT",
+   "item": "Q36668",
+   "nome": "Austrian Sign Language",
+   "codigos": [
+    "asq"
+   ]
+  },
+  {
+   "iso": "AU",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "AU",
+   "item": "Q29525",
+   "nome": "Auslan",
+   "codigos": [
+    "asf"
+   ]
+  },
+  {
+   "iso": "AU",
+   "item": "Q44679",
+   "nome": "Australian English",
+   "codigos": []
+  },
+  {
+   "iso": "AW",
+   "item": "Q33856",
+   "nome": "Papiamento",
+   "codigos": [
+    "pap"
+   ]
+  },
+  {
+   "iso": "AW",
+   "item": "Q7411",
+   "nome": "Dutch",
+   "codigos": [
+    "nld",
+    "dut"
+   ]
+  },
+  {
+   "iso": "AX",
+   "item": "Q9027",
+   "nome": "Swedish",
+   "codigos": [
+    "swe"
+   ]
+  },
+  {
+   "iso": "AZ",
+   "item": "Q55698568",
+   "nome": "Azerbaijani Sign Language",
+   "codigos": []
+  },
+  {
+   "iso": "AZ",
+   "item": "Q9292",
+   "nome": "Azerbaijani",
+   "codigos": [
+    "aze"
+   ]
+  },
+  {
+   "iso": "BA",
+   "item": "Q6654",
+   "nome": "Croatian",
+   "codigos": [
+    "hrv"
+   ]
+  },
+  {
+   "iso": "BA",
+   "item": "Q9299",
+   "nome": "Serbian",
+   "codigos": [
+    "srp"
+   ]
+  },
+  {
+   "iso": "BA",
+   "item": "Q9303",
+   "nome": "Bosnian",
+   "codigos": [
+    "bos"
+   ]
+  },
+  {
+   "iso": "BB",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "BB",
+   "item": "Q2524014",
+   "nome": "Bajan Creole",
+   "codigos": [
+    "bjs"
+   ]
+  },
+  {
+   "iso": "BD",
+   "item": "Q9610",
+   "nome": "Bangla",
+   "codigos": [
+    "ben"
+   ]
+  },
+  {
+   "iso": "BE",
+   "item": "Q150",
+   "nome": "French",
+   "codigos": [
+    "fra",
+    "fre"
+   ]
+  },
+  {
+   "iso": "BE",
+   "item": "Q188",
+   "nome": "German",
+   "codigos": [
+    "deu",
+    "ger"
+   ]
+  },
+  {
+   "iso": "BE",
+   "item": "Q7411",
+   "nome": "Dutch",
+   "codigos": [
+    "nld",
+    "dut"
+   ]
+  },
+  {
+   "iso": "BF",
+   "item": "Q32706",
+   "nome": "Dioula",
+   "codigos": [
+    "dyu"
+   ]
+  },
+  {
+   "iso": "BF",
+   "item": "Q32934",
+   "nome": "Bissa",
+   "codigos": [
+    "bib"
+   ]
+  },
+  {
+   "iso": "BF",
+   "item": "Q36096",
+   "nome": "Mooré",
+   "codigos": [
+    "mos"
+   ]
+  },
+  {
+   "iso": "BG",
+   "item": "Q7918",
+   "nome": "Bulgarian",
+   "codigos": [
+    "bul"
+   ]
+  },
+  {
+   "iso": "BH",
+   "item": "Q13955",
+   "nome": "Arabic",
+   "codigos": [
+    "ara"
+   ]
+  },
+  {
+   "iso": "BI",
+   "item": "Q150",
+   "nome": "French",
+   "codigos": [
+    "fra",
+    "fre"
+   ]
+  },
+  {
+   "iso": "BI",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "BI",
+   "item": "Q33583",
+   "nome": "Kirundi",
+   "codigos": [
+    "run"
+   ]
+  },
+  {
+   "iso": "BJ",
+   "item": "Q150",
+   "nome": "French",
+   "codigos": [
+    "fra",
+    "fre"
+   ]
+  },
+  {
+   "iso": "BL",
+   "item": "Q150",
+   "nome": "French",
+   "codigos": [
+    "fra",
+    "fre"
+   ]
+  },
+  {
+   "iso": "BM",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "BN",
+   "item": "Q7979",
+   "nome": "British English",
+   "codigos": []
+  },
+  {
+   "iso": "BN",
+   "item": "Q9237",
+   "nome": "Malay",
+   "codigos": [
+    "msa",
+    "may"
+   ]
+  },
+  {
+   "iso": "BO",
+   "item": "Q1321",
+   "nome": "Spanish",
+   "codigos": [
+    "spa"
+   ]
+  },
+  {
+   "iso": "BO",
+   "item": "Q35876",
+   "nome": "Guarani",
+   "codigos": [
+    "grn"
+   ]
+  },
+  {
+   "iso": "BO",
+   "item": "Q4627",
+   "nome": "Aymara",
+   "codigos": [
+    "aym"
+   ]
+  },
+  {
+   "iso": "BO",
+   "item": "Q5218",
+   "nome": "Quechua",
+   "codigos": [
+    "que"
+   ]
+  },
+  {
+   "iso": "BQ",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "BQ",
+   "item": "Q33856",
+   "nome": "Papiamento",
+   "codigos": [
+    "pap"
+   ]
+  },
+  {
+   "iso": "BQ",
+   "item": "Q7411",
+   "nome": "Dutch",
+   "codigos": [
+    "nld",
+    "dut"
+   ]
+  },
+  {
+   "iso": "BR",
+   "item": "Q3436689",
+   "nome": "Brazilian Sign Language",
+   "codigos": [
+    "bzs"
+   ]
+  },
+  {
+   "iso": "BR",
+   "item": "Q5146",
+   "nome": "Portuguese",
+   "codigos": [
+    "por"
+   ]
+  },
+  {
+   "iso": "BS",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "BT",
+   "item": "Q33081",
+   "nome": "Dzongkha",
+   "codigos": [
+    "dzo"
+   ]
+  },
+  {
+   "iso": "BW",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "BY",
+   "item": "Q7737",
+   "nome": "Russian",
+   "codigos": [
+    "rus"
+   ]
+  },
+  {
+   "iso": "BY",
+   "item": "Q9091",
+   "nome": "Belarusian",
+   "codigos": [
+    "bel"
+   ]
+  },
+  {
+   "iso": "BZ",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "CA",
+   "item": "Q150",
+   "nome": "French",
+   "codigos": [
+    "fra",
+    "fre"
+   ]
+  },
+  {
+   "iso": "CA",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "CC",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "CD",
+   "item": "Q150",
+   "nome": "French",
+   "codigos": [
+    "fra",
+    "fre"
+   ]
+  },
+  {
+   "iso": "CF",
+   "item": "Q150",
+   "nome": "French",
+   "codigos": [
+    "fra",
+    "fre"
+   ]
+  },
+  {
+   "iso": "CF",
+   "item": "Q33954",
+   "nome": "Sango",
+   "codigos": [
+    "sag"
+   ]
+  },
+  {
+   "iso": "CG",
+   "item": "Q150",
+   "nome": "French",
+   "codigos": [
+    "fra",
+    "fre"
+   ]
+  },
+  {
+   "iso": "CH",
+   "item": "Q13199",
+   "nome": "Romansh",
+   "codigos": [
+    "roh"
+   ]
+  },
+  {
+   "iso": "CH",
+   "item": "Q150",
+   "nome": "French",
+   "codigos": [
+    "fra",
+    "fre"
+   ]
+  },
+  {
+   "iso": "CH",
+   "item": "Q188",
+   "nome": "German",
+   "codigos": [
+    "deu",
+    "ger"
+   ]
+  },
+  {
+   "iso": "CH",
+   "item": "Q652",
+   "nome": "Italian",
+   "codigos": [
+    "ita"
+   ]
+  },
+  {
+   "iso": "CI",
+   "item": "Q150",
+   "nome": "French",
+   "codigos": [
+    "fra",
+    "fre"
+   ]
+  },
+  {
+   "iso": "CK",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "CK",
+   "item": "Q36745",
+   "nome": "Cook Islands Maori",
+   "codigos": [
+    "rar"
+   ]
+  },
+  {
+   "iso": "CL",
+   "item": "Q1321",
+   "nome": "Spanish",
+   "codigos": [
+    "spa"
+   ]
+  },
+  {
+   "iso": "CM",
+   "item": "Q150",
+   "nome": "French",
+   "codigos": [
+    "fra",
+    "fre"
+   ]
+  },
+  {
+   "iso": "CM",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "CN",
+   "item": "Q24841726",
+   "nome": "Putonghua",
+   "codigos": [
+    "cmn"
+   ]
+  },
+  {
+   "iso": "CN",
+   "item": "Q727694",
+   "nome": "Standard Chinese",
+   "codigos": [
+    "cmn"
+   ]
+  },
+  {
+   "iso": "CN",
+   "item": "Q7850",
+   "nome": "Chinese",
+   "codigos": [
+    "zho",
+    "chi"
+   ]
+  },
+  {
+   "iso": "CO",
+   "item": "Q1321",
+   "nome": "Spanish",
+   "codigos": [
+    "spa"
+   ]
+  },
+  {
+   "iso": "CQ",
+   "item": "Q150",
+   "nome": "French",
+   "codigos": [
+    "fra",
+    "fre"
+   ]
+  },
+  {
+   "iso": "CQ",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "CR",
+   "item": "Q1321",
+   "nome": "Spanish",
+   "codigos": [
+    "spa"
+   ]
+  },
+  {
+   "iso": "CU",
+   "item": "Q1321",
+   "nome": "Spanish",
+   "codigos": [
+    "spa"
+   ]
+  },
+  {
+   "iso": "CV",
+   "item": "Q35963",
+   "nome": "Cape Verdean Creole",
+   "codigos": [
+    "kea"
+   ]
+  },
+  {
+   "iso": "CV",
+   "item": "Q5146",
+   "nome": "Portuguese",
+   "codigos": [
+    "por"
+   ]
+  },
+  {
+   "iso": "CW",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "CW",
+   "item": "Q33856",
+   "nome": "Papiamento",
+   "codigos": [
+    "pap"
+   ]
+  },
+  {
+   "iso": "CW",
+   "item": "Q7411",
+   "nome": "Dutch",
+   "codigos": [
+    "nld",
+    "dut"
+   ]
+  },
+  {
+   "iso": "CX",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "CY",
+   "item": "Q256",
+   "nome": "Turkish",
+   "codigos": [
+    "tur"
+   ]
+  },
+  {
+   "iso": "CY",
+   "item": "Q36510",
+   "nome": "Modern Greek",
+   "codigos": [
+    "ell",
+    "gre"
+   ]
+  },
+  {
+   "iso": "CY",
+   "item": "Q9129",
+   "nome": "Greek",
+   "codigos": []
+  },
+  {
+   "iso": "CZ",
+   "item": "Q9056",
+   "nome": "Czech",
+   "codigos": [
+    "cze",
+    "ces"
+   ]
+  },
+  {
+   "iso": "DE",
+   "item": "Q188",
+   "nome": "German",
+   "codigos": [
+    "deu",
+    "ger"
+   ]
+  },
+  {
+   "iso": "DJ",
+   "item": "Q13955",
+   "nome": "Arabic",
+   "codigos": [
+    "ara"
+   ]
+  },
+  {
+   "iso": "DJ",
+   "item": "Q150",
+   "nome": "French",
+   "codigos": [
+    "fra",
+    "fre"
+   ]
+  },
+  {
+   "iso": "DK",
+   "item": "Q9035",
+   "nome": "Danish",
+   "codigos": [
+    "dan"
+   ]
+  },
+  {
+   "iso": "DM",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "DO",
+   "item": "Q1321",
+   "nome": "Spanish",
+   "codigos": [
+    "spa"
+   ]
+  },
+  {
+   "iso": "DZ",
+   "item": "Q13955",
+   "nome": "Arabic",
+   "codigos": [
+    "ara"
+   ]
+  },
+  {
+   "iso": "DZ",
+   "item": "Q61053330",
+   "nome": "Standard Algerian Berber",
+   "codigos": []
+  },
+  {
+   "iso": "EC",
+   "item": "Q1321",
+   "nome": "Spanish",
+   "codigos": [
+    "spa"
+   ]
+  },
+  {
+   "iso": "EC",
+   "item": "Q1740805",
+   "nome": "Northern Quichua",
+   "codigos": []
+  },
+  {
+   "iso": "EC",
+   "item": "Q617291",
+   "nome": "Shuar",
+   "codigos": [
+    "jiv"
+   ]
+  },
+  {
+   "iso": "EE",
+   "item": "Q9072",
+   "nome": "Estonian",
+   "codigos": [
+    "est"
+   ]
+  },
+  {
+   "iso": "EG",
+   "item": "Q13955",
+   "nome": "Arabic",
+   "codigos": [
+    "ara"
+   ]
+  },
+  {
+   "iso": "EH",
+   "item": "Q13955",
+   "nome": "Arabic",
+   "codigos": [
+    "ara"
+   ]
+  },
+  {
+   "iso": "ER",
+   "item": "Q13955",
+   "nome": "Arabic",
+   "codigos": [
+    "ara"
+   ]
+  },
+  {
+   "iso": "ER",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "ER",
+   "item": "Q34124",
+   "nome": "Tigrinya",
+   "codigos": [
+    "tir"
+   ]
+  },
+  {
+   "iso": "ES",
+   "item": "Q1321",
+   "nome": "Spanish",
+   "codigos": [
+    "spa"
+   ]
+  },
+  {
+   "iso": "ES",
+   "item": "Q14185",
+   "nome": "Occitan",
+   "codigos": [
+    "oci"
+   ]
+  },
+  {
+   "iso": "ES",
+   "item": "Q7026",
+   "nome": "Catalan",
+   "codigos": [
+    "cat"
+   ]
+  },
+  {
+   "iso": "ES",
+   "item": "Q8752",
+   "nome": "Basque",
+   "codigos": [
+    "baq",
+    "eus"
+   ]
+  },
+  {
+   "iso": "ES",
+   "item": "Q9307",
+   "nome": "Galician",
+   "codigos": [
+    "glg"
+   ]
+  },
+  {
+   "iso": "ET",
+   "item": "Q28244",
+   "nome": "Amharic",
+   "codigos": [
+    "amh"
+   ]
+  },
+  {
+   "iso": "FI",
+   "item": "Q1412",
+   "nome": "Finnish",
+   "codigos": [
+    "fin"
+   ]
+  },
+  {
+   "iso": "FI",
+   "item": "Q9027",
+   "nome": "Swedish",
+   "codigos": [
+    "swe"
+   ]
+  },
+  {
+   "iso": "FJ",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "FJ",
+   "item": "Q33295",
+   "nome": "Fijian",
+   "codigos": [
+    "fij"
+   ]
+  },
+  {
+   "iso": "FJ",
+   "item": "Q46728",
+   "nome": "Fiji Hindi",
+   "codigos": [
+    "hif"
+   ]
+  },
+  {
+   "iso": "FK",
+   "item": "Q7979",
+   "nome": "British English",
+   "codigos": []
+  },
+  {
+   "iso": "FM",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "FO",
+   "item": "Q25258",
+   "nome": "Faroese",
+   "codigos": [
+    "fao"
+   ]
+  },
+  {
+   "iso": "FO",
+   "item": "Q9035",
+   "nome": "Danish",
+   "codigos": [
+    "dan"
+   ]
+  },
+  {
+   "iso": "FR",
+   "item": "Q150",
+   "nome": "French",
+   "codigos": [
+    "fra",
+    "fre"
+   ]
+  },
+  {
+   "iso": "GA",
+   "item": "Q150",
+   "nome": "French",
+   "codigos": [
+    "fra",
+    "fre"
+   ]
+  },
+  {
+   "iso": "GB",
+   "item": "Q14549",
+   "nome": "Scots",
+   "codigos": [
+    "sco"
+   ]
+  },
+  {
+   "iso": "GB",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "GB",
+   "item": "Q201966",
+   "nome": "Ulster Scots",
+   "codigos": []
+  },
+  {
+   "iso": "GB",
+   "item": "Q25289",
+   "nome": "Cornish",
+   "codigos": [
+    "cor"
+   ]
+  },
+  {
+   "iso": "GB",
+   "item": "Q33000",
+   "nome": "British Sign Language",
+   "codigos": [
+    "bfi"
+   ]
+  },
+  {
+   "iso": "GB",
+   "item": "Q9142",
+   "nome": "Irish",
+   "codigos": [
+    "gle"
+   ]
+  },
+  {
+   "iso": "GB",
+   "item": "Q9309",
+   "nome": "Welsh",
+   "codigos": [
+    "cym",
+    "wel"
+   ]
+  },
+  {
+   "iso": "GB",
+   "item": "Q9314",
+   "nome": "Scottish Gaelic",
+   "codigos": [
+    "gla"
+   ]
+  },
+  {
+   "iso": "GD",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "GD",
+   "item": "Q4252500",
+   "nome": "Grenadian Creole English",
+   "codigos": [
+    "gcl"
+   ]
+  },
+  {
+   "iso": "GE",
+   "item": "Q8108",
+   "nome": "Georgian",
+   "codigos": [
+    "kat",
+    "geo"
+   ]
+  },
+  {
+   "iso": "GF",
+   "item": "Q1363072",
+   "nome": "Guianan Creole",
+   "codigos": [
+    "gcr"
+   ]
+  },
+  {
+   "iso": "GF",
+   "item": "Q150",
+   "nome": "French",
+   "codigos": [
+    "fra",
+    "fre"
+   ]
+  },
+  {
+   "iso": "GG",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "GH",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "GI",
+   "item": "Q7979",
+   "nome": "British English",
+   "codigos": []
+  },
+  {
+   "iso": "GL",
+   "item": "Q25355",
+   "nome": "Greenlandic",
+   "codigos": [
+    "kal"
+   ]
+  },
+  {
+   "iso": "GM",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "GN",
+   "item": "Q1339026",
+   "nome": "languages of Guinea",
+   "codigos": []
+  },
+  {
+   "iso": "GN",
+   "item": "Q150",
+   "nome": "French",
+   "codigos": [
+    "fra",
+    "fre"
+   ]
+  },
+  {
+   "iso": "GQ",
+   "item": "Q1321",
+   "nome": "Spanish",
+   "codigos": [
+    "spa"
+   ]
+  },
+  {
+   "iso": "GQ",
+   "item": "Q150",
+   "nome": "French",
+   "codigos": [
+    "fra",
+    "fre"
+   ]
+  },
+  {
+   "iso": "GQ",
+   "item": "Q5146",
+   "nome": "Portuguese",
+   "codigos": [
+    "por"
+   ]
+  },
+  {
+   "iso": "GR",
+   "item": "Q9129",
+   "nome": "Greek",
+   "codigos": []
+  },
+  {
+   "iso": "GS",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "GT",
+   "item": "Q1321",
+   "nome": "Spanish",
+   "codigos": [
+    "spa"
+   ]
+  },
+  {
+   "iso": "GU",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "GU",
+   "item": "Q33262",
+   "nome": "Chamorro",
+   "codigos": [
+    "cha"
+   ]
+  },
+  {
+   "iso": "GW",
+   "item": "Q5146",
+   "nome": "Portuguese",
+   "codigos": [
+    "por"
+   ]
+  },
+  {
+   "iso": "GY",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "HK",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "HK",
+   "item": "Q727694",
+   "nome": "Standard Chinese",
+   "codigos": [
+    "cmn"
+   ]
+  },
+  {
+   "iso": "HK",
+   "item": "Q7850",
+   "nome": "Chinese",
+   "codigos": [
+    "zho",
+    "chi"
+   ]
+  },
+  {
+   "iso": "HK",
+   "item": "Q9186",
+   "nome": "Cantonese",
+   "codigos": []
+  },
+  {
+   "iso": "HM",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "HN",
+   "item": "Q1321",
+   "nome": "Spanish",
+   "codigos": [
+    "spa"
+   ]
+  },
+  {
+   "iso": "HR",
+   "item": "Q6654",
+   "nome": "Croatian",
+   "codigos": [
+    "hrv"
+   ]
+  },
+  {
+   "iso": "HT",
+   "item": "Q150",
+   "nome": "French",
+   "codigos": [
+    "fra",
+    "fre"
+   ]
+  },
+  {
+   "iso": "HT",
+   "item": "Q33491",
+   "nome": "Haitian Creole",
+   "codigos": [
+    "hat"
+   ]
+  },
+  {
+   "iso": "HU",
+   "item": "Q9067",
+   "nome": "Hungarian",
+   "codigos": [
+    "hun"
+   ]
+  },
+  {
+   "iso": "ID",
+   "item": "Q9240",
+   "nome": "Indonesian",
+   "codigos": [
+    "ind"
+   ]
+  },
+  {
+   "iso": "IE",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "IE",
+   "item": "Q9142",
+   "nome": "Irish",
+   "codigos": [
+    "gle"
+   ]
+  },
+  {
+   "iso": "IL",
+   "item": "Q9288",
+   "nome": "Hebrew",
+   "codigos": [
+    "heb"
+   ]
+  },
+  {
+   "iso": "IM",
+   "item": "Q12175",
+   "nome": "Manx",
+   "codigos": [
+    "glv"
+   ]
+  },
+  {
+   "iso": "IM",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "IN",
+   "item": "Q1568",
+   "nome": "Hindi",
+   "codigos": [
+    "hin"
+   ]
+  },
+  {
+   "iso": "IN",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "IO",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "IQ",
+   "item": "Q13955",
+   "nome": "Arabic",
+   "codigos": [
+    "ara"
+   ]
+  },
+  {
+   "iso": "IQ",
+   "item": "Q36368",
+   "nome": "Kurdish language",
+   "codigos": [
+    "kur"
+   ]
+  },
+  {
+   "iso": "IR",
+   "item": "Q9168",
+   "nome": "Persian",
+   "codigos": [
+    "fas",
+    "per"
+   ]
+  },
+  {
+   "iso": "IS",
+   "item": "Q294",
+   "nome": "Icelandic",
+   "codigos": [
+    "isl",
+    "ice"
+   ]
+  },
+  {
+   "iso": "IT",
+   "item": "Q652",
+   "nome": "Italian",
+   "codigos": [
+    "ita"
+   ]
+  },
+  {
+   "iso": "JE",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "JE",
+   "item": "Q2047043",
+   "nome": "Jersey Legal French",
+   "codigos": []
+  },
+  {
+   "iso": "JE",
+   "item": "Q56430",
+   "nome": "Jèrriais",
+   "codigos": []
+  },
+  {
+   "iso": "JM",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "JM",
+   "item": "Q35939",
+   "nome": "Jamaican Patois",
+   "codigos": [
+    "jam"
+   ]
+  },
+  {
+   "iso": "JO",
+   "item": "Q13955",
+   "nome": "Arabic",
+   "codigos": [
+    "ara"
+   ]
+  },
+  {
+   "iso": "JP",
+   "item": "Q5287",
+   "nome": "Japanese",
+   "codigos": [
+    "jpn"
+   ]
+  },
+  {
+   "iso": "KE",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "KE",
+   "item": "Q7838",
+   "nome": "Swahili",
+   "codigos": [
+    "swa"
+   ]
+  },
+  {
+   "iso": "KG",
+   "item": "Q7737",
+   "nome": "Russian",
+   "codigos": [
+    "rus"
+   ]
+  },
+  {
+   "iso": "KG",
+   "item": "Q9255",
+   "nome": "Kyrgyz",
+   "codigos": [
+    "kir"
+   ]
+  },
+  {
+   "iso": "KH",
+   "item": "Q9205",
+   "nome": "Khmer",
+   "codigos": [
+    "khm"
+   ]
+  },
+  {
+   "iso": "KI",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "KI",
+   "item": "Q30898",
+   "nome": "Gilbertese",
+   "codigos": [
+    "gil"
+   ]
+  },
+  {
+   "iso": "KM",
+   "item": "Q13955",
+   "nome": "Arabic",
+   "codigos": [
+    "ara"
+   ]
+  },
+  {
+   "iso": "KM",
+   "item": "Q150",
+   "nome": "French",
+   "codigos": [
+    "fra",
+    "fre"
+   ]
+  },
+  {
+   "iso": "KM",
+   "item": "Q33077",
+   "nome": "Comorian",
+   "codigos": []
+  },
+  {
+   "iso": "KN",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "KP",
+   "item": "Q18784",
+   "nome": "North Korean standard language",
+   "codigos": []
+  },
+  {
+   "iso": "KP",
+   "item": "Q9176",
+   "nome": "Korean",
+   "codigos": [
+    "kor"
+   ]
+  },
+  {
+   "iso": "KR",
+   "item": "Q3073428",
+   "nome": "Korean Sign Language",
+   "codigos": [
+    "kvk"
+   ]
+  },
+  {
+   "iso": "KR",
+   "item": "Q9176",
+   "nome": "Korean",
+   "codigos": [
+    "kor"
+   ]
+  },
+  {
+   "iso": "KW",
+   "item": "Q13955",
+   "nome": "Arabic",
+   "codigos": [
+    "ara"
+   ]
+  },
+  {
+   "iso": "KY",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "KZ",
+   "item": "Q7737",
+   "nome": "Russian",
+   "codigos": [
+    "rus"
+   ]
+  },
+  {
+   "iso": "KZ",
+   "item": "Q9252",
+   "nome": "Kazakh",
+   "codigos": [
+    "kaz"
+   ]
+  },
+  {
+   "iso": "LA",
+   "item": "Q9211",
+   "nome": "Lao",
+   "codigos": [
+    "lao"
+   ]
+  },
+  {
+   "iso": "LB",
+   "item": "Q13955",
+   "nome": "Arabic",
+   "codigos": [
+    "ara"
+   ]
+  },
+  {
+   "iso": "LC",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "LI",
+   "item": "Q188",
+   "nome": "German",
+   "codigos": [
+    "deu",
+    "ger"
+   ]
+  },
+  {
+   "iso": "LK",
+   "item": "Q13267",
+   "nome": "Sinhala",
+   "codigos": [
+    "sin"
+   ]
+  },
+  {
+   "iso": "LK",
+   "item": "Q5885",
+   "nome": "Tamil",
+   "codigos": [
+    "tam"
+   ]
+  },
+  {
+   "iso": "LR",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "LS",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "LS",
+   "item": "Q34340",
+   "nome": "Sesotho",
+   "codigos": [
+    "sot"
+   ]
+  },
+  {
+   "iso": "LT",
+   "item": "Q9083",
+   "nome": "Lithuanian",
+   "codigos": [
+    "lit"
+   ]
+  },
+  {
+   "iso": "LU",
+   "item": "Q150",
+   "nome": "French",
+   "codigos": [
+    "fra",
+    "fre"
+   ]
+  },
+  {
+   "iso": "LU",
+   "item": "Q188",
+   "nome": "German",
+   "codigos": [
+    "deu",
+    "ger"
+   ]
+  },
+  {
+   "iso": "LU",
+   "item": "Q9051",
+   "nome": "Luxembourgish",
+   "codigos": [
+    "ltz"
+   ]
+  },
+  {
+   "iso": "LV",
+   "item": "Q9078",
+   "nome": "Latvian",
+   "codigos": [
+    "lav"
+   ]
+  },
+  {
+   "iso": "LY",
+   "item": "Q13955",
+   "nome": "Arabic",
+   "codigos": [
+    "ara"
+   ]
+  },
+  {
+   "iso": "LY",
+   "item": "Q56467",
+   "nome": "Modern Standard Arabic",
+   "codigos": []
+  },
+  {
+   "iso": "MA",
+   "item": "Q13955",
+   "nome": "Arabic",
+   "codigos": [
+    "ara"
+   ]
+  },
+  {
+   "iso": "MA",
+   "item": "Q7598268",
+   "nome": "Standard Moroccan Tamazight",
+   "codigos": [
+    "zgh"
+   ]
+  },
+  {
+   "iso": "MC",
+   "item": "Q150",
+   "nome": "French",
+   "codigos": [
+    "fra",
+    "fre"
+   ]
+  },
+  {
+   "iso": "MD",
+   "item": "Q7913",
+   "nome": "Romanian",
+   "codigos": [
+    "ron",
+    "rum"
+   ]
+  },
+  {
+   "iso": "ME",
+   "item": "Q6654",
+   "nome": "Croatian",
+   "codigos": [
+    "hrv"
+   ]
+  },
+  {
+   "iso": "ME",
+   "item": "Q8748",
+   "nome": "Albanian",
+   "codigos": [
+    "sqi",
+    "alb"
+   ]
+  },
+  {
+   "iso": "ME",
+   "item": "Q8821",
+   "nome": "Montenegrin",
+   "codigos": [
+    "cnr"
+   ]
+  },
+  {
+   "iso": "ME",
+   "item": "Q9299",
+   "nome": "Serbian",
+   "codigos": [
+    "srp"
+   ]
+  },
+  {
+   "iso": "ME",
+   "item": "Q9303",
+   "nome": "Bosnian",
+   "codigos": [
+    "bos"
+   ]
+  },
+  {
+   "iso": "MF",
+   "item": "Q150",
+   "nome": "French",
+   "codigos": [
+    "fra",
+    "fre"
+   ]
+  },
+  {
+   "iso": "MG",
+   "item": "Q150",
+   "nome": "French",
+   "codigos": [
+    "fra",
+    "fre"
+   ]
+  },
+  {
+   "iso": "MG",
+   "item": "Q7930",
+   "nome": "Malagasy",
+   "codigos": [
+    "mlg"
+   ]
+  },
+  {
+   "iso": "MH",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "MH",
+   "item": "Q36280",
+   "nome": "Marshallese",
+   "codigos": [
+    "mah"
+   ]
+  },
+  {
+   "iso": "MK",
+   "item": "Q8748",
+   "nome": "Albanian",
+   "codigos": [
+    "sqi",
+    "alb"
+   ]
+  },
+  {
+   "iso": "MK",
+   "item": "Q9296",
+   "nome": "Macedonian",
+   "codigos": [
+    "mkd",
+    "mac"
+   ]
+  },
+  {
+   "iso": "ML",
+   "item": "Q1234776",
+   "nome": "Dogon",
+   "codigos": []
+  },
+  {
+   "iso": "ML",
+   "item": "Q12628055",
+   "nome": "Bobo",
+   "codigos": []
+  },
+  {
+   "iso": "ML",
+   "item": "Q33243",
+   "nome": "Bambara",
+   "codigos": [
+    "bam"
+   ]
+  },
+  {
+   "iso": "ML",
+   "item": "Q33454",
+   "nome": "Fula",
+   "codigos": [
+    "ful"
+   ]
+  },
+  {
+   "iso": "ML",
+   "item": "Q33795",
+   "nome": "Senufo",
+   "codigos": []
+  },
+  {
+   "iso": "ML",
+   "item": "Q35021",
+   "nome": "Bozo",
+   "codigos": []
+  },
+  {
+   "iso": "ML",
+   "item": "Q36186",
+   "nome": "Maninka",
+   "codigos": [
+    "myq"
+   ]
+  },
+  {
+   "iso": "ML",
+   "item": "Q36187",
+   "nome": "Minyanka",
+   "codigos": [
+    "myk"
+   ]
+  },
+  {
+   "iso": "ML",
+   "item": "Q36660",
+   "nome": "Soninke",
+   "codigos": [
+    "snk"
+   ]
+  },
+  {
+   "iso": "ML",
+   "item": "Q36905",
+   "nome": "Kassonke",
+   "codigos": [
+    "kao"
+   ]
+  },
+  {
+   "iso": "ML",
+   "item": "Q4670066",
+   "nome": "Tamasheq",
+   "codigos": [
+    "taq"
+   ]
+  },
+  {
+   "iso": "ML",
+   "item": "Q505198",
+   "nome": "Songhay",
+   "codigos": [
+    "son"
+   ]
+  },
+  {
+   "iso": "ML",
+   "item": "Q56231",
+   "nome": "Hassaniya Arabic",
+   "codigos": [
+    "mey"
+   ]
+  },
+  {
+   "iso": "MM",
+   "item": "Q9228",
+   "nome": "Burmese",
+   "codigos": [
+    "mya",
+    "bur"
+   ]
+  },
+  {
+   "iso": "MN",
+   "item": "Q9246",
+   "nome": "Mongolian",
+   "codigos": [
+    "mon"
+   ]
+  },
+  {
+   "iso": "MO",
+   "item": "Q5146",
+   "nome": "Portuguese",
+   "codigos": [
+    "por"
+   ]
+  },
+  {
+   "iso": "MO",
+   "item": "Q727694",
+   "nome": "Standard Chinese",
+   "codigos": [
+    "cmn"
+   ]
+  },
+  {
+   "iso": "MO",
+   "item": "Q9186",
+   "nome": "Cantonese",
+   "codigos": []
+  },
+  {
+   "iso": "MP",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "MP",
+   "item": "Q28427",
+   "nome": "Carolinian",
+   "codigos": [
+    "cal"
+   ]
+  },
+  {
+   "iso": "MP",
+   "item": "Q33262",
+   "nome": "Chamorro",
+   "codigos": [
+    "cha"
+   ]
+  },
+  {
+   "iso": "MR",
+   "item": "Q13955",
+   "nome": "Arabic",
+   "codigos": [
+    "ara"
+   ]
+  },
+  {
+   "iso": "MR",
+   "item": "Q150",
+   "nome": "French",
+   "codigos": [
+    "fra",
+    "fre"
+   ]
+  },
+  {
+   "iso": "MS",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "MT",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "MT",
+   "item": "Q9166",
+   "nome": "Maltese",
+   "codigos": [
+    "mlt"
+   ]
+  },
+  {
+   "iso": "MU",
+   "item": "Q150",
+   "nome": "French",
+   "codigos": [
+    "fra",
+    "fre"
+   ]
+  },
+  {
+   "iso": "MU",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "MV",
+   "item": "Q32656",
+   "nome": "Maldivian",
+   "codigos": [
+    "div"
+   ]
+  },
+  {
+   "iso": "MW",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "MW",
+   "item": "Q33273",
+   "nome": "Chewa",
+   "codigos": [
+    "nya"
+   ]
+  },
+  {
+   "iso": "MW",
+   "item": "Q34138",
+   "nome": "Tumbuka",
+   "codigos": [
+    "tum"
+   ]
+  },
+  {
+   "iso": "MX",
+   "item": "Q1321",
+   "nome": "Spanish",
+   "codigos": [
+    "spa"
+   ]
+  },
+  {
+   "iso": "MX",
+   "item": "Q13300",
+   "nome": "Nahuatl",
+   "codigos": [
+    "nah"
+   ]
+  },
+  {
+   "iso": "MX",
+   "item": "Q13354",
+   "nome": "Yucatec Maya",
+   "codigos": [
+    "yua"
+   ]
+  },
+  {
+   "iso": "MY",
+   "item": "Q9237",
+   "nome": "Malay",
+   "codigos": [
+    "msa",
+    "may"
+   ]
+  },
+  {
+   "iso": "MZ",
+   "item": "Q5146",
+   "nome": "Portuguese",
+   "codigos": [
+    "por"
+   ]
+  },
+  {
+   "iso": "NA",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "NC",
+   "item": "Q150",
+   "nome": "French",
+   "codigos": [
+    "fra",
+    "fre"
+   ]
+  },
+  {
+   "iso": "NE",
+   "item": "Q56475",
+   "nome": "Hausa",
+   "codigos": [
+    "hau"
+   ]
+  },
+  {
+   "iso": "NF",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "NF",
+   "item": "Q33797",
+   "nome": "Norfuk",
+   "codigos": []
+  },
+  {
+   "iso": "NG",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "NI",
+   "item": "Q1321",
+   "nome": "Spanish",
+   "codigos": [
+    "spa"
+   ]
+  },
+  {
+   "iso": "NL",
+   "item": "Q7411",
+   "nome": "Dutch",
+   "codigos": [
+    "nld",
+    "dut"
+   ]
+  },
+  {
+   "iso": "NO",
+   "item": "Q25164",
+   "nome": "Nynorsk",
+   "codigos": [
+    "nno"
+   ]
+  },
+  {
+   "iso": "NO",
+   "item": "Q25167",
+   "nome": "Bokmål",
+   "codigos": [
+    "nob"
+   ]
+  },
+  {
+   "iso": "NO",
+   "item": "Q56463",
+   "nome": "Sámi",
+   "codigos": [
+    "smi"
+   ]
+  },
+  {
+   "iso": "NO",
+   "item": "Q9043",
+   "nome": "Norwegian",
+   "codigos": [
+    "nor"
+   ]
+  },
+  {
+   "iso": "NP",
+   "item": "Q33823",
+   "nome": "Nepali",
+   "codigos": [
+    "nep"
+   ]
+  },
+  {
+   "iso": "NR",
+   "item": "Q13307",
+   "nome": "Nauruan",
+   "codigos": [
+    "nau"
+   ]
+  },
+  {
+   "iso": "NR",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "NU",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "NU",
+   "item": "Q33790",
+   "nome": "Niuean",
+   "codigos": [
+    "niu"
+   ]
+  },
+  {
+   "iso": "NZ",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "NZ",
+   "item": "Q36239",
+   "nome": "New Zealand Sign Language",
+   "codigos": [
+    "nzs"
+   ]
+  },
+  {
+   "iso": "NZ",
+   "item": "Q36451",
+   "nome": "Māori",
+   "codigos": [
+    "mri",
+    "mao"
+   ]
+  },
+  {
+   "iso": "OM",
+   "item": "Q13955",
+   "nome": "Arabic",
+   "codigos": [
+    "ara"
+   ]
+  },
+  {
+   "iso": "PA",
+   "item": "Q1321",
+   "nome": "Spanish",
+   "codigos": [
+    "spa"
+   ]
+  },
+  {
+   "iso": "PE",
+   "item": "Q1321",
+   "nome": "Spanish",
+   "codigos": [
+    "spa"
+   ]
+  },
+  {
+   "iso": "PE",
+   "item": "Q4627",
+   "nome": "Aymara",
+   "codigos": [
+    "aym"
+   ]
+  },
+  {
+   "iso": "PE",
+   "item": "Q5218",
+   "nome": "Quechua",
+   "codigos": [
+    "que"
+   ]
+  },
+  {
+   "iso": "PF",
+   "item": "Q150",
+   "nome": "French",
+   "codigos": [
+    "fra",
+    "fre"
+   ]
+  },
+  {
+   "iso": "PG",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "PG",
+   "item": "Q25044405",
+   "nome": "Papua New Guinean Sign Language",
+   "codigos": [
+    "pgz"
+   ]
+  },
+  {
+   "iso": "PG",
+   "item": "Q33617",
+   "nome": "Hiri Motu",
+   "codigos": [
+    "hmo"
+   ]
+  },
+  {
+   "iso": "PG",
+   "item": "Q34159",
+   "nome": "Tok Pisin",
+   "codigos": [
+    "tpi"
+   ]
+  },
+  {
+   "iso": "PH",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "PH",
+   "item": "Q2530387",
+   "nome": "Taglish",
+   "codigos": []
+  },
+  {
+   "iso": "PH",
+   "item": "Q33298",
+   "nome": "Filipino",
+   "codigos": [
+    "fil"
+   ]
+  },
+  {
+   "iso": "PK",
+   "item": "Q1617",
+   "nome": "Urdu",
+   "codigos": [
+    "urd"
+   ]
+  },
+  {
+   "iso": "PK",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "PL",
+   "item": "Q30319",
+   "nome": "Silesian",
+   "codigos": [
+    "szl"
+   ]
+  },
+  {
+   "iso": "PL",
+   "item": "Q33690",
+   "nome": "Kashubian",
+   "codigos": [
+    "csb"
+   ]
+  },
+  {
+   "iso": "PL",
+   "item": "Q809",
+   "nome": "Polish",
+   "codigos": [
+    "pol"
+   ]
+  },
+  {
+   "iso": "PL",
+   "item": "Q9091",
+   "nome": "Belarusian",
+   "codigos": [
+    "bel"
+   ]
+  },
+  {
+   "iso": "PM",
+   "item": "Q150",
+   "nome": "French",
+   "codigos": [
+    "fra",
+    "fre"
+   ]
+  },
+  {
+   "iso": "PN",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "PN",
+   "item": "Q36554",
+   "nome": "Pitkern",
+   "codigos": [
+    "pih"
+   ]
+  },
+  {
+   "iso": "PR",
+   "item": "Q1321",
+   "nome": "Spanish",
+   "codigos": [
+    "spa"
+   ]
+  },
+  {
+   "iso": "PR",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "PS",
+   "item": "Q13955",
+   "nome": "Arabic",
+   "codigos": [
+    "ara"
+   ]
+  },
+  {
+   "iso": "PT",
+   "item": "Q5146",
+   "nome": "Portuguese",
+   "codigos": [
+    "por"
+   ]
+  },
+  {
+   "iso": "PW",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "PW",
+   "item": "Q33776",
+   "nome": "Palauan",
+   "codigos": [
+    "pau"
+   ]
+  },
+  {
+   "iso": "PW",
+   "item": "Q5287",
+   "nome": "Japanese",
+   "codigos": [
+    "jpn"
+   ]
+  },
+  {
+   "iso": "PY",
+   "item": "Q1321",
+   "nome": "Spanish",
+   "codigos": [
+    "spa"
+   ]
+  },
+  {
+   "iso": "PY",
+   "item": "Q35876",
+   "nome": "Guarani",
+   "codigos": [
+    "grn"
+   ]
+  },
+  {
+   "iso": "QA",
+   "item": "Q13955",
+   "nome": "Arabic",
+   "codigos": [
+    "ara"
+   ]
+  },
+  {
+   "iso": "RE",
+   "item": "Q150",
+   "nome": "French",
+   "codigos": [
+    "fra",
+    "fre"
+   ]
+  },
+  {
+   "iso": "RO",
+   "item": "Q7913",
+   "nome": "Romanian",
+   "codigos": [
+    "ron",
+    "rum"
+   ]
+  },
+  {
+   "iso": "RS",
+   "item": "Q9299",
+   "nome": "Serbian",
+   "codigos": [
+    "srp"
+   ]
+  },
+  {
+   "iso": "RU",
+   "item": "Q13238",
+   "nome": "Udmurt",
+   "codigos": [
+    "udm"
+   ]
+  },
+  {
+   "iso": "RU",
+   "item": "Q13343",
+   "nome": "Moksha",
+   "codigos": [
+    "mdf"
+   ]
+  },
+  {
+   "iso": "RU",
+   "item": "Q13389",
+   "nome": "Bashkir",
+   "codigos": [
+    "bak"
+   ]
+  },
+  {
+   "iso": "RU",
+   "item": "Q1991779",
+   "nome": "Southern Altai",
+   "codigos": [
+    "alt"
+   ]
+  },
+  {
+   "iso": "RU",
+   "item": "Q25285",
+   "nome": "Tatar",
+   "codigos": [
+    "tat"
+   ]
+  },
+  {
+   "iso": "RU",
+   "item": "Q27567",
+   "nome": "Abaza",
+   "codigos": [
+    "abq"
+   ]
+  },
+  {
+   "iso": "RU",
+   "item": "Q27776",
+   "nome": "Adyghe",
+   "codigos": [
+    "ady"
+   ]
+  },
+  {
+   "iso": "RU",
+   "item": "Q29561",
+   "nome": "Avar",
+   "codigos": [
+    "ava"
+   ]
+  },
+  {
+   "iso": "RU",
+   "item": "Q29952",
+   "nome": "Erzya",
+   "codigos": [
+    "myv"
+   ]
+  },
+  {
+   "iso": "RU",
+   "item": "Q31746",
+   "nome": "Lezgian",
+   "codigos": [
+    "lez"
+   ]
+  },
+  {
+   "iso": "RU",
+   "item": "Q32332",
+   "nome": "Dargwa",
+   "codigos": [
+    "dar"
+   ]
+  },
+  {
+   "iso": "RU",
+   "item": "Q33120",
+   "nome": "Buryat",
+   "codigos": [
+    "bua"
+   ]
+  },
+  {
+   "iso": "RU",
+   "item": "Q33348",
+   "nome": "Chuvash",
+   "codigos": [
+    "chv"
+   ]
+  },
+  {
+   "iso": "RU",
+   "item": "Q33350",
+   "nome": "Chechen",
+   "codigos": [
+    "che"
+   ]
+  },
+  {
+   "iso": "RU",
+   "item": "Q33357",
+   "nome": "Crimean Tatar",
+   "codigos": [
+    "crh"
+   ]
+  },
+  {
+   "iso": "RU",
+   "item": "Q33509",
+   "nome": "Ingush",
+   "codigos": [
+    "inh"
+   ]
+  },
+  {
+   "iso": "RU",
+   "item": "Q33522",
+   "nome": "Kabardian",
+   "codigos": [
+    "kbd"
+   ]
+  },
+  {
+   "iso": "RU",
+   "item": "Q33575",
+   "nome": "Khakas",
+   "codigos": [
+    "kjh"
+   ]
+  },
+  {
+   "iso": "RU",
+   "item": "Q33634",
+   "nome": "Kalmyk",
+   "codigos": [
+    "xal"
+   ]
+  },
+  {
+   "iso": "RU",
+   "item": "Q33714",
+   "nome": "Karachay-Balkar",
+   "codigos": [
+    "krc"
+   ]
+  },
+  {
+   "iso": "RU",
+   "item": "Q33871",
+   "nome": "Nogai",
+   "codigos": [
+    "nog"
+   ]
+  },
+  {
+   "iso": "RU",
+   "item": "Q33968",
+   "nome": "Ossetian",
+   "codigos": []
+  },
+  {
+   "iso": "RU",
+   "item": "Q34079",
+   "nome": "Tabasaran",
+   "codigos": [
+    "tab"
+   ]
+  },
+  {
+   "iso": "RU",
+   "item": "Q34119",
+   "nome": "Tuvan",
+   "codigos": [
+    "tyv"
+   ]
+  },
+  {
+   "iso": "RU",
+   "item": "Q34299",
+   "nome": "Yakut",
+   "codigos": [
+    "sah"
+   ]
+  },
+  {
+   "iso": "RU",
+   "item": "Q36126",
+   "nome": "Komi",
+   "codigos": [
+    "kom"
+   ]
+  },
+  {
+   "iso": "RU",
+   "item": "Q36206",
+   "nome": "Lak",
+   "codigos": [
+    "lbe"
+   ]
+  },
+  {
+   "iso": "RU",
+   "item": "Q36209",
+   "nome": "Kumyk",
+   "codigos": [
+    "kum"
+   ]
+  },
+  {
+   "iso": "RU",
+   "item": "Q36498",
+   "nome": "Aghul",
+   "codigos": [
+    "agx"
+   ]
+  },
+  {
+   "iso": "RU",
+   "item": "Q36757",
+   "nome": "Rutulian",
+   "codigos": [
+    "rut"
+   ]
+  },
+  {
+   "iso": "RU",
+   "item": "Q36853",
+   "nome": "Tsakhur",
+   "codigos": [
+    "tkr"
+   ]
+  },
+  {
+   "iso": "RU",
+   "item": "Q56489",
+   "nome": "Tat",
+   "codigos": [
+    "ttt"
+   ]
+  },
+  {
+   "iso": "RU",
+   "item": "Q7737",
+   "nome": "Russian",
+   "codigos": [
+    "rus"
+   ]
+  },
+  {
+   "iso": "RU",
+   "item": "Q8798",
+   "nome": "Ukrainian",
+   "codigos": [
+    "ukr"
+   ]
+  },
+  {
+   "iso": "RU",
+   "item": "Q9292",
+   "nome": "Azerbaijani",
+   "codigos": [
+    "aze"
+   ]
+  },
+  {
+   "iso": "RU",
+   "item": "Q973685",
+   "nome": "Mari",
+   "codigos": [
+    "chm"
+   ]
+  },
+  {
+   "iso": "RW",
+   "item": "Q150",
+   "nome": "French",
+   "codigos": [
+    "fra",
+    "fre"
+   ]
+  },
+  {
+   "iso": "RW",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "RW",
+   "item": "Q33573",
+   "nome": "Kinyarwanda",
+   "codigos": [
+    "kin"
+   ]
+  },
+  {
+   "iso": "RW",
+   "item": "Q7838",
+   "nome": "Swahili",
+   "codigos": [
+    "swa"
+   ]
+  },
+  {
+   "iso": "SA",
+   "item": "Q13955",
+   "nome": "Arabic",
+   "codigos": [
+    "ara"
+   ]
+  },
+  {
+   "iso": "SB",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "SC",
+   "item": "Q150",
+   "nome": "French",
+   "codigos": [
+    "fra",
+    "fre"
+   ]
+  },
+  {
+   "iso": "SC",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "SC",
+   "item": "Q34015",
+   "nome": "Seychellois Creole",
+   "codigos": [
+    "crs"
+   ]
+  },
+  {
+   "iso": "SD",
+   "item": "Q13955",
+   "nome": "Arabic",
+   "codigos": [
+    "ara"
+   ]
+  },
+  {
+   "iso": "SD",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "SE",
+   "item": "Q13201",
+   "nome": "Romani",
+   "codigos": [
+    "rom"
+   ]
+  },
+  {
+   "iso": "SE",
+   "item": "Q13357",
+   "nome": "Meänkieli",
+   "codigos": [
+    "fit"
+   ]
+  },
+  {
+   "iso": "SE",
+   "item": "Q1412",
+   "nome": "Finnish",
+   "codigos": [
+    "fin"
+   ]
+  },
+  {
+   "iso": "SE",
+   "item": "Q56463",
+   "nome": "Sámi",
+   "codigos": [
+    "smi"
+   ]
+  },
+  {
+   "iso": "SE",
+   "item": "Q8641",
+   "nome": "Yiddish",
+   "codigos": [
+    "yid"
+   ]
+  },
+  {
+   "iso": "SE",
+   "item": "Q9027",
+   "nome": "Swedish",
+   "codigos": [
+    "swe"
+   ]
+  },
+  {
+   "iso": "SG",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "SG",
+   "item": "Q5885",
+   "nome": "Tamil",
+   "codigos": [
+    "tam"
+   ]
+  },
+  {
+   "iso": "SG",
+   "item": "Q727694",
+   "nome": "Standard Chinese",
+   "codigos": [
+    "cmn"
+   ]
+  },
+  {
+   "iso": "SG",
+   "item": "Q9237",
+   "nome": "Malay",
+   "codigos": [
+    "msa",
+    "may"
+   ]
+  },
+  {
+   "iso": "SH",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "SI",
+   "item": "Q652",
+   "nome": "Italian",
+   "codigos": [
+    "ita"
+   ]
+  },
+  {
+   "iso": "SI",
+   "item": "Q9063",
+   "nome": "Slovene",
+   "codigos": [
+    "slv"
+   ]
+  },
+  {
+   "iso": "SI",
+   "item": "Q9067",
+   "nome": "Hungarian",
+   "codigos": [
+    "hun"
+   ]
+  },
+  {
+   "iso": "SJ",
+   "item": "Q9043",
+   "nome": "Norwegian",
+   "codigos": [
+    "nor"
+   ]
+  },
+  {
+   "iso": "SK",
+   "item": "Q9058",
+   "nome": "Slovak",
+   "codigos": [
+    "slo",
+    "slk"
+   ]
+  },
+  {
+   "iso": "SL",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "SL",
+   "item": "Q35744",
+   "nome": "Krio",
+   "codigos": [
+    "kri"
+   ]
+  },
+  {
+   "iso": "SM",
+   "item": "Q652",
+   "nome": "Italian",
+   "codigos": [
+    "ita"
+   ]
+  },
+  {
+   "iso": "SN",
+   "item": "Q150",
+   "nome": "French",
+   "codigos": [
+    "fra",
+    "fre"
+   ]
+  },
+  {
+   "iso": "SN",
+   "item": "Q34257",
+   "nome": "Wolof",
+   "codigos": [
+    "wol"
+   ]
+  },
+  {
+   "iso": "SN",
+   "item": "Q35006",
+   "nome": "Balanta",
+   "codigos": []
+  },
+  {
+   "iso": "SN",
+   "item": "Q35095",
+   "nome": "Badyara",
+   "codigos": [
+    "pbp"
+   ]
+  },
+  {
+   "iso": "SO",
+   "item": "Q13275",
+   "nome": "Somali",
+   "codigos": [
+    "som"
+   ]
+  },
+  {
+   "iso": "SO",
+   "item": "Q13955",
+   "nome": "Arabic",
+   "codigos": [
+    "ara"
+   ]
+  },
+  {
+   "iso": "SR",
+   "item": "Q7411",
+   "nome": "Dutch",
+   "codigos": [
+    "nld",
+    "dut"
+   ]
+  },
+  {
+   "iso": "SS",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "ST",
+   "item": "Q5146",
+   "nome": "Portuguese",
+   "codigos": [
+    "por"
+   ]
+  },
+  {
+   "iso": "SV",
+   "item": "Q1321",
+   "nome": "Spanish",
+   "codigos": [
+    "spa"
+   ]
+  },
+  {
+   "iso": "SX",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "SX",
+   "item": "Q7411",
+   "nome": "Dutch",
+   "codigos": [
+    "nld",
+    "dut"
+   ]
+  },
+  {
+   "iso": "SY",
+   "item": "Q13955",
+   "nome": "Arabic",
+   "codigos": [
+    "ara"
+   ]
+  },
+  {
+   "iso": "SZ",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "SZ",
+   "item": "Q34014",
+   "nome": "Swazi",
+   "codigos": [
+    "ssw"
+   ]
+  },
+  {
+   "iso": "TC",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "TD",
+   "item": "Q13955",
+   "nome": "Arabic",
+   "codigos": [
+    "ara"
+   ]
+  },
+  {
+   "iso": "TD",
+   "item": "Q150",
+   "nome": "French",
+   "codigos": [
+    "fra",
+    "fre"
+   ]
+  },
+  {
+   "iso": "TF",
+   "item": "Q150",
+   "nome": "French",
+   "codigos": [
+    "fra",
+    "fre"
+   ]
+  },
+  {
+   "iso": "TG",
+   "item": "Q150",
+   "nome": "French",
+   "codigos": [
+    "fra",
+    "fre"
+   ]
+  },
+  {
+   "iso": "TH",
+   "item": "Q9217",
+   "nome": "Thai",
+   "codigos": [
+    "tha"
+   ]
+  },
+  {
+   "iso": "TJ",
+   "item": "Q7737",
+   "nome": "Russian",
+   "codigos": [
+    "rus"
+   ]
+  },
+  {
+   "iso": "TJ",
+   "item": "Q9260",
+   "nome": "Tajik",
+   "codigos": [
+    "tgk"
+   ]
+  },
+  {
+   "iso": "TK",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "TK",
+   "item": "Q34097",
+   "nome": "Tokelauan",
+   "codigos": [
+    "tkl"
+   ]
+  },
+  {
+   "iso": "TL",
+   "item": "Q34125",
+   "nome": "Tetum",
+   "codigos": [
+    "tet"
+   ]
+  },
+  {
+   "iso": "TL",
+   "item": "Q5146",
+   "nome": "Portuguese",
+   "codigos": [
+    "por"
+   ]
+  },
+  {
+   "iso": "TM",
+   "item": "Q9267",
+   "nome": "Turkmen",
+   "codigos": [
+    "tuk"
+   ]
+  },
+  {
+   "iso": "TN",
+   "item": "Q13955",
+   "nome": "Arabic",
+   "codigos": [
+    "ara"
+   ]
+  },
+  {
+   "iso": "TO",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "TO",
+   "item": "Q34094",
+   "nome": "Tongan",
+   "codigos": [
+    "ton"
+   ]
+  },
+  {
+   "iso": "TR",
+   "item": "Q256",
+   "nome": "Turkish",
+   "codigos": [
+    "tur"
+   ]
+  },
+  {
+   "iso": "TT",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "TV",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "TV",
+   "item": "Q34055",
+   "nome": "Tuvaluan",
+   "codigos": [
+    "tvl"
+   ]
+  },
+  {
+   "iso": "TW",
+   "item": "Q11071864",
+   "nome": "Truku",
+   "codigos": []
+  },
+  {
+   "iso": "TW",
+   "item": "Q172244",
+   "nome": "Kanakanavu",
+   "codigos": [
+    "xnb"
+   ]
+  },
+  {
+   "iso": "TW",
+   "item": "Q19599280",
+   "nome": "Matsu dialect",
+   "codigos": []
+  },
+  {
+   "iso": "TW",
+   "item": "Q2391532",
+   "nome": "Taiwanese Hakka",
+   "codigos": []
+  },
+  {
+   "iso": "TW",
+   "item": "Q262828",
+   "nome": "Standard Taiwanese Mandarin",
+   "codigos": []
+  },
+  {
+   "iso": "TW",
+   "item": "Q34019",
+   "nome": "Taiwanese Sign Language",
+   "codigos": [
+    "tss"
+   ]
+  },
+  {
+   "iso": "TW",
+   "item": "Q35132",
+   "nome": "Amis",
+   "codigos": [
+    "ami"
+   ]
+  },
+  {
+   "iso": "TW",
+   "item": "Q36778",
+   "nome": "Taiwanese Hokkien",
+   "codigos": []
+  },
+  {
+   "iso": "TW",
+   "item": "Q49232",
+   "nome": "Rukai",
+   "codigos": [
+    "dru"
+   ]
+  },
+  {
+   "iso": "TW",
+   "item": "Q56278342",
+   "nome": "Kinmen dialect",
+   "codigos": []
+  },
+  {
+   "iso": "TW",
+   "item": "Q56505",
+   "nome": "Bunun",
+   "codigos": [
+    "bnn"
+   ]
+  },
+  {
+   "iso": "TW",
+   "item": "Q61055662",
+   "nome": "Wuqiu dialect",
+   "codigos": []
+  },
+  {
+   "iso": "TW",
+   "item": "Q715755",
+   "nome": "Paiwan",
+   "codigos": [
+    "pwn"
+   ]
+  },
+  {
+   "iso": "TW",
+   "item": "Q715760",
+   "nome": "Yami",
+   "codigos": [
+    "tao"
+   ]
+  },
+  {
+   "iso": "TW",
+   "item": "Q715766",
+   "nome": "Atayal",
+   "codigos": [
+    "tay"
+   ]
+  },
+  {
+   "iso": "TW",
+   "item": "Q716599",
+   "nome": "Saaroa",
+   "codigos": [
+    "sxr"
+   ]
+  },
+  {
+   "iso": "TW",
+   "item": "Q716627",
+   "nome": "Kavalan",
+   "codigos": [
+    "ckv"
+   ]
+  },
+  {
+   "iso": "TW",
+   "item": "Q716681",
+   "nome": "Tsou",
+   "codigos": [
+    "tsu"
+   ]
+  },
+  {
+   "iso": "TW",
+   "item": "Q716686",
+   "nome": "Seediq",
+   "codigos": [
+    "trv"
+   ]
+  },
+  {
+   "iso": "TW",
+   "item": "Q716690",
+   "nome": "Puyuma",
+   "codigos": [
+    "pyu"
+   ]
+  },
+  {
+   "iso": "TW",
+   "item": "Q716695",
+   "nome": "Saisiyat",
+   "codigos": [
+    "xsy"
+   ]
+  },
+  {
+   "iso": "TW",
+   "item": "Q718269",
+   "nome": "Sakizaya",
+   "codigos": [
+    "szy"
+   ]
+  },
+  {
+   "iso": "TZ",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "TZ",
+   "item": "Q7838",
+   "nome": "Swahili",
+   "codigos": [
+    "swa"
+   ]
+  },
+  {
+   "iso": "UA",
+   "item": "Q8798",
+   "nome": "Ukrainian",
+   "codigos": [
+    "ukr"
+   ]
+  },
+  {
+   "iso": "UG",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "UG",
+   "item": "Q7838",
+   "nome": "Swahili",
+   "codigos": [
+    "swa"
+   ]
+  },
+  {
+   "iso": "UM",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "US",
+   "item": "Q1321",
+   "nome": "Spanish",
+   "codigos": [
+    "spa"
+   ]
+  },
+  {
+   "iso": "US",
+   "item": "Q28427",
+   "nome": "Carolinian",
+   "codigos": [
+    "cal"
+   ]
+  },
+  {
+   "iso": "US",
+   "item": "Q33262",
+   "nome": "Chamorro",
+   "codigos": [
+    "cha"
+   ]
+  },
+  {
+   "iso": "US",
+   "item": "Q33569",
+   "nome": "Hawaiian",
+   "codigos": [
+    "haw"
+   ]
+  },
+  {
+   "iso": "US",
+   "item": "Q34011",
+   "nome": "Samoan",
+   "codigos": [
+    "smo"
+   ]
+  },
+  {
+   "iso": "UZ",
+   "item": "Q33541",
+   "nome": "Karakalpak",
+   "codigos": [
+    "kaa"
+   ]
+  },
+  {
+   "iso": "UZ",
+   "item": "Q9264",
+   "nome": "Uzbek",
+   "codigos": [
+    "uzb"
+   ]
+  },
+  {
+   "iso": "VA",
+   "item": "Q397",
+   "nome": "Latin",
+   "codigos": [
+    "lat"
+   ]
+  },
+  {
+   "iso": "VA",
+   "item": "Q652",
+   "nome": "Italian",
+   "codigos": [
+    "ita"
+   ]
+  },
+  {
+   "iso": "VC",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "VE",
+   "item": "Q1321",
+   "nome": "Spanish",
+   "codigos": [
+    "spa"
+   ]
+  },
+  {
+   "iso": "VE",
+   "item": "Q3322064",
+   "nome": "Venezuelan Sign Language",
+   "codigos": [
+    "vsl"
+   ]
+  },
+  {
+   "iso": "VG",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "VI",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "VN",
+   "item": "Q9199",
+   "nome": "Vietnamese",
+   "codigos": [
+    "vie"
+   ]
+  },
+  {
+   "iso": "VU",
+   "item": "Q150",
+   "nome": "French",
+   "codigos": [
+    "fra",
+    "fre"
+   ]
+  },
+  {
+   "iso": "VU",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "VU",
+   "item": "Q35452",
+   "nome": "Bislama",
+   "codigos": [
+    "bis"
+   ]
+  },
+  {
+   "iso": "WF",
+   "item": "Q150",
+   "nome": "French",
+   "codigos": [
+    "fra",
+    "fre"
+   ]
+  },
+  {
+   "iso": "WF",
+   "item": "Q35334",
+   "nome": "Futunan",
+   "codigos": [
+    "fud"
+   ]
+  },
+  {
+   "iso": "WF",
+   "item": "Q36979",
+   "nome": "Wallisian",
+   "codigos": [
+    "wls"
+   ]
+  },
+  {
+   "iso": "WS",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "WS",
+   "item": "Q34011",
+   "nome": "Samoan",
+   "codigos": [
+    "smo"
+   ]
+  },
+  {
+   "iso": "XK",
+   "item": "Q8748",
+   "nome": "Albanian",
+   "codigos": [
+    "sqi",
+    "alb"
+   ]
+  },
+  {
+   "iso": "XK",
+   "item": "Q9299",
+   "nome": "Serbian",
+   "codigos": [
+    "srp"
+   ]
+  },
+  {
+   "iso": "YE",
+   "item": "Q13955",
+   "nome": "Arabic",
+   "codigos": [
+    "ara"
+   ]
+  },
+  {
+   "iso": "YT",
+   "item": "Q150",
+   "nome": "French",
+   "codigos": [
+    "fra",
+    "fre"
+   ]
+  },
+  {
+   "iso": "YT",
+   "item": "Q34075",
+   "nome": "Maore",
+   "codigos": [
+    "swb"
+   ]
+  },
+  {
+   "iso": "YT",
+   "item": "Q5150795",
+   "nome": "Bushi",
+   "codigos": [
+    "buc"
+   ]
+  },
+  {
+   "iso": "ZA",
+   "item": "Q10179",
+   "nome": "Zulu",
+   "codigos": [
+    "zul"
+   ]
+  },
+  {
+   "iso": "ZA",
+   "item": "Q13218",
+   "nome": "Xhosa",
+   "codigos": [
+    "xho"
+   ]
+  },
+  {
+   "iso": "ZA",
+   "item": "Q14196",
+   "nome": "Afrikaans",
+   "codigos": [
+    "afr"
+   ]
+  },
+  {
+   "iso": "ZA",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "ZA",
+   "item": "Q32704",
+   "nome": "Venda",
+   "codigos": [
+    "ven"
+   ]
+  },
+  {
+   "iso": "ZA",
+   "item": "Q3322093",
+   "nome": "South African Sign Language",
+   "codigos": [
+    "sfs"
+   ]
+  },
+  {
+   "iso": "ZA",
+   "item": "Q33890",
+   "nome": "Northern Sotho",
+   "codigos": [
+    "nso"
+   ]
+  },
+  {
+   "iso": "ZA",
+   "item": "Q34014",
+   "nome": "Swazi",
+   "codigos": [
+    "ssw"
+   ]
+  },
+  {
+   "iso": "ZA",
+   "item": "Q34137",
+   "nome": "Tswana",
+   "codigos": [
+    "tsn"
+   ]
+  },
+  {
+   "iso": "ZA",
+   "item": "Q34327",
+   "nome": "Tsonga",
+   "codigos": [
+    "tso"
+   ]
+  },
+  {
+   "iso": "ZA",
+   "item": "Q34340",
+   "nome": "Sesotho",
+   "codigos": [
+    "sot"
+   ]
+  },
+  {
+   "iso": "ZA",
+   "item": "Q36785",
+   "nome": "Southern Ndebele",
+   "codigos": [
+    "nbl"
+   ]
+  },
+  {
+   "iso": "ZM",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "ZW",
+   "item": "Q13218",
+   "nome": "Xhosa",
+   "codigos": [
+    "xho"
+   ]
+  },
+  {
+   "iso": "ZW",
+   "item": "Q13311",
+   "nome": "Ndau",
+   "codigos": [
+    "ndc"
+   ]
+  },
+  {
+   "iso": "ZW",
+   "item": "Q1860",
+   "nome": "English",
+   "codigos": [
+    "eng"
+   ]
+  },
+  {
+   "iso": "ZW",
+   "item": "Q32704",
+   "nome": "Venda",
+   "codigos": [
+    "ven"
+   ]
+  },
+  {
+   "iso": "ZW",
+   "item": "Q33273",
+   "nome": "Chewa",
+   "codigos": [
+    "nya"
+   ]
+  },
+  {
+   "iso": "ZW",
+   "item": "Q33614",
+   "nome": "Khoisan",
+   "codigos": [
+    "khi"
+   ]
+  },
+  {
+   "iso": "ZW",
+   "item": "Q33672",
+   "nome": "Kalanga",
+   "codigos": [
+    "kck"
+   ]
+  },
+  {
+   "iso": "ZW",
+   "item": "Q34004",
+   "nome": "Shona",
+   "codigos": [
+    "sna"
+   ]
+  },
+  {
+   "iso": "ZW",
+   "item": "Q34101",
+   "nome": "Tonga",
+   "codigos": [
+    "toi"
+   ]
+  },
+  {
+   "iso": "ZW",
+   "item": "Q34137",
+   "nome": "Tswana",
+   "codigos": [
+    "tsn"
+   ]
+  },
+  {
+   "iso": "ZW",
+   "item": "Q34327",
+   "nome": "Tsonga",
+   "codigos": [
+    "tso"
+   ]
+  },
+  {
+   "iso": "ZW",
+   "item": "Q34340",
+   "nome": "Sesotho",
+   "codigos": [
+    "sot"
+   ]
+  },
+  {
+   "iso": "ZW",
+   "item": "Q3553981",
+   "nome": "Nambya",
+   "codigos": [
+    "nmq"
+   ]
+  },
+  {
+   "iso": "ZW",
+   "item": "Q35613",
+   "nome": "Northern Ndebele",
+   "codigos": [
+    "nde"
+   ]
+  },
+  {
+   "iso": "ZW",
+   "item": "Q8072097",
+   "nome": "Zimbabwe Sign Language",
+   "codigos": [
+    "zib"
+   ]
+  },
+  {
+   "iso": "ZW",
+   "item": "Q8826802",
+   "nome": "Barwe",
+   "codigos": [
+    "bwg"
+   ]
+  }
+ ]
+}

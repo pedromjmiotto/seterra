@@ -268,7 +268,7 @@ data/fontes/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR de n
 - 223 (idiomas mais falados por continente): não achei fonte aberta com contagem de falantes e licença CC BY. Não feito.
 
 ## Fronteiras e idiomas oficiais (2026-12-14)
-- `src/data/paisesIdiomas.json` (gerado por `scripts/dados/build-paises-idiomas.mjs`) de `src/data/fontes/countries.json` (mledoze/restcountries, ODbL): número de vizinhos terrestres (`borders`) e idiomas oficiais (`languages`). Usado pelos quizzes 232 e 234 a 239. Uma fonte só.
+- `src/data/paisesIdiomas.json` (gerado por `scripts/dados/build-paises-idiomas.mjs`) de `src/data/fontes/countries.json` (mledoze/restcountries, ODbL): número de vizinhos terrestres (`borders`) e idiomas oficiais (`languages`). Usado pelos quizzes 232 e 234 a 239. Desde 2026-12-22, os idiomas são cruzados com a Wikidata (P37, CC0; bruto em `data/fontes/wikidata-idiomas-oficiais.json`, baixado por `baixar-idiomas-oficiais.mjs`): só vira resposta o idioma que as duas fontes trazem, e o que só uma traz (`duvida`) fica fora da pergunta.
 - Nomes dos idiomas vêm do Intl (CLDR) no idioma do app.
 
 ## Fusos horários por país (2026-12-14, item 233)

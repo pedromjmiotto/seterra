@@ -972,3 +972,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/extras/Extras.tsx`, `src/extras/entrega.test.ts`, `DATA_SOURCES.md`.
 - **Verificação:** comparei as 184 moedas únicas com a Wikidata e nenhuma está errada. Antes disso, conferi os 45 países sem saída para o mar com a fonte e com a costa do mapa: também sem erro. O teste de moedas agora exige a mesma resposta sempre que o país se repete. Todas as etapas do `npm run check` passaram (317 testes). Não abri o quiz no navegador.
 - **Commit:** "Moedas com uma resposta só".
+
+### Rodada 114 — Idiomas oficiais confirmados por duas fontes
+- **O que mudou:** nos sete quizzes de idioma oficial, só vira resposta o idioma que as duas fontes (mledoze e Wikidata) trazem. O que só uma traz não entra nem como certo nem como errado.
+- **Por quê:** a lista usada tinha respostas erradas ou discutíveis. O francês aparecia como oficial no Mali, em Burkina Faso e no Níger, que o tiraram; o russo, no Turcomenistão e no Uzbequistão.
+- **Efeito:** nove lugares não aparecem mais em "qual destes idiomas é oficial?", porque as fontes não concordam em nenhum idioma: Áustria, Burkina Faso, Saara Ocidental, Grécia, Mali, Níger, Taiwan, Uruguai e Estados Unidos. Em alguns o motivo é só o jeito de registrar o idioma, como o grego e o alemão da Áustria.
+- **Arquivos:** `scripts/dados/baixar-idiomas-oficiais.mjs` (novo), `scripts/dados/build-paises-idiomas.mjs`, `data/fontes/wikidata-idiomas-oficiais.json` (novo), `src/data/paisesIdiomas.json`, `src/extras/Extras.tsx`, `src/extras/lugares.test.ts`, `DATA_SOURCES.md`.
+- **Verificação:** teste novo joga 30 rodadas de seis desses quizzes e confere que nenhuma pergunta usa idioma duvidoso. Todas as etapas do `npm run check` passaram (318 testes). Não abri os quizzes no navegador. A ficha de estudo ainda mostra a lista antiga de idiomas.
+- **Commit:** "Idiomas oficiais confirmados por duas fontes".

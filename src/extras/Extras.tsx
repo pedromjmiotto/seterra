@@ -159,8 +159,10 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
     const porPais = codigosDe(tipo === 'moedas' ? 'currencies' : 'languages')
     // "Peso chileno" para o Chile não é pergunta: só entra moeda ou idioma que não traz o nome do país.
     // País com mais de uma moeda fica fora: a secundária viraria resposta (rand para Essuatíni).
+    // Idioma só vale como resposta se as duas fontes confirmam; o duvidoso também não entra como opção errada.
+    const linguas = new Map(IDIOMAS_PAISES.map((p) => [p.cca2, p]))
     const semDica = (a: string, o: Opcao[]) => {
-      const livres = o.filter((x) => !entregaPais(x.rotulo, a))
+      const livres = o.filter((x) => !entregaPais(x.rotulo, a) && (tipo === 'moedas' || linguas.get(a)!.idiomas.includes(x.id)))
       return tipo === 'moedas' && o.length > 1 ? [] : livres
     }
     // Opções erradas: só o que é resposta de algum país, para a certa (Euro) não ser a única sem gentílico.
@@ -169,7 +171,7 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
       .slice(0, RODADA)
       .map(([a, certas]) => {
         const certa = embaralhar(semDica(a, certas))[0]
-        return { texto: tipo === 'moedas' ? T.qualMoeda(nome(a)) : T.qualIdioma(nome(a)), sobre: [a], opcoes: quatro(certa, todas, certas), certo: certa.id }
+        return { texto: tipo === 'moedas' ? T.qualMoeda(nome(a)) : T.qualIdioma(nome(a)), sobre: [a], opcoes: quatro(certa, tipo === 'moedas' ? todas : todas.filter((o) => !linguas.get(a)!.duvida.includes(o.id)), certas), certo: certa.id }
       })
   }
   // Dados de quizPaises.json (Wikidata CC0 e countries.json). Forma de governo, ano de criação, organizações e sem saída para o mar.
@@ -255,7 +257,7 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
     const orgs = [{ id: 'ue', rotulo: Q.org.ue }, { id: 'mercosul', rotulo: Q.org.mercosul }, { id: 'opep', rotulo: Q.org.opep }]
     return embaralhar(validosQP.filter((p) => p.orgs.length === 1)).slice(0, RODADA).map((p) => ({ texto: `${nome(p.cca2)}: ${Q.orgPergunta}`, sobre: [p.cca2], opcoes: embaralhar(orgs), certo: p.orgs[0] }))
   }
-  // Fronteiras e idiomas oficiais de countries.json (mledoze/restcountries, ODbL).
+  // Fronteiras (countries.json, ODbL) e idiomas oficiais: `idiomas` tem os que a Wikidata confirma, `duvida` os que só uma fonte traz.
   const dadosIdioma = IDIOMAS_PAISES.filter((p) => POR_CODIGO.has(p.cca2))
   if (tipo === 'fronteiras') {
     const lista = dadosIdioma.filter((p) => p.fronteiras > 0)
@@ -328,12 +330,12 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
     return embaralhar(lista).slice(0, RODADA).map((x) => ({ texto: tipo === 'pratoTipico' ? T.quizPaises.pratoTipico(nome(x.iso)) : T.quizPaises.animalSimbolo(nome(x.iso)), sobre: [x.iso], opcoes: quatro({ id: x[chave]!, rotulo: x[chave]! }, todas), certo: x[chave]! }))
   }
   if (['idiomaPor', 'idiomaFra', 'idiomaAra', 'idiomaSpa', 'doisIdiomas', 'maisDeTresIdiomas'].includes(tipo)) {
-    if (tipo === 'doisIdiomas') return simOuNao(dadosIdioma, (p) => p.idiomas.length === 2, (p) => T.quizPaises.dois(nome(p.cca2)))
-    if (tipo === 'maisDeTresIdiomas') return simOuNao(dadosIdioma, (p) => p.idiomas.length > 3, (p) => T.quizPaises.tres(nome(p.cca2)))
+    if (tipo === 'doisIdiomas') return simOuNao(dadosIdioma.filter((p) => !p.duvida.length || p.idiomas.length > 2), (p) => p.idiomas.length === 2, (p) => T.quizPaises.dois(nome(p.cca2)))
+    if (tipo === 'maisDeTresIdiomas') return simOuNao(dadosIdioma.filter((p) => p.idiomas.length > 3 || p.idiomas.length + p.duvida.length <= 3), (p) => p.idiomas.length > 3, (p) => T.quizPaises.tres(nome(p.cca2)))
     const codigo = ({ idiomaPor: 'por', idiomaFra: 'fra', idiomaAra: 'ara', idiomaSpa: 'spa' } as Record<string, string>)[tipo]
     const bcp: Record<string, string> = { por: 'pt', fra: 'fr', ara: 'ar', spa: 'es' }
     const rotulo = new Intl.DisplayNames(IDIOMA, { type: 'language', fallback: 'none' }).of(bcp[codigo]) ?? codigo
-    return simOuNao(dadosIdioma, (p) => p.idiomas.includes(codigo), (p) => T.quizPaises.idioma(nome(p.cca2), rotulo))
+    return simOuNao(dadosIdioma.filter((p) => !p.duvida.includes(codigo)), (p) => p.idiomas.includes(codigo), (p) => T.quizPaises.idioma(nome(p.cca2), rotulo))
   }
   if (tipo === 'fusos') {
     const lista = FUSOS.filter((p) => POR_CODIGO.has(p.cca2) && p.fusos > 0)
