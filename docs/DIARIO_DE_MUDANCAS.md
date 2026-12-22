@@ -896,3 +896,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/perguntas/Perguntas.css`.
 - **Verificação:** medi no navegador, em 375x812 e com o tema escuro forçado, o contraste dos textos no início, treino, Mais quizzes, Vizinhos, desafio, estudo, ajuda, configurações, pesquisa, Clicar, Digitar, fim de jogo e Domínio América. Só essas duas cores estavam ruins, e agora passam, também com as cores para daltonismo. Textos sobre imagem ou degradê e nomes dentro do mapa ficaram fora da medição. Todas as etapas do `npm run check` passaram (59 arquivos, 314 testes).
 - **Commit:** "Respostas legíveis no tema escuro".
+
+### Rodada 105 — Contraste alto no tema automático
+- **O que mudou:**
+  - Com o tema automático e o aparelho no escuro, "Contraste alto" agora deixa as bordas brancas e os textos secundários mais claros.
+  - Nesse mesmo caso, o traço das fronteiras no mapa usa a cor do tema escuro. Antes usava a do claro. A diferença é pequena.
+- **Por quê:** a opção só funcionava para quem escolhia o tema à mão. No automático com o sistema escuro, que é o padrão do app, ligar não mudava nada.
+- **Arquivos:** `src/index.css`, `src/components/GeoMap.css`.
+- **Verificação:** medi as cores no navegador nas 12 combinações de sistema (claro, escuro), tema (automático, escuro, claro) e contraste (ligado, desligado). O automático ficou igual ao tema correspondente nas bordas e nos textos, e o tema claro não mudou. Todas as etapas do `npm run check` passaram (59 arquivos, 314 testes).
+- **Commit:** "Contraste alto no tema automático".

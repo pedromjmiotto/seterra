@@ -294,8 +294,14 @@ html[data-mapa-limpo='sim'] .rotulo-mapa {
 }
 
 /* Traços das fronteiras no tema claro com mais contraste. */
-html:not([data-tema='escuro']) .regiao:not(.ponto, .alvo, [class*='estado-']) {
+html[data-tema='claro'] .regiao:not(.ponto, .alvo, [class*='estado-']) {
   stroke: #1e293b;
+}
+
+@media (prefers-color-scheme: light) {
+  html:not([data-tema='escuro']) .regiao:not(.ponto, .alvo, [class*='estado-']) {
+    stroke: #1e293b;
+  }
 }
 
 /* Estudo: fronteiras internas discretas, a costa continua forte. */

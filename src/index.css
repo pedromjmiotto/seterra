@@ -820,6 +820,12 @@ html[data-contraste='sim'][data-tema='escuro'] body {
   --cor-borda: #ffffff;
   --cor-texto-suave: #e5e7eb;
 }
+@media (prefers-color-scheme: dark) {
+  html[data-contraste='sim']:not([data-tema='claro']) {
+    --cor-borda: #ffffff;
+    --cor-texto-suave: #e5e7eb;
+  }
+}
 
 /* Cor da terra no mapa. */
 html[data-cor-mapa='bege'] { --mapa-neutro: #c9b78f; }
