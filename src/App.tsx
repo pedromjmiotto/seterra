@@ -463,7 +463,7 @@ function Jogo() {
         <>
           <CabecalhoTela titulo={TEXTOS.treinoBandeiras} onVoltar={() => setTela({ tipo: 'treino' })} />
           {seletorBandeiras('estados', setTela)}
-          <BandeirasEstados onVoltar={() => setTela({ tipo: 'bandeiras' })} />
+          <BandeirasEstados />
         </>
       )}
       {(tela.tipo === 'bandeiras' || tela.tipo === 'capitais') && tela.grupo !== undefined && (

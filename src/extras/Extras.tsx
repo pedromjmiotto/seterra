@@ -3,7 +3,6 @@ import { geoCentroid, geoDistance, geoEqualEarth, geoMercator, geoNaturalEarth1,
 import { useState } from 'react'
 import { useVoltaNivel } from '../components/voltaAndroid'
 import { CabecalhoTela } from '../components/Cabecalho'
-import { VoltarTopo } from '../components/VoltarTopo'
 import BANDEIRAS_ESTADOS from '../data/bandeirasEstados.json'
 import BANDEIRAS_REG from '../data/bandeirasRegioes.json'
 import { IconeInicio } from '../components/IconesInicio'
@@ -448,7 +447,7 @@ function Localizador({ alvo, formas }: { alvo: string; formas: Map<string, Item>
   )
 }
 
-function Escolhas({ tipo, formas, onSair }: { tipo: TipoEscolha; formas: Map<string, Item>; onSair: () => void }) {
+function Escolhas({ tipo, formas }: { tipo: TipoEscolha; formas: Map<string, Item> }) {
   const [rodada, setRodada] = useState(() => montar(tipo, formas))
   const [i, setI] = useState(0)
   const [acertos, setAcertos] = useState(0)
@@ -457,7 +456,6 @@ function Escolhas({ tipo, formas, onSair }: { tipo: TipoEscolha; formas: Map<str
   if (i >= rodada.length)
     return (
       <section className="perg">
-        <VoltarTopo onClick={onSair} />
         <h2>{TEXTOS.fimDeJogo}</h2>
         <p>{TEXTOS.resultadoPerguntas(acertos, rodada.length)}</p>
         <button type="button" onClick={() => { setRodada(montar(tipo, formas)); setI(0); setAcertos(0) }}>
@@ -469,7 +467,6 @@ function Escolhas({ tipo, formas, onSair }: { tipo: TipoEscolha; formas: Map<str
   const p = rodada[i]
   return (
     <section className="perg">
-      <VoltarTopo onClick={onSair} />
       <div className="perg-barra">
         <span>{i + 1}/{rodada.length}</span>
         <span>{TEXTOS.acertos}: {acertos}</span>
@@ -502,7 +499,7 @@ function Escolhas({ tipo, formas, onSair }: { tipo: TipoEscolha; formas: Map<str
   )
 }
 
-function Rota({ onSair }: { onSair: () => void }) {
+function Rota() {
   const [rota, setRota] = useState(() => sortearRota(VIZINHOS))
   const [caminho, setCaminho] = useState<string[]>([])
   const atual = caminho.at(-1) ?? rota.origem
@@ -513,7 +510,6 @@ function Rota({ onSair }: { onSair: () => void }) {
 
   return (
     <section className="perg">
-      <VoltarTopo onClick={onSair} />
       <h2>{TEXTOS.extras.va(nome(rota.origem), nome(rota.destino))}</h2>
       <p>{TEXTOS.extras.minimo(rota.minimo)}</p>
       <p>{[rota.origem, ...caminho].map(nome).join(' → ')}</p>
@@ -547,7 +543,7 @@ function Rota({ onSair }: { onSair: () => void }) {
 
 // Quatro países com população conhecida; o jogador toca do mais populoso ao menos populoso.
 const POPULOSOS = PAISES.filter((p) => ficha[p.alpha2]?.populacao)
-function Ordem({ onSair }: { onSair: () => void }) {
+function Ordem() {
   const sortear = () => embaralhar(POPULOSOS).slice(0, 4)
   const [grupo, setGrupo] = useState(sortear)
   const [feitos, setFeitos] = useState<string[]>([])
@@ -568,7 +564,6 @@ function Ordem({ onSair }: { onSair: () => void }) {
   if (rodadas.rodada > RODADA)
     return (
       <section className="perg">
-        <VoltarTopo onClick={onSair} />
         <h2>{TEXTOS.fimDeJogo}</h2>
         <p>{TEXTOS.resultadoPerguntas(rodadas.acertos, rodadas.tentativas)}</p>
         <button type="button" onClick={() => { setGrupo(sortear()); setFeitos([]); setErro(null); setRodadas({ rodada: 1, acertos: 0, tentativas: 0 }) }}>
@@ -578,13 +573,11 @@ function Ordem({ onSair }: { onSair: () => void }) {
     )
   return (
     <section className="perg">
-      <VoltarTopo onClick={onSair} />
       <div className="perg-barra">
         <span>{rodadas.rodada}/{RODADA}</span>
         <span>{TEXTOS.acertos}: {rodadas.acertos}</span>
       </div>
-      <h2>{TEXTOS.extras.ordemTitulo}</h2>
-      <p>{TEXTOS.extras.ordemInstrucao}</p>
+      <h2>{TEXTOS.extras.ordemInstrucao}</h2>
       <p>{feitos.map((a, i) => `${i + 1}. ${nome(a)}`).join(' · ')}</p>
       <div className="perg-opcoes">
         {grupo.map((p) => (
@@ -606,7 +599,7 @@ function Ordem({ onSair }: { onSair: () => void }) {
 }
 
 // Quiz no mapa: toque em um país que é membro da organização. Erro não encerra a rodada.
-function Membros({ titulo, certo, formas, onSair }: { titulo: string; certo: (a: string) => boolean; formas: Map<string, Item>; onSair: () => void }) {
+function Membros({ titulo, certo, formas }: { titulo: string; certo: (a: string) => boolean; formas: Map<string, Item> }) {
   const T2 = TEXTOS.extras.quizPaises
   const [rodada, setRodada] = useState(1)
   const [acertos, setAcertos] = useState(0)
@@ -626,7 +619,6 @@ function Membros({ titulo, certo, formas, onSair }: { titulo: string; certo: (a:
   if (rodada > RODADA)
     return (
       <section className="perg">
-        <VoltarTopo onClick={onSair} />
         <h2>{TEXTOS.fimDeJogo}</h2>
         <p>{TEXTOS.resultadoPerguntas(acertos, tentativas)}</p>
         <button type="button" onClick={() => { setRodada(1); setAcertos(0); setTentativas(0); setAchou(null); setErro(null) }}>{TEXTOS.jogarDeNovoPerguntas}</button>
@@ -634,7 +626,6 @@ function Membros({ titulo, certo, formas, onSair }: { titulo: string; certo: (a:
     )
   return (
     <section className="perg">
-      <VoltarTopo onClick={onSair} />
       <div className="perg-barra">
         <span>{rodada}/{RODADA}</span>
         <span>{TEXTOS.acertos}: {acertos}</span>
@@ -657,8 +648,22 @@ function Membros({ titulo, certo, formas, onSair }: { titulo: string; certo: (a:
 }
 
 // Quiz de bandeiras de estados e regiões: a aba de bandeiras abre aqui.
-export function BandeirasEstados({ onVoltar }: { onVoltar: () => void }) {
-  return <Escolhas tipo='bandeirasEstados' formas={new Map()} onSair={onVoltar} />
+export function BandeirasEstados() {
+  return <Escolhas tipo='bandeirasEstados' formas={new Map()} />
+}
+
+function Partida({ tipo, formas }: { tipo: Tipo; formas: Map<string, Item> }) {
+  if (tipo === 'rota') return <Rota />
+  if (tipo === 'ordem') return <Ordem />
+  if (tipo === 'membroUE' || tipo === 'membroMercosul' || tipo === 'membroOPEP') {
+    const org = tipo.slice(6).toLowerCase() as 'ue' | 'mercosul' | 'opep'
+    return <Membros titulo={TEXTOS.extras.quizPaises.mapa(TEXTOS.extras.quizPaises.orgMapa[org])} certo={(a) => QUIZ_PAISES.find((p) => p.cca2 === a)?.orgs.includes(org) ?? false} formas={formas} />
+  }
+  if (tipo === 'fronteiraBR' || tipo === 'fronteiraCN' || tipo === 'fronteiraRU' || tipo === 'fronteiraIN' || tipo === 'fronteiraDE') {
+    const alvo = ALVO_FRONTEIRA[tipo]
+    return <Membros titulo={TEXTOS.extras.quizPaises.mapaFronteira(nome(alvo))} certo={(a) => VIZINHOS_ALVO[alvo].includes(a)} formas={formas} />
+  }
+  return <Escolhas tipo={tipo} formas={formas} />
 }
 
 export function Extras({ paises, onVoltar }: { paises: Item[]; onVoltar: () => void }) {
@@ -667,17 +672,13 @@ export function Extras({ paises, onVoltar }: { paises: Item[]; onVoltar: () => v
   const [formas] = useState(() => new Map(paises.filter((f) => POR_CODIGO.has(f.id) || f.id === 'AQ').map((f) => [f.id, f])))
   const sair = () => setTipo(null)
   useVoltaNivel(tipo !== null, sair)
-  if (tipo === 'rota') return <Rota onSair={sair} />
-  if (tipo === 'ordem') return <Ordem onSair={sair} />
-  if (tipo === 'membroUE' || tipo === 'membroMercosul' || tipo === 'membroOPEP') {
-    const org = tipo.slice(6).toLowerCase() as 'ue' | 'mercosul' | 'opep'
-    return <Membros titulo={TEXTOS.extras.quizPaises.mapa(TEXTOS.extras.quizPaises.orgMapa[org])} certo={(a) => QUIZ_PAISES.find((p) => p.cca2 === a)?.orgs.includes(org) ?? false} formas={formas} onSair={sair} />
-  }
-  if (tipo === 'fronteiraBR' || tipo === 'fronteiraCN' || tipo === 'fronteiraRU' || tipo === 'fronteiraIN' || tipo === 'fronteiraDE') {
-    const alvo = ALVO_FRONTEIRA[tipo]
-    return <Membros titulo={TEXTOS.extras.quizPaises.mapaFronteira(nome(alvo))} certo={(a) => VIZINHOS_ALVO[alvo].includes(a)} formas={formas} onSair={sair} />
-  }
-  if (tipo) return <Escolhas key={tipo} tipo={tipo} formas={formas} onSair={sair} />
+  if (tipo)
+    return (
+      <section>
+        <CabecalhoTela titulo={TEXTOS.extras.tipos[tipo]} icone={<IconeInicio nome="quebraCabeca" />} onVoltar={sair} />
+        <Partida tipo={tipo} formas={formas} />
+      </section>
+    )
   const grupos = (Object.keys(GRUPOS) as (keyof typeof GRUPOS)[]).map((g) => ({ g, lista: GRUPOS[g].filter((t) => normalizar(TEXTOS.extras.tipos[t]).includes(normalizar(busca))) })).filter(({ lista }) => lista.length > 0)
   return (
     <section>

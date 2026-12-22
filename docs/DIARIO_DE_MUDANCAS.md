@@ -612,3 +612,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/i18n/pt.ts`, `fr.ts`, `it.ts`, `PROGRESS.md`.
 - **Verificação:** todas as etapas do `npm run check` passaram (55 arquivos, 294 testes). Vi na tela, em tamanho de celular e em português, 21 quizzes com as frases novas e os 10 das rodadas 71 a 73.
 - **Commit:** "Perguntas sem artigo errado antes do país".
+
+### Rodada 75 — Nome do quiz durante a partida
+- **O problema:** ao abrir um dos "Mais quizzes", a tela só tinha uma seta solta no topo. Não dava para saber qual quiz estava aberto.
+- **O que mudou:** a partida usa a mesma faixa azul das outras telas, com o nome do quiz e o botão de voltar.
+- **Repetições retiradas:** o título dobrado em "Ordem por população" e a segunda seta de voltar em "Bandeiras > Estados", que já tem cabeçalho e abas.
+- **Código:** o cabeçalho fica num só lugar, em vez de sete setas espalhadas.
+- **Arquivos:** `src/extras/Extras.tsx`, `src/App.tsx`, `src/perguntas/Perguntas.css`, os 19 arquivos de `src/i18n/`, `PROGRESS.md`.
+- **Verificação:** todas as etapas do `npm run check` passaram (55 arquivos, 294 testes). Vi cinco telas em tamanho de celular e uma em tela larga, e o voltar funcionou.
+- **Commit:** "Nome do quiz no cabeçalho durante a partida".

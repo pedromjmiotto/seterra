@@ -8,6 +8,10 @@
   margin: 0 auto;
 }
 
+.hero + .perg {
+  margin-top: 16px;
+}
+
 .perg-barra {
   display: flex;
   gap: 24px;
