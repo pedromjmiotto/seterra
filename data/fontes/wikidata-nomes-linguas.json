@@ -1,0 +1,342 @@
+{
+ "consultadoEm": "2026-12-22",
+ "linguas": {
+  "smi": {
+   "item": "Q56463",
+   "nomes": {
+    "pl": "języki lapońskie",
+    "es": "lenguas sami",
+    "hu": "számi nyelvek",
+    "nl": "Samisch",
+    "sv": "samiska",
+    "pt": "línguas sami",
+    "fr": "langues sames",
+    "it": "lingue sami",
+    "de": "samische Sprachen",
+    "id": "Sámi",
+    "en": "Sámi",
+    "ro": "limba sami",
+    "cs": "sámské jazyky",
+    "az": "Saam dili",
+    "uz": "Saam tili",
+    "ha": "Sami"
+   }
+  },
+  "kon": {
+   "item": "Q33702",
+   "nomes": {
+    "pl": "Język kongo",
+    "fr": "kikongo",
+    "es": "kikongo",
+    "yo": "Èdè Kóngò",
+    "it": "kongo",
+    "sw": "Kikoongo",
+    "de": "Kikongo",
+    "id": "Kongo",
+    "en": "Kongo",
+    "nl": "Kongo",
+    "sv": "kikongo",
+    "pt": "congo",
+    "cs": "konžština",
+    "az": "Konqo dili",
+    "hu": "kikongo",
+    "ro": "kongo"
+   }
+  },
+  "pov": {
+   "item": "Q33339",
+   "nomes": {
+    "pt": "crioulo da Guiné-Bissau",
+    "de": "Guineabissauisches Kreol",
+    "pl": "Język kreolski Gwinei-Bissau",
+    "fr": "créole de Guinée-Bissau",
+    "en": "Guinea-Bissau Creole",
+    "es": "Criollo de Guinea-Bisáu",
+    "it": "lingua creola della Guinea Bissau",
+    "sw": "Kicrioulo",
+    "ha": "Guinea-Bissau Creole"
+   }
+  },
+  "ber": {
+   "item": "Q25448",
+   "nomes": {
+    "pl": "języki berberyjskie",
+    "es": "lenguas bereberes",
+    "sw": "Tamazight",
+    "sv": "berberspråk",
+    "nl": "Berbertalen",
+    "pt": "Línguas berberes",
+    "az": "Bərbər dili",
+    "fr": "langues berbères",
+    "it": "berbero",
+    "de": "Berbersprachen",
+    "id": "rumpun bahasa Berber",
+    "en": "Berber",
+    "ro": "Limbi berbere",
+    "cs": "berberské jazyky",
+    "hu": "berber nyelvek",
+    "uz": "Barbar tili",
+    "ha": "Abzinanci"
+   }
+  },
+  "mey": {
+   "item": "Q56231",
+   "nomes": {
+    "pl": "Hassanija",
+    "fr": "hassanya",
+    "en": "Hassaniya Arabic",
+    "es": "hassanía",
+    "de": "Hassania",
+    "sv": "Hassaniyya",
+    "it": "hassaniyya",
+    "nl": "Hassaniya Arabic",
+    "id": "Bahasa Arab Hassaniya",
+    "pt": "Árabe hassani",
+    "ha": "Hassaniya Larabci"
+   }
+  },
+  "zdj": {
+   "item": "Q33077",
+   "nomes": {
+    "pl": "Język komoryjski",
+    "fr": "comorien",
+    "es": "comorense",
+    "yo": "Èdè Shíkọmọ",
+    "it": "comoriano",
+    "sw": "Shikomor",
+    "id": "bahasa Komoro",
+    "de": "Komorisch",
+    "sv": "Komoriska",
+    "pt": "Língua comoriana",
+    "en": "Comorian",
+    "nl": "Komorees",
+    "hu": "comorei",
+    "cs": "Komorština",
+    "ha": "Harsunan Comorian"
+   }
+  },
+  "hgm": {
+   "item": "Q13301",
+   "nomes": {
+    "en": "Khoekhoe",
+    "cs": "namaština",
+    "de": "Khoekhoegowab",
+    "es": "khoekhoe",
+    "id": "Bahasa Nama",
+    "it": "lingua nama",
+    "nl": "Nama",
+    "pl": "język nama",
+    "pt": "Língua nama",
+    "sv": "nama",
+    "fr": "khoekhoe",
+    "sw": "Kinama",
+    "hu": "nama",
+    "ha": "Harshen Khekhoe"
+   }
+  },
+  "kwn": {
+   "item": "Q36334",
+   "nomes": {
+    "sw": "Kikwangali",
+    "pt": "Kwangali",
+    "de": "RuKwangali",
+    "en": "Kwangali",
+    "es": "Idioma RuKwangali",
+    "nl": "Kwangali",
+    "fr": "kwangali",
+    "ha": "Harshen Kwangali",
+    "pl": "Język kwangali",
+    "sv": "kwangali"
+   }
+  },
+  "crs": {
+   "item": "Q34015",
+   "nomes": {
+    "pl": "Język kreolski seszelski",
+    "fr": "créole seychellois",
+    "es": "criollo seychelense",
+    "hu": "seychelle-i kreol",
+    "it": "creolo delle Seychelles",
+    "de": "Seychellenkreol",
+    "pt": "Crioulo de Seychelles",
+    "en": "Seychellois Creole",
+    "az": "Seyşel Kreol dili",
+    "nl": "Seychellencreools",
+    "cs": "Seychelská kreolština",
+    "id": "Kreol Seychelles",
+    "sw": "Krioli ya Ushelisheli",
+    "sv": "seychellisk kreol",
+    "ha": "Seychelles Creole"
+   }
+  },
+  "bwg": {
+   "item": "Q8826802",
+   "nomes": {
+    "en": "Barwe",
+    "sw": "Kibarwe",
+    "fr": "barwe",
+    "de": "Barwe"
+   }
+  },
+  "kck": {
+   "item": "Q33672",
+   "nomes": {
+    "sw": "Kikalanga",
+    "pl": "Język kalanga",
+    "fr": "kalanga",
+    "en": "Kalanga",
+    "sv": "Kalanga",
+    "it": "lingua kalanga",
+    "pt": "Língua calanga",
+    "nl": "Kalanga",
+    "id": "Bahasa Kalanga",
+    "de": "Kalanga",
+    "ha": "Harshen Kalanga",
+    "hu": "kalanga"
+   }
+  },
+  "khi": {
+   "item": "Q33614",
+   "nomes": {
+    "pl": "języki khoisan",
+    "fr": "langues khoïsan",
+    "es": "Lenguas joisanas",
+    "hu": "koiszan nyelvek",
+    "it": "lingue khoisan",
+    "de": "Khoisansprachen",
+    "sv": "Khoisanspråk",
+    "nl": "Khoisantalen",
+    "pt": "Línguas khoisan",
+    "en": "Khoisan",
+    "cs": "kojsanské jazyky",
+    "sw": "Lugha za Khoisan",
+    "ha": "Harsunan Khoisan",
+    "uz": "Koysan tillari"
+   }
+  },
+  "ndc": {
+   "item": "Q13311",
+   "nomes": {
+    "en": "Ndau",
+    "fr": "ndau",
+    "pt": "Língua ndau",
+    "sw": "Kindau",
+    "it": "lingua ndau",
+    "es": "Ndau",
+    "de": "Ndau"
+   }
+  },
+  "toi": {
+   "item": "Q34101",
+   "nomes": {
+    "sw": "Kitonga",
+    "pt": "Língua tonga",
+    "de": "ChiTonga",
+    "pl": "Język tonga",
+    "cs": "tongština",
+    "fr": "chitonga",
+    "en": "Tonga",
+    "sv": "Tonga",
+    "es": "chitonga",
+    "nl": "Chitonga",
+    "ha": "Harshen Tonga (Zambia da Zimbabwe)"
+   }
+  },
+  "zib": {
+   "item": "Q8072097",
+   "nomes": {
+    "en": "Zimbabwe Sign Language",
+    "fr": "langue des signes zimbabwéenne",
+    "pt": "Língua de Sinais do Zimbábue",
+    "de": "Simbabwische Gebärdensprache",
+    "ha": "Harsunan alamar Zimbabwe"
+   }
+  },
+  "bjz": {
+   "item": "Q1363055",
+   "nomes": {
+    "pt": "Crioulo belizenho",
+    "cs": "Belizská kreolština",
+    "pl": "Język kreolski Belize",
+    "en": "Belizean Creole",
+    "es": "criollo beliceño",
+    "fr": "créole bélizien",
+    "hu": "belize-i kreol",
+    "ha": "Creole na Belize",
+    "it": "Creolo beliziano"
+   }
+  },
+  "jam": {
+   "item": "Q35939",
+   "nomes": {
+    "pt": "patoá jamaicano",
+    "pl": "język jamajski",
+    "fr": "créole jamaïcain",
+    "en": "Jamaican Patois",
+    "es": "criollo jamaicano",
+    "hu": "jamaicai kreol",
+    "it": "lingua creola giamaicana",
+    "de": "Jamaikanisch-Kreolisch",
+    "cs": "Jamajský patois",
+    "nl": "Jamaicaans-Patois",
+    "sv": "patwa",
+    "id": "Patois Jamaika",
+    "ro": "Creola jamaicană",
+    "ha": "Jamaican Patois"
+   }
+  },
+  "hif": {
+   "item": "Q46728",
+   "nomes": {
+    "pl": "hindi fidżyjskie",
+    "es": "hindi de Fiyi",
+    "sw": "Fiji Hindi",
+    "sv": "fijiansk hindi",
+    "nl": "Fijisch-Hindoestani",
+    "pt": "Hindi fijiano",
+    "az": "Fici hind dili",
+    "fr": "hindi des Fidji",
+    "it": "hindi figiano",
+    "de": "Fidschi-Hindi",
+    "id": "Hindi Fiji",
+    "en": "Fiji Hindi",
+    "ro": "Fiji Hindi",
+    "cs": "fidžijská hindština"
+   }
+  },
+  "nzs": {
+   "item": "Q36239",
+   "nomes": {
+    "pt": "língua de sinais da Nova Zelândia",
+    "pl": "nowozelandzki język migowy",
+    "fr": "langue des signes néo-zélandaise",
+    "en": "New Zealand Sign Language",
+    "it": "lingua dei segni neozelandese",
+    "de": "neuseeländische Gebärdensprache",
+    "sv": "nyzeeländskt teckenspråk",
+    "es": "lengua de señas neozelandesa",
+    "nl": "Nieuw-Zeelandse Gebarentaal",
+    "id": "Bahasa Isyarat Selandia Baru"
+   }
+  },
+  "hmo": {
+   "item": "Q33617",
+   "nomes": {
+    "pl": "Hiri motu",
+    "fr": "hiri motou",
+    "es": "Hiri motu",
+    "hu": "hiri motu",
+    "it": "hiri motu",
+    "de": "Hiri Motu",
+    "id": "Bahasa Hiri Motu",
+    "sv": "hiri motu",
+    "nl": "Hiri Motu",
+    "pt": "Língua hiri motu",
+    "en": "Hiri Motu",
+    "ro": "Hiri motu",
+    "cs": "Hiri motu",
+    "az": "Hiri-motu dili"
+   }
+  }
+ }
+}

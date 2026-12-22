@@ -990,3 +990,10 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/build-paises-idiomas.mjs`, `scripts/dados/build-fichas.mjs`, `src/data/paisesIdiomas.json`, `src/data/fichasPaises.json`, `src/extras/Extras.tsx`, `src/extras/lugares.test.ts`, `DATA_SOURCES.md`.
 - **Verificação:** na ficha, só Áustria e Suíça mudaram, e vi as duas no navegador. Todas as etapas do `npm run check` passaram (318 testes). Alguns idiomas raros ainda aparecem em inglês na ficha, como "Belizean Creole".
 - **Commit:** "Alemão da Áustria e da Suíça".
+
+### Rodada 116 — Nomes dos idiomas na ficha de estudo
+- **O que mudou:** a ficha de estudo mostra traduzidos os idiomas que saíam em inglês, como "herero", "língua comoriana" e "crioulo belizenho". Os nomes agora ficam num arquivo do jogo.
+- **Por quê:** o jogo pedia os nomes ao navegador, que não traz os idiomas menos comuns.
+- **Arquivos:** `scripts/dados/build-nomes-linguas.mjs` (novo), `data/fontes/wikidata-nomes-linguas.json` (novo), `src/data/nomesLinguas.json` (novo, 43 KB), `src/estudo/Estudo.tsx`, `src/extras/lugares.test.ts`, `DATA_SOURCES.md`.
+- **Verificação:** vi a ficha da Namíbia, com nove idiomas, no navegador. Teste novo confere que todo idioma da ficha tem nome em português; só o barwe, do Zimbábue, não tem na fonte e fica em inglês. Todas as etapas do `npm run check` passaram (320 testes). Em outros idiomas do jogo, 21 dos 138 nomes ainda faltam em pelo menos um, e lá aparece o inglês.
+- **Commit:** "Nomes dos idiomas na ficha de estudo".

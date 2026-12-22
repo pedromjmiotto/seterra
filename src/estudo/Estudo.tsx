@@ -14,6 +14,7 @@ const CARTOES = CARTOES_JSON as Record<string, { en: string; nativo: string; moe
 import { CONTINENTES_ESTUDO, SUBREGIOES_ESTUDO, type ItemEstudo, type SubEstudo } from '../data/study'
 import './Estudo.css'
 import FICHAS_JSON from '../data/fichasPaises.json'
+import NOMES_LINGUAS_JSON from '../data/nomesLinguas.json'
 import DISPUTAS from '../data/disputas.json'
 import SIMBOLOS_JSON from '../data/simbolosPaises.json'
 import { useEsc } from '../components/useEsc'
@@ -173,6 +174,8 @@ interface DadosFicha {
   vizinhos: string[]
   pontoMaisAlto?: { alt: number; pt: string; en: string; es: string }
 }
+// Em arquivo porque o navegador não traz os nomes dos idiomas menos comuns.
+const NOMES_LINGUAS = NOMES_LINGUAS_JSON as Record<string, object>
 const FICHAS = FICHAS_JSON as unknown as Record<string, DadosFicha>
 
 type Nomes = Record<'pt' | 'en' | 'es', string>
@@ -190,11 +193,10 @@ function curiosidadeDe(e: ItemEstudo): string {
 function Numeros({ alpha2 }: { alpha2: string }) {
   const f = FICHAS[alpha2]
   if (!f) return null
-  const lingua = new Intl.DisplayNames([IDIOMA], { type: 'language', fallback: 'none' })
   const linhas: [string, string][] = [
     [TEXTOS.populacao, f.populacao?.toLocaleString(IDIOMA) ?? ''],
     [TEXTOS.area, f.area ? `${f.area.toLocaleString(IDIOMA)} km²` : ''],
-    [TEXTOS.idiomas, f.idiomas.map(([codigo, ingles]) => lingua.of(codigo) ?? ingles).join(', ')],
+    [TEXTOS.idiomas, f.idiomas.map(([codigo, ingles]) => textoDe(NOMES_LINGUAS[codigo] ?? {}) || ingles).join(', ')],
     [TEXTOS.vizinhos, f.vizinhos.map(nomeDe).join(', ')],
     [TEXTOS.animalSimbolo, (SIMBOLOS[alpha2]?.animal ? textoDe(SIMBOLOS[alpha2].animal) : '')],
     [TEXTOS.pratoTipico, SIMBOLOS[alpha2]?.pratos?.map((p) => textoDe(p)).join(', ') ?? ''],

@@ -53,7 +53,15 @@ describe('dados de países dos quizzes 224 a 231', () => {
 import { montar } from './Extras'
 import IDIOMAS_PAISES from '../data/paisesIdiomas.json'
 
+import FICHAS from '../data/fichasPaises.json'
+import NOMES_LINGUAS from '../data/nomesLinguas.json'
+
 describe('fronteiras e idiomas (countries.json)', () => {
+  it('todo idioma da ficha tem nome em português', () => {
+    const semNome = Object.values(FICHAS).flatMap((f) => (f.idiomas as string[][]).map(([c]) => c)).filter((c) => !(NOMES_LINGUAS as Record<string, { pt?: string }>)[c]?.pt)
+    // Barwe (Zimbábue) não tem nome em português na Wikidata: usa o inglês.
+    expect(semNome).toEqual(['bwg'])
+  })
   it('cada país tem contagem de fronteiras e lista de idiomas', () => {
     expect(IDIOMAS_PAISES.length).toBeGreaterThan(200)
     expect(IDIOMAS_PAISES.every((p) => p.fronteiras >= 0 && Array.isArray(p.idiomas))).toBe(true)

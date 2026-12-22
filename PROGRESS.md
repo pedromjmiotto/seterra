@@ -542,3 +542,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Quiz de moedas só com países de moeda única; moedas conferidas com a Wikidata. Países sem saída para o mar conferidos com o mapa, sem erros.
 - Idiomas oficiais cruzados com a Wikidata: nos quizzes de idioma, só conta o que as duas fontes confirmam.
 - Alemão da Áustria e da Suíça corrigido na ficha de estudo e nos quizzes de idioma; Áustria e Grécia voltam a ter idioma confirmado.
+- Idiomas da ficha de estudo com nome traduzido em arquivo (CLDR e Wikidata), sem depender do navegador.
