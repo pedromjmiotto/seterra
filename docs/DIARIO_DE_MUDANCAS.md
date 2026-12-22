@@ -339,3 +339,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/extras/Extras.tsx`, `src/i18n/*.ts` (19), `DATA_SOURCES.md`, `PROGRESS.md`.
 - **Verificação:** `npm run check` passou (46 arquivos, 255 testes); o teste geral de rodadas já cobre o quiz novo. Vi uma rodada montada: 10 perguntas, opções coerentes. Não vi na tela.
 - **Commit:** "Novo quiz: domínio de internet do país".
+
+### Rodada 44 — Quiz novo: código telefônico do país
+- **O que mudou:** novo quiz "Código telefônico" (Mais quizzes > Países e governo): "Qual é o código telefônico de X?" com quatro códigos (+55, +31...). Usa o campo `idd` de `countries.json`, fonte já registrada. País com um só sufixo mostra raiz + sufixo (Jamaica +1876); com vários, só a raiz (EUA e Canadá +1, Rússia +7). Países que dividem o mesmo código nunca aparecem juntos nas opções.
+- **Por quê:** aumentar o número de quizzes só com dados de fonte aberta já no projeto. Passa de 63 para 64 tipos.
+- **Textos:** título e pergunta nos 19 idiomas, escritos por mim; precisam de revisão nativa.
+- **Arquivos:** `src/extras/Extras.tsx`, `src/i18n/*.ts` (19), `DATA_SOURCES.md`, `PROGRESS.md`.
+- **Verificação:** `npm run check` passou (46 arquivos, 255 testes); o teste geral de rodadas cobre o quiz. Não vi na tela.
+- **Commit:** "Novo quiz: código telefônico do país".
