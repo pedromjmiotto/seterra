@@ -784,3 +784,13 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/build-nomes-ptbr.mjs`, `src/data/capitaisEstados.json`, `src/data/estadosAmerica.test.ts`, `DATA_SOURCES.md`.
 - **Verificação:** todas as etapas do `npm run check` passaram (59 arquivos, 310 testes). Li a lista das mudanças. Não abri no navegador, porque só mudaram dados.
 - **Commit:** "Capitais de estados sem o tipo do município".
+
+### Rodada 94 — Nomes de estados sem tipo misturado
+- **O que mudou:** 127 nomes de estados limpos, somando os idiomas. "Prefeitura de Boffa" virou "Boffa", como os vizinhos dela na Guiné; "Absheron Economic Region" virou "Absheron"; "Bicol (Region V)" virou "Bicol".
+- **Nomes em inglês no português:** "Kiev City" virou "Cidade de Kiev", "Lima Province" virou "Província de Lima" e "Neutral Zone" virou "Zona Neutra".
+- **Digitar:** o estado vale sem o tipo no começo: "Astracã" para "Oblast de Astracã". Se o nome curto já for de outro estado, não vale: "Kiev" continua sendo a região, e a cidade é "Cidade de Kiev".
+- **Por quê:** no mesmo país, uns nomes tinham o tipo e outros não, e quem digitava só o nome perdia o ponto.
+- **Arquivos:** `scripts/dados/build-nomes-ptbr.mjs`, `src/data/estadosAmericaNomes.json`, `src/game/dominio.ts`, `src/game/dominio.test.ts`, `DATA_SOURCES.md`.
+- **Verificação:** todas as etapas do `npm run check` passaram (59 arquivos, 310 testes). Li a lista das mudanças em português, inglês e espanhol. No navegador, testei Rússia, Ucrânia e Filipinas no modo Digitar.
+- **Ficou de fora:** as regiões das Filipinas continuam em inglês no português ("Central Luzon"), porque a fonte não traz a tradução.
+- **Commit:** "Nomes de estados sem o tipo misturado".

@@ -104,7 +104,8 @@ export function aliasesCidades(itens: { id: string; nome: string }[]): Record<st
 }
 
 // Modo digitar: aceita a unidade sem o tipo ("Santa Maria" para "Santa Maria Parish"), se não ficar ambíguo.
-const TIPO = /\s+(Parish|Province|District|Governorate|Region|County|Department|Oblast|Kray|Prefecture|Division|Municipality)$/i
+// No começo também: "Astracã" para "Oblast de Astracã", "Muharraq" para "Província de Muharraq".
+const TIPO = /\s+(Parish|Province|District|Governorate|Region|County|Department|Oblast|Kray|Krai|Prefecture|Division|Municipality|Voivodeship|Canton|Atoll)$|^(Oblast|Voblast|Krai|Província|Provincia|Região|Región|Divisão|Prefeitura|Distrito|Emirado|Emirate|Voivodato|Voivodia|Cidade|Ciudad|City|República|Governadoria) (d[aeo]s? |del |of )/i
 // 'ingles': vale junto com o do idioma ("Kharkiv" para "Carcóvia"), com a mesma regra.
 export function aliasesSemTipo(itens: { id: string; nome: string; ingles?: string }[]): Record<string, string> {
   const curtos = itens.flatMap((i) => {

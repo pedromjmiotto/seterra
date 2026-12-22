@@ -36,6 +36,8 @@ describe('aliasesSemTipo', () => {
   it('aceita sem o tipo só quando não fica ambíguo', () => {
     const itens = [{ id: 'a', nome: 'Santa Maria Parish' }, { id: 'b', nome: 'Centro' }, { id: 'c', nome: 'Centro Province' }]
     expect(aliasesSemTipo(itens)).toEqual({ 'Santa Maria': 'a' })
+    // O tipo no começo também; e "Kiev" continua sendo só da região.
+    expect(aliasesSemTipo([{ id: 'r', nome: 'Oblast de Astracã' }, { id: 'k', nome: 'Kiev' }, { id: 'c', nome: 'Cidade de Kiev' }])).toEqual({ 'Astracã': 'r' })
   })
 })
 

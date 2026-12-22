@@ -14,6 +14,7 @@ const ACEITOS = new Set([
 ])
 // Estados fora da lista de sedes, com forma de Portugal no app: Grande e Pequena Polônia e Boêmia Central.
 const TAMBEM = ['Q54187', 'Q54159', 'Q188399']
+const IDIOMAS = ['pt', 'en', 'es', 'fr', 'de', 'it', 'nl', 'pl', 'ro', 'cs', 'sv', 'hu', 'id', 'sw', 'ha', 'yo', 'az', 'uz', 'fil']
 const lerJson = (c) => JSON.parse(readFileSync(c, 'utf8'))
 const ne = new Map(lerJson('data/fontes/ne_10m_admin_1_states_provinces.geojson').features.flatMap((f) => [[f.properties.adm1_code, f.properties], ...(f.properties.fips ? [[f.properties.fips, f.properties]] : [])]))
 const sedes = lerJson('data/fontes/wikidata-idiomas-p36.json')
@@ -80,5 +81,27 @@ Object.assign(capitais['CYP-3464'], { pt: 'Nicósia' })
 Object.assign(capitais['TGO-90'], { en: 'Dapaong' })
 Object.assign(capitais['TWN-1165'], { pt: 'Miaoli' })
 Object.assign(capitais['LAO-3282'], { pt: capitais['LAO-3282'].en })
+// Estados: num país em que os outros não levam o tipo, um não pode levar ("Prefeitura de Boffa" ao lado de "Beyla"). [países, idiomas, o que sai].
+const TIPO_ESTADO = [
+  [['GIN'], ['pt'], /^(Prefeitura|Preeitura) de /],
+  [['GIN'], ['es'], /^Ayuntamiento (del )?/],
+  [['POL'], ['pt'], /^Voivodia de /],
+  [['POL'], ['es'], /^Voivodato de /],
+  [['ARE'], ['pt'], /^Emirado /],
+  [['ARE'], ['en'], /^Emirate of /],
+  [['JOR'], ['pt'], /^Governadoria /],
+  [['OMN'], ['pt'], /^Província de /],
+  [['BIH'], ['pt'], / (Canton|kanton)$/],
+  [['MDV'], ['pt'], /^Atol | Atoll$/],
+  [['AZ'], IDIOMAS, / (Economic Region|Autonomous Republic)$/],
+  [['PH'], IDIOMAS, / \(Region [IVX]+(-[AB])?\)$/],
+]
+for (const [id, nomes] of Object.entries(estados)) for (const [paises, idiomas, tipo] of TIPO_ESTADO) if (paises.includes(id.split('-')[0])) for (const l of idiomas) if (nomes[l]) nomes[l] = nomes[l].replace(tipo, '')
+// Cidade com o mesmo nome do estado ao lado (Kiev, Minsk, Almaty...): o tipo fica, em português. A fonte só trazia o inglês.
+const EM_PT = {
+  'UKR-4826': 'Cidade de Kiev', 'BLR-4825': 'Cidade de Minsk', 'KAZ-4829': 'Cidade de Almaty', 'TWN-1171': 'Cidade de Chiayi', 'TWN-1161': 'Cidade de Hsinchu', 'MUS-5190': 'Cidade de Port Louis',
+  'LAO-3283': 'Prefeitura de Vientiane', 'PER-587': 'Província de Lima', 'BHS-5010': 'Freeport', 'AE-R-Neutral Zone': 'Zona Neutra',
+}
+for (const [id, pt] of Object.entries(EM_PT)) estados[id].pt = pt
 writeFileSync('src/data/estadosAmericaNomes.json', JSON.stringify(estados) + '\n')
 writeFileSync('src/data/capitaisEstados.json', JSON.stringify(capitais, null, 2) + '\n')
