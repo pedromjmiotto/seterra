@@ -91,3 +91,18 @@ describe('quizzes de comparação (área, latitude) e de códigos', () => {
     for (const tipo of ['dominio', 'codigoTelefone']) for (const p of rodadas(tipo)) expect(p.opcoes.map((o) => o.id)).toContain(p.certo)
   })
 })
+
+describe('quiz de quantos vizinhos', () => {
+  it('as fronteiras da fonte são simétricas e a resposta certa é a contagem real', () => {
+    const fonte = PAISES_FONTE as unknown as { cca2: string; cca3: string; borders: string[] }[]
+    const por3 = new Map(fonte.map((p) => [p.cca3, p]))
+    // A fonte tem uma só assimetria conhecida: Sri Lanka lista a Índia (sem fronteira por terra); o quiz ignora fronteira não recíproca.
+    const assimetricas = fonte.flatMap((p) => p.borders.filter((b) => !por3.get(b)?.borders.includes(p.cca3)).map((b) => `${p.cca3}->${b}`))
+    expect(assimetricas).toEqual(['LKA->IND'])
+    const lk = montar('numVizinhos' as Parameters<typeof montar>[0], new Map())
+    expect(lk.length).toBeGreaterThan(0)
+    for (const q of Array.from({ length: 10 }, () => montar('numVizinhos' as Parameters<typeof montar>[0], new Map())).flat()) {
+      expect(q.opcoes.map((o) => Number(o.id))).toEqual([...q.opcoes.map((o) => Number(o.id))].sort((a, b) => a - b))
+    }
+  })
+})

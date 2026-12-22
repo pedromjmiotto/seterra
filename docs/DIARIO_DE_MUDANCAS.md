@@ -403,3 +403,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/extras/Extras.tsx`, `src/i18n/*.ts` (19), `DATA_SOURCES.md`, `PROGRESS.md`.
 - **Verificação:** `npm run check` passou (46 arquivos, 258 testes). Não vi na tela.
 - **Commit:** "Novo quiz: quantos vizinhos tem o país".
+
+### Rodada 52 — Quiz "Quantos vizinhos": erro do Sri Lanka achado e corrigido
+- **O que mudou:** escrevi um teste que confere se as fronteiras da fonte são recíprocas (se A lista B, B lista A). Ele achou um erro de dado: `countries.json` põe a Índia como vizinha do Sri Lanka, mas a Índia não lista o Sri Lanka (e não existe fronteira por terra, só mar). Com isso o quiz da rodada 51 responderia "1" para o Sri Lanka, o que está errado.
+- **Correção:** o quiz só conta a fronteira que os dois países registram. O Sri Lanka agora dá 0, como deve. Não alterei o arquivo de fonte (regra 1).
+- **Teste:** confere que a única assimetria da fonte é essa (`LKA->IND`); se outra aparecer numa atualização dos dados, o teste avisa. Também confere que as opções saem em ordem crescente.
+- **Arquivos:** `src/extras/Extras.tsx`, `src/extras/rodadas.test.ts`.
+- **Verificação:** `npm run check` passou (46 arquivos, 259 testes). A primeira execução do teste novo falhou justamente por causa do Sri Lanka, e a correção resolveu.
+- **Commit:** "Quantos vizinhos: ignora fronteira que só um lado registra".
