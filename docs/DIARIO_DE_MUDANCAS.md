@@ -880,3 +880,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/i18n/*.ts`, `src/i18n/titulos.test.ts`.
 - **Verificação:** comparei os 19 dicionários por programa e não achei outro texto no idioma errado. Todas as etapas do `npm run check` passaram (59 arquivos, 314 testes), com um teste novo: todo nome de quiz tem quiz, e todo quiz tem nome. Não abri a tela de Ajuda no navegador.
 - **Commit:** "Textos antigos removidos dos idiomas".
+
+### Rodada 103 — Cores do mapa explicadas
+- **O que mudou:**
+  - A Ajuda ganhou o item "Legenda de cores": branco, acertou de primeira; amarelo, acertou depois de errar; vermelho, não acertou. Vale nos 19 idiomas.
+  - No fim do modo Clicar, cada item da lista "Itens com erro" tem uma bolinha com a mesma cor que ele tem no mapa.
+- **Por quê:** o jogo usava as três cores sem explicar em lugar nenhum.
+- **Arquivos:** `src/i18n/*.ts`, `src/game/ClickGame.tsx`, `src/game/ClickGame.css`.
+- **Verificação:** todas as etapas do `npm run check` passaram (59 arquivos, 314 testes). No navegador, em 375x812, joguei com erros e vi o resumo e a Ajuda em português. As frases nos outros 18 idiomas são tradução minha e pedem revisão de falantes nativos. Com as cores para daltonismo, o vermelho do mapa é um laranja escuro, e o texto continua dizendo "vermelho".
+- **Commit:** "Cores do mapa explicadas".

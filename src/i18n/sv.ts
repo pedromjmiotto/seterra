@@ -166,6 +166,7 @@ export const sv = {
       { titulo: 'Träningsläge', texto: 'Quiz där du klickar eller skriver på kartan. Välj quiz och läge; rätt svar ger poäng.' },
       { titulo: 'Nedräkning', texto: 'Låses upp när du har klarat ett quiz. Vinnare är den som slår sitt eget tidsrekord.' },
       { titulo: 'Poäng', texto: 'Varje rätt svar är värt 10 poäng. Läget med gränser minskar värdet på svaret.' },
+      { titulo: 'Färgförklaring', texto: 'Vitt: rätt på första försöket. Gult: rätt efter ett fel. Rött: inte rätt besvarat.' },
       { titulo: 'Extra quiz', texto: 'Grannar, största, namnge på kartan, ordning efter befolkning, rutter, huvudstäder, flaggor, vulkaner och fler.' },
       { titulo: 'Karta', texto: 'Nyp för att zooma och dra för att flytta. Med tangentbord: piltangenterna och Enter.' },
       { titulo: 'Framsteg och rekord', texto: 'Sparas på den här enheten. I inställningarna kan du radera uppgifterna.' },

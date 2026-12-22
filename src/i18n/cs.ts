@@ -166,6 +166,7 @@ export const cs = {
       { titulo: 'Režim procvičování', texto: 'Kvízy klikání nebo psaní na mapě. Vyberte kvíz a režim; správné odpovědi přinášejí body.' },
       { titulo: 'Odpočet', texto: 'Odemkne se po dokončení kvízu. Vyhrává ten, kdo překoná svůj časový rekord.' },
       { titulo: 'Body', texto: 'Každá správná odpověď má hodnotu 10 bodů. Režim s hranicemi hodnotu odpovědi snižuje.' },
+      { titulo: 'Legenda barev', texto: 'Bílá: správně napoprvé. Žlutá: správně po chybě. Červená: bez správné odpovědi.' },
       { titulo: 'Další kvízy', texto: 'Sousedé, větší, pojmenujte na mapě, pořadí podle počtu obyvatel, trasy, hlavní města, vlajky, sopky a další.' },
       { titulo: 'Mapa', texto: 'Stiskněte prsty pro přiblížení a táhněte pro posun. Na klávesnici šipky a Enter.' },
       { titulo: 'Pokrok a rekordy', texto: 'Ukládají se na tomto zařízení. V nastavení můžete data smazat.' },

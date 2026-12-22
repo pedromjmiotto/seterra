@@ -166,6 +166,7 @@ export const id = {
       { titulo: 'Mode latihan', texto: 'Kuis klik atau ketik di peta. Pilih kuis dan mode; jawaban benar memberi poin.' },
       { titulo: 'Hitung mundur', texto: 'Terbuka setelah Anda menyelesaikan sebuah kuis. Pemenangnya adalah yang memecahkan rekor waktunya sendiri.' },
       { titulo: 'Poin', texto: 'Setiap jawaban benar bernilai 10 poin. Mode dengan batas mengurangi nilai jawaban.' },
+      { titulo: 'Keterangan warna', texto: 'Putih: benar pada percobaan pertama. Kuning: benar setelah salah. Merah: tidak terjawab dengan benar.' },
       { titulo: 'Kuis tambahan', texto: 'Tetangga, yang lebih besar, sebutkan di peta, urutan berdasarkan penduduk, rute, ibu kota, bendera, gunung berapi, dan lainnya.' },
       { titulo: 'Peta', texto: 'Cubit untuk memperbesar dan seret untuk memindahkan. Dengan keyboard: tombol panah dan Enter.' },
       { titulo: 'Kemajuan dan rekor', texto: 'Disimpan di perangkat ini. Di pengaturan, Anda dapat menghapus data.' },

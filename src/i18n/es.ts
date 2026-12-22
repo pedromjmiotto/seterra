@@ -166,6 +166,7 @@ export const es: Textos = {
       { titulo: "Modo entrenamiento", texto: "Quizzes de clic o escritura sobre el mapa. Elige el quiz y el modo; los aciertos suman puntos." },
       { titulo: "Cuenta regresiva", texto: "Se desbloquea al completar un quiz. Ganas si superas tu propio mejor tiempo." },
       { titulo: "Puntuación", texto: "Cada acierto vale 10 puntos. El modo con fronteras reduce su valor." },
+      { titulo: 'Leyenda de colores', texto: 'Blanco: acierto a la primera. Amarillo: acierto después de un error. Rojo: sin acertar.' },
       { titulo: "Quizzes extra", texto: "Vecinos, el mayor, nombrar en el mapa, orden por población, rutas, capitales, banderas, volcanes y más." },
       { titulo: "Mapa", texto: "Pellizca para ampliar y arrastra para mover. Con teclado, usa las flechas y Enter." },
       { titulo: "Progreso y récords", texto: "Se guardan en este dispositivo. En Configuración puedes borrar los datos." },

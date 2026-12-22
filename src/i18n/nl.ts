@@ -178,6 +178,7 @@ export const nl = {
       { titulo: 'Oefenmodus', texto: 'Quizzen om te klikken of te typen op de kaart. Kies de quiz en de modus; goede antwoorden leveren punten op.' },
       { titulo: 'Aftellen', texto: 'Wordt vrijgespeeld nadat je een quiz hebt afgerond. Wie het eigen tijdrecord verbetert, wint.' },
       { titulo: 'Score', texto: 'Elk goed antwoord is 10 punten waard. De modus met grenzen verlaagt de waarde.' },
+      { titulo: 'Kleurenlegenda', texto: 'Wit: in één keer goed. Geel: goed na een fout. Rood: niet goed beantwoord.' },
       { titulo: 'Extra quizzen', texto: 'Buren, grootste, benoemen op de kaart, volgorde op bevolking, routes, hoofdsteden, vlaggen, vulkanen en meer.' },
       { titulo: 'Kaart', texto: 'Knijp om in te zoomen en sleep om te verplaatsen. Met het toetsenbord: pijltjes en Enter.' },
       { titulo: 'Voortgang en records', texto: 'Ze worden op dit apparaat opgeslagen. In de instellingen kun je de gegevens wissen.' },

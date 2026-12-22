@@ -166,6 +166,7 @@ export const ro = {
       { titulo: 'Mod de antrenament', texto: 'Quizuri de click sau de scriere pe hartă. Alege quizul și modul; răspunsurile corecte aduc puncte.' },
       { titulo: 'Numărătoare inversă', texto: 'Se deblochează după ce termini un quiz. Câștigă cine își bate propriul record de timp.' },
       { titulo: 'Punctaj', texto: 'Fiecare răspuns corect valorează 10 puncte. Modul cu granițe scade valoarea răspunsului.' },
+      { titulo: 'Legenda culorilor', texto: 'Alb: corect din prima. Galben: corect după o greșeală. Roșu: fără răspuns corect.' },
       { titulo: 'Quizuri extra', texto: 'Vecini, cel mai mare, denumește pe hartă, ordine după populație, trasee, capitale, steaguri, vulcani și altele.' },
       { titulo: 'Harta', texto: 'Strânge cu două degete ca să mărești și trage ca să miști. Cu tastatura: săgeți și Enter.' },
       { titulo: 'Progres și recorduri', texto: 'Se salvează pe acest dispozitiv. În setări poți șterge datele.' },

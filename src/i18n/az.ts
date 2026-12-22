@@ -166,6 +166,7 @@ export const az = {
       { titulo: 'Məşq rejimi', texto: 'Xəritədə klik və ya yazı ilə viktorinalar. Viktorina və rejim seçin; düzgün cavablar xal verir.' },
       { titulo: 'Geri sayım', texto: 'Bir viktorinanı tamamladıqdan sonra açılır. Öz vaxt rekordunu qıran qalib olur.' },
       { titulo: 'Xallar', texto: 'Hər düzgün cavab 10 xal dəyərindədir. Sərhədli rejim cavabın dəyərini azaldır.' },
+      { titulo: 'Rəng açıqlaması', texto: 'Ağ: ilk cəhddə düzgün. Sarı: səhvdən sonra düzgün. Qırmızı: düzgün cavab verilməyib.' },
       { titulo: 'Əlavə viktorinalar', texto: 'Qonşular, hansı böyükdür, xəritədə adlandırın, əhali sayına görə sıralama, marşrutlar, paytaxtlar, bayraqlar, vulkanlar və digərləri.' },
       { titulo: 'Xəritə', texto: 'Yaxınlaşdırmaq üçün barmaqlarla sıxın, hərəkət üçün sürüşdürün. Klaviatura ilə: ox düymələri və Enter.' },
       { titulo: 'İrəliləyiş və rekordlar', texto: 'Bu cihazda saxlanılır. Ayarlarda məlumatları silə bilərsiniz.' },

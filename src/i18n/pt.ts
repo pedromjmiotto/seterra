@@ -171,6 +171,7 @@ export const pt = {
       { titulo: "Modo treino", texto: "Quizzes de clicar ou digitar sobre o mapa. Escolha o quiz e o modo; acertos somam pontos." },
       { titulo: "Contagem regressiva", texto: "Libera depois de você completar um quiz. Vence quem bate o próprio recorde de tempo." },
       { titulo: "Pontuação", texto: "Cada acerto vale 10 pontos. O modo com fronteiras reduz o valor do acerto." },
+      { titulo: 'Legenda de cores', texto: 'Branco: acertou de primeira. Amarelo: acertou depois de errar. Vermelho: não acertou.' },
       { titulo: "Quizzes extras", texto: "Vizinhos, maior, nomear no mapa, ordem por população, rotas, capitais, bandeiras, vulcões e outros." },
       { titulo: "Mapa", texto: "Pinça para ampliar e arrastar para mover. Com teclado, use as setas e Enter." },
       { titulo: "Progresso e recordes", texto: "Ficam salvos neste aparelho. Em Configurações você pode apagar os dados." },

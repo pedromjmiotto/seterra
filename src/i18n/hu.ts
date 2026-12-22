@@ -166,6 +166,7 @@ export const hu = {
       { titulo: 'Gyakorló mód', texto: 'Kattintós vagy gépelős kvízek a térképen. Válassz kvízt és módot; a helyes válaszok pontot érnek.' },
       { titulo: 'Visszaszámlálás', texto: 'Egy kvíz befejezése után oldódik fel. Az nyer, aki megdönti a saját időrekordját.' },
       { titulo: 'Pontszám', texto: 'Minden helyes válasz 10 pontot ér. A határos mód csökkenti a válasz értékét.' },
+      { titulo: 'Színmagyarázat', texto: 'Fehér: elsőre helyes. Sárga: hiba után helyes. Piros: nem lett helyes.' },
       { titulo: 'Extra kvízek', texto: 'Szomszédok, a nagyobb, nevezd meg a térképen, sorrend lakosság szerint, útvonalak, fővárosok, zászlók, vulkánok és más kvízek.' },
       { titulo: 'Térkép', texto: 'Csippentéssel nagyíts, húzással mozgasd. Billentyűzettel: nyilak és Enter.' },
       { titulo: 'Haladás és rekordok', texto: 'Ezen az eszközön mentődnek. A beállításokban törölheted az adatokat.' },

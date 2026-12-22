@@ -166,6 +166,7 @@ export const fil = {
       { titulo: 'Mode ng pagsasanay', texto: 'Mga quiz na mag-click o mag-type sa mapa. Pumili ng quiz at mode; ang mga tamang sagot ay may puntos.' },
       { titulo: 'Countdown', texto: 'Nabubuksan pagkatapos mong matapos ang isang quiz. Ang nanalo ay ang nakatalo sa sarili nilang oras.' },
       { titulo: 'Puntos', texto: 'Bawat tamang sagot ay 10 puntos. Ang mode na may hangganan ay nagpapababa ng halaga ng sagot.' },
+      { titulo: 'Paliwanag ng kulay', texto: 'Puti: tama sa unang subok. Dilaw: tama pagkatapos magkamali. Pula: hindi nasagot nang tama.' },
       { titulo: 'Karagdagang quiz', texto: 'Mga kapitbahay, alin ang mas malaki, pangalanan sa mapa, pagkakasunod-sunod ayon sa populasyon, mga ruta, kabisera, watawat, bulkan at iba pa.' },
       { titulo: 'Mapa', texto: 'Kurutin para mag-zoom at i-drag para gumalaw. Sa keyboard: mga arrow key at Enter.' },
       { titulo: 'Progreso at rekord', texto: 'Naka-save ang mga ito sa device na ito. Sa mga setting, maaari mong burahin ang datos.' },

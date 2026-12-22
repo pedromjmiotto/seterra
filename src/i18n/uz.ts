@@ -166,6 +166,7 @@ export const uz = {
       { titulo: 'Mashq rejimi', texto: 'Xaritada bosish yoki yozish orqali viktorinalar. Viktorina va rejimni tanlang; to‘g‘ri javoblar ball beradi.' },
       { titulo: 'Teskari hisob', texto: 'Viktorinani tugatgandan keyin ochiladi. O‘zining vaqt rekordini yangilagan g‘olib bo‘ladi.' },
       { titulo: 'Ballar', texto: 'Har bir to‘g‘ri javob 10 ball. Chegarali rejimda javob qiymati kamayadi.' },
+      { titulo: 'Rang izohi', texto: 'Oq: birinchi urinishda to‘g‘ri. Sariq: xatodan keyin to‘g‘ri. Qizil: to‘g‘ri javob berilmagan.' },
       { titulo: 'Qo‘shimcha viktorinalar', texto: 'Qo‘shnilar, qaysi biri kattaroq, xaritada nomlang, aholi soni bo‘yicha tartib, yo‘nalishlar, poytaxtlar, bayroqlar, vulqonlar va boshqalar.' },
       { titulo: 'Xarita', texto: 'Yaqinlashtirish uchun barmoqlar bilan qising, siljitish uchun suring. Klaviatura: strelka tugmalari va Enter.' },
       { titulo: 'Taraqqiyot va rekordlar', texto: 'Ular bu qurilmada saqlanadi. Sozlamalarda ma’lumotlarni o‘chirishingiz mumkin.' },

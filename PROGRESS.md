@@ -529,3 +529,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Digitar no celular: o mapa usa todo o espaço acima do campo (antes, 42% da altura); ao desistir, encolhe para caber acima da lista de faltantes.
 - Digitar capitais de estados: o campo diz "Capitais dos estados"; Compartilhar dos quizzes de estados, capitais e cidades leva o título.
 - Ajuda em inglês e espanhol sem as dicas que saíram do jogo; textos sem uso removidos dos 19 idiomas, com teste que liga cada nome de quiz a um quiz.
+- Cores do mapa explicadas: item "Legenda de cores" na Ajuda (19 idiomas) e bolinha com a cor do mapa em cada item com erro no fim do jogo.

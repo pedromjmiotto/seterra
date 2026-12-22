@@ -166,6 +166,7 @@ export const ha = {
       { titulo: 'Yanayin horo', texto: 'Tambayoyin dannawa ko rubutu a taswira. Zaɓi tambayoyi da yanayi; amsoshi daidai suna samun maki.' },
       { titulo: 'Ƙidaya baya', texto: 'Yana buɗewa bayan ka gama tambayoyi. Wanda ya fi karya rikodin lokacinsa shi ne ya ci.' },
       { titulo: 'Maki', texto: 'Kowace amsa daidai tana da darajar maki 10. Yanayin da ke da iyakoki yana rage darajar amsa.' },
+      { titulo: 'Bayanin launuka', texto: 'Fari: daidai a gwajin farko. Rawaya: daidai bayan kuskure. Ja: ba a amsa daidai ba.' },
       { titulo: 'Ƙarin tambayoyi', texto: 'Maƙwabta, wanda ya fi girma, sunaye a taswira, tsari bisa yawan jama’a, hanyoyi, manyan birane, tutoci, tsaunukan wuta da sauransu.' },
       { titulo: 'Taswira', texto: 'Matsa da yatsu don ƙara girma kuma ja don motsawa. Da allon maɓalli: kibiyoyi da Enter.' },
       { titulo: 'Ci gaba da rikodi', texto: 'Ana adana su a wannan na’ura. A saitunan za ka iya goge bayanai.' },

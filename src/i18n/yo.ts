@@ -166,6 +166,7 @@ export const yo = {
       { titulo: 'Ipò ìdárayá', texto: 'Àwọn ìdánwò tẹ̀ tàbí kọ̀wé lórí maapu. Yan ìdánwò àti ipò; àwọn ìdáhùn tó tọ́ ní àmì.' },
       { titulo: 'Ka-sẹ́yìn', texto: 'Ó ṣí sílẹ̀ lẹ́yìn tí o bá parí ìdánwò kan. Ẹni tó bá lu àkọsílẹ̀ àkókò ara rẹ̀ ni ó borí.' },
       { titulo: 'Àmì', texto: 'Ìdáhùn tó tọ́ kọ̀ọ̀kan ní iye àmì 10. Ipò tó ní ààlà ń dín iye ìdáhùn kù.' },
+      { titulo: 'Àlàyé àwọ̀', texto: 'Funfun: ó tọ́ ní ìgbìyànjú àkọ́kọ́. Ófì: ó tọ́ lẹ́yìn àṣìṣe. Pupa: a kò dáhùn rẹ̀ dáadáa.' },
       { titulo: 'Àwọn ìdánwò míì', texto: 'Àwọn aládùúgbò, èyí tó tóbi jù, dárúkọ lórí maapu, ìtòlẹ́sẹẹsẹ nípa iye ènìyàn, àwọn ọ̀nà, àwọn olú-ìlú, àsíá, àwọn òkè ìbúgbà àti àwọn míì.' },
       { titulo: 'Maapu', texto: 'Fi ìka méjì sún mọ́ láti sún-un tóbi, fà láti yí i ká. Pẹ̀lú kọ́kọ́rọ́: àwọn ọfà àti Enter.' },
       { titulo: 'Ìtẹ̀síwájú àti àkọsílẹ̀', texto: 'A ń fi wọ́n pamọ́ sórí ẹ̀rọ yìí. Nínú àwọn ètò o lè pa dátà rẹ rẹ́.' },

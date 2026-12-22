@@ -166,6 +166,7 @@ export const fr = {
       { titulo: 'Mode entraînement', texto: 'Quiz pour cliquer ou écrire sur la carte. Choisissez le quiz et le mode ; les bonnes réponses rapportent des points.' },
       { titulo: 'Compte à rebours', texto: 'Se débloque quand vous terminez un quiz. Gagne celui qui bat son propre record de temps.' },
       { titulo: 'Score', texto: 'Chaque bonne réponse vaut 10 points. Le mode avec frontières réduit la valeur de la réponse.' },
+      { titulo: 'Légende des couleurs', texto: 'Blanc : trouvé du premier coup. Jaune : trouvé après une erreur. Rouge : non trouvé.' },
       { titulo: 'Quiz supplémentaires', texto: 'Voisins, plus grand, nommer sur la carte, classement par population, itinéraires, capitales, drapeaux, volcans et autres.' },
       { titulo: 'Carte', texto: 'Pincez pour zoomer et faites glisser pour déplacer. Au clavier, utilisez les flèches et Entrée.' },
       { titulo: 'Progression et records', texto: 'Ils sont enregistrés sur cet appareil. Dans les réglages, vous pouvez effacer les données.' },

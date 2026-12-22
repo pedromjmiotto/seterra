@@ -166,6 +166,7 @@ export const sw = {
       { titulo: 'Hali ya mazoezi', texto: 'Majaribio ya kubofya au kuandika kwenye ramani. Chagua jaribio na hali; majibu sahihi hupata pointi.' },
       { titulo: 'Kuhesabu nyuma', texto: 'Hufunguka baada ya kumaliza jaribio. Mshindi ni yule anayevunja rekodi yake ya muda.' },
       { titulo: 'Pointi', texto: 'Kila jibu sahihi lina thamani ya pointi 10. Hali yenye mipaka hupunguza thamani ya jibu.' },
+      { titulo: 'Maelezo ya rangi', texto: 'Nyeupe: sahihi kwa jaribio la kwanza. Njano: sahihi baada ya kosa. Nyekundu: haikujibiwa kwa usahihi.' },
       { titulo: 'Majaribio ya ziada', texto: 'Majirani, kubwa zaidi, taja kwenye ramani, mpangilio kwa watu, njia, miji mikuu, bendera, volkano na mengine.' },
       { titulo: 'Ramani', texto: 'Bana kwa vidole kukuza na buruta kusogeza. Kwa kibodi: vitufe vya mshale na Enter.' },
       { titulo: 'Maendeleo na rekodi', texto: 'Zinahifadhiwa kwenye kifaa hiki. Kwenye mipangilio unaweza kufuta data.' },

@@ -166,6 +166,7 @@ export const en: Textos = {
       { titulo: "Training mode", texto: "Click or type quizzes on the map. Pick the quiz and the mode; correct answers earn points." },
       { titulo: "Countdown", texto: "Unlocks after you finish a quiz. You win by beating your own best time." },
       { titulo: "Scoring", texto: "Each correct answer is worth 10 points. The borders mode reduces its value." },
+      { titulo: 'Color key', texto: 'White: right on the first try. Yellow: right after a mistake. Red: not answered correctly.' },
       { titulo: "Extra quizzes", texto: "Neighbours, biggest, name it on the map, population order, routes, capitals, flags, volcanoes and more." },
       { titulo: "Map", texto: "Pinch to zoom and drag to move. With a keyboard, use the arrows and Enter." },
       { titulo: "Progress and records", texto: "Saved on this device. In Settings you can erase the data." },

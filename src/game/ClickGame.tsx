@@ -197,7 +197,10 @@ export function ClickGame(props: ClickGameProps) {
               <p>{TEXTOS.itensComErro}</p>
               <ul>
                 {errados.map((id) => (
-                  <li key={id}>{nomes.get(id)}</li>
+                  <li key={id}>
+                    <span className={`cor-item ${estados[id] ?? ''}`} aria-hidden="true" />
+                    {nomes.get(id)}
+                  </li>
                 ))}
               </ul>
             </>

@@ -166,6 +166,7 @@ export const it = {
       { titulo: 'Modalità allenamento', texto: 'Quiz di clic o di scrittura sulla mappa. Scegli il quiz e la modalità; le risposte giuste danno punti.' },
       { titulo: 'Conto alla rovescia', texto: 'Si sblocca dopo aver completato un quiz. Vince chi batte il proprio record di tempo.' },
       { titulo: 'Punteggio', texto: 'Ogni risposta giusta vale 10 punti. La modalità con i confini riduce il valore della risposta.' },
+      { titulo: 'Legenda dei colori', texto: 'Bianco: giusto al primo tentativo. Giallo: giusto dopo un errore. Rosso: non indovinato.' },
       { titulo: 'Quiz extra', texto: 'Vicini, il più grande, nomina sulla mappa, ordine per popolazione, percorsi, capitali, bandiere, vulcani e altri.' },
       { titulo: 'Mappa', texto: 'Pizzica per ingrandire e trascina per spostare. Con la tastiera usa le frecce e Invio.' },
       { titulo: 'Progressi e record', texto: 'Sono salvati su questo dispositivo. Nelle impostazioni puoi cancellare i dati.' },

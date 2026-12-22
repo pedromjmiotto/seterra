@@ -166,6 +166,7 @@ export const de = {
       { titulo: 'Übungsmodus', texto: 'Quizze zum Klicken oder Tippen auf der Karte. Wähle Quiz und Modus; richtige Antworten bringen Punkte.' },
       { titulo: 'Countdown', texto: 'Wird freigeschaltet, wenn du ein Quiz abgeschlossen hast. Gewonnen hat, wer den eigenen Zeitrekord schlägt.' },
       { titulo: 'Punkte', texto: 'Jede richtige Antwort ist 10 Punkte wert. Der Modus mit Grenzen verringert den Wert.' },
+      { titulo: 'Farbenlegende', texto: 'Weiß: beim ersten Versuch richtig. Gelb: nach einem Fehler richtig. Rot: nicht richtig beantwortet.' },
       { titulo: 'Zusätzliche Quizze', texto: 'Nachbarn, größer, auf der Karte benennen, Reihenfolge nach Einwohnern, Routen, Hauptstädte, Flaggen, Vulkane und mehr.' },
       { titulo: 'Karte', texto: 'Mit zwei Fingern zoomen und ziehen, um zu verschieben. Mit der Tastatur: Pfeiltasten und Enter.' },
       { titulo: 'Fortschritt und Rekorde', texto: 'Sie werden auf diesem Gerät gespeichert. In den Einstellungen kannst du die Daten löschen.' },

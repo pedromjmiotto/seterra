@@ -166,6 +166,7 @@ export const pl = {
       { titulo: 'Tryb treningowy', texto: 'Quizy klikania lub pisania na mapie. Wybierz quiz i tryb; poprawne odpowiedzi dają punkty.' },
       { titulo: 'Odliczanie', texto: 'Odblokowuje się po ukończeniu quizu. Wygrywa ten, kto pobije swój rekord czasu.' },
       { titulo: 'Punkty', texto: 'Każda poprawna odpowiedź to 10 punktów. Tryb z granicami zmniejsza wartość odpowiedzi.' },
+      { titulo: 'Legenda kolorów', texto: 'Biały: dobrze za pierwszym razem. Żółty: dobrze po błędzie. Czerwony: bez poprawnej odpowiedzi.' },
       { titulo: 'Dodatkowe quizy', texto: 'Sąsiedzi, większe, nazwij na mapie, kolejność według ludności, trasy, stolice, flagi, wulkany i inne.' },
       { titulo: 'Mapa', texto: 'Ściśnij, aby przybliżyć, i przeciągnij, aby przesunąć. Z klawiaturą: strzałki i Enter.' },
       { titulo: 'Postęp i rekordy', texto: 'Są zapisane na tym urządzeniu. W ustawieniach możesz usunąć dane.' },
