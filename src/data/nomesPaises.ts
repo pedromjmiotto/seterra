@@ -26,3 +26,10 @@ export function nomesCapitais(p: { alpha2: string; capitais: string[] }, idioma:
   const t = (CAPITAIS_IDIOMAS as Record<string, Partial<Record<Idioma, string[]>>>)[p.alpha2]
   return (t && porIdioma(t, idioma)) ?? p.capitais
 }
+
+// Modo digitar: o nome em inglês da capital vale junto com o do idioma ("Moscow" para "Moscou").
+// País com mais de uma capital: só em português, em que a ordem é a mesma do inglês.
+export function capitaisEmIngles(p: { alpha2: string; capitais: string[] }, idioma: Idioma = IDIOMA): Record<string, string> {
+  const nomes = nomesCapitais(p, idioma)
+  return nomes.length === 1 || idioma === 'pt' ? Object.fromEntries(nomesCapitais(p, 'en').map((c, i) => [c, nomes[i]])) : {}
+}

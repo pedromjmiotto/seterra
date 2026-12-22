@@ -2,7 +2,7 @@ import { expect, it } from 'vitest'
 import { indiceNomes, iniciarDigitar, normalizar, tentar } from '../game/typeMode'
 import { IDIOMAS, type Idioma } from '../i18n/idiomas'
 import { aliasesDe } from './aliases'
-import { nomeDoPais } from './nomesPaises'
+import { capitaisEmIngles, nomeDoPais, nomesCapitais } from './nomesPaises'
 import { PAISES } from './paises'
 
 const itens = (idioma: Idioma) => PAISES.map((p) => ({ id: p.alpha2, nome: nomeDoPais(p.alpha2, p.nome, idioma) }))
@@ -25,4 +25,16 @@ it('aceita outros nomes comuns e cada parte de um nome com parênteses', () => {
   expect(responde('fr', 'Myanmar')).toBe('MM')
   // Só "Kongo" não diz qual dos dois.
   expect(responde('de', 'Kongo')).toBeUndefined()
+})
+
+it('o nome em inglês vale em qualquer idioma', () => {
+  for (const idioma of IDIOMAS) for (const [nome, id] of [['Germany', 'DE'], ['Japan', 'JP'], ['South Africa', 'ZA']]) expect(responde(idioma, nome), `${idioma} ${nome}`).toBe(id)
+})
+
+it('país → capital aceita o nome em inglês, sem trocar uma capital pela outra', () => {
+  for (const idioma of IDIOMAS)
+    for (const p of PAISES.filter((x) => x.capitais.length)) expect(() => iniciarDigitar(nomesCapitais(p, idioma).map((c) => ({ id: c, nome: c })), capitaisEmIngles(p, idioma)), `${idioma} ${p.alpha2}`).not.toThrow()
+  const africa = PAISES.find((p) => p.alpha2 === 'ZA')!
+  const e = iniciarDigitar(africa.capitais.map((c) => ({ id: c, nome: c })), capitaisEmIngles(africa, 'pt'))
+  expect(tentar(e, 'Cape Town').id).toBe('Cidade do Cabo')
 })

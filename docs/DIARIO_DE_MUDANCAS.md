@@ -757,3 +757,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/game/dominio.ts`, `src/dominio/DominioAmerica.tsx`, `src/data/estadosAmerica.test.ts`.
 - **Verificação:** todas as etapas do `npm run check` passaram (59 arquivos, 306 testes). No navegador, testei as capitais da Ucrânia e os estados da Alemanha e dos Estados Unidos: o nome em inglês acerta, e repetir em português não conta duas vezes.
 - **Commit:** "Digitar estados e capitais aceita o nome em inglês".
+
+### Rodada 91 — Países e capitais também em inglês no Digitar
+- **O que mudou:** digitar países no mapa e responder "país → capital" aceitam o nome em inglês: "Germany" para "Alemanha", "Athens" para "Atenas". Vale nos 19 idiomas do app.
+- **Por quê:** a rodada 90 fez isso só para os estados; nos países, o nome em inglês ainda contava como erro.
+- **Cuidado tomado:** um nome em inglês que já é de outro país no idioma não vale. Em país com mais de uma capital (África do Sul, Bolívia), o inglês vale só com o app em português ou inglês, porque nos outros idiomas a ordem das capitais muda.
+- **Arquivos:** `src/data/aliases.ts`, `src/data/nomesPaises.ts`, `src/perguntas/Perguntas.tsx`, `src/data/nomesAceitos.test.ts`.
+- **Verificação:** todas as etapas do `npm run check` passaram (59 arquivos, 308 testes). Um teste avulso mostrou que os nomes em inglês de todos os países são aceitos em todos os idiomas. No navegador, testei três países e quatro capitais da Europa.
+- **Achado para a próxima rodada:** as capitais dos países estão na forma de Portugal ("Moscovo", "Copenhaga", "Teerão").
+- **Commit:** "Digitar países e capitais aceita o nome em inglês".

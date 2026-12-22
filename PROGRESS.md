@@ -517,3 +517,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Corrigidos os nomes trocados entre estados no Equador (2), na Eritreia (4) e na Guiana (8). Cidades com nível de província (Pequim, Seul, Taipé...) saíram do quiz de capitais.
 - Forma brasileira em 24 capitais de estados e 7 estados ("Teerã", "Helsinque", "Stuttgart", "Saxônia").
 - Digitar estados e capitais aceita também o nome em inglês ("Kharkiv", "Bavaria", "New York"), em qualquer idioma do app.
+- Digitar países e a pergunta "país → capital" aceitam também o nome em inglês, nos 19 idiomas.
