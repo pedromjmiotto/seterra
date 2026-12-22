@@ -9,11 +9,16 @@ import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
 
 const FONTE = 'data/fontes/wikidata-estados-conferidos.json'
 // Conferidos à mão: as duas pistas falham (Lima e Darfur Oriental), o wikidataid é de outro país (Togo) ou não tem capital (Monte Atos).
-const ESCOLHA = { 'PER-591': 'Q211795', 'PER-587': 'Q579240', 'SDN-5857': 'Q3545641', 'TGO-89': 'Q316220', 'GRC-2992': 'Q780149' }
+const ESCOLHA = { 'PER-591': 'Q211795', 'PER-587': 'Q579240', 'SDN-5857': 'Q3545641', 'TGO-89': 'Q316220', 'GRC-2992': 'Q780149', 'VNM-497': 'Q33271', 'VNM-451': 'Q36404', 'VNM-461': 'Q36235' }
 // Nomes nos 16 idiomas que vinham do item errado ou tinham saído por repetição.
 const NOMES = ['RUS-2399', 'UKR-321', 'PER-591', 'GUY-679', 'YEM-3496', 'SGP-4873', 'LBY-2967']
-// Vietnã: a Natural Earth dá nome de região a algumas províncias; só o código ISO diz qual é, e fica como está.
+// Vietnã: a Natural Earth dá nome de região a três províncias; o código ISO e o nome do GeoNames nela dizem qual é cada uma.
 const FORA = ['VNM']
+const NOME_DE_REGIAO = ['VNM-497', 'VNM-451', 'VNM-461']
+// Vietnã: o mapa tem as 63 províncias de antes da fusão de 2025, e a Wikidata traz a sede nova. Id da sede antiga no GeoNames (PPLA).
+const SEDES_ANTIGAS = { 'VNM-478': '1569684', 'VNM-444': '1566559', 'VNM-500': '1586151', 'VNM-511': '1586185', 'VNM-5483': '1576303', 'VNM-457': '1563287' }
+// Hanói e Cidade de Ho Chi Minh são a própria cidade: a Wikidata dá um bairro como sede.
+const SEM_CAPITAL = ['VNM-462', 'VNM-501']
 const LANGS = ['pt', 'en', 'es', 'fr', 'de', 'it', 'nl', 'pl', 'ro', 'cs', 'sv', 'hu', 'id', 'sw', 'ha', 'yo', 'az', 'uz', 'fil']
 const UA = { 'User-Agent': 'quiz-build-script/1.0 (offline data generation)' }
 const lerJson = (c) => JSON.parse(readFileSync(c, 'utf8'))
@@ -24,11 +29,18 @@ const rotulos = (e) => Object.fromEntries(LANGS.flatMap((l) => { const v = e?.la
 
 async function entidades(ids, props) {
   const saida = {}
+  let esperas = 0
   for (let i = 0; i < ids.length; i += 50) {
     const r = await fetch(`https://www.wikidata.org/w/api.php?action=wbgetentities&ids=${ids.slice(i, i + 50).join('|')}&props=${props}&format=json`, { headers: UA })
+    // Limite de pedidos: espera o tempo que a Wikidata informa e repete o lote.
+    if (r.status === 429 && ++esperas <= 3) {
+      await new Promise((ok) => setTimeout(ok, (Number(r.headers.get('retry-after')) || 30) * 1000))
+      i -= 50
+      continue
+    }
     if (!r.ok) throw new Error(`Wikidata ${r.status}`)
     Object.assign(saida, (await r.json()).entities)
-    await new Promise((ok) => setTimeout(ok, 700))
+    await new Promise((ok) => setTimeout(ok, 1500))
   }
   return saida
 }
@@ -39,7 +51,7 @@ if (process.argv.includes('--baixar')) {
   if (!r.ok) throw new Error(`Wikidata ${r.status}`)
   const porIso = {}
   for (const b of (await r.json()).results.bindings) (porIso[b.code.value] ??= []).push(b.i.value.split('/').pop())
-  const ne = lerJson('data/fontes/ne_10m_admin_1_states_provinces.geojson').features.map((f) => f.properties).filter((p) => nomes[p.adm1_code] && !FORA.includes(p.adm1_code.slice(0, 3)))
+  const ne = lerJson('data/fontes/ne_10m_admin_1_states_provinces.geojson').features.map((f) => f.properties).filter((p) => nomes[p.adm1_code] && (p.adm1_code in ESCOLHA || !FORA.includes(p.adm1_code.slice(0, 3))))
   const quantos = (campo, v) => ne.filter((p) => p[campo] === v).length
   const conflito = ne.filter((p) => porIso[p.iso_3166_2] && (!porIso[p.iso_3166_2].includes(p.wikidataid) || quantos('iso_3166_2', p.iso_3166_2) > 1))
   const ent = await entidades([...new Set(conflito.flatMap((p) => [p.wikidataid, ...porIso[p.iso_3166_2], ESCOLHA[p.adm1_code]].flat()).filter(Boolean))], 'labels|aliases')
@@ -91,5 +103,18 @@ for (const [id, x] of Object.entries(fonte)) {
     nomes[id] = { pt, en, es, ...Object.fromEntries(Object.entries(x.nomes).filter(([l]) => !['pt', 'en', 'es'].includes(l)).map(([l, v]) => [l, v[0].toUpperCase() + v.slice(1)])) }
   }
 }
+for (const id of NOME_DE_REGIAO) {
+  const { pt, en, es } = fonte[id].nomes
+  nomes[id] = { pt, en, es }
+}
+const geonames = new Map(readFileSync('data/fontes/geonames-cities500.txt', 'utf8').split('\n').filter((l) => l.includes('\tPPLA\tVN\t')).map((l) => l.split('\t')).map((c) => [c[0], c[1]]))
+for (const [id, sede] of Object.entries(SEDES_ANTIGAS)) {
+  const nome = geonames.get(sede)
+  if (!nome) throw new Error(`GeoNames sem a sede ${sede}`)
+  capitais[id] = { pt: nome, en: nome, es: nome }
+}
+for (const id of SEM_CAPITAL) delete capitais[id]
+// "Bac Ninh (cidade)", "Monastir (Tunísia)": o complemento é da Wikidata, não do nome.
+for (const c of Object.values(capitais)) for (const l of Object.keys(c)) c[l] = c[l].replace(/\s*\(.*$/, '')
 writeFileSync('src/data/capitaisEstados.json', JSON.stringify(capitais, null, 2) + '\n')
 writeFileSync('src/data/estadosAmericaNomes.json', JSON.stringify(nomes) + '\n')

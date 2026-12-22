@@ -44,7 +44,9 @@ describe('estados da América', () => {
   // O Irã renumerou os códigos ISO, e as capitais saíam trocadas.
   it('a capital é a do próprio estado onde a fonte usa código antigo', () => {
     const c = CAPITAIS as Record<string, { pt: string; en: string; es: string } | undefined>
-    for (const [id, en] of [['IRN-3216', 'Tehran'], ['IRN-3238', 'Tabriz'], ['IRN-3212', 'Shiraz'], ['AFG-3413', 'Gardez'], ['RUS-2399', 'Barnaul']]) expect(c[id]?.en, id).toBe(en)
+    for (const [id, en] of [['IRN-3216', 'Tehran'], ['IRN-3238', 'Tabriz'], ['IRN-3212', 'Shiraz'], ['AFG-3413', 'Gardez'], ['RUS-2399', 'Barnaul'], ['VNM-478', 'Pleiku']]) expect(c[id]?.en, id).toBe(en)
     expect(c['RUS-2365']).toBeUndefined()
+    expect(Object.values(c).flatMap((n) => Object.values(n!)).filter((n) => n.includes('('))).toEqual([])
+    expect(nomeEstadoAmerica('VNM-497', 'en')).toBe('Đồng Nai')
   })
 })

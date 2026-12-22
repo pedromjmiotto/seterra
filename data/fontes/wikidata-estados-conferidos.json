@@ -3105,6 +3105,48 @@
   },
   "capital": null
  },
+ "VNM-497": {
+  "nome": "Đông Nam Bộ",
+  "iso": "VN-39",
+  "wikidataid": null,
+  "q": "Q33271",
+  "isoVale": false,
+  "doIso": true,
+  "nomes": {
+   "pt": "Đồng Nai",
+   "en": "Đồng Nai",
+   "es": "Đồng Nai",
+   "fr": "Đồng Nai",
+   "de": "Đồng Nai",
+   "it": "Città di Đồng Nai",
+   "nl": "Đồng Nai",
+   "pl": "Miasto Đồng Nai",
+   "cs": "Dong Nai",
+   "sv": "Dong Nai",
+   "id": "Kota Dong Nai",
+   "sw": "Jiji la Dong Nai"
+  },
+  "capital": {
+   "q": "Q19316",
+   "nomes": {
+    "pt": "Bien Hoa",
+    "en": "Biên Hòa",
+    "es": "Biên Hòa",
+    "fr": "Biên Hòa",
+    "de": "Biên Hòa",
+    "it": "Biên Hòa",
+    "nl": "Biên Hòa",
+    "pl": "Biên Hoà",
+    "cs": "Biên Hòa",
+    "sv": "Biên Hòa",
+    "hu": "Biên Hòa",
+    "id": "Biên Hòa",
+    "ha": "Bien Hoa",
+    "az": "Byenxoa",
+    "fil": "Bien Hoa"
+   }
+  }
+ },
  "GRC-2992": {
   "nome": "Ayion Oros",
   "iso": "GR-69",
@@ -4002,6 +4044,83 @@
     "az": "Səna",
     "uz": "Sanʼo",
     "fil": "Sanaa"
+   }
+  }
+ },
+ "VNM-451": {
+  "nome": "Đông Bắc",
+  "iso": "VN-53",
+  "wikidataid": "Q1194516",
+  "q": "Q36404",
+  "isoVale": true,
+  "doIso": true,
+  "nomes": {
+   "pt": "Bac Kan",
+   "en": "Bắc Kạn",
+   "es": "Bắc Kạn",
+   "fr": "Bắc Kạn",
+   "de": "Bắc Kạn",
+   "it": "provincia di Bac Kan",
+   "nl": "Bắc Kạn",
+   "pl": "Prowincja Bắc Kạn",
+   "ro": "Bắc Kạn",
+   "cs": "Bac Kan",
+   "sv": "Bac Kan",
+   "id": "Provinsi Bac Kan",
+   "sw": "Mkoa wa Bắc Kạn"
+  },
+  "capital": {
+   "q": "Q75700",
+   "nomes": {
+    "pt": "Bac Kan",
+    "en": "Bắc Kạn",
+    "es": "Bắc Kạn",
+    "fr": "Bắc Kạn",
+    "de": "Bắc Kạn",
+    "it": "Bắc Kạn",
+    "nl": "Bắc Kạn",
+    "pl": "Bắc Kạn",
+    "cs": "Bac Kan",
+    "sv": "Bac Kan",
+    "id": "Bắc Kạn",
+    "az": "Bakkan"
+   }
+  }
+ },
+ "VNM-461": {
+  "nome": "Đồng Bằng Sông Hồng",
+  "iso": "VN-66",
+  "wikidataid": null,
+  "q": "Q36235",
+  "isoVale": true,
+  "doIso": true,
+  "nomes": {
+   "pt": "Hung Yen",
+   "en": "Hưng Yên",
+   "es": "Hưng Yên",
+   "fr": "Hưng Yên",
+   "de": "Hưng Yên",
+   "it": "provincia di Hưng Yên",
+   "nl": "Hưng Yên",
+   "pl": "Prowincja Hưng Yên",
+   "cs": "Hung Yen",
+   "sv": "Hung Yen",
+   "id": "Provinsi Hung Yen",
+   "sw": "Mkoa wa Hưng Yên"
+  },
+  "capital": {
+   "q": "Q36485",
+   "nomes": {
+    "pt": "Hưng Yên",
+    "en": "Hưng Yên",
+    "es": "Hưng Yên",
+    "fr": "Hưng Yên",
+    "de": "Hưng Yên",
+    "it": "Hưng Yên",
+    "nl": "Hưng Yên",
+    "pl": "Hưng Yên",
+    "sv": "Hưng Yên",
+    "id": "Hưng Yên"
    }
   }
  },

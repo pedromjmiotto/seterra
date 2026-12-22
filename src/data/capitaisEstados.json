@@ -610,7 +610,7 @@
     "id": "Jalalabad",
     "ha": "Jalalabad",
     "az": "Celalabad",
-    "uz": "Jalolobod (Afgʻoniston)"
+    "uz": "Jalolobod"
   },
   "ALB-1495": {
     "pt": "Fier",
@@ -792,7 +792,7 @@
     "fr": "Canillo",
     "it": "Canillo",
     "nl": "Canillo",
-    "pl": "Canillo (miasto)",
+    "pl": "Canillo",
     "hu": "Canillo"
   },
   "AGO-1885": {
@@ -893,7 +893,7 @@
     "id": "Taloqan",
     "sw": "Taloqan",
     "ha": "Taloqan",
-    "az": "Taliqan (Əfqanıstan)",
+    "az": "Taliqan",
     "uz": "Taloqan"
   },
   "AGO-1882": {
@@ -1038,7 +1038,7 @@
     "sv": "Asadabad",
     "hu": "Aszadábád",
     "id": "Asadabad",
-    "az": "Əsədabad (Əfqanıstan)"
+    "az": "Əsədabad"
   },
   "AGO-1877": {
     "pt": "Dande",
@@ -1374,7 +1374,7 @@
     "fr": "La Massana",
     "it": "La Massana",
     "nl": "La Massana",
-    "pl": "La Massana (miasto)"
+    "pl": "La Massana"
   },
   "AND-4878": {
     "pt": "Ordino",
@@ -2762,14 +2762,14 @@
     "pt": "Pama",
     "en": "Pama",
     "es": "Pama",
-    "fr": "Pama (département)",
+    "fr": "Pama",
     "de": "Pama",
     "it": "Pama",
     "nl": "Pama",
-    "pl": "Pama (miasto)",
+    "pl": "Pama",
     "ro": "Pama",
     "sv": "Pama",
-    "sw": "Pama (Burkina Faso)",
+    "sw": "Pama",
     "uz": "Pama"
   },
   "BFA-2801": {
@@ -4306,7 +4306,7 @@
     "it": "Tutong",
     "nl": "Pekan Tutong",
     "pl": "Pekan Tutong",
-    "sv": "Tutong (distriktshuvudort i Brunei)",
+    "sv": "Tutong",
     "id": "Pekan Tutong"
   },
   "BFA-2807": {
@@ -4320,7 +4320,7 @@
     "pl": "Toma",
     "ro": "Toma",
     "sv": "Toma",
-    "sw": "Toma (Burkina Faso)"
+    "sw": "Toma"
   },
   "BEN-2171": {
     "pt": "Dassa-Zoumé",
@@ -5514,16 +5514,16 @@
     "nl": "Pemagatshel",
     "pl": "Pemagatsel",
     "ro": "Pemagatsel",
-    "sv": "Pemagatshel (distriktshuvudort)"
+    "sv": "Pemagatshel"
   },
   "BHS-5024": {
     "pt": "George Town",
     "en": "George Town",
     "es": "George Town",
     "fr": "George Town",
-    "de": "George Town (Great Exuma)",
+    "de": "George Town",
     "nl": "George Town",
-    "pl": "George Town (Bahamy)",
+    "pl": "George Town",
     "ro": "George Town",
     "sv": "George Town"
   },
@@ -5572,7 +5572,7 @@
     "es": "Cockburn Town",
     "fr": "Cockburn Town",
     "de": "Cockburn Town",
-    "pl": "Cockburn Town (Bahamy)",
+    "pl": "Cockburn Town",
     "sv": "Cockburn Town"
   },
   "BHS-5011": {
@@ -6195,7 +6195,7 @@
     "sw": "Man"
   },
   "COG-3343": {
-    "pt": "Loango (República do Congo)",
+    "pt": "Loango",
     "en": "Loango, Republic of Congo",
     "es": "Loango",
     "fr": "Loango",
@@ -6434,7 +6434,7 @@
     "ro": "Nola",
     "sv": "Nola",
     "id": "Nola",
-    "sw": "Nola (mji)"
+    "sw": "Nola"
   },
   "CAF-801": {
     "pt": "Berbérati",
@@ -6909,7 +6909,7 @@
     "fr": "Touba",
     "it": "Touba",
     "nl": "Touba",
-    "pl": "Touba (Wybrzeże Kości Słoniowej)",
+    "pl": "Touba",
     "ro": "Touba",
     "sv": "Touba"
   },
@@ -9335,7 +9335,7 @@
     "hu": "Las Tunas",
     "id": "Las Tunas",
     "ha": "Tunas",
-    "uz": "Las Tunas (shahar)"
+    "uz": "Las Tunas"
   },
   "CYP-3463": {
     "pt": "Larnaca",
@@ -9477,7 +9477,7 @@
     "de": "Arta",
     "it": "Arta",
     "nl": "Arta",
-    "pl": "Arta (miasto w Dżibuti)",
+    "pl": "Arta",
     "ro": "Arta",
     "sv": "Arta",
     "sw": "Arta"
@@ -9514,7 +9514,7 @@
     "it": "Pombas",
     "nl": "Pombas",
     "pl": "Pombas",
-    "sv": "Pombas (kommunhuvudort)"
+    "sv": "Pombas"
   },
   "CUB-1320": {
     "pt": "Nueva Gerona",
@@ -9653,7 +9653,7 @@
     "pl": "Azua",
     "sv": "Ázua de Compostela",
     "id": "Azua",
-    "uz": "Azua (shahar)"
+    "uz": "Azua"
   },
   "DOM-1966": {
     "pt": "Dajabón",
@@ -10028,7 +10028,7 @@
     "sv": "Puerto Plata",
     "id": "Puerto Plata",
     "ha": "Puerto Plata",
-    "uz": "Puerto Plata (shahar)"
+    "uz": "Puerto Plata"
   },
   "DOM-1395": {
     "pt": "Cotuí",
@@ -10334,7 +10334,7 @@
     "cs": "San Cristóbal",
     "sv": "San Cristóbal",
     "id": "San Cristóbal",
-    "uz": "San Cristóbal (Dominika Respublikasi)"
+    "uz": "San Cristóbal"
   },
   "DZA-2204": {
     "pt": "Saida",
@@ -10666,7 +10666,7 @@
     "sv": "Mao",
     "hu": "Santa Cruz de Mao",
     "id": "Mao",
-    "uz": "Mao (Dominika Respublikasi)"
+    "uz": "Mao"
   },
   "DZA-2210": {
     "pt": "Bouira",
@@ -10917,7 +10917,7 @@
     "it": "Tena",
     "nl": "Tena",
     "pl": "Tena",
-    "sv": "Tena (provinshuvudstad)",
+    "sv": "Tena",
     "id": "Tena"
   },
   "ECU-1285": {
@@ -11084,7 +11084,7 @@
     "pl": "Monte Cristi",
     "sv": "San Fernando de Monte Cristi",
     "id": "Monte Cristi",
-    "uz": "Monte risti (Dominika Respublikasi)"
+    "uz": "Monte risti"
   },
   "ECU-1269": {
     "pt": "Zamora",
@@ -12863,7 +12863,7 @@
     "sv": "Tripoli",
     "hu": "Trípoli",
     "id": "Tripoli",
-    "az": "Tripoli (Yunanıstan)"
+    "az": "Tripoli"
   },
   "GRC-2988": {
     "pt": "Mitilene",
@@ -13992,7 +13992,7 @@
     "it": "Trujillo",
     "nl": "Trujillo",
     "pl": "Trujillo",
-    "cs": "Trujillo (Honduras)",
+    "cs": "Trujillo",
     "sv": "Trujillo",
     "hu": "Trujillo"
   },
@@ -14301,7 +14301,7 @@
     "pl": "Bolama",
     "ro": "Insula Bolama",
     "sv": "Bolama",
-    "sw": "Bolama (mji)"
+    "sw": "Bolama"
   },
   "GUY-674": {
     "pt": "Linden",
@@ -18175,7 +18175,7 @@
     "id": "Yamagata",
     "sw": "Yamagata",
     "az": "Yamaqata",
-    "uz": "Yamagata (shahar)",
+    "uz": "Yamagata",
     "fil": "Lungsod ng Yamagata"
   },
   "JPN-1836": {
@@ -18444,7 +18444,7 @@
     "it": "Talas",
     "nl": "Talas",
     "pl": "Tałas",
-    "cs": "Talas (město)",
+    "cs": "Talas",
     "sv": "Talas",
     "hu": "Talasz",
     "id": "Talas",
@@ -18720,10 +18720,10 @@
     "es": "Middle Island",
     "fr": "Middle Island",
     "de": "Middle Island",
-    "it": "Middle Island (Saint Kitts e Nevis)",
+    "it": "Middle Island",
     "nl": "Middle Island",
     "pl": "Middle Island",
-    "sv": "Middle Island (parishhuvudort)"
+    "sv": "Middle Island"
   },
   "KNA-5110": {
     "pt": "Cotton Ground",
@@ -18754,7 +18754,7 @@
     "it": "Monkey Hill",
     "nl": "Monkey Hill",
     "pl": "Monkey Hill",
-    "sv": "Monkey Hill (parishhuvudort)"
+    "sv": "Monkey Hill"
   },
   "KNA-5105": {
     "pt": "Figtree",
@@ -18764,7 +18764,7 @@
     "it": "Figtree",
     "nl": "Figtree",
     "pl": "Figtree",
-    "sv": "Fig Tree (parishhuvudort)"
+    "sv": "Fig Tree"
   },
   "KNA-5102": {
     "pt": "Market Shop",
@@ -18784,7 +18784,7 @@
     "it": "Saint Paul Capisterre",
     "nl": "Saint Paul Capisterre",
     "pl": "Saint Paul Capisterre",
-    "sv": "Saint Paul's (parishhuvudort i Saint Kitts och Nevis)"
+    "sv": "Saint Paul's"
   },
   "KHM-1783": {
     "pt": "Pailin Municipality",
@@ -19251,8 +19251,8 @@
     "sw": "Kakata"
   },
   "LKA-2458": {
-    "pt": "Mullaitivu(මූලදීපය)",
-    "en": "Mullaitivu(මූලදීපය)",
+    "pt": "Mullaitivu",
+    "en": "Mullaitivu",
     "es": "Mullaitivu",
     "fr": "Mullaitivu",
     "de": "Mullaitivu",
@@ -19645,7 +19645,7 @@
     "en": "Choiseul",
     "es": "Choiseul",
     "fr": "Choiseul",
-    "de": "Choiseul (St. Lucia)",
+    "de": "Choiseul",
     "it": "Choiseul",
     "nl": "Choiseul",
     "pl": "Choiseul",
@@ -20051,7 +20051,7 @@
     "de": "Cestos City",
     "it": "Cesstos",
     "nl": "Cesstos City",
-    "pl": "River Cess (miasto)",
+    "pl": "River Cess",
     "sv": "Cestos City",
     "ha": "Kogin Cess",
     "uz": "River Cess"
@@ -20627,7 +20627,7 @@
     "sv": "Rîşcani"
   },
   "LBR-782": {
-    "pt": "Greenville (Libéria)",
+    "pt": "Greenville",
     "en": "Greenville",
     "es": "Greenville",
     "fr": "Greenville",
@@ -21002,7 +21002,7 @@
     "sv": "Gao",
     "hu": "Gao",
     "id": "Gao",
-    "ha": "Gao (gari)",
+    "ha": "Gao",
     "yo": "Gao",
     "uz": "Gao"
   },
@@ -21497,10 +21497,10 @@
     "sw": "Akjoujt"
   },
   "MNG-3319": {
-    "pt": "Altai (cidade)",
+    "pt": "Altai",
     "en": "Altai",
     "es": "Ciudad de Altai",
-    "fr": "Altay (Mongolie)",
+    "fr": "Altay",
     "de": "Altai",
     "it": "Altaj",
     "nl": "Altaj",
@@ -21799,7 +21799,7 @@
     "pl": "Pegu",
     "sv": "Bago",
     "hu": "Bago",
-    "id": "Bago (kota)"
+    "id": "Bago"
   },
   "MNG-3317": {
     "pt": "Bajanchongor",
@@ -22216,7 +22216,7 @@
     "hu": "George Town",
     "id": "George Town",
     "az": "Corctaun",
-    "uz": "Jorjtaun (shahar)",
+    "uz": "Jorjtaun",
     "fil": "George Town"
   },
   "MEX-2718": {
@@ -23043,7 +23043,7 @@
     "sw": "Mchinji"
   },
   "MWI-1908": {
-    "pt": "Dowa (cidade)",
+    "pt": "Dowa",
     "en": "Dowa",
     "es": "Dowa",
     "fr": "Dowa",
@@ -23167,7 +23167,7 @@
     "de": "Vilingili",
     "nl": "Vilingili",
     "pl": "Vilinglili",
-    "sv": "Viligili (atollhuvudort)"
+    "sv": "Viligili"
   },
   "MDV-5231": {
     "pt": "Rasdhoo",
@@ -23244,7 +23244,7 @@
     "fr": "Likoma",
     "it": "Likoma",
     "nl": "Likoma",
-    "ro": "Likoma (oraș)"
+    "ro": "Likoma"
   },
   "MDV-5229": {
     "pt": "Naifaru",
@@ -23264,7 +23264,7 @@
     "it": "Tamarin",
     "nl": "Tamarin",
     "pl": "Tamarin",
-    "sv": "Tamarin (distriktshuvudort i Mauritius)",
+    "sv": "Tamarin",
     "hu": "Tamarin"
   },
   "MDV-5237": {
@@ -23342,7 +23342,7 @@
     "de": "Dhiddhoo",
     "nl": "Dhiddhoo",
     "pl": "Dhidhdhoo",
-    "sv": "Dhidhdhoo (atollhuvudort)",
+    "sv": "Dhidhdhoo",
     "az": "Diddu",
     "uz": "Dhidhdhoo"
   },
@@ -23412,7 +23412,7 @@
     "en": "Machinga",
     "es": "Machinga",
     "nl": "Machinga",
-    "sv": "Machinga (distriktshuvudort)"
+    "sv": "Machinga"
   },
   "MWI-5510": {
     "pt": "Neno",
@@ -23898,7 +23898,7 @@
     "cs": "Gombe",
     "sv": "Gombe",
     "id": "Gombe",
-    "sw": "Gombe (mji)",
+    "sw": "Gombe",
     "ha": "Gombe",
     "yo": "Gòmbè"
   },
@@ -23952,7 +23952,7 @@
     "az": "Bauçi"
   },
   "NGA-2847": {
-    "pt": "Calabar (Nigéria)",
+    "pt": "Calabar",
     "en": "Calabar",
     "es": "Calabar",
     "fr": "Calabar",
@@ -24215,20 +24215,20 @@
     "sv": "Rivas"
   },
   "NIC-667": {
-    "pt": "Ocotal (City)",
+    "pt": "Ocotal",
     "en": "Ocotal",
     "es": "Ocotal",
-    "fr": "Ocotal (City)",
-    "de": "Ocotal (City)",
-    "it": "Ocotal (City)",
-    "nl": "Ocotal (City)",
-    "pl": "Ocotal (City)",
-    "ro": "Ocotal (City)",
-    "cs": "Ocotal (City)",
-    "sv": "Ocotal (City)",
-    "hu": "Ocotal (City)",
-    "id": "Ocotal (City)",
-    "uz": "Ocotal (City)"
+    "fr": "Ocotal",
+    "de": "Ocotal",
+    "it": "Ocotal",
+    "nl": "Ocotal",
+    "pl": "Ocotal",
+    "ro": "Ocotal",
+    "cs": "Ocotal",
+    "sv": "Ocotal",
+    "hu": "Ocotal",
+    "id": "Ocotal",
+    "uz": "Ocotal"
   },
   "NIC-665": {
     "pt": "Somoto",
@@ -24332,14 +24332,14 @@
     "uz": "Estelí"
   },
   "NIC-663": {
-    "pt": "Chinandega (city)",
-    "en": "Chinandega (city)",
-    "es": "Chinandega (city)",
-    "fr": "Chinandega (city)",
-    "de": "Chinandega (city)",
-    "it": "Chinandega (city)",
-    "nl": "Chinandega (city)",
-    "sv": "Chinandega (city)"
+    "pt": "Chinandega",
+    "en": "Chinandega",
+    "es": "Chinandega",
+    "fr": "Chinandega",
+    "de": "Chinandega",
+    "it": "Chinandega",
+    "nl": "Chinandega",
+    "sv": "Chinandega"
   },
   "NIC-659": {
     "pt": "Managua",
@@ -24363,22 +24363,22 @@
     "fil": "Managua"
   },
   "NIC-655": {
-    "pt": "Granada (Cidade)",
-    "en": "Granada (City)",
-    "es": "Granada (Ciudad)",
-    "fr": "Granada (Ville)",
-    "de": "Granada (Stadt)",
-    "it": "Granada (Città)",
-    "nl": "Granada (Stad)",
-    "pl": "Granada (miasto)",
-    "ro": "Granada (Oraș)",
-    "cs": "Granada (Město)",
-    "sv": "Granada (Stad)",
-    "hu": "Granada (Város)",
-    "id": "Granada (City)",
-    "sw": "Granada (City)",
-    "az": "Granada (City)",
-    "uz": "Granada (City)"
+    "pt": "Granada",
+    "en": "Granada",
+    "es": "Granada",
+    "fr": "Granada",
+    "de": "Granada",
+    "it": "Granada",
+    "nl": "Granada",
+    "pl": "Granada",
+    "ro": "Granada",
+    "cs": "Granada",
+    "sv": "Granada",
+    "hu": "Granada",
+    "id": "Granada",
+    "sw": "Granada",
+    "az": "Granada",
+    "uz": "Granada"
   },
   "NAM-3338": {
     "pt": "Keetmanshoop",
@@ -25013,21 +25013,21 @@
     "az": "Arendal"
   },
   "NIC-654": {
-    "pt": "Jinotepe (Cidade)",
-    "en": "Jinotepe (City)",
-    "es": "Jinotepe (Ciudad)",
-    "fr": "Jinotepe (Ville)",
-    "de": "Jinotepe (Stadt)",
-    "it": "Jinotepe (Città)",
-    "nl": "Jinotepe (Stad)",
-    "pl": "Jinotepe (Miasto)",
-    "ro": "Jinotepe (Oraș)",
-    "cs": "Jinotepe (Město)",
-    "sv": "Jinotepe (Stad)",
-    "hu": "Jinotepe (Város)",
-    "id": "Jinotepe (Kota)",
-    "az": "Jinotepe (Şəhər)",
-    "uz": "Jinotepe (Shahar)"
+    "pt": "Jinotepe",
+    "en": "Jinotepe",
+    "es": "Jinotepe",
+    "fr": "Jinotepe",
+    "de": "Jinotepe",
+    "it": "Jinotepe",
+    "nl": "Jinotepe",
+    "pl": "Jinotepe",
+    "ro": "Jinotepe",
+    "cs": "Jinotepe",
+    "sv": "Jinotepe",
+    "hu": "Jinotepe",
+    "id": "Jinotepe",
+    "az": "Jinotepe",
+    "uz": "Jinotepe"
   },
   "NLD-894": {
     "pt": "Assen",
@@ -25562,7 +25562,7 @@
     "sv": "Sur",
     "hu": "Szúr",
     "id": "Sur",
-    "uz": "Sur (Ummon)"
+    "uz": "Sur"
   },
   "NZL-3404": {
     "pt": "Whangarei",
@@ -25749,7 +25749,7 @@
     "pt": "La Palma",
     "en": "La Palma",
     "es": "La Palma",
-    "fr": "La Palma (Panama)",
+    "fr": "La Palma",
     "de": "La Palma",
     "it": "La Palma",
     "nl": "La Palma",
@@ -25763,7 +25763,7 @@
     "de": "Waitangi",
     "it": "Waitangi",
     "nl": "Waitangi",
-    "pl": "Waitangi (Wyspy Chatham)",
+    "pl": "Waitangi",
     "sv": "Waitangi",
     "id": "Waitangi"
   },
@@ -25864,7 +25864,7 @@
     "pt": "Steinkjer",
     "en": "Steinkjer",
     "es": "Steinkjer",
-    "fr": "Steinkjer (ville)",
+    "fr": "Steinkjer",
     "de": "Steinkjer",
     "nl": "Steinkjer",
     "pl": "Steinkjer",
@@ -26442,8 +26442,8 @@
   },
   "PRT-745": {
     "pt": "Faro",
-    "en": "Faro (city)",
-    "es": "Faro (Portugal)"
+    "en": "Faro",
+    "es": "Faro"
   },
   "PRT-749": {
     "pt": "Braga",
@@ -26472,7 +26472,7 @@
     "pt": "Castelo Branco",
     "en": "Castelo Branco",
     "es": "Castelo Branco",
-    "nl": "Castelo Branco (gemeente)"
+    "nl": "Castelo Branco"
   },
   "PRT-754": {
     "pt": "Porto",
@@ -26848,7 +26848,7 @@
     "en": "Dongosaru",
     "es": "Dongosaru",
     "fr": "Dongosaro",
-    "de": "Dongosaro (Ort)",
+    "de": "Dongosaro",
     "nl": "Dongosaro",
     "pl": "Dongosaru"
   },
@@ -27805,7 +27805,7 @@
     "fil": "Čačak"
   },
   "ROU-127": {
-    "pt": "Alexandria (Romênia)",
+    "pt": "Alexandria",
     "en": "Alexandria",
     "es": "Alexandria",
     "fr": "Alexandria",
@@ -28134,7 +28134,7 @@
     "sv": "al-Rayyan",
     "hu": "Al-Rajján",
     "id": "Al-Rayyan",
-    "sw": "Al Rayyan (mji)",
+    "sw": "Al Rayyan",
     "uz": "Al Rayyan",
     "fil": "Al-Rayyan"
   },
@@ -31716,7 +31716,7 @@
     "de": "Albina",
     "it": "Albina",
     "nl": "Albina",
-    "pl": "Albina (miasto)",
+    "pl": "Albina",
     "ro": "Albina",
     "cs": "Albina",
     "sv": "Albina",
@@ -32011,7 +32011,7 @@
     "fil": "Bongor"
   },
   "SDS-870": {
-    "pt": "Bor (Sudão do Sul)",
+    "pt": "Bor",
     "en": "Bor",
     "es": "Bor",
     "fr": "Bor",
@@ -32092,7 +32092,7 @@
     "id": "Santo António"
   },
   "TCD-1485": {
-    "pt": "Doba (Chade)",
+    "pt": "Doba",
     "en": "Doba",
     "es": "Doba",
     "fr": "Doba",
@@ -32237,7 +32237,7 @@
     "cs": "Totness"
   },
   "TCD-4858": {
-    "pt": "Pala (Chade)",
+    "pt": "Pala",
     "en": "Pala",
     "es": "Pala",
     "fr": "Pala",
@@ -33608,7 +33608,7 @@
     "uz": "Bolqonobod"
   },
   "TUN-117": {
-    "pt": "Monastir (Tunísia)",
+    "pt": "Monastir",
     "en": "Monastir",
     "es": "Monastir",
     "fr": "Monastir",
@@ -33965,7 +33965,7 @@
     "es": "Hihifo",
     "fr": "Hihifo",
     "de": "Hihifo",
-    "it": "Hihifo (città)",
+    "it": "Hihifo",
     "nl": "Hihifo",
     "pl": "Hihifo"
   },
@@ -35616,7 +35616,7 @@
     "fil": "Phan Thiet"
   },
   "VNM-463": {
-    "pt": "Bac Ninh (cidade)",
+    "pt": "Bac Ninh",
     "en": "Bắc Ninh",
     "es": "Bắc Ninh",
     "fr": "Bắc Ninh",
@@ -36024,7 +36024,7 @@
     "cs": "Mercedes",
     "sv": "Mercedes",
     "id": "Mercedes",
-    "uz": "Mercedes (Urugvay)"
+    "uz": "Mercedes"
   },
   "URY-13": {
     "pt": "Durazno",
@@ -36079,7 +36079,7 @@
     "sv": "Minas",
     "hu": "Minas",
     "id": "Minas",
-    "uz": "Minas (Urugvay)"
+    "uz": "Minas"
   },
   "URY-22": {
     "pt": "Rocha",
@@ -36089,11 +36089,11 @@
     "de": "Rocha",
     "it": "Rocha",
     "nl": "Rocha",
-    "pl": "Rocha (miasto)",
+    "pl": "Rocha",
     "cs": "Rocha",
     "sv": "Rocha",
     "id": "Rocha",
-    "uz": "Rocha (Urugvay)"
+    "uz": "Rocha"
   },
   "VCT-5063": {
     "pt": "Georgetown",
@@ -36101,7 +36101,7 @@
     "es": "Georgetown",
     "fr": "Georgetown",
     "de": "Georgetown",
-    "it": "Georgetown (Saint Vincent e Grenadine)",
+    "it": "Georgetown",
     "nl": "Georgetown",
     "pl": "Georgetown",
     "ro": "Georgetown"
@@ -36488,7 +36488,7 @@
     "cs": "Artigas",
     "sv": "Artigas",
     "id": "Artigas",
-    "sw": "Artigas (Uruguay)",
+    "sw": "Artigas",
     "az": "Artiqas"
   },
   "UZB-357": {
@@ -36506,7 +36506,7 @@
     "hu": "Navoiy",
     "id": "Navoiy",
     "sw": "Navoiy",
-    "az": "Nəvai (şəhər)",
+    "az": "Nəvai",
     "uz": "Navoiy"
   },
   "VEN-28": {
@@ -36699,16 +36699,14 @@
     "es": "Port Elizabeth",
     "fr": "Port Elizabeth",
     "de": "Port Elizabeth",
-    "it": "Port Elizabeth (Saint Vincent e Grenadine)",
+    "it": "Port Elizabeth",
     "nl": "Port Elizabeth",
     "pl": "Port Elizabeth"
   },
   "VNM-511": {
-    "pt": "Thục Phán",
-    "en": "Thục Phán",
-    "es": "Thục Phán",
-    "fr": "Thục Phán (quartier)",
-    "pl": "Thục Phán (phường)"
+    "pt": "Cao Bằng",
+    "en": "Cao Bằng",
+    "es": "Cao Bằng"
   },
   "UKR-321": {
     "pt": "Kiev",
@@ -37097,11 +37095,9 @@
     "cs": "Afega"
   },
   "VNM-500": {
-    "pt": "Mỹ Tho",
-    "en": "Mỹ Tho",
-    "es": "Mỹ Tho",
-    "fr": "Mỹ Tho",
-    "pl": "Mỹ Tho"
+    "pt": "Cao Lãnh",
+    "en": "Cao Lãnh",
+    "es": "Cao Lãnh"
   },
   "VNM-466": {
     "pt": "Hoa Lư",
@@ -37117,15 +37113,9 @@
     "sv": "Hoa Lư"
   },
   "VNM-444": {
-    "pt": "Long An",
-    "en": "Long An",
-    "es": "Long An"
-  },
-  "VNM-501": {
-    "pt": "Saigon",
-    "en": "Saigon",
-    "es": "Saigon",
-    "fr": "Saïgon"
+    "pt": "Tây Ninh",
+    "en": "Tây Ninh",
+    "es": "Tây Ninh"
   },
   "VNM-429": {
     "pt": "Hạ Long",
@@ -37137,7 +37127,16 @@
   "VNM-451": {
     "pt": "Bac Kan",
     "en": "Bắc Kạn",
-    "es": "Bắc Kạn"
+    "es": "Bắc Kạn",
+    "fr": "Bắc Kạn",
+    "de": "Bắc Kạn",
+    "it": "Bắc Kạn",
+    "nl": "Bắc Kạn",
+    "pl": "Bắc Kạn",
+    "cs": "Bac Kan",
+    "sv": "Bac Kan",
+    "id": "Bắc Kạn",
+    "az": "Bakkan"
   },
   "YEM-156": {
     "pt": "Ibb",
@@ -37442,15 +37441,6 @@
     "cs": "Luganville",
     "sv": "Luganville"
   },
-  "VNM-462": {
-    "pt": "Ba Đình",
-    "en": "Ba Đình",
-    "es": "Ba Đình",
-    "fr": "District Ba-dinh",
-    "it": "Distretto di Ba Đình",
-    "nl": "Ba Đình",
-    "sv": "Ba Đình"
-  },
   "YEM-150": {
     "pt": "Sadah",
     "en": "Saada",
@@ -37612,15 +37602,14 @@
     "nl": "Al-Jaby"
   },
   "VNM-457": {
-    "pt": "Minh Xuân",
-    "en": "Minh Xuân",
-    "es": "Minh Xuân"
+    "pt": "Tuyên Quang",
+    "en": "Tuyên Quang",
+    "es": "Tuyên Quang"
   },
   "VNM-5483": {
-    "pt": "Yên Bái",
-    "en": "Yên Bái",
-    "es": "Yên Bái",
-    "fr": "Yên Bái"
+    "pt": "Lào Cai",
+    "en": "Lào Cai",
+    "es": "Lào Cai"
   },
   "VNM-476": {
     "pt": "Dong Hoi",
@@ -37707,7 +37696,19 @@
   "VNM-497": {
     "pt": "Bien Hoa",
     "en": "Biên Hòa",
-    "es": "Biên Hòa"
+    "es": "Biên Hòa",
+    "fr": "Biên Hòa",
+    "de": "Biên Hòa",
+    "it": "Biên Hòa",
+    "nl": "Biên Hòa",
+    "pl": "Biên Hoà",
+    "cs": "Biên Hòa",
+    "sv": "Biên Hòa",
+    "hu": "Biên Hòa",
+    "id": "Biên Hòa",
+    "ha": "Bien Hoa",
+    "az": "Byenxoa",
+    "fil": "Bien Hoa"
   },
   "VNM-479": {
     "pt": "Nha Trang",
@@ -37928,19 +37929,9 @@
     "az": "Vyetçi"
   },
   "VNM-478": {
-    "pt": "Qui Nhơn",
-    "en": "Quy Nhon",
-    "es": "Quy Nhơn",
-    "fr": "Quy Nhơn",
-    "de": "Quy Nhơn",
-    "it": "Qui Nhon",
-    "nl": "Quy Nhơn",
-    "pl": "Quy Nhơn",
-    "cs": "Quy Nhon",
-    "sv": "Qui Nhon",
-    "hu": "Quy Nhơn",
-    "id": "Qui Nhơn",
-    "az": "Kuinyon"
+    "pt": "Pleiku",
+    "en": "Pleiku",
+    "es": "Pleiku"
   },
   "VNM-464": {
     "pt": "Vĩnh Yên",
@@ -38022,7 +38013,14 @@
   "VNM-461": {
     "pt": "Hưng Yên",
     "en": "Hưng Yên",
-    "es": "Hưng Yên"
+    "es": "Hưng Yên",
+    "fr": "Hưng Yên",
+    "de": "Hưng Yên",
+    "it": "Hưng Yên",
+    "nl": "Hưng Yên",
+    "pl": "Hưng Yên",
+    "sv": "Hưng Yên",
+    "id": "Hưng Yên"
   },
   "VNM-486": {
     "pt": "Kon Tum",
@@ -38245,7 +38243,7 @@
     "pt": "Lupane",
     "en": "Lupane",
     "es": "Lupane",
-    "de": "Lupane (Simbabwe)",
+    "de": "Lupane",
     "nl": "Lupane",
     "sw": "Lupane"
   },

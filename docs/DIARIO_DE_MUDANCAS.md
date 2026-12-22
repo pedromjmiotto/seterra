@@ -722,3 +722,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/conferir-estados.mjs` (novo), `data/fontes/wikidata-estados-conferidos.json` (novo), `src/data/capitaisEstados.json`, `src/data/estadosAmericaNomes.json`, `src/data/partesPaises.json`, `src/game/dominio.ts`, `src/dominio/DominioAmerica.tsx`, `src/data/estadosAmerica.test.ts`.
 - **Verificação:** todas as etapas do `npm run check` passaram (59 arquivos, 303 testes). Dois testes novos: o quiz de capitais abre no modo Digitar em todos os países e idiomas, e cinco capitais corrigidas são conferidas. Não abri o app no navegador nesta rodada.
 - **Commit:** "Capitais de estados trocadas, principalmente no Irã".
+
+### Rodada 87 — Províncias do Vietnã
+- **O que mudou:** três províncias apareciam com nome de região: "Sudeste" agora é Đồng Nai, "Nordeste" é Bac Kan e "Delta do Rio Vermelho" é Hung Yen.
+- **Capitais do Vietnã:** seis províncias tinham a capital de depois da fusão de 2025, mas o mapa mostra as províncias antigas. Gia Lai voltou a ter Pleiku, por exemplo. Hanói e Cidade de Ho Chi Minh saíram do quiz de capitais, porque a fonte dava um bairro como sede.
+- **Nomes de capitais mais limpos:** complementos como "(cidade)" e "(Tunísia)" saíram dos nomes em todos os idiomas e países.
+- **Por quê:** a fonte do mapa mistura região com província, e a Wikidata já traz as sedes novas.
+- **Arquivos:** `scripts/dados/conferir-estados.mjs`, `data/fontes/wikidata-estados-conferidos.json`, `src/data/capitaisEstados.json`, `src/data/estadosAmericaNomes.json`, `src/data/partesPaises.json`, `src/data/estadosAmerica.test.ts`.
+- **Verificação:** todas as etapas do `npm run check` passaram (59 arquivos, 303 testes), com conferências novas para Pleiku, Đồng Nai e os parênteses. Não abri o app no navegador nesta rodada.
+- **Commit:** "Nomes e capitais das províncias do Vietnã".

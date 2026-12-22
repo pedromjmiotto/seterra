@@ -513,3 +513,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Regiões da Espanha, França, Itália, Reino Unido (parte), Uganda e Filipinas com nome no idioma do app (Wikidata); o Digitar aceita também o nome local.
 - Corrigido: em 22 países, o quiz de digitar os estados travava em alguns idiomas, porque dois estados ficavam com o mesmo nome.
 - Corrigidas as capitais trocadas em 34 estados (27 no Irã) e acrescentadas 29, por conferência com a Wikidata. Madagascar ficou sem quiz de capitais.
+- Vietnã: três províncias tinham nome de região e seis tinham a capital de depois da fusão de 2025; corrigido. Capitais sem complementos como "(cidade)" em todos os idiomas.
