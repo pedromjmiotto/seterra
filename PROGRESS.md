@@ -539,3 +539,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - "Ordem por população" só sorteia países com pelo menos 10% de diferença entre si, como "Qual tem mais habitantes".
 - Quiz de maior área sem respostas discutíveis: diferença mínima de 15%, e sem Saara Ocidental, Marrocos e Chipre.
 - Fronteiras conferidas com o mapa: Sri Lanka deixou de ser vizinho da Índia em todos os quizzes; "quantos vizinhos" sem os países cuja conta depende de territórios.
+- Quiz de moedas só com países de moeda única; moedas conferidas com a Wikidata. Países sem saída para o mar conferidos com o mapa, sem erros.

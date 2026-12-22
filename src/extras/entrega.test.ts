@@ -24,12 +24,15 @@ it('moedas e idiomas não trazem o nome do país na resposta, e sobra quiz', () 
       const pergunta = tipo === 'moedas' ? TEXTOS.extras.qualMoeda : TEXTOS.extras.qualIdioma
       const paises = new Map(PAISES.map((p) => [pergunta(nomeDoPais(p.alpha2, p.nome)), nomeDoPais(p.alpha2, p.nome)]))
       const vistas = new Set<string>()
+      const respostas = new Map<string, string>()
       for (let i = 0; i < 40; i++) {
         const rodada = montar(tipo, new Map())
         expect(rodada).toHaveLength(10)
         for (const p of rodada) {
           vistas.add(p.texto)
           const certa = p.opcoes.find((o) => o.id === p.certo)!.rotulo
+          if (tipo === 'moedas') expect(respostas.get(p.texto) ?? certa, p.texto).toBe(certa)
+          respostas.set(p.texto, certa)
           expect(entrega(certa, [paises.get(p.texto)!]), `${p.texto} ${certa}`).toBe(false)
         }
       }

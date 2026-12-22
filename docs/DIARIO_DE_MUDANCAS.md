@@ -965,3 +965,10 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/build-fichas.mjs`, `scripts/dados/build-paises-idiomas.mjs`, `src/data/fichasPaises.json`, `src/data/paisesIdiomas.json`, `src/extras/Extras.tsx`, `src/extras/rodadas.test.ts`, `DATA_SOURCES.md`.
 - **Verificação:** comparei as 319 fronteiras da ficha com os contornos da Natural Earth. Só duas não aparecem no mapa: a do Sri Lanka, errada, e Djibuti–Somália, certa (o mapa desenha a Somalilândia à parte). Nos dados, só o Sri Lanka mudou. Teste novo garante que toda fronteira vale para os dois lados. Todas as etapas do `npm run check` passaram (317 testes). Não abri os quizzes no navegador.
 - **Commit:** "Fronteiras conferidas com o mapa".
+
+### Rodada 113 — Moedas com uma resposta só
+- **O que mudou:** o quiz de moedas só pergunta sobre países que têm uma moeda na fonte. Em português, saíram Essuatíni, Palestina e Saara Ocidental; em francês, também o Butão.
+- **Por quê:** nos países com várias moedas, o jogo sorteava qualquer uma como certa. A resposta de Essuatíni podia ser o rand sul-africano, em vez do lilangeni.
+- **Arquivos:** `src/extras/Extras.tsx`, `src/extras/entrega.test.ts`, `DATA_SOURCES.md`.
+- **Verificação:** comparei as 184 moedas únicas com a Wikidata e nenhuma está errada. Antes disso, conferi os 45 países sem saída para o mar com a fonte e com a costa do mapa: também sem erro. O teste de moedas agora exige a mesma resposta sempre que o país se repete. Todas as etapas do `npm run check` passaram (317 testes). Não abri o quiz no navegador.
+- **Commit:** "Moedas com uma resposta só".

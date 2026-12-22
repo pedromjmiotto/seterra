@@ -158,10 +158,10 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
   if (tipo === 'moedas' || tipo === 'idiomas') {
     const porPais = codigosDe(tipo === 'moedas' ? 'currencies' : 'languages')
     // "Peso chileno" para o Chile não é pergunta: só entra moeda ou idioma que não traz o nome do país.
-    // Moeda secundária não vira resposta no lugar da principal: país com uma moeda assim sai inteiro.
+    // País com mais de uma moeda fica fora: a secundária viraria resposta (rand para Essuatíni).
     const semDica = (a: string, o: Opcao[]) => {
       const livres = o.filter((x) => !entregaPais(x.rotulo, a))
-      return tipo === 'moedas' && livres.length < o.length ? [] : livres
+      return tipo === 'moedas' && o.length > 1 ? [] : livres
     }
     // Opções erradas: só o que é resposta de algum país, para a certa (Euro) não ser a única sem gentílico.
     const todas = [...porPais].flatMap(([a, o]) => semDica(a, o))
