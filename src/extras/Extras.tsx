@@ -94,6 +94,7 @@ const ESTADOS = BANDEIRAS_ESTADOS as Record<string, { pt: string; en: string; es
 // Têm código US-, mas não são estados; a bandeira de US-UM é a própria bandeira dos EUA.
 const TERRITORIOS_EUA = ['US-AS', 'US-GU', 'US-MP', 'US-PR', 'US-UM', 'US-VI']
 type TipoEscolha = Exclude<Tipo, (typeof PROPRIOS)[number]> | 'bandeirasEstados'
+const anoIndependencia = (a: string) => { const d = (INDEPENDENCIA as Record<string, { data?: string | null }>)[a]?.data; return d ? Number(d.slice(0, 4)) : null }
 const pais = (a: string): Opcao => ({ id: a, rotulo: nome(a) })
 
 // Moedas e idiomas oficiais confirmados de cada país, com o nome no idioma do app. Em arquivo: o navegador não traz todos (hauçá e iorubá saíam em português).
@@ -129,6 +130,14 @@ function codigosParecidos(certo: string, todos: Opcao[]): Opcao[] {
 
 // Opções de ano em ordem cronológica, mais fáceis de comparar do que embaralhadas.
 const emOrdemDeAno = (o: Opcao[]) => [...o].sort((x, y) => Number(x.id) - Number(y.id))
+
+// Certo e três anos entre os 10 mais próximos, a pelo menos 3 de distância. `outraData`: outro marco do mesmo país (Lituânia: 1918 e 1990), que também seria defensável.
+function opcoesDeAno(certo: number, anos: number[], outraData?: number | null): Opcao[] {
+  const ano = (n: number) => ({ id: String(n), rotulo: String(n) })
+  const longe = (n: number) => Math.abs(n - certo)
+  const erradas = [...new Set(anos)].filter((n) => longe(n) >= 3 && n !== outraData).sort((a, b) => longe(a) - longe(b)).slice(0, 10)
+  return emOrdemDeAno(quatro(ano(certo), erradas.map(ano)))
+}
 
 // Rios e pontos turísticos: nomes nos outros idiomas (Wikidata), pelo código do lugar.
 const comNomes = <X extends { id: string }>(lista: X[]) => lista.map((x) => ({ ...x, ...(NOMES_LUGARES as Record<string, object>)[x.id] }))
@@ -216,9 +225,10 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
     return embaralhar(validos).slice(0, RODADA).map((p) => ({ texto: Q.governo(nome(p.a)), sobre: [p.a], opcoes, certo: p.g }))
   }
   if (tipo === 'anoCriacao') {
-    const validos = validosQP.filter((p) => p.inicio && p.inicio >= 1800)
-    const anos = validos.map((p) => ({ id: String(p.inicio), rotulo: String(p.inicio) }))
-    return embaralhar(validos).slice(0, RODADA).map((p) => ({ texto: Q.ano(nome(p.cca2)), sobre: [p.cca2], opcoes: emOrdemDeAno(quatro({ id: String(p.inicio), rotulo: String(p.inicio) }, anos)), certo: String(p.inicio) }))
+    // Só quando a Wikidata e a lista de independência dão o mesmo ano: sozinha, ela às vezes traz outro marco (Kuwait 1991, Afeganistão 2021).
+    const validos = validosQP.flatMap((p) => (p.inicio && p.inicio >= 1800 && anoIndependencia(p.cca2) === p.inicio ? [{ cca2: p.cca2, inicio: p.inicio }] : []))
+    const anos = validos.map((p) => p.inicio)
+    return embaralhar(validos).slice(0, RODADA).map((p) => ({ texto: Q.ano(nome(p.cca2)), sobre: [p.cca2], opcoes: opcoesDeAno(p.inicio, anos), certo: String(p.inicio) }))
   }
   // Data de independência (src/data/independencia.json, conhecimento do modelo, marcado para revisão). Só países sem observação.
   if (tipo === 'dominio') {
@@ -281,9 +291,10 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
     return embaralhar(codigos).slice(0, RODADA).map((p) => ({ texto: Q.codigoTelefone(nome(p.a)), sobre: [p.a], opcoes: quatro({ id: p.d, rotulo: p.d }, codigosParecidos(p.d, todos)), certo: p.d }))
   }
   if (tipo === 'anoIndependencia') {
-    const validos = Object.entries(INDEPENDENCIA).flatMap(([a, x]) => (x.data && !x.nota && POR_CODIGO.has(a) ? [{ a, ano: x.data.slice(0, 4) }] : []))
-    const anos = validos.map((p) => ({ id: p.ano, rotulo: p.ano }))
-    return embaralhar(validos).slice(0, RODADA).map((p) => ({ texto: Q.anoInd(nome(p.a)), sobre: [p.a], opcoes: emOrdemDeAno(quatro({ id: p.ano, rotulo: p.ano }, anos)), certo: p.ano }))
+    const validos = Object.entries(INDEPENDENCIA).flatMap(([a, x]) => (x.data && !x.nota && POR_CODIGO.has(a) ? [{ a, ano: anoIndependencia(a)! }] : []))
+    const anos = validos.map((p) => p.ano)
+    const criacao = new Map(validosQP.map((p) => [p.cca2, p.inicio]))
+    return embaralhar(validos).slice(0, RODADA).map((p) => ({ texto: Q.anoInd(nome(p.a)), sobre: [p.a], opcoes: opcoesDeAno(p.ano, anos, criacao.get(p.a)), certo: String(p.ano) }))
   }
   if (tipo === 'orgs') {
     // Só país de uma organização: a Venezuela (Mercosul e OPEP) teria duas respostas certas.

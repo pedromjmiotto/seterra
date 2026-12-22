@@ -563,3 +563,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Quizzes de lugares (rios, desertos, cordilheiras, mares...): opções erradas próximas do lugar perguntado, sem nenhum que contenha o certo, e contorno corrigido de Montes Chugach e Grande Deserto de Vitória.
 - Quizzes de código ISO, domínio de internet e código telefônico com opções que começam igual à certa; Vaticano e Saara Ocidental fora do código telefônico (a fonte não dava um código válido).
 - Quizzes "Países com mais fusos horários" e "Países com mais vizinhos" sem contas discutíveis (China, França e outros), sem resposta repetida na rodada e com opções de valor mais próximo.
+- Quiz de ano de criação só com os 140 países em que as duas listas do projeto concordam; nos dois quizzes de ano, opções próximas e sem a outra data do mesmo país.

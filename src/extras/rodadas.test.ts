@@ -79,6 +79,19 @@ it('mais fusos e mais vizinhos: resposta sem repetir e sem contas discutíveis',
   }
 })
 
+it('anos: opções próximas, a pelo menos 3 anos, e sem a outra data do mesmo país', () => {
+  const outra = new Map(QUIZ_PAISES.map((p) => [p.cca2, String(p.inicio)]))
+  for (let i = 0; i < 60; i++) for (const tipo of ['anoCriacao', 'anoIndependencia'] as const) for (const p of montar(tipo, new Map())) {
+    expect(p.opcoes).toHaveLength(4)
+    for (const o of p.opcoes) if (o.id !== p.certo) {
+      expect(Math.abs(Number(o.id) - Number(p.certo))).toBeGreaterThanOrEqual(3)
+      expect(o.id, p.texto).not.toBe(outra.get(p.sobre![0]))
+    }
+    // A Wikidata dá 1991 para o Kuwait e 2021 para o Afeganistão, que não são a criação do país.
+    if (tipo === 'anoCriacao') expect(['KW', 'AF', 'TT', 'AO']).not.toContain(p.sobre![0])
+  }
+})
+
 describe('ilhas da Indonésia e vulcões', () => {
   it('sem ilhas das Filipinas, que a fonte põe no mesmo arquipélago', () => {
     const ilhas = LUGARES.ilhasIndonesia.map((x) => x.en)

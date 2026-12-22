@@ -1196,3 +1196,14 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/extras/Extras.tsx`, `src/extras/rodadas.test.ts`, `DATA_SOURCES.md`.
 - **Verificação:** uma rodada de cada quiz foi jogada no navegador em tela de celular. Um teste novo confere as repetições, a China e a Rússia. Todas as etapas do `npm run check` passaram (335 testes). A lista de países retirados vem do meu conhecimento e está marcada para revisão.
 - **Commit:** "Mais fusos e mais vizinhos sem contas discutíveis".
+
+### Rodada 137 — Anos de criação e de independência sem datas duvidosas
+- **O que mudou:**
+  - O quiz "Ano de criação do país" só pergunta sobre os 140 países em que a Wikidata e a lista de independência do projeto dão o mesmo ano. Saíram 42.
+  - Nos dois quizzes de ano, as opções erradas agora ficam perto da certa, a pelo menos 3 anos de distância.
+  - A outra data do mesmo país nunca aparece como opção errada na pergunta de independência. A Lituânia (1918) podia trazer 1990, que também dá para defender.
+- **Por quê:** a Wikidata às vezes traz outro marco no lugar da criação, como Kuwait 1991, Afeganistão 2021 e Trinidad e Tobago 1976, e o jogo cobrava isso como certo. E, com anos de qualquer época, 1822 entre 1960, 1975 e 1991 era fácil demais.
+- **O que ficou de fora:** com essa mudança, os dois quizzes têm as mesmas respostas em muitos países. Não apaguei nenhum, porque os dois foram pedidos.
+- **Arquivos:** `src/extras/Extras.tsx`, `src/extras/rodadas.test.ts`, `DATA_SOURCES.md`.
+- **Verificação:** uma rodada de cada quiz foi jogada no navegador em tela de celular. Um teste novo confere a distância entre os anos, a outra data e alguns países retirados. Todas as etapas do `npm run check` passaram (336 testes).
+- **Commit:** "Anos de criação e independência sem datas duvidosas".
