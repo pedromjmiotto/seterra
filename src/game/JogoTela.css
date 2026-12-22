@@ -147,8 +147,37 @@
   height: calc(100% - 84px);
 }
 
+/* Botões de zoom acima da resposta: nome comprido ocupa a largura toda e ficava por cima deles. */
+.jogo-tela > .clicar .geomap-zoom {
+  bottom: 92px;
+}
+
+/* Nome comprido no celular: duas linhas menores ocupam a mesma altura de uma. */
+@media (max-width: 600px) {
+  .jogo-tela .clicar-alvo {
+    max-width: calc(100% - 16px);
+    box-sizing: border-box;
+  }
+
+  .jogo-tela .clicar-alvo.longo {
+    font-size: 1.2rem;
+    line-height: 1.2;
+  }
+}
+
+/* Digitar: o mapa fica entre a barra do topo e o campo. */
+.jogo-tela > .digitar .geomap.tela-cheia .geomap-svg {
+  margin-top: 44px;
+  height: calc(100% - 128px);
+}
+
 /* Digitar: embaixo os botões de zoom ficavam sob o Enviar (e o teclado do celular os cobria). */
 .jogo-tela > .digitar .geomap-zoom {
   top: 58px;
   bottom: auto;
+}
+
+/* Com o mini-mapa no canto (quizzes de um país), os botões ficam abaixo dele. */
+.jogo-tela.ajustada > .digitar .geomap-zoom {
+  top: 118px;
 }

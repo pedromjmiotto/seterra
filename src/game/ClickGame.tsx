@@ -173,7 +173,7 @@ export function ClickGame(props: ClickGameProps) {
       />
 
       {!terminou && alvo && (
-        <div className="clicar-alvo" aria-live="polite">
+        <div className={`clicar-alvo ${(nomes.get(alvo)?.length ?? 0) > 18 ? 'longo' : ''}`} aria-live="polite">
           {nomes.get(alvo)}
         </div>
       )}

@@ -669,3 +669,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/mapaGeometria.ts`, `src/components/GeoMap.tsx`, `src/dominio/DominioAmerica.tsx`, `src/components/enquadrarPais.test.ts` (novo).
 - **Verificação:** todas as etapas do `npm run check` passaram (58 arquivos, 299 testes). O teste novo confere que todos os estados ficam dentro da tela em todos os países com arquivo de estados, menos Espanha e Portugal, que têm teste próprio. Vi no celular Áustria, El Salvador, Chile, Brasil, França, Rússia e as cidades do Tirol; no tamanho de computador, o Brasil.
 - **Commit:** "Mapas de estados e cidades abrem ajustados ao país".
+
+### Rodada 81 — Botões e nomes sem sobreposição
+- **Nome comprido:** no celular, nomes como "Auvergne-Rhône-Alpes" ficavam por cima dos botões de zoom. Os botões subiram para acima do cartão, e nomes com mais de 18 letras usam letra menor, em até duas linhas na maioria dos casos.
+- **Erro meu da rodada 79, corrigido:** no modo Digitar dos quizzes de um país, os botões que levei para o topo ficaram embaixo do mini-mapa, e o "+" sumia. Agora ficam abaixo do mini-mapa.
+- **Modo Digitar:** a barra do topo cobria o norte do mapa (França, por exemplo). O mapa agora fica entre a barra e o campo de texto.
+- **Arquivos:** `src/game/JogoTela.css`, `src/game/ClickGame.tsx`.
+- **Verificação:** todas as etapas do `npm run check` passaram (58 arquivos, 299 testes). Vi no celular França e África no modo Digitar e Argentina no de clicar, trocando o nome na tela pelo mais comprido em português que encontrei (Terra do Fogo, Antártida e Ilhas do Atlântico Sul); no tamanho de computador, a França.
+- **Commit:** "Nomes compridos, zoom e mini-mapa sem sobreposição no quiz".
