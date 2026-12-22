@@ -303,7 +303,6 @@ export const cs = {
   confirmarSaida: 'Opustit partii? Pokrok se ztratí.',
   contrarrelogio: 'Odpočet',
   pontos: 'Body',
-  pontosFator: (n: number) => `Faktor zdrojů: ${n} %`,
   contrarrelogioVenceu: 'Vyhráno: dokončeno v rámci rekordu.',
   contrarrelogioPerdeu: 'Prohráno: čas rekordu vypršel.',
   novaVersao: 'Je k dispozici nová verze: klepněte pro aktualizaci',

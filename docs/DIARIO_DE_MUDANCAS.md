@@ -839,3 +839,13 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/extras/Extras.tsx`.
 - **Verificação:** todas as etapas do `npm run check` passaram (59 arquivos, 311 testes). No navegador, em 375x812, joguei rotas até uma passar por países em disputa (Alemanha → Mauritânia) e vi as notas. Não há teste automático novo para isso.
 - **Commit:** "Notas de disputa na rota entre países".
+
+### Rodada 99 — Resumo do fim de jogo mais claro
+- **O que mudou:**
+  - "Pontos: 120 · Fator de recursos: 50%" virou "Pontos: 120 (Com fronteiras: 50%)", em Clicar e Digitar, nos 19 idiomas. O cálculo dos pontos não mudou.
+  - No Clicar, a porcentagem de acerto aparece grande, logo abaixo de "Fim de jogo". Antes ficava no meio do texto, do mesmo tamanho do resto.
+  - O resumo ficou mais compacto, e o mapa respondido aparece mais.
+- **Por quê:** "Fator de recursos" não dizia que a metade dos pontos vem de jogar com as fronteiras visíveis.
+- **Arquivos:** `src/game/pontos.ts`, `src/game/pontos.test.ts`, `src/game/ClickGame.tsx`, `src/game/ClickGame.css`, `src/game/TypeGame.tsx`, `src/i18n/*.ts` (texto antigo removido).
+- **Verificação:** todas as etapas do `npm run check` passaram (59 arquivos, 312 testes), com um teste novo do texto. No navegador, joguei América do Sul e Caribe em Clicar até o fim e vi o resumo no celular e no computador. O fim do Digitar e os outros idiomas não foram abertos na tela.
+- **Commit:** "Resumo do fim de jogo mais claro".

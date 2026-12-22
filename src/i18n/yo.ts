@@ -303,7 +303,6 @@ export const yo = {
   confirmarSaida: 'Jáde nínú eré? Ìtẹ̀síwájú yóò sọnù.',
   contrarrelogio: 'Ka-sẹ́yìn',
   pontos: 'Àmì',
-  pontosFator: (n: number) => `Ìpín ohun àmúṣe: ${n}%`,
   contrarrelogioVenceu: 'O borí: o parí nínú àkọsílẹ̀.',
   contrarrelogioPerdeu: 'O pàdánù: àkókò àkọsílẹ̀ ti tán.',
   novaVersao: 'Ẹ̀dà tuntun wà: tẹ̀ láti ṣe imudojuiwọn',

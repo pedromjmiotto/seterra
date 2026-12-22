@@ -303,7 +303,6 @@ export const hu = {
   confirmarSaida: 'Kilépsz a játszmából? A haladás elvész.',
   contrarrelogio: 'Visszaszámlálás',
   pontos: 'Pontok',
-  pontosFator: (n: number) => `Erőforrás-tényező: ${n}%`,
   contrarrelogioVenceu: 'Nyertél: a rekordon belül fejezted be.',
   contrarrelogioPerdeu: 'Vesztettél: lejárt a rekordidő.',
   novaVersao: 'Új verzió érhető el: érintsd meg a frissítéshez',

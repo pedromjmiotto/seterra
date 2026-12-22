@@ -303,7 +303,6 @@ export const id = {
   confirmarSaida: 'Keluar dari permainan? Kemajuan akan hilang.',
   contrarrelogio: 'Hitung mundur',
   pontos: 'Poin',
-  pontosFator: (n: number) => `Faktor sumber daya: ${n}%`,
   contrarrelogioVenceu: 'Menang: selesai dalam rekor.',
   contrarrelogioPerdeu: 'Kalah: waktu rekor sudah habis.',
   novaVersao: 'Versi baru tersedia: ketuk untuk memperbarui',

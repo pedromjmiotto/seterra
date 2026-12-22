@@ -303,7 +303,6 @@ export const sw = {
   confirmarSaida: 'Ondoka kwenye mchezo? Maendeleo yatapotea.',
   contrarrelogio: 'Kuhesabu nyuma',
   pontos: 'Pointi',
-  pontosFator: (n: number) => `Kipengele cha rasilimali: ${n}%`,
   contrarrelogioVenceu: 'Umeshinda: umemaliza ndani ya rekodi.',
   contrarrelogioPerdeu: 'Umeshindwa: muda wa rekodi umeisha.',
   novaVersao: 'Toleo jipya linapatikana: gusa ili kusasisha',

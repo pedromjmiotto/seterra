@@ -303,7 +303,6 @@ export const ha = {
   confirmarSaida: 'Fita daga wasan? Ci gaba zai ɓace.',
   contrarrelogio: 'Ƙidaya baya',
   pontos: 'Maki',
-  pontosFator: (n: number) => `Ma’aunin albarkatu: ${n}%`,
   contrarrelogioVenceu: 'Ka ci nasara: an kammala cikin rikodin.',
   contrarrelogioPerdeu: 'Ka yi asara: lokacin rikodin ya ƙare.',
   novaVersao: 'Sabon sigar yana samuwa: taɓa don sabuntawa',

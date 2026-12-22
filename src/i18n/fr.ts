@@ -303,7 +303,6 @@ export const fr = {
   confirmarSaida: 'Quitter la partie ? La progression sera perdue.',
   contrarrelogio: 'Compte à rebours',
   pontos: 'Points',
-  pontosFator: (n: number) => `Facteur de ressources : ${n} %`,
   contrarrelogioVenceu: 'Gagné : terminé dans le record.',
   contrarrelogioPerdeu: 'Perdu : le temps du record est écoulé.',
   novaVersao: 'Nouvelle version disponible : touchez pour mettre à jour',

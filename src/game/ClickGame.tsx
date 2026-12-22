@@ -4,7 +4,7 @@ import { DisputaNoMapa } from '../components/NotasDisputa'
 import type { Item } from '../data/geo'
 import { tocar } from './som'
 import { fracao, porcento } from './dominio'
-import { fatorPontos, pontuar } from './pontos'
+import { textoPontos } from './pontos'
 import { TEXTOS } from '../textos'
 import { alvoAtual, clicar, concluido, iniciarClicar, itensErrados, progresso, type EstadoClicar } from './clickMode'
 import { useAvisarSaida } from '../components/voltaAndroid'
@@ -184,12 +184,12 @@ export function ClickGame(props: ClickGameProps) {
       {terminou && (
         <div className="clicar-resumo">
           <h2>{TEXTOS.fimDeJogo}</h2>
+          <p className="clicar-pontos">{porcento(fracao({ ...contar(estado), acertos: contar(estado).primeira, total: ids.length }))}</p>
           <p>
             {TEXTOS.tempo}: {formatarTempo(tempo)} · {TEXTOS.erros}: {estado.erros}
           </p>
-          <p>{TEXTOS.pontos}: {pontuar(contar(estado).primeira, dificuldade)} · {TEXTOS.pontosFator(Math.round(fatorPontos(dificuldade) * 100))}</p>
+          <p>{textoPontos(contar(estado).primeira, dificuldade)}</p>
           {limiteMs !== undefined && <p>{concluido(estado) ? TEXTOS.contrarrelogioVenceu : TEXTOS.contrarrelogioPerdeu}</p>}
-          <p className="clicar-pontos">{porcento(fracao({ ...contar(estado), acertos: contar(estado).primeira, total: ids.length }))}</p>
           {errados.length === 0 ? (
             <p>{TEXTOS.nenhumErro}</p>
           ) : (

@@ -303,7 +303,6 @@ export const uz = {
   confirmarSaida: 'O‘yindan chiqilsinmi? Taraqqiyot yo‘qoladi.',
   contrarrelogio: 'Teskari hisob',
   pontos: 'Ballar',
-  pontosFator: (n: number) => `Resurs koeffitsiyenti: ${n}%`,
   contrarrelogioVenceu: 'G‘alaba: rekord doirasida tugatdingiz.',
   contrarrelogioPerdeu: 'Mag‘lubiyat: rekord vaqti tugadi.',
   novaVersao: 'Yangi versiya bor: yangilash uchun bosing',

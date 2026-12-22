@@ -303,7 +303,6 @@ export const fil = {
   confirmarSaida: 'Lalabas sa laro? Mawawala ang progreso.',
   contrarrelogio: 'Countdown',
   pontos: 'Puntos',
-  pontosFator: (n: number) => `Salik ng resources: ${n}%`,
   contrarrelogioVenceu: 'Nanalo: natapos sa loob ng rekord.',
   contrarrelogioPerdeu: 'Natalo: naubos ang oras ng rekord.',
   novaVersao: 'May bagong bersyon: i-tap para i-update',

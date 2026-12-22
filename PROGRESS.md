@@ -525,3 +525,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Perguntas de bandeiras, capitais e do desafio diário com seta de voltar; a letra do app e a letra para dislexia valem também dentro dos quizzes.
 - Quizzes de mapa no celular: escala, mini-mapa, zoom e nota de disputa ficam abaixo da barra mesmo quando ela ocupa duas linhas; dica curta no campo de digitar nos 19 idiomas.
 - Rota entre países: ao chegar, aparecem as notas de território em disputa dos países do caminho.
+- Fim de jogo dos quizzes de mapa: porcentagem em destaque e pontos com o nome da dificuldade, no lugar de "Fator de recursos".

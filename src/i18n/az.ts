@@ -303,7 +303,6 @@ export const az = {
   confirmarSaida: 'Oyundan çıxılsın? İrəliləyiş itəcək.',
   contrarrelogio: 'Geri sayım',
   pontos: 'Xallar',
-  pontosFator: (n: number) => `Resurs əmsalı: ${n}%`,
   contrarrelogioVenceu: 'Qalib: rekord daxilində bitirdiniz.',
   contrarrelogioPerdeu: 'Məğlub: rekord vaxtı bitdi.',
   novaVersao: 'Yeni versiya var: yeniləmək üçün toxunun',

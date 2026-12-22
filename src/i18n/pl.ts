@@ -303,7 +303,6 @@ export const pl = {
   confirmarSaida: 'Wyjść z partii? Postęp zostanie utracony.',
   contrarrelogio: 'Odliczanie',
   pontos: 'Punkty',
-  pontosFator: (n: number) => `Współczynnik zasobów: ${n}%`,
   contrarrelogioVenceu: 'Wygrana: ukończone w czasie rekordu.',
   contrarrelogioPerdeu: 'Przegrana: czas rekordu minął.',
   novaVersao: 'Dostępna nowa wersja: dotknij, aby zaktualizować',

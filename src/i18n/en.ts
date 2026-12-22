@@ -304,7 +304,6 @@ export const en: Textos = {
   confirmarSaida: 'Leave the game? Your progress will be lost.',
   contrarrelogio: "Countdown",
   pontos: "Points",
-  pontosFator: (n: number) => `Resource factor: ${n}%`,
   contrarrelogioVenceu: "You won: finished within your record.",
   contrarrelogioPerdeu: "You lost: your record time ran out.",
   novaVersao: 'New version available: tap to update',

@@ -308,7 +308,6 @@ export const pt = {
   confirmarSaida: 'Sair da partida? O andamento será perdido.',
   contrarrelogio: "Contagem regressiva",
   pontos: "Pontos",
-  pontosFator: (n: number) => `Fator de recursos: ${n}%`,
   contrarrelogioVenceu: "Venceu: terminou dentro do recorde.",
   contrarrelogioPerdeu: "Perdeu: o tempo do recorde acabou.",
   novaVersao: 'Nova versão disponível: toque para atualizar',

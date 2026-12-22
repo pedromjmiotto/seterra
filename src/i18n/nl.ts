@@ -315,7 +315,6 @@ export const nl = {
   confirmarSaida: 'De partij verlaten? De voortgang gaat verloren.',
   contrarrelogio: 'Aftellen',
   pontos: 'Punten',
-  pontosFator: (n: number) => `Grondstoffenfactor: ${n}%`,
   contrarrelogioVenceu: 'Gewonnen: binnen het record afgerond.',
   contrarrelogioPerdeu: 'Verloren: de recordtijd is voorbij.',
   novaVersao: 'Nieuwe versie beschikbaar: tik om bij te werken',

@@ -24,6 +24,19 @@
   border-radius: 8px;
 }
 
+/* Mais compacto: o resumo cabe na metade de baixo da tela, com o mapa respondido à vista. */
+.clicar-resumo h2,
+.clicar-resumo p,
+.clicar-resumo ul {
+  margin: 0 0 8px;
+}
+
+.clicar-resumo .clicar-pontos {
+  font-size: var(--texto-x);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
 /* Dica de região: fica embaixo do nome do país, em letra menor. */
 .clicar-alvo button,
 .clicar-alvo p {

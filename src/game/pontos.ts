@@ -1,4 +1,5 @@
 import type { Dificuldade } from '../components/GeoMap'
+import { TEXTOS } from '../textos'
 
 // Quanto vale cada acerto antes do fator de recursos.
 export const PONTOS_POR_ACERTO = 10
@@ -11,4 +12,9 @@ export function fatorPontos(dificuldade: Dificuldade): number {
 
 export function pontuar(acertos: number, dificuldade: Dificuldade): number {
   return Math.round(acertos * PONTOS_POR_ACERTO * fatorPontos(dificuldade))
+}
+
+// "Pontos: 120 (Com fronteiras: 50%)": diz de onde vem o fator.
+export function textoPontos(acertos: number, dificuldade: Dificuldade): string {
+  return `${TEXTOS.pontos}: ${pontuar(acertos, dificuldade)} (${TEXTOS.dificuldades[dificuldade]}: ${fatorPontos(dificuldade) * 100}%)`
 }

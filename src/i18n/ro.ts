@@ -303,7 +303,6 @@ export const ro = {
   confirmarSaida: 'Ieși din partidă? Progresul se va pierde.',
   contrarrelogio: 'Numărătoare inversă',
   pontos: 'Puncte',
-  pontosFator: (n: number) => `Factor de resurse: ${n}%`,
   contrarrelogioVenceu: 'Câștigat: terminat în record.',
   contrarrelogioPerdeu: 'Pierdut: timpul recordului s-a scurs.',
   novaVersao: 'Versiune nouă disponibilă: atinge ca să actualizezi',

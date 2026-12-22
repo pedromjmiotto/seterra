@@ -303,7 +303,6 @@ export const sv = {
   confirmarSaida: 'Lämna partiet? Framstegen går förlorade.',
   contrarrelogio: 'Nedräkning',
   pontos: 'Poäng',
-  pontosFator: (n: number) => `Resursfaktor: ${n} %`,
   contrarrelogioVenceu: 'Vunnet: klarat inom rekordet.',
   contrarrelogioPerdeu: 'Förlorat: rekordtiden är slut.',
   novaVersao: 'Ny version finns: tryck för att uppdatera',
