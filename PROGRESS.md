@@ -521,3 +521,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Capitais dos países na forma brasileira ("Moscou", "Copenhague", "Madri"), Taiwan no lugar de "Ilha Formosa", e Botsuana, Malaui, Zimbábue e Djibuti; as formas antigas continuam aceitas no Digitar. `build-world.mjs` voltou a rodar.
 - Capitais de estados sem palavra sobrando ("Limassol", não "Limassol Municipality"): 181 nomes limpos nos 19 idiomas.
 - Nomes de estados padronizados em 12 países ou mais, e o Digitar aceita o estado sem o tipo no começo ("Astracã" para "Oblast de Astracã").
+- Telas de menu revisadas no celular: ícone e nome na mesma linha em "Mapas", cabeçalho sem encostar na lista, e Bandeiras e Capitais na largura da tela.

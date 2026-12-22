@@ -794,3 +794,15 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Verificação:** todas as etapas do `npm run check` passaram (59 arquivos, 310 testes). Li a lista das mudanças em português, inglês e espanhol. No navegador, testei Rússia, Ucrânia e Filipinas no modo Digitar.
 - **Ficou de fora:** as regiões das Filipinas continuam em inglês no português ("Central Luzon"), porque a fonte não traz a tradução.
 - **Commit:** "Nomes de estados sem o tipo misturado".
+
+### Rodada 95 — Menus arrumados no celular
+- **O que mudou:**
+  - Em "Mapas", o ícone ficava numa linha e o nome em outra; agora ficam lado a lado.
+  - Em "Modo treino", o cabeçalho encostava no primeiro botão; agora há um espaço.
+  - O ícone de quebra-cabeça de "Mais quizzes" aparecia cortado embaixo; agora aparece inteiro.
+  - Em "Bandeiras" e "Capitais", o cabeçalho e os botões ficavam encolhidos; agora usam a largura da tela, como nas outras.
+- **Por quê:** eram defeitos visíveis logo nas primeiras telas do app.
+- **Arquivos:** `src/index.css`, `src/components/IconesInicio.tsx`, `src/perguntas/Perguntas.css`.
+- **Verificação:** todas as etapas do `npm run check` passaram (59 arquivos, 310 testes). No navegador, em 375x812, vi treino, Mapas, Bandeiras, estudo e desafio diário; em 1024x768, só Bandeiras. "Capitais" usa a mesma tela de Bandeiras, mas não a abri depois do conserto.
+- **Achado para a próxima rodada:** as telas de perguntas usam uma letra diferente do resto do app.
+- **Commit:** "Menus arrumados no celular".

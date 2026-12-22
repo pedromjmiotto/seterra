@@ -292,7 +292,8 @@ button:hover {
   gap: var(--espaco-3);
 }
 
-/* Segunda grade da tela inicial: afastada da primeira, como as demais seções. */
+/* Segunda grade da tela inicial: afastada da primeira, como as demais seções. O cabeçalho de tela também não encosta na grade. */
+.hero-compacto + .grade-inicio,
 .grade-inicio + .grade-inicio {
   margin-top: var(--espaco-4);
 }
@@ -327,6 +328,14 @@ button:hover {
 
 .lista-botoes button {
   width: 100%;
+}
+
+/* Ícone e nome na mesma linha: o ícone em SVG é um bloco e empurrava o nome para baixo. */
+.lista-botoes button:has(> .icone-tile) {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-3);
+  text-align: left;
 }
 
 .cabecalho-jogo {

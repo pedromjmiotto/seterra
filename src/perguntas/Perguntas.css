@@ -8,6 +8,14 @@
   margin: 0 auto;
 }
 
+/* Cabeçalho e lista na largura da tela, como nas outras telas; o centro vale só para o conteúdo da pergunta. */
+.perg > .hero-compacto {
+  align-self: stretch;
+}
+.perg > .lista-botoes {
+  width: 100%;
+}
+
 .hero + .perg {
   margin-top: 16px;
 }
