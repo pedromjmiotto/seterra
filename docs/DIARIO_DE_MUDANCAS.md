@@ -603,3 +603,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/nome-wikidata.mjs` (novo), `build-nomes-vias.mjs`, `build-nomes-lugares.mjs`, `build-nomes-picos.mjs`, os três arquivos de nomes em `src/data/`, `data/fontes/wikidata-lote3/nomes-vias.json`, `src/extras/Extras.tsx`, `nomesVias.test.ts`, `nomesLugares.test.ts`, os 19 arquivos de `src/i18n/`, `DATA_SOURCES.md`, `PROGRESS.md`.
 - **Verificação:** todas as etapas do `npm run check` passaram (55 arquivos, 294 testes), e os testes de nomes passaram 8 vezes seguidas. Li todas as perguntas em português, inglês, alemão e filipino, mas não vi na tela.
 - **Commit:** "Pontos famosos e Patrimônio Mundial no idioma do app".
+
+### Rodada 74 — Perguntas sem artigo errado
+- **O problema:** saía "Qual é o prato típico de Estados Unidos?" e "símbolo de Sudão". Francês e italiano tinham o mesmo erro ("de Soudan", "di Sudan"). As fontes dos nomes não trazem o artigo.
+- **O que mudou:** as perguntas põem o país na frente, como o quiz de moedas já fazia: "Estados Unidos: qual é o prato típico?". São 31 frases em português e 32 em francês e italiano. Evita também "Bolívia foi criado".
+- **Rota e fronteira:** agora dizem "Vá pelos vizinhos: Suécia → Jordânia" e "Toque em um vizinho deste país: Brasil".
+- **Limites:** alemão, romeno e outros idiomas não foram mexidos. As frases em francês e italiano são minhas e pedem revisão de um falante nativo.
+- **Arquivos:** `src/i18n/pt.ts`, `fr.ts`, `it.ts`, `PROGRESS.md`.
+- **Verificação:** todas as etapas do `npm run check` passaram (55 arquivos, 294 testes). Vi na tela, em tamanho de celular e em português, 21 quizzes com as frases novas e os 10 das rodadas 71 a 73.
+- **Commit:** "Perguntas sem artigo errado antes do país".
