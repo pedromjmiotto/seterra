@@ -521,3 +521,14 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/build-nomes-picos.mjs`, `src/data/nomesPicos.json`, `data/fontes/wikidata-lote3/nomes-picos.json`, `src/extras/picos.test.ts` (novos), `src/extras/Extras.tsx`, `src/i18n/*.ts` (19), `DATA_SOURCES.md`, `PROGRESS.md`.
 - **Verificação:** todas as etapas do `npm run check` passaram (50 arquivos, 276 testes). Vi os dois quizzes na tela em alemão, e também o de religião da rodada 64.
 - **Commit:** "Montanhas: nomes dos picos no idioma do app".
+
+### Rodada 66 — Lagos e golfos com nome em português e no idioma do app
+- **O problema:** em português, o quiz mostrava "Bay of Bengal" e "Great Bear Lake". O script lia o campo `NAME_PT`, mas nos lagos e golfos ele se chama `name_pt`.
+- **Nomes:** lagos e golfos agora têm nome em português. Lagos, golfos, cordilheiras, penínsulas e ilhas também saem em francês, alemão, italiano, holandês, polonês, sueco, húngaro e indonésio. Nos outros 8 idiomas aparece o inglês.
+- **Menos lagos:** eram 743, muitos desconhecidos. Ficaram os 147 mais importantes segundo a fonte, sem repetidos. O arquivo caiu de 2,7 MB para 1,8 MB.
+- **Limite:** a fonte escreve alguns lagos sem a palavra "Lago" ("Grande Urso", "Vitória"). Deixei como está.
+- **Falta:** montanhas, desertos, mares, rios e ilhas gregas usam outros scripts e continuam só em português, inglês e espanhol, ou em grafia única.
+- **Erro no caminho:** rodei o `build-extras.mjs` antes de ler, e ele também consulta a internet e reescreve arquivos. Parei no meio; só o `src/data/pontos.json` tinha mudado, e voltei à versão commitada.
+- **Arquivos:** `scripts/dados/build-lugares.mjs`, `src/data/lugares.json`, `src/extras/lugares.test.ts`, `DATA_SOURCES.md`, `PROGRESS.md`.
+- **Verificação:** todas as etapas do `npm run check` passaram (50 arquivos, 277 testes). Vi os quizzes de golfos e lagos na tela em português.
+- **Commit:** "Lagos e golfos: nomes traduzidos e só os lagos conhecidos".

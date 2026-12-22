@@ -11,6 +11,14 @@ describe('lugares do mapa (Natural Earth)', () => {
       }
     }
   })
+  it('golfos e lagos têm nome traduzido e nenhum lago se repete', () => {
+    const bengala = LUGARES.golfos.find((x) => x.en === 'Bay of Bengal') as { pt: string; de?: string } | undefined
+    expect(bengala).toMatchObject({ pt: 'Golfo de Bengala', de: 'Golf von Bengalen' })
+    expect(LUGARES.golfos.filter((x) => x.pt !== x.en).length).toBeGreaterThan(30)
+    const lagos = LUGARES.lagos.map((x) => x.pt.replace(/^Lago /, ''))
+    expect(lagos).toEqual(expect.arrayContaining(['Vitória', 'Titicaca', 'Baikal', 'Chade']))
+    expect(new Set(lagos).size).toBe(lagos.length)
+  })
 })
 
 import CAPITAIS from '../data/capitaisRegioes.json'
