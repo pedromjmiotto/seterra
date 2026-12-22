@@ -49,6 +49,7 @@ export const id = {
     África: 'Afrika',
     Ásia: 'Asia',
     Oceania: 'Oseania',
+    Antártida: 'Antarktika',
     'América do Sul': 'Amerika Selatan',
     'América Central (incl. Caribe)': 'Amerika Tengah (termasuk Karibia)',
     'América do Norte': 'Amerika Utara',

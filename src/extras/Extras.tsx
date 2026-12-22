@@ -22,6 +22,7 @@ import IDIOMAS_PAISES from '../data/paisesIdiomas.json'
 import VIZINHOS_ALVO from '../data/vizinhosAlvo.json'
 import { normalizar } from '../game/typeMode'
 import LOTE3 from '../data/lote3.json'
+import NOMES_PICOS from '../data/nomesPicos.json'
 import MEMORIA from '../data/lote3Memoria.json'
 import PAISES_FONTE from '../data/fontes/countries.json'
 import type { Item } from '../data/geo'
@@ -251,16 +252,18 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
       return { texto: T.quizPaises.maisFronteiras, opcoes: embaralhar(c.map((p) => pais(p.cca2))), certo: certo.cca2 }
     })
   }
+  // Nome do pico no idioma do app (nomesPicos.json, Wikidata CC0).
+  const pico = (m: string) => ({ id: m, rotulo: textoDe((NOMES_PICOS as Record<string, object>)[m] ?? { pt: m }) })
   if (tipo === 'montanhaAlta') {
-    const opcao = (m: string) => ({ id: m, rotulo: m })
     const lista: { iso: string; montanha: string; tambem?: string[] }[] = LOTE3.altos.filter((x) => POR_CODIGO.has(x.iso))
     // Opções erradas: montanhas mais altas de outros países do mesmo continente.
-    const erradas = (a: string) => lista.filter((y) => POR_CODIGO.get(y.iso)!.continente === POR_CODIGO.get(a)!.continente).map((y) => opcao(y.montanha))
-    return embaralhar(lista).slice(0, RODADA).map((x) => ({ texto: T.quizPaises.montanhaAlta(nome(x.iso)), opcoes: quatro(opcao(x.montanha), erradas(x.iso), (x.tambem ?? []).map(opcao)), certo: x.montanha }))
+    const erradas = (a: string) => lista.filter((y) => POR_CODIGO.get(y.iso)!.continente === POR_CODIGO.get(a)!.continente).map((y) => pico(y.montanha))
+    return embaralhar(lista).slice(0, RODADA).map((x) => ({ texto: T.quizPaises.montanhaAlta(nome(x.iso)), opcoes: quatro(pico(x.montanha), erradas(x.iso), (x.tambem ?? []).map(pico)), certo: x.montanha }))
   }
   if (tipo === 'picoContinente') {
-    const todas = LOTE3.continentes.map((y) => ({ id: y.montanha, rotulo: y.montanha }))
-    return embaralhar(LOTE3.continentes).map((x) => ({ texto: T.quizPaises.picoContinente(x.continente), opcoes: quatro({ id: x.montanha, rotulo: x.montanha }, todas), certo: x.montanha }))
+    const todas = LOTE3.continentes.map((y) => pico(y.montanha))
+    const regioes = TEXTOS.regioes as Record<string, string>
+    return embaralhar(LOTE3.continentes).map((x) => ({ texto: T.quizPaises.picoContinente(regioes[x.continente] ?? x.continente), opcoes: quatro(pico(x.montanha), todas), certo: x.montanha }))
   }
   if (tipo === 'esportes' || tipo === 'instrumentos' || tipo === 'dancas' || tipo === 'moedaAntiga' || tipo === 'nomesAntigos') {
     const lista = tipo === 'esportes' ? MEMORIA.esportes : tipo === 'instrumentos' ? MEMORIA.instrumentos : tipo === 'dancas' ? MEMORIA.dancas : tipo === 'moedaAntiga' ? MEMORIA.moedas : MEMORIA.nomesAntigos

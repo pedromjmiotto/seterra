@@ -49,6 +49,7 @@ export const fil = {
     África: 'Africa',
     Ásia: 'Asya',
     Oceania: 'Oceania',
+    Antártida: 'Antarctica',
     'América do Sul': 'Timog Amerika',
     'América Central (incl. Caribe)': 'Gitnang Amerika (kasama ang Caribbean)',
     'América do Norte': 'Hilagang Amerika',

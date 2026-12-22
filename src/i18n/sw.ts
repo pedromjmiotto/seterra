@@ -49,6 +49,7 @@ export const sw = {
     África: 'Afrika',
     Ásia: 'Asia',
     Oceania: 'Oceania',
+    Antártida: 'Antaktika',
     'América do Sul': 'Amerika Kusini',
     'América Central (incl. Caribe)': 'Amerika ya Kati (pamoja na Karibea)',
     'América do Norte': 'Amerika Kaskazini',

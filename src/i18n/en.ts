@@ -49,6 +49,7 @@ export const en: Textos = {
     África: 'Africa',
     Ásia: 'Asia',
     Oceania: 'Oceania',
+    Antártida: 'Antarctica',
     'América do Sul': 'South America',
     'América Central (incl. Caribe)': 'Central America (incl. Caribbean)',
     'América do Norte': 'North America',

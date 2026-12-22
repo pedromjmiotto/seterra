@@ -489,3 +489,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Montanha mais alta: um pico por país e opções do mesmo continente. Vulcões de mesmo nome e lugares de Israel/Palestina sem segunda resposta discutível.
 - Quiz "Forma de governo" refeito: cinco respostas que se excluem, traduzidas nos 19 idiomas, 92 países. Antes havia várias respostas certas e valores como "apartheid" e "império".
 - Quiz de religião: respostas traduzidas nos 19 idiomas e rodada equilibrada (4 de maioria cristã, 3 muçulmana, 3 de outras).
+- Quizzes "Montanha mais alta" e "Pico do continente": nomes dos picos no idioma do app (Wikidata, CC0) e continente traduzido na pergunta.

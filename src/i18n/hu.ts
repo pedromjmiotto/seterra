@@ -49,6 +49,7 @@ export const hu = {
     África: 'Afrika',
     Ásia: 'Ázsia',
     Oceania: 'Óceánia',
+    Antártida: 'Antarktisz',
     'América do Sul': 'Dél-Amerika',
     'América Central (incl. Caribe)': 'Közép-Amerika (a Karib-térséggel)',
     'América do Norte': 'Észak-Amerika',

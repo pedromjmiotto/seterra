@@ -512,3 +512,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Verificação:** todas as etapas do `npm run check` passaram (49 arquivos, 273 testes). Não vi na tela.
 - **Levantamento:** comparei as opções de todos os quizzes em português, inglês e alemão. Ainda ficam em português ou em grafia única: montanha mais alta, pico do continente, prato típico, animal símbolo, esportes, instrumentos, danças, moedas antigas, nomes antigos, países que mudaram de nome, fronteiras que mudaram, lagos, golfos e várias ilhas.
 - **Commit:** "Religião: respostas traduzidas e rodada equilibrada".
+
+### Rodada 65 — Nomes de montanhas no idioma do app
+- **O problema:** nos quizzes "Montanha mais alta" e "Pico do continente", os picos apareciam em português em todos os idiomas ("Evereste" em alemão). A pergunta do continente também ("Ásia", "Europa").
+- **O que mudou:** 195 picos ganharam o nome em cada idioma, tirado do Wikidata, a mesma fonte do quiz. O continente da pergunta agora é traduzido.
+- **Limite:** onde o Wikidata não tem o nome no idioma, aparece em inglês. É comum em hauçá, iorubá, filipino, azerbaijano e uzbeque.
+- **Escrito por mim:** só o nome "Antártida" nos 19 idiomas; precisa de revisão.
+- **Arquivos:** `scripts/dados/build-nomes-picos.mjs`, `src/data/nomesPicos.json`, `data/fontes/wikidata-lote3/nomes-picos.json`, `src/extras/picos.test.ts` (novos), `src/extras/Extras.tsx`, `src/i18n/*.ts` (19), `DATA_SOURCES.md`, `PROGRESS.md`.
+- **Verificação:** todas as etapas do `npm run check` passaram (50 arquivos, 276 testes). Vi os dois quizzes na tela em alemão, e também o de religião da rodada 64.
+- **Commit:** "Montanhas: nomes dos picos no idioma do app".

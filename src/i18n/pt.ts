@@ -49,6 +49,7 @@ export const pt = {
     África: 'África',
     Ásia: 'Ásia',
     Oceania: 'Oceania',
+    Antártida: 'Antártida',
     'América do Sul': 'América do Sul',
     'América Central (incl. Caribe)': 'América Central (incl. Caribe)',
     'América do Norte': 'América do Norte',

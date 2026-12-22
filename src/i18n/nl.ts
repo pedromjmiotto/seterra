@@ -49,6 +49,7 @@ export const nl = {
     África: 'Afrika',
     Ásia: 'Azië',
     Oceania: 'Oceanië',
+    Antártida: 'Antarctica',
     'América do Sul': 'Zuid-Amerika',
     'América Central (incl. Caribe)': 'Midden-Amerika (incl. Caribisch gebied)',
     'América do Norte': 'Noord-Amerika',

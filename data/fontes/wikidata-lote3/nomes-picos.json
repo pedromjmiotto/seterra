@@ -1,0 +1,3832 @@
+{
+ "consultadoEm": "2026-12-22",
+ "picos": [
+  {
+   "de": "PK",
+   "item": "Q43512",
+   "nomes": {
+    "en": "K2",
+    "es": "K2",
+    "fr": "K2",
+    "it": "K2",
+    "hu": "K2",
+    "nl": "K2",
+    "cs": "K2",
+    "mul": "K2",
+    "de": "K2",
+    "ro": "K2",
+    "sv": "K2",
+    "pl": "K2",
+    "id": "K2",
+    "pt": "K2",
+    "az": "Çoqori",
+    "sw": "K2",
+    "uz": "Chogori"
+   }
+  },
+  {
+   "de": "TJ",
+   "item": "Q41413",
+   "nomes": {
+    "hu": "Iszmoilí Szomoní-csúcs",
+    "id": "Puncak Ismail Samani",
+    "it": "Picco Ismail Samani",
+    "nl": "Ismail Samanipiek",
+    "pl": "Szczyt Ismaila Samaniego",
+    "pt": "Pico Ismail Samani",
+    "ro": "Vârful Ismoil Somoni",
+    "sv": "Pik Ismoil Somoni",
+    "sw": "Samani Ismail",
+    "uz": "Somoniyon choʻqqisi",
+    "cs": "štít Ismaila Samaního",
+    "de": "Pik Kommunisma",
+    "en": "Ismoil Somoni Peak",
+    "es": "Pico Ismail Samani",
+    "fr": "pic Ismail Samani"
+   }
+  },
+  {
+   "de": "NP",
+   "item": "Q513",
+   "nomes": {
+    "en": "Mount Everest",
+    "az": "Everest",
+    "es": "Everest",
+    "fr": "Everest",
+    "id": "Everest",
+    "it": "Everest",
+    "ro": "Everest",
+    "sw": "Everest",
+    "pt": "Evereste",
+    "nl": "Mount Everest",
+    "sv": "Mount Everest",
+    "cs": "Mount Everest",
+    "de": "Mount Everest",
+    "pl": "Mount Everest",
+    "uz": "Jomolungma",
+    "ha": "Tsaunin Everest",
+    "hu": "Csomolungma"
+   }
+  },
+  {
+   "de": "VC",
+   "item": "Q26544",
+   "nomes": {
+    "de": "Soufrière",
+    "nl": "Soufrière",
+    "sv": "Soufrière",
+    "cs": "Soufrière",
+    "es": "La Soufrière",
+    "fr": "la Soufrière",
+    "pl": "Soufrière",
+    "en": "La Soufrière",
+    "hu": "La Soufrière",
+    "id": "La Soufrière",
+    "it": "La Soufrière",
+    "pt": "La Soufrière",
+    "mul": "La Soufrière"
+   }
+  },
+  {
+   "de": "IR",
+   "item": "Q40758",
+   "nomes": {
+    "pl": "Demawend",
+    "mul": "Damavand",
+    "de": "Damavand",
+    "az": "Dəmavənd",
+    "cs": "Damávand",
+    "en": "Mount Damavand",
+    "es": "Damavand",
+    "fr": "mont Damavand",
+    "hu": "Damávand",
+    "id": "Gunung Damavand",
+    "it": "Damavand",
+    "nl": "Demavend",
+    "pt": "Monte Damavand",
+    "sv": "Demavend",
+    "sw": "Damavand",
+    "uz": "Damovand"
+   }
+  },
+  {
+   "de": "CD",
+   "item": "Q221666",
+   "nomes": {
+    "de": "Mount Stanley",
+    "nl": "Mount Stanley",
+    "cs": "Mount Stanley",
+    "es": "Monte Stanley",
+    "fr": "mont Stanley",
+    "en": "Mount Stanley",
+    "hu": "Stanley-hegy",
+    "id": "Gunung Stanley",
+    "it": "Monte Stanley",
+    "pl": "Góra Stanleya",
+    "pt": "Monte Stanley",
+    "ro": "Muntele Stanley",
+    "sv": "Mont Ngaliema",
+    "sw": "Mlima Stanley"
+   }
+  },
+  {
+   "de": "UG",
+   "item": "Q221666",
+   "nomes": {
+    "en": "Mount Stanley",
+    "de": "Mount Stanley",
+    "nl": "Mount Stanley",
+    "cs": "Mount Stanley",
+    "es": "Monte Stanley",
+    "fr": "mont Stanley",
+    "hu": "Stanley-hegy",
+    "id": "Gunung Stanley",
+    "it": "Monte Stanley",
+    "pl": "Góra Stanleya",
+    "pt": "Monte Stanley",
+    "ro": "Muntele Stanley",
+    "sv": "Mont Ngaliema",
+    "sw": "Mlima Stanley"
+   }
+  },
+  {
+   "de": "BT",
+   "item": "Q219986",
+   "nomes": {
+    "fr": "Gangkhar Puensum",
+    "hu": "Gangkhar Puensum",
+    "id": "Gangkhar Puensum",
+    "it": "Gangkhar Puensum",
+    "nl": "Gangkhar Puensum",
+    "pl": "Gangkhar Puensum",
+    "pt": "Gangkhar Puensum",
+    "sv": "Gangkhar Puensum",
+    "uz": "Gangxar Puensum",
+    "cs": "Gangkhar Puensum",
+    "de": "Gangkhar Puensum",
+    "en": "Gangkhar Puensum",
+    "es": "Gangkhar Puensum"
+   }
+  },
+  {
+   "de": "MY",
+   "item": "Q60967",
+   "nomes": {
+    "en": "Mount Kinabalu",
+    "cs": "Kinabalu",
+    "de": "Kinabalu",
+    "pl": "Kinabalu",
+    "az": "Kinabalu",
+    "es": "Monte Kinabalu",
+    "fr": "mont Kinabalu",
+    "id": "Gunung Kinabalu",
+    "it": "Monte Kinabalu",
+    "ha": "Dutsen Kinabalu",
+    "nl": "Mount Kinabalu",
+    "pt": "Monte Kinabalu",
+    "ro": "Muntele Kinabalu",
+    "sv": "Gunung Kinabalu",
+    "sw": "Mlima Kinabalu",
+    "uz": "Kinabalu"
+   }
+  },
+  {
+   "de": "LA",
+   "item": "Q239485",
+   "nomes": {
+    "cs": "Phou Bia",
+    "de": "Phu Bia",
+    "en": "Phou Bia",
+    "es": "Phou Bia",
+    "fr": "Phou Bia",
+    "hu": "Phou Bia",
+    "id": "Phou Bia",
+    "it": "Phou Bia",
+    "nl": "Phou Bia",
+    "pl": "Phou Bia",
+    "pt": "Phou Bia",
+    "sv": "Phou Bia",
+    "sw": "Phou Bia",
+    "ro": "Phou Bia",
+    "uz": "Phou Bia"
+   }
+  },
+  {
+   "de": "SV",
+   "item": "Q74214",
+   "nomes": {
+    "de": "El Pital",
+    "pl": "El Pital",
+    "cs": "Cerro El Pital",
+    "en": "Cerro El Pital",
+    "es": "Cerro El Pital",
+    "fr": "Cerro El Pital",
+    "it": "Cerro El Pital",
+    "nl": "Cerro El Pital",
+    "pt": "Cerro El Pital",
+    "sv": "Cerro El Pital"
+   }
+  },
+  {
+   "de": "BF",
+   "item": "Q116675",
+   "nomes": {
+    "cs": "Tena Kourou",
+    "de": "Tena Kourou",
+    "en": "Mount Tenakourou",
+    "es": "Tenakourou",
+    "fr": "Tenakourou",
+    "ha": "Dutsen Tenakourou",
+    "it": "Tena Kourou",
+    "nl": "Tena Kourou",
+    "pl": "Pic de Nakourou",
+    "pt": "Monte Tenakourou",
+    "sv": "Tenakourou",
+    "id": "Gunung Tena Kourou"
+   }
+  },
+  {
+   "de": "CR",
+   "item": "Q252362",
+   "nomes": {
+    "ro": "Cerro Chirripó",
+    "cs": "Cerro Chirripó",
+    "de": "Cerro Chirripó",
+    "en": "Cerro Chirripó",
+    "es": "Cerro Chirripó",
+    "fr": "Cerro Chirripó",
+    "it": "Cerro Chirripó",
+    "nl": "Cerro Chirripó",
+    "pl": "Cerro Chirripó",
+    "pt": "Cerro Chirripó",
+    "sv": "Cerro Chirripó",
+    "sw": "Chirripó"
+   }
+  },
+  {
+   "de": "AF",
+   "item": "Q271700",
+   "nomes": {
+    "cs": "Nošak",
+    "de": "Noshak",
+    "en": "Noshaq",
+    "es": "Nowshak",
+    "fr": "Nowshak",
+    "hu": "Novsak",
+    "id": "Noshaq",
+    "it": "Noshaq",
+    "nl": "Noshaq",
+    "pl": "Noszak",
+    "pt": "Noshaq",
+    "ro": "Noșak",
+    "sv": "Nowshak",
+    "sw": "Noshaq",
+    "uz": "Noshak"
+   }
+  },
+  {
+   "de": "KG",
+   "item": "Q332762",
+   "nomes": {
+    "nl": "Dzjengisj Tjokusu",
+    "pl": "Szczyt Zwycięstwa",
+    "pt": "Pico Jengish Chokusu",
+    "ro": "Jengish Chokusu",
+    "sv": "Dzjengisj tjokusu",
+    "sw": "Jengish Chokusu",
+    "uz": "Gʻalaba choʻqqisi",
+    "es": "Yenguis Chokusu",
+    "cs": "Džengiš čokusu",
+    "de": "Pik Pobedy",
+    "en": "Jengish Chokusu",
+    "fr": "Jengish Chokusu",
+    "hu": "Győzelem-csúcs",
+    "id": "Jengish Chokusu",
+    "it": "Pik Pobedy"
+   }
+  },
+  {
+   "de": "XK",
+   "item": "Q341983",
+   "nomes": {
+    "cs": "Djeravica",
+    "de": "Gjeravica",
+    "en": "Gjeravica",
+    "es": "Gjeravica",
+    "fr": "Djeravica",
+    "hu": "Đeravica",
+    "it": "Đeravica",
+    "nl": "Gjeravicë",
+    "pl": "Djeravica",
+    "pt": "Ðeravica",
+    "ro": "Gieravița",
+    "sv": "Đeravica"
+   }
+  },
+  {
+   "de": "PH",
+   "item": "Q455963",
+   "nomes": {
+    "sv": "Apo",
+    "az": "Apo",
+    "nl": "Mount Apo",
+    "de": "Apo",
+    "en": "Mount Apo",
+    "cs": "Apo",
+    "es": "Monte Apo",
+    "fr": "mont Apo",
+    "id": "Gunung Apo",
+    "it": "Monte Apo",
+    "pl": "Apo",
+    "pt": "Monte Apo",
+    "ro": "Muntele Apo",
+    "sw": "Mlima Apo",
+    "uz": "Apo",
+    "ha": "Dutsen Apo"
+   }
+  },
+  {
+   "de": "VN",
+   "item": "Q123782",
+   "nomes": {
+    "cs": "Fan Si Pan",
+    "de": "Fansipan",
+    "en": "Fansipan",
+    "es": "Fansipan",
+    "fr": "Fansipan",
+    "id": "Fansipan",
+    "it": "Fan Si Pan",
+    "nl": "Phan-xi-păng",
+    "pl": "Phan Xi Păng",
+    "pt": "Fan Si Pan",
+    "ro": "Phan Xi Păng",
+    "sv": "Phăng-xi-păng",
+    "sw": "Fansipan"
+   }
+  },
+  {
+   "de": "ZW",
+   "item": "Q152294",
+   "nomes": {
+    "cs": "Nyangani",
+    "de": "Inyangani",
+    "en": "Mount Nyangani",
+    "es": "Monte Nyangani",
+    "fr": "Inyangani",
+    "id": "Gunung Nyangani",
+    "it": "Monte Nyangani",
+    "nl": "Nyangani",
+    "pl": "Inyangani",
+    "pt": "Monte Nyangani",
+    "ro": "Nyangani"
+   }
+  },
+  {
+   "de": "CV",
+   "item": "Q499108",
+   "nomes": {
+    "nl": "Pico do Fogo",
+    "sv": "Pico",
+    "en": "Pico do Fogo",
+    "es": "Pico do Fogo",
+    "cs": "Pico do Fogo",
+    "de": "Pico do Fogo",
+    "fr": "Pico do Fogo",
+    "ha": "Pico do Fogo",
+    "hu": "Pico do Fogo",
+    "id": "Pico do Fogo",
+    "it": "Pico do Fogo",
+    "pl": "Pico do Fogo",
+    "pt": "Pico do Fogo",
+    "sw": "Pico do Fogo"
+   }
+  },
+  {
+   "de": "MA",
+   "item": "Q503433",
+   "nomes": {
+    "en": "Toubkal",
+    "nl": "Toubkal",
+    "ro": "Toubkal",
+    "cs": "Džabal Tubkal",
+    "de": "Tubqal",
+    "es": "Monte Tubqal",
+    "fr": "djebel Toubkal",
+    "hu": "Toubkal",
+    "id": "Jbel Toubkal",
+    "it": "Jbel Toubkal",
+    "pl": "Tubkal",
+    "pt": "Jbel Toubkal",
+    "sv": "Jbel Toubkal",
+    "sw": "Jbel Toubkal"
+   }
+  },
+  {
+   "de": "CK",
+   "item": "Q498069",
+   "nomes": {
+    "cs": "Te Manga",
+    "de": "Te Manga",
+    "en": "Te Manga",
+    "fr": "Te Manga",
+    "nl": "Te Manga",
+    "pl": "Te Manga",
+    "sv": "Te Manga"
+   }
+  },
+  {
+   "de": "SY",
+   "item": "Q215471",
+   "nomes": {
+    "en": "Mount Hermon",
+    "de": "Hermon",
+    "cs": "Hermon",
+    "pl": "Hermon",
+    "sv": "Hermon",
+    "es": "Monte Hermón",
+    "fr": "mont Hermon",
+    "hu": "Hermon-hegy",
+    "id": "Gunung Hermon",
+    "it": "monte Hermon",
+    "nl": "Hermonberg",
+    "pt": "Monte Hérmon",
+    "ro": "Muntele Hermon",
+    "sw": "Hermoni",
+    "uz": "Hermon, Armaniston",
+    "az": "Hermon dağı"
+   }
+  },
+  {
+   "de": "MV",
+   "item": "Q176749",
+   "nomes": {
+    "de": "Villingili",
+    "en": "Villingili",
+    "es": "Isla Villingili",
+    "fr": "Villingili",
+    "id": "Pulau Villingili",
+    "nl": "Villingili",
+    "pl": "Villingili",
+    "sv": "Viligili"
+   }
+  },
+  {
+   "de": "CM",
+   "item": "Q190562",
+   "nomes": {
+    "sv": "Kamerun",
+    "pl": "Kamerun",
+    "sw": "Kamerun",
+    "cs": "Kamerunská hora",
+    "de": "Kamerunberg",
+    "en": "Mount Cameroon",
+    "es": "Monte Camerún",
+    "fr": "mont Cameroun",
+    "ha": "Dutsen Kamaru",
+    "hu": "Kamerun-hegy",
+    "id": "Gunung Kamerun",
+    "it": "Monte Camerun",
+    "nl": "Mount Cameroon",
+    "pt": "Monte Camarões",
+    "uz": "Fako",
+    "yo": "òkè Kamẹrúùnù"
+   }
+  },
+  {
+   "de": "KR",
+   "item": "Q494645",
+   "nomes": {
+    "az": "Hallasan",
+    "cs": "Halla-san",
+    "de": "Hallasan",
+    "en": "Hallasan",
+    "es": "Hallasan",
+    "fr": "Hallasan",
+    "hu": "Halla-hegy",
+    "id": "Gunung Halla",
+    "it": "Monte Halla",
+    "nl": "Hallasan",
+    "pl": "Halla-san",
+    "pt": "Hallasan",
+    "ro": "Hallasan",
+    "sv": "Halla-san",
+    "sw": "Hallasan"
+   }
+  },
+  {
+   "de": "LB",
+   "item": "Q311330",
+   "nomes": {
+    "az": "Qürnətüs-Sövda",
+    "cs": "Kurnat as-Saudá",
+    "de": "Al-Qurnat as-Sauda",
+    "en": "Qurnat as Sawda'",
+    "es": "Qurnat as Sawdā'",
+    "fr": "Qurnat as Sawda'",
+    "id": "Qurnat as Sawda'",
+    "it": "Qurnat al-Sawda'",
+    "nl": "Qurnat as Sawda'",
+    "pl": "Kurnat as-Sauda",
+    "pt": "Qurnat as Sawda'",
+    "sw": "Qurnat as Sawda'",
+    "sv": "Qurnat as-Sawda",
+    "ro": "Qurnat as Sawda'"
+   }
+  },
+  {
+   "de": "KM",
+   "item": "Q527548",
+   "nomes": {
+    "fr": "Karthala",
+    "cs": "Karthala",
+    "de": "Karthala",
+    "en": "Mount Karthala",
+    "es": "Karthala",
+    "ha": "Dutsen Karthala",
+    "hu": "Kartala",
+    "id": "Kartala",
+    "it": "Karthala",
+    "nl": "Karthala",
+    "pl": "Kartala",
+    "pt": "Karthala",
+    "sv": "Karthala",
+    "sw": "Mlima Karthala"
+   }
+  },
+  {
+   "de": "GD",
+   "item": "Q525281",
+   "nomes": {
+    "fr": "mont Sainte-Catherine",
+    "en": "Mount Saint Catherine",
+    "nl": "Mount Saint Catherine",
+    "sv": "Mount Saint Catherine",
+    "cs": "Mount Saint Catherine",
+    "de": "Mount Saint Catherine",
+    "es": "Monte Saint Catherine",
+    "it": "Mount Saint Catherine",
+    "pl": "Mount Saint Catherine",
+    "pt": "Monte Saint Catherine"
+   }
+  },
+  {
+   "de": "DO",
+   "item": "Q783742",
+   "nomes": {
+    "cs": "Pico Duarte",
+    "de": "Pico Duarte",
+    "en": "Pico Duarte",
+    "es": "Pico Duarte",
+    "fr": "Pico Duarte",
+    "id": "Pico Duarte",
+    "it": "Pico Duarte",
+    "nl": "Pico Duarte",
+    "pl": "Pico Duarte",
+    "pt": "Pico Duarte",
+    "sv": "Pico Duarte",
+    "sw": "Pico Duarte",
+    "ro": "Pico Duarte"
+   }
+  },
+  {
+   "de": "GT",
+   "item": "Q818467",
+   "nomes": {
+    "de": "Tajumulco",
+    "fr": "Tajumulco",
+    "it": "Tajumulco",
+    "nl": "Tajumulco",
+    "pl": "Tajumulco",
+    "cs": "Tajumulco",
+    "en": "Volcán Tajumulco",
+    "es": "Volcán Tajumulco",
+    "hu": "Tajumulco",
+    "id": "Volcán Tajumulco",
+    "pt": "Monte Tajumulco",
+    "sv": "Volcán Tajumulco",
+    "sw": "Mlima Tajumulco",
+    "ro": "Volcán Tajumulco"
+   }
+  },
+  {
+   "de": "TM",
+   "item": "Q794684",
+   "nomes": {
+    "cs": "Aýrybaba",
+    "de": "Airibaba",
+    "en": "Aýrybaba",
+    "es": "Monte Aýrybaba",
+    "fr": "Aýrybaba",
+    "it": "Aýrybaba",
+    "nl": "Aýrybaba",
+    "pl": "Ajribaba",
+    "pt": "Aýrybaba",
+    "sv": "Aýrybaba",
+    "uz": "Ayribobo choʻqqisi"
+   }
+  },
+  {
+   "de": "SL",
+   "item": "Q769525",
+   "nomes": {
+    "sv": "Loma Mansa",
+    "cs": "Bintumani",
+    "de": "Bintumani",
+    "en": "Mount Bintumani",
+    "es": "Bintumani",
+    "fr": "Loma Mansa",
+    "it": "Monte Bintumani",
+    "nl": "Mount Bintumani",
+    "pl": "Bintumani",
+    "pt": "Monte Bintumani",
+    "ro": "Muntele Bintumani"
+   }
+  },
+  {
+   "de": "PA",
+   "item": "Q594726",
+   "nomes": {
+    "pt": "Barú",
+    "cs": "Volcán Barú",
+    "de": "Volcán Barú",
+    "en": "Volcán Barú",
+    "es": "Volcán Barú",
+    "fr": "Barú",
+    "hu": "Barú",
+    "id": "Volcán Barú",
+    "nl": "Volcán Barú",
+    "pl": "Volcan de Chiriqui",
+    "sv": "Barú",
+    "it": "Barù",
+    "sw": "Mlima Baru",
+    "ha": "Dutsen Barú"
+   }
+  },
+  {
+   "de": "IL",
+   "item": "Q540520",
+   "nomes": {
+    "en": "Meron",
+    "pl": "Meron",
+    "sv": "Meron",
+    "cs": "Har Meron",
+    "de": "Har Meron",
+    "es": "Monte Merón",
+    "fr": "mont Méron",
+    "hu": "Har Meron",
+    "id": "Gunung Meron",
+    "it": "monte Meron",
+    "nl": "Meronberg",
+    "pt": "Monte Meron",
+    "ro": "Muntele Meron"
+   }
+  },
+  {
+   "de": "MV",
+   "item": "Q4681407",
+   "nomes": {
+    "pl": "Addu",
+    "de": "Addu City",
+    "en": "Addu City",
+    "es": "Ciudad del Addu",
+    "fr": "Addu (ville)",
+    "id": "Addu City",
+    "it": "Addu City",
+    "nl": "Addu City",
+    "pt": "Cidade Addu",
+    "sv": "Addu City"
+   }
+  },
+  {
+   "de": "AW",
+   "item": "Q594885",
+   "nomes": {
+    "cs": "Jamanota",
+    "de": "Jamanota",
+    "en": "Mount Jamanota",
+    "es": "Monte Jamanota",
+    "fr": "mont Jamanota",
+    "nl": "Jamanota",
+    "pl": "Mount Jamanota",
+    "sv": "Ceru Jamanota"
+   }
+  },
+  {
+   "de": "SO",
+   "item": "Q649162",
+   "nomes": {
+    "cs": "Shimbiris",
+    "de": "Shimbiris",
+    "en": "Shimbiris",
+    "es": "Shimbiris",
+    "fr": "Shimbiris",
+    "it": "Shimbiris",
+    "mul": "Shimbiris",
+    "nl": "Shimbiris",
+    "pl": "Shimbiris",
+    "pt": "Shimbiris"
+   }
+  },
+  {
+   "de": "LS",
+   "item": "Q733132",
+   "nomes": {
+    "cs": "Thabana Ntlenyana",
+    "de": "Thabana Ntlenyana",
+    "en": "Thabana Ntlenyana",
+    "es": "Thabana Ntlenyana",
+    "fr": "Thabana Ntlenyana",
+    "hu": "Thabana Ntlenyana",
+    "it": "Thabana Ntlenyana",
+    "nl": "Thabana Ntlenyana",
+    "pl": "Thabana Ntlenyana",
+    "pt": "Thabana Ntlenyana",
+    "sv": "Thabana Ntlenyana",
+    "ro": "Thabana Ntlenyana"
+   }
+  },
+  {
+   "de": "RW",
+   "item": "Q737859",
+   "nomes": {
+    "cs": "Karisimbi",
+    "de": "Karisimbi",
+    "it": "Karisimbi",
+    "pl": "Karisimbi",
+    "sv": "Karisimbi",
+    "az": "Karisimbi",
+    "en": "Mount Karisimbi",
+    "es": "Monte Karisimbi",
+    "fr": "mont Karisimbi",
+    "hu": "Karisimbi",
+    "id": "Gunung Karisimbi",
+    "mul": "Karisimbi",
+    "nl": "Mount Karisimbi",
+    "pt": "Monte Karisimbi",
+    "sw": "Mlima Karisimbi",
+    "uz": "Karisimbi togʻi"
+   }
+  },
+  {
+   "de": "BS",
+   "item": "Q746274",
+   "nomes": {
+    "cs": "Mount Alvernia",
+    "de": "Mount Alvernia",
+    "en": "Mount Alvernia",
+    "es": "Monte Alvernia",
+    "fr": "mont Alvernia",
+    "it": "Monte Alvernia",
+    "nl": "Mount Alvernia",
+    "pl": "Mount Alvernia",
+    "pt": "Monte Alvernia",
+    "sv": "Mount Alvernia"
+   }
+  },
+  {
+   "de": "CI",
+   "item": "Q849129",
+   "nomes": {
+    "nl": "Mount Nimba",
+    "az": "Nimba Dağı Təbiət Qoruma bölgəsi",
+    "cs": "Mont Richard-Molard",
+    "de": "Mont Nimba",
+    "en": "Mount Richard-Molard",
+    "es": "Monte Nimba",
+    "fr": "mont Nimba",
+    "it": "Monte Nimba",
+    "pt": "Monte Richard-Molard",
+    "sv": "Mont Nimba",
+    "id": "Gunung Nimba",
+    "pl": "Nimba"
+   }
+  },
+  {
+   "de": "GN",
+   "item": "Q849129",
+   "nomes": {
+    "pl": "Nimba",
+    "nl": "Mount Nimba",
+    "az": "Nimba Dağı Təbiət Qoruma bölgəsi",
+    "cs": "Mont Richard-Molard",
+    "de": "Mont Nimba",
+    "en": "Mount Richard-Molard",
+    "es": "Monte Nimba",
+    "fr": "mont Nimba",
+    "it": "Monte Nimba",
+    "pt": "Monte Richard-Molard",
+    "sv": "Mont Nimba",
+    "id": "Gunung Nimba"
+   }
+  },
+  {
+   "de": "LY",
+   "item": "Q860146",
+   "nomes": {
+    "cs": "Bikku Bitti",
+    "de": "Bikku Bitti",
+    "en": "Bikku Bitti",
+    "es": "Bikku Bitti",
+    "fr": "Bikku Bitti",
+    "hu": "Bikku-Bitti",
+    "it": "Bikku Bitti",
+    "nl": "Bikku Bitti",
+    "pl": "Bikku Bitti",
+    "pt": "Bikku Bitti",
+    "sv": "Bikku Bitti",
+    "sw": "Bikku Bitti"
+   }
+  },
+  {
+   "de": "JM",
+   "item": "Q885798",
+   "nomes": {
+    "cs": "Blue Mountain Peak",
+    "de": "Blue Mountain Peak",
+    "en": "Blue Mountain Peak",
+    "es": "Pico Blue Mountain",
+    "fr": "pic Blue Mountain",
+    "it": "Blue Mountain Peak",
+    "nl": "Blue Mountain Peak",
+    "pl": "Blue Mountain Peak",
+    "pt": "Pico Blue Mountain",
+    "sv": "Blue Mountain Peak",
+    "sw": "Blue Mountain Peak",
+    "uz": "Blue Mountain Peak"
+   }
+  },
+  {
+   "de": "MM",
+   "item": "Q870063",
+   "nomes": {
+    "cs": "Hkakabo Razi",
+    "de": "Hkakabo Razi",
+    "en": "Hkakabo Razi",
+    "es": "Hkakabo Razi",
+    "fr": "Hkakabo Razi",
+    "id": "Hkakabo Razi",
+    "it": "Hkakabo Razi",
+    "nl": "Hkakabo Razi",
+    "pl": "Kagaboyazi Taung",
+    "pt": "Hkakabo Razi",
+    "sv": "Hkakabo Razi",
+    "sw": "Hkakabo Razi"
+   }
+  },
+  {
+   "de": "BJ",
+   "item": "Q923330",
+   "nomes": {
+    "cs": "Mont Sokbaro",
+    "de": "Mont Sokbaro",
+    "en": "Mont Sokbaro",
+    "es": "Monte Sokbaro",
+    "fr": "mont Sokbaro",
+    "ha": "Mont Sokbaro",
+    "hu": "Mont Sokbaro",
+    "id": "Gunung Sokbaro",
+    "it": "Monte Sokbaro",
+    "nl": "Mont Sokbaro",
+    "pl": "Sokbaro",
+    "pt": "Monte Sokbaro",
+    "sv": "Mont Sokbaro"
+   }
+  },
+  {
+   "de": "NA",
+   "item": "Q897834",
+   "nomes": {
+    "en": "Brandberg",
+    "nl": "Brandberg",
+    "ro": "Königstein",
+    "sv": "Brandberg",
+    "pl": "Brandberg",
+    "cs": "Brandberg",
+    "de": "Brandbergmassiv",
+    "es": "Montaña Brandberg",
+    "fr": "massif du Brandberg",
+    "id": "Pegunungan Brandberg",
+    "it": "Massiccio Brandberg",
+    "pt": "Monte Brandberg"
+   }
+  },
+  {
+   "de": "SS",
+   "item": "Q948298",
+   "nomes": {
+    "cs": "Kinyeti",
+    "de": "Kinyeti",
+    "en": "Kinyeti",
+    "es": "Kinyeti",
+    "fr": "Kinyeti",
+    "id": "Kinyeti",
+    "it": "Kinyeti",
+    "nl": "Kinyeti",
+    "pl": "Kinyeti",
+    "pt": "Kinyeti",
+    "sv": "Kinyeti",
+    "sw": "Mlima Kinyeti"
+   }
+  },
+  {
+   "de": "TH",
+   "item": "Q1140075",
+   "nomes": {
+    "sv": "Doi Inthanon",
+    "sw": "Doi Inthanon",
+    "cs": "Doi Inthanon",
+    "de": "Doi Inthanon",
+    "en": "Doi Inthanon",
+    "es": "Doi Inthanon",
+    "fr": "Doi Inthanon",
+    "hu": "Doi Inthanon",
+    "id": "Doi Inthanon",
+    "it": "Doi Inthanon",
+    "nl": "Doi Inthanon",
+    "pl": "Doi Inthanon",
+    "pt": "Doi Inthanon"
+   }
+  },
+  {
+   "de": "LK",
+   "item": "Q1146327",
+   "nomes": {
+    "cs": "Pidurutalagala",
+    "de": "Pidurutalagala",
+    "en": "Pidurutalagala",
+    "es": "Pidurutalagala",
+    "fr": "Pidurutalagala",
+    "hu": "Pidurutalágala",
+    "it": "Pidurutalagala",
+    "nl": "Pidurutalagala",
+    "pl": "Pidurutalagala",
+    "pt": "Pidurutalagala",
+    "sv": "Pidurutalagala",
+    "sw": "Pidurutalagala"
+   }
+  },
+  {
+   "de": "MG",
+   "item": "Q1147144",
+   "nomes": {
+    "az": "Marumukutru vulkanı",
+    "cs": "Maromokotro",
+    "de": "Maromokotro",
+    "en": "Maromokotro",
+    "es": "Maromokotro",
+    "fr": "Maromokotro",
+    "hu": "Maremokotro",
+    "it": "Maromokotro",
+    "nl": "Maromokotro",
+    "pl": "Maromokotro",
+    "pt": "Maromokotro",
+    "ro": "Maromokotro",
+    "sv": "Maromokotro",
+    "id": "Maromokotro"
+   }
+  },
+  {
+   "de": "IQ",
+   "item": "Q1068860",
+   "nomes": {
+    "az": "Şixi-Dar",
+    "cs": "Cheekha Dar",
+    "de": "Cheekha Dar",
+    "en": "Cheekha Dar",
+    "es": "Cheekha Dar",
+    "fr": "Cheekha Dar",
+    "id": "Cheekha Dar",
+    "it": "Cheekha Dar",
+    "nl": "Cheekha Dar",
+    "pl": "Cheekha Dar",
+    "pt": "Cheekah Dar",
+    "sv": "Cheekha Dar",
+    "uz": "Cheekha Dar"
+   }
+  },
+  {
+   "de": "HN",
+   "item": "Q1055875",
+   "nomes": {
+    "ro": "Cerro Las Minas",
+    "sv": "Cerro Las Minas",
+    "sw": "Cerro Las Minas",
+    "mul": "Cerro Las Minas",
+    "cs": "Cerro Las Minas",
+    "de": "Cerro Las Minas",
+    "en": "Cerro Las Minas",
+    "es": "Cerro Las Minas",
+    "fr": "Cerro Las Minas",
+    "it": "Cerro Las Minas",
+    "nl": "Cerro Las Minas",
+    "pl": "Cerro Las Minas",
+    "pt": "Cerro Las Minas"
+   }
+  },
+  {
+   "de": "TT",
+   "item": "Q1056103",
+   "nomes": {
+    "cs": "El Cerro del Aripo",
+    "de": "Cerro del Aripo",
+    "en": "El Cerro del Aripo",
+    "es": "Cerro del Aripo",
+    "fr": "Cerro del Aripo",
+    "it": "El Cerro del Aripo",
+    "nl": "El Cerro del Aripo",
+    "pl": "El Cerro del Aripo",
+    "pt": "El Cerro del Aripo",
+    "sv": "El Cerro del Aripo"
+   }
+  },
+  {
+   "de": "TN",
+   "item": "Q1232136",
+   "nomes": {
+    "cs": "Džabal aš-Šánabí",
+    "de": "Djebel Chambi",
+    "en": "Jebel ech Chambi",
+    "es": "Djebel Chambi",
+    "fr": "djebel Chambi",
+    "it": "Djebel Chambi",
+    "nl": "Jebel ech Chambi",
+    "pl": "Dżabal asz-Szanabi",
+    "pt": "Djebel Chambi",
+    "sv": "Jebel ech Chambi"
+   }
+  },
+  {
+   "de": "SA",
+   "item": "Q1261892",
+   "nomes": {
+    "cs": "džabal Saudá",
+    "de": "Dschabal Sauda",
+    "en": "Jabal Sawda",
+    "es": "Jabal Sawda",
+    "fr": "Jabal Sawda",
+    "id": "Jabal Sauda'",
+    "it": "Jebel Sawda",
+    "nl": "Jabal Sawda",
+    "pl": "Dżabal as-Sauda",
+    "pt": "Jabal Sawda",
+    "ro": "Jabal Sawda"
+   }
+  },
+  {
+   "de": "JO",
+   "item": "Q1261902",
+   "nomes": {
+    "cs": "džabal Umm ad-Dámí",
+    "de": "Dschabal Umm ad-Dami",
+    "en": "Jabal Umm ad Dami",
+    "es": "Jabal Umm al Dami",
+    "fr": "djebel Umm ad Dami",
+    "id": "Jabal Umm ad Dami",
+    "it": "Jebel Umm al-Dami",
+    "nl": "Jabal Umm ad Dami",
+    "pl": "Dżabal Umm ad Dami",
+    "pt": "Jabal Umm ad Dami",
+    "ro": "Jabal Umm ad Dami",
+    "sv": "Jabal Umm ad Dāmī"
+   }
+  },
+  {
+   "de": "BN",
+   "item": "Q1003282",
+   "nomes": {
+    "cs": "Bukit Pagon",
+    "de": "Bukit Pagon",
+    "en": "Bukit Pagon",
+    "es": "Bukit Pagon",
+    "fr": "Bukit Pagon",
+    "id": "Bukit Pagon",
+    "it": "Bukit Pagon",
+    "nl": "Bukit Pagon",
+    "pl": "Pagonprick",
+    "pt": "Bukit Pagon",
+    "sw": "Bukit Pagon"
+   }
+  },
+  {
+   "de": "NG",
+   "item": "Q976055",
+   "nomes": {
+    "cs": "Chappal Waddi",
+    "de": "Chappal Waddi",
+    "en": "Chappal Waddi",
+    "es": "Chappal Waddi",
+    "fr": "Chappal Waddi",
+    "ha": "Chappal Waddi",
+    "it": "Chappal Waddi",
+    "nl": "Chappal Waddi",
+    "pl": "Chappal Waddi",
+    "pt": "Chappal Waddi",
+    "sv": "Chappal Waddi",
+    "sw": "Chappal Waddi",
+    "mul": "Chappal Waddi"
+   }
+  },
+  {
+   "de": "KN",
+   "item": "Q1269774",
+   "nomes": {
+    "it": "Monte Liamuiga",
+    "nl": "Mount Liamuiga",
+    "pl": "Mount Liamuiga",
+    "pt": "Monte Liamuiga",
+    "sv": "Mount Liamuiga",
+    "cs": "Mount Liamuiga",
+    "de": "Mount Liamuiga",
+    "en": "Mount Liamuiga",
+    "es": "Monte Liamuiga",
+    "fr": "mont Liamuiga"
+   }
+  },
+  {
+   "de": "SZ",
+   "item": "Q1337951",
+   "nomes": {
+    "cs": "Emlembe",
+    "de": "Emlembe",
+    "en": "Emlembe",
+    "es": "Monte Emlembe",
+    "fr": "Emlembe",
+    "it": "Emlembe",
+    "nl": "Emlembe",
+    "pl": "Emlembe",
+    "pt": "Emlembe",
+    "ro": "Emlembe",
+    "sv": "Emlembe",
+    "sw": "Emblembe"
+   }
+  },
+  {
+   "de": "AO",
+   "item": "Q1348116",
+   "nomes": {
+    "cs": "Morro do Moco",
+    "de": "Môco",
+    "en": "Mount Moco",
+    "es": "Morro do Moco",
+    "fr": "Morro de Môco",
+    "id": "Morro de Môco",
+    "it": "Monte Moco",
+    "nl": "Moco",
+    "pl": "Morro de Môco",
+    "pt": "Morro do Moco",
+    "sv": "Morro do Moco",
+    "sw": "Mlima Moco"
+   }
+  },
+  {
+   "de": "TZ",
+   "item": "Q1394606",
+   "nomes": {
+    "cs": "Kibo",
+    "hu": "Kibo-hegy",
+    "sv": "Kibo",
+    "en": "Mount Kibo",
+    "de": "Kibo",
+    "es": "Kibo",
+    "fr": "Kibo",
+    "it": "Kibo",
+    "nl": "Kibo",
+    "pl": "Kibo",
+    "pt": "Kibo"
+   }
+  },
+  {
+   "de": "ML",
+   "item": "Q1454300",
+   "nomes": {
+    "cs": "Hombori Tondo",
+    "de": "Hombori Tondo",
+    "en": "Mount Hombori",
+    "es": "Hombori Tondo",
+    "fr": "monts Hombori",
+    "it": "Hombori Tondo",
+    "nl": "Mount Hombori",
+    "pl": "Hombori Tondo",
+    "pt": "Hombori Tondo",
+    "ro": "Muntele Hombori",
+    "sv": "Hombori Tondo"
+   }
+  },
+  {
+   "de": "MZ",
+   "item": "Q1353678",
+   "nomes": {
+    "en": "Monte Binga",
+    "sv": "Binga",
+    "cs": "Monte Binga",
+    "de": "Monte Binga",
+    "es": "Monte Binga",
+    "fr": "mont Binga",
+    "it": "Monte Binga",
+    "nl": "Monte Binga",
+    "pl": "Binga",
+    "pt": "Monte Binga",
+    "sw": "Monte binga",
+    "uz": "Monte Binga"
+   }
+  },
+  {
+   "de": "TG",
+   "item": "Q1753509",
+   "nomes": {
+    "cs": "Mont Agou",
+    "de": "Mont Agou",
+    "en": "Mount Agou",
+    "es": "Monte Agou",
+    "fr": "mont Agou",
+    "ha": "Mount agou",
+    "id": "Gunung Agou",
+    "nl": "Mont Agou",
+    "it": "Agou",
+    "pl": "Mont Agou",
+    "pt": "Monte Agou"
+   }
+  },
+  {
+   "de": "AG",
+   "item": "Q1718336",
+   "nomes": {
+    "cs": "Mount Obama",
+    "de": "Mount Obama",
+    "en": "Mount Obama",
+    "es": "Boggy Peak",
+    "fr": "mont Obama",
+    "id": "Gunung Obama",
+    "it": "Mont Obama",
+    "nl": "Mount Obama",
+    "pl": "Mount Obama",
+    "pt": "Monte Obama",
+    "sv": "Boggy Peak"
+   }
+  },
+  {
+   "de": "BI",
+   "item": "Q1649074",
+   "nomes": {
+    "cs": "Heha",
+    "de": "Mont Heha",
+    "en": "Mount Heha",
+    "es": "Monte Heha",
+    "fr": "mont Heha",
+    "it": "Monte Heha",
+    "nl": "Mont Heha",
+    "pl": "Heha",
+    "pt": "Monte Heha",
+    "sv": "Heha",
+    "sw": "Mlima Heha",
+    "uz": "Heha tog'i"
+   }
+  },
+  {
+   "de": "ST",
+   "item": "Q1471391",
+   "nomes": {
+    "cs": "Pico de São Tomé",
+    "de": "Pico de São Tomé",
+    "en": "Pico de São Tomé",
+    "es": "Pico de São Tomé",
+    "fr": "Pico de São Tomé",
+    "hu": "Pico de São Tomé",
+    "it": "Pico de São Tomé",
+    "nl": "Pico de Sao Tomé",
+    "pl": "Pico de São Tomé",
+    "pt": "Pico de São Tomé",
+    "sw": "Pico de São Tomé"
+   }
+  },
+  {
+   "de": "GQ",
+   "item": "Q1518286",
+   "nomes": {
+    "cs": "Pico Basilé",
+    "en": "Pico Basilé",
+    "es": "Pico Basilé",
+    "fr": "Pico Basilé",
+    "ha": "Pico Basilé",
+    "hu": "Pico Basilé",
+    "it": "Pico Basilé",
+    "nl": "Pico Basilé",
+    "pl": "Pico Basilé",
+    "pt": "Pico Basilé",
+    "sv": "Pico Basile",
+    "sw": "Pico Basilé",
+    "de": "Pico Basilé"
+   }
+  },
+  {
+   "de": "MW",
+   "item": "Q1510436",
+   "nomes": {
+    "de": "Mulanje Massiv",
+    "en": "Mulanje Massif",
+    "es": "Monte Mulanje",
+    "fr": "Massif Mulanje",
+    "it": "Monte Mulanje",
+    "nl": "Mulanjemassief",
+    "pl": "Mlandżi",
+    "ro": "Masivul Mulanje",
+    "sv": "Mulanje Mountains",
+    "sw": "Mlima Mulanje",
+    "pt": "Maciço de Mulanje",
+    "ha": "Mulanje Massif"
+   }
+  },
+  {
+   "de": "DM",
+   "item": "Q1638549",
+   "nomes": {
+    "cs": "Morne Diablotins",
+    "de": "Morne Diablotins",
+    "en": "Morne Diablotins",
+    "es": "Morne Diablotins",
+    "fr": "Morne Diablotins",
+    "it": "Morne Diablotins",
+    "nl": "Morne Diablotins",
+    "pl": "Morne Diablotins",
+    "pt": "Morne Diablotins",
+    "ro": "Morne Diablotins",
+    "sv": "Morne Diablotins",
+    "sw": "Morne Diablotins"
+   }
+  },
+  {
+   "de": "SC",
+   "item": "Q1579060",
+   "nomes": {
+    "cs": "Morne Seychellois",
+    "de": "Morne Seychellois",
+    "en": "Morne Seychellois",
+    "es": "Monte Seychellois",
+    "fr": "Morne Seychellois",
+    "it": "Morne Seychellois",
+    "nl": "Morne Seychellois",
+    "pl": "Morne Seychellois",
+    "sw": "Morne Seychellois"
+   }
+  },
+  {
+   "de": "QA",
+   "item": "Q1633034",
+   "nomes": {
+    "cs": "Kurajn Abú al-Baul",
+    "de": "Qurain Abu l-Baul",
+    "en": "Qurayn Abu al Bawl",
+    "es": "Qurayn Abu al Bawl",
+    "fr": "Qurayn Abu al Bawl",
+    "it": "Qurayn Abu al Bawl",
+    "nl": "Qurayn Abu al Bawl",
+    "pl": "Kurajn Abu al-Baul",
+    "ro": "Qurayn Abu al Bawl"
+   }
+  },
+  {
+   "de": "OM",
+   "item": "Q1261915",
+   "nomes": {
+    "ro": "Jebel Shams",
+    "az": "Əş-Şam",
+    "cs": "džabal Šams",
+    "de": "Dschabal Schams",
+    "en": "Jebel Shams",
+    "es": "Jebel Shams",
+    "fr": "djebel Shams",
+    "it": "Jabal Shams",
+    "nl": "Djabal Sjams",
+    "pl": "Dżabal Szam",
+    "pt": "Jabal Shams",
+    "sv": "Jebel Shams",
+    "uz": "Jabalu Shams"
+   }
+  },
+  {
+   "de": "YE",
+   "item": "Q1261935",
+   "nomes": {
+    "cs": "Nabí Šu'ajb",
+    "de": "Dschabal an-Nabi Schuʿaib",
+    "en": "Jabal an Nabi Shu'ayb",
+    "es": "Jabal an Nabi Shu'ayb",
+    "fr": "Jabal an Nabi Shu'ayb",
+    "it": "Jabal an Nabi Shu'ayb",
+    "nl": "Jabal an Nabi Shu'ayb",
+    "pl": "Dżabal an-Nabi Szuajb",
+    "pt": "Jabal an Nabi Shu'ayb",
+    "sv": "Jabal An-Nabi Shu'ayb"
+   }
+  },
+  {
+   "de": "LC",
+   "item": "Q1811114",
+   "nomes": {
+    "nl": "Mount Gimie",
+    "pl": "Mount Gimie",
+    "pt": "Monte Gimie",
+    "sv": "Mount Gimie",
+    "cs": "Mount Gimie",
+    "de": "Mount Gimie",
+    "en": "Mount Gimie",
+    "es": "Monte Gimie",
+    "fr": "mont Gimie",
+    "id": "Gunung Gimie",
+    "it": "Monte Gimie"
+   }
+  },
+  {
+   "de": "LR",
+   "item": "Q1950836",
+   "nomes": {
+    "cs": "Mount Wuteve",
+    "de": "Mount Wuteve",
+    "en": "Mount Wuteve",
+    "es": "Monte Wuteve",
+    "fr": "mont Wuteve",
+    "id": "Gunung Wuteve",
+    "it": "Monte Wuteve",
+    "nl": "Mount Wuteve",
+    "pl": "Mount Wuteve",
+    "pt": "Monte Wuteve",
+    "sv": "Mount Wuteve",
+    "sw": "Mount Wuteve"
+   }
+  },
+  {
+   "de": "ER",
+   "item": "Q1753730",
+   "nomes": {
+    "en": "Emba Soira",
+    "cs": "Soira",
+    "de": "Soira",
+    "es": "Soira",
+    "fr": "mont Soira",
+    "id": "Amba Soira",
+    "it": "Soira",
+    "nl": "Soira",
+    "pl": "Soira",
+    "pt": "Soira",
+    "sv": "Soyra"
+   }
+  },
+  {
+   "de": "MU",
+   "item": "Q1760978",
+   "nomes": {
+    "cs": "Piton de la Petite Rivière Noire",
+    "de": "Piton de la Petite Rivière Noire",
+    "en": "Piton de la Petite Rivière Noire",
+    "es": "Piton de la Petite Rivière Noire",
+    "fr": "piton de la Petite Rivière Noire",
+    "id": "Gunung Piton de la Petite Rivière Noire",
+    "it": "Piton de la Petite Rivière Noire",
+    "nl": "Piton de la Petite Rivière Noire",
+    "pl": "Piton de la Petite Rivière Noire",
+    "pt": "Piton de la Riviere Noire",
+    "sv": "Piton de la Petite Rivière Noire"
+   }
+  },
+  {
+   "de": "CN",
+   "item": "Q513",
+   "nomes": {
+    "ha": "Tsaunin Everest",
+    "hu": "Csomolungma",
+    "en": "Mount Everest",
+    "az": "Everest",
+    "es": "Everest",
+    "fr": "Everest",
+    "id": "Everest",
+    "it": "Everest",
+    "ro": "Everest",
+    "sw": "Everest",
+    "pt": "Evereste",
+    "nl": "Mount Everest",
+    "sv": "Mount Everest",
+    "cs": "Mount Everest",
+    "de": "Mount Everest",
+    "pl": "Mount Everest",
+    "uz": "Jomolungma"
+   }
+  },
+  {
+   "de": "IT",
+   "item": "Q583",
+   "nomes": {
+    "az": "Monblan",
+    "cs": "Mont Blanc",
+    "hu": "Mont Blanc",
+    "id": "Gunung Blanc",
+    "pl": "Mont Blanc",
+    "ro": "Mont Blanc",
+    "sw": "Mont Blanc",
+    "uz": "Monblan",
+    "mul": "Mont Blanc",
+    "nl": "Mont Blanc",
+    "pt": "Monte Branco",
+    "sv": "Mont Blanc",
+    "fr": "mont Blanc",
+    "en": "Mont Blanc",
+    "de": "Mont Blanc",
+    "es": "Mont Blanc",
+    "it": "Monte Bianco"
+   }
+  },
+  {
+   "de": "FR",
+   "item": "Q583",
+   "nomes": {
+    "az": "Monblan",
+    "cs": "Mont Blanc",
+    "hu": "Mont Blanc",
+    "id": "Gunung Blanc",
+    "pl": "Mont Blanc",
+    "ro": "Mont Blanc",
+    "sw": "Mont Blanc",
+    "uz": "Monblan",
+    "mul": "Mont Blanc",
+    "fr": "mont Blanc",
+    "en": "Mont Blanc",
+    "de": "Mont Blanc",
+    "es": "Mont Blanc",
+    "it": "Monte Bianco",
+    "nl": "Mont Blanc",
+    "pt": "Monte Branco",
+    "sv": "Mont Blanc"
+   }
+  },
+  {
+   "de": "DE",
+   "item": "Q3375",
+   "nomes": {
+    "de": "Zugspitze",
+    "en": "Zugspitze",
+    "cs": "Zugspitze",
+    "es": "Zugspitze",
+    "fr": "Zugspitze",
+    "hu": "Zugspitze",
+    "id": "Zugspitze",
+    "it": "Zugspitze",
+    "nl": "Zugspitze",
+    "pl": "Zugspitze",
+    "pt": "Zugspitze",
+    "ro": "Zugspitze",
+    "sv": "Zugspitze",
+    "sw": "Zugspitze",
+    "uz": "Zugspitze"
+   }
+  },
+  {
+   "de": "SI",
+   "item": "Q1024",
+   "nomes": {
+    "cs": "Triglav",
+    "de": "Triglav",
+    "en": "Triglav",
+    "es": "Triglav",
+    "fr": "Triglav",
+    "hu": "Triglav",
+    "it": "Monte Tricorno",
+    "nl": "Triglav",
+    "pl": "Trzygłów",
+    "pt": "Monte Triglav",
+    "ro": "Triglav",
+    "sv": "Triglav",
+    "sw": "Triglav"
+   }
+  },
+  {
+   "de": "AT",
+   "item": "Q3388",
+   "nomes": {
+    "en": "Grossglockner",
+    "cs": "Grossglockner",
+    "es": "Grossglockner",
+    "fr": "Grossglockner",
+    "id": "Grossglockner",
+    "pt": "Grossglockner",
+    "sv": "Grossglockner",
+    "sw": "Grossglockner",
+    "de": "Großglockner",
+    "hu": "Großglockner",
+    "it": "Großglockner",
+    "nl": "Großglockner",
+    "pl": "Großglockner",
+    "ro": "Großglockner"
+   }
+  },
+  {
+   "de": "CH",
+   "item": "Q3403",
+   "nomes": {
+    "cs": "Dufourspitze",
+    "de": "Dufourspitze",
+    "en": "Dufourspitze",
+    "es": "Pico Dufour",
+    "fr": "pointe Dufour",
+    "hu": "Dufourspitze",
+    "it": "Punta Dufour",
+    "nl": "Dufourspitze",
+    "pl": "Dufourspitze",
+    "pt": "Pico Dufour",
+    "ro": "Punta Dufour",
+    "sv": "Dufourspitze",
+    "sw": "Dufourspitze",
+    "id": "Dufourspitze"
+   }
+  },
+  {
+   "de": "GY",
+   "item": "Q4777",
+   "nomes": {
+    "nl": "Roraima",
+    "it": "Roraima",
+    "pl": "Roraima",
+    "cs": "Roraima",
+    "az": "Rorayma dağı",
+    "de": "Roraima-Tepui",
+    "en": "Mount Roraima",
+    "es": "Monte Roraima",
+    "fr": "mont Roraima",
+    "hu": "Roraima-hegy",
+    "id": "Gunung Roraima",
+    "pt": "Monte Roraima",
+    "sv": "Monte Roraima",
+    "sw": "Mlima Roraima"
+   }
+  },
+  {
+   "de": "RU",
+   "item": "Q43105",
+   "nomes": {
+    "pl": "Elbrus",
+    "de": "Elbrus",
+    "nl": "Elbroes",
+    "cs": "Elbrus",
+    "ro": "Elbrus",
+    "sv": "Elbrus",
+    "sw": "Elbrus",
+    "az": "Elbrus dağı",
+    "en": "Mount Elbrus",
+    "es": "Monte Elbrús",
+    "fr": "Elbrouz",
+    "hu": "Elbrusz",
+    "id": "Gunung Elbrus",
+    "it": "Monte Elbrus",
+    "pt": "Monte Elbrus",
+    "uz": "Elbrus"
+   }
+  },
+  {
+   "de": "AR",
+   "item": "Q39739",
+   "nomes": {
+    "az": "Akonkaqua",
+    "id": "Akonkagua",
+    "pt": "Aconcágua",
+    "uz": "Akonkagua",
+    "de": "Aconcagua",
+    "en": "Aconcagua",
+    "mul": "Aconcagua",
+    "pl": "Aconcagua"
+   }
+  },
+  {
+   "de": "NZ",
+   "item": "Q5059",
+   "nomes": {
+    "cs": "Mount Cook",
+    "de": "Mount Cook",
+    "nl": "Mount Cook",
+    "pt": "Monte Cook",
+    "en": "Aoraki / Mount Cook",
+    "ro": "Aoraki",
+    "sw": "Aoraki",
+    "es": "monte Cook",
+    "fr": "Aoraki/Mont Cook",
+    "hu": "Mount Cook",
+    "id": "Aoraki/Gunung Cook",
+    "it": "Aoraki/Monte Cook",
+    "pl": "Góra Cooka",
+    "sv": "Aoraki/Mount Cook"
+   }
+  },
+  {
+   "de": "EC",
+   "item": "Q14081",
+   "nomes": {
+    "az": "Çimbaroso vulkanı",
+    "cs": "Chimborazo",
+    "de": "Chimborazo",
+    "en": "Chimborazo",
+    "es": "Volcán Chimborazo",
+    "fr": "Chimborazo",
+    "hu": "Chimborazo",
+    "id": "Gunung Chimborazo",
+    "it": "Chimborazo",
+    "nl": "Chimborazo",
+    "pl": "Chimborazo",
+    "pt": "Vulcão Chimborazo",
+    "ro": "Chimborazo",
+    "sv": "Chimborazo",
+    "sw": "Chimborazo",
+    "mul": "Chimborazo"
+   }
+  },
+  {
+   "de": "NL",
+   "item": "Q1301834",
+   "nomes": {
+    "cs": "Mount Scenery",
+    "de": "Mount Scenery",
+    "en": "Mount Scenery",
+    "es": "Monte Scenery",
+    "fr": "mont Scenery",
+    "it": "Monte Scenery",
+    "nl": "Mount Scenery",
+    "pl": "Mount Scenery",
+    "pt": "Mount Scenery",
+    "ro": "muntele Scenery",
+    "sv": "Mount Scenery"
+   }
+  },
+  {
+   "de": "BO",
+   "item": "Q272593",
+   "nomes": {
+    "fr": "Nevado Sajama",
+    "hu": "Nevado Sajama",
+    "id": "Nevado Sajama",
+    "it": "Sajama",
+    "nl": "Nevado Sajama",
+    "pt": "Nevado Sajama",
+    "sv": "Nevado Sajama",
+    "sw": "Nevado Sajama",
+    "cs": "Sajama",
+    "de": "Sajama",
+    "pl": "Sajama",
+    "az": "Nevado Saxama",
+    "en": "Nevado Sajama",
+    "es": "Nevado Sajama"
+   }
+  },
+  {
+   "de": "DJ",
+   "item": "Q1951029",
+   "nomes": {
+    "cs": "Moussa Ali",
+    "de": "Mousa Alli",
+    "en": "Mousa Ali",
+    "es": "Mousa Ali",
+    "fr": "Mousa Alli",
+    "it": "Moussa Ali",
+    "nl": "Mousa Ali",
+    "pl": "Musa Ali",
+    "pt": "Mousa Ali",
+    "sv": "Musa Ālī Terara",
+    "sw": "Mousa Ali",
+    "mul": "Mousa Ali"
+   }
+  },
+  {
+   "de": "NI",
+   "item": "Q2092378",
+   "nomes": {
+    "ha": "Cerro Mogotón",
+    "hu": "Cerro Mogotón",
+    "id": "Cerro Mogotón",
+    "ro": "Cerro Mogotón",
+    "uz": "Cerro Mogotón",
+    "yo": "Cerro Mogotón",
+    "fr": "Cerro Mogotón",
+    "mul": "Cerro Mogotón",
+    "az": "Cerro Mogotón",
+    "cs": "Cerro Mogotón",
+    "de": "Cerro Mogotón",
+    "en": "Cerro Mogotón",
+    "es": "Cerro Mogotón",
+    "it": "Cerro Mogotón",
+    "nl": "Cerro Mogotón",
+    "pl": "Cerro Mogotón",
+    "pt": "Cerro Mogotón",
+    "sv": "Cerro Mogotón",
+    "sw": "Cerro Mogotón"
+   }
+  },
+  {
+   "de": "SD",
+   "item": "Q2520348",
+   "nomes": {
+    "cs": "Deriba",
+    "es": "Deriba",
+    "nl": "Deriba",
+    "pt": "Deriba",
+    "de": "Deriba Caldera",
+    "en": "Deriba Caldera",
+    "fr": "lac Marra Deriba",
+    "hu": "Deriba-kráter",
+    "it": "Deriba Caldera",
+    "pl": "Deriba Caldera",
+    "sw": "Deriba Caldera",
+    "ro": "Deriba Caldera"
+   }
+  },
+  {
+   "de": "AU",
+   "item": "Q2114101",
+   "nomes": {
+    "az": "Mauson",
+    "cs": "Mawson Peak",
+    "de": "Mawson Peak",
+    "en": "Mawson Peak",
+    "es": "Pico Mawson",
+    "fr": "pic Mawson",
+    "id": "Puncak Mawson",
+    "it": "Mawson Peak",
+    "nl": "Mawson Peak",
+    "pl": "Mawson Peak",
+    "pt": "Pico Mawson",
+    "sv": "Mawson Peak",
+    "sw": "Mawson Peak"
+   }
+  },
+  {
+   "de": "CF",
+   "item": "Q2422162",
+   "nomes": {
+    "cs": "Mont Ngaoui",
+    "de": "Ngaoui",
+    "en": "Mont Ngaoui",
+    "es": "Monte Ngaoui",
+    "fr": "mont Ngaoui",
+    "it": "Mont Ngaoui",
+    "nl": "Mont Ngaoui",
+    "pl": "Mont Ngaoui",
+    "pt": "Monte Ngaoui",
+    "sv": "Mont Ngaoui"
+   }
+  },
+  {
+   "de": "HT",
+   "item": "Q1971319",
+   "nomes": {
+    "cs": "Pic la Selle",
+    "de": "Pic la Selle",
+    "en": "Pic la Selle",
+    "fr": "pic la Selle",
+    "id": "Pic la Selle",
+    "it": "Pic la Selle",
+    "nl": "Pic la Selle",
+    "pl": "Pic la Selle",
+    "pt": "Pic la Selle",
+    "sv": "Pic la Selle",
+    "es": "Pico La Selle",
+    "ro": "Pic la Selle"
+   }
+  },
+  {
+   "de": "LU",
+   "item": "Q24457",
+   "nomes": {
+    "pl": "Kneiff",
+    "de": "Kneiff",
+    "en": "Kneiff",
+    "it": "Kneiff",
+    "az": "Knayff",
+    "cs": "Kneiff",
+    "es": "Kneiff",
+    "fr": "Kneiff",
+    "nl": "Kneiff",
+    "pt": "Kneiff",
+    "ro": "Kneiff",
+    "sv": "Kneiff"
+   }
+  },
+  {
+   "de": "ES",
+   "item": "Q38954",
+   "nomes": {
+    "az": "Teyde",
+    "cs": "Pico de Teide",
+    "de": "Teide",
+    "en": "Teide",
+    "es": "Teide",
+    "fr": "Teide",
+    "hu": "Teide",
+    "id": "Teide",
+    "it": "Teide",
+    "nl": "El Teide",
+    "pl": "Teide",
+    "pt": "Teide",
+    "ro": "Teide",
+    "sv": "Teide",
+    "sw": "Teide",
+    "yo": "Teide"
+   }
+  },
+  {
+   "de": "NR",
+   "item": "Q2667931",
+   "nomes": {
+    "az": "Kommand-Ric",
+    "cs": "Command Ridge",
+    "en": "Command Ridge",
+    "es": "Command Ridge",
+    "fr": "Command Ridge",
+    "ha": "Dokar Ridge",
+    "it": "Command Ridge",
+    "nl": "Command Ridge",
+    "pl": "Command Ridge",
+    "pt": "Janor",
+    "sv": "Command Ridge",
+    "mul": "Command Ridge"
+   }
+  },
+  {
+   "de": "BD",
+   "item": "Q2696459",
+   "nomes": {
+    "cs": "Mowdok Mual",
+    "de": "Mowdok Mual",
+    "en": "Mowdok tiang",
+    "es": "Mowdok Mual",
+    "fr": "Mowdok Mual",
+    "nl": "Mowdok Mual",
+    "pl": "Mowdok",
+    "pt": "Mowdok Mual"
+   }
+  },
+  {
+   "de": "MR",
+   "item": "Q2595789",
+   "nomes": {
+    "cs": "Kediet Ijill",
+    "de": "Kediet Ijill",
+    "en": "Kediet ej Jill",
+    "es": "Kediet Ijill",
+    "fr": "Kedia d'Idjil",
+    "hu": "Kediet Ijill",
+    "it": "Kediet ej Jill",
+    "nl": "Kediet ej Jill",
+    "pl": "Kidjat Idżdżil",
+    "pt": "Kediet ej Jill",
+    "sv": "Kediat Idjil",
+    "sw": "Kediet ej Jill"
+   }
+  },
+  {
+   "de": "CG",
+   "item": "Q3113296",
+   "nomes": {
+    "cs": "Mont Nabemba",
+    "de": "Mont Nabebe",
+    "en": "Mont Nabemba",
+    "es": "Monte Nabemba",
+    "fr": "mont Nabemba",
+    "it": "Monte Nabemba",
+    "nl": "Mont Nabemba",
+    "pl": "Mont Nabeba",
+    "pt": "Monte Nabeba",
+    "sv": "Mont Nabeba"
+   }
+  },
+  {
+   "de": "ME",
+   "item": "Q2720697",
+   "nomes": {
+    "az": "Zla Kolata",
+    "cs": "Zla Kolata",
+    "de": "Zla Kolata",
+    "en": "Zla Kolata",
+    "es": "Zla Kolata",
+    "fr": "Zla Kolata",
+    "hu": "Zla Kolata",
+    "it": "Zla Kolata",
+    "nl": "Zla Kolata",
+    "pl": "Zla Kolata",
+    "pt": "Zla Kolata",
+    "ro": "Zla Kolata",
+    "sv": "Zla Kolata",
+    "uz": "Zla-Kolata"
+   }
+  },
+  {
+   "de": "NE",
+   "item": "Q3042286",
+   "nomes": {
+    "cs": "Mont Idoukal-n-Taghès",
+    "de": "Idoukal-n-Taghès",
+    "en": "Mont Idoukal-n-Taghès",
+    "es": "Monte Idoukal-n-Taghès",
+    "fr": "mont Indoukat-n-Taglès",
+    "ha": "Mont Idoukal-n-Taghès",
+    "it": "Mont Idoukal-n-Taghès",
+    "mul": "Mont Idoukal-n-Taghès",
+    "nl": "Mont Idoukal-n-Taghès",
+    "pl": "Mont Idoukal-n-Taghès",
+    "pt": "Monte Idoukal-n-Taghès",
+    "sw": "Mont Idoukal-n-Taghès",
+    "sv": "Mont Idoukal-n-Taghès"
+   }
+  },
+  {
+   "de": "NU",
+   "item": "Q28745318",
+   "nomes": {
+    "en": "Niue Highest Point",
+    "fr": "point culminant de Niue",
+    "sv": "Niues högsta punkt"
+   }
+  },
+  {
+   "de": "GW",
+   "item": "Q109837809",
+   "nomes": {
+    "en": "Monte Torin",
+    "fr": "mont Torin"
+   }
+  },
+  {
+   "de": "SN",
+   "item": "Q98596662",
+   "nomes": {
+    "en": "Népin Cliff",
+    "fr": "falaise de Népin"
+   }
+  },
+  {
+   "de": "RS",
+   "item": "Q20568528",
+   "nomes": {
+    "cs": "Rudoka",
+    "de": "Rudoka",
+    "en": "Velika Rudoka",
+    "id": "Velika Rudoka",
+    "pl": "Rudoka",
+    "ro": "Rudoka",
+    "sv": "Rudoka",
+    "fr": "Velika Rudoka"
+   }
+  },
+  {
+   "de": "ZM",
+   "item": "Q18351462",
+   "nomes": {
+    "en": "Mafinga Central",
+    "es": "Mafinga Central",
+    "fr": "Mafinga Central",
+    "it": "Mafinga Central",
+    "nl": "Mafinga Central",
+    "pl": "Mafinga",
+    "pt": "Mafinga Central",
+    "sv": "Mafinga Central",
+    "cs": "Mafinga Central"
+   }
+  },
+  {
+   "de": "KW",
+   "item": "Q4116111",
+   "nomes": {
+    "cs": "Mutla",
+    "en": "Mutla Ridge",
+    "es": "Mutla",
+    "fr": "Al-Mutla",
+    "nl": "Al Muţlā‘",
+    "pl": "Al-Mutla",
+    "sv": "Al Muţlā‘"
+   }
+  },
+  {
+   "de": "AE",
+   "item": "Q3492099",
+   "nomes": {
+    "cs": "Džabal Bil Ajs",
+    "de": "Dschabal Jais",
+    "en": "Jebel Jais",
+    "es": "Jebel Jais",
+    "fr": "Jabal Bil Ays",
+    "it": "Jebel Jais",
+    "nl": "Jabal Bil Ays",
+    "pl": "Dżabal al-Dżajs",
+    "ro": "Jabal Bil Ays",
+    "sv": "Jabal Bil ‘Ays"
+   }
+  },
+  {
+   "de": "PS",
+   "item": "Q6922335",
+   "nomes": {
+    "en": "Mount Nabi Yunis",
+    "de": "Nabi Yunis",
+    "es": "Nabi Yunis",
+    "fr": "mont Nabi Yunis",
+    "nl": "Nabi Yunis",
+    "pl": "Dżabal an-Nabi Junus",
+    "uz": "Nabi Yunis togʻi"
+   }
+  },
+  {
+   "de": "HR",
+   "item": "Q3183447",
+   "nomes": {
+    "en": "Dinara",
+    "mul": "Dinara",
+    "de": "Dinara",
+    "cs": "Sinjal",
+    "fr": "Dinara",
+    "pl": "Vrh Dinare"
+   }
+  },
+  {
+   "de": "GA",
+   "item": "Q3210770",
+   "nomes": {
+    "cs": "Mont Bengoué",
+    "de": "Mont Bengoué",
+    "en": "Mont Bengoué",
+    "es": "Monte Bengoué",
+    "fr": "mont Bengoué",
+    "it": "Mont Bengoué",
+    "nl": "Mont Bengoué",
+    "pl": "Mont Bengoué",
+    "pt": "Monte Bengoué",
+    "sv": "Mont Bengoué"
+   }
+  },
+  {
+   "de": "BW",
+   "item": "Q3491942",
+   "nomes": {
+    "cs": "Otse Hill",
+    "de": "Otse Hill",
+    "en": "Otse Hill",
+    "es": "Cerro Otse",
+    "fr": "Otse Hill",
+    "id": "Bukit Otse",
+    "nl": "Otse Hill",
+    "pl": "Otse Hill",
+    "pt": "Monte Otse",
+    "sw": "Otse Hill"
+   }
+  },
+  {
+   "de": "JP",
+   "item": "Q39231",
+   "nomes": {
+    "cs": "Fudži",
+    "nl": "Fuji",
+    "en": "Mount Fuji",
+    "de": "Fuji",
+    "it": "Fuji",
+    "ro": "Fuji",
+    "sv": "Fuji",
+    "es": "Monte Fuji",
+    "hu": "Fudzsi",
+    "az": "Fudzi",
+    "fr": "mont Fuji",
+    "id": "Gunung Fuji",
+    "pl": "Fudżi",
+    "pt": "Monte Fuji",
+    "sw": "Mlima Fuji",
+    "uz": "Fudziyama",
+    "mul": "富士山"
+   }
+  },
+  {
+   "de": "BZ",
+   "item": "Q47490",
+   "nomes": {
+    "cs": "Doyle's Delight",
+    "de": "Doyle’s Delight",
+    "en": "Doyle's Delight",
+    "es": "Doyle's Delight",
+    "fr": "Doyle's Delight",
+    "it": "Doyle's Delight",
+    "nl": "Doyle's Delight",
+    "pl": "Doyle's Delight",
+    "pt": "Doyle's Delight",
+    "sw": "Doyle's Delight",
+    "ro": "Doyle's Delight"
+   }
+  },
+  {
+   "de": "MD",
+   "item": "Q47940",
+   "nomes": {
+    "it": "Bălănești",
+    "cs": "Dealul Bălănești",
+    "de": "Dealul Bălănești",
+    "en": "Bălănești Hill",
+    "es": "Monte Balanesti",
+    "fr": "Dealul Bălănești",
+    "hu": "Bălănești-domb",
+    "id": "Bukit Bălănești",
+    "nl": "Dealul Bălănești",
+    "pl": "Dealul Bălănești",
+    "pt": "Monte Bălănești",
+    "ro": "Dealul Bălănești",
+    "sv": "Dealul Bălănești"
+   }
+  },
+  {
+   "de": "AD",
+   "item": "Q62467",
+   "nomes": {
+    "cs": "Coma Pedrosa",
+    "de": "Comapedrosa",
+    "en": "Coma Pedrosa",
+    "es": "Comapedrosa",
+    "fr": "pic de Coma Pedrosa",
+    "id": "Coma Pedrosa",
+    "it": "Coma Pedrosa",
+    "nl": "Pic de Comapedrosa",
+    "pl": "Coma Pedrosa",
+    "pt": "Coma Pedrosa",
+    "ro": "Coma Pedrosa",
+    "sv": "Coma Pedrosa"
+   }
+  },
+  {
+   "de": "GR",
+   "item": "Q80344",
+   "nomes": {
+    "sw": "Mlima Olimpos",
+    "uz": "Olimp togʻi",
+    "it": "Olimpo",
+    "es": "Olimpo",
+    "cs": "Olymp",
+    "fr": "mont Olympe",
+    "hu": "Olümposz",
+    "pt": "Monte Olimpo",
+    "sv": "Olympos",
+    "ro": "Muntele Olimp",
+    "az": "Keşiş dağı",
+    "de": "Berg Olymp",
+    "id": "Gunung Olimpus",
+    "en": "Mount Olympus",
+    "nl": "Olympus",
+    "pl": "Olimp"
+   }
+  },
+  {
+   "de": "SK",
+   "item": "Q81213",
+   "nomes": {
+    "pl": "Gerlach",
+    "cs": "Gerlachovský štít",
+    "de": "Gerlsdorfer Spitze",
+    "en": "Gerlachovský štít",
+    "es": "Gerlachovský štít",
+    "fr": "Gerlachovský štít",
+    "hu": "Gerlachfalvi-csúcs",
+    "it": "Gerlachovský štít",
+    "nl": "Gerlachovský štít",
+    "pt": "Gerlachovský štít",
+    "ro": "Vârful Gerlachovský",
+    "sv": "Gerlachovský štít",
+    "sw": "Gerlachovský štít",
+    "mul": "Gerlachovský štít"
+   }
+  },
+  {
+   "de": "TR",
+   "item": "Q72303",
+   "nomes": {
+    "pt": "Monte Ararat",
+    "az": "Ağrı dağı",
+    "es": "Monte Ararat",
+    "fr": "mont Ararat",
+    "hu": "Ararát-hegy",
+    "de": "Ararat",
+    "it": "Ararat",
+    "pl": "Ararat",
+    "cs": "Ararat",
+    "id": "Ararat",
+    "nl": "Ararat",
+    "ro": "Ararat",
+    "sv": "Ararat",
+    "sw": "Ararat",
+    "uz": "Ararat",
+    "en": "Mount Ararat"
+   }
+  },
+  {
+   "de": "IN",
+   "item": "Q82019",
+   "nomes": {
+    "az": "Kançencaqra",
+    "cs": "Kančendženga",
+    "de": "Kangchendzönga",
+    "es": "Kanchenjunga",
+    "hu": "Kancsendzönga",
+    "id": "Kangchenjunga",
+    "it": "Kangchenjunga",
+    "nl": "Kangchenjunga",
+    "pl": "Kanczendzonga",
+    "pt": "Kanchenjunga",
+    "ro": "Kangchenjunga",
+    "sv": "Kangchenjunga",
+    "sw": "Kangchenjunga",
+    "fr": "Kangchenjunga",
+    "en": "Kanchenjunga",
+    "uz": "Kangchenjunga"
+   }
+  },
+  {
+   "de": "SE",
+   "item": "Q214011",
+   "nomes": {
+    "es": "Kebnekaise",
+    "fr": "Kebnekaise",
+    "nl": "Kebnekaise",
+    "uz": "Kebnekayse",
+    "cs": "Kebnekaise",
+    "de": "Kebnekaise",
+    "en": "Kebnekaise",
+    "hu": "Kebnekaise",
+    "it": "Kebnekaise",
+    "pl": "Kebnekaise",
+    "pt": "Kebnekaise",
+    "ro": "Kebnekaise",
+    "sv": "Kebnekaise",
+    "sw": "Kebnekaise"
+   }
+  },
+  {
+   "de": "VE",
+   "item": "Q213704",
+   "nomes": {
+    "nl": "Pico Bolívar",
+    "pt": "Pico Bolívar",
+    "sv": "Pico Bolívar",
+    "sw": "Pico Bolívar",
+    "pl": "Bolívar",
+    "cs": "Pico Bolívar",
+    "de": "Pico Bolívar",
+    "en": "Pico Bolívar",
+    "es": "Pico Bolívar",
+    "fr": "Pico Bolívar",
+    "hu": "Pico Bolívar",
+    "it": "Pico Bolívar"
+   }
+  },
+  {
+   "de": "FI",
+   "item": "Q216035",
+   "nomes": {
+    "en": "Halti",
+    "cs": "Halti",
+    "fr": "Halti",
+    "it": "Halti",
+    "pt": "Halti",
+    "ro": "Halti",
+    "de": "Haltitunturi",
+    "es": "Monte Halti",
+    "hu": "Haltitunturi",
+    "nl": "Haltiatunturi",
+    "pl": "Haltiatunturi",
+    "sv": "Halde fjäll",
+    "sw": "Haltitunturi",
+    "uz": "Halti"
+   }
+  },
+  {
+   "de": "GB",
+   "item": "Q104674",
+   "nomes": {
+    "en": "Ben Nevis",
+    "az": "Ben Nevis",
+    "cs": "Ben Nevis",
+    "de": "Ben Nevis",
+    "es": "Ben Nevis",
+    "fr": "Ben Nevis",
+    "hu": "Ben Nevis",
+    "id": "Ben Nevis",
+    "it": "Ben Nevis",
+    "nl": "Ben Nevis",
+    "pl": "Ben Nevis",
+    "pt": "Ben Nevis",
+    "ro": "Ben Nevis",
+    "sv": "Ben Nevis",
+    "sw": "Ben Nevis"
+   }
+  },
+  {
+   "de": "TD",
+   "item": "Q257441",
+   "nomes": {
+    "cs": "Emi Koussi",
+    "de": "Emi Koussi",
+    "en": "Emi Koussi",
+    "es": "Emi Koussi",
+    "fr": "Emi Koussi",
+    "hu": "Emi Koussi",
+    "it": "Emi Koussi",
+    "nl": "Emi Koussi",
+    "pl": "Emi Kussi",
+    "pt": "Emi Koussi",
+    "sv": "Emi Koussi",
+    "sw": "Emi Koussi",
+    "ro": "Emi Koussi"
+   }
+  },
+  {
+   "de": "MX",
+   "item": "Q238147",
+   "nomes": {
+    "cs": "Pico de Orizaba",
+    "de": "Citlaltépetl",
+    "en": "Pico de Orizaba",
+    "fr": "pic d'Orizaba",
+    "hu": "Citlaltépetl",
+    "id": "Pico de Orizaba",
+    "it": "Pico de Orizaba",
+    "nl": "Piek van Orizaba",
+    "pl": "Pico de Orizaba",
+    "pt": "Pico de Orizaba",
+    "sv": "Pico de Orizaba",
+    "sw": "Pico de Orizaba",
+    "uz": "Orisaba",
+    "es": "Citlaltépetl"
+   }
+  },
+  {
+   "de": "GE",
+   "item": "Q217457",
+   "nomes": {
+    "az": "Şhara dağı",
+    "cs": "Šchara",
+    "de": "Schchara",
+    "en": "Shkhara",
+    "es": "Shjara",
+    "fr": "Chkhara",
+    "id": "Shkhara",
+    "it": "Shkhara",
+    "nl": "Sjchara",
+    "pl": "Szchara",
+    "pt": "Chkhara",
+    "ro": "Șhara",
+    "sv": "Sjchara",
+    "sw": "Shkhara",
+    "hu": "Skara"
+   }
+  },
+  {
+   "de": "KP",
+   "item": "Q107635",
+   "nomes": {
+    "az": "Pektusan dağı",
+    "cs": "Pektusan",
+    "de": "Paektusan",
+    "en": "Mount Paektu",
+    "es": "Monte Paektu",
+    "fr": "mont Paektu",
+    "hu": "Pektu-hegy",
+    "id": "Gunung Baekdu",
+    "it": "Monte Paektu",
+    "nl": "Paektusan",
+    "pl": "Pektu-san",
+    "pt": "Montanha Baekdu",
+    "ro": "Paektusan",
+    "sv": "Paektusan",
+    "sw": "Paektu",
+    "uz": "Pektusan"
+   }
+  },
+  {
+   "de": "CA",
+   "item": "Q120306",
+   "nomes": {
+    "pl": "Logan",
+    "uz": "Logan",
+    "cs": "Mount Logan",
+    "de": "Mount Logan",
+    "en": "Mount Logan",
+    "es": "Monte Logan",
+    "fr": "mont Logan",
+    "hu": "Mount Logan",
+    "id": "Gunung Logan",
+    "it": "Monte Logan",
+    "nl": "Mount Logan",
+    "pt": "Maciço Logan",
+    "ro": "Muntele Logan",
+    "sv": "Mount Logan",
+    "sw": "Mlima Logan"
+   }
+  },
+  {
+   "de": "US",
+   "item": "Q130018",
+   "nomes": {
+    "en": "Denali",
+    "fr": "Denali",
+    "mul": "Denali",
+    "az": "Mak-Kinli dağı",
+    "cs": "Denali",
+    "de": "Denali",
+    "hu": "Mount McKinley",
+    "id": "Denali",
+    "it": "Monte McKinley",
+    "nl": "Mount Denali",
+    "pl": "Denali",
+    "pt": "Monte Denali",
+    "ro": "Denali",
+    "sv": "Mount McKinley",
+    "sw": "Denali",
+    "uz": "Mak-kinli"
+   }
+  },
+  {
+   "de": "IE",
+   "item": "Q503368",
+   "nomes": {
+    "cs": "Carrauntoohil",
+    "de": "Carrantuohill",
+    "en": "Carrauntoohil",
+    "es": "Carrantuohill",
+    "fr": "Carrauntuohill",
+    "id": "Carrauntoohil",
+    "it": "Carrantuohill",
+    "nl": "Carrauntoohil",
+    "pl": "Carrantuohill",
+    "pt": "Carrauntoohil",
+    "ro": "Carrauntoohil",
+    "sv": "Carrauntoohill",
+    "sw": "Carrauntoohil"
+   }
+  },
+  {
+   "de": "CO",
+   "item": "Q338790",
+   "nomes": {
+    "de": "Pico Simón Bolívar",
+    "en": "Pico Simón Bolívar",
+    "es": "Pico Simón Bolívar",
+    "fr": "pic Simón Bolívar",
+    "it": "picco Simón Bolívar",
+    "nl": "Pico Simón Bolívar",
+    "pl": "Simón Bolívar",
+    "pt": "Pico Simón Bolívar",
+    "sv": "Pico Simón Bolívar",
+    "cs": "Pico Simón Bolívar"
+   }
+  },
+  {
+   "de": "BE",
+   "item": "Q322824",
+   "nomes": {
+    "it": "Signal de Botrange",
+    "nl": "Signaal van Botrange",
+    "pl": "Signal de Botrange",
+    "pt": "Signal de Botrange",
+    "ro": "Signal de Botrange",
+    "sv": "Signal de Botrange",
+    "cs": "Signal de Botrange",
+    "de": "Botrange",
+    "en": "Signal de Botrange",
+    "es": "Signal de Botrange",
+    "fr": "signal de Botrange",
+    "hu": "Signal de Botrange"
+   }
+  },
+  {
+   "de": "MH",
+   "item": "Q518353",
+   "nomes": {
+    "en": "Likiep Atoll",
+    "pl": "Likiep",
+    "sv": "Likiep",
+    "de": "Likiep",
+    "es": "Likiep",
+    "fr": "Likiep",
+    "it": "Likiep",
+    "nl": "Likiep Atoll",
+    "pt": "Likiep",
+    "id": "Atol Likiep"
+   }
+  },
+  {
+   "de": "EE",
+   "item": "Q504991",
+   "nomes": {
+    "az": "Suur-Munamyaqi",
+    "cs": "Suur Munamägi",
+    "de": "Suur Munamägi",
+    "en": "Suur Munamägi",
+    "es": "Suur Munamägi",
+    "fr": "Suur Munamägi",
+    "hu": "Suur Munamägi",
+    "id": "Suur Munamägi",
+    "it": "Suur Munamägi",
+    "nl": "Suur Munamägi",
+    "pl": "Suur Munamägi",
+    "pt": "Suur Munamägi",
+    "ro": "Suur Munamägi",
+    "sv": "Suur Munamägi",
+    "mul": "Suur Munamägi"
+   }
+  },
+  {
+   "de": "UZ",
+   "item": "Q519822",
+   "nomes": {
+    "fr": "Khazret Sultan",
+    "cs": "Chazret Sultan",
+    "de": "Hasrat Sulton",
+    "en": "Khazret Sultan",
+    "es": "Khazret Sultan",
+    "id": "Khazret Sultan",
+    "it": "Khazret Sultan",
+    "nl": "Khazret Sultan",
+    "pl": "Hazrat Sulton",
+    "pt": "Khazret Sultan",
+    "ro": "Khazret Sultan",
+    "sv": "Khazret Sultan",
+    "uz": "Hazrati Sulton choʻqqisi"
+   }
+  },
+  {
+   "de": "KH",
+   "item": "Q539772",
+   "nomes": {
+    "cs": "Phnom Aural",
+    "de": "Phnom Aural",
+    "en": "Phnom Aural",
+    "es": "Phnom Aural",
+    "fr": "Phnum Aoral",
+    "hu": "Phnom Aoral",
+    "id": "Phnom Aural",
+    "it": "Phnom Aural",
+    "nl": "Phnom Aural",
+    "pl": "Aural",
+    "pt": "Phnum Aoral",
+    "sv": "Phnum Aôral",
+    "sw": "Phnom Aural"
+   }
+  },
+  {
+   "de": "CO",
+   "item": "Q578862",
+   "nomes": {
+    "pl": "Cristóbal Colón",
+    "en": "Pico Cristóbal Colón",
+    "cs": "Pico Cristóbal Colón",
+    "de": "Pico Cristóbal Colón",
+    "es": "Pico Cristóbal Colón",
+    "fr": "pic Cristóbal Colón",
+    "hu": "Pico Cristóbal Colón",
+    "id": "Pico Cristóbal Colón",
+    "it": "Picco Cristoforo Colombo",
+    "nl": "Pico Cristóbal Colón",
+    "pt": "Pico Cristóbal Colón",
+    "sv": "Pico Cristóbal Colón",
+    "sw": "Pico Cristóbal Colón"
+   }
+  },
+  {
+   "de": "UA",
+   "item": "Q627508",
+   "nomes": {
+    "es": "Hoverla",
+    "fr": "Hoverla",
+    "it": "Hoverla",
+    "nl": "Hoverla",
+    "pl": "Howerla",
+    "pt": "Hoverla",
+    "ro": "Vârful Hovârla",
+    "sv": "Hoverla",
+    "sw": "Hoverla",
+    "hu": "Hoverla",
+    "cs": "Hoverla",
+    "de": "Howerla",
+    "en": "Hoverla",
+    "az": "Qoverla"
+   }
+  },
+  {
+   "de": "GH",
+   "item": "Q635179",
+   "nomes": {
+    "cs": "Mount Afadjato",
+    "de": "Afadjato",
+    "en": "Mount Afadja",
+    "es": "Monte Afadjato",
+    "fr": "mont Afadjato",
+    "it": "Monte Afadjato",
+    "nl": "Mount Afadjato",
+    "pl": "Mount Afadjato",
+    "pt": "Monte Afadja",
+    "sv": "Mount Afadja",
+    "sw": "Mlima Afadja",
+    "ha": "Dutsen Afadja",
+    "mul": "Mount Afadja"
+   }
+  },
+  {
+   "de": "TV",
+   "item": "Q632489",
+   "nomes": {
+    "cs": "Niulakita",
+    "de": "Niulakita",
+    "en": "Niulakita",
+    "es": "Niulakita",
+    "fr": "Niulakita",
+    "hu": "Niulakita",
+    "id": "Niulakita",
+    "it": "Niulakita",
+    "nl": "Niulakita",
+    "pl": "Niulakita",
+    "pt": "Niulakita",
+    "ro": "Niulakita",
+    "sv": "Niulakita"
+   }
+  },
+  {
+   "de": "CL",
+   "item": "Q233836",
+   "nomes": {
+    "az": "Oxos-del-Salado vulkanı",
+    "cs": "Ojos del Salado",
+    "de": "Nevado Ojos del Salado",
+    "en": "Ojos del Salado",
+    "es": "Ojos del Salado",
+    "fr": "Nevado Ojos del Salado",
+    "hu": "Ojos del Salado",
+    "id": "Ojos del Salado",
+    "it": "Ojos del Salado",
+    "nl": "Ojos del Salado",
+    "pl": "Ojos del Salado",
+    "pt": "Ojos del Salado",
+    "ro": "Ojos del Salado",
+    "sv": "Ojos del Salado",
+    "sw": "Ojos del Salado"
+   }
+  },
+  {
+   "de": "CZ",
+   "item": "Q617511",
+   "nomes": {
+    "cs": "Sněžka",
+    "de": "Schneekoppe",
+    "pl": "Śnieżka",
+    "en": "Sněžka",
+    "nl": "Sněžka",
+    "sv": "Sněžka",
+    "az": "Snejka dağı",
+    "es": "Sněžka",
+    "fr": "Sniejka",
+    "hu": "Sněžka",
+    "id": "Sněžka",
+    "it": "Sněžka",
+    "pt": "Sněžka",
+    "mul": "Sněžka"
+   }
+  },
+  {
+   "de": "KI",
+   "item": "Q271901",
+   "nomes": {
+    "de": "Banaba",
+    "fr": "Banaba",
+    "nl": "Banaba",
+    "sv": "Banaba",
+    "cs": "Banaba",
+    "en": "Banaba Island",
+    "es": "Banaba",
+    "id": "Pulau Banaba",
+    "it": "Banaba",
+    "mul": "Banaba",
+    "pl": "Banaba",
+    "pt": "Banaba",
+    "ro": "Insula Banaba"
+   }
+  },
+  {
+   "de": "ET",
+   "item": "Q275435",
+   "nomes": {
+    "cs": "Ras Dašen",
+    "de": "Ras Daschän",
+    "en": "Ras Dashen",
+    "es": "Monte Ras Dejen",
+    "fr": "Ras Dashan",
+    "ha": "Ras Dashen",
+    "hu": "Ras Dashan",
+    "id": "Ras Dashen",
+    "it": "Ras Dascian",
+    "nl": "Ras Dashan",
+    "pl": "Ras Daszan",
+    "pt": "Ras Dashan",
+    "sv": "Ras Dashen",
+    "sw": "Ras Dejen",
+    "uz": "Ras-Dashen togʻi",
+    "ro": "Ras Dashen"
+   }
+  },
+  {
+   "de": "PG",
+   "item": "Q277441",
+   "nomes": {
+    "sv": "Wilhelm",
+    "cs": "Mount Wilhelm",
+    "de": "Mount Wilhelm",
+    "en": "Mount Wilhelm",
+    "es": "Monte Wilhelm",
+    "fr": "mont Wilhelm",
+    "hu": "Mount Wilhelm",
+    "id": "Gunung Wilhelm",
+    "it": "Monte Wilhelm",
+    "nl": "Mount Wilhelm",
+    "pl": "Góra Wilhelma",
+    "pt": "Monte Wilhelm",
+    "sw": "Mlima Wilhelm",
+    "ro": "Muntele Wilhelm"
+   }
+  },
+  {
+   "de": "SM",
+   "item": "Q158526",
+   "nomes": {
+    "cs": "Monte Titano",
+    "de": "Titano",
+    "en": "Monte Titano",
+    "es": "Monte Titano",
+    "fr": "mont Titano",
+    "id": "Monte Titano",
+    "it": "Monte Titano",
+    "nl": "Monte Titano",
+    "pl": "Monte Titano",
+    "pt": "Monte Titano",
+    "ro": "Monte Titano",
+    "sv": "Monte Titano"
+   }
+  },
+  {
+   "de": "IS",
+   "item": "Q140084",
+   "nomes": {
+    "cs": "Hvannadalshnjúkur",
+    "de": "Hvannadalshnúkur",
+    "en": "Hvannadalshnúkur",
+    "es": "Hvannadalshnjúkur",
+    "fr": "Hvannadalshnjúkur",
+    "hu": "Hvannadalshnúkur",
+    "id": "Hvannadalshnúkur",
+    "it": "Hvannadalshnjúkur",
+    "nl": "Hvannadalshnúkur",
+    "pl": "Hvannadalshnúkur",
+    "pt": "Hvannadalshnúkur",
+    "ro": "Hvannadalshnúkur",
+    "sv": "Hvannadalshnjúkur",
+    "sw": "Hvannadalshnjúkur"
+   }
+  },
+  {
+   "de": "KE",
+   "item": "Q172070",
+   "nomes": {
+    "pl": "Kenia",
+    "cs": "Mount Kenya",
+    "de": "Mount-Kenya-Massiv",
+    "en": "Mount Kenya",
+    "es": "Monte Kenia",
+    "fr": "mont Kenya",
+    "hu": "Kenya-hegy",
+    "id": "Gunung Kenya",
+    "it": "Monte Kenya",
+    "nl": "Mount Kenya",
+    "pt": "Monte Quénia",
+    "ro": "Muntele Kenya",
+    "sv": "Mount Kenya",
+    "sw": "Mlima Kenya",
+    "ha": "Dutsen Kenya"
+   }
+  },
+  {
+   "de": "AM",
+   "item": "Q203568",
+   "nomes": {
+    "az": "Alagöz dağı",
+    "cs": "Aragac",
+    "de": "Aragaz",
+    "en": "Mount Aragats",
+    "es": "Aragats",
+    "fr": "Aragats",
+    "hu": "Aragac",
+    "id": "Gunung Aragats",
+    "it": "Aragats",
+    "nl": "Aragats",
+    "pl": "Aragats",
+    "pt": "Aragats",
+    "ro": "Aragaț",
+    "sv": "Aragats",
+    "uz": "Aragats"
+   }
+  },
+  {
+   "de": "PE",
+   "item": "Q200935",
+   "nomes": {
+    "cs": "Huascarán",
+    "es": "Huascarán",
+    "de": "Huascarán",
+    "en": "Huascarán",
+    "fr": "Huascarán",
+    "hu": "Huascarán",
+    "id": "Huascarán",
+    "it": "Huascarán",
+    "nl": "Huascarán",
+    "pl": "Huascarán",
+    "pt": "Huascarán",
+    "sv": "Huascarán",
+    "sw": "Huascaran"
+   }
+  },
+  {
+   "de": "NO",
+   "item": "Q203942",
+   "nomes": {
+    "cs": "Galdhøpiggen",
+    "de": "Galdhøpiggen",
+    "en": "Galdhøpiggen",
+    "es": "Galdhøpiggen",
+    "fr": "Galdhøpiggen",
+    "hu": "Galdhøpiggen",
+    "id": "Galdhøpiggen",
+    "it": "Galdhøpiggen",
+    "nl": "Galdhøpiggen",
+    "pl": "Galdhøpiggen",
+    "pt": "Galdhøpiggen",
+    "ro": "Galdhøpiggen",
+    "sv": "Galdhøpiggen",
+    "sw": "Galdhøpiggen"
+   }
+  },
+  {
+   "de": "BG",
+   "item": "Q209341",
+   "nomes": {
+    "fr": "Moussala",
+    "en": "Musala",
+    "pl": "Musała",
+    "cs": "Musala",
+    "de": "Musala",
+    "es": "Musala",
+    "id": "Musala",
+    "pt": "Musala",
+    "ro": "Musala",
+    "sv": "Musala",
+    "hu": "Muszala",
+    "it": "Mussala",
+    "nl": "Moesala",
+    "sw": "Mlima Musala"
+   }
+  },
+  {
+   "de": "KZ",
+   "item": "Q211529",
+   "nomes": {
+    "az": "Xan-Tenqri",
+    "cs": "Chan Tengri",
+    "de": "Khan Tengri",
+    "en": "Khan Tengri",
+    "es": "Khan Tengri",
+    "fr": "Khan Tengri",
+    "id": "Khan Tengri",
+    "it": "Khan Tengri",
+    "nl": "Khan Tengri",
+    "pl": "Chan Tengri",
+    "pt": "Khan Tengri",
+    "ro": "Han Táńiri",
+    "sv": "Khan Tengri",
+    "uz": "Xontangri"
+   }
+  },
+  {
+   "de": "LI",
+   "item": "Q665000",
+   "nomes": {
+    "mul": "Vorder Grauspitz",
+    "en": "Grauspitz",
+    "cs": "Grauspitz",
+    "de": "Grauspitz",
+    "es": "Grauspitz",
+    "fr": "Grauspitz",
+    "hu": "Grauspitz",
+    "it": "Grauspitz",
+    "nl": "Grauspitz",
+    "pl": "Grauspitz",
+    "pt": "Grauspitz",
+    "ro": "Grauspitz",
+    "sv": "Vorder-Grauspitz"
+   }
+  },
+  {
+   "de": "PL",
+   "item": "Q672936",
+   "nomes": {
+    "en": "Rysy",
+    "de": "Rysy",
+    "cs": "Rysy",
+    "es": "Rysy",
+    "fr": "Rysy",
+    "it": "Rysy",
+    "nl": "Rysy",
+    "pl": "Rysy",
+    "pt": "Rysy",
+    "ro": "Rysy",
+    "sv": "Rysy",
+    "hu": "Tengerszem-csúcs"
+   }
+  },
+  {
+   "de": "SG",
+   "item": "Q720209",
+   "nomes": {
+    "de": "Bukit Timah",
+    "en": "Bukit Timah",
+    "nl": "Bukit Timah",
+    "sv": "Bukit Timah",
+    "es": "Bukit Timah",
+    "fr": "Bukit Timah",
+    "id": "Bukit Timah",
+    "pt": "Bukit Timah",
+    "az": "Bukit Timah",
+    "cs": "Bukit Timah",
+    "hu": "Bukit Timah",
+    "it": "Bukit Timah",
+    "pl": "Bukit Timah"
+   }
+  },
+  {
+   "de": "DK",
+   "item": "Q689106",
+   "nomes": {
+    "de": "Møllehøj",
+    "en": "Møllehøj",
+    "es": "Møllehøj",
+    "fr": "Møllehøj",
+    "id": "Møllehøj",
+    "it": "Møllehøj",
+    "nl": "Møllehøj",
+    "pl": "Møllehøj",
+    "pt": "Møllehøj",
+    "ro": "Møllehøj",
+    "sv": "Møllehøj",
+    "cs": "Møllehøj",
+    "hu": "Møllehøj",
+    "mul": "Møllehøj"
+   }
+  },
+  {
+   "de": "AZ",
+   "item": "Q725591",
+   "nomes": {
+    "az": "Bazardüzü",
+    "cs": "Bazardüzü",
+    "de": "Bazardüzü",
+    "en": "Mount Bazardüzü",
+    "es": "Monte Bazardüzü",
+    "fr": "Bazardüzü",
+    "hu": "Bazardüzü",
+    "id": "Gunung Bazardüzü",
+    "it": "Bazardüzü Dağı",
+    "nl": "Bazardüzü",
+    "pl": "Bazardüzü",
+    "pt": "Bazarduzu Dagi",
+    "ro": "Bazardüzü",
+    "sv": "Bazardüzü",
+    "sw": "Bazardüzü",
+    "uz": "Bazardüzü",
+    "ha": "Dutsen Bazardüzü"
+   }
+  },
+  {
+   "de": "BR",
+   "item": "Q739484",
+   "nomes": {
+    "az": "Neblina dağı",
+    "cs": "Pico da Neblina",
+    "de": "Pico da Neblina",
+    "en": "Pico da Neblina",
+    "es": "Pico da Neblina",
+    "fr": "Pico da Neblina",
+    "it": "Pico da Neblina",
+    "nl": "Pico da Neblina",
+    "pl": "Pico da Neblina",
+    "ro": "Pico da Neblina",
+    "sv": "Pico da Neblina",
+    "sw": "Pico da Neblina",
+    "pt": "Pico da Neblina"
+   }
+  },
+  {
+   "de": "RO",
+   "item": "Q746524",
+   "nomes": {
+    "de": "Moldoveanu",
+    "cs": "Moldoveanu",
+    "es": "Moldoveanu",
+    "fr": "Moldoveanu",
+    "nl": "Moldoveanu",
+    "pl": "Moldoveanu",
+    "sv": "Moldoveanu",
+    "en": "Moldoveanu Peak",
+    "hu": "Moldoveanu-csúcs",
+    "id": "Puncak Moldoveanu",
+    "it": "Monte Moldoveanu",
+    "pt": "Monte Moldoveanu",
+    "ro": "Vârful Moldoveanu",
+    "sw": "Vârful Moldoveanu"
+   }
+  },
+  {
+   "de": "BY",
+   "item": "Q921447",
+   "nomes": {
+    "az": "Dzerjinski dağı",
+    "cs": "Dzjaržynskaja hara",
+    "de": "Dsjarschynskaja Hara",
+    "es": "Monte Dzerzhínskaya",
+    "fr": "Mont Dzerjinski",
+    "it": "Monte Dzeržinskij",
+    "nl": "Dzjarzjynskaja hara",
+    "pl": "Dzierżyńska Góra",
+    "ro": "Hara Dziaržynskaja",
+    "sv": "Gora Dzerzjinskaja",
+    "en": "Dziaržynkaja hara"
+   }
+  },
+  {
+   "de": "MK",
+   "item": "Q912579",
+   "nomes": {
+    "cs": "Velký Korab",
+    "es": "Monte Korab",
+    "fr": "mont Korab",
+    "hu": "Korab-hegy",
+    "it": "Monte Korab",
+    "pt": "Monte Korab",
+    "ro": "Munții Korab",
+    "sw": "Mlima Korab",
+    "en": "Korab",
+    "pl": "Korab",
+    "de": "Korab",
+    "nl": "Korab",
+    "sv": "Korab"
+   }
+  },
+  {
+   "de": "AL",
+   "item": "Q912579",
+   "nomes": {
+    "cs": "Velký Korab",
+    "es": "Monte Korab",
+    "fr": "mont Korab",
+    "hu": "Korab-hegy",
+    "it": "Monte Korab",
+    "pt": "Monte Korab",
+    "ro": "Munții Korab",
+    "sw": "Mlima Korab",
+    "en": "Korab",
+    "pl": "Korab",
+    "de": "Korab",
+    "nl": "Korab",
+    "sv": "Korab"
+   }
+  },
+  {
+   "de": "BA",
+   "item": "Q837723",
+   "nomes": {
+    "hu": "Maglić",
+    "pl": "Maglić",
+    "az": "Maqliç dağı",
+    "cs": "Bosanski Maglić",
+    "es": "Monte Maglić",
+    "id": "Maglić",
+    "pt": "Maglić",
+    "ro": "Maglić",
+    "uz": "Maglić",
+    "de": "Maglić",
+    "fr": "Maglić",
+    "it": "Maglić",
+    "en": "Maglić",
+    "nl": "Maglić",
+    "sv": "Maglić"
+   }
+  },
+  {
+   "de": "CY",
+   "item": "Q819979",
+   "nomes": {
+    "de": "Olympos",
+    "it": "Olimpo",
+    "cs": "Olympos",
+    "fr": "mont Olympe",
+    "sv": "Olympus",
+    "sw": "Mlima Olympus",
+    "es": "Monte Olimpo",
+    "pl": "Olimbos",
+    "id": "Gunung Olimpus",
+    "en": "Mount Olympus",
+    "nl": "Olympus",
+    "az": "Olimbos",
+    "hu": "Ólimbosz",
+    "pt": "Monte Olimpo (Chipre)",
+    "ro": "Muntele Olympus"
+   }
+  },
+  {
+   "de": "LT",
+   "item": "Q771431",
+   "nomes": {
+    "fr": "Aukštojas",
+    "it": "Aukštojas",
+    "nl": "Aukštojas",
+    "pl": "Wysoka Góra (Litwa)",
+    "ro": "Aukštojas",
+    "sv": "Aukštojas",
+    "cs": "Aukštojas",
+    "de": "Aukštojas",
+    "en": "Aukštojas Hill",
+    "es": "Colina Aukštojas"
+   }
+  },
+  {
+   "de": "PY",
+   "item": "Q1055965",
+   "nomes": {
+    "cs": "Cerro Peró",
+    "de": "Cerro Tres Kandú",
+    "en": "Cerro Tres Kandú",
+    "es": "Cerro Tres Kandú",
+    "fr": "Cerro Peró",
+    "it": "Cerro Tres Kandú",
+    "nl": "Cerro Peró",
+    "pt": "Cerro Peró",
+    "sv": "Cerro Tres Kandú",
+    "pl": "Cerro Tres Kandú"
+   }
+  },
+  {
+   "de": "UY",
+   "item": "Q1055837",
+   "nomes": {
+    "cs": "Cerro Catedral",
+    "de": "Cerro Catedral",
+    "en": "Cerro Catedral",
+    "es": "Cerro Catedral",
+    "fr": "Cerro Catedral",
+    "id": "cerro",
+    "it": "Cerro Catedral",
+    "mul": "Cerro Catedral",
+    "nl": "Cerro Catedral",
+    "pl": "Catedral",
+    "pt": "Cerro Catedral",
+    "sv": "Cerro Catedral"
+   }
+  },
+  {
+   "de": "VA",
+   "item": "Q1053000",
+   "nomes": {
+    "it": "colle Vaticano",
+    "nl": "Vaticaanse Heuvel",
+    "pl": "Wzgórze Watykańskie",
+    "pt": "Colina do Vaticano",
+    "ro": "colina Vatican",
+    "sv": "Vatikanen",
+    "cs": "Vatikánský pahorek",
+    "de": "Vatikanischer Hügel",
+    "en": "Vatican Hill",
+    "es": "Colina Vaticana",
+    "fr": "colline du Vatican",
+    "id": "Bukit Vatikan"
+   }
+  },
+  {
+   "de": "MC",
+   "item": "Q1069352",
+   "nomes": {
+    "cs": "Chemin des Révoires",
+    "de": "Chemin des Révoires",
+    "en": "Chemin des Révoires",
+    "es": "Chemin des Révoires",
+    "fr": "chemin des Révoires",
+    "id": "Chemin des Révoires",
+    "it": "Chemin des Révoires",
+    "nl": "Chemin des Révoires",
+    "pl": "Chemin des Révoires",
+    "pt": "Chemin des Révoires",
+    "ro": "Chemin des Révoires"
+   }
+  },
+  {
+   "de": "DZ",
+   "item": "Q822326",
+   "nomes": {
+    "nl": "Tahat",
+    "sv": "Tahat",
+    "cs": "Tahat",
+    "de": "Tahat",
+    "en": "Mount Tahat",
+    "es": "Tahat",
+    "fr": "Tahat",
+    "hu": "Tahat",
+    "id": "Gunung Tahat",
+    "it": "Monte Tahat",
+    "pl": "Tahat",
+    "pt": "Tahat",
+    "ro": "Tahat"
+   }
+  },
+  {
+   "de": "SR",
+   "item": "Q1549215",
+   "nomes": {
+    "en": "Julianatop",
+    "nl": "Julianatop",
+    "cs": "Juliana Top",
+    "de": "Julianatop",
+    "es": "Juliana Top",
+    "fr": "Juliana Top",
+    "hu": "Julianatop",
+    "it": "Juliana Top",
+    "pl": "Juliana Top",
+    "pt": "Julianatop",
+    "sv": "Juliana Top",
+    "sw": "Julianatop",
+    "ro": "Julianatop"
+   }
+  },
+  {
+   "de": "MT",
+   "item": "Q1850604",
+   "nomes": {
+    "az": "Ta-Dmeyrek",
+    "cs": "Ta' Dmejrek",
+    "de": "Ta’ Dmejrek",
+    "en": "Ta' Dmejrek",
+    "es": "Ta'Dmejrek",
+    "fr": "Ta' Dmejrek",
+    "hu": "Ta'Dmejrek",
+    "it": "Ta' Dmejrek",
+    "mul": "Ta' Dmejrek",
+    "nl": "Ta'Dmejrek",
+    "pl": "Ta'Dmejrek",
+    "pt": "Ta' Dmejrek",
+    "ro": "Ta' Dmejrek",
+    "sv": "Ta'Dmejrek",
+    "uz": "Ta' Dmejrek"
+   }
+  },
+  {
+   "de": "VU",
+   "item": "Q1542459",
+   "nomes": {
+    "cs": "Tabwemasana",
+    "de": "Tabwemasana",
+    "en": "Mount Tabwemasana",
+    "es": "Monte Tabwemasana",
+    "fr": "mont Tabwemasana",
+    "hu": "Mount Tabwemasana",
+    "id": "Gunung Tabwemasana",
+    "it": "Tabwemasana",
+    "nl": "Mount Tabwemasana",
+    "pl": "Mount Tabwemasana",
+    "pt": "Monte Tabwemasana",
+    "sv": "Tabwémasana"
+   }
+  },
+  {
+   "de": "MN",
+   "item": "Q1091113",
+   "nomes": {
+    "cs": "Chüjtnij orgil",
+    "de": "Chüiten-Gipfel",
+    "en": "Hüiten Peak",
+    "es": "Pico Juiten",
+    "fr": "Kujten Uul",
+    "hu": "Hujtun-csúcs",
+    "id": "Puncak Khüiten",
+    "it": "Picco Hùjtėn",
+    "nl": "Hüjtenpiek",
+    "pl": "Chüjten orgil",
+    "pt": "Pico Khüiten",
+    "ro": "vârful Huiten",
+    "sv": "Chujten"
+   }
+  },
+  {
+   "de": "LV",
+   "item": "Q1122342",
+   "nomes": {
+    "cs": "Gaiziņkalns",
+    "de": "Gaiziņkalns",
+    "en": "Gaiziņkalns",
+    "es": "Colina Gaizina",
+    "fr": "Gaiziņkalns",
+    "hu": "Gaizinkalns",
+    "it": "Gaiziņkalns",
+    "nl": "Gaiziņkalns",
+    "pl": "Gaizinkalns",
+    "pt": "Gaiziņkalns",
+    "ro": "Gaiziņkalns",
+    "sv": "Gaiziņkalns"
+   }
+  },
+  {
+   "de": "EG",
+   "item": "Q1140642",
+   "nomes": {
+    "en": "Mount Catherine",
+    "sv": "Katarinaberget",
+    "cs": "hora svaté Kateřiny",
+    "de": "Dschabal Katrin",
+    "es": "Monte Catalina",
+    "fr": "mont Sainte-Catherine",
+    "id": "Gunung Katarina",
+    "it": "Monte Caterina",
+    "nl": "Katharinaberg",
+    "pl": "Góra Świętej Katarzyny",
+    "pt": "Monte Santa Catarina"
+   }
+  },
+  {
+   "de": "ZA",
+   "item": "Q1883683",
+   "nomes": {
+    "id": "Mafadi",
+    "cs": "Mafadi",
+    "de": "Mafadi",
+    "en": "Mafadi",
+    "es": "Mafadi",
+    "fr": "Mafadi",
+    "it": "Mafadi",
+    "nl": "Mafadi",
+    "pl": "Mafadi",
+    "pt": "Mafadi",
+    "ro": "Mafadi",
+    "sw": "Mafadi",
+    "uz": "Mafadi"
+   }
+  },
+  {
+   "de": "BB",
+   "item": "Q1854502",
+   "nomes": {
+    "cs": "Mount Hillaby",
+    "de": "Mount Hillaby",
+    "en": "Mount Hillaby",
+    "es": "Monte Hillaby",
+    "fr": "mont Hillaby",
+    "it": "Hillaby",
+    "nl": "Mount Hillaby",
+    "pl": "Mount Hillaby",
+    "sv": "Mount Hillaby"
+   }
+  },
+  {
+   "de": "PT",
+   "item": "Q928681",
+   "nomes": {
+    "pl": "Pico",
+    "en": "Mount Pico",
+    "cs": "Ponta do Pico",
+    "de": "Ponta do Pico",
+    "es": "Montaña del Pico",
+    "fr": "Ponta do Pico",
+    "hu": "Pico-hegy",
+    "id": "Gunung Pico",
+    "it": "Monte Pico",
+    "nl": "Ponta do Pico",
+    "pt": "Montanha do Pico",
+    "ro": "Muntele Pico",
+    "sv": "Ponta do Pico",
+    "sw": "Mlima Pico"
+   }
+  },
+  {
+   "de": "BH",
+   "item": "Q1032812",
+   "nomes": {
+    "az": "Cabal ad Dukhan",
+    "cs": "Džabal ad-Duchán",
+    "de": "Dschabal ad-Duchan",
+    "en": "Mountain of Smoke",
+    "es": "Jabal ad-Dukhan",
+    "fr": "Djébel ad Dukhan",
+    "id": "Mountain of Smoke",
+    "it": "Jabal ad Dukhan",
+    "nl": "Mountain of Smoke",
+    "pl": "Dżabal ad-Duchan",
+    "sv": "Jabal ad Dukhān"
+   }
+  },
+  {
+   "de": "ID",
+   "item": "Q1045888",
+   "nomes": {
+    "az": "Caya dağı",
+    "cs": "Puncak Jaya",
+    "de": "Carstensz-Pyramide",
+    "en": "Puncak Jaya",
+    "es": "Jaya",
+    "fr": "Puncak Jaya",
+    "hu": "Puncak Jaya",
+    "id": "Puncak Jaya",
+    "it": "Puncak Jaya",
+    "mul": "Puncak Jaya",
+    "nl": "Puncak Jaya",
+    "pl": "Jaya",
+    "pt": "Pirâmide Carstensz",
+    "ro": "Puncak Jaya",
+    "sv": "Puncak Jaya",
+    "sw": "Puncak Jaya"
+   }
+  },
+  {
+   "de": "HU",
+   "item": "Q747618",
+   "nomes": {
+    "hu": "Kékes",
+    "nl": "Kékes",
+    "en": "Kékes",
+    "it": "Kékes",
+    "az": "Kekeş",
+    "cs": "Kékes",
+    "de": "Kékes",
+    "es": "Kékes",
+    "fr": "Kékes",
+    "id": "Kékes",
+    "pl": "Kékes",
+    "pt": "Kékes",
+    "ro": "Kékes",
+    "sv": "Kékes",
+    "sw": "Kékes"
+   }
+  },
+  {
+   "de": "SB",
+   "item": "Q760819",
+   "nomes": {
+    "cs": "Mount Popomanaseu",
+    "de": "Mount Popomanaseu",
+    "en": "Mount Popomanaseu",
+    "es": "Monte Popomanaseu",
+    "fr": "mont Popomanaseu",
+    "it": "Monte Popomanaseu",
+    "nl": "Mount Popomanaseu",
+    "pl": "Mount Popomanaseu",
+    "pt": "Monte Popomanaseu",
+    "sv": "Mount Popomanaseu"
+   }
+  },
+  {
+   "de": "CU",
+   "item": "Q1145743",
+   "nomes": {
+    "cs": "Pico Turquino",
+    "de": "Pico Turquino",
+    "en": "Pico Turquino",
+    "es": "Pico Turquino",
+    "fr": "Pico Turquino",
+    "hu": "Pico Turquino",
+    "it": "Pico Turquino",
+    "nl": "Pico Turquino",
+    "pl": "Pico Turquino",
+    "pt": "Pico Turquino",
+    "sv": "Pico Turquino",
+    "sw": "Pico Turquino",
+    "ro": "Pico Turquino"
+   }
+  },
+  {
+   "de": "WS",
+   "item": "Q1147814",
+   "nomes": {
+    "cs": "Silisili",
+    "de": "Silisili",
+    "en": "Silisili",
+    "es": "Monte Silisili",
+    "fr": "Mauga Silisili",
+    "hu": "Mauga Silisili",
+    "id": "Gunung Silisili",
+    "it": "Mauga Silisili",
+    "nl": "Silisili",
+    "pl": "Mauga Silisili",
+    "pt": "Mauga Silisili",
+    "sv": "Mauga Silisili"
+   }
+  },
+  {
+   "de": "FJ",
+   "item": "Q1513944",
+   "nomes": {
+    "cs": "Tomanivi",
+    "de": "Tomanivi",
+    "en": "Mount Tomanivi",
+    "es": "Monte Tomanivi",
+    "fr": "mont Tomanivi",
+    "it": "Monte Tomanivi",
+    "nl": "Mount Tomanivi",
+    "pl": "Tomanivi",
+    "pt": "Monte Tomanivi",
+    "ro": "Muntele Tomanivi",
+    "sv": "Tomanivi"
+   }
+  },
+  {
+   "de": "FM",
+   "item": "Q1236265",
+   "nomes": {
+    "cs": "Dolohmwar",
+    "de": "Dolohmwar",
+    "en": "Dolohmwar",
+    "es": "Dolohmwar",
+    "fr": "Dolohmwar",
+    "id": "Dolohmwar",
+    "it": "Dolohmwar",
+    "nl": "Dolohmwar",
+    "pl": "Dolohmwar",
+    "sv": "Dolohmwar"
+   }
+  },
+  {
+   "de": "PW",
+   "item": "Q1191219",
+   "nomes": {
+    "cs": "Mount Ngerchelchuus",
+    "de": "Mount Ngerchelchuus",
+    "en": "Mount Ngerchelchuus",
+    "es": "Monte Ngerchelchuus",
+    "fr": "mont Ngerchelchuus",
+    "id": "Gunung Ngerchelchuus",
+    "it": "Monte Ngerchelchuus",
+    "nl": "Mount Ngerchelchuus",
+    "pl": "Mount Ngerchelchuus",
+    "pt": "Monte Ngerchelchuus",
+    "sv": "Ngerchelchuus"
+   }
+  },
+  {
+   "de": "TL",
+   "item": "Q1539961",
+   "nomes": {
+    "de": "Tatamailau",
+    "en": "Tatamailau",
+    "az": "Tatamaylau",
+    "cs": "Tatamailau",
+    "es": "Tatamailau",
+    "fr": "mont Ramelau",
+    "id": "Tatamailau",
+    "it": "Monte Tatamailau",
+    "nl": "Tatamailau",
+    "pl": "Foho Tatamailau",
+    "pt": "Foho Tatamailau",
+    "sv": "Tatamailau",
+    "sw": "Mlima Ramelau"
+   }
+  },
+  {
+   "de": "TO",
+   "item": "Q1520405",
+   "nomes": {
+    "de": "Kao",
+    "en": "Kao",
+    "es": "Kao",
+    "fr": "Kao",
+    "it": "Kao",
+    "nl": "Kao",
+    "az": "Kao adası",
+    "cs": "Kao",
+    "hu": "Kao",
+    "pl": "Kao",
+    "pt": "Kao",
+    "sv": "Kao"
+   }
+  },
+  {
+   "de": "África",
+   "item": "Q1394606",
+   "nomes": {
+    "en": "Mount Kibo",
+    "de": "Kibo",
+    "es": "Kibo",
+    "fr": "Kibo",
+    "it": "Kibo",
+    "nl": "Kibo",
+    "pl": "Kibo",
+    "pt": "Kibo",
+    "cs": "Kibo",
+    "hu": "Kibo-hegy",
+    "sv": "Kibo"
+   }
+  },
+  {
+   "de": "Ásia",
+   "item": "Q513",
+   "nomes": {
+    "uz": "Jomolungma",
+    "en": "Mount Everest",
+    "az": "Everest",
+    "es": "Everest",
+    "fr": "Everest",
+    "id": "Everest",
+    "it": "Everest",
+    "ro": "Everest",
+    "sw": "Everest",
+    "pt": "Evereste",
+    "nl": "Mount Everest",
+    "sv": "Mount Everest",
+    "cs": "Mount Everest",
+    "de": "Mount Everest",
+    "pl": "Mount Everest",
+    "ha": "Tsaunin Everest",
+    "hu": "Csomolungma"
+   }
+  },
+  {
+   "de": "Europa",
+   "item": "Q43105",
+   "nomes": {
+    "uz": "Elbrus",
+    "pl": "Elbrus",
+    "de": "Elbrus",
+    "nl": "Elbroes",
+    "cs": "Elbrus",
+    "ro": "Elbrus",
+    "sv": "Elbrus",
+    "sw": "Elbrus",
+    "az": "Elbrus dağı",
+    "en": "Mount Elbrus",
+    "es": "Monte Elbrús",
+    "fr": "Elbrouz",
+    "hu": "Elbrusz",
+    "id": "Gunung Elbrus",
+    "it": "Monte Elbrus",
+    "pt": "Monte Elbrus"
+   }
+  },
+  {
+   "de": "América do Sul",
+   "item": "Q39739",
+   "nomes": {
+    "de": "Aconcagua",
+    "en": "Aconcagua",
+    "mul": "Aconcagua",
+    "pl": "Aconcagua",
+    "az": "Akonkaqua",
+    "id": "Akonkagua",
+    "pt": "Aconcágua",
+    "uz": "Akonkagua"
+   }
+  },
+  {
+   "de": "América do Norte",
+   "item": "Q130018",
+   "nomes": {
+    "sv": "Mount McKinley",
+    "sw": "Denali",
+    "uz": "Mak-kinli",
+    "en": "Denali",
+    "fr": "Denali",
+    "mul": "Denali",
+    "az": "Mak-Kinli dağı",
+    "cs": "Denali",
+    "de": "Denali",
+    "hu": "Mount McKinley",
+    "id": "Denali",
+    "it": "Monte McKinley",
+    "nl": "Mount Denali",
+    "pl": "Denali",
+    "pt": "Monte Denali",
+    "ro": "Denali"
+   }
+  },
+  {
+   "de": "Antártida",
+   "item": "Q163758",
+   "nomes": {
+    "az": "Vinson massivi",
+    "cs": "Vinson Massif",
+    "de": "Vinson-Massiv",
+    "en": "Vinson Massif",
+    "es": "Macizo Vinson",
+    "fr": "massif Vinson",
+    "hu": "Vinson Massif",
+    "id": "Masif Vinson",
+    "it": "monte Vinson",
+    "nl": "Vinsonmassief",
+    "pl": "Masyw Vinsona",
+    "pt": "Maciço Vinson",
+    "ro": "Masivul Vinson",
+    "sv": "Vinson Massif",
+    "sw": "Vinson Massif"
+   }
+  }
+ ]
+}

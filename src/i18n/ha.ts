@@ -49,6 +49,7 @@ export const ha = {
     África: 'Afirka',
     Ásia: 'Asiya',
     Oceania: 'Oceania',
+    Antártida: 'Antatika',
     'América do Sul': 'Kudancin Amurka',
     'América Central (incl. Caribe)': 'Tsakiyar Amurka (har da Caribbean)',
     'América do Norte': 'Arewacin Amurka',

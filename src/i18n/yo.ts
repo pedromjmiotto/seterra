@@ -49,6 +49,7 @@ export const yo = {
     África: 'Áfíríkà',
     Ásia: 'Éṣíà',
     Oceania: 'Ọ̀ṣẹ́áníà',
+    Antártida: 'Antarctica',
     'América do Sul': 'Gúúsù Amẹ́ríkà',
     'América Central (incl. Caribe)': 'Àárín Amẹ́ríkà (pẹ̀lú Karibeani)',
     'América do Norte': 'Àríwá Amẹ́ríkà',

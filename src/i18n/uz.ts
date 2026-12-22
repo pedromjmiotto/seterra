@@ -49,6 +49,7 @@ export const uz = {
     África: 'Afrika',
     Ásia: 'Osiyo',
     Oceania: 'Okeaniya',
+    Antártida: 'Antarktida',
     'América do Sul': 'Janubiy Amerika',
     'América Central (incl. Caribe)': 'Markaziy Amerika (Karib bilan)',
     'América do Norte': 'Shimoliy Amerika',

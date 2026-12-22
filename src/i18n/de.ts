@@ -49,6 +49,7 @@ export const de = {
     África: 'Afrika',
     Ásia: 'Asien',
     Oceania: 'Ozeanien',
+    Antártida: 'Antarktika',
     'América do Sul': 'Südamerika',
     'América Central (incl. Caribe)': 'Mittelamerika (inkl. Karibik)',
     'América do Norte': 'Nordamerika',
