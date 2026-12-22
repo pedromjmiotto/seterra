@@ -116,12 +116,12 @@ async function carregarPais(alpha2: string): Promise<void> {
 
 // Funções, não constantes: o idioma pode mudar depois que este arquivo carrega.
 const nomePais = (alpha2: string) => nomeDoPais(alpha2, PAISES[alpha2])
-const nomeDe = (id: string) => (id.endsWith('-pequenas') ? TEXTOS.regioesPequenas : /^\d\d$/.test(id) ? nomeEstado(id, IDIOMA) : nomeEstadoAmerica(id, IDIOMA))
+const nomeDe = (id: string, idioma = IDIOMA) => (id.endsWith('-pequenas') ? TEXTOS.regioesPequenas : /^\d\d$/.test(id) ? nomeEstado(id, idioma) : nomeEstadoAmerica(id, idioma))
 const comNome = (item: Item): Item => ({ ...item, properties: { name: nomeDe(item.id) } })
 const porNome = (a: EstadoAm, b: EstadoAm) => nomeDe(a.id).localeCompare(nomeDe(b.id), IDIOMA)
 
 // Sem nome no idioma atual, cai no inglês (porIdioma), como nos demais dados.
-const capitalDe = (id: string) => porIdioma((CAPITAIS as Record<string, Partial<Record<Idioma, string>>>)[id] ?? {})
+const capitalDe = (id: string, idioma?: Idioma) => porIdioma((CAPITAIS as Record<string, Partial<Record<Idioma, string>>>)[id] ?? {}, idioma)
 // Só entram capitais com nome que não se repete no país: digitar um nome repetido seria ambíguo.
 function comCapital(lista: Carregado[]): Item[] {
   return semRepetidos(lista.flatMap((e) => { const name = capitalDe(e.estado.id); return name ? [{ ...e.item, properties: { name } }] : [] }))
@@ -312,7 +312,7 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
                 <button key={i} type="button" onClick={() => setTela({ t: 'pais', pais, grupo: i })}>
                   {TEXTOS.grupo(i + 1)} <small>— {porcento(fracaoGrupo(pais, i))}</small>
                   <br />
-                  <small>{ids.map(nomeDe).join(', ')}</small>
+                  <small>{ids.map((i) => nomeDe(i)).join(', ')}</small>
                 </button>
               ))}
             </div>
@@ -350,7 +350,7 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
           features={itens}
           contexto={[...deFora, ...doPais.filter((e) => !itens.some((i) => i.id === e.estado.id)).map((e) => e.item)]}
           {...mapa}
-          aliases={{ ...aliasesSemTipo(itens.map((i) => ({ id: i.id, nome: i.properties.name }))), ...(eua && !capitais ? SIGLAS_EUA : {}) }}
+          aliases={{ ...aliasesSemTipo(itens.map((i) => ({ id: i.id, nome: i.properties.name, ingles: capitais ? capitalDe(i.id, 'en') : nomeDe(i.id, 'en') }))), ...(eua && !capitais ? SIGLAS_EUA : {}) }}
           onFim={(tempoMs: number, acertos: number, completo: boolean, valeTempo: boolean = true, depois: number = 0) => {
             registrarProgresso(chaveQuiz, 0, { acertos, depois, total: itens.length, tempoMs, completo: completo && valeTempo })
             registrarPartida(capitais ? `dom:capitais:${pais}` : `dom:estados:${pais}`, modo, { tempoMs, acertos, total: itens.length, completo, valeTempo })
@@ -420,7 +420,7 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
         <h2>
           {nomeDe(id)} ({nomePais(pais)})
         </h2>
-        {juntas.length > 0 && <p className="dominio-aviso">{juntas.map(nomeDe).join(', ')}</p>}
+        {juntas.length > 0 && <p className="dominio-aviso">{juntas.map((i) => nomeDe(i)).join(', ')}</p>}
         <div className="lista-botoes">
           {opcoes.map((o) => (
             <button key={o.pedido} type="button" onClick={() => setTela({ t: 'modo', pais, id, pedido: o.pedido })}>

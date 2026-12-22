@@ -27,7 +27,7 @@ describe('estados da América', () => {
   it('o modo digitar abre em todo país e idioma, e aceita também o nome local da região', () => {
     for (const idioma of IDIOMAS)
       for (const p of Object.values(dados.paises)) {
-        const itens = p.estados.map((e) => ({ id: e.id, nome: nomeEstadoAmerica(e.id, idioma) }))
+        const itens = p.estados.map((e) => ({ id: e.id, nome: nomeEstadoAmerica(e.id, idioma), ingles: nomeEstadoAmerica(e.id, 'en') }))
         expect(() => iniciarDigitar(itens, aliasesSemTipo(itens)), `${p.nome} ${idioma}`).not.toThrow()
       }
     const franca = dados.paises.FR.estados.map((e) => ({ id: e.id, nome: nomeEstadoAmerica(e.id, 'pt') }))
@@ -37,9 +37,14 @@ describe('estados da América', () => {
     for (const idioma of IDIOMAS)
       for (const p of Object.values(dados.paises)) {
         const comCapital = p.estados.flatMap((e) => (e.id in CAPITAIS ? [{ id: e.id, properties: { name: porIdioma((CAPITAIS as Record<string, { pt: string; en: string; es: string }>)[e.id], idioma) as string } }] : []))
-        const itens = semRepetidos(comCapital).map((i) => ({ id: i.id, nome: i.properties.name }))
+        const itens = semRepetidos(comCapital).map((i) => ({ id: i.id, nome: i.properties.name, ingles: (CAPITAIS as Record<string, { en: string }>)[i.id].en }))
         expect(() => iniciarDigitar(itens, aliasesSemTipo(itens)), `${p.nome} ${idioma}`).not.toThrow()
       }
+  })
+  it('o modo digitar aceita também o nome em inglês, sem roubar o de outro estado', () => {
+    const itens = [{ id: 'a', nome: 'Carcóvia', ingles: 'Kharkiv' }, { id: 'b', nome: 'Córdova', ingles: 'Lima' }, { id: 'c', nome: 'Lima', ingles: 'Lima' }]
+    const e = iniciarDigitar(itens, aliasesSemTipo(itens))
+    expect(['Kharkiv', 'Carcovia', 'Lima'].map((n) => tentar(e, n).id)).toEqual(['a', 'a', 'c'])
   })
   // A Natural Earth trocou os nomes entre polígonos no Equador, na Eritreia e na Guiana: a capital tem que estar entre as cidades do estado.
   it('a capital fica dentro do próprio estado onde a fonte trocou os nomes', () => {

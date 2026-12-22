@@ -516,3 +516,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Vietnã: três províncias tinham nome de região e seis tinham a capital de depois da fusão de 2025; corrigido. Capitais sem complementos como "(cidade)" em todos os idiomas.
 - Corrigidos os nomes trocados entre estados no Equador (2), na Eritreia (4) e na Guiana (8). Cidades com nível de província (Pequim, Seul, Taipé...) saíram do quiz de capitais.
 - Forma brasileira em 24 capitais de estados e 7 estados ("Teerã", "Helsinque", "Stuttgart", "Saxônia").
+- Digitar estados e capitais aceita também o nome em inglês ("Kharkiv", "Bavaria", "New York"), em qualquer idioma do app.

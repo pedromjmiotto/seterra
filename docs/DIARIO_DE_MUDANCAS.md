@@ -749,3 +749,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/build-nomes-ptbr.mjs` (novo), `data/fontes/wikidata-ptbr.json` (novo), `src/data/capitaisEstados.json`, `src/data/estadosAmericaNomes.json`, `src/data/estadosAmerica.test.ts`.
 - **Verificação:** todas as etapas do `npm run check` passaram (59 arquivos, 305 testes), com um teste novo para cinco desses nomes. Não abri o app no navegador nesta rodada.
 - **Commit:** "Capitais e estados na forma brasileira".
+
+### Rodada 90 — Nome em inglês também vale no Digitar
+- **O que mudou:** nos quizzes de digitar estados e capitais de estados, o nome em inglês também conta como acerto: "Kharkiv" para "Carcóvia", "Bavaria" para "Baviera", "New York" para "Nova York".
+- **Por quê:** vários nomes em português são pouco conhecidos, e quem sabia o lugar perdia o ponto.
+- **Cuidado tomado:** se o nome em inglês de um estado for igual ao nome de outro, ele não vale, para não acertar o lugar errado.
+- **Arquivos:** `src/game/dominio.ts`, `src/dominio/DominioAmerica.tsx`, `src/data/estadosAmerica.test.ts`.
+- **Verificação:** todas as etapas do `npm run check` passaram (59 arquivos, 306 testes). No navegador, testei as capitais da Ucrânia e os estados da Alemanha e dos Estados Unidos: o nome em inglês acerta, e repetir em português não conta duas vezes.
+- **Commit:** "Digitar estados e capitais aceita o nome em inglês".
