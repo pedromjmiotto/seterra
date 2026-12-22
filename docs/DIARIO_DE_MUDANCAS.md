@@ -1068,3 +1068,15 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/perguntas/Erros.tsx` (novo), `src/perguntas/Perguntas.tsx`, `src/perguntas/Perguntas.css`, `src/extras/Extras.tsx`.
 - **Verificação:** no navegador, em tamanho de celular, joguei rodadas inteiras de "País → bandeira", "Capital → país", "País → capital" e "Moedas"; o número de itens na lista bateu com os erros nas que li inteiras, e a lista some ao começar outra rodada. O título da lista já existia nos 19 idiomas; só vi em português. Todas as etapas do `npm run check` passaram (325 testes). Não há teste automático para a lista.
 - **Commit:** "Lista dos erros no fim da rodada".
+
+### Rodada 125 — Erros no Desafio diário e saída da revisão de cidades
+- **O que mudou:**
+  - Ao terminar o Desafio diário, a lista das perguntas erradas com a resposta certa aparece embaixo do placar.
+  - A revisão de cidades ("Em qual estado fica Buffalo?") ganhou a seta de voltar.
+  - O botão voltar do Android, durante a Revisão do dia, volta para a tela da revisão.
+  - A revisão de cidades aceita o nome do estado em inglês e, nos Estados Unidos, também a sigla e formas como "Nova York".
+- **Por quê:** o desafio só pode ser feito uma vez por dia e não mostrava o que a pessoa errou. Na revisão de cidades, só dava para sair respondendo tudo.
+- **O que ficou de fora:** a lista só aparece logo depois de jogar. Quem sai da tela, ou para no meio e continua depois, não a vê, porque o jogo guarda só o placar.
+- **Arquivos:** `src/diario/Diario.tsx`, `src/estudo/Estudo.tsx`, `src/perguntas/Perguntas.tsx`.
+- **Verificação:** no navegador, em tamanho de celular, joguei o desafio inteiro (2 acertos e 8 itens na lista). Na revisão de cidades, respondi "New York", usei a seta e usei o voltar do navegador, que é o mesmo do Android. Usei duas cidades de teste e depois devolvi os dados salvos como estavam. Todas as etapas do `npm run check` passaram (325 testes). Não testei num celular de verdade.
+- **Commit:** "Erros no Desafio diário e saída da revisão de cidades".

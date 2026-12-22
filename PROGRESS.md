@@ -551,3 +551,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Quiz "País → bandeira": depois da resposta, cada bandeira mostra o nome do país. Bandeiras com borda visível e ícone de prédio no treino de capitais.
 - Digitar os estados dos EUA aceita o nome em inglês e formas como "Nova York". O quiz de bandeiras de estados não usa mais territórios e mostra o país depois da resposta.
 - Fim de rodada dos quizzes de pergunta mostra o que a pessoa errou, com a resposta certa.
+- Desafio diário mostra os erros logo depois de jogar. Revisão de cidades com seta de voltar, voltar do Android e nomes em inglês aceitos.

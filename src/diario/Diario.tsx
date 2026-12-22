@@ -3,6 +3,7 @@ import { PAISES } from '../data/paises'
 import { BotaoCompartilhar } from '../components/Compartilhar'
 import { chaveDia, completoNoDia, desafioDoDia, lerDiario, registrarDiario, type ResultadoDiario } from '../game/diario'
 import { useVoltaNivel } from '../components/voltaAndroid'
+import { Erros, type Erro } from '../perguntas/Erros'
 import { Perguntas } from '../perguntas/Perguntas'
 import { IDIOMA, TEXTOS } from '../textos'
 import { CabecalhoTela } from '../components/Cabecalho'
@@ -14,6 +15,8 @@ export function Diario({ onVoltar }: { onVoltar: () => void }) {
   const [dia] = useState(() => chaveDia())
   const [resultado, setResultado] = useState<ResultadoDiario | undefined>(() => lerDiario()[dia])
   const [jogando, setJogando] = useState(false)
+  // Só logo depois de jogar: o desafio guardado traz apenas o placar.
+  const [erros, setErros] = useState<Erro[]>([])
   const [rodada] = useState(() => desafioDoDia(PAISES, dia))
   const [mesOffset, setMesOffset] = useState(0)
   const [hoje] = useState(() => new Date())
@@ -33,8 +36,9 @@ export function Diario({ onVoltar }: { onVoltar: () => void }) {
         rodadaFixa={rodada}
         inicio={resultado && { i: resultado.respondidas ?? 0, acertos: resultado.acertos }}
         aoResposta={(acertos, respondidas, total) => registrarDiario(dia, { acertos, total, respondidas })}
-        aoFim={(acertos, total) => {
+        aoFim={(acertos, total, errados) => {
           setResultado({ acertos, total })
+          setErros(errados)
         }}
       />
     )
@@ -92,6 +96,7 @@ export function Diario({ onVoltar }: { onVoltar: () => void }) {
         <>
           <p>{TEXTOS.jaFezHoje(resultado.acertos, resultado.total)}</p>
           <BotaoCompartilhar texto={TEXTOS.textoDesafio(diaBr, resultado.acertos, resultado.total)} />
+          <Erros erros={erros} />
         </>
       ) : (
         <button type="button" className="botao-principal" onClick={() => setJogando(true)}>

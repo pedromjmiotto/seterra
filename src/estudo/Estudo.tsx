@@ -19,7 +19,8 @@ import NOMES_MOEDAS_JSON from '../data/nomesMoedas.json'
 import DISPUTAS from '../data/disputas.json'
 import SIMBOLOS_JSON from '../data/simbolosPaises.json'
 import { useEsc } from '../components/useEsc'
-import { useVoltaAndroid } from '../components/voltaAndroid'
+import { APELIDOS_EUA } from '../data/siglasEua'
+import { useVoltaAndroid, useVoltaNivel } from '../components/voltaAndroid'
 import { GeoMap, type EstadoRegiao } from '../components/GeoMap'
 import { lerRegistros, registrarResposta, statusItem, vencidos, type Status } from '../game/leitner'
 import { montarRodada, opcoesEscolha, type Pergunta } from '../game/perguntas'
@@ -325,7 +326,7 @@ function RevisaoCidades({ ids, onFim }: { ids: string[]; onFim: () => void }) {
   const { fips, nome } = fipsECidade(atual)
   // Cidade dos EUA: id FIPS; da América: código do estado na Natural Earth.
   const estadoNome = nomeEstado(fips, IDIOMA) || nomeEstadoAmerica(fips, IDIOMA)
-  const e = estado ?? iniciarDigitar([{ id: fips, nome: estadoNome }], {})
+  const e = estado ?? iniciarDigitar([{ id: fips, nome: estadoNome }], { [nomeEstado(fips, 'en') || nomeEstadoAmerica(fips, 'en')]: fips, ...APELIDOS_EUA })
   const acabou = concluido(e) || e.desistiu
 
   function proxima(acertou: boolean) {
@@ -349,6 +350,7 @@ function RevisaoCidades({ ids, onFim }: { ids: string[]; onFim: () => void }) {
 
   return (
     <div className="estudo-revisao">
+      <VoltarTopo onClick={onFim} />
       <p>
         {i + 1}/{ids.length}
       </p>
@@ -380,6 +382,7 @@ export function Estudo({ paises, onVoltar }: EstudoProps) {
   useVoltaAndroid(tela, setTela)
   const [rodadaRevisao, setRodadaRevisao] = useState<Pergunta[] | null>(null)
   const [revisandoCidades, setRevisandoCidades] = useState(false)
+  useVoltaNivel(revisandoCidades || rodadaRevisao !== null, () => { setRevisandoCidades(false); setRodadaRevisao(null) })
   // Relê os registros a cada renderização (muda ao responder). A hora fica fixa na montagem: revisões vencem em dias, não em segundos.
   const [agora] = useState(() => Date.now())
   const regs = lerRegistros()
