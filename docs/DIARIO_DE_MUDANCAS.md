@@ -651,3 +651,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/GeoMap.tsx`, `src/extras/mapaDosMembros.ts`, `src/extras/mapaDosMembros.test.ts`.
 - **Verificação:** todas as etapas do `npm run check` passaram (57 arquivos, 298 testes). Vi no celular Europa, América do Norte e Central, Ásia, África e Oceania, e no tamanho de computador as duas primeiras. Os mapas de estados e o modo estudo usam o mesmo código e não foram abertos.
 - **Commit:** "Mapa de continente abre onde os países se concentram".
+
+### Rodada 79 — Nada escondido embaixo no mapa
+- **Quiz de clicar:** o cartão com o nome do país cobria o sul do mapa (Grécia, sul da Itália, Panamá), e no zoom inicial não dava para arrastar para cima. Agora o mapa se ajusta ao espaço acima do cartão.
+- **Quiz de digitar:** no celular, os botões de zoom ficavam por baixo do botão "Enviar". Foram para o topo, à direita.
+- **Conferido da rodada 78:** o quiz de estados do Brasil e o modo estudo da Europa Ocidental abrem no lugar certo.
+- **Para uma próxima rodada:** no celular, o Brasil abre pequeno no quiz de estados.
+- **Arquivos:** `src/game/JogoTela.css`.
+- **Verificação:** todas as etapas do `npm run check` passaram (57 arquivos, 298 testes). Depois tirei duas linhas repetidas do CSS e refiz só o build. Vi no celular Europa, as duas Américas, mundo, digitar, estados do Brasil e estudo; no tamanho de computador, a Europa.
+- **Commit:** "Mapa do quiz não fica escondido pelo cartão nem os botões pelo Enviar".

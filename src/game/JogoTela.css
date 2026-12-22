@@ -141,3 +141,14 @@
   align-self: center;
   margin: auto 0 10px;
 }
+
+/* O mapa se ajusta ao espaço acima da resposta (o sul do quiz não abre escondido); o desenho continua por baixo dela. */
+.jogo-tela > .clicar .geomap.tela-cheia .geomap-svg {
+  height: calc(100% - 84px);
+}
+
+/* Digitar: embaixo os botões de zoom ficavam sob o Enviar (e o teclado do celular os cobria). */
+.jogo-tela > .digitar .geomap-zoom {
+  top: 58px;
+  bottom: auto;
+}
