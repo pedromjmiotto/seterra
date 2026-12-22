@@ -419,3 +419,10 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Verificação:** `npm run check` passou (46 arquivos, 259 testes). Abri no navegador, digitei "CODIGO" e apareceram só os dois quizzes certos. Parei o servidor de teste que iniciei.
 - **Commit:** "Mais quizzes: campo de busca".
 - **Também conferi:** os campos de área, latitude, domínio e telefone da fonte; só achei Svalbard com área −1 (não afeta o quiz de maior área, que exige países do mesmo continente com diferença de 10%... não testei esse caso em especial).
+
+### Rodada 54 — Teste: domínio de internet sem resposta dupla
+- **O que mudou:** novo teste garante que nenhum domínio de 2 letras se repete entre os países do app. Na fonte, `.fr` serve a França e a Saint-Martin, e `.us` serve os EUA e as Ilhas Menores Distantes; Saint-Martin e essas ilhas não estão no app, então hoje não há problema. Se um dia entrarem, o teste avisa antes de o quiz ter duas respostas certas.
+- **Por quê:** proteger o quiz "Domínio de internet" (rodada 43) contra um erro silencioso.
+- **Arquivos:** `src/extras/rodadas.test.ts`.
+- **Verificação:** `npm run check` passou (46 arquivos, 260 testes).
+- **Commit:** "Teste: domínios de internet sem repetição".

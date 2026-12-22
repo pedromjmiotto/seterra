@@ -3,6 +3,7 @@ import QUIZ_PAISES from '../data/quizPaises.json'
 import VULCOES from '../data/vulcoes.json'
 import PAISES_FONTE from '../data/fontes/countries.json'
 import { montar, TIPOS } from './Extras'
+import { PAISES } from '../data/paises'
 
 // Verificação geral: toda rodada de todo quiz extra tem a resposta certa entre as opções, sem opções repetidas.
 describe('rodadas dos quizzes extras', () => {
@@ -103,6 +104,20 @@ describe('quiz de quantos vizinhos', () => {
     expect(lk.length).toBeGreaterThan(0)
     for (const q of Array.from({ length: 10 }, () => montar('numVizinhos' as Parameters<typeof montar>[0], new Map())).flat()) {
       expect(q.opcoes.map((o) => Number(o.id))).toEqual([...q.opcoes.map((o) => Number(o.id))].sort((a, b) => a - b))
+    }
+  })
+})
+
+describe('quizzes de domínio e telefone: respostas sem ambiguidade', () => {
+  it('nenhum domínio de 2 letras se repete entre países do app (senão haveria duas respostas certas)', () => {
+    const fonte = PAISES_FONTE as unknown as { cca2: string; tld: string[] }[]
+    const noApp = new Set(PAISES.map((p) => p.alpha2))
+    const vistos = new Map<string, string>()
+    for (const p of fonte) {
+      const d = p.tld[0]
+      if (!noApp.has(p.cca2) || !/^\.[a-z]{2}$/.test(d ?? '')) continue
+      expect(vistos.get(d), `${d} em ${p.cca2} e ${vistos.get(d)}`).toBeUndefined()
+      vistos.set(d, p.cca2)
     }
   })
 })
