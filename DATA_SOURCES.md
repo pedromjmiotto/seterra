@@ -417,3 +417,8 @@ data/fontes/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR de n
 - As capitais de `src/data/world.json` foram comparadas com a Wikidata (CC0, propriedades P36 e P625; consulta de conferência, resultado não guardado). 197 ficam a até 12 km do ponto da Wikidata; El Aaiún não foi comparada (a consulta não devolveu o Saara Ocidental).
 - Niamei (Níger) estava 538 km a leste: a Natural Earth tem duas entradas "Niamey" e o script pegava a errada. Agora vale a marcada como capital do país.
 - Países em que a Wikidata lista outro número de capitais: Sri Lanka, Iêmen, Palestina, Malásia, Benin, Essuatíni e Nauru. Nada foi alterado neles.
+
+## Nomes dos estados dos EUA no português do Brasil (2026-12-22)
+- Wikidata (CC0), rótulo pt-br onde ele difere do pt: New Hampshire, Nova Jérsei e Oregon (antes "Nova Hampshire", "Nova Jérsia" e "Óregon"); nas regiões da Itália, "Vêneto" (antes "Véneto"). "Luisiana" e "Nova Iorque" ficam: a primeira é também o rótulo pt-br, e Nova Iorque não tem rótulo pt-br próprio.
+- No modo digitar, "Nova York" e "Nova Jersey" vêm dos nomes alternativos em português da Wikidata; o nome em inglês e a forma antiga vêm de `src/data/fontes/us-states-wikidata.json`.
+- Os scripts `build-extras.mjs` e `build-bandeiras-regioes.mjs` foram ajustados para gerar os mesmos nomes, mas não foram executados de novo.

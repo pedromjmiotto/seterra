@@ -1048,3 +1048,15 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/perguntas/Perguntas.tsx`, `src/perguntas/Perguntas.css`, `src/perguntas/GruposRegiao.tsx`, `src/App.tsx`.
 - **Verificação:** joguei no navegador, em tamanho de celular, os quizzes da Ásia de bandeiras (nos temas claro e escuro) e de "País → capital". A nota de disputa da rodada 120 também apareceu embaixo do botão nos dois. Não abri "Capital → país". Todas as etapas do `npm run check` passaram (324 testes).
 - **Commit:** "Nome embaixo de cada bandeira depois da resposta".
+
+### Rodada 123 — Estados dos EUA: nomes aceitos e bandeiras certas
+- **O que mudou:**
+  - No modo Digitar do quiz de estados dos EUA, "New York", "Nova York", "New Jersey", "Louisiana" e os outros nomes em inglês agora valem. Antes só valiam o nome em português do jogo e a sigla.
+  - Três estados e uma região passaram para a forma brasileira da fonte: New Hampshire, Nova Jérsei, Oregon e Vêneto. As formas antigas dos estados continuam aceitas no Digitar.
+  - O quiz "De que estado é esta bandeira?" não usa mais 6 territórios dos EUA, como Guam e Porto Rico, que não são estados. Num deles, a bandeira era a própria bandeira dos Estados Unidos.
+  - Depois da resposta, esse quiz mostra o país do estado.
+- **Por quê:** quem escrevia "Nova York" recebia erro, e a pergunta da bandeira dos EUA não tinha resposta justa.
+- **O que ficou:** "Luisiana" e "Nova Iorque" continuam como nome principal, porque a fonte não traz outra forma brasileira. As imagens dos 6 territórios continuam na pasta do projeto, sem uso.
+- **Arquivos:** `src/data/siglasEua.ts`, `src/data/geo.ts`, `src/data/bandeirasEstados.json`, `src/data/bandeirasRegioes.json`, `src/extras/Extras.tsx`, `src/App.tsx`, `src/dominio/DominioAmerica.tsx`, `src/data/nomesAceitos.test.ts`, `scripts/dados/build-extras.mjs`, `scripts/dados/build-bandeiras-regioes.mjs`, `DATA_SOURCES.md`.
+- **Verificação:** no navegador, montei 150 rodadas do quiz de bandeiras e nenhuma trouxe território; vi uma pergunta respondida em tamanho de celular. Os nomes aceitos no Digitar foram conferidos por um teste novo, não na tela. Todas as etapas do `npm run check` passaram (325 testes). Não rodei de novo os dois scripts de dados.
+- **Commit:** "Mais nomes aceitos nos estados dos EUA e bandeiras sem territórios".

@@ -18,7 +18,7 @@ for (const b of r.results.bindings) {
   const arquivo = decodeURIComponent(v(b, 'bandeira').split('/').pop())
   const png = `src/assets/bandeiras-regioes/${id}.png`
   execFileSync('curl', ['-sL', '-m', '60', '-A', 'PeTerra-data/0.1 (projeto de quiz de geografia)', '-o', png, `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(arquivo)}?width=512`], { stdio: 'inherit' })
-  saida.push({ id, pais: PAIS[v(b, 'pais').split('/').pop()], arquivo, pt: v(b, 'pt'), en: v(b, 'en') ?? v(b, 'pt'), es: v(b, 'es') ?? v(b, 'pt') })
+  saida.push({ id, pais: PAIS[v(b, 'pais').split('/').pop()], arquivo, pt: v(b, 'pt').replace('Véneto', 'Vêneto'), en: v(b, 'en') ?? v(b, 'pt'), es: v(b, 'es') ?? v(b, 'pt') })
 }
 writeFileSync('src/data/bandeirasRegioes.json', JSON.stringify(saida, null, 1) + '\n')
 console.log(`CA:${saida.filter((x) => x.pais === 'CA').length} IT:${saida.filter((x) => x.pais === 'IT').length}`)

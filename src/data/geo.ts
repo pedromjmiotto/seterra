@@ -92,7 +92,7 @@ export function nomeEstado(id: string, idioma: Idioma): string {
 }
 
 // Nomes em português dos 50 estados, pela chave FIPS (us-atlas).
-// Fonte: Wikidata (rótulo pt, P300 US-XX), exceto Arizona: rótulo pt ausente no Wikidata;
+// Fonte: Wikidata (rótulo pt-br onde ele difere do pt; P300 US-XX), exceto Arizona: rótulo pt ausente no Wikidata;
 // título "Arizona" confirmado no pt.wikipedia. Ver DATA_SOURCES.md.
 export const ESTADOS_PT: Record<string, string> = {
   '01': 'Alabama', '02': 'Alasca', '04': 'Arizona', '05': 'Arkansas', '06': 'Califórnia',
@@ -100,9 +100,9 @@ export const ESTADOS_PT: Record<string, string> = {
   '15': 'Havaí', '16': 'Idaho', '17': 'Illinois', '18': 'Indiana', '19': 'Iowa',
   '20': 'Kansas', '21': 'Kentucky', '22': 'Luisiana', '23': 'Maine', '24': 'Maryland',
   '25': 'Massachusetts', '26': 'Michigan', '27': 'Minnesota', '28': 'Mississippi', '29': 'Missouri',
-  '30': 'Montana', '31': 'Nebraska', '32': 'Nevada', '33': 'Nova Hampshire', '34': 'Nova Jérsia',
+  '30': 'Montana', '31': 'Nebraska', '32': 'Nevada', '33': 'New Hampshire', '34': 'Nova Jérsei',
   '35': 'Novo México', '36': 'Nova Iorque', '37': 'Carolina do Norte', '38': 'Dakota do Norte', '39': 'Ohio',
-  '40': 'Oklahoma', '41': 'Óregon', '42': 'Pensilvânia', '44': 'Rhode Island', '45': 'Carolina do Sul',
+  '40': 'Oklahoma', '41': 'Oregon', '42': 'Pensilvânia', '44': 'Rhode Island', '45': 'Carolina do Sul',
   '46': 'Dakota do Sul', '47': 'Tennessee', '48': 'Texas', '49': 'Utah', '50': 'Vermont',
   '51': 'Virgínia', '53': 'Washington', '54': 'Virgínia Ocidental', '55': 'Wisconsin', '56': 'Wyoming',
 }

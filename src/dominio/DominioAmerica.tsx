@@ -12,7 +12,7 @@ import NOMES_CIDADES from '../data/nomesCidades.json'
 import NOMES_PAISES from '../data/estadosAmericaPaises.json'
 import MUNDO from '../data/world.json'
 import { carregarEstadosLonLat, nomeEstado, type Item } from '../data/geo'
-import { SIGLAS_EUA } from '../data/siglasEua'
+import { APELIDOS_EUA } from '../data/siglasEua'
 import { nomeDoPais } from '../data/nomesPaises'
 import { nomeEstadoAmerica } from '../data/nomesEstadosAmerica'
 import { ClickGame } from '../game/ClickGame'
@@ -353,7 +353,7 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
           features={itens}
           contexto={[...deFora, ...doPais.filter((e) => !itens.some((i) => i.id === e.estado.id)).map((e) => e.item)]}
           {...mapa}
-          aliases={{ ...aliasesSemTipo(itens.map((i) => ({ id: i.id, nome: i.properties.name, ingles: capitais ? capitalDe(i.id, 'en') : nomeDe(i.id, 'en') }))), ...(eua && !capitais ? SIGLAS_EUA : {}) }}
+          aliases={{ ...aliasesSemTipo(itens.map((i) => ({ id: i.id, nome: i.properties.name, ingles: capitais ? capitalDe(i.id, 'en') : nomeDe(i.id, 'en') }))), ...(eua && !capitais ? APELIDOS_EUA : {}) }}
           onFim={(tempoMs: number, acertos: number, completo: boolean, valeTempo: boolean = true, depois: number = 0) => {
             registrarProgresso(chaveQuiz, 0, { acertos, depois, total: itens.length, tempoMs, completo: completo && valeTempo })
             registrarPartida(capitais ? `dom:capitais:${pais}` : `dom:estados:${pais}`, modo, { tempoMs, acertos, total: itens.length, completo, valeTempo })

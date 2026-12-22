@@ -40,11 +40,11 @@ const estados = (await sparql('SELECT ?e ?cod WHERE { VALUES ?p { wd:Q155 wd:Q30
 const nomes = new Map()
 for (let i = 0; i < estados.length; i += 50) {
   const parte = estados.slice(i, i + 50)
-  const { entities } = await baixar(`https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&props=labels&languages=pt|en|es&ids=${parte.map((x) => x[0]).join('|')}`)
+  const { entities } = await baixar(`https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&props=labels&languages=pt-br|pt|en|es&ids=${parte.map((x) => x[0]).join('|')}`)
   for (const [qid, cod] of parte) {
     const l = entities[qid].labels
     const n = (k) => (l[k] ?? l.en ?? l.pt).value
-    nomes.set(cod, { pt: n('pt'), en: n('en'), es: n('es') })
+    nomes.set(cod, { pt: l['pt-br']?.value ?? n('pt'), en: n('en'), es: n('es') })
   }
 }
 mkdirSync('src/assets/bandeiras-estados', { recursive: true })

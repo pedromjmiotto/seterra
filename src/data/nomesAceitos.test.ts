@@ -2,6 +2,8 @@ import { expect, it } from 'vitest'
 import { indiceNomes, iniciarDigitar, normalizar, tentar } from '../game/typeMode'
 import { IDIOMAS, type Idioma } from '../i18n/idiomas'
 import { aliasesDe } from './aliases'
+import { ESTADOS_PT } from './geo'
+import { APELIDOS_EUA } from './siglasEua'
 import { outrosNomesCapitais, nomeDoPais, nomesCapitais } from './nomesPaises'
 import { PAISES } from './paises'
 
@@ -47,4 +49,9 @@ it('capitais e países na forma brasileira, e a de Portugal continua valendo', (
   for (const nome of ['Moscou', 'Moscovo', 'Moscow']) expect(tentar(e, nome).id, nome).toBe('Moscou')
   for (const nome of ['Zimbabwe', 'Zimbábue']) expect(responde('pt', nome), nome).toBe('ZW')
   expect(responde('pt', 'Países Baixos')).toBe('NL')
+})
+
+it('estados dos EUA: vale a sigla, o nome em inglês e as outras formas em português', () => {
+  const estados = Object.entries(ESTADOS_PT).map(([id, nome]) => ({ id, nome }))
+  for (const [texto, id] of [['NY', '36'], ['New York', '36'], ['Nova York', '36'], ['Nova Iorque', '36'], ['New Jersey', '34'], ['Nova Jérsia', '34'], ['Nova Hampshire', '33'], ['Louisiana', '22'], ['West Virginia', '54']]) expect(tentar(iniciarDigitar(estados, APELIDOS_EUA), texto).id, texto).toBe(id)
 })

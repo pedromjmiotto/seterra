@@ -549,3 +549,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Notas de disputa depois do botão "Próxima" em todos os quizzes de pergunta: o botão não é mais empurrado para baixo.
 - Posição das capitais comparada com a Wikidata; a de Niamei (Níger) estava errada e foi corrigida.
 - Quiz "País → bandeira": depois da resposta, cada bandeira mostra o nome do país. Bandeiras com borda visível e ícone de prédio no treino de capitais.
+- Digitar os estados dos EUA aceita o nome em inglês e formas como "Nova York". O quiz de bandeiras de estados não usa mais territórios e mostra o país depois da resposta.

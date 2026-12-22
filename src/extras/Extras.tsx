@@ -90,6 +90,8 @@ const IMAGENS = import.meta.glob<string>('../assets/bandeiras-estados/*.png', { 
 const IMAGENS_REG = import.meta.glob<string>('../assets/bandeiras-regioes/*.png', { eager: true, query: '?url', import: 'default' })
 const ESTADOS = BANDEIRAS_ESTADOS as Record<string, { pt: string; en: string; es: string }>
 // Bandeiras de estados, províncias e regiões: quiz à parte, aberto pela aba de bandeiras.
+// Têm código US-, mas não são estados; a bandeira de US-UM é a própria bandeira dos EUA.
+const TERRITORIOS_EUA = ['US-AS', 'US-GU', 'US-MP', 'US-PR', 'US-UM', 'US-VI']
 type TipoEscolha = Exclude<Tipo, (typeof PROPRIOS)[number]> | 'bandeirasEstados'
 const pais = (a: string): Opcao => ({ id: a, rotulo: nome(a) })
 
@@ -389,10 +391,10 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
   if (tipo === 'bandeirasEstados') {
     // A opção errada é do mesmo país: estado contra estado, região contra região.
     const todos = [
-      ...Object.entries(ESTADOS).map(([id, e]) => ({ id, pais: id.slice(0, 2), rotulo: textoDe(e), imagem: IMAGENS[`../assets/bandeiras-estados/${id}.png`] })),
+      ...Object.entries(ESTADOS).filter(([id]) => !TERRITORIOS_EUA.includes(id)).map(([id, e]) => ({ id, pais: id.slice(0, 2), rotulo: textoDe(e), imagem: IMAGENS[`../assets/bandeiras-estados/${id}.png`] })),
       ...BANDEIRAS_REG.map((x) => ({ id: x.id, pais: x.pais, rotulo: textoDeItem(x), imagem: IMAGENS_REG[`../assets/bandeiras-regioes/${x.id}.png`] })),
     ]
-    return embaralhar(todos).slice(0, RODADA).map((e) => ({ texto: T.qualEstado, opcoes: quatro(e, todos.filter((x) => x.pais === e.pais)), certo: e.id, imagem: e.imagem }))
+    return embaralhar(todos).slice(0, RODADA).map((e) => ({ texto: T.qualEstado, opcoes: quatro(e, todos.filter((x) => x.pais === e.pais)), certo: e.id, imagem: e.imagem, detalhe: nome(e.pais) }))
   }
   const elegiveis = PAISES.filter((p) => (tipo === 'vizinhos' ? VIZINHOS[p.alpha2].length : tipo === 'maior' ? ficha[p.alpha2]?.populacao : formas.has(p.alpha2)))
   const pares = new Set<string>()

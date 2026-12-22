@@ -31,7 +31,7 @@ import { registrarResposta } from './game/leitner'
 import { diasFeitos, sequenciaAtual } from './game/diario'
 import { exportarProgresso, importarProgresso } from './game/backup'
 import { ESTADOS_EN, nomeEstado } from './data/geo'
-import { SIGLAS_EUA } from './data/siglasEua'
+import { APELIDOS_EUA } from './data/siglasEua'
 import { nomeEstadoAmerica } from './data/nomesEstadosAmerica'
 import { nomeDoPais } from './data/nomesPaises'
 import NOMES_AMERICA from './data/estadosAmericaPaises.json'
@@ -609,7 +609,7 @@ function Jogo() {
               <TypeGame
                 key={`d-${tela.quizId}`}
                 aoItem={aoItem}
-                aliases={info.estados ? SIGLAS_EUA : aliasesDe(idioma)}
+                aliases={info.estados ? APELIDOS_EUA : aliasesDe(idioma)}
                 features={features}
                 enquadramento={enquadramento}
                 centro={info.centro}
