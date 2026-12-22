@@ -478,3 +478,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Mais correções do loop da noite (rodadas 26 a 37): listas de nomes antigos (13) e mudanças de nome (14) ampliadas; opções erradas de estreitos e vulcões só de países com costa/vulcão; pergunta de ferrovias sem a palavra repetida; pergunta "sem saída para o mar" direta em 15 idiomas (faltam sw, ha, yo). Tudo registrado em `docs/DIARIO_DE_MUDANCAS.md`.
 - Novo quiz "Domínio de internet" (Mais quizzes > Países e governo): "Qual é o domínio de internet de X?", dados do campo `tld` de `countries.json`; textos nos 19 idiomas.
 - Novo quiz "Código telefônico" (Mais quizzes > Países e governo): "Qual é o código telefônico de X?", dados do campo `idd` de `countries.json`; textos nos 19 idiomas.
+- Novo quiz "Qual tem maior área" (Mais quizzes > Países e governo): compara dois países do mesmo continente, com a área em km² de `countries.json` mostrada na resposta; textos nos 19 idiomas.

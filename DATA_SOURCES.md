@@ -355,3 +355,5 @@ data/fontes/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR de n
 - **Quiz "Domínio de internet" (2026-12-22):** usa o campo `tld` de `src/data/fontes/countries.json` (mledoze/countries, ODbL 1.0, já registrado acima). Entram só domínios de duas letras (`.br`, `.de`), sem os de alfabeto próprio. Nenhum dado de memória.
 
 - **Quiz "Código telefônico" (2026-12-22):** usa o campo `idd` (raiz e sufixos) de `src/data/fontes/countries.json` (mledoze/countries, ODbL 1.0, já registrado). Países com um só sufixo mostram raiz + sufixo (+1876); com vários, só a raiz (+1, +7). Nenhum dado de memória.
+
+- **Quiz "Qual tem maior área" (2026-12-22):** usa o campo `area` (km²) de `src/data/fontes/countries.json` (mledoze/countries, ODbL 1.0, já registrado). Só pares do mesmo continente com pelo menos 10% de diferença. Nenhum dado de memória.

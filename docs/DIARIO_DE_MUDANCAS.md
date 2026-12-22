@@ -347,3 +347,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/extras/Extras.tsx`, `src/i18n/*.ts` (19), `DATA_SOURCES.md`, `PROGRESS.md`.
 - **Verificação:** `npm run check` passou (46 arquivos, 255 testes); o teste geral de rodadas cobre o quiz. Não vi na tela.
 - **Commit:** "Novo quiz: código telefônico do país".
+
+### Rodada 45 — Quiz novo: qual país tem maior área
+- **O que mudou:** novo quiz "Qual tem maior área" (Mais quizzes > Países e governo), irmão do "Qual é maior" (população). Mostra dois países do mesmo continente e, depois da resposta, as áreas em km² ("Togo: 56.785 km² · Sudão: 1.886.068 km²"). Dados do campo `area` de `countries.json`, fonte já registrada. Só entram pares com pelo menos 10% de diferença, para a resposta nunca ser discutível.
+- **Por quê:** mais um quiz só com dado de fonte aberta já no projeto. Passa de 64 para 65 tipos.
+- **Textos:** título e pergunta nos 19 idiomas, escritos por mim; precisam de revisão nativa.
+- **Arquivos:** `src/extras/Extras.tsx`, `src/i18n/*.ts` (19), `DATA_SOURCES.md`, `PROGRESS.md`.
+- **Verificação:** `npm run check` passou (46 arquivos, 255 testes); o teste geral de rodadas cobre o quiz. Vi 4 perguntas montadas, todas certas. Não vi na tela.
+- **Commit:** "Novo quiz: qual país tem maior área".
