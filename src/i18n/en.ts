@@ -366,7 +366,7 @@ export const en: Textos = {
   citados: 'Named',
   faltantes: 'Missing',
   campoNome: 'Region name',
-  dicaCampo: 'Type the name and press Enter',
+  dicaCampo: 'Type the name',
   concluidoEm: 'All regions found in',
   msgErro: 'No region with that name. Check the full spelling.',
   msgRepetido: 'That region was already named.',

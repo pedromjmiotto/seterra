@@ -818,3 +818,13 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/perguntas/Perguntas.tsx`, `src/perguntas/Perguntas.css`, `src/diario/Diario.tsx`, `src/game/ClickGame.css`, `src/game/TypeGame.css`, `src/telas.test.tsx`.
 - **Verificação:** todas as etapas do `npm run check` passaram (59 arquivos, 311 testes), com um teste novo da seta e do desafio que continua. No navegador, em 375x812, vi bandeiras, capitais e Vizinhos, e as capitais também com a letra para dislexia. Os quizzes de mapa não foram abertos com a letra nova.
 - **Commit:** "Seta de voltar nas perguntas e letra do app nos quizzes".
+
+### Rodada 97 — Quizzes de mapa sem peças sobrepostas no celular
+- **O que mudou:**
+  - A barra do topo quebra em duas linhas com a letra para dislexia e em alguns idiomas (espanhol, francês, indonésio, suaíli e hauçá). Ela cobria a escala do mapa. Agora a escala, o mini-mapa, os botões de zoom e a nota de disputa começam mais abaixo no celular.
+  - Com a letra para dislexia, um nome comprido, como "Rio Grande do Sul", cobria um botão de zoom. Agora usa letra menor.
+  - A dica do campo de digitar aparecia cortada ("Digite o nome e pressione Ente"). Ficou "Digite o nome", nos 19 idiomas; o botão "Enviar" ao lado já mostra o que fazer.
+- **Por quê:** no celular, peças da tela ficavam umas por cima das outras.
+- **Arquivos:** `src/game/JogoTela.css`, `src/components/MiniMapa.css`, `src/i18n/*.ts`.
+- **Verificação:** todas as etapas do `npm run check` passaram (59 arquivos, 311 testes). No navegador, em 375x812, vi os estados do Brasil em Clicar e Digitar, com as duas letras. A altura da barra foi medida nos 19 idiomas, mas as telas só foram abertas em português. A nota de disputa e o fim de jogo mudaram de altura e não foram abertos.
+- **Commit:** "Quizzes de mapa sem peças sobrepostas no celular".

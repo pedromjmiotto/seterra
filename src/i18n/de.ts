@@ -366,7 +366,7 @@ export const de = {
   citados: 'Genannt',
   faltantes: 'Fehlend',
   campoNome: 'Name der Region',
-  dicaCampo: 'Name eingeben und Enter drücken',
+  dicaCampo: 'Name eingeben',
   concluidoEm: 'Alle Regionen gefunden in',
   msgErro: 'Keine Region mit diesem Namen. Prüfe die vollständige Schreibweise.',
   msgRepetido: 'Diese Region wurde schon genannt.',

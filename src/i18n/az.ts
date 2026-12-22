@@ -366,7 +366,7 @@ export const az = {
   citados: 'Adı çəkilənlər',
   faltantes: 'Qalanlar',
   campoNome: 'Regionun adı',
-  dicaCampo: 'Adı yazın və Enter basın',
+  dicaCampo: 'Adı yazın',
   concluidoEm: 'Bütün regionlar tapıldı:',
   msgErro: 'Bu adda region yoxdur. Yazılışı yoxlayın.',
   msgRepetido: 'Bu region artıq deyilib.',

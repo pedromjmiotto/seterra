@@ -366,7 +366,7 @@ export const pl = {
   citados: 'Wymienione',
   faltantes: 'Brakujące',
   campoNome: 'Nazwa regionu',
-  dicaCampo: 'Wpisz nazwę i naciśnij Enter',
+  dicaCampo: 'Wpisz nazwę',
   concluidoEm: 'Wszystkie regiony znalezione w',
   msgErro: 'Nie ma regionu o tej nazwie. Sprawdź pełną pisownię.',
   msgRepetido: 'Ten region już został wymieniony.',

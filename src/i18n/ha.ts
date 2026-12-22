@@ -366,7 +366,7 @@ export const ha = {
   citados: 'An ambata',
   faltantes: 'Waɗanda suka ɓace',
   campoNome: 'Sunan yanki',
-  dicaCampo: 'Rubuta suna kuma danna Enter',
+  dicaCampo: 'Rubuta suna',
   concluidoEm: 'An samu dukan yankuna cikin',
   msgErro: 'Babu yanki mai wannan suna. Duba dukan rubutun.',
   msgRepetido: 'An riga an ambaci wannan yanki.',

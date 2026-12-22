@@ -366,7 +366,7 @@ export const sw = {
   citados: 'Zilizotajwa',
   faltantes: 'Zinazokosekana',
   campoNome: 'Jina la eneo',
-  dicaCampo: 'Andika jina kisha bonyeza Enter',
+  dicaCampo: 'Andika jina',
   concluidoEm: 'Maeneo yote yamepatikana ndani ya',
   msgErro: 'Hakuna eneo lenye jina hilo. Hakiki tahajia yote.',
   msgRepetido: 'Eneo hilo limeshatajwa.',

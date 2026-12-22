@@ -366,7 +366,7 @@ export const cs = {
   citados: 'Uvedeno',
   faltantes: 'Chybějící',
   campoNome: 'Název regionu',
-  dicaCampo: 'Zadejte název a stiskněte Enter',
+  dicaCampo: 'Zadejte název',
   concluidoEm: 'Všechny regiony nalezeny za',
   msgErro: 'Žádný region s tímto názvem. Zkontrolujte celý pravopis.',
   msgRepetido: 'Tento region už byl uveden.',

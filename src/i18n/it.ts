@@ -366,7 +366,7 @@ export const it = {
   citados: 'Citati',
   faltantes: 'Mancanti',
   campoNome: 'Nome della regione',
-  dicaCampo: 'Scrivi il nome e premi Invio',
+  dicaCampo: 'Scrivi il nome',
   concluidoEm: 'Tutte le regioni trovate in',
   msgErro: 'Nessuna regione con questo nome. Controlla la grafia completa.',
   msgRepetido: 'Questa regione è già stata citata.',

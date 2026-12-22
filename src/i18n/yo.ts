@@ -366,7 +366,7 @@ export const yo = {
   citados: 'Tí a dárúkọ',
   faltantes: 'Tó ṣẹ́kù',
   campoNome: 'Orúkọ agbègbè',
-  dicaCampo: 'Kọ orúkọ kí o tẹ Enter',
+  dicaCampo: 'Kọ orúkọ',
   concluidoEm: 'Gbogbo agbègbè ni a rí ní',
   msgErro: 'Kò sí agbègbè pẹ̀lú orúkọ yẹn. Ṣàyẹ̀wò gbogbo ìkọ̀wé.',
   msgRepetido: 'Agbègbè yẹn ti wà tẹ́lẹ̀.',

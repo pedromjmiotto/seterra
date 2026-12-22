@@ -366,7 +366,7 @@ export const id = {
   citados: 'Disebutkan',
   faltantes: 'Belum',
   campoNome: 'Nama wilayah',
-  dicaCampo: 'Ketik nama dan tekan Enter',
+  dicaCampo: 'Ketik nama',
   concluidoEm: 'Semua wilayah ditemukan dalam',
   msgErro: 'Tidak ada wilayah dengan nama itu. Periksa ejaan lengkapnya.',
   msgRepetido: 'Wilayah ini sudah disebutkan.',

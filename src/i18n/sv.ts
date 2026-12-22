@@ -366,7 +366,7 @@ export const sv = {
   citados: 'Nämnda',
   faltantes: 'Saknas',
   campoNome: 'Regionens namn',
-  dicaCampo: 'Skriv namnet och tryck på Enter',
+  dicaCampo: 'Skriv namnet',
   concluidoEm: 'Alla regioner hittade på',
   msgErro: 'Ingen region med det namnet. Kontrollera stavningen.',
   msgRepetido: 'Den regionen har redan nämnts.',

@@ -370,7 +370,7 @@ export const pt = {
   citados: 'Citados',
   faltantes: 'Faltantes',
   campoNome: 'Nome da região',
-  dicaCampo: 'Digite o nome e pressione Enter',
+  dicaCampo: 'Digite o nome',
   concluidoEm: 'Todas as regiões encontradas em',
   msgErro: 'Nenhuma região com esse nome. Confira a grafia completa.',
   msgRepetido: 'Essa região já foi citada.',

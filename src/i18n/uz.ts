@@ -366,7 +366,7 @@ export const uz = {
   citados: 'Aytilganlar',
   faltantes: 'Yetishmayotganlar',
   campoNome: 'Mintaqa nomi',
-  dicaCampo: 'Nomni yozing va Enter bosing',
+  dicaCampo: 'Nomni yozing',
   concluidoEm: 'Barcha mintaqalar topildi:',
   msgErro: 'Bunday nomli mintaqa yo‘q. Imloni tekshiring.',
   msgRepetido: 'Bu mintaqa allaqachon aytilgan.',

@@ -366,7 +366,7 @@ export const ro = {
   citados: 'Menționate',
   faltantes: 'Lipsă',
   campoNome: 'Numele regiunii',
-  dicaCampo: 'Scrie numele și apasă Enter',
+  dicaCampo: 'Scrie numele',
   concluidoEm: 'Toate regiunile găsite în',
   msgErro: 'Nicio regiune cu acest nume. Verifică scrierea completă.',
   msgRepetido: 'Această regiune a fost deja menționată.',

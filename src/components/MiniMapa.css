@@ -1,6 +1,6 @@
 .mini-mapa {
   position: fixed;
-  top: calc(56px + env(safe-area-inset-top, 0px));
+  top: calc(var(--topo-mapa, 58px) - 2px + env(safe-area-inset-top, 0px));
   right: 8px;
   z-index: 4;
   width: 96px;

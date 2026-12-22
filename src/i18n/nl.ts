@@ -378,7 +378,7 @@ export const nl = {
   citados: 'Genoemd',
   faltantes: 'Ontbrekend',
   campoNome: 'Naam van de regio',
-  dicaCampo: 'Typ de naam en druk op Enter',
+  dicaCampo: 'Typ de naam',
   concluidoEm: 'Alle regio’s gevonden in',
   msgErro: 'Geen regio met deze naam. Controleer de volledige spelling.',
   msgRepetido: 'Deze regio is al genoemd.',

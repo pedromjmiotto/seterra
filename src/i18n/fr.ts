@@ -366,7 +366,7 @@ export const fr = {
   citados: 'Cités',
   faltantes: 'Manquants',
   campoNome: 'Nom de la région',
-  dicaCampo: 'Saisissez le nom et appuyez sur Entrée',
+  dicaCampo: 'Saisissez le nom',
   concluidoEm: 'Toutes les régions trouvées en',
   msgErro: 'Aucune région avec ce nom. Vérifiez l’orthographe complète.',
   msgRepetido: 'Cette région a déjà été citée.',

@@ -366,7 +366,7 @@ export const hu = {
   citados: 'Említve',
   faltantes: 'Hiányzó',
   campoNome: 'A régió neve',
-  dicaCampo: 'Írd be a nevet és nyomj Entert',
+  dicaCampo: 'Írd be a nevet',
   concluidoEm: 'Az összes régió megtalálva ennyi idő alatt:',
   msgErro: 'Nincs ilyen nevű régió. Ellenőrizd a teljes helyesírást.',
   msgRepetido: 'Ezt a régiót már említetted.',

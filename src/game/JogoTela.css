@@ -1,5 +1,7 @@
 /* Quizzes de mapa em tela cheia: o mapa ocupa o espaço todo; só ficam a barra de progresso e o alvo. */
 .jogo-tela {
+  /* Onde começa o que fica logo abaixo da barra (escala, mini-mapa, zoom). */
+  --topo-mapa: 58px;
   position: fixed;
   inset: 0;
   z-index: 50;
@@ -28,7 +30,7 @@
 
 /* Escala sobe para o topo: embaixo ficam a resposta e os botões de zoom. */
 .jogo-tela .escala-mapa {
-  top: 58px;
+  top: var(--topo-mapa);
   bottom: auto;
 }
 
@@ -133,12 +135,12 @@
 
 /* Fim de jogo: o resumo ocupa a parte de baixo, então os botões de zoom sobem. */
 .jogo-tela > .clicar:has(.clicar-resumo) .geomap-zoom {
-  top: 58px;
+  top: var(--topo-mapa);
   bottom: auto;
 }
 
 .jogo-tela.ajustada > .clicar:has(.clicar-resumo) .geomap-zoom {
-  top: 118px;
+  top: calc(var(--topo-mapa) + 60px);
 }
 
 .jogo-tela .geomap.tela-cheia {
@@ -185,6 +187,13 @@
   bottom: 92px;
 }
 
+/* No celular, a barra quebra em duas linhas com letra larga ou em alguns idiomas (espanhol, francês). */
+@media (max-width: 600px) {
+  .jogo-tela {
+    --topo-mapa: 72px;
+  }
+}
+
 /* Nome comprido no celular: duas linhas menores ocupam a mesma altura de uma. */
 @media (max-width: 600px) {
   .jogo-tela .clicar-alvo {
@@ -192,6 +201,7 @@
     box-sizing: border-box;
   }
 
+  [data-fonte='dislexia'] .jogo-tela .clicar-alvo,
   .jogo-tela .clicar-alvo.longo {
     font-size: 1.2rem;
     line-height: 1.2;
@@ -206,19 +216,19 @@
 
 /* Digitar: embaixo os botões de zoom ficavam sob o Enviar (e o teclado do celular os cobria). */
 .jogo-tela > .digitar .geomap-zoom {
-  top: 58px;
+  top: var(--topo-mapa);
   bottom: auto;
 }
 
 /* Com o mini-mapa no canto (quizzes de um país), os botões ficam abaixo dele. */
 .jogo-tela.ajustada > .digitar .geomap-zoom {
-  top: 118px;
+  top: calc(var(--topo-mapa) + 60px);
 }
 
 /* Nota de disputa do último país: uma linha embaixo da escala; aberta, rola dentro de si e deixa livres os botões de zoom. */
 .disputa-mapa {
   position: absolute;
-  top: 92px;
+  top: calc(var(--topo-mapa) + 34px);
   left: 8px;
   z-index: 3;
   box-sizing: border-box;

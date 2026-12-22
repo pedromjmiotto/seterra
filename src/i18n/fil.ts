@@ -366,7 +366,7 @@ export const fil = {
   citados: 'Nabanggit',
   faltantes: 'Nawawala',
   campoNome: 'Pangalan ng rehiyon',
-  dicaCampo: 'Mag-type ng pangalan at pindutin ang Enter',
+  dicaCampo: 'Mag-type ng pangalan',
   concluidoEm: 'Nahanap ang lahat ng rehiyon sa loob ng',
   msgErro: 'Walang rehiyon na may ganyang pangalan. Suriin ang buong baybay.',
   msgRepetido: 'Nabanggit na ang rehiyong iyon.',

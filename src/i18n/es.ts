@@ -366,7 +366,7 @@ export const es: Textos = {
   citados: 'Nombrados',
   faltantes: 'Faltantes',
   campoNome: 'Nombre de la región',
-  dicaCampo: 'Escribe el nombre y pulsa Enter',
+  dicaCampo: 'Escribe el nombre',
   concluidoEm: 'Todas las regiones encontradas en',
   msgErro: 'Ninguna región con ese nombre. Revisa la escritura completa.',
   msgRepetido: 'Esa región ya fue nombrada.',
