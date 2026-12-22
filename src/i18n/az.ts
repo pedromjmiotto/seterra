@@ -136,6 +136,7 @@ export const az = {
       nao: 'Xeyr',
       org: { ue: 'Avropa Birliyi', mercosul: 'Mercosur', opep: 'OPEC' },
       governo: (n: string) => `Bunlardan hansı ${n} ölkəsinin idarəetmə formasıdır?`,
+      governos: { constitucional: 'Konstitusiyalı monarxiya', absoluta: 'Mütləq monarxiya', presidencialista: 'Prezident respublikası', semipresidencialista: 'Yarımprezident respublikası', parlamentarista: 'Parlament respublikası' },
       ano: (n: string) => `${n} hansı ildə yaradılıb?`,
       anoInd: (n: string) => `${n} hansı ildə müstəqillik əldə edib?`,
       dominio: (n: string) => `${n} ölkəsinin internet domeni hansıdır?`,

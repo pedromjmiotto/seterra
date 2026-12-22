@@ -136,6 +136,7 @@ export const uz = {
       nao: 'Yo‘q',
       org: { ue: 'Yevropa Ittifoqi', mercosul: 'Mercosur', opep: 'OPEC' },
       governo: (n: string) => `Bular orasida qaysi biri ${n} ning boshqaruv shakli?`,
+      governos: { constitucional: 'Konstitutsiyaviy monarxiya', absoluta: 'Mutlaq monarxiya', presidencialista: 'Prezidentlik respublikasi', semipresidencialista: 'Yarim prezidentlik respublikasi', parlamentarista: 'Parlamentar respublika' },
       ano: (n: string) => `${n} qaysi yili tashkil topgan?`,
       anoInd: (n: string) => `${n} qaysi yilda mustaqillikka erishgan?`,
       dominio: (n: string) => `${n} davlatining internet domeni qaysi?`,

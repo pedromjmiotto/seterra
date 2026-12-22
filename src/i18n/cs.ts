@@ -136,6 +136,7 @@ export const cs = {
       nao: 'Ne',
       org: { ue: 'Evropská unie', mercosul: 'Mercosur', opep: 'OPEC' },
       governo: (n: string) => `Která z těchto forem vlády platí v ${n}?`,
+      governos: { constitucional: 'Konstituční monarchie', absoluta: 'Absolutní monarchie', presidencialista: 'Prezidentská republika', semipresidencialista: 'Poloprezidentská republika', parlamentarista: 'Parlamentní republika' },
       ano: (n: string) => `V kterém roce vznikl ${n}?`,
       anoInd: (n: string) => `V jakém roce získal nezávislost stát ${n}?`,
       dominio: (n: string) => `Jaká je internetová doména země ${n}?`,

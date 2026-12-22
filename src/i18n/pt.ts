@@ -135,7 +135,8 @@ export const pt = {
       sim: "Sim",
       nao: "Não",
       org: {"ue":"União Europeia","mercosul":"Mercosul","opep":"OPEP"},
-      governo: (n: string) => `Qual destas é uma forma de governo de ${n}?`,
+      governo: (n: string) => `Qual é a forma de governo de ${n}?`,
+      governos: { constitucional: 'Monarquia constitucional', absoluta: 'Monarquia absoluta', presidencialista: 'República presidencialista', semipresidencialista: 'República semipresidencialista', parlamentarista: 'República parlamentarista' },
       ano: (n: string) => `Em que ano ${n} foi criado?`,
       anoInd: (n: string) => `Em que ano ${n} se tornou independente?`,
 

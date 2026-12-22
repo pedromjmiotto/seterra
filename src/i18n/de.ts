@@ -136,6 +136,7 @@ export const de = {
       nao: 'Nein',
       org: { ue: 'Europäische Union', mercosul: 'Mercosur', opep: 'OPEC' },
       governo: (n: string) => `Welche dieser Regierungsformen hat ${n}?`,
+      governos: { constitucional: 'Konstitutionelle Monarchie', absoluta: 'Absolute Monarchie', presidencialista: 'Präsidialrepublik', semipresidencialista: 'Semipräsidentielle Republik', parlamentarista: 'Parlamentarische Republik' },
       ano: (n: string) => `In welchem Jahr wurde ${n} gegründet?`,
       anoInd: (n: string) => `In welchem Jahr wurde ${n} unabhängig?`,
       dominio: (n: string) => `Wie lautet die Internet-Domain von ${n}?`,

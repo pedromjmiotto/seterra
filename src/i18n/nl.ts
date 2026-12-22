@@ -135,7 +135,8 @@ export const nl = {
       sim: 'Ja',
       nao: 'Nee',
       org: { ue: 'Europese Unie', mercosul: 'Mercosur', opep: 'OPEC' },
-      governo: (n: string) => `Welke hiervan is een staatsvorm van ${n}?`,
+      governo: (n: string) => `Wat is de staatsvorm van ${n}?`,
+      governos: { constitucional: 'Constitutionele monarchie', absoluta: 'Absolute monarchie', presidencialista: 'Presidentiële republiek', semipresidencialista: 'Semipresidentiële republiek', parlamentarista: 'Parlementaire republiek' },
       ano: (n: string) => `In welk jaar is ${n} opgericht?`,
       anoInd: (n: string) => `In welk jaar werd ${n} onafhankelijk?`,
 

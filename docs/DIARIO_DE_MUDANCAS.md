@@ -493,3 +493,13 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/build-lote3.mjs`, `src/data/lote3.json`, `src/extras/Extras.tsx`, `src/extras/rodadas.test.ts` (3 testes novos), `DATA_SOURCES.md`, `PROGRESS.md`.
 - **Verificação:** todas as etapas do `npm run check` passaram (47 arquivos, 267 testes). Conferi que os registros de montanha vieram da fonte e que o resto do arquivo ficou idêntico. Não vi na tela.
 - **Commit:** "Montanhas, vulcões e pontos: sem segunda resposta certa".
+
+### Rodada 63 — Quiz "Forma de governo" refeito
+- **O problema:** as opções eram os valores crus da fonte. Apareciam "apartheid" para a África do Sul, "império" para o México e "Democracia Herrenvolk" para a Libéria. "República" e "república parlamentarista" vinham juntas, então podia haver várias respostas certas. E tudo saía em português nos 19 idiomas.
+- **O que mudou:** agora são sempre cinco opções que se excluem: monarquia constitucional, monarquia absoluta, república presidencialista, semipresidencialista e parlamentarista. A pergunta virou "Qual é a forma de governo de X?".
+- **Países:** 92, só os que têm uma única categoria na fonte. 12 ficaram de fora porque o valor da fonte parece errado, antigo ou discutível (lista em `DATA_SOURCES.md`, para revisão).
+- **Como:** o Opus definiu as categorias e os países de fora; o Sonnet programou e traduziu; o Opus revisou e trocou a pergunta em húngaro, que estava estranha.
+- **Traduções para revisar:** principalmente iorubá, hauçá e suaíli.
+- **Arquivos:** `src/extras/governo.ts` e `governo.test.ts` (novos), `src/extras/Extras.tsx`, `src/i18n/*.ts` (19), `DATA_SOURCES.md`, `PROGRESS.md`.
+- **Verificação:** todas as etapas do `npm run check` passaram (48 arquivos, 271 testes). Vi na tela em português, em tamanho de celular.
+- **Commit:** "Forma de governo: cinco categorias que se excluem, traduzidas".

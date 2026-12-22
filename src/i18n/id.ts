@@ -136,6 +136,7 @@ export const id = {
       nao: 'Tidak',
       org: { ue: 'Uni Eropa', mercosul: 'Mercosur', opep: 'OPEC' },
       governo: (n: string) => `Manakah bentuk pemerintahan ${n}?`,
+      governos: { constitucional: 'Monarki konstitusional', absoluta: 'Monarki absolut', presidencialista: 'Republik presidensial', semipresidencialista: 'Republik semipresidensial', parlamentarista: 'Republik parlementer' },
       ano: (n: string) => `Pada tahun berapa ${n} didirikan?`,
       anoInd: (n: string) => `Pada tahun berapa ${n} merdeka?`,
       dominio: (n: string) => `Apa domain internet ${n}?`,

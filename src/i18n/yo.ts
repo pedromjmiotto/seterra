@@ -136,6 +136,7 @@ export const yo = {
       nao: 'Rárá',
       org: { ue: 'Àjọ Yúróòpù', mercosul: 'Mercosur', opep: 'OPEC' },
       governo: (n: string) => `Èwo nínú àwọn wọ̀nyí ni irú ìjọba ní ${n}?`,
+      governos: { constitucional: 'Ìjọba ọba onífìdí-òfin', absoluta: 'Ìjọba ọba aláṣẹ pátápátá', presidencialista: 'Olómìnira onípò ààrẹ', semipresidencialista: 'Olómìnira onípò ààrẹ aláàbọ̀', parlamentarista: 'Olómìnira onílé-aṣòfin' },
       ano: (n: string) => `Ní ọdún wo ni ${n} ti dá sílẹ̀?`,
       anoInd: (n: string) => `Ọdún wo ni ${n} gba òmìnira?`,
       dominio: (n: string) => `Kí ni domain ayélujára ti ${n}?`,

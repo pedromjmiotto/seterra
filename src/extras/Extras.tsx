@@ -31,6 +31,7 @@ import { embaralhar } from '../game/perguntas'
 import { tocar } from '../game/som'
 import { IDIOMA, TEXTOS, textoDe } from '../textos'
 import '../perguntas/Perguntas.css'
+import { GOVERNOS, governoDe } from './governo'
 import { distancias, perguntaVizinho, sortearRota, type Vizinhos } from './logica'
 
 const RODADA = 10
@@ -152,12 +153,10 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
   const Q = T.quizPaises
   const validosQP = QUIZ_PAISES.filter((p) => POR_CODIGO.has(p.cca2))
   if (tipo === 'governo') {
-    const validos = validosQP.filter((p) => p.governo.length)
-    const todas = [...new Set(validos.flatMap((p) => p.governo))].map((g) => ({ id: g, rotulo: g }))
-    return embaralhar(validos).slice(0, RODADA).map((p) => {
-      const certo = embaralhar(p.governo)[0]
-      return { texto: Q.governo(nome(p.cca2)), opcoes: quatro({ id: certo, rotulo: certo }, todas, p.governo.map((g) => ({ id: g, rotulo: g }))), certo }
-    })
+    // Só países cujos valores apontam para uma única categoria (ver governo.ts).
+    const validos = validosQP.flatMap((p) => { const g = governoDe(p.cca2, p.governo); return g ? [{ a: p.cca2, g }] : [] })
+    const opcoes = GOVERNOS.map((g) => ({ id: g, rotulo: Q.governos[g] }))
+    return embaralhar(validos).slice(0, RODADA).map((p) => ({ texto: Q.governo(nome(p.a)), opcoes, certo: p.g }))
   }
   if (tipo === 'anoCriacao') {
     const validos = validosQP.filter((p) => p.inicio && p.inicio >= 1800)

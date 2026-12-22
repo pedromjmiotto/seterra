@@ -369,3 +369,5 @@ data/fontes/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR de n
 - **Ferrovias e canais que cruzam fronteira (2026-12-22):** `src/data/lote3.json` ganhou o campo `tambem` (outros países do mesmo lugar), tirado dos brutos do Wikidata já registrados em `data/fontes/wikidata-lote3/`. São 11 ferrovias e 2 canais. Nenhum dado de memória.
 
 - **Montanha mais alta por país (2026-12-22):** `lote3.json` passou de 209 para 198 registros, um por país: fica o de maior altitude na fonte (Wikidata, já registrado). A Colômbia tem dois picos empatados (5.775 m); o segundo fica em `tambem`. Nenhum dado de memória.
+
+- **Quiz "Forma de governo" (2026-12-22):** os valores do Wikidata em `quizPaises.json` são agrupados em cinco categorias (`src/extras/governo.ts`). Só entram países com uma única categoria na fonte: 92. ⚠ Revisar: 12 países ficam de fora porque o valor da fonte parece errado, antigo ou discutível (BO, CG, KG, VA, QA, YE, IR, CV, RW, AZ, GY, MR). Essa escolha é do modelo; nenhum valor foi inventado ou trocado.

@@ -136,6 +136,7 @@ export const ha = {
       nao: 'A’a',
       org: { ue: 'Tarayyar Turai', mercosul: 'Mercosur', opep: 'OPEC' },
       governo: (n: string) => `Wane ne tsarin mulkin ${n}?`,
+      governos: { constitucional: 'Masarauta mai bin tsarin mulki', absoluta: 'Masarauta mai cikakken iko', presidencialista: 'Jamhuriya mai tsarin shugaban ƙasa', semipresidencialista: 'Jamhuriya mai tsarin rabin shugaban ƙasa', parlamentarista: 'Jamhuriya mai tsarin majalisa' },
       ano: (n: string) => `A wace shekara aka kafa ${n}?`,
       anoInd: (n: string) => `A wace shekara ${n} ta sami ƴancin kai?`,
       dominio: (n: string) => `Menene yankin intanet na ${n}?`,

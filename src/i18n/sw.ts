@@ -136,6 +136,7 @@ export const sw = {
       nao: 'Hapana',
       org: { ue: 'Umoja wa Ulaya', mercosul: 'Mercosur', opep: 'OPEC' },
       governo: (n: string) => `Ipi kati ya hizi ni aina ya serikali ya ${n}?`,
+      governos: { constitucional: 'Ufalme wa kikatiba', absoluta: 'Ufalme kamili', presidencialista: 'Jamhuri ya kirais', semipresidencialista: 'Jamhuri ya nusu-urais', parlamentarista: 'Jamhuri ya kibunge' },
       ano: (n: string) => `${n} ilianzishwa mwaka gani?`,
       anoInd: (n: string) => `${n} ilipata uhuru mwaka gani?`,
       dominio: (n: string) => `Kikoa cha mtandao cha ${n} ni kipi?`,

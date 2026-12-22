@@ -136,6 +136,7 @@ export const fil = {
       nao: 'Hindi',
       org: { ue: 'European Union', mercosul: 'Mercosur', opep: 'OPEC' },
       governo: (n: string) => `Alin dito ang anyo ng pamahalaan ng ${n}?`,
+      governos: { constitucional: 'Monarkiyang konstitusyonal', absoluta: 'Ganap na monarkiya', presidencialista: 'Republikang pampanguluhan', semipresidencialista: 'Republikang mala-pampanguluhan', parlamentarista: 'Republikang parlamentaryo' },
       ano: (n: string) => `Anong taon itinatag ang ${n}?`,
       anoInd: (n: string) => `Anong taon naging malaya ang ${n}?`,
       dominio: (n: string) => `Ano ang internet domain ng ${n}?`,
