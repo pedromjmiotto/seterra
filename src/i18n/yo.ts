@@ -249,7 +249,6 @@ export const yo = {
   partidasTotal: 'Àwọn eré',
   mediaPrecisao: 'Àpapọ̀ ìpéye',
   seusQuizzes: 'Àwọn ìdánwò rẹ',
-  conquistasDe: (n: number, t: number) => `${n} nínú ${t}`,
   precisao: 'ìpéye',
   conquistas: 'Àṣeyọrí',
   conquistasNomes: {

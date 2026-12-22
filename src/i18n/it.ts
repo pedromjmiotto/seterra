@@ -245,11 +245,10 @@ export const it = {
   idioma: 'Lingua',
   estatisticas: 'Statistiche',
   semEstatisticas: 'Nessuna partita registrata per ora.',
-  partidas: (n: number) => `${n} partite`,
+  partidas: (n: number) => (n === 1 ? '1 partita' : `${n} partite`),
   partidasTotal: 'Partite',
   mediaPrecisao: 'Precisione media',
   seusQuizzes: 'I tuoi quiz',
-  conquistasDe: (n: number, t: number) => `${n} su ${t}`,
   precisao: 'precisione',
   conquistas: 'Obiettivi',
   conquistasNomes: {

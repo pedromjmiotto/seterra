@@ -245,11 +245,10 @@ export const sv = {
   idioma: 'Språk',
   estatisticas: 'Statistik',
   semEstatisticas: 'Inga partier har registrerats ännu.',
-  partidas: (n: number) => `${n} partier`,
+  partidas: (n: number) => (n === 1 ? '1 parti' : `${n} partier`),
   partidasTotal: 'Partier',
   mediaPrecisao: 'Genomsnittlig träffsäkerhet',
   seusQuizzes: 'Dina quiz',
-  conquistasDe: (n: number, t: number) => `${n} av ${t}`,
   precisao: 'träffsäkerhet',
   conquistas: 'Prestationer',
   conquistasNomes: {

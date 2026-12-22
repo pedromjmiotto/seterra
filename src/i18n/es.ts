@@ -245,11 +245,10 @@ export const es: Textos = {
   idioma: 'Idioma',
   estatisticas: 'Estadísticas',
   semEstatisticas: 'Aún no hay partidas registradas.',
-  partidas: (n: number) => `${n} partidas`,
+  partidas: (n: number) => (n === 1 ? '1 partida' : `${n} partidas`),
   partidasTotal: 'Partidas',
   mediaPrecisao: 'Precisión media',
   seusQuizzes: 'Tus quizzes',
-  conquistasDe: (n: number, t: number) => `${n} de ${t}`,
   precisao: 'precisión',
   conquistas: 'Logros',
   conquistasNomes: {

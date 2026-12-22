@@ -249,7 +249,6 @@ export const fil = {
   partidasTotal: 'Mga laro',
   mediaPrecisao: 'Karaniwang katumpakan',
   seusQuizzes: 'Ang iyong mga quiz',
-  conquistasDe: (n: number, t: number) => `${n} sa ${t}`,
   precisao: 'katumpakan',
   conquistas: 'Mga tagumpay',
   conquistasNomes: {

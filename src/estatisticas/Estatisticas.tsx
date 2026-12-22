@@ -4,6 +4,7 @@ import { diasFeitos } from '../game/diario'
 import { formatarTempo } from '../game/tempo'
 import { IDIOMA, TEXTOS } from '../textos'
 import { CabecalhoTela } from '../components/Cabecalho'
+import { IconeInicio } from '../components/IconesInicio'
 import { iconeQuiz } from '../components/icones'
 import './Estatisticas.css'
 import { useEsc } from '../components/useEsc'
@@ -25,7 +26,7 @@ export function Estatisticas({ tituloDe, onVoltar }: { tituloDe: (quizId: string
 
   return (
     <section className="estatisticas">
-      <CabecalhoTela titulo={TEXTOS.estatisticas} icone="📊" onVoltar={onVoltar} />
+      <CabecalhoTela titulo={TEXTOS.estatisticas} icone={<IconeInicio nome="grafico" />} onVoltar={onVoltar} />
 
       {linhas.length === 0 ? (
         <p className="vazio">{TEXTOS.semEstatisticas}</p>
@@ -41,8 +42,8 @@ export function Estatisticas({ tituloDe, onVoltar }: { tituloDe: (quizId: string
               <span className="rotulo">{TEXTOS.mediaPrecisao}</span>
             </div>
             <div className="cartao-numero">
-              <span className="numero">{ok.size}</span>
-              <span className="rotulo">{TEXTOS.conquistasDe(ok.size, CONQUISTAS.length)}</span>
+              <span className="numero">{ok.size}/{CONQUISTAS.length}</span>
+              <span className="rotulo">{TEXTOS.conquistas}</span>
             </div>
           </div>
 

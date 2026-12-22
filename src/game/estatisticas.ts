@@ -66,8 +66,10 @@ export function conquistas(stats: Estatisticas, diarioDias: string[]): Set<Conqu
   const entradas = Object.entries(stats)
   const todas = Object.values(stats)
   const ok = new Set<Conquista>()
-  const jogados = new Set(entradas.filter(([, e]) => e.partidas > 0).map(([k]) => k.split(':')[0]))
-  const completos = new Set(entradas.filter(([, e]) => e.completas > 0).map(([k]) => k.split(':')[0]))
+  // A chave é "quiz:modo", e o próprio quiz pode ter dois-pontos ("dom:estados:BR"): só o modo sai.
+  const quizDe = (k: string) => k.slice(0, k.lastIndexOf(':'))
+  const jogados = new Set(entradas.filter(([, e]) => e.partidas > 0).map(([k]) => quizDe(k)))
+  const completos = new Set(entradas.filter(([, e]) => e.completas > 0).map(([k]) => quizDe(k)))
   if (todas.some((e) => e.partidas > 0)) ok.add('primeira-partida')
   if (todas.some((e) => e.perfeitas > 0)) ok.add('perfeito')
   if (todas.some((e) => e.completas > 0 && precisao(e) >= 0.9)) ok.add('precisao-90')

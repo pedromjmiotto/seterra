@@ -784,7 +784,11 @@ input.chave:checked {
 .ajuste-arquivo {
   position: absolute;
   width: 1px;
+  min-width: 0;
   height: 1px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
   opacity: 0;
 }
 

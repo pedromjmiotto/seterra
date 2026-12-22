@@ -245,11 +245,10 @@ export const ha = {
   idioma: 'Harshe',
   estatisticas: 'Ƙididdiga',
   semEstatisticas: 'Ba a rubuta wasa ba tukuna.',
-  partidas: (n: number) => `Wasanni ${n}`,
+  partidas: (n: number) => (n === 1 ? 'Wasa 1' : `Wasanni ${n}`),
   partidasTotal: 'Wasanni',
   mediaPrecisao: 'Matsakaicin daidaito',
   seusQuizzes: 'Tambayoyinka',
-  conquistasDe: (n: number, t: number) => `${n} cikin ${t}`,
   precisao: 'daidaito',
   conquistas: 'Nasarori',
   conquistasNomes: {

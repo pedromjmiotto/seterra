@@ -249,7 +249,6 @@ export const id = {
   partidasTotal: 'Permainan',
   mediaPrecisao: 'Rata-rata akurasi',
   seusQuizzes: 'Kuis Anda',
-  conquistasDe: (n: number, t: number) => `${n} dari ${t}`,
   precisao: 'akurasi',
   conquistas: 'Pencapaian',
   conquistasNomes: {

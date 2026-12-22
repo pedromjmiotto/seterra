@@ -19,6 +19,7 @@ import NOMES_MOEDAS_JSON from '../data/nomesMoedas.json'
 import DISPUTAS from '../data/disputas.json'
 import SIMBOLOS_JSON from '../data/simbolosPaises.json'
 import { useEsc } from '../components/useEsc'
+import { IconeInicio } from '../components/IconesInicio'
 import { APELIDOS_EUA } from '../data/siglasEua'
 import { useVoltaAndroid, useVoltaNivel } from '../components/voltaAndroid'
 import { GeoMap, type EstadoRegiao } from '../components/GeoMap'
@@ -466,7 +467,7 @@ export function Estudo({ paises, onVoltar }: EstudoProps) {
 
   return (
     <section className="estudo">
-      <CabecalhoTela titulo={TEXTOS.modoEstudoTitulo} icone="📚" onVoltar={onVoltar} />
+      <CabecalhoTela titulo={TEXTOS.modoEstudoTitulo} icone={<IconeInicio nome="estudo" />} onVoltar={onVoltar} />
       <div className="lista-botoes grade-inicio">
         {CONTINENTES_ESTUDO.map((cont) => (
           <CartaoEstudo

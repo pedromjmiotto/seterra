@@ -554,3 +554,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Desafio diário mostra os erros logo depois de jogar. Revisão de cidades com seta de voltar, voltar do Android e nomes em inglês aceitos.
 - Pesquisa acha quizzes por apelidos e pelo nome do país em inglês ("EUA", "Germany").
 - Pesquisa acha o país pelo nome de um estado ("Califórnia", "Baviera"). Países de uma região só saíram dos quizzes de estados da Pesquisa.
+- Conquistas "Explorador" e "Colecionador" contam cada quiz de país como um quiz diferente. Singular e plural de "partida" corrigidos nas Estatísticas.

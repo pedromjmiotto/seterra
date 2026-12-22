@@ -249,7 +249,6 @@ export const uz = {
   partidasTotal: 'O‘yinlar',
   mediaPrecisao: 'O‘rtacha aniqlik',
   seusQuizzes: 'Viktorinalaringiz',
-  conquistasDe: (n: number, t: number) => `${t} tadan ${n}`,
   precisao: 'aniqlik',
   conquistas: 'Yutuqlar',
   conquistasNomes: {

@@ -257,11 +257,10 @@ export const nl = {
   idioma: 'Taal',
   estatisticas: 'Statistieken',
   semEstatisticas: 'Nog geen partijen geregistreerd.',
-  partidas: (n: number) => `${n} partijen`,
+  partidas: (n: number) => (n === 1 ? '1 partij' : `${n} partijen`),
   partidasTotal: 'Partijen',
   mediaPrecisao: 'Gemiddelde nauwkeurigheid',
   seusQuizzes: 'Je quizzen',
-  conquistasDe: (n: number, t: number) => `${n} van ${t}`,
   precisao: 'nauwkeurigheid',
   conquistas: 'Prestaties',
   conquistasNomes: {

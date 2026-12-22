@@ -245,11 +245,10 @@ export const ro = {
   idioma: 'Limba',
   estatisticas: 'Statistici',
   semEstatisticas: 'Nu există încă partide înregistrate.',
-  partidas: (n: number) => `${n} partide`,
+  partidas: (n: number) => (n === 1 ? '1 partidă' : n % 100 >= 1 && n % 100 <= 19 ? `${n} partide` : `${n} de partide`),
   partidasTotal: 'Partide',
   mediaPrecisao: 'Precizie medie',
   seusQuizzes: 'Quizurile tale',
-  conquistasDe: (n: number, t: number) => `${n} din ${t}`,
   precisao: 'precizie',
   conquistas: 'Realizări',
   conquistasNomes: {

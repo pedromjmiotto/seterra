@@ -1103,3 +1103,15 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/App.tsx`, `src/data/nomesEstadosAmerica.ts`, `src/game/dominio.ts`, `src/data/estadosPorPais.test.ts`.
 - **Verificação:** no navegador, em tamanho de celular, busquei seis lugares e abri o quiz dos Estados Unidos a partir de "california". Um teste novo confere a busca e que todo país com estados é reconhecido. Todas as etapas do `npm run check` passaram (326 testes). Não abri a tela de estatísticas.
 - **Commit:** "Pesquisa pelo nome de um estado".
+
+### Rodada 128 — Contagem das conquistas e ajustes nas Estatísticas
+- **O que mudou:**
+  - As conquistas "Jogue 3 quizzes diferentes" e "Complete 5 quizzes diferentes" agora contam certo. Quem já tinha jogado o bastante ganha a conquista ao abrir a tela.
+  - "1 partidas" virou "1 partida", com o singular e o plural certos também nos outros idiomas que fazem essa diferença.
+  - O terceiro quadro do resumo dizia "6 / 6 de 12", sem explicar o quê. Agora diz "6/12 Conquistas".
+  - A tela de Configurações não desliza mais para o lado no celular.
+  - Os ícones do cabeçalho das Estatísticas e do Modo estudo são os do próprio jogo, no lugar de emojis.
+- **Por quê:** o jogo contava todos os quizzes de estados, capitais e cidades como um quiz só, e os quizzes por grupo de países como outro.
+- **Arquivos:** `src/game/estatisticas.ts` e o teste dele, `src/estatisticas/Estatisticas.tsx`, `src/estudo/Estudo.tsx`, `src/index.css`, os 19 arquivos de idioma em `src/i18n/`.
+- **Verificação:** um teste novo confere a contagem. No navegador, em tamanho de celular, abri as Estatísticas com dados de teste e depois devolvi os dados salvos. Conferi também os nomes do Sudão do Sul, da Palestina e de Mônaco, corrigidos na rodada 127. A largura de Configurações foi medida: 375 px numa tela de 375. Todas as etapas do `npm run check` passaram (327 testes). Só vi os textos em português; as formas novas em outros idiomas pedem revisão de falantes nativos.
+- **Commit:** "Contagem das conquistas e ajustes nas Estatísticas".

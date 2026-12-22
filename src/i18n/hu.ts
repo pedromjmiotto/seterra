@@ -249,7 +249,6 @@ export const hu = {
   partidasTotal: 'Játszmák',
   mediaPrecisao: 'Átlagos pontosság',
   seusQuizzes: 'Kvízeid',
-  conquistasDe: (n: number, t: number) => `${n} / ${t}`,
   precisao: 'pontosság',
   conquistas: 'Eredmények',
   conquistasNomes: {

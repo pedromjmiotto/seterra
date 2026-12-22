@@ -245,11 +245,10 @@ export const cs = {
   idioma: 'Jazyk',
   estatisticas: 'Statistiky',
   semEstatisticas: 'Zatím nejsou zaznamenány žádné partie.',
-  partidas: (n: number) => `${n} partií`,
+  partidas: (n: number) => (n >= 1 && n <= 4 ? `${n} partie` : `${n} partií`),
   partidasTotal: 'Partie',
   mediaPrecisao: 'Průměrná přesnost',
   seusQuizzes: 'Vaše kvízy',
-  conquistasDe: (n: number, t: number) => `${n} z ${t}`,
   precisao: 'přesnost',
   conquistas: 'Úspěchy',
   conquistasNomes: {

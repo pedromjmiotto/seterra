@@ -41,6 +41,15 @@ describe('conquistas', () => {
     expect(c.has('diario')).toBe(true)
   })
 
+  it('conta como diferentes os quizzes de países diferentes, e clicar e digitar como o mesmo', () => {
+    const joga = (...chaves: [string, string][]) => conquistas(chaves.reduce((s, [q, m]) => atualizar(s, q, m, base(90_000, 5, 10)), {} as Estatisticas), [])
+    const tres = joga(['dom:estados:BR', 'clicar'], ['dom:estados:US', 'clicar'], ['grupo:sul-caribe', 'clicar'])
+    expect(tres.has('explorador')).toBe(true)
+    expect(tres.has('colecionador')).toBe(false)
+    expect(joga(['dom:estados:BR', 'clicar'], ['dom:estados:BR', 'digitar'], ['mundo', 'clicar']).has('explorador')).toBe(false)
+    expect(joga(...['BR', 'US', 'FR', 'IT', 'JP'].map((p): [string, string] => [`dom:estados:${p}`, 'clicar'])).has('colecionador')).toBe(true)
+  })
+
   it('partida incompleta não conta para precisão nem tempo', () => {
     const c = conquistas(atualizar({}, 'q', 'clicar', base(1_000, 10, 10, false)), [])
     expect(c.has('um-minuto')).toBe(false)

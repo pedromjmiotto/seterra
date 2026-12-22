@@ -245,11 +245,10 @@ export const sw = {
   idioma: 'Lugha',
   estatisticas: 'Takwimu',
   semEstatisticas: 'Bado hakuna michezo iliyorekodiwa.',
-  partidas: (n: number) => `Michezo ${n}`,
+  partidas: (n: number) => (n === 1 ? 'Mchezo 1' : `Michezo ${n}`),
   partidasTotal: 'Michezo',
   mediaPrecisao: 'Wastani wa usahihi',
   seusQuizzes: 'Majaribio yako',
-  conquistasDe: (n: number, t: number) => `${n} kati ya ${t}`,
   precisao: 'usahihi',
   conquistas: 'Mafanikio',
   conquistasNomes: {

@@ -245,11 +245,10 @@ export const pl = {
   idioma: 'Język',
   estatisticas: 'Statystyki',
   semEstatisticas: 'Nie zapisano jeszcze żadnych partii.',
-  partidas: (n: number) => `${n} partii`,
+  partidas: (n: number) => (n === 1 ? '1 partia' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? `${n} partie` : `${n} partii`),
   partidasTotal: 'Partie',
   mediaPrecisao: 'Średnia celność',
   seusQuizzes: 'Twoje quizy',
-  conquistasDe: (n: number, t: number) => `${n} z ${t}`,
   precisao: 'celność',
   conquistas: 'Osiągnięcia',
   conquistasNomes: {
