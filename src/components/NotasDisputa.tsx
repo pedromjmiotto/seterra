@@ -8,11 +8,11 @@ export function campoDisputa(d: object, campo: 'nome' | 'nota'): string {
   return v[campo + sufixo] ?? v[campo + 'En'] ?? v[campo]
 }
 
-// Notas dos territórios em disputa em que o país aparece, no idioma atual.
-export function NotasDisputa({ alpha2 }: { alpha2: string }) {
+// Notas dos territórios em disputa em que algum dos países aparece, no idioma atual.
+export function NotasDisputa({ paises }: { paises: string[] }) {
   return (
     <>
-      {DISPUTAS.filter((d) => d.paises.includes(alpha2)).map((d) => (
+      {DISPUTAS.filter((d) => d.paises.some((a) => paises.includes(a))).map((d) => (
         <p key={d.nome} className="ficha-disputa">
           <strong>{campoDisputa(d, 'nome')}.</strong> {campoDisputa(d, 'nota')}
         </p>

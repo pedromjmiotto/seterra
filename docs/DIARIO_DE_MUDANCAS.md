@@ -685,3 +685,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/dominio/DominioAmerica.tsx`, `src/game/dominio.ts`, `src/game/dominio.test.ts`, `src/i18n/*.ts`.
 - **Verificação:** todas as etapas do `npm run check` passaram (58 arquivos, 299 testes). Vi a tela do Tirol no celular e li o texto das de Viena e Vorarlberg. Não abri um estado com menos de 50 cidades.
 - **Commit:** "Tela de cidades sem as frases que confundiam".
+
+### Rodada 83 — Notas de disputa em "Mais quizzes"
+- **O que mudou:** depois de responder sobre um país com território disputado, a nota explicativa agora aparece também em "Mais quizzes": nas perguntas de escolha, na ordem de população e nos mapas de membros e vizinhos (embaixo do mapa).
+- **Por quê:** a regra do projeto pede a nota depois de cada pergunta sobre esses países, e ela só existia nas Perguntas de bandeiras, capitais e países.
+- **Como funciona:** cada pergunta informa de que países trata. Quando há dois países (qual é maior, quem faz fronteira), valem os dois, sem repetir a mesma nota.
+- **Ainda falta:** nos quizzes principais de clicar e digitar no mapa, a nota não aparece. Também não aparece em "Rota entre países" nem nas bandeiras de estados.
+- **Arquivos:** `src/extras/Extras.tsx`, `src/components/NotasDisputa.tsx`, `src/perguntas/Perguntas.tsx`, `src/extras/disputas.test.ts` (novo).
+- **Verificação:** todas as etapas do `npm run check` passaram (59 arquivos, 300 testes). O teste novo pegou três casos que eu tinha deixado passar (Ucrânia, Sudão do Sul e Irã). Vi no celular a Índia e a Rússia no mapa de vizinhos da China e a Malásia em "Países sem saída para o mar".
+- **Commit:** "Notas de território disputado em Mais quizzes".

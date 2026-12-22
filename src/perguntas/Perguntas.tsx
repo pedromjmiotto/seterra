@@ -64,7 +64,7 @@ function PerguntaEscolha({ p, forma, onResposta, onProxima }: { p: Pergunta & { 
       {respondeu && (
         <>
           <p className={`perg-msg ${escolhido === certo ? 'certo' : 'errado'}`}>{escolhido === certo ? `✓ ${TEXTOS.certo}` : `✗ ${TEXTOS.errado} ${TEXTOS.resposta(p.tipo === 'pais-capital' ? nomesCapitais(p.alvo).join(', ') : nomeP(p.alvo))}`}</p>
-          <NotasDisputa alpha2={certo} />
+          <NotasDisputa paises={[certo]} />
           <button type="button" onClick={onProxima}>
             {TEXTOS.proxima}
           </button>
@@ -120,7 +120,7 @@ function PerguntaDigitar({ p, forma, onResposta, onProxima }: { p: Pergunta; for
         <>
           <p className={`perg-msg ${concluido(estado) ? 'certo' : 'errado'}`}>{concluido(estado) ? `✓ ${errou ? TEXTOS.certoSemPonto : TEXTOS.certo}` : `✗ ${TEXTOS.errado} ${TEXTOS.resposta(resposta)}`}</p>
           {estado.desistiu && faltantes(estado).length > 0 && <p>{TEXTOS.faltantes}: {resposta}</p>}
-          <NotasDisputa alpha2={alvo.alpha2} />
+          <NotasDisputa paises={[alvo.alpha2]} />
           <button type="button" onClick={onProxima}>
             {TEXTOS.proxima}
           </button>

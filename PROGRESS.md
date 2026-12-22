@@ -507,3 +507,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Mapas de estados e de cidades abrem ajustados ao próprio país ou estado (antes, de polo a polo: a Áustria abria na África).
 - No mapa do quiz, nome comprido, botões de zoom, mini-mapa e barra do topo não se cobrem mais.
 - Tela de escolher quantas cidades: saíram duas frases que confundiam; os botões já dizem quantas cidades cada quiz usa.
+- Notas de território disputado também em "Mais quizzes" (perguntas de escolha, ordem de população, membros e vizinhos no mapa). Faltam os quizzes principais de clicar e digitar no mapa.
