@@ -132,6 +132,7 @@ export const cs = {
       dois: (n: string) => `Má ${n} dva úřední jazyky?`,
       tres: (n: string) => `Má ${n} více než tři úřední jazyky?`,
       religiao: (n: string) => `Jaké je převládající náboženství v ${n}? (2010)`,
+      religioes: { Christians: 'Křesťanství', Muslims: 'Islám', Buddhists: 'Buddhismus', Hindus: 'Hinduismus', Jews: 'Judaismus', 'Folk Religions': 'Lidová náboženství', Unaffiliated: 'Bez vyznání' },
       sim: 'Ano',
       nao: 'Ne',
       org: { ue: 'Evropská unie', mercosul: 'Mercosur', opep: 'OPEC' },

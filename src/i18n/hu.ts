@@ -132,6 +132,7 @@ export const hu = {
       dois: (n: string) => `${n} rendelkezik két hivatalos nyelvvel?`,
       tres: (n: string) => `${n} rendelkezik három hivatalos nyelvnél többel?`,
       religiao: (n: string) => `Mi a többségi vallás ${n} területén? (2010)`,
+      religioes: { Christians: 'Kereszténység', Muslims: 'Iszlám', Buddhists: 'Buddhizmus', Hindus: 'Hinduizmus', Jews: 'Judaizmus', 'Folk Religions': 'Népi vallások', Unaffiliated: 'Vallás nélküli' },
       sim: 'Igen',
       nao: 'Nem',
       org: { ue: 'Európai Unió', mercosul: 'Mercosur', opep: 'OPEC' },

@@ -132,6 +132,7 @@ export const nl = {
       dois: (n: string) => `Heeft ${n} twee officiële talen?`,
       tres: (n: string) => `Heeft ${n} meer dan drie officiële talen?`,
       religiao: (n: string) => `Wat is de meerderheidsreligie van ${n}? (2010)`,
+      religioes: { Christians: 'Christendom', Muslims: 'Islam', Buddhists: 'Boeddhisme', Hindus: 'Hindoeïsme', Jews: 'Jodendom', 'Folk Religions': 'Volksreligies', Unaffiliated: 'Geen religie' },
       sim: 'Ja',
       nao: 'Nee',
       org: { ue: 'Europese Unie', mercosul: 'Mercosur', opep: 'OPEC' },

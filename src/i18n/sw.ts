@@ -132,6 +132,7 @@ export const sw = {
       dois: (n: string) => `Je, ${n} ina lugha mbili rasmi?`,
       tres: (n: string) => `Je, ${n} ina lugha zaidi ya tatu rasmi?`,
       religiao: (n: string) => `Dini kuu nchini ${n} ni ipi? (2010)`,
+      religioes: { Christians: 'Ukristo', Muslims: 'Uislamu', Buddhists: 'Ubuddha', Hindus: 'Uhindu', Jews: 'Uyahudi', 'Folk Religions': 'Dini za jadi', Unaffiliated: 'Bila dini' },
       sim: 'Ndiyo',
       nao: 'Hapana',
       org: { ue: 'Umoja wa Ulaya', mercosul: 'Mercosur', opep: 'OPEC' },

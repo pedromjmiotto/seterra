@@ -132,6 +132,7 @@ export const de = {
       dois: (n: string) => `Hat ${n} zwei Amtssprachen?`,
       tres: (n: string) => `Hat ${n} mehr als drei Amtssprachen?`,
       religiao: (n: string) => `Was ist die Mehrheitsreligion in ${n}? (2010)`,
+      religioes: { Christians: 'Christentum', Muslims: 'Islam', Buddhists: 'Buddhismus', Hindus: 'Hinduismus', Jews: 'Judentum', 'Folk Religions': 'Volksreligionen', Unaffiliated: 'Keine Religion' },
       sim: 'Ja',
       nao: 'Nein',
       org: { ue: 'Europäische Union', mercosul: 'Mercosur', opep: 'OPEC' },

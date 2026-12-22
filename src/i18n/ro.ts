@@ -132,6 +132,7 @@ export const ro = {
       dois: (n: string) => `${n} are două limbi oficiale?`,
       tres: (n: string) => `${n} are mai mult de trei limbi oficiale?`,
       religiao: (n: string) => `Care este religia majoritară din ${n}? (2010)`,
+      religioes: { Christians: 'Creștinism', Muslims: 'Islam', Buddhists: 'Budism', Hindus: 'Hinduism', Jews: 'Iudaism', 'Folk Religions': 'Religii populare', Unaffiliated: 'Fără religie' },
       sim: 'Da',
       nao: 'Nu',
       org: { ue: 'Uniunea Europeană', mercosul: 'Mercosur', opep: 'OPEC' },

@@ -132,6 +132,7 @@ export const ha = {
       dois: (n: string) => `Shin ${n} tana da harsuna biyu na hukuma?`,
       tres: (n: string) => `Shin ${n} tana da harsuna sama da uku na hukuma?`,
       religiao: (n: string) => `Menene addini mafi yawa a ${n}? (2010)`,
+      religioes: { Christians: 'Kiristanci', Muslims: 'Musulunci', Buddhists: 'Addinin Buddha', Hindus: 'Addinin Hindu', Jews: 'Yahudanci', 'Folk Religions': 'Addinan gargajiya', Unaffiliated: 'Ba addini' },
       sim: 'Eh',
       nao: 'A’a',
       org: { ue: 'Tarayyar Turai', mercosul: 'Mercosur', opep: 'OPEC' },

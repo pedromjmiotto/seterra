@@ -503,3 +503,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/extras/governo.ts` e `governo.test.ts` (novos), `src/extras/Extras.tsx`, `src/i18n/*.ts` (19), `DATA_SOURCES.md`, `PROGRESS.md`.
 - **Verificação:** todas as etapas do `npm run check` passaram (48 arquivos, 271 testes). Vi na tela em português, em tamanho de celular.
 - **Commit:** "Forma de governo: cinco categorias que se excluem, traduzidas".
+
+### Rodada 64 — Quiz de religião traduzido e equilibrado
+- **Tradução:** as respostas ("Cristãos", "Muçulmanos"...) apareciam em português em todos os idiomas. Agora as 7 estão nos 19 idiomas e usam o nome da religião ("Cristianismo", "Islamismo"), que combina melhor com a pergunta. Escritas por mim; precisam de revisão nativa, principalmente hauçá, iorubá e suaíli.
+- **Equilíbrio:** cerca de dois terços dos países têm maioria cristã, então chutar sempre a mesma resposta quase bastava. Agora cada rodada tem 4 países de maioria cristã, 3 de maioria muçulmana e 3 de outras.
+- **Limite:** só 19 registros da fonte são de outras religiões ou sem religião, então esses 3 se repetem mais de uma rodada para outra.
+- **Arquivos:** `src/extras/Extras.tsx`, `src/extras/religiao.test.ts` (novo), `src/i18n/*.ts` (19), `PROGRESS.md`.
+- **Verificação:** todas as etapas do `npm run check` passaram (49 arquivos, 273 testes). Não vi na tela.
+- **Levantamento:** comparei as opções de todos os quizzes em português, inglês e alemão. Ainda ficam em português ou em grafia única: montanha mais alta, pico do continente, prato típico, animal símbolo, esportes, instrumentos, danças, moedas antigas, nomes antigos, países que mudaram de nome, fronteiras que mudaram, lagos, golfos e várias ilhas.
+- **Commit:** "Religião: respostas traduzidas e rodada equilibrada".

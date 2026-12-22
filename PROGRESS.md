@@ -488,3 +488,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Quizzes de ferrovias, canais, estreitos, pontos famosos e patrimônio: opções erradas do mesmo continente, sem outro país por onde o lugar também passa (campo `tambem` em `lote3.json`).
 - Montanha mais alta: um pico por país e opções do mesmo continente. Vulcões de mesmo nome e lugares de Israel/Palestina sem segunda resposta discutível.
 - Quiz "Forma de governo" refeito: cinco respostas que se excluem, traduzidas nos 19 idiomas, 92 países. Antes havia várias respostas certas e valores como "apartheid" e "império".
+- Quiz de religião: respostas traduzidas nos 19 idiomas e rodada equilibrada (4 de maioria cristã, 3 muçulmana, 3 de outras).

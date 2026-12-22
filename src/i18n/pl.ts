@@ -132,6 +132,7 @@ export const pl = {
       dois: (n: string) => `Czy ${n} ma dwa języki urzędowe?`,
       tres: (n: string) => `Czy ${n} ma więcej niż trzy języki urzędowe?`,
       religiao: (n: string) => `Jaka jest religia większościowa w ${n}? (2010)`,
+      religioes: { Christians: 'Chrześcijaństwo', Muslims: 'Islam', Buddhists: 'Buddyzm', Hindus: 'Hinduizm', Jews: 'Judaizm', 'Folk Religions': 'Religie ludowe', Unaffiliated: 'Bez wyznania' },
       sim: 'Tak',
       nao: 'Nie',
       org: { ue: 'Unia Europejska', mercosul: 'Mercosur', opep: 'OPEC' },

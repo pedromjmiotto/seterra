@@ -132,6 +132,7 @@ export const az = {
       dois: (n: string) => `${n} ölkəsinin iki rəsmi dili var?`,
       tres: (n: string) => `${n} ölkəsinin üçdən çox rəsmi dili var?`,
       religiao: (n: string) => `${n} ölkəsində əksəriyyət dini hansıdır? (2010)`,
+      religioes: { Christians: 'Xristianlıq', Muslims: 'İslam', Buddhists: 'Buddizm', Hindus: 'Hinduizm', Jews: 'İudaizm', 'Folk Religions': 'Xalq dinləri', Unaffiliated: 'Dinsiz' },
       sim: 'Bəli',
       nao: 'Xeyr',
       org: { ue: 'Avropa Birliyi', mercosul: 'Mercosur', opep: 'OPEC' },

@@ -132,6 +132,7 @@ export const fil = {
       dois: (n: string) => `May dalawang opisyal na wika ba ang ${n}?`,
       tres: (n: string) => `May higit sa tatlong opisyal na wika ba ang ${n}?`,
       religiao: (n: string) => `Ano ang pangunahing relihiyon sa ${n}? (2010)`,
+      religioes: { Christians: 'Kristiyanismo', Muslims: 'Islam', Buddhists: 'Budismo', Hindus: 'Hinduismo', Jews: 'Hudaismo', 'Folk Religions': 'Mga katutubong relihiyon', Unaffiliated: 'Walang relihiyon' },
       sim: 'Oo',
       nao: 'Hindi',
       org: { ue: 'European Union', mercosul: 'Mercosur', opep: 'OPEC' },

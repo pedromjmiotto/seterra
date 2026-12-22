@@ -132,6 +132,7 @@ export const uz = {
       dois: (n: string) => `${n} da ikkita rasmiy til bormi?`,
       tres: (n: string) => `${n} da uchtadan ortiq rasmiy til bormi?`,
       religiao: (n: string) => `${n} da asosiy din qaysi? (2010)`,
+      religioes: { Christians: 'Xristianlik', Muslims: 'Islom', Buddhists: 'Buddizm', Hindus: 'Hinduizm', Jews: 'Yahudiylik', 'Folk Religions': 'Xalq dinlari', Unaffiliated: 'Dinsiz' },
       sim: 'Ha',
       nao: 'Yo‘q',
       org: { ue: 'Yevropa Ittifoqi', mercosul: 'Mercosur', opep: 'OPEC' },

@@ -132,6 +132,7 @@ export const en: Textos = {
       dois: (n: string) => `Does ${n} have two official languages?`,
       tres: (n: string) => `Does ${n} have more than three official languages?`,
       religiao: (n: string) => `What is the majority religion of ${n}? (2010)`,
+      religioes: { Christians: 'Christianity', Muslims: 'Islam', Buddhists: 'Buddhism', Hindus: 'Hinduism', Jews: 'Judaism', 'Folk Religions': 'Folk religions', Unaffiliated: 'No religion' },
       sim: "Yes",
       nao: "No",
       org: {"ue":"European Union","mercosul":"Mercosur","opep":"OPEC"},

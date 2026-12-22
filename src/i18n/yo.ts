@@ -132,6 +132,7 @@ export const yo = {
       dois: (n: string) => `Ṣé ${n} ní èdè osise méjì?`,
       tres: (n: string) => `Ṣé ${n} ní èdè osise ju mẹ́ta lọ?`,
       religiao: (n: string) => `Kí ni ẹ̀sìn tó pọ̀ jù ní ${n}? (2010)`,
+      religioes: { Christians: 'Ẹ̀sìn Kristi', Muslims: 'Ẹ̀sìn Ìsìláàmù', Buddhists: 'Ẹ̀sìn Búdà', Hindus: 'Ẹ̀sìn Híńdù', Jews: 'Ẹ̀sìn Júù', 'Folk Religions': 'Ẹ̀sìn ìbílẹ̀', Unaffiliated: 'Láìsí ẹ̀sìn' },
       sim: 'Bẹ́ẹ̀ ni',
       nao: 'Rárá',
       org: { ue: 'Àjọ Yúróòpù', mercosul: 'Mercosur', opep: 'OPEC' },

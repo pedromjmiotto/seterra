@@ -132,6 +132,7 @@ export const id = {
       dois: (n: string) => `Apakah ${n} memiliki dua bahasa resmi?`,
       tres: (n: string) => `Apakah ${n} memiliki lebih dari tiga bahasa resmi?`,
       religiao: (n: string) => `Apa agama mayoritas di ${n}? (2010)`,
+      religioes: { Christians: 'Kekristenan', Muslims: 'Islam', Buddhists: 'Buddhisme', Hindus: 'Hinduisme', Jews: 'Yudaisme', 'Folk Religions': 'Agama rakyat', Unaffiliated: 'Tanpa agama' },
       sim: 'Ya',
       nao: 'Tidak',
       org: { ue: 'Uni Eropa', mercosul: 'Mercosur', opep: 'OPEC' },

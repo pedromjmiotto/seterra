@@ -324,8 +324,15 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
     })
   }
   if (tipo === 'religiao') {
-    const todas = [...new Set(RELIGIAO.map((r) => r.pt))].map((r) => ({ id: r, rotulo: r }))
-    return embaralhar(RELIGIAO.filter((r) => POR_CODIGO.has(r.cca2))).slice(0, RODADA).map((r) => ({ texto: T.quizPaises.religiao(nome(r.cca2)), opcoes: quatro({ id: r.pt, rotulo: r.pt }, todas), certo: r.pt }))
+    const rotulos: Record<string, string> = T.quizPaises.religioes
+    const opcao = (c: string) => ({ id: c, rotulo: rotulos[c] })
+    const todas = [...new Set(RELIGIAO.map((r) => r.categoria))].map(opcao)
+    // Dois terços dos países são cristãos: com teto por religião, chutar sempre a mesma não basta.
+    const teto: Record<string, number> = { Christians: 4, Muslims: 3 }
+    const usados: Record<string, number> = {}
+    const sorteados = embaralhar(RELIGIAO.filter((r) => POR_CODIGO.has(r.cca2))).filter((r) => (usados[r.categoria] = (usados[r.categoria] ?? 0) + 1) <= (teto[r.categoria] ?? RODADA))
+    const outras = sorteados.filter((r) => !(r.categoria in teto)).slice(0, RODADA - 7)
+    return embaralhar([...sorteados.filter((r) => r.categoria in teto), ...outras]).map((r) => ({ texto: T.quizPaises.religiao(nome(r.cca2)), opcoes: quatro(opcao(r.categoria), todas), certo: r.categoria }))
   }
   if (tipo === 'semSaida') return simOuNao(validosQP, (p) => p.semSaida, (p) => Q.semSaida(nome(p.cca2)))
   if (tipo === 'vulcoes' || tipo === 'vulcoesAtivos') {

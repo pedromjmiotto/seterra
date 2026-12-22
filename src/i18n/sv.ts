@@ -132,6 +132,7 @@ export const sv = {
       dois: (n: string) => `Har ${n} två officiella språk?`,
       tres: (n: string) => `Har ${n} fler än tre officiella språk?`,
       religiao: (n: string) => `Vilken är den största religionen i ${n}? (2010)`,
+      religioes: { Christians: 'Kristendom', Muslims: 'Islam', Buddhists: 'Buddhism', Hindus: 'Hinduism', Jews: 'Judendom', 'Folk Religions': 'Folkreligioner', Unaffiliated: 'Ingen religion' },
       sim: 'Ja',
       nao: 'Nej',
       org: { ue: 'Europeiska unionen', mercosul: 'Mercosur', opep: 'OPEC' },
