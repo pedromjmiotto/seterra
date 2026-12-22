@@ -10,6 +10,8 @@ const marinhas = ler('ne_50m_geography_marine_polys')
 const reg = (f) => f.properties.FEATURECLA
 // Duas casas decimais (~1 km): o mini mapa não precisa de mais, e o arquivo fica pequeno.
 const arredonda = (g) => JSON.parse(JSON.stringify(g), (k, v) => (typeof v === 'number' ? +v.toFixed(2) : v))
+// O arredondamento pode virar um pedaço minúsculo do avesso, e aí o mapa pinta o mundo inteiro: esse pedaço sai.
+const semAvesso = (g) => (g.type === 'MultiPolygon' ? { ...g, coordinates: g.coordinates.filter((c) => geoArea({ type: 'Polygon', coordinates: c }) < 2 * Math.PI) } : g)
 const lim = (s) => { const n = s.replace(/\s+/g, ' ').trim(); return /^d[aeo]s? /.test(n) ? n : n && n[0].toUpperCase() + n.slice(1) }
 // O campo é NAME_PT nas regiões e name_pt nos lagos e mares. Sem nome no idioma, o app usa o inglês; por isso os outros só entram se diferem dele.
 // O indonésio fica em nomeId: o código do idioma (id) é também o identificador do lugar.
@@ -19,7 +21,7 @@ const nomes = (p, base) => {
   const outros = ['FR', 'DE', 'IT', 'NL', 'PL', 'SV', 'HU', 'ID'].filter((l) => p[`NAME_${l}`] || p[`name_${l.toLowerCase()}`]).map((l) => [l === 'ID' ? 'nomeId' : l.toLowerCase(), n(l)])
   return { pt: n('PT'), en, es: n('ES'), ...Object.fromEntries(outros.filter(([, v]) => v !== en)) }
 }
-const item = (id, f, base) => ({ id, ...nomes(f.properties, base), geometry: arredonda(f.geometry) })
+const item = (id, f, base) => ({ id, ...nomes(f.properties, base), geometry: semAvesso(arredonda(f.geometry)) })
 const ilhas = (sub) => regioes.filter((f) => /Island/.test(reg(f)) && reg(f) !== 'Island group' && sub.test(f.properties.SUBREGION ?? ''))
 
 // A fonte chama de "arquipélago malaio" as ilhas da Indonésia e as das Filipinas: ficam as que têm terra da Indonésia.

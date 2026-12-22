@@ -560,3 +560,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Quizzes de vulcões: Rússia e França voltaram a aparecer, saíram os vulcões de fronteira e os de nome técnico, e cada rodada tem no máximo dois por país.
 - Quiz de religião majoritária com 15 países que faltavam (França, Reino Unido, Rússia, Turquia...) e sem os 9 em que nenhuma religião passa de 50%.
 - "Montanhas" e "Cordilheiras" viraram "Principais cordilheiras" e "Cordilheiras (todas)", lado a lado no menu, nos 19 idiomas.
+- Quizzes de lugares (rios, desertos, cordilheiras, mares...): opções erradas próximas do lugar perguntado, sem nenhum que contenha o certo, e contorno corrigido de Montes Chugach e Grande Deserto de Vitória.

@@ -1165,3 +1165,13 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/i18n/*.ts` (19 idiomas), `src/extras/Extras.tsx`.
 - **Verificação:** o menu e o quiz "Principais cordilheiras" foram abertos no navegador em 360 px, em português. Todas as etapas do `npm run check` passaram (332 testes). Os nomes nos outros idiomas não foram vistos na tela e pedem revisão de falantes nativos.
 - **Commit:** "Principais cordilheiras e Cordilheiras (todas)".
+
+### Rodada 134 — Opções dos quizzes de lugares e dois contornos do avesso
+- **O que mudou:**
+  - Nos quizzes de rios, desertos, cordilheiras, mares, lagos, penínsulas, golfos e ilhas, as opções erradas agora são sorteadas entre os 12 lugares mais próximos do que se pergunta. Antes vinham do mundo inteiro.
+  - Um lugar que contém o certo, ou que se cruza com ele, não aparece mais como opção errada. Antes, a pergunta do Grande Erg Oriental podia trazer "Deserto do Sara", e a da Cordilheira Branca podia trazer "Andes".
+  - O Grande Deserto de Vitória e os Montes Chugach aparecem no lugar certo. O contorno deles estava do avesso, o que faz o mapa destacar o mundo inteiro.
+- **Por quê:** com opções de outros continentes, bastava olhar a região do mapa e descartar. E quem respondia "Andes" para uma parte dos Andes era marcado como errado sem merecer.
+- **Arquivos:** `src/extras/Extras.tsx`, `scripts/dados/build-lugares.mjs`, `src/data/lugares.json`, `src/data/fisica.json`, `src/extras/rodadas.test.ts`.
+- **Verificação:** o script foi rodado de novo, e só esses contornos mudaram. Um teste novo confere os contornos de todos os lugares de `lugares.json` e `fisica.json` e os dois exemplos acima. O quiz de Desertos foi jogado no navegador em tela de celular, até aparecer o Grande Deserto de Vitória. Os outros quizzes de lugares não foram abertos. Todas as etapas do `npm run check` passaram (333 testes).
+- **Commit:** "Opções dos quizzes de lugares e contornos do avesso".

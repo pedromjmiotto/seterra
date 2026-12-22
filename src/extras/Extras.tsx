@@ -1,5 +1,5 @@
 import { maiorParte } from '../components/mapaGeometria'
-import { geoCentroid, geoDistance, geoEqualEarth, geoMercator, geoPath } from 'd3-geo'
+import { geoBounds, geoCentroid, geoDistance, geoEqualEarth, geoMercator, geoPath } from 'd3-geo'
 import { useState } from 'react'
 import { useVoltaNivel } from '../components/voltaAndroid'
 import { CabecalhoTela } from '../components/Cabecalho'
@@ -125,6 +125,12 @@ const emOrdemDeAno = (o: Opcao[]) => [...o].sort((x, y) => Number(x.id) - Number
 // Rios e pontos turísticos: nomes nos outros idiomas (Wikidata), pelo código do lugar.
 const comNomes = <X extends { id: string }>(lista: X[]) => lista.map((x) => ({ ...x, ...(NOMES_LUGARES as Record<string, object>)[x.id] }))
 
+// As caixas (oeste-sul, leste-norte) de dois lugares se cruzam? A longitude dá a volta no 180°.
+function caixasCruzam([a0, a1]: [[number, number], [number, number]], [b0, b1]: [[number, number], [number, number]]) {
+  const leste = (de: number, ate: number) => (ate - de + 360) % 360
+  return a0[1] <= b1[1] && b0[1] <= a1[1] && (leste(a0[0], b0[0]) <= leste(a0[0], a1[0]) || leste(b0[0], a0[0]) <= leste(b0[0], b1[0]))
+}
+
 // Lugares com forma no mapa: rios e relevo do projeto, e lagos, ilhas etc. do Natural Earth.
 // Fora: as duas ilhotas gregas de nome Strongyli, que ninguém distingue numa lista.
 const LUGARES = { rios: comNomes(RIOS), montanhas: FISICA.montanhas, desertos: FISICA.desertos, mares: FISICA.mares, ...LUGARES_NE, ilhasGregas: ILHAS_GREGAS.filter((x) => x.en !== 'Strongyli') } as unknown as Record<string, { id: string; pt: string; en: string; es: string; geometry: Item['geometry'] }[]>
@@ -154,12 +160,15 @@ function rivalProximo(alvo: Pais, candidatos: Pais[], valor: (a: string) => numb
 export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[] {
   const T = TEXTOS.extras
   if (tipo in LUGARES) {
-    const itens = LUGARES[tipo].map((x) => ({ id: x.id, rotulo: textoDeItem(x), lugar: { type: 'Feature', id: x.id, properties: { name: textoDeItem(x) }, geometry: x.geometry } as unknown as Item }))
-    // Lugar vizinho ou contido no certo (Alto Atlas no Atlas) não entra como opção errada.
+    const itens = LUGARES[tipo].map((x) => ({ id: x.id, rotulo: textoDeItem(x), lugar: { type: 'Feature', id: x.id, properties: { name: textoDeItem(x) }, geometry: x.geometry } as unknown as Item })).map((x) => ({ ...x, centro: geoCentroid(x.lugar), caixa: geoBounds(x.lugar) }))
+    // Lugar vizinho, contido no certo ou que o contém (Cordilheira Branca nos Andes) não entra como opção errada.
     // As ilhas gregas e do Caribe ficam perto umas das outras, mas não se sobrepõem: ali todas servem.
     const separadas = tipo === 'ilhasGregas' || tipo === 'ilhasCaribe'
-    const perto = (a: Item, b: Item) => !separadas && geoDistance(geoCentroid(a), geoCentroid(b)) < 0.15
-    return embaralhar(itens).slice(0, RODADA).map((x) => ({ texto: T.qualLugar[tipo as keyof typeof T.qualLugar], opcoes: quatro(x, itens, itens.filter((o) => perto(o.lugar, x.lugar))), certo: x.id, lugar: x.lugar }))
+    type Lugar = (typeof itens)[number]
+    const perto = (a: Lugar, b: Lugar) => !separadas && (geoDistance(a.centro, b.centro) < 0.15 || caixasCruzam(a.caixa, b.caixa))
+    // Erradas: três dos 12 mais próximos. Sorteadas do mundo inteiro, bastava descartar as de outro continente.
+    const rivais = (x: Lugar) => itens.filter((o) => o.rotulo !== x.rotulo && !perto(o, x)).sort((a, b) => geoDistance(a.centro, x.centro) - geoDistance(b.centro, x.centro)).slice(0, 12)
+    return embaralhar(itens).slice(0, RODADA).map((x) => ({ texto: T.qualLugar[tipo as keyof typeof T.qualLugar], opcoes: quatro(x, rivais(x)), certo: x.id, lugar: x.lugar }))
   }
   if (tipo === 'moedas' || tipo === 'idiomas') {
     const porPais = codigosDe(tipo === 'moedas' ? 'currencies' : 'languages')

@@ -1,3 +1,5 @@
+import { geoArea } from 'd3-geo'
+import FISICA from '../data/fisica.json'
 import LUGARES from '../data/lugares.json'
 import { describe, expect, it } from 'vitest'
 import QUIZ_PAISES from '../data/quizPaises.json'
@@ -37,6 +39,16 @@ describe('quizzes de lugar', () => {
     for (const tipo of ['rios', 'montanhas', 'desertos', 'mares', 'lagos', 'cordilheiras', 'penisulas', 'golfos', 'ilhasCaribe', 'ilhasPacifico', 'ilhasIndonesia', 'ilhasGregas'] as const)
       for (let i = 0; i < 3; i++) for (const p of montar(tipo, new Map())) expect(p.opcoes, `${tipo} ${p.certo}`).toHaveLength(4)
   })
+})
+
+it('lugar: a opção errada não contém o certo, e nenhum contorno está do avesso', () => {
+  for (const [tipo, lista] of Object.entries({ ...FISICA, ...LUGARES })) for (const x of lista) expect(geoArea(x.geometry as never), `${tipo} ${x.en}`).toBeLessThan(2 * Math.PI)
+  const pares = [['desertos', 'Grand Erg Oriental', 'Sahara'], ['montanhas', 'Cordillera Blanca', 'Andes']] as const
+  for (const [tipo, menor, maior] of pares) {
+    const id = (en: string) => FISICA[tipo].find((x) => x.en.startsWith(en))!.id
+    const [a, b] = [id(menor), id(maior)]
+    for (let i = 0; i < 60; i++) for (const p of montar(tipo, new Map())) if (p.certo === a || p.certo === b) expect(p.opcoes.filter((o) => o.id === a || o.id === b)).toHaveLength(1)
+  }
 })
 
 describe('ilhas da Indonésia e vulcões', () => {
