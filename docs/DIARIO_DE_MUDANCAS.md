@@ -1029,3 +1029,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/extras/Extras.tsx`, `src/perguntas/Perguntas.tsx`.
 - **Verificação:** no navegador, em tamanho de celular, joguei "Qual tem maior área" até aparecer a nota do Essequibo: ela ficou embaixo do botão. Não abri os quizzes de bandeiras e capitais, que receberam a mesma troca. Quem usa leitor de tela parte do botão e encontra a nota logo depois; não testei com um leitor. Todas as etapas do `npm run check` passaram (323 testes).
 - **Commit:** "Nota de disputa embaixo do botão Próxima".
+
+### Rodada 121 — Posição das capitais conferida
+- **O que mudou:** a posição de Niamei, capital do Níger, foi corrigida nos dados. Ela estava 538 km a leste do lugar certo.
+- **Por quê:** a fonte tem duas cidades chamadas "Niamey", e o script pegava a que não é a capital. O jogo ainda não desenha esse ponto, então ninguém via o erro; ele apareceria num quiz que usasse a posição das capitais.
+- **O que conferi:** comparei as capitais dos países com a Wikidata. As outras 197 ficam a até 12 km do ponto dela. El Aaiún (Saara Ocidental) ficou sem comparação. Em 7 países a Wikidata lista outro número de capitais, como Colombo no Sri Lanka e Yaren em Nauru; não mudei nenhum.
+- **Arquivos:** `scripts/dados/build-world.mjs`, `src/data/world.json`, `src/data/quizzesMundo.test.ts`, `DATA_SOURCES.md`.
+- **Verificação:** rodei o script de novo e só Niamei mudou. Teste novo para ela. Todas as etapas do `npm run check` passaram (324 testes).
+- **Commit:** "Posição de Niamei corrigida".

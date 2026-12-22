@@ -1,3 +1,4 @@
+import MUNDO from './world.json'
 import { beforeAll, describe, expect, it } from 'vitest'
 import { carregarPaises } from './geo'
 import { CONTINENTES, QUIZ_MUNDO, pontosDe, type QuizMundo } from './quizzesMundo'
@@ -24,4 +25,9 @@ describe('quizzes do mundo', () => {
       expect(faltando, q.id).toEqual([])
     }
   })
+})
+
+it('a capital do Níger fica em Niamei, no oeste do país, e não na outra "Niamey" da fonte', () => {
+  const niger = MUNDO.flatMap((c) => c.subregioes.flatMap((s) => s.paises)).find((p) => p.alpha2 === 'NE')!
+  expect(niger.capitais[0].lon).toBeCloseTo(2.11, 1)
 })

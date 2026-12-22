@@ -94,7 +94,9 @@ const itens = escopo.map((p) => {
     .filter((c) => c.featurecla === 'Admin-0 capital' && c.adm0_a3 === p.cca3 && !CAPITAL_EXCLUIDA.includes(c.name))
     .map((c) => ({ ne: c.name })))
     .map((o) => {
-      const c = o.ponto ?? cidades.find((x) => x.name === (o.coordenadaDe ?? o.ne) && x.adm0_a3 === (o.adm0 ?? p.cca3))
+      const mesmoNome = cidades.filter((x) => x.name === (o.coordenadaDe ?? o.ne) && x.adm0_a3 === (o.adm0 ?? p.cca3))
+      // Duas cidades com o mesmo nome (Niamey): vale a que a fonte marca como capital do país.
+      const c = o.ponto ?? mesmoNome.find((x) => x.featurecla === 'Admin-0 capital') ?? mesmoNome[0]
       const nome = o.nome ?? NOME_CORRIGIDO[o.ne] ?? o.ne
       return { nome, nomePt: CAPITAIS_PT[nome] ?? null, lat: c.latitude, lon: c.longitude }
     })

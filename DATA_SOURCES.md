@@ -412,3 +412,8 @@ data/fontes/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR de n
 
 - **Nomes de estados sem o tipo (2026-12-22):** `scripts/dados/build-nomes-ptbr.mjs` tira o tipo que a Natural Earth e a Wikidata trazem só em parte dos estados de um país ("Prefeitura de Boffa", "Absheron Economic Region"). Dez nomes em português foram escritos à mão a partir do nome em inglês da fonte (`EM_PT` no script: "Cidade de Kiev", "Província de Lima", "Zona Neutra"…). **A revisar.**
 - **Nomes dos idiomas e das moedas (2026-12-22):** `src/data/nomesLinguas.json` e `src/data/nomesMoedas.json` (só CLDR), gerados por `scripts/dados/build-nomes-linguas.mjs`. Fontes: Unicode CLDR (Unicode License v3), na versão que vem com o Node, e rótulos da Wikidata (CC0) para 20 idiomas que o CLDR não traz em algum idioma do app. Bruto em `data/fontes/wikidata-nomes-linguas.json`. Os códigos `bjz`, `hgm` e `zdj` do mledoze são de outra língua ou de um dialeto na Wikidata; o item foi escolhido pelo nome (crioulo de Belize, khoekhoe, comoriano).
+
+## Posição das capitais conferida (2026-12-22)
+- As capitais de `src/data/world.json` foram comparadas com a Wikidata (CC0, propriedades P36 e P625; consulta de conferência, resultado não guardado). 197 ficam a até 12 km do ponto da Wikidata; El Aaiún não foi comparada (a consulta não devolveu o Saara Ocidental).
+- Niamei (Níger) estava 538 km a leste: a Natural Earth tem duas entradas "Niamey" e o script pegava a errada. Agora vale a marcada como capital do país.
+- Países em que a Wikidata lista outro número de capitais: Sri Lanka, Iêmen, Palestina, Malásia, Benin, Essuatíni e Nauru. Nada foi alterado neles.
