@@ -387,3 +387,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/extras/Extras.tsx`, `src/i18n/*.ts` (19), `DATA_SOURCES.md`, `PROGRESS.md`.
 - **Verificação:** `npm run check` passou (46 arquivos, 258 testes). Vi 6 perguntas montadas, todas certas. Não vi na tela.
 - **Commit:** "Novo quiz: continente do país".
+
+### Rodada 50 — Quiz novo: código ISO do país
+- **O que mudou:** novo quiz "Código ISO do país" (Mais quizzes > Países e governo): "Qual é o código ISO de duas letras de Angola?" com AO, IT, BW, MV. Usa o código alfa-2 que o projeto já tem. Kosovo (XK) fica de fora, porque não tem código ISO oficial.
+- **Por quê:** mais um quiz sem fonte nova; o código aparece em domínios, placas e endereços, e combina com os quizzes de domínio e telefone. Passa de 67 para 68 tipos.
+- **Textos:** título e pergunta nos 19 idiomas, escritos por mim; precisam de revisão nativa.
+- **Arquivos:** `src/extras/Extras.tsx`, `src/i18n/*.ts` (19), `DATA_SOURCES.md`, `PROGRESS.md`.
+- **Verificação:** `npm run check` passou (46 arquivos, 258 testes). Vi 4 perguntas montadas, todas certas. Não vi na tela.
+- **Commit:** "Novo quiz: código ISO do país".
