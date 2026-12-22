@@ -193,8 +193,6 @@ export const cs = {
   todasCidades: (n: number) => `Všechna města (${n})`,
   regioesPequenas: 'Malé regiony',
   nCidades: (n: number) => `${n} měst`,
-  cidadesDisponiveis: (n: number) => `Data obsahují ${n} měst.`,
-  avisoAjuste: (n: number) => `Je jen ${n} měst; kvíz použije všechna.`,
   nivelCidades: (n: number) => `Top ${n} měst`,
   semProgresso: 'Bez pokroku',
   melhorTempo: 'nejlepší čas',

@@ -193,8 +193,6 @@ export const ha = {
   todasCidades: (n: number) => `Dukan birane (${n})`,
   regioesPequenas: 'Ƙananan yankuna',
   nCidades: (n: number) => `Birane ${n}`,
-  cidadesDisponiveis: (n: number) => `Bayanai suna da birane ${n}.`,
-  avisoAjuste: (n: number) => `Birane ${n} ne kawai; tambayoyin za su yi amfani da dukansu.`,
   nivelCidades: (n: number) => `Manyan birane ${n}`,
   semProgresso: 'Babu ci gaba',
   melhorTempo: 'mafi kyawun lokaci',

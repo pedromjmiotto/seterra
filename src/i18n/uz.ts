@@ -193,8 +193,6 @@ export const uz = {
   todasCidades: (n: number) => `Barcha shaharlar (${n})`,
   regioesPequenas: 'Kichik mintaqalar',
   nCidades: (n: number) => `${n} ta shahar`,
-  cidadesDisponiveis: (n: number) => `Ma’lumotda ${n} ta shahar bor.`,
-  avisoAjuste: (n: number) => `Atigi ${n} ta shahar bor; viktorina hammasidan foydalanadi.`,
   nivelCidades: (n: number) => `Eng yirik ${n} ta shahar`,
   semProgresso: 'Taraqqiyot yo‘q',
   melhorTempo: 'eng yaxshi vaqt',

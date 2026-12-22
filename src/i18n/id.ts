@@ -193,8 +193,6 @@ export const id = {
   todasCidades: (n: number) => `Semua kota (${n})`,
   regioesPequenas: 'Wilayah kecil',
   nCidades: (n: number) => `${n} kota`,
-  cidadesDisponiveis: (n: number) => `Data memuat ${n} kota.`,
-  avisoAjuste: (n: number) => `Hanya ada ${n} kota; kuis memakai semuanya.`,
   nivelCidades: (n: number) => `${n} kota terbesar`,
   semProgresso: 'Belum ada kemajuan',
   melhorTempo: 'waktu terbaik',

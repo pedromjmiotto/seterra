@@ -193,8 +193,6 @@ export const sv = {
   todasCidades: (n: number) => `Alla städer (${n})`,
   regioesPequenas: 'Små regioner',
   nCidades: (n: number) => `${n} städer`,
-  cidadesDisponiveis: (n: number) => `Datan innehåller ${n} städer.`,
-  avisoAjuste: (n: number) => `Det finns bara ${n} städer; quizet använder alla.`,
   nivelCidades: (n: number) => `Topp ${n} städer`,
   semProgresso: 'Inga framsteg',
   melhorTempo: 'bästa tid',

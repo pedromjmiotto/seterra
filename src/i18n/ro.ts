@@ -193,8 +193,6 @@ export const ro = {
   todasCidades: (n: number) => `Toate orașele (${n})`,
   regioesPequenas: 'Regiuni mici',
   nCidades: (n: number) => `${n} orașe`,
-  cidadesDisponiveis: (n: number) => `Datele conțin ${n} orașe.`,
-  avisoAjuste: (n: number) => `Sunt doar ${n} orașe; quizul le folosește pe toate.`,
   nivelCidades: (n: number) => `Top ${n} orașe`,
   semProgresso: 'Fără progres',
   melhorTempo: 'cel mai bun timp',

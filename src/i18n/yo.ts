@@ -193,8 +193,6 @@ export const yo = {
   todasCidades: (n: number) => `Gbogbo àwọn ìlú (${n})`,
   regioesPequenas: 'Àwọn agbègbè kéékèèké',
   nCidades: (n: number) => `Àwọn ìlú ${n}`,
-  cidadesDisponiveis: (n: number) => `Dátà ní àwọn ìlú ${n}.`,
-  avisoAjuste: (n: number) => `Àwọn ìlú ${n} nìkan ló wà; ìdánwò yóò lo gbogbo wọn.`,
   nivelCidades: (n: number) => `Àwọn ìlú ${n} tó tóbi jù`,
   semProgresso: 'Kò sí ìtẹ̀síwájú',
   melhorTempo: 'àkókò tó dára jù',

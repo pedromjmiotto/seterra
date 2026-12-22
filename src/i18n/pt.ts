@@ -198,8 +198,6 @@ export const pt = {
   todasCidades: (n: number) => `Todas as cidades (${n})`,
   regioesPequenas: 'Regiões pequenas',
   nCidades: (n: number) => `${n} cidades`,
-  cidadesDisponiveis: (n: number, d: D) => `Est${d.f ? 'a' : 'e'} ${d.um} tem ${n} cidades no dado.`,
-  avisoAjuste: (n: number, d: D) => `Est${d.f ? 'a' : 'e'} ${d.um} tem só ${n} cidades; o quiz usa todas elas.`,
   nivelCidades: (n: number) => `Top ${n} cidades`,
   semProgresso: 'Sem progresso',
   melhorTempo: 'melhor tempo',

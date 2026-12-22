@@ -4,9 +4,9 @@ import { indiceNomes, normalizar } from './typeMode'
 
 describe('opcoesNivel', () => {
   it('menos de 10 cidades vira um nível só, com todas', () => {
-    expect(opcoesNivel(8)).toEqual([{ pedido: 10, efetivo: 8, ajustado: true }])
+    expect(opcoesNivel(8)).toEqual([{ pedido: 10, efetivo: 8 }])
   })
-  it('ajusta níveis acima do número de cidades e avisa', () => {
+  it('ajusta níveis acima do número de cidades', () => {
     expect(opcoesNivel(12).map((o) => o.efetivo)).toEqual([5, 10, 12, 12])
   })
 })

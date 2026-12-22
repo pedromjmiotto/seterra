@@ -193,8 +193,6 @@ export const sw = {
   todasCidades: (n: number) => `Miji yote (${n})`,
   regioesPequenas: 'Maeneo madogo',
   nCidades: (n: number) => `Miji ${n}`,
-  cidadesDisponiveis: (n: number) => `Data ina miji ${n}.`,
-  avisoAjuste: (n: number) => `Kuna miji ${n} tu; jaribio litatumia yote.`,
   nivelCidades: (n: number) => `Miji ${n} mikubwa zaidi`,
   semProgresso: 'Hakuna maendeleo',
   melhorTempo: 'muda bora',

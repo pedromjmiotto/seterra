@@ -194,8 +194,6 @@ export const es: Textos = {
   todasCidades: (n: number) => `Todas las ciudades (${n})`,
   regioesPequenas: 'Regiones pequeñas',
   nCidades: (n: number) => `${n} ciudades`,
-  cidadesDisponiveis: (n: number, d: D) => `Est${d.f ? 'a' : 'e'} ${d.um} tiene ${n} ciudades en los datos.`,
-  avisoAjuste: (n: number, d: D) => `Est${d.f ? 'a' : 'e'} ${d.um} solo tiene ${n} ciudades; el quiz las usa todas.`,
   nivelCidades: (n: number) => `Top ${n} ciudades`,
   semProgresso: 'Sin progreso',
   melhorTempo: 'mejor tiempo',

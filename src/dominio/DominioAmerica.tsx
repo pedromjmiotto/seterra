@@ -412,19 +412,16 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
     const disponiveis = estado.cidades.length
     // Níveis acima do total do estado viram o mesmo quiz: mostra só o primeiro deles.
     const opcoes = opcoesNivel(disponiveis).filter((o, i, a) => i === 0 || o.efetivo !== a[i - 1].efetivo)
-    const ajustado = opcoes.some((o) => o.ajustado)
     const juntas = id === idPequenas(pais) ? PEQUENAS.get(pais)! : []
     // Juntas passando de 50: dá para jogar todas também.
-    if (juntas.length && disponiveis > 50) opcoes.push({ pedido: disponiveis, efetivo: disponiveis, ajustado: false })
+    if (juntas.length && disponiveis > 50) opcoes.push({ pedido: disponiveis, efetivo: disponiveis })
     return (
       <section className="dominio">
         <VoltarTopo onClick={() => setTela({ t: 'cidades', pais })} />
         <h2>
           {nomeDe(id)} ({nomePais(pais)})
         </h2>
-        <p>{TEXTOS.cidadesDisponiveis(disponiveis, termo)}</p>
         {juntas.length > 0 && <p className="dominio-aviso">{juntas.map(nomeDe).join(', ')}</p>}
-        {ajustado && <p className="dominio-aviso">{TEXTOS.avisoAjuste(disponiveis, termo)}</p>}
         <div className="lista-botoes">
           {opcoes.map((o) => (
             <button key={o.pedido} type="button" onClick={() => setTela({ t: 'modo', pais, id, pedido: o.pedido })}>

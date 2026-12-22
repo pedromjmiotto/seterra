@@ -193,8 +193,6 @@ export const hu = {
   todasCidades: (n: number) => `Összes város (${n})`,
   regioesPequenas: 'Kis régiók',
   nCidades: (n: number) => `${n} város`,
-  cidadesDisponiveis: (n: number) => `Az adatok ${n} várost tartalmaznak.`,
-  avisoAjuste: (n: number) => `Csak ${n} város van; a kvíz mindet használja.`,
   nivelCidades: (n: number) => `A ${n} legnagyobb város`,
   semProgresso: 'Nincs haladás',
   melhorTempo: 'legjobb idő',

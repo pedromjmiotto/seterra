@@ -205,8 +205,6 @@ export const nl = {
   todasCidades: (n: number) => `Alle steden (${n})`,
   regioesPequenas: 'Kleine regio’s',
   nCidades: (n: number) => `${n} steden`,
-  cidadesDisponiveis: (n: number) => `De gegevens bevatten ${n} steden.`,
-  avisoAjuste: (n: number) => `Er zijn maar ${n} steden; de quiz gebruikt ze allemaal.`,
   nivelCidades: (n: number) => `Top ${n} steden`,
   semProgresso: 'Geen voortgang',
   melhorTempo: 'beste tijd',

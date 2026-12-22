@@ -13,14 +13,13 @@ export const chaveGrupo = (quiz: string, grupo?: number) => (grupo === undefined
 export interface OpcaoNivel {
   pedido: number
   efetivo: number
-  ajustado: boolean
 }
 
-// Estado com menos cidades que o pedido: o quiz usa todas e a tela avisa.
+// Estado com menos cidades que o pedido: o quiz usa todas.
 export function opcoesNivel(disponiveis: number): OpcaoNivel[] {
   // Menos de 10: um nível só, com todas.
-  if (disponiveis < 10) return [{ pedido: 10, efetivo: disponiveis, ajustado: true }]
-  return NIVEIS.map((pedido) => ({ pedido, efetivo: Math.min(pedido, disponiveis), ajustado: pedido > disponiveis }))
+  if (disponiveis < 10) return [{ pedido: 10, efetivo: disponiveis }]
+  return NIVEIS.map((pedido) => ({ pedido, efetivo: Math.min(pedido, disponiveis) }))
 }
 
 export interface Progresso {

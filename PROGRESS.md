@@ -506,3 +506,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - No quiz de clicar, o mapa se ajusta ao espaço acima do cartão com o nome; no de digitar, os botões de zoom saíram de cima do "Enviar".
 - Mapas de estados e de cidades abrem ajustados ao próprio país ou estado (antes, de polo a polo: a Áustria abria na África).
 - No mapa do quiz, nome comprido, botões de zoom, mini-mapa e barra do topo não se cobrem mais.
+- Tela de escolher quantas cidades: saíram duas frases que confundiam; os botões já dizem quantas cidades cada quiz usa.

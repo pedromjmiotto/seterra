@@ -677,3 +677,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/game/JogoTela.css`, `src/game/ClickGame.tsx`.
 - **Verificação:** todas as etapas do `npm run check` passaram (58 arquivos, 299 testes). Vi no celular França e África no modo Digitar e Argentina no de clicar, trocando na mão o nome da tela por um de 50 letras (Terra do Fogo, Antártida e Ilhas do Atlântico Sul); no tamanho de computador, a França.
 - **Commit:** "Nomes compridos, zoom e mini-mapa sem sobreposição no quiz".
+
+### Rodada 82 — Tela de cidades sem frases confusas
+- **O que mudou:** saíram da tela de escolher o quiz de cidades as frases "Este estado tem 50 cidades no dado" e "Este estado tem só N cidades; o quiz usa todas elas".
+- **Por quê:** o projeto guarda só parte das cidades (na maioria dos estados, 50 ou mais). As frases davam a entender que o estado inteiro tinha só aquelas. Os botões já dizem o que importa: "Top 10 cidades" ou "Todas as cidades (12)".
+- **Limpeza:** os dois textos saíram dos 19 idiomas, junto com um campo do código que só servia para mostrar o aviso.
+- **Arquivos:** `src/dominio/DominioAmerica.tsx`, `src/game/dominio.ts`, `src/game/dominio.test.ts`, `src/i18n/*.ts`.
+- **Verificação:** todas as etapas do `npm run check` passaram (58 arquivos, 299 testes). Vi a tela do Tirol no celular e li o texto das de Viena e Vorarlberg. Não abri um estado com menos de 50 cidades.
+- **Commit:** "Tela de cidades sem as frases que confundiam".

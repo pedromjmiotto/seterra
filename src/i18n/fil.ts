@@ -193,8 +193,6 @@ export const fil = {
   todasCidades: (n: number) => `Lahat ng lungsod (${n})`,
   regioesPequenas: 'Maliliit na rehiyon',
   nCidades: (n: number) => `${n} lungsod`,
-  cidadesDisponiveis: (n: number) => `May ${n} lungsod ang datos.`,
-  avisoAjuste: (n: number) => `${n} lungsod lang ang meron; gagamitin ng quiz ang lahat.`,
   nivelCidades: (n: number) => `Nangungunang ${n} lungsod`,
   semProgresso: 'Walang progreso',
   melhorTempo: 'pinakamahusay na oras',

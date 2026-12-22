@@ -193,8 +193,6 @@ export const fr = {
   todasCidades: (n: number) => `Toutes les villes (${n})`,
   regioesPequenas: 'Petites régions',
   nCidades: (n: number) => `${n} villes`,
-  cidadesDisponiveis: (n: number) => `${n} villes dans les données.`,
-  avisoAjuste: (n: number) => `Il n’y a que ${n} villes ; le quiz utilise toutes.`,
   nivelCidades: (n: number) => `Top ${n} villes`,
   semProgresso: 'Sans progrès',
   melhorTempo: 'meilleur temps',

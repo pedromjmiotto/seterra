@@ -193,8 +193,6 @@ export const az = {
   todasCidades: (n: number) => `Bütün şəhərlər (${n})`,
   regioesPequenas: 'Kiçik regionlar',
   nCidades: (n: number) => `${n} şəhər`,
-  cidadesDisponiveis: (n: number) => `Məlumatda ${n} şəhər var.`,
-  avisoAjuste: (n: number) => `Cəmi ${n} şəhər var; viktorina hamısını istifadə edəcək.`,
   nivelCidades: (n: number) => `Ən böyük ${n} şəhər`,
   semProgresso: 'İrəliləyiş yoxdur',
   melhorTempo: 'ən yaxşı vaxt',
