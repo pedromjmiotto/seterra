@@ -442,3 +442,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/extras/Extras.tsx`, `src/pesquisa/Pesquisa.tsx`.
 - **Verificação:** `npm run check` passou (46 arquivos, 260 testes). Vi "Mais quizzes" no navegador em tamanho de celular: "zzz" dá 0, "codigo" dá 2, só espaços mostra todos. Não abri a tela "Pesquisar quiz".
 - **Commit:** "Mais quizzes: contador de resultados na busca".
+
+### Rodada 57 — Limpeza: 10 textos que ninguém usava
+- **O que mudou:** apaguei 10 textos dos 19 dicionários (190 linhas), como "Escolha um quiz", "Sem recorde", "ligado/desligado", as dicas antigas do contra o tempo e a lista velha de nomes de idiomas. Nada muda na tela.
+- **Por quê:** sobraram de telas que já mudaram. Cada texto sem uso é trabalho a mais em toda tradução nova (faltam 32 idiomas).
+- **Como conferi:** procurei cada chave em todo o código fora dos dicionários; nenhuma aparece, e nenhum lugar monta nome de chave na hora.
+- **Arquivos:** `src/i18n/*.ts` (19).
+- **Verificação:** as etapas do `npm run check` passaram, rodadas ao mesmo tempo (lint, testes, validações e build).
+- **Commit:** "Dicionários: remove 10 textos sem uso".
