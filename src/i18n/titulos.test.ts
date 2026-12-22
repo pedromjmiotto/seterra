@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { TIPOS } from '../extras/Extras'
 import { definirIdioma, IDIOMAS, TEXTOS } from './idiomas'
 
 // Dois quizzes com o mesmo nome no menu confundem o jogador.
@@ -34,4 +35,9 @@ describe('nomes dos quizzes não são cópia de outro idioma', () => {
       expect(es[k], `es=en em ${k}`).not.toBe(en[k])
     }
   })
+})
+
+// Quiz apagado deixava o nome para trás nos 19 idiomas.
+it('todo nome de quiz tem quiz, e todo quiz tem nome', () => {
+  expect(Object.keys(TEXTOS.extras.tipos).sort()).toEqual([...TIPOS].sort())
 })

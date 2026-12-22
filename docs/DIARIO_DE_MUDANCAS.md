@@ -869,3 +869,14 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/dominio/DominioAmerica.tsx`, `src/game/TypeGame.tsx`, `src/i18n/pt.ts`, `src/i18n/es.ts`, `src/i18n/en.ts`, `src/telas.test.tsx`.
 - **Verificação:** todas as etapas do `npm run check` passaram (59 arquivos, 313 testes), com um teste novo do campo. No navegador, em 375x812, vi os quizzes de regiões e de capitais do Chile e o texto compartilhado. O compartilhar das cidades não foi aberto.
 - **Commit:** "Quiz de capitais identificado e nomes trocados de idioma".
+
+### Rodada 102 — Textos antigos que sobraram nos idiomas
+- **O que mudou:**
+  - A Ajuda em inglês e em espanhol ainda explicava as dicas (primeira letra, região), que saíram do jogo em 15/12/2026. Removi o item e a menção na pontuação. Os outros 17 idiomas já estavam certos.
+  - Em alemão, "Welches Gebirgszug" virou "Welcher Gebirgszug".
+  - Apaguei dos 19 idiomas 13 textos que nada usava: 9 nomes de quizzes que não existem mais e 4 frases antigas.
+- **Correção da rodada 101:** o nome "Capitales de estados de Brasil", que corrigi lá, era de um desses quizzes apagados. O erro não aparecia na tela. As outras duas correções daquela rodada valem.
+- **Por quê:** a Ajuda prometia algo que o jogo não tem, e texto morto confunde quem for revisar as traduções.
+- **Arquivos:** `src/i18n/*.ts`, `src/i18n/titulos.test.ts`.
+- **Verificação:** comparei os 19 dicionários por programa e não achei outro texto no idioma errado. Todas as etapas do `npm run check` passaram (59 arquivos, 314 testes), com um teste novo: todo nome de quiz tem quiz, e todo quiz tem nome. Não abri a tela de Ajuda no navegador.
+- **Commit:** "Textos antigos removidos dos idiomas".
