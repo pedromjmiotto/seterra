@@ -1,5 +1,5 @@
 import { memo, useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
-import { geoBounds, geoDistance, geoPath } from 'd3-geo'
+import { geoBounds, geoCentroid, geoDistance, geoPath } from 'd3-geo'
 import { pointer, select } from 'd3-selection'
 import { zoom, zoomIdentity, zoomTransform, type ZoomBehavior } from 'd3-zoom'
 import type { Item } from '../data/geo'
@@ -171,7 +171,7 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
     // Faixa de latitude: o zoom inicial mostra essa altura na tela (medida no efeito de zoom).
     // Centro horizontal: o meio dos países do quiz.
     const [[qx0], [qx1]] = caminho.bounds({ type: 'FeatureCollection', features })
-    let faixaV: { span: number } | undefined
+    let faixaV: { span: number; largura?: number; meioX?: number } | undefined
     let foco: [number, number] = [vbW / 2, vbH / 2]
     const faixa = faixaLat ?? (enquadramento === 'continente' ? faixaDosItens(features) : undefined)
     if (enquadramento === 'continente' && faixa && faixa[1] - faixa[0] > 180) {
@@ -182,7 +182,8 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
       const lon = -(projecao as { rotate(): number[] }).rotate()[0]
       const y0 = projecao([lon, faixa[0]])![1]
       const y1 = projecao([lon, faixa[1]])![1]
-      faixaV = { span: Math.abs(y1 - y0) }
+      // meioX: onde os países se concentram (cada um pesa igual), para quando o quiz não cabe na largura da tela.
+      faixaV = { span: Math.abs(y1 - y0), largura: qx1 - qx0, meioX: projecao(geoCentroid({ type: 'MultiPoint', coordinates: features.map((f) => geoCentroid(f)) }))![0] }
       // Centro horizontal: o meio dos países do quiz, para as duas pontas (oeste e leste) ficarem nas bordas.
       foco = [(qx0 + qx1) / 2, projecao([lon, (faixa[0] + faixa[1]) / 2])![1]]
     }
@@ -522,14 +523,17 @@ const travarVertical = useRef(false)
       // Celular em pé: abre com o continente inteiro na largura; aproximado, cortava os lados (ex.: Indonésia).
       const tela = svgRef.current.getBoundingClientRect()
       let k = tela.width < tela.height ? 1 : ZOOM_INICIAL_CONTINENTE
+      let focoX = foco[0]
       if (faixaV && svgRef.current) {
         // Tela medida: com o desenho em "caber" (meet), a altura visível em unidades é altura da tela / escala base.
         const r = svgRef.current.getBoundingClientRect()
         const escala = Math.min(r.width / vbW, r.height / vbH)
         // Altura de polo a polo cabe na tela. A largura pode passar: a pessoa move o mapa na horizontal para ver as pontas.
         k = Math.max(1, (r.height * 0.9) / (escala * faixaV.span))
+        // Um só país comprido (Rússia) ou um território distante (Guiana Francesa) não puxa a abertura para longe dos outros.
+        if (faixaV.meioX !== undefined && faixaV.largura! * escala * k > r.width) focoX = faixaV.meioX
       }
-      inicialRef.current = zoomIdentity.translate(vbW / 2, vbH / 2).scale(k).translate(-foco[0], -foco[1])
+      inicialRef.current = zoomIdentity.translate(vbW / 2, vbH / 2).scale(k).translate(-focoX, -foco[1])
     } else {
       inicialRef.current = zoomIdentity
     }

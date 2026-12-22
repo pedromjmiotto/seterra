@@ -641,3 +641,13 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/extras/mapaDosMembros.ts` e `src/extras/mapaDosMembros.test.ts` (novos), `src/extras/Extras.tsx`, `src/i18n/*.ts`.
 - **Verificação:** todas as etapas do `npm run check` passaram (57 arquivos, 298 testes). Joguei a rodada do Brasil até o fim no tamanho de computador; no celular, vi Mercosul, União Europeia e OPEP abertos. China, Rússia, Índia e Alemanha não foram abertos na tela.
 - **Commit:** "Mapa com zoom e sem repetição nos quizzes de tocar no mapa".
+
+### Rodada 78 — O mapa abre no lugar certo
+- **O problema:** no celular, o quiz da Europa abria em cima da Rússia, e o da América do Norte e Central abria na costa oeste, com a América Central fora da tela. O mapa abria no meio entre as duas pontas, e um país muito comprido ou um território distante puxava tudo.
+- **O que mudou:** quando o quiz não cabe na largura da tela, o mapa abre onde os países se concentram, com cada país pesando igual. Quando cabe, nada muda.
+- **Fronteiras da Rússia:** abria no mundo inteiro, bem pequeno. Agora abre na Europa e na Ásia, onde estão todos os vizinhos dela.
+- **Fronteiras da Alemanha e União Europeia:** a Europa ficou no centro do mapa.
+- **Ainda falta:** o cartão com o nome do país cobre o sul do mapa na abertura (por exemplo, Grécia e Panamá).
+- **Arquivos:** `src/components/GeoMap.tsx`, `src/extras/mapaDosMembros.ts`, `src/extras/mapaDosMembros.test.ts`.
+- **Verificação:** todas as etapas do `npm run check` passaram (57 arquivos, 298 testes). Vi no celular Europa, América do Norte e Central, Ásia, África e Oceania, e no tamanho de computador as duas primeiras. Os mapas de estados e o modo estudo usam o mesmo código e não foram abertos.
+- **Commit:** "Mapa de continente abre onde os países se concentram".
