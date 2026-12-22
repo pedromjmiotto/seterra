@@ -450,3 +450,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/i18n/*.ts` (19).
 - **Verificação:** as etapas do `npm run check` passaram, rodadas ao mesmo tempo (lint, testes, validações e build).
 - **Commit:** "Dicionários: remove 10 textos sem uso".
+
+### Rodada 58 — "Pesquisar quiz" agora acha pelo nome do país
+- **O que mudou:** na tela "Pesquisar quiz", digitar "brasil" dava "0 quizzes", porque a busca só olhava o nome do quiz ("América do Sul"). Agora acha também os quizzes que incluem o país: "brasil" mostra 4. O país casa pelo começo da palavra, então "oma" acha Omã e não Romênia.
+- **Por quê:** o campo diz "Buscar lugar", e um país é a primeira coisa que alguém digita ali.
+- **Arquivos:** `src/App.tsx`, `src/pesquisa/Pesquisa.tsx`, `src/pesquisa/buscar.ts` e `buscar.test.ts` (novos), `PROGRESS.md`.
+- **Verificação:** todas as etapas do `npm run check` passaram (47 arquivos, 261 testes). A primeira versão passou nos testes mas continuava dando 0 na tela em português; vi no navegador, corrigi e conferi de novo, inclusive abrindo "América do Sul" pelo resultado. Só testei na tela em português.
+- **Também vi na tela, em tamanho de celular:** os quizzes de domínio, telefone, continente, vizinhos, código ISO e maior área abrem certo e não passam da largura da tela. "Qual tem maior área?" às vezes sorteia par fácil demais (Brasil e São Vicente e Granadinas); fica para a próxima rodada.
+- **Commit:** "Pesquisar quiz: acha também pelos países do quiz".

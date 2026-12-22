@@ -269,6 +269,7 @@ function Jogo() {
       return QUIZZES_MUNDO.map((q) => ({
         id: q.id,
         nome: infoQuiz(q.id).titulo,
+        paises: PAISES.filter((p) => q.itens.includes(p.alpha2)).map((p) => nomeDoPais(p.alpha2, p.nome, idioma)),
         abrir: () =>
           setTela(modo === 'mapa' ? { tipo: 'jogo', quizId: q.id, modo: resposta, pai: eu } : { tipo: 'perguntaDireta', modo, alvos: q.itens, resposta }),
       }))
