@@ -338,6 +338,7 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
     const itens = (capitais ? comCapital(doPais) : doPais.map((e) => comNome(e.item))).filter((i) => !ids || ids.includes(i.id))
     const chaveQuiz = chaveModo(chaveGrupo(capitais ? `capitais:${pais}` : chavePais(pais), grupo), modo)
     const Jogo = modo === 'clicar' ? ClickGame : TypeGame
+    const titulo = (capitais ? TEXTOS.quizCapitais : TEXTOS.quizEstados)(divisao(pais, IDIOMA))
     return (
       <div className="jogo-tela ajustada">
         <button type="button" className="jogo-voltar" aria-label={TEXTOS.voltar} onClick={() => podeSair() && setTela({ t: 'pais', pais, ...(grupo === undefined ? {} : { grupo }) })}>
@@ -347,6 +348,8 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
         <MiniMapa paises={paises} pais={pais} />
         <Jogo
           key={`e-${chaveQuiz}`}
+          tituloQuiz={`${nomePais(pais)} · ${titulo}`}
+          dica={capitais ? titulo : undefined}
           features={itens}
           contexto={[...deFora, ...doPais.filter((e) => !itens.some((i) => i.id === e.estado.id)).map((e) => e.item)]}
           {...mapa}
@@ -468,6 +471,7 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
   const centro = eua ? undefined : geoCentroid({ type: 'FeatureCollection', features: contorno })
   // O Havaí aparece sozinho no quadro dele.
   const vizinhos = id === '15' ? [] : [...deFora, ...doPais.filter((e) => e.estado.id !== id && e.estado.id !== '15' && !juntas.includes(e.estado.id)).map((e) => e.item)]
+  const titulo = `${nomeDe(id)} · ${rotuloNivel(estado.cidades, cidades.length)}`
   const aoCidade = (nome: string, acertou: boolean) => registrarResposta(`cidade:${id}:${nome}`, acertou)
   const aoFim = (tempoMs: number, acertos: number, completo: boolean, valeTempo: boolean = true, depois: number = 0) => {
     registrarProgresso(id, pedido, { acertos, depois, total: cidades.length, tempoMs, completo: completo && valeTempo })
@@ -482,10 +486,11 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
       </button>
         <MiniMapa paises={paises} pais={pais} />
       {modo === 'clicar' ? (
-        <ClickGame key={`c-${id}-${pedido}`} features={[]} {...mapa} centro={centro} pontos={pontos} contorno={contorno} contexto={vizinhos} aoItem={aoCidade} onFim={aoFim} />
+        <ClickGame key={`c-${id}-${pedido}`} tituloQuiz={titulo} features={[]} {...mapa} centro={centro} pontos={pontos} contorno={contorno} contexto={vizinhos} aoItem={aoCidade} onFim={aoFim} />
       ) : (
         <TypeGame
           key={`d-${id}-${pedido}`}
+          tituloQuiz={titulo}
           features={[]}
           {...mapa}
           centro={centro}

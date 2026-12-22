@@ -859,3 +859,13 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/game/TypeGame.css`, `src/game/JogoTela.css`.
 - **Verificação:** todas as etapas do `npm run check` passaram (59 arquivos, 312 testes). No navegador, em 375x812, vi América do Sul, África e Europa abrindo, e a desistência na América do Sul. Também abri em 375x450, para imitar o teclado aberto. Não testei num celular de verdade nem os mapas de estados.
 - **Commit:** "Mapa maior no modo Digitar do celular".
+
+### Rodada 101 — Quiz de capitais identificado e nomes trocados de idioma
+- **O que mudou:**
+  - Ao digitar capitais de estados, o campo vazio diz "Capitais dos estados" (ou regiões, províncias), nos 19 idiomas. Antes dizia só "Digite o nome", e a tela era igual à do quiz de estados.
+  - "Compartilhar" nos quizzes de estados, de capitais e de cidades saía sem o nome do quiz. Agora sai, por exemplo, "Chile · Capitais das regiões".
+  - O nome do quiz de capitais brasileiras estava trocado entre os idiomas: em português aparecia "Capitales de estados de Brasil"; em espanhol e em inglês, aparecia em português. Corrigi os três.
+- **Por quê:** a pessoa não sabia se era para escrever o estado ou a capital, e o texto compartilhado ficava com um buraco.
+- **Arquivos:** `src/dominio/DominioAmerica.tsx`, `src/game/TypeGame.tsx`, `src/i18n/pt.ts`, `src/i18n/es.ts`, `src/i18n/en.ts`, `src/telas.test.tsx`.
+- **Verificação:** todas as etapas do `npm run check` passaram (59 arquivos, 313 testes), com um teste novo do campo. No navegador, em 375x812, vi os quizzes de regiões e de capitais do Chile e o texto compartilhado. O compartilhar das cidades não foi aberto.
+- **Commit:** "Quiz de capitais identificado e nomes trocados de idioma".

@@ -26,6 +26,8 @@ interface TypeGameProps {
   aoItem?: (id: string, acertou: boolean) => void
   onFim?: (tempoMs: number, acertos: number, completo: boolean) => void
   tituloQuiz?: string
+  // Texto do campo vazio, quando não se digita o nome do próprio lugar (capitais).
+  dica?: string
 }
 
 const mensagens = (): Record<string, string> => ({
@@ -38,7 +40,7 @@ const mensagens = (): Record<string, string> => ({
 const SEM_PONTOS: Ponto[] = []
 
 export function TypeGame(props: TypeGameProps) {
-  const { aliases = ALIASES, dificuldade = lerConfig().dificuldade, aoItem, onFim, tituloQuiz = '' } = props
+  const { aliases = ALIASES, dificuldade = lerConfig().dificuldade, aoItem, onFim, tituloQuiz = '', dica = TEXTOS.dicaCampo } = props
   // Fixados no início: o pai recria essas listas ao gravar o resultado, o que refaria o mapa e o zoom.
   const [{ features, enquadramento, centro, faixaLat, pontos = SEM_PONTOS, contorno, contexto }] = useState(props)
   const itens = [...features.map((f) => ({ id: f.id, nome: f.properties.name })), ...pontos.map((p) => ({ id: p.id, nome: p.nome }))]
@@ -135,7 +137,7 @@ export function TypeGame(props: TypeGameProps) {
               type="text"
               value={texto}
               onChange={(e) => setTexto(e.target.value)}
-              placeholder={TEXTOS.dicaCampo}
+              placeholder={dica}
               autoFocus
               autoComplete="off"
               aria-label={TEXTOS.campoNome}

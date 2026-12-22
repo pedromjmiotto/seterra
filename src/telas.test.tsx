@@ -109,6 +109,13 @@ describe('telas', { timeout: 30_000 }, () => {
     expect(botao('Estados dos EUA')).toBeUndefined()
   })
 
+  it('digitar capitais diz que é para escrever a capital', async () => {
+    await ativarComplexo()
+    for (const t of ['Modo treino', 'Mapas', 'Estados', 'Domínio América', 'Estados Unidos', 'Capitais dos estados · Digitar']) await tocar(t)
+    await ver('0/50')
+    expect(tela.querySelector<HTMLInputElement>('.digitar-form input')!.placeholder).toBe('Capitais dos estados')
+  })
+
   it('sai das perguntas pela seta, e o desafio do dia continua de onde parou', async () => {
     const voltar = () => act(async () => tela.querySelector<HTMLButtonElement>('.voltar-topo')!.click())
     for (const t of ['Modo treino', 'Bandeiras', 'Europa', 'Bandeira → país']) await tocar(t)
