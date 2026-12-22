@@ -553,3 +553,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Fim de rodada dos quizzes de pergunta mostra o que a pessoa errou, com a resposta certa.
 - Desafio diário mostra os erros logo depois de jogar. Revisão de cidades com seta de voltar, voltar do Android e nomes em inglês aceitos.
 - Pesquisa acha quizzes por apelidos e pelo nome do país em inglês ("EUA", "Germany").
+- Pesquisa acha o país pelo nome de um estado ("Califórnia", "Baviera"). Países de uma região só saíram dos quizzes de estados da Pesquisa.

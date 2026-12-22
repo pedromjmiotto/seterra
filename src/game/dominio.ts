@@ -7,6 +7,8 @@ export const NIVEIS = [5, 10, 20, 50]
 
 type Parte = { estados: boolean; total: number; capitais: boolean; cidades: string[]; grupos?: string[][]; gruposCapitais?: number[] }
 type Partes = Record<string, Parte>
+// País de uma região só não tem quiz de estados: haveria uma resposta única.
+export const temQuizEstados = (pais: string): boolean => (PARTES as Partes)[pais]?.estados ?? false
 export const gruposDe = (pais: string): string[][] => (PARTES as Partes)[pais]?.grupos ?? []
 // Quiz de um grupo de estados: 'estados:BR:g1'.
 export const chaveGrupo = (quiz: string, grupo?: number) => (grupo === undefined ? quiz : `${quiz}:g${grupo + 1}`)

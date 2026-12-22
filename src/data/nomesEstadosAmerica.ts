@@ -1,8 +1,30 @@
 // Nome de estado/província da América no idioma pedido (Natural Earth; ver DATA_SOURCES.md).
+import countries from 'i18n-iso-countries'
+import { ESTADOS_EN, nomeEstado } from './geo'
+import { APELIDOS_EUA } from './siglasEua'
 import NOMES from './estadosAmericaNomes.json'
 import { porIdioma, type Idioma } from '../i18n/idiomas'
 
 export function nomeEstadoAmerica(id: string, idioma: Idioma): string {
   const nomes = (NOMES as Record<string, Partial<Record<Idioma, string>>>)[id]
   return (nomes && porIdioma(nomes, idioma)) ?? ''
+}
+
+// Códigos do Natural Earth que não são ISO: Sudão do Sul, Gaza, Cisjordânia e Saara Ocidental.
+const FORA_DO_ISO: Record<string, string> = { SDS: 'SS', GAZ: 'PS', WEB: 'PS', SAH: 'EH' }
+
+// O começo do id do estado diz o país: "BRA-1311", "MCO+00?" ou "ES-R-...".
+export function paisDoEstado(id: string): string | undefined {
+  const a3 = /^[A-Z]{3}/.exec(id)?.[0]
+  return a3 ? (FORA_DO_ISO[a3] ?? countries.alpha3ToAlpha2(a3)) : id.split('-')[0]
+}
+
+// Nomes dos estados de cada país, no idioma pedido e em inglês, para a pesquisa.
+export function estadosPorPais(idioma: Idioma): Record<string, string[]> {
+  const r: Record<string, string[]> = { US: [...Object.keys(ESTADOS_EN).map((f) => nomeEstado(f, idioma)), ...Object.keys(APELIDOS_EUA)] }
+  for (const id of Object.keys(NOMES)) {
+    const pais = paisDoEstado(id)
+    if (pais) (r[pais] ??= []).push(nomeEstadoAmerica(id, idioma), nomeEstadoAmerica(id, 'en'))
+  }
+  return r
 }

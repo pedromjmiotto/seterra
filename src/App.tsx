@@ -20,6 +20,7 @@ const Ajuda = lazy(() => import('./ajuda/Ajuda').then((m) => ({ default: m.Ajuda
 const Codigos = lazy(() => import('./components/Codigos').then((m) => ({ default: m.Codigos })))
 const Estatisticas = lazy(() => import('./estatisticas/Estatisticas').then((m) => ({ default: m.Estatisticas })))
 import { Pesquisa, FILTROS_INICIAIS, type Filtros } from './pesquisa/Pesquisa'
+import { buscar } from './pesquisa/buscar'
 import { PAISES } from './data/paises'
 import MUNDO from './data/world.json'
 import { ClickGame } from './game/ClickGame'
@@ -32,12 +33,11 @@ import { diasFeitos, sequenciaAtual } from './game/diario'
 import { exportarProgresso, importarProgresso } from './game/backup'
 import { ESTADOS_EN, nomeEstado } from './data/geo'
 import { APELIDOS_EUA } from './data/siglasEua'
-import { nomeEstadoAmerica } from './data/nomesEstadosAmerica'
+import { estadosPorPais, nomeEstadoAmerica, paisDoEstado } from './data/nomesEstadosAmerica'
 import { nomeDoPais } from './data/nomesPaises'
 import NOMES_AMERICA from './data/estadosAmericaPaises.json'
-import countries from 'i18n-iso-countries'
 import { divisao } from './dominio/divisoes'
-import { dominioRegiao, paisLiberado, porcento } from './game/dominio'
+import { dominioRegiao, paisLiberado, porcento, temQuizEstados } from './game/dominio'
 import { podeSair } from './components/voltaAndroid'
 import { registrarPartida } from './game/estatisticas'
 import { CabecalhoTela } from './components/Cabecalho'
@@ -139,9 +139,7 @@ function tituloEstatistica(id: string, idioma: Idioma): string {
   const [, tipo, lugar] = id.split(':')
   if (tipo === 'eua') return `${TEXTOS.dominioEua} · ${lugar in ESTADOS_EN ? nomeEstado(lugar, idioma) : lugar}`
   if (tipo === 'am') {
-    // O começo do id diz o país: "BRA-1311" ou "ES-R-...".
-    const prefixo = lugar.split('-')[0]
-    const a2 = prefixo.length === 3 ? countries.alpha3ToAlpha2(prefixo) : prefixo
+    const a2 = paisDoEstado(lugar)
     const estado = lugar.endsWith('-pequenas') ? TEXTOS.regioesPequenas : nomeEstadoAmerica(lugar, idioma)
     const pais = a2 && (NOMES_AMERICA as Record<string, string>)[a2]
     return pais ? `${nomeDoPais(a2, pais, idioma)} · ${estado}` : `${TEXTOS.modoDominio} · ${estado}`
@@ -268,26 +266,33 @@ function Jogo() {
     // Apelidos e nome em inglês também acham ("EUA", "Germany"), como valem no modo digitar.
     const apelidos = Object.entries(aliasesDe(idioma))
     const apelidosDe = (ids: string[]) => apelidos.filter(([, id]) => ids.includes(id)).map(([apelido]) => apelido)
-    if (lugar === 'pais')
-      return QUIZZES_MUNDO.map((q) => ({
+    const quizzesMundo = () =>
+      QUIZZES_MUNDO.map((q) => ({
         id: q.id,
         nome: infoQuiz(q.id).titulo,
         paises: [...PAISES.filter((p) => q.itens.includes(p.alpha2)).map((p) => nomeDoPais(p.alpha2, p.nome, idioma)), ...apelidosDe(q.itens)],
         abrir: () =>
           setTela(modo === 'mapa' ? { tipo: 'jogo', quizId: q.id, modo: resposta, pai: eu } : { tipo: 'perguntaDireta', modo, alvos: q.itens, resposta }),
       }))
-    const paises = [...Object.keys(NOMES_AMERICA), 'US'].map((a) => ({ a, nome: nomeDoPais(a, a === 'US' ? 'Estados Unidos' : (NOMES_AMERICA as Record<string, string>)[a], idioma) }))
-    return paises
+    const estados = estadosPorPais(idioma)
+    const quizzesDe = (lugar: 'estado' | 'cidade') => [...Object.keys(NOMES_AMERICA), 'US']
+      .filter((a) => lugar === 'cidade' || temQuizEstados(a))
+      .map((a) => ({ a, nome: nomeDoPais(a, a === 'US' ? 'Estados Unidos' : (NOMES_AMERICA as Record<string, string>)[a], idioma) }))
       .sort((x, y) => x.nome.localeCompare(y.nome, idioma))
       .map(({ a, nome }) => ({
         id: a,
         nome,
-        paises: apelidosDe([a]),
+        paises: [...apelidosDe([a]), ...(estados[a] ?? [])],
         abrir: () => {
           const regiao = MUNDO.find((c) => c.subregioes.some((s) => s.paises.some((p) => p.alpha2 === a)))!.continente as Regiao
           setTela({ tipo: 'dominioAmerica', regiao, modo: lugar === 'cidade' ? 'cidades' : 'estados', pai: eu, inicial: lugar === 'cidade' ? { t: 'cidades', pais: a } : { t: 'quizEstados', pais: a, modo: resposta } })
         },
       }))
+    if (lugar !== 'pais') return quizzesDe(lugar)
+    // Nenhum quiz de países com esse texto ("Califórnia"): oferece os quizzes de estados.
+    const doMundo = quizzesMundo()
+    if (modo !== 'mapa' || buscar(doMundo, filtros.texto).length > 0) return doMundo
+    return quizzesDe('estado').map((q) => ({ ...q, nome: `${q.nome} · ${TEXTOS.quizEstados(divisao(q.id, idioma))}` }))
   }
 
   return (

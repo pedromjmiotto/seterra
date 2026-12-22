@@ -1091,3 +1091,15 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/App.tsx`, `src/pesquisa/Pesquisa.tsx`, `src/components/IconesInicio.tsx`, `src/index.css`.
 - **Verificação:** no navegador, em tamanho de celular, pesquisei "EUA" e "Germany" nos quizzes de países e de estados, e joguei até o fim o quiz de contorno da América do Norte. Não repeti a busca com o filtro "Cidade", que usa a mesma lista. Todas as etapas do `npm run check` passaram (325 testes). Não há teste automático novo.
 - **Commit:** "Pesquisa por apelido e nome em inglês".
+
+### Rodada 127 — Pesquisa pelo nome de um estado
+- **O que mudou:**
+  - Escrever o nome de um estado na Pesquisa, como "Califórnia" ou "Baviera", mostra o quiz de estados do país dele. Vale o nome no idioma do jogo e em inglês.
+  - Funciona também com o filtro em "País", que é o inicial: se nenhum quiz de países tem aquele texto, aparecem os de estados, como "Estados Unidos · Quiz dos estados".
+  - Mônaco, Kiribati e Saara Ocidental saíram dos quizzes de estados da Pesquisa. Eles têm uma região só no mapa, então o quiz tinha uma pergunta com uma resposta possível.
+  - Nas estatísticas, as regiões do Sudão do Sul, da Palestina e desses três países passam a mostrar o nome do país. O código delas na fonte é diferente do padrão e o jogo não reconhecia.
+- **Por quê:** a busca respondia "0 quizzes" para qualquer estado.
+- **O que ficou de fora:** procurar por cidade ("Campinas") continua sem achar nada. Com outro tipo de quiz escolhido, como bandeiras, o nome de um estado também não acha nada.
+- **Arquivos:** `src/App.tsx`, `src/data/nomesEstadosAmerica.ts`, `src/game/dominio.ts`, `src/data/estadosPorPais.test.ts`.
+- **Verificação:** no navegador, em tamanho de celular, busquei seis lugares e abri o quiz dos Estados Unidos a partir de "california". Um teste novo confere a busca e que todo país com estados é reconhecido. Todas as etapas do `npm run check` passaram (326 testes). Não abri a tela de estatísticas.
+- **Commit:** "Pesquisa pelo nome de um estado".
