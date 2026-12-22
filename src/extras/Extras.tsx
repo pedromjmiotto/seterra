@@ -33,7 +33,7 @@ import '../perguntas/Perguntas.css'
 import { distancias, perguntaVizinho, sortearRota, type Vizinhos } from './logica'
 
 const RODADA = 10
-export const TIPOS = ['vizinhos', 'maior', 'nomear', 'rota', 'ordem', 'rios', 'montanhas', 'desertos', 'mares', 'lagos', 'cordilheiras', 'penisulas', 'golfos', 'ilhasCaribe', 'ilhasPacifico', 'ilhasIndonesia', 'ilhasGregas', 'vulcoes', 'vulcoesAtivos', 'fusos', 'governo', 'anoCriacao', 'anoIndependencia', 'orgs', 'membroUE', 'membroMercosul', 'membroOPEP', 'semSaida', 'religiao', 'fronteiras', 'idiomaPor', 'idiomaFra', 'idiomaAra', 'idiomaSpa', 'doisIdiomas', 'maisDeTresIdiomas', 'moedas', 'idiomas', 'pontos', 'fronteiraBR', 'fronteiraCN', 'fronteiraRU', 'fronteiraIN', 'fronteiraDE', 'montanhaAlta', 'picoContinente', 'canalPais', 'pratoTipico', 'animalSimbolo', 'ferrovias', 'estreitos', 'esportes', 'instrumentos', 'dancas', 'moedaAntiga', 'nomesAntigos', 'mudouNome', 'fronteirasMudaram', 'extintos', 'pontosFamosos', 'sitiosPatrimonio'] as const
+export const TIPOS = ['vizinhos', 'maior', 'nomear', 'rota', 'ordem', 'rios', 'montanhas', 'desertos', 'mares', 'lagos', 'cordilheiras', 'penisulas', 'golfos', 'ilhasCaribe', 'ilhasPacifico', 'ilhasIndonesia', 'ilhasGregas', 'vulcoes', 'vulcoesAtivos', 'fusos', 'governo', 'anoCriacao', 'anoIndependencia', 'dominio', 'orgs', 'membroUE', 'membroMercosul', 'membroOPEP', 'semSaida', 'religiao', 'fronteiras', 'idiomaPor', 'idiomaFra', 'idiomaAra', 'idiomaSpa', 'doisIdiomas', 'maisDeTresIdiomas', 'moedas', 'idiomas', 'pontos', 'fronteiraBR', 'fronteiraCN', 'fronteiraRU', 'fronteiraIN', 'fronteiraDE', 'montanhaAlta', 'picoContinente', 'canalPais', 'pratoTipico', 'animalSimbolo', 'ferrovias', 'estreitos', 'esportes', 'instrumentos', 'dancas', 'moedaAntiga', 'nomesAntigos', 'mudouNome', 'fronteirasMudaram', 'extintos', 'pontosFamosos', 'sitiosPatrimonio'] as const
 type Tipo = (typeof TIPOS)[number]
 // Quizzes com tela própria, fora da lista de perguntas.
 const PROPRIOS = ['rota', 'ordem', 'membroUE', 'membroMercosul', 'membroOPEP', 'fronteiraBR', 'fronteiraCN', 'fronteiraRU', 'fronteiraIN', 'fronteiraDE'] as const
@@ -41,7 +41,7 @@ const PROPRIOS = ['rota', 'ordem', 'membroUE', 'membroMercosul', 'membroOPEP', '
 export const GRUPOS = {
   mapas: ['vizinhos', 'nomear', 'rota', 'fronteiras', 'semSaida', 'fronteiraBR', 'fronteiraCN', 'fronteiraRU', 'fronteiraIN', 'fronteiraDE', 'membroUE', 'membroMercosul', 'membroOPEP'],
   fisica: ['rios', 'montanhas', 'montanhaAlta', 'picoContinente', 'desertos', 'mares', 'lagos', 'cordilheiras', 'penisulas', 'golfos', 'ilhasCaribe', 'ilhasPacifico', 'ilhasIndonesia', 'ilhasGregas', 'vulcoes', 'vulcoesAtivos', 'canalPais', 'estreitos', 'ferrovias', 'fusos'],
-  paises: ['maior', 'ordem', 'governo', 'anoCriacao', 'anoIndependencia', 'orgs', 'moedas', 'idiomas', 'idiomaPor', 'idiomaFra', 'idiomaAra', 'idiomaSpa', 'doisIdiomas', 'maisDeTresIdiomas', 'religiao'],
+  paises: ['maior', 'ordem', 'governo', 'anoCriacao', 'anoIndependencia', 'dominio', 'orgs', 'moedas', 'idiomas', 'idiomaPor', 'idiomaFra', 'idiomaAra', 'idiomaSpa', 'doisIdiomas', 'maisDeTresIdiomas', 'religiao'],
   cultura: ['pontos', 'pontosFamosos', 'sitiosPatrimonio', 'pratoTipico', 'animalSimbolo', 'esportes', 'instrumentos', 'dancas'],
   historico: ['moedaAntiga', 'nomesAntigos', 'mudouNome', 'fronteirasMudaram', 'extintos'],
 } as const satisfies Record<string, readonly Tipo[]>
@@ -142,6 +142,12 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
     return embaralhar(validos).slice(0, RODADA).map((p) => ({ texto: Q.ano(nome(p.cca2)), opcoes: emOrdemDeAno(quatro({ id: String(p.inicio), rotulo: String(p.inicio) }, anos)), certo: String(p.inicio) }))
   }
   // Data de independência (src/data/independencia.json, conhecimento do modelo, marcado para revisão). Só países sem observação.
+  if (tipo === 'dominio') {
+    // Domínio de internet de cada país (campo tld de countries.json); só os de 2 letras, sem os de alfabeto próprio.
+    const dominios = (PAISES_FONTE as unknown as { cca2: string; tld: string[] }[]).flatMap((p) => (POR_CODIGO.has(p.cca2) && /^\.[a-z]{2}$/.test(p.tld[0] ?? '') ? [{ a: p.cca2, d: p.tld[0] }] : []))
+    const todos = dominios.map((p) => ({ id: p.d, rotulo: p.d }))
+    return embaralhar(dominios).slice(0, RODADA).map((p) => ({ texto: Q.dominio(nome(p.a)), opcoes: quatro({ id: p.d, rotulo: p.d }, todos), certo: p.d }))
+  }
   if (tipo === 'anoIndependencia') {
     const validos = Object.entries(INDEPENDENCIA).flatMap(([a, x]) => (x.data && !x.nota && POR_CODIGO.has(a) ? [{ a, ano: x.data.slice(0, 4) }] : []))
     const anos = validos.map((p) => ({ id: p.ano, rotulo: p.ano }))

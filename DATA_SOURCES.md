@@ -351,3 +351,5 @@ data/fontes/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR de n
 - Pacotes: noto-sans (latino, cirílico, grego, vietnamita), arabic, hebrew, devanagari, bengali, gurmukhi, gujarati, telugu, tamil, kannada, malayalam, oriya, thai, ethiopic, myanmar, sc, jp, kr.
 - Ficam em `node_modules` e são empacotadas pelo Vite em `dist/assets` (cerca de 8,7 MB de woff2, todos no precache do service worker para funcionar offline).
 - Pilha de fontes: `--fonte-escritas` em `src/index.css`. O CJK (sc, jp, kr) fica por último; kanji japonês sai com a forma chinesa (Noto Sans SC) até o app definir o atributo `lang` do documento.
+
+- **Quiz "Domínio de internet" (2026-12-22):** usa o campo `tld` de `src/data/fontes/countries.json` (mledoze/countries, ODbL 1.0, já registrado acima). Entram só domínios de duas letras (`.br`, `.de`), sem os de alfabeto próprio. Nenhum dado de memória.

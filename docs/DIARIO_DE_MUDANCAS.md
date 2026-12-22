@@ -331,3 +331,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `PROGRESS.md`, `docs/DIARIO_DE_MUDANCAS.md`.
 - **Verificação:** só texto; sem mudança de código.
 - **Commit:** "PROGRESS: correções das rodadas 26 a 37".
+
+### Rodada 43 — Quiz novo: domínio de internet do país
+- **O que mudou:** novo quiz "Domínio de internet" em Mais quizzes > Países e governo. Pergunta "Qual é o domínio de internet de X?" com quatro opções (.dj, .al, .nl...). Usa o campo `tld` de `countries.json`, que já era fonte registrada; entram só domínios de duas letras. Quando dois países dividem o domínio (França e São Martinho com `.fr`), a resposta e as opções não se repetem.
+- **Por quê:** o objetivo é aumentar o número de quizzes usando só dados de fonte aberta já no projeto, sem inventar nada. Passa de 62 para 63 tipos de quiz.
+- **Textos:** título e pergunta nos 19 idiomas. Escritos por mim; falantes nativos devem revisar (sobretudo suaíli, hauçá e iorubá).
+- **Arquivos:** `src/extras/Extras.tsx`, `src/i18n/*.ts` (19), `DATA_SOURCES.md`, `PROGRESS.md`.
+- **Verificação:** `npm run check` passou (46 arquivos, 255 testes); o teste geral de rodadas já cobre o quiz novo. Vi uma rodada montada: 10 perguntas, opções coerentes. Não vi na tela.
+- **Commit:** "Novo quiz: domínio de internet do país".
