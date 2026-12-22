@@ -942,3 +942,10 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/build-fichas.mjs`, `data/fontes/banco-mundial-populacao.json` (novo), `src/data/fichasPaises.json`, `src/components/Sobre.tsx`, `DATA_SOURCES.md`.
 - **Verificação:** comparei a ficha antes e depois: só a população mudou, e nenhum país ficou sem número. Todas as etapas do `npm run check` passaram (314 testes). Não abri os quizzes nem a tela Sobre no navegador.
 - **Commit:** "População dos países do Banco Mundial (2025)".
+
+### Rodada 110 — Ordem por população sem quase empates
+- **O que mudou:** os quatro países de cada rodada têm pelo menos 10% de diferença de população entre si.
+- **Por quê:** o sorteio era livre, e cerca de 15% das rodadas tinham dois países quase empatados. Nesses casos a ordem certa dependia do ano ou da fonte do número. Os quizzes de maior população e maior área já seguiam essa regra.
+- **Arquivos:** `src/extras/logica.ts`, `src/extras/Extras.tsx`, `src/extras/logica.test.ts`.
+- **Verificação:** teste novo com 500 sorteios. No navegador, joguei 3 rodadas da Ordem e uma pergunta de maior população, e os números de 2025 (rodada 109) aparecem. Todas as etapas do `npm run check` passaram (315 testes).
+- **Commit:** "Ordem por população sem quase empates".

@@ -34,3 +34,13 @@ export function perguntaVizinho(v: Vizinhos, alvo: string, continente: string[],
   const fora = embaralhar(continente.filter((a) => a !== alvo && !v[alvo].includes(a)), aleatorio).slice(0, 3)
   return { certo, opcoes: embaralhar([certo, ...fora], aleatorio) }
 }
+
+// Sorteia itens com pelo menos 10% de diferença entre si: a ordem não pode depender do ano ou da fonte do número.
+export function sortearDistintos<T>(lista: T[], valor: (x: T) => number, quantos: number, aleatorio: () => number = Math.random): T[] {
+  const escolhidos: T[] = []
+  for (const x of embaralhar(lista, aleatorio)) {
+    if (escolhidos.length === quantos) break
+    if (escolhidos.every((y) => Math.max(valor(x), valor(y)) >= 1.1 * Math.min(valor(x), valor(y)))) escolhidos.push(x)
+  }
+  return escolhidos
+}

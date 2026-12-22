@@ -39,7 +39,7 @@ import '../perguntas/Perguntas.css'
 import { entrega } from './entrega'
 import { GOVERNOS, governoDe } from './governo'
 import { mapaDosMembros } from './mapaDosMembros'
-import { distancias, perguntaVizinho, sortearRota, type Vizinhos } from './logica'
+import { distancias, perguntaVizinho, sortearDistintos, sortearRota, type Vizinhos } from './logica'
 
 const RODADA = 10
 export const TIPOS = ['vizinhos', 'maior', 'maiorArea', 'maisAoNorte', 'continentePais', 'nomear', 'rota', 'ordem', 'rios', 'montanhas', 'desertos', 'mares', 'lagos', 'cordilheiras', 'penisulas', 'golfos', 'ilhasCaribe', 'ilhasPacifico', 'ilhasIndonesia', 'ilhasGregas', 'vulcoes', 'vulcoesAtivos', 'fusos', 'governo', 'anoCriacao', 'anoIndependencia', 'dominio', 'codigoTelefone', 'codigoIso', 'numVizinhos', 'orgs', 'membroUE', 'membroMercosul', 'membroOPEP', 'semSaida', 'religiao', 'fronteiras', 'idiomaPor', 'idiomaFra', 'idiomaAra', 'idiomaSpa', 'doisIdiomas', 'maisDeTresIdiomas', 'moedas', 'idiomas', 'pontos', 'fronteiraBR', 'fronteiraCN', 'fronteiraRU', 'fronteiraIN', 'fronteiraDE', 'montanhaAlta', 'picoContinente', 'canalPais', 'pratoTipico', 'animalSimbolo', 'ferrovias', 'estreitos', 'esportes', 'instrumentos', 'dancas', 'moedaAntiga', 'nomesAntigos', 'mudouNome', 'fronteirasMudaram', 'extintos', 'pontosFamosos', 'sitiosPatrimonio'] as const
@@ -556,14 +556,14 @@ function Rota() {
 // Quatro países com população conhecida; o jogador toca do mais populoso ao menos populoso.
 const POPULOSOS = PAISES.filter((p) => ficha[p.alpha2]?.populacao)
 function Ordem() {
-  const sortear = () => embaralhar(POPULOSOS).slice(0, 4)
+  const pop = (a: string) => ficha[a].populacao!
+  const sortear = () => sortearDistintos(POPULOSOS, (p) => pop(p.alpha2), 4)
   const [grupo, setGrupo] = useState(sortear)
   const [feitos, setFeitos] = useState<string[]>([])
   const [erro, setErro] = useState<string | null>(null)
   // Uma rodada só conta como acerto quando a ordem inteira sai sem erro.
   const [errou, setErrou] = useState(false)
   const [rodadas, setRodadas] = useState({ rodada: 1, acertos: 0 })
-  const pop = (a: string) => ficha[a].populacao!
   const certa = [...grupo].sort((a, b) => pop(b.alpha2) - pop(a.alpha2))
   const pronta = feitos.length === 4
   const tocarPais = (a: string) => {

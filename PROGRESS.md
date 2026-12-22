@@ -536,3 +536,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - "Rota entre países" jogável pelo teclado, e notas de disputa da "Ordem por população" depois do botão "Próxima".
 - "Ordem por população": o placar conta rodadas certas sem erro (de 10), e não cada país tocado.
 - População dos países atualizada: Banco Mundial, 2025, o mesmo ano para todos (Vaticano, Taiwan e Saara Ocidental seguem com a Wikidata).
+- "Ordem por população" só sorteia países com pelo menos 10% de diferença entre si, como "Qual tem mais habitantes".
