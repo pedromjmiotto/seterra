@@ -15,8 +15,8 @@ import './GeoMap.css'
 export type EstadoRegiao = 'neutro' | 'destacado' | 'correto' | 'parcial' | 'errado' | 'revelado' | 'piscar'
 
 // 'eua': Albers a partir de longitude/latitude; Alasca no lugar verdadeiro e Havaí num quadro.
-// 'mundo': mapa-múndi com rolagem horizontal infinita. 'continente': mesmo mapa, mas o arraste fica limitado aos países do quiz.
-export type Enquadramento = 'mundo' | 'continente' | 'eua'
+// 'mundo': mapa-múndi com rolagem horizontal infinita. 'continente': mesmo mapa, mas o arraste fica limitado aos países do quiz. 'pais': abre ajustado aos estados de um país.
+export type Enquadramento = 'mundo' | 'continente' | 'eua' | 'pais'
 
 // Níveis de dificuldade do mapa: fronteiras visíveis; sem fronteiras; sem pistas (nada de destaque no hover nem nome depois do acerto).
 export type Dificuldade = 'fronteiras' | 'sem-fronteiras' | 'sem-pistas'
@@ -482,7 +482,7 @@ const travarVertical = useRef(false)
       // Dois toques seguidos no mesmo lugar: aproxima ali.
       if (agora - ultimo.t < 300 && Math.hypot(x - ultimo.x, y - ultimo.y) < 30) {
         // Com o mapa já aproximado, o toque duplo volta ao enquadramento inicial.
-        if (zoomTransform(no).k > 1.5) svg.call(comportamento.transform, inicialRef.current)
+        if (zoomTransform(no).k > inicialRef.current.k * 1.5) svg.call(comportamento.transform, inicialRef.current)
         else aproximarEm([x, y], 2)
         ultimo = { t: 0, x: 0, y: 0 }
       } else {

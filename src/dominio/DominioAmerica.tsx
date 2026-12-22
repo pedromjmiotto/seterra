@@ -273,7 +273,7 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
   const termo = divisao(tela.pais, IDIOMA)
   // Nos EUA o mapa leva o Alasca e o Havaí em quadros, só com Canadá e México em volta.
   const eua = tela.pais === 'US'
-  const mapa = eua ? { enquadramento: 'eua' as const } : { enquadramento: 'continente' as const, faixaLat: MAPA_INTEIRO }
+  const mapa = eua ? { enquadramento: 'eua' as const } : { enquadramento: 'pais' as const }
   const deFora = paises.filter((f) => (eua ? f.id === 'CA' || f.id === 'MX' : f.id !== tela.pais))
 
   if (tela.t === 'pais') {

@@ -125,10 +125,29 @@ function enquadrarComQuadros(perto: Item[], longe: Item[], contorno: Item[]): En
   return { projecao, quadros, vbW, vbH, periodo: 0, limites: [[0, 0], [vbW, vbH]] }
 }
 
+// Folga em volta do país: aparece um pouco dos vizinhos, e a barra do topo não cobre o norte.
+const FOLGA_DO_PAIS = 60
+
+// Estados de um país: a tela é o próprio país, não o mundo de polo a polo (a Áustria abria na África).
+function enquadrarPais(itens: Item[], centro?: [number, number]): Enquadrado {
+  const colecao: FeatureCollection = { type: 'FeatureCollection', features: itens.map(maiorParte) }
+  const [lon] = centro ?? geoCentroid({ type: 'MultiPoint', coordinates: colecao.features.map((f) => geoCentroid(f)) })
+  const projecao = geoNaturalEarth1().rotate([-lon, 0]).fitSize([LARGURA, ALTURA], colecao)
+  const [[x0, y0], [x1, y1]] = geoPath(projecao).bounds(colecao)
+  const vbW = x1 - x0 + 2 * FOLGA_DO_PAIS
+  const vbH = y1 - y0 + 2 * FOLGA_DO_PAIS
+  const [tx, ty] = projecao.translate()
+  projecao.translate([tx - x0 + FOLGA_DO_PAIS, ty - y0 + FOLGA_DO_PAIS])
+  // Nesta escala o resto do mundo ficaria enorme: desenha só o que está perto.
+  projecao.clipExtent([[-2 * LARGURA, -2 * ALTURA], [vbW + 2 * LARGURA, vbH + 2 * ALTURA]])
+  return { projecao, vbW, vbH, periodo: 0, limites: [[0, 0], [vbW, vbH]] }
+}
+
 export function enquadrarMapa(features: Item[], enquadramento: Enquadramento, contorno: Item[] = [], centro?: [number, number]): Enquadrado {
   if (enquadramento === 'eua') return enquadrarEua([...features, ...contorno])
   const longe = features.filter((f) => f.id in LUGAR_DAS_ILHAS)
   if (longe.length && longe.length < features.length) return enquadrarComQuadros(features.filter((f) => !(f.id in LUGAR_DAS_ILHAS)), longe, contorno)
+  if (enquadramento === 'pais') return enquadrarPais([...features, ...contorno], centro)
   const colecao: FeatureCollection = { type: 'FeatureCollection', features: [...features, ...contorno] }
   // Polo Norte entra no enquadramento do mundo e dos continentes (só para medir a tela, não é desenhado).
   const comPolo: FeatureCollection = { type: 'FeatureCollection', features: [...colecao.features, { type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [0, 90] } }] }

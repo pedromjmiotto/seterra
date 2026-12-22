@@ -504,3 +504,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Quizzes de tocar no mapa (membros e fronteiras) com o mapa com zoom do app, aberto no continente certo, e cada país valendo uma vez só.
 - Mapas de continente abrem onde os países do quiz se concentram (a Europa abria na Rússia, e a América do Norte e Central, na costa oeste).
 - No quiz de clicar, o mapa se ajusta ao espaço acima do cartão com o nome; no de digitar, os botões de zoom saíram de cima do "Enviar".
+- Mapas de estados e de cidades abrem ajustados ao próprio país ou estado (antes, de polo a polo: a Áustria abria na África).

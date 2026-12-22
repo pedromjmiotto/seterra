@@ -660,3 +660,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/game/JogoTela.css`.
 - **Verificação:** todas as etapas do `npm run check` passaram (57 arquivos, 298 testes). Depois tirei duas linhas repetidas do CSS e refiz só o build. Vi no celular Europa, as duas Américas, mundo, digitar, estados do Brasil e estudo; no tamanho de computador, a Europa.
 - **Commit:** "Mapa do quiz não fica escondido pelo cartão nem os botões pelo Enviar".
+
+### Rodada 80 — Mapas de estados abrem no país certo
+- **O problema:** os mapas de estados abriam de polo a polo, sempre centrados no equador. A Áustria abria na costa da África, sem aparecer na tela; El Salvador e Chile ficavam minúsculos.
+- **O que mudou:** o mapa abre ajustado ao próprio país, com um pouco dos vizinhos em volta. Vale para o quiz de estados, o de capitais, a escolha do estado e o quiz de cidades (ajustado ao estado). Os Estados Unidos, a Espanha e Portugal já abriam assim.
+- **Toque duplo:** nos mapas que já abriam aproximados, ele nunca aproximava. Agora aproxima, e o toque duplo seguinte volta ao início.
+- **Limite:** países de ilhas muito espalhadas (Bahamas, Maldivas, Seicheles) mostram todas as ilhas, então cada uma continua pequena.
+- **Arquivos:** `src/components/mapaGeometria.ts`, `src/components/GeoMap.tsx`, `src/dominio/DominioAmerica.tsx`, `src/components/enquadrarPais.test.ts` (novo).
+- **Verificação:** todas as etapas do `npm run check` passaram (58 arquivos, 299 testes). O teste novo confere que todos os estados ficam dentro da tela em todos os países com arquivo de estados, menos Espanha e Portugal, que têm teste próprio. Vi no celular Áustria, El Salvador, Chile, Brasil, França, Rússia e as cidades do Tirol; no tamanho de computador, o Brasil.
+- **Commit:** "Mapas de estados e cidades abrem ajustados ao país".
