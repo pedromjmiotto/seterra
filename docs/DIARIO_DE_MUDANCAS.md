@@ -532,3 +532,15 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/build-lugares.mjs`, `src/data/lugares.json`, `src/extras/lugares.test.ts`, `DATA_SOURCES.md`, `PROGRESS.md`.
 - **Verificação:** todas as etapas do `npm run check` passaram (50 arquivos, 277 testes). Vi os quizzes de golfos e lagos na tela em português.
 - **Commit:** "Lagos e golfos: nomes traduzidos e só os lagos conhecidos".
+
+### Rodada 67 — Montanhas, desertos e mares; códigos no lugar dos nomes em indonésio
+- **Erro grave corrigido:** em indonésio, 12 quizzes (rios, lagos, montanhas, ilhas, pontos turísticos e outros) mostravam códigos como "Q200952" e "lago-51" no lugar dos nomes. O código do idioma indonésio é `id`, o mesmo nome do campo identificador do lugar. O erro é antigo.
+- **Erro da rodada 66 corrigido:** pelo mesmo motivo, os nomes em indonésio tinham sobrescrito o identificador de parte dos lugares. Agora ficam em `nomeId`.
+- **Mais idiomas:** montanhas, desertos e mares saem também em francês, alemão, italiano, holandês, polonês, sueco, húngaro e indonésio (Natural Earth).
+- **Quiz de mares:** pergunta "Que mar ou oceano é esse?", mas tinha 24 golfos, baías, estreitos e canais. Saíram; ficaram 48.
+- **Quiz de desertos:** saíram Punjab e Caatinga, que não são desertos; ficaram 33.
+- **Script mais seguro:** essa parte saiu do `build-extras.mjs`, que usa a internet, e foi para o `build-lugares.mjs`, que não usa.
+- **Falta:** rios e pontos turísticos continuam só em português, inglês e espanhol. Em indonésio, os nomes dos países aparecem em inglês.
+- **Arquivos:** `scripts/dados/build-lugares.mjs`, `scripts/dados/build-extras.mjs`, `src/data/fisica.json`, `src/data/lugares.json`, `src/extras/Extras.tsx`, `src/i18n/idiomas.ts`, `src/textos.ts`, `src/extras/indonesio.test.ts` (novo), `DATA_SOURCES.md`, `PROGRESS.md`.
+- **Verificação:** lint, testes (51 arquivos, 279 testes), validações e build passaram. Vi mares, lagos, rios e pontos turísticos na tela em indonésio.
+- **Commit:** "Indonésio sem códigos no lugar dos nomes; mares e desertos revistos".

@@ -30,7 +30,7 @@ import { nomeDoPais } from '../data/nomesPaises'
 import { PAISES, type Pais } from '../data/paises'
 import { embaralhar } from '../game/perguntas'
 import { tocar } from '../game/som'
-import { IDIOMA, TEXTOS, textoDe } from '../textos'
+import { IDIOMA, TEXTOS, textoDe, textoDeItem } from '../textos'
 import '../perguntas/Perguntas.css'
 import { GOVERNOS, governoDe } from './governo'
 import { distancias, perguntaVizinho, sortearRota, type Vizinhos } from './logica'
@@ -135,7 +135,7 @@ function rivalProximo(alvo: Pais, candidatos: Pais[], valor: (a: string) => numb
 export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[] {
   const T = TEXTOS.extras
   if (tipo in LUGARES) {
-    const itens = LUGARES[tipo].map((x) => ({ id: x.id, rotulo: textoDe(x), lugar: { type: 'Feature', id: x.id, properties: { name: textoDe(x) }, geometry: x.geometry } as unknown as Item }))
+    const itens = LUGARES[tipo].map((x) => ({ id: x.id, rotulo: textoDeItem(x), lugar: { type: 'Feature', id: x.id, properties: { name: textoDeItem(x) }, geometry: x.geometry } as unknown as Item }))
     // Lugar vizinho ou contido no certo (Alto Atlas no Atlas) não entra como opção errada.
     const perto = (a: Item, b: Item) => geoDistance(geoCentroid(a), geoCentroid(b)) < 0.15
     return embaralhar(itens).slice(0, RODADA).map((x) => ({ texto: T.qualLugar[tipo as keyof typeof T.qualLugar], opcoes: quatro(x, itens, itens.filter((o) => perto(o.lugar, x.lugar))), certo: x.id, lugar: x.lugar }))
@@ -356,13 +356,13 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
     const validos = PONTOS.filter((p) => POR_CODIGO.has(p.pais))
     return embaralhar(validos)
       .slice(0, RODADA)
-      .map((p) => ({ texto: T.ondeFica(textoDe(p)), opcoes: quatro(pais(p.pais), doContinente(POR_CODIGO.get(p.pais)!.continente).map(pais), JERUSALEM.includes(p.pais) ? JERUSALEM.map(pais) : []), certo: p.pais }))
+      .map((p) => ({ texto: T.ondeFica(textoDeItem(p)), opcoes: quatro(pais(p.pais), doContinente(POR_CODIGO.get(p.pais)!.continente).map(pais), JERUSALEM.includes(p.pais) ? JERUSALEM.map(pais) : []), certo: p.pais }))
   }
   if (tipo === 'bandeirasEstados') {
     // A opção errada é do mesmo país: estado contra estado, região contra região.
     const todos = [
       ...Object.entries(ESTADOS).map(([id, e]) => ({ id, pais: id.slice(0, 2), rotulo: textoDe(e), imagem: IMAGENS[`../assets/bandeiras-estados/${id}.png`] })),
-      ...BANDEIRAS_REG.map((x) => ({ id: x.id, pais: x.pais, rotulo: textoDe(x), imagem: IMAGENS_REG[`../assets/bandeiras-regioes/${x.id}.png`] })),
+      ...BANDEIRAS_REG.map((x) => ({ id: x.id, pais: x.pais, rotulo: textoDeItem(x), imagem: IMAGENS_REG[`../assets/bandeiras-regioes/${x.id}.png`] })),
     ]
     return embaralhar(todos).slice(0, RODADA).map((e) => ({ texto: T.qualEstado, opcoes: quatro(e, todos.filter((x) => x.pais === e.pais)), certo: e.id, imagem: e.imagem }))
   }

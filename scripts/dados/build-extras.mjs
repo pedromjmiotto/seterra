@@ -1,6 +1,6 @@
-// Dados dos quizzes de geografia física, pontos turísticos e bandeiras de estados.
-// Natural Earth (domínio público) em data/fontes; Wikidata (CC0) e Wikimedia Commons pela internet.
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+// Dados dos quizzes de pontos turísticos e bandeiras de estados. Usa a internet: Wikidata (CC0) e Wikimedia Commons.
+// Montanhas, desertos e mares (fisica.json) são gerados por build-lugares.mjs.
+import { mkdirSync, writeFileSync } from 'node:fs'
 
 const UA = { 'User-Agent': 'DataCheck/1.0 (local build)' }
 const espera = (ms) => new Promise((ok) => setTimeout(ok, ms))
@@ -14,27 +14,6 @@ async function baixar(url, tipo = 'json') {
   throw new Error('falhou: ' + url)
 }
 const sparql = async (q) => (await baixar('https://query.wikidata.org/sparql?format=json&query=' + encodeURIComponent(q))).results.bindings
-
-// Geografia física: montanhas, desertos, oceanos e mares mais conhecidos (scalerank até 3).
-const ler = (a) => JSON.parse(readFileSync(`data/fontes/${a}.geojson`, 'utf8')).features
-const arredondar = (g) => JSON.parse(JSON.stringify(g, (k, v) => (typeof v === 'number' ? Math.round(v * 100) / 100 : v)))
-function grupo(features, filtro, n) {
-  const vistos = new Set()
-  return features.flatMap((f) => {
-    const p = Object.fromEntries(Object.entries(f.properties).map(([k, v]) => [k.toLowerCase(), v]))
-    if (!filtro(p) || !p.name_pt || !p.name_en || !p.name_es || vistos.has(p.name_pt)) return []
-    vistos.add(p.name_pt)
-    return [{ id: `${n}-${vistos.size}`, pt: p.name_pt, en: p.name_en, es: p.name_es, geometry: arredondar(f.geometry) }]
-  })
-}
-const regioes = ler('ne_10m_geography_regions_polys')
-const fisica = {
-  montanhas: grupo(regioes, (p) => p.featurecla === 'Range/mtn' && p.scalerank <= 3, 'm'),
-  desertos: grupo(regioes, (p) => p.featurecla === 'Desert' && p.scalerank <= 4, 'd'),
-  mares: grupo(ler('ne_50m_geography_marine_polys'), (p) => p.scalerank <= 3, 'o'),
-}
-writeFileSync('src/data/fisica.json', JSON.stringify(fisica) + '\n')
-console.log('montanhas', fisica.montanhas.length, 'desertos', fisica.desertos.length, 'mares', fisica.mares.length)
 
 // Pontos turísticos: Patrimônios Mundiais (Q9259) com artigo em muitas Wikipédias, em um único país.
 const itens = await sparql('SELECT ?i ?n WHERE { ?i wdt:P1435 wd:Q9259; wikibase:sitelinks ?n. FILTER(?n>45) } ORDER BY DESC(?n) LIMIT 300')

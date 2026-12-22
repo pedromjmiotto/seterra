@@ -198,7 +198,7 @@ Pendências de dados do mundo (ver `docs/planos/REVISAO_MUNDO.md`):
 - Wikidata (CC0): Patrimônios Mundiais (pontos turísticos) e nomes dos estados.
 - Wikimedia Commons: bandeiras dos estados do Brasil e dos EUA, só as marcadas como domínio público ou CC0; arquivo e licença de cada uma em `src/data/bandeirasEstados.json`. Mississippi ficou de fora (outra licença).
 - Moedas e idiomas: `countries.json` (mledoze/countries, ODbL), nomes traduzidos pelo CLDR do navegador.
-- Geração: `scripts/dados/build-extras.mjs`.
+- Geração: `scripts/dados/build-extras.mjs` (pontos turísticos e bandeiras) e, desde 2026-12-22, `scripts/dados/build-lugares.mjs` (montanhas, desertos e mares).
 - Rios (0.34.0): Natural Earth `ne_10m_rivers_lake_centerlines` (domínio público, 2026-12-13); nomes pt/en/es da Wikidata (CC0), casados pelo artigo em inglês com conferência de tipo e posição. Geração: `scripts/dados/build-rios.mjs` → `src/data/rios.json`.
 - Mapa realista (0.35.0): Natural Earth I com relevo (`NE1_50M_SR_W`, naciscdn.org, domínio público) e `ne_50m_urban_areas`, baixados em 2026-12-13. O TIFF de 175 MB não fica no projeto; `scripts/dados/build-relevo.ps1` gera `src/assets/relevo.jpg`.
 - Bandeira do Mississippi (0.35.0): Wikimedia Commons, "Copyrighted free use" (livre para qualquer uso).
@@ -377,3 +377,5 @@ data/fontes/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR de n
 
 - **Nomes de lagos, golfos, cordilheiras, penínsulas e ilhas (2026-12-22):** `src/data/lugares.json` agora usa todos os nomes que o Natural Earth traz (português, inglês, espanhol, francês, alemão, italiano, holandês, polonês, sueco, húngaro e indonésio). Antes, lagos e golfos ficavam com um nome só, porque o script procurava o campo com letra maiúscula. Nos outros 8 idiomas aparece o inglês. Mesmos arquivos de fonte, já registrados (domínio público).
 - **Lagos do quiz (2026-12-22):** de 743 para 147, só os de `scalerank` até 4 na fonte. Ficam de fora baías, canais e rios que vêm junto dos lagos, lagos repetidos e o Lago Pskov, que a fonte chama de "Lago Peipus" em português (nome do lago vizinho).
+
+- **Montanhas, desertos e mares (2026-12-22):** `src/data/fisica.json` agora é gerado por `scripts/dados/build-lugares.mjs`, sem internet, com os nomes do Natural Earth em 11 idiomas. Saíram "Punjab" e "Caatinga", que a fonte marca como deserto mas são uma região agrícola e um bioma, e 24 golfos, baías, estreitos e canais do quiz de mares. Nenhum nome foi escrito à mão.

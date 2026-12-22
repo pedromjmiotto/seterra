@@ -1,5 +1,5 @@
 // Lugares do quiz de mapa (lagos, cordilheiras, penínsulas, golfos e baías, ilhas por região).
-// Fonte: Natural Earth (10m regions, 10m lakes, 50m marine), v5.1.2, domínio público. Gera src/data/lugares.json.
+// Fonte: Natural Earth (10m regions, 10m lakes, 50m marine), v5.1.2, domínio público. Gera src/data/lugares.json e src/data/fisica.json.
 import { readFileSync, writeFileSync } from 'node:fs'
 import { geoArea } from 'd3-geo'
 
@@ -12,10 +12,11 @@ const reg = (f) => f.properties.FEATURECLA
 const arredonda = (g) => JSON.parse(JSON.stringify(g), (k, v) => (typeof v === 'number' ? +v.toFixed(2) : v))
 const lim = (s) => { const n = s.replace(/\s+/g, ' ').trim(); return /^d[aeo]s? /.test(n) ? n : n && n[0].toUpperCase() + n.slice(1) }
 // O campo é NAME_PT nas regiões e name_pt nos lagos e mares. Sem nome no idioma, o app usa o inglês; por isso os outros só entram se diferem dele.
+// O indonésio fica em nomeId: o código do idioma (id) é também o identificador do lugar.
 const nomes = (p, base) => {
   const n = (l) => lim(p[`NAME_${l}`] || p[`name_${l.toLowerCase()}`] || base)
   const en = n('EN')
-  const outros = ['FR', 'DE', 'IT', 'NL', 'PL', 'SV', 'HU', 'ID'].filter((l) => p[`NAME_${l}`] || p[`name_${l.toLowerCase()}`]).map((l) => [l.toLowerCase(), n(l)])
+  const outros = ['FR', 'DE', 'IT', 'NL', 'PL', 'SV', 'HU', 'ID'].filter((l) => p[`NAME_${l}`] || p[`name_${l.toLowerCase()}`]).map((l) => [l === 'ID' ? 'nomeId' : l.toLowerCase(), n(l)])
   return { pt: n('PT'), en, es: n('ES'), ...Object.fromEntries(outros.filter(([, v]) => v !== en)) }
 }
 const item = (id, f, base) => ({ id, ...nomes(f.properties, base), geometry: arredonda(f.geometry) })
@@ -47,3 +48,24 @@ for (const [k, v] of Object.entries(saida)) {
 }
 writeFileSync('src/data/lugares.json', JSON.stringify(saida) + '\n')
 console.log(Object.entries(saida).map(([k, v]) => `${k}:${v.length}`).join(' '))
+
+// Montanhas, desertos, oceanos e mares mais conhecidos, um por nome, só com nome em português na fonte.
+function grupo(features, filtro, n) {
+  const vistos = new Set()
+  return features.flatMap((f) => {
+    const p = Object.fromEntries(Object.entries(f.properties).map(([k, v]) => [k.toLowerCase(), v]))
+    if (!filtro(p) || !p.name_pt || !p.name_en || !p.name_es || vistos.has(p.name_pt)) return []
+    vistos.add(p.name_pt)
+    return [item(`${n}-${vistos.size}`, f, p.name_en)]
+  })
+}
+// A fonte marca o Punjab (região agrícola) e a Caatinga (bioma) como deserto; não são.
+const NAO_DESERTO = new Set(['Punjab', 'Caatinga'])
+const fisica = {
+  montanhas: grupo(regioes, (p) => p.featurecla === 'Range/mtn' && p.scalerank <= 3, 'm'),
+  desertos: grupo(regioes, (p) => p.featurecla === 'Desert' && p.scalerank <= 4 && !NAO_DESERTO.has(p.name_en), 'd'),
+  // Golfos e baías têm quiz próprio; estreitos e canais não são mar nem oceano.
+  mares: grupo(marinhas, (p) => p.scalerank <= 3 && /^(ocean|sea)$/.test(p.featurecla), 'o'),
+}
+writeFileSync('src/data/fisica.json', JSON.stringify(fisica) + '\n')
+console.log(Object.entries(fisica).map(([k, v]) => `${k}:${v.length}`).join(' '))

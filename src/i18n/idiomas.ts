@@ -45,6 +45,11 @@ export function textoDe(obj: object, idioma: Idioma = IDIOMA): string {
   return v[idioma] ?? v.en ?? v.pt ?? ''
 }
 
+// O mesmo para dado com identificador em `id`, que é também o código do indonésio: nesse idioma o nome vem de `nomeId`.
+export function textoDeItem(item: { id: string; nomeId?: string }): string {
+  return textoDe({ ...item, id: item.nomeId })
+}
+
 // Nome de cada idioma na própria língua, para o seletor.
 export const NOMES_IDIOMAS: Record<Idioma, string> = {
   pt: 'Português', en: 'English', es: 'Español', fr: 'Français', de: 'Deutsch', it: 'Italiano', nl: 'Nederlands', pl: 'Polski', ro: 'Română', cs: 'Čeština', sv: 'Svenska', hu: 'Magyar', id: 'Bahasa Indonesia', sw: 'Kiswahili', ha: 'Hausa', yo: 'Yorùbá', az: 'Azərbaycan', uz: "Oʻzbekcha", fil: 'Filipino',
