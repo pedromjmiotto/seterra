@@ -96,7 +96,7 @@
   text-align: center;
 }
 
-/* O enunciado recebe foco só para o teclado e o leitor de tela partirem dele. */
-.perg h2:focus-visible {
+/* O enunciado (e o caminho, na Rota) recebe foco só para o teclado e o leitor de tela partirem dele. */
+.perg [tabindex='-1']:focus-visible {
   outline: none;
 }

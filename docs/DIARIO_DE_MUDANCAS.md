@@ -915,3 +915,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/focar.ts` (novo), `src/perguntas/Perguntas.tsx`, `src/perguntas/Perguntas.css`, `src/extras/Extras.tsx`, `src/estudo/Estudo.tsx`.
 - **Verificação:** no navegador, joguei Vizinhos com Tab, Enter e Espaço, e Capital → país digitando: acertar com Enter não pula a pergunta. Com o mouse, em 375x812, o contorno de foco não aparece e a tela não rola. Não abri na tela o quiz de ordem por população nem a revisão de cidades do estudo, que receberam a mesma mudança, e não testei com leitor de tela. Todas as etapas do `npm run check` passaram.
 - **Commit:** "Quizzes de pergunta jogáveis pelo teclado".
+
+### Rodada 107 — Rota pelo teclado e Ordem sem rolar a tela
+- **O que mudou:**
+  - Em "Rota entre países", a cada passo o foco vai para o caminho percorrido, e um Tab chega ao primeiro vizinho. Ao chegar, vai para "Nova rodada".
+  - Em "Ordem por população", as notas de disputa agora ficam depois de "Ordem certa!" e do botão "Próxima".
+- **Por quê:** na Rota, o foco se perdia a cada passo. Na Ordem, as notas dos quatro países podiam empurrar o resultado e o botão para fora da tela.
+- **Arquivos:** `src/extras/Extras.tsx`, `src/perguntas/Perguntas.css`.
+- **Verificação:** no navegador, em 375x812, fiz uma rota até o fim, desfiz um passo e comecei outra, conferindo o foco em cada etapa. Joguei uma rodada da Ordem até "Próxima"; os países dessa rodada não tinham nota de disputa, então não vi a nova posição das notas na tela. Todas as etapas do `npm run check` passaram (314 testes).
+- **Commit:** "Rota pelo teclado e notas da Ordem depois do botão".

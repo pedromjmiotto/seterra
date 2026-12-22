@@ -520,13 +520,13 @@ function Rota() {
 
   return (
     <section className="perg">
-      <h2>{TEXTOS.extras.va(nome(rota.origem), nome(rota.destino))}</h2>
+      <h2 ref={caminho.length ? undefined : focar} tabIndex={-1}>{TEXTOS.extras.va(nome(rota.origem), nome(rota.destino))}</h2>
       <p>{TEXTOS.extras.minimo(rota.minimo)}</p>
-      <p>{[rota.origem, ...caminho].map(nome).join(' → ')}</p>
+      <p key={caminho.length} ref={caminho.length ? focar : undefined} tabIndex={-1}>{[rota.origem, ...caminho].map(nome).join(' → ')}</p>
       {chegou ? (
         <>
           <p className="perg-msg certo">{TEXTOS.extras.chegou(caminho.length)}</p>
-          <button type="button" onClick={() => { setRota(sortearRota(VIZINHOS)); setCaminho([]) }}>
+          <button ref={focar} type="button" onClick={() => { setRota(sortearRota(VIZINHOS)); setCaminho([]) }}>
             {TEXTOS.jogarDeNovoPerguntas}
           </button>
           {/* Depois do botão: uma rota longa junta muitas notas. */}
@@ -601,10 +601,11 @@ function Ordem() {
       {erro && <p className="perg-msg">{TEXTOS.extras.ordemErrada}</p>}
       {pronta && (
         <>
-          <NotasDisputa paises={grupo.map((p) => p.alpha2)} />
           <p className="perg-msg certo">{TEXTOS.extras.ordemCerta}</p>
           <p>{certa.map((p) => `${nome(p.alpha2)}: ${pop(p.alpha2).toLocaleString(IDIOMA)}`).join(' · ')}</p>
           <button ref={focar} type="button" onClick={proxima}>{TEXTOS.proxima}</button>
+          {/* Depois do botão: quatro países juntam muitas notas. */}
+          <NotasDisputa paises={grupo.map((p) => p.alpha2)} />
         </>
       )}
     </section>
