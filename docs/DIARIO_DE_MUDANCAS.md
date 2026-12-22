@@ -475,3 +475,13 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Verificação:** todas as etapas do `npm run check` passaram (47 arquivos, 263 testes). Não vi na tela; só mudou o sorteio.
 - **Achado para a próxima rodada:** em ferrovias, canais, pontos famosos, patrimônio e estreitos, as opções erradas vêm do mundo todo (Haramain com Kiribati), o que entrega a resposta.
 - **Commit:** "Quizzes de Sim ou Não: rodadas equilibradas".
+
+### Rodada 61 — "Em que país fica": opções melhores e sem segunda resposta certa
+- **O que mudou (1):** em ferrovias, canais, estreitos, pontos famosos e patrimônio, as opções erradas agora são do mesmo continente. Antes vinham do mundo todo, e a ferrovia Haramain (Arábia Saudita) aparecia com Kiribati.
+- **O que mudou (2):** corrigi um erro de dado. 11 ferrovias e 2 canais passam por mais de um país, mas o projeto guardava um só. A Rail Baltica podia aparecer com Letônia e Estônia, e só a Letônia contava como certa. Os outros países agora ficam guardados e nunca aparecem como opção errada.
+- **Por quê:** a mudança 1 sozinha faria o erro da 2 acontecer muito mais vezes, porque os países vizinhos estão no mesmo continente.
+- **Fonte:** os países extras já estavam no arquivo do Wikidata guardado no projeto; o script é que ficava só com o último. O resto do `lote3.json` ficou idêntico.
+- **Arquivos:** `scripts/dados/build-lote3.mjs`, `src/data/lote3.json`, `src/extras/Extras.tsx`, `src/extras/rodadas.test.ts` (teste novo), `DATA_SOURCES.md`, `PROGRESS.md`.
+- **Verificação:** todas as etapas do `npm run check` passaram (47 arquivos, 264 testes). Não vi na tela.
+- **Limite:** o arquivo da fonte foi cortado em 200 linhas na consulta, então pode faltar algum país de alguma ferrovia.
+- **Commit:** "Em que país fica: opções do continente e lugares que cruzam fronteira".

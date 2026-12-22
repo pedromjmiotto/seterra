@@ -365,3 +365,5 @@ data/fontes/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR de n
 - **Quiz "Código ISO do país" (2026-12-22):** usa o código alfa-2 (ISO 3166-1) que o projeto já tem em `src/data/paises.ts`/`countries.json` (mledoze/countries, ODbL 1.0, já registrado). Kosovo (XK) fica de fora por não ter código ISO oficial. Nenhum dado de memória.
 
 - **Quiz "Quantos vizinhos" (2026-12-22):** conta os `borders` de `src/data/fontes/countries.json` (mledoze/countries, ODbL 1.0, já registrado), só entre países que estão no app. Nenhum dado de memória.
+
+- **Ferrovias e canais que cruzam fronteira (2026-12-22):** `src/data/lote3.json` ganhou o campo `tambem` (outros países do mesmo lugar), tirado dos brutos do Wikidata já registrados em `data/fontes/wikidata-lote3/`. São 11 ferrovias e 2 canais. Nenhum dado de memória.

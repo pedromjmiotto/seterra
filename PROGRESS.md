@@ -485,3 +485,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Novo quiz "Quantos vizinhos" (Mais quizzes > Países e governo): "Com quantos países X faz fronteira?", opções numéricas em ordem; dados `borders` de `countries.json`; textos nos 19 idiomas.
 - "Pesquisar quiz" acha o quiz também pelos países dentro dele ("brasil" → Mundo inteiro, Américas, América do Sul...); antes dava 0 com "País" escolhido.
 - Quizzes de Sim ou Não (sem saída para o mar, idiomas oficiais, dois idiomas, mais de três) agora têm de 4 a 6 "Sim" por rodada; antes responder sempre "Não" acertava de 75% a 97%.
+- Quizzes de ferrovias, canais, estreitos, pontos famosos e patrimônio: opções erradas do mesmo continente, sem outro país por onde o lugar também passa (campo `tambem` em `lote3.json`).

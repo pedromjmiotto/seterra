@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import QUIZ_PAISES from '../data/quizPaises.json'
+import LOTE3 from '../data/lote3.json'
 import VULCOES from '../data/vulcoes.json'
 import PAISES_FONTE from '../data/fontes/countries.json'
 import { montar, TIPOS } from './Extras'
@@ -145,6 +146,22 @@ describe('quizzes de Sim ou Não', () => {
         expect(new Set(r.map((p) => p.texto)).size, tipo).toBe(10)
         expect(sins, tipo).toBeGreaterThanOrEqual(4)
         expect(sins, tipo).toBeLessThanOrEqual(6)
+      }
+    }
+  })
+})
+
+describe('quizzes "em que país fica"', () => {
+  it('opções do mesmo continente, e nunca outro país por onde o lugar também passa', () => {
+    const continente = new Map(PAISES.map((p) => [p.alpha2, p.continente]))
+    const cruzam = [...LOTE3.ferrovias, ...LOTE3.canais].filter((x): x is typeof x & { tambem: string[] } => 'tambem' in x)
+    expect(cruzam.length).toBeGreaterThan(10)
+    for (const tipo of ['canalPais', 'ferrovias', 'estreitos', 'pontosFamosos', 'sitiosPatrimonio'] as const) {
+      for (const p of Array.from({ length: 40 }, () => montar(tipo, new Map())).flat()) {
+        expect(p.opcoes, p.texto).toHaveLength(4)
+        for (const o of p.opcoes) expect(continente.get(o.id), `${p.texto}: ${o.rotulo}`).toBe(continente.get(p.certo))
+        const lugar = cruzam.find((x) => x.iso === p.certo && p.texto.includes(x.nome.replace(/^Ferrovia\s+/, '')))
+        for (const o of p.opcoes) expect(lugar?.tambem ?? [], p.texto).not.toContain(o.id)
       }
     }
   })

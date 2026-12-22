@@ -6,7 +6,11 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 const raw = (n) => JSON.parse(readFileSync(`data/fontes/wikidata-lote3/${n}.json`, 'utf8'))
 const simbolos = JSON.parse(readFileSync('src/data/simbolosPaises.json', 'utf8'))
-const unicos = (lista) => [...new Map(lista.map((x) => [x.nome, x])).values()]
+// Um item por nome. Lugar que cruza fronteira vem uma vez por país: os outros países ficam em `tambem`, para o quiz não os usar como opção errada.
+const unicos = (lista) => [...new Map(lista.map((x) => [x.nome, x])).values()].map((x) => {
+  const tambem = [...new Set(lista.filter((y) => y.nome === x.nome && y.iso !== x.iso).map((y) => y.iso))].sort()
+  return tambem.length ? { ...x, tambem } : x
+})
 const altos = raw('altos').map((x) => ({ iso: x.iso, montanha: x.pLabel, alt: Number(x.alt) }))
 const continentes = raw('continentes').map((x) => ({ continente: x.cLabel, montanha: x.pLabel, alt: Number(x.alt) }))
 const canais = unicos(raw('canais').filter((x) => x.xLabel.startsWith('Canal ')).map((x) => ({ nome: x.xLabel, iso: x.iso })))
@@ -14,7 +18,7 @@ const NAO_FERROVIA = /metr|\bline\b|linha \d|^u\d|tram|light railway|skytrain|mo
 const ferrovias = unicos(raw('ferrovias').filter((x) => !NAO_FERROVIA.test(x.xLabel)).sort((a, b) => b.s - a.s).map((x) => ({ nome: x.xLabel, iso: x.iso }))).slice(0, 40)
 // Estreitos: a consulta traz 162 itens, muitos pouco conhecidos. Seleção de estreitos conhecidos (conhecimento do modelo, para revisão).
 const FAMOSOS = ['Bósforo', 'Dardanelos', 'Estreito de Cook']
-const estreitos = raw('estreitos').filter((x) => FAMOSOS.includes(x.nome))
+const estreitos = unicos(raw('estreitos').filter((x) => FAMOSOS.includes(x.nome)))
 const prato = Object.entries(simbolos).filter(([, v]) => v.pratos?.length).map(([iso, v]) => ({ iso, prato: v.pratos[0].pt, animal: v.animal?.pt ?? null }))
 const saida = { altos, continentes, canais, ferrovias, estreitos, prato }
 writeFileSync('src/data/lote3.json', JSON.stringify(saida) + '\n')
