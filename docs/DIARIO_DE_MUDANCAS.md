@@ -675,5 +675,5 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Erro meu da rodada 79, corrigido:** no modo Digitar dos quizzes de um país, os botões que levei para o topo ficaram embaixo do mini-mapa, e o "+" sumia. Agora ficam abaixo do mini-mapa.
 - **Modo Digitar:** a barra do topo cobria o norte do mapa (França, por exemplo). O mapa agora fica entre a barra e o campo de texto.
 - **Arquivos:** `src/game/JogoTela.css`, `src/game/ClickGame.tsx`.
-- **Verificação:** todas as etapas do `npm run check` passaram (58 arquivos, 299 testes). Vi no celular França e África no modo Digitar e Argentina no de clicar, trocando o nome na tela pelo mais comprido em português que encontrei (Terra do Fogo, Antártida e Ilhas do Atlântico Sul); no tamanho de computador, a França.
+- **Verificação:** todas as etapas do `npm run check` passaram (58 arquivos, 299 testes). Vi no celular França e África no modo Digitar e Argentina no de clicar, trocando na mão o nome da tela por um de 50 letras (Terra do Fogo, Antártida e Ilhas do Atlântico Sul); no tamanho de computador, a França.
 - **Commit:** "Nomes compridos, zoom e mini-mapa sem sobreposição no quiz".
