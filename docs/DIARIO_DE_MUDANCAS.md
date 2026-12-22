@@ -573,3 +573,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/build-nomes-lugares.mjs`, `src/data/nomesLugares.json`, `data/fontes/wikidata-lote3/nomes-lugares.json`, `src/extras/nomesLugares.test.ts` (novos), `src/extras/Extras.tsx`, `DATA_SOURCES.md`, `PROGRESS.md`.
 - **Verificação:** todas as etapas do `npm run check` passaram (53 arquivos, 289 testes). Vi os dois quizzes na tela em alemão.
 - **Commit:** "Rios e pontos turísticos no idioma do app".
+
+### Rodada 71 — Perguntas que entregavam a resposta
+- **O problema:** em português, 59 de 168 perguntas de moedas e 47 de 169 de idiomas traziam o país na própria resposta ("Chile" → "Peso chileno", "Polônia" → "polonês"). Havia casos isolados em montanhas, canais, ferrovias, vulcões, pontos turísticos, sítios, pratos e animais ("Canal do Panamá", "Monte Camarões").
+- **O que mudou:** uma regra única compara o começo das palavras e tira essas perguntas do sorteio, em todos os idiomas.
+- **Moedas:** restam cerca de 80 países em português. As opções erradas agora só vêm de moedas que são resposta de algum país, para "Euro" não se destacar. País em que uma das moedas entrega a resposta sai inteiro, para uma moeda secundária não virar resposta.
+- **Limites:** gentílico de raiz diferente ainda passa ("Iene japonês"). Euro e franco CFA aparecem mais vezes do que antes. Esportes, danças e nomes antigos não usam a regra, porque têm poucas perguntas.
+- **Arquivos:** `src/extras/entrega.ts` e `entrega.test.ts` (novos), `src/extras/Extras.tsx`, `PROGRESS.md`.
+- **Verificação:** todas as etapas do `npm run check` passaram (54 arquivos, 291 testes). Li uma amostra das rodadas de moedas e idiomas, mas não vi na tela.
+- **Commit:** "Perguntas não entregam mais o país no nome da resposta".

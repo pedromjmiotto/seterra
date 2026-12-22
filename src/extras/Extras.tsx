@@ -33,6 +33,7 @@ import { embaralhar } from '../game/perguntas'
 import { tocar } from '../game/som'
 import { IDIOMA, TEXTOS, textoDe, textoDeItem } from '../textos'
 import '../perguntas/Perguntas.css'
+import { entrega } from './entrega'
 import { GOVERNOS, governoDe } from './governo'
 import { distancias, perguntaVizinho, sortearRota, type Vizinhos } from './logica'
 
@@ -57,6 +58,8 @@ const ficha = FICHAS as unknown as Record<string, { vizinhos?: string[]; populac
 // Só fronteiras entre países que o app tem.
 const VIZINHOS: Vizinhos = Object.fromEntries(PAISES.map((p) => [p.alpha2, (ficha[p.alpha2]?.vizinhos ?? []).filter((a) => POR_CODIGO.has(a))]))
 const nome = (a: string) => nomeDoPais(a, POR_CODIGO.get(a)!.nome)
+// Nem toda lista tem nome no idioma do app: confere também em português e inglês.
+const entregaPais = (texto: string, a: string) => entrega(texto, [nome(a), POR_CODIGO.get(a)!.nome, nomeDoPais(a, '', 'en')])
 const doContinente = (c: string) => PAISES.filter((p) => p.continente === c).map((p) => p.alpha2)
 
 interface Opcao {
@@ -146,11 +149,18 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
   }
   if (tipo === 'moedas' || tipo === 'idiomas') {
     const porPais = codigosDe(tipo === 'moedas' ? 'currencies' : 'languages')
-    const todas = [...porPais.values()].flat()
-    return embaralhar([...porPais].filter(([, o]) => o.length))
+    // "Peso chileno" para o Chile não é pergunta: só entra moeda ou idioma que não traz o nome do país.
+    // Moeda secundária não vira resposta no lugar da principal: país com uma moeda assim sai inteiro.
+    const semDica = (a: string, o: Opcao[]) => {
+      const livres = o.filter((x) => !entregaPais(x.rotulo, a))
+      return tipo === 'moedas' && livres.length < o.length ? [] : livres
+    }
+    // Opções erradas: só o que é resposta de algum país, para a certa (Euro) não ser a única sem gentílico.
+    const todas = [...porPais].flatMap(([a, o]) => semDica(a, o))
+    return embaralhar([...porPais].filter(([a, o]) => semDica(a, o).length))
       .slice(0, RODADA)
       .map(([a, certas]) => {
-        const certa = embaralhar(certas)[0]
+        const certa = embaralhar(semDica(a, certas))[0]
         return { texto: tipo === 'moedas' ? T.qualMoeda(nome(a)) : T.qualIdioma(nome(a)), opcoes: quatro(certa, todas, certas), certo: certa.id }
       })
   }
@@ -259,7 +269,7 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
   // Nome do pico no idioma do app (nomesPicos.json, Wikidata CC0).
   const pico = (m: string) => ({ id: m, rotulo: textoDe((NOMES_PICOS as Record<string, object>)[m] ?? { pt: m }) })
   if (tipo === 'montanhaAlta') {
-    const lista: { iso: string; montanha: string; tambem?: string[] }[] = LOTE3.altos.filter((x) => POR_CODIGO.has(x.iso))
+    const lista: { iso: string; montanha: string; tambem?: string[] }[] = LOTE3.altos.filter((x) => POR_CODIGO.has(x.iso) && !entregaPais(x.montanha, x.iso))
     // Opções erradas: montanhas mais altas de outros países do mesmo continente.
     const erradas = (a: string) => lista.filter((y) => POR_CODIGO.get(y.iso)!.continente === POR_CODIGO.get(a)!.continente).map((y) => pico(y.montanha))
     return embaralhar(lista).slice(0, RODADA).map((x) => ({ texto: T.quizPaises.montanhaAlta(nome(x.iso)), opcoes: quatro(pico(x.montanha), erradas(x.iso), (x.tambem ?? []).map(pico)), certo: x.montanha }))
@@ -290,7 +300,7 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
   if (tipo === 'pontosFamosos' || tipo === 'sitiosPatrimonio') {
     const lista = tipo === 'pontosFamosos' ? MEMORIA.pontos : MEMORIA.sitios
     const texto = tipo === 'pontosFamosos' ? T.quizPaises.pontoPais : T.quizPaises.sitioPais
-    return embaralhar(lista.filter((x) => POR_CODIGO.has(x.iso))).slice(0, RODADA).map((x) => ({ texto: texto(x.nome), opcoes: quatro(pais(x.iso), doContinente(POR_CODIGO.get(x.iso)!.continente).map(pais)), certo: x.iso }))
+    return embaralhar(lista.filter((x) => POR_CODIGO.has(x.iso) && !entregaPais(x.nome, x.iso))).slice(0, RODADA).map((x) => ({ texto: texto(x.nome), opcoes: quatro(pais(x.iso), doContinente(POR_CODIGO.get(x.iso)!.continente).map(pais)), certo: x.iso }))
   }
   if (tipo === 'canalPais' || tipo === 'ferrovias' || tipo === 'estreitos') {
     // Estreito fica no mar: as opções erradas só vêm de países com costa (sem os sem saída para o mar, que seriam descartados de cara).
@@ -299,11 +309,11 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
     const lista: { nome: string; iso: string; tambem?: string[] }[] = tipo === 'canalPais' ? LOTE3.canais : tipo === 'ferrovias' ? LOTE3.ferrovias : LOTE3.estreitos
     const texto = tipo === 'canalPais' ? T.quizPaises.canalPais : tipo === 'ferrovias' ? T.quizPaises.ferroviaPais : T.quizPaises.estreitoPais
     // O modelo da pergunta já diz "ferrovia"; tira a palavra repetida no começo do nome ("Ferrovia Trans-iraniana").
-    return embaralhar(lista.filter((x) => POR_CODIGO.has(x.iso))).slice(0, RODADA).map((x) => ({ texto: texto(tipo === 'ferrovias' ? x.nome.replace(/^Ferrovia\s+/, '') : x.nome), opcoes: quatro(pais(x.iso), erradas(x.iso), (x.tambem ?? []).map(pais)), certo: x.iso }))
+    return embaralhar(lista.filter((x) => POR_CODIGO.has(x.iso) && ![x.iso, ...(x.tambem ?? [])].some((a) => POR_CODIGO.has(a) && entregaPais(x.nome, a)))).slice(0, RODADA).map((x) => ({ texto: texto(tipo === 'ferrovias' ? x.nome.replace(/^Ferrovia\s+/, '') : x.nome), opcoes: quatro(pais(x.iso), erradas(x.iso), (x.tambem ?? []).map(pais)), certo: x.iso }))
   }
   if (tipo === 'pratoTipico' || tipo === 'animalSimbolo') {
     const chave = tipo === 'pratoTipico' ? 'prato' : 'animal'
-    const lista = LOTE3.prato.filter((x) => POR_CODIGO.has(x.iso) && x[chave] !== null)
+    const lista = LOTE3.prato.filter((x) => POR_CODIGO.has(x.iso) && x[chave] !== null && !entregaPais(x[chave], x.iso))
     const todas = lista.map((y) => ({ id: y[chave]!, rotulo: y[chave]! }))
     return embaralhar(lista).slice(0, RODADA).map((x) => ({ texto: tipo === 'pratoTipico' ? T.quizPaises.pratoTipico(nome(x.iso)) : T.quizPaises.animalSimbolo(nome(x.iso)), opcoes: quatro({ id: x[chave]!, rotulo: x[chave]! }, todas), certo: x[chave]! }))
   }
@@ -343,7 +353,7 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
   }
   if (tipo === 'semSaida') return simOuNao(validosQP, (p) => p.semSaida, (p) => Q.semSaida(nome(p.cca2)))
   if (tipo === 'vulcoes' || tipo === 'vulcoesAtivos') {
-    const validos = VULCOES.filter((v) => POR_CODIGO.has(v.pais) && (tipo === 'vulcoes' || v.ativo))
+    const validos = VULCOES.filter((v) => POR_CODIGO.has(v.pais) && (tipo === 'vulcoes' || v.ativo) && !entregaPais(v.nome, v.pais))
     // Opções erradas só de países que também têm vulcão no quiz (sem isso, Catar ou Jordânia entregavam a resposta).
     const comVulcao = new Set(validos.map((v) => v.pais))
     return embaralhar(validos)
@@ -357,9 +367,7 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
       })
   }
   if (tipo === 'pontos') {
-    // Ponto com o nome do país ("Grande Zimbabwe") entregaria a resposta.
-    const entrega = (lugar: string, pais: string) => ` ${normalizar(lugar)} `.includes(` ${normalizar(pais)} `)
-    const validos = comNomes(PONTOS).filter((p) => POR_CODIGO.has(p.pais) && !entrega(p.pt, POR_CODIGO.get(p.pais)!.nome) && !entrega(p.en, nomeDoPais(p.pais, '', 'en')))
+    const validos = comNomes(PONTOS).filter((p) => POR_CODIGO.has(p.pais) && ![p.pt, p.en, textoDeItem(p)].some((n) => entregaPais(n, p.pais)))
     return embaralhar(validos)
       .slice(0, RODADA)
       .map((p) => ({ texto: T.ondeFica(textoDeItem(p)), opcoes: quatro(pais(p.pais), doContinente(POR_CODIGO.get(p.pais)!.continente).map(pais), JERUSALEM.includes(p.pais) ? JERUSALEM.map(pais) : []), certo: p.pais }))
