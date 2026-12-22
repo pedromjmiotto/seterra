@@ -924,3 +924,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/extras/Extras.tsx`, `src/perguntas/Perguntas.css`.
 - **Verificação:** no navegador, em 375x812, fiz uma rota até o fim, desfiz um passo e comecei outra, conferindo o foco em cada etapa. Joguei uma rodada da Ordem até "Próxima"; os países dessa rodada não tinham nota de disputa, então não vi a nova posição das notas na tela. Todas as etapas do `npm run check` passaram (314 testes).
 - **Commit:** "Rota pelo teclado e notas da Ordem depois do botão".
+
+### Rodada 108 — Placar da Ordem por população
+- **O que mudou:**
+  - Cada rodada vale um acerto, e só quando a ordem inteira sai sem erro. O resultado final é sempre "de 10".
+  - Quem erra e depois completa a ordem lê "Certo, mas não de primeira: não conta ponto.", a mesma frase dos outros quizzes.
+- **Por quê:** o placar contava cada país tocado. Mostrava "1/10" ao lado de "Acertos: 4", e o resultado final saía de um total que mudava com os erros.
+- **Arquivos:** `src/extras/Extras.tsx`.
+- **Verificação:** no navegador, em 375x812, joguei as 10 rodadas errando 3 de propósito: o resultado foi "7 de 10", e a partida nova começou do zero. Vi também as notas de disputa depois do botão, que tinha faltado ver na rodada 107. Todas as etapas do `npm run check` passaram (314 testes).
+- **Commit:** "Placar da Ordem por população conta rodadas".

@@ -534,3 +534,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - "Contraste alto" passa a valer também no tema automático com o sistema no escuro.
 - Quizzes de pergunta jogáveis só com o teclado: depois de responder, Enter vai para a próxima, e o foco volta ao enunciado novo.
 - "Rota entre países" jogável pelo teclado, e notas de disputa da "Ordem por população" depois do botão "Próxima".
+- "Ordem por população": o placar conta rodadas certas sem erro (de 10), e não cada país tocado.

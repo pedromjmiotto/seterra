@@ -560,7 +560,9 @@ function Ordem() {
   const [grupo, setGrupo] = useState(sortear)
   const [feitos, setFeitos] = useState<string[]>([])
   const [erro, setErro] = useState<string | null>(null)
-  const [rodadas, setRodadas] = useState({ rodada: 1, acertos: 0, tentativas: 0 })
+  // Uma rodada só conta como acerto quando a ordem inteira sai sem erro.
+  const [errou, setErrou] = useState(false)
+  const [rodadas, setRodadas] = useState({ rodada: 1, acertos: 0 })
   const pop = (a: string) => ficha[a].populacao!
   const certa = [...grupo].sort((a, b) => pop(b.alpha2) - pop(a.alpha2))
   const pronta = feitos.length === 4
@@ -569,16 +571,17 @@ function Ordem() {
     const acertou = a === certa[feitos.length].alpha2
     tocar(acertou ? 'acerto' : 'erro')
     setErro(acertou ? null : a)
-    setRodadas((r) => ({ ...r, acertos: r.acertos + (acertou ? 1 : 0), tentativas: r.tentativas + 1 }))
-    if (acertou) setFeitos([...feitos, a])
+    if (!acertou) return setErrou(true)
+    setFeitos([...feitos, a])
+    if (feitos.length === 3 && !errou) setRodadas({ ...rodadas, acertos: rodadas.acertos + 1 })
   }
-  const proxima = () => { setGrupo(sortear()); setFeitos([]); setErro(null); setRodadas((r) => ({ ...r, rodada: r.rodada + 1 })) }
+  const abrir = (r: typeof rodadas) => { setGrupo(sortear()); setFeitos([]); setErro(null); setErrou(false); setRodadas(r) }
   if (rodadas.rodada > RODADA)
     return (
       <section className="perg">
         <h2 key="fim" ref={focar} tabIndex={-1}>{TEXTOS.fimDeJogo}</h2>
-        <p>{TEXTOS.resultadoPerguntas(rodadas.acertos, rodadas.tentativas)}</p>
-        <button type="button" onClick={() => { setGrupo(sortear()); setFeitos([]); setErro(null); setRodadas({ rodada: 1, acertos: 0, tentativas: 0 }) }}>
+        <p>{TEXTOS.resultadoPerguntas(rodadas.acertos, RODADA)}</p>
+        <button type="button" onClick={() => abrir({ rodada: 1, acertos: 0 })}>
           {TEXTOS.jogarDeNovoPerguntas}
         </button>
       </section>
@@ -601,9 +604,9 @@ function Ordem() {
       {erro && <p className="perg-msg">{TEXTOS.extras.ordemErrada}</p>}
       {pronta && (
         <>
-          <p className="perg-msg certo">{TEXTOS.extras.ordemCerta}</p>
+          <p className="perg-msg certo">{errou ? TEXTOS.certoSemPonto : TEXTOS.extras.ordemCerta}</p>
           <p>{certa.map((p) => `${nome(p.alpha2)}: ${pop(p.alpha2).toLocaleString(IDIOMA)}`).join(' · ')}</p>
-          <button ref={focar} type="button" onClick={proxima}>{TEXTOS.proxima}</button>
+          <button ref={focar} type="button" onClick={() => abrir({ ...rodadas, rodada: rodadas.rodada + 1 })}>{TEXTOS.proxima}</button>
           {/* Depois do botão: quatro países juntam muitas notas. */}
           <NotasDisputa paises={grupo.map((p) => p.alpha2)} />
         </>
