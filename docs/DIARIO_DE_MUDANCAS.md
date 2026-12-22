@@ -411,3 +411,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/extras/Extras.tsx`, `src/extras/rodadas.test.ts`.
 - **Verificação:** `npm run check` passou (46 arquivos, 259 testes). A primeira execução do teste novo falhou justamente por causa do Sri Lanka, e a correção resolveu.
 - **Commit:** "Quantos vizinhos: ignora fronteira que só um lado registra".
+
+### Rodada 53 — Busca na lista "Mais quizzes"
+- **O que mudou:** a tela "Mais quizzes" agora tem um campo "Buscar" no topo. Com 69 quizzes em vários grupos, achar um era rolar muito. A busca ignora acento e maiúscula ("codigo" acha "Código telefônico" e "Código ISO do país") e esconde os grupos que ficam vazios.
+- **Por quê:** facilidade de uso; reaproveitei o texto "Buscar" e o estilo do campo de pesquisa que já existem (sem texto novo nem tradução nova).
+- **Arquivos:** `src/extras/Extras.tsx`.
+- **Verificação:** `npm run check` passou (46 arquivos, 259 testes). Abri no navegador, digitei "CODIGO" e apareceram só os dois quizzes certos. Parei o servidor de teste que iniciei.
+- **Commit:** "Mais quizzes: campo de busca".
+- **Também conferi:** os campos de área, latitude, domínio e telefone da fonte; só achei Svalbard com área −1 (não afeta o quiz de maior área, que exige países do mesmo continente com diferença de 10%... não testei esse caso em especial).

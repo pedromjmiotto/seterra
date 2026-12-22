@@ -611,8 +611,12 @@ export function BandeirasEstados({ onVoltar }: { onVoltar: () => void }) {
   return <Escolhas tipo='bandeirasEstados' formas={new Map()} onSair={onVoltar} />
 }
 
+// Compara sem diferença de acento ou de maiúscula (busca na lista de quizzes).
+const semAcento = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+
 export function Extras({ paises, onVoltar }: { paises: Item[]; onVoltar: () => void }) {
   const [tipo, setTipo] = useState<Tipo | null>(null)
+  const [busca, setBusca] = useState('')
   const [formas] = useState(() => new Map(paises.filter((f) => POR_CODIGO.has(f.id) || f.id === 'AQ').map((f) => [f.id, f])))
   const sair = () => setTipo(null)
   useVoltaNivel(tipo !== null, sair)
@@ -630,11 +634,14 @@ export function Extras({ paises, onVoltar }: { paises: Item[]; onVoltar: () => v
   return (
     <section>
       <CabecalhoTela titulo={TEXTOS.extras.titulo} icone={<IconeInicio nome="quebraCabeca" />} onVoltar={onVoltar} />
-      {(Object.keys(GRUPOS) as (keyof typeof GRUPOS)[]).map((g) => (
+      <div className="busca">
+        <input type="search" maxLength={60} value={busca} placeholder={TEXTOS.rotuloBusca} aria-label={TEXTOS.rotuloBusca} onChange={(ev) => setBusca(ev.target.value)} />
+      </div>
+      {(Object.keys(GRUPOS) as (keyof typeof GRUPOS)[]).map((g) => ({ g, lista: GRUPOS[g].filter((t) => semAcento(TEXTOS.extras.tipos[t]).includes(semAcento(busca.trim()))) })).filter(({ lista }) => lista.length > 0).map(({ g, lista }) => (
         <div key={g}>
           <h3 className="grupo-titulo">{TEXTOS.extras.grupos[g]}</h3>
           <div className="lista-botoes">
-            {GRUPOS[g].map((t) => (
+            {lista.map((t) => (
               <button key={t} type="button" onClick={() => setTipo(t)}>
                 {TEXTOS.extras.tipos[t]}
               </button>
