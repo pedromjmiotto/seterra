@@ -731,3 +731,13 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/conferir-estados.mjs`, `data/fontes/wikidata-estados-conferidos.json`, `src/data/capitaisEstados.json`, `src/data/estadosAmericaNomes.json`, `src/data/partesPaises.json`, `src/data/estadosAmerica.test.ts`.
 - **Verificação:** todas as etapas do `npm run check` passaram (59 arquivos, 303 testes), com conferências novas para Pleiku, Đồng Nai e os parênteses. Não abri o app no navegador nesta rodada.
 - **Commit:** "Nomes e capitais das províncias do Vietnã".
+
+### Rodada 88 — Estados com o nome trocado no mapa
+- **O que mudou:** em três países, o mapa mostrava o nome de um estado no lugar de outro. No Equador, Napo e Tungurahua estavam invertidos. Na Eritreia, 4 regiões estavam trocadas, e na Guiana, 8. Isso afetava os quizzes de estados, de capitais e de cidades.
+- **Por quê:** o erro vem da fonte do mapa. Achei comparando cada capital com as cidades que ficam dentro do estado.
+- **Capitais retiradas:** 9 cidades que são a própria província (Pequim, Xangai, Tianjin, Chongqing, Seul, Busan, Taipé, Keelung e Taichung) tinham um bairro como capital.
+- **Efeito no progresso salvo:** nos três países, o progresso das cidades fica no mesmo lugar do mapa, agora com o nome certo.
+- **Arquivos:** `scripts/dados/conferir-estados.mjs`, `src/data/capitaisEstados.json`, `src/data/estadosAmericaNomes.json`, `src/data/partesPaises.json`, `src/data/estadosAmerica.test.ts`.
+- **Verificação:** todas as etapas do `npm run check` passaram (59 arquivos, 304 testes), com um teste novo que confere se a capital fica dentro do estado. No navegador, os quizzes de capitais do Equador, do Irã e do Vietnã aceitaram as capitais corrigidas, e no Equador elas acenderam a província certa.
+- **Achado para a próxima rodada:** "Teerã" não é aceito, porque a lista usa a forma de Portugal ("Teerão").
+- **Commit:** "Estados com o nome trocado no Equador, na Eritreia e na Guiana".

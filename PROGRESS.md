@@ -514,3 +514,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Corrigido: em 22 países, o quiz de digitar os estados travava em alguns idiomas, porque dois estados ficavam com o mesmo nome.
 - Corrigidas as capitais trocadas em 34 estados (27 no Irã) e acrescentadas 29, por conferência com a Wikidata. Madagascar ficou sem quiz de capitais.
 - Vietnã: três províncias tinham nome de região e seis tinham a capital de depois da fusão de 2025; corrigido. Capitais sem complementos como "(cidade)" em todos os idiomas.
+- Corrigidos os nomes trocados entre estados no Equador (2), na Eritreia (4) e na Guiana (8). Cidades com nível de província (Pequim, Seul, Taipé...) saíram do quiz de capitais.

@@ -8151,20 +8151,6 @@
     "az": "Popayan",
     "fil": "Popayán"
   },
-  "CHN-1155": {
-    "pt": "Tongzhou District",
-    "en": "Tongzhou District",
-    "es": "Tongzhou",
-    "fr": "district de Tongzhou",
-    "de": "Tongzhou",
-    "it": "Tongzhou",
-    "nl": "Tongzhou District",
-    "pl": "Tongzhou",
-    "cs": "Tchung-čou",
-    "sv": "Tongzhou",
-    "hu": "Tongzhou",
-    "id": "Distrik Tongzhou"
-  },
   "CHN-1838": {
     "pt": "Hohhot",
     "en": "Hohhot",
@@ -8213,40 +8199,6 @@
     "id": "Bertoua",
     "sw": "Bertoua",
     "uz": "Bertoua"
-  },
-  "CHN-1819": {
-    "pt": "Huangpu",
-    "en": "Huangpu District",
-    "es": "Huangpu",
-    "fr": "district de Huangpu",
-    "de": "Huangpu",
-    "it": "Huangpu",
-    "nl": "Huangpu",
-    "ro": "Districtul Huangpu",
-    "cs": "Chuang-pchu",
-    "sv": "Huangpu",
-    "hu": "Huangpu kerület",
-    "id": "Distrik Huangpu"
-  },
-  "CHN-1816": {
-    "pt": "Hexi District",
-    "en": "Hexi District",
-    "es": "Hexi District",
-    "fr": "district de Hexi",
-    "de": "Hexi",
-    "it": "Hexi",
-    "nl": "Hexi District",
-    "sv": "Hexi"
-  },
-  "CHN-1154": {
-    "pt": "Yuzhong District",
-    "en": "Yuzhong District",
-    "es": "Yuzhong",
-    "fr": "district de Yuzhong",
-    "de": "Yuzhong",
-    "it": "Yuzhong",
-    "nl": "Yuzhong District",
-    "sv": "Yuzhong"
   },
   "CMR-1482": {
     "pt": "Ngaoundéré",
@@ -9942,20 +9894,16 @@
     "uz": "Qusantina"
   },
   "ECU-1290": {
-    "pt": "Ambato",
-    "en": "Ambato",
-    "es": "Ambato",
-    "fr": "Ambato",
-    "de": "Ambato",
-    "it": "Ambato",
-    "nl": "Ambato",
-    "pl": "Ambato",
-    "ro": "Ambato",
-    "cs": "Ambato",
-    "sv": "Ambato",
-    "id": "Ambato",
-    "az": "Ambato",
-    "fil": "Ambato"
+    "pt": "Tena",
+    "en": "Tena",
+    "es": "Tena",
+    "fr": "Tena",
+    "de": "Tena",
+    "it": "Tena",
+    "nl": "Tena",
+    "pl": "Tena",
+    "sv": "Tena",
+    "id": "Tena"
   },
   "ECU-1279": {
     "pt": "Latacunga",
@@ -10909,16 +10857,20 @@
     "id": "Portoviejo"
   },
   "ECU-1289": {
-    "pt": "Tena",
-    "en": "Tena",
-    "es": "Tena",
-    "fr": "Tena",
-    "de": "Tena",
-    "it": "Tena",
-    "nl": "Tena",
-    "pl": "Tena",
-    "sv": "Tena",
-    "id": "Tena"
+    "pt": "Ambato",
+    "en": "Ambato",
+    "es": "Ambato",
+    "fr": "Ambato",
+    "de": "Ambato",
+    "it": "Ambato",
+    "nl": "Ambato",
+    "pl": "Ambato",
+    "ro": "Ambato",
+    "cs": "Ambato",
+    "sv": "Ambato",
+    "id": "Ambato",
+    "az": "Ambato",
+    "fil": "Ambato"
   },
   "ECU-1285": {
     "pt": "Macas",
@@ -12049,20 +12001,19 @@
     "uz": "Tanto"
   },
   "ERI-1563": {
-    "pt": "Maçuá",
-    "en": "Massawa",
-    "es": "Massawa",
-    "fr": "Massaoua",
-    "de": "Massaua",
-    "it": "Massaua",
-    "nl": "Massawa",
-    "pl": "Massaua",
-    "ro": "Massawa",
-    "cs": "Massawa",
-    "sv": "Massawa",
-    "hu": "Massawa",
-    "id": "Massaua",
-    "sw": "Massawa"
+    "pt": "Keren",
+    "en": "Keren",
+    "es": "Keren",
+    "fr": "Keren",
+    "de": "Keren",
+    "it": "Cheren",
+    "nl": "Keren",
+    "pl": "Keren",
+    "ro": "Keren",
+    "cs": "Keren",
+    "sv": "Keren",
+    "id": "Keren",
+    "sw": "Keren"
   },
   "EGY-1545": {
     "pt": "Minya",
@@ -12266,19 +12217,25 @@
     "ha": "Asosa"
   },
   "ERI-1561": {
-    "pt": "Keren",
-    "en": "Keren",
-    "es": "Keren",
-    "fr": "Keren",
-    "de": "Keren",
-    "it": "Cheren",
-    "nl": "Keren",
-    "pl": "Keren",
-    "ro": "Keren",
-    "cs": "Keren",
-    "sv": "Keren",
-    "id": "Keren",
-    "sw": "Keren"
+    "pt": "Asmara",
+    "en": "Asmara",
+    "es": "Asmara",
+    "fr": "Asmara",
+    "de": "Asmara",
+    "it": "Asmara",
+    "nl": "Asmara",
+    "pl": "Asmara",
+    "ro": "Asmara",
+    "cs": "Asmara",
+    "sv": "Asmara",
+    "hu": "Aszmara",
+    "id": "Asmara",
+    "sw": "Asmara",
+    "ha": "Asmara",
+    "yo": "Asmara",
+    "az": "Əsməra",
+    "uz": "Asmera",
+    "fil": "Asmara"
   },
   "FJI-2619": {
     "pt": "Labasa",
@@ -12501,18 +12458,20 @@
     "id": "Weno"
   },
   "ERI-1562": {
-    "pt": "Mendefera",
-    "en": "Mendefera",
-    "es": "Mendefera",
-    "fr": "Mendefera",
-    "de": "Mendefera",
-    "it": "Mendefera",
-    "nl": "Mendefera",
-    "pl": "Mendefera",
-    "ro": "Mendefera",
-    "cs": "Mendefera",
-    "sv": "Mendefera",
-    "sw": "Mendefera"
+    "pt": "Maçuá",
+    "en": "Massawa",
+    "es": "Massawa",
+    "fr": "Massaoua",
+    "de": "Massaua",
+    "it": "Massaua",
+    "nl": "Massawa",
+    "pl": "Massaua",
+    "ro": "Massawa",
+    "cs": "Massawa",
+    "sv": "Massawa",
+    "hu": "Massawa",
+    "id": "Massaua",
+    "sw": "Massawa"
   },
   "GRD-5075": {
     "pt": "Sauteurs",
@@ -12609,25 +12568,18 @@
     "fil": "Lungsod ng Helsinki"
   },
   "ERI-1564": {
-    "pt": "Asmara",
-    "en": "Asmara",
-    "es": "Asmara",
-    "fr": "Asmara",
-    "de": "Asmara",
-    "it": "Asmara",
-    "nl": "Asmara",
-    "pl": "Asmara",
-    "ro": "Asmara",
-    "cs": "Asmara",
-    "sv": "Asmara",
-    "hu": "Aszmara",
-    "id": "Asmara",
-    "sw": "Asmara",
-    "ha": "Asmara",
-    "yo": "Asmara",
-    "az": "Əsməra",
-    "uz": "Asmera",
-    "fil": "Asmara"
+    "pt": "Mendefera",
+    "en": "Mendefera",
+    "es": "Mendefera",
+    "fr": "Mendefera",
+    "de": "Mendefera",
+    "it": "Mendefera",
+    "nl": "Mendefera",
+    "pl": "Mendefera",
+    "ro": "Mendefera",
+    "cs": "Mendefera",
+    "sv": "Mendefera",
+    "sw": "Mendefera"
   },
   "EGY-1549": {
     "pt": "Assiut",
@@ -14245,14 +14197,15 @@
     "uz": "Kap-aityen"
   },
   "GUY-676": {
-    "pt": "Anna Regina",
-    "en": "Anna Regina",
-    "es": "Anna Regina",
-    "fr": "Anna Regina",
-    "de": "Anna Regina",
-    "nl": "Anna Regina",
-    "pl": "Anna Regina",
-    "sv": "Anna Regina"
+    "pt": "Bartica",
+    "en": "Bartica",
+    "es": "Bartica",
+    "fr": "Bartica",
+    "de": "Bartica",
+    "it": "Bartica",
+    "nl": "Bartica",
+    "pl": "Bartica",
+    "sv": "Bartica"
   },
   "GUY-675": {
     "pt": "Mabaruma",
@@ -14304,18 +14257,16 @@
     "sw": "Bolama"
   },
   "GUY-674": {
-    "pt": "Linden",
-    "en": "Linden",
-    "es": "Linden",
-    "fr": "Linden",
-    "de": "Linden",
-    "it": "Linden",
-    "nl": "Linden",
-    "pl": "Linden",
-    "ro": "Linden",
-    "cs": "Linden",
-    "sv": "Linden",
-    "id": "Linden"
+    "pt": "Lethem",
+    "en": "Lethem",
+    "es": "Lethem",
+    "fr": "Lethem",
+    "de": "Lethem",
+    "it": "Lethem",
+    "nl": "Lethem",
+    "pl": "Lethem",
+    "cs": "Lethem",
+    "sv": "Lethem"
   },
   "GNB-776": {
     "pt": "Bafatá",
@@ -14336,15 +14287,14 @@
     "az": "Bafata"
   },
   "GUY-680": {
-    "pt": "Bartica",
-    "en": "Bartica",
-    "es": "Bartica",
-    "fr": "Bartica",
-    "de": "Bartica",
-    "it": "Bartica",
-    "nl": "Bartica",
-    "pl": "Bartica",
-    "sv": "Bartica"
+    "pt": "Anna Regina",
+    "en": "Anna Regina",
+    "es": "Anna Regina",
+    "fr": "Anna Regina",
+    "de": "Anna Regina",
+    "nl": "Anna Regina",
+    "pl": "Anna Regina",
+    "sv": "Anna Regina"
   },
   "HTI-1384": {
     "pt": "Gonaïves",
@@ -14376,17 +14326,15 @@
     "ha": "Jacmel"
   },
   "GUY-677": {
-    "pt": "New Amsterdam",
-    "en": "New Amsterdam",
-    "es": "Nueva Ámsterdam",
-    "fr": "New Amsterdam",
-    "de": "New Amsterdam",
-    "it": "New Amsterdam",
-    "nl": "Nieuw-Amsterdam",
-    "pl": "New Amsterdam",
-    "cs": "New Amsterdam",
-    "sv": "New Amsterdam",
-    "id": "New Amsterdam"
+    "pt": "Paradise",
+    "en": "Paradise",
+    "es": "Paradise",
+    "fr": "Paradise",
+    "de": "Paradise",
+    "it": "Paradise",
+    "nl": "Paradise",
+    "pl": "Paradise",
+    "sv": "Paradise"
   },
   "HTI-1361": {
     "pt": "Porto-da-Paz",
@@ -14516,16 +14464,6 @@
     "sv": "Miragoâne",
     "az": "Miraqoan"
   },
-  "GUY-679": {
-    "pt": "Vreed en Hoop",
-    "en": "Vreed en Hoop",
-    "es": "Vreed en Hoop",
-    "fr": "Vreed en Hoop",
-    "de": "Vreed en Hoop",
-    "nl": "Vreed en Hoop",
-    "pl": "Vreed en Hoop",
-    "sv": "Vreed en Hoop"
-  },
   "GUY-672": {
     "pt": "Mádia",
     "en": "Mahdia",
@@ -14567,27 +14505,28 @@
     "sw": "Catió"
   },
   "GUY-673": {
-    "pt": "Lethem",
-    "en": "Lethem",
-    "es": "Lethem",
-    "fr": "Lethem",
-    "de": "Lethem",
-    "it": "Lethem",
-    "nl": "Lethem",
-    "pl": "Lethem",
-    "cs": "Lethem",
-    "sv": "Lethem"
+    "pt": "Linden",
+    "en": "Linden",
+    "es": "Linden",
+    "fr": "Linden",
+    "de": "Linden",
+    "it": "Linden",
+    "nl": "Linden",
+    "pl": "Linden",
+    "ro": "Linden",
+    "cs": "Linden",
+    "sv": "Linden",
+    "id": "Linden"
   },
   "GUY-678": {
-    "pt": "Paradise",
-    "en": "Paradise",
-    "es": "Paradise",
-    "fr": "Paradise",
-    "de": "Paradise",
-    "it": "Paradise",
-    "nl": "Paradise",
-    "pl": "Paradise",
-    "sv": "Paradise"
+    "pt": "Vreed en Hoop",
+    "en": "Vreed en Hoop",
+    "es": "Vreed en Hoop",
+    "fr": "Vreed en Hoop",
+    "de": "Vreed en Hoop",
+    "nl": "Vreed en Hoop",
+    "pl": "Vreed en Hoop",
+    "sv": "Vreed en Hoop"
   },
   "HND-648": {
     "pt": "La Esperanza",
@@ -17771,29 +17710,6 @@
     "cs": "Hongsong",
     "sv": "Hongseong",
     "id": "Daerah Hongseong"
-  },
-  "KOR-2507": {
-    "pt": "Yeonje District",
-    "en": "Yeonje District",
-    "es": "Yeonje",
-    "fr": "district de Yeonje",
-    "de": "Yeonje-gu",
-    "it": "Yeonje-gu",
-    "nl": "Yeonje-gu",
-    "sv": "Yeonje-gu",
-    "id": "Distrik Yeonje"
-  },
-  "KOR-2497": {
-    "pt": "Jung District",
-    "en": "Jung District",
-    "es": "Jung-gu",
-    "fr": "Jung-gu",
-    "de": "Jung-gu",
-    "it": "Jung-gu",
-    "nl": "Jung District",
-    "sv": "Jung-gu",
-    "hu": "Csung-ku",
-    "id": "Distrik Jung"
   },
   "JPN-1858": {
     "pt": "Saitama",
@@ -34680,18 +34596,6 @@
     "az": "Muğla",
     "uz": "Mug'la"
   },
-  "TWN-1166": {
-    "pt": "Xinyi District",
-    "en": "Xinyi District",
-    "es": "Xinyi",
-    "fr": "district de Xinyi",
-    "de": "Xinyi",
-    "it": "Distretto di Xinyi",
-    "nl": "Xinyi District",
-    "pl": "Xinyi",
-    "cs": "Čtvrť Sin-i",
-    "id": "Distrik Xinyi"
-  },
   "TZA-3393": {
     "pt": "Moshi",
     "en": "Moshi",
@@ -34708,15 +34612,6 @@
     "sw": "Moshi",
     "ha": "Moshi",
     "yo": "Moshi"
-  },
-  "TWN-1174": {
-    "pt": "Xitun District",
-    "en": "Xitun District",
-    "es": "Xitun District",
-    "fr": "district de Xitun",
-    "de": "Xitun",
-    "it": "distretto di Xitun",
-    "pl": "Xitun"
   },
   "TUR-2294": {
     "pt": "Sinop",
@@ -34792,14 +34687,6 @@
     "nl": "Jincheng",
     "cs": "Ťin-čcheng",
     "sv": "Jincheng"
-  },
-  "TWN-1164": {
-    "pt": "Zhongzheng District",
-    "en": "Zhongzheng District",
-    "es": "Distrito de Zhongzheng",
-    "de": "Zhongzheng",
-    "it": "Distretto di Jhongjheng",
-    "pl": "Zhongzheng"
   },
   "TWN-1172": {
     "pt": "Hualien",
@@ -38742,5 +38629,18 @@
     "az": "Port-Lui",
     "uz": "Port-Lui",
     "fil": "Port Louis"
+  },
+  "GUY-671": {
+    "pt": "New Amsterdam",
+    "en": "New Amsterdam",
+    "es": "Nueva Ámsterdam",
+    "fr": "New Amsterdam",
+    "de": "New Amsterdam",
+    "it": "New Amsterdam",
+    "nl": "Nieuw-Amsterdam",
+    "pl": "New Amsterdam",
+    "cs": "New Amsterdam",
+    "sv": "New Amsterdam",
+    "id": "New Amsterdam"
   }
 }

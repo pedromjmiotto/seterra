@@ -17,13 +17,31 @@ const FORA = ['VNM']
 const NOME_DE_REGIAO = ['VNM-497', 'VNM-451', 'VNM-461']
 // Vietnã: o mapa tem as 63 províncias de antes da fusão de 2025, e a Wikidata traz a sede nova. Id da sede antiga no GeoNames (PPLA).
 const SEDES_ANTIGAS = { 'VNM-478': '1569684', 'VNM-444': '1566559', 'VNM-500': '1586151', 'VNM-511': '1586185', 'VNM-5483': '1576303', 'VNM-457': '1563287' }
-// Hanói e Cidade de Ho Chi Minh são a própria cidade: a Wikidata dá um bairro como sede.
-const SEM_CAPITAL = ['VNM-462', 'VNM-501']
+// Cidades com nível de província (Hanói, Taipé, Pequim, Seul...) são a própria cidade: a Wikidata dá um bairro como sede.
+const SEM_CAPITAL = ['VNM-462', 'VNM-501', 'TWN-1164', 'TWN-1166', 'TWN-1174', 'CHN-1155', 'CHN-1819', 'CHN-1816', 'CHN-1154', 'KOR-2507', 'KOR-2497']
+// Equador, Eritreia e Guiana: a Natural Earth trocou nome, código ISO e wikidataid entre polígonos; o gn_name dela e as cidades mostram qual é qual.
+// Polígono: de qual id vêm o nome e a capital certos.
+const TROCADOS = {
+  'ECU-1289': 'ECU-1290', 'ECU-1290': 'ECU-1289',
+  'ERI-1561': 'ERI-1564', 'ERI-1564': 'ERI-1562', 'ERI-1562': 'ERI-1563', 'ERI-1563': 'ERI-1561',
+  'GUY-680': 'GUY-676', 'GUY-676': 'GUY-680', 'GUY-678': 'GUY-679', 'GUY-679': 'GUY-671', 'GUY-671': 'GUY-677', 'GUY-677': 'GUY-678', 'GUY-674': 'GUY-673', 'GUY-673': 'GUY-674',
+}
 const LANGS = ['pt', 'en', 'es', 'fr', 'de', 'it', 'nl', 'pl', 'ro', 'cs', 'sv', 'hu', 'id', 'sw', 'ha', 'yo', 'az', 'uz', 'fil']
 const UA = { 'User-Agent': 'quiz-build-script/1.0 (offline data generation)' }
 const lerJson = (c) => JSON.parse(readFileSync(c, 'utf8'))
 const nomes = lerJson('src/data/estadosAmericaNomes.json')
 const capitais = lerJson('src/data/capitaisEstados.json')
+function trocar(dados, pares) {
+  const antes = { ...dados }
+  for (const [id, de] of pares) {
+    if (antes[de]) dados[id] = antes[de]
+    else delete dados[id]
+  }
+}
+// Se a troca já foi feita, desfaz para trabalhar com os ids da fonte; ela é refeita no fim.
+const desfazer = Object.entries(TROCADOS).map(([id, de]) => [de, id])
+if (nomes['ECU-1289'].en === 'Tungurahua') trocar(nomes, desfazer)
+if (capitais['ECU-1289'].en === 'Ambato') trocar(capitais, desfazer)
 const normal = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '')
 const rotulos = (e) => Object.fromEntries(LANGS.flatMap((l) => { const v = e?.labels?.[l === 'fil' ? 'tl' : l]?.value ?? (['pt', 'en', 'es'].includes(l) ? e?.labels?.mul?.value : undefined); return v ? [[l, v.split(', ')[0]]] : [] }))
 
@@ -114,6 +132,8 @@ for (const [id, sede] of Object.entries(SEDES_ANTIGAS)) {
   capitais[id] = { pt: nome, en: nome, es: nome }
 }
 for (const id of SEM_CAPITAL) delete capitais[id]
+trocar(nomes, Object.entries(TROCADOS))
+trocar(capitais, Object.entries(TROCADOS))
 // "Bac Ninh (cidade)", "Monastir (Tunísia)": o complemento é da Wikidata, não do nome.
 for (const c of Object.values(capitais)) for (const l of Object.keys(c)) c[l] = c[l].replace(/\s*\(.*$/, '')
 writeFileSync('src/data/capitaisEstados.json', JSON.stringify(capitais, null, 2) + '\n')

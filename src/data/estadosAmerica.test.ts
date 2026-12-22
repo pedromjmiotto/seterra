@@ -3,7 +3,7 @@ import CAPITAIS from './capitaisEstados.json'
 import paises from './estadosAmericaPaises.json'
 import { nomeEstadoAmerica } from './nomesEstadosAmerica'
 import { aliasesSemTipo, semRepetidos } from '../game/dominio'
-import { iniciarDigitar, tentar } from '../game/typeMode'
+import { iniciarDigitar, normalizar, tentar } from '../game/typeMode'
 import { IDIOMAS, porIdioma } from '../i18n/idiomas'
 
 type Arquivo = { estados: { id: string; nome: string; cidades: { nome: string }[] }[] }
@@ -40,6 +40,13 @@ describe('estados da América', () => {
         const itens = semRepetidos(comCapital).map((i) => ({ id: i.id, nome: i.properties.name }))
         expect(() => iniciarDigitar(itens, aliasesSemTipo(itens)), `${p.nome} ${idioma}`).not.toThrow()
       }
+  })
+  // A Natural Earth trocou os nomes entre polígonos no Equador, na Eritreia e na Guiana: a capital tem que estar entre as cidades do estado.
+  it('a capital fica dentro do próprio estado onde a fonte trocou os nomes', () => {
+    const c = CAPITAIS as Record<string, { en: string } | undefined>
+    for (const [pais, ids] of [['EC', ['ECU-1289', 'ECU-1290']], ['ER', ['ERI-1561', 'ERI-1563', 'ERI-1564']], ['GY', ['GUY-671', 'GUY-673', 'GUY-674', 'GUY-676', 'GUY-677', 'GUY-678', 'GUY-680']]] as const)
+      for (const id of ids) expect(dados.paises[pais].estados.find((e) => e.id === id)!.cidades.map((x) => normalizar(x.nome)), id).toContain(normalizar(c[id]!.en))
+    expect(nomeEstadoAmerica('ECU-1289', 'pt')).toBe('Tungurahua')
   })
   // O Irã renumerou os códigos ISO, e as capitais saíam trocadas.
   it('a capital é a do próprio estado onde a fonte usa código antigo', () => {
