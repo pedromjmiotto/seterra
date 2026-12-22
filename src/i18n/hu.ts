@@ -105,8 +105,6 @@ export const hu = {
     paisDoVulcao: (n: string) => `Melyik országban található a(z) ${n} vulkán?`,
     quizPaises: {
       mapa: (o: string) => `Érintsd meg azt az országot, amely tagja ennek: ${o}`,
-      mapaCerto: 'Pontosan: ez az ország tag.',
-      mapaErrado: 'Ez az ország nem tag. Próbálj másikat.',
       maisFusos: 'Melyik ország rendelkezik a legtöbb időzónával?',
       montanhaAlta: (p: string) => `Melyik a legmagasabb hegy ${p} területén?`,
       picoContinente: (c: string) => `Melyik a legmagasabb pont ${c} területén?`,

@@ -105,8 +105,6 @@ export const uz = {
     paisDoVulcao: (n: string) => `${n} vulqoni qaysi davlatda joylashgan?`,
     quizPaises: {
       mapa: (o: string) => `${o} a’zosi bo‘lgan davlatga bosing`,
-      mapaCerto: 'To‘g‘ri: bu davlat a’zo.',
-      mapaErrado: 'Bu davlat a’zo emas. Boshqasini sinab ko‘ring.',
       maisFusos: 'Bular orasida qaysi davlatda eng ko‘p vaqt mintaqasi bor?',
       montanhaAlta: (p: string) => `${p} dagi eng baland tog‘ qaysi?`,
       picoContinente: (c: string) => `${c} dagi eng baland nuqta qaysi?`,

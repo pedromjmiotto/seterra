@@ -105,8 +105,6 @@ export const sv = {
     paisDoVulcao: (n: string) => `I vilket land ligger vulkanen ${n}?`,
     quizPaises: {
       mapa: (o: string) => `Tryck på ett land som är medlem i ${o}`,
-      mapaCerto: 'Helt rätt: det här landet är medlem.',
-      mapaErrado: 'Det här landet är inte medlem. Prova ett annat.',
       maisFusos: 'Vilket av dessa länder har flest tidszoner?',
       montanhaAlta: (p: string) => `Vilket är det högsta berget i ${p}?`,
       picoContinente: (c: string) => `Vilken är den högsta punkten i ${c}?`,

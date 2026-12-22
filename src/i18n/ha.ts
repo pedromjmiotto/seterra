@@ -105,8 +105,6 @@ export const ha = {
     paisDoVulcao: (n: string) => `Tsaunin wuta ${n} yana cikin wace ƙasa?`,
     quizPaises: {
       mapa: (o: string) => `Taɓa ƙasar da take memba a ${o}`,
-      mapaCerto: 'Daidai ne: wannan ƙasa memba ce.',
-      mapaErrado: 'Wannan ƙasa ba memba ba ce. Gwada wata.',
       maisFusos: 'Wane daga cikin waɗannan ƙasashe ne yana da yankunan lokaci mafi yawa?',
       montanhaAlta: (p: string) => `Menene dutse mafi tsayi a ${p}?`,
       picoContinente: (c: string) => `Menene wuri mafi tsayi a ${c}?`,

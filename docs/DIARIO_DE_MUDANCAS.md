@@ -631,3 +631,13 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/baixar-organizacoes.mjs`, `data/fontes/wikidata-lote3/organizacoes.json`, `src/extras/organizacoes.test.ts` (novos), `scripts/dados/build-quiz-paises.mjs`, `src/data/quizPaises.json`, `src/extras/Extras.tsx`, `DATA_SOURCES.md`, `PROGRESS.md`.
 - **Verificação:** todas as etapas do `npm run check` passaram (56 arquivos, 296 testes). Nenhum outro dado dos países mudou. Vi o quiz de organizações na tela.
 - **Commit:** "Só membros atuais nos quizzes de organizações".
+
+### Rodada 77 — Quizzes de tocar no mapa
+- **Mapa pequeno:** os quizzes de membros (União Europeia, Mercosul, OPEP) e de fronteiras (Brasil, China, Rússia, Índia, Alemanha) mostravam o mundo inteiro bem pequeno, sem zoom. Agora usam o mesmo mapa do resto do app, com zoom, e abrem no continente quando quase todas as respostas são dele. A OPEP continua no mundo.
+- **Resposta repetida:** dava para tocar no mesmo país nas 10 rodadas e acertar tudo. Agora cada país vale uma vez e fica marcado. A rodada termina com 10 países, ou com todos, se forem menos (Mercosul 6, vizinhos do Brasil 9).
+- **Nome do país tocado:** aparece no acerto e no erro. Antes, o erro não dizia em que país a pessoa tocou.
+- **Textos apagados:** as frases "Isso mesmo…" e "Esse país não é membro…" saíram dos 19 idiomas, porque ficaram sem uso.
+- **Fora da contagem:** a Guiana Francesa (vizinha do Brasil), Hong Kong e Macau (vizinhos da China) não são países do app. Tocar na Guiana Francesa não faz nada.
+- **Arquivos:** `src/extras/mapaDosMembros.ts` e `src/extras/mapaDosMembros.test.ts` (novos), `src/extras/Extras.tsx`, `src/i18n/*.ts`.
+- **Verificação:** todas as etapas do `npm run check` passaram (57 arquivos, 298 testes). Joguei a rodada do Brasil até o fim no tamanho de computador; no celular, vi Mercosul, União Europeia e OPEP abertos. China, Rússia, Índia e Alemanha não foram abertos na tela.
+- **Commit:** "Mapa com zoom e sem repetição nos quizzes de tocar no mapa".

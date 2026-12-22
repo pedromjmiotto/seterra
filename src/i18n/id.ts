@@ -105,8 +105,6 @@ export const id = {
     paisDoVulcao: (n: string) => `Gunung berapi ${n} terletak di negara mana?`,
     quizPaises: {
       mapa: (o: string) => `Ketuk negara yang menjadi anggota ${o}`,
-      mapaCerto: 'Tepat: negara ini adalah anggota.',
-      mapaErrado: 'Negara ini bukan anggota. Coba yang lain.',
       maisFusos: 'Manakah dari negara ini yang memiliki zona waktu terbanyak?',
       montanhaAlta: (p: string) => `Apa gunung tertinggi di ${p}?`,
       picoContinente: (c: string) => `Apa titik tertinggi di ${c}?`,

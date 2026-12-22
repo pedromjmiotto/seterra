@@ -105,8 +105,6 @@ export const cs = {
     paisDoVulcao: (n: string) => `V jaké zemi leží sopka ${n}?`,
     quizPaises: {
       mapa: (o: string) => `Klepněte na zemi, která je členem ${o}`,
-      mapaCerto: 'Přesně: tato země je členem.',
-      mapaErrado: 'Tato země není členem. Zkuste jinou.',
       maisFusos: 'Která z těchto zemí má nejvíce časových pásem?',
       montanhaAlta: (p: string) => `Jaká je nejvyšší hora v ${p}?`,
       picoContinente: (c: string) => `Jaký je nejvyšší bod v ${c}?`,

@@ -105,8 +105,6 @@ export const nl = {
     paisDoVulcao: (n: string) => `In welk land ligt de vulkaan ${n}?`,
     quizPaises: {
       mapa: (o: string) => `Tik op een land dat lid is van ${o}`,
-      mapaCerto: 'Precies: dit land is lid.',
-      mapaErrado: 'Dit land is geen lid. Probeer een ander.',
       maisFusos: 'Welk van deze landen heeft de meeste tijdzones?',
       montanhaAlta: (p: string) => `Wat is de hoogste berg van ${p}?`,
       picoContinente: (c: string) => `Wat is het hoogste punt van ${c}?`,

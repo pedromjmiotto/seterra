@@ -1,0 +1,22 @@
+import type { Enquadramento } from '../components/GeoMap'
+import type { Item } from '../data/geo'
+import { PAISES } from '../data/paises'
+import { FAIXA_LAT_EUROPA } from '../data/quizzesMundo'
+
+const CONTINENTE = new Map(PAISES.map((p) => [p.alpha2, p.continente]))
+
+// Mapa do quiz "ache os membros": se quase todos ficam num continente, abre nele (com o resto do mundo em volta); senão, no mundo.
+export function mapaDosMembros(certos: string[], paises: Item[]): { features: Item[]; contexto: Item[]; enquadramento: Enquadramento; faixaLat?: [number, number] } {
+  const conta = new Map<string, number>()
+  for (const a of certos) { const c = CONTINENTE.get(a); if (c) conta.set(c, (conta.get(c) ?? 0) + 1) }
+  const [continente, quantos] = [...conta].sort((a, b) => b[1] - a[1])[0]
+  const regional = quantos >= certos.length * 0.8
+  // Antártida só aparece de fundo: não é país.
+  const clicavel = (f: Item) => CONTINENTE.has(f.id) && (!regional || CONTINENTE.get(f.id) === continente || certos.includes(f.id))
+  return {
+    features: paises.filter(clicavel),
+    contexto: paises.filter((f) => !clicavel(f)),
+    enquadramento: regional ? 'continente' : 'mundo',
+    faixaLat: regional && continente === 'Europa' ? FAIXA_LAT_EUROPA : undefined,
+  }
+}

@@ -105,8 +105,6 @@ export const yo = {
     paisDoVulcao: (n: string) => `Òkè ìbúgbà ${n} wà ní orílẹ̀-èdè wo?`,
     quizPaises: {
       mapa: (o: string) => `Tẹ orílẹ̀-èdè tó jẹ́ ọmọ ẹgbẹ́ ${o}`,
-      mapaCerto: 'Tọ̀nà: orílẹ̀-èdè yìí jẹ́ ọmọ ẹgbẹ́.',
-      mapaErrado: 'Orílẹ̀-èdè yìí kì í ṣe ọmọ ẹgbẹ́. Gbìyànjú òmíràn.',
       maisFusos: 'Èwo nínú àwọn orílẹ̀-èdè wọ̀nyí ló ní agbègbè àkókò jù?',
       montanhaAlta: (p: string) => `Kí ni òkè tó ga jù ní ${p}?`,
       picoContinente: (c: string) => `Kí ni ibi tó ga jù ní ${c}?`,

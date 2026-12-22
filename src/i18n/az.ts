@@ -105,8 +105,6 @@ export const az = {
     paisDoVulcao: (n: string) => `${n} vulkanı hansı ölkədədir?`,
     quizPaises: {
       mapa: (o: string) => `${o} üzvü olan ölkəyə toxunun`,
-      mapaCerto: 'Düzdür: bu ölkə üzvdür.',
-      mapaErrado: 'Bu ölkə üzv deyil. Başqasını sınayın.',
       maisFusos: 'Bunlardan hansının ən çox saat qurşağı var?',
       montanhaAlta: (p: string) => `${p} ərazisində ən hündür dağ hansıdır?`,
       picoContinente: (c: string) => `${c} ərazisində ən yüksək nöqtə hansıdır?`,

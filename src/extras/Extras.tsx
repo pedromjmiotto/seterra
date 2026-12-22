@@ -1,8 +1,9 @@
 import { maiorParte } from '../components/mapaGeometria'
-import { geoCentroid, geoDistance, geoEqualEarth, geoMercator, geoNaturalEarth1, geoPath } from 'd3-geo'
+import { geoCentroid, geoDistance, geoEqualEarth, geoMercator, geoPath } from 'd3-geo'
 import { useState } from 'react'
 import { useVoltaNivel } from '../components/voltaAndroid'
 import { CabecalhoTela } from '../components/Cabecalho'
+import { GeoMap, type EstadoRegiao } from '../components/GeoMap'
 import BANDEIRAS_ESTADOS from '../data/bandeirasEstados.json'
 import BANDEIRAS_REG from '../data/bandeirasRegioes.json'
 import { IconeInicio } from '../components/IconesInicio'
@@ -35,6 +36,7 @@ import { IDIOMA, TEXTOS, textoDe, textoDeItem } from '../textos'
 import '../perguntas/Perguntas.css'
 import { entrega } from './entrega'
 import { GOVERNOS, governoDe } from './governo'
+import { mapaDosMembros } from './mapaDosMembros'
 import { distancias, perguntaVizinho, sortearRota, type Vizinhos } from './logica'
 
 const RODADA = 10
@@ -599,51 +601,39 @@ function Ordem() {
   )
 }
 
-// Quiz no mapa: toque em um país que é membro da organização. Erro não encerra a rodada.
-function Membros({ titulo, certo, formas }: { titulo: string; certo: (a: string) => boolean; formas: Map<string, Item> }) {
-  const T2 = TEXTOS.extras.quizPaises
-  const [rodada, setRodada] = useState(1)
-  const [acertos, setAcertos] = useState(0)
+// Quiz no mapa: achar países que são membros da organização (ou vizinhos do país). Cada país vale uma vez e fica marcado.
+function Membros({ titulo, certos, formas }: { titulo: string; certos: string[]; formas: Map<string, Item> }) {
+  const [achados, setAchados] = useState<string[]>([])
   const [tentativas, setTentativas] = useState(0)
-  const [achou, setAchou] = useState<string | null>(null)
-  const [erro, setErro] = useState<string | null>(null)
-  const proj = geoNaturalEarth1().fitExtent([[2, 2], [298, 218]], { type: 'Sphere' })
-  const caminho = geoPath(proj)
+  const [ultimo, setUltimo] = useState<string | null>(null)
+  const [mapa] = useState(() => mapaDosMembros(certos, [...formas.values()]))
+  const total = Math.min(RODADA, certos.filter((a) => formas.has(a)).length)
+  const acabou = achados.length >= total
+  const acertou = ultimo !== null && certos.includes(ultimo)
   const clicar = (a: string) => {
-    if (achou) return
-    const acertou = certo(a)
-    tocar(acertou ? 'acerto' : 'erro')
+    if (acabou || achados.includes(a)) return
+    const certo = certos.includes(a)
+    tocar(certo ? 'acerto' : 'erro')
     setTentativas((n) => n + 1)
-    if (acertou) { setAcertos((n) => n + 1); setAchou(a); setErro(null) } else setErro(a)
+    setUltimo(a)
+    if (certo) setAchados([...achados, a])
   }
-  const proxima = () => { setAchou(null); setErro(null); setRodada((r) => r + 1) }
-  if (rodada > RODADA)
-    return (
-      <section className="perg">
-        <h2>{TEXTOS.fimDeJogo}</h2>
-        <p>{TEXTOS.resultadoPerguntas(acertos, tentativas)}</p>
-        <button type="button" onClick={() => { setRodada(1); setAcertos(0); setTentativas(0); setAchou(null); setErro(null) }}>{TEXTOS.jogarDeNovoPerguntas}</button>
-      </section>
-    )
+  const estados: Record<string, EstadoRegiao> = Object.fromEntries(achados.map((a) => [a, 'correto']))
+  if (ultimo && !acertou) estados[ultimo] = 'errado'
   return (
     <section className="perg">
       <div className="perg-barra">
-        <span>{rodada}/{RODADA}</span>
-        <span>{TEXTOS.acertos}: {acertos}</span>
+        <span>{achados.length}/{total}</span>
       </div>
-      <h2>{titulo}</h2>
-      <svg viewBox="0 0 300 220" style={{ width: '100%', maxWidth: 520, background: 'var(--mar)' }} role="img" aria-label={titulo}>
-        {[...formas].map(([a, f]) => (
-          <path key={a} d={caminho(f) ?? ''} onClick={() => clicar(a)} fill={a === achou ? '#16a34a' : a === erro ? '#dc2626' : 'var(--mapa-contexto)'} stroke="#fff" strokeWidth="0.4" style={{ cursor: 'pointer' }} />
-        ))}
-      </svg>
-      {erro && <p className="perg-msg">{T2.mapaErrado}</p>}
-      {achou && (
+      <h2>{acabou ? TEXTOS.fimDeJogo : titulo}</h2>
+      <p className={`perg-msg ${acertou ? 'certo' : 'errado'}`} role="status">{ultimo && `${acertou ? '✓' : '✗'} ${nome(ultimo)}`}</p>
+      {acabou && (
         <>
-          <p className="perg-msg certo">{T2.mapaCerto} ({nome(achou)})</p>
-          <button type="button" onClick={proxima}>{TEXTOS.proxima}</button>
+          <p>{TEXTOS.resultadoPerguntas(achados.length, tentativas)}</p>
+          <button type="button" onClick={() => { setAchados([]); setTentativas(0); setUltimo(null) }}>{TEXTOS.jogarDeNovoPerguntas}</button>
         </>
       )}
+      <GeoMap {...mapa} estados={estados} onClique={clicar} />
     </section>
   )
 }
@@ -658,11 +648,11 @@ function Partida({ tipo, formas }: { tipo: Tipo; formas: Map<string, Item> }) {
   if (tipo === 'ordem') return <Ordem />
   if (tipo === 'membroUE' || tipo === 'membroMercosul' || tipo === 'membroOPEP') {
     const org = tipo.slice(6).toLowerCase() as 'ue' | 'mercosul' | 'opep'
-    return <Membros titulo={TEXTOS.extras.quizPaises.mapa(TEXTOS.extras.quizPaises.orgMapa[org])} certo={(a) => QUIZ_PAISES.find((p) => p.cca2 === a)?.orgs.includes(org) ?? false} formas={formas} />
+    return <Membros titulo={TEXTOS.extras.quizPaises.mapa(TEXTOS.extras.quizPaises.orgMapa[org])} certos={QUIZ_PAISES.filter((p) => p.orgs.includes(org)).map((p) => p.cca2)} formas={formas} />
   }
   if (tipo === 'fronteiraBR' || tipo === 'fronteiraCN' || tipo === 'fronteiraRU' || tipo === 'fronteiraIN' || tipo === 'fronteiraDE') {
     const alvo = ALVO_FRONTEIRA[tipo]
-    return <Membros titulo={TEXTOS.extras.quizPaises.mapaFronteira(nome(alvo))} certo={(a) => VIZINHOS_ALVO[alvo].includes(a)} formas={formas} />
+    return <Membros titulo={TEXTOS.extras.quizPaises.mapaFronteira(nome(alvo))} certos={VIZINHOS_ALVO[alvo]} formas={formas} />
   }
   return <Escolhas tipo={tipo} formas={formas} />
 }

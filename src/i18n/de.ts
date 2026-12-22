@@ -105,8 +105,6 @@ export const de = {
     paisDoVulcao: (n: string) => `In welchem Land liegt der Vulkan ${n}?`,
     quizPaises: {
       mapa: (o: string) => `Tippe auf ein Land, das Mitglied ${o} ist`,
-      mapaCerto: 'Genau: Dieses Land ist Mitglied.',
-      mapaErrado: 'Dieses Land ist kein Mitglied. Versuch ein anderes.',
       maisFusos: 'Welches dieser Länder hat die meisten Zeitzonen?',
       montanhaAlta: (p: string) => `Was ist der höchste Berg von ${p}?`,
       picoContinente: (c: string) => `Was ist der höchste Punkt von ${c}?`,

@@ -105,8 +105,6 @@ export const ro = {
     paisDoVulcao: (n: string) => `În ce țară se află vulcanul ${n}?`,
     quizPaises: {
       mapa: (o: string) => `Atinge o țară care este membră ${o}`,
-      mapaCerto: 'Exact: această țară este membră.',
-      mapaErrado: 'Această țară nu este membră. Încearcă alta.',
       maisFusos: 'Care dintre aceste țări are cele mai multe fuse orare?',
       montanhaAlta: (p: string) => `Care este cel mai înalt munte din ${p}?`,
       picoContinente: (c: string) => `Care este cel mai înalt punct din ${c}?`,

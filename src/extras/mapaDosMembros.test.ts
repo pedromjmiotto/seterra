@@ -1,0 +1,24 @@
+import { expect, it } from 'vitest'
+import type { Item } from '../data/geo'
+import { PAISES } from '../data/paises'
+import QUIZ_PAISES from '../data/quizPaises.json'
+import VIZINHOS_ALVO from '../data/vizinhosAlvo.json'
+import { mapaDosMembros } from './mapaDosMembros'
+
+const paises = [...PAISES.map((p) => p.alpha2), 'AQ'].map((id) => ({ id }) as Item)
+const org = (o: string) => QUIZ_PAISES.filter((p) => (p.orgs as string[]).includes(o)).map((p) => p.cca2)
+
+it('abre no continente quando quase todos os certos são dele, senão no mundo', () => {
+  expect(mapaDosMembros(org('ue'), paises).enquadramento).toBe('continente')
+  expect(mapaDosMembros(VIZINHOS_ALVO.BR, paises).enquadramento).toBe('continente')
+  expect(mapaDosMembros(org('opep'), paises).enquadramento).toBe('mundo')
+})
+
+it('todo país certo pode ser tocado, e a Antártida não', () => {
+  for (const certos of [org('ue'), org('mercosul'), org('opep'), ...Object.values(VIZINHOS_ALVO)]) {
+    const ids = mapaDosMembros(certos, paises).features.map((f) => f.id)
+    // Territórios que a fonte lista como vizinhos, mas que não são países do app.
+    for (const a of certos.filter((x) => !['HK', 'MO', 'GF'].includes(x))) expect(ids).toContain(a)
+    expect(ids).not.toContain('AQ')
+  }
+})

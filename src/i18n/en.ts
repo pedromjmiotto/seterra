@@ -105,8 +105,6 @@ export const en: Textos = {
     paisDoVulcao: (n: string) => `In which country is the volcano ${n}?`,
     quizPaises: {
       mapa: (o: string) => `Tap a country that is a member ${o}`,
-      mapaCerto: "Right: this country is a member.",
-      mapaErrado: "This country is not a member. Try another.",
       maisFusos: "Which of these countries has the most time zones?",
       montanhaAlta: (p: string) => `What is the highest mountain in ${p}?`,
       picoContinente: (c: string) => `What is the highest point in ${c}?`,

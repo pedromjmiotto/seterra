@@ -105,8 +105,6 @@ export const sw = {
     paisDoVulcao: (n: string) => `Volkano ${n} iko katika nchi gani?`,
     quizPaises: {
       mapa: (o: string) => `Gusa nchi ambayo ni mwanachama wa ${o}`,
-      mapaCerto: 'Sahihi kabisa: nchi hii ni mwanachama.',
-      mapaErrado: 'Nchi hii si mwanachama. Jaribu nyingine.',
       maisFusos: 'Ipi kati ya nchi hizi ina maeneo mengi zaidi ya saa?',
       montanhaAlta: (p: string) => `Mlima mrefu zaidi katika ${p} ni upi?`,
       picoContinente: (c: string) => `Sehemu ya juu zaidi katika ${c} ni ipi?`,

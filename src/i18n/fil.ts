@@ -105,8 +105,6 @@ export const fil = {
     paisDoVulcao: (n: string) => `Sa aling bansa matatagpuan ang bulkang ${n}?`,
     quizPaises: {
       mapa: (o: string) => `I-tap ang bansang miyembro ng ${o}`,
-      mapaCerto: 'Tama: miyembro ang bansang ito.',
-      mapaErrado: 'Hindi miyembro ang bansang ito. Subukan ang iba.',
       maisFusos: 'Alin sa mga bansang ito ang may pinakamaraming time zone?',
       montanhaAlta: (p: string) => `Ano ang pinakamataas na bundok sa ${p}?`,
       picoContinente: (c: string) => `Ano ang pinakamataas na punto sa ${c}?`,
