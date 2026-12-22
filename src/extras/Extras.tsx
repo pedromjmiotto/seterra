@@ -26,7 +26,7 @@ import MEMORIA from '../data/lote3Memoria.json'
 import PAISES_FONTE from '../data/fontes/countries.json'
 import type { Item } from '../data/geo'
 import { nomeDoPais } from '../data/nomesPaises'
-import { PAISES } from '../data/paises'
+import { PAISES, type Pais } from '../data/paises'
 import { embaralhar } from '../game/perguntas'
 import { tocar } from '../game/som'
 import { IDIOMA, TEXTOS, textoDe } from '../textos'
@@ -108,6 +108,16 @@ const emOrdemDeAno = (o: Opcao[]) => [...o].sort((x, y) => Number(x.id) - Number
 // Lugares com forma no mapa: rios e relevo do projeto, e lagos, ilhas etc. do Natural Earth.
 const LUGARES = { rios: RIOS, montanhas: FISICA.montanhas, desertos: FISICA.desertos, mares: FISICA.mares, ...LUGARES_NE, ilhasGregas: ILHAS_GREGAS } as unknown as Record<string, { id: string; pt: string; en: string; es: string; geometry: Item['geometry'] }[]>
 
+// Par para "qual tem mais": mesmo continente, pelo menos 10% de diferença (resposta não discutível) e entre os 12 de valor mais próximo (não óbvia).
+function rivalProximo(alvo: Pais, candidatos: Pais[], valor: (a: string) => number, usados: Set<string>): string {
+  const razao = (c: string) => Math.max(valor(alvo.alpha2), valor(c)) / Math.min(valor(alvo.alpha2), valor(c))
+  const perto = candidatos
+    .filter((p) => p.continente === alvo.continente && razao(p.alpha2) >= 1.1 && !usados.has([alvo.alpha2, p.alpha2].sort().join()))
+    .sort((x, y) => razao(x.alpha2) - razao(y.alpha2))
+    .slice(0, 12)
+  return embaralhar(perto)[0].alpha2
+}
+
 export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[] {
   const T = TEXTOS.extras
   if (tipo in LUGARES) {
@@ -150,14 +160,13 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
     return embaralhar(dominios).slice(0, RODADA).map((p) => ({ texto: Q.dominio(nome(p.a)), opcoes: quatro({ id: p.d, rotulo: p.d }, todos), certo: p.d }))
   }
   if (tipo === 'maiorArea') {
-    // Área em km² de countries.json. Só pares do mesmo continente e com pelo menos 10% de diferença, para a resposta não ser discutível.
+    // Área em km² de countries.json. O par sai de rivalProximo.
     const areas = new Map((PAISES_FONTE as unknown as { cca2: string; area: number }[]).filter((p) => POR_CODIGO.has(p.cca2) && p.area > 0).map((p) => [p.cca2, p.area]))
     const candidatos = PAISES.filter((p) => areas.has(p.alpha2))
     const pares = new Set<string>()
     return embaralhar(candidatos).slice(0, RODADA).map((alvo) => {
       const a = alvo.alpha2
-      const longe = (c: string) => Math.max(areas.get(a)!, areas.get(c)!) / Math.min(areas.get(a)!, areas.get(c)!) >= 1.1
-      const outro = embaralhar(candidatos.filter((p) => p.continente === alvo.continente && p.alpha2 !== a && longe(p.alpha2) && !pares.has([a, p.alpha2].sort().join())))[0].alpha2
+      const outro = rivalProximo(alvo, candidatos, (c) => areas.get(c)!, pares)
       pares.add([a, outro].sort().join())
       return { texto: T.quemTemMaisArea, opcoes: embaralhar([a, outro]).map(pais), certo: areas.get(a)! > areas.get(outro)! ? a : outro, detalhe: [a, outro].map((c) => `${nome(c)}: ${areas.get(c)!.toLocaleString(IDIOMA)} km²`).join(' · ') }
     })
@@ -347,9 +356,9 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
         return { texto: T.quemFaz(nome(a)), opcoes: p.opcoes.map(pais), certo: p.certo }
       }
       if (tipo === 'maior') {
-        const outro = embaralhar(elegiveis.filter((p) => p.continente === alvo.continente && p.alpha2 !== a && !pares.has([a, p.alpha2].sort().join())))[0].alpha2
-        pares.add([a, outro].sort().join())
         const pop = (c: string) => ficha[c].populacao!
+        const outro = rivalProximo(alvo, elegiveis, pop, pares)
+        pares.add([a, outro].sort().join())
         return { texto: T.quemTemMais, opcoes: embaralhar([a, outro]).map(pais), certo: pop(a) >= pop(outro) ? a : outro, detalhe: [a, outro].map((c) => `${nome(c)}: ${pop(c).toLocaleString(IDIOMA)}`).join(' · ') }
       }
       return { texto: T.qualMarcado, opcoes: quatro(pais(a), doContinente(alvo.continente).map(pais)), certo: a, marcado: a }

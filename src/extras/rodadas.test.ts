@@ -121,3 +121,17 @@ describe('quizzes de domínio e telefone: respostas sem ambiguidade', () => {
     }
   })
 })
+
+describe('qual tem mais (população e área)', () => {
+  it('o par difere em pelo menos 10% e quase nunca é óbvio', () => {
+    for (const tipo of ['maior', 'maiorArea'] as const) {
+      // Os números saem do detalhe mostrado ao jogador: "Brasil: 8.515.767 km² · Peru: 1.285.216 km²".
+      const razoes = Array.from({ length: 60 }, () => montar(tipo, new Map())).flat().map((p) => {
+        const [a, b] = p.detalhe!.split(' · ').map((s) => Number(s.split(': ')[1].replace(/[^\d,]/g, '').replace(',', '.')))
+        return Math.max(a, b) / Math.min(a, b)
+      })
+      expect(Math.min(...razoes), tipo).toBeGreaterThanOrEqual(1.09)
+      expect(razoes.filter((r) => r > 50).length / razoes.length, tipo).toBeLessThan(0.12)
+    }
+  })
+})

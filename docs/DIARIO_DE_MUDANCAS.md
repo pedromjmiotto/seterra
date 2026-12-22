@@ -458,3 +458,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Verificação:** todas as etapas do `npm run check` passaram (47 arquivos, 261 testes). A primeira versão passou nos testes mas continuava dando 0 na tela em português; vi no navegador, corrigi e conferi de novo, inclusive abrindo "América do Sul" pelo resultado. Só testei na tela em português.
 - **Também vi na tela, em tamanho de celular:** os quizzes de domínio, telefone, continente, vizinhos, código ISO e maior área abrem certo e não passam da largura da tela. "Qual tem maior área?" às vezes sorteia par fácil demais (Brasil e São Vicente e Granadinas); fica para a próxima rodada.
 - **Commit:** "Pesquisar quiz: acha também pelos países do quiz".
+
+### Rodada 59 — "Qual tem mais": pares menos óbvios e sem empate
+- **O que mudou:** nos quizzes de maior área e de maior população, o segundo país agora sai dos 12 do mesmo continente com valor mais próximo, e os dois precisam diferir em pelo menos 10%. Antes podia cair Brasil contra São Vicente e Granadinas, ou dois países com população praticamente igual.
+- **Medida (1.500 perguntas de cada, antes e depois):** pares com um país mais de 50 vezes maior caíram de 28% para 6% em área e de 17% para 2% em população. No par típico, o maior era 10 vezes maior em área e agora é 1,8 vez; em população, de 7 para 1,7. Ainda sobra algum par óbvio com microestados, como o Vaticano, que não têm 12 vizinhos de tamanho parecido.
+- **Por quê:** pergunta óbvia não ensina, e população quase igual tem resposta discutível.
+- **Arquivos:** `src/extras/Extras.tsx`, `src/extras/rodadas.test.ts` (teste novo).
+- **Verificação:** todas as etapas do `npm run check` passaram (47 arquivos, 262 testes). Não vi na tela; só mudou o sorteio.
+- **Commit:** "Qual tem mais: pares menos óbvios e sem empate".
