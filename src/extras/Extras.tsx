@@ -33,7 +33,7 @@ import '../perguntas/Perguntas.css'
 import { distancias, perguntaVizinho, sortearRota, type Vizinhos } from './logica'
 
 const RODADA = 10
-export const TIPOS = ['vizinhos', 'maior', 'maiorArea', 'nomear', 'rota', 'ordem', 'rios', 'montanhas', 'desertos', 'mares', 'lagos', 'cordilheiras', 'penisulas', 'golfos', 'ilhasCaribe', 'ilhasPacifico', 'ilhasIndonesia', 'ilhasGregas', 'vulcoes', 'vulcoesAtivos', 'fusos', 'governo', 'anoCriacao', 'anoIndependencia', 'dominio', 'codigoTelefone', 'orgs', 'membroUE', 'membroMercosul', 'membroOPEP', 'semSaida', 'religiao', 'fronteiras', 'idiomaPor', 'idiomaFra', 'idiomaAra', 'idiomaSpa', 'doisIdiomas', 'maisDeTresIdiomas', 'moedas', 'idiomas', 'pontos', 'fronteiraBR', 'fronteiraCN', 'fronteiraRU', 'fronteiraIN', 'fronteiraDE', 'montanhaAlta', 'picoContinente', 'canalPais', 'pratoTipico', 'animalSimbolo', 'ferrovias', 'estreitos', 'esportes', 'instrumentos', 'dancas', 'moedaAntiga', 'nomesAntigos', 'mudouNome', 'fronteirasMudaram', 'extintos', 'pontosFamosos', 'sitiosPatrimonio'] as const
+export const TIPOS = ['vizinhos', 'maior', 'maiorArea', 'maisAoNorte', 'nomear', 'rota', 'ordem', 'rios', 'montanhas', 'desertos', 'mares', 'lagos', 'cordilheiras', 'penisulas', 'golfos', 'ilhasCaribe', 'ilhasPacifico', 'ilhasIndonesia', 'ilhasGregas', 'vulcoes', 'vulcoesAtivos', 'fusos', 'governo', 'anoCriacao', 'anoIndependencia', 'dominio', 'codigoTelefone', 'orgs', 'membroUE', 'membroMercosul', 'membroOPEP', 'semSaida', 'religiao', 'fronteiras', 'idiomaPor', 'idiomaFra', 'idiomaAra', 'idiomaSpa', 'doisIdiomas', 'maisDeTresIdiomas', 'moedas', 'idiomas', 'pontos', 'fronteiraBR', 'fronteiraCN', 'fronteiraRU', 'fronteiraIN', 'fronteiraDE', 'montanhaAlta', 'picoContinente', 'canalPais', 'pratoTipico', 'animalSimbolo', 'ferrovias', 'estreitos', 'esportes', 'instrumentos', 'dancas', 'moedaAntiga', 'nomesAntigos', 'mudouNome', 'fronteirasMudaram', 'extintos', 'pontosFamosos', 'sitiosPatrimonio'] as const
 type Tipo = (typeof TIPOS)[number]
 // Quizzes com tela própria, fora da lista de perguntas.
 const PROPRIOS = ['rota', 'ordem', 'membroUE', 'membroMercosul', 'membroOPEP', 'fronteiraBR', 'fronteiraCN', 'fronteiraRU', 'fronteiraIN', 'fronteiraDE'] as const
@@ -41,7 +41,7 @@ const PROPRIOS = ['rota', 'ordem', 'membroUE', 'membroMercosul', 'membroOPEP', '
 export const GRUPOS = {
   mapas: ['vizinhos', 'nomear', 'rota', 'fronteiras', 'semSaida', 'fronteiraBR', 'fronteiraCN', 'fronteiraRU', 'fronteiraIN', 'fronteiraDE', 'membroUE', 'membroMercosul', 'membroOPEP'],
   fisica: ['rios', 'montanhas', 'montanhaAlta', 'picoContinente', 'desertos', 'mares', 'lagos', 'cordilheiras', 'penisulas', 'golfos', 'ilhasCaribe', 'ilhasPacifico', 'ilhasIndonesia', 'ilhasGregas', 'vulcoes', 'vulcoesAtivos', 'canalPais', 'estreitos', 'ferrovias', 'fusos'],
-  paises: ['maior', 'maiorArea', 'ordem', 'governo', 'anoCriacao', 'anoIndependencia', 'dominio', 'codigoTelefone', 'orgs', 'moedas', 'idiomas', 'idiomaPor', 'idiomaFra', 'idiomaAra', 'idiomaSpa', 'doisIdiomas', 'maisDeTresIdiomas', 'religiao'],
+  paises: ['maior', 'maiorArea', 'maisAoNorte', 'ordem', 'governo', 'anoCriacao', 'anoIndependencia', 'dominio', 'codigoTelefone', 'orgs', 'moedas', 'idiomas', 'idiomaPor', 'idiomaFra', 'idiomaAra', 'idiomaSpa', 'doisIdiomas', 'maisDeTresIdiomas', 'religiao'],
   cultura: ['pontos', 'pontosFamosos', 'sitiosPatrimonio', 'pratoTipico', 'animalSimbolo', 'esportes', 'instrumentos', 'dancas'],
   historico: ['moedaAntiga', 'nomesAntigos', 'mudouNome', 'fronteirasMudaram', 'extintos'],
 } as const satisfies Record<string, readonly Tipo[]>
@@ -159,6 +159,18 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
       const outro = embaralhar(candidatos.filter((p) => p.continente === alvo.continente && p.alpha2 !== a && longe(p.alpha2) && !pares.has([a, p.alpha2].sort().join())))[0].alpha2
       pares.add([a, outro].sort().join())
       return { texto: T.quemTemMaisArea, opcoes: embaralhar([a, outro]).map(pais), certo: areas.get(a)! > areas.get(outro)! ? a : outro, detalhe: [a, outro].map((c) => `${nome(c)}: ${areas.get(c)!.toLocaleString(IDIOMA)} km²`).join(' · ') }
+    })
+  }
+  if (tipo === 'maisAoNorte') {
+    // Latitude do ponto de referência de countries.json (latlng). Só pares do mesmo continente com pelo menos 5° de diferença.
+    const lat = new Map((PAISES_FONTE as unknown as { cca2: string; latlng: number[] }[]).filter((p) => POR_CODIGO.has(p.cca2) && p.latlng?.length === 2).map((p) => [p.cca2, p.latlng[0]]))
+    const candidatos = PAISES.filter((p) => lat.has(p.alpha2))
+    const pares = new Set<string>()
+    return embaralhar(candidatos).slice(0, RODADA).map((alvo) => {
+      const a = alvo.alpha2
+      const outro = embaralhar(candidatos.filter((p) => p.continente === alvo.continente && p.alpha2 !== a && Math.abs(lat.get(a)! - lat.get(p.alpha2)!) >= 5 && !pares.has([a, p.alpha2].sort().join())))[0].alpha2
+      pares.add([a, outro].sort().join())
+      return { texto: T.quemMaisNorte, opcoes: embaralhar([a, outro]).map(pais), certo: lat.get(a)! > lat.get(outro)! ? a : outro, detalhe: [a, outro].map((c) => `${nome(c)}: ${lat.get(c)!.toLocaleString(IDIOMA, { maximumFractionDigits: 1 })}°`).join(' · ') }
     })
   }
   if (tipo === 'codigoTelefone') {

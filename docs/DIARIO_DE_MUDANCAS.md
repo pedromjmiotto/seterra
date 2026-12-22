@@ -355,3 +355,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/extras/Extras.tsx`, `src/i18n/*.ts` (19), `DATA_SOURCES.md`, `PROGRESS.md`.
 - **Verificação:** `npm run check` passou (46 arquivos, 255 testes); o teste geral de rodadas cobre o quiz. Vi 4 perguntas montadas, todas certas. Não vi na tela.
 - **Commit:** "Novo quiz: qual país tem maior área".
+
+### Rodada 46 — Quiz novo: qual país fica mais ao norte
+- **O que mudou:** novo quiz "Qual fica mais ao norte" (Mais quizzes > Países e governo). Dois países do mesmo continente, e depois da resposta a latitude de cada um ("Omã: 21° · Irã: 32°"). Dados: `latlng` de `countries.json`, fonte já registrada. Só pares com pelo menos 5° de diferença, para a resposta não ser discutível.
+- **Por quê:** mais um quiz só com dado de fonte aberta já no projeto, e ajuda a treinar a posição dos países no mapa. Passa de 65 para 66 tipos.
+- **Textos:** título e pergunta nos 19 idiomas, escritos por mim; precisam de revisão nativa.
+- **Arquivos:** `src/extras/Extras.tsx`, `src/i18n/*.ts` (19), `DATA_SOURCES.md`, `PROGRESS.md`.
+- **Verificação:** `npm run check` passou (46 arquivos, 255 testes). Vi 4 perguntas montadas, todas certas. Não vi na tela.
+- **Commit:** "Novo quiz: qual país fica mais ao norte".
