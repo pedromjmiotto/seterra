@@ -503,10 +503,10 @@ function Escolhas({ tipo, formas }: { tipo: TipoEscolha; formas: Map<string, Ite
       {escolhido !== null && (
         <>
           {p.detalhe && <p>{p.detalhe}</p>}
-          <NotasDisputa paises={p.sobre ?? [p.certo]} />
           <button ref={focar} type="button" onClick={() => { setEscolhido(null); setI(i + 1) }}>
             {TEXTOS.proxima}
           </button>
+          <NotasDisputa paises={p.sobre ?? [p.certo]} />
         </>
       )}
     </section>

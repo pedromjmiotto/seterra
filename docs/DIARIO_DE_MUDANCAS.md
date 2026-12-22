@@ -1022,3 +1022,10 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/extras/Extras.tsx`, `src/perguntas/Perguntas.css`.
 - **Verificação:** no navegador, em tamanho de celular, vi os mapas da Alemanha, da União Europeia, do Brasil e da Rússia; acertei a França e errei a Espanha no da Alemanha, e os dois marcaram certo. Vi também o da Alemanha em tela de computador. Todas as etapas do `npm run check` passaram (323 testes). Não testei num celular de verdade.
 - **Commit:** "Mapa maior nos quizzes de membros e vizinhos".
+
+### Rodada 120 — Nota de disputa embaixo do botão "Próxima"
+- **O que mudou:** nos quizzes de escolha e nos de digitar da tela de perguntas, a nota sobre território em disputa aparece embaixo do botão "Próxima". A nota continua aparecendo nas mesmas perguntas, com o mesmo texto.
+- **Por quê:** antes ela vinha em cima e empurrava o botão para baixo, ainda mais em países com várias disputas, como a China. Na Ordem por população isso já estava assim desde a rodada 107.
+- **Arquivos:** `src/extras/Extras.tsx`, `src/perguntas/Perguntas.tsx`.
+- **Verificação:** no navegador, em tamanho de celular, joguei "Qual tem maior área" até aparecer a nota do Essequibo: ela ficou embaixo do botão. Não abri os quizzes de bandeiras e capitais, que receberam a mesma troca. Quem usa leitor de tela parte do botão e encontra a nota logo depois; não testei com um leitor. Todas as etapas do `npm run check` passaram (323 testes).
+- **Commit:** "Nota de disputa embaixo do botão Próxima".
