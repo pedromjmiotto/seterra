@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { IDIOMAS } from '../i18n/idiomas'
 import { PAISES } from './paises'
 import { nomeDoPais, nomesCapitais } from './nomesPaises'
 import { carregarEstadosLonLat, nomeEstado } from './geo'
@@ -23,6 +24,26 @@ describe('nomes em cada idioma', () => {
     for (const p of PAISES) {
       expect(nomeDoPais(p.alpha2, p.nome, 'en').trim(), p.alpha2).not.toBe('')
       expect(nomeDoPais(p.alpha2, p.nome, 'es').trim(), p.alpha2).not.toBe('')
+    }
+  })
+
+  it('todo país tem nome próprio em cada idioma, sem repetir', () => {
+    for (const idioma of IDIOMAS) {
+      const nomes = PAISES.map((p) => nomeDoPais(p.alpha2, '', idioma))
+      if (idioma === 'pt') continue
+      expect(nomes.every(Boolean), idioma).toBe(true)
+      expect(new Set(nomes).size, idioma).toBe(PAISES.length)
+    }
+  })
+
+  it('o nome sai no idioma pedido, não em inglês', () => {
+    expect(nomeDoPais('DE', 'Alemanha', 'fr')).toBe('Allemagne')
+    expect(nomeDoPais('US', 'Estados Unidos', 'id')).toBe('Amerika Serikat')
+    expect(nomeDoPais('PS', 'Palestina', 'it')).toBe('Palestina')
+    // Muitos nomes são iguais ao inglês (em filipino, 84%); se todos forem, o idioma não foi carregado.
+    for (const idioma of IDIOMAS.filter((i) => i !== 'pt' && i !== 'en')) {
+      const iguais = PAISES.filter((p) => nomeDoPais(p.alpha2, '', idioma) === nomeDoPais(p.alpha2, '', 'en')).length
+      expect(iguais / PAISES.length, idioma).toBeLessThan(0.9)
     }
   })
 

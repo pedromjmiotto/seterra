@@ -544,3 +544,13 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/build-lugares.mjs`, `scripts/dados/build-extras.mjs`, `src/data/fisica.json`, `src/data/lugares.json`, `src/extras/Extras.tsx`, `src/i18n/idiomas.ts`, `src/textos.ts`, `src/extras/indonesio.test.ts` (novo), `DATA_SOURCES.md`, `PROGRESS.md`.
 - **Verificação:** lint, testes (51 arquivos, 279 testes), validações e build passaram. Vi mares, lagos, rios e pontos turísticos na tela em indonésio.
 - **Commit:** "Indonésio sem códigos no lugar dos nomes; mares e desertos revistos".
+
+### Rodada 68 — Nomes de países em todos os idiomas
+- **O problema:** só português, inglês e espanhol tinham nomes de países. Nos outros 16 idiomas, todos os países apareciam em inglês no app inteiro: quizzes, mapas, modo estudo e pesquisa.
+- **O que mudou:** os 16 idiomas agora têm os nomes do CLDR, a base aberta do consórcio Unicode. Ficam num arquivo do projeto (74 KB), então funcionam sem internet e em qualquer aparelho.
+- **Por que não o pacote já instalado:** ele traz nomes longos ou errados em alguns idiomas e não tem iorubá nem filipino.
+- **Limite:** em filipino, 84% dos nomes são iguais aos do inglês na própria fonte.
+- **Falta:** no modo de digitar, os apelidos aceitos (como "EUA") só existem em português, inglês e espanhol.
+- **Arquivos:** `scripts/dados/build-nomes-paises.mjs` e `src/data/nomesPaisesCldr.json` (novos), `src/data/nomesPaises.ts`, `src/data/nomesPaises.test.ts`, `DATA_SOURCES.md`, `PROGRESS.md`.
+- **Verificação:** todas as etapas do `npm run check` passaram (51 arquivos, 282 testes). Vi dois quizzes na tela em indonésio.
+- **Commit:** "Nomes de países traduzidos nos 19 idiomas".

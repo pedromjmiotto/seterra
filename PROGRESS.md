@@ -492,3 +492,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Quizzes "Montanha mais alta" e "Pico do continente": nomes dos picos no idioma do app (Wikidata, CC0) e continente traduzido na pergunta.
 - Lagos, golfos, cordilheiras, penínsulas e ilhas com nome em 11 idiomas (Natural Earth); quiz de lagos só com os 147 mais conhecidos.
 - Montanhas, desertos e mares com nome em 11 idiomas; quiz de mares só com mares e oceanos. Corrigido o indonésio, que mostrava códigos ("Q200952") em 12 quizzes.
+- Nomes de países traduzidos em todos os 19 idiomas (CLDR). Antes, 16 idiomas mostravam os países em inglês no app inteiro.
