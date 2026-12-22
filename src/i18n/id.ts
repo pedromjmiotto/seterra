@@ -126,7 +126,7 @@ export const id = {
       religioes: { Christians: 'Kekristenan', Muslims: 'Islam', Buddhists: 'Buddhisme', Hindus: 'Hinduisme', Jews: 'Yudaisme', 'Folk Religions': 'Agama rakyat', Unaffiliated: 'Tanpa agama' },
       sim: 'Ya',
       nao: 'Tidak',
-      org: { ue: 'Uni Eropa', mercosul: 'Mercosur', opep: 'OPEC' },
+      org: { ue: 'Uni Eropa', mercosul: 'Mercosur', opep: 'OPEC', otan: 'NATO', asean: 'ASEAN', liga: 'Liga Arab', ua: 'Uni Afrika', commonwealth: 'Persemakmuran Bangsa-Bangsa' },
       governo: (n: string) => `Manakah bentuk pemerintahan ${n}?`,
       governos: { constitucional: 'Monarki konstitusional', absoluta: 'Monarki absolut', presidencialista: 'Republik presidensial', semipresidencialista: 'Republik semipresidensial', parlamentarista: 'Republik parlementer' },
       ano: (n: string) => `Pada tahun berapa ${n} didirikan?`,

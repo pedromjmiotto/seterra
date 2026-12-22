@@ -126,7 +126,7 @@ export const ha = {
       religioes: { Christians: 'Kiristanci', Muslims: 'Musulunci', Buddhists: 'Addinin Buddha', Hindus: 'Addinin Hindu', Jews: 'Yahudanci', 'Folk Religions': 'Addinan gargajiya', Unaffiliated: 'Ba addini' },
       sim: 'Eh',
       nao: 'A’a',
-      org: { ue: 'Tarayyar Turai', mercosul: 'Mercosur', opep: 'OPEC' },
+      org: { ue: 'Tarayyar Turai', mercosul: 'Mercosur', opep: 'OPEC', otan: 'NATO', asean: 'ASEAN', liga: 'Arab League', ua: 'African Union', commonwealth: 'Commonwealth' },
       governo: (n: string) => `Wane ne tsarin mulkin ${n}?`,
       governos: { constitucional: 'Masarauta mai bin tsarin mulki', absoluta: 'Masarauta mai cikakken iko', presidencialista: 'Jamhuriya mai tsarin shugaban ƙasa', semipresidencialista: 'Jamhuriya mai tsarin rabin shugaban ƙasa', parlamentarista: 'Jamhuriya mai tsarin majalisa' },
       ano: (n: string) => `A wace shekara aka kafa ${n}?`,

@@ -1207,3 +1207,13 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/extras/Extras.tsx`, `src/extras/rodadas.test.ts`, `DATA_SOURCES.md`.
 - **Verificação:** uma rodada de cada quiz foi jogada no navegador em tela de celular. Um teste novo confere a distância entre os anos, a outra data e alguns países retirados. Todas as etapas do `npm run check` passaram (336 testes).
 - **Commit:** "Anos de criação e independência sem datas duvidosas".
+
+### Rodada 138 — Oito organizações no quiz de organizações
+- **O que mudou:**
+  - O quiz "Organização de cada país" tinha só União Europeia, Mercosul e OPEP. Entraram OTAN, ASEAN, Liga Árabe, União Africana e Commonwealth.
+  - Cada rodada passa pelas 8 organizações e não repete país. Agora são quatro opções em vez de três, e só uma está certa.
+- **Por quê:** com as mesmas três opções em toda pergunta, bastava saber o continente. E só 42 países podiam aparecer.
+- **O que mais foi conferido:** no quiz de forma de governo, passei os olhos nas respostas dos 92 países que ele cobre e não achei nada a mudar.
+- **Arquivos:** `scripts/dados/baixar-organizacoes.mjs`, `data/fontes/wikidata-lote3/organizacoes.json`, `src/data/quizPaises.json`, `src/extras/Extras.tsx`, `src/extras/organizacoes.test.ts`, `src/i18n/*.ts` (19 idiomas), `DATA_SOURCES.md`.
+- **Verificação:** os membros vêm da Wikidata, e um teste novo confere o total de cada lista: OTAN 32, ASEAN 11, Liga Árabe 22, União Africana 54 e Commonwealth 56. Os outros dados dos países não mudaram. O quiz foi jogado no navegador em 360 px, em português. Todas as etapas do `npm run check` passaram (337 testes). Os nomes nos outros idiomas não foram vistos na tela; em hauçá e iorubá, três ficaram em inglês.
+- **Commit:** "Oito organizações no quiz de organizações".

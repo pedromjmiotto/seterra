@@ -126,7 +126,7 @@ export const cs = {
       religioes: { Christians: 'Křesťanství', Muslims: 'Islám', Buddhists: 'Buddhismus', Hindus: 'Hinduismus', Jews: 'Judaismus', 'Folk Religions': 'Lidová náboženství', Unaffiliated: 'Bez vyznání' },
       sim: 'Ano',
       nao: 'Ne',
-      org: { ue: 'Evropská unie', mercosul: 'Mercosur', opep: 'OPEC' },
+      org: { ue: 'Evropská unie', mercosul: 'Mercosur', opep: 'OPEC', otan: 'NATO', asean: 'ASEAN', liga: 'Liga arabských států', ua: 'Africká unie', commonwealth: 'Commonwealth' },
       governo: (n: string) => `Která z těchto forem vlády platí v ${n}?`,
       governos: { constitucional: 'Konstituční monarchie', absoluta: 'Absolutní monarchie', presidencialista: 'Prezidentská republika', semipresidencialista: 'Poloprezidentská republika', parlamentarista: 'Parlamentní republika' },
       ano: (n: string) => `V kterém roce vznikl ${n}?`,

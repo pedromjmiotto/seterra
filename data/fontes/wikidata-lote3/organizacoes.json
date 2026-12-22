@@ -2,6 +2,501 @@
  "consultadoEm": "2026-12-22",
  "registros": [
   {
+   "org": "asean",
+   "iso": "BN",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "asean",
+   "iso": "ID",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "asean",
+   "iso": "KH",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "asean",
+   "iso": "LA",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "asean",
+   "iso": "MM",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "asean",
+   "iso": "MY",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "asean",
+   "iso": "PH",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "asean",
+   "iso": "SG",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "asean",
+   "iso": "TH",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "asean",
+   "iso": "TL",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "asean",
+   "iso": "VN",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "commonwealth",
+   "iso": "AG",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "commonwealth",
+   "iso": "AU",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "commonwealth",
+   "iso": "BB",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "commonwealth",
+   "iso": "BD",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "commonwealth",
+   "iso": "BN",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "commonwealth",
+   "iso": "BS",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "commonwealth",
+   "iso": "BW",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "commonwealth",
+   "iso": "BZ",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "commonwealth",
+   "iso": "CA",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "commonwealth",
+   "iso": "CM",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "commonwealth",
+   "iso": "CY",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "commonwealth",
+   "iso": "DM",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "commonwealth",
+   "iso": "FJ",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "commonwealth",
+   "iso": "FJ",
+   "classe": "NormalRank",
+   "saida": "1987-10-01"
+  },
+  {
+   "org": "commonwealth",
+   "iso": "FJ",
+   "classe": "NormalRank",
+   "saida": "2000-06-01"
+  },
+  {
+   "org": "commonwealth",
+   "iso": "FJ",
+   "classe": "NormalRank",
+   "saida": "2006-12-01"
+  },
+  {
+   "org": "commonwealth",
+   "iso": "GA",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "commonwealth",
+   "iso": "GB",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "commonwealth",
+   "iso": "GD",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "commonwealth",
+   "iso": "GH",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "commonwealth",
+   "iso": "GM",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "commonwealth",
+   "iso": "GM",
+   "classe": "NormalRank",
+   "saida": "2013-10-03"
+  },
+  {
+   "org": "commonwealth",
+   "iso": "GY",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "commonwealth",
+   "iso": "IN",
+   "classe": "PreferredRank"
+  },
+  {
+   "org": "commonwealth",
+   "iso": "JM",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "commonwealth",
+   "iso": "KE",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "commonwealth",
+   "iso": "KI",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "commonwealth",
+   "iso": "KN",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "commonwealth",
+   "iso": "LC",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "commonwealth",
+   "iso": "LK",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "commonwealth",
+   "iso": "LS",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "commonwealth",
+   "iso": "MT",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "commonwealth",
+   "iso": "MU",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "commonwealth",
+   "iso": "MV",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "commonwealth",
+   "iso": "MV",
+   "classe": "NormalRank",
+   "saida": "2016-10-13"
+  },
+  {
+   "org": "commonwealth",
+   "iso": "MW",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "commonwealth",
+   "iso": "MY",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "commonwealth",
+   "iso": "MZ",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "commonwealth",
+   "iso": "NA",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "commonwealth",
+   "iso": "NG",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "commonwealth",
+   "iso": "NG",
+   "classe": "NormalRank",
+   "saida": "1995-01-01"
+  },
+  {
+   "org": "commonwealth",
+   "iso": "NR",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "commonwealth",
+   "iso": "NR",
+   "classe": "NormalRank",
+   "saida": "1999-01-01",
+   "papel": "associate member"
+  },
+  {
+   "org": "commonwealth",
+   "iso": "NZ",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "commonwealth",
+   "iso": "PG",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "commonwealth",
+   "iso": "PK",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "commonwealth",
+   "iso": "PK",
+   "classe": "NormalRank",
+   "saida": "1972-01-01"
+  },
+  {
+   "org": "commonwealth",
+   "iso": "RW",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "commonwealth",
+   "iso": "SB",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "commonwealth",
+   "iso": "SC",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "commonwealth",
+   "iso": "SG",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "commonwealth",
+   "iso": "SL",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "commonwealth",
+   "iso": "SZ",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "commonwealth",
+   "iso": "TG",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "commonwealth",
+   "iso": "TO",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "commonwealth",
+   "iso": "TT",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "commonwealth",
+   "iso": "TV",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "commonwealth",
+   "iso": "TZ",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "commonwealth",
+   "iso": "UG",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "commonwealth",
+   "iso": "VC",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "commonwealth",
+   "iso": "VU",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "commonwealth",
+   "iso": "WS",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "commonwealth",
+   "iso": "ZA",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "commonwealth",
+   "iso": "ZM",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "liga",
+   "iso": "AE",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "liga",
+   "iso": "BH",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "liga",
+   "iso": "DJ",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "liga",
+   "iso": "DZ",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "liga",
+   "iso": "EG",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "liga",
+   "iso": "IQ",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "liga",
+   "iso": "JO",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "liga",
+   "iso": "KM",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "liga",
+   "iso": "KW",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "liga",
+   "iso": "LB",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "liga",
+   "iso": "LY",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "liga",
+   "iso": "MA",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "liga",
+   "iso": "MR",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "liga",
+   "iso": "OM",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "liga",
+   "iso": "PS",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "liga",
+   "iso": "QA",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "liga",
+   "iso": "SA",
+   "classe": "NormalRank",
+   "papel": "founding member"
+  },
+  {
+   "org": "liga",
+   "iso": "SD",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "liga",
+   "iso": "SO",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "liga",
+   "iso": "SY",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "liga",
+   "iso": "TN",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "liga",
+   "iso": "YE",
+   "classe": "NormalRank"
+  },
+  {
    "org": "mercosul",
    "iso": "AR",
    "classe": "NormalRank"
@@ -133,6 +628,436 @@
   {
    "org": "opep",
    "iso": "VE",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "otan",
+   "iso": "AL",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "otan",
+   "iso": "BE",
+   "classe": "PreferredRank"
+  },
+  {
+   "org": "otan",
+   "iso": "BG",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "otan",
+   "iso": "CA",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "otan",
+   "iso": "CZ",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "otan",
+   "iso": "DE",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "otan",
+   "iso": "DK",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "otan",
+   "iso": "EE",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "otan",
+   "iso": "ES",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "otan",
+   "iso": "FI",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "otan",
+   "iso": "FR",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "otan",
+   "iso": "GB",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "otan",
+   "iso": "GR",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "otan",
+   "iso": "HR",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "otan",
+   "iso": "HU",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "otan",
+   "iso": "IS",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "otan",
+   "iso": "IT",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "otan",
+   "iso": "LT",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "otan",
+   "iso": "LU",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "otan",
+   "iso": "LV",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "otan",
+   "iso": "ME",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "otan",
+   "iso": "MK",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "otan",
+   "iso": "NL",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "otan",
+   "iso": "NO",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "otan",
+   "iso": "PL",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "otan",
+   "iso": "PT",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "otan",
+   "iso": "RO",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "otan",
+   "iso": "SE",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "otan",
+   "iso": "SI",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "otan",
+   "iso": "SK",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "otan",
+   "iso": "TR",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "otan",
+   "iso": "US",
+   "classe": "PreferredRank"
+  },
+  {
+   "org": "ua",
+   "iso": "AO",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ua",
+   "iso": "BF",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ua",
+   "iso": "BI",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ua",
+   "iso": "BJ",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ua",
+   "iso": "BW",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ua",
+   "iso": "CD",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ua",
+   "iso": "CF",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ua",
+   "iso": "CG",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ua",
+   "iso": "CI",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ua",
+   "iso": "CM",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ua",
+   "iso": "CV",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ua",
+   "iso": "DJ",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ua",
+   "iso": "DZ",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ua",
+   "iso": "EG",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ua",
+   "iso": "ER",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ua",
+   "iso": "ET",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ua",
+   "iso": "GA",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ua",
+   "iso": "GH",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ua",
+   "iso": "GM",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ua",
+   "iso": "GN",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ua",
+   "iso": "GQ",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ua",
+   "iso": "GW",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ua",
+   "iso": "KE",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ua",
+   "iso": "KM",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ua",
+   "iso": "LR",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ua",
+   "iso": "LS",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ua",
+   "iso": "LY",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ua",
+   "iso": "MA",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ua",
+   "iso": "MG",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ua",
+   "iso": "ML",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ua",
+   "iso": "MR",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ua",
+   "iso": "MU",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ua",
+   "iso": "MW",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ua",
+   "iso": "MZ",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ua",
+   "iso": "NA",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ua",
+   "iso": "NE",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ua",
+   "iso": "NG",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ua",
+   "iso": "RW",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ua",
+   "iso": "SC",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ua",
+   "iso": "SD",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ua",
+   "iso": "SL",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ua",
+   "iso": "SN",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ua",
+   "iso": "SO",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ua",
+   "iso": "SS",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ua",
+   "iso": "ST",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ua",
+   "iso": "SZ",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ua",
+   "iso": "TD",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ua",
+   "iso": "TG",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ua",
+   "iso": "TN",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ua",
+   "iso": "TZ",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ua",
+   "iso": "UG",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ua",
+   "iso": "ZA",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ua",
+   "iso": "ZM",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ua",
+   "iso": "ZW",
    "classe": "NormalRank"
   },
   {

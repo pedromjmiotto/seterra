@@ -564,3 +564,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Quizzes de código ISO, domínio de internet e código telefônico com opções que começam igual à certa; Vaticano e Saara Ocidental fora do código telefônico (a fonte não dava um código válido).
 - Quizzes "Países com mais fusos horários" e "Países com mais vizinhos" sem contas discutíveis (China, França e outros), sem resposta repetida na rodada e com opções de valor mais próximo.
 - Quiz de ano de criação só com os 140 países em que as duas listas do projeto concordam; nos dois quizzes de ano, opções próximas e sem a outra data do mesmo país.
+- Quiz "Organização de cada país" com 8 organizações em vez de 3: entraram OTAN, ASEAN, Liga Árabe, União Africana e Commonwealth, nos 19 idiomas.

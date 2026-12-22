@@ -126,7 +126,7 @@ export const sv = {
       religioes: { Christians: 'Kristendom', Muslims: 'Islam', Buddhists: 'Buddhism', Hindus: 'Hinduism', Jews: 'Judendom', 'Folk Religions': 'Folkreligioner', Unaffiliated: 'Ingen religion' },
       sim: 'Ja',
       nao: 'Nej',
-      org: { ue: 'Europeiska unionen', mercosul: 'Mercosur', opep: 'OPEC' },
+      org: { ue: 'Europeiska unionen', mercosul: 'Mercosur', opep: 'OPEC', otan: 'Nato', asean: 'ASEAN', liga: 'Arabförbundet', ua: 'Afrikanska unionen', commonwealth: 'Samväldet' },
       governo: (n: string) => `Vilket statsskick har ${n}?`,
       governos: { constitucional: 'Konstitutionell monarki', absoluta: 'Absolut monarki', presidencialista: 'Presidentstyrd republik', semipresidencialista: 'Semipresidentiell republik', parlamentarista: 'Parlamentarisk republik' },
       ano: (n: string) => `Vilket år grundades ${n}?`,

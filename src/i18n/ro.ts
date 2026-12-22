@@ -126,7 +126,7 @@ export const ro = {
       religioes: { Christians: 'Creștinism', Muslims: 'Islam', Buddhists: 'Budism', Hindus: 'Hinduism', Jews: 'Iudaism', 'Folk Religions': 'Religii populare', Unaffiliated: 'Fără religie' },
       sim: 'Da',
       nao: 'Nu',
-      org: { ue: 'Uniunea Europeană', mercosul: 'Mercosur', opep: 'OPEC' },
+      org: { ue: 'Uniunea Europeană', mercosul: 'Mercosur', opep: 'OPEC', otan: 'NATO', asean: 'ASEAN', liga: 'Liga Arabă', ua: 'Uniunea Africană', commonwealth: 'Commonwealth' },
       governo: (n: string) => `Care este forma de guvernare în ${n}?`,
       governos: { constitucional: 'Monarhie constituțională', absoluta: 'Monarhie absolută', presidencialista: 'Republică prezidențială', semipresidencialista: 'Republică semiprezidențială', parlamentarista: 'Republică parlamentară' },
       ano: (n: string) => `În ce an a fost înființat ${n}?`,

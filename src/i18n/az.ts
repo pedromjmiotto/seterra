@@ -126,7 +126,7 @@ export const az = {
       religioes: { Christians: 'Xristianlıq', Muslims: 'İslam', Buddhists: 'Buddizm', Hindus: 'Hinduizm', Jews: 'İudaizm', 'Folk Religions': 'Xalq dinləri', Unaffiliated: 'Dinsiz' },
       sim: 'Bəli',
       nao: 'Xeyr',
-      org: { ue: 'Avropa Birliyi', mercosul: 'Mercosur', opep: 'OPEC' },
+      org: { ue: 'Avropa Birliyi', mercosul: 'Mercosur', opep: 'OPEC', otan: 'NATO', asean: 'ASEAN', liga: 'Ərəb Dövlətləri Liqası', ua: 'Afrika İttifaqı', commonwealth: 'Millətlər Birliyi' },
       governo: (n: string) => `Bunlardan hansı ${n} ölkəsinin idarəetmə formasıdır?`,
       governos: { constitucional: 'Konstitusiyalı monarxiya', absoluta: 'Mütləq monarxiya', presidencialista: 'Prezident respublikası', semipresidencialista: 'Yarımprezident respublikası', parlamentarista: 'Parlament respublikası' },
       ano: (n: string) => `${n} hansı ildə yaradılıb?`,

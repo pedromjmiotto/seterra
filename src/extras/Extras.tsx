@@ -297,9 +297,16 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
     return embaralhar(validos).slice(0, RODADA).map((p) => ({ texto: Q.anoInd(nome(p.a)), sobre: [p.a], opcoes: opcoesDeAno(p.ano, anos, criacao.get(p.a)), certo: String(p.ano) }))
   }
   if (tipo === 'orgs') {
-    // Só país de uma organização: a Venezuela (Mercosul e OPEP) teria duas respostas certas.
-    const orgs = [{ id: 'ue', rotulo: Q.org.ue }, { id: 'mercosul', rotulo: Q.org.mercosul }, { id: 'opep', rotulo: Q.org.opep }]
-    return embaralhar(validosQP.filter((p) => p.orgs.length === 1)).slice(0, RODADA).map((p) => ({ texto: `${nome(p.cca2)}: ${Q.orgPergunta}`, sobre: [p.cca2], opcoes: embaralhar(orgs), certo: p.orgs[0] }))
+    // As 8 organizações se revezam, para o continente não bastar. Erradas: só as de que o país não é membro.
+    const orgs = embaralhar(Object.entries(Q.org).map(([id, rotulo]) => ({ id, rotulo })))
+    const membros = embaralhar(validosQP)
+    const usados = new Set<string>()
+    return Array.from({ length: RODADA }, (_, i) => {
+      const certa = orgs[i % orgs.length]
+      const p = membros.find((m) => (m.orgs as string[]).includes(certa.id) && !usados.has(m.cca2))!
+      usados.add(p.cca2)
+      return { texto: `${nome(p.cca2)}: ${Q.orgPergunta}`, sobre: [p.cca2], opcoes: quatro(certa, orgs.filter((o) => !(p.orgs as string[]).includes(o.id))), certo: certa.id }
+    })
   }
   // Fronteiras (countries.json, ODbL) e idiomas oficiais: `idiomas` tem os que a Wikidata confirma, `duvida` os que só uma fonte traz.
   const dadosIdioma = IDIOMAS_PAISES.filter((p) => POR_CODIGO.has(p.cca2))

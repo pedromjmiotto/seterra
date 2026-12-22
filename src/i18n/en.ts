@@ -126,7 +126,7 @@ export const en: Textos = {
       religioes: { Christians: 'Christianity', Muslims: 'Islam', Buddhists: 'Buddhism', Hindus: 'Hinduism', Jews: 'Judaism', 'Folk Religions': 'Folk religions', Unaffiliated: 'No religion' },
       sim: "Yes",
       nao: "No",
-      org: {"ue":"European Union","mercosul":"Mercosur","opep":"OPEC"},
+      org: {"ue":"European Union","mercosul":"Mercosur","opep":"OPEC", otan: 'NATO', asean: 'ASEAN', liga: 'Arab League', ua: 'African Union', commonwealth: 'Commonwealth'},
       governo: (n: string) => `What is the form of government of ${n}?`,
       governos: { constitucional: 'Constitutional monarchy', absoluta: 'Absolute monarchy', presidencialista: 'Presidential republic', semipresidencialista: 'Semi-presidential republic', parlamentarista: 'Parliamentary republic' },
       ano: (n: string) => `In which year was ${n} founded?`,

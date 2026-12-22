@@ -126,7 +126,7 @@ export const yo = {
       religioes: { Christians: 'Ẹ̀sìn Kristi', Muslims: 'Ẹ̀sìn Ìsìláàmù', Buddhists: 'Ẹ̀sìn Búdà', Hindus: 'Ẹ̀sìn Híńdù', Jews: 'Ẹ̀sìn Júù', 'Folk Religions': 'Ẹ̀sìn ìbílẹ̀', Unaffiliated: 'Láìsí ẹ̀sìn' },
       sim: 'Bẹ́ẹ̀ ni',
       nao: 'Rárá',
-      org: { ue: 'Àjọ Yúróòpù', mercosul: 'Mercosur', opep: 'OPEC' },
+      org: { ue: 'Àjọ Yúróòpù', mercosul: 'Mercosur', opep: 'OPEC', otan: 'NATO', asean: 'ASEAN', liga: 'Arab League', ua: 'African Union', commonwealth: 'Commonwealth' },
       governo: (n: string) => `Èwo nínú àwọn wọ̀nyí ni irú ìjọba ní ${n}?`,
       governos: { constitucional: 'Ìjọba ọba onífìdí-òfin', absoluta: 'Ìjọba ọba aláṣẹ pátápátá', presidencialista: 'Olómìnira onípò ààrẹ', semipresidencialista: 'Olómìnira onípò ààrẹ aláàbọ̀', parlamentarista: 'Olómìnira onílé-aṣòfin' },
       ano: (n: string) => `Ní ọdún wo ni ${n} ti dá sílẹ̀?`,

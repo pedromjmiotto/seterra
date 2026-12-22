@@ -126,7 +126,7 @@ export const sw = {
       religioes: { Christians: 'Ukristo', Muslims: 'Uislamu', Buddhists: 'Ubuddha', Hindus: 'Uhindu', Jews: 'Uyahudi', 'Folk Religions': 'Dini za jadi', Unaffiliated: 'Bila dini' },
       sim: 'Ndiyo',
       nao: 'Hapana',
-      org: { ue: 'Umoja wa Ulaya', mercosul: 'Mercosur', opep: 'OPEC' },
+      org: { ue: 'Umoja wa Ulaya', mercosul: 'Mercosur', opep: 'OPEC', otan: 'NATO', asean: 'ASEAN', liga: 'Jumuiya ya Nchi za Kiarabu', ua: 'Umoja wa Afrika', commonwealth: 'Jumuiya ya Madola' },
       governo: (n: string) => `Ipi kati ya hizi ni aina ya serikali ya ${n}?`,
       governos: { constitucional: 'Ufalme wa kikatiba', absoluta: 'Ufalme kamili', presidencialista: 'Jamhuri ya kirais', semipresidencialista: 'Jamhuri ya nusu-urais', parlamentarista: 'Jamhuri ya kibunge' },
       ano: (n: string) => `${n} ilianzishwa mwaka gani?`,

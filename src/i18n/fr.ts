@@ -126,7 +126,7 @@ export const fr = {
       religioes: { Christians: 'Christianisme', Muslims: 'Islam', Buddhists: 'Bouddhisme', Hindus: 'Hindouisme', Jews: 'Judaïsme', 'Folk Religions': 'Religions populaires', Unaffiliated: 'Sans religion' },
       sim: 'Oui',
       nao: 'Non',
-      org: { ue: 'Union européenne', mercosul: 'Mercosur', opep: 'OPEP' },
+      org: { ue: 'Union européenne', mercosul: 'Mercosur', opep: 'OPEP', otan: 'OTAN', asean: 'ASEAN', liga: 'Ligue arabe', ua: 'Union africaine', commonwealth: 'Commonwealth' },
       governo: (n: string) => `${n} : quelle est la forme de gouvernement ?`,
       governos: { constitucional: 'Monarchie constitutionnelle', absoluta: 'Monarchie absolue', presidencialista: 'République présidentielle', semipresidencialista: 'République semi-présidentielle', parlamentarista: 'République parlementaire' },
       ano: (n: string) => `${n} : en quelle année ce pays a-t-il été créé ?`,

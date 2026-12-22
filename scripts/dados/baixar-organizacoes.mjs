@@ -1,12 +1,12 @@
-// Baixa do Wikidata (CC0) os membros da UE, do Mercosul e da OPEP, com data de saída e classificação de cada registro.
+// Baixa do Wikidata (CC0) os membros da UE, do Mercosul, da OPEP, da OTAN, da ASEAN, da Liga Árabe, da União Africana e da Commonwealth, com data de saída e classificação de cada registro.
 // Grava data/fontes/wikidata-lote3/organizacoes.json, lido por build-quiz-paises.mjs. Rodar de novo quando a lista de membros mudar.
 import { writeFileSync } from 'node:fs'
 
-// O código ISO "NL" fica no Reino dos Países Baixos (Q29999), mas a participação na UE fica nos Países Baixos (Q55).
+// O código ISO "NL" fica no Reino dos Países Baixos (Q29999), mas a participação na UE e na OTAN fica nos Países Baixos (Q55). Na OTAN, o membro é o Reino da Dinamarca (Q756617), que não tem código ISO.
 const query = `SELECT DISTINCT ?org ?iso ?classe ?saida ?papelLabel WHERE {
-  VALUES (?org ?o) { ("ue" wd:Q458) ("mercosul" wd:Q4264) ("opep" wd:Q7795) }
+  VALUES (?org ?o) { ("ue" wd:Q458) ("mercosul" wd:Q4264) ("opep" wd:Q7795) ("otan" wd:Q7184) ("asean" wd:Q7768) ("liga" wd:Q7172) ("ua" wd:Q7159) ("commonwealth" wd:Q7785) }
   ?p p:P463 ?st . ?st ps:P463 ?o ; wikibase:rank ?classe .
-  { ?p wdt:P297 ?iso } UNION { VALUES (?p ?iso) { (wd:Q55 "NL") } }
+  { ?p wdt:P297 ?iso } UNION { VALUES (?p ?iso) { (wd:Q55 "NL") (wd:Q756617 "DK") } }
   OPTIONAL { ?st pq:P582 ?saida } OPTIONAL { ?st pq:P2868|pq:P3831 ?papel }
   SERVICE wikibase:label { bd:serviceParam wikibase:language "en" }
 }`

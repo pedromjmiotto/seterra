@@ -126,7 +126,7 @@ export const fil = {
       religioes: { Christians: 'Kristiyanismo', Muslims: 'Islam', Buddhists: 'Budismo', Hindus: 'Hinduismo', Jews: 'Hudaismo', 'Folk Religions': 'Mga katutubong relihiyon', Unaffiliated: 'Walang relihiyon' },
       sim: 'Oo',
       nao: 'Hindi',
-      org: { ue: 'European Union', mercosul: 'Mercosur', opep: 'OPEC' },
+      org: { ue: 'European Union', mercosul: 'Mercosur', opep: 'OPEC', otan: 'NATO', asean: 'ASEAN', liga: 'Ligang Arabo', ua: 'Unyong Aprikano', commonwealth: 'Commonwealth' },
       governo: (n: string) => `Alin dito ang anyo ng pamahalaan ng ${n}?`,
       governos: { constitucional: 'Monarkiyang konstitusyonal', absoluta: 'Ganap na monarkiya', presidencialista: 'Republikang pampanguluhan', semipresidencialista: 'Republikang mala-pampanguluhan', parlamentarista: 'Republikang parlamentaryo' },
       ano: (n: string) => `Anong taon itinatag ang ${n}?`,

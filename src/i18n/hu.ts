@@ -126,7 +126,7 @@ export const hu = {
       religioes: { Christians: 'Kereszténység', Muslims: 'Iszlám', Buddhists: 'Buddhizmus', Hindus: 'Hinduizmus', Jews: 'Judaizmus', 'Folk Religions': 'Népi vallások', Unaffiliated: 'Vallás nélküli' },
       sim: 'Igen',
       nao: 'Nem',
-      org: { ue: 'Európai Unió', mercosul: 'Mercosur', opep: 'OPEC' },
+      org: { ue: 'Európai Unió', mercosul: 'Mercosur', opep: 'OPEC', otan: 'NATO', asean: 'ASEAN', liga: 'Arab Liga', ua: 'Afrikai Unió', commonwealth: 'Nemzetközösség' },
       governo: (n: string) => `Mi ${n} kormányformája?`,
       governos: { constitucional: 'Alkotmányos monarchia', absoluta: 'Abszolút monarchia', presidencialista: 'Elnöki köztársaság', semipresidencialista: 'Félelnöki köztársaság', parlamentarista: 'Parlamentáris köztársaság' },
       ano: (n: string) => `Melyik évben alapult ${n}?`,

@@ -126,7 +126,7 @@ export const uz = {
       religioes: { Christians: 'Xristianlik', Muslims: 'Islom', Buddhists: 'Buddizm', Hindus: 'Hinduizm', Jews: 'Yahudiylik', 'Folk Religions': 'Xalq dinlari', Unaffiliated: 'Dinsiz' },
       sim: 'Ha',
       nao: 'Yo‘q',
-      org: { ue: 'Yevropa Ittifoqi', mercosul: 'Mercosur', opep: 'OPEC' },
+      org: { ue: 'Yevropa Ittifoqi', mercosul: 'Mercosur', opep: 'OPEC', otan: 'NATO', asean: 'ASEAN', liga: 'Arab davlatlari uyushmasi', ua: 'Afrika Ittifoqi', commonwealth: 'Millatlar hamdo‘stligi' },
       governo: (n: string) => `Bular orasida qaysi biri ${n} ning boshqaruv shakli?`,
       governos: { constitucional: 'Konstitutsiyaviy monarxiya', absoluta: 'Mutlaq monarxiya', presidencialista: 'Prezidentlik respublikasi', semipresidencialista: 'Yarim prezidentlik respublikasi', parlamentarista: 'Parlamentar respublika' },
       ano: (n: string) => `${n} qaysi yili tashkil topgan?`,
