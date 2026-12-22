@@ -135,3 +135,17 @@ describe('qual tem mais (população e área)', () => {
     }
   })
 })
+
+describe('quizzes de Sim ou Não', () => {
+  it('cada rodada tem 10 perguntas diferentes e de 4 a 6 respostas Sim', () => {
+    for (const tipo of ['semSaida', 'idiomaPor', 'idiomaFra', 'idiomaAra', 'idiomaSpa', 'doisIdiomas', 'maisDeTresIdiomas'] as const) {
+      for (let i = 0; i < 20; i++) {
+        const r = montar(tipo, new Map())
+        const sins = r.filter((p) => p.certo === 'sim').length
+        expect(new Set(r.map((p) => p.texto)).size, tipo).toBe(10)
+        expect(sins, tipo).toBeGreaterThanOrEqual(4)
+        expect(sins, tipo).toBeLessThanOrEqual(6)
+      }
+    }
+  })
+})

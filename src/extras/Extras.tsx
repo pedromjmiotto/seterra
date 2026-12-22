@@ -108,6 +108,15 @@ const emOrdemDeAno = (o: Opcao[]) => [...o].sort((x, y) => Number(x.id) - Number
 // Lugares com forma no mapa: rios e relevo do projeto, e lagos, ilhas etc. do Natural Earth.
 const LUGARES = { rios: RIOS, montanhas: FISICA.montanhas, desertos: FISICA.desertos, mares: FISICA.mares, ...LUGARES_NE, ilhasGregas: ILHAS_GREGAS } as unknown as Record<string, { id: string; pt: string; en: string; es: string; geometry: Item['geometry'] }[]>
 
+// Rodada de Sim ou Não equilibrada: de 4 a 6 "Sim". No sorteio livre quase tudo era "Não", e responder sempre "Não" bastava.
+function simOuNao<T>(lista: T[], eSim: (x: T) => boolean, texto: (x: T) => string) {
+  const Q = TEXTOS.extras.quizPaises
+  const opcoes = [{ id: 'sim', rotulo: Q.sim }, { id: 'nao', rotulo: Q.nao }]
+  const sins = embaralhar(lista.filter(eSim)).slice(0, 4 + Math.floor(Math.random() * 3))
+  const naos = embaralhar(lista.filter((x) => !eSim(x))).slice(0, RODADA - sins.length)
+  return embaralhar([...sins, ...naos]).map((x) => ({ texto: texto(x), opcoes, certo: eSim(x) ? 'sim' : 'nao' }))
+}
+
 // Par para "qual tem mais": mesmo continente, pelo menos 10% de diferença (resposta não discutível) e entre os 12 de valor mais próximo (não óbvia).
 function rivalProximo(alvo: Pais, candidatos: Pais[], valor: (a: string) => number, usados: Set<string>): string {
   const razao = (c: string) => Math.max(valor(alvo.alpha2), valor(c)) / Math.min(valor(alvo.alpha2), valor(c))
@@ -288,13 +297,12 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
     return embaralhar(lista).slice(0, RODADA).map((x) => ({ texto: tipo === 'pratoTipico' ? T.quizPaises.pratoTipico(nome(x.iso)) : T.quizPaises.animalSimbolo(nome(x.iso)), opcoes: quatro({ id: x[chave]!, rotulo: x[chave]! }, todas), certo: x[chave]! }))
   }
   if (['idiomaPor', 'idiomaFra', 'idiomaAra', 'idiomaSpa', 'doisIdiomas', 'maisDeTresIdiomas'].includes(tipo)) {
-    const sim = { id: 'sim', rotulo: T.quizPaises.sim }, nao = { id: 'nao', rotulo: T.quizPaises.nao }
-    if (tipo === 'doisIdiomas') return embaralhar(dadosIdioma).slice(0, RODADA).map((p) => ({ texto: T.quizPaises.dois(nome(p.cca2)), opcoes: [sim, nao], certo: p.idiomas.length === 2 ? 'sim' : 'nao' }))
-    if (tipo === 'maisDeTresIdiomas') return embaralhar(dadosIdioma).slice(0, RODADA).map((p) => ({ texto: T.quizPaises.tres(nome(p.cca2)), opcoes: [sim, nao], certo: p.idiomas.length > 3 ? 'sim' : 'nao' }))
+    if (tipo === 'doisIdiomas') return simOuNao(dadosIdioma, (p) => p.idiomas.length === 2, (p) => T.quizPaises.dois(nome(p.cca2)))
+    if (tipo === 'maisDeTresIdiomas') return simOuNao(dadosIdioma, (p) => p.idiomas.length > 3, (p) => T.quizPaises.tres(nome(p.cca2)))
     const codigo = ({ idiomaPor: 'por', idiomaFra: 'fra', idiomaAra: 'ara', idiomaSpa: 'spa' } as Record<string, string>)[tipo]
     const bcp: Record<string, string> = { por: 'pt', fra: 'fr', ara: 'ar', spa: 'es' }
     const rotulo = new Intl.DisplayNames(IDIOMA, { type: 'language', fallback: 'none' }).of(bcp[codigo]) ?? codigo
-    return embaralhar(dadosIdioma).slice(0, RODADA).map((p) => ({ texto: T.quizPaises.idioma(nome(p.cca2), rotulo), opcoes: [sim, nao], certo: p.idiomas.includes(codigo) ? 'sim' : 'nao' }))
+    return simOuNao(dadosIdioma, (p) => p.idiomas.includes(codigo), (p) => T.quizPaises.idioma(nome(p.cca2), rotulo))
   }
   if (tipo === 'fusos') {
     const lista = FUSOS.filter((p) => POR_CODIGO.has(p.cca2) && p.fusos > 0)
@@ -315,10 +323,7 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
     const todas = [...new Set(RELIGIAO.map((r) => r.pt))].map((r) => ({ id: r, rotulo: r }))
     return embaralhar(RELIGIAO.filter((r) => POR_CODIGO.has(r.cca2))).slice(0, RODADA).map((r) => ({ texto: T.quizPaises.religiao(nome(r.cca2)), opcoes: quatro({ id: r.pt, rotulo: r.pt }, todas), certo: r.pt }))
   }
-  if (tipo === 'semSaida') {
-    const sim = { id: 'sim', rotulo: Q.sim }, nao = { id: 'nao', rotulo: Q.nao }
-    return embaralhar(validosQP).slice(0, RODADA).map((p) => ({ texto: Q.semSaida(nome(p.cca2)), opcoes: [sim, nao], certo: p.semSaida ? 'sim' : 'nao' }))
-  }
+  if (tipo === 'semSaida') return simOuNao(validosQP, (p) => p.semSaida, (p) => Q.semSaida(nome(p.cca2)))
   if (tipo === 'vulcoes' || tipo === 'vulcoesAtivos') {
     const validos = VULCOES.filter((v) => POR_CODIGO.has(v.pais) && (tipo === 'vulcoes' || v.ativo))
     // Opções erradas só de países que também têm vulcão no quiz (sem isso, Catar ou Jordânia entregavam a resposta).

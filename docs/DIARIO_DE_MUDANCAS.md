@@ -466,3 +466,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/extras/Extras.tsx`, `src/extras/rodadas.test.ts` (teste novo).
 - **Verificação:** todas as etapas do `npm run check` passaram (47 arquivos, 262 testes). Não vi na tela; só mudou o sorteio.
 - **Commit:** "Qual tem mais: pares menos óbvios e sem empate".
+
+### Rodada 60 — Quizzes de Sim ou Não equilibrados
+- **O que mudou:** os 7 quizzes de Sim ou Não agora têm de 4 a 6 respostas "Sim" em cada rodada de 10. O número varia para não dar para adivinhar as últimas por conta.
+- **Por quê:** o sorteio era livre e quase tudo caía em "Não". Medi 200 rodadas de cada: responder sempre "Não" acertava 97% em "mais de três idiomas", 95% em "português é oficial?" e 75% a 88% nos outros. Em "mais de três idiomas", 70% das rodadas não tinham nenhum "Sim".
+- **Limite:** poucos países têm português oficial (9) ou mais de três idiomas (7), então os "Sim" desses dois quizzes se repetem de uma rodada para outra.
+- **Arquivos:** `src/extras/Extras.tsx`, `src/extras/rodadas.test.ts` (teste novo), `PROGRESS.md`.
+- **Verificação:** todas as etapas do `npm run check` passaram (47 arquivos, 263 testes). Não vi na tela; só mudou o sorteio.
+- **Achado para a próxima rodada:** em ferrovias, canais, pontos famosos, patrimônio e estreitos, as opções erradas vêm do mundo todo (Haramain com Kiribati), o que entrega a resposta.
+- **Commit:** "Quizzes de Sim ou Não: rodadas equilibradas".
