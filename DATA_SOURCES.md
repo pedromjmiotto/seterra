@@ -382,3 +382,6 @@ data/fontes/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR de n
 
 - **Nomes de países nos outros 16 idiomas (2026-12-22):** `src/data/nomesPaisesCldr.json`, gerado por `scripts/dados/build-nomes-paises.mjs`. Fonte: Unicode CLDR 48.0 (Unicode License v3), na versão que vem com o Node. Vale para fr, de, it, nl, pl, ro, cs, sv, hu, id, sw, ha, yo, az, uz e fil. O pacote i18n-iso-countries não foi usado nesses idiomas porque traz nomes longos ou errados (em holandês, "Bondsrepubliek Duitsland") e não tem iorubá nem filipino. Para a Palestina usa-se o nome curto do próprio CLDR ("Palestine", "Palestina"...).
 - ⚠ Revisar: em hauçá o CLDR dá dois nomes para Mianmar ("Burma, Miyamar"). Em filipino, 84% dos nomes são iguais aos do inglês na própria fonte.
+
+- **Outros nomes aceitos no modo digitar (2026-12-22):** `src/data/nomesAceitos.json`, gerado por `scripts/dados/build-nomes-paises.mjs`, para os 16 idiomas que não são pt, en nem es. Fontes: i18n-iso-countries 7.14.0 (MIT) e as partes dos nomes do CLDR 48.0 que têm parênteses ou vírgula. Só servem para aceitar a resposta; nunca aparecem na tela. Nome que serve a dois países fica de fora, e "Congo" sozinho também.
+- ⚠ Revisar: o pacote tem alguns nomes estranhos em hauçá e suaíli, que passam a ser aceitos como resposta (em hauçá, "Yamal" para Iêmen).

@@ -554,3 +554,13 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/build-nomes-paises.mjs` e `src/data/nomesPaisesCldr.json` (novos), `src/data/nomesPaises.ts`, `src/data/nomesPaises.test.ts`, `DATA_SOURCES.md`, `PROGRESS.md`.
 - **Verificação:** todas as etapas do `npm run check` passaram (51 arquivos, 282 testes). Vi dois quizzes na tela em indonésio.
 - **Commit:** "Nomes de países traduzidos nos 19 idiomas".
+
+### Rodada 69 — Digitar nomes de países em todos os idiomas
+- **O problema:** no modo digitar, os 16 idiomas que ganharam nomes de países na rodada 68 só aceitavam o nome exato. Em alemão, "Elfenbeinküste" e "USA" eram recusados. Em francês era preciso digitar "Myanmar Birmanie". Em polonês, "Bialorus" sem o ł não valia.
+- **Outros nomes:** 15 dos 16 idiomas agora aceitam nomes alternativos, tirados de fontes abertas. Em iorubá não há fonte com outros nomes.
+- **Letras especiais:** ł, ø, đ, ß, æ, œ, ı, ə, ɓ, ɗ, ƙ e ƴ valem também como letra simples. Isso vale para todos os idiomas e para as pesquisas.
+- **Congo:** "Congo" sozinho não é aceito como apelido, porque há dois países. Em polonês e hauçá continua valendo para a República do Congo, que tem esse nome na fonte.
+- **Capitais:** conferi a cobertura. Há entre 166 e 193 países com capital traduzida em cada idioma; onde falta, aparece em inglês ou português.
+- **Arquivos:** `src/game/normalizar.ts`, `src/data/nomesAceitos.json`, `src/data/nomesAceitos.test.ts` (novos), `src/game/typeMode.ts`, `src/data/aliases.ts`, `scripts/dados/build-nomes-paises.mjs`, `DATA_SOURCES.md`, `PROGRESS.md`.
+- **Verificação:** todas as etapas do `npm run check` passaram (52 arquivos, 286 testes). Não vi na tela; os testes usam as mesmas funções do jogo.
+- **Commit:** "Digitar: outros nomes e letras simples em todos os idiomas".

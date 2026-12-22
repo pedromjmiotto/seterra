@@ -1,5 +1,6 @@
 // Lógica pura do modo digitar. Correspondência sempre exata, nunca por prefixo ou semelhança.
 import { ALIASES } from '../data/aliases'
+import { normalizar } from './normalizar'
 
 export interface ItemDigitar {
   id: string
@@ -15,15 +16,7 @@ export interface EstadoDigitar {
 
 export type ResultadoDigitar = 'acerto' | 'repetido' | 'erro' | 'vazio' | 'encerrado'
 
-// Minúsculas, sem acentos, pontuação vira espaço, espaços colapsados.
-export function normalizar(texto: string): string {
-  return texto
-    .normalize('NFD')
-    .replace(/\p{M}/gu, '')
-    .toLowerCase()
-    .replace(/[^\p{L}\p{N}]+/gu, ' ')
-    .trim()
-}
+export { normalizar }
 
 // Nome oficial e apelidos (só os que apontam para itens do quiz) viram chaves exatas.
 export function indiceNomes(itens: ItemDigitar[], aliases: Record<string, string> = ALIASES): Map<string, string> {

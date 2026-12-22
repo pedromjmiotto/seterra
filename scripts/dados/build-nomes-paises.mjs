@@ -1,6 +1,8 @@
 // Gera src/data/nomesPaisesCldr.json: nomes de países nos idiomas do app que não são pt, en nem es.
 // Fonte: Unicode CLDR (Unicode License v3), na versão que vem com o Node. Fica em arquivo porque nem todo celular traz os 16 idiomas.
-import { readFileSync, writeFileSync } from 'node:fs'
+// Gera também src/data/nomesAceitos.json: outros nomes que o modo digitar aceita, do i18n-iso-countries (MIT) e das partes do nome do CLDR.
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { normalizar } from '../../src/game/normalizar.ts'
 
 const IDIOMAS = ['fr', 'de', 'it', 'nl', 'pl', 'ro', 'cs', 'sv', 'hu', 'id', 'sw', 'ha', 'yo', 'az', 'uz', 'fil']
 // Nome curto do próprio CLDR, sem "Territórios": igual ao que o app usa em pt, en e es.
@@ -15,3 +17,26 @@ for (const l of IDIOMAS) {
 }
 writeFileSync('src/data/nomesPaisesCldr.json', JSON.stringify(saida) + '\n')
 console.log('CLDR', process.versions.cldr, IDIOMAS.map((l) => `${l}:${Object.keys(saida[l]).length} PS=${saida[l].PS} MM=${saida[l].MM} CI=${saida[l].CI}`).join('\n'))
+
+const doApp = new Set(JSON.parse(readFileSync('src/data/world.json', 'utf8')).flatMap((c) => c.subregioes.flatMap((s) => s.paises.map((x) => x.alpha2))))
+const aceitos = {}
+for (const l of IDIOMAS) {
+  const arquivo = `node_modules/i18n-iso-countries/langs/${l}.json`
+  const pacote = existsSync(arquivo) ? JSON.parse(readFileSync(arquivo, 'utf8')).countries : {}
+  const oficial = new Map(Object.entries(saida[l]).map(([a, n]) => [normalizar(n), a]))
+  const donos = new Map()
+  for (const [a, nome] of Object.entries(saida[l]).filter(([a]) => doApp.has(a))) {
+    // "Myanmar (Birmanie)" e "Burma, Miyamar" valem também por cada parte.
+    const partes = /[(,]/.test(nome) ? nome.split(/[(),]/) : []
+    for (const n of [...partes, pacote[a] ?? []].flat().map((x) => x.replace(/\s+/g, ' ').trim())) {
+      const chave = normalizar(n)
+      // Os dois Congos: o nome só com "Congo" não diz qual é.
+      if (!chave || oficial.has(chave) || (/^C[DG]$/.test(a) && !chave.includes(' '))) continue
+      donos.set(chave, [...(donos.get(chave) ?? []), [n, a]])
+    }
+  }
+  // Nome que serve a dois países não entra.
+  aceitos[l] = Object.fromEntries([...donos.values()].filter((v) => new Set(v.map(([, a]) => a)).size === 1).map(([v]) => v))
+}
+writeFileSync('src/data/nomesAceitos.json', JSON.stringify(aceitos) + '\n')
+console.log('nomes aceitos', Object.entries(aceitos).map(([l, x]) => `${l}:${Object.keys(x).length}`).join(' '))
