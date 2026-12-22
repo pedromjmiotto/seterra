@@ -14,6 +14,7 @@ import { outrosNomesCapitais, nomeDoPais, nomesCapitais } from '../data/nomesPai
 import { aliasesDe } from '../data/aliases'
 import { tocar } from '../game/som'
 import { NotasDisputa } from '../components/NotasDisputa'
+import { Erros, type Erro } from './Erros'
 import { focar } from '../components/focar'
 
 const nomeP = (p: Pais) => nomeDoPais(p.alpha2, p.nome)
@@ -22,7 +23,7 @@ import './Perguntas.css'
 const RODADA = 10
 const MENU: TipoSessao[] = [...TIPOS_PERGUNTA, 'misto']
 
-type Fase = { t: 'menu' } | { t: 'jogo'; tipo: TipoSessao; rodada: Pergunta[]; i: number; acertos: number } | { t: 'fim'; tipo: TipoSessao; rodada: Pergunta[]; acertos: number }
+type Fase = { t: 'menu' } | { t: 'jogo'; tipo: TipoSessao; rodada: Pergunta[]; i: number; acertos: number; erros: Pergunta[] } | { t: 'fim'; tipo: TipoSessao; rodada: Pergunta[]; acertos: number; erros: Pergunta[] }
 
 // Cada pergunta treina o país (bandeira) ou a capital, na revisão de repetição espaçada.
 function idRevisao(p: Pergunta): string {
@@ -36,6 +37,12 @@ function enunciado(p: Pergunta): string {
   if (p.tipo === 'bandeira-pais') return TEXTOS.perguntaBandeiraPais
   return TEXTOS.perguntaPaisBandeira(nomeP(p.alvo))
 }
+
+const erroDe = (p: Pergunta): Erro => ({
+  pergunta: enunciado(p),
+  resposta: p.tipo === 'pais-bandeira' ? '' : p.tipo === 'pais-capital' ? nomesCapitais(p.alvo).join(', ') : nomeP(p.alvo),
+  imagem: p.tipo.includes('bandeira') ? BANDEIRAS[p.alvo.alpha2] : undefined,
+})
 
 // Escolha entre quatro opções: nome ou bandeira.
 function PerguntaEscolha({ p, forma, onResposta, onProxima }: { p: Pergunta & { opcoes?: Pais[] }; forma?: Item; onResposta: (acertou: boolean) => void; onProxima: () => void }) {
@@ -151,10 +158,10 @@ interface PerguntasProps {
 }
 
 export function Perguntas({ onVoltar, rodadaFixa, aoFim, aoResposta, inicio, tipos, titulo, alvos, direto }: PerguntasProps) {
-  const novaDireta = (): Fase => ({ t: 'jogo', tipo: direto!.tipo, rodada: rodadaDe(direto!.alvos, PAISES, direto!.tipo, RODADA), i: 0, acertos: 0 })
-  const [fase, setFase] = useState<Fase>(() => (direto ? novaDireta() : rodadaFixa ? { t: 'jogo', tipo: 'misto', rodada: rodadaFixa, i: inicio?.i ?? 0, acertos: inicio?.acertos ?? 0 } : { t: 'menu' }))
+  const novaDireta = (): Fase => ({ t: 'jogo', tipo: direto!.tipo, rodada: rodadaDe(direto!.alvos, PAISES, direto!.tipo, RODADA), i: 0, acertos: 0, erros: [] })
+  const [fase, setFase] = useState<Fase>(() => (direto ? novaDireta() : rodadaFixa ? { t: 'jogo', tipo: 'misto', rodada: rodadaFixa, i: inicio?.i ?? 0, acertos: inicio?.acertos ?? 0, erros: [] } : { t: 'menu' }))
 
-  const iniciar = (tipo: TipoSessao) => setFase(direto ? novaDireta() : { t: 'jogo', tipo, rodada: montarRodada(alvos ?? PAISES, tipo, RODADA), i: 0, acertos: 0 })
+  const iniciar = (tipo: TipoSessao) => setFase(direto ? novaDireta() : { t: 'jogo', tipo, rodada: montarRodada(alvos ?? PAISES, tipo, RODADA), i: 0, acertos: 0, erros: [] })
 
   useVoltaNivel(!rodadaFixa && !direto && fase.t !== 'menu', () => setFase({ t: 'menu' }))
   const sair = () => (rodadaFixa || direto ? onVoltar() : setFase({ t: 'menu' }))
@@ -187,6 +194,8 @@ export function Perguntas({ onVoltar, rodadaFixa, aoFim, aoResposta, inicio, tip
             </button>
           )}
         </div>
+        {/* Rodada retomada não sabe os erros de antes: sem a lista inteira, não mostra nenhuma. */}
+        {fase.erros.length === fase.rodada.length - fase.acertos && <Erros erros={fase.erros.map(erroDe)} />}
       </section>
     )
   }
@@ -197,14 +206,14 @@ export function Perguntas({ onVoltar, rodadaFixa, aoFim, aoResposta, inicio, tip
     registrarResposta(idRevisao(p), acertou)
     tocar(acertou ? 'acerto' : 'erro')
     const acertos = fase.acertos + (acertou ? 1 : 0)
-    setFase({ ...fase, acertos })
+    setFase({ ...fase, acertos, erros: acertou ? fase.erros : [...fase.erros, p] })
     aoResposta?.(acertos, fase.i + 1, fase.rodada.length)
   }
   const proxima = () => {
     if (fase.i + 1 < fase.rodada.length) {
       setFase({ ...fase, i: fase.i + 1 })
     } else {
-      setFase({ t: 'fim', tipo: fase.tipo, rodada: fase.rodada, acertos: fase.acertos })
+      setFase({ t: 'fim', tipo: fase.tipo, rodada: fase.rodada, acertos: fase.acertos, erros: fase.erros })
       aoFim?.(fase.acertos, fase.rodada.length)
     }
   }

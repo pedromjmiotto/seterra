@@ -37,6 +37,7 @@ import { PAISES, type Pais } from '../data/paises'
 import { embaralhar } from '../game/perguntas'
 import { tocar } from '../game/som'
 import { IDIOMA, TEXTOS, textoDe, textoDeItem } from '../textos'
+import { Erros, type Erro } from '../perguntas/Erros'
 import '../perguntas/Perguntas.css'
 import { entrega } from './entrega'
 import { GOVERNOS, governoDe } from './governo'
@@ -466,6 +467,7 @@ function Escolhas({ tipo, formas }: { tipo: TipoEscolha; formas: Map<string, Ite
   const [rodada, setRodada] = useState(() => montar(tipo, formas))
   const [i, setI] = useState(0)
   const [acertos, setAcertos] = useState(0)
+  const [erros, setErros] = useState<Erro[]>([])
   const [escolhido, setEscolhido] = useState<string | null>(null)
 
   if (i >= rodada.length)
@@ -473,9 +475,10 @@ function Escolhas({ tipo, formas }: { tipo: TipoEscolha; formas: Map<string, Ite
       <section className="perg">
         <h2 key="fim" ref={focar} tabIndex={-1}>{TEXTOS.fimDeJogo}</h2>
         <p>{TEXTOS.resultadoPerguntas(acertos, rodada.length)}</p>
-        <button type="button" onClick={() => { setRodada(montar(tipo, formas)); setI(0); setAcertos(0) }}>
+        <button type="button" onClick={() => { setRodada(montar(tipo, formas)); setI(0); setAcertos(0); setErros([]) }}>
           {TEXTOS.jogarDeNovoPerguntas}
         </button>
+        <Erros erros={erros} />
       </section>
     )
 
@@ -496,6 +499,7 @@ function Escolhas({ tipo, formas }: { tipo: TipoEscolha; formas: Map<string, Ite
             setEscolhido(id)
             tocar(id === p.certo ? 'acerto' : 'erro')
             if (id === p.certo) setAcertos(acertos + 1)
+            else setErros([...erros, { pergunta: p.texto, resposta: p.opcoes.find((o) => o.id === p.certo)!.rotulo, imagem: p.imagem }])
           }}>
             {escolhido !== null && id === p.certo ? '✓ ' : escolhido === id ? '✗ ' : ''}
             {rotulo}

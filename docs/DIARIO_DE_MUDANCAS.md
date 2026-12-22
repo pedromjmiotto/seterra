@@ -1060,3 +1060,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/data/siglasEua.ts`, `src/data/geo.ts`, `src/data/bandeirasEstados.json`, `src/data/bandeirasRegioes.json`, `src/extras/Extras.tsx`, `src/App.tsx`, `src/dominio/DominioAmerica.tsx`, `src/data/nomesAceitos.test.ts`, `scripts/dados/build-extras.mjs`, `scripts/dados/build-bandeiras-regioes.mjs`, `DATA_SOURCES.md`.
 - **Verificação:** no navegador, montei 150 rodadas do quiz de bandeiras e nenhuma trouxe território; vi uma pergunta respondida em tamanho de celular. Os nomes aceitos no Digitar foram conferidos por um teste novo, não na tela. Todas as etapas do `npm run check` passaram (325 testes). Não rodei de novo os dois scripts de dados.
 - **Commit:** "Mais nomes aceitos nos estados dos EUA e bandeiras sem territórios".
+
+### Rodada 124 — Lista dos erros no fim da rodada
+- **O que mudou:** no fim da rodada dos quizzes de bandeiras, de capitais e de escolha em "Mais quizzes", aparece a lista das perguntas erradas com a resposta certa. Nas de bandeira, a bandeira aparece junto. Na tela de fim de bandeiras e capitais, a seta de voltar foi para a esquerda, como no resto do jogo.
+- **Por quê:** a tela só dizia "Você acertou 3 de 10", e a pessoa não tinha como rever o que errou.
+- **O que ficou de fora:** o Desafio diário vai direto para o calendário no fim, então não mostra a lista. "Rota entre países", "Ordem por população" e os quizzes de tocar no mapa também não mostram.
+- **Arquivos:** `src/perguntas/Erros.tsx` (novo), `src/perguntas/Perguntas.tsx`, `src/perguntas/Perguntas.css`, `src/extras/Extras.tsx`.
+- **Verificação:** no navegador, em tamanho de celular, joguei rodadas inteiras de "País → bandeira", "Capital → país", "País → capital" e "Moedas"; o número de itens na lista bateu com os erros nas que li inteiras, e a lista some ao começar outra rodada. O título da lista já existia nos 19 idiomas; só vi em português. Todas as etapas do `npm run check` passaram (325 testes). Não há teste automático para a lista.
+- **Commit:** "Lista dos erros no fim da rodada".
