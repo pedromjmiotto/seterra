@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import QUIZ_PAISES from '../data/quizPaises.json'
 import VULCOES from '../data/vulcoes.json'
+import PAISES_FONTE from '../data/fontes/countries.json'
 import { montar, TIPOS } from './Extras'
 
 // Verificação geral: toda rodada de todo quiz extra tem a resposta certa entre as opções, sem opções repetidas.
@@ -64,5 +65,29 @@ describe('quizzes de vulcões', () => {
       const certos = new Set(rodadas.map((p) => p.certo))
       for (const p of rodadas) for (const o of p.opcoes) expect(certos.has(o.id) || VULCOES.some((v) => v.pais === o.id), `${tipo}: ${p.texto}: ${o.rotulo}`).toBe(true)
     }
+  })
+})
+
+describe('quizzes de comparação (área, latitude) e de códigos', () => {
+  const fonte = PAISES_FONTE as unknown as { cca2: string; area: number; latlng: number[]; tld: string[]; idd: { root: string; suffixes?: string[] } }[]
+  const de = (c: string) => fonte.find((p) => p.cca2 === c)!
+  const rodadas = (tipo: string) => Array.from({ length: 15 }, () => montar(tipo as Parameters<typeof montar>[0], new Map())).flat()
+
+  it('maior área: a resposta certa é mesmo a de maior área', () => {
+    for (const p of rodadas('maiorArea')) {
+      const [a, b] = p.opcoes.map((o) => de(o.id).area)
+      expect(de(p.certo).area).toBe(Math.max(a, b))
+    }
+  })
+  it('mais ao norte: a resposta certa tem a maior latitude', () => {
+    for (const p of rodadas('maisAoNorte')) {
+      const [a, b] = p.opcoes.map((o) => de(o.id).latlng[0])
+      expect(de(p.certo).latlng[0]).toBe(Math.max(a, b))
+    }
+  })
+  it('domínio e código telefônico: o país da pergunta tem o valor certo (ex.: Brasil .br e +55)', () => {
+    expect(de('BR').tld[0]).toBe('.br')
+    expect(de('BR').idd.root + (de('BR').idd.suffixes?.[0] ?? '')).toBe('+55')
+    for (const tipo of ['dominio', 'codigoTelefone']) for (const p of rodadas(tipo)) expect(p.opcoes.map((o) => o.id)).toContain(p.certo)
   })
 })

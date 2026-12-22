@@ -363,3 +363,10 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/extras/Extras.tsx`, `src/i18n/*.ts` (19), `DATA_SOURCES.md`, `PROGRESS.md`.
 - **Verificação:** `npm run check` passou (46 arquivos, 255 testes). Vi 4 perguntas montadas, todas certas. Não vi na tela.
 - **Commit:** "Novo quiz: qual país fica mais ao norte".
+
+### Rodada 47 — Testes de correção dos quizzes novos
+- **O que mudou:** três testes novos em `src/extras/rodadas.test.ts` para os quizzes das rodadas 43 a 46. "Qual tem maior área" e "Qual fica mais ao norte": em 15 rodadas cada, a resposta marcada como certa é de fato a de maior área ou maior latitude, conferindo contra `countries.json`. "Domínio" e "Código telefônico": a resposta certa está entre as opções, e o Brasil tem `.br` e `+55`.
+- **Por quê:** o teste geral só confere que a resposta existe entre as opções, não que está certa. Para quizzes de comparação, um erro de sinal inverteria a resposta sem ninguém notar.
+- **Arquivos:** `src/extras/rodadas.test.ts`, `docs/DIARIO_DE_MUDANCAS.md`.
+- **Verificação:** `npm run check` passou (46 arquivos, 258 testes).
+- **Commit:** "Testes dos quizzes de área, latitude, domínio e código telefônico".
