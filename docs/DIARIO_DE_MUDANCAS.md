@@ -741,3 +741,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Verificação:** todas as etapas do `npm run check` passaram (59 arquivos, 304 testes), com um teste novo que confere se a capital fica dentro do estado. No navegador, os quizzes de capitais do Equador, do Irã e do Vietnã aceitaram as capitais corrigidas, e no Equador elas acenderam a província certa.
 - **Achado para a próxima rodada:** "Teerã" não é aceito, porque a lista usa a forma de Portugal ("Teerão").
 - **Commit:** "Estados com o nome trocado no Equador, na Eritreia e na Guiana".
+
+### Rodada 89 — Nomes na forma brasileira
+- **O que mudou:** 24 capitais de estados e 7 estados usavam a forma de Portugal ou uma forma rara. Agora usam a brasileira: "Teerã" (era "Teerão"), "Helsinque" (era "Helsínquia"), "Stuttgart" (era "Estugarda"), "Saxônia" (era "Saxónia").
+- **Por quê:** no quiz de capitais do Irã, quem digitava "Teerã" não acertava.
+- **O que não entrou:** a fonte também traz nomes brasileiros pouco usados, como "Sujuão" para Sichuan. Escolhi à mão só os que melhoram, e a lista está marcada para revisão.
+- **Arquivos:** `scripts/dados/build-nomes-ptbr.mjs` (novo), `data/fontes/wikidata-ptbr.json` (novo), `src/data/capitaisEstados.json`, `src/data/estadosAmericaNomes.json`, `src/data/estadosAmerica.test.ts`.
+- **Verificação:** todas as etapas do `npm run check` passaram (59 arquivos, 305 testes), com um teste novo para cinco desses nomes. Não abri o app no navegador nesta rodada.
+- **Commit:** "Capitais e estados na forma brasileira".

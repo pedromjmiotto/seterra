@@ -48,6 +48,11 @@ describe('estados da América', () => {
       for (const id of ids) expect(dados.paises[pais].estados.find((e) => e.id === id)!.cidades.map((x) => normalizar(x.nome)), id).toContain(normalizar(c[id]!.en))
     expect(nomeEstadoAmerica('ECU-1289', 'pt')).toBe('Tungurahua')
   })
+  it('usa a forma brasileira nas capitais e nos estados', () => {
+    const c = CAPITAIS as Record<string, { pt: string } | undefined>
+    expect([c['IRN-3216']!.pt, c['FIN-3193']!.pt, c['DEU-1573']!.pt, c['TUN-108']!.pt]).toEqual(['Teerã', 'Helsinque', 'Stuttgart', 'Túnis'])
+    expect(nomeEstadoAmerica('DEU-1601', 'pt')).toBe('Saxônia')
+  })
   // O Irã renumerou os códigos ISO, e as capitais saíam trocadas.
   it('a capital é a do próprio estado onde a fonte usa código antigo', () => {
     const c = CAPITAIS as Record<string, { pt: string; en: string; es: string } | undefined>
