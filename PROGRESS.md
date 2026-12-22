@@ -486,3 +486,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - "Pesquisar quiz" acha o quiz também pelos países dentro dele ("brasil" → Mundo inteiro, Américas, América do Sul...); antes dava 0 com "País" escolhido.
 - Quizzes de Sim ou Não (sem saída para o mar, idiomas oficiais, dois idiomas, mais de três) agora têm de 4 a 6 "Sim" por rodada; antes responder sempre "Não" acertava de 75% a 97%.
 - Quizzes de ferrovias, canais, estreitos, pontos famosos e patrimônio: opções erradas do mesmo continente, sem outro país por onde o lugar também passa (campo `tambem` em `lote3.json`).
+- Montanha mais alta: um pico por país e opções do mesmo continente. Vulcões de mesmo nome e lugares de Israel/Palestina sem segunda resposta discutível.

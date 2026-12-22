@@ -11,7 +11,13 @@ const unicos = (lista) => [...new Map(lista.map((x) => [x.nome, x])).values()].m
   const tambem = [...new Set(lista.filter((y) => y.nome === x.nome && y.iso !== x.iso).map((y) => y.iso))].sort()
   return tambem.length ? { ...x, tambem } : x
 })
-const altos = raw('altos').map((x) => ({ iso: x.iso, montanha: x.pLabel, alt: Number(x.alt) }))
+// Um pico por país: o de maior altitude. Empate com outro pico (Colômbia) fica em `tambem`, para não virar opção errada.
+const todosAltos = raw('altos').map((x) => ({ iso: x.iso, montanha: x.pLabel, alt: Number(x.alt) }))
+const altos = [...new Set(todosAltos.map((x) => x.iso))].map((iso) => {
+  const doPais = todosAltos.filter((x) => x.iso === iso).sort((x, y) => y.alt - x.alt)
+  const tambem = [...new Set(doPais.filter((x) => x.alt === doPais[0].alt && x.montanha !== doPais[0].montanha).map((x) => x.montanha))]
+  return tambem.length ? { ...doPais[0], tambem } : doPais[0]
+})
 const continentes = raw('continentes').map((x) => ({ continente: x.cLabel, montanha: x.pLabel, alt: Number(x.alt) }))
 const canais = unicos(raw('canais').filter((x) => x.xLabel.startsWith('Canal ')).map((x) => ({ nome: x.xLabel, iso: x.iso })))
 const NAO_FERROVIA = /metr|\bline\b|linha \d|^u\d|tram|light railway|skytrain|monorail|funicular|elevador|carmelit|rer|tünel|ringbahn|carros|sistema|high line|crossrail|centraal|liverpool|stockton|kolhts|zamosk|filiov|butovsk|kakhov|kalin|kalujsk|liublin|serpukh|tagansk|bolshaya|socolhn|arbat|nekrasov|marunouchi|ginza|hibiya|tozai|karasuma|asakusa|yamanote|linha b|linha a|coast|love|transporte ferrovi/i

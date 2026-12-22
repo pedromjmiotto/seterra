@@ -367,3 +367,5 @@ data/fontes/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR de n
 - **Quiz "Quantos vizinhos" (2026-12-22):** conta os `borders` de `src/data/fontes/countries.json` (mledoze/countries, ODbL 1.0, já registrado), só entre países que estão no app. Nenhum dado de memória.
 
 - **Ferrovias e canais que cruzam fronteira (2026-12-22):** `src/data/lote3.json` ganhou o campo `tambem` (outros países do mesmo lugar), tirado dos brutos do Wikidata já registrados em `data/fontes/wikidata-lote3/`. São 11 ferrovias e 2 canais. Nenhum dado de memória.
+
+- **Montanha mais alta por país (2026-12-22):** `lote3.json` passou de 209 para 198 registros, um por país: fica o de maior altitude na fonte (Wikidata, já registrado). A Colômbia tem dois picos empatados (5.775 m); o segundo fica em `tambem`. Nenhum dado de memória.

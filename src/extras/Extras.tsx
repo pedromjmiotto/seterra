@@ -108,6 +108,9 @@ const emOrdemDeAno = (o: Opcao[]) => [...o].sort((x, y) => Number(x.id) - Number
 // Lugares com forma no mapa: rios e relevo do projeto, e lagos, ilhas etc. do Natural Earth.
 const LUGARES = { rios: RIOS, montanhas: FISICA.montanhas, desertos: FISICA.desertos, mares: FISICA.mares, ...LUGARES_NE, ilhasGregas: ILHAS_GREGAS } as unknown as Record<string, { id: string; pt: string; en: string; es: string; geometry: Item['geometry'] }[]>
 
+// Jerusalém é disputada: um lugar de um dos dois nunca traz o outro como opção errada.
+const JERUSALEM = ['IL', 'PS']
+
 // Rodada de Sim ou Não equilibrada: de 4 a 6 "Sim". No sorteio livre quase tudo era "Não", e responder sempre "Não" bastava.
 function simOuNao<T>(lista: T[], eSim: (x: T) => boolean, texto: (x: T) => string) {
   const Q = TEXTOS.extras.quizPaises
@@ -250,8 +253,11 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
     })
   }
   if (tipo === 'montanhaAlta') {
-    const todas = LOTE3.altos.map((y) => ({ id: y.montanha, rotulo: y.montanha }))
-    return embaralhar(LOTE3.altos.filter((x) => POR_CODIGO.has(x.iso))).slice(0, RODADA).map((x) => ({ texto: T.quizPaises.montanhaAlta(nome(x.iso)), opcoes: quatro({ id: x.montanha, rotulo: x.montanha }, todas), certo: x.montanha }))
+    const opcao = (m: string) => ({ id: m, rotulo: m })
+    const lista: { iso: string; montanha: string; tambem?: string[] }[] = LOTE3.altos.filter((x) => POR_CODIGO.has(x.iso))
+    // Opções erradas: montanhas mais altas de outros países do mesmo continente.
+    const erradas = (a: string) => lista.filter((y) => POR_CODIGO.get(y.iso)!.continente === POR_CODIGO.get(a)!.continente).map((y) => opcao(y.montanha))
+    return embaralhar(lista).slice(0, RODADA).map((x) => ({ texto: T.quizPaises.montanhaAlta(nome(x.iso)), opcoes: quatro(opcao(x.montanha), erradas(x.iso), (x.tambem ?? []).map(opcao)), certo: x.montanha }))
   }
   if (tipo === 'picoContinente') {
     const todas = LOTE3.continentes.map((y) => ({ id: y.montanha, rotulo: y.montanha }))
@@ -332,14 +338,16 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
       .map((v) => {
         const doMesmo = doContinente(POR_CODIGO.get(v.pais)!.continente).filter((c) => comVulcao.has(c))
         const pool = doMesmo.length >= 4 ? doMesmo : [...comVulcao] // shortcut: poucos países com vulcão no continente, usa o mundo todo
-        return { texto: T.paisDoVulcao(v.nome), opcoes: quatro(pais(v.pais), pool.map(pais)), certo: v.pais }
+        // Há vulcões de mesmo nome em países diferentes (Cerro Azul: Equador e Chile).
+        const xaras = validos.filter((o) => o.nome === v.nome).map((o) => pais(o.pais))
+        return { texto: T.paisDoVulcao(v.nome), opcoes: quatro(pais(v.pais), pool.map(pais), xaras), certo: v.pais }
       })
   }
   if (tipo === 'pontos') {
     const validos = PONTOS.filter((p) => POR_CODIGO.has(p.pais))
     return embaralhar(validos)
       .slice(0, RODADA)
-      .map((p) => ({ texto: T.ondeFica(textoDe(p)), opcoes: quatro(pais(p.pais), doContinente(POR_CODIGO.get(p.pais)!.continente).map(pais)), certo: p.pais }))
+      .map((p) => ({ texto: T.ondeFica(textoDe(p)), opcoes: quatro(pais(p.pais), doContinente(POR_CODIGO.get(p.pais)!.continente).map(pais), JERUSALEM.includes(p.pais) ? JERUSALEM.map(pais) : []), certo: p.pais }))
   }
   if (tipo === 'bandeirasEstados') {
     // A opção errada é do mesmo país: estado contra estado, região contra região.

@@ -166,3 +166,22 @@ describe('quizzes "em que país fica"', () => {
     }
   })
 })
+
+describe('sem segunda resposta certa', () => {
+  const todas = (t: Parameters<typeof montar>[0], n = 60) => Array.from({ length: n }, () => montar(t, new Map())).flat()
+  it('montanha mais alta: um registro por país, e o pico empatado não aparece como erro', () => {
+    expect(new Set(LOTE3.altos.map((x) => x.iso)).size).toBe(LOTE3.altos.length)
+    const co = LOTE3.altos.find((x) => x.iso === 'CO')! as { montanha: string; tambem?: string[] }
+    expect(co.tambem).toHaveLength(1)
+    for (const p of todas('montanhaAlta').filter((x) => x.certo === co.montanha)) expect(p.opcoes.map((o) => o.id)).not.toContain(co.tambem![0])
+  })
+  it('vulcão com xará em outro país: o outro país não aparece como erro', () => {
+    for (const p of todas('vulcoes', 200)) {
+      const v = VULCOES.find((x) => x.pais === p.certo && p.texto.includes(x.nome) && VULCOES.some((y) => y.nome === x.nome && y.pais !== x.pais))
+      if (v) for (const o of p.opcoes) if (o.id !== p.certo) expect(VULCOES.some((y) => y.nome === v.nome && y.pais === o.id), p.texto).toBe(false)
+    }
+  })
+  it('pontos turísticos: Israel e Palestina nunca aparecem juntos', () => {
+    for (const p of todas('pontos')) if (['IL', 'PS'].includes(p.certo)) expect(p.opcoes.filter((o) => ['IL', 'PS'].includes(o.id))).toHaveLength(1)
+  })
+})

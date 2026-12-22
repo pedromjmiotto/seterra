@@ -485,3 +485,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Verificação:** todas as etapas do `npm run check` passaram (47 arquivos, 264 testes). Não vi na tela.
 - **Limite:** o arquivo da fonte foi cortado em 200 linhas na consulta, então pode faltar algum país de alguma ferrovia.
 - **Commit:** "Em que país fica: opções do continente e lugares que cruzam fronteira".
+
+### Rodada 62 — Montanhas, vulcões e pontos turísticos sem segunda resposta certa
+- **Montanha mais alta:** 11 registros estavam repetidos, então o mesmo país podia cair duas vezes na rodada. As Maldivas tinham até uma cidade ("Cidade Addu", 2,4 m) como montanha mais alta. Agora há um pico por país, o de maior altitude na fonte. A Colômbia tem dois picos empatados: o segundo nunca aparece como opção errada. As opções erradas agora são montanhas do mesmo continente.
+- **Vulcões:** "Cerro Azul" existe no Equador e no Chile. Os dois não aparecem mais juntos.
+- **Pontos turísticos:** já vinham filtrados para um só país. Só mudei os lugares de Israel e Palestina: um nunca aparece como opção errada do outro, porque Jerusalém é disputada.
+- **Arquivos:** `scripts/dados/build-lote3.mjs`, `src/data/lote3.json`, `src/extras/Extras.tsx`, `src/extras/rodadas.test.ts` (3 testes novos), `DATA_SOURCES.md`, `PROGRESS.md`.
+- **Verificação:** todas as etapas do `npm run check` passaram (47 arquivos, 267 testes). Conferi que os registros de montanha vieram da fonte e que o resto do arquivo ficou idêntico. Não vi na tela.
+- **Commit:** "Montanhas, vulcões e pontos: sem segunda resposta certa".
