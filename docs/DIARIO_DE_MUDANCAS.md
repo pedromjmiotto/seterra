@@ -828,3 +828,14 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/game/JogoTela.css`, `src/components/MiniMapa.css`, `src/i18n/*.ts`.
 - **Verificação:** todas as etapas do `npm run check` passaram (59 arquivos, 311 testes). No navegador, em 375x812, vi os estados do Brasil em Clicar e Digitar, com as duas letras. A altura da barra foi medida nos 19 idiomas, mas as telas só foram abertas em português. A nota de disputa e o fim de jogo mudaram de altura e não foram abertos.
 - **Commit:** "Quizzes de mapa sem peças sobrepostas no celular".
+
+### Rodada 98 — Notas de disputa na rota entre países
+- **O que mudou:** ao chegar ao destino, o quiz "Rota entre países" mostra as notas de território em disputa dos países por onde a pessoa passou. O botão "Nova rodada" fica antes delas, porque uma rota pode juntar várias.
+- **Por quê:** a nota de disputa deve aparecer depois de cada pergunta sobre um país em disputa, e faltava neste quiz.
+- **O que conferi e não mudei:**
+  - O fim de jogo e a nota de disputa no mapa, no celular, não têm nada coberto.
+  - O quiz de bandeiras de estados não tem território em disputa na lista, então não precisa da nota.
+  - Os mapas de continente abrem pequenos no celular em pé (a América do Sul ocupa cerca de três quartos da largura), porque mostram de polo a polo. Isso foi pedido do usuário em 15/12/2026, então ficou como está.
+- **Arquivos:** `src/extras/Extras.tsx`.
+- **Verificação:** todas as etapas do `npm run check` passaram (59 arquivos, 311 testes). No navegador, em 375x812, joguei rotas até uma passar por países em disputa (Alemanha → Mauritânia) e vi as notas. Não há teste automático novo para isso.
+- **Commit:** "Notas de disputa na rota entre países".

@@ -528,6 +528,8 @@ function Rota() {
           <button type="button" onClick={() => { setRota(sortearRota(VIZINHOS)); setCaminho([]) }}>
             {TEXTOS.jogarDeNovoPerguntas}
           </button>
+          {/* Depois do botão: uma rota longa junta muitas notas. */}
+          <NotasDisputa paises={[rota.origem, ...caminho]} />
         </>
       ) : (
         <>
