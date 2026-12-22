@@ -187,7 +187,7 @@ export const pt = {
       { titulo: "Quizzes extras", texto: "Vizinhos, maior, nomear no mapa, ordem por população, rotas, capitais, bandeiras, vulcões e outros." },
       { titulo: "Mapa", texto: "Pinça para ampliar e arrastar para mover. Com teclado, use as setas e Enter." },
       { titulo: "Progresso e recordes", texto: "Ficam salvos neste aparelho. Em Configurações você pode apagar os dados." },
-      { titulo: "Idiomas", texto: "Em Configurações você escolhe português, inglês ou espanhol." },
+      { titulo: "Idiomas", texto: "Em Configurações você escolhe o idioma do app." },
       { titulo: "Créditos", texto: "Fontes e licenças dos dados estão na tela Sobre, em Configurações." },
     ],
   },

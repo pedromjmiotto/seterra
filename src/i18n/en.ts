@@ -183,7 +183,7 @@ export const en: Textos = {
       { titulo: "Extra quizzes", texto: "Neighbours, biggest, name it on the map, population order, routes, capitals, flags, volcanoes and more." },
       { titulo: "Map", texto: "Pinch to zoom and drag to move. With a keyboard, use the arrows and Enter." },
       { titulo: "Progress and records", texto: "Saved on this device. In Settings you can erase the data." },
-      { titulo: "Languages", texto: "In Settings you choose Portuguese, English or Spanish." },
+      { titulo: "Languages", texto: "In Settings you choose the app language." },
       { titulo: "Credits", texto: "Data sources and licenses are on the About screen, in Settings." },
     ],
   },

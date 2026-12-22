@@ -426,3 +426,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/extras/rodadas.test.ts`.
 - **Verificação:** `npm run check` passou (46 arquivos, 260 testes).
 - **Commit:** "Teste: domínios de internet sem repetição".
+
+### Rodada 55 — Ajuda não diz mais que só há 3 idiomas
+- **O que mudou:** o tópico "Idiomas" da Ajuda dizia que dá para escolher "português, inglês ou espanhol" (em francês, quatro idiomas). O app tem 19. Agora diz "Em Configurações você escolhe o idioma do app.", sem lista nem número, para não ficar velho de novo.
+- **Por quê:** a informação era falsa em pt, en, es e fr. Os outros 15 idiomas já usavam uma frase sem lista.
+- **Como:** primeira rodada em equipe: o Sonnet implementou, o Opus conferiu o diff, os outros 15 idiomas e o check.
+- **Arquivos:** `src/i18n/pt.ts`, `en.ts`, `es.ts`, `fr.ts`.
+- **Verificação:** `npm run check` passou (46 arquivos, 260 testes). Não vi na tela.
+- **Commit:** "Ajuda: corrige tópico Idiomas, que citava só 3".

@@ -182,7 +182,7 @@ export const fr = {
       { titulo: 'Quiz supplémentaires', texto: 'Voisins, plus grand, nommer sur la carte, classement par population, itinéraires, capitales, drapeaux, volcans et autres.' },
       { titulo: 'Carte', texto: 'Pincez pour zoomer et faites glisser pour déplacer. Au clavier, utilisez les flèches et Entrée.' },
       { titulo: 'Progression et records', texto: 'Ils sont enregistrés sur cet appareil. Dans les réglages, vous pouvez effacer les données.' },
-      { titulo: 'Langues', texto: 'Dans les réglages, vous choisissez le portugais, l’anglais, l’espagnol ou le français.' },
+      { titulo: 'Langues', texto: 'Dans les réglages, vous choisissez la langue de l’application.' },
       { titulo: 'Crédits', texto: 'Les sources et licences des données sont sur l’écran À propos, dans les réglages.' },
     ],
   },

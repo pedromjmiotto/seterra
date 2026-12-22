@@ -183,7 +183,7 @@ export const es: Textos = {
       { titulo: "Quizzes extra", texto: "Vecinos, el mayor, nombrar en el mapa, orden por población, rutas, capitales, banderas, volcanes y más." },
       { titulo: "Mapa", texto: "Pellizca para ampliar y arrastra para mover. Con teclado, usa las flechas y Enter." },
       { titulo: "Progreso y récords", texto: "Se guardan en este dispositivo. En Configuración puedes borrar los datos." },
-      { titulo: "Idiomas", texto: "En Configuración eliges portugués, inglés o español." },
+      { titulo: "Idiomas", texto: "En Configuración eliges el idioma de la app." },
       { titulo: "Créditos", texto: "Fuentes y licencias de los datos están en la pantalla Acerca de, en Configuración." },
     ],
   },
