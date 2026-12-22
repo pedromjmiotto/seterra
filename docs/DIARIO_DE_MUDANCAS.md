@@ -949,3 +949,10 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/extras/logica.ts`, `src/extras/Extras.tsx`, `src/extras/logica.test.ts`.
 - **Verificação:** teste novo com 500 sorteios. No navegador, joguei 3 rodadas da Ordem e uma pergunta de maior população, e os números de 2025 (rodada 109) aparecem. Todas as etapas do `npm run check` passaram (315 testes).
 - **Commit:** "Ordem por população sem quase empates".
+
+### Rodada 111 — Maior área sem respostas discutíveis
+- **O que mudou:** no quiz de maior área, os dois países têm pelo menos 15% de diferença (antes, 10%). Saara Ocidental, Marrocos e Chipre saíram desse quiz.
+- **Por quê:** comparei as áreas usadas no jogo com as calculadas do desenho do mapa (Natural Earth). Não achei número errado, mas alguns pares davam uma resposta numa fonte e outra na outra. Alemanha e Noruega trocam se Svalbard conta; Tchéquia e Sérvia, se o Kosovo conta. A área dos três países retirados depende de quem conta o território disputado.
+- **Arquivos:** `src/extras/Extras.tsx`, `src/extras/rodadas.test.ts`.
+- **Verificação:** teste novo com 50 rodadas. Todas as etapas do `npm run check` passaram (316 testes). Não abri o quiz no navegador. Resta um par que as fontes ordenam de forma diferente: Nauru e Tuvalu, ilhas pequenas demais para medir bem no mapa.
+- **Commit:** "Maior área sem respostas discutíveis".

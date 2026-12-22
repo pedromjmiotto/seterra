@@ -30,6 +30,19 @@ describe('rodadas dos quizzes extras', () => {
   })
 })
 
+describe('maior área', () => {
+  it('sem áreas em disputa e com pelo menos 15% de diferença', () => {
+    const area = new Map((PAISES_FONTE as unknown as { cca2: string; area: number }[]).map((p) => [p.cca2, p.area]))
+    for (let i = 0; i < 50; i++)
+      for (const p of montar('maiorArea', new Map())) {
+        const ids = p.opcoes.map((o) => o.id)
+        const [menor, maior] = ids.map((id) => area.get(id)!).sort((a, b) => a - b)
+        expect(maior / menor, ids.join()).toBeGreaterThanOrEqual(1.15)
+        for (const id of ['EH', 'MA', 'CY']) expect(ids).not.toContain(id)
+      }
+  })
+})
+
 describe('quizzes de ano', () => {
   for (const tipo of ['anoCriacao', 'anoIndependencia'] as const) {
     it(`${tipo}: opções em ordem cronológica, 4 anos diferentes`, () => {

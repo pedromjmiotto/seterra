@@ -137,11 +137,11 @@ function simOuNao<T extends { cca2: string }>(lista: T[], eSim: (x: T) => boolea
   return embaralhar([...sins, ...naos]).map((x) => ({ texto: texto(x), sobre: [x.cca2], opcoes, certo: eSim(x) ? 'sim' : 'nao' }))
 }
 
-// Par para "qual tem mais": mesmo continente, pelo menos 10% de diferença (resposta não discutível) e entre os 12 de valor mais próximo (não óbvia).
-function rivalProximo(alvo: Pais, candidatos: Pais[], valor: (a: string) => number, usados: Set<string>): string {
+// Par para "qual tem mais": mesmo continente, diferença mínima de 10% ou a pedida (resposta não discutível) e entre os 12 de valor mais próximo (não óbvia).
+function rivalProximo(alvo: Pais, candidatos: Pais[], valor: (a: string) => number, usados: Set<string>, minimo = 1.1): string {
   const razao = (c: string) => Math.max(valor(alvo.alpha2), valor(c)) / Math.min(valor(alvo.alpha2), valor(c))
   const perto = candidatos
-    .filter((p) => p.continente === alvo.continente && razao(p.alpha2) >= 1.1 && !usados.has([alvo.alpha2, p.alpha2].sort().join()))
+    .filter((p) => p.continente === alvo.continente && razao(p.alpha2) >= minimo && !usados.has([alvo.alpha2, p.alpha2].sort().join()))
     .sort((x, y) => razao(x.alpha2) - razao(y.alpha2))
     .slice(0, 12)
   return embaralhar(perto)[0].alpha2
@@ -194,13 +194,14 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
     return embaralhar(dominios).slice(0, RODADA).map((p) => ({ texto: Q.dominio(nome(p.a)), sobre: [p.a], opcoes: quatro({ id: p.d, rotulo: p.d }, todos), certo: p.d }))
   }
   if (tipo === 'maiorArea') {
-    // Área em km² de countries.json. O par sai de rivalProximo.
+    // Área em km² de countries.json. O par sai de rivalProximo, com 15%: Svalbard ou o Kosovo não podem mudar a resposta.
+    // Fora: a área de Saara Ocidental, Marrocos e Chipre depende de quem conta o território disputado.
     const areas = new Map((PAISES_FONTE as unknown as { cca2: string; area: number }[]).filter((p) => POR_CODIGO.has(p.cca2) && p.area > 0).map((p) => [p.cca2, p.area]))
-    const candidatos = PAISES.filter((p) => areas.has(p.alpha2))
+    const candidatos = PAISES.filter((p) => areas.has(p.alpha2) && !['EH', 'MA', 'CY'].includes(p.alpha2))
     const pares = new Set<string>()
     return embaralhar(candidatos).slice(0, RODADA).map((alvo) => {
       const a = alvo.alpha2
-      const outro = rivalProximo(alvo, candidatos, (c) => areas.get(c)!, pares)
+      const outro = rivalProximo(alvo, candidatos, (c) => areas.get(c)!, pares, 1.15)
       pares.add([a, outro].sort().join())
       return { texto: T.quemTemMaisArea, sobre: [a, outro], opcoes: embaralhar([a, outro]).map(pais), certo: areas.get(a)! > areas.get(outro)! ? a : outro, detalhe: [a, outro].map((c) => `${nome(c)}: ${areas.get(c)!.toLocaleString(IDIOMA)} km²`).join(' · ') }
     })
