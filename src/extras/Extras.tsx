@@ -246,8 +246,9 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
     return embaralhar(validos).slice(0, RODADA).map((p) => ({ texto: Q.anoInd(nome(p.a)), opcoes: emOrdemDeAno(quatro({ id: p.ano, rotulo: p.ano }, anos)), certo: p.ano }))
   }
   if (tipo === 'orgs') {
+    // Só país de uma organização: a Venezuela (Mercosul e OPEP) teria duas respostas certas.
     const orgs = [{ id: 'ue', rotulo: Q.org.ue }, { id: 'mercosul', rotulo: Q.org.mercosul }, { id: 'opep', rotulo: Q.org.opep }]
-    return embaralhar(validosQP.filter((p) => p.orgs.length)).slice(0, RODADA).map((p) => ({ texto: Q.orgPergunta, opcoes: embaralhar(orgs), certo: p.orgs[0] }))
+    return embaralhar(validosQP.filter((p) => p.orgs.length === 1)).slice(0, RODADA).map((p) => ({ texto: `${nome(p.cca2)}: ${Q.orgPergunta}`, opcoes: embaralhar(orgs), certo: p.orgs[0] }))
   }
   // Fronteiras e idiomas oficiais de countries.json (mledoze/restcountries, ODbL).
   const dadosIdioma = IDIOMAS_PAISES.filter((p) => POR_CODIGO.has(p.cca2))

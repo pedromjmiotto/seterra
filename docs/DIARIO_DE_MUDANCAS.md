@@ -621,3 +621,13 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/extras/Extras.tsx`, `src/App.tsx`, `src/perguntas/Perguntas.css`, os 19 arquivos de `src/i18n/`, `PROGRESS.md`.
 - **Verificação:** todas as etapas do `npm run check` passaram (55 arquivos, 294 testes). Vi cinco telas em tamanho de celular e uma em tela larga, e o voltar funcionou.
 - **Commit:** "Nome do quiz no cabeçalho durante a partida".
+
+### Rodada 76 — Membros errados de organizações
+- **O problema:** o quiz aceitava como certos cinco países que não são membros: Reino Unido (União Europeia), México (Mercosul), Angola, Indonésia e Emirados Árabes (OPEP). O script nunca olhou a data de saída.
+- **O que mudou:** os membros foram baixados de novo do Wikidata, com a data de saída, e quem já saiu ficou de fora.
+- **Pergunta sem sentido:** "Organização de cada país" perguntava "A qual destas organizações este país pertence?" sem dizer o país. Agora o nome vem na frente.
+- **Duas respostas certas:** a Venezuela está no Mercosul e na OPEP, e só uma era aceita. Saiu desse quiz.
+- **Para revisar:** a Venezuela está suspensa do Mercosul, mas o quiz do mapa ainda a aceita como membro.
+- **Arquivos:** `scripts/dados/baixar-organizacoes.mjs`, `data/fontes/wikidata-lote3/organizacoes.json`, `src/extras/organizacoes.test.ts` (novos), `scripts/dados/build-quiz-paises.mjs`, `src/data/quizPaises.json`, `src/extras/Extras.tsx`, `DATA_SOURCES.md`, `PROGRESS.md`.
+- **Verificação:** todas as etapas do `npm run check` passaram (56 arquivos, 296 testes). Nenhum outro dado dos países mudou. Vi o quiz de organizações na tela.
+- **Commit:** "Só membros atuais nos quizzes de organizações".

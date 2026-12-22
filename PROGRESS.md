@@ -500,3 +500,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Pontos famosos e Patrimônio Mundial com nome no idioma do app (Wikidata, CC0).
 - Perguntas em português, francês e italiano no formato "Sudão: qual é o prato típico?", que não precisa de artigo antes do país.
 - Quizzes extras mostram o nome do quiz no cabeçalho durante a partida.
+- Membros da União Europeia, do Mercosul e da OPEP corrigidos (só membros atuais), e o quiz de organizações passou a dizer o país.

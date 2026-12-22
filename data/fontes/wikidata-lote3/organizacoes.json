@@ -1,0 +1,280 @@
+{
+ "consultadoEm": "2026-12-22",
+ "registros": [
+  {
+   "org": "mercosul",
+   "iso": "AR",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "mercosul",
+   "iso": "BO",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "mercosul",
+   "iso": "BR",
+   "classe": "PreferredRank"
+  },
+  {
+   "org": "mercosul",
+   "iso": "PY",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "mercosul",
+   "iso": "UY",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "mercosul",
+   "iso": "VE",
+   "classe": "NormalRank",
+   "papel": "suspended member"
+  },
+  {
+   "org": "opep",
+   "iso": "AE",
+   "classe": "NormalRank",
+   "saida": "2026-05-01"
+  },
+  {
+   "org": "opep",
+   "iso": "AO",
+   "classe": "NormalRank",
+   "saida": "2024-01-01"
+  },
+  {
+   "org": "opep",
+   "iso": "CG",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "opep",
+   "iso": "DZ",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "opep",
+   "iso": "EC",
+   "classe": "DeprecatedRank",
+   "saida": "1992-01-01"
+  },
+  {
+   "org": "opep",
+   "iso": "EC",
+   "classe": "DeprecatedRank",
+   "saida": "2020-01-01"
+  },
+  {
+   "org": "opep",
+   "iso": "GA",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "opep",
+   "iso": "GA",
+   "classe": "DeprecatedRank",
+   "saida": "1994-01-01"
+  },
+  {
+   "org": "opep",
+   "iso": "GQ",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "opep",
+   "iso": "ID",
+   "classe": "NormalRank",
+   "saida": "2008-01-01"
+  },
+  {
+   "org": "opep",
+   "iso": "ID",
+   "classe": "NormalRank",
+   "saida": "2016-12-01"
+  },
+  {
+   "org": "opep",
+   "iso": "IQ",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "opep",
+   "iso": "IR",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "opep",
+   "iso": "KW",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "opep",
+   "iso": "LY",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "opep",
+   "iso": "NG",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "opep",
+   "iso": "QA",
+   "classe": "DeprecatedRank",
+   "saida": "2019-01-01"
+  },
+  {
+   "org": "opep",
+   "iso": "SA",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "opep",
+   "iso": "VE",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ue",
+   "iso": "AT",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ue",
+   "iso": "BE",
+   "classe": "PreferredRank"
+  },
+  {
+   "org": "ue",
+   "iso": "BG",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ue",
+   "iso": "CY",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ue",
+   "iso": "CZ",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ue",
+   "iso": "DE",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ue",
+   "iso": "DK",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ue",
+   "iso": "EE",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ue",
+   "iso": "ES",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ue",
+   "iso": "FI",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ue",
+   "iso": "FR",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ue",
+   "iso": "GB",
+   "classe": "NormalRank",
+   "saida": "2020-01-31"
+  },
+  {
+   "org": "ue",
+   "iso": "GR",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ue",
+   "iso": "HR",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ue",
+   "iso": "HU",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ue",
+   "iso": "IE",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ue",
+   "iso": "IT",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ue",
+   "iso": "LT",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ue",
+   "iso": "LU",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ue",
+   "iso": "LV",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ue",
+   "iso": "MT",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ue",
+   "iso": "NL",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ue",
+   "iso": "PL",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ue",
+   "iso": "PT",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ue",
+   "iso": "RO",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ue",
+   "iso": "SE",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ue",
+   "iso": "SI",
+   "classe": "NormalRank"
+  },
+  {
+   "org": "ue",
+   "iso": "SK",
+   "classe": "NormalRank"
+  }
+ ]
+}
