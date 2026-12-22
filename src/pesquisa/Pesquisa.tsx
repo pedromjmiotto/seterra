@@ -1,5 +1,6 @@
 import { divisao } from '../dominio/divisoes'
 import { CabecalhoTela } from '../components/Cabecalho'
+import { IconeInicio } from '../components/IconesInicio'
 import { buscar, type ResultadoBusca } from './buscar'
 import type { Dificuldade } from '../components/GeoMap'
 import { IDIOMA, TEXTOS } from '../textos'
@@ -47,7 +48,7 @@ export function Pesquisa({ filtros, onFiltros, dificuldade, onDificuldade, resul
   const mudarModo = (m: ModoBusca) => onFiltros({ ...filtros, modo: m, lugar: m === 'mapa' ? lugar : 'pais', resposta: m === 'pais-bandeira' ? 'clicar' : resposta })
   return (
     <section className="busca">
-      <CabecalhoTela titulo={T.titulo} icone="🔍" onVoltar={onVoltar} />
+      <CabecalhoTela titulo={T.titulo} icone={<IconeInicio nome="lupa" />} onVoltar={onVoltar} />
       <input type="search" maxLength={60} value={texto} placeholder={T.campo} aria-label={T.campo} onChange={(e) => onFiltros({ ...filtros, texto: e.target.value })} />
       <Escolha titulo={T.tipo} valor={modo} onEscolher={mudarModo} opcoes={MODOS.map((v) => ({ v, rotulo: T.modos[v] }))} />
       <Escolha titulo={T.lugar} valor={lugar} onEscolher={(v) => onFiltros({ ...filtros, lugar: v })} opcoes={(['pais', 'estado', 'cidade'] as const).map((v) => ({ v, rotulo: T.lugares[v], desligada: v !== 'pais' && modo !== 'mapa' }))} />

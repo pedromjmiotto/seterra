@@ -265,11 +265,14 @@ function Jogo() {
   const resultadosBusca = () => {
     const eu: Tela = { tipo: 'pesquisa' }
     const { modo, lugar, resposta } = filtros
+    // Apelidos e nome em inglês também acham ("EUA", "Germany"), como valem no modo digitar.
+    const apelidos = Object.entries(aliasesDe(idioma))
+    const apelidosDe = (ids: string[]) => apelidos.filter(([, id]) => ids.includes(id)).map(([apelido]) => apelido)
     if (lugar === 'pais')
       return QUIZZES_MUNDO.map((q) => ({
         id: q.id,
         nome: infoQuiz(q.id).titulo,
-        paises: PAISES.filter((p) => q.itens.includes(p.alpha2)).map((p) => nomeDoPais(p.alpha2, p.nome, idioma)),
+        paises: [...PAISES.filter((p) => q.itens.includes(p.alpha2)).map((p) => nomeDoPais(p.alpha2, p.nome, idioma)), ...apelidosDe(q.itens)],
         abrir: () =>
           setTela(modo === 'mapa' ? { tipo: 'jogo', quizId: q.id, modo: resposta, pai: eu } : { tipo: 'perguntaDireta', modo, alvos: q.itens, resposta }),
       }))
@@ -279,6 +282,7 @@ function Jogo() {
       .map(({ a, nome }) => ({
         id: a,
         nome,
+        paises: apelidosDe([a]),
         abrir: () => {
           const regiao = MUNDO.find((c) => c.subregioes.some((s) => s.paises.some((p) => p.alpha2 === a)))!.continente as Regiao
           setTela({ tipo: 'dominioAmerica', regiao, modo: lugar === 'cidade' ? 'cidades' : 'estados', pai: eu, inicial: lugar === 'cidade' ? { t: 'cidades', pais: a } : { t: 'quizEstados', pais: a, modo: resposta } })

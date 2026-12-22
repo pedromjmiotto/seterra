@@ -1080,3 +1080,14 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/diario/Diario.tsx`, `src/estudo/Estudo.tsx`, `src/perguntas/Perguntas.tsx`.
 - **Verificação:** no navegador, em tamanho de celular, joguei o desafio inteiro (2 acertos e 8 itens na lista). Na revisão de cidades, respondi "New York", usei a seta e usei o voltar do navegador, que é o mesmo do Android. Usei duas cidades de teste e depois devolvi os dados salvos como estavam. Todas as etapas do `npm run check` passaram (325 testes). Não testei num celular de verdade.
 - **Commit:** "Erros no Desafio diário e saída da revisão de cidades".
+
+### Rodada 126 — Pesquisa por apelido e nome em inglês
+- **O que mudou:**
+  - A Pesquisa acha os quizzes quando a pessoa escreve um apelido do país ou o nome em inglês, como "EUA" ou "Germany". Vale para quizzes de países, de estados e de cidades.
+  - Na tela inicial, o primeiro cartão não encosta mais na faixa azul.
+  - A lupa do cabeçalho da Pesquisa é a do próprio jogo, no lugar do emoji do sistema.
+- **Por quê:** "EUA" não achava nada, embora o jogo aceite esse nome como resposta. A busca agora usa a mesma lista de apelidos do modo Digitar.
+- **O que ficou de fora:** procurar pelo nome de um estado ou de uma cidade ("Califórnia", "Campinas") continua sem achar nada.
+- **Arquivos:** `src/App.tsx`, `src/pesquisa/Pesquisa.tsx`, `src/components/IconesInicio.tsx`, `src/index.css`.
+- **Verificação:** no navegador, em tamanho de celular, pesquisei "EUA" e "Germany" nos quizzes de países e de estados, e joguei até o fim o quiz de contorno da América do Norte. Não repeti a busca com o filtro "Cidade", que usa a mesma lista. Todas as etapas do `npm run check` passaram (325 testes). Não há teste automático novo.
+- **Commit:** "Pesquisa por apelido e nome em inglês".

@@ -292,6 +292,11 @@ button:hover {
   gap: var(--espaco-3);
 }
 
+/* Tela inicial: o primeiro cartão não encosta na faixa azul. */
+.hero:not(.hero-compacto) + .lista-botoes {
+  margin-top: var(--espaco-3);
+}
+
 /* Segunda grade da tela inicial: afastada da primeira, como as demais seções. O cabeçalho de tela também não encosta na grade. */
 .hero-compacto + .grade-inicio,
 .grade-inicio + .grade-inicio {

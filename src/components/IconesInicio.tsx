@@ -1,9 +1,10 @@
 import type { CSSProperties } from 'react'
 
 // Ícones de traço do app: desenhados aqui, sem arquivos externos (funciona offline).
-export type NomeIcone = 'comecar' | 'treino' | 'estudo' | 'diario' | 'globo' | 'mapa' | 'bandeira' | 'predio' | 'grafico' | 'quebraCabeca'
+export type NomeIcone = 'lupa' | 'comecar' | 'treino' | 'estudo' | 'diario' | 'globo' | 'mapa' | 'bandeira' | 'predio' | 'grafico' | 'quebraCabeca'
 
 const CAMINHOS: Record<NomeIcone, string> = {
+  lupa: 'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5 21 21',
   comecar: 'M8 5v14l11-7z',
   treino: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm4.5 4.5-2.5 6-6 2.5 2.5-6z',
   estudo: 'M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z',
