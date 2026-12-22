@@ -434,3 +434,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/i18n/pt.ts`, `en.ts`, `es.ts`, `fr.ts`.
 - **Verificação:** `npm run check` passou (46 arquivos, 260 testes). Não vi na tela.
 - **Commit:** "Ajuda: corrige tópico Idiomas, que citava só 3".
+
+### Rodada 56 — Busca de "Mais quizzes" mostra quantos achou
+- **O que mudou:** ao buscar em "Mais quizzes", aparece "2 quizzes" embaixo do campo. Antes, uma busca sem resultado deixava a tela em branco; agora mostra "0 quizzes". Leitores de tela também anunciam o número.
+- **Também:** as duas telas de busca tinham cada uma sua cópia da função que ignora acentos. Apaguei as duas e usei a que o jogo de digitar já tem, que ignora também hífen e pontuação ("guine bissau" acha "Guiné-Bissau").
+- **Por quê:** tela em branco parece defeito. O texto já existia nos 19 idiomas, sem tradução nova.
+- **Arquivos:** `src/extras/Extras.tsx`, `src/pesquisa/Pesquisa.tsx`.
+- **Verificação:** `npm run check` passou (46 arquivos, 260 testes). Vi "Mais quizzes" no navegador em tamanho de celular: "zzz" dá 0, "codigo" dá 2, só espaços mostra todos. Não abri a tela "Pesquisar quiz".
+- **Commit:** "Mais quizzes: contador de resultados na busca".

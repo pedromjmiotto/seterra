@@ -1,3 +1,4 @@
+import { normalizar } from '../game/typeMode'
 import { divisao } from '../dominio/divisoes'
 import { CabecalhoTela } from '../components/Cabecalho'
 import type { Dificuldade } from '../components/GeoMap'
@@ -15,7 +16,6 @@ export interface Filtros {
 }
 export const FILTROS_INICIAIS: Filtros = { texto: '', modo: 'mapa', lugar: 'pais', resposta: 'clicar' }
 
-const semAcento = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
 
 interface Props {
   filtros: Filtros
@@ -43,7 +43,7 @@ function Escolha<T extends string>({ titulo, opcoes, valor, onEscolher }: { titu
 export function Pesquisa({ filtros, onFiltros, dificuldade, onDificuldade, resultados, onVoltar }: Props) {
   const { modo, lugar, resposta, texto } = filtros
   const T = TEXTOS.busca
-  const achados = resultados.filter((r) => semAcento(r.nome).includes(semAcento(texto.trim())))
+  const achados = resultados.filter((r) => normalizar(r.nome).includes(normalizar(texto)))
   // Capitais, bandeiras e contorno só existem para países; bandeira não se digita.
   const mudarModo = (m: ModoBusca) => onFiltros({ ...filtros, modo: m, lugar: m === 'mapa' ? lugar : 'pais', resposta: m === 'pais-bandeira' ? 'clicar' : resposta })
   return (

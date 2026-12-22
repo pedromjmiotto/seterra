@@ -20,6 +20,7 @@ import FUSOS from '../data/fusosPaises.json'
 import RELIGIAO from '../data/religiaoMajoritaria.json'
 import IDIOMAS_PAISES from '../data/paisesIdiomas.json'
 import VIZINHOS_ALVO from '../data/vizinhosAlvo.json'
+import { normalizar } from '../game/typeMode'
 import LOTE3 from '../data/lote3.json'
 import MEMORIA from '../data/lote3Memoria.json'
 import PAISES_FONTE from '../data/fontes/countries.json'
@@ -611,9 +612,6 @@ export function BandeirasEstados({ onVoltar }: { onVoltar: () => void }) {
   return <Escolhas tipo='bandeirasEstados' formas={new Map()} onSair={onVoltar} />
 }
 
-// Compara sem diferença de acento ou de maiúscula (busca na lista de quizzes).
-const semAcento = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
-
 export function Extras({ paises, onVoltar }: { paises: Item[]; onVoltar: () => void }) {
   const [tipo, setTipo] = useState<Tipo | null>(null)
   const [busca, setBusca] = useState('')
@@ -631,13 +629,15 @@ export function Extras({ paises, onVoltar }: { paises: Item[]; onVoltar: () => v
     return <Membros titulo={TEXTOS.extras.quizPaises.mapaFronteira(nome(alvo))} certo={(a) => VIZINHOS_ALVO[alvo].includes(a)} formas={formas} onSair={sair} />
   }
   if (tipo) return <Escolhas key={tipo} tipo={tipo} formas={formas} onSair={sair} />
+  const grupos = (Object.keys(GRUPOS) as (keyof typeof GRUPOS)[]).map((g) => ({ g, lista: GRUPOS[g].filter((t) => normalizar(TEXTOS.extras.tipos[t]).includes(normalizar(busca))) })).filter(({ lista }) => lista.length > 0)
   return (
     <section>
       <CabecalhoTela titulo={TEXTOS.extras.titulo} icone={<IconeInicio nome="quebraCabeca" />} onVoltar={onVoltar} />
       <div className="busca">
         <input type="search" maxLength={60} value={busca} placeholder={TEXTOS.rotuloBusca} aria-label={TEXTOS.rotuloBusca} onChange={(ev) => setBusca(ev.target.value)} />
       </div>
-      {(Object.keys(GRUPOS) as (keyof typeof GRUPOS)[]).map((g) => ({ g, lista: GRUPOS[g].filter((t) => semAcento(TEXTOS.extras.tipos[t]).includes(semAcento(busca.trim()))) })).filter(({ lista }) => lista.length > 0).map(({ g, lista }) => (
+      {busca.trim() && <p role="status">{TEXTOS.busca.resultados(grupos.reduce((n, { lista }) => n + lista.length, 0))}</p>}
+      {grupos.map(({ g, lista }) => (
         <div key={g}>
           <h3 className="grupo-titulo">{TEXTOS.extras.grupos[g]}</h3>
           <div className="lista-botoes">
