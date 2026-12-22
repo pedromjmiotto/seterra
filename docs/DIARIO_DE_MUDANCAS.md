@@ -1175,3 +1175,13 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/extras/Extras.tsx`, `scripts/dados/build-lugares.mjs`, `src/data/lugares.json`, `src/data/fisica.json`, `src/extras/rodadas.test.ts`.
 - **Verificação:** o script foi rodado de novo, e só esses contornos mudaram. Um teste novo confere os contornos de todos os lugares de `lugares.json` e `fisica.json` e os dois exemplos acima. O quiz de Desertos foi jogado no navegador em tela de celular, até aparecer o Grande Deserto de Vitória. Os outros quizzes de lugares não foram abertos. Todas as etapas do `npm run check` passaram (333 testes).
 - **Commit:** "Opções dos quizzes de lugares e contornos do avesso".
+
+### Rodada 135 — Opções parecidas nos quizzes de códigos
+- **O que mudou:**
+  - Em "Código ISO", "Domínio de internet" e "Código telefônico", as opções erradas agora começam com a mesma letra ou o mesmo algarismo da certa. Exemplo: Guatemala com GT, GN, GD e GY. Quando há poucos códigos parecidos, como o .ws de Samoa, continuam valendo todos.
+  - Vaticano e Saara Ocidental saíram do quiz de código telefônico. O jogo dava "+3" e "+2" como resposta, e esses códigos não existem.
+- **Por quê:** com opções de qualquer país, a primeira letra bastava para acertar. E a fonte traz dois números para esses dois países, mas o jogo ficava só com o primeiro algarismo.
+- **O que mais foi conferido:** os quizzes que perguntam o país (vulcões, pontos turísticos, canais, ferrovias) já usam opções do mesmo continente. Não precisaram mudar.
+- **Arquivos:** `src/extras/Extras.tsx`, `src/extras/rodadas.test.ts`.
+- **Verificação:** os três quizzes de códigos foram jogados no navegador em tela de celular, e também Rios, Oceanos e mares e Principais cordilheiras, que mudaram na rodada 134. Um teste novo confere as opções e os dois códigos errados. Todas as etapas do `npm run check` passaram (334 testes).
+- **Commit:** "Opções parecidas nos quizzes de códigos".

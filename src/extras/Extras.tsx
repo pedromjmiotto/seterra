@@ -119,6 +119,14 @@ function quatro(certa: Opcao, todas: Opcao[], tambemCertas: Opcao[] = []): Opcao
   return embaralhar([certa, ...erradas])
 }
 
+// Códigos que começam igual ao certo: para o Brasil, só o BR entre ZW, KH e TL entregava a resposta.
+// Com menos de três parecidos (+7, por exemplo), servem todos.
+function codigosParecidos(certo: string, todos: Opcao[]): Opcao[] {
+  const comeco = certo.replace(/^\W/, '')[0]
+  const iguais = todos.filter((o) => o.rotulo.replace(/^\W/, '')[0] === comeco)
+  return new Set(iguais.map((o) => o.rotulo)).size >= 4 ? iguais : todos
+}
+
 // Opções de ano em ordem cronológica, mais fáceis de comparar do que embaralhadas.
 const emOrdemDeAno = (o: Opcao[]) => [...o].sort((x, y) => Number(x.id) - Number(y.id))
 
@@ -208,7 +216,7 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
     // Domínio de internet de cada país (campo tld de countries.json); só os de 2 letras, sem os de alfabeto próprio.
     const dominios = (PAISES_FONTE as unknown as { cca2: string; tld: string[] }[]).flatMap((p) => (POR_CODIGO.has(p.cca2) && /^\.[a-z]{2}$/.test(p.tld[0] ?? '') ? [{ a: p.cca2, d: p.tld[0] }] : []))
     const todos = dominios.map((p) => ({ id: p.d, rotulo: p.d }))
-    return embaralhar(dominios).slice(0, RODADA).map((p) => ({ texto: Q.dominio(nome(p.a)), sobre: [p.a], opcoes: quatro({ id: p.d, rotulo: p.d }, todos), certo: p.d }))
+    return embaralhar(dominios).slice(0, RODADA).map((p) => ({ texto: Q.dominio(nome(p.a)), sobre: [p.a], opcoes: quatro({ id: p.d, rotulo: p.d }, codigosParecidos(p.d, todos)), certo: p.d }))
   }
   if (tipo === 'maiorArea') {
     // Área em km² de countries.json. O par sai de rivalProximo, com 15%: Svalbard ou o Kosovo não podem mudar a resposta.
@@ -245,7 +253,7 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
     // Código ISO 3166-1 alfa-2 (cca2 de countries.json). Kosovo (XK) não tem código ISO oficial; por isso não é cobrado como pergunta nem opção.
     const oficiais = PAISES.filter((p) => p.alpha2 !== 'XK')
     const todos = oficiais.map((p) => ({ id: p.alpha2, rotulo: p.alpha2 }))
-    return embaralhar(oficiais).slice(0, RODADA).map((p) => ({ texto: Q.codigoIso(nome(p.alpha2)), sobre: [p.alpha2], opcoes: quatro({ id: p.alpha2, rotulo: p.alpha2 }, todos), certo: p.alpha2 }))
+    return embaralhar(oficiais).slice(0, RODADA).map((p) => ({ texto: Q.codigoIso(nome(p.alpha2)), sobre: [p.alpha2], opcoes: quatro({ id: p.alpha2, rotulo: p.alpha2 }, codigosParecidos(p.alpha2, todos)), certo: p.alpha2 }))
   }
   if (tipo === 'numVizinhos') {
     // Fora: Brasil, Suriname, França e Espanha, cuja conta muda com a Guiana Francesa ou Gibraltar, que não são países do app.
@@ -255,12 +263,13 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
   }
   if (tipo === 'codigoTelefone') {
     // Código de discagem (campo idd de countries.json): raiz + sufixo quando o país tem um só (+1876 Jamaica); senão só a raiz (+1, +7).
+    // Fora: Vaticano e Saara Ocidental, com dois números na fonte e raiz (+3, +2) que não é código de ninguém.
     const codigos = (PAISES_FONTE as unknown as { cca2: string; idd: { root?: string; suffixes?: string[] } }[]).flatMap((p) => {
-      if (!POR_CODIGO.has(p.cca2) || !p.idd?.root) return []
+      if (!POR_CODIGO.has(p.cca2) || !p.idd?.root || ['VA', 'EH'].includes(p.cca2)) return []
       return [{ a: p.cca2, d: p.idd.root + (p.idd.suffixes?.length === 1 ? p.idd.suffixes[0] : '') }]
     })
     const todos = codigos.map((p) => ({ id: p.d, rotulo: p.d }))
-    return embaralhar(codigos).slice(0, RODADA).map((p) => ({ texto: Q.codigoTelefone(nome(p.a)), sobre: [p.a], opcoes: quatro({ id: p.d, rotulo: p.d }, todos), certo: p.d }))
+    return embaralhar(codigos).slice(0, RODADA).map((p) => ({ texto: Q.codigoTelefone(nome(p.a)), sobre: [p.a], opcoes: quatro({ id: p.d, rotulo: p.d }, codigosParecidos(p.d, todos)), certo: p.d }))
   }
   if (tipo === 'anoIndependencia') {
     const validos = Object.entries(INDEPENDENCIA).flatMap(([a, x]) => (x.data && !x.nota && POR_CODIGO.has(a) ? [{ a, ano: x.data.slice(0, 4) }] : []))

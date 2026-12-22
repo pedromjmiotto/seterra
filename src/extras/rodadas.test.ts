@@ -51,6 +51,20 @@ it('lugar: a opção errada não contém o certo, e nenhum contorno está do ave
   }
 })
 
+it('códigos: as opções começam igual à certa, menos quando há poucas parecidas', () => {
+  let parecidas = 0
+  let total = 0
+  for (const tipo of ['codigoIso', 'dominio', 'codigoTelefone'] as const)
+    for (let i = 0; i < 20; i++) for (const p of montar(tipo, new Map())) {
+      const comecos = new Set(p.opcoes.map((o) => o.rotulo.replace(/^\W/, '')[0]))
+      expect(p.opcoes).toHaveLength(4)
+      total++
+      if (comecos.size === 1) parecidas++
+    }
+  expect(parecidas / total).toBeGreaterThan(0.85)
+  for (let i = 0; i < 40; i++) for (const p of montar('codigoTelefone', new Map())) for (const o of p.opcoes) expect(['+2', '+3']).not.toContain(o.rotulo)
+})
+
 describe('ilhas da Indonésia e vulcões', () => {
   it('sem ilhas das Filipinas, que a fonte põe no mesmo arquipélago', () => {
     const ilhas = LUGARES.ilhasIndonesia.map((x) => x.en)
