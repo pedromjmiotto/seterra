@@ -65,6 +65,20 @@ it('códigos: as opções começam igual à certa, menos quando há poucas parec
   for (let i = 0; i < 40; i++) for (const p of montar('codigoTelefone', new Map())) for (const o of p.opcoes) expect(['+2', '+3']).not.toContain(o.rotulo)
 })
 
+it('mais fusos e mais vizinhos: resposta sem repetir e sem contas discutíveis', () => {
+  for (let i = 0; i < 40; i++) {
+    for (const tipo of ['fusos', 'fronteiras'] as const) {
+      const r = montar(tipo, new Map())
+      expect(r).toHaveLength(10)
+      expect(new Set(r.map((p) => p.certo)).size, tipo).toBe(10)
+      for (const p of r) expect(p.opcoes, tipo).toHaveLength(4)
+      // A hora de Urumqi não é oficial: a China tem um fuso só. E ela empata com a Rússia em vizinhos.
+      for (const p of r) if (tipo === 'fusos') expect(p.opcoes.map((o) => o.id)).not.toContain('CN')
+      else if (p.certo === 'CN' || p.certo === 'RU') expect(p.opcoes.filter((o) => ['CN', 'RU'].includes(o.id))).toHaveLength(1)
+    }
+  }
+})
+
 describe('ilhas da Indonésia e vulcões', () => {
   it('sem ilhas das Filipinas, que a fonte põe no mesmo arquipélago', () => {
     const ilhas = LUGARES.ilhasIndonesia.map((x) => x.en)

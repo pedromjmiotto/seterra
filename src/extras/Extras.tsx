@@ -165,6 +165,15 @@ function rivalProximo(alvo: Pais, candidatos: Pais[], valor: (a: string) => numb
   return embaralhar(perto)[0].alpha2
 }
 
+// "Qual tem mais": cada país é a resposta uma vez só, e as erradas saem dos 12 de valor mais próximo.
+// Diferença de pelo menos 2 (ou errada com só 1): a conta de fusos muda com o horário de verão, e a de vizinhos, com fronteiras em disputa.
+function quemTemMais(lista: { a: string; n: number }[], minimo: number, texto: string): Pergunta[] {
+  return embaralhar(lista.filter((p) => p.n >= minimo)).slice(0, RODADA).map((certo) => {
+    const erradas = embaralhar(lista.filter((p) => p.n < certo.n && (p.n === 1 || p.n <= certo.n - 2))).sort((x, y) => y.n - x.n).slice(0, 12)
+    return { texto, opcoes: quatro(pais(certo.a), erradas.map((p) => pais(p.a))), certo: certo.a }
+  })
+}
+
 export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[] {
   const T = TEXTOS.extras
   if (tipo in LUGARES) {
@@ -283,21 +292,8 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
   }
   // Fronteiras (countries.json, ODbL) e idiomas oficiais: `idiomas` tem os que a Wikidata confirma, `duvida` os que só uma fonte traz.
   const dadosIdioma = IDIOMAS_PAISES.filter((p) => POR_CODIGO.has(p.cca2))
-  if (tipo === 'fronteiras') {
-    const lista = dadosIdioma.filter((p) => p.fronteiras > 0)
-    const achar = (): typeof lista | null => {
-      for (let t = 0; t < 200; t++) {
-        const quatroPaises = embaralhar(lista).slice(0, 4)
-        const max = Math.max(...quatroPaises.map((p) => p.fronteiras))
-        if (quatroPaises.filter((p) => p.fronteiras === max).length === 1) return quatroPaises
-      }
-      return null
-    }
-    return Array.from({ length: RODADA }, () => achar()).filter((c): c is typeof lista => c !== null).map((c) => {
-      const certo = c.reduce((a, b) => (b.fronteiras > a.fronteiras ? b : a))
-      return { texto: T.quizPaises.maisFronteiras, opcoes: embaralhar(c.map((p) => pais(p.cca2))), certo: certo.cca2 }
-    })
-  }
+  // China: 14 vizinhos, sem Hong Kong e Macau, que a fonte conta à parte (com 16, passaria a Rússia).
+  if (tipo === 'fronteiras') return quemTemMais(dadosIdioma.map((p) => ({ a: p.cca2, n: p.cca2 === 'CN' ? 14 : p.fronteiras })).filter((p) => p.n > 0), 3, T.quizPaises.maisFronteiras)
   // Nome do pico no idioma do app (nomesPicos.json, Wikidata CC0).
   const pico = (m: string) => ({ id: m, rotulo: textoDe((NOMES_PICOS as Record<string, object>)[m] ?? { pt: m }) })
   if (tipo === 'montanhaAlta') {
@@ -361,19 +357,9 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
     return simOuNao(dadosIdioma.filter((p) => !p.duvida.includes(codigo)), (p) => p.idiomas.includes(codigo), (p) => T.quizPaises.idioma(nome(p.cca2), rotulo))
   }
   if (tipo === 'fusos') {
-    const lista = FUSOS.filter((p) => POR_CODIGO.has(p.cca2) && p.fusos > 0)
-    const achar = (): typeof lista | null => {
-      for (let t = 0; t < 200; t++) {
-        const quatroPaises = embaralhar(lista).slice(0, 4)
-        const max = Math.max(...quatroPaises.map((p) => p.fusos))
-        if (quatroPaises.filter((p) => p.fusos === max).length === 1) return quatroPaises
-      }
-      return null
-    }
-    return Array.from({ length: RODADA }, () => achar()).filter((c): c is typeof lista => c !== null).map((c) => {
-      const certo = c.reduce((a, b) => (b.fusos > a.fusos ? b : a))
-      return { texto: T.quizPaises.maisFusos, opcoes: embaralhar(c.map((p) => pais(p.cca2))), certo: certo.cca2 }
-    })
+    // Fora: China (a hora de Urumqi não é oficial), Ucrânia (a Crimeia usa a hora de Moscou) e os países cuja conta muda com territórios de fora da Europa.
+    const fora = ['CN', 'UA', 'FR', 'GB', 'DK', 'NL']
+    return quemTemMais(FUSOS.filter((p) => POR_CODIGO.has(p.cca2) && !fora.includes(p.cca2)).map((p) => ({ a: p.cca2, n: p.fusos })), 2, T.quizPaises.maisFusos)
   }
   if (tipo === 'religiao') {
     const rotulos: Record<string, string> = T.quizPaises.religioes

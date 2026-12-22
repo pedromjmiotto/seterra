@@ -1185,3 +1185,14 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/extras/Extras.tsx`, `src/extras/rodadas.test.ts`.
 - **Verificação:** os três quizzes de códigos foram jogados no navegador em tela de celular, e também Rios, Oceanos e mares e Principais cordilheiras, que mudaram na rodada 134. Um teste novo confere as opções e os dois códigos errados. Todas as etapas do `npm run check` passaram (334 testes).
 - **Commit:** "Opções parecidas nos quizzes de códigos".
+
+### Rodada 136 — Mais fusos e mais vizinhos, sem contas discutíveis
+- **O que mudou:**
+  - A China saiu do quiz de fusos. A conta dava 2, por causa da hora de Urumqi, que não é oficial, e a China podia aparecer como resposta certa contra países de um fuso só.
+  - No quiz de vizinhos, a China agora conta 14, sem Hong Kong e Macau. Com 16, ela "ganhava" da Rússia, que também tem 14.
+  - França, Reino Unido, Dinamarca, Países Baixos e Ucrânia saíram do quiz de fusos, porque a conta muda com territórios distantes ou com a Crimeia.
+  - Cada país é a resposta uma vez só por rodada. As opções erradas têm valor próximo, mas com diferença de pelo menos 2 (ou são de países com só 1).
+- **Por quê:** o sorteio era livre, e o mesmo país podia ser a resposta várias vezes. Com diferença de 1, o horário de verão ou uma fronteira em disputa podia mudar a resposta.
+- **Arquivos:** `src/extras/Extras.tsx`, `src/extras/rodadas.test.ts`, `DATA_SOURCES.md`.
+- **Verificação:** uma rodada de cada quiz foi jogada no navegador em tela de celular. Um teste novo confere as repetições, a China e a Rússia. Todas as etapas do `npm run check` passaram (335 testes). A lista de países retirados vem do meu conhecimento e está marcada para revisão.
+- **Commit:** "Mais fusos e mais vizinhos sem contas discutíveis".
