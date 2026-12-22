@@ -15,6 +15,7 @@ import { CONTINENTES_ESTUDO, SUBREGIOES_ESTUDO, type ItemEstudo, type SubEstudo 
 import './Estudo.css'
 import FICHAS_JSON from '../data/fichasPaises.json'
 import NOMES_LINGUAS_JSON from '../data/nomesLinguas.json'
+import NOMES_MOEDAS_JSON from '../data/nomesMoedas.json'
 import DISPUTAS from '../data/disputas.json'
 import SIMBOLOS_JSON from '../data/simbolosPaises.json'
 import { useEsc } from '../components/useEsc'
@@ -158,7 +159,7 @@ function CartaoNomes({ pais }: { pais: Pais }) {
   const atual = nomeDoPais(pais.alpha2, pais.nome)
   const nomesMostrados = new Set([atual])
   const linhas = [dado.en, dado.nativo].filter((n) => { if (nomesMostrados.has(n)) return false; nomesMostrados.add(n); return true })
-  const moeda = dado.moedas.map((m) => `${new Intl.DisplayNames([IDIOMA], { type: 'currency' }).of(m.codigo) ?? m.codigo} (${m.simbolo || m.codigo})`).join(', ')
+  const moeda = dado.moedas.map((m) => `${textoDe(NOMES_MOEDAS[m.codigo] ?? {}) || m.codigo} (${m.simbolo || m.codigo})`).join(', ')
   return (
     <span className="estudo-cartao-nomes">
       {linhas.map((n) => <small key={n}>{n}</small>)}
@@ -176,6 +177,7 @@ interface DadosFicha {
 }
 // Em arquivo porque o navegador não traz os nomes dos idiomas menos comuns.
 const NOMES_LINGUAS = NOMES_LINGUAS_JSON as Record<string, object>
+const NOMES_MOEDAS = NOMES_MOEDAS_JSON as Record<string, object>
 const FICHAS = FICHAS_JSON as unknown as Record<string, DadosFicha>
 
 type Nomes = Record<'pt' | 'en' | 'es', string>

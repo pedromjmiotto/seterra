@@ -1,5 +1,5 @@
 // Gera src/data/cartoesPaises.json: nome em inglês, nome no idioma do próprio país e moedas de cada país.
-// Fonte: src/data/fontes/countries.json (mledoze, ODbL). O nome da moeda no idioma da pessoa vem do Intl (navegador).
+// Fonte: src/data/fontes/countries.json (mledoze, ODbL). O nome da moeda no idioma da pessoa está em src/data/nomesMoedas.json.
 import { readFileSync, writeFileSync } from 'node:fs'
 
 const paises = JSON.parse(readFileSync('src/data/fontes/countries.json', 'utf8'))

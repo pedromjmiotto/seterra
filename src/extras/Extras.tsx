@@ -26,6 +26,8 @@ import IDIOMAS_PAISES from '../data/paisesIdiomas.json'
 import VIZINHOS_ALVO from '../data/vizinhosAlvo.json'
 import { normalizar } from '../game/typeMode'
 import LOTE3 from '../data/lote3.json'
+import NOMES_LINGUAS from '../data/nomesLinguas.json'
+import NOMES_MOEDAS from '../data/nomesMoedas.json'
 import NOMES_PICOS from '../data/nomesPicos.json'
 import MEMORIA from '../data/lote3Memoria.json'
 import PAISES_FONTE from '../data/fontes/countries.json'
@@ -91,9 +93,9 @@ const ESTADOS = BANDEIRAS_ESTADOS as Record<string, { pt: string; en: string; es
 type TipoEscolha = Exclude<Tipo, (typeof PROPRIOS)[number]> | 'bandeirasEstados'
 const pais = (a: string): Opcao => ({ id: a, rotulo: nome(a) })
 
-// Moedas e idiomas oficiais confirmados de cada país, com o nome no idioma do app (CLDR).
+// Moedas e idiomas oficiais confirmados de cada país, com o nome no idioma do app. Em arquivo: o navegador não traz todos (hauçá e iorubá saíam em português).
 function codigosDe(campo: 'currencies' | 'languages'): Map<string, Opcao[]> {
-  const nomes = new Intl.DisplayNames(IDIOMA, { type: campo === 'currencies' ? 'currency' : 'language', fallback: 'none' })
+  const nomes = (campo === 'currencies' ? NOMES_MOEDAS : NOMES_LINGUAS) as Record<string, Record<string, string>>
   const lista = campo === 'languages'
     ? IDIOMAS_PAISES.map((p) => ({ cca2: p.cca2, codigos: p.idiomas }))
     : (PAISES_FONTE as unknown as { cca2: string; currencies: object }[]).map((p) => ({ cca2: p.cca2, codigos: Object.keys(p.currencies) }))
@@ -101,12 +103,7 @@ function codigosDe(campo: 'currencies' | 'languages'): Map<string, Opcao[]> {
     lista
       .filter((p) => POR_CODIGO.has(p.cca2))
       .map((p) => [p.cca2, p.codigos.flatMap((c) => {
-        let rotulo: string | undefined
-        try {
-          rotulo = nomes.of(c)
-        } catch {
-          // código fora do padrão: fica de fora
-        }
+        const rotulo = nomes[c]?.[IDIOMA]
         return rotulo ? [{ id: c, rotulo }] : []
       })]),
   )
@@ -336,8 +333,7 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
     if (tipo === 'doisIdiomas') return simOuNao(dadosIdioma.filter((p) => !p.duvida.length || p.idiomas.length > 2), (p) => p.idiomas.length === 2, (p) => T.quizPaises.dois(nome(p.cca2)))
     if (tipo === 'maisDeTresIdiomas') return simOuNao(dadosIdioma.filter((p) => p.idiomas.length > 3 || p.idiomas.length + p.duvida.length <= 3), (p) => p.idiomas.length > 3, (p) => T.quizPaises.tres(nome(p.cca2)))
     const codigo = ({ idiomaPor: 'por', idiomaFra: 'fra', idiomaAra: 'ara', idiomaSpa: 'spa' } as Record<string, string>)[tipo]
-    const bcp: Record<string, string> = { por: 'pt', fra: 'fr', ara: 'ar', spa: 'es' }
-    const rotulo = new Intl.DisplayNames(IDIOMA, { type: 'language', fallback: 'none' }).of(bcp[codigo]) ?? codigo
+    const rotulo = textoDe((NOMES_LINGUAS as Record<string, object>)[codigo])
     return simOuNao(dadosIdioma.filter((p) => !p.duvida.includes(codigo)), (p) => p.idiomas.includes(codigo), (p) => T.quizPaises.idioma(nome(p.cca2), rotulo))
   }
   if (tipo === 'fusos') {

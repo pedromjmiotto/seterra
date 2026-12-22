@@ -543,3 +543,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Idiomas oficiais cruzados com a Wikidata: nos quizzes de idioma, só conta o que as duas fontes confirmam.
 - Alemão da Áustria e da Suíça corrigido na ficha de estudo e nos quizzes de idioma; Áustria e Grécia voltam a ter idioma confirmado.
 - Idiomas da ficha de estudo com nome traduzido em arquivo (CLDR e Wikidata), sem depender do navegador.
+- Quizzes de moedas e idiomas com nomes em arquivo: voltaram a funcionar em azerbaijano e uzbeque, e não saem mais em português em hauçá e iorubá.

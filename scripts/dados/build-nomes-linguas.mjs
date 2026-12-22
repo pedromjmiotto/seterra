@@ -1,4 +1,4 @@
-// Gera src/data/nomesLinguas.json: nomes dos idiomas da ficha de estudo nos idiomas do app.
+// Gera src/data/nomesLinguas.json e src/data/nomesMoedas.json: nomes dos idiomas e das moedas dos países nos idiomas do app.
 // Fontes: Unicode CLDR do Node (Unicode License v3) e, no que falta, rótulos da Wikidata (CC0), salvos em data/fontes/wikidata-nomes-linguas.json; para consultar de novo, apague o arquivo.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { nomeWikidata } from './nome-wikidata.mjs'
@@ -24,7 +24,7 @@ const limpo = (n, l) => {
   const curto = n.replace(/^(?:língua|idioma|lingua|język|limba|bahasa) (?!comoriana)(\S+)$/i, '$1').replace('de Sinais', 'de sinais')
   return MINUSCULA.includes(l) && !/^\S\S*[A-Z]/.test(curto) ? curto[0].toLowerCase() + curto.slice(1) : curto
 }
-// O navegador traz menos nomes que o Node (falta "herero"); por isso todos os idiomas da ficha vão para o arquivo.
+// O Chrome traz menos nomes que o Node: falta "herero", az e uz não têm nome de idioma nenhum, e ha e yo caem no português.
 const cldr = Object.fromEntries(IDIOMAS.map((l) => [l, new Intl.DisplayNames([l], { type: 'language', fallback: 'none' })]))
 const codigos = [...new Set(Object.values(JSON.parse(readFileSync('src/data/fichasPaises.json', 'utf8'))).flatMap((f) => f.idiomas.map(([c]) => c)))].sort()
 const saida = {}
@@ -39,3 +39,9 @@ for (const c of codigos) {
 }
 writeFileSync('src/data/nomesLinguas.json', JSON.stringify(saida) + '\n')
 console.log(codigos.length, 'idiomas; sem nome em algum:', codigos.map((c) => [c, IDIOMAS.filter((l) => !saida[c][l])]).filter(([, f]) => f.length).map(([c, f]) => `${c} (${f.join(' ')})`).join(', '))
+
+const moedas = [...new Set(JSON.parse(readFileSync('src/data/fontes/countries.json', 'utf8')).flatMap((p) => Object.keys(p.currencies ?? {})))].sort()
+const cldrMoeda = Object.fromEntries(IDIOMAS.map((l) => [l, new Intl.DisplayNames([l], { type: 'currency', fallback: 'none' })]))
+const nomesMoedas = Object.fromEntries(moedas.map((c) => [c, Object.fromEntries(IDIOMAS.flatMap((l) => (cldrMoeda[l].of(c) ? [[l, cldrMoeda[l].of(c)]] : [])))]))
+writeFileSync('src/data/nomesMoedas.json', JSON.stringify(nomesMoedas) + '\n')
+console.log(moedas.length, 'moedas; sem nome em algum:', moedas.filter((c) => Object.keys(nomesMoedas[c]).length < IDIOMAS.length).map((c) => `${c} (${IDIOMAS.filter((l) => !nomesMoedas[c][l]).join(' ')})`).join(', '))

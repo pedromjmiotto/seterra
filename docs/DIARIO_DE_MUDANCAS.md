@@ -997,3 +997,10 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/build-nomes-linguas.mjs` (novo), `data/fontes/wikidata-nomes-linguas.json` (novo), `src/data/nomesLinguas.json` (novo, 43 KB), `src/estudo/Estudo.tsx`, `src/extras/lugares.test.ts`, `DATA_SOURCES.md`.
 - **Verificação:** vi a ficha da Namíbia, com nove idiomas, no navegador. Teste novo confere que todo idioma da ficha tem nome em português; só o barwe, do Zimbábue, não tem na fonte e fica em inglês. Todas as etapas do `npm run check` passaram (320 testes). Em outros idiomas do jogo, 21 dos 138 nomes ainda faltam em pelo menos um, e lá aparece o inglês.
 - **Commit:** "Nomes dos idiomas na ficha de estudo".
+
+### Rodada 117 — Moedas e idiomas nos 19 idiomas do jogo
+- **O que mudou:** os nomes de moedas e idiomas dos quizzes e dos cartões de estudo vêm de arquivos do jogo, e não mais do navegador.
+- **Por quê:** no navegador, os nomes de idiomas não existem em azerbaijano nem em uzbeque, e o quiz "qual destes idiomas é oficial?" ficava sem perguntas. Em hauçá e iorubá, moedas e idiomas apareciam em português. Os testes não viam isso porque rodam fora do navegador, com a lista completa.
+- **Arquivos:** `scripts/dados/build-nomes-linguas.mjs`, `scripts/dados/build-cartoes-paises.mjs` (comentário), `src/data/nomesMoedas.json` (novo, 73 KB), `src/extras/Extras.tsx`, `src/estudo/Estudo.tsx`, `src/extras/entrega.test.ts`, `DATA_SOURCES.md`.
+- **Verificação:** no navegador, montei as rodadas de moedas, idiomas e "francês é oficial?" em hauçá, iorubá, azerbaijano, uzbeque e português: todas com 10 perguntas e nomes no idioma certo. Teste novo confere as rodadas de moedas e idiomas nos 19 idiomas. Todas as etapas do `npm run check` passaram (322 testes).
+- **Commit:** "Moedas e idiomas nos 19 idiomas do jogo".

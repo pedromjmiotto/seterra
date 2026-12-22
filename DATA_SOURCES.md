@@ -198,7 +198,7 @@ Pendências de dados do mundo (ver `docs/planos/REVISAO_MUNDO.md`):
 - Natural Earth (domínio público), baixado em 2026-12-13: `ne_10m_geography_regions_polys`, `ne_50m_geography_marine_polys`.
 - Wikidata (CC0): Patrimônios Mundiais (pontos turísticos) e nomes dos estados.
 - Wikimedia Commons: bandeiras dos estados do Brasil e dos EUA, só as marcadas como domínio público ou CC0; arquivo e licença de cada uma em `src/data/bandeirasEstados.json`. Mississippi ficou de fora (outra licença).
-- Moedas e idiomas: `countries.json` (mledoze/countries, ODbL), nomes traduzidos pelo CLDR do navegador. O quiz de moedas só usa países com uma moeda na fonte; as 184 foram conferidas com a Wikidata (P38, CC0) em 2026-12-22.
+- Moedas e idiomas: `countries.json` (mledoze/countries, ODbL), nomes do CLDR gravados em arquivo (ver "Nomes dos idiomas e das moedas"). O quiz de moedas só usa países com uma moeda na fonte; as 184 foram conferidas com a Wikidata (P38, CC0) em 2026-12-22.
 - Geração: `scripts/dados/build-extras.mjs` (pontos turísticos e bandeiras) e, desde 2026-12-22, `scripts/dados/build-lugares.mjs` (montanhas, desertos e mares).
 - Rios (0.34.0): Natural Earth `ne_10m_rivers_lake_centerlines` (domínio público, 2026-12-13); nomes pt/en/es da Wikidata (CC0), casados pelo artigo em inglês com conferência de tipo e posição. Geração: `scripts/dados/build-rios.mjs` → `src/data/rios.json`.
 - Mapa realista (0.35.0): Natural Earth I com relevo (`NE1_50M_SR_W`, naciscdn.org, domínio público) e `ne_50m_urban_areas`, baixados em 2026-12-13. O TIFF de 175 MB não fica no projeto; `scripts/dados/build-relevo.ps1` gera `src/assets/relevo.jpg`.
@@ -269,7 +269,7 @@ data/fontes/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR de n
 
 ## Fronteiras e idiomas oficiais (2026-12-14)
 - `src/data/paisesIdiomas.json` (gerado por `scripts/dados/build-paises-idiomas.mjs`) de `src/data/fontes/countries.json` (mledoze/restcountries, ODbL): número de vizinhos terrestres (`borders`) e idiomas oficiais (`languages`). Usado pelos quizzes 232 e 234 a 239. Desde 2026-12-22, os idiomas são cruzados com a Wikidata (P37, CC0; bruto em `data/fontes/wikidata-idiomas-oficiais.json`, baixado por `baixar-idiomas-oficiais.mjs`): só vira resposta o idioma que as duas fontes trazem, e o que só uma traz (`duvida`) fica fora da pergunta. O alemão da Áustria (`bar`) e da Suíça (`gsw`) vem como dialeto no mledoze e é gravado como alemão (`deu`), o oficial na Wikidata, também na ficha de estudo.
-- Nomes dos idiomas vêm do Intl (CLDR) no idioma do app.
+- Nomes dos idiomas: `src/data/nomesLinguas.json` (CLDR e Wikidata).
 
 ## Fusos horários por país (2026-12-14, item 233)
 - `data/fontes/iana-zone.tab`: tz database da IANA (zone.tab), domínio público, baixado de github.com/eggert/tz em 2026-12-14.
@@ -411,4 +411,4 @@ data/fontes/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR de n
 - **Capitais de estados sem o tipo do município (2026-12-22):** `scripts/dados/build-nomes-ptbr.mjs` tira "Municipality", "County", "City", "Lungsod ng" etc. dos nomes que vêm da Wikidata (CC0). As exceções escritas à mão estão comentadas no script. **A revisar.**
 
 - **Nomes de estados sem o tipo (2026-12-22):** `scripts/dados/build-nomes-ptbr.mjs` tira o tipo que a Natural Earth e a Wikidata trazem só em parte dos estados de um país ("Prefeitura de Boffa", "Absheron Economic Region"). Dez nomes em português foram escritos à mão a partir do nome em inglês da fonte (`EM_PT` no script: "Cidade de Kiev", "Província de Lima", "Zona Neutra"…). **A revisar.**
-- **Nomes dos idiomas da ficha de estudo (2026-12-22):** `src/data/nomesLinguas.json`, gerado por `scripts/dados/build-nomes-linguas.mjs`. Fontes: Unicode CLDR (Unicode License v3), na versão que vem com o Node, e rótulos da Wikidata (CC0) para 20 idiomas que o CLDR não traz em algum idioma do app. Bruto em `data/fontes/wikidata-nomes-linguas.json`. Os códigos `bjz`, `hgm` e `zdj` do mledoze são de outra língua ou de um dialeto na Wikidata; o item foi escolhido pelo nome (crioulo de Belize, khoekhoe, comoriano).
+- **Nomes dos idiomas e das moedas (2026-12-22):** `src/data/nomesLinguas.json` e `src/data/nomesMoedas.json` (só CLDR), gerados por `scripts/dados/build-nomes-linguas.mjs`. Fontes: Unicode CLDR (Unicode License v3), na versão que vem com o Node, e rótulos da Wikidata (CC0) para 20 idiomas que o CLDR não traz em algum idioma do app. Bruto em `data/fontes/wikidata-nomes-linguas.json`. Os códigos `bjz`, `hgm` e `zdj` do mledoze são de outra língua ou de um dialeto na Wikidata; o item foi escolhido pelo nome (crioulo de Belize, khoekhoe, comoriano).

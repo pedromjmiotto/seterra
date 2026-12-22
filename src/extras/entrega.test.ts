@@ -1,7 +1,8 @@
 import { afterEach, expect, it } from 'vitest'
 import { nomeDoPais } from '../data/nomesPaises'
 import { PAISES } from '../data/paises'
-import { definirIdioma, TEXTOS } from '../i18n/idiomas'
+import { definirIdioma, IDIOMAS, TEXTOS } from '../i18n/idiomas'
+import NOMES_MOEDAS from '../data/nomesMoedas.json'
 import { entrega } from './entrega'
 import { montar } from './Extras'
 
@@ -15,6 +16,18 @@ it('reconhece o nome do país e o gentílico', () => {
   expect(entrega('Estátua da Liberdade', ['Estados Unidos'])).toBe(false)
   expect(entrega('Statue of Liberty', ['United States of America'])).toBe(false)
   expect(entrega('Monte Branco', ['Montenegro'])).toBe(false)
+})
+
+it('moedas e idiomas têm rodada completa nos 19 idiomas, com nomes que não vêm do navegador', () => {
+  for (const idioma of IDIOMAS) {
+    definirIdioma(idioma)
+    for (const tipo of ['moedas', 'idiomas'] as const) {
+      const rodada = montar(tipo, new Map())
+      expect(rodada, `${idioma} ${tipo}`).toHaveLength(10)
+      for (const p of rodada) expect(p.opcoes, `${idioma} ${p.texto}`).toHaveLength(4)
+    }
+  }
+  expect((NOMES_MOEDAS as Record<string, Record<string, string>>).JPY.ha).not.toBe(NOMES_MOEDAS.JPY.pt)
 })
 
 it('moedas e idiomas não trazem o nome do país na resposta, e sobra quiz', () => {
