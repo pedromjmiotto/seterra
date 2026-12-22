@@ -538,3 +538,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - População dos países atualizada: Banco Mundial, 2025, o mesmo ano para todos (Vaticano, Taiwan e Saara Ocidental seguem com a Wikidata).
 - "Ordem por população" só sorteia países com pelo menos 10% de diferença entre si, como "Qual tem mais habitantes".
 - Quiz de maior área sem respostas discutíveis: diferença mínima de 15%, e sem Saara Ocidental, Marrocos e Chipre.
+- Fronteiras conferidas com o mapa: Sri Lanka deixou de ser vizinho da Índia em todos os quizzes; "quantos vizinhos" sem os países cuja conta depende de territórios.

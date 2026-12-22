@@ -231,12 +231,8 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
     return embaralhar(oficiais).slice(0, RODADA).map((p) => ({ texto: Q.codigoIso(nome(p.alpha2)), sobre: [p.alpha2], opcoes: quatro({ id: p.alpha2, rotulo: p.alpha2 }, todos), certo: p.alpha2 }))
   }
   if (tipo === 'numVizinhos') {
-    // Número de vizinhos por terra (borders de countries.json), contando só países que estão no app.
-    const fonte = PAISES_FONTE as unknown as { cca2: string; cca3: string; borders: string[] }[]
-    const noApp = new Set(fonte.filter((p) => POR_CODIGO.has(p.cca2)).map((p) => p.cca3))
-    // Só conta a fronteira que os dois lados registram: a fonte põe a Índia como vizinha do Sri Lanka, mas a Índia não lista o Sri Lanka (não há fronteira por terra).
-    const por3 = new Map(fonte.map((p) => [p.cca3, p]))
-    const contagens = fonte.filter((p) => POR_CODIGO.has(p.cca2)).map((p) => ({ a: p.cca2, n: String(p.borders.filter((c) => noApp.has(c) && por3.get(c)?.borders.includes(p.cca3)).length) }))
+    // Fora: Brasil, Suriname, França e Espanha, cuja conta muda com a Guiana Francesa ou Gibraltar, que não são países do app.
+    const contagens = PAISES.filter((p) => !['BR', 'SR', 'FR', 'ES'].includes(p.alpha2)).map((p) => ({ a: p.alpha2, n: String(VIZINHOS[p.alpha2].length) }))
     const todas = [...new Set(contagens.map((c) => c.n))].map((n) => ({ id: n, rotulo: n }))
     return embaralhar(contagens).slice(0, RODADA).map((c) => ({ texto: Q.quantosVizinhos(nome(c.a)), sobre: [c.a], opcoes: emOrdemDeAno(quatro({ id: c.n, rotulo: c.n }, todas)), certo: c.n }))
   }

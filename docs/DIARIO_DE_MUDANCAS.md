@@ -956,3 +956,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/extras/Extras.tsx`, `src/extras/rodadas.test.ts`.
 - **Verificação:** teste novo com 50 rodadas. Todas as etapas do `npm run check` passaram (316 testes). Não abri o quiz no navegador. Resta um par que as fontes ordenam de forma diferente: Nauru e Tuvalu, ilhas pequenas demais para medir bem no mapa.
 - **Commit:** "Maior área sem respostas discutíveis".
+
+### Rodada 112 — Fronteiras conferidas com o mapa
+- **O que mudou:**
+  - O Sri Lanka, que é uma ilha, não aparece mais como vizinho da Índia em Vizinhos, na Rota, na ficha de estudo nem em "países com mais vizinhos".
+  - "Quantos vizinhos" não pergunta mais sobre Brasil, Suriname, França e Espanha. A conta deles muda se a Guiana Francesa ou Gibraltar entra: o jogo dizia 9 para o Brasil, e a conta mais comum é 10.
+- **Por quê:** a fonte traz essa fronteira errada, só do lado do Sri Lanka. O erro tinha sido contornado apenas em "quantos vizinhos".
+- **Arquivos:** `scripts/dados/build-fichas.mjs`, `scripts/dados/build-paises-idiomas.mjs`, `src/data/fichasPaises.json`, `src/data/paisesIdiomas.json`, `src/extras/Extras.tsx`, `src/extras/rodadas.test.ts`, `DATA_SOURCES.md`.
+- **Verificação:** comparei as 319 fronteiras da ficha com os contornos da Natural Earth. Só duas não aparecem no mapa: a do Sri Lanka, errada, e Djibuti–Somália, certa (o mapa desenha a Somalilândia à parte). Nos dados, só o Sri Lanka mudou. Teste novo garante que toda fronteira vale para os dois lados. Todas as etapas do `npm run check` passaram (317 testes). Não abri os quizzes no navegador.
+- **Commit:** "Fronteiras conferidas com o mapa".

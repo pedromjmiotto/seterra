@@ -151,7 +151,7 @@ Pendências de dados do mundo (ver `docs/planos/REVISAO_MUNDO.md`):
 - Nome nativo: Bolívia, Suíça, Noruega, Peru e Paraguai usam o idioma principal entre os do mledoze. Moeda da Micronésia (USD) vem da Wikidata (P38).
 
 ## Ficha do país (0.19.0)
-- Área, idiomas e fronteiras: `src/data/fontes/countries.json` (mledoze, ODbL).
+- Área, idiomas e fronteiras: `src/data/fontes/countries.json` (mledoze, ODbL). Só entra a fronteira que os dois países registram: a fonte põe a Índia como vizinha do Sri Lanka, que é uma ilha. As outras 318 foram conferidas em 2026-12-22 com os contornos da Natural Earth 10m; só Djibuti e Somália não se tocam lá, porque o mapa desenha a Somalilândia à parte.
 - População (desde 2026-12-22): Banco Mundial, indicador SP.POP.TOTL, ano 2025, CC BY 4.0 (exige atribuição, mostrada na tela Sobre), de https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL, baixada em 2026-12-22 e salva em `data/fontes/banco-mundial-populacao.json`. Vaticano, Taiwan e Saara Ocidental não estão lá e continuam com a Wikidata. Antes, todos vinham da Wikidata, com anos misturados.
 - População desses três (P1082, valor preferido ou maior) e ponto mais alto dos países da América do Sul (P610 + P2044, em metros): Wikidata, CC0, salvos em `data/fontes/wikidata-paises.json` (data no arquivo).
 - Saída: `src/data/fichasPaises.json`, gerada por `scripts/dados/build-fichas.mjs`. O ponto mais alto serve de curiosidade enquanto o usuário não escreve a sua.

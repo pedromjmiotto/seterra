@@ -5,6 +5,7 @@ import VULCOES from '../data/vulcoes.json'
 import PAISES_FONTE from '../data/fontes/countries.json'
 import { montar, TIPOS } from './Extras'
 import { PAISES } from '../data/paises'
+import FICHAS from '../data/fichasPaises.json'
 
 // Verificação geral: toda rodada de todo quiz extra tem a resposta certa entre as opções, sem opções repetidas.
 describe('rodadas dos quizzes extras', () => {
@@ -102,10 +103,15 @@ describe('quizzes de comparação (área, latitude) e de códigos', () => {
 })
 
 describe('quiz de quantos vizinhos', () => {
+  it('na ficha, toda fronteira vale para os dois lados, e o Sri Lanka é ilha', () => {
+    const ficha = FICHAS as unknown as Record<string, { vizinhos: string[] }>
+    for (const a in ficha) for (const b of ficha[a].vizinhos) expect(ficha[b].vizinhos, `${a}-${b}`).toContain(a)
+    expect(ficha.LK.vizinhos).toEqual([])
+  })
   it('as fronteiras da fonte são simétricas e a resposta certa é a contagem real', () => {
     const fonte = PAISES_FONTE as unknown as { cca2: string; cca3: string; borders: string[] }[]
     const por3 = new Map(fonte.map((p) => [p.cca3, p]))
-    // A fonte tem uma só assimetria conhecida: Sri Lanka lista a Índia (sem fronteira por terra); o quiz ignora fronteira não recíproca.
+    // A fonte tem uma só assimetria conhecida: Sri Lanka lista a Índia (sem fronteira por terra); os scripts de dados ignoram fronteira não recíproca.
     const assimetricas = fonte.flatMap((p) => p.borders.filter((b) => !por3.get(b)?.borders.includes(p.cca3)).map((b) => `${p.cca3}->${b}`))
     expect(assimetricas).toEqual(['LKA->IND'])
     const lk = montar('numVizinhos' as Parameters<typeof montar>[0], new Map())

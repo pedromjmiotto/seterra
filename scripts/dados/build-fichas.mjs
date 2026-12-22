@@ -39,6 +39,8 @@ if (!existsSync(FONTE_POP)) {
 }
 const bm = JSON.parse(readFileSync(FONTE_POP, 'utf8')).populacao
 const porAlpha3 = new Map(paises.map((p) => [p.cca3, p.cca2]))
+// Só vale a fronteira que os dois lados registram: a fonte põe a Índia como vizinha do Sri Lanka, que é uma ilha.
+const reciproca = (p, c) => paises.find((x) => x.cca3 === c)?.borders?.includes(p.cca3)
 const saida = {}
 for (const a2 of nossos) {
   const p = paises.find((x) => x.cca2 === a2)
@@ -47,7 +49,7 @@ for (const a2 of nossos) {
     area: p.area > 0 ? p.area : null,
     populacao: bm[a2] ?? wd.populacao[a2] ?? null,
     idiomas: Object.entries(p.languages ?? {}),
-    vizinhos: (p.borders ?? []).map((c) => porAlpha3.get(c)).filter((c) => nossos.includes(c)),
+    vizinhos: (p.borders ?? []).filter((c) => reciproca(p, c)).map((c) => porAlpha3.get(c)).filter((c) => nossos.includes(c)),
     ...(wd.pontoMaisAlto[a2] ? { pontoMaisAlto: wd.pontoMaisAlto[a2] } : {}),
   }
 }
