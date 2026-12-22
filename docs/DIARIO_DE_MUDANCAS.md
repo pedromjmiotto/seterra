@@ -889,3 +889,10 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/i18n/*.ts`, `src/game/ClickGame.tsx`, `src/game/ClickGame.css`.
 - **Verificação:** todas as etapas do `npm run check` passaram (59 arquivos, 314 testes). No navegador, em 375x812, joguei com erros e vi o resumo e a Ajuda em português. As frases nos outros 18 idiomas são tradução minha e pedem revisão de falantes nativos. Com as cores para daltonismo, o vermelho do mapa é um laranja escuro, e o texto continua dizendo "vermelho".
 - **Commit:** "Cores do mapa explicadas".
+
+### Rodada 104 — Respostas legíveis no tema escuro
+- **O que mudou:** nos quizzes de pergunta, a letra da resposta certa (verde) e da errada (vermelha) agora é sempre escura.
+- **Por quê:** no tema escuro a letra era clara sobre fundo claro. O contraste era de 1,2 na certa e 1,6 na errada, e o mínimo recomendado é 4,5. Era difícil ler justamente a resposta.
+- **Arquivos:** `src/perguntas/Perguntas.css`.
+- **Verificação:** medi no navegador, em 375x812 e com o tema escuro forçado, o contraste dos textos no início, treino, Mais quizzes, Vizinhos, desafio, estudo, ajuda, configurações, pesquisa, Clicar, Digitar, fim de jogo e Domínio América. Só essas duas cores estavam ruins, e agora passam, também com as cores para daltonismo. Textos sobre imagem ou degradê e nomes dentro do mapa ficaram fora da medição. Todas as etapas do `npm run check` passaram (59 arquivos, 314 testes).
+- **Commit:** "Respostas legíveis no tema escuro".

@@ -59,11 +59,14 @@
 
 .perg-opcoes button.certa {
   background: var(--mapa-certo);
+  /* Fundo claro em todo tema: a letra tem de ser escura também no escuro. */
+  color: #13263a;
   border: 3px solid var(--cor-certo);
 }
 
 .perg-opcoes button.errada {
   background: var(--mapa-errado);
+  color: #13263a;
   border: 3px solid var(--cor-errado);
 }
 
