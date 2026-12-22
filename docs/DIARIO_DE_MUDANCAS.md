@@ -775,3 +775,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/build-world.mjs`, `scripts/dados/capitais-pt.mjs`, `src/data/world.json`, `src/data/estadosAmericaPaises.json`, `src/data/geo.ts`, `src/data/aliases.ts`, `src/data/nomesPaises.ts`, `src/perguntas/Perguntas.tsx`, `src/data/nomesAceitos.test.ts`, `docs/planos/REVISAO_MUNDO.md`, `DATA_SOURCES.md`.
 - **Verificação:** todas as etapas do `npm run check` passaram (59 arquivos, 309 testes). No navegador, vi os cinco países com o nome novo e "Madrid" aceito para a Espanha; as outras capitais ficaram só nos testes.
 - **Commit:** "Capitais e países na forma brasileira".
+
+### Rodada 93 — Capitais de estados sem palavra sobrando
+- **O que mudou:** 181 nomes de capitais de estados, somando todos os idiomas, perderam o tipo do município: "Limassol Municipality" virou "Limassol", "Muan County" virou "Muan", "Taitung City" virou "Taitung".
+- **Por quê:** a fonte traz o nome do município ou distrito, e no modo Digitar a pessoa precisava escrever a palavra a mais.
+- **Cuidado tomado:** onde a palavra faz parte do nome ("Spanish Town", "Belize City", "Ciudad Victoria"), nada mudou.
+- **Erros da fonte corrigidos junto:** Dapaong (Togo) aparecia em inglês como "Durum Town", e Benin City aparecia em hauçá com o nome de outra cidade; em hauçá ela agora usa o nome em inglês.
+- **Arquivos:** `scripts/dados/build-nomes-ptbr.mjs`, `src/data/capitaisEstados.json`, `src/data/estadosAmerica.test.ts`, `DATA_SOURCES.md`.
+- **Verificação:** todas as etapas do `npm run check` passaram (59 arquivos, 310 testes). Li a lista das mudanças. Não abri no navegador, porque só mudaram dados.
+- **Commit:** "Capitais de estados sem o tipo do município".

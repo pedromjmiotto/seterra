@@ -519,3 +519,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Digitar estados e capitais aceita também o nome em inglês ("Kharkiv", "Bavaria", "New York"), em qualquer idioma do app.
 - Digitar países e a pergunta "país → capital" aceitam também o nome em inglês, nos 19 idiomas.
 - Capitais dos países na forma brasileira ("Moscou", "Copenhague", "Madri"), Taiwan no lugar de "Ilha Formosa", e Botsuana, Malaui, Zimbábue e Djibuti; as formas antigas continuam aceitas no Digitar. `build-world.mjs` voltou a rodar.
+- Capitais de estados sem palavra sobrando ("Limassol", não "Limassol Municipality"): 181 nomes limpos nos 19 idiomas.

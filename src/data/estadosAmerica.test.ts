@@ -67,3 +67,9 @@ describe('estados da América', () => {
     expect(nomeEstadoAmerica('VNM-497', 'en')).toBe('Đồng Nai')
   })
 })
+
+it('capital de estado sem o tipo do município no nome', () => {
+  const c = CAPITAIS as Record<string, Record<string, string>>
+  expect(['CYP-3489', 'KOR-2506', 'TWN-1177', 'EGY-1550'].map((id) => c[id].pt)).toEqual(['Limassol', 'Muan', 'Taitung', 'El-Kharga'])
+  for (const [id, nomes] of Object.entries(c)) for (const n of Object.values(nomes)) expect(n, id).not.toMatch(/ (Municipality|County|Township|District)$/)
+})

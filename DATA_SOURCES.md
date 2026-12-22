@@ -406,3 +406,5 @@ data/fontes/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR de n
 - ⚠ Para revisão: a lista `ACEITOS`. Ficaram com a forma que a fonte dá em pt, sem alternativa aceita: "Ilhas Jónicas", "Assuão", "Palimbão", "Carcóvia" e "Chatigão", entre outras.
 
 - **Capitais e países na forma brasileira (2026-12-22):** 13 capitais de `scripts/dados/capitais-pt.mjs` trocadas pela forma usada no Brasil ("Moscou", "Copenhague", "Teerã"…), comparadas com os rótulos `pt-br` da Wikidata (P36 de cada país, CC0, consulta em 2026-12-22; resposta não guardada). Taiwan, Botsuana, Malaui, Zimbábue e Djibuti usam o nome `pt-BR` do CLDR (via `Intl.DisplayNames`). As outras grafias aceitas no modo digitar (`OUTRAS_GRAFIAS` em `src/data/nomesPaises.ts`) vêm do conhecimento do modelo (exceção de 2026-12-11). **A revisar.**
+
+- **Capitais de estados sem o tipo do município (2026-12-22):** `scripts/dados/build-nomes-ptbr.mjs` tira "Municipality", "County", "City", "Lungsod ng" etc. dos nomes que vêm da Wikidata (CC0). As exceções escritas à mão estão comentadas no script. **A revisar.**

@@ -60,5 +60,25 @@ for (const id of new Set([...Object.keys(estados), ...Object.keys(capitais)])) {
   trocar(estados[id], estadoDe(id), `estado ${id}`)
   trocar(capitais[id], sedeDe(id), `capital ${id}`)
 }
+// O item da Wikidata é o do município ou distrito, e o tipo veio junto do nome ("Limassol Municipality", "Muan County").
+// Lista fechada: em "Spanish Town", "Belize City" ou "Ciudad Victoria" a palavra faz parte do nome.
+const COM_TIPO = [
+  'AGO-1877', 'ARG-1304', 'BDI-2640', 'BRN-1183', 'BLZ-1325', 'BLZ-1326', 'CUB-1322', 'CUB-5489', 'DOM-1974', 'CYP-3489', 'CYP-3464', 'CYP-3465', 'CYP-3466', 'EGY-1550', 'FSM-4942', 'GRC-2883',
+  'HND-646', 'IDN-1234', 'IDN-1837', 'IDN-554', 'IDN-1933', 'IDN-1237', 'IRN-3211', 'KOR-2506', 'KOR-2502', 'KOR-2510', 'KEN-1197', 'KHM-1778', 'KHM-1783', 'KNA-5109', 'LAO-3282', 'LKA-2453', 'MNG-3315', 'MNG-3319',
+  'MWI-1915', 'NPL-1135', 'NZL-3399', 'PAN-1337', 'PLW-5249', 'PRT-752', 'PRT-744', 'SLV-1353', 'TWN-1162', 'TWN-1169', 'TWN-1176', 'TWN-1163', 'TWN-1170', 'TWN-1165', 'TWN-3415', 'TWN-1172', 'TWN-1158', 'TWN-1177', 'TWN-1173', 'TWN-1168', 'TWN-3414',
+]
+const TIPO_ANTES = /^(municipalité de|municipalità di|municipio de|commune de|district de|distretto di|ciudad de|ciudad|cidade antiga de|cidade|città|city of|kreis|kota|lungsod ng|lungsod) /i
+const TIPO_DEPOIS = /( (municipality|town|city|county|township|district|village|stadt|kommun|megye)|-ville)$/i
+for (const id of COM_TIPO) for (const l of Object.keys(capitais[id])) capitais[id][l] = capitais[id][l].replace(TIPO_ANTES, '').replace(TIPO_DEPOIS, '')
+// "Cidade de" em filipino, uzbeque, azeri, japonês e coreano: sai em todas, menos onde o inglês também leva City ("Benin City").
+for (const c of Object.values(capitais)) if (!/ City$/.test(c.en ?? '')) for (const l of Object.keys(c)) c[l] = c[l].replace(/^lungsod ng /i, '').replace(/( shahri| şəhəri|-shi|-si)$/, '')
+// Em hauçá, o item de Benin City traz o nome de outra cidade (Kazaure).
+delete capitais['NGA-2861'].ha
+// Sobras do mesmo item: "Limassols" é o genitivo sueco; Nicósia é a forma de world.json; Dapaong e Miaoli são as formas dos outros idiomas do próprio item.
+Object.assign(capitais['CYP-3489'], { sv: 'Limassol' })
+Object.assign(capitais['CYP-3464'], { pt: 'Nicósia' })
+Object.assign(capitais['TGO-90'], { en: 'Dapaong' })
+Object.assign(capitais['TWN-1165'], { pt: 'Miaoli' })
+Object.assign(capitais['LAO-3282'], { pt: capitais['LAO-3282'].en })
 writeFileSync('src/data/estadosAmericaNomes.json', JSON.stringify(estados) + '\n')
 writeFileSync('src/data/capitaisEstados.json', JSON.stringify(capitais, null, 2) + '\n')

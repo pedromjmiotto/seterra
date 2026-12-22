@@ -1048,7 +1048,7 @@
     "de": "Dande",
     "it": "Dande",
     "nl": "Dande",
-    "sv": "Dande Municipality"
+    "sv": "Dande"
   },
   "AGO-1888": {
     "pt": "Menongue",
@@ -1445,7 +1445,7 @@
     "yo": "Andorra la Vella",
     "az": "Andorra la Vella",
     "uz": "Andorra-la-Velya",
-    "fil": "Lungsod ng Andorra la Vella"
+    "fil": "Andorra la Vella"
   },
   "AGO-1880": {
     "pt": "Luanda",
@@ -2168,7 +2168,7 @@
   "ARG-1304": {
     "pt": "Santiago del Estero",
     "en": "Santiago del Estero",
-    "es": "Ciudad de Santiago del Estero",
+    "es": "Santiago del Estero",
     "fr": "Santiago del Estero",
     "de": "Santiago del Estero",
     "it": "Santiago del Estero",
@@ -2926,7 +2926,7 @@
     "ha": "Brussels",
     "az": "Brüssel",
     "uz": "Bryussel",
-    "fil": "Lungsod ng Bruselas"
+    "fil": "Bruselas"
   },
   "AUS-2660": {
     "pt": "Hobart",
@@ -3460,7 +3460,7 @@
     "pt": "Kayanza",
     "en": "Kayanza",
     "es": "Kayanza",
-    "fr": "Commune de Kayanza",
+    "fr": "Kayanza",
     "de": "Kayanza",
     "it": "Kayanza",
     "nl": "Kayanza",
@@ -4212,8 +4212,8 @@
   },
   "BRN-1183": {
     "pt": "Bangar",
-    "en": "Bangar Town",
-    "es": "Bangar Town",
+    "en": "Bangar",
+    "es": "Bangar",
     "fr": "Bangar",
     "it": "Bangar",
     "nl": "Bangar",
@@ -4405,7 +4405,7 @@
     "yo": "La Paz",
     "az": "La-Pas",
     "uz": "La Pas",
-    "fil": "Lungsod ng La Paz"
+    "fil": "La Paz"
   },
   "BOL-1292": {
     "pt": "Sucre",
@@ -4739,7 +4739,7 @@
     "ha": "Recife",
     "az": "Resifi",
     "uz": "Resifi",
-    "fil": "Lungsod ng Recife"
+    "fil": "Recife"
   },
   "BLR-2341": {
     "pt": "Vitebsk",
@@ -5276,21 +5276,21 @@
     "pt": "Corozal",
     "en": "Corozal",
     "es": "Corozal",
-    "fr": "Corozal Town",
+    "fr": "Corozal",
     "de": "Corozal",
-    "it": "Corozal Town",
-    "nl": "Corozal Town",
+    "it": "Corozal",
+    "nl": "Corozal",
     "pl": "Corozal",
-    "sv": "Corozal Town"
+    "sv": "Corozal"
   },
   "BLZ-1326": {
     "pt": "Orange Walk",
-    "en": "Orange Walk Town",
-    "es": "Orange Walk Town",
-    "fr": "Orange Walk Town",
-    "de": "Orange Walk Town",
-    "it": "Orange Walk Town",
-    "nl": "Orange Walk Town",
+    "en": "Orange Walk",
+    "es": "Orange Walk",
+    "fr": "Orange Walk",
+    "de": "Orange Walk",
+    "it": "Orange Walk",
+    "nl": "Orange Walk",
     "pl": "Orange Walk",
     "sv": "Orange Walk",
     "az": "Orandj Uolk"
@@ -6291,7 +6291,7 @@
     "ha": "Lubumbashi",
     "az": "Lubumbaşi",
     "uz": "Lubumbashi",
-    "fil": "Lungsod ng Lubumbashi"
+    "fil": "Lubumbashi"
   },
   "COD-1872": {
     "pt": "Kananga",
@@ -7453,7 +7453,7 @@
     "yo": "Douala",
     "az": "Duala",
     "uz": "Duala",
-    "fil": "Lungsod ng Douala"
+    "fil": "Douala"
   },
   "CHL-2701": {
     "pt": "Valdivia",
@@ -9507,7 +9507,7 @@
     "pl": "Sancti Spíritus",
     "ro": "Sancti Spíritus",
     "cs": "Sancti Spíritus",
-    "sv": "Municipio de Sancti Spíritus",
+    "sv": "Sancti Spíritus",
     "hu": "Sancti Spíritus",
     "id": "Sancti Spíritus",
     "uz": "Sancti Spíritus"
@@ -9550,7 +9550,7 @@
     "it": "San José de las Lajas",
     "nl": "San José de las Lajas",
     "pl": "San José de las Lajas",
-    "sv": "Municipio de San José de las Lajas",
+    "sv": "San José de las Lajas",
     "hu": "San José de las Lajas",
     "id": "San José de las Lajas",
     "uz": "San-Xose de las-Laxas"
@@ -9597,7 +9597,7 @@
   "DOM-1974": {
     "pt": "Azua de Compostela",
     "en": "Azua",
-    "es": "Municipio de Azua",
+    "es": "Azua",
     "fr": "Azua de Compostela",
     "de": "Azua de Compostela",
     "it": "Azua de Compostela",
@@ -9678,33 +9678,33 @@
     "sv": "Vila da Ribeira Brava"
   },
   "CYP-3489": {
-    "pt": "Limassol Municipality",
-    "en": "Limassol Municipality",
-    "es": "Limassol Municipality",
-    "fr": "Municipalité de Limassol",
+    "pt": "Limassol",
+    "en": "Limassol",
+    "es": "Limassol",
+    "fr": "Limassol",
     "cs": "Lemesos",
-    "sv": "Limassols kommun"
+    "sv": "Limassol"
   },
   "CYP-3464": {
-    "pt": "Nicosia Municipality",
-    "en": "Nicosia Municipality",
-    "es": "Nicosia Municipality",
-    "fr": "municipalité de Nicosie",
-    "sv": "Nicosia kommun"
+    "pt": "Nicósia",
+    "en": "Nicosia",
+    "es": "Nicosia",
+    "fr": "Nicosie",
+    "sv": "Nicosia"
   },
   "CYP-3465": {
-    "pt": "Paphos Municipality",
-    "en": "Paphos Municipality",
-    "es": "Paphos Municipality",
-    "fr": "municipalité de Paphos",
+    "pt": "Paphos",
+    "en": "Paphos",
+    "es": "Paphos",
+    "fr": "Paphos",
     "de": "Paphos"
   },
   "CYP-3466": {
-    "pt": "Famagusta Municipality",
-    "en": "Famagusta Municipality",
-    "es": "Famagusta Municipality",
-    "fr": "District de Famagouste",
-    "sv": "Famagusta kommun"
+    "pt": "Famagusta",
+    "en": "Famagusta",
+    "es": "Famagusta",
+    "fr": "Famagouste",
+    "sv": "Famagusta"
   },
   "CUB-1428": {
     "pt": "Havana",
@@ -11743,12 +11743,12 @@
     "uz": "Aseb"
   },
   "EGY-1550": {
-    "pt": "El-Kharga Town",
-    "en": "El-Kharga Town",
-    "es": "El-Kharga Town",
-    "fr": "el-Kharga Town",
+    "pt": "El-Kharga",
+    "en": "El-Kharga",
+    "es": "El-Kharga",
+    "fr": "el-Kharga",
     "de": "al-Charga",
-    "nl": "el-Kharga Town",
+    "nl": "el-Kharga",
     "cs": "Chárga",
     "sv": "al Khārijah"
   },
@@ -12454,7 +12454,7 @@
     "pl": "Weno",
     "ro": "Weno",
     "cs": "Weno",
-    "sv": "Weno Town",
+    "sv": "Weno",
     "id": "Weno"
   },
   "ERI-1562": {
@@ -12565,7 +12565,7 @@
     "yo": "Helsinki",
     "az": "Helsinki",
     "uz": "Helsinki",
-    "fil": "Lungsod ng Helsinki"
+    "fil": "Helsinki"
   },
   "ERI-1564": {
     "pt": "Mendefera",
@@ -13121,7 +13121,7 @@
     "en": "Corfu",
     "es": "Corfú",
     "fr": "Corfou",
-    "de": "Korfu Stadt",
+    "de": "Korfu",
     "it": "Corfù",
     "nl": "Korfoe",
     "pl": "Korfu",
@@ -13470,7 +13470,7 @@
     "yo": "Zagreb",
     "az": "Zaqreb",
     "uz": "Zagreb",
-    "fil": "Lungsod ng Zagreb"
+    "fil": "Zagreb"
   },
   "HRV-1603": {
     "pt": "Osijek",
@@ -14235,7 +14235,7 @@
     "en": "Comayagua",
     "es": "Comayagua",
     "fr": "Comayagua",
-    "de": "Ciudad de Comayagua",
+    "de": "Comayagua",
     "it": "Comayagua",
     "nl": "Comayagua",
     "pl": "Comayagua",
@@ -14875,7 +14875,7 @@
     "en": "Banjarbaru",
     "es": "Banjarbaru",
     "fr": "Banjarbaru",
-    "de": "Kota Banjarbaru",
+    "de": "Banjarbaru",
     "it": "Banjarbaru",
     "nl": "Benjarbaru",
     "pl": "Banjarbaru",
@@ -14992,14 +14992,14 @@
     "ha": "Makassar",
     "az": "Makasar",
     "uz": "Makasar",
-    "fil": "Lungsod ng Makassar"
+    "fil": "Makassar"
   },
   "IDN-1837": {
     "pt": "Gorontalo",
     "en": "Gorontalo",
     "es": "Gorontalo",
     "fr": "Gorontalo",
-    "de": "Kota Gorontalo",
+    "de": "Gorontalo",
     "it": "Gorontalo",
     "nl": "Gorontalo",
     "pl": "Gorontalo",
@@ -15022,10 +15022,10 @@
     "sv": "Manado",
     "hu": "Manado",
     "id": "Manado",
-    "uz": "Manado shahri"
+    "uz": "Manado"
   },
   "IDN-554": {
-    "pt": "Kota Ambon",
+    "pt": "Ambon",
     "en": "Ambon",
     "es": "Ambon",
     "fr": "Ambon",
@@ -15404,7 +15404,7 @@
     "id": "Gangtok",
     "sw": "Gangtok",
     "az": "Qanqtok",
-    "uz": "Gangtok shahri"
+    "uz": "Gangtok"
   },
   "HUN-3165": {
     "pt": "Szekszárd",
@@ -15690,7 +15690,7 @@
     "ro": "Manokwari",
     "cs": "Manokwari",
     "sv": "Manokwari",
-    "id": "Kota Manokwari"
+    "id": "Manokwari"
   },
   "IDN-1237": {
     "pt": "Mamuju",
@@ -15704,7 +15704,7 @@
     "ro": "Mamuju",
     "cs": "Mamuju",
     "sv": "Mamuju",
-    "id": "Kota Mamuju"
+    "id": "Mamuju"
   },
   "IDN-538": {
     "pt": "Sofifi",
@@ -16006,7 +16006,7 @@
     "ha": "Fukuoka",
     "az": "Fukuoka",
     "uz": "Fukuoka",
-    "fil": "Lungsod ng Fukuoka"
+    "fil": "Fukuoka"
   },
   "IRN-3247": {
     "pt": "Zahedan",
@@ -16045,7 +16045,7 @@
     "yo": "Kyoto",
     "az": "Kioto",
     "uz": "Kyoto",
-    "fil": "Lungsod ng Kyoto"
+    "fil": "Kyoto"
   },
   "JAM-1377": {
     "pt": "Kingston",
@@ -16086,7 +16086,7 @@
     "ha": "Osaka",
     "az": "Osaka",
     "uz": "Osaka",
-    "fil": "Lungsod ng Osaka"
+    "fil": "Osaka"
   },
   "JPN-1849": {
     "pt": "Kōbe",
@@ -16106,7 +16106,7 @@
     "ha": "Kobe",
     "az": "Kobe",
     "uz": "Kobe",
-    "fil": "Lungsod ng Kobe"
+    "fil": "Kobe"
   },
   "ISL-705": {
     "pt": "Selfoss",
@@ -16123,7 +16123,7 @@
   },
   "JPN-1835": {
     "pt": "Oita",
-    "en": "Ōita-shi",
+    "en": "Ōita",
     "es": "Ōita",
     "fr": "Ōita",
     "de": "Ōita",
@@ -16137,11 +16137,11 @@
     "id": "Oita",
     "sw": "Ōita",
     "az": "Oita",
-    "fil": "Lungsod ng Ōita"
+    "fil": "Ōita"
   },
   "JPN-1834": {
     "pt": "Kochi",
-    "en": "Kōchi-shi",
+    "en": "Kōchi",
     "es": "Kōchi",
     "fr": "Kōchi",
     "de": "Kōchi",
@@ -16156,7 +16156,7 @@
     "sw": "Kochi",
     "az": "Koçi",
     "uz": "Koti",
-    "fil": "Lungsod ng Kōchi"
+    "fil": "Kōchi"
   },
   "JAM-1374": {
     "pt": "Montego Bay",
@@ -16238,7 +16238,7 @@
     "sw": "Nagano",
     "az": "Naqano",
     "uz": "Nagano",
-    "fil": "Lungsod ng Nagano"
+    "fil": "Nagano"
   },
   "IRN-3234": {
     "pt": "Zanjan",
@@ -16292,7 +16292,7 @@
     "sw": "Aomori",
     "az": "Aomori",
     "uz": "Aomori",
-    "fil": "Lungsod ng Aomori"
+    "fil": "Aomori"
   },
   "JOR-860": {
     "pt": "Zarqa",
@@ -16358,7 +16358,7 @@
     "sw": "Fukushima",
     "az": "Fukuşima",
     "uz": "Fukusima",
-    "fil": "Lungsod ng Fukushima"
+    "fil": "Fukushima"
   },
   "JAM-1378": {
     "pt": "Port Antonio",
@@ -16424,7 +16424,7 @@
     "sw": "Nara",
     "az": "Nara",
     "uz": "Nara",
-    "fil": "Nara-shi"
+    "fil": "Nara"
   },
   "IRN-3210": {
     "pt": "Bushehr",
@@ -16546,7 +16546,7 @@
     "cs": "Isfahán",
     "sv": "Esfahan",
     "hu": "Iszfahán",
-    "id": "Kota Isfahan",
+    "id": "Isfahan",
     "sw": "Isfahan",
     "ha": "Isfahan",
     "az": "İsfahan",
@@ -16570,7 +16570,7 @@
     "sw": "Niigata",
     "az": "Niiqata",
     "uz": "Niigata",
-    "fil": "Lungsod ng Niigata"
+    "fil": "Niigata"
   },
   "IRN-3221": {
     "pt": "Ilam",
@@ -16659,7 +16659,7 @@
     "id": "Naha",
     "sw": "Naha",
     "az": "Naha",
-    "uz": "Naha shahri",
+    "uz": "Naha",
     "fil": "Naha"
   },
   "IRN-3214": {
@@ -16767,7 +16767,7 @@
     "ha": "Yanayin Kumamoto",
     "az": "Kumamoto",
     "uz": "Kumamoto",
-    "fil": "Lungsod ng Kumamoto"
+    "fil": "Kumamoto"
   },
   "JPN-1832": {
     "pt": "Matsuyama",
@@ -16805,7 +16805,7 @@
     "sw": "Okayama",
     "az": "Okayama",
     "uz": "Okayama",
-    "fil": "Lungsod ng Okayama"
+    "fil": "Okayama"
   },
   "JPN-1865": {
     "pt": "Morioka",
@@ -16880,7 +16880,7 @@
     "id": "Fukui",
     "sw": "Fukui",
     "az": "Fukui",
-    "fil": "Lungsod ng Fukui"
+    "fil": "Fukui"
   },
   "JPN-1843": {
     "pt": "Tsu",
@@ -16952,7 +16952,7 @@
     "id": "Miyazaki",
     "sw": "Miyazaki",
     "az": "Miyazaki",
-    "fil": "Lungsod ng Miyazaki"
+    "fil": "Miyazaki"
   },
   "JAM-1381": {
     "pt": "Port Maria",
@@ -17399,7 +17399,7 @@
     "sw": "Kagoshima",
     "az": "Kaqoşima",
     "uz": "Kagosima",
-    "fil": "Lungsod ng Kagoshima"
+    "fil": "Kagoshima"
   },
   "JPN-1862": {
     "pt": "Akita",
@@ -17506,7 +17506,7 @@
     "yo": "Hiroshima",
     "az": "Hiroşima",
     "uz": "Xirosima",
-    "fil": "Lungsod ng Hiroshima"
+    "fil": "Hiroshima"
   },
   "IRN-3245": {
     "pt": "Mexede",
@@ -17609,7 +17609,7 @@
     "sw": "Gifu",
     "az": "Gifu",
     "uz": "Gifu",
-    "fil": "Lungsod ng Gifu"
+    "fil": "Gifu"
   },
   "JPN-1866": {
     "pt": "Sendai",
@@ -17687,22 +17687,22 @@
     "fil": "Jeonju"
   },
   "KOR-2506": {
-    "pt": "Muan County",
-    "en": "Muan County",
+    "pt": "Muan",
+    "en": "Muan",
     "es": "Muan",
-    "fr": "district de Muan",
+    "fr": "Muan",
     "de": "Muan",
     "it": "Muan",
     "nl": "Muan",
     "sv": "Muan",
-    "hu": "Muan megye",
+    "hu": "Muan",
     "id": "Muan"
   },
   "KOR-2502": {
-    "pt": "Hongseong County",
-    "en": "Hongseong County",
+    "pt": "Hongseong",
+    "en": "Hongseong",
     "es": "Hongseong",
-    "fr": "district de Hongseong",
+    "fr": "Hongseong",
     "de": "Hongseong",
     "it": "Hongseong",
     "nl": "Hongseong",
@@ -17727,7 +17727,7 @@
     "id": "Saitama",
     "sw": "Saitama",
     "az": "Saytama",
-    "fil": "Lungsod ng Saitama"
+    "fil": "Saitama"
   },
   "PRK-3312": {
     "pt": "Sinŭiju",
@@ -17767,7 +17767,7 @@
   },
   "JPN-1853": {
     "pt": "Ōtsu",
-    "en": "Ōtsu-shi",
+    "en": "Ōtsu",
     "es": "Ōtsu",
     "fr": "Ōtsu",
     "de": "Ōtsu",
@@ -18035,7 +18035,7 @@
     "hu": "Tottori",
     "id": "Tottori",
     "sw": "Tottori",
-    "fil": "Lungsod ng Tottori"
+    "fil": "Tottori"
   },
   "JPN-1854": {
     "pt": "Wakayama",
@@ -18054,7 +18054,7 @@
     "sw": "Wakayama",
     "az": "Vakayama",
     "uz": "Vakayama",
-    "fil": "Lungsod ng Wakayama"
+    "fil": "Wakayama"
   },
   "JPN-1846": {
     "pt": "Toyama",
@@ -18073,7 +18073,7 @@
     "sw": "Toyama",
     "az": "Toyama",
     "uz": "Toyama",
-    "fil": "Lungsod ng Toyama"
+    "fil": "Toyama"
   },
   "JPN-1868": {
     "pt": "Yamagata",
@@ -18092,7 +18092,7 @@
     "sw": "Yamagata",
     "az": "Yamaqata",
     "uz": "Yamagata",
-    "fil": "Lungsod ng Yamagata"
+    "fil": "Yamagata"
   },
   "JPN-1836": {
     "pt": "Tokushima",
@@ -18110,7 +18110,7 @@
     "id": "Tokushima",
     "sw": "Tokushima",
     "az": "Tokuşima",
-    "fil": "Lungsod ng Tokushima"
+    "fil": "Tokushima"
   },
   "JPN-1824": {
     "pt": "Matsue",
@@ -18146,7 +18146,7 @@
     "id": "Yamaguchi",
     "sw": "Yamaguchi",
     "az": "Yamaquçi",
-    "fil": "Lungsod ng Yamaguchi"
+    "fil": "Yamaguchi"
   },
   "JPN-1827": {
     "pt": "Saga",
@@ -18164,8 +18164,8 @@
     "id": "Saga",
     "sw": "Saga",
     "az": "Saqa",
-    "uz": "Saga shahri",
-    "fil": "Lungsod ng Saga"
+    "uz": "Saga",
+    "fil": "Saga"
   },
   "KEN-1197": {
     "pt": "Kisumu",
@@ -18181,7 +18181,7 @@
     "sv": "Kisumu",
     "hu": "Kisumu",
     "id": "Kisumu",
-    "sw": "City of Kisumu",
+    "sw": "Kisumu",
     "ha": "Kisumu",
     "fil": "Kisumu"
   },
@@ -18399,7 +18399,7 @@
   "KHM-1778": {
     "pt": "Battambang",
     "en": "Battambang",
-    "es": "Ciudad de Battambang",
+    "es": "Battambang",
     "fr": "Battambang",
     "de": "Battambang",
     "it": "Battambang",
@@ -18663,7 +18663,7 @@
     "sv": "Nicola Town"
   },
   "KNA-5109": {
-    "pt": "Monkey Hill Village",
+    "pt": "Monkey Hill",
     "en": "Monkey Hill",
     "es": "Monkey Hill",
     "de": "Monkey Hill",
@@ -18703,12 +18703,12 @@
     "sv": "Saint Paul's"
   },
   "KHM-1783": {
-    "pt": "Pailin Municipality",
-    "en": "Pailin Municipality",
+    "pt": "Pailin",
+    "en": "Pailin",
     "es": "Pailín",
     "fr": "Pailin",
     "de": "Pailin",
-    "it": "municipalità di Pailin",
+    "it": "Pailin",
     "sv": "Khan Pailĭn"
   },
   "KHM-1792": {
@@ -18842,17 +18842,17 @@
     "pt": "Jeju",
     "en": "Jeju",
     "es": "Jeju",
-    "fr": "Jeju-si",
-    "de": "Jeju-si",
+    "fr": "Jeju",
+    "de": "Jeju",
     "it": "Jeju",
     "nl": "Jeju",
     "pl": "Czedżu",
     "cs": "Čedžu",
     "sv": "Jeju",
     "hu": "Csedzsu",
-    "id": "Kota Jeju",
+    "id": "Jeju",
     "az": "Çeju",
-    "fil": "Lungsod ng Jeju"
+    "fil": "Jeju"
   },
   "KOR-2494": {
     "pt": "Cheongju",
@@ -18913,15 +18913,15 @@
     "fil": "Vaduz"
   },
   "LAO-3282": {
-    "pt": "Cidade Kaisǭn Phomvihān",
+    "pt": "Kaysone Phomvihane",
     "en": "Kaysone Phomvihane",
-    "es": "Ciudad Kaisǭn Phomvihān",
-    "fr": "Kaison Phômvihan-Ville",
-    "it": "Città Kaisǭn Phomvihān",
+    "es": "Kaisǭn Phomvihān",
+    "fr": "Kaison Phômvihan",
+    "it": "Kaisǭn Phomvihān",
     "nl": "Kaysone Phomvihane",
     "pl": "Savannakhét",
-    "id": "Kota Kaisǭn Phomvihān",
-    "fil": "Lungsod Kaisǭn Phomvihān"
+    "id": "Kaisǭn Phomvihān",
+    "fil": "Kaisǭn Phomvihān"
   },
   "LKA-2461": {
     "pt": "Kurunegala",
@@ -19141,7 +19141,7 @@
     "id": "Badulla"
   },
   "LKA-2453": {
-    "pt": "Cidade Antiga de Polonnaruva",
+    "pt": "Polonnaruva",
     "en": "Polonnaruwa",
     "es": "Polonnaruwa",
     "fr": "Polonnâruvâ",
@@ -19931,7 +19931,7 @@
     "sw": "Klaipėda",
     "az": "Klaypeda",
     "uz": "Klaypeda",
-    "fil": "Lungsod ng Klaipėda"
+    "fil": "Klaipėda"
   },
   "MDA-1653": {
     "pt": "Soroca",
@@ -21327,7 +21327,7 @@
   },
   "MNG-3315": {
     "pt": "Chinggis",
-    "en": "Chinggis City",
+    "en": "Chinggis",
     "es": "Chinggis",
     "fr": "Chinggis",
     "de": "Chinggis",
@@ -21415,7 +21415,7 @@
   "MNG-3319": {
     "pt": "Altai",
     "en": "Altai",
-    "es": "Ciudad de Altai",
+    "es": "Altai",
     "fr": "Altay",
     "de": "Altai",
     "it": "Altaj",
@@ -21627,7 +21627,7 @@
     "id": "Khovd",
     "az": "Xovd",
     "uz": "Xovd",
-    "fil": "Lungsod ng Khovd"
+    "fil": "Khovd"
   },
   "MRT-2795": {
     "pt": "Atar",
@@ -22402,7 +22402,7 @@
     "ha": "Birnin Puebla",
     "az": "Puebla-de-Saraqosa",
     "uz": "Puebla",
-    "fil": "Lungsod ng Puebla"
+    "fil": "Puebla"
   },
   "MEX-2723": {
     "pt": "Oaxaca de Juárez",
@@ -22526,7 +22526,7 @@
     "sw": "Aguascalientes",
     "az": "Aquaskalyentes",
     "uz": "Aguaskalentes",
-    "fil": "Lungsod ng Aguascalientes"
+    "fil": "Aguascalientes"
   },
   "MEX-2732": {
     "pt": "Cuernavaca",
@@ -22699,7 +22699,7 @@
     "id": "Ciudad Victoria",
     "sw": "Ciudad Victoria",
     "az": "Syudad-Viktoriya",
-    "fil": "Lungsod ng Victoria"
+    "fil": "Victoria"
   },
   "MEX-2736": {
     "pt": "Chetumal",
@@ -22757,9 +22757,9 @@
     "sv": "Tulusdu"
   },
   "MWI-1915": {
-    "pt": "Balaka Township",
-    "en": "Balaka Township",
-    "es": "Balaka Township",
+    "pt": "Balaka",
+    "en": "Balaka",
+    "es": "Balaka",
     "fr": "Balaka",
     "de": "Balaka",
     "it": "Balaka",
@@ -23410,8 +23410,8 @@
     "hu": "Melaka",
     "id": "Kota Melaka",
     "sw": "Mji wa Malacca",
-    "az": "Malakka şəhəri",
-    "fil": "Lungsod ng Malacca"
+    "az": "Malakka",
+    "fil": "Malacca"
   },
   "MEX-2709": {
     "pt": "Chihuahua",
@@ -24423,7 +24423,6 @@
     "hu": "Benin City",
     "id": "Benin City",
     "sw": "Benin City",
-    "ha": "Birnin Kazaure",
     "yo": "Ìlú Benin",
     "uz": "Benin-siti"
   },
@@ -25538,8 +25537,8 @@
   },
   "NPL-1135": {
     "pt": "Ilam",
-    "en": "Ilam Municipality",
-    "es": "Ilam Municipality",
+    "en": "Ilam",
+    "es": "Ilam",
     "fr": "Ilam",
     "de": "Ilam",
     "it": "Ilam",
@@ -25552,7 +25551,7 @@
     "es": "Whakatane",
     "fr": "Whakatane",
     "de": "Whakatāne",
-    "it": "distretto di Whakatane",
+    "it": "Whakatane",
     "nl": "Whakatane",
     "pl": "Whakatane",
     "sv": "Whakatane"
@@ -25796,8 +25795,8 @@
   },
   "PAN-1337": {
     "pt": "Colón",
-    "en": "Colón City",
-    "es": "Ciudad de Colón",
+    "en": "Colón",
+    "es": "Colón",
     "fr": "Colón",
     "de": "Colón",
     "it": "Colón",
@@ -25954,7 +25953,7 @@
     "id": "Longyearbyen",
     "sw": "Longyearbyen",
     "az": "Lonqyirbyuen",
-    "uz": "Longyirbiyen shahri"
+    "uz": "Longyirbiyen"
   },
   "NZL-3408": {
     "pt": "Invercargill",
@@ -26341,7 +26340,7 @@
     "yo": "Lima",
     "az": "Lima",
     "uz": "Lima",
-    "fil": "Lungsod ng Lima"
+    "fil": "Lima"
   },
   "PRT-743": {
     "pt": "Beja",
@@ -26375,14 +26374,14 @@
   "PRT-752": {
     "pt": "Coimbra",
     "en": "Coimbra",
-    "es": "municipio de Coimbra"
+    "es": "Coimbra"
   },
   "PRT-744": {
     "pt": "Évora",
     "en": "Évora",
     "es": "Évora",
     "fr": "Évora",
-    "de": "Kreis Évora"
+    "de": "Évora"
   },
   "PRT-751": {
     "pt": "Castelo Branco",
@@ -26507,14 +26506,14 @@
     "de": "Koror",
     "it": "Koror",
     "nl": "Koror",
-    "pl": "Koror City",
+    "pl": "Koror",
     "ro": "Koror",
     "cs": "Koror",
     "sv": "Koror",
     "hu": "Koror",
     "id": "Koror",
     "uz": "Koror",
-    "fil": "lungsod ng Koror"
+    "fil": "Koror"
   },
   "PNG-1252": {
     "pt": "Alotau",
@@ -31981,7 +31980,7 @@
   },
   "TGO-90": {
     "pt": "Dapaong",
-    "en": "Durum Town",
+    "en": "Dapaong",
     "es": "Dapaong",
     "fr": "Dapaong",
     "de": "Dapaong",
@@ -32133,7 +32132,7 @@
     "en": "San Vicente",
     "es": "San Vicente",
     "fr": "San Vicente",
-    "de": "Ciudad San Vicente",
+    "de": "San Vicente",
     "it": "San Vicente",
     "nl": "San Vicente",
     "pl": "San Vicente",
@@ -33075,7 +33074,7 @@
     "id": "Bolu",
     "sw": "Bolu",
     "az": "Bolu",
-    "uz": "Bolu shahri"
+    "uz": "Bolu"
   },
   "TUR-4841": {
     "pt": "Quilisse",
@@ -33231,7 +33230,7 @@
     "id": "Bilecik",
     "sw": "Bilecik",
     "az": "Biləcik",
-    "uz": "Bilejik shahri"
+    "uz": "Bilejik"
   },
   "TUR-2308": {
     "pt": "Bingol",
@@ -34095,9 +34094,9 @@
     "yo": "Arusha"
   },
   "TWN-1162": {
-    "pt": "Zhubei City",
-    "en": "Zhubei City",
-    "es": "Zhubei City",
+    "pt": "Zhubei",
+    "en": "Zhubei",
+    "es": "Zhubei",
     "fr": "Zhubei",
     "de": "Zhubei",
     "it": "Zhubei",
@@ -34483,7 +34482,7 @@
   },
   "TWN-1169": {
     "pt": "Changhua",
-    "en": "Changhua City",
+    "en": "Changhua",
     "es": "Changhua",
     "fr": "Changhua",
     "de": "Changhua",
@@ -34491,7 +34490,7 @@
     "nl": "Changhua",
     "pl": "Zhanghua",
     "cs": "Čang-chua",
-    "ha": "Changhua City"
+    "ha": "Changhua"
   },
   "TUR-2301": {
     "pt": "Rize",
@@ -34632,8 +34631,8 @@
     "uz": "Sinop"
   },
   "TWN-1176": {
-    "pt": "Douliou City",
-    "en": "Douliou City",
+    "pt": "Douliou",
+    "en": "Douliou",
     "es": "Douliu",
     "fr": "Touliu",
     "de": "Douliu",
@@ -34643,20 +34642,20 @@
     "cs": "Tou-liou"
   },
   "TWN-1163": {
-    "pt": "Yilan City",
-    "en": "Yilan City",
-    "es": "Ciudad de Yilan",
+    "pt": "Yilan",
+    "en": "Yilan",
+    "es": "Yilan",
     "fr": "Yilan",
     "de": "Yilan",
     "it": "Yilan",
     "nl": "Yilan",
     "pl": "Yilan",
     "cs": "I-lan",
-    "id": "Kota Yilan"
+    "id": "Yilan"
   },
   "TWN-1170": {
-    "pt": "Taibao City",
-    "en": "Taibao City",
+    "pt": "Taibao",
+    "en": "Taibao",
     "es": "Taibao",
     "fr": "Taibao",
     "de": "Taibao",
@@ -34664,11 +34663,11 @@
     "nl": "Taibao",
     "pl": "Taibao",
     "cs": "Tchaj-pao",
-    "id": "Kota Taibao"
+    "id": "Taibao"
   },
   "TWN-1165": {
-    "pt": "Miao Li",
-    "en": "Miaoli City",
+    "pt": "Miaoli",
+    "en": "Miaoli",
     "es": "Miaoli",
     "fr": "Miaoli",
     "de": "Miaoli",
@@ -34678,8 +34677,8 @@
     "cs": "Miao-li"
   },
   "TWN-3415": {
-    "pt": "Jincheng Township",
-    "en": "Jincheng Township",
+    "pt": "Jincheng",
+    "en": "Jincheng",
     "es": "Jincheng",
     "fr": "Jincheng",
     "de": "Jincheng",
@@ -34690,7 +34689,7 @@
   },
   "TWN-1172": {
     "pt": "Hualien",
-    "en": "Hualien City",
+    "en": "Hualien",
     "es": "Hualien",
     "fr": "Hualien",
     "de": "Hualien",
@@ -34700,11 +34699,11 @@
     "ro": "Hualien",
     "cs": "Chua-lien",
     "hu": "Hualien",
-    "id": "Kota Hualien"
+    "id": "Hualien"
   },
   "TWN-1158": {
-    "pt": "Pingtung City",
-    "en": "Pingtung City",
+    "pt": "Pingtung",
+    "en": "Pingtung",
     "es": "Pingtung",
     "fr": "Pingtung",
     "de": "Pingtung",
@@ -34716,8 +34715,8 @@
     "fil": "Pingtung"
   },
   "TWN-1177": {
-    "pt": "Taitung City",
-    "en": "Taitung City",
+    "pt": "Taitung",
+    "en": "Taitung",
     "es": "Taitung",
     "fr": "Taitung",
     "de": "Taitung",
@@ -34726,13 +34725,13 @@
     "pl": "Taidong",
     "cs": "Tchaj-tung",
     "hu": "Tajtung",
-    "id": "Kota Taitung",
+    "id": "Taitung",
     "ha": "Taitung",
     "fil": "Taitung"
   },
   "TWN-1173": {
-    "pt": "Nantou City",
-    "en": "Nantou City",
+    "pt": "Nantou",
+    "en": "Nantou",
     "es": "Nantou",
     "fr": "Nantou",
     "de": "Nantou",
@@ -34740,15 +34739,15 @@
     "nl": "Nantou",
     "pl": "Nantou",
     "cs": "Nan-tchou",
-    "id": "Kota Nantou"
+    "id": "Nantou"
   },
   "TWN-1168": {
     "pt": "Taoyuan",
-    "en": "Taoyuan District",
+    "en": "Taoyuan",
     "es": "Taoyuan",
-    "fr": "district de Taoyuan",
+    "fr": "Taoyuan",
     "de": "Taoyuan",
-    "it": "distretto di Taoyuan",
+    "it": "Taoyuan",
     "nl": "Taoyuan",
     "pl": "Taoyuan",
     "cs": "Tchao-jüan",
@@ -35039,8 +35038,8 @@
     "yo": "Bukoba"
   },
   "TWN-3414": {
-    "pt": "Magong City",
-    "en": "Magong City",
+    "pt": "Magong",
+    "en": "Magong",
     "es": "Magong",
     "fr": "Magong",
     "de": "Makung",
@@ -35569,7 +35568,7 @@
     "ha": "Lviv",
     "az": "Lvov",
     "uz": "Lvov",
-    "fil": "Lungsod ng Lviv"
+    "fil": "Lviv"
   },
   "UKR-328": {
     "pt": "Carcóvia",
@@ -35589,7 +35588,7 @@
     "ha": "Kharkiv",
     "az": "Xarkov",
     "uz": "Xarkov",
-    "fil": "Lungsod ng Khariv"
+    "fil": "Khariv"
   },
   "UKR-293": {
     "pt": "Uzhhorod",
@@ -37844,7 +37843,7 @@
     "pl": "Rạch Giá",
     "sv": "Rach Gia",
     "id": "Rạch Giá",
-    "fil": "Lungsod ng Rach Gia"
+    "fil": "Rach Gia"
   },
   "VNM-505": {
     "pt": "Vị Thanh",
