@@ -557,3 +557,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Conquistas "Explorador" e "Colecionador" contam cada quiz de país como um quiz diferente. Singular e plural de "partida" corrigidos nas Estatísticas.
 - Singular e plural certos nos textos com números, e tela inicial e abas ajustadas para celulares muito estreitos (320 px).
 - Quiz "Ilhas da Indonésia" sem as 9 ilhas das Filipinas. Nomes de vulcões sem "Mount" e "Volcano".
+- Quizzes de vulcões: Rússia e França voltaram a aparecer, saíram os vulcões de fronteira e os de nome técnico, e cada rodada tem no máximo dois por país.

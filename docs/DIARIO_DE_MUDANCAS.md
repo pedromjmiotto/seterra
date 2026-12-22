@@ -1135,3 +1135,15 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/build-lugares.mjs`, `scripts/dados/build-vulcoes.mjs`, `src/data/lugares.json`, `src/data/vulcoes.json`, `src/extras/rodadas.test.ts`, `DATA_SOURCES.md`.
 - **Verificação:** abri em tamanho de celular os 55 quizzes de "Mais quizzes" que faltava medir; nenhum desliza para o lado nem corta texto. Joguei uma rodada de vulcões e uma de ilhas da Indonésia. O script de lugares foi rodado e só mudou as ilhas da Indonésia. O de vulcões não pôde ser rodado, porque a entrada dele não está no projeto, então apliquei a mesma regra direto no arquivo. Dois testes novos. Todas as etapas do `npm run check` passaram (330 testes).
 - **Commit:** "Ilhas da Indonésia e nomes de vulcões".
+
+### Rodada 131 — Vulcões que faltavam e respostas ambíguas
+- **O que mudou:**
+  - Os vulcões da Rússia (35) e da França (9) agora aparecem nos quizzes. Antes, nenhum aparecia.
+  - Saíram os vulcões que ficam em mais de um país, como Ojos del Salado (Argentina e Chile). Os dois países podiam aparecer como opção, e só um valia.
+  - Saíram os nomes técnicos, como "Mariana Back-Arc Segment at 15.5°N", e "o vulcão Volcán Masaya" virou "o vulcão Masaya".
+  - Cada rodada tem no máximo dois vulcões do mesmo país. Só a Indonésia tem 68.
+- **Por quê:** os dados usavam códigos antigos de país ("SU", da União Soviética, para a Rússia), que o jogo não reconhecia.
+- **O que ficou de fora:** o Reino Unido continua sem vulcão no quiz, porque quase todos os dele na lista ficam nas ilhas Sandwich do Sul, disputadas com a Argentina. O quiz de religião tem o mesmo defeito de códigos, em 14 países, e fica para a próxima rodada.
+- **Arquivos:** `scripts/dados/conferir-vulcoes.mjs` (novo), `scripts/dados/build-vulcoes.mjs`, `data/fontes/wikidata-vulcoes.json` (novo), `src/data/vulcoes.json`, `src/extras/Extras.tsx`, `src/extras/rodadas.test.ts`, `DATA_SOURCES.md`.
+- **Verificação:** o país de cada vulcão foi comparado com a Wikidata, pelo número do Smithsonian. Ficaram 396 dos 471. Um teste novo confere os códigos, o limite por país e que os dois quizzes montam 10 perguntas. Todas as etapas do `npm run check` passaram (331 testes). Não abri o quiz no navegador depois da mudança.
+- **Commit:** "Vulcões que faltavam e respostas ambíguas".

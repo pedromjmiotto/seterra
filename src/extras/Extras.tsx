@@ -373,7 +373,10 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
     const validos = VULCOES.filter((v) => POR_CODIGO.has(v.pais) && (tipo === 'vulcoes' || v.ativo) && !entregaPais(v.nome, v.pais))
     // Opções erradas só de países que também têm vulcão no quiz (sem isso, Catar ou Jordânia entregavam a resposta).
     const comVulcao = new Set(validos.map((v) => v.pais))
+    // No máximo dois por país: só a Indonésia tem 68.
+    const usados: Record<string, number> = {}
     return embaralhar(validos)
+      .filter((v) => (usados[v.pais] = (usados[v.pais] ?? 0) + 1) <= 2)
       .slice(0, RODADA)
       .map((v) => {
         const doMesmo = doContinente(POR_CODIGO.get(v.pais)!.continente).filter((c) => comVulcao.has(c))

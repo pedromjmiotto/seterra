@@ -45,6 +45,16 @@ describe('ilhas da Indonésia e vulcões', () => {
     expect(ilhas).toEqual(expect.arrayContaining(['Java', 'Sumatra', 'Borneo', 'Timor']))
     for (const fora of ['Luzon', 'Mindanao', 'Palawan', 'Samar', 'Negros', 'Panay', 'Mindoro', 'Leyte', 'Bohol']) expect(ilhas).not.toContain(fora)
   })
+  it('vulcões com código de país atual (a Rússia inteira já ficou de fora) e sem resposta ambígua', () => {
+    const paises = new Set(VULCOES.map((v) => v.pais))
+    for (const antigo of ['SU', 'FX', 'UK']) expect(paises).not.toContain(antigo)
+    for (const atual of ['RU', 'FR']) expect(paises).toContain(atual)
+    expect(VULCOES.map((v) => v.nome)).not.toContain('Nevados Ojos del Salado')
+    const vezes = montar('vulcoes', new Map()).map((p) => p.certo)
+    for (const p of vezes) expect(vezes.filter((x) => x === p).length).toBeLessThanOrEqual(2)
+    expect(vezes).toHaveLength(10)
+    expect(montar('vulcoesAtivos', new Map())).toHaveLength(10)
+  })
   it('nome do vulcão não repete "vulcão" em inglês', () => {
     expect(VULCOES.filter((v) => /^Mount | volcano$/i.test(v.nome))).toEqual([])
   })
