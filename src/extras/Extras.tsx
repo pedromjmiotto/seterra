@@ -52,7 +52,7 @@ const PROPRIOS = ['rota', 'ordem', 'membroUE', 'membroMercosul', 'membroOPEP', '
 // Agrupa os quizzes da lista por assunto (ver src/extras/grupos.test.ts).
 export const GRUPOS = {
   mapas: ['vizinhos', 'nomear', 'rota', 'fronteiras', 'semSaida', 'fronteiraBR', 'fronteiraCN', 'fronteiraRU', 'fronteiraIN', 'fronteiraDE', 'membroUE', 'membroMercosul', 'membroOPEP'],
-  fisica: ['rios', 'montanhas', 'montanhaAlta', 'picoContinente', 'desertos', 'mares', 'lagos', 'cordilheiras', 'penisulas', 'golfos', 'ilhasCaribe', 'ilhasPacifico', 'ilhasIndonesia', 'ilhasGregas', 'vulcoes', 'vulcoesAtivos', 'canalPais', 'estreitos', 'ferrovias', 'fusos'],
+  fisica: ['rios', 'montanhas', 'cordilheiras', 'montanhaAlta', 'picoContinente', 'desertos', 'mares', 'lagos', 'penisulas', 'golfos', 'ilhasCaribe', 'ilhasPacifico', 'ilhasIndonesia', 'ilhasGregas', 'vulcoes', 'vulcoesAtivos', 'canalPais', 'estreitos', 'ferrovias', 'fusos'],
   paises: ['maior', 'maiorArea', 'maisAoNorte', 'continentePais', 'ordem', 'governo', 'anoCriacao', 'anoIndependencia', 'dominio', 'codigoTelefone', 'codigoIso', 'numVizinhos', 'orgs', 'moedas', 'idiomas', 'idiomaPor', 'idiomaFra', 'idiomaAra', 'idiomaSpa', 'doisIdiomas', 'maisDeTresIdiomas', 'religiao'],
   cultura: ['pontos', 'pontosFamosos', 'sitiosPatrimonio', 'pratoTipico', 'animalSimbolo', 'esportes', 'instrumentos', 'dancas'],
   historico: ['moedaAntiga', 'nomesAntigos', 'mudouNome', 'fronteirasMudaram', 'extintos'],

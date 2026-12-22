@@ -1157,3 +1157,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/build-religiao-majoritaria.mjs`, `src/data/religiaoMajoritaria.json`, `src/extras/religiao.test.ts`, `DATA_SOURCES.md`.
 - **Verificação:** o script foi rodado de novo, e os países que já existiam e ficaram não mudaram. Um teste novo confere que todo país do jogo está na lista, menos os 9. Joguei no navegador uma rodada de religião e uma de cada quiz de vulcões, que não tinham sido abertos na rodada 131. Todas as etapas do `npm run check` passaram (332 testes).
 - **Commit:** "Países que faltavam no quiz de religião".
+
+### Rodada 133 — Principais cordilheiras e Cordilheiras (todas)
+- **O que mudou:** o quiz "Montanhas" agora se chama "Principais cordilheiras", e "Cordilheiras" virou "Cordilheiras (todas)". Os dois ficam lado a lado no menu. A mudança vale nos 19 idiomas.
+- **Por quê:** as 71 "Montanhas" estão todas entre as 222 "Cordilheiras", e as perguntas são praticamente iguais. Pelos nomes, não dava para saber a diferença. Mantive os dois, porque um serve para começar e o outro é a lista completa. Os recordes salvos continuam valendo.
+- **O que mais foi conferido:** contei os países em todos os arquivos de dados, atrás do defeito dos vulcões e da religião. Não achei outro código antigo de país, e os países que faltam em algum quiz têm motivo conhecido.
+- **Arquivos:** `src/i18n/*.ts` (19 idiomas), `src/extras/Extras.tsx`.
+- **Verificação:** o menu e o quiz "Principais cordilheiras" foram abertos no navegador em 360 px, em português. Todas as etapas do `npm run check` passaram (332 testes). Os nomes nos outros idiomas não foram vistos na tela e pedem revisão de falantes nativos.
+- **Commit:** "Principais cordilheiras e Cordilheiras (todas)".
