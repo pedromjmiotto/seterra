@@ -933,3 +933,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/extras/Extras.tsx`.
 - **Verificação:** no navegador, em 375x812, joguei as 10 rodadas errando 3 de propósito: o resultado foi "7 de 10", e a partida nova começou do zero. Vi também as notas de disputa depois do botão, que tinha faltado ver na rodada 107. Todas as etapas do `npm run check` passaram (314 testes).
 - **Commit:** "Placar da Ordem por população conta rodadas".
+
+### Rodada 109 — População dos países atualizada
+- **O que mudou:**
+  - A população de 195 países agora vem do Banco Mundial, toda de 2025. Vaticano, Taiwan e Saara Ocidental não estão nessa fonte e continuam com a Wikidata.
+  - A tela Sobre credita o Banco Mundial (CC BY 4.0).
+- **Por quê:** os números da Wikidata misturavam anos. A Somália aparecia com 11 milhões (são 19,7), e a Índia, com menos gente que a China. Comparando com 2024, 36 países estavam pelo menos 10% fora. A troca muda a ordem em 260 pares de países, o que afeta as respostas certas de "Ordem por população" e "O que é maior".
+- **Arquivos:** `scripts/dados/build-fichas.mjs`, `data/fontes/banco-mundial-populacao.json` (novo), `src/data/fichasPaises.json`, `src/components/Sobre.tsx`, `DATA_SOURCES.md`.
+- **Verificação:** comparei a ficha antes e depois: só a população mudou, e nenhum país ficou sem número. Todas as etapas do `npm run check` passaram (314 testes). Não abri os quizzes nem a tela Sobre no navegador.
+- **Commit:** "População dos países do Banco Mundial (2025)".

@@ -13,6 +13,7 @@ export function Sobre({ onVoltar }: { onVoltar: () => void }) {
     ['mledoze/countries', t.paises, 'ODbL'],
     ['lukes/ISO-3166 (UN M49)', t.regioes, t.semLicenca],
     ['Wikidata', t.nomes, 'CC0'],
+    ['World Bank (2025)', TEXTOS.populacao, 'CC BY 4.0'],
     ['flag-icons', t.bandeiras, 'MIT'],
     ['i18n-iso-countries', t.nomes, 'MIT'],
     ['Fraunces, Atkinson Hyperlegible', t.letras, 'SIL OFL 1.1'],
