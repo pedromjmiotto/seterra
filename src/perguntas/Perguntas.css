@@ -100,3 +100,13 @@
 .perg [tabindex='-1']:focus-visible {
   outline: none;
 }
+
+/* Quiz de membros e vizinhos: mapa de continente alto, para os países pequenos caberem no dedo. */
+.membros-mapa {
+  width: 100%;
+}
+.membros-mapa.continente .geomap,
+.membros-mapa.continente .geomap-svg {
+  width: 100%;
+  height: 55vh;
+}

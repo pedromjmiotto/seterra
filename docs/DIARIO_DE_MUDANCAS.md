@@ -1014,3 +1014,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/extras/Extras.tsx`, `src/extras/rodadas.test.ts`.
 - **Verificação:** montei no navegador todos os quizzes de "Mais quizzes" nos 19 idiomas, menos os de tela própria (mapas, rota e ordem) e "Nomear no mapa". Não achei nome vazio, opção repetida nem pergunta sem resposta certa. Vi o quiz de ilhas gregas na tela de celular. Teste novo exige quatro opções nos 12 quizzes de lugar. Todas as etapas do `npm run check` passaram (323 testes).
 - **Commit:** "Ilhas gregas com quatro opções".
+
+### Rodada 119 — Mapa maior nos quizzes de membros e vizinhos
+- **O que mudou:** nos quizzes "Membros da União Europeia", "Membros do Mercosul" e "Países com fronteira com…", o mapa ocupa 55% da altura da tela. No celular, os países abrem com mais que o dobro do tamanho. Os botões de zoom ficam dentro do mapa.
+- **Por quê:** o mapa era uma faixa baixa e deixava metade da tela vazia. Países como Luxemburgo ficavam pequenos demais para o dedo.
+- **O que não mudei:** o enquadramento, que continua indo até o polo, como você pediu para os mapas de continente. O mapa da OPEP, que mostra o mundo inteiro, continua igual.
+- **Arquivos:** `src/extras/Extras.tsx`, `src/perguntas/Perguntas.css`.
+- **Verificação:** no navegador, em tamanho de celular, vi os mapas da Alemanha, da União Europeia, do Brasil e da Rússia; acertei a França e errei a Espanha no da Alemanha, e os dois marcaram certo. Vi também o da Alemanha em tela de computador. Todas as etapas do `npm run check` passaram (323 testes). Não testei num celular de verdade.
+- **Commit:** "Mapa maior nos quizzes de membros e vizinhos".

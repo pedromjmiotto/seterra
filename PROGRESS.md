@@ -545,3 +545,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Idiomas da ficha de estudo com nome traduzido em arquivo (CLDR e Wikidata), sem depender do navegador.
 - Quizzes de moedas e idiomas com nomes em arquivo: voltaram a funcionar em azerbaijano e uzbeque, e não saem mais em português em hauçá e iorubá.
 - Quiz de ilhas gregas consertado (só mostrava a resposta certa) e lugares minúsculos com círculo vermelho no mapa.
+- Quizzes de membros (UE, Mercosul) e de vizinhos no mapa com mapa mais alto: no celular, os países abrem com mais que o dobro do tamanho.

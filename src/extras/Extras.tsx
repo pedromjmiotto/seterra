@@ -651,7 +651,9 @@ function Membros({ titulo, certos, formas }: { titulo: string; certos: string[];
           <button type="button" onClick={() => { setAchados([]); setTentativas(0); setUltimo(null) }}>{TEXTOS.jogarDeNovoPerguntas}</button>
         </>
       )}
-      <GeoMap {...mapa} estados={estados} onClique={clicar} />
+      <div className={`membros-mapa ${mapa.enquadramento}`}>
+        <GeoMap {...mapa} telaCheia={mapa.enquadramento === 'continente'} estados={estados} onClique={clicar} />
+      </div>
       {ultimo && <NotasDisputa paises={[ultimo]} />}
     </section>
   )
