@@ -91,13 +91,16 @@ const ESTADOS = BANDEIRAS_ESTADOS as Record<string, { pt: string; en: string; es
 type TipoEscolha = Exclude<Tipo, (typeof PROPRIOS)[number]> | 'bandeirasEstados'
 const pais = (a: string): Opcao => ({ id: a, rotulo: nome(a) })
 
-// Moedas e idiomas de cada país (códigos da fonte), com o nome no idioma do app (CLDR).
+// Moedas e idiomas oficiais confirmados de cada país, com o nome no idioma do app (CLDR).
 function codigosDe(campo: 'currencies' | 'languages'): Map<string, Opcao[]> {
   const nomes = new Intl.DisplayNames(IDIOMA, { type: campo === 'currencies' ? 'currency' : 'language', fallback: 'none' })
+  const lista = campo === 'languages'
+    ? IDIOMAS_PAISES.map((p) => ({ cca2: p.cca2, codigos: p.idiomas }))
+    : (PAISES_FONTE as unknown as { cca2: string; currencies: object }[]).map((p) => ({ cca2: p.cca2, codigos: Object.keys(p.currencies) }))
   return new Map(
-    (PAISES_FONTE as unknown as { cca2: string; currencies: object; languages: object }[])
+    lista
       .filter((p) => POR_CODIGO.has(p.cca2))
-      .map((p) => [p.cca2, Object.keys(p[campo] ?? {}).flatMap((c) => {
+      .map((p) => [p.cca2, p.codigos.flatMap((c) => {
         let rotulo: string | undefined
         try {
           rotulo = nomes.of(c)
@@ -159,10 +162,10 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
     const porPais = codigosDe(tipo === 'moedas' ? 'currencies' : 'languages')
     // "Peso chileno" para o Chile não é pergunta: só entra moeda ou idioma que não traz o nome do país.
     // País com mais de uma moeda fica fora: a secundária viraria resposta (rand para Essuatíni).
-    // Idioma só vale como resposta se as duas fontes confirmam; o duvidoso também não entra como opção errada.
-    const linguas = new Map(IDIOMAS_PAISES.map((p) => [p.cca2, p]))
+    // Idioma que só uma fonte traz não entra como opção errada.
+    const duvida = new Map(IDIOMAS_PAISES.map((p) => [p.cca2, p.duvida]))
     const semDica = (a: string, o: Opcao[]) => {
-      const livres = o.filter((x) => !entregaPais(x.rotulo, a) && (tipo === 'moedas' || linguas.get(a)!.idiomas.includes(x.id)))
+      const livres = o.filter((x) => !entregaPais(x.rotulo, a))
       return tipo === 'moedas' && o.length > 1 ? [] : livres
     }
     // Opções erradas: só o que é resposta de algum país, para a certa (Euro) não ser a única sem gentílico.
@@ -171,7 +174,7 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
       .slice(0, RODADA)
       .map(([a, certas]) => {
         const certa = embaralhar(semDica(a, certas))[0]
-        return { texto: tipo === 'moedas' ? T.qualMoeda(nome(a)) : T.qualIdioma(nome(a)), sobre: [a], opcoes: quatro(certa, tipo === 'moedas' ? todas : todas.filter((o) => !linguas.get(a)!.duvida.includes(o.id)), certas), certo: certa.id }
+        return { texto: tipo === 'moedas' ? T.qualMoeda(nome(a)) : T.qualIdioma(nome(a)), sobre: [a], opcoes: quatro(certa, tipo === 'moedas' ? todas : todas.filter((o) => !duvida.get(a)!.includes(o.id)), certas), certo: certa.id }
       })
   }
   // Dados de quizPaises.json (Wikidata CC0 e countries.json). Forma de governo, ano de criação, organizações e sem saída para o mar.

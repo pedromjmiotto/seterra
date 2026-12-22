@@ -980,3 +980,13 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/baixar-idiomas-oficiais.mjs` (novo), `scripts/dados/build-paises-idiomas.mjs`, `data/fontes/wikidata-idiomas-oficiais.json` (novo), `src/data/paisesIdiomas.json`, `src/extras/Extras.tsx`, `src/extras/lugares.test.ts`, `DATA_SOURCES.md`.
 - **Verificação:** teste novo joga 30 rodadas de seis desses quizzes e confere que nenhuma pergunta usa idioma duvidoso. Todas as etapas do `npm run check` passaram (318 testes). Não abri os quizzes no navegador. A ficha de estudo ainda mostra a lista antiga de idiomas.
 - **Commit:** "Idiomas oficiais confirmados por duas fontes".
+
+### Rodada 115 — Alemão da Áustria e da Suíça
+- **O que mudou:**
+  - A ficha de estudo da Áustria mostra "alemão", e não mais "Austro-Bavarian German", em inglês. A da Suíça mostra "alemão", e não mais "alemão (Suíça)".
+  - Nos quizzes de idioma, o alemão volta a valer para Áustria e Suíça. O grego fica confirmado para a Grécia, e o comoriano, para Comores.
+- **Por quê:** a fonte registra o alemão desses dois países como dialeto, e a Wikidata não traz código para o grego e o comoriano. Na rodada 114, isso fez parecer que as fontes discordavam.
+- **O que não mudei:** a ficha tem o título "Idiomas", não "Idiomas oficiais". Por isso ela continua com a lista completa, como o francês no Mali e o lingala no Congo.
+- **Arquivos:** `scripts/dados/build-paises-idiomas.mjs`, `scripts/dados/build-fichas.mjs`, `src/data/paisesIdiomas.json`, `src/data/fichasPaises.json`, `src/extras/Extras.tsx`, `src/extras/lugares.test.ts`, `DATA_SOURCES.md`.
+- **Verificação:** na ficha, só Áustria e Suíça mudaram, e vi as duas no navegador. Todas as etapas do `npm run check` passaram (318 testes). Alguns idiomas raros ainda aparecem em inglês na ficha, como "Belizean Creole".
+- **Commit:** "Alemão da Áustria e da Suíça".

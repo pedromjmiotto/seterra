@@ -64,6 +64,8 @@ describe('fronteiras e idiomas (countries.json)', () => {
     // Mali, Burkina Faso e Níger tiraram o francês da lista de oficiais; countries.json ainda o traz.
     for (const a of ['ML', 'BF', 'NE']) expect(de(a).duvida).toContain('fra')
     expect(de('SG').idiomas).toContain('zho')
+    for (const a of ['AT', 'CH']) expect(de(a).idiomas).toContain('deu')
+    expect(de('GR').idiomas).toEqual(['ell'])
     for (const p of IDIOMAS_PAISES) expect(p.duvida.filter((c) => p.idiomas.includes(c)), p.cca2).toEqual([])
     for (const tipo of ['idiomaPor', 'idiomaFra', 'idiomaAra', 'idiomaSpa', 'doisIdiomas', 'maisDeTresIdiomas'] as const) {
       const codigo = { idiomaPor: 'por', idiomaFra: 'fra', idiomaAra: 'ara', idiomaSpa: 'spa', doisIdiomas: '', maisDeTresIdiomas: '' }[tipo]

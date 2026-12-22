@@ -48,7 +48,8 @@ for (const a2 of nossos) {
   saida[a2] = {
     area: p.area > 0 ? p.area : null,
     populacao: bm[a2] ?? wd.populacao[a2] ?? null,
-    idiomas: Object.entries(p.languages ?? {}),
+    // Alemão da Áustria (bar) e da Suíça (gsw) vem como dialeto na fonte; o oficial é o alemão (Wikidata, P37).
+    idiomas: Object.entries(p.languages ?? {}).map(([c, n]) => (['bar', 'gsw'].includes(c) ? ['deu', 'German'] : [c, n])),
     vizinhos: (p.borders ?? []).filter((c) => reciproca(p, c)).map((c) => porAlpha3.get(c)).filter((c) => nossos.includes(c)),
     ...(wd.pontoMaisAlto[a2] ? { pontoMaisAlto: wd.pontoMaisAlto[a2] } : {}),
   }

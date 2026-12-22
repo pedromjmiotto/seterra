@@ -8,9 +8,15 @@ const reciproca = (p, c) => paises.find((x) => x.cca3 === c)?.borders?.includes(
 const wikidata = JSON.parse(readFileSync('data/fontes/wikidata-idiomas-oficiais.json', 'utf8')).registros
 // O mandarim (cmn) faz parte do chinês (zho), código que o countries.json usa.
 const codigosDe = (r) => (r.codigos.includes('cmn') ? [...r.codigos, 'zho'] : r.codigos)
+// countries.json registra o alemão da Áustria (bar) e da Suíça (gsw) como dialeto; o oficial na Wikidata é o alemão (deu).
+const ALEMAO = ['bar', 'gsw']
 const idiomasDe = (p) => {
-  const fonte = Object.keys(p.languages ?? {})
-  const wd = wikidata.filter((r) => r.iso === p.cca2).map(codigosDe)
+  const fonte = Object.keys(p.languages ?? {}).map((c) => (ALEMAO.includes(c) ? 'deu' : c))
+  const wd = wikidata.filter((r) => r.iso === p.cca2).map((r) => {
+    // Item sem código ISO (grego, comoriano): casa pelo nome em inglês.
+    const porNome = Object.entries(p.languages ?? {}).filter(([, n]) => n === r.nome).map(([c]) => c)
+    return [...codigosDe(r), ...porNome]
+  })
   const idiomas = fonte.filter((c) => wd.some((r) => r.includes(c)))
   const soWikidata = wd.filter((r) => !r.some((c) => fonte.includes(c))).map((r) => r.find((c) => c.length === 3) ?? '?')
   return { idiomas, duvida: [...fonte.filter((c) => !idiomas.includes(c)), ...soWikidata] }
