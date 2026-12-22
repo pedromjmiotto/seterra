@@ -11,6 +11,7 @@ import FICHAS from '../data/fichasPaises.json'
 import FISICA from '../data/fisica.json'
 import PONTOS from '../data/pontos.json'
 import RIOS from '../data/rios.json'
+import NOMES_LUGARES from '../data/nomesLugares.json'
 import LUGARES_NE from '../data/lugares.json'
 import ILHAS_GREGAS from '../data/ilhasGregas.json'
 import VULCOES from '../data/vulcoes.json'
@@ -107,8 +108,11 @@ function quatro(certa: Opcao, todas: Opcao[], tambemCertas: Opcao[] = []): Opcao
 // Opções de ano em ordem cronológica, mais fáceis de comparar do que embaralhadas.
 const emOrdemDeAno = (o: Opcao[]) => [...o].sort((x, y) => Number(x.id) - Number(y.id))
 
+// Rios e pontos turísticos: nomes nos outros idiomas (Wikidata), pelo código do lugar.
+const comNomes = <X extends { id: string }>(lista: X[]) => lista.map((x) => ({ ...x, ...(NOMES_LUGARES as Record<string, object>)[x.id] }))
+
 // Lugares com forma no mapa: rios e relevo do projeto, e lagos, ilhas etc. do Natural Earth.
-const LUGARES = { rios: RIOS, montanhas: FISICA.montanhas, desertos: FISICA.desertos, mares: FISICA.mares, ...LUGARES_NE, ilhasGregas: ILHAS_GREGAS } as unknown as Record<string, { id: string; pt: string; en: string; es: string; geometry: Item['geometry'] }[]>
+const LUGARES = { rios: comNomes(RIOS), montanhas: FISICA.montanhas, desertos: FISICA.desertos, mares: FISICA.mares, ...LUGARES_NE, ilhasGregas: ILHAS_GREGAS } as unknown as Record<string, { id: string; pt: string; en: string; es: string; geometry: Item['geometry'] }[]>
 
 // Jerusalém é disputada: um lugar de um dos dois nunca traz o outro como opção errada.
 const JERUSALEM = ['IL', 'PS']
@@ -353,7 +357,9 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
       })
   }
   if (tipo === 'pontos') {
-    const validos = PONTOS.filter((p) => POR_CODIGO.has(p.pais))
+    // Ponto com o nome do país ("Grande Zimbabwe") entregaria a resposta.
+    const entrega = (lugar: string, pais: string) => ` ${normalizar(lugar)} `.includes(` ${normalizar(pais)} `)
+    const validos = comNomes(PONTOS).filter((p) => POR_CODIGO.has(p.pais) && !entrega(p.pt, POR_CODIGO.get(p.pais)!.nome) && !entrega(p.en, nomeDoPais(p.pais, '', 'en')))
     return embaralhar(validos)
       .slice(0, RODADA)
       .map((p) => ({ texto: T.ondeFica(textoDeItem(p)), opcoes: quatro(pais(p.pais), doContinente(POR_CODIGO.get(p.pais)!.continente).map(pais), JERUSALEM.includes(p.pais) ? JERUSALEM.map(pais) : []), certo: p.pais }))

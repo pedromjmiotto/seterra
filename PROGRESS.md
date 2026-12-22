@@ -494,3 +494,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Montanhas, desertos e mares com nome em 11 idiomas; quiz de mares só com mares e oceanos. Corrigido o indonésio, que mostrava códigos ("Q200952") em 12 quizzes.
 - Nomes de países traduzidos em todos os 19 idiomas (CLDR). Antes, 16 idiomas mostravam os países em inglês no app inteiro.
 - Modo digitar: aceita outros nomes de países nos 16 idiomas novos e a letra simples no lugar da especial ("Bialorus" para "Białoruś").
+- Rios e pontos turísticos com nome no idioma do app (Wikidata, CC0). Pontos que traziam o nome do país na pergunta saíram do quiz.

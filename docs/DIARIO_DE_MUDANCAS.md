@@ -564,3 +564,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/game/normalizar.ts`, `src/data/nomesAceitos.json`, `src/data/nomesAceitos.test.ts` (novos), `src/game/typeMode.ts`, `src/data/aliases.ts`, `scripts/dados/build-nomes-paises.mjs`, `DATA_SOURCES.md`, `PROGRESS.md`.
 - **Verificação:** todas as etapas do `npm run check` passaram (52 arquivos, 286 testes). Não vi na tela; os testes usam as mesmas funções do jogo.
 - **Commit:** "Digitar: outros nomes e letras simples em todos os idiomas".
+
+### Rodada 70 — Rios e pontos turísticos no idioma do app
+- **O problema:** rios e pontos turísticos só tinham nome em português, inglês e espanhol. Nos outros 16 idiomas apareciam em inglês.
+- **O que mudou:** os 230 lugares usam agora o nome do Wikidata em cada idioma ("Donau", "Freiheitsstatue").
+- **Limite:** onde o Wikidata não tem o nome, aparece em inglês. Isso vale para todos em filipino e para muitos em iorubá, hauçá, suaíli e uzbeque.
+- **Respostas entregues:** alguns pontos tinham o nome do país na pergunta, como "Grande Zimbabwe" e "Ilha de Moçambique". Saíram do quiz.
+- **Arquivos:** `scripts/dados/build-nomes-lugares.mjs`, `src/data/nomesLugares.json`, `data/fontes/wikidata-lote3/nomes-lugares.json`, `src/extras/nomesLugares.test.ts` (novos), `src/extras/Extras.tsx`, `DATA_SOURCES.md`, `PROGRESS.md`.
+- **Verificação:** todas as etapas do `npm run check` passaram (53 arquivos, 289 testes). Vi os dois quizzes na tela em alemão.
+- **Commit:** "Rios e pontos turísticos no idioma do app".

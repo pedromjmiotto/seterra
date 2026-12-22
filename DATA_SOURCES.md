@@ -385,3 +385,5 @@ data/fontes/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR de n
 
 - **Outros nomes aceitos no modo digitar (2026-12-22):** `src/data/nomesAceitos.json`, gerado por `scripts/dados/build-nomes-paises.mjs`, para os 16 idiomas que não são pt, en nem es. Fontes: i18n-iso-countries 7.14.0 (MIT) e as partes dos nomes do CLDR 48.0 que têm parênteses ou vírgula. Só servem para aceitar a resposta; nunca aparecem na tela. Nome que serve a dois países fica de fora, e "Congo" sozinho também.
 - ⚠ Revisar: o pacote tem alguns nomes estranhos em hauçá e suaíli, que passam a ser aceitos como resposta (em hauçá, "Yamal" para Iêmen).
+
+- **Nomes de rios e pontos turísticos nos outros 16 idiomas (2026-12-22):** `src/data/nomesLugares.json`, gerado por `scripts/dados/build-nomes-lugares.mjs`. Fonte: rótulos do Wikidata (CC0), pelo código de cada lugar. Bruto em `data/fontes/wikidata-lote3/nomes-lugares.json`, consultado em 2026-12-22. São 230 lugares; onde falta o nome no idioma, aparece em inglês (todos em filipino, muitos em iorubá, hauçá, suaíli e uzbeque). A única mudança nos rótulos é a primeira letra maiúscula.
