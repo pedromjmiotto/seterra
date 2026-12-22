@@ -379,3 +379,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** só `docs/DIARIO_DE_MUDANCAS.md`.
 - **Verificação:** conferência visual; sem mudança de código.
 - **Commit:** "Diário: conferências da rodada 48".
+
+### Rodada 49 — Quiz novo: continente do país
+- **O que mudou:** novo quiz "Continente do país" (Mais quizzes > Países e governo): "Em que continente fica Nauru?" com os cinco continentes como opções, sempre na mesma ordem do app (Américas, Europa, África, Ásia, Oceania). Usa a classificação que o projeto já tem em `paises.ts` e os nomes de continente já traduzidos em `regioes`; nenhum dado novo.
+- **Por quê:** é um quiz de entrada, fácil para quem está começando, e custa pouco: sem fonte nova. Passa de 66 para 67 tipos.
+- **Textos:** título e pergunta nos 19 idiomas, escritos por mim; precisam de revisão nativa (sobretudo iorubá, hauçá e suaíli).
+- **Arquivos:** `src/extras/Extras.tsx`, `src/i18n/*.ts` (19), `DATA_SOURCES.md`, `PROGRESS.md`.
+- **Verificação:** `npm run check` passou (46 arquivos, 258 testes). Vi 6 perguntas montadas, todas certas. Não vi na tela.
+- **Commit:** "Novo quiz: continente do país".

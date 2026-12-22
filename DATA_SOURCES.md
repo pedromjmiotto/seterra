@@ -359,3 +359,5 @@ data/fontes/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR de n
 - **Quiz "Qual tem maior área" (2026-12-22):** usa o campo `area` (km²) de `src/data/fontes/countries.json` (mledoze/countries, ODbL 1.0, já registrado). Só pares do mesmo continente com pelo menos 10% de diferença. Nenhum dado de memória.
 
 - **Quiz "Qual fica mais ao norte" (2026-12-22):** usa a latitude (`latlng[0]`) de `src/data/fontes/countries.json` (mledoze/countries, ODbL 1.0, já registrado). Só pares do mesmo continente com pelo menos 5° de diferença. Nenhum dado de memória.
+
+- **Quiz "Continente do país" (2026-12-22):** usa a classificação por continente que o projeto já tem em `src/data/paises.ts` (derivada de `m49-iso.csv`, já registrado). Nomes dos continentes vêm do dicionário `regioes` de cada idioma. Nenhum dado novo nem de memória.
