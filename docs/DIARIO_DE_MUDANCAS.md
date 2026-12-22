@@ -1125,3 +1125,13 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/index.css`, 14 arquivos de idioma em `src/i18n/`, `src/i18n/plurais.test.ts`.
 - **Verificação:** medi a largura de telas do Começar, do Modo treino e do Modo estudo em 320 e 360 px, e nenhuma desliza para o lado. Dos "Mais quizzes", medi os 14 primeiros. Um teste novo confere os plurais em português, tcheco, polonês e romeno. Todas as etapas do `npm run check` passaram (328 testes). Os textos novos não foram vistos na tela, e as formas em outros idiomas pedem revisão de falantes nativos.
 - **Commit:** "Plurais e telas muito estreitas".
+
+### Rodada 130 — Ilhas da Indonésia e nomes de vulcões
+- **O que mudou:**
+  - O quiz "Ilhas da Indonésia" perguntava também por 9 ilhas das Filipinas, como Lução, Mindanau e Palawan. Elas saíram, e ficaram 21.
+  - 86 vulcões perderam o "Mount" ou o "Volcano" do nome: "o vulcão Sangay volcano" virou "o vulcão Sangay".
+- **Por quê:** a fonte põe as ilhas dos dois países na mesma região, o "arquipélago malaio", e o jogo tratava todas como da Indonésia.
+- **O que ficou de fora:** alguns nomes de vulcões ainda são técnicos demais, como "Mariana Back-Arc Segment at 15.5°N". E todas as 71 montanhas do quiz "Montanhas" vêm do mesmo grupo da fonte usado em "Cordilheiras".
+- **Arquivos:** `scripts/dados/build-lugares.mjs`, `scripts/dados/build-vulcoes.mjs`, `src/data/lugares.json`, `src/data/vulcoes.json`, `src/extras/rodadas.test.ts`, `DATA_SOURCES.md`.
+- **Verificação:** abri em tamanho de celular os 55 quizzes de "Mais quizzes" que faltava medir; nenhum desliza para o lado nem corta texto. Joguei uma rodada de vulcões e uma de ilhas da Indonésia. O script de lugares foi rodado e só mudou as ilhas da Indonésia. O de vulcões não pôde ser rodado, porque a entrada dele não está no projeto, então apliquei a mesma regra direto no arquivo. Dois testes novos. Todas as etapas do `npm run check` passaram (330 testes).
+- **Commit:** "Ilhas da Indonésia e nomes de vulcões".

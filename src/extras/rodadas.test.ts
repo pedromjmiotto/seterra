@@ -1,3 +1,4 @@
+import LUGARES from '../data/lugares.json'
 import { describe, expect, it } from 'vitest'
 import QUIZ_PAISES from '../data/quizPaises.json'
 import LOTE3 from '../data/lote3.json'
@@ -35,6 +36,17 @@ describe('quizzes de lugar', () => {
   it('toda pergunta tem 4 opções (as ilhas gregas chegaram a ter só a certa)', () => {
     for (const tipo of ['rios', 'montanhas', 'desertos', 'mares', 'lagos', 'cordilheiras', 'penisulas', 'golfos', 'ilhasCaribe', 'ilhasPacifico', 'ilhasIndonesia', 'ilhasGregas'] as const)
       for (let i = 0; i < 3; i++) for (const p of montar(tipo, new Map())) expect(p.opcoes, `${tipo} ${p.certo}`).toHaveLength(4)
+  })
+})
+
+describe('ilhas da Indonésia e vulcões', () => {
+  it('sem ilhas das Filipinas, que a fonte põe no mesmo arquipélago', () => {
+    const ilhas = LUGARES.ilhasIndonesia.map((x) => x.en)
+    expect(ilhas).toEqual(expect.arrayContaining(['Java', 'Sumatra', 'Borneo', 'Timor']))
+    for (const fora of ['Luzon', 'Mindanao', 'Palawan', 'Samar', 'Negros', 'Panay', 'Mindoro', 'Leyte', 'Bohol']) expect(ilhas).not.toContain(fora)
+  })
+  it('nome do vulcão não repete "vulcão" em inglês', () => {
+    expect(VULCOES.filter((v) => /^Mount | volcano$/i.test(v.nome))).toEqual([])
   })
 })
 

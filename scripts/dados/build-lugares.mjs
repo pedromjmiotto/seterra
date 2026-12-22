@@ -1,7 +1,7 @@
 // Lugares do quiz de mapa (lagos, cordilheiras, penínsulas, golfos e baías, ilhas por região).
 // Fonte: Natural Earth (10m regions, 10m lakes, 50m marine), v5.1.2, domínio público. Gera src/data/lugares.json e src/data/fisica.json.
 import { readFileSync, writeFileSync } from 'node:fs'
-import { geoArea } from 'd3-geo'
+import { geoArea, geoContains } from 'd3-geo'
 
 const ler = (f) => JSON.parse(readFileSync(`data/fontes/${f}.geojson`, 'utf8')).features
 const regioes = ler('ne_10m_geography_regions_polys')
@@ -22,6 +22,10 @@ const nomes = (p, base) => {
 const item = (id, f, base) => ({ id, ...nomes(f.properties, base), geometry: arredonda(f.geometry) })
 const ilhas = (sub) => regioes.filter((f) => /Island/.test(reg(f)) && reg(f) !== 'Island group' && sub.test(f.properties.SUBREGION ?? ''))
 
+// A fonte chama de "arquipélago malaio" as ilhas da Indonésia e as das Filipinas: ficam as que têm terra da Indonésia.
+const indonesia = ler('ne_10m_admin_0_countries').find((f) => f.properties.ADM0_A3 === 'IDN')
+const daIndonesia = (x) => x.geometry.coordinates.flat(x.geometry.type === 'MultiPolygon' ? 2 : 1).some((p) => geoContains(indonesia, p))
+
 // Só os lagos mais conhecidos (scalerank até 4 na fonte), uma vez cada. Baías, canais e rios que a fonte põe junto dos lagos ficam de fora.
 // Lake Pskov também: a fonte o chama de "Lago Peipus" em português, nome do lago vizinho.
 const vistos = new Set()
@@ -40,7 +44,7 @@ const saida = {
   golfos: marinhas.filter((f) => /^(gulf|bay)$/.test(f.properties.featurecla)).map((f, i) => item(`gol-${i}`, f, f.properties.name)),
   ilhasCaribe: ilhas(/^West Indies$/).map((f, i) => item(`car-${i}`, f, f.properties.NAME)),
   ilhasPacifico: ilhas(/Polynesia|Micronesia/).map((f, i) => item(`pac-${i}`, f, f.properties.NAME)),
-  ilhasIndonesia: ilhas(/Malay Archipelago/).map((f, i) => item(`ind-${i}`, f, f.properties.NAME)),
+  ilhasIndonesia: ilhas(/Malay Archipelago/).map((f, i) => item(`ind-${i}`, f, f.properties.NAME)).filter(daIndonesia),
 }
 for (const [k, v] of Object.entries(saida)) {
   // Polígono sem área ou feature sem nome não entra.

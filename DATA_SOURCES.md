@@ -257,7 +257,7 @@ data/fontes/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR de n
 ## Vulcões com erupções desde 1900 (2026-12-14)
 - `src/data/vulcoes.json` (gerado por `scripts/dados/build-vulcoes.mjs`) a partir de `volcanoes_erupted_since_1900.csv` do projeto Live Atlas (github.com/liveatlasearth/most-active-volcanoes-since-1900), licença CC BY 4.0. Os dados são do Smithsonian Global Volcanism Program (GVP), que pede citação: Global Volcanism Program, Volcanoes of the World (v. 5.4.x), Smithsonian. Crédito a incluir na tela Sobre.
 - "Ativo" = última erupção (campo `last_eruption_year`) em 2025 ou depois. 471 vulcões com país; 63 ativos. 4 vulcões sem país reconhecido ficaram de fora (Heard, Undersea Features, Geórgia do Sul, Santa Helena).
-- Nomes dos vulcões: em inglês (nome próprio), igual nos três idiomas.
+- Nomes dos vulcões: em inglês (nome próprio), igual nos três idiomas. Sem o "Mount" e o "Volcano" do nome (2026-12-22), porque a pergunta já diz "o vulcão". O arquivo foi ajustado direto, com a mesma regra do script, porque a entrada `v.csv` não está no projeto.
 - País por nome em inglês (Intl.DisplayNames), com 4 ajustes manuais (EUA, China, RD Congo, São Vicente e Granadinas).
 
 ## Dados de países dos quizzes 224 a 231 (2026-12-14)
@@ -422,3 +422,4 @@ data/fontes/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR de n
 - Wikidata (CC0), rótulo pt-br onde ele difere do pt: New Hampshire, Nova Jérsei e Oregon (antes "Nova Hampshire", "Nova Jérsia" e "Óregon"); nas regiões da Itália, "Vêneto" (antes "Véneto"). "Luisiana" e "Nova Iorque" ficam: a primeira é também o rótulo pt-br, e Nova Iorque não tem rótulo pt-br próprio.
 - No modo digitar, "Nova York" e "Nova Jersey" vêm dos nomes alternativos em português da Wikidata; o nome em inglês e a forma antiga vêm de `src/data/fontes/us-states-wikidata.json`.
 - Os scripts `build-extras.mjs` e `build-bandeiras-regioes.mjs` foram ajustados para gerar os mesmos nomes, mas não foram executados de novo.
+- **Ilhas da Indonésia (2026-12-22):** o Natural Earth põe as ilhas da Indonésia e das Filipinas na mesma região ("Malay Archipelago"). O script agora só guarda as ilhas com terra da Indonésia (`ne_10m_admin_0_countries`): 21 das 30.

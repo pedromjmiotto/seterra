@@ -556,3 +556,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Pesquisa acha o país pelo nome de um estado ("Califórnia", "Baviera"). Países de uma região só saíram dos quizzes de estados da Pesquisa.
 - Conquistas "Explorador" e "Colecionador" contam cada quiz de país como um quiz diferente. Singular e plural de "partida" corrigidos nas Estatísticas.
 - Singular e plural certos nos textos com números, e tela inicial e abas ajustadas para celulares muito estreitos (320 px).
+- Quiz "Ilhas da Indonésia" sem as 9 ilhas das Filipinas. Nomes de vulcões sem "Mount" e "Volcano".
