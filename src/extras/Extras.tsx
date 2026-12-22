@@ -7,6 +7,7 @@ import { GeoMap, type EstadoRegiao } from '../components/GeoMap'
 import BANDEIRAS_ESTADOS from '../data/bandeirasEstados.json'
 import BANDEIRAS_REG from '../data/bandeirasRegioes.json'
 import { NotasDisputa } from '../components/NotasDisputa'
+import { focar } from '../components/focar'
 import { IconeInicio } from '../components/IconesInicio'
 import FICHAS from '../data/fichasPaises.json'
 import FISICA from '../data/fisica.json'
@@ -464,7 +465,7 @@ function Escolhas({ tipo, formas }: { tipo: TipoEscolha; formas: Map<string, Ite
   if (i >= rodada.length)
     return (
       <section className="perg">
-        <h2>{TEXTOS.fimDeJogo}</h2>
+        <h2 key="fim" ref={focar} tabIndex={-1}>{TEXTOS.fimDeJogo}</h2>
         <p>{TEXTOS.resultadoPerguntas(acertos, rodada.length)}</p>
         <button type="button" onClick={() => { setRodada(montar(tipo, formas)); setI(0); setAcertos(0) }}>
           {TEXTOS.jogarDeNovoPerguntas}
@@ -479,7 +480,7 @@ function Escolhas({ tipo, formas }: { tipo: TipoEscolha; formas: Map<string, Ite
         <span>{i + 1}/{rodada.length}</span>
         <span>{TEXTOS.acertos}: {acertos}</span>
       </div>
-      <h2>{p.texto}</h2>
+      <h2 key={i} ref={focar} tabIndex={-1}>{p.texto}</h2>
       {p.marcado && <Localizador alvo={p.marcado} formas={formas} />}
       {p.lugar && <Destaque lugar={p.lugar} formas={formas} />}
       {p.imagem && <img className="perg-bandeira-grande" src={p.imagem} alt="" />}
@@ -499,7 +500,7 @@ function Escolhas({ tipo, formas }: { tipo: TipoEscolha; formas: Map<string, Ite
         <>
           {p.detalhe && <p>{p.detalhe}</p>}
           <NotasDisputa paises={p.sobre ?? [p.certo]} />
-          <button type="button" onClick={() => { setEscolhido(null); setI(i + 1) }}>
+          <button ref={focar} type="button" onClick={() => { setEscolhido(null); setI(i + 1) }}>
             {TEXTOS.proxima}
           </button>
         </>
@@ -575,7 +576,7 @@ function Ordem() {
   if (rodadas.rodada > RODADA)
     return (
       <section className="perg">
-        <h2>{TEXTOS.fimDeJogo}</h2>
+        <h2 key="fim" ref={focar} tabIndex={-1}>{TEXTOS.fimDeJogo}</h2>
         <p>{TEXTOS.resultadoPerguntas(rodadas.acertos, rodadas.tentativas)}</p>
         <button type="button" onClick={() => { setGrupo(sortear()); setFeitos([]); setErro(null); setRodadas({ rodada: 1, acertos: 0, tentativas: 0 }) }}>
           {TEXTOS.jogarDeNovoPerguntas}
@@ -588,7 +589,7 @@ function Ordem() {
         <span>{rodadas.rodada}/{RODADA}</span>
         <span>{TEXTOS.acertos}: {rodadas.acertos}</span>
       </div>
-      <h2>{TEXTOS.extras.ordemInstrucao}</h2>
+      <h2 key={rodadas.rodada} ref={focar} tabIndex={-1}>{TEXTOS.extras.ordemInstrucao}</h2>
       <p>{feitos.map((a, i) => `${i + 1}. ${nome(a)}`).join(' · ')}</p>
       <div className="perg-opcoes">
         {grupo.map((p) => (
@@ -603,7 +604,7 @@ function Ordem() {
           <NotasDisputa paises={grupo.map((p) => p.alpha2)} />
           <p className="perg-msg certo">{TEXTOS.extras.ordemCerta}</p>
           <p>{certa.map((p) => `${nome(p.alpha2)}: ${pop(p.alpha2).toLocaleString(IDIOMA)}`).join(' · ')}</p>
-          <button type="button" onClick={proxima}>{TEXTOS.proxima}</button>
+          <button ref={focar} type="button" onClick={proxima}>{TEXTOS.proxima}</button>
         </>
       )}
     </section>

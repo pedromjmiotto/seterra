@@ -95,3 +95,8 @@
 .perg h2 {
   text-align: center;
 }
+
+/* O enunciado recebe foco só para o teclado e o leitor de tela partirem dele. */
+.perg h2:focus-visible {
+  outline: none;
+}

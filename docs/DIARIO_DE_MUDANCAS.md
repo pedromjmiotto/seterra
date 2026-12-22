@@ -905,3 +905,13 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/index.css`, `src/components/GeoMap.css`.
 - **Verificação:** medi as cores no navegador nas 12 combinações de sistema (claro, escuro), tema (automático, escuro, claro) e contraste (ligado, desligado). O automático ficou igual ao tema correspondente nas bordas e nos textos, e o tema claro não mudou. Todas as etapas do `npm run check` passaram (59 arquivos, 314 testes).
 - **Commit:** "Contraste alto no tema automático".
+
+### Rodada 106 — Quizzes de pergunta só com o teclado
+- **O que mudou:**
+  - Depois de responder, o foco vai para o botão "Próxima". Basta apertar Enter para seguir.
+  - Na pergunta seguinte de escolha, o foco vai para o enunciado, e um Tab chega à primeira opção. Nas de digitar, continua indo para o campo.
+  - No fim do jogo, o foco vai para o título.
+- **Por quê:** ao responder, o botão escolhido era desligado e o foco se perdia. O Enter não fazia nada, e era preciso procurar "Próxima" com Tab a cada pergunta.
+- **Arquivos:** `src/components/focar.ts` (novo), `src/perguntas/Perguntas.tsx`, `src/perguntas/Perguntas.css`, `src/extras/Extras.tsx`, `src/estudo/Estudo.tsx`.
+- **Verificação:** no navegador, joguei Vizinhos com Tab, Enter e Espaço, e Capital → país digitando: acertar com Enter não pula a pergunta. Com o mouse, em 375x812, o contorno de foco não aparece e a tela não rola. Não abri na tela o quiz de ordem por população nem a revisão de cidades do estudo, que receberam a mesma mudança, e não testei com leitor de tela. Todas as etapas do `npm run check` passaram.
+- **Commit:** "Quizzes de pergunta jogáveis pelo teclado".

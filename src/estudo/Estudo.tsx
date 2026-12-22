@@ -1,3 +1,4 @@
+import { focar } from '../components/focar'
 import ILHAS from '../data/ilhasOceania.json'
 import { CabecalhoTela } from '../components/Cabecalho'
 import { VoltarTopo } from '../components/VoltarTopo'
@@ -361,7 +362,7 @@ function RevisaoCidades({ ids, onFim }: { ids: string[]; onFim: () => void }) {
       {acabou && (
         <>
           <p>{concluido(e) ? TEXTOS.certo : `${TEXTOS.errado} ${TEXTOS.resposta(estadoNome)}`}</p>
-          <button type="button" onClick={() => proxima(concluido(e) && !errou)}>
+          <button ref={focar} type="button" onClick={() => proxima(concluido(e) && !errou)}>
             {TEXTOS.proxima}
           </button>
         </>

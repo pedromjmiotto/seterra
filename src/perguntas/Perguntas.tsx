@@ -13,6 +13,7 @@ import { outrosNomesCapitais, nomeDoPais, nomesCapitais } from '../data/nomesPai
 import { aliasesDe } from '../data/aliases'
 import { tocar } from '../game/som'
 import { NotasDisputa } from '../components/NotasDisputa'
+import { focar } from '../components/focar'
 
 const nomeP = (p: Pais) => nomeDoPais(p.alpha2, p.nome)
 import './Perguntas.css'
@@ -44,7 +45,7 @@ function PerguntaEscolha({ p, forma, onResposta, onProxima }: { p: Pergunta & { 
 
   return (
     <div className="perg">
-      <h2>{enunciado(p)}</h2>
+      <h2 ref={focar} tabIndex={-1}>{enunciado(p)}</h2>
       {bandeiraPergunta && <img className="perg-bandeira-grande" src={BANDEIRAS[p.alvo.alpha2]} alt="" />}
       {forma && <Contorno forma={forma} />}
       <div className={p.tipo === 'pais-bandeira' ? 'perg-opcoes perg-opcoes-texto' : 'perg-opcoes'}>
@@ -65,7 +66,7 @@ function PerguntaEscolha({ p, forma, onResposta, onProxima }: { p: Pergunta & { 
         <>
           <p className={`perg-msg ${escolhido === certo ? 'certo' : 'errado'}`}>{escolhido === certo ? `✓ ${TEXTOS.certo}` : `✗ ${TEXTOS.errado} ${TEXTOS.resposta(p.tipo === 'pais-capital' ? nomesCapitais(p.alvo).join(', ') : nomeP(p.alvo))}`}</p>
           <NotasDisputa paises={[certo]} />
-          <button type="button" onClick={onProxima}>
+          <button ref={focar} type="button" onClick={onProxima}>
             {TEXTOS.proxima}
           </button>
         </>
@@ -121,7 +122,7 @@ function PerguntaDigitar({ p, forma, onResposta, onProxima }: { p: Pergunta; for
           <p className={`perg-msg ${concluido(estado) ? 'certo' : 'errado'}`}>{concluido(estado) ? `✓ ${errou ? TEXTOS.certoSemPonto : TEXTOS.certo}` : `✗ ${TEXTOS.errado} ${TEXTOS.resposta(resposta)}`}</p>
           {estado.desistiu && faltantes(estado).length > 0 && <p>{TEXTOS.faltantes}: {resposta}</p>}
           <NotasDisputa paises={[alvo.alpha2]} />
-          <button type="button" onClick={onProxima}>
+          <button ref={focar} type="button" onClick={onProxima}>
             {TEXTOS.proxima}
           </button>
         </>
@@ -175,7 +176,7 @@ export function Perguntas({ onVoltar, rodadaFixa, aoFim, aoResposta, inicio, tip
     return (
       <section className="perg">
         <VoltarTopo onClick={sair} />
-        <h2>{TEXTOS.fimDeJogo}</h2>
+        <h2 ref={focar} tabIndex={-1}>{TEXTOS.fimDeJogo}</h2>
         <p>{TEXTOS.resultadoPerguntas(fase.acertos, fase.rodada.length)}</p>
         <div className="lista-botoes">
           {!rodadaFixa && (

@@ -532,3 +532,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Cores do mapa explicadas: item "Legenda de cores" na Ajuda (19 idiomas) e bolinha com a cor do mapa em cada item com erro no fim do jogo.
 - Tema escuro: resposta certa e errada dos quizzes de pergunta com letra escura sobre o fundo claro (antes, quase ilegível).
 - "Contraste alto" passa a valer também no tema automático com o sistema no escuro.
+- Quizzes de pergunta jogáveis só com o teclado: depois de responder, Enter vai para a próxima, e o foco volta ao enunciado novo.
