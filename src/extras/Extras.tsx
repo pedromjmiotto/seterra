@@ -123,7 +123,8 @@ const emOrdemDeAno = (o: Opcao[]) => [...o].sort((x, y) => Number(x.id) - Number
 const comNomes = <X extends { id: string }>(lista: X[]) => lista.map((x) => ({ ...x, ...(NOMES_LUGARES as Record<string, object>)[x.id] }))
 
 // Lugares com forma no mapa: rios e relevo do projeto, e lagos, ilhas etc. do Natural Earth.
-const LUGARES = { rios: comNomes(RIOS), montanhas: FISICA.montanhas, desertos: FISICA.desertos, mares: FISICA.mares, ...LUGARES_NE, ilhasGregas: ILHAS_GREGAS } as unknown as Record<string, { id: string; pt: string; en: string; es: string; geometry: Item['geometry'] }[]>
+// Fora: as duas ilhotas gregas de nome Strongyli, que ninguém distingue numa lista.
+const LUGARES = { rios: comNomes(RIOS), montanhas: FISICA.montanhas, desertos: FISICA.desertos, mares: FISICA.mares, ...LUGARES_NE, ilhasGregas: ILHAS_GREGAS.filter((x) => x.en !== 'Strongyli') } as unknown as Record<string, { id: string; pt: string; en: string; es: string; geometry: Item['geometry'] }[]>
 
 // Jerusalém é disputada: um lugar de um dos dois nunca traz o outro como opção errada.
 const JERUSALEM = ['IL', 'PS']
@@ -152,7 +153,9 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
   if (tipo in LUGARES) {
     const itens = LUGARES[tipo].map((x) => ({ id: x.id, rotulo: textoDeItem(x), lugar: { type: 'Feature', id: x.id, properties: { name: textoDeItem(x) }, geometry: x.geometry } as unknown as Item }))
     // Lugar vizinho ou contido no certo (Alto Atlas no Atlas) não entra como opção errada.
-    const perto = (a: Item, b: Item) => geoDistance(geoCentroid(a), geoCentroid(b)) < 0.15
+    // As ilhas gregas e do Caribe ficam perto umas das outras, mas não se sobrepõem: ali todas servem.
+    const separadas = tipo === 'ilhasGregas' || tipo === 'ilhasCaribe'
+    const perto = (a: Item, b: Item) => !separadas && geoDistance(geoCentroid(a), geoCentroid(b)) < 0.15
     return embaralhar(itens).slice(0, RODADA).map((x) => ({ texto: T.qualLugar[tipo as keyof typeof T.qualLugar], opcoes: quatro(x, itens, itens.filter((o) => perto(o.lugar, x.lugar))), certo: x.id, lugar: x.lugar }))
   }
   if (tipo === 'moedas' || tipo === 'idiomas') {
@@ -418,11 +421,14 @@ function Destaque({ lugar, formas }: { lugar: Item; formas: Map<string, Item> })
   // Lugar pequeno não pode ampliar até sumir a referência dos países.
   projecao.scale(Math.min(projecao.scale(), 600)).translate([150, 110])
   const caminho = geoPath(projecao)
+  const [[x0, y0], [x1, y1]] = caminho.bounds(lugar)
   return (
     <svg viewBox="0 0 300 220" style={{ width: '100%', maxWidth: 420, background: 'var(--mar)' }} aria-hidden="true">
       {[...formas].map(([id, x]) => (
         <path key={id} d={caminho(x) ?? ''} fill="var(--mapa-contexto)" stroke="#fff" strokeWidth="0.5" />
       ))}
+      {/* Lugar minúsculo (Lipsi, na Grécia) não se vê sozinho: ganha um círculo em volta. */}
+      {Math.max(x1 - x0, y1 - y0) < 8 && <circle cx={(x0 + x1) / 2} cy={(y0 + y1) / 2} r="9" fill="none" stroke="#dc2626" strokeWidth="2" />}
       {/* Rio é linha: sem preenchimento e mais grosso. */}
       <path d={caminho(lugar) ?? ''} fill={lugar.geometry.type === 'MultiLineString' ? 'none' : '#dc2626'} fillOpacity="0.7" stroke="#dc2626" strokeWidth={lugar.geometry.type === 'MultiLineString' ? 2.5 : 1} />
     </svg>

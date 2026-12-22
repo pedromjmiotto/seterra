@@ -1004,3 +1004,13 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/build-nomes-linguas.mjs`, `scripts/dados/build-cartoes-paises.mjs` (comentário), `src/data/nomesMoedas.json` (novo, 73 KB), `src/extras/Extras.tsx`, `src/estudo/Estudo.tsx`, `src/extras/entrega.test.ts`, `DATA_SOURCES.md`.
 - **Verificação:** no navegador, montei as rodadas de moedas, idiomas e "francês é oficial?" em hauçá, iorubá, azerbaijano, uzbeque e português: todas com 10 perguntas e nomes no idioma certo. Teste novo confere as rodadas de moedas e idiomas nos 19 idiomas. Todas as etapas do `npm run check` passaram (322 testes).
 - **Commit:** "Moedas e idiomas nos 19 idiomas do jogo".
+
+### Rodada 118 — Ilhas gregas com quatro opções
+- **O que mudou:**
+  - O quiz de ilhas gregas voltou a ter quatro opções. Antes, só aparecia a resposta certa. No de ilhas do Caribe, algumas perguntas tinham três opções e agora têm quatro.
+  - Lugares minúsculos ganham um círculo vermelho no mapa. Lipsi, por exemplo, não dava para ver. Vale também para ilhas do Pacífico, lagos e penínsulas pequenas.
+  - Saíram as duas ilhotas gregas de mesmo nome, Strongyli e Strongili. O quiz fica com 12 ilhas.
+- **Por quê:** o jogo tira das opções erradas os lugares a menos de uns 950 km do certo, para não misturar cordilheiras que se sobrepõem. As ilhas gregas ficam todas dentro dessa distância.
+- **Arquivos:** `src/extras/Extras.tsx`, `src/extras/rodadas.test.ts`.
+- **Verificação:** montei no navegador todos os quizzes de "Mais quizzes" nos 19 idiomas, menos os de tela própria (mapas, rota e ordem) e "Nomear no mapa". Não achei nome vazio, opção repetida nem pergunta sem resposta certa. Vi o quiz de ilhas gregas na tela de celular. Teste novo exige quatro opções nos 12 quizzes de lugar. Todas as etapas do `npm run check` passaram (323 testes).
+- **Commit:** "Ilhas gregas com quatro opções".

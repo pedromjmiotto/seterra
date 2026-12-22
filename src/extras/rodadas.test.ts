@@ -31,6 +31,13 @@ describe('rodadas dos quizzes extras', () => {
   })
 })
 
+describe('quizzes de lugar', () => {
+  it('toda pergunta tem 4 opções (as ilhas gregas chegaram a ter só a certa)', () => {
+    for (const tipo of ['rios', 'montanhas', 'desertos', 'mares', 'lagos', 'cordilheiras', 'penisulas', 'golfos', 'ilhasCaribe', 'ilhasPacifico', 'ilhasIndonesia', 'ilhasGregas'] as const)
+      for (let i = 0; i < 3; i++) for (const p of montar(tipo, new Map())) expect(p.opcoes, `${tipo} ${p.certo}`).toHaveLength(4)
+  })
+})
+
 describe('maior área', () => {
   it('sem áreas em disputa e com pelo menos 15% de diferença', () => {
     const area = new Map((PAISES_FONTE as unknown as { cca2: string; area: number }[]).map((p) => [p.cca2, p.area]))
