@@ -2382,3 +2382,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `docs/DIARIO_DE_MUDANCAS.md`, `PROGRESS.md`.
 - **Verificação:** a trava está em `vite.config.ts` e no `AndroidManifest.xml`. Nenhum código mudou.
 - **Commit:** "Diário: tela deitada vale no navegador e no computador".
+
+### Rodada 274 — Atualização do app baixa mais rápido
+
+- **O que mudou:** ao atualizar, o app pede até 16 arquivos ao mesmo tempo, em vez de um por vez.
+- **Por quê:** o usuário continuou na 0.92.0 depois da publicação da 0.104.0, sem ver o botão de atualizar. O site estava completo (810 arquivos, nenhum faltando). O botão só aparece depois que tudo baixou, e o download era de um arquivo por vez: no site real, cerca de 6 por segundo num computador.
+- **O que ficou de fora:** o app ainda não mostra que está baixando. Nada foi testado num celular de verdade.
+- **Arquivos:** `public/baixar-junto.js` (novo), `vite.config.ts`.
+- **Verificação:** lint, 429 testes, validações e build sem erro. Passagem simulada da 0.92.0 no Chrome, com 80 ms de espera por arquivo: 63 s antes, 23 s depois, com o botão no fim. Fechar o app no meio e abrir de novo também funcionou.
+- **Commit:** "Atualização do app baixa vários arquivos ao mesmo tempo".

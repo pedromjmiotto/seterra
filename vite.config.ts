@@ -56,6 +56,7 @@ export default defineConfig(({ mode }) => {
               ],
             },
             workbox: {
+              importScripts: ['baixar-junto.js'],
               globPatterns: ['**/*.{js,css,html,svg,png,jpg,json,woff2}'],
               maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
             },
