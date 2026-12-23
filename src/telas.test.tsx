@@ -128,6 +128,21 @@ describe('telas', { timeout: 30_000 }, () => {
     expect(tela.querySelector('.grade-opcoes')!.textContent).toMatch(/opep/i)
   })
 
+  it('depois da rodada, treina só os erros', async () => {
+    for (const t of ['Modo treino', 'Bandeiras', 'Europa', 'Bandeira → país']) await tocar(t)
+    // Sempre a primeira opção: quase sempre sobra algum erro.
+    let erros = 0
+    for (let i = 0; i < 10; i++) {
+      await act(async () => tela.querySelector<HTMLButtonElement>('.perg-opcoes button')!.click())
+      if (tela.querySelector('.perg-opcoes .errada')) erros++
+      await tocar('Próxima')
+    }
+    await ver('Fim de jogo')
+    if (!erros) return expect(botao('Treinar só os erros')).toBeUndefined()
+    await tocar('Treinar só os erros')
+    await ver(`1/${erros}`)
+  })
+
   it('digitar capitais diz que é para escrever a capital', async () => {
     await ativarComplexo()
     for (const t of ['Modo treino', 'Mapas', 'Estados', 'Domínio América', 'Estados Unidos', 'Capitais dos estados · Digitar']) await tocar(t)

@@ -1673,3 +1673,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/App.tsx`, `src/pesquisa/Pesquisa.tsx`, `src/pesquisa/buscar.ts` e `src/telas.test.tsx`.
 - **Verificação:** pesquisei "opep" em 375 × 812, liguei a chave, e "Membros da OPEP" apareceu. Um teste novo faz o mesmo e confere que uma palavra sem sentido não mostra a chave. Todas as etapas do `npm run check` passaram (366 testes).
 - **Commit:** "Pesquisa oferece o Modo complexo".
+
+### Rodada 189 — Treinar só os erros em mais quizzes
+- **O que mudou:** quem erra alguma pergunta vê "Treinar só os erros" no fim dos quizzes de bandeiras, capitais e perguntas de "Mais quizzes". O botão repete só as perguntas erradas, em outra ordem.
+- **Por quê:** só o quiz de clicar no mapa tinha isso. Nos outros, a pessoa via os erros, mas não podia praticá-los.
+- **O que ficou de fora:** o desafio diário e a revisão do dia, que são rodadas fixas. Também "Ordem por população", os mapas de membros e o modo digitar do mapa. As opções de cada pergunta repetida ficam na mesma posição.
+- **Arquivos:** `src/perguntas/Perguntas.tsx`, `src/extras/Extras.tsx` e `src/telas.test.tsx`.
+- **Verificação:** joguei "Forma de governo" e bandeiras da Europa em 360 × 760 e repeti os erros nos dois. Um teste novo confere o botão. Todas as etapas do `npm run check` passaram (367 testes).
+- **Commit:** "Treinar só os erros nos quizzes de perguntas".
