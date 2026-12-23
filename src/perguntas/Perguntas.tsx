@@ -40,7 +40,7 @@ function enunciado(p: Pergunta): string {
 
 // Rodada retomada não sabe os erros de antes: sem a lista inteira, não mostra nenhuma.
 const errosDe = (f: { erros: Pergunta[]; rodada: Pergunta[]; acertos: number }) => (f.erros.length === f.rodada.length - f.acertos ? f.erros.map(erroDe) : [])
-const erroDe = (p: Pergunta): Erro => ({
+export const erroDe = (p: Pergunta): Erro => ({
   pergunta: enunciado(p),
   resposta: p.tipo === 'pais-bandeira' ? '' : p.tipo === 'pais-capital' ? nomesCapitais(p.alvo).join(', ') : nomeP(p.alvo),
   imagem: p.tipo.includes('bandeira') ? BANDEIRAS[p.alvo.alpha2] : undefined,
@@ -149,7 +149,7 @@ interface PerguntasProps {
   onVoltar: () => void
   // Rodada pronta (desafio do estudo ou revisão do dia): pula o menu e não oferece nova rodada.
   rodadaFixa?: Pergunta[]
-  aoFim?: (acertos: number, total: number, erros: Erro[], erradas: Pergunta[]) => void
+  aoFim?: (acertos: number, total: number) => void
   aoResposta?: (acertos: number, respondidas: number, total: number) => void
   // Retoma uma rodada pela metade.
   inicio?: { i: number; acertos: number }
@@ -222,7 +222,7 @@ export function Perguntas({ onVoltar, rodadaFixa, aoFim, aoResposta, inicio, tip
       setFase({ ...fase, i: fase.i + 1 })
     } else {
       setFase({ t: 'fim', tipo: fase.tipo, rodada: fase.rodada, acertos: fase.acertos, erros: fase.erros })
-      aoFim?.(fase.acertos, fase.rodada.length, errosDe(fase), fase.erros)
+      aoFim?.(fase.acertos, fase.rodada.length)
     }
   }
 

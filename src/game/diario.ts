@@ -43,6 +43,8 @@ export interface ResultadoDiario {
   total: number
   // Presente enquanto o desafio está pela metade (sair não permite recomeçar).
   respondidas?: number
+  // Posição das perguntas erradas: o mesmo dia gera as mesmas perguntas.
+  erradas?: number[]
 }
 
 export const completoNoDia = (r: ResultadoDiario) => (r.respondidas ?? r.total) >= r.total

@@ -244,6 +244,10 @@ describe('telas', { timeout: 30_000 }, () => {
     for (let i = 0; i < 10; i++) await responder()
     const nota = localStorage.getItem('seterra:diario')
     const erros = tela.querySelectorAll('.perg-erros li').length
+    // Sai e volta: a lista de erros continua lá.
+    await act(async () => tela.querySelector<HTMLButtonElement>('.botao-voltar')!.click())
+    await tocar('Desafio diário')
+    expect(tela.querySelectorAll('.perg-erros li').length).toBe(erros)
     await tocar('Treinar só os erros')
     await ver(`1/${erros}`)
     for (let i = 0; i < erros; i++) await responder()

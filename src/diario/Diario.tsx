@@ -5,8 +5,8 @@ import { BotaoCompartilhar } from '../components/Compartilhar'
 import { chaveDia, completoNoDia, desafioDoDia, lerDiario, registrarDiario, type ResultadoDiario } from '../game/diario'
 import { repetir, type Pergunta } from '../game/perguntas'
 import { useVoltaNivel } from '../components/voltaAndroid'
-import { Erros, type Erro } from '../perguntas/Erros'
-import { Perguntas } from '../perguntas/Perguntas'
+import { Erros } from '../perguntas/Erros'
+import { erroDe, Perguntas } from '../perguntas/Perguntas'
 import { IDIOMA, TEXTOS } from '../textos'
 import { CabecalhoTela } from '../components/Cabecalho'
 import './Diario.css'
@@ -17,9 +17,6 @@ export function Diario({ onVoltar }: { onVoltar: () => void }) {
   const [dia] = useState(() => chaveDia())
   const [resultado, setResultado] = useState<ResultadoDiario | undefined>(() => lerDiario()[dia])
   const [jogando, setJogando] = useState(false)
-  // Só logo depois de jogar: o desafio guardado traz apenas o placar.
-  const [erros, setErros] = useState<Erro[]>([])
-  const [erradas, setErradas] = useState<Pergunta[]>([])
   // Treino dos erros: rodada à parte, não muda a nota do dia.
   const [treino, setTreino] = useState<Pergunta[] | null>(null)
   const [rodada] = useState(() => desafioDoDia(PAISES, dia))
@@ -27,6 +24,8 @@ export function Diario({ onVoltar }: { onVoltar: () => void }) {
   const [hoje] = useState(() => new Date())
 
   const terminado = resultado !== undefined && completoNoDia(resultado)
+  // Desafio guardado por versão antiga não traz os erros, ou só parte deles: aí não mostra a lista.
+  const erradas = resultado?.erradas?.length === (resultado?.total ?? 0) - (resultado?.acertos ?? 0) ? resultado!.erradas!.map((i) => rodada[i]) : []
   // Relê o que já foi respondido: "Continuar" retoma na pergunta certa.
   const parar = () => {
     setJogando(false)
@@ -43,12 +42,12 @@ export function Diario({ onVoltar }: { onVoltar: () => void }) {
         onVoltar={parar}
         rodadaFixa={rodada}
         inicio={resultado && { i: resultado.respondidas ?? 0, acertos: resultado.acertos }}
-        aoResposta={(acertos, respondidas, total) => registrarDiario(dia, { acertos, total, respondidas })}
-        aoFim={(acertos, total, errados, perguntas) => {
-          setResultado({ acertos, total })
-          setErros(errados)
-          setErradas(perguntas)
+        aoResposta={(acertos, respondidas, total) => {
+          const antes = lerDiario()[dia]
+          const errou = acertos === (antes?.acertos ?? 0)
+          registrarDiario(dia, { acertos, total, respondidas, erradas: [...(antes?.erradas ?? []), ...(errou ? [respondidas - 1] : [])] })
         }}
+        aoFim={(acertos, total) => setResultado(lerDiario()[dia] ?? { acertos, total })}
       />
     )
   }
@@ -108,8 +107,8 @@ export function Diario({ onVoltar }: { onVoltar: () => void }) {
           <>
             <p>{TEXTOS.jaFezHoje(resultado.acertos, resultado.total)}</p>
             <BotaoCompartilhar texto={TEXTOS.textoDesafio(diaBr, resultado.acertos, resultado.total)} />
-            {erros.length > 0 && <button type="button" onClick={() => setTreino(repetir(erradas))}>{TEXTOS.treinarErros}</button>}
-            <Erros erros={erros} />
+            {erradas.length > 0 && <button type="button" onClick={() => setTreino(repetir(erradas))}>{TEXTOS.treinarErros}</button>}
+            <Erros erros={erradas.map(erroDe)} />
           </>
         ) : (
           <button type="button" className="botao-principal" onClick={() => setJogando(true)}>

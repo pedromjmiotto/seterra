@@ -1937,3 +1937,13 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/perguntas/Perguntas.tsx`, `src/diario/Diario.tsx` e `src/telas.test.tsx`.
 - **Verificação:** joguei o desafio na tela de celular: 7 erros viraram uma rodada de 7, a nota ficou igual e o voltar retornou ao calendário. Um teste novo faz o mesmo caminho até o fim. Não abri a revisão do dia nem o Desafio rápido. Todas as etapas do `npm run check` passaram (401 testes).
 - **Commit:** "Treinar só os erros também no desafio diário".
+
+### Rodada 220 — Erros do Desafio diário guardados (versão 0.99.0)
+- **O que mudou:** a lista de perguntas erradas e o botão "Treinar só os erros" continuam no Desafio diário quando a pessoa sai da tela, fecha o app ou para no meio e continua depois.
+- **Por quê:** antes o app guardava só o placar, e os erros sumiam ao sair.
+- **Como:** o app guarda a posição das perguntas erradas. O mesmo dia gera sempre as mesmas perguntas.
+- **O que ficou de fora:** desafios feitos antes desta versão continuam só com o placar. A lista vale para o dia de hoje, não para dias passados.
+- **Versão:** 0.99.0 (código 128 no Android), com APK e exe novos.
+- **Arquivos:** `src/diario/Diario.tsx`, `src/game/diario.ts`, `src/perguntas/Perguntas.tsx`, `src/telas.test.tsx` e os arquivos de versão.
+- **Verificação:** joguei 4 perguntas, saí, continuei até o fim e recarreguei a página: os 7 erros estavam lá, na mesma ordem. Todas as etapas do `npm run check` passaram (401 testes).
+- **Commit:** "Erros do desafio diário ficam guardados (0.99.0)".
