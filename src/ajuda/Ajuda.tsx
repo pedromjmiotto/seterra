@@ -1,3 +1,4 @@
+import { textoComCores } from '../daltonico'
 import { TEXTOS } from '../textos'
 import { CabecalhoTela } from '../components/Cabecalho'
 
@@ -10,7 +11,7 @@ export function Ajuda({ onVoltar }: { onVoltar: () => void }) {
       <ul>
         {t.itens.map((item) => (
           <li key={item.titulo}>
-            <strong>{item.titulo}</strong>: {item.texto}
+            <strong>{item.titulo}</strong>: {textoComCores(item.texto)}
           </li>
         ))}
       </ul>

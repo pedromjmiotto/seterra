@@ -1,3 +1,4 @@
+import { textoComCores } from '../daltonico'
 import { salvar } from '../game/salvar'
 import { geoCentroid } from 'd3-geo'
 import { feature } from 'topojson-client'
@@ -226,7 +227,7 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
     return (
       <section className="dominio">
         <CabecalhoTela titulo={TELAS[regiao].titulo()} icone={TELAS[regiao].icone} onVoltar={onVoltar} />
-        <p>{TEXTOS.dominioInstrucaoPais}</p>
+        <p>{textoComCores(TEXTOS.dominioInstrucaoPais)}</p>
         {regiao === 'Europa' && <p className="dominio-aviso">{TEXTOS.avisoTerritorios}</p>}
         <GeoMap features={clicaveis} contexto={paises.filter((f) => !clicaveis.includes(f))} enquadramento="continente" faixaLat={regiao === 'Europa' ? FAIXA_EUROPA : MAPA_INTEIRO} cores={cores} onClique={(a) => (liberado(a) ? abrir(a) : bloqueio.tocar(a, TEXTOS.bloqueadoPais(nomePais(a)), irQuizEstados(a)))} />
         {bloqueio.aviso && <AvisoBloqueio texto={bloqueio.aviso} acao={bloqueio.acao} onFechar={bloqueio.fechar} />}

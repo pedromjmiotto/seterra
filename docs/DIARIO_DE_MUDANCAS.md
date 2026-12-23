@@ -1607,3 +1607,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/App.tsx`, `src/extras/Extras.tsx` e os arquivos com o número da versão.
 - **Verificação:** testei 10 buscas em 360 × 780 com o Modo complexo ligado e 3 com ele desligado, e o voltar pela seta e pelo navegador. Todas as etapas do `npm run check` passaram (362 testes).
 - **Commit:** "Pesquisa acha todos os tipos de quiz (0.95.0)".
+
+### Rodada 181 — Textos de cor no modo daltonismo
+- **O que mudou:** com "Cores para daltonismo" ligado, a ajuda, o Modo domínio e a legenda do estudo dizem "laranja" no lugar de "vermelho" e "azul" no lugar de "verde".
+- **Por quê:** esse modo troca as cores do mapa, mas os textos continuavam citando as antigas. Quem mais precisa da legenda recebia a explicação errada.
+- **O que ficou de fora:** os nomes das cores nos 19 idiomas são traduções minhas e pedem revisão de falantes nativos.
+- **Arquivos:** `src/daltonico.ts` e `src/daltonico.test.ts` (novos), `src/ajuda/Ajuda.tsx`, `src/dominio/DominioAmerica.tsx` e `src/estudo/Estudo.tsx`.
+- **Verificação:** vi a ajuda e o domínio em português, em 360 × 780, com o modo ligado e desligado. Não abri a legenda do estudo na tela. Um teste novo confere as trocas nos 19 idiomas. Todas as etapas do `npm run check` passaram (363 testes).
+- **Commit:** "Textos de cor certos no modo daltonismo".
