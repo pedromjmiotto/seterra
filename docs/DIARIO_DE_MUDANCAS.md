@@ -1778,3 +1778,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/build-disputas.mjs`, `scripts/dados/disputas-traducoes.mjs`, `src/data/disputas.json` (gerado de novo) e `src/extras/disputas.test.ts`.
 - **Verificação:** ao gerar o arquivo, só esses 8 nomes mudaram. Um teste novo compara a nota com o mapa em 12 idiomas. Todas as etapas do `npm run check` passaram (379 testes).
 - **Commit:** "Nota de disputa com os nomes do mapa".
+
+### Rodada 202 — Pesquisa por capital e nomes com apóstrofo
+- **O que mudou:** buscar uma capital que também é nome de estado mostra agora os quizzes do país da capital e os de estados. Nomes com apóstrofo são aceitos com ou sem ele ("Ndjamena", "Ozbekiston"), na pesquisa e no modo digitar.
+- **Por quê:** a pesquisa só procurava capitais quando nenhum estado tinha o texto. Em português, isso escondia o país de 111 capitais: "Berlim" só dava os estados da Alemanha, e "Sucre" levava à Colômbia e à Venezuela, nunca à Bolívia. No modo digitar, escrever sem o apóstrofo contava como erro.
+- **O que ficou de fora:** cidades que não são capitais continuam sem aparecer na pesquisa.
+- **Arquivos:** `src/App.tsx`, `src/pesquisa/buscar.ts`, `src/game/normalizar.ts`, `src/game/typeMode.ts` e os testes `src/telas.test.tsx`, `src/pesquisa/buscar.test.ts` e `src/game/typeMode.test.ts`.
+- **Verificação:** contei as capitais escondidas nos 19 idiomas (de 84 a 121 em cada um). No navegador, em português, busquei Berlim, Paris, Califórnia, França, Nukualofa e Sucre. Três testes novos. Todas as etapas do `npm run check` passaram (382 testes).
+- **Commit:** "Pesquisa acha a capital que também é estado".

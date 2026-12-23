@@ -1,6 +1,6 @@
 // Lógica pura do modo digitar. Correspondência sempre exata, nunca por prefixo ou semelhança.
 import { ALIASES } from '../data/aliases'
-import { normalizar } from './normalizar'
+import { normalizar, semApostrofo } from './normalizar'
 
 export interface ItemDigitar {
   id: string
@@ -28,6 +28,8 @@ export function indiceNomes(itens: ItemDigitar[], aliases: Record<string, string
     const atual = indice.get(chave)
     if (atual !== undefined && atual !== id) throw new Error(`Nome ambíguo: "${nome}"`)
     indice.set(chave, id)
+    const junto = normalizar(semApostrofo(nome))
+    if (!indice.has(junto)) indice.set(junto, id)
   }
   for (const item of itens) adicionar(item.nome, item.id)
   for (const [apelido, id] of Object.entries(aliases)) {

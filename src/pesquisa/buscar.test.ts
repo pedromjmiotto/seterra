@@ -29,3 +29,8 @@ it('diz qual país fez o quiz aparecer, só quando o nome do quiz não basta', (
   expect(buscar(lista, 'europa')[0].achou).toBeUndefined()
   expect(buscar(lista, '')[0].achou).toBeUndefined()
 })
+
+it('acha nome com apóstrofo digitado com ou sem ele', () => {
+  const chade = [{ id: 'chade', nome: 'África', paises: ["N'Djamena"], abrir }]
+  for (const t of ["n'djamena", 'ndjamena']) expect(buscar(chade, t)).toHaveLength(1)
+})

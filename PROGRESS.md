@@ -628,3 +628,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - "Treinar só os erros" embaralha de novo as opções das perguntas repetidas.
 - Versão 0.97.0: Estatísticas em ordem alfabética.
 - Nota de disputa das regiões da Ucrânia usa os mesmos nomes do mapa.
+- Pesquisa por capital que também é nome de estado acha o país da capital; nomes com apóstrofo valem sem ele na pesquisa e no modo digitar.

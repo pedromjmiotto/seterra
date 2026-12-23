@@ -1,4 +1,4 @@
-import { normalizar } from '../game/typeMode'
+import { normalizar, semApostrofo } from '../game/normalizar'
 
 export interface ResultadoBusca {
   id: string
@@ -19,7 +19,8 @@ export function buscar(resultados: ResultadoBusca[], texto: string): ResultadoBu
   const t = normalizar(texto)
   return resultados.flatMap((r) => {
     if (normalizar(r.nome).includes(t)) return [r]
-    const tem = (p: string) => ` ${normalizar(p)}`.includes(` ${t}`)
+    // Com ou sem o apóstrofo: "ndjamena" acha N'Djamena, e "ozbekiston" acha Oʻzbekiston.
+    const tem = (p: string) => [p, semApostrofo(p)].some((x) => ` ${normalizar(x)}`.includes(` ${t}`))
     const nomes = [...(r.paises ?? []).filter(tem), ...(r.apelidos ?? []).filter(([a]) => tem(a)).map(([, nome]) => nome)]
     // Sem repetir grafias ("Califórnia" e "California") nem o nome do próprio quiz, que já está no botão.
     const achou = nomes.filter((n, i) => n !== r.nome && nomes.findIndex((m) => normalizar(m) === normalizar(n)) === i)

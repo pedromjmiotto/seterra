@@ -108,3 +108,8 @@ describe('jogo', () => {
     expect(tentar(e, 'Guiné-Bissau').resultado).toBe('encerrado')
   })
 })
+
+it('nome com apóstrofo vale com e sem ele', () => {
+  const indice = indiceNomes([{ id: 'TD', nome: "N'Djamena" }, { id: 'UZ', nome: 'Oʻzbekiston' }], {})
+  for (const [texto, id] of [["N'Djamena", 'TD'], ['ndjamena', 'TD'], ["O'zbekiston", 'UZ'], ['ozbekiston', 'UZ']]) expect(indice.get(normalizar(texto)), texto).toBe(id)
+})

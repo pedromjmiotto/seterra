@@ -111,6 +111,17 @@ describe('telas', { timeout: 30_000 }, () => {
     expect(botao('Estados dos EUA')).toBeUndefined()
   })
 
+  it('pesquisa por capital que também é estado acha o país da capital', async () => {
+    await act(async () => tela.querySelectorAll<HTMLButtonElement>('.menu-topo button')[1].click())
+    await vi.waitFor(() => expect(tela.querySelector('input[type=search]')).toBeTruthy())
+    const campo = tela.querySelector<HTMLInputElement>('input[type=search]')!
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(campo, 'Sucre')
+    await act(async () => campo.dispatchEvent(new Event('input', { bubbles: true })))
+    const achados = [...tela.querySelectorAll('.grade-opcoes button')].map((b) => b.textContent!)
+    expect(achados.some((a) => a.startsWith('América do Sul'))).toBe(true)
+    expect(achados.some((a) => a.startsWith('Venezuela'))).toBe(true)
+  })
+
   it('pesquisa sem resultado oferece o modo complexo quando o quiz existe', async () => {
     await act(async () => tela.querySelectorAll<HTMLButtonElement>('.menu-topo button')[1].click())
     const escrever = async (texto: string) => {

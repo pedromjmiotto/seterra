@@ -312,8 +312,8 @@ function Jogo() {
       : []
     if (buscar(doMundo, filtros.texto).length > 0) return [...doMundo, ...extras]
     const deEstados = modo === 'mapa' ? quizzesDe('estado').map((q) => ({ ...q, nome: `${q.nome} · ${TEXTOS.quizEstados(divisao(q.id, idioma))}` })) : []
-    // Nem país nem estado ("Paris"): os quizzes dos países com essa capital.
-    return [...(buscar(deEstados, filtros.texto).length > 0 ? deEstados : quizzesMundo(true)), ...extras]
+    // E os quizzes dos países com essa capital: "Sucre" é estado na Colômbia e capital da Bolívia.
+    return [...quizzesMundo(true), ...deEstados, ...extras]
   }
 
   return (
