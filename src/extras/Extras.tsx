@@ -435,7 +435,7 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
     const validos = VULCOES.filter((v) => POR_CODIGO.has(v.pais) && (tipo === 'vulcoes' || v.ativo) && !entregaPais(v.nome, v.pais) && !entregaPais(nomeVulcao(v), v.pais))
     // Opções erradas só de países que também têm vulcão no quiz (sem isso, Catar ou Jordânia entregavam a resposta).
     const comVulcao = new Set(validos.map((v) => v.pais))
-    return atePares(embaralhar(validos), (v) => v.pais)
+    return atePares(embaralhar(validos.filter((v) => !v.raro)), (v) => v.pais)
       .slice(0, RODADA)
       .map((v) => {
         const doMesmo = doContinente(POR_CODIGO.get(v.pais)!.continente).filter((c) => comVulcao.has(c))

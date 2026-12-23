@@ -1444,3 +1444,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Exe:** `release/PeTerra-0.93.0-portable.exe` (143 MB). Abri o app empacotado (`win-unpacked`) num perfil separado, criei um usuário e entrei no quiz de desertos.
 - **APK:** `PeTerra-0.93.0.apk`, versionCode 122, com o certificado igual ao de `assetlinks.json`. Não foi instalado em celular.
 - **Commit:** "Caminho do script do exe corrigido".
+
+### Rodada 161 — Quizzes de vulcões só com vulcões conhecidos
+- **O que mudou:** os dois quizzes de vulcões perguntam só os que têm artigo em 20 ou mais Wikipédias: 211 de 396, sendo 44 ativos. O título "Vulcões (todos)" virou "Vulcões" nos 19 idiomas.
+- **Por quê:** apareciam vulcões que quase ninguém conhece, como "Ayelu" e "Traitor's Head".
+- **Por que 20 e não 30:** com o corte dos lagos sobrariam só 29 vulcões ativos.
+- **O que ficou de fora:** os pouco conhecidos continuam no arquivo, para evitar opção errada que tenha um vulcão de mesmo nome. As ilhas gregas também têm nomes obscuros, mas não têm código da Wikidata.
+- **Arquivos:** `scripts/dados/build-nomes-vulcoes.mjs`, `data/fontes/wikidata-fama.json`, `src/data/vulcoes.json`, `src/extras/Extras.tsx`, `src/extras/rodadas.test.ts`, `src/i18n/*.ts`.
+- **Verificação:** joguei uma rodada de cada quiz em português, em 360 px. Todas as etapas do `npm run check` passaram (357 testes, um novo). Depois mudei só o título e repeti lint, testes e build; o título novo não foi visto na tela.
+- **Commit:** "Quizzes de vulcões só com vulcões conhecidos".

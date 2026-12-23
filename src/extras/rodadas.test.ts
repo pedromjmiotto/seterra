@@ -217,6 +217,14 @@ describe('ilhas da Indonésia e vulcões', () => {
     expect(vezes).toHaveLength(10)
     expect(montar('vulcoesAtivos', new Map())).toHaveLength(10)
   })
+  it('vulcão pouco conhecido não vira pergunta', () => {
+    const conhecidos = VULCOES.filter((v) => !v.raro)
+    expect(conhecidos.length).toBeGreaterThan(200)
+    expect(conhecidos.map((v) => v.nome)).toEqual(expect.arrayContaining(['Vesuvius', 'Etna', 'Fuego']))
+    expect(conhecidos.map((v) => v.nome)).not.toContain('Ayelu')
+    const textos = Array.from({ length: 40 }, () => montar('vulcoes', new Map())).flat().map((p) => p.texto)
+    expect(textos.some((t) => t.includes('Ayelu'))).toBe(false)
+  })
   it('nome do vulcão sai no idioma do app, sem repetir "monte" ou "vulcão"', () => {
     const nomes = NOMES_VULCOES as Record<string, Record<string, string>>
     const id = VULCOES.find((v) => v.nome === 'Vesuvius')!.id

@@ -56,5 +56,10 @@ for (const v of vulcoes) {
   }
   if (Object.keys(nomes).length) saida[v.id] = nomes
 }
+// Vulcão com artigo em menos de 20 Wikipédias não vira pergunta ("raro"); com 30, o corte dos lagos, sobrariam só 29 ativos.
+const { wikipedias } = JSON.parse(readFileSync('data/fontes/wikidata-fama.json', 'utf8'))
+const marcados = vulcoes.map(({ raro: _, ...v }) => (Object.keys(itens[v.id] ?? {}).some((q) => wikipedias[q] >= 20) ? v : { ...v, raro: true }))
+writeFileSync('src/data/vulcoes.json', JSON.stringify(marcados) + '\n')
+console.log(marcados.filter((v) => !v.raro).length, 'vulcões conhecidos, de', marcados.length)
 writeFileSync('src/data/nomesVulcoes.json', JSON.stringify(saida) + '\n')
 console.log(Object.keys(saida).length, 'vulcões com nome próprio em algum idioma')

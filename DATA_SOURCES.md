@@ -450,3 +450,5 @@ data/fontes/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR de n
 - Apeninos: nomes do item Q1285 da Wikidata (CC0), consultado em 2026-12-22 e salvo em `data/fontes/wikidata-relevo.json`. Nomes em inglês de Grampian, Espinhaço, Mantiqueira e Ahaggar: campo NAME da própria Natural Earth.
 
 - Desertos e principais cordilheiras usam a mesma medida de fama (`data/fontes/wikidata-fama.json`), desde 2026-12-22.
+
+- Fama dos vulcões: número de Wikipédias com artigo, da Wikidata (CC0), consultado em 2026-12-22 e salvo em `data/fontes/wikidata-fama.json`. Só vira pergunta o vulcão com 20 ou mais. Quando o número do Smithsonian tem vários itens (cratera, ilha), vale o maior.
