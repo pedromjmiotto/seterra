@@ -1,5 +1,5 @@
 // Cálculo do enquadramento do mapa, sem React: a mesma regra serve ao componente e aos testes.
-import { geoAlbers, geoArea, geoCentroid, geoConicEqualArea, geoNaturalEarth1, geoPath, type GeoProjection } from 'd3-geo'
+import { geoAlbers, geoArea, geoBounds, geoCentroid, geoConicEqualArea, geoNaturalEarth1, geoPath, type GeoProjection } from 'd3-geo'
 import type { FeatureCollection } from 'geojson'
 import type { Item } from '../data/geo'
 import type { Enquadramento } from './GeoMap'
@@ -53,6 +53,33 @@ export function alvoPerto(alvos: { id: string; cx: number; cy: number }[], [x, y
     if (d <= menor) [id, menor] = [a.id, d]
   }
   return id
+}
+
+export const poligonos = ({ geometry: g }: Item) => (g.type === 'MultiPolygon' ? g.coordinates : g.type === 'Polygon' ? [g.coordinates] : [])
+
+export type Caixa = [[number, number], [number, number]]
+export const unirCaixas = (l: Caixa[]): Caixa => [
+  [Math.min(...l.map((c) => c[0][0])), Math.min(...l.map((c) => c[0][1]))],
+  [Math.max(...l.map((c) => c[1][0])), Math.max(...l.map((c) => c[1][1]))],
+]
+
+// Caixa em graus, guardada por país. O geoBounds é lento e só faz falta para quem cruza a linha de data ou o polo.
+const caixasEmGraus = new WeakMap<Item['geometry'], Caixa>()
+export function caixaEmGraus(f: Item): Caixa {
+  let c = caixasEmGraus.get(f.geometry)
+  if (!c) {
+    c = [[Infinity, Infinity], [-Infinity, -Infinity]]
+    for (const poligono of poligonos(f))
+      for (const [lon, lat] of poligono[0]) {
+        if (lon < c[0][0]) c[0][0] = lon
+        if (lat < c[0][1]) c[0][1] = lat
+        if (lon > c[1][0]) c[1][0] = lon
+        if (lat > c[1][1]) c[1][1] = lat
+      }
+    if (!(c[1][0] - c[0][0] < 180)) c = geoBounds(f)
+    caixasEmGraus.set(f.geometry, c)
+  }
+  return c
 }
 
 // Oeste e leste do quiz no desenho: o que tem de caber na largura da tela ao abrir.
@@ -213,13 +240,9 @@ export function enquadrarMapa(features: Item[], enquadramento: Enquadramento, co
     const [[x0, y0], [x1, y1]] = geoPath(projecao).bounds(comPolo)
     vbW = x1 - x0 + 2 * MARGEM_CONTINENTE
     vbH = y1 - y0 + 2 * MARGEM_CONTINENTE
-    projecao.fitExtent(
-      [
-        [MARGEM_CONTINENTE, MARGEM_CONTINENTE],
-        [vbW - MARGEM_CONTINENTE, vbH - MARGEM_CONTINENTE],
-      ],
-      comPolo,
-    )
+    // O tamanho já é o certo: só muda de lugar. Outro fitExtent projetaria o mundo inteiro mais uma vez.
+    const [tx, ty] = projecao.translate()
+    projecao.translate([tx + MARGEM_CONTINENTE - x0, ty + MARGEM_CONTINENTE - y0])
   }
   const semGiro = geoNaturalEarth1().scale(projecao.scale())
   const periodo = Math.abs(semGiro([180, 0])![0] - semGiro([-180, 0])![0])

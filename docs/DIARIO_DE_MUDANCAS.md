@@ -2158,3 +2158,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/mapaGeometria.ts`, `src/components/mapaGeometria.test.ts` e `src/components/enquadrarPais.test.ts`.
 - **Verificação:** calculei o enquadramento de todos os países com três ou mais regiões. Vi Seicheles, Equador e Espanha em tamanho de celular. O teste confere que os quadros não cobrem terra. Todas as etapas do `npm run check` passaram (419 testes).
 - **Commit:** "Seicheles e Equador abrem em bom tamanho".
+
+### Rodada 247 — Mapas abrem mais rápido no celular
+- **O que mudou:** ao abrir um mapa, cada país era medido várias vezes. Agora a medida é feita uma vez e reaproveitada. Além disso, o contorno muito detalhado só entra quando o zoom na tela pede: no celular, a Europa abria com 430 mil pontos e agora abre com 172 mil.
+- **Por quê:** o usuário relatou 2 a 3 segundos de demora. Numa simulação de celular lento, o jogo congelava por esse tempo ao abrir um mapa.
+- **O que ficou de fora:** ainda há de 1 a 1,7 segundo de espera nessa simulação, quase toda para calcular o desenho dos países.
+- **Arquivos:** `src/components/GeoMap.tsx`, `src/components/mapaGeometria.ts` e `src/components/mapaGeometria.test.ts`.
+- **Verificação:** com o processador 6 vezes mais lento, antes e depois: mundo 2,8 → 1,7 s; Europa 2,3 → 1,2 s; Ásia 1,9 → 1,0 s; Espanha 2,2 → 1,4 s; Domínio Europa 2,4 → 1,4 s. O enquadramento dos mapas saiu igual ao de antes, e vi cinco mapas em tamanho de celular. Não testei num celular de verdade. Todas as etapas do `npm run check` passaram (420 testes).
+- **Commit:** "Mapas abrem mais rápido no celular".

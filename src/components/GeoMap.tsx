@@ -1,10 +1,10 @@
 import { memo, useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
-import { geoBounds, geoDistance, geoPath } from 'd3-geo'
+import { geoDistance, geoPath } from 'd3-geo'
 import { pointer, select } from 'd3-selection'
 import { zoom, zoomIdentity, zoomTransform, type ZoomBehavior } from 'd3-zoom'
 import type { Item } from '../data/geo'
 import { LOCALE_NUMEROS, TEXTOS } from '../textos'
-import { ajustarVolta, alvoPerto, ALTURA, enquadrarMapa, FIPS_HAVAI, LARGURA, larguraDoQuiz, LUPA_MAXIMA, maiorParte, TAMANHO_AMPLIADO, TAMANHO_PEQUENO } from './mapaGeometria'
+import { ajustarVolta, alvoPerto, ALTURA, caixaEmGraus, enquadrarMapa, FIPS_HAVAI, LARGURA, larguraDoQuiz, LUPA_MAXIMA, maiorParte, poligonos, TAMANHO_AMPLIADO, TAMANHO_PEQUENO, unirCaixas, type Caixa } from './mapaGeometria'
 import { geometriasLeves } from './mapaLeve'
 import { gerarRelevo, type Relevo } from './relevo'
 import { arrumarRotulos, pontosSob } from './rotulos'
@@ -79,14 +79,14 @@ const LIMITE_PEQUENA = 20
 // Microestados encravados num vizinho (Vaticano e San Marino, dentro da Itália): a lupa vale mesmo tocando o vizinho.
 const ENCRAVADOS = new Set(['VA', 'SM'])
 // Caixa do país em graus: dois países se tocam se as caixas se cruzam.
-const cruzam = (a: [[number, number], [number, number]], b: [[number, number], [number, number]]) => a[0][0] <= b[1][0] && b[0][0] <= a[1][0] && a[0][1] <= b[1][1] && b[0][1] <= a[1][1]
+const cruzam = (a: Caixa, b: Caixa) => a[0][0] <= b[1][0] && b[0][0] <= a[1][0] && a[0][1] <= b[1][1] && b[0][1] <= a[1][1]
 
 // Faixa de latitude do quiz: do polo sul (a Antártida fica reta lá embaixo) se o quiz chega perto dele, senão a menor latitude do quiz; até um pouco acima da maior.
 function faixaDosItens(features: Item[]): [number, number] | undefined {
   let sul = 90
   let norte = -90
   for (const f of features) {
-    const [[, a], [, b]] = geoBounds(f)
+    const [[, a], [, b]] = caixaEmGraus(f)
     sul = Math.min(sul, a)
     norte = Math.max(norte, b)
   }
@@ -112,6 +112,17 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
     const caminho = geoPath(projecao)
     const caminhos = new Map(quadros.map((q) => [q.id, geoPath(q.projecao)]))
     const desenho = (id: string) => caminhos.get(id) ?? caminho
+    // Caixa de cada parte do país no desenho, medida uma vez: projetar de novo a cada uso travava a abertura por segundos no celular.
+    const partesDe = new Map<Item, Caixa[]>()
+    const partes = (f: Item) => {
+      let l = partesDe.get(f)
+      if (!l) {
+        l = poligonos(f).map((coordinates) => caminho.bounds({ type: 'Polygon', coordinates }))
+        partesDe.set(f, l)
+      }
+      return l
+    }
+    const caixaDe = (f: Item): Caixa => (caminhos.get(f.id)?.bounds(f) ?? unirCaixas(partes(f)))
     // Contorno detalhado (d) e leve (dLeve), cada um calculado só quando é usado. No mundo, o leve é o mapa 110m.
     const caminhosDe = (f: Item, caminhoDe: typeof caminho) => {
       const leve = (enquadramento === 'mundo' && !f.proprio ? geometriasLeves().get(f.id) : undefined) ?? f.leve
@@ -133,17 +144,16 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
       const d = desenho(f.id)
       const pequeno = ([[x0, y0], [x1, y1]]: [[number, number], [number, number]]) => x1 - x0 < LIMITE_PEQUENA && y1 - y0 < LIMITE_PEQUENA
       const ponto = (cx: number, cy: number) => (Number.isFinite(cx) && Number.isFinite(cy) ? [{ id: f.id, cx, cy }] : [])
-      const [[x0, y0], [x1, y1]] = d.bounds(f)
+      const [[x0, y0], [x1, y1]] = caixaDe(f)
       if (pequeno([[x0, y0], [x1, y1]])) {
         const c = d.centroid(f)
         return ponto(Number.isFinite(c[0]) ? c[0] : (x0 + x1) / 2, Number.isFinite(c[1]) ? c[1] : (y0 + y1) / 2)
       }
       // País de várias ilhas espalhadas (ex.: Kiribati): cada ilha pequena ganha o seu alvo.
       if (f.geometry.type !== 'MultiPolygon') return []
-      return f.geometry.coordinates.flatMap((poly) => {
-        const p = { type: 'Feature' as const, properties: {}, geometry: { type: 'Polygon' as const, coordinates: poly } }
-        const b = d.bounds(p)
-        if (!pequeno(b)) return []
+      return f.geometry.coordinates.flatMap((coordinates, i) => {
+        const p = { type: 'Polygon' as const, coordinates }
+        if (!pequeno(caminhos.has(f.id) ? d.bounds(p) : partes(f)[i])) return []
         const c = d.centroid(p)
         return ponto(c[0], c[1])
       })
@@ -174,7 +184,7 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
     // Zoom inicial de continente: com faixa de latitude, abre mostrando só essa faixa (ex.: Europa).
     // Faixa de latitude: o zoom inicial mostra essa altura na tela (medida no efeito de zoom).
     // Centro horizontal: o meio dos países do quiz.
-    const [[qx0], [qx1]] = caminho.bounds({ type: 'FeatureCollection', features })
+    const [[qx0], [qx1]] = unirCaixas(features.flatMap(partes))
     let faixaV: { span: number; largura?: number; lados?: [number, number] } | undefined
     let foco: [number, number] = [vbW / 2, vbH / 2]
     const faixa = faixaLat ?? (enquadramento === 'continente' ? faixaDosItens(features) : undefined)
@@ -194,10 +204,9 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
     // Mapa que abre aproximado (continente) precisa de menos aumento: mede pela altura que aparece na tela.
     const escala = faixaV && Number.isFinite(faixaV.span) ? Math.min(1.4, faixaV.span / 600) : 1
     // Faixa horizontal ocupada por uma volta do desenho: as cópias fora da tela não são mostradas.
-    const [[fx0], [fx1]] = caminho.bounds({ type: 'FeatureCollection', features: [...features, ...contexto] })
-    const area = caminho.bounds({ type: 'FeatureCollection', features: [...features, ...contexto, ...contorno] })
+    const [[fx0], [fx1]] = unirCaixas([...features, ...contexto].flatMap(partes))
     const todosItens = [...features, ...contexto, ...contorno]
-    const caixas = new Map(todosItens.map((g) => [g, geoBounds(g)]))
+    const area = unirCaixas(todosItens.flatMap(partes))
     return {
       escala,
       projecao,
@@ -206,14 +215,13 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
       // Os aumentados pela lupa vão por último, para ficarem por cima dos vizinhos.
       regioes: features.map((f) => {
         // A lupa só age em ilha que não encosta em outra terra, ou em microestado encravado.
-        const caixa = caixas.get(f) ?? geoBounds(f)
-        const isolada = !todosItens.some((g) => g !== f && cruzam(caixa, caixas.get(g) ?? geoBounds(g)))
+        const isolada = () => !todosItens.some((g) => g !== f && cruzam(caixaEmGraus(f), caixaEmGraus(g)))
         const caminhoDe = desenho(f.id)
-        const [[a0, b0], [a1, b1]] = caminhoDe.bounds(f)
+        const [[a0, b0], [a1, b1]] = caixaDe(f)
         const tamanho = Math.max(a1 - a0, b1 - b0)
         // País inteiro pequeno (ilha, microestado): fino, e a lupa aumenta ele no próprio lugar, com a forma preservada.
         const miudo = tamanho > 0 && tamanho < TAMANHO_PEQUENO * escala
-        if (lupa && miudo && (isolada || ENCRAVADOS.has(f.id))) {
+        if (lupa && miudo && (isolada() || ENCRAVADOS.has(f.id))) {
           const fator = Math.min(LUPA_MAXIMA, (TAMANHO_AMPLIADO * escala) / tamanho)
           const cx = (a0 + a1) / 2
           const cy = (b0 + b1) / 2
@@ -368,7 +376,9 @@ const travarVertical = useRef(false)
       desenhado = { k: t.k, x: t.x, y: t.y }
       const k = t.k
       // Histerese: entra no contorno leve abaixo de 3x e volta ao detalhado acima de 3,5x, sem piscar na fronteira.
-      const deveLeve = temLeveRef.current && (k < 3 || (k < 3.5 && leveRef.current))
+      // Em tela estreita o desenho aparece menor: o detalhe só faz diferença com mais zoom (a Europa abria com 430 mil pontos no celular).
+      const kTela = k * Math.min(1, no.clientWidth / vbWRef.current || 1)
+      const deveLeve = temLeveRef.current && (kTela < 3 || (kTela < 3.5 && leveRef.current))
       if (deveLeve !== leveRef.current) {
         leveRef.current = deveLeve
         setLeve(deveLeve)

@@ -2,7 +2,7 @@ import type { FeatureCollection } from 'geojson'
 import type { GeometryCollection, Topology } from 'topojson-specification'
 import { feature } from 'topojson-client'
 import mundo from 'world-atlas/countries-50m.json'
-import { geoContains } from 'd3-geo'
+import { geoBounds, geoContains } from 'd3-geo'
 import { beforeAll, describe, expect, it } from 'vitest'
 import { geoPath } from 'd3-geo'
 import { carregarEstadosLonLat, carregarPaises, type Item } from '../data/geo'
@@ -11,7 +11,7 @@ import ec from '../data/estadosAmerica/EC.json'
 import es from '../data/estadosAmerica/ES.json'
 import pt from '../data/estadosAmerica/PT.json'
 import sc from '../data/estadosAmerica/SC.json'
-import { ajustarVolta, alvoPerto, enquadrarMapa, larguraDoQuiz } from './mapaGeometria'
+import { ajustarVolta, alvoPerto, caixaEmGraus, enquadrarMapa, larguraDoQuiz } from './mapaGeometria'
 
 let paises: Item[]
 let estados: Item[]
@@ -26,6 +26,13 @@ function itensDe(quizId: string, fonte: Item[]): Item[] {
   const ids = QUIZZES.find((q) => q.id === quizId)!.itens
   return ids.map((id) => fonte.find((f) => f.id === id)).filter((f): f is Item => !!f)
 }
+
+it('caixa em graus: igual à do d3, com folga de meio grau, também em quem cruza a linha de data', () => {
+  for (const f of paises) {
+    const nossa = caixaEmGraus(f).flat()
+    geoBounds(f).flat().forEach((v, i) => expect(Math.abs(v - nossa[i]), f.properties.name).toBeLessThan(0.5))
+  }
+})
 
 describe('toque em ilhota', () => {
   const alvos = [{ id: 'A', cx: 10, cy: 10 }, { id: 'B', cx: 20, cy: 10 }]
