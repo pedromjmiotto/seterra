@@ -572,3 +572,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Quizzes históricos ampliados e traduzidos: nomes antigos (24), país que surgiu de outro (23, até três por origem em cada rodada) e países extintos (13); títulos sem datas erradas.
 - Quiz de moedas antigas refeito: 25 países (eram 4), pergunta "qual era a moeda antes da atual?" e nomes traduzidos.
 - Pratos típicos e animais símbolo traduzidos nos quizzes e na ficha do país (nomes da Wikidata; em inglês onde ela não traz o nome).
+- Pratos típicos e animais símbolo corrigidos em 24 países (a revisar).

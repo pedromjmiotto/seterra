@@ -5402,6 +5402,119 @@
     "uz": "Tishli kaptar",
     "mul": "Didunculus strigirostris"
    }
+  },
+  "Mute swan": {
+   "id": "Q25402",
+   "descricao": "species of swan",
+   "cientifico": "Cygnus olor",
+   "nomes": {
+    "pl": "łabędź niemy",
+    "hu": "bütykös hattyú",
+    "nl": "knobbelzwaan",
+    "sv": "knölsvan",
+    "az": "Fısıldayan ququşu",
+    "fr": "Cygne tuberculé",
+    "it": "Cygnus olor",
+    "de": "Höckerschwan",
+    "id": "angsa putih",
+    "en": "Mute Swan",
+    "cs": "labuť velká",
+    "ro": "lebădă de vară",
+    "uz": "Soqov oqqush",
+    "mul": "Cygnus olor"
+   }
+  },
+  "Grey peas with bacon": null,
+  "Pelmeni": {
+   "id": "Q2679937",
+   "descricao": "Russian dumplings",
+   "nomes": {
+    "nl": "Pelmeni",
+    "cs": "pelmeň",
+    "de": "Pelmeni",
+    "en": "pelmeni",
+    "fr": "pelmeni",
+    "hu": "pelmenyi",
+    "it": "pel'meni",
+    "pl": "pielmieni",
+    "ro": "pelmeni",
+    "sv": "Pelmeni",
+    "id": "Pelmeni",
+    "uz": "Pelmen"
+   }
+  },
+  "Dal bhat": {
+   "id": "Q929364",
+   "descricao": "Lentil and rice dish",
+   "nomes": {
+    "de": "Dal Bhat",
+    "en": "Dal bhat",
+    "fr": "dal bhat",
+    "pl": "Dal bhat",
+    "nl": "Dal bhat",
+    "sv": "Dal bhat",
+    "cs": "dál bhat"
+   }
+  },
+  "Rice with leaf sauce": null,
+  "Chicken with peanut sauce": null,
+  "Bazeen": {
+   "id": "Q4164571",
+   "descricao": "unleavened bread in Libyan cuisine",
+   "nomes": {
+    "en": "bazeen",
+    "fr": "bazeen",
+    "it": "Bazin",
+    "yo": "Bazeen",
+    "ha": "Bazin (gurasa)",
+    "mul": "Bazeen",
+    "de": "Bazeen"
+   }
+  },
+  "Maafe": {
+   "id": "Q56320644",
+   "descricao": "Western African stew",
+   "nomes": {
+    "fr": "Sauce arachide",
+    "en": "peanut stew",
+    "uz": "Yeryong‘oqli ragu",
+    "mul": "peanut stew",
+    "ha": "peanut stew",
+    "yo": "peanut stew"
+   }
+  },
+  "Ibiharage": null,
+  "Pap": null,
+  "Fungee and pepperpot": null,
+  "Bwiro": null,
+  "Bird-of-paradise": {
+   "id": "Q179333",
+   "descricao": "family of birds of the order Passeriformes",
+   "cientifico": "Paradisaeidae",
+   "nomes": {
+    "pl": "cudowronki",
+    "fr": "oiseau de Paradis",
+    "hu": "paradicsommadár",
+    "it": "Paradisaeidae",
+    "de": "Paradiesvögel",
+    "id": "Burung-burung Cendrawasih",
+    "en": "birds-of-paradise",
+    "nl": "paradijsvogels",
+    "sv": "Paradisfåglar",
+    "az": "cənnət quşları",
+    "cs": "rajkovití",
+    "ro": "Pasărea Paradisului",
+    "uz": "Jannatqushlar",
+    "mul": "Paradisaeidae"
+   }
+  },
+  "Cassava pudding": {
+   "id": "Q60763509",
+   "descricao": "Filipino moist cake",
+   "nomes": {
+    "en": "cassava cake",
+    "ha": "Kek Din Rogo"
+   }
   }
  }
 }

@@ -1298,3 +1298,15 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/build-nomes-simbolos.mjs` (novo), `data/fontes/wikidata-simbolos.json` (novo), `src/data/nomesSimbolos.json` (novo), `src/extras/Extras.tsx`, `src/estudo/Estudo.tsx`, `src/extras/rodadas.test.ts`, `DATA_SOURCES.md`.
 - **Verificação:** uma rodada de cada quiz foi jogada no navegador em 360 px, em alemão, sem texto cortado. Um teste novo confere os dois nos 19 idiomas. Todas as etapas do `npm run check` passaram (345 testes). A ficha do país não foi aberta na tela.
 - **Commit:** "Pratos e animais símbolo traduzidos".
+
+### Rodada 146 — Pratos e animais símbolo corrigidos
+- **O que mudou no prato principal, usado no quiz:**
+  - Eram de outro país ou não combinavam: Lituânia (Cepelinai), Guiné (arroz com molho de folhas), Mali (Maafe), Guiné Equatorial (frango com molho de amendoim), Burundi (Ibiharage), Ilhas Salomão (pudim de mandioca), Antígua e Barbuda (Fungie com pepperpot), Lesoto (Papa de milho).
+  - Era um animal, e não um prato: Dominica, que mostrava uma rã ameaçada (agora Callaloo), e Ilhas Marshall, que mostrava um peixe (agora Bwiro).
+  - Trocados por um mais característico: Nepal (Dal bhat), Líbia (Bazin), Tajiquistão (Qurutob), Islândia (Hákarl), Irlanda (ensopado irlandês), Letônia (ervilhas cinzentas com bacon), Gâmbia (Domoda), Bahrein, Catar e Kuwait (Machboos).
+- **Na ficha do país:** o segundo prato da Rússia era o frango à Kiev, da Ucrânia. Agora é Pelmeni.
+- **Animais:** Dinamarca (cisne-branco), Papua-Nova Guiné (ave-do-paraíso) e Áustria (águia). A "águia-preta" da Áustria era traduzida como uma águia da Malásia.
+- **Por quê:** o quiz ensinava respostas erradas.
+- **Arquivos:** `data/fontes/simbolos-revisao.json`, `data/fontes/wikidata-simbolos.json`, `scripts/dados/build-nomes-simbolos.mjs`, `src/data/simbolosPaises.json`, `lote3.json` e `nomesSimbolos.json`, `src/extras/Extras.tsx`, `DATA_SOURCES.md`.
+- **Verificação:** uma rodada de cada quiz foi jogada no navegador em 360 px, em português, e a ficha da Dinamarca foi aberta. Todas as etapas do `npm run check` passaram (345 testes). As trocas vêm do meu conhecimento (exceção autorizada) e pedem revisão, principalmente Guiné Equatorial, Ilhas Salomão e Ilhas Marshall.
+- **Commit:** "Pratos e animais símbolo corrigidos em 24 países".

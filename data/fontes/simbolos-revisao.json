@@ -34,9 +34,9 @@
  },
  "AT": {
   "animal": {
-   "pt": "Águia-preta",
-   "en": "Black eagle",
-   "es": "Águila negra"
+   "pt": "Águia",
+   "en": "Eagle",
+   "es": "Águila"
   },
   "pratos": [
    {
@@ -93,9 +93,9 @@
  },
  "DK": {
   "animal": {
-   "pt": "Esquilo-vermelho",
-   "en": "Red squirrel",
-   "es": "Ardilla roja"
+   "pt": "Cisne-branco",
+   "en": "Mute swan",
+   "es": "Cisne común"
   }
  },
  "SI": {
@@ -165,14 +165,14 @@
   },
   "pratos": [
    {
-    "pt": "Pão de soda",
-    "en": "Soda bread",
-    "es": "Pan de soda"
-   },
-   {
     "pt": "Ensopado irlandês",
     "en": "Irish stew",
     "es": "Estofado irlandés"
+   },
+   {
+    "pt": "Pão de soda",
+    "en": "Soda bread",
+    "es": "Pan de soda"
    }
   ]
  },
@@ -420,7 +420,19 @@
    "pt": "Vaca",
    "en": "Cow",
    "es": "Vaca"
-  }
+  },
+  "pratos": [
+   {
+    "pt": "Dal bhat",
+    "en": "Dal bhat",
+    "es": "Dal bhat"
+   },
+   {
+    "pt": "Gundruk",
+    "en": "Gundruk",
+    "es": "Gundruk"
+   }
+  ]
  },
  "PK": {
   "animal": {
@@ -464,7 +476,14 @@
    "pt": "Órix-da-arábia",
    "en": "Arabian oryx",
    "es": "Órix de Arabia"
-  }
+  },
+  "pratos": [
+   {
+    "pt": "Machboos",
+    "en": "Machboos",
+    "es": "Machboos"
+   }
+  ]
  },
  "CY": {
   "animal": {
@@ -513,7 +532,14 @@
    "pt": "Camelo",
    "en": "Camel",
    "es": "Camello"
-  }
+  },
+  "pratos": [
+   {
+    "pt": "Machboos",
+    "en": "Machboos",
+    "es": "Machboos"
+   }
+  ]
  },
  "OM": {
   "animal": {
@@ -700,7 +726,19 @@
    "pt": "Carneiro-de-marco-polo",
    "en": "Marco Polo sheep",
    "es": "Argalí de Marco Polo"
-  }
+  },
+  "pratos": [
+   {
+    "pt": "Qurutob",
+    "en": "Qurutob",
+    "es": "Qurutob"
+   },
+   {
+    "pt": "Pilaf",
+    "en": "Pilaf",
+    "es": "Pilaf"
+   }
+  ]
  },
  "TM": {
   "animal": {
@@ -803,9 +841,9 @@
  "GM": {
   "pratos": [
    {
-    "pt": "Guisado de amendoim",
-    "en": "Peanut stew",
-    "es": "Guiso de cacahuete"
+    "pt": "Domoda",
+    "en": "Domoda",
+    "es": "Domoda"
    }
   ],
   "animal": {
@@ -826,14 +864,28 @@
    "pt": "Elefante",
    "en": "Elephant",
    "es": "Elefante"
-  }
+  },
+  "pratos": [
+   {
+    "pt": "Arroz com molho de folhas",
+    "en": "Rice with leaf sauce",
+    "es": "Arroz con salsa de hojas"
+   }
+  ]
  },
  "GQ": {
   "animal": {
    "pt": "Gorila",
    "en": "Gorilla",
    "es": "Gorila"
-  }
+  },
+  "pratos": [
+   {
+    "pt": "Frango com molho de amendoim",
+    "en": "Chicken with peanut sauce",
+    "es": "Pollo con salsa de cacahuete"
+   }
+  ]
  },
  "GW": {
   "animal": {
@@ -861,14 +913,33 @@
    "pt": "Falcão",
    "en": "Falcon",
    "es": "Halcón"
-  }
+  },
+  "pratos": [
+   {
+    "pt": "Bazin",
+    "en": "Bazeen",
+    "es": "Bazin"
+   },
+   {
+    "pt": "Cuscuz",
+    "en": "Couscous",
+    "es": "Cuscús"
+   }
+  ]
  },
  "ML": {
   "animal": {
    "pt": "Águia",
    "en": "Eagle",
    "es": "Águila"
-  }
+  },
+  "pratos": [
+   {
+    "pt": "Maafe",
+    "en": "Maafe",
+    "es": "Maafe"
+   }
+  ]
  },
  "MR": {
   "animal": {
@@ -987,7 +1058,14 @@
    "pt": "Leão",
    "en": "Lion",
    "es": "León"
-  }
+  },
+  "pratos": [
+   {
+    "pt": "Ibiharage (feijão refogado)",
+    "en": "Ibiharage (fried beans)",
+    "es": "Ibiharage (frijoles fritos)"
+   }
+  ]
  },
  "KM": {
   "animal": {
@@ -1029,7 +1107,14 @@
    "pt": "Cavalo basuto",
    "en": "Basotho pony",
    "es": "Poni basotho"
-  }
+  },
+  "pratos": [
+   {
+    "pt": "Papa de milho (pap)",
+    "en": "Pap (maize porridge)",
+    "es": "Papilla de maíz (pap)"
+   }
+  ]
  },
  "MW": {
   "animal": {
@@ -1224,9 +1309,9 @@
  "AG": {
   "pratos": [
    {
-    "pt": "Cou-cou",
-    "en": "Cou-cou",
-    "es": "Cou-cou"
+    "pt": "Fungie com pepperpot",
+    "en": "Fungee and pepperpot",
+    "es": "Fungee con pepperpot"
    }
   ],
   "animal": {
@@ -1285,7 +1370,14 @@
    "pt": "Papagaio-imperial",
    "en": "Sisserou parrot",
    "es": "Loro imperial"
-  }
+  },
+  "pratos": [
+   {
+    "pt": "Callaloo",
+    "en": "Callaloo",
+    "es": "Calalú"
+   }
+  ]
  },
  "GD": {
   "animal": {
@@ -1379,9 +1471,9 @@
   },
   "pratos": [
    {
-    "pt": "Poi",
-    "en": "Poi",
-    "es": "Poi"
+    "pt": "Pudim de mandioca",
+    "en": "Cassava pudding",
+    "es": "Pudín de yuca"
    }
   ]
  },
@@ -1479,14 +1571,14 @@
  "IS": {
   "pratos": [
    {
-    "pt": "Cordeiro",
-    "en": "Lamb",
-    "es": "Cordero"
-   },
-   {
     "pt": "Hákarl (tubarão fermentado)",
     "en": "Hákarl (fermented shark)",
     "es": "Hákarl (tiburón fermentado)"
+   },
+   {
+    "pt": "Cordeiro",
+    "en": "Lamb",
+    "es": "Cordero"
    }
   ],
   "animal": {
@@ -1498,9 +1590,9 @@
  "LV": {
   "pratos": [
    {
-    "pt": "Pão de centeio em camadas",
-    "en": "Layered rye bread",
-    "es": "Postre de pan de centeno"
+    "pt": "Ervilhas cinzentas com bacon",
+    "en": "Grey peas with bacon",
+    "es": "Guisantes grises con tocino"
    },
    {
     "pt": "Sklandrausis",
@@ -1625,9 +1717,9 @@
    }
   ],
   "animal": {
-   "pt": "Dugongo",
-   "en": "Dugong",
-   "es": "Dugongo"
+   "pt": "Ave-do-paraíso",
+   "en": "Bird-of-paradise",
+   "es": "Ave del paraíso"
   }
  },
  "ZA": {
@@ -1668,7 +1760,14 @@
    "pt": "Fragata",
    "en": "Frigatebird",
    "es": "Fragata"
-  }
+  },
+  "pratos": [
+   {
+    "pt": "Bwiro (fruta-pão fermentada)",
+    "en": "Bwiro (fermented breadfruit)",
+    "es": "Bwiro (fruta del pan fermentada)"
+   }
+  ]
  },
  "AU": {
   "pratos": [
@@ -1739,7 +1838,14 @@
    "pt": "Cegonha-branca",
    "en": "White stork",
    "es": "Cigüeña blanca"
-  }
+  },
+  "pratos": [
+   {
+    "pt": "Cepelinai",
+    "en": "Cepelinai",
+    "es": "Cepelinai"
+   }
+  ]
  },
  "NO": {
   "animal": {
@@ -1774,14 +1880,33 @@
    "pt": "Urso-pardo",
    "en": "Brown bear",
    "es": "Oso pardo"
-  }
+  },
+  "pratos": [
+   {
+    "pt": "Estrogonofe",
+    "en": "Beef stroganoff",
+    "es": "Ternera Strogonoff"
+   },
+   {
+    "pt": "Pelmeni",
+    "en": "Pelmeni",
+    "es": "Pelmeni"
+   }
+  ]
  },
  "QA": {
   "animal": {
    "pt": "Órix-da-arábia",
    "en": "Arabian oryx",
    "es": "Órix de Arabia"
-  }
+  },
+  "pratos": [
+   {
+    "pt": "Machboos",
+    "en": "Machboos",
+    "es": "Machboos"
+   }
+  ]
  },
  "IQ": {
   "animal": {

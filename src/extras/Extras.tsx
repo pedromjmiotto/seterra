@@ -149,7 +149,7 @@ function atePares<X>(lista: X[], paisDe: (x: X) => string, max = 2): X[] {
 }
 
 // O mesmo prato ou animal com outro nome: um não serve de opção errada para o outro.
-const SINONIMOS = [['Pilaf', 'Plov', 'Kabuli'], ['Ugali', 'Nshima', 'Nsima', 'Sadza', 'Sishwala', 'Papa'], ['Asado', 'Assado'], ['Kabsa', 'Machboos'], ['Camelo', 'Dromedário'], ['Torogoz', 'Udu'], ['Leopardo', 'Pantera']]
+const SINONIMOS = [['Pilaf', 'Plov', 'Kabuli'], ['Ugali', 'Nshima', 'Nsima', 'Sadza', 'Sishwala', 'Papa'], ['Asado', 'Assado'], ['Kabsa', 'Machboos'], ['Camelo', 'Dromedário'], ['Torogoz', 'Udu'], ['Leopardo', 'Pantera'], ['Frango', 'Maafe', 'Domoda'], ['Fungie', 'Pepperpot'], ['Bwiro', 'Fruta'], ['Mandioca', 'Pudim']]
 function parecidos(a: string, b: string): boolean {
   // Primeira palavra igual também conta: Águia e Águia-real, Lobo e Lobo-cinzento.
   const [x, y] = [a, b].map((s) => s.split(/[\s-]/)[0])

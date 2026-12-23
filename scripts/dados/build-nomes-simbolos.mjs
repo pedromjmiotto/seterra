@@ -10,7 +10,7 @@ const IDIOMAS = ['fr', 'de', 'it', 'nl', 'pl', 'ro', 'cs', 'sv', 'hu', 'id', 'sw
 const ARTIGOS = { Kiwi: 'Kiwi (bird)', Pig: 'Wild boar', 'Akhal-Teke horse': 'Akhal-Teke', 'Huma (mythical bird)': 'Huma bird' }
 // O artigo achado fala de outra coisa (Kama, o deus) ou de algo mais amplo (Nshima leva a Ugali): fica só o nome em inglês.
 const SEM_PAR = new Set(['Kama', 'Yassa', 'Wat', 'Griot', 'Kokoda', 'La bandera (rice, beans and meat)', 'Rice and curry', 'Dumboy', 'Nshima', 'Sadza', 'Nsima', 'Oshifima', 'Plov', 'Machboos',
-  'Coconut fish', 'Mountain chicken', 'Swedish meatballs', 'Roast lamb', 'Conch', 'Palusami', 'Skudahkharis'])
+  'Coconut fish', 'Mountain chicken', 'Swedish meatballs', 'Roast lamb', 'Conch', 'Palusami', 'Skudahkharis', 'Maafe', 'Cassava pudding'])
 const simbolos = Object.values(JSON.parse(readFileSync('src/data/simbolosPaises.json', 'utf8'))).flatMap((s) => [s.animal, ...(s.pratos ?? [])]).filter(Boolean)
 const espera = (ms) => new Promise((ok) => setTimeout(ok, ms))
 
