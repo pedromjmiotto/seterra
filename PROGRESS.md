@@ -589,3 +589,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Quizzes de desertos (24) e principais cordilheiras (55) só com lugares conhecidos. Versão 0.93.0 (2026-12-22), só no branch `melhorias-noite`: ainda não publicada.
 - Quizzes de vulcões só com os conhecidos (211, sendo 44 ativos).
 - Quiz de ilhas gregas refeito: 35 ilhas conhecidas, com nomes traduzidos e mapa mais perto.
+- Quiz de canais refeito: 44 canais conhecidos, e canais do Canadá voltaram a ser perguntados.

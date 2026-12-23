@@ -21,7 +21,10 @@ const altos = [...new Set(todosAltos.map((x) => x.iso))].map((iso) => {
   return tambem.length ? { ...doPais[0], tambem } : doPais[0]
 })
 const continentes = raw('continentes').map((x) => ({ continente: x.cLabel, montanha: montanhaDe(x.pLabel), alt: Number(x.alt) }))
-const canais = unicos(raw('canais').filter((x) => x.xLabel.startsWith('Canal ')).map((x) => ({ nome: x.xLabel, iso: x.iso })))
+// Só canais conhecidos: artigo em 20 ou mais Wikipédias.
+// Fora: o da Crimeia do Norte (território em disputa) e o Novo Canal de Suez (parte do Canal de Suez).
+const conhecido = (x) => x.s >= 20 && /\bcanal\b|kanal$/i.test(x.xLabel) && !['North Crimean Canal', 'New Suez Canal'].includes(x.xLabel)
+const canais = unicos(raw('canais').filter(conhecido).map((x) => ({ nome: x.xLabel, iso: x.iso })))
 const NAO_FERROVIA = /metr|\bline\b|linha \d|^u\d|tram|light railway|skytrain|monorail|funicular|elevador|carmelit|rer|tünel|ringbahn|carros|sistema|high line|crossrail|centraal|liverpool|stockton|kolhts|zamosk|filiov|butovsk|kakhov|kalin|kalujsk|liublin|serpukh|tagansk|bolshaya|socolhn|arbat|nekrasov|marunouchi|ginza|hibiya|tozai|karasuma|asakusa|yamanote|linha b|linha a|coast|love|transporte ferrovi/i
 const ferrovias = unicos(raw('ferrovias').filter((x) => !NAO_FERROVIA.test(x.xLabel)).sort((a, b) => b.s - a.s).map((x) => ({ nome: x.xLabel, iso: x.iso }))).slice(0, 40)
 // Estreitos: a consulta traz 162 itens, muitos pouco conhecidos. Seleção de estreitos conhecidos (conhecimento do modelo, para revisão).

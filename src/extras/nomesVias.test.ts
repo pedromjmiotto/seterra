@@ -19,11 +19,11 @@ it('canais, ferrovias, estreitos, pontos famosos e sítios saem no idioma do app
   }
 })
 
-it('Canal du Centre existe na França e na Bélgica: a outra não aparece como erro', () => {
-  definirIdioma('fr')
-  const p = todas('canalPais').filter((x) => x.texto.includes('Canal du Centre'))
-  expect(p.length).toBeGreaterThan(0)
-  for (const x of p) expect(x.opcoes.map((o) => o.id)).not.toContain(x.certo === 'FR' ? 'BE' : 'FR')
+it('canais: só os conhecidos, também os que não começam com "Canal"', () => {
+  const textos = new Set(todas('canalPais').map((p) => p.texto))
+  const tem = (n: string) => [...textos].some((t) => t.includes(n))
+  for (const n of ['Canal de Kiel', 'Grande Canal de Veneza', 'Canal Welland', 'Canal Rideau', 'Canal Alberto']) expect(tem(n), n).toBe(true)
+  for (const n of ['Canal du Loing', 'Canal de Berry', 'Canal through Walcheren']) expect(tem(n), n).toBe(false)
 })
 
 it('nenhum nome vem em outro alfabeto', () => {

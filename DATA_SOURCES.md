@@ -284,7 +284,7 @@ data/fontes/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR de n
 ## Quizzes do lote 3 (2026-12-14, itens 247, 248, 251, 252, 277)
 - `data/fontes/wikidata-lote3/altos.json`, `continentes.json` e `canais.json`: resultados brutos do Wikidata (CC0), consultados em 2026-12-14 com as consultas em `scripts/dados/lote3/` (ponto mais alto de cada país via P610/P2044; ponto mais alto de cada continente via P610; canais via P31/P279* com P17).
 - ⚠ Continentes: o Wikidata não trouxe a Oceania. Ficou de fora, para buscar em fonte oficial.
-- ⚠ Canais: filtro por nome começando com "Canal ". Revisar a lista (57 nomes).
+- Canais (refeito em 2026-12-22): os 44 com artigo em 20 ou mais Wikipédias. Fora: o Canal da Crimeia do Norte (território em disputa) e o Novo Canal de Suez (parte do Canal de Suez). ⚠ Revisar: os nomes em português de 15 canais que a Wikidata não traz no idioma ou traz com inicial minúscula foram traduzidos pelo modelo (`PT_BR` em `scripts/dados/build-nomes-vias.mjs`).
 - 251 e 252: prato típico e animal símbolo vêm de `src/data/simbolosPaises.json` (ver a seção de 2026-12-13). Exceção de 2026-12-13 do CLAUDE.md.
 - `scripts/dados/build-lote3.mjs` gera `src/data/lote3.json`.
 

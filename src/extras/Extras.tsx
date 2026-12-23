@@ -145,7 +145,7 @@ const nomeVia = (pt: string) => textoDe({ pt, ...(NOMES_VIAS as Record<string, o
 const nomeVulcao = (v: { id: string; nome: string }) => textoDe({ en: v.nome, ...(NOMES_VULCOES as Record<string, object>)[v.id] })
 const nomeSimbolo = (pt: string) => textoDe({ pt, ...(NOMES_SIMBOLOS as Record<string, object>)[pt] })
 
-// Numa rodada, no máximo dois do mesmo país: a Indonésia tem 68 vulcões, e a França, quase metade dos canais.
+// Numa rodada, no máximo dois do mesmo país: a Indonésia tem 68 vulcões.
 function atePares<X>(lista: X[], paisDe: (x: X) => string, max = 2): X[] {
   const usados: Record<string, number> = {}
   return lista.filter((x) => (usados[paisDe(x)] = (usados[paisDe(x)] ?? 0) + 1) <= max)
@@ -392,7 +392,7 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
     })
     const semDica = lista.filter((x) => !x.certos.some((a) => entregaPais(x.nome, a) || entregaPais(x.rotulo, a)))
     return atePares(embaralhar(semDica), (x) => x.iso).slice(0, RODADA).map((x) => {
-      // Há canais de mesmo nome em países diferentes (Canal du Centre: França e Bélgica).
+      // Lugares de mesmo nome em países diferentes: o outro país não pode ser opção errada.
       const tambem = lista.filter((o) => o.rotulo === x.rotulo).flatMap((o) => o.certos)
       return { texto: T.ondeFica(x.rotulo), opcoes: quatro(pais(x.iso), erradas(x.iso), tambem.map(pais)), certo: x.iso }
     })

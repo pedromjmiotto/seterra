@@ -16,6 +16,8 @@ it('reconhece o nome do país e o gentílico', () => {
   expect(entrega('Estátua da Liberdade', ['Estados Unidos'])).toBe(false)
   expect(entrega('Statue of Liberty', ['United States of America'])).toBe(false)
   expect(entrega('Monte Branco', ['Montenegro'])).toBe(false)
+  expect(entrega('Canal Rideau', ['Canadá'])).toBe(false)
+  expect(entrega('Canal do Panamá', ['Panamá'])).toBe(true)
 })
 
 it('moedas e idiomas têm rodada completa nos 19 idiomas, com nomes que não vêm do navegador', () => {

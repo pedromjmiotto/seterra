@@ -1461,3 +1461,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/build-ilhas-gregas.mjs`, `data/fontes/wikidata-ilhas-gregas.json`, `src/data/ilhasGregas.json`, `src/extras/Extras.tsx`, `src/extras/lugares.test.ts`, `src/extras/entrega.test.ts`.
 - **Verificação:** joguei duas rodadas em português, em 360 px, e vi 10 mapas com a escala nova. Outros idiomas não foram vistos na tela. Todas as etapas do `npm run check` passaram (358 testes, um novo). Antes disso falhou um teste de idiomas que dependia de sorteio; o jogo estava certo, e corrigi o teste.
 - **Commit:** "Quiz de ilhas gregas com as ilhas famosas e mapa mais perto".
+
+### Rodada 163 — Canais conhecidos, e o Canadá de volta
+- **O que mudou:** o quiz de canais artificiais tem agora 44 canais conhecidos. Saíram 30, quase todos regionais e a maioria francesa. Entraram 19, como o Grande Canal de Veneza, o Canal Alberto e o Canal Welland. O Canadá voltou a aparecer no quiz.
+- **Por quê:** a seleção antiga só aceitava nomes começando com "Canal ". Por isso trazia muitos canais franceses pequenos e deixava de fora canais conhecidos que a fonte traz em inglês.
+- **Erro achado no caminho:** a regra que evita perguntas com o país no nome confundia "Canal" com "Canadá". Nenhum canal do Canadá era perguntado.
+- **O que ficou de fora:** o Canal da Crimeia do Norte, por estar em território em disputa. O Canal de Augustów, que cruza a fronteira, tem a Bielorrússia como resposta; a Polônia nunca aparece como opção errada.
+- **Arquivos:** `scripts/dados/build-lote3.mjs`, `scripts/dados/build-nomes-vias.mjs`, `scripts/dados/nome-wikidata.mjs`, `data/fontes/wikidata-lote3/nomes-vias.json`, `src/data/lote3.json`, `src/data/nomesVias.json`, `src/extras/entrega.ts`, `src/extras/Extras.tsx` e testes.
+- **Verificação:** joguei cinco rodadas em português, em 360 px. Outros idiomas não foram vistos na tela. Todas as etapas do `npm run check` passaram (358 testes).
+- **Commit:** "Quiz de canais só com canais conhecidos, e o Canadá de volta".

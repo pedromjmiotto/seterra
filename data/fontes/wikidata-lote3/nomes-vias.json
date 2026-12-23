@@ -612,6 +612,138 @@
    "iso": "NZ",
    "id": "Q5023",
    "paginas": 72
+  },
+  {
+   "nome": "Grand Union Canal",
+   "iso": "GB",
+   "id": "Q19914",
+   "paginas": 20
+  },
+  {
+   "nome": "Ludwig-Donau-Main-Kanal",
+   "iso": "DE",
+   "id": "Q445400",
+   "paginas": 21
+  },
+  {
+   "nome": "Augustów Canal",
+   "iso": "BY",
+   "id": "Q770907",
+   "paginas": 32
+  },
+  {
+   "nome": "Landwehrkanal",
+   "iso": "DE",
+   "id": "Q671428",
+   "paginas": 21
+  },
+  {
+   "nome": "Mittellandkanal",
+   "iso": "DE",
+   "id": "Q33219647",
+   "paginas": 1
+  },
+  {
+   "nome": "Dnieper–Bug Canal",
+   "iso": "BY",
+   "id": "Q1232916",
+   "paginas": 27
+  },
+  {
+   "nome": "Grande Canal de Veneza",
+   "iso": "IT",
+   "id": "Q309243",
+   "paginas": 54
+  },
+  {
+   "nome": "Landwehrkanal",
+   "iso": "DE",
+   "id": "Q32085525",
+   "paginas": 4
+  },
+  {
+   "nome": "Mittellandkanal",
+   "iso": "DE",
+   "id": "Q48480",
+   "paginas": 30
+  },
+  {
+   "nome": "Elbe–Havel Canal",
+   "iso": "DE",
+   "id": "Q162981",
+   "paginas": 22
+  },
+  {
+   "nome": "Elbe–Lübeck Canal",
+   "iso": "DE",
+   "id": "Q686569",
+   "paginas": 22
+  },
+  {
+   "nome": "Dortmund–Ems Canal",
+   "iso": "DE",
+   "id": "Q702695",
+   "paginas": 23
+  },
+  {
+   "nome": "Bridgewater Canal",
+   "iso": "GB",
+   "id": "Q913932",
+   "paginas": 21
+  },
+  {
+   "nome": "Forth and Clyde Canal",
+   "iso": "GB",
+   "id": "Q1652863",
+   "paginas": 20
+  },
+  {
+   "nome": "Grand Union Canal",
+   "iso": "GB",
+   "id": "Q5595204",
+   "paginas": 5
+  },
+  {
+   "nome": "Elbląg Canal",
+   "iso": "PL",
+   "id": "Q5637",
+   "paginas": 23
+  },
+  {
+   "nome": "canal Alberto",
+   "iso": "BE",
+   "id": "Q835090",
+   "paginas": 36
+  },
+  {
+   "nome": "Oginski Canal",
+   "iso": "BY",
+   "id": "Q1250696",
+   "paginas": 23
+  },
+  {
+   "nome": "Welland Canal",
+   "iso": "CA",
+   "id": "Q14348",
+   "paginas": 29
+  },
+  {
+   "nome": "Amsterdam–Rhine Canal",
+   "iso": "NL",
+   "id": "Q478348",
+   "paginas": 26
+  },
+  {
+   "nome": "North Sea Canal",
+   "iso": "NL",
+   "id": "Q119314",
+   "paginas": 25
+  },
+  {
+   "nome": "Ghent–Terneuzen Canal",
+   "iso": "NL",
+   "id": "Q1009271",
+   "paginas": 21
   }
  ],
  "rotulos": {
@@ -6390,6 +6522,271 @@
    "az": "Texas Respublikası",
    "sw": "Jamhuri ya Texas",
    "descricao": "sovereign nation (not recognized by Mexico) in North America that existed from March 2, 1836, to February 19, 1846"
+  },
+  "Q19914": {
+   "en": "Grand Union Canal",
+   "de": "Grand-Union-Kanal",
+   "nl": "Grand Union Canal",
+   "es": "Grand Union Canal",
+   "fr": "Grand Union Canal",
+   "sv": "Grand Union Canal",
+   "pt": "Grand Union Canal",
+   "pl": "Grand Union Canal",
+   "mul": "Grand Union Canal",
+   "descricao": "canal in England, the main line of which runs from London to Birmingham"
+  },
+  "Q445400": {
+   "de": "Ludwig-Donau-Main-Kanal",
+   "fr": "canal Ludwig",
+   "en": "Ludwig Canal",
+   "sv": "Ludvigkanalen",
+   "nl": "Ludwigskanal",
+   "cs": "Ludwig-Donau-Main-Kanal",
+   "es": "Ludwig-Donau-Main-Kanal",
+   "hu": "Lajos-csatorna",
+   "id": "Ludwig-Donau-Main-Kanal",
+   "it": "Ludwig-Donau-Main-Kanal",
+   "pl": "Ludwig-Donau-Main-Kanal",
+   "pt": "Ludwig-Donau-Main-Kanal",
+   "pt-br": "Ludwig-Donau-Main-Kanal",
+   "ro": "Ludwig-Donau-Main-Kanal",
+   "sw": "Ludwig-Donau-Main-Kanal",
+   "descricao": "canal"
+  },
+  "Q770907": {
+   "en": "Augustów Canal",
+   "de": "Augustów-Kanal",
+   "sv": "Augustówkanalen",
+   "it": "Canale di Augustów",
+   "nl": "Augustów-kanaal",
+   "pl": "Kanał Augustowski",
+   "fr": "canal d'Augustów",
+   "az": "Avqustov kanalı",
+   "hu": "Augustówi-csatorna",
+   "es": "Canal de Augustów",
+   "cs": "Augustovský průplav",
+   "descricao": "canal in Poland and Belarus"
+  },
+  "Q671428": {
+   "de": "Landwehrkanal",
+   "pl": "Landwehrkanal",
+   "fr": "Landwehrkanal",
+   "es": "Landwehrkanal",
+   "en": "Landwehr Canal",
+   "it": "Landwehrkanal",
+   "sv": "Landwehrkanal",
+   "nl": "Landwehr Canal",
+   "pt": "Landwehrkanal",
+   "ro": "Canalul Landwehr",
+   "descricao": "canal in Berlin, Germany"
+  },
+  "Q33219647": {
+   "en": "Weser-Elbe Kanal",
+   "de": "Mittellandkanal",
+   "fr": "canal Weser-Elbe",
+   "mul": "Mittellandkanal"
+  },
+  "Q1232916": {
+   "fr": "canal Dniepr-Bug",
+   "en": "Dnieper–Bug Canal",
+   "de": "Dnepr-Bug-Kanal",
+   "pl": "Kanał Dniepr-Bug",
+   "cs": "Dňaproŭsko-Buhský kanál",
+   "az": "Dnepr-Buq kanalı",
+   "sv": "Dnjaproŭska-Buhskі Kanal",
+   "ro": "Canalul Nipru–Bug",
+   "hu": "Dnyeper–Bug-csatorna",
+   "es": "Canal Dniéper-Bug",
+   "mul": "Dniaproŭska-Buhski kanal",
+   "descricao": "canal in Belarus"
+  },
+  "Q309243": {
+   "pl": "Canal Grande",
+   "fr": "Grand Canal",
+   "es": "Gran Canal",
+   "it": "Canal Grande",
+   "de": "Canal Grande",
+   "nl": "Canal Grande",
+   "sv": "Canal Grande",
+   "pt": "Grande Canal de Veneza",
+   "en": "Grand Canal",
+   "cs": "Canal Grande",
+   "ro": "Canal Grande",
+   "az": "Kanal Qrande",
+   "id": "Kanal Besar Venesia",
+   "hu": "Canal Grande",
+   "mul": "Canal Grande",
+   "descricao": "canal and major water-traffic corridor in Venice, Italy"
+  },
+  "Q32085525": {
+   "en": "Landwehrkanal",
+   "de": "Landwehrkanal",
+   "mul": "Landwehrkanal",
+   "fr": "Landwehrkanal",
+   "descricao": "canal in lower saxony in germany"
+  },
+  "Q48480": {
+   "pt": "Mittellandkanal",
+   "pl": "Kanał Śródlądowy",
+   "fr": "Mittellandkanal",
+   "es": "Canal Weser-Elba",
+   "en": "Mittelland Canal",
+   "de": "Mittellandkanal",
+   "sv": "Mittellandkanal",
+   "nl": "Mittellandkanal",
+   "cs": "Středoněmecký průplav",
+   "it": "Mittellandkanal",
+   "hu": "Mittelland-csatorna",
+   "descricao": "major canal in central Germany"
+  },
+  "Q162981": {
+   "de": "Elbe-Havel-Kanal",
+   "pl": "Kanał Łaba-Hawela",
+   "en": "Elbe–Havel Canal",
+   "sv": "Elbe-Havelkanalen",
+   "nl": "Elbe-Havelkanaal",
+   "fr": "canal Elbe-Havel",
+   "it": "Canale Elbe-Havel",
+   "es": "Canal de Elba-Havel",
+   "mul": "Elbe-Havel-Kanal",
+   "descricao": "canal in Germany"
+  },
+  "Q686569": {
+   "de": "Elbe-Lübeck-Kanal",
+   "pl": "Kanał Łaba-Lubeka",
+   "fr": "canal Elbe-Lübeck",
+   "en": "Elbe–Lübeck Canal",
+   "nl": "Elbe-Lübeck-kanaal",
+   "es": "Canal Elba-Lübeck",
+   "hu": "Elba–Lübeck-csatorna",
+   "it": "Canale Elba-Lubecca",
+   "descricao": "artificial waterway in Schleswig-Holstein, Germany"
+  },
+  "Q702695": {
+   "de": "Dortmund-Ems-Kanal",
+   "pl": "Kanał Dortmund-Ems",
+   "en": "Dortmund–Ems Canal",
+   "sv": "Dortmund-Ems-kanalen",
+   "nl": "Dortmund-Eemskanaal",
+   "fr": "canal Dortmund-Ems",
+   "hu": "Dortmund–Ems-csatorna",
+   "cs": "Průplav Dortmund–Emže",
+   "descricao": "Canal in Germany"
+  },
+  "Q913932": {
+   "en": "Bridgewater Canal",
+   "nl": "Bridgewater Canal",
+   "pl": "Kanał Bridgewater",
+   "de": "Bridgewater-Kanal",
+   "fr": "canal de Bridgewater",
+   "es": "Canal de Bridgewater",
+   "sv": "Bridgewaterkanalen",
+   "it": "Canale di Bridgewater",
+   "id": "Kanal Bridgewater",
+   "hu": "Bridgewater-csatorna",
+   "descricao": "canal in North West England"
+  },
+  "Q1652863": {
+   "fr": "canal de Forth et Clyde",
+   "es": "Canal Forth y Clyde",
+   "en": "Forth and Clyde Canal",
+   "nl": "Forth and Clyde Canal",
+   "sv": "Forth-Clydekanalen",
+   "de": "Forth and Clyde Canal",
+   "pl": "Forth and Clyde Canal",
+   "cs": "Kanál Forth–Clyde",
+   "descricao": "canal in West Dunbartonshire, United Kingdom"
+  },
+  "Q5595204": {
+   "en": "Grand Union Canal",
+   "sv": "Grand Union Canal (kanal i Storbritannien, Leicestershire)",
+   "fr": "canal Grand Union",
+   "descricao": "original Grand Union Canal in Leicestershire/Northamptonshire, England; now part of the Grand Union Canal Leicester Line"
+  },
+  "Q5637": {
+   "en": "Elbląg Canal",
+   "fr": "canal d'Elbląg",
+   "de": "Oberländischer Kanal",
+   "nl": "Elbląg-Ostróda-kanaal",
+   "pl": "Kanał Elbląski",
+   "it": "Canale Elbląg",
+   "es": "Canal de Elbląg",
+   "cs": "Elblągský kanál",
+   "descricao": "canal in Poland"
+  },
+  "Q835090": {
+   "pl": "Kanał Alberta",
+   "fr": "canal Albert",
+   "en": "Albert Canal",
+   "es": "canal Alberto",
+   "de": "Albert-Kanal",
+   "cs": "Albertův kanál",
+   "nl": "Albertkanaal",
+   "sv": "Albertkanalen",
+   "it": "canale Alberto",
+   "ro": "Canalul Albert",
+   "pt": "canal Alberto",
+   "mul": "Albertkanaal",
+   "descricao": "canal in north-eastern Belgium, between Antwerp and Liège"
+  },
+  "Q1250696": {
+   "de": "Oginskisches Kanalsystem",
+   "en": "Oginski Canal",
+   "pl": "Kanał Ogińskiego",
+   "cs": "Ahinský kanál",
+   "az": "Oginski kanalı",
+   "sv": "Ahіnskі Kanal",
+   "mul": "Ahinski kanal",
+   "fr": "canal Oginski",
+   "descricao": "canal"
+  },
+  "Q14348": {
+   "en": "Welland Canal",
+   "fr": "canal Welland",
+   "de": "Wellandkanal",
+   "es": "canal Welland",
+   "nl": "Wellandkanaal",
+   "sv": "Wellandkanalen",
+   "hu": "Welland-csatorna",
+   "cs": "Welland",
+   "pl": "Kanał Wellandzki",
+   "it": "canale di Welland",
+   "descricao": "ship canal in Canada"
+  },
+  "Q478348": {
+   "fr": "canal d'Amsterdam au Rhin",
+   "en": "Amsterdam–Rhine Canal",
+   "nl": "Amsterdam-Rijnkanaal",
+   "de": "Amsterdam-Rhein-Kanal",
+   "pl": "Kanał Amsterdam-Ren",
+   "it": "Canale Amsterdam-Reno",
+   "sv": "Amsterdam-Rhenkanalen",
+   "cs": "Průplav Amsterdam-Rýn",
+   "descricao": "canal in the Netherlands"
+  },
+  "Q119314": {
+   "de": "Nordseekanal",
+   "en": "North Sea Canal",
+   "es": "Canal del mar del Norte",
+   "fr": "canal de la Mer du Nord",
+   "hu": "Északi-tengeri-csatorna",
+   "nl": "Noordzeekanaal",
+   "pl": "Kanał Morza Północnego",
+   "it": "Canale del Mare del Nord",
+   "mul": "North Sea Canal",
+   "descricao": "Dutch ship canal"
+  },
+  "Q1009271": {
+   "fr": "canal Gand-Terneuzen",
+   "nl": "Kanaal Gent-Terneuzen",
+   "de": "Kanal Gent-Terneuzen",
+   "sv": "Gent-Terneuzenkanalen",
+   "en": "Ghent–Terneuzen Canal",
+   "hu": "Gent–Terneuzen-csatorna",
+   "it": "Canale Gand-Terneuzen",
+   "pl": "Kanał Terneuzen-Gandawa",
+   "es": "Canal Gante-Terneuzen",
+   "descricao": "canal in Belgium and the Netherlands"
   }
  },
  "conferidos": {
@@ -7098,5 +7495,6 @@
     "patrimonio": true
    }
   }
- }
+ },
+ "canaisAcrescentadosEm": "2026-12-22"
 }

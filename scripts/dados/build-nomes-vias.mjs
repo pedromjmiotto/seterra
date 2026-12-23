@@ -143,6 +143,10 @@ const PT_BR = {
   'Caminho de Ferro do Jungfrau': 'Ferrovia de Jungfrau', 'Via ferroviária Turquestão–Sibéria': 'Ferrovia Turquestão–Sibéria', 'Caminho de Ferro Tanzânia–Zâmbia': 'Ferrovia Tanzânia–Zâmbia',
   'Moscow-Saint Petersburg Railway': 'Ferrovia Moscou–São Petersburgo', 'Via Férrea de Talyllyn': 'Ferrovia de Talyllyn', 'Comboio de alta velocidade Colônia - Francoforte': 'Ferrovia de alta velocidade Colônia–Frankfurt',
   'Belgrade–Bar railway': 'Ferrovia Belgrado–Bar', 'Amur Yakutsk Mainline': 'Ferrovia Amur–Yakutsk',
+  'canal Alberto': 'Canal Alberto', 'Augustów Canal': 'Canal de Augustów', 'Welland Canal': 'Canal Welland', 'Dnieper–Bug Canal': 'Canal Dnieper–Bug',
+  'Amsterdam–Rhine Canal': 'Canal Amsterdã–Reno', 'North Sea Canal': 'Canal do Mar do Norte', 'Oginski Canal': 'Canal Oginski', 'Elbląg Canal': 'Canal de Elbląg',
+  'Dortmund–Ems Canal': 'Canal Dortmund–Ems', 'Elbe–Havel Canal': 'Canal Elba–Havel', 'Elbe–Lübeck Canal': 'Canal Elba–Lübeck', 'Ghent–Terneuzen Canal': 'Canal Gante–Terneuzen',
+  'Bridgewater Canal': 'Canal de Bridgewater', 'Grand Union Canal': 'Canal Grand Union', 'Forth and Clyde Canal': 'Canal Forth e Clyde',
 }
 for (const [nome, pt] of Object.entries(PT_BR)) saida[nome].pt = pt
 writeFileSync('src/data/nomesVias.json', JSON.stringify(saida) + '\n')
