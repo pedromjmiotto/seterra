@@ -94,6 +94,8 @@ const ESTADOS = BANDEIRAS_ESTADOS as Record<string, { pt: string; en: string; es
 // Bandeiras de estados, províncias e regiões: quiz à parte, aberto pela aba de bandeiras.
 // Têm código US-, mas não são estados; a bandeira de US-UM é a própria bandeira dos EUA.
 const TERRITORIOS_EUA = ['US-AS', 'US-GU', 'US-MP', 'US-PR', 'US-UM', 'US-VI']
+// Bandeiras que trazem o próprio nome legível a 240 px, o tamanho da pergunta: entregam a resposta. Continuam como opção errada.
+export const BANDEIRA_COM_NOME = [...['AR', 'CA', 'FL', 'IA', 'ID', 'IL', 'IN', 'KS', 'KY', 'ME', 'MT', 'ND', 'NE', 'NH', 'NV', 'OK', 'OR', 'SD', 'VA', 'WA', 'WI', 'WV'].map((e) => `US-${e}`), 'BR-PR', 'Q1263', 'Q1282', 'Q1443', 'Q1458']
 type TipoEscolha = Exclude<Tipo, (typeof PROPRIOS)[number]> | 'bandeirasEstados'
 const anoIndependencia = (a: string) => { const d = (INDEPENDENCIA as Record<string, { data?: string | null }>)[a]?.data; return d ? Number(d.slice(0, 4)) : null }
 const pais = (a: string): Opcao => ({ id: a, rotulo: nome(a) })
@@ -456,7 +458,7 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
       ...Object.entries(ESTADOS).filter(([id]) => !TERRITORIOS_EUA.includes(id)).map(([id, e]) => ({ id, pais: id.slice(0, 2), rotulo: textoDe(e), imagem: IMAGENS[`../assets/bandeiras-estados/${id}.png`] })),
       ...BANDEIRAS_REG.map((x) => ({ id: x.id, pais: x.pais, rotulo: textoDeItem(x), imagem: IMAGENS_REG[`../assets/bandeiras-regioes/${x.id}.png`] })),
     ]
-    return embaralhar(todos).slice(0, RODADA).map((e) => ({ texto: T.qualEstado, opcoes: quatro(e, todos.filter((x) => x.pais === e.pais)), certo: e.id, imagem: e.imagem, detalhe: nome(e.pais) }))
+    return embaralhar(todos.filter((e) => !BANDEIRA_COM_NOME.includes(e.id))).slice(0, RODADA).map((e) => ({ texto: T.qualEstado, opcoes: quatro(e, todos.filter((x) => x.pais === e.pais)), certo: e.id, imagem: e.imagem, detalhe: nome(e.pais) }))
   }
   const elegiveis = PAISES.filter((p) => (tipo === 'vizinhos' ? VIZINHOS[p.alpha2].length : tipo === 'maior' ? ficha[p.alpha2]?.populacao : formas.has(p.alpha2)))
   const pares = new Set<string>()

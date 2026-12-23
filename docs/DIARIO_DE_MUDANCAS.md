@@ -1641,3 +1641,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/useNumeros.ts` (novo), `src/App.tsx`, `src/perguntas/Perguntas.css` e `src/telas.test.tsx`.
 - **Verificação:** respondi pelo teclado em "Forma de governo" e em bandeiras, em 1280 × 720, e vi a rota. O teste do desafio diário agora responde com a tecla 1. Todas as etapas do `npm run check` passaram (363 testes).
 - **Commit:** "Quizzes respondem às teclas de número".
+
+### Rodada 185 — Bandeiras de estados que entregavam a resposta
+- **O que mudou:** o quiz de bandeiras de estados deixou de perguntar 27 bandeiras com o próprio nome legível: 22 dos Estados Unidos (como Califórnia, Montana e Oklahoma), a do Paraná e 4 da Itália (Lácio, Calábria, Molise e Emília-Romanha). Os nomes delas continuam aparecendo como opção errada. Restam 83 bandeiras nas perguntas.
+- **Por quê:** bastava ler o nome na bandeira para acertar.
+- **O que ficou de fora:** Rio de Janeiro, Santa Catarina, Vermont e Wyoming têm letras miúdas no brasão, que não consegui ler no tamanho do jogo, e continuam. Comparei também as bandeiras de países que podem cair juntas: há parecidas, como Austrália e Nova Zelândia, mas nenhuma idêntica, e nada mudou nelas.
+- **Arquivos:** `src/extras/Extras.tsx` e `src/extras/rodadas.test.ts`.
+- **Verificação:** olhei as 110 bandeiras em miniatura e 38 delas em 240 px, a largura da pergunta. Um teste novo sorteia 60 rodadas e confere que nenhuma das 27 é perguntada. Todas as etapas do `npm run check` passaram (364 testes).
+- **Commit:** "Quiz de estados sem bandeiras com o nome escrito".

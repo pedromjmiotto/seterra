@@ -9,7 +9,7 @@ import NOMES_VULCOES from '../data/nomesVulcoes.json'
 import VULCOES from '../data/vulcoes.json'
 import PAISES_FONTE from '../data/fontes/countries.json'
 import { definirIdioma, IDIOMAS } from '../i18n/idiomas'
-import { montar, TIPOS } from './Extras'
+import { BANDEIRA_COM_NOME, montar, TIPOS } from './Extras'
 import { PAISES } from '../data/paises'
 import FICHAS from '../data/fichasPaises.json'
 
@@ -52,6 +52,17 @@ it('lugar: a opção errada não contém o certo, e nenhum contorno está do ave
     const [a, b] = [id(menor), id(maior)]
     for (let i = 0; i < 60; i++) for (const p of montar(tipo, new Map())) if (p.certo === a || p.certo === b) expect(p.opcoes.filter((o) => o.id === a || o.id === b)).toHaveLength(1)
   }
+})
+
+it('bandeiras de estados: nenhuma pergunta mostra bandeira com o nome escrito', () => {
+  const opcoes = new Set<string>()
+  for (let i = 0; i < 60; i++) for (const p of montar('bandeirasEstados', new Map())) {
+    expect(p.opcoes).toHaveLength(4)
+    expect(BANDEIRA_COM_NOME).not.toContain(p.certo)
+    for (const o of p.opcoes) opcoes.add(o.id)
+  }
+  // Todo código da lista existe: aparece como opção errada.
+  for (const id of BANDEIRA_COM_NOME) expect(opcoes, id).toContain(id)
 })
 
 it('códigos: as opções começam igual à certa, menos quando há poucas parecidas', () => {
