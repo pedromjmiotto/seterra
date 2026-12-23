@@ -153,10 +153,9 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
       // País de várias ilhas espalhadas (ex.: Kiribati): cada ilha pequena ganha o seu alvo.
       if (f.geometry.type !== 'MultiPolygon') return []
       return f.geometry.coordinates.flatMap((coordinates, i) => {
-        const p = { type: 'Polygon' as const, coordinates }
-        if (!pequeno(caminhos.has(f.id) ? d.bounds(p) : partes(f)[i])) return []
-        const c = d.centroid(p)
-        return ponto(c[0], c[1])
+        const c = caminhos.has(f.id) ? d.bounds({ type: 'Polygon', coordinates }) : partes(f)[i]
+        // Numa ilhota, o meio da caixa já medida serve de alvo: projetar de novo atrasava a abertura.
+        return pequeno(c) ? ponto((c[0][0] + c[1][0]) / 2, (c[0][1] + c[1][1]) / 2) : []
       })
     })
     const xy = pontos.flatMap((p) => {
@@ -387,14 +386,15 @@ const travarVertical = useRef(false)
         leveRef.current = deveLeve
         setLeve(deveLeve)
       }
+      // Mede a tela antes de mexer no desenho: medir depois faz o navegador recalcular o estilo de todos os países.
+      const tela = no.getBoundingClientRect()
+      const vb = no.viewBox.baseVal
+      const escala = vb ? Math.min(tela.width / vb.width, tela.height / vb.height) : 0
       // Com o mapa repetido, a posição horizontal volta para uma volta: o desenho é igual.
       const x = ajustarVolta(t.x, periodoRef.current, k)
       gRef.current?.setAttribute('transform', `translate(${x} ${t.y}) scale(${k})`)
       gRef.current?.style.setProperty('--k', String(k))
       // Unidades do desenho que valem 1 px da tela: pontos e nomes têm o mesmo tamanho em qualquer aparelho.
-      const tela = svgRef.current?.getBoundingClientRect()
-      const vb = svgRef.current?.viewBox.baseVal
-      const escala = tela && vb ? Math.min(tela.width / vb.width, tela.height / vb.height) : 0
       if (escala > 0) gRef.current?.style.setProperty('--px', String(1 / (escala * k)))
       // Cópia do mundo só é desenhada se cai na tela: fora dela, some do DOM de desenho.
       const [a, b] = faixaRef.current

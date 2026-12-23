@@ -2290,3 +2290,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/mapaGeometria.ts`, `src/components/GeoMap.tsx` e `src/components/mapaGeometria.test.ts`.
 - **Verificação:** fotos de antes e depois do Mundo, Ásia, Europa, Oceania e Ásia Central sem diferença visível. Um teste novo confere que as medidas batem com o desenho final em todos os países. Todas as etapas do `npm run check` passaram.
 - **Commit:** "Mapa do Mundo abre mais rápido".
+
+### Rodada 263 — Menos trabalho repetido ao abrir os mapas
+- **O que mudou:** ao abrir um mapa, o jogo mede a tela antes de mexer no desenho, e não depois. O alvo de toque de cada ilhota usa a caixa que já estava medida.
+- **Por quê:** medir depois obrigava o navegador a recalcular o estilo de todos os países mais uma vez, e cada ilhota era projetada de novo só para achar o centro.
+- **Resultado:** ganho pequeno. O Mundo foi de 0,93 para 0,88 s, na média de seis medições de cada versão. A diferença é menor que a variação entre uma medição e outra. A Oceania também ficou um pouco mais rápida, com menos medições.
+- **Arquivos:** `src/components/GeoMap.tsx`.
+- **Verificação:** fotos do Mundo, Oceania, América Central e Espanha sem problema no desenho. Todas as etapas do `npm run check` passaram.
+- **Commit:** "Menos trabalho repetido ao abrir os mapas".
