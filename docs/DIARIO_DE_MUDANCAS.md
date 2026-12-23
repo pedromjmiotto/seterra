@@ -1795,3 +1795,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/game/normalizar.ts`, `src/game/typeMode.ts`, `src/game/typeMode.test.ts` e `src/pesquisa/buscar.ts`.
 - **Verificação:** testei essas formas em todos os países que as têm, nos 19 idiomas, e nenhuma é mais recusada. Dois testes novos. Todas as etapas do `npm run check` passaram (384 testes).
 - **Commit:** "Aceita & e St. ao digitar nomes".
+
+### Rodada 204 — Digitar o estado sem o tipo, em todos os idiomas
+- **O que mudou:** o modo digitar aceita o nome sem o tipo do lugar em todos os idiomas: "Adana" para "Adana ili" (azeri), "Aysén" para "Regiunea Aysén" (romeno), "Buenos Aires" para "Mkoa wa Buenos Aires" (suaíli). Vale também na revisão do modo estudo.
+- **Por quê:** a regra só conhecia os tipos em português, inglês e espanhol, e nem todos. Nos outros idiomas, o nome sozinho contava como erro.
+- **Cuidado:** se duas regiões do mesmo país ficarem com o mesmo nome curto, ele não vale, como já era.
+- **O que ficou de fora:** em polonês, tcheco e húngaro, muitos nomes vêm como adjetivo ("Kaunaský kraj"). Vale "Kaunaský", mas não o nome da cidade. Tipos raros, com menos de 6 casos num idioma, podem ter escapado.
+- **Arquivos:** `src/game/dominio.ts`, `src/game/dominio.test.ts` e `src/estudo/Estudo.tsx`.
+- **Verificação:** montei os quizzes de estados e de capitais de todos os países nos 19 idiomas: nenhum quebra, e todo nome completo continua valendo. Um teste novo. Todas as etapas do `npm run check` passaram (385 testes).
+- **Commit:** "Digitar o estado sem o tipo em todos os idiomas".

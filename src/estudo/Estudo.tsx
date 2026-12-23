@@ -28,6 +28,7 @@ import { GeoMap, type EstadoRegiao } from '../components/GeoMap'
 import { lerRegistros, registrarResposta, statusItem, vencidos, type Status } from '../game/leitner'
 import { montarRodada, opcoesEscolha, type Pergunta } from '../game/perguntas'
 import { separarVencidos, fipsECidade } from '../game/revisao'
+import { aliasesSemTipo } from '../game/dominio'
 import { desistir, concluido, iniciarDigitar, tentar, type EstadoDigitar } from '../game/typeMode'
 import { Perguntas } from '../perguntas/Perguntas'
 import { IDIOMA, TEXTOS, textoDe } from '../textos'
@@ -333,7 +334,7 @@ function RevisaoCidades({ ids, onFim }: { ids: string[]; onFim: () => void }) {
   // Cidade dos EUA: id FIPS; da América: código do estado na Natural Earth.
   const estadoNome = nomeEstado(fips, IDIOMA) || nomeEstadoAmerica(fips, IDIOMA)
   const pais = /^\d\d$/.test(fips) ? 'US' : paisDoEstado(fips)
-  const e = estado ?? iniciarDigitar([{ id: fips, nome: estadoNome }], { [nomeEstado(fips, 'en') || nomeEstadoAmerica(fips, 'en')]: fips, ...APELIDOS_EUA })
+  const e = estado ?? iniciarDigitar([{ id: fips, nome: estadoNome }], { ...aliasesSemTipo([{ id: fips, nome: estadoNome, ingles: nomeEstado(fips, 'en') || nomeEstadoAmerica(fips, 'en') }]), ...APELIDOS_EUA })
   const acabou = concluido(e) || e.desistiu
 
   function proxima(acertou: boolean) {

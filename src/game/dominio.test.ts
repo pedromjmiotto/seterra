@@ -41,6 +41,15 @@ describe('aliasesSemTipo', () => {
   })
 })
 
+it('aceita sem o tipo também nos outros idiomas', () => {
+  const formas = (nome: string) => Object.keys(aliasesSemTipo([{ id: 'a', nome }]))
+  expect(formas('Adana ili')).toEqual(['Adana'])
+  expect(formas('Regiunea Aysén')).toEqual(['Aysén'])
+  expect(formas('Provincia La Rioja')).toContain('La Rioja')
+  for (const [nome, curto] of [['Mkoa wa Buenos Aires', 'Buenos Aires'], ['Lalawigan ng Aichi', 'Aichi'], ["canton d'Uri", 'Uri'], ['Prefektúra', '']]) expect(formas(nome), nome).toEqual(curto ? expect.arrayContaining([curto]) : [])
+  expect(formas('Free State')).toEqual([])
+})
+
 describe('registrarProgresso', () => {
   it('substitui o registro antigo inflado e depois guarda a melhor partida de primeira', () => {
     const dados = new Map([['seterra:dominio:x:0', '{"acertos":50,"total":50,"melhorTempoMs":null}']])

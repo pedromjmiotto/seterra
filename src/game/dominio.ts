@@ -108,12 +108,24 @@ export function aliasesCidades(itens: { id: string; nome: string }[]): Record<st
 // Modo digitar: aceita a unidade sem o tipo ("Santa Maria" para "Santa Maria Parish"), se não ficar ambíguo.
 // No começo também: "Astracã" para "Oblast de Astracã", "Muharraq" para "Província de Muharraq".
 const TIPO = /\s+(Parish|Province|District|Governorate|Region|County|Department|Oblast|Kray|Krai|Prefecture|Division|Municipality|Voivodeship|Canton|Atoll)$|^(Oblast|Voblast|Krai|Província|Provincia|Região|Región|Divisão|Prefeitura|Distrito|Emirado|Emirate|Voivodato|Voivodia|Cidade|Ciudad|City|República|Governadoria) (d[aeo]s? |del |of )/i
+// Nos outros idiomas, só o tipo que aparece nos nomes do mapa: "Adana ili", "Regiunea Aysén", "Mkoa wa Buenos Aires".
+const TIPO_FIM = /\s+((?<!^Free )State|Zone|Quarter|län|kraj|prefektur|vojvodskap|Atholhu|regionen|provinsen|kanton|voblast|rajon|terület|prefektúra|régió|kerület|vajdaság|járás|határterület|közösség|megye|tartomány|provincie|okruh|župa|vojvodství|ajmag|vilájet|stát|distrikt|vilayəti|ili|mühafəzəsi|ştatı|prefekturası|departamenti|ostanı|diyarı|bölgəsi|jupaniyası|dairəsi|əyaləti|rayonu|voyevodluğu|viloyati|provinsiyasi|muhofazasi|okrugi|ustoni|oʻlkasi|shtati|voivodligi)$/iu
+const TIPO_INICIO = /^(Parroquia|Municipio|Atolón|Estado|Zona|División|canton|voïvodie|Région|Préfecture|Gouvernement|Kreis|Präfektur|Kanton|Rajon|Gemeinde|Okrug|Gespanschaft|Komitat|Bezirk|Woiwodschaft|dipartimento|regione|voivodato|divisione|Atollo|quartiere|Governatorato|Woiwodschap|Prowincja|Prefektura|Okręg|Departament|Gmina|Ajmak|województwo|Wilajet|Provincia|Regiunea|Districtul|Departamentul|Guvernoratul|Statul|Prefectura|Comitatul|Raionul|Cantonul|Comuna|Voievodatul|Okres|Provincie|Departement|Distrikt|Guvernorát|Emiratet|Concelho|Departemen|Wilayah|Prefektur|Paroki|Daerah|Kabupaten|Atol|Mkoa|Jimbo|Wilaya|Yankin|Gundumar|Jihar|Jahar|Lardin|Agbègbè|Apá|Lalawigan|Prepektura|Kondado|Rehiyon|Lungsod|Parokya)\s+(?=\S)/iu
+// O "de" que sobra depois do tipo: "Lalawigan ng Aichi", "canton d'Uri".
+const DE = /^(d[aeo]s? |del |du |de la |di |della |dell'|d['’]|wa |ya |la |ng )/i
+function semTipo(nome: string): string[] {
+  const curto = nome.replace(TIPO, '').replace(TIPO_FIM, '')
+  const inicio = curto.replace(TIPO_INICIO, '')
+  // "Provincia La Rioja": vale "La Rioja", e não só "Rioja".
+  return inicio === curto ? [curto] : [inicio, inicio.replace(DE, '')]
+}
+
 // 'ingles': vale junto com o do idioma ("Kharkiv" para "Carcóvia"), com a mesma regra.
 export function aliasesSemTipo(itens: { id: string; nome: string; ingles?: string }[]): Record<string, string> {
   const curtos = itens.flatMap((i) => {
     // Região agrupada traz o nome local no id ("FR-R-Bretagne"): vale junto com o traduzido ("Bretanha"), e sem o complemento entre parênteses.
     const local = i.id.slice(2, 5) === '-R-' ? i.id.slice(5) : i.nome
-    return [...new Set([i.nome.replace(TIPO, ''), local, local.replace(/ \(.*/, ''), ...(i.ingles ? [i.ingles, i.ingles.replace(TIPO, '')] : [])])].filter((curto) => curto !== i.nome).map((curto) => ({ id: i.id, curto }))
+    return [...new Set([...semTipo(i.nome), local, local.replace(/ \(.*/, ''), ...(i.ingles ? [i.ingles, ...semTipo(i.ingles)] : [])])].filter((curto) => curto !== i.nome).map((curto) => ({ id: i.id, curto }))
   })
   // Compara como o jogo compara: dois donos para o mesmo nome travariam o modo digitar.
   const nomes = [...itens.map((i) => ({ id: i.id, nome: normalizar(i.nome) })), ...curtos.map((c) => ({ id: c.id, nome: normalizar(c.curto) }))]

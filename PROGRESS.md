@@ -630,3 +630,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Nota de disputa das regiões da Ucrânia usa os mesmos nomes do mapa.
 - Pesquisa por capital que também é nome de estado acha o país da capital; nomes com apóstrofo valem sem ele na pesquisa e no modo digitar.
 - Modo digitar e pesquisa aceitam "&" no lugar do "e" e "St." no lugar de "Saint".
+- Modo digitar aceita o estado sem o tipo ("Adana" para "Adana ili") em todos os idiomas, não só em português, inglês e espanhol.
