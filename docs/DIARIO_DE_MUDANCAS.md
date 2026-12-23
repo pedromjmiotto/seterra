@@ -2256,3 +2256,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/GeoMap.tsx`.
 - **Verificação:** comparei fotos de 8 países de ilhas e conferi Oceania e América Central de novo. As Maldivas abrem em cerca de 1 s no celular lento simulado. Todas as etapas do `npm run check` passaram.
 - **Commit:** "Ilhas visíveis nos quizzes de estados".
+
+### Rodada 259 — Países de ilhas abrem inteiros
+- **O que mudou:** no quiz de estados, Vanuatu, Ilhas Marshall, Maldivas, Ilhas Salomão, Fiji, Japão e São Vicente e Granadinas abrem com todos os arquipélagos na tela. Chile, Grécia e Colômbia afastaram um pouco (cerca de 5%).
+- **Por quê:** o enquadramento media só a maior ilha de cada estado. Nas Ilhas Marshall apareciam duas ilhas soltas, e o sul de Vanuatu ficava na borda de baixo.
+- **Como:** quando a maior ilha tem menos de 60% da área do estado, o estado inteiro conta. Quando há uma parte dominante, só ela conta, para uma ilhota distante não encolher o mapa. Por isso Noruega, Dinamarca e Costa Rica não mudaram.
+- **O que ficou de fora:** em São Vicente, a ilha principal ficou com metade do tamanho, para caberem as Granadinas, e o mini-mapa cobre um pedaço dela.
+- **Arquivos:** `src/components/mapaGeometria.ts` e `src/components/enquadrarPais.test.ts`.
+- **Verificação:** calculei o efeito nos países com quiz de estados e comparei fotos de 8 deles. Todas as etapas do `npm run check` passaram.
+- **Commit:** "Países de ilhas abrem inteiros no quiz de estados".

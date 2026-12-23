@@ -42,6 +42,12 @@ export function maiorParte(f: Item): Item {
   return { ...f, geometry: partes.reduce((a, b) => (geoArea(b) > geoArea(a) ? b : a)) }
 }
 
+// O que precisa caber na tela: arquipélago sem ilha dominante (Tafea, Railik) conta inteiro; nos outros, a ilhota distante não encolhe o mapa.
+export function partePrincipal(f: Item): Item {
+  const maior = maiorParte(f)
+  return geoArea(maior) < 0.6 * geoArea(f) ? f : maior
+}
+
 // A ilhota mais perto do toque, até a distância do raio. No mundo repetido, vale em qualquer cópia.
 export function alvoPerto(alvos: { id: string; cx: number; cy: number }[], [x, y]: [number, number], raio: number, periodo: number): string | undefined {
   let id: string | undefined
@@ -226,7 +232,7 @@ const FOLGA_DO_PAIS = 60
 
 // Estados de um país: a tela é o próprio país, não o mundo de polo a polo (a Áustria abria na África).
 function enquadrarPais(itens: Item[], centro?: [number, number]): Enquadrado {
-  const colecao: FeatureCollection = { type: 'FeatureCollection', features: itens.map(maiorParte) }
+  const colecao: FeatureCollection = { type: 'FeatureCollection', features: itens.length > 1 ? itens.map(partePrincipal) : itens.map(maiorParte) }
   const [lon] = centro ?? geoCentroid({ type: 'MultiPoint', coordinates: colecao.features.map((f) => geoCentroid(f)) })
   const projecao = geoNaturalEarth1().rotate([-lon, 0]).fitSize([LARGURA, ALTURA], colecao)
   const [[x0, y0], [x1, y1]] = geoPath(projecao).bounds(colecao)

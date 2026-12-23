@@ -1,7 +1,7 @@
 import { geoPath } from 'd3-geo'
 import { expect, it } from 'vitest'
 import type { Item } from '../data/geo'
-import { enquadrarMapa, maiorParte } from './mapaGeometria'
+import { enquadrarMapa, maiorParte, partePrincipal } from './mapaGeometria'
 
 const ARQUIVOS = import.meta.glob<{ estados: { id: string; nome: string; geo: { geometry: Item['geometry'] } }[] }>('../data/estadosAmerica/*.json', { eager: true, import: 'default' })
 
@@ -11,10 +11,18 @@ it('mapa de estados abre no próprio país: todo estado dentro da tela, e o paí
     // Espanha, Portugal, Equador, Seicheles, Guiné Equatorial e Micronésia têm as ilhas distantes em quadros próprios (testados em mapaGeometria.test.ts).
     if (/\/(ES|PT|EC|SC|GQ|FM)\.json$/.test(arquivo)) continue
     const { projecao, vbW, vbH } = enquadrarMapa(itens, 'pais')
-    const [[x0, y0], [x1, y1]] = geoPath(projecao).bounds({ type: 'FeatureCollection', features: itens.map(maiorParte) })
+    const [[x0, y0], [x1, y1]] = geoPath(projecao).bounds({ type: 'FeatureCollection', features: itens.length > 1 ? itens.map(partePrincipal) : itens.map(maiorParte) })
     expect(Math.min(x0, y0), arquivo).toBeGreaterThan(0)
     expect(vbW - x1, arquivo).toBeGreaterThan(0)
     expect(vbH - y1, arquivo).toBeGreaterThan(0)
     expect(Math.max((x1 - x0) / vbW, (y1 - y0) / vbH), arquivo).toBeGreaterThan(0.75)
   }
+})
+
+it('arquipélago conta inteiro; ilhota longe de um estado grande não encolhe o mapa', () => {
+  const quadrado = (x: number, lado: number) => [[[x, 0], [x, lado], [x + lado, lado], [x + lado, 0], [x, 0]]]
+  const item = (...partes: number[][][][]): Item => ({ type: 'Feature', id: 'x', properties: { name: 'x' }, geometry: { type: 'MultiPolygon', coordinates: partes } })
+  const arquipelago = item(quadrado(0, 1), quadrado(5, 1), quadrado(10, 1))
+  expect(partePrincipal(arquipelago)).toBe(arquipelago)
+  expect(partePrincipal(item(quadrado(0, 5), quadrado(30, 1))).geometry).toEqual({ type: 'Polygon', coordinates: quadrado(0, 5) })
 })
