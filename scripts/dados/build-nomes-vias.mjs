@@ -39,6 +39,23 @@ const CODIGOS = {
   "Timgad": 'Q459629', "Aït Ben Haddou": 'Q309436', "Volubilis": 'Q391215', "Timbuktu": 'Q9427', "Aksum": 'Q5832',
   "Cidade velha de Lamu": 'Q272799', "Ilha Robben": 'Q192493', "Ilha de Goreia": 'Q244347', "Floresta Impenetrável de Bwindi": 'Q500397', "Delta do Okavango": 'Q650872',
   "Atol de Aldabra": 'Q272768', "Mosteiro de Rila": 'Q207945', "Parque Nacional de Thingvellir": 'Q107370', "Skellig Michael": 'Q207193',
+  // Esportes, instrumentos e danças
+  'Futebol': 'Q2736', 'Sumô': 'Q40561', 'Hóquei no gelo': 'Q41466', 'Beisebol': 'Q5369', 'Hóquei sobre grama': 'Q1455', 'Rúgbi': 'Q5849',
+  'Taekwondo': 'Q36389', 'Pesäpallo': 'Q1295867', 'Arnis': 'Q752190', 'Buzkashi': 'Q745218', 'Luta com óleo': 'Q296721', 'Bökh': 'Q1207182',
+  'Pato': 'Q1762783', 'Tejo': 'Q939785', 'Muay thai': 'Q120931', 'Kabaddi': 'Q148636', 'Glíma': 'Q651295', 'Hurling': 'Q213711',
+  'Charreada': 'Q2961169', 'Schwingen': 'Q685078', 'Laamb': 'Q644522', 'Tiro com arco': 'Q108429', 'Sepak takraw': 'Q188818', 'Voleibol': 'Q1734',
+  'Gaita de foles': 'Q8347', 'Koto': 'Q289037', 'Sitar': 'Q229205', 'Bodhrán': 'Q244976', 'Bandoneón': 'Q215032', 'Morin khuur': 'Q1129422',
+  'Gamelão': 'Q194492', 'Oud': 'Q191000', 'Charango': 'Q468776', 'Balalaica': 'Q178389', 'Bouzouki': 'Q322675', 'Bandura': 'Q262414',
+  'Didjeridu': 'Q189388', 'Trompa alpina': 'Q685206', 'Kantele': 'Q145840', 'Gayageum': 'Q717407', 'Erhu': 'Q726306', 'Duduk': 'Q737917',
+  'Tambor de aço': 'Q6610630', 'Mbira': 'Q1467960', 'Violino de Hardanger': 'Q178933', 'Nyckelharpa': 'Q182718', 'Cimbalom': 'Q8374', 'Gusle': 'Q669370',
+  'Đàn bầu': 'Q342244', 'Khene': 'Q1740479', 'Vuvuzela': 'Q83266', 'Berimbau': 'Q748187', 'Komuz': 'Q645977', 'Dombra': 'Q1236973',
+  'Krar': 'Q1786674', 'Valiha': 'Q733370', 'Kora': 'Q585969', 'Marimba': 'Q220971', 'Tiple': 'Q2300910', 'Tango': 'Q338450',
+  'Samba': 'Q1375949', 'Flamenco': 'Q9764', 'Kathak': 'Q949256', 'Sirtaki': 'Q520894', 'Jarabe tapatío': 'Q1565438', 'Cueca': 'Q766240',
+  'Joropo': 'Q1202208', 'Merengue': 'Q4413211', 'Marinera': 'Q222445', 'Mambo': 'Q333002', 'Cumbia': 'Q107740285', 'Haka': 'Q3595586',
+  'Hopak': 'Q1139098', 'Csárdás': 'Q725991', 'Mazurca': 'Q151942', 'Vira': 'Q3560556', 'Tarantela': 'Q324617', 'Cancã': 'Q333009',
+  'Valsa': 'Q193434', 'Legong': 'Q1209720', 'Khon': 'Q915953', 'Dança apsara': 'Q7340705', 'Tinikling': 'Q1552228', 'Kizomba': 'Q1597549',
+  'Dabke': 'Q1156570', 'Dança do ventre': 'Q182863', 'Halling': 'Q1571738', 'Kolo': 'Q1076115', 'Hora': 'Q653485', 'Sega': 'Q1781796',
+  'Talchum': 'Q905351', 'Meke': 'Q6810549', 'Punta': 'Q283405', 'Limbo': 'Q1756379',
 }
 const cabecalho = { headers: { 'User-Agent': 'DataCheck/1.0 (local build)', Accept: 'application/json' } }
 const pausa = () => new Promise((ok) => setTimeout(ok, 1500))

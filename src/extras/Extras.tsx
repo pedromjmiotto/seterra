@@ -343,8 +343,10 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
   if (tipo === 'esportes' || tipo === 'instrumentos' || tipo === 'dancas' || tipo === 'moedaAntiga' || tipo === 'nomesAntigos') {
     const lista = tipo === 'esportes' ? MEMORIA.esportes : tipo === 'instrumentos' ? MEMORIA.instrumentos : tipo === 'dancas' ? MEMORIA.dancas : tipo === 'moedaAntiga' ? MEMORIA.moedas : MEMORIA.nomesAntigos
     const texto = tipo === 'esportes' ? T.quizPaises.esporte : tipo === 'instrumentos' ? T.quizPaises.instrumento : tipo === 'dancas' ? T.quizPaises.danca : tipo === 'moedaAntiga' ? T.quizPaises.moedaAntiga : T.quizPaises.nomeAntigo
-    const todas = lista.map((y) => ({ id: y.valor, rotulo: y.valor }))
-    return embaralhar(lista.filter((x) => POR_CODIGO.has(x.iso))).slice(0, RODADA).map((x) => ({ texto: texto(nome(x.iso)), sobre: [x.iso], opcoes: quatro({ id: x.valor, rotulo: x.valor }, todas), certo: x.valor }))
+    const rotulo = (valor: string) => textoDe({ pt: valor, ...(NOMES_VIAS as Record<string, object>)[valor] } as Parameters<typeof textoDe>[0])
+    const validos = (lista as { iso: string; valor: string; evita?: string[]; comum?: boolean }[]).filter((x) => POR_CODIGO.has(x.iso) && !entregaPais(rotulo(x.valor), x.iso))
+    const opcao = (valor: string) => ({ id: valor, rotulo: rotulo(valor) })
+    return embaralhar(validos).slice(0, RODADA).map((x) => ({ texto: texto(nome(x.iso)), sobre: [x.iso], opcoes: quatro(opcao(x.valor), validos.filter((y) => !y.comum && !x.evita?.includes(y.valor)).map((y) => opcao(y.valor))), certo: x.valor }))
   }
   if (tipo === 'mudouNome') {
     const todas = MEMORIA.mudouNome.map((y) => ({ id: y.atual, rotulo: y.atual }))

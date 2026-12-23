@@ -568,3 +568,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Quizzes de prato típico e animal símbolo sem opção errada equivalente à certa (Plov e Pilaf, Águia e Águia-real), e sem pratos de países da mesma região.
 - Kilimanjaro no lugar de "Kibo"; Austrália fora do quiz de montanha mais alta; no máximo dois canais e duas ferrovias por país em cada rodada; 14 ferrovias com nome brasileiro.
 - Quiz de ponto turístico famoso de 20 para 59 lugares e de Patrimônio Mundial de 20 para 80, com país conferido na Wikidata.
+- Quizzes de esporte nacional (12 → 24), instrumento típico (12 → 35) e dança típica (7 → 35), agora com nomes no idioma do app e sem opção errada que também combina com o país.

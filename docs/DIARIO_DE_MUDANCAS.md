@@ -1250,3 +1250,15 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/build-lote3-memoria.mjs` e `build-nomes-vias.mjs`, `data/fontes/wikidata-lote3/nomes-vias.json`, `src/data/lote3Memoria.json` e `nomesVias.json`, `src/extras/rodadas.test.ts`, `DATA_SOURCES.md`.
 - **Verificação:** o país de cada lugar novo, e a condição de Patrimônio Mundial de cada sítio novo, foram conferidos na Wikidata. Uma rodada de cada quiz foi jogada no navegador em 360 px, em português, sem texto cortado. Todas as etapas do `npm run check` passaram (341 testes). A escolha dos lugares e os nomes em português são meus e pedem revisão.
 - **Commit:** "Mais pontos turísticos e sítios do Patrimônio Mundial".
+
+### Rodada 142 — Esportes, instrumentos e danças
+- **O que mudou:**
+  - "Esporte nacional" passou de 12 para 24 países, "Instrumento típico" de 12 para 35 e "Dança típica" de 7 para 35.
+  - Os nomes aparecem no idioma do app quando a Wikidata tem o nome; sem ele, aparecem em inglês. Antes ficavam sempre em português.
+  - Nas Filipinas, a resposta certa agora é Arnis, o esporte nacional por lei. Antes era Sepak takraw, que passou para a Malásia.
+  - A Índia saiu do quiz de esportes, porque não tem esporte nacional oficial. "Sapateado irlandês" saiu das danças, porque o nome já dizia o país.
+  - Uma opção que também combina com o país não aparece mais como errada. Exemplo: Cueca não aparece para a Argentina.
+- **Por quê:** as danças tinham só 7 perguntas, havia uma resposta errada, e quem joga em outro idioma via nomes em português.
+- **Arquivos:** `scripts/dados/build-lote3-memoria.mjs` e `build-nomes-vias.mjs`, `data/fontes/wikidata-lote3/nomes-vias.json`, `src/data/lote3Memoria.json` e `nomesVias.json`, `src/extras/Extras.tsx`, `src/extras/rodadas.test.ts`, `DATA_SOURCES.md`.
+- **Verificação:** uma rodada de cada quiz foi jogada no navegador em 360 px, em português, sem texto cortado. Um teste novo confere os três quizzes nos 19 idiomas. Todas as etapas do `npm run check` passaram (342 testes). A ligação de cada item com o país vem do meu conhecimento (exceção autorizada) e pede revisão.
+- **Commit:** "Esportes, instrumentos e danças: mais países e nomes traduzidos".

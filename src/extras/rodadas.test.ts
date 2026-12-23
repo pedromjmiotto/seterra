@@ -7,6 +7,7 @@ import LOTE3 from '../data/lote3.json'
 import MEMORIA from '../data/lote3Memoria.json'
 import VULCOES from '../data/vulcoes.json'
 import PAISES_FONTE from '../data/fontes/countries.json'
+import { definirIdioma, IDIOMAS } from '../i18n/idiomas'
 import { montar, TIPOS } from './Extras'
 import { PAISES } from '../data/paises'
 import FICHAS from '../data/fichasPaises.json'
@@ -127,6 +128,24 @@ it('pontos turísticos e sítios: nome próprio na lista, em todos os idiomas, e
       if (p.texto.includes('Iguaçu')) expect(p.opcoes.map((o) => o.id)).not.toContain('AR')
     }
   }
+})
+
+it('esportes, instrumentos e danças: rodada cheia em todos os idiomas, sem opção que também serve', () => {
+  for (const idioma of IDIOMAS) {
+    definirIdioma(idioma)
+    for (const tipo of ['esportes', 'instrumentos', 'dancas'] as const) for (let i = 0; i < 5; i++) {
+      const r = montar(tipo, new Map())
+      expect(r, `${idioma} ${tipo}`).toHaveLength(10)
+      for (const p of r) {
+        const item = (MEMORIA[tipo] as { valor: string; evita?: string[]; comum?: boolean }[]).find((x) => x.valor === p.certo)!
+        expect(new Set(p.opcoes.map((o) => o.rotulo)).size, p.texto).toBe(4)
+        for (const o of p.opcoes) expect(item.evita ?? []).not.toContain(o.id)
+      }
+    }
+  }
+  definirIdioma('de')
+  expect(Array.from({ length: 40 }, () => montar('dancas', new Map())).flat().some((p) => p.opcoes.some((o) => o.rotulo === 'Tarantella'))).toBe(true)
+  definirIdioma('pt')
 })
 
 describe('ilhas da Indonésia e vulcões', () => {
