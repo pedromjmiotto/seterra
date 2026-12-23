@@ -7,7 +7,7 @@ import { ESTADOS_EN } from './geo'
 import { CIDADES_POR_FIPS } from './cidadesEua'
 import CAPITAIS from './capitaisEstados.json'
 
-type Arquivo = { estados: { id: string; nome: string; geo: { geometry: GeoJSON.Geometry }; cidades: { nome: string; pop: number }[] }[] }
+type Arquivo = { estados: { id: string; nome: string; geo: { geometry: GeoJSON.Geometry }; cidades: { nome: string; pop: number; lat: number; lon: number }[] }[] }
 const ponto = (id: string, g: GeoJSON.Geometry) => {
   const [lon, lat] = geoCentroid(g)
   return { id, lon, lat }

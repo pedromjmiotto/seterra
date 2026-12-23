@@ -14,7 +14,15 @@ const SRC = 'data/fontes'
 const latino = (s) => !/[^\p{Script=Latin}\p{Script=Common}\p{Script=Inherited}]/u.test(s)
 const chaveNome = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/\bsaint\b/g, 'st').replace(/\bfort\b/g, 'ft').replace(/[^\p{L}\p{N}]/gu, '')
 // Registro que não é nome de cidade: "Sangau ?E?", "El # Emboque", "17".
-const lixo = (s) => /[?#*;]/.test(s) || !/\p{L}/u.test(s)
+const lixo = (s) => /[?#*;]/.test(s) || !/\p{L}/u.test(s) || s.split('(').length !== s.split(')').length
+// Resto que a fonte deixa no nome: "Mansura, Syria", "Dubočak [historical]", "Florida ( Pomacochas)" e "AL AMERYA". Siglas ficam.
+const SIGLAS = /^(FELDA|FELCRA|COOPA|DAMAC|EFCSA|LPRS|GIKO|[IVXL]+)$/
+const arrumar = (s) => {
+  const n = s.replace(/ *\[.*?\]/g, '').replace(/,.*/, '').replace(/\( /g, '(').trim()
+  const palavras = n.split(/([^\p{L}\p{M}]+)/u)
+  if (!palavras.some((p) => /^\p{Lu}{4,}$/u.test(p) && !SIGLAS.test(p))) return n
+  return palavras.map((p) => (/^\p{Lu}{2,}$/u.test(p) && !SIGLAS.test(p) ? p[0] + p.slice(1).toLowerCase() : p)).join('')
+}
 // Dois pontos a menos de 500 m não se separam no clique: fica a cidade maior (as listas vêm da maior para a menor).
 const colada = (a, b) => Math.hypot((a.lat - b.lat) * 111.2, (a.lon - b.lon) * 111.2 * Math.cos((a.lat * Math.PI) / 180)) < 0.5
 const estados = JSON.parse(readFileSync(`${SRC}/ne_10m_admin_1_states_provinces.geojson`, 'utf8')).features
@@ -24,7 +32,7 @@ const cidades = readFileSync(`${SRC}/geonames-cities500.txt`, 'utf8')
   .trim()
   .split('\n')
   .map((l) => l.split('\t'))
-  .map((c) => ({ nome: latino(c[1]) ? c[1] : c[2], alt: c[2], lat: Number(c[4]), lon: Number(c[5]), pais: c[8], pop: Number(c[14]), bairro: c[7] === 'PPLX' || /^(Paris|Lyon|Marseille) \d\d/.test(c[1]) }))
+  .map((c) => ({ nome: arrumar(latino(c[1]) ? c[1] : c[2]), alt: arrumar(c[2]), lat: Number(c[4]), lon: Number(c[5]), pais: c[8], pop: Number(c[14]), bairro: c[7] === 'PPLX' || /^(Paris|Lyon|Marseille) \d\d/.test(c[1]) }))
   .filter((c) => c.nome && c.pop > 0 && !lixo(c.nome))
 const mundo = JSON.parse(readFileSync('src/data/world.json', 'utf8'))
 const america = mundo.find((c) => c.continente === 'Américas').subregioes.flatMap((s) => s.paises).filter((p) => p.alpha2 !== 'US')
@@ -37,7 +45,8 @@ const AMERICA = new Set(america.map((p) => p.alpha2))
 const extras = new Map()
 for (const arq of ['geonames-extra.txt', 'osm-extra.txt', 'wikidata-extra.txt'].filter((a) => existsSync(`${SRC}/${a}`)))
   for (const l of readFileSync(`${SRC}/${arq}`, 'utf8').trim().split(/\r?\n/)) {
-    const [id, nome, lat, lon, pop] = l.split('\t')
+    const [id, bruto, lat, lon, pop] = l.split('\t')
+    const nome = arrumar(bruto)
     if (latino(nome) && !lixo(nome)) extras.set(id, [...(extras.get(id) ?? []), { nome, lat: Number(lat), lon: Number(lon), pop: Number(pop), ...(arq === 'osm-extra.txt' && { o: 1 }) }])
   }
 // Campo 'region' do Natural Earth vira a unidade do quiz (senão seriam de dezenas a centenas de municípios).

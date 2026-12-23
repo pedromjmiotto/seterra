@@ -5,7 +5,7 @@ import { CIDADES_POR_FIPS } from './cidadesEua'
 import paises from './estadosAmericaPaises.json'
 import { nomeEstadoAmerica } from './nomesEstadosAmerica'
 import { aliasesCidades, aliasesSemTipo, semRepetidos } from '../game/dominio'
-import { juntarPequenas } from '../game/pequenas'
+import { coladas, juntarPequenas } from '../game/pequenas'
 import { iniciarDigitar, normalizar, tentar } from '../game/typeMode'
 import { IDIOMAS, porIdioma } from '../i18n/idiomas'
 
@@ -27,16 +27,15 @@ describe('estados da América', () => {
       }
   })
   it('duas cidades do mesmo quiz nunca ficam no mesmo ponto do mapa', () => {
-    const coladas: string[] = []
-    for (const { cidades } of [...estados, ...CIDADES_POR_FIPS.values()])
+    const pares: string[] = []
+    for (const { cidades } of [...estados, ...CIDADES_POR_FIPS.values(), ...Object.values(dados.paises).flatMap((p) => juntarPequenas(p.estados) ?? [])])
       cidades.forEach((a, i) => {
-        for (const b of cidades.slice(0, i))
-          if (Math.hypot((a.lat - b.lat) * 111.2, (a.lon - b.lon) * 111.2 * Math.cos((a.lat * Math.PI) / 180)) < 0.5) coladas.push(`${b.nome} / ${a.nome}`)
+        for (const b of cidades.slice(0, i)) if (coladas(a, b)) pares.push(`${b.nome} / ${a.nome}`)
       })
-    expect(coladas).toEqual([])
+    expect(pares).toEqual([])
   })
   it('cidade não tem símbolo solto no nome nem é distrito numerado de Zurique, Paris, Lyon ou Marselha', () => {
-    const ruins = estados.flatMap((e) => e.cidades.map((c) => c.nome)).filter((n) => /[?#*;]|^[^\p{L}]*$|^Zürich \(|^(Paris|Lyon|Marseille) \d\d/u.test(n))
+    const ruins = estados.flatMap((e) => e.cidades.map((c) => c.nome)).filter((n) => /[?#*;,[\]]|\( |^[^\p{L}]*$|^Zürich \(|^(Paris|Lyon|Marseille) \d\d/u.test(n))
     expect(ruins).toEqual([])
   })
   it('todo estado tem nome nos três idiomas, sem repetir dentro do país', () => {

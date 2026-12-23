@@ -1883,3 +1883,13 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/build-estados-america.mjs`, `scripts/dados/build-cities.mjs`, `src/data/estadosAmerica/*.json`, `src/data/cities/*.json`, `src/data/partesPaises.json`, `src/data/estadosAmerica.test.ts` e `DATA_SOURCES.md`.
 - **Verificação:** um teste novo barra cidades coladas, nos EUA também; foi ele que achou Milford. Conferi 18 dos 19 nomes com o GeoNames. Todas as etapas do `npm run check` passaram (396 testes). Não abri os quizzes no navegador, e não medi cidades coladas de estados vizinhos no quiz que junta regiões pequenas.
 - **Commit:** "Cidades do quiz não ficam mais no mesmo ponto do mapa".
+
+### Rodada 214 — Restos da fonte nos nomes de cidades
+- **O que mudou:** nomes de cidades em 51 listas perderam restos da fonte. "Mansura, Syria" virou "Mansura", "Dubočak [historical]" virou "Dubočak" e "AL AMERYA" virou "Al Amerya".
+- **Por quê:** a vírgula e a nota não fazem parte do nome, e às vezes entregavam onde a cidade fica.
+- **Regiões pequenas:** no quiz que junta as regiões pequenas de um país, 5 lugares de divisa apareciam duas vezes no mesmo ponto, como Nendeln, em Liechtenstein. Agora cada um entra uma vez.
+- **O que conferi e estava certo:** nenhum estado some dos quizzes por ter nome repetido, em nenhum dos 19 idiomas.
+- **O que ficou de fora:** notas entre parênteses ("Frankfurt (Oder)"), porque algumas fazem parte do nome. O modo digitar já aceita sem elas. Lugares que nem parecem cidade, como "Museum", na Líbia, continuam, porque a fonte os marca como povoado.
+- **Arquivos:** `scripts/dados/build-estados-america.mjs`, `src/data/estadosAmerica/*.json`, `src/game/pequenas.ts` e os testes `src/game/pequenas.test.ts`, `src/data/estadosAmerica.test.ts` e `src/data/partesPaises.test.ts`.
+- **Verificação:** li as 51 listas uma a uma. Os testes agora barram esses restos e olham também as regiões pequenas. Abri o quiz das regiões pequenas de Liechtenstein na tela do celular: 34 cidades, todas separadas. Todas as etapas do `npm run check` passaram (397 testes).
+- **Commit:** "Nomes de cidades sem restos da fonte".
