@@ -1,5 +1,6 @@
 import { zerarQuiz } from './game/zerar'
 import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react'
+import { useNumeros } from './components/useNumeros'
 import { useVoltaAndroid } from './components/voltaAndroid'
 import { AvisoBloqueio, useBloqueio } from './components/Bloqueado'
 import { carregarEstadosLonLat, carregarPaises, type Item } from './data/geo'
@@ -201,6 +202,7 @@ function Jogo() {
   const atualizarUsuarios = () => setUsuarios(lerUsuarios())
   const [tela, setTela] = useState<Tela>({ tipo: 'inicio' })
   useVoltaAndroid(tela, setTela)
+  useNumeros()
   const [config, setConfig] = useState<Config>(lerConfig)
   const idioma = config.idioma
   const dificuldade = config.dificuldade

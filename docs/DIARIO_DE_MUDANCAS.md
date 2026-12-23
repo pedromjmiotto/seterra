@@ -1633,3 +1633,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/perguntas/Perguntas.css` e `src/components/GeoMap.tsx`.
 - **Verificação:** com texto grande e 340 px de largura, abri os 68 quizzes de "Mais quizzes" em português e em alemão e joguei até o fim os 58 que são de perguntas. Depois da correção, repeti em alemão e nos três quizzes com defeito em português, sem nenhum texto vazando. Medi também mapas, domínio, bandeiras, capitais e desafio diário em português. Todas as etapas do `npm run check` passaram (363 testes).
 - **Commit:** "Respostas e escala cabem com texto grande".
+
+### Rodada 184 — Responder pelo teclado
+- **O que mudou:** nos quizzes de opções, as teclas 1 a 9 escolhem a resposta, e Enter continua levando à próxima. No computador, cada opção mostra o número dela. No celular nada aparece de novo.
+- **Por quê:** no computador, responder exigia o mouse ou vários toques em Tab.
+- **O que ficou de fora:** na "Rota entre países", vizinhos além do nono não têm tecla. A Ajuda não fala das teclas, porque os números já aparecem nas opções.
+- **Arquivos:** `src/components/useNumeros.ts` (novo), `src/App.tsx`, `src/perguntas/Perguntas.css` e `src/telas.test.tsx`.
+- **Verificação:** respondi pelo teclado em "Forma de governo" e em bandeiras, em 1280 × 720, e vi a rota. O teste do desafio diário agora responde com a tecla 1. Todas as etapas do `npm run check` passaram (363 testes).
+- **Commit:** "Quizzes respondem às teclas de número".

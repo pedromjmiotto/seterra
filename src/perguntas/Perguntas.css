@@ -67,6 +67,29 @@
   justify-content: center;
 }
 
+/* Com mouse e teclado, cada opção mostra o número da tecla que a escolhe (useNumeros). */
+@media (hover: hover) and (pointer: fine) {
+  .perg-opcoes {
+    counter-reset: opcao;
+  }
+
+  .perg-opcoes button {
+    position: relative;
+    padding-inline: 28px;
+    counter-increment: opcao;
+  }
+
+  .perg-opcoes button:nth-child(-n + 9)::before {
+    content: counter(opcao) / '';
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: var(--texto-s);
+    opacity: 0.7;
+  }
+}
+
 .perg-opcoes button.certa {
   background: var(--mapa-certo);
   /* Fundo claro em todo tema: a letra tem de ser escura também no escuro. */
