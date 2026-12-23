@@ -70,6 +70,8 @@ describe('fronteiras e idiomas (countries.json)', () => {
   it('idioma que só uma fonte traz não decide pergunta', () => {
     const de = (a: string) => IDIOMAS_PAISES.find((p) => p.cca2 === a)!
     // Mali, Burkina Faso e Níger tiraram o francês da lista de oficiais; countries.json ainda o traz.
+    // Patoá não é oficial, e as duas escritas do norueguês são um idioma só.
+    expect([de('JM').idiomas, de('NO').idiomas]).toEqual([['eng'], ['nor', 'smi']])
     for (const a of ['ML', 'BF', 'NE']) expect(de(a).duvida).toContain('fra')
     expect(de('SG').idiomas).toContain('zho')
     for (const a of ['AT', 'CH']) expect(de(a).idiomas).toContain('deu')

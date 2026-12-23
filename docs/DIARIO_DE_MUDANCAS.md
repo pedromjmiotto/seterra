@@ -1329,3 +1329,14 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/build-lugares.mjs`, `data/fontes/wikidata-relevo.json` (novo), `src/data/fisica.json`, `src/data/lugares.json`, `src/extras/rodadas.test.ts`, `DATA_SOURCES.md`.
 - **Verificação:** comparei os dados antes e depois: nenhum nome que já existia e nenhuma forma no mapa mudou. Uma rodada de mares, uma de penínsulas e uma de montanhas foram jogadas no navegador em 360 px, em tcheco, sem texto cortado. Um teste novo confere três nomes e que não há dois lugares diferentes com o mesmo nome num quiz. Todas as etapas do `npm run check` passaram (348 testes).
 - **Commit:** "Mares, montanhas e relevo em mais 8 idiomas".
+
+### Rodada 149 — Contagem de idiomas oficiais corrigida
+- **O que mudou:**
+  - Noruega: o jogo contava as duas formas escritas do norueguês como dois idiomas. Agora conta norueguês e sami, então "tem dois idiomas oficiais?" é "sim".
+  - Jamaica: o patoá contava como oficial. O país saiu da pergunta de dois idiomas.
+  - Etiópia e Lesoto, que reconheceram outros idiomas há pouco tempo, e Peru, Colômbia, Venezuela, Equador, México e Nicarágua, que reconhecem línguas indígenas em parte do território, saíram das perguntas em que a contagem é discutível.
+- **Por quê:** o quiz marcava como erradas respostas certas ou discutíveis.
+- **O que ficou como estava:** "mais de três idiomas oficiais" continua com só 5 países de resposta "sim" (África do Sul, Zimbábue, Suíça, Bolívia e Singapura), então eles se repetem muito.
+- **Arquivos:** `scripts/dados/build-paises-idiomas.mjs`, `src/data/paisesIdiomas.json`, `src/extras/lugares.test.ts`, `DATA_SOURCES.md`.
+- **Verificação:** listei as respostas desses países em 150 rodadas de cada quiz. Os dois quizzes de contagem foram jogados no navegador em 360 px, em português. Todas as etapas do `npm run check` passaram (348 testes). O motivo de tirar cada país vem do meu conhecimento e pede revisão.
+- **Commit:** "Contagem de idiomas oficiais corrigida".

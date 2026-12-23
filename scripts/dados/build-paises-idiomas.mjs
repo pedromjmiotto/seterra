@@ -21,6 +21,16 @@ const idiomasDe = (p) => {
   const soWikidata = wd.filter((r) => !r.some((c) => fonte.includes(c))).map((r) => r.find((c) => c.length === 3) ?? '?')
   return { idiomas, duvida: [...fonte.filter((c) => !idiomas.includes(c)), ...soWikidata] }
 }
-const saida = paises.filter((p) => p.cca2).map((p) => ({ cca2: p.cca2, fronteiras: (p.borders ?? []).filter((c) => reciproca(p, c)).length, ...idiomasDe(p) }))
+// Correções do conhecimento do modelo, marcadas para revisão em DATA_SOURCES.md. `duvida` tira o país das perguntas que dependem da contagem.
+const muitos = ['?', '?', '?']
+const CORRECOES = {
+  JM: { idiomas: ['eng'], duvida: ['jam'] }, // o patoá é o mais falado, mas não é oficial
+  NO: { idiomas: ['nor', 'smi'], duvida: [] }, // bokmål e nynorsk são duas escritas do mesmo idioma
+  ET: { duvida: ['orm', 'som', 'tir', 'aar'] }, // idiomas de trabalho do governo desde 2020
+  LS: { duvida: muitos }, // a mudança de 2025 na constituição reconheceu outros idiomas
+  // Reconhecem também as línguas indígenas, só na região de cada uma.
+  PE: { duvida: muitos }, CO: { duvida: muitos }, VE: { duvida: ['vsl', ...muitos] }, EC: { duvida: ['jiv', ...muitos] }, MX: { duvida: ['nah', 'yua', ...muitos] }, NI: { duvida: muitos },
+}
+const saida = paises.filter((p) => p.cca2).map((p) => ({ cca2: p.cca2, fronteiras: (p.borders ?? []).filter((c) => reciproca(p, c)).length, ...idiomasDe(p), ...CORRECOES[p.cca2] }))
 writeFileSync('src/data/paisesIdiomas.json', JSON.stringify(saida) + '\n')
 console.log('paises:', saida.length, 'com 2 idiomas:', saida.filter((p) => p.idiomas.length === 2).length, 'com mais de 3:', saida.filter((p) => p.idiomas.length > 3).length)
