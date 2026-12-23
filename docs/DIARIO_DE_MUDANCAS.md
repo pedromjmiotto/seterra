@@ -1360,3 +1360,13 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/build-moedas-curtas.mjs` (novo), `src/data/moedasCurtas.json` (novo), `src/extras/Extras.tsx`, `src/extras/entrega.test.ts`, `DATA_SOURCES.md`.
 - **Verificação:** listei os nomes cortados nos 15 idiomas e as respostas de 300 rodadas em português, alemão, sueco e hauçá. Joguei uma rodada em português no navegador, em 360 px, sem texto cortado. Todas as etapas do `npm run check` passaram (350 testes).
 - **Commit:** "Quiz de moedas sem entregar o país".
+
+### Rodada 152 — Quiz de idiomas sem entregar o país
+- **O que mudou:** perguntas como "Japão: japonês", "Letônia: letão" e "Uzbequistão: uzbeque" saíram do quiz "Idiomas". O app já barrava "Polônia: polonês", mas só quando as primeiras letras eram iguais no idioma da tela. Agora compara também com o nome do país e o gentílico em inglês, e a regra funciona igual nos 19 idiomas.
+- **Moedas:** a mesma regra vale em azeri, uzbeque, hauçá e iorubá, que mostram o nome completo da moeda. Neles o quiz ficou com cerca de 57 países e 7 ou 8 respostas diferentes.
+- **Por quê:** dava para acertar só pela semelhança. Em suaíli era pior: o quiz tinha 188 países, quase todos com a resposta à vista, por causa do prefixo "Ki-".
+- **Quanto ficou:** de 141 a 143 países em cada idioma. Em português eram 154, agora são 142.
+- **O que ainda passa:** nomes muito curtos em alguns idiomas, como o do Laos em suaíli.
+- **Arquivos:** `src/extras/Extras.tsx`, `src/extras/entrega.test.ts`.
+- **Verificação:** contei países e opções em 120 rodadas em cada um dos 19 idiomas; todas as perguntas têm 4 opções. Joguei uma rodada em português no navegador, em 360 px, sem texto cortado. Um teste novo cobre português, suaíli e iorubá. Todas as etapas do `npm run check` passaram (351 testes).
+- **Commit:** "Quiz de idiomas sem entregar o país".

@@ -578,3 +578,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Quizzes de idiomas oficiais: contagem da Noruega corrigida, e países de contagem discutível fora da pergunta (a revisar).
 - Religião majoritária só com vantagem de 10 pontos ou mais; pergunta "sem saída para o mar" sem dupla negação em suaíli, hauçá e iorubá.
 - Quiz de moedas: nome da moeda sem o gentílico em 15 idiomas, e 181 países em português.
+- Quiz de idiomas: idioma com o nome do próprio país não vira pergunta, em nenhum dos 19 idiomas.

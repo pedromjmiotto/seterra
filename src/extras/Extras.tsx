@@ -224,8 +224,18 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
     // País com mais de uma moeda fica fora: a secundária viraria resposta (rand para Essuatíni).
     // Idioma que só uma fonte traz não entra como opção errada.
     const duvida = new Map(IDIOMAS_PAISES.map((p) => [p.cca2, p.duvida]))
+    // O nome em inglês pega o gentílico em qualquer idioma: "japonês" não começa como "Japão", mas "Japanese" é o gentílico de Japan.
+    const gentilico = new Map((PAISES_FONTE as unknown as { cca2: string; demonyms: { eng?: { m: string } } }[]).map((p) => [p.cca2, p.demonyms.eng?.m ?? '']))
+    const emIngles = (tipo === 'moedas' ? NOMES_MOEDAS : NOMES_LINGUAS) as Record<string, Record<string, string>>
+    // Moeda já sem gentílico, ou de vários países, não passa por essa regra.
+    const conferir = (id: string) => tipo === 'idiomas' || (!!curtas[id]?.nomes.en && !curtas[id].nomes[IDIOMA])
+    // Nos dois sentidos: "Uzbek" é o começo de "Uzbekistan".
+    const entregaEmIngles = (id: string, a: string) => {
+      const item = emIngles[id]?.en ?? ''
+      return conferir(id) && (entrega(item, [nomeDoPais(a, '', 'en'), gentilico.get(a)!]) || entrega(nomeDoPais(a, '', 'en'), [item]))
+    }
     const semDica = (a: string, o: Opcao[]) => {
-      const livres = o.filter((x) => !entregaPais(x.rotulo, a))
+      const livres = o.filter((x) => !entregaPais(x.rotulo, a) && !entregaEmIngles(x.id, a))
       return tipo === 'moedas' && o.length > 1 ? [] : livres
     }
     // Opções erradas: só o que é resposta de algum país, para a certa (Euro) não ser a única sem gentílico.
