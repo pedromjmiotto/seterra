@@ -2118,3 +2118,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/build-estados-america.mjs`, dez arquivos de `src/data/estadosAmerica`, `src/data/cidadesRepetidas.json` e `src/data/partesPaises.test.ts`.
 - **Verificação:** comparei as listas antes e depois. O teste agora barra "city", "village" e "Inspección de Policía". Todas as etapas do `npm run check` passaram (415 testes). Não olhei na tela.
 - **Commit:** "Terceira limpeza dos nomes de cidade".
+
+### Rodada 242 — Resultados da pesquisa à vista
+- **O que mudou:** ao digitar na pesquisa, os quizzes achados aparecem logo abaixo do campo, e os filtros descem. Com o campo vazio, a tela continua como era.
+- **Por quê:** no celular, os filtros enchiam a tela. Quem digitava não via nenhum resultado sem rolar.
+- **O que ficou de fora:** uma palavra muito comum, como "cidades", ainda traz 196 resultados, e os filtros ficam bem abaixo deles.
+- **Arquivos:** `src/pesquisa/Pesquisa.tsx` e `src/telas.test.tsx`.
+- **Verificação:** vi na tela, em tamanho de celular, digitando "osaka": os dois resultados aparecem e o cursor continua no campo. Também confirmei ali a mudança da rodada 240. Todas as etapas do `npm run check` passaram (415 testes).
+- **Commit:** "Resultados da pesquisa à vista".

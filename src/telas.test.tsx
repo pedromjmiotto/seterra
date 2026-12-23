@@ -115,8 +115,11 @@ describe('telas', { timeout: 30_000 }, () => {
     await act(async () => tela.querySelectorAll<HTMLButtonElement>('.menu-topo button')[1].click())
     await vi.waitFor(() => expect(tela.querySelector('input[type=search]')).toBeTruthy())
     const campo = tela.querySelector<HTMLInputElement>('input[type=search]')!
+    expect(campo.nextElementSibling!.tagName).toBe('FIELDSET')
     Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(campo, 'Sucre')
     await act(async () => campo.dispatchEvent(new Event('input', { bubbles: true })))
+    // Com texto, os resultados vêm antes dos filtros.
+    expect(campo.nextElementSibling!.tagName).toBe('H2')
     const achados = [...tela.querySelectorAll('.grade-opcoes button')].map((b) => b.textContent!)
     expect(achados.some((a) => a.startsWith('América do Sul'))).toBe(true)
     expect(achados.some((a) => a.startsWith('Venezuela'))).toBe(true)
