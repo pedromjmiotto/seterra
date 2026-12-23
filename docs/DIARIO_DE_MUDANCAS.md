@@ -2190,3 +2190,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/mapaGeometria.ts`, `src/extras/Extras.tsx`, `src/extras/pertoDoQuadro.test.ts` (novo) e os arquivos de versão (`package.json`, `package-lock.json`, `android/app/build.gradle`, `README.md`).
 - **Verificação:** o teste novo percorre todos os lugares e países e confere que nenhum país visível some do mapa. Fotografei 7 quizzes em tamanho de celular, e os mapas saem completos. Todas as etapas do `npm run check` passaram. O APK e o exe desta versão são gerados depois do commit.
 - **Commit:** "Mapas dos Mais quizzes abrem mais rápido (0.102.0)".
+
+### Rodada 251 — Próxima pergunta sem travar nos Mais quizzes
+- **O que mudou:** em Ilhas do Pacífico, tocar em "Próxima" travava cerca de 1 segundo a cada pergunta num celular lento simulado; agora leva cerca de 0,3. Em Nomear no mapa, a cor da resposta aparece em cerca de 0,02 segundo, e antes levava de 0,1 a 0,26.
+- **Por quê:** o mapa bem aberto era desenhado com detalhes pequenos demais para ver, e o mapa de Nomear era refeito a cada toque na resposta.
+- **O que ficou de fora:** nesses mapas abertos, lagos com menos de 2 graus de altura (uns 5 pixels) não são mais desenhados. Nos outros mapas nada muda.
+- **Arquivos:** `src/extras/Extras.tsx`.
+- **Verificação:** medi 5 perguntas seguidas em cada quiz, antes e depois, e fotografei 7 mapas em tamanho de celular. Todas as etapas do `npm run check` passaram (421 testes).
+- **Commit:** "Próxima pergunta sem travar nos Mais quizzes".

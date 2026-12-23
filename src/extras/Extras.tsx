@@ -1,4 +1,5 @@
-import { maiorParte, pertoDoQuadro } from '../components/mapaGeometria'
+import { geometriasLeves } from '../components/mapaLeve'
+import { caixaEmGraus, maiorParte, pertoDoQuadro } from '../components/mapaGeometria'
 import { geoAzimuthalEqualArea, geoBounds, geoCentroid, geoDistance, geoEqualEarth, geoMercator, geoPath, type GeoPermissibleObjects } from 'd3-geo'
 import { memo, useState } from 'react'
 import { useVoltaNivel } from '../components/voltaAndroid'
@@ -509,6 +510,9 @@ const LAGOS = LUGARES_NE.lagos.map((x) => ({ type: 'Feature', id: x.id, properti
 // Porto Rico, Guadalupe e Guam são territórios e não vêm no mapa de países: as vizinhas de uma ilha sumiam do fundo.
 const ILHAS = { type: 'GeometryCollection', geometries: [...ILHAS_CARIBE, ...ILHAS_PACIFICO].map((x) => x.geometry) } as unknown as GeoPermissibleObjects
 
+// Altura de um lago em graus: no mapa muito aberto, um de 2 graus tem uns 5 pixels.
+const altura = (x: Item) => caixaEmGraus(x)[1][1] - caixaEmGraus(x)[0][1]
+
 // Projeção do mapa de um lugar, num quadro de 300 x 220.
 export function projecaoDoLugar(lugar: Item) {
   const [lon, lat] = geoCentroid(lugar)
@@ -528,14 +532,16 @@ const Destaque = memo(function Destaque({ lugar, formas }: { lugar: Item; formas
   const projecao = projecaoDoLugar(lugar)
   const perto = pertoDoQuadro(projecao, 300, 220)
   const caminho = geoPath(projecao)
+  // Mapa muito aberto (Pacífico, oceanos): o contorno detalhado não se vê e travava cada pergunta.
+  const leves = projecao.scale() < 200 ? geometriasLeves() : undefined
   const [[x0, y0], [x1, y1]] = caminho.bounds(lugar)
   return (
     <svg viewBox="0 0 300 220" style={{ width: '100%', maxWidth: 420, background: 'var(--mar)' }} aria-hidden="true">
       <path d={caminho(ILHAS) ?? ''} fill="var(--mapa-contexto)" />
       {[...formas].filter(([, x]) => perto(x)).map(([id, x]) => (
-        <path key={id} d={caminho(x) ?? ''} fill="var(--mapa-contexto)" stroke="#fff" strokeWidth="0.5" />
+        <path key={id} d={caminho(leves?.get(id) ?? x) ?? ''} fill="var(--mapa-contexto)" stroke="#fff" strokeWidth="0.5" />
       ))}
-      <path d={LAGOS.filter(perto).map((x) => caminho(x) ?? '').join('')} fill="var(--mar)" />
+      <path d={LAGOS.filter((x) => perto(x) && (!leves || altura(x) > 2)).map((x) => caminho(x) ?? '').join('')} fill="var(--mar)" />
       {/* Lugar minúsculo (Santorini, na Grécia) não se vê sozinho: ganha um círculo em volta. */}
       {Math.max(x1 - x0, y1 - y0) < 8 && <circle cx={(x0 + x1) / 2} cy={(y0 + y1) / 2} r="9" fill="none" stroke="var(--mapa-piscar)" strokeWidth="2" />}
       {/* Rio é linha: sem preenchimento e mais grosso. Oceano e mar (id "o-…") vão sem contorno, que riscava as emendas dos 180° e do equador. */}
@@ -544,8 +550,8 @@ const Destaque = memo(function Destaque({ lugar, formas }: { lugar: Item; formas
   )
 })
 
-// Mapa em volta do país marcado: os demais ficam ao fundo.
-function Localizador({ alvo, formas }: { alvo: string; formas: Map<string, Item> }) {
+// Mapa em volta do país marcado: os demais ficam ao fundo. memo: sem ele, tocar na resposta refazia o mapa.
+const Localizador = memo(function Localizador({ alvo, formas }: { alvo: string; formas: Map<string, Item> }) {
   const f = formas.get(alvo)!
   const [lon, lat] = geoCentroid(f)
   const projecao = geoMercator().rotate([-lon, 0]).center([0, lat]).fitExtent([[100, 70], [200, 150]], f)
@@ -568,7 +574,7 @@ function Localizador({ alvo, formas }: { alvo: string; formas: Map<string, Item>
       )}
     </svg>
   )
-}
+})
 
 function Escolhas({ tipo, formas }: { tipo: TipoEscolha; formas: Map<string, Item> }) {
   const [rodada, setRodada] = useState(() => montar(tipo, formas))
