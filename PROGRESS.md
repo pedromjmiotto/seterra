@@ -647,3 +647,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Números com a pontuação certa em azerbaijano, uzbeque, hauçá e iorubá.
 - "Treinar só os erros" também no Desafio diário, na revisão do dia e no Desafio rápido do estudo.
 - Versão 0.99.0: os erros do Desafio diário ficam guardados e podem ser revistos e treinados mais tarde no mesmo dia.
+- Títulos de quiz com palavra muito longa cabem na faixa azul do celular, sem empurrar a tela para o lado.

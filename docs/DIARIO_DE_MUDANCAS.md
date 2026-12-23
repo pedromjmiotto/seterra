@@ -1947,3 +1947,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/diario/Diario.tsx`, `src/game/diario.ts`, `src/perguntas/Perguntas.tsx`, `src/telas.test.tsx` e os arquivos de versão.
 - **Verificação:** joguei 4 perguntas, saí, continuei até o fim e recarreguei a página: os 7 erros estavam lá, na mesma ordem. Todas as etapas do `npm run check` passaram (401 testes).
 - **Commit:** "Erros do desafio diário ficam guardados (0.99.0)".
+
+### Rodada 221 — Títulos longos cabem no celular
+- **O que mudou:** no celular, títulos com palavra muito longa, como "Unabhängigkeitsjahr" em alemão, cabem inteiros na faixa azul. O desenho ao lado do título some só nesses casos.
+- **Por quê:** em 7 quizzes de "Mais quizzes" (6 em alemão e 1 em húngaro), o título não encolhia. Em 6 deles a tela rolava para o lado em celular estreito com letra grande.
+- **Correção da rodada 217:** ali anotei que o calendário em alemão rolava para o lado. Era só 1 pixel de arredondamento.
+- **O que ficou de fora:** os títulos dos 70 quizzes foram medidos em alemão, húngaro e holandês, não nos 19 idiomas.
+- **Arquivos:** `src/index.css` e `src/components/Cabecalho.tsx`.
+- **Verificação:** com letra grande, medi 14 telas principais em 8 idiomas (320 pixels), sem problema. Depois da correção, medi os 70 quizzes em alemão e holandês (360 pixels) e os 6 piores em 5 idiomas (320 pixels): nada cortado nem fora da tela. Todas as etapas do `npm run check` passaram (401 testes).
+- **Commit:** "Títulos longos cabem na faixa azul do celular".
