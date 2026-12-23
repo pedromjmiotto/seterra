@@ -2298,3 +2298,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/GeoMap.tsx`.
 - **Verificação:** fotos do Mundo, Oceania, América Central e Espanha sem problema no desenho. Todas as etapas do `npm run check` passaram.
 - **Commit:** "Menos trabalho repetido ao abrir os mapas".
+
+### Rodada 264 — Caribe sai de trás dos botões de zoom
+- **O que mudou:** no quiz da América Central, Dominica, Santa Lúcia, São Vicente, Granada e Trinidad abriam embaixo do botão "+" no celular. Agora o mapa abre um pouco mais para cima, e todas aparecem. Na Ásia do Sul, o mesmo ajuste mostra as ilhas indianas de Andamã e Nicobar.
+- **Como:** se o meio de um país ou ilha do quiz abre embaixo dos botões, o mapa sobe só o necessário. Ele não corta o topo do quiz nem passa da borda do desenho.
+- **Por quê:** todo país do quiz tem de aparecer ao abrir o mapa.
+- **O que ficou de fora:** no Sudeste Asiático, a ponta leste da Indonésia continua em parte atrás dos botões. O extremo norte do Canadá aparece um pouco menos na América Central.
+- **Arquivos:** `src/components/mapaGeometria.ts`, `src/components/GeoMap.tsx` e `src/components/mapaGeometria.test.ts`.
+- **Verificação:** fotos de dez mapas em tela de 360x740; só esses dois mudaram. Teste novo para a regra. Todas as etapas do `npm run check` passaram.
+- **Commit:** "Caribe sai de trás dos botões de zoom".

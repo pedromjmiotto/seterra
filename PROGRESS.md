@@ -689,3 +689,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - 0.103.0: mini-mapa muda de canto quando cobre uma região do quiz (Misiones, na Argentina, ficava escondida).
 - 9 nomes de estados com erro de digitação na fonte corrigidos (Charlotte, Marlborough, Shiselweni e outros).
 - Mapa do Mundo abre em cerca de 1,1 s no teste com processador lento (antes, 1,9 s): cada país é medido uma vez só.
+- América Central e Ásia do Sul: nenhuma ilha do quiz abre escondida embaixo dos botões de zoom.

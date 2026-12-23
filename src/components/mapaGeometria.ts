@@ -135,6 +135,17 @@ export function larguraDoQuiz(features: Item[], projecao: GeoProjection): [numbe
   return resto.length ? unir(resto) : todos
 }
 
+// Quanto o mapa sobe (px) para nenhum país ou ilha do quiz abrir com o meio embaixo dos botões de zoom (o Caribe, na América Central).
+// topo: até onde o quiz pode subir. Caixas em px da tela.
+export function subirDosBotoes(caixas: Caixa[], [[bx0, by0], [bx1]]: Caixa, altura: number, topo: number): number {
+  const fundos = caixas.flatMap(([[x0, y0], [x1, y1]]) => {
+    const [x, y] = [(x0 + x1) / 2, (y0 + y1) / 2]
+    return x > bx0 && x < bx1 && y > by0 && y < altura ? [y1] : []
+  })
+  if (!fundos.length) return 0
+  return Math.max(0, Math.min(Math.max(...fundos) - by0 + 8, Math.min(...caixas.map((c) => c[0][1])) - topo))
+}
+
 // EUA: Alasca no lugar verdadeiro (mesma projeção dos demais); Havaí, na mesma escala, dentro de um quadro mais perto.
 function enquadrarEua(itens: Item[]): Enquadrado {
   const base = geoAlbers()

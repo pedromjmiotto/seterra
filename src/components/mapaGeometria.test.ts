@@ -13,7 +13,7 @@ import gq from '../data/estadosAmerica/GQ.json'
 import es from '../data/estadosAmerica/ES.json'
 import pt from '../data/estadosAmerica/PT.json'
 import sc from '../data/estadosAmerica/SC.json'
-import { ajustarVolta, alvoPerto, caixaEmGraus, enquadrarMapa, larguraDoQuiz, unirCaixas } from './mapaGeometria'
+import { ajustarVolta, alvoPerto, caixaEmGraus, enquadrarMapa, larguraDoQuiz, subirDosBotoes, unirCaixas } from './mapaGeometria'
 
 let paises: Item[]
 let estados: Item[]
@@ -209,4 +209,14 @@ it('as medidas feitas na escala padrão batem com o desenho final', () => {
     // Meia unidade: num mapa de quase mil, não dá para ver.
     for (const [m, v] of [[a, x0], [b, y0], [c, x1], [d, y1]]) expect(Math.abs(m - v), f.id).toBeLessThan(0.5)
   }
+})
+
+it('o mapa sobe só quando um país do quiz abre embaixo dos botões de zoom', () => {
+  const botoes: [[number, number], [number, number]] = [[310, 520], [350, 640]]
+  const mexico: typeof botoes = [[10, 400], [150, 560]]
+  // Barbados no meio dos botões: sobe até a ilha passar deles.
+  expect(subirDosBotoes([mexico, [[325, 550], [329, 555]]], botoes, 740, 110)).toBe(43)
+  expect(subirDosBotoes([mexico], botoes, 740, 110)).toBe(0)
+  // Sem espaço em cima, o topo do quiz não é cortado.
+  expect(subirDosBotoes([[[10, 120], [150, 300]], [[325, 550], [329, 555]]], botoes, 740, 110)).toBe(10)
 })

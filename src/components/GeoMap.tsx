@@ -4,7 +4,7 @@ import { pointer, select } from 'd3-selection'
 import { zoom, zoomIdentity, zoomTransform, type ZoomBehavior } from 'd3-zoom'
 import type { Item } from '../data/geo'
 import { LOCALE_NUMEROS, TEXTOS } from '../textos'
-import { ajustarVolta, alvoPerto, ALTURA, caixaEmGraus, enquadrarMapa, FIPS_HAVAI, ilhasMinusculas, LARGURA, larguraDoQuiz, LUPA_MAXIMA, maiorParte, poligonos, TAMANHO_AMPLIADO, TAMANHO_PEQUENO, unirCaixas, type Caixa } from './mapaGeometria'
+import { ajustarVolta, alvoPerto, ALTURA, caixaEmGraus, enquadrarMapa, FIPS_HAVAI, ilhasMinusculas, LARGURA, larguraDoQuiz, subirDosBotoes, LUPA_MAXIMA, maiorParte, poligonos, TAMANHO_AMPLIADO, TAMANHO_PEQUENO, unirCaixas, type Caixa } from './mapaGeometria'
 import { fundoLeve, geometriasLeves } from './mapaLeve'
 import { gerarRelevo, type Relevo } from './relevo'
 import { arrumarRotulos, pontosSob } from './rotulos'
@@ -108,7 +108,7 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
   const lupa = document.documentElement.dataset.lupa === 'sim'
   const contexto = useMemo(() => (enquadramento === 'continente' || enquadramento === 'pais' ? fundoLeve(features.length ? features : contorno, fundo) : fundo), [enquadramento, features, contorno, fundo])
   // Caminhos calculados uma vez por dado; o zoom não recalcula nada.
-  const { faixa, regioes, alvos, pontosXY, faixaV, foco, contornoPath, contextoPath, desenho, quadros, caixaPontos, periodo, limites, vbW, vbH, projecao, area, escala } = useMemo(() => {
+  const { faixa, regioes, alvos, pontosXY, faixaV, foco, contornoPath, contextoPath, desenho, quadros, caixaPontos, periodo, limites, vbW, vbH, projecao, area, escala, caixasQuiz } = useMemo(() => {
     const { projecao, quadros = [], vbW, vbH, periodo, limites, partes: medidas } = enquadrarMapa(features, enquadramento, contorno, centro)
     const caminho = geoPath(projecao)
     const caminhos = new Map(quadros.map((q) => [q.id, geoPath(q.projecao)]))
@@ -184,7 +184,8 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
     // Zoom inicial de continente: com faixa de latitude, abre mostrando só essa faixa (ex.: Europa).
     // Faixa de latitude: o zoom inicial mostra essa altura na tela (medida no efeito de zoom).
     // Centro horizontal: o meio dos países do quiz.
-    const [[qx0], [qx1]] = unirCaixas(features.flatMap(partes))
+    const caixasQuiz = features.flatMap(partes)
+    const [[qx0], [qx1]] = unirCaixas(caixasQuiz)
     let faixaV: { span: number; largura?: number; lados?: [number, number] } | undefined
     let foco: [number, number] = [vbW / 2, vbH / 2]
     const faixa = faixaLat ?? (enquadramento === 'continente' ? faixaDosItens(features) : undefined)
@@ -208,6 +209,7 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
     const todosItens = [...features, ...contexto, ...contorno]
     const area = unirCaixas(todosItens.flatMap(partes))
     return {
+      caixasQuiz,
       escala,
       projecao,
       area,
@@ -545,7 +547,7 @@ const travarVertical = useRef(false)
       // Celular em pé: abre com o continente inteiro na largura; aproximado, cortava os lados (ex.: Indonésia).
       const tela = svgRef.current.getBoundingClientRect()
       let k = tela.width < tela.height ? 1 : ZOOM_INICIAL_CONTINENTE
-      let focoX = foco[0]
+      let [focoX, focoY] = foco
       if (faixaV && svgRef.current) {
         // Tela medida: com o desenho em "caber" (meet), a altura visível em unidades é altura da tela / escala base.
         const r = svgRef.current.getBoundingClientRect()
@@ -558,8 +560,16 @@ const travarVertical = useRef(false)
           // Se nem tudo cabe (a Rússia, na Europa), o centro é o dos outros países.
           if (faixaV.largura! * escala * k > r.width) focoX = (oeste + leste) / 2
         }
+        const b = svgRef.current.closest('.geomap')?.querySelector('.geomap-zoom')?.getBoundingClientRect()
+        if (b) {
+          const naTela = ([x, y]: [number, number]): [number, number] => [r.width / 2 + (x - focoX) * escala * k, r.height / 2 + (y - focoY) * escala * k]
+          const subir = subirDosBotoes(caixasQuiz.map(([p, q]) => [naTela(p), naTela(q)]), [[b.left - r.left, b.top - r.top], [b.right - r.left, b.bottom - r.top]], r.height, r.height * 0.15)
+          // Só sobe até a borda de baixo do desenho: além dela não há mapa.
+          const sobra = naTela([0, Math.max(vbH, area[1][1])])[1] - r.height
+          focoY += Math.max(0, Math.min(subir, sobra)) / (escala * k)
+        }
       }
-      inicialRef.current = zoomIdentity.translate(vbW / 2, vbH / 2).scale(k).translate(-focoX, -foco[1])
+      inicialRef.current = zoomIdentity.translate(vbW / 2, vbH / 2).scale(k).translate(-focoX, -focoY)
     } else {
       inicialRef.current = zoomIdentity
     }
@@ -572,7 +582,7 @@ const travarVertical = useRef(false)
     // O zoom inicial é o mínimo: a pessoa não afasta além do enquadramento do quiz (não aparece mar extra).
     zoomRef.current.scaleExtent([inicialRef.current.k, 1000])
     select(svgRef.current).call(zoomRef.current.transform, inicialRef.current)
-  }, [enquadramento, limites, vbW, vbH, faixaV, foco, caixaPontos, faixa, periodo, quadros, area])
+  }, [enquadramento, limites, vbW, vbH, faixaV, foco, caixaPontos, faixa, periodo, quadros, area, caixasQuiz])
 
   useEffect(() => {
     if (svgRef.current) arrumarRotulos(svgRef.current)
