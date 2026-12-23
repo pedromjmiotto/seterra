@@ -106,6 +106,8 @@ for (const x of lugares) {
   if (brasileiro && !MANTER.has(x.en)) x.pt = lim(brasileiro)
   // "dos Bosques" e "Eduardo" sozinhos não dizem que é um lago. O Syvash é uma laguna.
   if (x.id.startsWith('lago-') && !/^(Lago|Lagoa|Lac|Mar|Represa|Reservatório|Albufeira|Syvash)\b/.test(x.pt)) x.pt = `Lago ${x.pt}`
+  // Em espanhol, igual. Represa, laguna e nome chinês com "Hu" (lago) ficam como estão.
+  if (x.id.startsWith('lago-') && !/^(Lago|Laguna|Embalse|Presa|Mar|Syvash)\b| Hu$|Zaliv/.test(x.es) && !/Reservoir|Lagoon/.test(x.en) && !/^(Represa|Reservatório|Albufeira|Lagoa)/.test(x.pt)) x.es = `Lago ${x.es}`
   for (const l of IDIOMAS) {
     if (p[`NAME_${l.toUpperCase()}`] || p[`name_${l}`] || REPETIDO.has(`${x.en} ${l}`)) continue
     const n = nomeWikidata(rotulos[codigo(x)], l)

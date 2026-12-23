@@ -581,3 +581,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Quiz de idiomas: idioma com o nome do próprio país não vira pergunta, em nenhum dos 19 idiomas.
 - Mares, montanhas, desertos, penínsulas e lagos com nomes do português do Brasil (rótulos pt-br da Wikidata), e todo lago com a palavra "Lago".
 - Mapas de lagos, rios, montanhas e outros lugares desenham os 147 lagos conhecidos como água.
+- Rios com "Rio"/"Río" e lagos com "Lago" em português e espanhol; nomes brasileiros nos rios e pontos turísticos.

@@ -1388,3 +1388,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/extras/Extras.tsx`.
 - **Verificação:** vi o mapa do Lago Michigan e o do Rio St. Clair no navegador, em 360 px; os outros quizzes usam o mesmo mapa, mas não foram abertos. O toque na resposta levou de 1 a 16 ms no computador; não medi em celular. Todas as etapas do `npm run check` passaram (352 testes). Depois tirei uma classe sem uso e repeti lint, testes dos quizzes e build.
 - **Commit:** "Lagos desenhados como água nos mapas".
+
+### Rodada 155 — Rios com "Rio" no nome e lagos com "Lago" em espanhol
+- **O que mudou:** em português, "Congo", "Ucayali" e "Uele" viraram "Rio Congo", "Rio Ucayali" e "Rio Uele", e "Rio Mississípi" virou "Rio Mississippi". Em espanhol, todos os rios levam "Río" e 114 lagos ganharam "Lago". Nomes de pontos turísticos que começavam com letra minúscula foram corrigidos, e "Auschwitz" virou "Auschwitz-Birkenau".
+- **Por quê:** as opções misturavam nomes com e sem a palavra, e "Congo" ou "Níger" sozinho parecia o país.
+- **O que ficou de fora:** represas, lagunas e nomes chineses com "Hu" seguem como na fonte em espanhol. "Kaliningradskiy Zaliv" continua em russo.
+- **Arquivos:** `scripts/dados/build-nomes-lugares.mjs`, `scripts/dados/build-lugares.mjs`, `src/data/nomesLugares.json`, `src/data/lugares.json`, `src/extras/nomesLugares.test.ts`.
+- **Verificação:** comparei os dados antes e depois: os outros idiomas não mudaram. Joguei uma rodada de rios em português e uma de lagos em espanhol, em 360 px. Todas as etapas do `npm run check` passaram (353 testes, um novo).
+- **Commit:** "Rios e lagos com nome completo em português e espanhol".

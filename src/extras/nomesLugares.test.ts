@@ -24,3 +24,11 @@ it('nenhum ponto turístico traz o nome do país na pergunta', () => {
   const textos = rodadas().map((p) => p.texto).join('\n')
   for (const x of ['Grande Zimbabwe', 'Canal da China', 'Ilha de Moçambique']) expect(textos).not.toContain(x)
 })
+
+it('todo rio leva a palavra "Rio" em português e em espanhol: "Congo" sozinho parecia o país', () => {
+  for (const [idioma, comeco] of [['pt', /^(Rio|Nilo) /], ['es', /^(Río|Nilo) /]] as const) {
+    definirIdioma(idioma)
+    for (let i = 0; i < 20; i++) for (const p of montar('rios', new Map())) for (const o of p.opcoes) expect(o.rotulo).toMatch(comeco)
+  }
+  definirIdioma('pt')
+})

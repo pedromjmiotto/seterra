@@ -1,4 +1,4 @@
-// Gera src/data/nomesLugares.json: nomes de rios (rios.json) e pontos turísticos (pontos.json) nos idiomas do app que não são pt, en nem es.
+// Gera src/data/nomesLugares.json: nomes de rios (rios.json) e pontos turísticos (pontos.json) nos idiomas do app, e os ajustes de pt, en e es.
 // Fonte: rótulos do Wikidata (CC0), pelo código (Q...) que já está nos dados. A consulta fica salva em
 // data/fontes/wikidata-lote3/nomes-lugares.json; para consultar de novo, apague o arquivo.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
@@ -24,8 +24,14 @@ if (!existsSync(FONTE)) {
 
 const { rotulos } = JSON.parse(readFileSync(FONTE, 'utf8'))
 const saida = {}
+const maiuscula = (t) => t[0].toUpperCase() + t.slice(1)
+const rios = new Set(JSON.parse(readFileSync('src/data/rios.json', 'utf8')).map((x) => x.id))
 for (const x of itens) {
   const nomes = {}
+  // pt, en e es já vêm em rios.json e pontos.json: aqui só o que muda. Vale o rótulo do Brasil, e todo rio leva "Rio" ("Congo" sozinho parecia o país).
+  const proprios = { pt: maiuscula(rotulos[x.id]?.['pt-br'] ?? x.pt).replace(/^Parque nacional/, 'Parque Nacional'), en: maiuscula(x.en), es: maiuscula(x.es) }
+  if (rios.has(x.id)) for (const [l, palavra] of [['pt', 'Rio'], ['es', 'Río']]) if (!new RegExp(`^(${palavra}|Nilo) `).test(proprios[l])) proprios[l] = `${palavra} ${proprios[l]}`
+  for (const [l, n] of Object.entries(proprios)) if (n !== x[l]) nomes[l] = n
   for (const l of IDIOMAS) {
     const n = nomeWikidata(rotulos[x.id], l)
     // Sem nome no idioma, o app usa o inglês; por isso só entra o que difere dele. O indonésio (id) fica em nomeId: id é o código do lugar.
