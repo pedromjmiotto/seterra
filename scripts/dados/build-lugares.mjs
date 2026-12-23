@@ -51,7 +51,6 @@ const saida = {
   cordilheiras: regioes.filter((f) => reg(f) === 'Range/mtn').map((f, i) => item(`cord-${i}`, f, f.properties.NAME)),
   penisulas: regioes.filter((f) => /Pen|Peninsula/.test(reg(f))).map((f, i) => item(`pen-${i}`, f, f.properties.NAME)),
   golfos: marinhas.filter((f) => /^(gulf|bay)$/.test(f.properties.featurecla)).map((f, i) => item(`gol-${i}`, f, f.properties.name)),
-  ilhasPacifico: ilhas(/Polynesia|Micronesia/).map((f, i) => item(`pac-${i}`, f, f.properties.NAME)),
   ilhasIndonesia: ilhas(/Malay Archipelago/).map((f, i) => item(`ind-${i}`, f, f.properties.NAME)).filter(daIndonesia),
 }
 for (const [k, v] of Object.entries(saida)) {
@@ -138,14 +137,14 @@ for (const x of lugares) {
     if (nome && nome !== x.en) x[l === 'id' ? 'nomeId' : l] = nome
   }
 }
-// Lago, cordilheira, deserto, península ou ilha do Pacífico que quase ninguém conhece não vira pergunta ("raro"); o lago continua desenhado como água no mapa.
+// Lago, cordilheira, deserto, ou península que quase ninguém conhece não vira pergunta ("raro"); o lago continua desenhado como água no mapa.
 // Medida: em quantas Wikipédias ele tem artigo (Wikidata, consulta salva; lugar sem número ali conta como raro).
 const { wikipedias } = JSON.parse(readFileSync('data/fontes/wikidata-fama.json', 'utf8'))
 // Conhecidos que a fonte liga ao código errado ou a nenhum (o do Eyre é só o da metade norte). A represa de Kakhovka esvaziou quando a barragem se rompeu, em 2023.
 const FAMOSOS = new Set(['Eyre North', 'Aravalli Range', 'Mount Lebanon Range', 'Tatra Mountains', 'Grampian Mountains', 'Serra do Espinhaço', 'Pakaraima Mountains', 'Serra Geral', 'Serra da Mantiqueira', 'Ahaggar Mountains', 'Apennines', 'Siwalik Hills', 'Guajira Peninsula', 'Arnhem Land'])
 // "Cordillera Blanca" é erro da fonte: ela dá esse nome a duas faixas da Cordilheira Central, uma na Colômbia e outra no Peru.
 const FORA = new Set(['Kakhovka', 'Cordillera Blanca'])
-for (const x of [saida.lagos, saida.cordilheiras, saida.penisulas, saida.ilhasPacifico, fisica.montanhas, fisica.desertos].flat()) if (FORA.has(x.en) || (!FAMOSOS.has(x.en) && !(wikipedias[codigo(x)] >= 30))) x.raro = true
+for (const x of [saida.lagos, saida.cordilheiras, saida.penisulas, fisica.montanhas, fisica.desertos].flat()) if (FORA.has(x.en) || (!FAMOSOS.has(x.en) && !(wikipedias[codigo(x)] >= 30))) x.raro = true
 writeFileSync('src/data/lugares.json', JSON.stringify(saida) + '\n')
 writeFileSync('src/data/fisica.json', JSON.stringify(fisica) + '\n')
 console.log(Object.entries(fisica).map(([k, v]) => `${k}:${v.length}`).join(' '))

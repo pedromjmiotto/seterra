@@ -2006,3 +2006,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/build-ilhas-caribe.mjs`, `data/fontes/wikidata-ilhas-caribe.json`, `src/data/ilhasCaribe.json`, `scripts/dados/build-lugares.mjs`, `src/data/lugares.json`, `src/extras/Extras.tsx`, `src/extras/lugares.test.ts` e `DATA_SOURCES.md`.
 - **Verificação:** desenhei as ilhas dos quatro quizzes de ilhas num mapa. Conferi por programa até 20 cidades de cada estado: nenhuma das 58.442 cai a mais de 8 km do estado dela. Vi Saba e Porto Rico na tela do celular simulado; o fundo novo do Pacífico não vi na tela. Todas as etapas do `npm run check` passaram (410 testes).
 - **Commit:** "Ilhas do Caribe com 31 ilhas e vizinhas no mapa".
+
+### Rodada 228 — Ilhas do Pacífico conhecidas
+- **O que mudou:** o quiz de ilhas do Pacífico agora pergunta as 36 ilhas mais conhecidas, como Taiti, Guam, Ilha de Páscoa, Nova Guiné, Oahu e Maui. Ilhas obscuras, como Nukufetau, Enewetak e Atol Johnston, deixaram de ser pergunta.
+- **Por quê:** a lista antiga vinha da ordem da fonte, e não da fama. Perguntava atóis que quase ninguém conhece e não tinha Taiti.
+- **O que ficou de fora:** Moorea, Pohnpei, Rota, Tutuila, Huahine, Aitutaki, Tubuai e Futuna saíram das perguntas por terem menos de 45 artigos; continuam desenhadas no mapa. As ilhas da Indonésia não mudaram.
+- **Arquivos:** `scripts/dados/build-ilhas-caribe-pacifico.mjs` (antes `build-ilhas-caribe.mjs`), `data/fontes/wikidata-ilhas-pacifico.json`, `src/data/ilhasPacifico.json`, `scripts/dados/build-lugares.mjs`, `src/data/lugares.json`, `src/extras/Extras.tsx`, `src/extras/lugares.test.ts` e `DATA_SOURCES.md`.
+- **Verificação:** vi Taiti, Vanua Levu e Ilha de Páscoa na tela do celular simulado. Nenhum nome se repete em nenhum dos 19 idiomas. Todas as etapas do `npm run check` passaram (412 testes). Durante a rodada escrevi por engano por cima de `scripts/dados/build-ilhas.mjs`; o original estava no git e foi restaurado igual.
+- **Commit:** "Ilhas do Pacífico só com as conhecidas".

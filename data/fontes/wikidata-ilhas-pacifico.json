@@ -1,0 +1,2683 @@
+{
+ "consultadoEm": "2026-12-23",
+ "ilhas": [
+  {
+   "id": "Q691",
+   "ponto": [
+    147,
+    -6.3
+   ],
+   "wikipedias": 240,
+   "rotulos": {
+    "en": "Papua New Guinea",
+    "de": "Papua-Neuguinea",
+    "fr": "Papouasie-Nouvelle-Guinée",
+    "es": "Papúa Nueva Guinea",
+    "nl": "Papoea-Nieuw-Guinea",
+    "az": "Papua-Yeni Qvineya",
+    "cs": "Papua Nová Guinea",
+    "hu": "Pápua Új-Guinea",
+    "id": "Papua Nugini",
+    "it": "Papua Nuova Guinea",
+    "pl": "Papua-Nowa Gwinea",
+    "pt": "Papua-Nova Guiné",
+    "ro": "Papua Noua Guinee",
+    "sv": "Papua Nya Guinea",
+    "sw": "Papua Guinea Mpya",
+    "uz": "Papua Yangi Gvineya",
+    "yo": "Papua Guinea Titun",
+    "pt-br": "Papua-Nova Guiné",
+    "ha": "Sabuwar Gini Papuwa"
+   }
+  },
+  {
+   "id": "Q712",
+   "ponto": [
+    178,
+    -18
+   ],
+   "wikipedias": 235,
+   "rotulos": {
+    "pl": "Fidżi",
+    "yo": "Fíjì",
+    "es": "Fiyi",
+    "hu": "Fidzsi-szigetek",
+    "az": "Fici",
+    "nl": "Fiji",
+    "ro": "Fiji",
+    "sw": "Fiji",
+    "uz": "Fiji",
+    "pt": "Fiji",
+    "de": "Fidschi",
+    "en": "Fiji",
+    "fr": "Fidji",
+    "id": "Fiji",
+    "sv": "Fiji",
+    "it": "Figi",
+    "pt-br": "Fiji",
+    "cs": "Fidži",
+    "ha": "Fiji"
+   }
+  },
+  {
+   "id": "Q697",
+   "ponto": [
+    166.935,
+    -0.5275
+   ],
+   "wikipedias": 226,
+   "rotulos": {
+    "en": "Nauru",
+    "nl": "Naoëro",
+    "es": "Nauru",
+    "fr": "Nauru",
+    "az": "Nauru",
+    "cs": "Nauru",
+    "de": "Naoero",
+    "hu": "Nauru",
+    "id": "Nauru",
+    "it": "Nauru",
+    "pl": "Naoero",
+    "pt": "Naoero",
+    "ro": "Nauru",
+    "sv": "Nauru",
+    "sw": "Nauru",
+    "uz": "Nauru",
+    "yo": "Nàúrù",
+    "pt-br": "Nauru",
+    "ha": "Nauru"
+   }
+  },
+  {
+   "id": "Q686",
+   "ponto": [
+    168.016669444,
+    -16.633330555
+   ],
+   "wikipedias": 226,
+   "rotulos": {
+    "en": "Vanuatu",
+    "it": "Vanuatu",
+    "fr": "Vanuatu",
+    "es": "Vanuatu",
+    "nl": "Vanuatu",
+    "az": "Vanuatu",
+    "cs": "Vanuatu",
+    "de": "Vanuatu",
+    "hu": "Vanuatu",
+    "id": "Vanuatu",
+    "pl": "Vanuatu",
+    "pt": "Vanuatu",
+    "pt-br": "Vanuatu",
+    "ro": "Vanuatu",
+    "sv": "Vanuatu",
+    "sw": "Vanuatu",
+    "uz": "Vanuatu",
+    "yo": "Fanuatu",
+    "ha": "Vanuatu"
+   }
+  },
+  {
+   "id": "Q695",
+   "ponto": [
+    134.55,
+    7.466667
+   ],
+   "wikipedias": 224,
+   "rotulos": {
+    "en": "Palau",
+    "fr": "Palaos",
+    "es": "Palaos",
+    "nl": "Palau",
+    "az": "Palau",
+    "cs": "Palau",
+    "de": "Palau",
+    "hu": "Palau",
+    "id": "Palau",
+    "it": "Palau",
+    "pl": "Palau",
+    "pt": "Palau",
+    "ro": "Palau",
+    "sv": "Palau",
+    "sw": "Palau",
+    "uz": "Palau",
+    "yo": "Páláù",
+    "pt-br": "Palau",
+    "ha": "Palau"
+   }
+  },
+  {
+   "id": "Q672",
+   "ponto": [
+    178.005556,
+    -7.475
+   ],
+   "wikipedias": 223,
+   "rotulos": {
+    "en": "Tuvalu",
+    "fr": "Tuvalu",
+    "it": "Tuvalu",
+    "es": "Tuvalu",
+    "nl": "Tuvalu",
+    "az": "Tuvalu",
+    "cs": "Tuvalu",
+    "de": "Tuvalu",
+    "hu": "Tuvalu",
+    "id": "Tuvalu",
+    "pl": "Tuvalu",
+    "pt": "Tuvalu",
+    "pt-br": "Tuvalu",
+    "ro": "Tuvalu",
+    "sv": "Tuvalu",
+    "sw": "Tuvalu",
+    "uz": "Tuvalu",
+    "yo": "Tufalu",
+    "ha": "Tuvalu"
+   }
+  },
+  {
+   "id": "Q710",
+   "ponto": [
+    173.033333333,
+    1.466666666
+   ],
+   "wikipedias": 220,
+   "rotulos": {
+    "en": "Kiribati",
+    "fr": "Kiribati",
+    "es": "Kiribati",
+    "nl": "Kiribati",
+    "de": "Kiribati",
+    "az": "Kiribati",
+    "cs": "Kiribati",
+    "hu": "Kiribati",
+    "id": "Kiribati",
+    "it": "Kiribati",
+    "pl": "Kiribati",
+    "pt": "Quiribáti",
+    "ro": "Kiribati",
+    "sv": "Kiribati",
+    "sw": "Kiribati",
+    "uz": "Kiribati",
+    "yo": "Kìrìbátì",
+    "pt-br": "Quiribáti",
+    "ha": "Kiribati"
+   }
+  },
+  {
+   "id": "Q685",
+   "ponto": [
+    159.816666666,
+    -9.466666666
+   ],
+   "wikipedias": 207,
+   "rotulos": {
+    "en": "Solomon Islands",
+    "nl": "Salomonseilanden",
+    "es": "Islas Salomón",
+    "fr": "Îles Salomon",
+    "az": "Solomon adaları",
+    "cs": "Šalomounovy ostrovy",
+    "de": "Salomonen",
+    "hu": "Salamon-szigetek",
+    "id": "Kepulauan Solomon",
+    "it": "Isole Salomone",
+    "pl": "Wyspy Salomona",
+    "pt": "Ilhas Salomão",
+    "ro": "Insulele Solomon",
+    "sv": "Salomonöarna",
+    "sw": "Visiwa vya Solomon",
+    "uz": "Solomon Orollari",
+    "yo": "Àwọn Erékùsù Sólómọ́nì",
+    "pt-br": "Ilhas Salomão",
+    "ha": "Tsibiran Solomon"
+   }
+  },
+  {
+   "id": "Q709",
+   "ponto": [
+    169.29,
+    9.82
+   ],
+   "wikipedias": 203,
+   "rotulos": {
+    "en": "Marshall Islands",
+    "nl": "Marshalleilanden",
+    "es": "Islas Marshall",
+    "fr": "Îles Marshall",
+    "az": "Marşall adaları",
+    "cs": "Marshallovy ostrovy",
+    "de": "Marshallinseln",
+    "hu": "Marshall-szigetek",
+    "id": "Kepulauan Marshall",
+    "it": "Isole Marshall",
+    "pl": "Wyspy Marshalla",
+    "pt": "Ilhas Marshall",
+    "ro": "Insulele Marshall",
+    "sv": "Marshallöarna",
+    "sw": "Visiwa vya Marshall",
+    "uz": "Marshall Orollari",
+    "yo": "Àwọn Erékùṣù Marshall",
+    "pt-br": "Ilhas Marshall",
+    "ha": "Tsibiran Mashal"
+   }
+  },
+  {
+   "id": "Q702",
+   "ponto": [
+    158.183333333,
+    6.916666666
+   ],
+   "wikipedias": 200,
+   "rotulos": {
+    "en": "Federated States of Micronesia",
+    "es": "Estados Federados de Micronesia",
+    "fr": "États fédérés de Micronésie",
+    "de": "Föderierte Staaten von Mikronesien",
+    "nl": "Micronesië",
+    "az": "Mikroneziya",
+    "cs": "Mikronésie",
+    "hu": "Mikronéziai Szövetségi Államok",
+    "id": "Mikronesia",
+    "it": "Stati Federati di Micronesia",
+    "pl": "Mikronezja",
+    "pt": "Micronésia",
+    "ro": "Statele Federate ale Microneziei",
+    "sv": "Mikronesiska federationen",
+    "sw": "Mikronesia",
+    "yo": "Mikronésíà",
+    "pt-br": "Micronésia",
+    "uz": "Mikroneziya Federativ Shtatlari",
+    "ha": "Mikroneziya"
+   }
+  },
+  {
+   "id": "Q16635",
+   "ponto": [
+    144.8,
+    13.5
+   ],
+   "wikipedias": 168,
+   "rotulos": {
+    "en": "Guam",
+    "fr": "Guam",
+    "de": "Guam",
+    "es": "Guam",
+    "yo": "Guam",
+    "ro": "Guam",
+    "cs": "Guam",
+    "pt": "Guam",
+    "pl": "Guam",
+    "hu": "Guam",
+    "it": "Guam",
+    "sv": "Guam",
+    "az": "Quam",
+    "id": "Guam",
+    "nl": "Guam",
+    "sw": "Guam",
+    "uz": "Guam",
+    "ha": "Guam",
+    "mul": "Guam"
+   }
+  },
+  {
+   "id": "Q7343",
+   "ponto": [
+    145.8,
+    -16.4
+   ],
+   "wikipedias": 143,
+   "rotulos": {
+    "en": "Great Barrier Reef",
+    "fr": "grande barrière de corail",
+    "it": "Grande barriera corallina",
+    "de": "Great Barrier Reef",
+    "az": "Böyük Sədd rifi",
+    "cs": "Velký bariérový útes",
+    "es": "Gran barrera de coral",
+    "hu": "Nagy-korallzátony",
+    "id": "Karang Penghalang Besar",
+    "nl": "Groot Barrièrerif",
+    "pl": "Wielka Rafa Koralowa",
+    "pt": "Grande Barreira de Coral",
+    "pt-br": "Grande Barreira de Coral",
+    "ro": "Marea Barieră de Corali",
+    "sv": "Stora barriärrevet",
+    "sw": "Great Barrier Reef",
+    "uz": "Katta toʻsiq rifi"
+   }
+  },
+  {
+   "id": "Q40285",
+   "ponto": [
+    138.559125,
+    -4.1309
+   ],
+   "wikipedias": 137,
+   "rotulos": {
+    "pl": "Nowa Gwinea",
+    "es": "Nueva Guinea",
+    "hu": "Új-Guinea",
+    "sw": "Guinea Mpya",
+    "nl": "Nieuw-Guinea",
+    "sv": "Nya Guinea",
+    "pt": "Nova Guiné",
+    "az": "Yeni Qvineya",
+    "fr": "Nouvelle-Guinée",
+    "yo": "Guinea Titun",
+    "it": "Nuova Guinea",
+    "id": "Pulau Papua",
+    "de": "Neuguinea",
+    "en": "New Guinea",
+    "ro": "Noua Guinee",
+    "cs": "Nová Guinea",
+    "uz": "Yangi gvineya",
+    "ha": "Sabuwar Gini"
+   }
+  },
+  {
+   "id": "Q34126",
+   "ponto": [
+    179.117361111,
+    -8.504777777
+   ],
+   "wikipedias": 116,
+   "rotulos": {
+    "pl": "Funafuti",
+    "es": "Funafuti",
+    "hu": "Funafuti",
+    "sv": "Funafuti",
+    "nl": "Funafuti",
+    "pt": "Funafuti",
+    "az": "Funafuti",
+    "fr": "Funafuti",
+    "it": "Funafuti",
+    "de": "Funafuti",
+    "id": "Funafuti",
+    "en": "Funafuti",
+    "ro": "Funafuti",
+    "cs": "Funafuti",
+    "uz": "Funafuti",
+    "sw": "Funafuti",
+    "ha": "Funafuti"
+   }
+  },
+  {
+   "id": "Q43296",
+   "ponto": [
+    166.633333333,
+    19.3
+   ],
+   "wikipedias": 100,
+   "rotulos": {
+    "pl": "Wake",
+    "es": "Isla Wake",
+    "hu": "Wake-sziget",
+    "nl": "Wake",
+    "sv": "Wake",
+    "pt": "Ilha Wake",
+    "az": "Ueyk rifi",
+    "fr": "Wake",
+    "yo": "Erékùṣù Wake",
+    "it": "isola di Wake",
+    "de": "Wake",
+    "id": "Pulau Wake",
+    "en": "Wake Island",
+    "ro": "Insula Wake",
+    "cs": "Wake",
+    "sw": "Kisiwa cha Wake"
+   }
+  },
+  {
+   "id": "Q51679",
+   "ponto": [
+    145.75,
+    15.183333333
+   ],
+   "wikipedias": 76,
+   "rotulos": {
+    "en": "Saipan",
+    "az": "Saypan",
+    "cs": "Saipan",
+    "de": "Saipan",
+    "es": "Saipán",
+    "fr": "Saïpan",
+    "id": "Saipan",
+    "it": "Saipan",
+    "nl": "Saipan",
+    "pl": "Saipan",
+    "pt": "Saipã",
+    "pt-br": "Saipan",
+    "sv": "Saipan",
+    "ro": "Saipan",
+    "hu": "Saipan"
+   }
+  },
+  {
+   "id": "Q59771",
+   "ponto": [
+    150.6,
+    -5.75
+   ],
+   "wikipedias": 77,
+   "rotulos": {
+    "pl": "Nowa Brytania",
+    "fr": "Nouvelle-Bretagne",
+    "es": "Nueva Bretaña",
+    "it": "Nuova Britannia",
+    "de": "Neubritannien",
+    "en": "New Britain",
+    "sv": "Niu Briten",
+    "nl": "Nieuw-Brittannië",
+    "pt": "Nova Bretanha",
+    "ro": "Noua Britanie",
+    "cs": "Nová Británie",
+    "az": "Yeni Britaniya",
+    "id": "New Britain",
+    "hu": "Új-Britannia",
+    "sw": "Niu Briten"
+   }
+  },
+  {
+   "id": "Q2486",
+   "ponto": [
+    173,
+    1.433333333
+   ],
+   "wikipedias": 64,
+   "rotulos": {
+    "fr": "Tarawa",
+    "en": "Tarawa",
+    "de": "Tarawa",
+    "es": "Tarawa",
+    "id": "Pulau Tarawa",
+    "it": "Tarawa",
+    "nl": "Tarawa",
+    "pl": "Tarawa",
+    "pt": "Tarawa",
+    "pt-br": "Taraua",
+    "sv": "Tarawa",
+    "az": "Tarawa",
+    "uz": "Tarawa"
+   }
+  },
+  {
+   "id": "Q152225",
+   "ponto": [
+    165.4,
+    11.6
+   ],
+   "wikipedias": 66,
+   "rotulos": {
+    "pl": "Bikini",
+    "fr": "Bikini",
+    "es": "Atolón Bikini",
+    "hu": "Bikini-atoll",
+    "it": "Atollo di Bikini",
+    "sw": "Bikini",
+    "id": "Atol Bikini",
+    "de": "Bikini-Atoll",
+    "nl": "Bikini",
+    "sv": "Bikiniatollen",
+    "pt": "Atol de Bikini",
+    "en": "Bikini Atoll",
+    "cs": "Bikini"
+   }
+  },
+  {
+   "id": "Q201766",
+   "ponto": [
+    155.383888888,
+    -6.244444444
+   ],
+   "wikipedias": 64,
+   "rotulos": {
+    "pl": "Bougainville",
+    "fr": "île Bougainville",
+    "es": "Bougainville",
+    "hu": "Bougainville",
+    "it": "Bougainville",
+    "de": "Bougainville",
+    "nl": "Bougainville",
+    "sv": "Bougainville",
+    "pt": "Bougainville",
+    "en": "Bougainville Island",
+    "cs": "Bougainville",
+    "id": "Pulau Bougainville",
+    "az": "Buqenvil",
+    "uz": "Bugenvil",
+    "ha": "Tsibirin Bougainville",
+    "ro": "Insula Bougainville"
+   }
+  },
+  {
+   "id": "Q192767",
+   "ponto": [
+    160.235,
+    -9.59
+   ],
+   "wikipedias": 59,
+   "rotulos": {
+    "pl": "Guadalcanal",
+    "fr": "Guadalcanal",
+    "es": "Guadalcanal",
+    "it": "Guadalcanal",
+    "de": "Guadalcanal",
+    "id": "Guadalkanal",
+    "en": "Guadalcanal",
+    "nl": "Guadalcanal",
+    "sv": "Guadalcanal",
+    "pt": "Guadalcanal",
+    "ro": "Guadalcanal",
+    "cs": "Guadalcanal",
+    "hu": "Guadalcanal",
+    "az": "Quadalkanal"
+   }
+  },
+  {
+   "id": "Q208198",
+   "ponto": [
+    178,
+    -17.8
+   ],
+   "wikipedias": 56,
+   "rotulos": {
+    "pl": "Viti Levu",
+    "fr": "Viti Levu",
+    "es": "Viti Levu",
+    "it": "Viti Levu",
+    "id": "Viti Levu",
+    "de": "Viti Levu",
+    "sv": "Viti Levu",
+    "nl": "Viti Levu",
+    "pt": "Viti Levu",
+    "en": "Viti Levu",
+    "ro": "Viti Levu",
+    "cs": "Viti Levu",
+    "az": "Viti-Levu",
+    "uz": "Viti Levu"
+   }
+  },
+  {
+   "id": "Q134905",
+   "ponto": [
+    153.15,
+    -25.24
+   ],
+   "wikipedias": 56,
+   "rotulos": {
+    "pl": "K’gari",
+    "fr": "K’gari",
+    "es": "Isla Fraser",
+    "hu": "K'gari",
+    "it": "isola di Fraser",
+    "de": "K'gari",
+    "id": "Pulau Fraser",
+    "en": "K'gari",
+    "nl": "K'gari",
+    "sv": "K’gari",
+    "pt": "Ilha Fraser",
+    "ro": "Insula Fraser",
+    "cs": "Fraser",
+    "az": "Freyzer",
+    "pt-br": "Ilha Fraser"
+   }
+  },
+  {
+   "id": "Q215089",
+   "ponto": [
+    152,
+    -3.33
+   ],
+   "wikipedias": 60,
+   "rotulos": {
+    "fr": "Nouvelle-Irlande",
+    "es": "Nueva Irlanda",
+    "it": "Nuova Irlanda",
+    "de": "Neuirland",
+    "nl": "Nieuw-Ierland",
+    "sv": "Niu Ailan",
+    "pt": "Nova Irlanda",
+    "en": "New Ireland",
+    "cs": "Nové Irsko",
+    "az": "Yeni İrlandiya",
+    "id": "New Ireland",
+    "hu": "Új-Írország",
+    "pl": "Nowa Irlandia",
+    "ro": "Noua Irlandă"
+   }
+  },
+  {
+   "id": "Q201633",
+   "ponto": [
+    141.32,
+    24.78
+   ],
+   "wikipedias": 56,
+   "rotulos": {
+    "pl": "Iwo Jima",
+    "fr": "Iwo Jima",
+    "es": "Iōtō",
+    "it": "Iwo Jima",
+    "id": "Iwo Jima",
+    "de": "Iwojima",
+    "sv": "Iwo Jima",
+    "nl": "Iwo Jima",
+    "pt": "Iwo Jima",
+    "en": "Iwo Jima",
+    "ro": "Iwo Jima",
+    "cs": "Iwodžima",
+    "az": "İoşima",
+    "mul": "Iō-tō"
+   }
+  },
+  {
+   "id": "Q846967",
+   "ponto": [
+    158.332222,
+    6.841944
+   ],
+   "wikipedias": 50,
+   "rotulos": {
+    "pt": "Nan Madol",
+    "pl": "Nan Madol",
+    "fr": "Nan Madol",
+    "es": "Nan Madol",
+    "en": "Nan Madol",
+    "it": "Nan Madol",
+    "id": "Nan Madol",
+    "de": "Nan Madol",
+    "cs": "Nan Madol",
+    "sv": "Nan Madol",
+    "nl": "Nan Madol",
+    "ro": "Nan Madol",
+    "hu": "Nan Madol"
+   }
+  },
+  {
+   "id": "Q459848",
+   "ponto": [
+    162.983,
+    5.317
+   ],
+   "wikipedias": 51,
+   "rotulos": {
+    "pl": "Kosrae",
+    "fr": "Kosrae",
+    "es": "Kosrae",
+    "hu": "Kosrae-sziget",
+    "it": "Kosrae",
+    "de": "Kosrae",
+    "nl": "Kosrae",
+    "sv": "Kosrae",
+    "pt": "Kosrae",
+    "en": "Kosrae",
+    "ro": "Kosrae",
+    "id": "Kosrae",
+    "cs": "Kosrae"
+   }
+  },
+  {
+   "id": "Q327733",
+   "ponto": [
+    179.183333333,
+    -16.583333333
+   ],
+   "wikipedias": 47,
+   "rotulos": {
+    "pl": "Vanua Levu",
+    "fr": "Vanua Levu",
+    "es": "Vanua Levu",
+    "it": "Vanua Levu",
+    "id": "Vanua Levu",
+    "de": "Vanua Levu",
+    "en": "Vanua Levu",
+    "sv": "Vanua Levu",
+    "nl": "Vanua Levu",
+    "pt": "Vanua Levu",
+    "ro": "Vanua Levu",
+    "cs": "Vanua Levu",
+    "az": "Vanua-Levu",
+    "uz": "Vanua Levu"
+   }
+  },
+  {
+   "id": "Q271901",
+   "ponto": [
+    169.536944444,
+    -0.859444444
+   ],
+   "wikipedias": 49,
+   "rotulos": {
+    "pl": "Banaba",
+    "fr": "Banaba",
+    "es": "Banaba",
+    "it": "Banaba",
+    "de": "Banaba",
+    "nl": "Banaba",
+    "sv": "Banaba",
+    "pt": "Banaba",
+    "en": "Banaba Island",
+    "ro": "Insula Banaba",
+    "cs": "Banaba",
+    "id": "Pulau Banaba",
+    "mul": "Banaba"
+   }
+  },
+  {
+   "id": "Q337524",
+   "ponto": [
+    166.9,
+    -15.416666666
+   ],
+   "wikipedias": 45,
+   "rotulos": {
+    "pl": "Espiritu Santo",
+    "fr": "Espiritu Santo",
+    "es": "Isla Espíritu Santo",
+    "it": "Espiritu Santo",
+    "de": "Espiritu Santo",
+    "nl": "Espiritu Santo",
+    "sv": "Espiritu Santo",
+    "pt": "Espírito Santo",
+    "en": "Espiritu Santo",
+    "cs": "Espiritu Santo",
+    "id": "Espiritu Santo"
+   }
+  },
+  {
+   "id": "Q309172",
+   "ponto": [
+    167.733333333,
+    8.716666666
+   ],
+   "wikipedias": 43,
+   "rotulos": {
+    "pl": "Kwajalein",
+    "fr": "Kwajalein",
+    "es": "Kwajalein",
+    "it": "Kwajalein",
+    "de": "Kwajalein",
+    "en": "Kwajalein Atoll",
+    "nl": "Kwajalein",
+    "sv": "Kwajalein",
+    "pt": "Kwajalein",
+    "ro": "Atolul Kwajalein",
+    "cs": "Kwajalein",
+    "id": "Atol Kwajalein",
+    "hu": "Kwajalein-atoll"
+   }
+  },
+  {
+   "id": "Q325652",
+   "ponto": [
+    145.633333333,
+    15
+   ],
+   "wikipedias": 44,
+   "rotulos": {
+    "pt": "Tinian",
+    "pl": "Tinian",
+    "fr": "Tinian",
+    "en": "Tinian",
+    "es": "Tinian",
+    "it": "Tinian",
+    "id": "Tinian",
+    "de": "Tinian",
+    "sv": "Tinian",
+    "nl": "Tinian",
+    "cs": "Tinian",
+    "hu": "Tinian"
+   }
+  },
+  {
+   "id": "Q746861",
+   "ponto": [
+    134.564722222,
+    7.530277777
+   ],
+   "wikipedias": 41,
+   "rotulos": {
+    "pt": "Babeldaob",
+    "pl": "Babeldaob",
+    "fr": "Babeldaob",
+    "es": "Babeldaob",
+    "en": "Babeldaob",
+    "it": "Babeldaob",
+    "sw": "Babeldaob",
+    "id": "Babeldaob",
+    "de": "Babeldaob",
+    "sv": "Babeldaob",
+    "nl": "Babeldaob",
+    "cs": "Babeldaob"
+   }
+  },
+  {
+   "id": "Q329452",
+   "ponto": [
+    138.364167,
+    -7.895831
+   ],
+   "wikipedias": 44,
+   "rotulos": {
+    "pl": "Yos Sudarso",
+    "fr": "Yos Sudarso",
+    "es": "Isla de Yos Sudarso",
+    "it": "isola Yos Sudarso",
+    "de": "Yos-Sudarso-Insel",
+    "id": "Pulau Kolepom",
+    "nl": "Yos Sudarso",
+    "pt": "Yos Sudarso",
+    "en": "Kolepom Island",
+    "cs": "Yos Sudarso",
+    "az": "Yos-Sudarso",
+    "sv": "Pulau Dolak",
+    "mul": "Pulau Kolepom"
+   }
+  },
+  {
+   "id": "Q266594",
+   "ponto": [
+    168.416666666,
+    -17.666666666
+   ],
+   "wikipedias": 41,
+   "rotulos": {
+    "en": "Efate",
+    "de": "Efate",
+    "es": "Éfaté",
+    "fr": "Éfaté",
+    "it": "Éfaté",
+    "nl": "Efate",
+    "pl": "Éfaté",
+    "pt": "Éfaté",
+    "sw": "Efate",
+    "cs": "Efate",
+    "id": "Efate",
+    "sv": "Éfaté"
+   }
+  },
+  {
+   "id": "Q174618",
+   "ponto": [
+    176.127515,
+    -5.68304
+   ],
+   "wikipedias": 42,
+   "rotulos": {
+    "de": "Nanumea-Atoll",
+    "pl": "Nanumea",
+    "fr": "Nanumea",
+    "es": "Nanumea",
+    "hu": "Nanumea",
+    "it": "Nanumea",
+    "nl": "Nanumea",
+    "sv": "Nanumea",
+    "pt": "Nanumea",
+    "en": "Nanumea",
+    "ro": "Nanumea",
+    "cs": "Nanumea",
+    "id": "Nanumea",
+    "az": "Nanumea"
+   }
+  },
+  {
+   "id": "Q641568",
+   "ponto": [
+    161,
+    -9
+   ],
+   "wikipedias": 38,
+   "rotulos": {
+    "pl": "Malaita",
+    "fr": "Malaita",
+    "en": "Malaita",
+    "es": "Malaita",
+    "it": "Malaita",
+    "de": "Malaita",
+    "cs": "Malaita",
+    "nl": "Malaita",
+    "sv": "Malaita",
+    "pt": "Malaita",
+    "id": "Malaita"
+   }
+  },
+  {
+   "id": "Q319836",
+   "ponto": [
+    158.225,
+    6.9
+   ],
+   "wikipedias": 37,
+   "rotulos": {
+    "pl": "Pohnpei",
+    "fr": "Pohnpei",
+    "es": "Pohnpei",
+    "it": "Pohnpei",
+    "en": "Pohnpei",
+    "sv": "Pohnpei",
+    "nl": "Pohnpei",
+    "pt": "Pohnpei",
+    "ro": "Pohnpei",
+    "pt-br": "Pohnpei",
+    "de": "Pohnpei",
+    "id": "Pohnpei",
+    "cs": "Pohnpei"
+   }
+  },
+  {
+   "id": "Q475219",
+   "ponto": [
+    177.341388888,
+    -6.108333333
+   ],
+   "wikipedias": 40,
+   "rotulos": {
+    "pl": "Niutao",
+    "fr": "Niutao",
+    "es": "Niutao",
+    "hu": "Niutao",
+    "it": "Niutao",
+    "de": "Niutao",
+    "nl": "Niutao",
+    "sv": "Niutao",
+    "pt": "Niutao",
+    "en": "Niutao",
+    "ro": "Niutao",
+    "cs": "Niutao",
+    "id": "Niutao",
+    "az": "Niutao"
+   }
+  },
+  {
+   "id": "Q1009384",
+   "ponto": [
+    151.868888888,
+    7.44
+   ],
+   "wikipedias": 38,
+   "rotulos": {
+    "pt": "Weno",
+    "pl": "Weno",
+    "fr": "Weno",
+    "en": "Weno",
+    "es": "Weno",
+    "ro": "Weno",
+    "it": "Weno",
+    "de": "Weno",
+    "nl": "Weno",
+    "sv": "Weno Town",
+    "id": "Weno",
+    "cs": "Weno"
+   }
+  },
+  {
+   "id": "Q378281",
+   "ponto": [
+    169.333333333,
+    -19.5
+   ],
+   "wikipedias": 36,
+   "rotulos": {
+    "de": "Tanna",
+    "en": "Tanna",
+    "es": "Tanna",
+    "fr": "Tanna",
+    "it": "Tanna",
+    "nl": "Tanna",
+    "pl": "Tanna",
+    "pt": "Tanna",
+    "sw": "Tanna",
+    "id": "Tanna",
+    "cs": "Tanna"
+   }
+  },
+  {
+   "id": "Q1047492",
+   "ponto": [
+    153.980555555,
+    24.286666666
+   ],
+   "wikipedias": 37,
+   "rotulos": {
+    "pt": "Minamitorishima",
+    "pl": "Minami Tori-shima",
+    "fr": "île Minamitori",
+    "es": "Minami Torishima",
+    "en": "Minamitorishima",
+    "it": "Minami Torishima",
+    "de": "Minami-Torishima",
+    "cs": "Minami Torišima",
+    "sv": "Minami-Torishima",
+    "nl": "Minamitorishima",
+    "az": "Minamitori",
+    "uz": "Minamitori"
+   }
+  },
+  {
+   "id": "Q949090",
+   "ponto": [
+    145.2,
+    14.15
+   ],
+   "wikipedias": 37,
+   "rotulos": {
+    "pt": "Rota",
+    "pl": "Rota",
+    "fr": "Rota",
+    "en": "Rota",
+    "es": "Rota",
+    "it": "Rota",
+    "de": "Rota",
+    "cs": "Rota",
+    "nl": "Rota",
+    "sv": "Rota",
+    "id": "Rota, Kepulauan Mariana Utara"
+   }
+  },
+  {
+   "id": "Q852433",
+   "ponto": [
+    160.333327777,
+    -11.683327777
+   ],
+   "wikipedias": 36,
+   "rotulos": {
+    "pt": "Rennell Oriental",
+    "fr": "Rennell Est",
+    "es": "Rennell Este",
+    "en": "East Rennell",
+    "hu": "Keleti-Rennell-korallzátony",
+    "it": "East Rennell",
+    "de": "East Rennell",
+    "nl": "East Rennell",
+    "sv": "Östra Rennell",
+    "id": "Rennell Timur",
+    "az": "Şərqi Rennel",
+    "ha": "Gabashin Rennell"
+   }
+  },
+  {
+   "id": "Q632489",
+   "ponto": [
+    179.5,
+    -10.75
+   ],
+   "wikipedias": 38,
+   "rotulos": {
+    "pl": "Niulakita",
+    "fr": "Niulakita",
+    "es": "Niulakita",
+    "hu": "Niulakita",
+    "it": "Niulakita",
+    "de": "Niulakita",
+    "nl": "Niulakita",
+    "sv": "Niulakita",
+    "pt": "Niulakita",
+    "en": "Niulakita",
+    "ro": "Niulakita",
+    "cs": "Niulakita",
+    "id": "Niulakita"
+   }
+  },
+  {
+   "id": "Q547997",
+   "ponto": [
+    177.15,
+    -7.216666666
+   ],
+   "wikipedias": 38,
+   "rotulos": {
+    "hu": "Nui",
+    "cs": "Nui",
+    "de": "Nui",
+    "en": "Nui",
+    "es": "Nui",
+    "fr": "Nui",
+    "it": "Nui",
+    "nl": "Nui",
+    "pl": "Nui",
+    "pt": "Nui",
+    "ro": "Nui",
+    "sv": "Nui",
+    "id": "Nui",
+    "az": "Nui"
+   }
+  },
+  {
+   "id": "Q256293",
+   "ponto": [
+    165.49,
+    -21.41
+   ],
+   "wikipedias": 32,
+   "rotulos": {
+    "de": "Grande Terre",
+    "cs": "Nová Kaledonie",
+    "en": "Grande Terre",
+    "es": "Grande Terre",
+    "fr": "Grande Terre",
+    "it": "Grande Terre",
+    "nl": "Grande Terre",
+    "pl": "Grande Terre",
+    "sv": "Grande Terre",
+    "pt": "Grande Terre",
+    "az": "Qrand Ter",
+    "ro": "Grande Terre"
+   }
+  },
+  {
+   "id": "Q459948",
+   "ponto": [
+    168.116666666,
+    -16.25
+   ],
+   "wikipedias": 36,
+   "rotulos": {
+    "nl": "Ambrym",
+    "en": "Ambrym",
+    "pt": "Ambrym",
+    "de": "Ambrym",
+    "sv": "Ambrym",
+    "it": "Ambrym",
+    "fr": "Ambrym",
+    "pl": "Ambrim",
+    "es": "Ambrym",
+    "id": "Ambrym",
+    "az": "Ambrim"
+   }
+  },
+  {
+   "id": "Q649190",
+   "ponto": [
+    162.333333333,
+    11.5
+   ],
+   "wikipedias": 37,
+   "rotulos": {
+    "pl": "Atol Eniwetok",
+    "fr": "Eniwetok",
+    "es": "Enewetak",
+    "it": "Enewetak",
+    "de": "Eniwetok",
+    "sv": "Enewetak",
+    "nl": "Enewetak",
+    "pt": "Enewetak",
+    "en": "Enewetak Atoll",
+    "cs": "Eniwetok",
+    "id": "Atol Enewetak",
+    "hu": "Enewetak"
+   }
+  },
+  {
+   "id": "Q128654",
+   "ponto": [
+    179.852222222,
+    -9.381111111
+   ],
+   "wikipedias": 37,
+   "rotulos": {
+    "pt": "Nukulaelae",
+    "pl": "Nukulaelae",
+    "fr": "Nukulaelae",
+    "en": "Nukulaelae",
+    "es": "Nukulaelae",
+    "ro": "Nukulaelae",
+    "hu": "Nukulaelae",
+    "it": "Nukulaelae",
+    "de": "Nukulaelae",
+    "cs": "Nukulaelae",
+    "sv": "Nukulaelae",
+    "nl": "Nukulaelae",
+    "id": "Nukulaelae"
+   }
+  },
+  {
+   "id": "Q618594",
+   "ponto": [
+    167.5,
+    -16.25
+   ],
+   "wikipedias": 35,
+   "rotulos": {
+    "pt": "Malakula",
+    "pl": "Malekula",
+    "fr": "Malekula",
+    "es": "Isla de Malakula",
+    "en": "Malakula Island",
+    "hu": "Malekula",
+    "it": "Malakula",
+    "de": "Malakula",
+    "nl": "Malakula",
+    "sv": "Malakula",
+    "id": "Malakula",
+    "cs": "Malakula"
+   }
+  },
+  {
+   "id": "Q860540",
+   "ponto": [
+    154.633333333,
+    -5.25
+   ],
+   "wikipedias": 36,
+   "rotulos": {
+    "pt": "Buka",
+    "pl": "Buka",
+    "fr": "Buka",
+    "es": "Buka",
+    "en": "Buka Island",
+    "de": "Buka",
+    "cs": "Buka",
+    "nl": "Buka",
+    "sv": "Buka",
+    "it": "Buka",
+    "id": "Pulau Buka",
+    "pt-br": "Buca",
+    "ro": "Insula Buka"
+   }
+  },
+  {
+   "id": "Q632495",
+   "ponto": [
+    178.683333333,
+    -7.466666666
+   ],
+   "wikipedias": 36,
+   "rotulos": {
+    "pl": "Vaitupu",
+    "fr": "Vaitupu",
+    "es": "Vaitupu",
+    "hu": "Vaitupu",
+    "it": "Vaitupu",
+    "de": "Vaitupu",
+    "sv": "Vaitupu",
+    "nl": "Vaitupu",
+    "pt": "Vaitupu",
+    "en": "Vaitupu",
+    "ro": "Vaitupu",
+    "cs": "Vaitupu",
+    "id": "Vaitupu"
+   }
+  },
+  {
+   "id": "Q367027",
+   "ponto": [
+    176.416666666,
+    -6.333333333
+   ],
+   "wikipedias": 36,
+   "rotulos": {
+    "de": "Nanumanga",
+    "cs": "Nanumaga",
+    "en": "Nanumanga",
+    "es": "Nanumanga",
+    "fr": "Nanumaga",
+    "hu": "Nanumanga",
+    "it": "Nanumaga",
+    "nl": "Nanumanga",
+    "pl": "Nanumanga",
+    "pt": "Nanumaga",
+    "ro": "Nanumaga",
+    "sv": "Nanumanga",
+    "id": "Nanumanga",
+    "az": "Nanumanqa"
+   }
+  },
+  {
+   "id": "Q1323436",
+   "ponto": [
+    136.156942,
+    -1.757219
+   ],
+   "wikipedias": 34,
+   "rotulos": {
+    "pl": "Yapen",
+    "fr": "Yapen",
+    "en": "Yapen Island",
+    "es": "Yapen",
+    "it": "Yapen",
+    "id": "Pulau Yapen",
+    "de": "Yapen",
+    "nl": "Japen",
+    "sv": "Yapen",
+    "pt": "Yapen",
+    "cs": "Japen",
+    "az": "Yapen adası",
+    "mul": "Pulau Yapen"
+   }
+  },
+  {
+   "id": "Q745924",
+   "ponto": [
+    178.5,
+    -8
+   ],
+   "wikipedias": 36,
+   "rotulos": {
+    "pt": "Nukufetau",
+    "pl": "Nukufetau",
+    "fr": "Nukufetau",
+    "es": "Nukufetau",
+    "en": "Nukufetau",
+    "ro": "Nukufetau",
+    "hu": "Nukufetau",
+    "it": "Nukufetau",
+    "de": "Nukufetau",
+    "cs": "Nukufetau",
+    "sv": "Nukufetau",
+    "nl": "Nukufetau",
+    "id": "Nukufetau",
+    "az": "Nukufetau"
+   }
+  },
+  {
+   "id": "Q59580",
+   "ponto": [
+    160.166666666,
+    -11.666666666
+   ],
+   "wikipedias": 33,
+   "rotulos": {
+    "pt": "Rennell",
+    "pl": "Rennell",
+    "fr": "Rennell",
+    "es": "Isla de Rennell",
+    "en": "Rennell Island",
+    "de": "Rennell",
+    "nl": "Rennell",
+    "it": "Rennell",
+    "cs": "Rennellův ostrov",
+    "id": "Pulau Rennell",
+    "sv": "Rennell Island"
+   }
+  },
+  {
+   "id": "Q855314",
+   "ponto": [
+    135.936142,
+    -0.945033
+   ],
+   "wikipedias": 34,
+   "rotulos": {
+    "fr": "Biak",
+    "en": "Biak Island",
+    "ro": "Biak",
+    "de": "Biak",
+    "it": "Biak",
+    "sv": "Biak",
+    "es": "Isla de Biak",
+    "cs": "Biak",
+    "nl": "Biak",
+    "id": "Pulau Biak",
+    "pl": "Biak",
+    "sw": "Biak",
+    "az": "Biak adası",
+    "mul": "Pulau Biak"
+   }
+  },
+  {
+   "id": "Q3593555",
+   "ponto": [
+    151.735,
+    7.415
+   ],
+   "wikipedias": 33,
+   "rotulos": {
+    "nl": "Chuukeilanden",
+    "fr": "îles Truk",
+    "de": "Chuuk",
+    "en": "Chuuk Lagoon",
+    "it": "Isole Chuuk",
+    "pl": "Chuuk",
+    "sv": "Chuuk Lagoon",
+    "pt": "Chuuk Lagoon",
+    "es": "Islas Chuuk",
+    "az": "Çuuk adaları"
+   }
+  },
+  {
+   "id": "Q683",
+   "ponto": [
+    -172.2175,
+    -13.745
+   ],
+   "wikipedias": 221,
+   "rotulos": {
+    "en": "Samoa",
+    "fr": "Samoa",
+    "es": "Samoa",
+    "nl": "Samoa",
+    "az": "Samoa",
+    "cs": "Samoa",
+    "de": "Samoa",
+    "hu": "Szamoa",
+    "id": "Samoa",
+    "it": "Samoa",
+    "pl": "Samoa",
+    "pt": "Samoa",
+    "ro": "Samoa",
+    "sv": "Samoa",
+    "sw": "Samoa",
+    "uz": "Samoa",
+    "yo": "Sàmóà",
+    "pt-br": "Samoa",
+    "ha": "Samoa"
+   }
+  },
+  {
+   "id": "Q678",
+   "ponto": [
+    -174.810278,
+    -20.587778
+   ],
+   "wikipedias": 220,
+   "rotulos": {
+    "en": "Tonga",
+    "fr": "Tonga",
+    "es": "Tonga",
+    "nl": "Tonga",
+    "az": "Tonqa",
+    "cs": "Tonga",
+    "de": "Tonga",
+    "hu": "Tonga",
+    "id": "Tonga",
+    "it": "Tonga",
+    "pl": "Tonga",
+    "pt": "Tonga",
+    "ro": "Tonga",
+    "sv": "Tonga",
+    "sw": "Tonga",
+    "uz": "Tonga",
+    "yo": "Tóngà",
+    "ha": "Tonga"
+   }
+  },
+  {
+   "id": "Q26988",
+   "ponto": [
+    -159.8,
+    -21.2
+   ],
+   "wikipedias": 159,
+   "rotulos": {
+    "pl": "Wyspy Cooka",
+    "es": "Islas Cook",
+    "hu": "Cook-szigetek",
+    "sw": "Visiwa vya Cook",
+    "nl": "Cookeilanden",
+    "pt": "Ilhas Cook",
+    "az": "Kuk adaları",
+    "yo": "Àwọn Erékùṣù Cook",
+    "it": "Isole Cook",
+    "cs": "Cookovy ostrovy",
+    "sv": "Cooköarna",
+    "fr": "Îles Cook",
+    "id": "Kepulauan Cook",
+    "de": "Cookinseln",
+    "en": "Cook Islands",
+    "ro": "Insulele Cook",
+    "uz": "Kuk orollari",
+    "pt-br": "ilhas Cook",
+    "ha": "Tsibirin Cook"
+   }
+  },
+  {
+   "id": "Q34020",
+   "ponto": [
+    -169.916666666,
+    -19.05
+   ],
+   "wikipedias": 155,
+   "rotulos": {
+    "pl": "Niue",
+    "es": "Niue",
+    "hu": "Niue",
+    "sw": "Niue",
+    "nl": "Niue",
+    "sv": "Niue",
+    "pt": "Niue",
+    "az": "Niue",
+    "fr": "Niue",
+    "yo": "Niue",
+    "it": "Niue",
+    "id": "Niue",
+    "de": "Niue",
+    "en": "Niue",
+    "ro": "Niue",
+    "cs": "Niue",
+    "uz": "Niue"
+   }
+  },
+  {
+   "id": "Q14452",
+   "ponto": [
+    -109.35,
+    -27.12
+   ],
+   "wikipedias": 140,
+   "rotulos": {
+    "es": "Isla de Pascua",
+    "en": "Easter Island",
+    "de": "Osterinsel",
+    "it": "isola di Pasqua",
+    "fr": "île de Pâques",
+    "cs": "Velikonoční ostrov",
+    "hu": "Húsvét-sziget",
+    "id": "Pulau Paskah",
+    "nl": "Paaseiland",
+    "pl": "Wyspa Wielkanocna",
+    "pt": "Ilha de Páscoa",
+    "pt-br": "Ilha de Páscoa",
+    "ro": "Insula Paștelui",
+    "sv": "Påskön",
+    "sw": "Kisiwa cha Pasaka",
+    "yo": "Erékùṣù Àjínde",
+    "uz": "Pasxa oroli",
+    "az": "Pasxa adası"
+   }
+  },
+  {
+   "id": "Q42000",
+   "ponto": [
+    -149.466666666,
+    -17.666666666
+   ],
+   "wikipedias": 106,
+   "rotulos": {
+    "pl": "Tahiti",
+    "es": "Tahití",
+    "hu": "Tahiti",
+    "nl": "Tahiti",
+    "sv": "Tahiti",
+    "pt": "Taiti",
+    "az": "Taiti",
+    "fr": "Tahiti",
+    "it": "Tahiti",
+    "de": "Tahiti",
+    "id": "Tahiti",
+    "en": "Tahiti",
+    "ro": "Tahiti",
+    "cs": "Tahiti",
+    "uz": "Taiti",
+    "sw": "Tahiti"
+   }
+  },
+  {
+   "id": "Q46879",
+   "ponto": [
+    -176.479444,
+    0.194722
+   ],
+   "wikipedias": 89,
+   "rotulos": {
+    "pl": "Baker",
+    "es": "Isla Baker",
+    "hu": "Baker-sziget",
+    "nl": "Baker",
+    "sv": "Bakerön",
+    "pt": "Ilha Baker",
+    "az": "Beyker adası",
+    "fr": "île Baker",
+    "yo": "Erékùṣù Baker",
+    "it": "isola Baker",
+    "de": "Bakerinsel",
+    "id": "Pulau Baker",
+    "en": "Baker Island",
+    "ro": "Insula Baker",
+    "cs": "Bakerův ostrov"
+   }
+  },
+  {
+   "id": "Q161258",
+   "ponto": [
+    -109.217222222,
+    10.293888888
+   ],
+   "wikipedias": 82,
+   "rotulos": {
+    "pl": "Wyspa Clippertona",
+    "es": "Isla Clipperton",
+    "hu": "Clipperton-sziget",
+    "nl": "Clipperton",
+    "sv": "Clippertonön",
+    "pt": "Ilha de Clipperton",
+    "fr": "La Passion–Clipperton",
+    "yo": "Erékùṣù Clipperton",
+    "it": "Isola Clipperton",
+    "de": "Clipperton-Insel",
+    "id": "Pulau Clipperton",
+    "en": "Clipperton Island",
+    "ro": "Insula Clipperton",
+    "cs": "Clippertonův ostrov",
+    "sw": "Clipperton",
+    "pt-br": "Ilha de Clipperton",
+    "az": "Klipperton adası"
+   }
+  },
+  {
+   "id": "Q62218",
+   "ponto": [
+    -159.99699,
+    -0.37207
+   ],
+   "wikipedias": 82,
+   "rotulos": {
+    "pl": "Jarvis",
+    "es": "Isla Jarvis",
+    "hu": "Jarvis-sziget",
+    "sv": "Jarvisön",
+    "nl": "Jarvis",
+    "pt": "Ilha Jarvis",
+    "az": "Carvis adası",
+    "fr": "île Jarvis",
+    "yo": "Erékùṣù Jarvis",
+    "it": "isola Jarvis",
+    "id": "Pulau Jarvis",
+    "de": "Jarvisinsel",
+    "en": "Jarvis Island",
+    "ro": "Insula Jarvis",
+    "cs": "Jarvisův ostrov",
+    "uz": "Jarvis oroli"
+   }
+  },
+  {
+   "id": "Q131305",
+   "ponto": [
+    -176.616388888,
+    0.806666666
+   ],
+   "wikipedias": 81,
+   "rotulos": {
+    "pl": "Howland",
+    "es": "Isla Howland",
+    "hu": "Howland-sziget",
+    "nl": "Howland",
+    "sv": "Howlandön",
+    "pt": "Ilha Howland",
+    "az": "Haulend adası",
+    "fr": "île Howland",
+    "yo": "Erékùṣù Howland",
+    "it": "Isola Howland",
+    "id": "Pulau Howland",
+    "de": "Howlandinsel",
+    "en": "Howland Island",
+    "ro": "Insula Howland",
+    "cs": "Howlandův ostrov"
+   }
+  },
+  {
+   "id": "Q131347",
+   "ponto": [
+    -157.965,
+    21.485
+   ],
+   "wikipedias": 72,
+   "rotulos": {
+    "pl": "O'ahu",
+    "es": "Oahu",
+    "hu": "Oahu",
+    "sv": "Oahu",
+    "nl": "Oahu",
+    "pt": "Oahu",
+    "az": "Oahu",
+    "fr": "Oahu",
+    "it": "Oahu",
+    "de": "Oʻahu",
+    "id": "Oahu",
+    "en": "Oahu",
+    "cs": "Oahu",
+    "uz": "Oahu",
+    "ro": "Oahu"
+   }
+  },
+  {
+   "id": "Q68740",
+   "ponto": [
+    -155.435,
+    19.59
+   ],
+   "wikipedias": 73,
+   "rotulos": {
+    "pl": "Hawaiʻi",
+    "fr": "Hawaï",
+    "es": "Isla de Hawái",
+    "hu": "Hawaii",
+    "it": "isola di Hawaii",
+    "de": "Hawaiʻi",
+    "en": "Hawaii",
+    "sv": "Hawaii",
+    "nl": "Hawaï",
+    "pt": "Ilha Havai",
+    "ro": "Hawaii",
+    "cs": "Havaj",
+    "pt-br": "Ilha Havai",
+    "az": "Havay adası",
+    "id": "Hawaii",
+    "uz": "Gavayi"
+   }
+  },
+  {
+   "id": "Q123076",
+   "ponto": [
+    -162.083333333,
+    5.883333333
+   ],
+   "wikipedias": 78,
+   "rotulos": {
+    "pl": "Palmyra",
+    "es": "Atolón Palmyra",
+    "hu": "Palmyra-atoll",
+    "nl": "Palmyra",
+    "sv": "Palmyraatollen",
+    "pt": "Atol Palmyra",
+    "az": "Palmira rifi",
+    "fr": "atoll Palmyra",
+    "it": "Palmyra",
+    "de": "Palmyra",
+    "id": "Atol Palmyra",
+    "en": "Palmyra Atoll",
+    "ro": "Atolul Palmyra",
+    "cs": "Palmyra"
+   }
+  },
+  {
+   "id": "Q130895",
+   "ponto": [
+    -162.416666666,
+    6.383333333
+   ],
+   "wikipedias": 78,
+   "rotulos": {
+    "pl": "Kingman",
+    "es": "Arrecife Kingman",
+    "hu": "Kingman-zátony",
+    "sv": "Kingmanrevet",
+    "nl": "Kingman",
+    "pt": "Recife Kingman",
+    "az": "Kinqmen rifi",
+    "fr": "récif Kingman",
+    "it": "Kingman Reef",
+    "de": "Kingmanriff",
+    "id": "Karang Kingman",
+    "en": "Kingman Reef",
+    "ro": "Reciful Kingman",
+    "cs": "Kingmanův útes"
+   }
+  },
+  {
+   "id": "Q131008",
+   "ponto": [
+    -169.516666666,
+    16.75
+   ],
+   "wikipedias": 75,
+   "rotulos": {
+    "pl": "Johnston",
+    "es": "Atolón Johnston",
+    "hu": "Johnston-atoll",
+    "nl": "Johnston",
+    "sv": "Johnstonatollen",
+    "pt": "Atol Johnston",
+    "az": "Conston rifi",
+    "fr": "atoll Johnston",
+    "it": "Atollo Johnston",
+    "id": "Atol Johnston",
+    "de": "Johnston-Atoll",
+    "en": "Johnston Atoll",
+    "ro": "Atolul Johnston",
+    "cs": "Johnstonův atol"
+   }
+  },
+  {
+   "id": "Q188705",
+   "ponto": [
+    -156.268158,
+    20.770239
+   ],
+   "wikipedias": 64,
+   "rotulos": {
+    "pl": "Maui",
+    "fr": "Maui",
+    "es": "Maui",
+    "hu": "Maui",
+    "it": "Maui",
+    "de": "Maui",
+    "en": "Maui",
+    "nl": "Maui",
+    "sv": "Maui",
+    "pt": "Maui",
+    "ro": "Maui",
+    "cs": "Maui",
+    "id": "Maui",
+    "az": "Maui adası",
+    "uz": "Maui"
+   }
+  },
+  {
+   "id": "Q201026",
+   "ponto": [
+    -159.4975,
+    22.07
+   ],
+   "wikipedias": 63,
+   "rotulos": {
+    "pl": "Kauai",
+    "fr": "Kauai",
+    "es": "Kauai",
+    "hu": "Kauai",
+    "it": "Kauai",
+    "id": "Kauai",
+    "de": "Kauaʻi",
+    "en": "Kauaʻi",
+    "nl": "Kauai",
+    "sv": "Kauai",
+    "pt": "Kauai",
+    "cs": "Kauai",
+    "az": "Kauai adası",
+    "ro": "Kauai",
+    "mul": "Kauaʻi"
+   }
+  },
+  {
+   "id": "Q193331",
+   "ponto": [
+    -157.4,
+    1.85
+   ],
+   "wikipedias": 65,
+   "rotulos": {
+    "pl": "Kiritimati",
+    "fr": "île Christmas",
+    "es": "Kiritimati",
+    "it": "isola Christmas",
+    "de": "Kiritimati",
+    "nl": "Kiritimati",
+    "sv": "Kiritimati",
+    "pt": "Kiritimati",
+    "en": "Kiritimati",
+    "ro": "Kiritimati",
+    "cs": "Kiritimati",
+    "id": "Kiritimati",
+    "uz": "Rojdestvo oroli (Kiribati)",
+    "mul": "Kiritimati"
+   }
+  },
+  {
+   "id": "Q274569",
+   "ponto": [
+    -171.75,
+    -13.916666666
+   ],
+   "wikipedias": 58,
+   "rotulos": {
+    "pl": "Upolu",
+    "fr": "Upolu",
+    "es": "Upolu",
+    "it": "Upolu",
+    "id": "Upolu",
+    "de": "Upolu",
+    "sv": "Upolu",
+    "nl": "Upolu",
+    "pt": "Upolu",
+    "en": "Upolu",
+    "cs": "Upolu",
+    "hu": "Upolu",
+    "mul": "Upolu"
+   }
+  },
+  {
+   "id": "Q193253",
+   "ponto": [
+    -157.01,
+    21.135
+   ],
+   "wikipedias": 53,
+   "rotulos": {
+    "pl": "Molokaʻi",
+    "fr": "Molokai",
+    "es": "Molokaʻi",
+    "hu": "Molokai",
+    "it": "Molokai",
+    "id": "Moloka'i",
+    "de": "Molokaʻi",
+    "en": "Molokaʻi",
+    "sv": "Molokai",
+    "nl": "Molokai",
+    "pt": "Molokai",
+    "cs": "Molokai"
+   }
+  },
+  {
+   "id": "Q337519",
+   "ponto": [
+    -172.416666666,
+    -13.583333333
+   ],
+   "wikipedias": 53,
+   "rotulos": {
+    "pl": "Savaii",
+    "fr": "Savai'i",
+    "es": "Savai'i",
+    "it": "Savai'i",
+    "id": "Savai'i",
+    "de": "Savaiʻi",
+    "sv": "Savaii",
+    "nl": "Savai'i",
+    "pt": "Savai'i",
+    "en": "Savaiʻi",
+    "cs": "Savai'i",
+    "hu": "Savaiʻi"
+   }
+  },
+  {
+   "id": "Q620452",
+   "ponto": [
+    -175.153055555,
+    -21.211388888
+   ],
+   "wikipedias": 48,
+   "rotulos": {
+    "pt": "Tongatapu",
+    "pl": "Tongatapu",
+    "fr": "Tongatapu",
+    "en": "Tongatapu",
+    "es": "Tongatapu",
+    "it": "Tongatapu",
+    "de": "Tongatapu",
+    "id": "Tongatapu",
+    "nl": "Tongatapu",
+    "sv": "Tongatapu",
+    "ro": "Tongatapu"
+   }
+  },
+  {
+   "id": "Q471793",
+   "ponto": [
+    -159.783333333,
+    -21.233333333
+   ],
+   "wikipedias": 49,
+   "rotulos": {
+    "pl": "Rarotonga",
+    "fr": "Rarotonga",
+    "es": "Rarotonga",
+    "it": "Rarotonga",
+    "de": "Rarotonga",
+    "id": "Rarotonga",
+    "nl": "Rarotonga",
+    "sv": "Rarotonga",
+    "pt": "Rarotonga",
+    "en": "Rarotonga",
+    "cs": "Rarotonga",
+    "hu": "Rarotonga",
+    "pt-br": "Rarotonga",
+    "ro": "Rarotonga"
+   }
+  },
+  {
+   "id": "Q379759",
+   "ponto": [
+    -128.325,
+    -24.375
+   ],
+   "wikipedias": 50,
+   "rotulos": {
+    "pl": "Henderson",
+    "fr": "Henderson",
+    "es": "Isla Henderson",
+    "hu": "Henderson-sziget",
+    "it": "Henderson",
+    "de": "Henderson",
+    "nl": "Henderson",
+    "sv": "Henderson Island",
+    "pt": "Ilha Henderson",
+    "en": "Henderson Island",
+    "cs": "Henderson",
+    "id": "Henderson Island",
+    "ro": "Insula Henderson",
+    "mul": "Henderson Island"
+   }
+  },
+  {
+   "id": "Q187063",
+   "ponto": [
+    -156.92,
+    20.825
+   ],
+   "wikipedias": 47,
+   "rotulos": {
+    "de": "Lānaʻi",
+    "cs": "Lanai",
+    "en": "Lanai",
+    "es": "Lanai",
+    "fr": "Lanai",
+    "hu": "Lanai",
+    "it": "Lanai",
+    "nl": "Lanai",
+    "pl": "Lānaʻi",
+    "pt": "Lanai",
+    "sv": "Lanai",
+    "id": "Lanai",
+    "pt-br": "Lanai"
+   }
+  },
+  {
+   "id": "Q239743",
+   "ponto": [
+    -160.166666666,
+    21.9
+   ],
+   "wikipedias": 49,
+   "rotulos": {
+    "pl": "Ni'ihau",
+    "fr": "Niihau",
+    "es": "Niʻihau",
+    "hu": "Niihau",
+    "id": "Niihau",
+    "de": "Niʻihau",
+    "en": "Niʻihau",
+    "sv": "Niihau",
+    "nl": "Niihau",
+    "pt": "Niihau",
+    "cs": "Niihau",
+    "it": "Niihau"
+   }
+  },
+  {
+   "id": "Q269205",
+   "ponto": [
+    -170.7225,
+    -14.2997222
+   ],
+   "wikipedias": 44,
+   "rotulos": {
+    "en": "Tutuila",
+    "de": "Tutuila",
+    "es": "Tutuila",
+    "fr": "Tutuila",
+    "it": "Tutuila",
+    "nl": "Tutuila",
+    "pl": "Tutuila",
+    "pt": "Tutuila",
+    "sv": "Tutuila",
+    "id": "Pulau Tutuila",
+    "cs": "Tutuila"
+   }
+  },
+  {
+   "id": "Q673400",
+   "ponto": [
+    -149.835,
+    -17.535
+   ],
+   "wikipedias": 42,
+   "rotulos": {
+    "pl": "Moorea",
+    "fr": "Moorea",
+    "es": "Moorea",
+    "it": "Moorea",
+    "de": "Moorea",
+    "id": "Moorea",
+    "nl": "Moorea",
+    "sv": "Moorea",
+    "pt": "Moorea",
+    "en": "Moorea",
+    "cs": "Moorea",
+    "hu": "Moorea"
+   }
+  },
+  {
+   "id": "Q224086",
+   "ponto": [
+    -156.6,
+    20.55
+   ],
+   "wikipedias": 45,
+   "rotulos": {
+    "pl": "Kaho'olawe",
+    "fr": "Kahoolawe",
+    "es": "Kahoolawe",
+    "hu": "Kahoolawe",
+    "de": "Kahoʻolawe",
+    "en": "Kahoolawe",
+    "sv": "Kahoolawe",
+    "nl": "Kahoolawe",
+    "pt": "Kahoolawe",
+    "ro": "Kahoolawe",
+    "cs": "Kahoolawe",
+    "it": "Kahoolawe",
+    "id": "Kahoolawe"
+   }
+  },
+  {
+   "id": "Q642787",
+   "ponto": [
+    -172.497,
+    -8.558
+   ],
+   "wikipedias": 45,
+   "rotulos": {
+    "de": "Atafu",
+    "en": "Atafu",
+    "es": "Atafu",
+    "fr": "Atafu",
+    "it": "Atafu",
+    "nl": "Atafu",
+    "pl": "Atafu",
+    "ro": "Atafu",
+    "sv": "Atafu",
+    "cs": "Atafu",
+    "id": "Atafu"
+   }
+  },
+  {
+   "id": "Q847008",
+   "ponto": [
+    -151.44,
+    -16.82
+   ],
+   "wikipedias": 42,
+   "rotulos": {
+    "pt": "Raiatea",
+    "pl": "Raiatea",
+    "fr": "Raiatea",
+    "en": "Raiatea",
+    "es": "Raiatea",
+    "it": "Raiatea",
+    "de": "Raiatea",
+    "cs": "Raiatea",
+    "sv": "Raiatea",
+    "nl": "Raiatea",
+    "hu": "Raiatea",
+    "id": "Raiatea",
+    "az": "Raiatea"
+   }
+  },
+  {
+   "id": "Q318446",
+   "ponto": [
+    -138.91667,
+    -21.83333
+   ],
+   "wikipedias": 43,
+   "rotulos": {
+    "pl": "Mururoa",
+    "fr": "Moruroa",
+    "es": "Mururoa",
+    "hu": "Mururoa",
+    "it": "Mururoa",
+    "de": "Mururoa",
+    "sv": "Moruroa",
+    "nl": "Moruroa",
+    "pt": "Atol Moruroa",
+    "en": "Moruroa",
+    "ro": "Mururoa",
+    "cs": "Mururoa",
+    "sw": "Moruroa"
+   }
+  },
+  {
+   "id": "Q521020",
+   "ponto": [
+    -151.033333333,
+    -16.733333333
+   ],
+   "wikipedias": 39,
+   "rotulos": {
+    "de": "Huahine",
+    "en": "Huahine",
+    "es": "Huahine",
+    "fr": "Huahine",
+    "it": "Huahine",
+    "nl": "Huahine",
+    "pl": "Huahine",
+    "sv": "Huahine",
+    "hu": "Huahine",
+    "pt": "Huahine",
+    "cs": "Huahine",
+    "id": "Huahine",
+    "az": "Huahine"
+   }
+  },
+  {
+   "id": "Q514626",
+   "ponto": [
+    -149.48,
+    -23.37
+   ],
+   "wikipedias": 39,
+   "rotulos": {
+    "hu": "Tubuai",
+    "de": "Tubuai",
+    "en": "Tubuai",
+    "es": "Tubuai",
+    "fr": "Tubuai",
+    "it": "Tubuai",
+    "nl": "Tubuai",
+    "pl": "Tubuai",
+    "pt": "Tubuai",
+    "sv": "Tubuai",
+    "cs": "Tubuai",
+    "id": "Tubuai",
+    "az": "Tubuai"
+   }
+  },
+  {
+   "id": "Q3143318",
+   "ponto": [
+    -175.3925,
+    -20.545
+   ],
+   "wikipedias": 39,
+   "rotulos": {
+    "fr": "Hunga Tonga",
+    "en": "Hunga Tonga–Hunga Haʻapai",
+    "pt": "Hunga Tonga",
+    "nl": "Hunga Tonga",
+    "pt-br": "Hunga Tonga",
+    "es": "Hunga Tonga",
+    "pl": "Hunga Tonga",
+    "de": "Hunga Tonga-Hunga Ha’apai",
+    "it": "Hunga Tonga-Hunga Haʻapai",
+    "cs": "Hunga Tonga – Hunga Haʻapai",
+    "id": "Hunga Tonga-Hunga Ha’apai",
+    "sv": "Hunga Tonga"
+   }
+  },
+  {
+   "id": "Q118821",
+   "ponto": [
+    -105.36257,
+    -26.4721
+   ],
+   "wikipedias": 38,
+   "rotulos": {
+    "pt": "Sala y Gómez",
+    "pl": "Sala y Gómez",
+    "fr": "île Salas y Gómez",
+    "es": "Isla Salas y Gómez",
+    "en": "Isla Salas y Gómez",
+    "it": "isola Salas y Gómez",
+    "de": "Salas y Gómez",
+    "cs": "Sala y Gómez",
+    "sv": "Sala y Gómez",
+    "nl": "Salas y Gómez",
+    "id": "Isla Salas y Gómez",
+    "hu": "Sala-y-Gómez-sziget",
+    "sw": "Kisiwa cha Salas y Gomez",
+    "az": "Sala-i-Qomes"
+   }
+  },
+  {
+   "id": "Q223379",
+   "ponto": [
+    -159.79,
+    -18.85
+   ],
+   "wikipedias": 36,
+   "rotulos": {
+    "hu": "Aitutaki",
+    "cs": "Aitutaki",
+    "de": "Aitutaki",
+    "en": "Aitutaki",
+    "es": "Aitutaki",
+    "fr": "Aitutaki",
+    "it": "Aitutaki",
+    "nl": "Aitutaki",
+    "pl": "Aitutaki",
+    "pt": "Aitutaki",
+    "sv": "Aitutaki",
+    "id": "Aitutaki"
+   }
+  },
+  {
+   "id": "Q656709",
+   "ponto": [
+    -171.809722222,
+    -9.168333333
+   ],
+   "wikipedias": 39,
+   "rotulos": {
+    "pl": "Nukunonu",
+    "fr": "Nukunonu",
+    "es": "Nukunonu",
+    "it": "Nukunonu",
+    "de": "Nukunonu",
+    "sv": "Nukunonu",
+    "nl": "Nukunonu",
+    "pt": "Nukunonu",
+    "en": "Nukunonu",
+    "az": "Nukunonu",
+    "ro": "Nukunonu"
+   }
+  },
+  {
+   "id": "Q937908",
+   "ponto": [
+    -139,
+    -9.75
+   ],
+   "wikipedias": 35,
+   "rotulos": {
+    "nl": "Hiva Oa",
+    "de": "Hiva Oa",
+    "en": "Hiva-Oa",
+    "es": "Hiva’Oa",
+    "fr": "Hiva-Oa",
+    "it": "Hiva Oa",
+    "pl": "Hiva Oa",
+    "ro": "Hiva Oa",
+    "sv": "Hiva Oa",
+    "pt": "Hiva’Oa",
+    "cs": "Hiva-Oa",
+    "sw": "Hiva Oa",
+    "pt-br": "Hiva’Oa",
+    "id": "Hiva Oa"
+   }
+  },
+  {
+   "id": "Q21064",
+   "ponto": [
+    -140.1,
+    -8.866666666
+   ],
+   "wikipedias": 35,
+   "rotulos": {
+    "pt": "Nuku Hiva",
+    "pl": "Nuku Hiva",
+    "fr": "Nuku Hiva",
+    "en": "Nuku Hiva",
+    "es": "Nuku Hiva",
+    "it": "Nuku Hiva",
+    "de": "Nuku Hiva",
+    "cs": "Nuku Hiva",
+    "sv": "Nuku Hiva",
+    "nl": "Nuku Hiva",
+    "hu": "Nuku Hiva"
+   }
+  },
+  {
+   "id": "Q114832",
+   "ponto": [
+    -144.333333333,
+    -27.6
+   ],
+   "wikipedias": 35,
+   "rotulos": {
+    "pt": "Rapa Iti",
+    "pl": "Rapa",
+    "fr": "Rapa",
+    "en": "Rapa Iti",
+    "es": "Rapa",
+    "de": "Rapa Iti",
+    "nl": "Rapa Iti",
+    "sv": "Rapa Iti",
+    "it": "Rapa Iti",
+    "cs": "Rapa Iti",
+    "sw": "Rapa Iti"
+   }
+  },
+  {
+   "id": "Q664321",
+   "ponto": [
+    -178.14,
+    -14.2775
+   ],
+   "wikipedias": 32,
+   "rotulos": {
+    "de": "Futuna",
+    "en": "Futuna",
+    "es": "Futuna",
+    "fr": "Futuna",
+    "it": "Futuna",
+    "nl": "Futuna",
+    "pl": "Futuna",
+    "sv": "Futuna",
+    "pt": "Futuna (Wallis e Futuna)",
+    "id": "Futuna",
+    "ro": "Futuna"
+   }
+  },
+  {
+   "id": "Q489003",
+   "ponto": [
+    -176.2,
+    -13.3
+   ],
+   "wikipedias": 34,
+   "rotulos": {
+    "de": "Uvea",
+    "sv": "Uvea",
+    "es": "Isla Wallis",
+    "it": "Wallis",
+    "fr": "Wallis",
+    "en": "Wallis",
+    "nl": "Wallis",
+    "pl": "Uvea",
+    "ro": "Insula Wallis",
+    "pt": "Wallis",
+    "cs": "Wallis"
+   }
+  },
+  {
+   "id": "Q1138545",
+   "ponto": [
+    -180,
+    -16.9
+   ],
+   "wikipedias": 34,
+   "rotulos": {
+    "pt": "Taveuni",
+    "pl": "Taveuni",
+    "fr": "Taveuni",
+    "es": "Taveuni",
+    "en": "Taveuni",
+    "it": "Taveuni",
+    "de": "Taveuni",
+    "cs": "Taveuni",
+    "sv": "Taveuni",
+    "nl": "Taveuni",
+    "id": "Taveuni"
+   }
+  },
+  {
+   "id": "Q650847",
+   "ponto": [
+    -171.219,
+    -9.38
+   ],
+   "wikipedias": 36,
+   "rotulos": {
+    "de": "Fakaofo",
+    "en": "Fakaofo",
+    "es": "Fakaofo",
+    "fr": "Fakaofo",
+    "it": "Fakaofo",
+    "nl": "Fakaofo",
+    "pl": "Fakaofo",
+    "pt": "Fakaofo",
+    "sv": "Fakaofo",
+    "ro": "Fakaofo"
+   }
+  },
+  {
+   "id": "Q1340711",
+   "ponto": [
+    -148.066666666,
+    -17.866666666
+   ],
+   "wikipedias": 34,
+   "rotulos": {
+    "pl": "Mehetia",
+    "fr": "Mehetia",
+    "en": "Mehetia",
+    "es": "Mehetia",
+    "it": "Mehetia",
+    "de": "Mehetia",
+    "nl": "Mehetia",
+    "sv": "Mehetia",
+    "hu": "Mehetia",
+    "pt": "Mehetia",
+    "cs": "Mehetia",
+    "az": "Mehetia"
+   }
+  },
+  {
+   "id": "Q940773",
+   "ponto": [
+    -130.737222222,
+    -23.926666666
+   ],
+   "wikipedias": 34,
+   "rotulos": {
+    "pt": "Oeno",
+    "pl": "Oeno",
+    "fr": "Oeno",
+    "en": "Oeno Island",
+    "es": "Isla Oeno",
+    "it": "Oeno",
+    "de": "Oeno",
+    "cs": "Oeno",
+    "sv": "Oeno",
+    "nl": "Oeno",
+    "id": "Oeno Island",
+    "mul": "Oeno Island"
+   }
+  },
+  {
+   "id": "Q127335",
+   "ponto": [
+    -159.33746,
+    3.87727
+   ],
+   "wikipedias": 32,
+   "rotulos": {
+    "de": "Tabuaeran",
+    "en": "Tabuaeran",
+    "es": "Tabuaeran",
+    "fr": "Tabuaeran",
+    "id": "Tabuaeran",
+    "it": "Tabuaeran",
+    "nl": "Tabuaeran",
+    "sv": "Tabuaeran",
+    "ro": "Tabuaeran",
+    "cs": "Tabuaeran",
+    "pt-br": "Tabuaeran",
+    "pt": "Tabuaeran",
+    "mul": "Tabuaeran"
+   }
+  },
+  {
+   "id": "Q757399",
+   "ponto": [
+    -147.633333333,
+    -15.116666666
+   ],
+   "wikipedias": 32,
+   "rotulos": {
+    "pt": "Rangiroa",
+    "pl": "Rangiroa",
+    "fr": "Rangiroa",
+    "en": "Rangiroa",
+    "es": "Rangiroa",
+    "hu": "Rangiroa",
+    "it": "Rangiroa",
+    "de": "Rangiroa",
+    "nl": "Rangiroa",
+    "sv": "Rangiroa",
+    "cs": "Rangiroa",
+    "sw": "Rangiroa",
+    "az": "Rangiroa"
+   }
+  },
+  {
+   "id": "Q30895",
+   "ponto": [
+    -171.675555555,
+    -2.810555555
+   ],
+   "wikipedias": 33,
+   "rotulos": {
+    "pt": "Ilha Kanton",
+    "fr": "Canton",
+    "en": "Kanton Island",
+    "es": "Kanton",
+    "it": "Canton",
+    "de": "Kanton",
+    "sv": "Kantonatollen",
+    "nl": "Kanton",
+    "pl": "Kanton",
+    "mul": "Kanton"
+   }
+  },
+  {
+   "id": "Q1779748",
+   "ponto": [
+    -130.104444,
+    -25.070556
+   ],
+   "wikipedias": 30,
+   "rotulos": {
+    "de": "Pitcairn",
+    "cs": "Pitcairnův ostrov",
+    "pl": "Pitcairn",
+    "fr": "Pitcairn",
+    "es": "Isla Pitcairn",
+    "it": "Pitcairn",
+    "nl": "Pitcairn",
+    "en": "Pitcairn Island",
+    "sv": "Pitcairn",
+    "mul": "Pitcairn"
+   }
+  },
+  {
+   "id": "Q1427436",
+   "ponto": [
+    -176.49,
+    -43.91
+   ],
+   "wikipedias": 32,
+   "rotulos": {
+    "it": "isola Chatham",
+    "de": "Chatham Island",
+    "pt": "Ilha Chatham",
+    "en": "Chatham Island",
+    "nl": "Chatham Island",
+    "fr": "île Chatham",
+    "es": "Isla Chatham",
+    "pl": "Wyspa Chatham",
+    "az": "Çatem",
+    "cs": "Chatham",
+    "id": "Pulau Chatham",
+    "sv": "Chatham Island"
+   }
+  },
+  {
+   "id": "Q183113",
+   "ponto": [
+    -151.736,
+    -16.498
+   ],
+   "wikipedias": 67,
+   "rotulos": {
+    "pl": "Bora-Bora",
+    "fr": "Bora-Bora",
+    "es": "Bora Bora",
+    "hu": "Bora Bora",
+    "it": "Bora Bora",
+    "de": "Bora Bora",
+    "en": "Bora Bora",
+    "sv": "Bora Bora",
+    "nl": "Bora Bora",
+    "pt": "Bora Bora",
+    "ro": "Bora Bora",
+    "cs": "Bora-Bora",
+    "az": "Bora-Bora",
+    "id": "Bora Bora",
+    "uz": "Bora - Bora",
+    "mul": "Bora Bora"
+   }
+  }
+ ]
+}

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import LUGARES from '../data/lugares.json'
 import CARIBE from '../data/ilhasCaribe.json'
 import GREGAS from '../data/ilhasGregas.json'
+import PACIFICO from '../data/ilhasPacifico.json'
 import FISICA from '../data/fisica.json'
 
 describe('lugares do mapa (Natural Earth)', () => {
@@ -27,14 +28,13 @@ describe('lugares do mapa (Natural Earth)', () => {
     const achou = () => montar('lagos', new Map()).some((p) => ['Lago Alberto', 'Lago Vitória'].every((n) => p.opcoes.some((o) => o.rotulo === n)) && p.opcoes.find((o) => o.id === p.certo)?.rotulo === 'Lago Alberto')
     expect(Array.from({ length: 400 }).some(achou)).toBe(true)
   }, 30000)
-  it('cordilheiras, penínsulas e ilhas do Pacífico ficam só com as conhecidas', () => {
-    const nomes = (g: 'cordilheiras' | 'penisulas' | 'ilhasPacifico') => LUGARES[g].filter((x) => !('raro' in x)).map((x) => x.en)
+  it('cordilheiras e penínsulas ficam só com as conhecidas', () => {
+    const nomes = (g: 'cordilheiras' | 'penisulas') => LUGARES[g].filter((x) => !('raro' in x)).map((x) => x.en)
     expect(nomes('cordilheiras')).toEqual(expect.arrayContaining(['Apennines', 'Serra da Mantiqueira', 'Aravalli Range']))
     expect(nomes('cordilheiras')).not.toContain('Yam-Alin Range')
     expect(nomes('penisulas').length).toBeGreaterThan(30)
     expect(FISICA.desertos.filter((x) => 'raro' in x).map((x) => x.pt)).toEqual(expect.arrayContaining(['Deserto de Murzuq']))
     expect(FISICA.desertos.filter((x) => !('raro' in x)).map((x) => x.pt)).toEqual(expect.arrayContaining(['Deserto do Saara', 'Deserto de Atacama']))
-    expect(nomes('ilhasPacifico').length).toBeGreaterThan(20)
   })
   it('ilhas gregas: as famosas, com contorno e nome traduzido', () => {
     expect(GREGAS.map((x) => x.pt)).toEqual(expect.arrayContaining(['Creta', 'Rodes', 'Corfu', 'Santorini', 'Míconos', 'Lemnos']))
@@ -46,6 +46,12 @@ describe('lugares do mapa (Natural Earth)', () => {
     expect(CARIBE.map((x) => x.en)).toEqual(expect.arrayContaining(['Cuba', 'Puerto Rico', 'Barbados', 'Aruba', 'Martinique', 'Tobago']))
     expect(CARIBE.length).toBeGreaterThan(25)
     for (const c of [(x: (typeof CARIBE)[number]) => x.pt, (x: (typeof CARIBE)[number]) => x.en, (x: (typeof CARIBE)[number]) => JSON.stringify(x.geometry)]) expect(new Set(CARIBE.map(c)).size).toBe(CARIBE.length)
+  })
+  it('ilhas do Pacífico: as conhecidas viram pergunta, e as outras só aparecem no mapa', () => {
+    const nomes = PACIFICO.filter((x) => !('raro' in x)).map((x) => x.pt)
+    expect(nomes).toEqual(expect.arrayContaining(['Taiti', 'Ilha de Páscoa', 'Guam', 'Bora Bora', 'Ilha do Havaí', 'Vanua Levu', 'Tarawa']))
+    expect(nomes).not.toContain('Nukufetau')
+    expect(new Set(nomes).size).toBe(nomes.length)
   })
   it('lago pouco conhecido fica no mapa, mas não vira pergunta', () => {
     const raros = new Set(LUGARES.lagos.filter((x) => 'raro' in x).map((x) => x.id))
