@@ -1310,3 +1310,13 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `data/fontes/simbolos-revisao.json`, `data/fontes/wikidata-simbolos.json`, `scripts/dados/build-nomes-simbolos.mjs`, `src/data/simbolosPaises.json`, `lote3.json` e `nomesSimbolos.json`, `src/extras/Extras.tsx`, `DATA_SOURCES.md`.
 - **Verificação:** uma rodada de cada quiz foi jogada no navegador em 360 px, em português, e a ficha da Dinamarca foi aberta. Todas as etapas do `npm run check` passaram (345 testes). As trocas vêm do meu conhecimento (exceção autorizada) e pedem revisão, principalmente Guiné Equatorial, Ilhas Salomão e Ilhas Marshall.
 - **Commit:** "Pratos e animais símbolo corrigidos em 24 países".
+
+### Rodada 147 — Nomes dos vulcões no idioma do app
+- **O que mudou:** os dois quizzes de vulcões mostravam o nome em inglês em todos os idiomas. Agora 172 dos 396 vulcões têm nome próprio em pelo menos um idioma, como Vesúvio, Krakatoa e Teide em português, e Ätna em alemão. Os outros têm o mesmo nome em todo lugar ou não têm tradução na fonte.
+- **Por quê:** quem joga em português conhece "Vesúvio", não "Vesuvius".
+- **O que ficou de fora:**
+  - Nomes muito diferentes do original, que costumam ser de uma cratera ou apelido local, e nomes que falam da ilha ou do lago.
+  - Em todos os idiomas, St. Helens, Fuego, Kerinci e Koryaksky ficam com o nome original: os dois primeiros se confundiam com outro lugar em português, e os dois últimos tinham erro de grafia em português na fonte.
+- **Arquivos:** `scripts/dados/build-nomes-vulcoes.mjs` (novo), `data/fontes/wikidata-nomes-vulcoes.json` (novo), `src/data/nomesVulcoes.json` (novo), `src/extras/Extras.tsx`, `src/extras/rodadas.test.ts`, `DATA_SOURCES.md`.
+- **Verificação:** uma rodada de cada quiz foi jogada no navegador em 360 px, em português, sem texto cortado. Um teste novo confere os nomes em português, húngaro e alemão. Todas as etapas do `npm run check` passaram (347 testes). Os outros idiomas não foram vistos na tela.
+- **Commit:** "Nomes dos vulcões no idioma do app".

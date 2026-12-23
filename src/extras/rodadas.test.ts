@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest'
 import QUIZ_PAISES from '../data/quizPaises.json'
 import LOTE3 from '../data/lote3.json'
 import MEMORIA from '../data/lote3Memoria.json'
+import NOMES_VULCOES from '../data/nomesVulcoes.json'
 import VULCOES from '../data/vulcoes.json'
 import PAISES_FONTE from '../data/fontes/countries.json'
 import { definirIdioma, IDIOMAS } from '../i18n/idiomas'
@@ -194,6 +195,16 @@ describe('ilhas da Indonésia e vulcões', () => {
     for (const p of vezes) expect(vezes.filter((x) => x === p).length).toBeLessThanOrEqual(2)
     expect(vezes).toHaveLength(10)
     expect(montar('vulcoesAtivos', new Map())).toHaveLength(10)
+  })
+  it('nome do vulcão sai no idioma do app, sem repetir "monte" ou "vulcão"', () => {
+    const nomes = NOMES_VULCOES as Record<string, Record<string, string>>
+    const id = VULCOES.find((v) => v.nome === 'Vesuvius')!.id
+    expect([nomes[id].pt, nomes[id].hu]).toEqual(['Vesúvio', 'Vezúv'])
+    for (const n of Object.values(nomes).flatMap((x) => Object.values(x))) expect(n).not.toMatch(/^(Monte|Mount|Gunung|Vulcão|Volcán) /)
+    definirIdioma('de')
+    const perguntas = Array.from({ length: 150 }, () => montar('vulcoesAtivos', new Map())).flat().map((p) => p.texto)
+    definirIdioma('pt')
+    expect(perguntas.some((t) => t.includes('Ätna'))).toBe(true)
   })
   it('nome do vulcão não repete "vulcão" em inglês', () => {
     expect(VULCOES.filter((v) => /^Mount | volcano$/i.test(v.nome))).toEqual([])

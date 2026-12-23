@@ -1,0 +1,5979 @@
+{
+ "consultadoEm": "2026-12-23",
+ "itens": {
+  "211020": {
+   "Q524": {
+    "sw": "Vesuvio",
+    "uz": "Vezuviy",
+    "it": "Vesuvio",
+    "sv": "Vesuvius",
+    "pl": "Wezuwiusz",
+    "en": "Mount Vesuvius",
+    "nl": "Vesuvius",
+    "cs": "Vesuv",
+    "de": "Vesuv",
+    "az": "Vezuvi",
+    "es": "Vesubio",
+    "fr": "Vésuve",
+    "hu": "Vezúv",
+    "id": "Gunung Vesuvius",
+    "pt": "Vesúvio",
+    "pt-br": "Vesúvio",
+    "ro": "Vezuviu"
+   },
+   "Q729873": {
+    "it": "Monte Somma",
+    "de": "Monte Somma",
+    "en": "Mount Somma",
+    "fr": "mont Somma",
+    "id": "Gunung Somma",
+    "nl": "Monte Somma",
+    "pl": "Monte Somma"
+   }
+  },
+  "211040": {
+   "Q131148": {
+    "en": "Stromboli",
+    "de": "Stromboli",
+    "fr": "Stromboli",
+    "nl": "Stromboli",
+    "cs": "Stromboli",
+    "pt": "Stromboli",
+    "az": "Stromboli",
+    "es": "Estrómboli",
+    "hu": "Stromboli",
+    "id": "Pulau Volkanik Stromboli",
+    "it": "isola di Stromboli",
+    "pl": "Stromboli",
+    "ro": "Stromboli",
+    "sv": "Stromboli",
+    "uz": "Stromboli"
+   }
+  },
+  "211060": {
+   "Q16990": {
+    "nl": "Etna",
+    "it": "Etna",
+    "fr": "Etna",
+    "pt": "Etna",
+    "en": "Mount Etna",
+    "cs": "Etna",
+    "de": "Ätna",
+    "sv": "Etna",
+    "pl": "Etna",
+    "az": "Etna",
+    "es": "Monte Etna",
+    "hu": "Etna",
+    "id": "Etna",
+    "pt-br": "Etna",
+    "ro": "Etna",
+    "sw": "Etna",
+    "uz": "Etna"
+   }
+  },
+  "211070": {
+   "Q833975": {
+    "de": "Ferdinandea",
+    "en": "Ferdinandea",
+    "es": "Ferdinandea",
+    "fr": "Ferdinandea",
+    "nl": "Ferdinandea",
+    "pl": "Ferdinandea",
+    "pt": "Ferdinandea",
+    "cs": "Ferdinandea",
+    "hu": "Ferdinandea-sziget",
+    "it": "Isola Ferdinandea",
+    "sv": "Ferdinandea",
+    "uz": "Ferdinandeya"
+   },
+   "Q2484387": {
+    "cs": "Campi Flegrei del Mar di Sicilia",
+    "en": "Campi Flegrei Mar Sicilia",
+    "fr": "Champs Phlégréens de la mer de Sicile",
+    "it": "Campi Flegrei del Mar di Sicilia",
+    "nl": "Campi Flegrei Mar Sicilia"
+   },
+   "Q1339167": {
+    "en": "Empedocles",
+    "fr": "Empédocle",
+    "it": "Empedocle",
+    "nl": "Empedocles",
+    "pt": "Empédocles",
+    "pt-br": "Empédocles",
+    "es": "Volcán Empédocles",
+    "de": "Empedokles"
+   },
+   "Q3388772": {
+    "fr": "Pinne",
+    "nl": "Pinne"
+   }
+  },
+  "212020": {
+   "Q4180518": {
+    "de": "Methana",
+    "hu": "Methana-félsziget",
+    "en": "Methana Volcano",
+    "ha": "Dutsen Methana"
+   }
+  },
+  "212040": {
+   "Q129296": {
+    "pt": "Santorini",
+    "pt-br": "Santorini",
+    "ro": "Santorini",
+    "sv": "Santorini",
+    "nl": "Thera",
+    "pl": "Santoryn",
+    "en": "Santorini",
+    "cs": "Santorini",
+    "fr": "Santorin",
+    "it": "Santorini",
+    "az": "Santorini",
+    "de": "Santorin",
+    "es": "Santorini",
+    "hu": "Szantorini",
+    "id": "Santorini"
+   },
+   "Q2071883": {
+    "az": "Santorini vulkanı",
+    "cs": "Santorin",
+    "de": "Santorin-Caldera",
+    "en": "Santorini caldera",
+    "es": "Caldera Santorini",
+    "fr": "caldeira de Santorin",
+    "id": "Kaldera Santorini",
+    "it": "Caldera di Santorini",
+    "nl": "Santorini caldera"
+   },
+   "Q2860219": {
+    "en": "Santorini archipelago",
+    "es": "archipiélago de Santorini",
+    "fr": "archipel de Santorin"
+   }
+  },
+  "221010": {
+   "Q978441": {
+    "az": "Cəbəl-ət-Tair",
+    "cs": "Džabal at-Tajr",
+    "de": "Dschazirat Dschabal at-Tair",
+    "en": "Jabal al-Tair Island",
+    "es": "Isla Jabal al-Tair",
+    "fr": "Djébel Teir",
+    "id": "Pulau gunung al-Tair",
+    "it": "Isola di Jabal al-Tair",
+    "nl": "Jabal al-Tair",
+    "sv": "Jabal al-Tair"
+   }
+  },
+  "221041": {
+   "Q590742": {
+    "cs": "Dallol",
+    "de": "Dallol",
+    "es": "Dallol",
+    "fr": "Dallol",
+    "it": "Dallol",
+    "nl": "Dallol",
+    "ro": "Dallol",
+    "en": "Dallol",
+    "pl": "Dallol",
+    "sv": "Dallol",
+    "id": "Dallol"
+   }
+  },
+  "221060": {
+   "Q447277": {
+    "de": "Alu",
+    "en": "Alu",
+    "fr": "Alu",
+    "nl": "Alu",
+    "cs": "Alu"
+   },
+   "Q1607790": {
+    "cs": "Dalaffilla",
+    "de": "Dalafilla",
+    "en": "Dalaffilla",
+    "fr": "Dalaffilla",
+    "it": "Alu-Dala Filla",
+    "nl": "Dalaffilla",
+    "sv": "Dalaffilla"
+   }
+  },
+  "221080": {
+   "Q903": {
+    "az": "Erta Ale",
+    "cs": "Erta Ale",
+    "de": "Erta Ale",
+    "en": "Erta Ale",
+    "es": "Erta Ale",
+    "fr": "Erta Ale",
+    "ha": "Erta Ale",
+    "hu": "Erta Ale",
+    "id": "Erta Ale",
+    "it": "Erta Ale",
+    "nl": "Erta Ale",
+    "pl": "Erta Ale",
+    "pt": "Erta Ale",
+    "ro": "Erta Ale",
+    "sv": "Erta Ale"
+   }
+  },
+  "221091": {
+   "Q1058401": {
+    "cs": "Hajli Gubbi",
+    "en": "Hayli Gubbi",
+    "fr": "Hayli Gubbi",
+    "it": "Hayli Gubbi",
+    "nl": "Hayli Gubbi",
+    "sv": "Hayli Gubbi",
+    "es": "Hayli Gubbi",
+    "de": "Hayli Gubbi",
+    "id": "Hayli Gubbi"
+   }
+  },
+  "221100": {
+   "Q1262978": {
+    "de": "Dubbi",
+    "es": "Dubbi",
+    "fr": "Dubbi",
+    "nl": "Dubbi",
+    "pl": "Dubbi",
+    "en": "Dubbi Volcano"
+   }
+  },
+  "221101": {
+   "Q596806": {
+    "de": "Nabro",
+    "en": "Nabro Volcano",
+    "es": "Nabro",
+    "fr": "Nabro",
+    "nl": "Nabro",
+    "pl": "Nabro",
+    "pt": "Nabro",
+    "ro": "Nabro"
+   }
+  },
+  "221112": {
+   "Q1814846": {
+    "cs": "Alajta",
+    "de": "Alayta",
+    "en": "Mount Alayta",
+    "fr": "Alayta",
+    "it": "Alayta",
+    "nl": "Mount Alayta",
+    "sv": "Alayta",
+    "sw": "Mlima Alayta"
+   }
+  },
+  "221113": {
+   "Q1156519": {
+    "cs": "Dabbahu",
+    "de": "Dabbahu",
+    "en": "Dabbahu Volcano",
+    "fr": "Dabbahu",
+    "it": "Dabbahu",
+    "nl": "Dabbahu Volcano",
+    "sv": "Dabbahu Volcano"
+   }
+  },
+  "221115": {
+   "Q3285396": {
+    "cs": "Hararu Tärara",
+    "de": "Manda Hararo",
+    "en": "Manda Hararo",
+    "fr": "Manda Hararo",
+    "nl": "Manda Hararo",
+    "sv": "Manda Hararo"
+   }
+  },
+  "221126": {
+   "Q639993": {
+    "sv": "Ardoukôba",
+    "cs": "Ardoukôba",
+    "de": "Ardoukoba",
+    "en": "Ardoukoba",
+    "es": "Ardoukoba",
+    "fr": "Ardoukôba",
+    "it": "Ardoukôba",
+    "nl": "Ardoukoba"
+   }
+  },
+  "221160": {
+   "Q792922": {
+    "cs": "Mount Ayalu",
+    "de": "Ayelu",
+    "en": "Mount Ayalu",
+    "es": "Monte Ayalu",
+    "fr": "Ayelu",
+    "it": "Monte Ayalu",
+    "nl": "Mount Ayalu",
+    "sv": "Āyelu Terara"
+   }
+  },
+  "221170": {
+   "Q380084": {
+    "it": "Adua",
+    "fr": "Adoua",
+    "en": "Adwa",
+    "nl": "Adwa",
+    "cs": "Adwa",
+    "de": "Adwa",
+    "pt": "Adwa",
+    "pl": "Adua",
+    "sw": "Mlima Adwa"
+   }
+  },
+  "221250": {
+   "Q3541980": {
+    "cs": "Moje Tärara",
+    "de": "Tullu Moje",
+    "en": "Tullu Moje",
+    "fr": "Tullu Moje",
+    "nl": "Tullu Moje",
+    "sv": "Tullu Moje"
+   }
+  },
+  "222030": {
+   "Q808918": {
+    "en": "Barrier",
+    "de": "Barrier",
+    "fr": "Barrier",
+    "nl": "Barrier",
+    "es": "Barrier",
+    "sw": "Barrier"
+   }
+  },
+  "222051": {
+   "Q5374893": {
+    "en": "Emuruangogolak",
+    "es": "Emuruangogolak",
+    "nl": "Emuruangogolak",
+    "sw": "Emuruangogolak"
+   }
+  },
+  "222120": {
+   "Q746787": {
+    "cs": "Ol Doinyo Lengai",
+    "de": "Ol Doinyo Lengai",
+    "en": "Ol Doinyo Lengai",
+    "es": "Ol Doinyo Lengai",
+    "fr": "Ol Doinyo Lengaï",
+    "ha": "Ol Doinyo Lengai",
+    "hu": "Ol Doinyo Lengai",
+    "id": "Ol Doinyo Lengai",
+    "it": "Ol Doinyo Lengai",
+    "nl": "Ol Doinyo Lengai",
+    "pl": "Ol Doinyo Lengai",
+    "pt": "Ol Doinyo Lengai",
+    "ro": "Ol Doinyo Lengai",
+    "sv": "Ol Doinyo Lengai",
+    "sw": "Ol Doinyo Lengai",
+    "az": "Ol-Doinyo-Lenqai"
+   }
+  },
+  "222160": {
+   "Q309098": {
+    "cs": "Mount Meru",
+    "de": "Mount Meru",
+    "en": "Mount Meru",
+    "es": "Monte Meru",
+    "fr": "mont Méru",
+    "id": "Gunung Meru",
+    "it": "Monte Meru",
+    "nl": "Mount Meru",
+    "pt": "Monte Meru",
+    "sv": "Mount Meru",
+    "sw": "Mlima Meru",
+    "pl": "Meru"
+   }
+  },
+  "223020": {
+   "Q695846": {
+    "cs": "Nyamuragira",
+    "de": "Nyamuragira",
+    "en": "Nyamuragira",
+    "es": "Monte Nyamuragira",
+    "fr": "Nyamuragira",
+    "ha": "Nyamuragira",
+    "hu": "Nyamuragira",
+    "id": "Nyamuragira",
+    "it": "Nyamuragira",
+    "nl": "Nyamuragira",
+    "pl": "Nyamuragira",
+    "pt": "Monte Nyamuragira",
+    "ro": "Nyamuragira",
+    "sv": "Nyamuragira",
+    "sw": "Nyamuragira"
+   },
+   "Q746568": {
+    "fr": "Murara",
+    "en": "Murara",
+    "sw": "Murara",
+    "nl": "Murara",
+    "hu": "Murara"
+   }
+  },
+  "223030": {
+   "Q214696": {
+    "az": "Niraqonqo",
+    "cs": "Nyiragongo",
+    "de": "Nyiragongo",
+    "en": "Mount Nyiragongo",
+    "es": "Monte Nyiragongo",
+    "fr": "Nyiragongo",
+    "ha": "Dutsen Nyiragongo",
+    "hu": "Nyiragongo",
+    "id": "Gunung Nyiragongo",
+    "it": "Nyiragongo",
+    "nl": "Nyiragongo",
+    "pl": "Nyiragongo",
+    "pt": "Monte Nyiragongo",
+    "ro": "Nyiragongo",
+    "sv": "Nyiragongo",
+    "sw": "Mlima Nyiragongo"
+   }
+  },
+  "224004": {
+   "Q1518286": {
+    "cs": "Pico Basilé",
+    "en": "Pico Basilé",
+    "es": "Pico Basilé",
+    "fr": "Pico Basilé",
+    "ha": "Pico Basilé",
+    "hu": "Pico Basilé",
+    "it": "Pico Basilé",
+    "nl": "Pico Basilé",
+    "pl": "Pico Basilé",
+    "pt": "Pico Basilé",
+    "sv": "Pico Basile",
+    "sw": "Pico Basilé",
+    "de": "Pico Basilé"
+   }
+  },
+  "224010": {
+   "Q190562": {
+    "sv": "Kamerun",
+    "pl": "Kamerun",
+    "sw": "Kamerun",
+    "cs": "Kamerunská hora",
+    "de": "Kamerunberg",
+    "en": "Mount Cameroon",
+    "es": "Monte Camerún",
+    "fr": "mont Cameroun",
+    "ha": "Dutsen Kamaru",
+    "hu": "Kamerun-hegy",
+    "id": "Gunung Kamerun",
+    "it": "Monte Camerun",
+    "nl": "Mount Cameroon",
+    "pt": "Monte Camarões",
+    "uz": "Fako",
+    "yo": "òkè Kamẹrúùnù"
+   },
+   "Q6651058": {
+    "en": "Little Mount Cameroon",
+    "fr": "Etinde",
+    "nl": "Little Mount Cameroon",
+    "sv": "Etinde"
+   }
+  },
+  "231120": {
+   "Q5483967": {
+    "en": "Harras of Dhamar",
+    "es": "Harras de Dhamar",
+    "fr": "Harras de Dhamar",
+    "nl": "Harras of Dhamar"
+   }
+  },
+  "233010": {
+   "Q527548": {
+    "fr": "Karthala",
+    "cs": "Karthala",
+    "de": "Karthala",
+    "en": "Mount Karthala",
+    "es": "Karthala",
+    "ha": "Dutsen Karthala",
+    "hu": "Kartala",
+    "id": "Kartala",
+    "it": "Karthala",
+    "nl": "Karthala",
+    "pl": "Kartala",
+    "pt": "Karthala",
+    "sv": "Karthala",
+    "sw": "Mlima Karthala"
+   }
+  },
+  "233020": {
+   "Q2401144": {
+    "en": "Piton Grande Anse",
+    "nl": "Piton de Grande Anse",
+    "fr": "piton de Grande-Anse"
+   },
+   "Q2967878": {
+    "fr": "Château Fort",
+    "en": "Château Fort"
+   },
+   "Q3389353": {
+    "en": "Piton Argamasse",
+    "fr": "piton Argamasse",
+    "nl": "Piton Argamasse"
+   },
+   "Q3389357": {
+    "cs": "Piton Babet",
+    "de": "Piton Babet",
+    "en": "Piton Babet",
+    "es": "Piton Babet",
+    "fr": "piton Babet",
+    "hu": "Piton Babet",
+    "id": "Piton Babet",
+    "it": "Piton Babet",
+    "nl": "Piton Babet",
+    "pl": "Piton Babet",
+    "pt": "Piton Babet",
+    "pt-br": "Piton Babet",
+    "ro": "Piton Babet",
+    "sv": "Piton Babet",
+    "sw": "Piton Babet"
+   },
+   "Q3389372": {
+    "fr": "piton Rouge",
+    "en": "Piton Rouge",
+    "cs": "Piton Rouge",
+    "de": "Piton Rouge",
+    "es": "Piton Rouge",
+    "hu": "Piton Rouge",
+    "id": "Piton Rouge",
+    "it": "Piton Rouge",
+    "nl": "Piton Rouge",
+    "pl": "Piton Rouge",
+    "pt": "Piton Rouge",
+    "pt-br": "Piton Rouge",
+    "ro": "Piton Rouge",
+    "sv": "Piton Rouge",
+    "sw": "Piton Rouge"
+   },
+   "Q3389382": {
+    "en": "Piton Montvert",
+    "fr": "piton de Mont Vert",
+    "nl": "Piton de Mont Vert"
+   },
+   "Q3389386": {
+    "cs": "Piton de Takamaka",
+    "de": "Piton de Takamaka",
+    "en": "Piton de Takamaka",
+    "es": "Piton de Takamaka",
+    "fr": "piton de Takamaka",
+    "hu": "Piton de Takamaka",
+    "id": "Piton de Takamaka",
+    "it": "Piton de Takamaka",
+    "nl": "Piton de Takamaka",
+    "pl": "Piton de Takamaka",
+    "pt": "Piton de Takamaka",
+    "pt-br": "Piton de Takamaka",
+    "ro": "Piton de Takamaka",
+    "sv": "Piton de Takamaka",
+    "sw": "Piton de Takamaka"
+   },
+   "Q1049644": {
+    "az": "Piton-de-la-Furnez",
+    "cs": "Piton de la Fournaise",
+    "de": "Piton de la Fournaise",
+    "en": "Piton de la Fournaise",
+    "es": "Pitón de la Fournaise",
+    "fr": "Piton de la Fournaise",
+    "id": "Piton de la Fournaise",
+    "it": "Piton de la Fournaise",
+    "nl": "Piton de la Fournaise",
+    "pl": "Piton de la Fournaise",
+    "pt": "Piton de la Fournaise",
+    "pt-br": "Piton de la Fournaise",
+    "sv": "Piton de la Fournaise",
+    "sw": "Piton de la Fournaise"
+   },
+   "Q16670216": {
+    "fr": "piton Tortue",
+    "hu": "Piton Tortue",
+    "id": "Piton Tortue",
+    "it": "Piton Tortue",
+    "nl": "Piton Tortue",
+    "pl": "Piton Tortue",
+    "pt": "Piton Tortue",
+    "pt-br": "Piton Tortue",
+    "ro": "Piton Tortue",
+    "sv": "Piton Tortue",
+    "sw": "Piton Tortue",
+    "cs": "Piton Tortue",
+    "de": "Piton Tortue",
+    "en": "Piton Tortue",
+    "es": "Piton Tortue"
+   },
+   "Q18415063": {
+    "en": "Piton de la Source",
+    "fr": "piton de la Source",
+    "nl": "Piton de la Source"
+   },
+   "Q18745398": {
+    "en": "Piton Rouge, Le Tampon",
+    "fr": "piton Rouge",
+    "nl": "Piton Rouge, Le Tampon"
+   },
+   "Q31800289": {
+    "en": "Piton de Tangues",
+    "fr": "Piton de Tangues"
+   },
+   "Q141533933": {
+    "fr": "piton Grand-Mère",
+    "en": "Piton Grand-Mère"
+   }
+  },
+  "241050": {
+   "Q2017113": {
+    "en": "Ōkataina Caldera",
+    "cs": "Okataina",
+    "de": "Okataina-Caldera",
+    "it": "Caldera di Okataina"
+   }
+  },
+  "241080": {
+   "Q122795": {
+    "cs": "Tongariro",
+    "de": "Tongariro",
+    "en": "Mount Tongariro",
+    "es": "Tongariro",
+    "fr": "mont Tongariro",
+    "hu": "Tongariro-hegy",
+    "it": "Tongariro",
+    "nl": "Mount Tongariro",
+    "pl": "Tongariro",
+    "pt": "Tongariro",
+    "ro": "Tongariro",
+    "sv": "Tongariro"
+   }
+  },
+  "241100": {
+   "Q207284": {
+    "fr": "mont Ruapehu",
+    "id": "Gunung Ruapehu",
+    "it": "Ruapehu",
+    "nl": "Mount Ruapehu",
+    "pl": "Ruapehu",
+    "pt": "Monte Ruapehu",
+    "ro": "Ruapehu",
+    "sv": "Ruapehu",
+    "sw": "Mlima Ruapehu",
+    "en": "Mount Ruapehu",
+    "cs": "Ruapehu",
+    "de": "Ruapehu",
+    "es": "Ruapehu"
+   }
+  },
+  "241130": {
+   "Q12775570": {
+    "en": "Rumble III Seamount",
+    "de": "Rumble III"
+   }
+  },
+  "242050": {
+   "Q1637519": {
+    "de": "Monowai",
+    "fr": "Monowai",
+    "it": "Monowai",
+    "en": "Monowai Seamount",
+    "nl": "Monowai Seamount"
+   }
+  },
+  "243040": {
+   "Q3143318": {
+    "en": "Hunga Tonga–Hunga Haʻapai",
+    "cs": "Hunga Tonga – Hunga Haʻapai",
+    "de": "Hunga Tonga-Hunga Ha’apai",
+    "es": "Hunga Tonga",
+    "fr": "Hunga Tonga",
+    "id": "Hunga Tonga-Hunga Ha’apai",
+    "it": "Hunga Tonga-Hunga Haʻapai",
+    "nl": "Hunga Tonga",
+    "pl": "Hunga Tonga",
+    "pt": "Hunga Tonga",
+    "pt-br": "Hunga Tonga",
+    "sv": "Hunga Tonga"
+   }
+  },
+  "243050": {
+   "Q1435916": {
+    "de": "Fonuafoʻou",
+    "en": "Fonuafoʻou",
+    "es": "Fonuafo'ou",
+    "fr": "Fonuafo'ou",
+    "it": "Fonuafo'ou",
+    "nl": "Fonuafoʻou",
+    "pt": "Fonuafo'ou"
+   }
+  },
+  "243060": {
+   "Q1414448": {
+    "cs": "Tofua",
+    "de": "Tofua",
+    "en": "Tofua",
+    "es": "Tofua",
+    "fr": "Tofua",
+    "hu": "Tofua",
+    "id": "Tofua",
+    "it": "Tofua",
+    "nl": "Tofua",
+    "sv": "Tofua"
+   }
+  },
+  "243070": {
+   "Q2994146": {
+    "en": "Metis Shoal",
+    "fr": "Metis Shoal",
+    "nl": "Metis Shoal",
+    "az": "Lateiki adası",
+    "es": "Lateiki",
+    "pl": "Lateiki"
+   }
+  },
+  "243080": {
+   "Q2978351": {
+    "en": "Home Reef",
+    "az": "Houm rifi",
+    "cs": "Home Reef",
+    "de": "Home Reef",
+    "fr": "Home Reef",
+    "it": "Home Reef",
+    "nl": "Home Reef"
+   }
+  },
+  "243100": {
+   "Q1427939": {
+    "de": "Fonualei",
+    "en": "Fonualei",
+    "fr": "Fonualei",
+    "it": "Fonualei",
+    "nl": "Fonualei"
+   }
+  },
+  "243102": {
+   "Q2270993": {
+    "de": "Curacoa",
+    "nl": "Curacoa",
+    "en": "Curacoa volcano",
+    "it": "Vulcano Curacoa"
+   }
+  },
+  "243110": {
+   "Q966941": {
+    "fr": "Niuafo'ou",
+    "en": "Niuafoʻou",
+    "cs": "Niuafoʻou",
+    "de": "Niuafoʻou",
+    "es": "Niuafo'ou",
+    "it": "Niuafo'ou",
+    "nl": "Niuafo'ou",
+    "pt": "Niuafo'ou",
+    "sv": "Niuafo'ou"
+   }
+  },
+  "243120": {
+   "Q3513806": {
+    "en": "Tafu-Maka",
+    "fr": "Tafu-Maka",
+    "nl": "Tafu-Maka"
+   }
+  },
+  "243130": {
+   "Q872954": {
+    "de": "West Mata",
+    "en": "West Mata",
+    "fr": "Mata Ouest",
+    "nl": "West Mata"
+   }
+  },
+  "244000": {
+   "Q3553306": {
+    "cs": "Vailulu'u",
+    "en": "Vailulu'u",
+    "fr": "Vailulu'u",
+    "it": "Vailulu'u",
+    "nl": "Nafanua"
+   }
+  },
+  "244040": {
+   "Q337519": {
+    "cs": "Savai'i",
+    "de": "Savaiʻi",
+    "en": "Savaiʻi",
+    "es": "Savai'i",
+    "fr": "Savai'i",
+    "hu": "Savaiʻi",
+    "id": "Savai'i",
+    "it": "Savai'i",
+    "nl": "Savai'i",
+    "pl": "Savaii",
+    "pt": "Savai'i",
+    "sv": "Savaii"
+   }
+  },
+  "251002": {
+   "Q1720980": {
+    "de": "Kadovar",
+    "en": "Kadovar",
+    "fr": "Kadovar",
+    "id": "Pulau Kadovar",
+    "it": "Kadovar",
+    "nl": "Kadovar",
+    "pl": "Kadovar",
+    "sv": "Kadovar"
+   }
+  },
+  "251010": {
+   "Q805915": {
+    "en": "Bam",
+    "de": "Bam",
+    "fr": "Bam",
+    "nl": "Bam",
+    "sv": "Bam"
+   }
+  },
+  "251020": {
+   "Q1888667": {
+    "en": "Manam",
+    "fr": "Manam",
+    "de": "Manam",
+    "nl": "Manam",
+    "id": "Manam Motu",
+    "it": "Manam",
+    "pl": "Manam",
+    "pt": "Manam"
+   }
+  },
+  "251030": {
+   "Q720720": {
+    "nl": "Karkar",
+    "it": "Karkar",
+    "cs": "Karkar",
+    "de": "Karkar",
+    "fr": "Karkar",
+    "pl": "Karkar",
+    "pt": "Karkar",
+    "sv": "Karkar",
+    "en": "Karkar Island"
+   }
+  },
+  "252010": {
+   "Q3217267": {
+    "de": "Langila",
+    "en": "Langila",
+    "fr": "Langila",
+    "nl": "Langila"
+   }
+  },
+  "252070": {
+   "Q3117425": {
+    "en": "Garbuna Group",
+    "fr": "Groupe Garbuna",
+    "nl": "Garbuna Group"
+   }
+  },
+  "252080": {
+   "Q23925896": {
+    "en": "Witori"
+   },
+   "Q1165152": {
+    "de": "Pago",
+    "en": "Pago",
+    "fr": "Pago",
+    "nl": "Pago"
+   }
+  },
+  "252120": {
+   "Q74158": {
+    "cs": "Ulawun",
+    "de": "Ulawun",
+    "en": "Ulawun",
+    "es": "Ulawun",
+    "fr": "Ulawun",
+    "id": "Gunung Ulawun",
+    "it": "Vulcano Ulawun",
+    "nl": "Ulawun",
+    "pl": "Ulawan"
+   }
+  },
+  "252130": {
+   "Q1266576": {
+    "de": "Duportail",
+    "en": "Lolobau Island",
+    "nl": "Lolobau Island"
+   }
+  },
+  "252140": {
+   "Q264862": {
+    "fr": "Tavurvur",
+    "cs": "Tavurvur",
+    "de": "Tavurvur",
+    "en": "Tavurvur",
+    "es": "Tavurvur",
+    "hu": "Tavurvur",
+    "id": "Tavurvur",
+    "it": "Tavurvur",
+    "nl": "Tavurvur",
+    "pl": "Tavurvur",
+    "pt": "Tavurvur",
+    "sv": "Tavurvur"
+   },
+   "Q1320298": {
+    "cs": "Rabaul",
+    "en": "Rabaul caldera",
+    "es": "Volcán Rabaul",
+    "fr": "Rabaul",
+    "id": "Kaldera Rabaul",
+    "nl": "Rabaul caldera",
+    "it": "Rabaul"
+   }
+  },
+  "253010": {
+   "Q1367889": {
+    "de": "Lamington",
+    "en": "Mount Lamington",
+    "es": "Monte Lamington",
+    "fr": "mont Lamington",
+    "id": "Gunung Lamington",
+    "nl": "Mount Lamington",
+    "pt": "Monte Lamington"
+   }
+  },
+  "253040": {
+   "Q7960255": {
+    "en": "Waiowa",
+    "nl": "Waiowa"
+   }
+  },
+  "255020": {
+   "Q799827": {
+    "en": "Bagana",
+    "nl": "Bagana",
+    "fr": "Bagana",
+    "cs": "Hora Bagana",
+    "de": "Bagana"
+   }
+  },
+  "255050": {
+   "Q588031": {
+    "de": "Simbo",
+    "en": "Simbo",
+    "nl": "Simbo",
+    "it": "Simbo",
+    "es": "Simbo",
+    "fr": "Simbo",
+    "cs": "Ostrov Simbo"
+   }
+  },
+  "255060": {
+   "Q987676": {
+    "de": "Kavachi",
+    "en": "Kavachi",
+    "es": "Kavachi",
+    "fr": "Kavachi",
+    "nl": "Kavachi",
+    "pl": "Kavachi",
+    "pt": "Kavachi",
+    "pt-br": "Kavachi",
+    "cs": "Kavachi"
+   }
+  },
+  "256010": {
+   "Q986896": {
+    "es": "Tinakula",
+    "fr": "Tinakula",
+    "it": "Tinakula",
+    "nl": "Tinakula",
+    "pt": "Tinakula",
+    "sv": "Tinakula",
+    "de": "Tinakula",
+    "en": "Tinakula"
+   }
+  },
+  "257010": {
+   "Q23925901": {
+    "en": "Suretamatai"
+   }
+  },
+  "257020": {
+   "Q583383": {
+    "en": "Gaua",
+    "nl": "Gaua",
+    "cs": "Gaua",
+    "de": "Gaua",
+    "es": "Gaua",
+    "fr": "Gaua",
+    "it": "Gaua",
+    "pl": "Gaua",
+    "pt": "Gaua",
+    "sw": "Gaua",
+    "id": "Pulau Gaua"
+   }
+  },
+  "257030": {
+   "Q1535985": {
+    "pt": "Monte Manaro",
+    "cs": "Lombenben",
+    "de": "Lombenben",
+    "en": "Lombenben",
+    "fr": "Manaro Voui",
+    "nl": "Manaro"
+   }
+  },
+  "257040": {
+   "Q459948": {
+    "de": "Ambrym",
+    "en": "Ambrym",
+    "es": "Ambrym",
+    "fr": "Ambrym",
+    "id": "Ambrym",
+    "it": "Ambrym",
+    "nl": "Ambrym",
+    "pl": "Ambrim",
+    "pt": "Ambrym",
+    "sv": "Ambrym",
+    "az": "Ambrim"
+   },
+   "Q2895673": {
+    "en": "Benbow",
+    "fr": "Benbow"
+   },
+   "Q1139230": {
+    "de": "Marum",
+    "en": "Marum",
+    "fr": "Marum",
+    "pl": "Marum",
+    "pt": "Monte Manaro"
+   }
+  },
+  "257050": {
+   "Q1869839": {
+    "de": "Lopévi",
+    "en": "Lopevi",
+    "fr": "Lopevi",
+    "nl": "Lopevi",
+    "pl": "Lopevi"
+   }
+  },
+  "257060": {
+   "Q287248": {
+    "en": "Epi",
+    "nl": "Epi",
+    "fr": "Epi",
+    "it": "Epi",
+    "de": "Épi",
+    "es": "Isla Epi",
+    "pl": "Epi",
+    "pt": "Epi"
+   },
+   "Q116205379": {
+    "cs": "Epi",
+    "de": "East Epi",
+    "en": "East Epi",
+    "fr": "East Epi"
+   }
+  },
+  "257070": {
+   "Q1783754": {
+    "de": "Kuwae",
+    "en": "Kuwae",
+    "es": "Kuwae",
+    "fr": "Kuwae",
+    "id": "Kuwae",
+    "it": "Kuwae",
+    "nl": "Kuwae",
+    "pt": "Kuwaé",
+    "ro": "Kuwae"
+   }
+  },
+  "257090": {
+   "Q23925899": {
+    "en": "Traitor's Head"
+   }
+  },
+  "261030": {
+   "Q3958173": {
+    "cs": "Peuet Sague",
+    "en": "Peuet Sague",
+    "id": "Gunung Puet Sague",
+    "nl": "Peuet Sague",
+    "pl": "Peuet Sague"
+   }
+  },
+  "261050": {
+   "Q40981": {
+    "sv": "Gunung Geureudong",
+    "id": "Gunung Geureudong",
+    "cs": "Geureudong",
+    "en": "Geureudong",
+    "fr": "Geureudong",
+    "nl": "Geureudong"
+   },
+   "Q12763633": {
+    "cs": "Bur ni Telong"
+   }
+  },
+  "261080": {
+   "Q207678": {
+    "cs": "Sinabung",
+    "de": "Sinabung",
+    "en": "Mount Sinabung",
+    "es": "Monte Sinabung",
+    "fr": "Sinabung",
+    "id": "Gunung Sinabung",
+    "it": "Monte Sinabung",
+    "nl": "Sinabung",
+    "pl": "Sinabung",
+    "pt": "Monte Sinabung",
+    "sv": "Gunung Sinabung"
+   }
+  },
+  "261120": {
+   "Q29559": {
+    "cs": "Sorikmarapi",
+    "de": "Sorikmarapi",
+    "en": "Sarik Merapi",
+    "es": "Sorikmarapi",
+    "fr": "Sorikmarapi",
+    "id": "Gunung Sorik Marapi",
+    "nl": "Sorikmarapi",
+    "sv": "Sarik Merapi"
+   }
+  },
+  "261130": {
+   "Q2740999": {
+    "id": "Gunung Talamau",
+    "cs": "Talakmau",
+    "fr": "Talakmau",
+    "nl": "Talakmau",
+    "pl": "Talakmau",
+    "sv": "Talakmau",
+    "en": "Mount Talamau"
+   }
+  },
+  "261140": {
+   "Q1960702": {
+    "cs": "Marapi",
+    "de": "Marapi",
+    "en": "Marapi",
+    "es": "Monte Marapi",
+    "fr": "Marapi",
+    "id": "Gunung Marapi",
+    "it": "Monte Marapi",
+    "nl": "Marapi",
+    "pl": "Marapi",
+    "pt": "Marapi",
+    "sv": "Marapi"
+   }
+  },
+  "261150": {
+   "Q40692": {
+    "cs": "Tandikat",
+    "en": "Mount Tandikat",
+    "fr": "Tandikat",
+    "id": "Gunung Tandikat",
+    "nl": "Tandikat",
+    "pl": "Tandikat",
+    "sv": "Gunung Tandikat"
+   }
+  },
+  "261160": {
+   "Q2155367": {
+    "nl": "Talang",
+    "id": "Gunung Talang",
+    "cs": "Talang",
+    "de": "Talang",
+    "pl": "Talang",
+    "sv": "Talang",
+    "en": "Mount Talang",
+    "fr": "mont Talang"
+   }
+  },
+  "261170": {
+   "Q827728": {
+    "id": "Gunung Kerinci",
+    "uz": "Kerinchi",
+    "cs": "Kerinci",
+    "es": "Kerinci",
+    "hu": "Kerinci",
+    "nl": "Kerinci",
+    "fr": "Kerinci",
+    "sv": "Kerinci",
+    "it": "Kerinci",
+    "pl": "Kerinci",
+    "de": "Kerinchi",
+    "en": "Mount Kerinci",
+    "pt": "Kerintji",
+    "pt-br": "Kerintji",
+    "sw": "Mlima Kerinci"
+   }
+  },
+  "261180": {
+   "Q1087196": {
+    "cs": "Sumbing",
+    "en": "Mount Sumbing",
+    "id": "Gunung Sumbing Jambi",
+    "nl": "Mount Sumbing",
+    "sv": "Gunung Sumbing"
+   }
+  },
+  "261220": {
+   "Q150081": {
+    "fr": "Kaba",
+    "nl": "Kaba",
+    "de": "Kaba",
+    "en": "Mount Kaba",
+    "es": "Monte Kaba",
+    "cs": "Kaba",
+    "id": "Gunung Kaba"
+   }
+  },
+  "261230": {
+   "Q1186618": {
+    "de": "Dempo",
+    "en": "Dempo",
+    "fr": "Dempo",
+    "nl": "Dempo",
+    "cs": "Dempo",
+    "es": "Monte Dempo",
+    "id": "Gunung Dempo",
+    "pl": "Dempo",
+    "pt": "Monte Dempo",
+    "sv": "Dempo"
+   }
+  },
+  "261251": {
+   "Q3114099": {
+    "cs": "Ranau",
+    "en": "Lake Ranau",
+    "fr": "lac Ranau",
+    "id": "Danau Ranau",
+    "sv": "Danau Ranau"
+   }
+  },
+  "261270": {
+   "Q4178018": {
+    "cs": "Suoh",
+    "en": "Suwoh",
+    "id": "Gunung Suoh",
+    "nl": "Suwoh"
+   }
+  },
+  "262000": {
+   "Q82613": {
+    "cs": "Krakatoa",
+    "en": "Krakatoa",
+    "de": "Krakatau",
+    "fr": "Krakatoa",
+    "id": "Krakatau",
+    "hu": "Krakatau",
+    "nl": "Krakatau",
+    "pl": "Krakatau",
+    "ro": "Krakatau",
+    "sv": "Krakatau",
+    "it": "Krakatoa",
+    "pt": "Krakatoa",
+    "pt-br": "Krakatoa",
+    "az": "Krakatau vulkanı",
+    "es": "Volcán Krakatoa",
+    "uz": "Krakatau"
+   },
+   "Q2205302": {
+    "id": "Pulau Anak Krakatau",
+    "az": "Anak-Krakatau adası",
+    "cs": "Anak Krakatau",
+    "de": "Anak Krakatau",
+    "en": "Anak Krakatau Island",
+    "es": "Anak Krakatau",
+    "fr": "Anak Krakatau",
+    "nl": "Anak Krakatau",
+    "pt": "Anak Krakatoa",
+    "sv": "Pulau Anak Krakatau",
+    "hu": "Anak Krakatau"
+   }
+  },
+  "263040": {
+   "Q12773636": {
+    "cs": "Perbakti-Gagak",
+    "en": "Perbakti-Gagak"
+   }
+  },
+  "263050": {
+   "Q669559": {
+    "id": "Gunung Salak",
+    "nl": "Salak",
+    "de": "Salak",
+    "fr": "Salak",
+    "cs": "Salak",
+    "pl": "Salak",
+    "en": "Mount Salak",
+    "es": "Monte Salak",
+    "pt": "Monte Salak",
+    "sv": "Gunung Salak Satu"
+   }
+  },
+  "263060": {
+   "Q1145123": {
+    "de": "Gede",
+    "cs": "Gede",
+    "en": "Mount Gede",
+    "es": "Monte Gede",
+    "fr": "mont Gede",
+    "id": "Gunung Gede",
+    "nl": "Gede",
+    "pl": "Gede",
+    "sv": "Gunung Gede",
+    "it": "Gede"
+   },
+   "Q11222863": {
+    "cs": "Pangrango",
+    "en": "Mount Pangrango",
+    "fr": "Pangrango",
+    "id": "Gunung Pangrango",
+    "nl": "Pangrango",
+    "pl": "Pangrango",
+    "sv": "Pangrango"
+   }
+  },
+  "263090": {
+   "Q1190569": {
+    "cs": "Tangkubanparahu",
+    "de": "Tangkuban Perahu",
+    "en": "Tangkuban Perahu",
+    "fr": "Tangkuban Parahu",
+    "id": "Gunung Tangkuban Perahu",
+    "nl": "Tangkuban Perahu",
+    "sv": "Tangkuban Perahu",
+    "it": "Tangkuban Perahu"
+   }
+  },
+  "263100": {
+   "Q1073134": {
+    "de": "Papandayan",
+    "cs": "Papandayan",
+    "en": "Mount Papandayan",
+    "es": "Monte Papandayan",
+    "fr": "Papandayan",
+    "id": "Gunung Papandayan",
+    "nl": "Papandayan",
+    "pl": "Papandayan",
+    "pt": "Monte Papandayan",
+    "sv": "Gunung Papandayan"
+   }
+  },
+  "263140": {
+   "Q911748": {
+    "de": "Galunggung",
+    "cs": "Galunggung",
+    "en": "Gunung Galunggung",
+    "es": "Galunggung",
+    "fr": "Galunggung",
+    "id": "Gunung Galunggung",
+    "it": "Galunggung",
+    "nl": "Galunggung",
+    "pl": "Galunggung",
+    "pt": "Galunggung",
+    "sv": "Gunung Galunggung"
+   }
+  },
+  "263170": {
+   "Q507179": {
+    "en": "Mount Cereme",
+    "cs": "Cereme",
+    "de": "Cereme",
+    "es": "Monte Ceremai",
+    "fr": "Ciremai",
+    "id": "Gunung Ceremai",
+    "nl": "Cereme",
+    "pl": "Cereme",
+    "sv": "Gunung Cereme",
+    "sw": "Gunung Careme",
+    "it": "Ciremai"
+   }
+  },
+  "263180": {
+   "Q580131": {
+    "id": "Gunung Slamet",
+    "cs": "Slamet",
+    "de": "Slamet",
+    "fr": "Slamet",
+    "nl": "Slamet",
+    "pl": "Slamet",
+    "pt": "Slamet",
+    "sv": "Slamet",
+    "es": "Monte Slamet",
+    "it": "Monte Slamet",
+    "en": "Mountain Slamet"
+   }
+  },
+  "263210": {
+   "Q2038462": {
+    "it": "Sindoro",
+    "cs": "Sundoro",
+    "de": "Sundoro",
+    "en": "Mount Sindoro",
+    "fr": "Sundoro",
+    "id": "Gunung Sindara",
+    "nl": "Sindara",
+    "pl": "Sundoro",
+    "pt": "Monte Sundoro",
+    "sv": "Gunung Sindoro",
+    "sw": "Gunung Sendoro"
+   }
+  },
+  "263250": {
+   "Q134108": {
+    "pl": "Merapi",
+    "ro": "Merapi",
+    "sv": "Merapi",
+    "sw": "Mlima Merapi",
+    "az": "Merapi vulkanı",
+    "nl": "Merapi",
+    "de": "Merapi",
+    "fr": "Merapi",
+    "pt": "Merapi",
+    "cs": "Merapi",
+    "en": "Mount Merapi",
+    "es": "Monte Merapi",
+    "hu": "Merapi",
+    "id": "Gunung Merapi",
+    "it": "Monte Merapi"
+   }
+  },
+  "263280": {
+   "Q513216": {
+    "az": "Kelud vulkanı",
+    "cs": "Kelut",
+    "de": "Kelut",
+    "en": "Kelut",
+    "es": "Kelut",
+    "fr": "Kelud",
+    "id": "Gunung Kelud",
+    "it": "Kelud",
+    "nl": "Kelud",
+    "pl": "Kelud",
+    "pt": "Monte Kelut",
+    "sv": "Gelud"
+   }
+  },
+  "263290": {
+   "Q665399": {
+    "nl": "Ardjoeno",
+    "sw": "Gunung Arjuna",
+    "cs": "Arjuno-Welirang",
+    "de": "Arjuno-Welirang",
+    "en": "Arjuno-Welirang",
+    "fr": "Arjuno-Welirang",
+    "id": "Gunung Arjuno",
+    "pl": "Arjuno",
+    "pt": "Arjuno-Welirang",
+    "sv": "Gunung Arjuno",
+    "it": "Arjuno-Welirang"
+   }
+  },
+  "263300": {
+   "Q270158": {
+    "de": "Semeru",
+    "en": "Semeru",
+    "az": "Semeru",
+    "cs": "Semeru",
+    "es": "Semeru",
+    "fr": "Semeru",
+    "id": "Semeru",
+    "it": "Semeru",
+    "nl": "Semeru",
+    "pl": "Semeru",
+    "pt": "Monte Semeru",
+    "ro": "Semeru",
+    "sv": "Semeru",
+    "sw": "Gunung Semeru"
+   }
+  },
+  "263310": {
+   "Q3518083": {
+    "nl": "Tenggergebergte",
+    "ro": "Legenda craterului Tengger",
+    "cs": "Tengger",
+    "en": "Tengger massif",
+    "es": "Macizo de Tengger",
+    "fr": "Caldeira Tengger"
+   },
+   "Q679590": {
+    "en": "Mount Bromo",
+    "de": "Bromo",
+    "fr": "Bromo",
+    "nl": "Bromo",
+    "id": "Gunung Bromo",
+    "it": "Bromo",
+    "cs": "Bromo",
+    "es": "Monte Bromo",
+    "pl": "Bromo",
+    "pt": "Monte Bromo",
+    "ro": "Bromo",
+    "sv": "Bromo"
+   }
+  },
+  "263320": {
+   "Q538300": {
+    "fr": "Lamongan",
+    "nl": "Lamongan",
+    "cs": "Lamongan",
+    "de": "Gunung Lemongan",
+    "en": "Mount Lamongan",
+    "es": "Monte Lamongan",
+    "id": "Gunung Lamongan"
+   }
+  },
+  "263340": {
+   "Q2033748": {
+    "az": "Raunq",
+    "cs": "Raung",
+    "de": "Raung",
+    "en": "Gunung Raung",
+    "es": "Raung",
+    "fr": "Raung",
+    "id": "Gunung Raung",
+    "nl": "Raung",
+    "pl": "Raung",
+    "pt": "Raung",
+    "sv": "Gunung Raung",
+    "sw": "Gunung Raung",
+    "it": "Raung"
+   }
+  },
+  "263350": {
+   "Q548489": {
+    "cs": "Ijen",
+    "de": "Ijen",
+    "en": "Ijen",
+    "es": "Ijen",
+    "fr": "Ijen",
+    "id": "Gunung Ijen",
+    "it": "Kawah Ijen",
+    "nl": "Ijen",
+    "pl": "Ijen",
+    "pt": "Ijen",
+    "ro": "Ijen",
+    "sv": "Gunung Ijen"
+   },
+   "Q3306249": {
+    "fr": "Merapi",
+    "nl": "Mount Merapi",
+    "en": "Mount Merapi (Ijen)",
+    "id": "Merapi (Ijen)"
+   },
+   "Q97241059": {
+    "de": "Kawah Ijen",
+    "fr": "Kawah Ijen",
+    "id": "Danau Kawah Ijen",
+    "sv": "Kawah Ijen",
+    "en": "Kawah Ijen acid lake"
+   }
+  },
+  "264010": {
+   "Q43876": {
+    "de": "Batur",
+    "fr": "Batur",
+    "cs": "Batur",
+    "pl": "Batur",
+    "en": "Mount Batur",
+    "id": "Gunung Batur",
+    "nl": "Gunung Batur",
+    "sv": "Gunung Batur",
+    "es": "Monte Batur",
+    "ro": "Mount Batur"
+   },
+   "Q56299598": {
+    "fr": "mont Batur",
+    "nl": "Mont Batur"
+   },
+   "Q25017813": {
+    "de": "Abang",
+    "en": "Mount Abang",
+    "fr": "mont Abang",
+    "id": "Gunung Abang",
+    "nl": "Gunung Abang",
+    "sv": "Gunung Abang"
+   }
+  },
+  "264020": {
+   "Q158470": {
+    "pt": "Monte Agung",
+    "sw": "Mlima Agung",
+    "id": "Gunung Agung",
+    "sv": "Gunung Agung",
+    "cs": "Agung",
+    "de": "Agung",
+    "fr": "Agung",
+    "it": "Agung",
+    "nl": "Agung",
+    "pl": "Agung",
+    "az": "Aqunq vulkanı",
+    "en": "Mount Agung",
+    "es": "Monte Agung"
+   }
+  },
+  "264030": {
+   "Q847323": {
+    "de": "Rinjani",
+    "en": "Rinjani",
+    "cs": "Rinjani",
+    "id": "Rinjani",
+    "it": "Rinjani",
+    "nl": "Rinjani",
+    "pl": "Rinjani",
+    "pt": "Rinjani",
+    "es": "Monte Rinjani",
+    "fr": "mont Rinjani",
+    "sv": "Mount Rinjani",
+    "sw": "Mlima Rinjani"
+   },
+   "Q15161326": {
+    "fr": "Caldeira Segara Anak"
+   },
+   "Q109017289": {
+    "en": "Gunung Barujari",
+    "fr": "Barujari",
+    "id": "Barujari"
+   }
+  },
+  "264040": {
+   "Q168714": {
+    "de": "Tambora",
+    "fr": "Tambora",
+    "nl": "Tambora",
+    "es": "Tambora",
+    "az": "Tambora",
+    "cs": "Tambora",
+    "en": "Mount Tambora",
+    "hu": "Tambora",
+    "id": "Gunung Tambora",
+    "it": "Tambora",
+    "pl": "Tambora",
+    "pt": "Monte Tambora",
+    "pt-br": "Monte Tambora",
+    "ro": "Muntele Tambora",
+    "sv": "Tambora",
+    "sw": "Mlima Tambora"
+   }
+  },
+  "264050": {
+   "Q2573663": {
+    "es": "Sangeang Api",
+    "fr": "Sangeang Api",
+    "hu": "Sangeang Api",
+    "id": "Sangeang Api",
+    "nl": "Sangeang Api",
+    "pl": "Sangeang Api",
+    "pt": "Sangeang Api",
+    "pt-br": "Sangeang Api",
+    "ro": "Sangeang Api",
+    "sv": "Sangeang Api",
+    "sw": "Sangeang Api",
+    "it": "Sangeang",
+    "cs": "Sangeang Api",
+    "de": "Sangeang Api",
+    "en": "Sangeang Api"
+   }
+  },
+  "264071": {
+   "Q2901375": {
+    "sv": "Poco Ranaka",
+    "en": "Poco Ranaka",
+    "id": "Poco Ranaka",
+    "cs": "Ranakah",
+    "fr": "Ranakah",
+    "nl": "Ranakah"
+   }
+  },
+  "264090": {
+   "Q2352524": {
+    "cs": "Inielika",
+    "en": "Wolo Inelika",
+    "fr": "Inielika",
+    "id": "Gunung Ine Lika",
+    "nl": "Inielika",
+    "sv": "Wolo Inelika"
+   }
+  },
+  "264100": {
+   "Q2382787": {
+    "fr": "Ebulobo",
+    "cs": "Ebulobo",
+    "de": "Ebulobo",
+    "en": "Keli Ebulobo",
+    "id": "Gunung Ebulobo",
+    "nl": "Ebulobo",
+    "sv": "Keli Ebulobo"
+   }
+  },
+  "264110": {
+   "Q2236900": {
+    "fr": "Iya",
+    "nl": "Iya",
+    "cs": "Iya",
+    "en": "Mount Iya",
+    "es": "Monte Iya",
+    "id": "Gunung Iya",
+    "sv": "Gunung Iya"
+   }
+  },
+  "264140": {
+   "Q1738211": {
+    "az": "Kelimutu",
+    "en": "Keli Mutubuurai",
+    "id": "Gunung Kelimutu",
+    "pl": "Keli Mutu",
+    "sv": "Keli Mutubuurai",
+    "de": "Kelimutu",
+    "fr": "Kelimutu",
+    "nl": "Kelimutu",
+    "es": "Kelimutu",
+    "pt": "Kelimutu",
+    "cs": "Kelimutu",
+    "it": "Kelimutu"
+   }
+  },
+  "264150": {
+   "Q1328417": {
+    "cs": "Paluweh",
+    "de": "Paluweh",
+    "fr": "Rokatenda",
+    "id": "Gunung Rokatenda",
+    "nl": "Rokatenda",
+    "en": "Rokatenda"
+   }
+  },
+  "264160": {
+   "Q385596": {
+    "de": "Egon",
+    "fr": "Egon",
+    "nl": "Egon",
+    "cs": "Egon",
+    "en": "Mount Egon",
+    "es": "Monte Egon",
+    "id": "Gunung Egon"
+   }
+  },
+  "264180": {
+   "Q2729991": {
+    "en": "Lewotobi",
+    "de": "Lewotobi",
+    "cs": "Lewotobi",
+    "es": "Lewotobi",
+    "fr": "Lewotobi",
+    "id": "Gunung Lewotobi",
+    "nl": "Lewotobi"
+   }
+  },
+  "264220": {
+   "Q2364075": {
+    "cs": "Iliboleng",
+    "en": "Iliboleng",
+    "fr": "Iliboleng",
+    "id": "Gunung Iliboleng",
+    "nl": "Iliboleng"
+   }
+  },
+  "264230": {
+   "Q1911044": {
+    "cs": "Lewotolo",
+    "en": "Lewotolo",
+    "fr": "Lewotolo",
+    "id": "Gunung Lewotolo",
+    "nl": "Lewotolo"
+   }
+  },
+  "264250": {
+   "Q2483640": {
+    "cs": "Iliwerung",
+    "en": "Iliwerung",
+    "fr": "Iliwerung",
+    "id": "Gunung Iliwerung",
+    "nl": "Iliwerung",
+    "sv": "Iliwerung"
+   }
+  },
+  "264260": {
+   "Q811048": {
+    "sv": "Pulau Komba",
+    "cs": "Batu Tara",
+    "de": "Batu Tara",
+    "en": "Batu Tara",
+    "es": "Monte Batutara",
+    "fr": "Batu Tara",
+    "id": "Gunung Batutara",
+    "it": "Batu Tara",
+    "nl": "Batu Tara"
+   }
+  },
+  "264270": {
+   "Q1322666": {
+    "cs": "Sirung",
+    "en": "Mount Sirung",
+    "fr": "Sirung",
+    "id": "Gunung Sirung",
+    "nl": "Sirung"
+   }
+  },
+  "265050": {
+   "Q2190351": {
+    "id": "Teon",
+    "cs": "Teon",
+    "de": "Teon",
+    "en": "Mount Teon",
+    "fr": "Mont Teon",
+    "nl": "Teon"
+   }
+  },
+  "265060": {
+   "Q2432393": {
+    "cs": "Nila",
+    "de": "Nila",
+    "nl": "Nila",
+    "az": "Nila dağı",
+    "en": "Mount Nila",
+    "fr": "Mont Nila",
+    "id": "Gunung Nila"
+   }
+  },
+  "265070": {
+   "Q1083948": {
+    "en": "Mount Serua",
+    "fr": "mont Serua",
+    "id": "Gunung Serua",
+    "nl": "Serua"
+   }
+  },
+  "265090": {
+   "Q806237": {
+    "en": "Gunungapi Island",
+    "id": "Pulau Gunungapi",
+    "cs": "Banda Api",
+    "de": "Banda Api",
+    "es": "Banda Api",
+    "fr": "Banda Api",
+    "nl": "Banda Api",
+    "sv": "Banda Api Island"
+   }
+  },
+  "266010": {
+   "Q1110232": {
+    "cs": "Colo",
+    "de": "Colo",
+    "en": "Colo",
+    "fr": "Colo",
+    "id": "Colo",
+    "nl": "Colo",
+    "sv": "Gunung Una"
+   }
+  },
+  "266020": {
+   "Q456619": {
+    "cs": "Ambang",
+    "de": "Ambang",
+    "en": "Ambang",
+    "es": "Ambang",
+    "fr": "Ambang",
+    "id": "Gunung Ambang",
+    "nl": "Ambang",
+    "pl": "Ambang"
+   }
+  },
+  "266030": {
+   "Q781529": {
+    "de": "Soputan",
+    "en": "Gunung Soputanpatepangan",
+    "es": "Soputan",
+    "fr": "Soputan",
+    "id": "Gunung Soputan",
+    "nl": "Soputan",
+    "sv": "Gunung Soputanpatepangan",
+    "cs": "Soputan"
+   }
+  },
+  "266100": {
+   "Q265585": {
+    "es": "Lokon",
+    "fr": "Lokon",
+    "nl": "Lokon",
+    "cs": "Lokon",
+    "de": "Lokon",
+    "en": "Kentur Lokon",
+    "id": "Gunung Lokon",
+    "it": "Lokon",
+    "pl": "Lokon",
+    "sv": "Kentur Lokon"
+   },
+   "Q3531431": {
+    "en": "Tompaluan",
+    "fr": "Tompaluan"
+   },
+   "Q6668748": {
+    "cs": "Lokon-Empung",
+    "de": "Lokon-Empung",
+    "en": "Lokon-Empung",
+    "it": "Lokon-Empung",
+    "nl": "Lokon-Empung",
+    "id": "Lokon-Empung"
+   },
+   "Q3046998": {
+    "en": "Mount Empung",
+    "es": "Monte Empung",
+    "fr": "Empung",
+    "id": "Gunung Empung",
+    "it": "Empung",
+    "nl": "Gunung Empong",
+    "sv": "Gunung Empong"
+   }
+  },
+  "266110": {
+   "Q3043015": {
+    "fr": "Mahawu",
+    "nl": "Mahawu",
+    "cs": "Mahawu",
+    "de": "Mahawu",
+    "en": "Mount Mahawu",
+    "es": "Monte Mahawu",
+    "id": "Gunung Mahawu",
+    "sv": "Gunung Mahawu"
+   }
+  },
+  "267010": {
+   "Q2094734": {
+    "de": "Ruang",
+    "en": "Mount Ruang",
+    "fr": "Ruang",
+    "id": "Gunung Ruang",
+    "nl": "Ruang",
+    "sv": "Awu Ruang",
+    "cs": "Ruang"
+   }
+  },
+  "267020": {
+   "Q1053413": {
+    "cs": "Karangetang",
+    "de": "Karangetang",
+    "en": "Karangetang",
+    "es": "Karangetang",
+    "fr": "Karangetang",
+    "id": "Gunung Karangetang",
+    "nl": "Karangetang",
+    "sv": "Awu Karangetang"
+   }
+  },
+  "267030": {
+   "Q807010": {
+    "cs": "Banua Wuhu",
+    "de": "Banua Wuhu",
+    "en": "Banua Wuhu",
+    "es": "Banua Wuhu",
+    "fr": "Banua Wuhu",
+    "hu": "Banua Wuhu",
+    "id": "Banua Wuhu",
+    "it": "Banua Wuhu",
+    "nl": "Banua Wuhu",
+    "pl": "Banua Wuhu",
+    "pt": "Banua Wuhu",
+    "pt-br": "Banua Wuhu",
+    "ro": "Banua Wuhu",
+    "sv": "Banua Wuhu",
+    "sw": "Banua Wuhu"
+   }
+  },
+  "267040": {
+   "Q791817": {
+    "nl": "Awu",
+    "de": "Awu",
+    "fr": "Awu",
+    "pt": "Awu",
+    "cs": "Awu",
+    "en": "Mount Awu",
+    "es": "Monte Awu",
+    "id": "Gunung Awu",
+    "pl": "Awu",
+    "sv": "Gunung Awu"
+   }
+  },
+  "268010": {
+   "Q2340739": {
+    "cs": "Dukono",
+    "de": "Dukono",
+    "en": "Dukono",
+    "es": "Dukono",
+    "fr": "Dukono",
+    "id": "Gunung Dukono",
+    "nl": "Dukono",
+    "pl": "Dukono",
+    "sv": "Gunung Dukono"
+   }
+  },
+  "268030": {
+   "Q2573469": {
+    "cs": "Ibu",
+    "en": "Mount Ibu",
+    "es": "Monte Ibu",
+    "fr": "mont Ibu",
+    "id": "Gunung Ibu",
+    "sv": "Gunung Ibu",
+    "de": "Ibu",
+    "nl": "Ibu"
+   }
+  },
+  "268040": {
+   "Q1493157": {
+    "cs": "Gamkonora",
+    "de": "Gamkonora",
+    "en": "Mount Gamkonora",
+    "es": "Monte Gamkonora",
+    "fr": "mont Gamkonora",
+    "id": "Gunung Gamkonora",
+    "nl": "Gunung Gamkonora",
+    "pl": "Gamkonora",
+    "pt": "Monte Gamkonora",
+    "sv": "Gunung Gamkonora"
+   }
+  },
+  "268060": {
+   "Q1467910": {
+    "cs": "Gamalama",
+    "de": "Gamalama",
+    "en": "Gamalama",
+    "fr": "Gamalama",
+    "nl": "Gamalama",
+    "pl": "Gamalama",
+    "pt": "Gamalama",
+    "sv": "Gamalama",
+    "id": "Gunung Gamalama",
+    "ro": "Gunung Api Gamalama"
+   }
+  },
+  "268070": {
+   "Q587915": {
+    "cs": "Makian",
+    "en": "Makian",
+    "es": "Makian",
+    "fr": "Makian",
+    "it": "Makian",
+    "nl": "Makian",
+    "pl": "Makian",
+    "id": "Gunung Kie Besi"
+   }
+  },
+  "271020": {
+   "Q1910848": {
+    "cs": "Matutum",
+    "de": "Matutum",
+    "en": "Mount Matutum",
+    "es": "Monte Matutum",
+    "fr": "mont Matutum",
+    "it": "Monte Matutum",
+    "nl": "Mount Matutum",
+    "ha": "Dutsen Matutum"
+   }
+  },
+  "271060": {
+   "Q1514920": {
+    "ha": "Dutsen Ragang",
+    "de": "Ragang",
+    "cs": "Ragang",
+    "en": "Mount Ragang",
+    "es": "Monte Ragang",
+    "id": "Gunung Ragang",
+    "nl": "Mount Ragang"
+   }
+  },
+  "271080": {
+   "Q1319819": {
+    "cs": "Hibok-Hibok",
+    "de": "Hibok-Hibok",
+    "en": "Mount Hibok-Hibok",
+    "es": "Monte Hibok-Hibok",
+    "fr": "Hibok-Hibok",
+    "id": "Gunung Hibok-Hibok",
+    "it": "Monte Hibok-Hibok",
+    "nl": "Mount Hibok-Hibok",
+    "pl": "Hibok-Hibok",
+    "pt": "Monte Hibok-Hibok",
+    "ha": "Dutsen Hibok-Hibok"
+   },
+   "Q20665624": {
+    "en": "Camiguin",
+    "es": "Camiguin",
+    "de": "Camiguin",
+    "id": "Camiguin",
+    "it": "isola di Camiguin",
+    "nl": "Isola di Camiguin"
+   }
+  },
+  "272020": {
+   "Q1723814": {
+    "cs": "Kanlaon",
+    "de": "Kanlaon",
+    "en": "Kanlaon Volcano",
+    "es": "monte Canlaón",
+    "fr": "Kanlaon",
+    "id": "Kanlaon",
+    "it": "monte Kanlaon",
+    "nl": "Mount Canlaon",
+    "pt": "Kanlaon",
+    "sv": "Canlaon Volcano",
+    "sw": "Kanlaon",
+    "ha": "Kanlaon"
+   }
+  },
+  "272080": {
+   "Q17170926": {
+    "en": "Biliran",
+    "cs": "Biliran",
+    "it": "Monte Biliran",
+    "nl": "Mount Biliran"
+   },
+   "Q3503188": {
+    "fr": "Suiro",
+    "nl": "Suiro"
+   }
+  },
+  "273010": {
+   "Q473435": {
+    "it": "Monte Bulusan",
+    "nl": "Mount Bulusan",
+    "pt": "Monte Bulusan",
+    "id": "Gunung Bulusan",
+    "ha": "Dutsen Bulusan",
+    "de": "Bulusan",
+    "fr": "Bulusan",
+    "cs": "Bulusan",
+    "pl": "Bulusan",
+    "sv": "Bulusan",
+    "en": "Mount Bulusan",
+    "es": "Monte Bulusán"
+   }
+  },
+  "273030": {
+   "Q1484": {
+    "de": "Mayon",
+    "en": "Mayon",
+    "cs": "Mayon",
+    "fr": "Mayon",
+    "hu": "Mayon",
+    "nl": "Mayon",
+    "pl": "Mayon",
+    "sv": "Mayon",
+    "es": "monte Mayón",
+    "id": "Gunung Mayon",
+    "it": "Monte Mayon",
+    "pt": "Vulcão Mayon",
+    "sw": "Mlima Mayon",
+    "ha": "Mayon"
+   }
+  },
+  "273050": {
+   "Q806074": {
+    "cs": "Banahao",
+    "de": "Banahaw",
+    "en": "Mount Banahaw",
+    "es": "Banahaw",
+    "fr": "mont Banahaw",
+    "it": "Monte Banahaw",
+    "nl": "Mount Banahaw",
+    "pl": "Banahaw",
+    "id": "Gunung Banahaw",
+    "ha": "Dutsen Banahaw"
+   }
+  },
+  "273070": {
+   "Q818475": {
+    "pt-br": "Taal",
+    "ro": "Taal",
+    "en": "Taal Volcano",
+    "id": "Gunung Taal",
+    "it": "Monte Taal",
+    "nl": "Mount Taal",
+    "pl": "Wulkan Taal",
+    "de": "Taal",
+    "es": "Taal",
+    "cs": "Taal",
+    "fr": "Taal",
+    "pt": "Taal"
+   },
+   "Q537695": {
+    "en": "Taal Lake",
+    "cs": "Taal",
+    "az": "Taal gölü",
+    "de": "Taalsee",
+    "es": "Lago Taal",
+    "fr": "lac Taal",
+    "it": "lago Taal",
+    "nl": "Taalmeer",
+    "pl": "Jezioro Taal",
+    "pt": "Lago Taal",
+    "uz": "Taal ko'li",
+    "id": "Danau Taal"
+   },
+   "Q3562734": {
+    "en": "Volcano Island",
+    "de": "Volcano-Insel",
+    "es": "isla de Volcán",
+    "fr": "Volcano Island",
+    "nl": "Volcano Eiland"
+   }
+  },
+  "273083": {
+   "Q1451": {
+    "de": "Pinatubo",
+    "es": "Pinatubo",
+    "fr": "Pinatubo",
+    "it": "Pinatubo",
+    "nl": "Pinatubo",
+    "pl": "Pinatubo",
+    "pt": "Pinatubo",
+    "pt-br": "Pinatubo",
+    "ro": "Pinatubo",
+    "cs": "Pinatubo",
+    "en": "Mount Pinatubo",
+    "hu": "Pinatubo",
+    "id": "Gunung Pinatubo",
+    "sv": "Pinatubo",
+    "ha": "Dutsen Pinatubo"
+   }
+  },
+  "274020": {
+   "Q788862": {
+    "cs": "Didicas",
+    "de": "Didicas",
+    "en": "Didica Volcano",
+    "it": "Monte Didicas",
+    "nl": "Didicas Volcano",
+    "ha": "Dutsen Didicas"
+   }
+  },
+  "274030": {
+   "Q797800": {
+    "cs": "Babuyan Claro",
+    "de": "Babuyan Claro",
+    "en": "Babuyan Claro",
+    "es": "Babuyán Claro",
+    "fr": "Babuyan Claro",
+    "it": "Monte Babuyan Claro",
+    "nl": "Babuyan Claro",
+    "ha": "Babuyan Claro Volcano"
+   }
+  },
+  "275060": {
+   "Q1658385": {
+    "de": "Ile des Cendres",
+    "en": "Ile des Cendres",
+    "es": "Île des Cendres",
+    "fr": "Ile des Cendres",
+    "id": "Gunung laut Hòn Tro",
+    "nl": "Ile des Cendres"
+   }
+  },
+  "282020": {
+   "Q250462": {
+    "cs": "Iótorišima",
+    "de": "Iōtorishima",
+    "en": "Iōtorishima",
+    "nl": "Iwotori island",
+    "fr": "Iōtorishima"
+   }
+  },
+  "282030": {
+   "Q94730": {
+    "es": "Suwanosejima",
+    "fr": "Suwanose-jima",
+    "nl": "Suwanosejima",
+    "pl": "Suwanose-jima",
+    "sv": "Suwanose-jima",
+    "cs": "Suwanose-džima",
+    "de": "Suwanosejima",
+    "en": "Suwanosejima"
+   }
+  },
+  "282040": {
+   "Q94740": {
+    "en": "Nakanoshima",
+    "nl": "Nakanoshima",
+    "fr": "île Nakano",
+    "de": "Nakanoshima",
+    "sv": "Nakano-shima",
+    "cs": "Nakanošima",
+    "pl": "Nakanoshima",
+    "es": "Nakanoshima"
+   },
+   "Q7108404": {
+    "en": "Otake",
+    "nl": "Otake",
+    "es": "Otake",
+    "fr": "Otake"
+   }
+  },
+  "282050": {
+   "Q718472": {
+    "az": "Kutinoerabu",
+    "cs": "Kučinoerabu-džima",
+    "de": "Kuchinoerabu-jima",
+    "en": "Kuchinoerabu Island",
+    "es": "Isla Kuchinoerabu",
+    "fr": "Kuchino-erabu-jima",
+    "it": "Kuchinoerabujima",
+    "nl": "Kuchinoerabu Island",
+    "pt": "Kuchinoerabujima",
+    "ro": "Insula Kuchinoerabu",
+    "sv": "Kuchinoerabu-jima"
+   }
+  },
+  "282060": {
+   "Q1475670": {
+    "cs": "Kikai",
+    "es": "Kikai",
+    "nl": "Kikai",
+    "de": "Kikai-Caldera",
+    "en": "Kikai Caldera",
+    "fr": "Caldeira de Kikai"
+   },
+   "Q8528919": {
+    "en": "Mount Iō",
+    "fr": "mont Iō",
+    "nl": "Mount Iō"
+   }
+  },
+  "282080": {
+   "Q128841": {
+    "fr": "Sakurajima",
+    "en": "Sakurajima",
+    "cs": "Sakuradžima",
+    "de": "Sakurajima",
+    "es": "Sakurajima",
+    "hu": "Szakuradzsima",
+    "id": "Sakurajima",
+    "it": "Sakurajima",
+    "nl": "Sakurajima",
+    "pl": "Sakurajima",
+    "pt": "Sakurajima",
+    "pt-br": "Sakurajima",
+    "ro": "Sakurajima",
+    "sv": "Sakurajima"
+   },
+   "Q1198576": {
+    "pl": "Aira",
+    "pt": "Aira",
+    "de": "Aira-Caldera",
+    "en": "Aira Caldera",
+    "es": "Caldera Aira",
+    "fr": "caldeira d'Aira",
+    "hu": "Aira-kaldera",
+    "id": "Kaldera Aira",
+    "nl": "Aira-caldera"
+   }
+  },
+  "282090": {
+   "Q514392": {
+    "cs": "Šinmoedake",
+    "de": "Shinmoe-dake",
+    "en": "Shinmoedake",
+    "es": "Volcán Shinmoedake",
+    "fr": "mont Shinmoe",
+    "nl": "Shinmoedake",
+    "pl": "Shinmoe-dake",
+    "sv": "Shinmoedake"
+   },
+   "Q3321904": {
+    "en": "Mount Karakuni",
+    "fr": "mont Karakuni",
+    "nl": "Mount Karakuni"
+   },
+   "Q1319361": {
+    "de": "Kirishima",
+    "cs": "Kirišima",
+    "en": "Mount Kirishima",
+    "fr": "monts Kirishima",
+    "uz": "Kirisima"
+   },
+   "Q3514128": {
+    "en": "Mount Takachiho",
+    "fr": "Takachihonomine",
+    "nl": "Takachihonomine"
+   }
+  },
+  "282100": {
+   "Q620860": {
+    "id": "Gunung Unzen",
+    "it": "Monte Unzen",
+    "pt": "Monte Unzen",
+    "de": "Unzen",
+    "cs": "Unzen",
+    "nl": "Unzen",
+    "pl": "Unzen",
+    "ro": "Unzen",
+    "en": "Mount Unzen",
+    "es": "Monte Unzen",
+    "fr": "mont Unzen"
+   }
+  },
+  "282110": {
+   "Q733710": {
+    "nl": "Aso",
+    "de": "Aso",
+    "sv": "Aso",
+    "cs": "Aso",
+    "pl": "Aso",
+    "az": "Aso vulkanı",
+    "en": "Mount Aso",
+    "es": "Monte As",
+    "fr": "mont Aso",
+    "hu": "Aszo",
+    "id": "Gunung Aso",
+    "it": "Monte Aso",
+    "pt": "Monte Aso",
+    "ro": "Muntele Aso"
+   }
+  },
+  "282120": {
+   "Q6921721": {
+    "cs": "Kudžú",
+    "en": "Kuju Mountains",
+    "fr": "monts Kujū",
+    "nl": "Mount Kujū",
+    "pt": "Monte Kujū"
+   }
+  },
+  "283010": {
+   "Q3276672": {
+    "de": "Amagi",
+    "pl": "Amagi",
+    "cs": "Amagi-san",
+    "en": "Mount Amagi",
+    "fr": "mont Amagi",
+    "id": "Gunung Amagi",
+    "it": "Monte Amagi",
+    "nl": "Mount Amagi"
+   },
+   "Q6102206": {
+    "cs": "Izu-Tobu",
+    "en": "Izu-Tobu",
+    "nl": "Izu-Tobu"
+   }
+  },
+  "283020": {
+   "Q1067417": {
+    "cs": "Hakone",
+    "en": "Mount Hakone",
+    "fr": "mont Hakone",
+    "nl": "Hakone",
+    "pl": "Hakone",
+    "de": "Hakone"
+   }
+  },
+  "283040": {
+   "Q1754806": {
+    "en": "Mount Ontake",
+    "de": "Ontake-san",
+    "cs": "Ontake",
+    "es": "Monte Ontake",
+    "fr": "mont Ontake",
+    "hu": "Ontake-hegy",
+    "id": "Gunung Ontake",
+    "it": "Monte Ontake",
+    "nl": "Ontake",
+    "pl": "Ontake",
+    "pt": "Monte Ontake",
+    "pt-br": "Monte Ontake",
+    "sv": "Ontake"
+   }
+  },
+  "283070": {
+   "Q3276924": {
+    "en": "Mount Yake",
+    "fr": "mont Yake",
+    "it": "Monte Yake",
+    "nl": "Mount Yake",
+    "pl": "Yake",
+    "id": "Gunung Yake"
+   }
+  },
+  "283090": {
+   "Q4179173": {
+    "cs": "Niigata-Jake-jama",
+    "en": "Niigata-Yake-Yama",
+    "fr": "mont Niigata-Yake",
+    "nl": "Niigata-Yake-Yama"
+   }
+  },
+  "283110": {
+   "Q242730": {
+    "nl": "Asama",
+    "az": "Asama",
+    "cs": "Asama",
+    "de": "Asama",
+    "en": "Mount Asama",
+    "es": "Monte Asama",
+    "fr": "mont Asama",
+    "id": "Gunung Asama",
+    "it": "Monte Asama",
+    "pl": "Asama",
+    "pt": "Monte Asama",
+    "ro": "Muntele Asama",
+    "sv": "Asama",
+    "uz": "Asama"
+   }
+  },
+  "283120": {
+   "Q279915": {
+    "cs": "Kusacu-Širane",
+    "de": "Kusatsu-Shirane",
+    "en": "Mount Kusatsu-Shirane",
+    "fr": "mont Kusatsu-Shirane",
+    "it": "Monte Kusatsu-Shirane",
+    "nl": "Mount Kusatsu-Shirane"
+   }
+  },
+  "283130": {
+   "Q415251": {
+    "cs": "Akagi",
+    "de": "Akagi",
+    "pl": "Akagi",
+    "en": "Mount Akagi",
+    "es": "Monte Akagi",
+    "fr": "mont Akagi",
+    "id": "Gunung Akagi",
+    "nl": "Mount Akagi",
+    "pt": "Monte Akagi",
+    "uz": "Akagi togʻi",
+    "ha": "Dutsen Akagi"
+   }
+  },
+  "283140": {
+   "Q2360542": {
+    "cs": "Nikkó-Širane",
+    "de": "Nikkō-Shirane",
+    "en": "Mount Nikkō-Shirane",
+    "es": "Monte Nikkō-Shirane",
+    "fr": "mont Nikkō-Shirane",
+    "it": "Monte Nikkō-Shirane",
+    "nl": "Mount Nikkō-Shirane",
+    "uz": "Nikkō-Shirane togʻi"
+   }
+  },
+  "283150": {
+   "Q3695587": {
+    "cs": "Nasu",
+    "de": "Nasu-dake",
+    "en": "Mount Nasu",
+    "fr": "mont Nasu",
+    "nl": "Mount Nasu",
+    "ro": "muntele Nasu"
+   }
+  },
+  "283170": {
+   "Q352675": {
+    "cs": "Adatara",
+    "de": "Adatara",
+    "en": "Mount Adatara",
+    "fr": "mont Adatara",
+    "nl": "Adatara",
+    "pl": "Adatara",
+    "ha": "Dutsen Adatara"
+   }
+  },
+  "283180": {
+   "Q718441": {
+    "cs": "Azuma",
+    "de": "Azuma-Kofuji",
+    "en": "Mount Azuma-kofuji",
+    "es": "Monte Azuma-kofuji",
+    "fr": "petit Fuji d'Azuma",
+    "nl": "Mount Azuma-kofuji",
+    "pl": "Azuma-kofuji"
+   }
+  },
+  "283210": {
+   "Q11536102": {
+    "cs": "Kurikoma",
+    "en": "Mount Kurikoma",
+    "nl": "Mt.Kurikoma",
+    "de": "Kurikoma"
+   }
+  },
+  "283220": {
+   "Q713826": {
+    "cs": "Čókai",
+    "en": "Mount Chōkai",
+    "es": "Monte Chōkai",
+    "fr": "mont Chōkai",
+    "id": "Gunung Chōkai",
+    "nl": "Mount Chōkai",
+    "uz": "Chōkai togʻi"
+   }
+  },
+  "283230": {
+   "Q419247": {
+    "cs": "Akita-Komagatake",
+    "de": "Akita-Komagatake",
+    "en": "Akita-Komagatake",
+    "fr": "mont Akita-Komagatake",
+    "nl": "Akita-Komagatake",
+    "pl": "Akita-Komagatake",
+    "ha": "Dutsen Akita-Komagatake"
+   }
+  },
+  "283240": {
+   "Q713836": {
+    "cs": "Iwate",
+    "de": "Iwate",
+    "en": "Mount Iwate",
+    "es": "Monte Iwate",
+    "fr": "mont Iwate",
+    "nl": "Mount Iwate",
+    "pt": "Monte Iwate",
+    "uz": "Ivate togʻi"
+   }
+  },
+  "283260": {
+   "Q419255": {
+    "cs": "Akita-Jake-jama",
+    "de": "Akita-Yake-yama",
+    "en": "Akita-Yakeyama",
+    "nl": "Akita-Yake-Yama",
+    "fr": "Mont Akita-Yake"
+   }
+  },
+  "284010": {
+   "Q1070580": {
+    "az": "İdzuoşima",
+    "cs": "Izu Óšima",
+    "de": "Izu-Ōshima",
+    "en": "Izu Ōshima",
+    "es": "Izu Ōshima",
+    "fr": "Izu Ōshima",
+    "it": "Izu Ōshima",
+    "nl": "Izu Ōshima",
+    "pl": "Ōshima",
+    "pt": "Izu Ōshima",
+    "ro": "Izu Ōshima",
+    "sv": "Izu-Ōshima"
+   }
+  },
+  "284040": {
+   "Q1075076": {
+    "az": "Miyakecima",
+    "cs": "Mijakedžima",
+    "de": "Miyake-jima",
+    "en": "Miyakejima",
+    "es": "Miyakejima",
+    "fr": "Miyakejima",
+    "it": "Miyakejima",
+    "nl": "Miyake-jima",
+    "pl": "Miyake-jima",
+    "pt": "Ilha Miyake",
+    "sv": "Miyake-jima"
+   }
+  },
+  "284070": {
+   "Q1761242": {
+    "az": "Myocin-şo",
+    "cs": "Mjódžin",
+    "de": "Myojinsho",
+    "en": "Myōjin-shō",
+    "es": "Myōjin-shō",
+    "id": "Myōjin-shō",
+    "it": "Myōjin-shō",
+    "nl": "Myōjin-shō",
+    "pt": "Myōjin-shō",
+    "sv": "Myōjin-shō",
+    "ro": "Myojin-sho"
+   }
+  },
+  "284080": {
+   "Q1193376": {
+    "en": "Smith Island",
+    "cs": "Sumisudžima",
+    "de": "Sumisu-jima",
+    "es": "Sumisujima",
+    "sv": "Sumisutō"
+   }
+  },
+  "284090": {
+   "Q475743": {
+    "de": "Torishima",
+    "az": "Torişima adası",
+    "cs": "Torišima",
+    "en": "Tori-shima",
+    "fr": "Torishima",
+    "it": "Torishima",
+    "nl": "Tori-shima",
+    "pl": "Tori-shima",
+    "pt": "Tori-shima",
+    "sv": "Tori-shima",
+    "id": "Pulau Tori"
+   }
+  },
+  "284091": {
+   "Q1348337": {
+    "en": "Lot's Wife",
+    "cs": "Sófu Iwa",
+    "de": "Sōfugan",
+    "es": "Sōfugan",
+    "nl": "Lot's Wife",
+    "sv": "Sofugan",
+    "ha": "Matar Lutu"
+   }
+  },
+  "284096": {
+   "Q1187278": {
+    "cs": "Nišinošima",
+    "de": "Nishinoshima",
+    "en": "Nishinoshima",
+    "es": "Nishinoshima",
+    "fr": "île Nishino",
+    "it": "Nijima",
+    "nl": "Nishinoshima",
+    "pl": "Nishi-no-shima",
+    "pt": "Nishinoshima",
+    "pt-br": "Nishinoshima",
+    "sv": "Nishino-Shima",
+    "id": "Nishinoshima"
+   }
+  },
+  "284110": {
+   "Q1151821": {
+    "az": "Şimali İoto",
+    "cs": "Kita-Iótó",
+    "de": "Kita-Iwojima",
+    "en": "North Iwo Jima",
+    "es": "Iwo Jima del Norte",
+    "fr": "île Kitaiwo",
+    "id": "Iwo Jima Utara",
+    "it": "Kita Iwo Jima",
+    "nl": "North Iwo To",
+    "pl": "Kita-Iōtō",
+    "pt": "Kita Iwo Jima",
+    "sv": "Kita Ioto"
+   }
+  },
+  "284120": {
+   "Q201633": {
+    "fr": "Iwo Jima",
+    "nl": "Iwo Jima",
+    "en": "Iwo Jima",
+    "id": "Iwo Jima",
+    "it": "Iwo Jima",
+    "pl": "Iwo Jima",
+    "pt": "Iwo Jima",
+    "ro": "Iwo Jima",
+    "sv": "Iwo Jima",
+    "az": "İoşima",
+    "cs": "Iwodžima",
+    "de": "Iwojima",
+    "es": "Iōtō"
+   }
+  },
+  "284121": {
+   "Q12769116": {
+    "cs": "Kita-Fukutokutai",
+    "en": "Kita-Fukutokutai"
+   }
+  },
+  "284130": {
+   "Q3045211": {
+    "cs": "Fukutoku-Okanoba",
+    "en": "Fukutoku-Okanoba",
+    "es": "Fukutoku-Okanoba",
+    "fr": "Fukutoku-Okanoba",
+    "it": "Fukutoku-Okanoba",
+    "nl": "Fukutoku-Okanoba",
+    "pl": "Fukutoku-Okanoba",
+    "sv": "Fukutoku-Okanoba"
+   }
+  },
+  "284131": {
+   "Q11407890": {
+    "cs": "Minami-Hijoši",
+    "en": "Minami-Hiyoshi Seamount",
+    "nl": "Minami-Hijoši"
+   }
+  },
+  "284132": {
+   "Q12772527": {
+    "cs": "Nikkó",
+    "en": "Nikkō Seamount"
+   }
+  },
+  "284133": {
+   "Q11594395": {
+    "cs": "Fukudžin",
+    "en": "Fukujin Seamount",
+    "sv": "Fukujin Seamount - Hydrothermal Activity"
+   }
+  },
+  "284140": {
+   "Q1384924": {
+    "cs": "Farallon de Pajaros",
+    "de": "Farallon de Pajaros",
+    "en": "Farallon de Pajaros",
+    "es": "Farallón de Pájaros",
+    "fr": "Farallon de Pajaros",
+    "it": "Farallon de Pajaros",
+    "nl": "Farallon de Pajaros",
+    "pl": "Farallon de Pajaros",
+    "pt": "Farallón de Pájaros",
+    "sv": "Farallon de Pajaros"
+   }
+  },
+  "284141": {
+   "Q403083": {
+    "en": "Ahyi",
+    "fr": "Ahyi",
+    "nl": "Ahyi",
+    "sv": "Ahyi Seamount - Active Hydrothermal Discharge",
+    "cs": "Ahyi",
+    "de": "Ahyi"
+   }
+  },
+  "284150": {
+   "Q752427": {
+    "en": "Asuncion Island",
+    "sv": "Asuncion Island",
+    "de": "Asuncion",
+    "fr": "Asuncion Island",
+    "pl": "Asuncion Island",
+    "es": "Isla Asunción",
+    "id": "Pulau Asuncion",
+    "it": "isola Asuncion",
+    "nl": "Asuncion-eiland",
+    "pt": "Ilha Asuncion"
+   }
+  },
+  "284200": {
+   "Q487319": {
+    "en": "Anatahan",
+    "id": "Anatahan",
+    "nl": "Anatahan",
+    "cs": "Anatahan",
+    "de": "Anatahan",
+    "es": "Anatahan",
+    "fr": "Anatahan",
+    "it": "Anatahan",
+    "pl": "Anatahan",
+    "pt": "Anatahan",
+    "sv": "Anatahan"
+   }
+  },
+  "284202": {
+   "Q23925885": {
+    "en": "Ruby"
+   }
+  },
+  "285020": {
+   "Q715491": {
+    "cs": "Komagatake",
+    "de": "Hokkaidō-Komagatake",
+    "es": "Hokkaidō Koma-ga-take",
+    "fr": "Hokkaido Koma-ga-take",
+    "nl": "Hokkaidō Koma-ga-take",
+    "en": "Mount Hokkaido Koma"
+   }
+  },
+  "285030": {
+   "Q1323974": {
+    "cs": "Toja-ko",
+    "de": "Tōya-See",
+    "en": "Lake Tōya",
+    "es": "Lago Tōya",
+    "fr": "lac Tōya",
+    "id": "Danau Tōya",
+    "it": "Lago Tōya",
+    "nl": "Lake Tōya",
+    "pl": "Tōya",
+    "pt": "Lago Tōya"
+   }
+  },
+  "285040": {
+   "Q1196295": {
+    "de": "Shikotsu-See",
+    "en": "Lake Shikotsu",
+    "es": "Lago Shikotsu",
+    "fr": "lac Shikotsu",
+    "id": "Danau Shikotsu",
+    "it": "Lago Shikotsu",
+    "nl": "Lake Shikotsu",
+    "pl": "Shikotsu"
+   }
+  },
+  "285050": {
+   "Q2620173": {
+    "cs": "Tokači",
+    "de": "Tokachi-dake",
+    "en": "Mount Tokachi",
+    "es": "monte Tokachi",
+    "fr": "mont Tokachi",
+    "nl": "Mount Tokachi"
+   },
+   "Q7813457": {
+    "en": "Tokachi Volcanic Group",
+    "fr": "groupe volcanique Tokachi"
+   }
+  },
+  "285070": {
+   "Q472705": {
+    "de": "Meakan-dake",
+    "en": "Mount Meakan",
+    "fr": "mont Meakan",
+    "it": "Meakan",
+    "nl": "Mount Meakan"
+   },
+   "Q2618895": {
+    "cs": "Akan",
+    "fr": "Akan",
+    "de": "Akan-dake",
+    "en": "Akan Volcanic Complex",
+    "es": "Complejo volcánico de Akan",
+    "pt": "Complexo vulcânico de Akan",
+    "uz": "Akan Vulqon kompleksi",
+    "ha": "Gidan wuta na Akan"
+   },
+   "Q8528084": {
+    "en": "Mount Oakan",
+    "fr": "mont Oakan",
+    "it": "Oakan",
+    "nl": "Mount Oakan",
+    "uz": "Oakan togʻi"
+   }
+  },
+  "285090": {
+   "Q8528441": {
+    "en": "Mount Shiretoko",
+    "fr": "mont Shiretoko",
+    "nl": "Mount Shiretoko"
+   }
+  },
+  "290150": {
+   "Q246351": {
+    "de": "Tschirpoi",
+    "en": "Chirpoy",
+    "es": "Chirpoy",
+    "fr": "île Tchirpoï",
+    "nl": "Tsjirpoy",
+    "az": "Çirpoy"
+   }
+  },
+  "290161": {
+   "Q2568708": {
+    "en": "Milna",
+    "nl": "Milna",
+    "it": "Mil'na"
+   }
+  },
+  "290180": {
+   "Q2072520": {
+    "en": "Zavaritski Caldera",
+    "it": "Zavarickogo",
+    "nl": "Voelkan Zavaritskogo",
+    "fr": "Zavaritski"
+   }
+  },
+  "290200": {
+   "Q132051": {
+    "az": "Ketoy adası",
+    "cs": "Ketoj",
+    "de": "Ketoi",
+    "en": "Ketoy",
+    "es": "Ketoy",
+    "fr": "Ketoï",
+    "it": "Ketoj",
+    "nl": "Ketoy"
+   }
+  },
+  "290220": {
+   "Q606198": {
+    "en": "Rasshua",
+    "fr": "Rasshua",
+    "az": "Rasşua adası",
+    "cs": "Rasšua",
+    "de": "Rasschua",
+    "es": "Rasshua",
+    "id": "Rasshua",
+    "it": "Rasšua",
+    "nl": "Rasshua",
+    "pl": "Rasszua"
+   }
+  },
+  "290240": {
+   "Q288403": {
+    "fr": "Sarytchev",
+    "cs": "Vulkán Saryčeva",
+    "de": "Sarytschew",
+    "en": "Sarychev Peak",
+    "es": "Volcán Sarychev",
+    "id": "Gunung Sarychev",
+    "it": "Saryčev",
+    "nl": "Sarytsjev",
+    "pl": "Wulkan Saryczewa",
+    "pt": "Sarychev"
+   }
+  },
+  "290250": {
+   "Q1464465": {
+    "az": "Raykoke adası",
+    "cs": "Raikoke",
+    "de": "Raikoke",
+    "en": "Raikoke",
+    "es": "Raikoke",
+    "fr": "Raikoke",
+    "id": "Raikoke",
+    "it": "Rajkoke",
+    "nl": "Raikoke",
+    "pl": "Rajkokie"
+   }
+  },
+  "290260": {
+   "Q1350107": {
+    "az": "Çirinkotan adası",
+    "cs": "Čirinkotan",
+    "de": "Tschirinkotan",
+    "en": "Chirinkotan",
+    "es": "Chirinkotan",
+    "fr": "Tchirinkotan",
+    "it": "Čirinkotan",
+    "nl": "Tsjirinkotan",
+    "pl": "Czyrinkotan"
+   }
+  },
+  "290270": {
+   "Q1066434": {
+    "az": "Ekarma adası",
+    "cs": "Ekarma",
+    "de": "Ekarma",
+    "en": "Ekarma",
+    "es": "Ekarma",
+    "fr": "Ekarma",
+    "it": "Ėkarma",
+    "nl": "Ekarma",
+    "pl": "Ekarma"
+   }
+  },
+  "290290": {
+   "Q2186376": {
+    "en": "Sinarka",
+    "it": "Sinarka",
+    "nl": "Sinarka"
+   }
+  },
+  "290300": {
+   "Q1063222": {
+    "es": "Jarimkotan",
+    "fr": "Kharimkotan",
+    "it": "Charimkotan",
+    "nl": "Charimkotan",
+    "az": "Xarimkotan",
+    "cs": "Charimkotan",
+    "de": "Charimkotan",
+    "en": "Kharimkotan"
+   },
+   "Q4128314": {
+    "en": "Severgin Volcano",
+    "nl": "Vulkan Severgina"
+   }
+  },
+  "290310": {
+   "Q1787964": {
+    "de": "Krenizyn",
+    "en": "Krenitsyn Volcano",
+    "it": "Krenicyn",
+    "nl": "Voelkan Krenitsina",
+    "pl": "Krienicyn"
+   }
+  },
+  "290320": {
+   "Q1321881": {
+    "de": "Nemo",
+    "nl": "Nemo",
+    "pl": "Nemo",
+    "it": "Nemo",
+    "cs": "Pik Nemo",
+    "en": "Nemo Peak"
+   }
+  },
+  "290340": {
+   "Q385882": {
+    "it": "Fuss",
+    "en": "Fuss Peak",
+    "es": "Pico Fuss",
+    "nl": "Foessa",
+    "pl": "Wulkan Fussa"
+   }
+  },
+  "290360": {
+   "Q2282091": {
+    "en": "Chikurachki",
+    "fr": "Tchikouratchki",
+    "id": "Chikurachki",
+    "it": "Čikurački",
+    "nl": "Tsjikoeratsjki",
+    "pl": "Czikuraczki"
+   }
+  },
+  "290380": {
+   "Q2417680": {
+    "en": "Ebeko",
+    "es": "Ebeko",
+    "fr": "Ebeko",
+    "id": "Gunung Ebeko",
+    "it": "Ėbeko",
+    "nl": "Ebeko",
+    "de": "Ebeko"
+   }
+  },
+  "290390": {
+   "Q1866016": {
+    "de": "Alaid",
+    "en": "Alaid",
+    "az": "Alaid vulkanı",
+    "cs": "Alaid",
+    "nl": "Alaid",
+    "pl": "Ałaid",
+    "fr": "Alaïd"
+   }
+  },
+  "300010": {
+   "Q1112273": {
+    "cs": "Kambalnyj",
+    "de": "Kambalny",
+    "en": "Kambalny",
+    "fr": "Kambalny",
+    "id": "Gunung Kambalny",
+    "it": "Kambalny",
+    "nl": "Kambalny",
+    "pl": "Kambalny"
+   }
+  },
+  "300030": {
+   "Q2593019": {
+    "en": "Ilyinsky",
+    "cs": "Iljinskij",
+    "fr": "Ilinski",
+    "it": "Il'inskij",
+    "nl": "Iljinskaja Sopka",
+    "pl": "Iljinskaja Sopka"
+   }
+  },
+  "300040": {
+   "Q1112372": {
+    "cs": "Želtovskij",
+    "en": "Zheltovsky",
+    "it": "Želtovskij",
+    "nl": "Zjeltovskiy",
+    "sv": "Zjeltovskij"
+   }
+  },
+  "300050": {
+   "Q2990529": {
+    "cs": "Ksudač",
+    "de": "Ksudatsch",
+    "en": "Ksudach",
+    "es": "Volcán Ksudach",
+    "fr": "Ksoudach",
+    "nl": "Ksoedatsj",
+    "pl": "Ksudacz"
+   }
+  },
+  "300060": {
+   "Q889637": {
+    "cs": "Mutnovskaja sopka",
+    "de": "Mutnowski",
+    "en": "Mutnovsky",
+    "fr": "Moutnovski",
+    "it": "Mutnovsky",
+    "nl": "Moetnovski",
+    "pl": "Mutnowskij"
+   }
+  },
+  "300070": {
+   "Q1322653": {
+    "fr": "Gorely",
+    "cs": "Gorelyj",
+    "de": "Gorely",
+    "en": "Gorely",
+    "it": "Gorelyj",
+    "nl": "Gorely"
+   }
+  },
+  "300090": {
+   "Q839630": {
+    "cs": "Korjacká sopka",
+    "de": "Korjakskaja Sopka",
+    "en": "Koryaksky",
+    "es": "Koryaksky",
+    "fr": "Koriakski",
+    "it": "Korjakskij",
+    "nl": "Korjakskaja Sopka",
+    "pl": "Koriacka Sopka",
+    "pt": "Korialsky",
+    "ro": "Koriakski",
+    "sv": "Korjakskaja Sopka"
+   }
+  },
+  "300100": {
+   "Q2180374": {
+    "cs": "Kozelská sopka",
+    "en": "Kozelsky Volcano",
+    "es": "Kozielski",
+    "fr": "Kozielski",
+    "nl": "Kozelski"
+   },
+   "Q791652": {
+    "az": "Avaça",
+    "cs": "Avačinská sopka",
+    "de": "Awatschinskaja Sopka",
+    "en": "Avachinsky",
+    "fr": "Avatchinski",
+    "it": "Avačinskij",
+    "nl": "Avatsjinskaja Sopka",
+    "pl": "Awaczyńska Sopka",
+    "pt": "Avachinsky",
+    "sv": "Avatjinskaja Sopka",
+    "uz": "Avacha",
+    "es": "Aváchinski",
+    "ha": "Avachinsky"
+   }
+  },
+  "300120": {
+   "Q1112205": {
+    "cs": "Županovskij",
+    "en": "Zhupanovsky",
+    "fr": "Joupanovski",
+    "it": "Županovskij",
+    "nl": "Zjoepanovskiy",
+    "pl": "Żupanowskaja Sopka",
+    "sv": "Zjupanovskij"
+   }
+  },
+  "300125": {
+   "Q414577": {
+    "en": "Akademia Nauk",
+    "pl": "Akademia Nauk",
+    "cs": "Vulkan Akademii Nauk",
+    "de": "Akademija Nauk",
+    "fr": "Akademia Naouk",
+    "it": "Akademija Nauk",
+    "nl": "Akademia Naoek",
+    "sv": "Akademija Nauk"
+   }
+  },
+  "300130": {
+   "Q864337": {
+    "en": "Karymsky",
+    "es": "Karymsky",
+    "cs": "Karymská sopka",
+    "de": "Karymski",
+    "fr": "Karymski",
+    "id": "Gunung Karymsky",
+    "it": "Karymskij",
+    "nl": "Karymskaja Sopka",
+    "sv": "Karymskaja sopka"
+   }
+  },
+  "300140": {
+   "Q1370341": {
+    "cs": "Malyj Semiačik",
+    "de": "Maly Semjatschik",
+    "en": "Maly Semyachik",
+    "fr": "Maly Semiatchik",
+    "it": "Malyj Semiačik",
+    "nl": "Maliy Semjatsjik"
+   }
+  },
+  "300190": {
+   "Q2386185": {
+    "nl": "Krasjeninnikov",
+    "sv": "Krasjeninnikov",
+    "cs": "Krašeninnikova sopka",
+    "fr": "Kracheninnikov",
+    "it": "Krašeninnikov",
+    "pl": "Wulkan Kraszeninnikowa",
+    "id": "Krasheninnikov",
+    "en": "Krasheninnikov",
+    "es": "Krasheninnikov",
+    "de": "Krascheninnikow"
+   }
+  },
+  "300230": {
+   "Q760738": {
+    "cs": "Kizimen",
+    "en": "Kizimen",
+    "fr": "Kizimen",
+    "id": "Gunung Kizimen",
+    "it": "Kizimen",
+    "nl": "Kizimen",
+    "pl": "Kizimen"
+   }
+  },
+  "300240": {
+   "Q48784": {
+    "en": "Tolbachik",
+    "nl": "Tolbatsjik",
+    "es": "Tolbachik",
+    "az": "Tolbaçik",
+    "cs": "Tolbačik",
+    "de": "Tolbatschik",
+    "fr": "Tolbatchik",
+    "it": "Tolbačik",
+    "pl": "Tołbaczik"
+   }
+  },
+  "300250": {
+   "Q830766": {
+    "sv": "Bezymjannyj",
+    "de": "Besymjanny",
+    "cs": "Bezymjannyj",
+    "en": "Bezymianny",
+    "es": "Monte Bezymianny",
+    "fr": "Bezymianny",
+    "id": "Gunung Bezymianny",
+    "it": "Bezymjannyj",
+    "nl": "Bezymjanny",
+    "pl": "Wulkan Bezimienny",
+    "pt": "Bezymianny"
+   }
+  },
+  "300260": {
+   "Q210252": {
+    "az": "Klyoçevskaya Sopka",
+    "cs": "Ključevskaja",
+    "de": "Kljutschewskaja Sopka",
+    "en": "Klyuchevskaya Sopka",
+    "es": "Kliuchevskoi",
+    "fr": "Klioutchevskoï",
+    "hu": "Kljucsevszkaja Szopka",
+    "id": "Klyuchevskaya Sopka",
+    "it": "Ključevskaja Sopka",
+    "nl": "Kljoetsjevskaja Sopka",
+    "pl": "Kluczewska Sopka",
+    "pt": "Klyuchevskaya Sopka",
+    "pt-br": "Kliutchevskaia Sopka",
+    "ro": "Kliucevskaia Sopka",
+    "sv": "Kljutjevskaja Sopka",
+    "sw": "Klyuchevskaya Sopka",
+    "uz": "Klyuchi sopkasi"
+   }
+  },
+  "300270": {
+   "Q48877": {
+    "id": "Gunung Shiveluch",
+    "it": "Šiveluč",
+    "nl": "Sjiveloetsj",
+    "pl": "Szywiełucz",
+    "pt": "Shiveluch",
+    "ro": "Șiveluci",
+    "sv": "Sjivelutj",
+    "az": "Şiveluç",
+    "en": "Shiveluch",
+    "cs": "Šiveluč",
+    "de": "Schiwelutsch",
+    "es": "Shiveluch",
+    "fr": "Chiveloutch"
+   }
+  },
+  "311020": {
+   "Q12687214": {
+    "en": "Kiska",
+    "nl": "Mount Kiska"
+   }
+  },
+  "311060": {
+   "Q2030657": {
+    "az": "Semisopoçnı adası",
+    "de": "Semisopochnoi Island",
+    "en": "Semisopochnoi Island",
+    "es": "Isla Semisopochnoi",
+    "fr": "Semisopochnoi Island",
+    "it": "Semisopochnoi",
+    "nl": "Semisopochnoi Island",
+    "pl": "Semisopochnoi",
+    "pt": "Ilha Semisopochnoi",
+    "pt-br": "Ilha Semisopochnoi"
+   }
+  },
+  "311070": {
+   "Q1139121": {
+    "de": "Mount Gareloi",
+    "en": "Gareloi Volcano",
+    "es": "Monte Gareloi",
+    "nl": "Gareloi Volcano",
+    "pt": "Monte Gareloi"
+   }
+  },
+  "311080": {
+   "Q2976672": {
+    "en": "Tanaga",
+    "az": "Tanaqa vulkanı",
+    "de": "Mount Tanaga",
+    "fr": "Tanaga",
+    "nl": "Tanaga",
+    "pt": "Tanaga"
+   }
+  },
+  "311110": {
+   "Q978785": {
+    "de": "Mount Kanaga",
+    "fr": "Kanaga",
+    "en": "Mount Kanaga",
+    "es": "Monte Kanaga",
+    "nl": "Mount Kanaga"
+   }
+  },
+  "311120": {
+   "Q4016621": {
+    "en": "Great Sitkin Volcano",
+    "it": "Vulcano Great Sitkin",
+    "nl": "Great Sitkin Volcano",
+    "de": "Great Sitkin"
+   }
+  },
+  "311130": {
+   "Q1734831": {
+    "az": "Kasatoçi adası",
+    "de": "Kasatochi Island",
+    "en": "Kasatochi Island",
+    "fr": "île Kasatochi",
+    "it": "isola Kasatochi",
+    "nl": "Kasatochi",
+    "pl": "Kasatochi Island",
+    "pt": "Ilha Kasatochi"
+   }
+  },
+  "311180": {
+   "Q901554": {
+    "de": "Pyre Peak",
+    "en": "Mount Seguam",
+    "it": "Vulcano Seguam",
+    "nl": "Mount Seguam"
+   },
+   "Q955387": {
+    "fr": "Seguam",
+    "it": "Seguam",
+    "az": "Siquan adası",
+    "de": "Seguam Island",
+    "en": "Seguam Island",
+    "nl": "Seguam Island"
+   }
+  },
+  "311190": {
+   "Q481441": {
+    "de": "Amukta Island",
+    "cs": "Amukta island",
+    "en": "Mount Amukta",
+    "es": "Monte Amukta",
+    "it": "Vulcano Amukta",
+    "nl": "Mount Amukta"
+   }
+  },
+  "311210": {
+   "Q176093": {
+    "az": "Yunaska adası",
+    "cs": "Junaska",
+    "de": "Yunaska Island",
+    "en": "Yunaska Island",
+    "fr": "île Yunaska",
+    "it": "Yunaska",
+    "nl": "Yunaska Island",
+    "pt": "Ilha Yunaska"
+   }
+  },
+  "311230": {
+   "Q1810012": {
+    "cs": "Carlisle",
+    "de": "Mount Carlisle",
+    "en": "Mount Carlisle",
+    "es": "Monte Carlisle",
+    "fr": "mont Carlisle",
+    "it": "Monte Carlisle",
+    "nl": "Mount Carlisle"
+   }
+  },
+  "311240": {
+   "Q783798": {
+    "pt": "Monte Cleveland",
+    "cs": "Cleveland",
+    "de": "Mount Cleveland",
+    "en": "Mount Cleveland",
+    "nl": "Mount Cleveland",
+    "fr": "mont Cleveland",
+    "az": "Klivlend vulkanı",
+    "es": "Volcán Cleveland",
+    "it": "Vulcano Cleveland",
+    "pt-br": "Monte Cleveland",
+    "id": "Gunung Cleveland"
+   }
+  },
+  "311260": {
+   "Q583758": {
+    "az": "Kaqamil adası",
+    "cs": "Kagamil",
+    "de": "Kagamil Island",
+    "en": "Kagamil Island",
+    "fr": "Kagamil Island",
+    "it": "Kagamil",
+    "nl": "Kagamil Island"
+   }
+  },
+  "311270": {
+   "Q1950800": {
+    "cs": "Mount Vsevidof",
+    "de": "Mount Vsevidof",
+    "en": "Mount Vsevidof",
+    "es": "Monte Vsevidof",
+    "fr": "Mount Vsevidof",
+    "it": "Monte Vsevidof",
+    "nl": "Mount Vsevidof",
+    "pt": "Monte Vsevidof"
+   }
+  },
+  "311290": {
+   "Q1790072": {
+    "pl": "Okmok",
+    "pt": "Monte Okmok",
+    "de": "Mount Okmok",
+    "en": "Mount Okmok",
+    "es": "Monte Okmok",
+    "fr": "caldeira Okmok",
+    "it": "Monte Okmok",
+    "nl": "Mount Okmok"
+   }
+  },
+  "311300": {
+   "Q890658": {
+    "az": "Boqoslov adası",
+    "de": "Bogoslof Island",
+    "en": "Bogoslof Island",
+    "es": "Isla Bogoslof",
+    "fr": "île Bogoslof",
+    "it": "Bogoslof",
+    "nl": "Bogoslofeiland"
+   }
+  },
+  "311310": {
+   "Q1058508": {
+    "nl": "Makushin",
+    "pt": "Vulcão Makushin",
+    "cs": "Makušin",
+    "en": "Makushin Volcano",
+    "it": "Monte Makushin"
+   }
+  },
+  "311320": {
+   "Q1950362": {
+    "cs": "Mount Akutan",
+    "de": "Mount Akutan",
+    "en": "Mount Akutan",
+    "es": "Akutan",
+    "fr": "Mount Akutan",
+    "it": "Vulcano Akutan",
+    "nl": "Mount Akutan",
+    "ha": "Dutsen Akutan"
+   }
+  },
+  "311340": {
+   "Q901182": {
+    "en": "Mount Westdahl",
+    "it": "Monte Westdahl",
+    "nl": "Mount Westdahl"
+   }
+  },
+  "311360": {
+   "Q682455": {
+    "cs": "Mount Shishaldin",
+    "de": "Shishaldin",
+    "en": "Mount Shishaldin",
+    "es": "Monte Shishaldin",
+    "fr": "mont Shishaldin",
+    "id": "Gunung Shishaldin",
+    "it": "Monte Shishaldin",
+    "nl": "Mount Shishaldin",
+    "pt": "Monte Shishaldin",
+    "ro": "Shishaldin"
+   }
+  },
+  "312030": {
+   "Q687491": {
+    "es": "Pavlof",
+    "nl": "Pavlof",
+    "cs": "Mount Pavlof",
+    "de": "Mount Pavlof",
+    "en": "Mount Pavlof",
+    "fr": "mont Pavlof",
+    "hu": "Pavlof-hegy",
+    "id": "Gunung Pavlof",
+    "it": "Monte Pavlof"
+   }
+  },
+  "312060": {
+   "Q3467794": {
+    "en": "Mount Kupreanof",
+    "nl": "Mount Kupreanof"
+   }
+  },
+  "312070": {
+   "Q1139596": {
+    "cs": "Mount Veniaminof",
+    "de": "Mount Veniaminof",
+    "en": "Mount Veniaminof",
+    "es": "Monte Veniaminof",
+    "fr": "mont Veniaminof",
+    "nl": "Mount Veniaminof"
+   }
+  },
+  "312090": {
+   "Q531642": {
+    "cs": "Aniakchak",
+    "de": "Mount Aniakchak",
+    "en": "Mount Aniakchak",
+    "es": "Monte Aniakchak",
+    "fr": "mont Aniakchak",
+    "nl": "Mount Aniakchak",
+    "ro": "Munții Aniakchak"
+   }
+  },
+  "312110": {
+   "Q851232": {
+    "en": "Mount Chiginagak",
+    "de": "Mount Chiginagak",
+    "es": "Monte Chiginagak",
+    "fr": "mont Chiginagak",
+    "nl": "Mount Chiginagak"
+   }
+  },
+  "312131": {
+   "Q901567": {
+    "de": "Ukinrek-Maare",
+    "en": "Ukinrek maars",
+    "fr": "Ukinrek Maars",
+    "id": "Maar Ukinrek"
+   }
+  },
+  "312140": {
+   "Q1574045": {
+    "en": "Mount Martin",
+    "fr": "Mount Martin",
+    "nl": "Mount Martin",
+    "de": "Mount Martin"
+   }
+  },
+  "312150": {
+   "Q576906": {
+    "de": "Mount Mageik",
+    "en": "Mount Mageik",
+    "fr": "mont Mageik",
+    "nl": "Mount Mageik"
+   }
+  },
+  "312160": {
+   "Q3467815": {
+    "de": "Trident",
+    "fr": "Trident",
+    "en": "Trident Volcano",
+    "nl": "Trident Volcano"
+   }
+  },
+  "312170": {
+   "Q1053435": {
+    "de": "Mount Katmai",
+    "en": "Mount Katmai",
+    "es": "Monte Katmai",
+    "fr": "mont Katmai",
+    "id": "Gunung Katmai",
+    "it": "Monte Katmai",
+    "nl": "Katmai",
+    "pl": "Katmai",
+    "sv": "Katmai",
+    "uz": "Katmai"
+   }
+  },
+  "312180": {
+   "Q692922": {
+    "en": "Novarupta",
+    "az": "Novarupta dağı",
+    "cs": "Novarupta",
+    "de": "Novarupta",
+    "es": "Novarupta",
+    "fr": "Novarupta",
+    "hu": "Novarupta",
+    "id": "Novarupta",
+    "it": "Novarupta",
+    "nl": "Novarupta",
+    "pl": "Novarupta",
+    "pt": "Novarupta",
+    "sv": "Novarupta"
+   }
+  },
+  "312260": {
+   "Q1058950": {
+    "de": "Fourpeaked Mountain",
+    "en": "Fourpeaked Mountain",
+    "es": "Montaña Fourpeaked",
+    "fr": "mont Fourpeaked",
+    "nl": "Fourpeaked Mountain"
+   }
+  },
+  "313010": {
+   "Q1193964": {
+    "nl": "Augustine",
+    "pl": "Augustine",
+    "cs": "Augustine",
+    "de": "Mount St. Augustine",
+    "en": "Augustine Volcano",
+    "es": "Monte Augustine",
+    "fr": "mont Augustine",
+    "id": "Gunung berapi Augustine",
+    "it": "Vulcano Augustine"
+   }
+  },
+  "313020": {
+   "Q1950549": {
+    "cs": "Iliamna",
+    "de": "Mount Iliamna",
+    "en": "Mount Iliamna",
+    "es": "Monte Iliamna",
+    "fr": "mont Iliamna",
+    "hu": "Mount Iliamna",
+    "nl": "Mount Iliamna",
+    "pl": "Iliamna"
+   }
+  },
+  "313030": {
+   "Q840735": {
+    "de": "Mount Redoubt",
+    "en": "Mount Redoubt",
+    "nl": "Mount Redoubt",
+    "fr": "mont Redoubt",
+    "it": "Monte Redoubt",
+    "cs": "Mount Redoubt",
+    "es": "Monte Redoubt",
+    "hu": "Mount Redoubt",
+    "id": "Gunung Redoubt",
+    "pl": "Mount Redoubt",
+    "pt": "Monte Redoubt",
+    "sv": "Mount Redoubt"
+   }
+  },
+  "313040": {
+   "Q1189330": {
+    "de": "Mount Spurr",
+    "en": "Mount Spurr",
+    "es": "Monte Spurr",
+    "fr": "mont Spurr",
+    "nl": "Mount Spurr",
+    "pt": "Monte Spurr",
+    "cs": "Mount Spurr"
+   }
+  },
+  "315020": {
+   "Q185847": {
+    "cs": "Wrangell",
+    "de": "Mount Wrangell",
+    "en": "Mount Wrangell",
+    "es": "monte Wrangell",
+    "fr": "mont Wrangell",
+    "it": "Monte Wrangell",
+    "nl": "Mount Wrangell",
+    "pl": "Góra Wrangla",
+    "ro": "Muntele Wrangell",
+    "sv": "Mount Wrangell"
+   }
+  },
+  "321050": {
+   "Q4675": {
+    "en": "Mount St. Helens",
+    "cs": "Mount St. Helens",
+    "de": "Mount St. Helens",
+    "es": "Monte Santa Helena",
+    "fr": "mont Saint Helens",
+    "hu": "Mount Saint Helens",
+    "id": "Gunung St. Helens",
+    "it": "Monte Saint Helens",
+    "nl": "Mount Saint Helens",
+    "pt": "Monte Santa Helena",
+    "ro": "Mount Saint Helens",
+    "sv": "Mount Saint Helens",
+    "sw": "Mlima St Helens",
+    "uz": "Sent Helens togʻi",
+    "az": "Müqəddəs Helens dağı"
+   }
+  },
+  "323020": {
+   "Q8553599": {
+    "fr": "Medicine Lake",
+    "de": "Medicine Lake Volcano",
+    "en": "Medicine Lake Volcano",
+    "it": "Vulcano del lago Medicine",
+    "nl": "Medicine Lake Volcano"
+   }
+  },
+  "332000": {
+   "Q1133111": {
+    "cs": "Kama‘ehuakanaloa",
+    "de": "Kama‘ehuakanaloa",
+    "en": "Kama‘ehuakanaloa Seamount",
+    "es": "Kamaʻehuakanaloa",
+    "fr": "Kamaʻehuakanaloa",
+    "id": "Kama‘ehuakanaloa",
+    "it": "Kama‘ehuakanaloa",
+    "nl": "Kama‘ehuakanaloa",
+    "pl": "Kama‘ehuakanaloa",
+    "pt": "Kama‘ehuakanaloa",
+    "sv": "Kama‘ehuakanaloa"
+   }
+  },
+  "332010": {
+   "Q3025460": {
+    "en": "Devils Throat",
+    "fr": "Devils Throat"
+   },
+   "Q3300184": {
+    "en": "Maunaiki",
+    "fr": "Mauna Iki",
+    "nl": "Mauna Iki"
+   },
+   "Q3300188": {
+    "en": "Mauna Ulu",
+    "fr": "Mauna Ulu",
+    "nl": "Mauna Ulu"
+   },
+   "Q3411151": {
+    "en": "Puu Kamoamoa",
+    "fr": "Puʻu Kamoamoa",
+    "nl": "Puʻu Kamoamoa"
+   },
+   "Q1333175": {
+    "de": "Kīlauea Iki",
+    "en": "Kīlauea Iki",
+    "es": "Kilauea Iki",
+    "fr": "Kīlauea Iki",
+    "nl": "Kīlauea Iki"
+   },
+   "Q188698": {
+    "cs": "Kilauea",
+    "de": "Kīlauea",
+    "en": "Kīlauea",
+    "es": "Kīlauea",
+    "fr": "Kīlauea",
+    "hu": "Kilauea",
+    "id": "Kīlauea",
+    "it": "Kīlauea",
+    "nl": "Kīlauea",
+    "pl": "Kīlauea",
+    "pt": "Kilauea",
+    "pt-br": "Kilauea",
+    "ro": "Kīlauea",
+    "sv": "Kilauea",
+    "uz": "Kilauea vulqoni"
+   }
+  },
+  "332020": {
+   "Q159762": {
+    "en": "Mauna Loa",
+    "fr": "Mauna Loa",
+    "cs": "Mauna Loa",
+    "de": "Mauna Loa",
+    "es": "Mauna Loa",
+    "hu": "Mauna Loa",
+    "id": "Mauna Loa",
+    "it": "Mauna Loa",
+    "nl": "Mauna Loa",
+    "pl": "Mauna Loa",
+    "pt": "Mauna Loa",
+    "ro": "Mauna Loa",
+    "sv": "Mauna Loa",
+    "sw": "Mauna Loa"
+   }
+  },
+  "333010": {
+   "Q3516685": {
+    "en": "Teahitia",
+    "fr": "Teahitia",
+    "nl": "Teahitia"
+   }
+  },
+  "333020": {
+   "Q3322063": {
+    "en": "Rocard",
+    "fr": "mont Rocard",
+    "nl": "Mont Rocard"
+   }
+  },
+  "333030": {
+   "Q3325375": {
+    "en": "Moua Pihaa",
+    "fr": "Moua Pihaa",
+    "nl": "Moua Pihaa"
+   }
+  },
+  "333040": {
+   "Q1340711": {
+    "az": "Mehetia",
+    "cs": "Mehetia",
+    "de": "Mehetia",
+    "en": "Mehetia",
+    "es": "Mehetia",
+    "fr": "Mehetia",
+    "hu": "Mehetia",
+    "it": "Mehetia",
+    "nl": "Mehetia",
+    "pl": "Mehetia",
+    "pt": "Mehetia",
+    "sv": "Mehetia"
+   }
+  },
+  "333060": {
+   "Q3321925": {
+    "fr": "mont Macdonald",
+    "de": "Macdonald-Seamount",
+    "en": "Macdonald seamount",
+    "es": "Punto caliente Mc Donald",
+    "it": "Macdonald Seamount",
+    "nl": "Mont MacDonald",
+    "id": "Gunung laut Macdonald"
+   },
+   "Q23925938": {
+    "en": "Macdonald"
+   }
+  },
+  "341001": {
+   "Q1056117": {
+    "de": "Cerro del Pinacate",
+    "en": "Pinacate Peaks",
+    "es": "Sierra del Pinacate",
+    "nl": "Pinacate Peaks",
+    "sv": "Sierra El Pinacate",
+    "uz": "Pinakat cho‘qqilari"
+   }
+  },
+  "341020": {
+   "Q1018840": {
+    "cs": "Volcán Bárcena",
+    "de": "Bárcena",
+    "en": "Volcán Bárcena",
+    "es": "Volcán Bárcena",
+    "nl": "Volcán Bárcena",
+    "pl": "Bárcena",
+    "sv": "Volcán Bárcena",
+    "uz": "Barcena vulqoni"
+   }
+  },
+  "341021": {
+   "Q1945827": {
+    "de": "Monte Evermann",
+    "fr": "mont Evermann",
+    "nl": "Monte Evermann"
+   },
+   "Q1361324": {
+    "de": "Socorro",
+    "it": "Socorro",
+    "cs": "Socorro",
+    "en": "Socorro Island",
+    "es": "Isla Socorro",
+    "fr": "île Socorro",
+    "id": "Pulau Socorro",
+    "nl": "Isla Socorro",
+    "pt": "Ilha Socorro",
+    "sv": "Socorroön",
+    "pl": "Socorro"
+   }
+  },
+  "341040": {
+   "Q825347": {
+    "en": "Colima",
+    "de": "Colima",
+    "nl": "Colima",
+    "pl": "Colima",
+    "pt": "Colima",
+    "pt-br": "Colima",
+    "sv": "Colima",
+    "uz": "Kolima",
+    "cs": "Colima",
+    "hu": "Colima",
+    "es": "Volcán de Colima",
+    "fr": "Volcán de Colima",
+    "id": "Gunung Colima",
+    "it": "Volcán de Colima",
+    "sw": "Volcán de Fuego de Colima"
+   }
+  },
+  "341060": {
+   "Q231620": {
+    "cs": "Paricutín",
+    "de": "Paricutín",
+    "en": "Parícutin",
+    "es": "Paricutín",
+    "fr": "Paricutín",
+    "hu": "Parícutin",
+    "id": "Paricutín",
+    "it": "Parícutin",
+    "nl": "Paricutín",
+    "pl": "Paricutín",
+    "pt": "Paricutín",
+    "pt-br": "Paricutín",
+    "ro": "Paricutin",
+    "sv": "Paricutín",
+    "sw": "Parícutin",
+    "az": "Parícutin"
+   },
+   "Q6837962": {
+    "en": "Michoacán-Guanajuato volcanic field",
+    "es": "Campo volcánico Michoacán - Guanajuato",
+    "nl": "Michoacán-Guanajuato volcanic field",
+    "fr": "champ volcanique de Michoacán-Guanajuato"
+   }
+  },
+  "341090": {
+   "Q181157": {
+    "az": "Popokatepetl",
+    "cs": "Popocatépetl",
+    "de": "Popocatépetl",
+    "en": "Popocatépetl",
+    "es": "Popocatépetl",
+    "fr": "Popocatepetl",
+    "hu": "Popocatépetl",
+    "id": "Popocatépetl",
+    "it": "Popocatépetl",
+    "nl": "Popocatépetl",
+    "pl": "Popocatépetl",
+    "pt": "Popocatépetl",
+    "ro": "Popocatepetl",
+    "sv": "Popocatépetl",
+    "sw": "Popocatepetl",
+    "uz": "Popokatepetl"
+   }
+  },
+  "341110": {
+   "Q4407286": {
+    "en": "San Martín Tuxtla",
+    "es": "San Martín de Tuxtla",
+    "fr": "San Martín Tuxtla",
+    "nl": "San Martin Tuxtla",
+    "sv": "Volcán San Martín",
+    "sw": "Volcan San Martín Tuxtla"
+   }
+  },
+  "341120": {
+   "Q841189": {
+    "es": "Chichonal",
+    "cs": "El Chichón",
+    "de": "El Chichón",
+    "en": "El Chichón",
+    "fr": "El Chichón",
+    "hu": "Chichonal",
+    "id": "El Chichón",
+    "it": "El Chichón",
+    "nl": "El Chichón",
+    "pl": "El Chichón",
+    "pt": "El Chichón",
+    "ro": "El Chichón",
+    "sv": "Volcan El Chichonal"
+   }
+  },
+  "342030": {
+   "Q204657": {
+    "pl": "Santamaría",
+    "sv": "Volcán Santa María",
+    "en": "Santa María",
+    "fr": "Santa María",
+    "it": "Santa María",
+    "nl": "Santa María",
+    "pt": "Santa María",
+    "de": "Santa María",
+    "cs": "Santa María",
+    "hu": "Santa María",
+    "es": "Volcán Santa María",
+    "id": "Santa María"
+   }
+  },
+  "342080": {
+   "Q338192": {
+    "en": "Acatenango",
+    "fr": "Acatenango",
+    "it": "Acatenango",
+    "nl": "Acatenango",
+    "pl": "Acatenango",
+    "pt": "Acatenango",
+    "sv": "Acatenango",
+    "de": "Acatenango",
+    "hu": "Acatenango",
+    "cs": "Acatenango",
+    "es": "Volcán Acatenango",
+    "ha": "Acatenango"
+   }
+  },
+  "342090": {
+   "Q859376": {
+    "es": "Volcán de Fuego",
+    "cs": "Fuego",
+    "hu": "Fuego",
+    "en": "Volcán de Fuego",
+    "fr": "Volcán de Fuego",
+    "sv": "Volcán de Fuego",
+    "az": "Fueqo vulkanı",
+    "de": "Volcán de Fuego",
+    "id": "Gunung Fuego",
+    "it": "Volcán de Fuego",
+    "nl": "Volcán de Fuego",
+    "pl": "Volcán de Fuego",
+    "pt": "Vulcão de Fogo",
+    "ro": "Vulcanul Fuego"
+   }
+  },
+  "342110": {
+   "Q753924": {
+    "en": "Pacaya",
+    "cs": "Pacaya",
+    "de": "Pacaya",
+    "es": "Volcán de Pacaya",
+    "fr": "Pacaya",
+    "hu": "Pacaya",
+    "id": "Gunung Pacaya",
+    "nl": "Pacaya",
+    "pl": "Pacaya",
+    "pt": "Pacaya",
+    "sv": "Pacaya",
+    "az": "Pakaya vulkanı"
+   }
+  },
+  "343020": {
+   "Q1049338": {
+    "de": "Santa Ana",
+    "fr": "Santa Ana",
+    "pl": "Santa Ana",
+    "en": "Santa Ana Volcano",
+    "es": "Volcán de Santa Ana",
+    "id": "Gunung berapi Santa Ana",
+    "nl": "Santa Anavulkaan",
+    "pt": "Ilamatepec"
+   }
+  },
+  "343030": {
+   "Q1049619": {
+    "cs": "Izalco",
+    "de": "Izalco",
+    "en": "Izalco",
+    "es": "Volcán de Izalco",
+    "fr": "Izalco",
+    "id": "Izalco",
+    "nl": "Izalco",
+    "pl": "Izalco",
+    "pt": "Izalco",
+    "uz": "Isalko vulqoni"
+   }
+  },
+  "343050": {
+   "Q2577068": {
+    "fr": "San Salvador",
+    "nl": "San Salvador",
+    "pl": "San Salvador",
+    "cs": "San Salvador",
+    "de": "Vulkan San Salvador",
+    "en": "San Salvador Volcano",
+    "es": "Volcán de San Salvador"
+   }
+  },
+  "343100": {
+   "Q1062664": {
+    "en": "San Miguel",
+    "fr": "San Miguel",
+    "nl": "San Miguel",
+    "it": "San Miguel",
+    "pl": "San Miguel",
+    "de": "Chaparrastique",
+    "es": "Volcán de San Miguel",
+    "pt": "Chaparrastique"
+   }
+  },
+  "344020": {
+   "Q607196": {
+    "nl": "San Cristóbal",
+    "sv": "San Cristóbal",
+    "hu": "San Cristóbal",
+    "pl": "San Cristóbal",
+    "it": "Monte San Cristóbal",
+    "es": "Volcán San Cristóbal",
+    "fr": "Volcán San Cristóbal",
+    "de": "Volcán San Cristóbal",
+    "en": "Volcán San Cristóbal",
+    "az": "Volcán San Cristóbal",
+    "cs": "Volcán San Cristóbal",
+    "ha": "Volcán San Cristóbal",
+    "id": "Volcán San Cristóbal",
+    "pt": "Volcán San Cristóbal",
+    "pt-br": "Volcán San Cristóbal",
+    "ro": "Volcán San Cristóbal",
+    "sw": "Volcán San Cristóbal",
+    "uz": "Volcán San Cristóbal",
+    "yo": "Volcán San Cristóbal"
+   },
+   "Q2964415": {
+    "ha": "Chonco",
+    "hu": "Chonco",
+    "id": "Chonco",
+    "it": "Chonco",
+    "pl": "Chonco",
+    "pt": "Chonco",
+    "pt-br": "Chonco",
+    "ro": "Chonco",
+    "sw": "Chonco",
+    "de": "Chonco",
+    "en": "Chonco",
+    "es": "Chonco",
+    "fr": "Chonco",
+    "nl": "Chonco",
+    "sv": "Volcán Chonco",
+    "az": "Chonco",
+    "cs": "Chonco",
+    "uz": "Chonco",
+    "yo": "Chonco"
+   },
+   "Q3327029": {
+    "fr": "Cerro Moyotepe",
+    "sv": "Cerro Moyotepe",
+    "nl": "Cerro Moyotepe",
+    "de": "Cerro Moyotepe",
+    "en": "Cerro Moyotepe",
+    "es": "Cerro Moyotepe"
+   }
+  },
+  "344040": {
+   "Q1345487": {
+    "cs": "Telica",
+    "de": "Telica",
+    "en": "Telica",
+    "es": "Telica",
+    "fr": "Telica",
+    "id": "Gunung Telica",
+    "nl": "Telica",
+    "sv": "Volcán Telica",
+    "it": "Telica",
+    "pl": "Telica",
+    "pt": "Telica",
+    "pt-br": "Telica",
+    "ro": "Telica",
+    "sw": "Telica",
+    "az": "Telica",
+    "ha": "Telica",
+    "hu": "Telica",
+    "uz": "Telica",
+    "yo": "Telica"
+   },
+   "Q56305637": {
+    "de": "Volcán Santa Clara",
+    "en": "Volcán Santa Clara",
+    "es": "Volcán Santa Clara",
+    "fr": "Volcán Santa Clara",
+    "sv": "Volcán Santa Clara",
+    "nl": "Volcán Santa Clara",
+    "az": "Volcán Santa Clara",
+    "cs": "Volcán Santa Clara",
+    "ha": "Volcán Santa Clara",
+    "hu": "Volcán Santa Clara",
+    "id": "Volcán Santa Clara",
+    "it": "Volcán Santa Clara",
+    "pl": "Volcán Santa Clara",
+    "pt": "Volcán Santa Clara",
+    "pt-br": "Volcán Santa Clara",
+    "ro": "Volcán Santa Clara",
+    "sw": "Volcán Santa Clara",
+    "uz": "Volcán Santa Clara",
+    "yo": "Volcán Santa Clara"
+   }
+  },
+  "344070": {
+   "Q607078": {
+    "sw": "Volcán Cerro Negro",
+    "uz": "Volcán Cerro Negro",
+    "yo": "Volcán Cerro Negro",
+    "nl": "Cerro Negro",
+    "it": "Cerro Negro",
+    "pt": "Cerro Negro",
+    "de": "Volcán Cerro Negro",
+    "en": "Volcán Cerro Negro",
+    "es": "Volcán Cerro Negro",
+    "fr": "Volcan Cerro Negro",
+    "sv": "Volcán Cerro Negro",
+    "az": "Volcán Cerro Negro",
+    "cs": "Volcán Cerro Negro",
+    "ha": "Volcán Cerro Negro",
+    "hu": "Volcán Cerro Negro",
+    "id": "Volcán Cerro Negro",
+    "pl": "Volcán Cerro Negro",
+    "pt-br": "Volcán Cerro Negro",
+    "ro": "Volcán Cerro Negro"
+   }
+  },
+  "344090": {
+   "Q575891": {
+    "es": "Volcán Momotombo",
+    "az": "Momotombo",
+    "cs": "Momotombo",
+    "de": "Momotombo",
+    "en": "Momotombo",
+    "fr": "Momotombo",
+    "hu": "Momotombo",
+    "it": "Momotombo",
+    "nl": "Momotombo",
+    "pl": "Momotombo",
+    "sv": "Momotombo",
+    "ha": "Momotombo",
+    "id": "Momotombo",
+    "pt": "Momotombo",
+    "pt-br": "Momotombo",
+    "ro": "Momotombo",
+    "sw": "Momotombo",
+    "uz": "Momotombo",
+    "yo": "Momotombo"
+   }
+  },
+  "344100": {
+   "Q613424": {
+    "ha": "Volcán Masaya",
+    "hu": "Volcán Masaya",
+    "pl": "Volcán Masaya",
+    "pt": "Volcán Masaya",
+    "pt-br": "Volcán Masaya",
+    "ro": "Volcán Masaya",
+    "sw": "Volcán Masaya",
+    "uz": "Volcán Masaya",
+    "yo": "Volcán Masaya",
+    "en": "Volcán Masaya",
+    "es": "Volcán Masaya",
+    "id": "Kaldera Masaya",
+    "it": "Vulcano Masaya",
+    "sv": "Volcán Masaya",
+    "de": "Volcán Masaya",
+    "fr": "Volcán Masaya",
+    "cs": "Volcán Masaya",
+    "nl": "Volcán Masaya",
+    "az": "Volcán Masaya"
+   }
+  },
+  "344120": {
+   "Q1067452": {
+    "ha": "Concepción",
+    "id": "Concepción",
+    "pt-br": "Concepción",
+    "sw": "Concepción",
+    "yo": "Concepción",
+    "az": "Concepción",
+    "uz": "Concepción",
+    "en": "Concepción",
+    "de": "Concepción",
+    "es": "Concepción",
+    "fr": "Concepción",
+    "nl": "Concepción",
+    "pt": "Concepción",
+    "cs": "Concepción",
+    "hu": "Concepción",
+    "it": "Concepción",
+    "pl": "Concepción",
+    "sv": "Concepción",
+    "ro": "Concepción"
+   }
+  },
+  "345020": {
+   "Q1122340": {
+    "cs": "Rincón de la Vieja",
+    "de": "Rincón de la Vieja",
+    "en": "Rincón de la Vieja Volcano",
+    "es": "Volcán Rincón de la Vieja",
+    "fr": "Rincón de la Vieja",
+    "nl": "Rincón de la Vieja Volcano",
+    "pl": "Rincón de la Vieja",
+    "pt": "Vulcão Rincón de la Vieja",
+    "sv": "Volcán Rincón de la Vieja"
+   }
+  },
+  "345030": {
+   "Q1733093": {
+    "fr": "Miravalles",
+    "de": "Miravalles",
+    "en": "Miravalles Volcano",
+    "es": "Volcán Miravalles",
+    "nl": "Miravalles Volcano",
+    "pl": "Miravalles",
+    "pt": "Vulcão Miravalles",
+    "sv": "Volcán Miravalles",
+    "it": "Miravalles",
+    "ro": "Miravalles"
+   }
+  },
+  "345033": {
+   "Q641588": {
+    "nl": "Arenal",
+    "sv": "Arenal",
+    "fr": "Arenal",
+    "de": "Arenal",
+    "cs": "Arenal",
+    "pl": "Arenal",
+    "en": "Arenal Volcano",
+    "es": "Volcán Arenal",
+    "id": "Gunung Api Arenal",
+    "it": "Vulcano Arenal",
+    "pt": "Vulcão Arenal",
+    "sw": "Volcán Arenal"
+   }
+  },
+  "345040": {
+   "Q1969482": {
+    "cs": "Poás",
+    "de": "Poás",
+    "en": "Poás Volcano",
+    "es": "Volcán Poás",
+    "fr": "Poás",
+    "hu": "Poás",
+    "it": "Poás",
+    "nl": "Poás",
+    "pl": "Poás",
+    "pt": "Vulcão Poás",
+    "sv": "Poás"
+   }
+  },
+  "345060": {
+   "Q1672472": {
+    "es": "Irazú",
+    "cs": "Irazú",
+    "de": "Irazú",
+    "en": "Irazú Volcano",
+    "fr": "Irazú",
+    "id": "Gunung berapi Irazú",
+    "it": "Irazú",
+    "nl": "Irazú",
+    "pl": "Irazú",
+    "pt": "Vulcão Irazú",
+    "sv": "Irazú",
+    "sw": "Volcán Irazú"
+   }
+  },
+  "345070": {
+   "Q546876": {
+    "de": "Turrialba",
+    "en": "Turrialba",
+    "fr": "Turrialba",
+    "pl": "Turrialba",
+    "it": "Turrialba",
+    "sv": "Turrialba",
+    "cs": "Turrialba",
+    "es": "Volcán Turrialba",
+    "nl": "Turrialba Volcano",
+    "pt": "Vulcão Turrialba"
+   }
+  },
+  "351020": {
+   "Q233351": {
+    "cs": "Nevado del Ruiz",
+    "de": "Nevado del Ruiz",
+    "en": "Nevado del Ruiz",
+    "es": "Nevado del Ruiz",
+    "fr": "Nevado del Ruiz",
+    "hu": "Nevado del Ruiz",
+    "id": "Nevado del Ruiz",
+    "it": "Nevado del Ruiz",
+    "nl": "Nevado del Ruiz",
+    "pl": "Nevado del Ruiz",
+    "pt": "Nevado del Ruiz",
+    "ro": "Nevado del Ruiz",
+    "sv": "Nevado del Ruiz",
+    "sw": "Nevado del Ruiz"
+   }
+  },
+  "351030": {
+   "Q144327": {
+    "cs": "Nevado del Tolima",
+    "de": "Nevado del Tolima",
+    "en": "Nevado del Tolima",
+    "es": "Nevado del Tolima",
+    "fr": "Nevado del Tolima",
+    "it": "Nevado del Tolima",
+    "nl": "Nevado del Tolima",
+    "pl": "Nevado del Tolima",
+    "pt": "Nevado del Tolima",
+    "sv": "Nevado del Tolima",
+    "sw": "Nevado del Tolima"
+   }
+  },
+  "351050": {
+   "Q648551": {
+    "sv": "Nevado del Huila",
+    "sw": "Nevado del Huila",
+    "cs": "Nevado del Huila",
+    "de": "Nevado del Huila",
+    "en": "Nevado del Huila",
+    "es": "Nevado del Huila",
+    "fr": "Nevado del Huila",
+    "id": "Nevado del Huila",
+    "it": "Nevado del Huila",
+    "nl": "Nevado del Huila",
+    "pl": "Nevado del Huila",
+    "pt": "Nevado del Huila",
+    "ro": "Nevado del Huila"
+   }
+  },
+  "351060": {
+   "Q1330927": {
+    "de": "Puracé",
+    "en": "Puracé",
+    "fr": "Puracé",
+    "nl": "Puracé",
+    "cs": "Puracé",
+    "es": "Volcán Puracé",
+    "pl": "Puracé",
+    "sv": "Puracé",
+    "sw": "Purace"
+   }
+  },
+  "351080": {
+   "Q235062": {
+    "en": "Galeras",
+    "nl": "Galeras",
+    "cs": "Galeras",
+    "de": "Galeras",
+    "es": "Volcán Galeras",
+    "fr": "Galeras",
+    "hu": "Galeras",
+    "id": "Galeras",
+    "it": "Galeras",
+    "pl": "Galeras",
+    "pt": "Galeras",
+    "sv": "Galeras",
+    "sw": "Galeras"
+   }
+  },
+  "351100": {
+   "Q2019666": {
+    "cs": "Cumbal",
+    "en": "Cumbal",
+    "es": "nevado del cumbal",
+    "fr": "Cumbal",
+    "it": "Cumbal",
+    "nl": "Cumbal",
+    "pl": "Cumbal",
+    "sv": "Cumbal",
+    "sw": "Nevado Cumbal"
+   }
+  },
+  "352010": {
+   "Q248770": {
+    "cs": "Reventador",
+    "de": "Reventador",
+    "en": "Reventador",
+    "es": "Reventador",
+    "fr": "Reventador",
+    "hu": "Reventador",
+    "it": "Reventador",
+    "nl": "El Reventador",
+    "pl": "Reventador",
+    "pt": "Reventador",
+    "sw": "Reventador"
+   }
+  },
+  "352020": {
+   "Q742216": {
+    "cs": "Pichincha",
+    "nl": "Pichincha",
+    "de": "Pichincha",
+    "sv": "Pichincha",
+    "fr": "Guagua Pichincha",
+    "it": "Pichincha",
+    "pl": "Pichincha",
+    "en": "Pichincha Volcano",
+    "es": "Volcán Pichincha",
+    "hu": "Pichincha",
+    "id": "Pichincha",
+    "pt": "Vulcão Pichincha",
+    "sw": "Pichincha"
+   }
+  },
+  "352040": {
+   "Q3125067": {
+    "es": "Sumaco",
+    "en": "Sumaco",
+    "de": "Sumaco",
+    "fr": "Sumaco",
+    "it": "Sumaco",
+    "nl": "Sumaco",
+    "pl": "Sumaco",
+    "sv": "Sumaco",
+    "sw": "Sumaco"
+   }
+  },
+  "352050": {
+   "Q181476": {
+    "pt": "Vulcão Cotopaxi",
+    "ro": "Cotopaxi",
+    "sw": "Cotopaxi",
+    "uz": "Kotopaxi",
+    "en": "Cotopaxi",
+    "fr": "Cotopaxi",
+    "it": "Cotopaxi",
+    "nl": "Cotopaxi",
+    "sv": "Cotopaxi",
+    "pl": "Cotopaxi",
+    "cs": "Cotopaxi",
+    "de": "Cotopaxi",
+    "es": "Volcán Cotopaxi",
+    "hu": "Cotopaxi",
+    "id": "Gunung Cotopaxi"
+   }
+  },
+  "352080": {
+   "Q207421": {
+    "de": "Tungurahua",
+    "en": "Tungurahua",
+    "az": "Tunquraua",
+    "cs": "Tungurahua",
+    "es": "Volcán Tungurahua",
+    "fr": "Tungurahua",
+    "hu": "Tungurahua",
+    "id": "Gunung Tungurahua",
+    "it": "Tungurahua",
+    "nl": "Tungurahua",
+    "pl": "Tungurahua",
+    "pt": "Vulcão Tungurahua",
+    "sv": "Tungurahua",
+    "sw": "Tungurahua"
+   }
+  },
+  "352090": {
+   "Q14052": {
+    "de": "Sangay",
+    "cs": "Sangay",
+    "en": "Sangay",
+    "es": "Volcán Sangay",
+    "fr": "Sangay",
+    "hu": "Sangay",
+    "id": "Gunung Sangay",
+    "it": "Sangay",
+    "nl": "Sangay",
+    "pl": "Sangay",
+    "pt": "Vulcão Sangay",
+    "pt-br": "Sangay",
+    "sv": "Sangay",
+    "sw": "Sangay",
+    "az": "Sanqay vulkanı"
+   }
+  },
+  "353010": {
+   "Q1190110": {
+    "es": "La Cumbre",
+    "de": "La Cumbre",
+    "fr": "La Cumbre",
+    "en": "Las Cumbres",
+    "nl": "La Cumbre",
+    "cs": "La Cumbre",
+    "pl": "La Cumbre"
+   }
+  },
+  "353020": {
+   "Q1376373": {
+    "de": "Wolf",
+    "fr": "Wolf",
+    "cs": "Wolf",
+    "pl": "Wolf",
+    "en": "Volcán Wolf",
+    "es": "Volcán Wolf",
+    "hu": "Wolf-vulkán",
+    "id": "Gunung Berapi Wolf",
+    "nl": "Volcán Wolf",
+    "pt": "Wolf",
+    "sv": "Wolfvulkanen"
+   }
+  },
+  "353040": {
+   "Q1424979": {
+    "cs": "Alcedo",
+    "de": "Alcedo",
+    "fr": "Alcedo",
+    "nl": "Alcedo",
+    "pl": "Alcedo",
+    "en": "Alcedo Volcano",
+    "es": "Volcán Alcedo",
+    "sv": "Volcán Alcedo"
+   }
+  },
+  "353050": {
+   "Q1189579": {
+    "cs": "Sierra Negra",
+    "de": "Sierra Negra",
+    "en": "Sierra Negra",
+    "es": "Sierra Negra",
+    "fr": "sierra Negra",
+    "hu": "Sierra Negra",
+    "id": "Sierra Negra",
+    "it": "Sierra Negra",
+    "nl": "Sierra Negra",
+    "pl": "Sierra Negra",
+    "pt": "Sierra Negra",
+    "ro": "Sierra Negra",
+    "sv": "Sierra Negra",
+    "yo": "Sierra Negra"
+   }
+  },
+  "353060": {
+   "Q1055779": {
+    "cs": "Cerro Azul",
+    "de": "Cerro Azul",
+    "en": "Cerro Azul",
+    "es": "Cerro Azul",
+    "fr": "Cerro Azul",
+    "nl": "Cerro Azul",
+    "pl": "Cerro Azul",
+    "sv": "Cerro Azul"
+   }
+  },
+  "353070": {
+   "Q1064098": {
+    "cs": "Pinta",
+    "de": "Pinta",
+    "en": "Pinta Island",
+    "es": "Isla Pinta",
+    "fr": "île Pinta",
+    "nl": "Pinta",
+    "pl": "Pinta",
+    "pt": "Ilha de Pinta",
+    "sv": "Isla Pinta"
+   }
+  },
+  "353080": {
+   "Q1147502": {
+    "cs": "Marchena",
+    "de": "Marchena",
+    "en": "Marchena Island",
+    "es": "Isla Marchena",
+    "fr": "île Marchena",
+    "nl": "Marchena",
+    "pl": "Marchena",
+    "pt": "Ilha de Marchena",
+    "sv": "Isla Marchena"
+   }
+  },
+  "353090": {
+   "Q408217": {
+    "de": "San Salvador",
+    "nl": "San Salvador",
+    "cs": "Santiago",
+    "en": "Santiago Island",
+    "pl": "Santiago",
+    "pt": "Ilha de Santiago",
+    "es": "Isla Santiago",
+    "fr": "île Santiago",
+    "sv": "Isla San Salvador",
+    "id": "Pulau Santiago"
+   }
+  },
+  "354004": {
+   "Q489647": {
+    "cs": "Valle de los Volcanes",
+    "pl": "Valle de los Volcanes",
+    "de": "Andahua-Orcopampa",
+    "en": "Andagua volcanic field",
+    "es": "Andahua-Orcopampa",
+    "nl": "Andagua volcanic field"
+   }
+  },
+  "354006": {
+   "Q337974": {
+    "cs": "Sabancaya",
+    "de": "Sabancaya",
+    "en": "Sabancaya",
+    "es": "Sabancaya",
+    "fr": "Sabancaya",
+    "it": "Sabancaya",
+    "nl": "Sabancaya",
+    "pl": "Sabancaya"
+   },
+   "Q474428": {
+    "cs": "Ampato",
+    "de": "Ampato",
+    "en": "Ampato",
+    "es": "Ampato",
+    "fr": "Ampato",
+    "it": "Ampato",
+    "nl": "Ampato",
+    "pl": "Ampato",
+    "pt": "Ampato"
+   }
+  },
+  "354010": {
+   "Q572865": {
+    "fr": "Misti",
+    "en": "Misti",
+    "de": "Misti",
+    "es": "Misti",
+    "id": "Misti",
+    "nl": "Misti",
+    "pt": "Misti",
+    "sv": "Misti",
+    "cs": "El Misti",
+    "hu": "Misti",
+    "it": "El Misti",
+    "pl": "El Misti"
+   }
+  },
+  "354020": {
+   "Q1075162": {
+    "cs": "Ubinas",
+    "de": "Ubinas",
+    "en": "Ubinas",
+    "es": "Ubinas",
+    "fr": "Ubinas",
+    "hu": "Ubinas",
+    "nl": "Ubinas",
+    "pl": "Ubinas",
+    "pt": "ubinas"
+   }
+  },
+  "354040": {
+   "Q1427739": {
+    "cs": "Tutupaca",
+    "de": "Tutupaca",
+    "en": "Tutupaca",
+    "es": "Tutupaca",
+    "fr": "Tutupaca",
+    "hu": "Tutupaca",
+    "it": "Tutupaca",
+    "nl": "Tutupaca",
+    "pl": "Tutupaca",
+    "pt": "Tutupaca"
+   }
+  },
+  "355020": {
+   "Q252081": {
+    "cs": "Guallatiri",
+    "de": "Guallatiri",
+    "en": "Guallatiri, Chile",
+    "es": "Volcán Guallatire",
+    "fr": "Guallatiri",
+    "id": "Guallatiri",
+    "it": "Guallatiri",
+    "nl": "Gualatiro",
+    "pl": "Guallatiri",
+    "pt": "Guallatiri",
+    "pt-br": "Guallatiri",
+    "sv": "Guallatiri"
+   }
+  },
+  "355030": {
+   "Q3155409": {
+    "cs": "Isluga",
+    "de": "Isluga",
+    "en": "Isluga",
+    "es": "Isluga",
+    "fr": "Isluga",
+    "nl": "Isluga",
+    "sv": "Volcán Isluga"
+   }
+  },
+  "355100": {
+   "Q2827325": {
+    "en": "Aguas Calientes",
+    "es": "Aguas Calientes",
+    "nl": "Aguas Calientes",
+    "de": "Aguas Calientes",
+    "fr": "Aguas Calientes"
+   },
+   "Q48783": {
+    "en": "Lascar",
+    "nl": "Lascar",
+    "cs": "Láscar",
+    "de": "Láscar",
+    "es": "Volcán Láscar",
+    "fr": "Láscar",
+    "pl": "Láscar",
+    "pt": "Vulcão Lascar",
+    "sv": "Volcán Lascar"
+   }
+  },
+  "355107": {
+   "Q3116451": {
+    "en": "Pular",
+    "pt": "Pular",
+    "cs": "Pular",
+    "de": "Pular",
+    "es": "Volcán Pular",
+    "fr": "Pular",
+    "nl": "Pular",
+    "sv": "Pular"
+   }
+  },
+  "355160": {
+   "Q312862": {
+    "cs": "Aracar",
+    "de": "Aracar",
+    "en": "Aracar",
+    "es": "Volcán Aracar",
+    "fr": "Aracar",
+    "nl": "Aracar",
+    "pl": "Aracar",
+    "sv": "Cerro Aracar",
+    "id": "Aracar"
+   }
+  },
+  "357030": {
+   "Q3116456": {
+    "it": "Tinguiririca",
+    "cs": "Tinguiririca",
+    "de": "Tinguiririca",
+    "en": "Tinguiririca Volcano",
+    "es": "Volcán Tinguiririca",
+    "fr": "Tinguiririca",
+    "nl": "Tinguiririca Volcano",
+    "pl": "Tinguiririca",
+    "pt": "Vulcão Tinguiririca",
+    "sv": "Volcán Tinguiririca"
+   }
+  },
+  "357050": {
+   "Q1200515": {
+    "cs": "Descabezado Grande",
+    "de": "Descabezado Grande",
+    "en": "Descabezado Grande",
+    "es": "Volcán Descabezado Grande",
+    "fr": "Descabezado Grande",
+    "hu": "Descabezado Grande",
+    "nl": "Descabezado Grande",
+    "pl": "Descabezado Grande",
+    "pt": "Descabezado Grande",
+    "sv": "Volcán Descabezado Grande"
+   }
+  },
+  "357060": {
+   "Q1055787": {
+    "nl": "Cerro Azul-Quizapu",
+    "pl": "Cerro Azul",
+    "pt": "Cerro Azul-Quizapu",
+    "sv": "Cerro Azul",
+    "cs": "Cerro Azul",
+    "de": "Cerro Azul",
+    "en": "Cerro Azul",
+    "es": "Volcán Quizapú",
+    "fr": "Cerro Azul",
+    "hu": "Cerro azul"
+   }
+  },
+  "357070": {
+   "Q2439886": {
+    "cs": "Nevados de Chillán",
+    "en": "Nevados de Chillán",
+    "es": "Nevados de Chillán",
+    "fr": "Nevados de Chillán",
+    "it": "Nevados de Chillán",
+    "nl": "Nevados de Chillán",
+    "sv": "Nevados de Chillán"
+   }
+  },
+  "357091": {
+   "Q2934098": {
+    "sv": "Volcán Callaquén",
+    "de": "Callaqui",
+    "en": "Callaqui",
+    "es": "Volcán Callaqui",
+    "fr": "Callaqui",
+    "it": "Vulcano Callaqui",
+    "nl": "Callaqui",
+    "ha": "Callaqui"
+   }
+  },
+  "357100": {
+   "Q202629": {
+    "cs": "Lonquimay",
+    "de": "Lonquimay",
+    "en": "Lonquimay",
+    "fr": "Lonquimay",
+    "nl": "Lonquimay",
+    "pl": "Lonquimay",
+    "pt": "Lonquimay",
+    "es": "Volcán Lonquimay",
+    "sv": "Volcán Lonquimay"
+   }
+  },
+  "357110": {
+   "Q164121": {
+    "cs": "Llaima",
+    "de": "Llaima",
+    "en": "Llaima",
+    "es": "Volcán Llaima",
+    "fr": "Llaima",
+    "it": "Llaima",
+    "nl": "Llaima",
+    "pl": "Llaima",
+    "pt": "Llaima",
+    "sv": "Volcán Llaima"
+   }
+  },
+  "357120": {
+   "Q1048225": {
+    "cs": "Villarrica",
+    "de": "Villarrica",
+    "es": "Volcán Villarrica",
+    "fr": "Villarrica",
+    "nl": "Villarrica",
+    "pl": "Villarrica",
+    "pt": "Villarrica",
+    "sv": "Volcán Villarrica",
+    "sw": "Villarrica",
+    "en": "Villarrica",
+    "it": "Villarrica",
+    "id": "Villarrica",
+    "ha": "Villarrica"
+   }
+  },
+  "357130": {
+   "Q3132346": {
+    "de": "Mocho-Choshuenco",
+    "en": "Mocho-Choshuenco",
+    "es": "Volcán Mocho-Choshuenco",
+    "fr": "Mocho-Choshuenco",
+    "nl": "Mocho-Choshuenco",
+    "sv": "Volcán Choshuenco"
+   }
+  },
+  "357140": {
+   "Q2940365": {
+    "en": "Carrán-Los Venados",
+    "es": "Carrán-Los Venados",
+    "fr": "Carrán-Los Venados",
+    "hu": "Carrán-Los Venados",
+    "nl": "Carrán-Los Venados"
+   }
+  },
+  "357150": {
+   "Q2997207": {
+    "cs": "Cordón Caulle",
+    "en": "Cordón Caulle",
+    "fr": "Cordón Caulle",
+    "nl": "Cordón Caulle"
+   },
+   "Q577700": {
+    "de": "Puyehue",
+    "fr": "Puyehue",
+    "it": "Puyehue",
+    "nl": "Puyehue",
+    "ro": "Puyehue",
+    "sv": "Puyehue",
+    "cs": "Puyehue",
+    "en": "Puyehue-Cordón Caulle",
+    "es": "Volcán Puyehue",
+    "pt": "Vulcão Puyehue"
+   }
+  },
+  "357160": {
+   "Q1139840": {
+    "en": "Puntiagudo-Cordón Cenizos",
+    "es": "Volcán Puntiagudo",
+    "fr": "Puntiagudo",
+    "nl": "Puntiagudo"
+   },
+   "Q2997203": {
+    "fr": "Cordón Cenizos",
+    "nl": "Cordón Cenizos"
+   }
+  },
+  "358020": {
+   "Q1026302": {
+    "cs": "Calbuco",
+    "en": "Calbuco",
+    "es": "Volcán Calbuco",
+    "fr": "Calbuco",
+    "hu": "Calbuco",
+    "it": "Calbuco",
+    "nl": "Calbuco",
+    "pl": "Calbuco",
+    "sv": "Calbuco",
+    "de": "Calbuco"
+   }
+  },
+  "358030": {
+   "Q3066185": {
+    "es": "Huequi",
+    "en": "Volcán Huequi",
+    "fr": "Huequi",
+    "nl": "Huequi",
+    "sv": "Huequi"
+   }
+  },
+  "358040": {
+   "Q2553917": {
+    "cs": "Michinmávida",
+    "de": "Michinmahuida",
+    "en": "Michinmahuida",
+    "es": "Volcán Michinmahuida",
+    "fr": "Michinmahuida",
+    "it": "Minchinmavida",
+    "nl": "Michinmahuida",
+    "pl": "Michinmahuida",
+    "pt": "Michimahuida",
+    "sv": "Volcán Michinmahuida"
+   }
+  },
+  "358041": {
+   "Q152380": {
+    "sv": "Chaitén",
+    "id": "Chaitén",
+    "cs": "Chaitén",
+    "de": "Chaitén",
+    "en": "Chaitén",
+    "es": "Volcán Chaitén",
+    "fr": "Chaitén",
+    "it": "Chaitén",
+    "nl": "Chaitén",
+    "pl": "Chaitén",
+    "pt": "Chaitén"
+   }
+  },
+  "358057": {
+   "Q1055899": {
+    "cs": "Cerro Hudson",
+    "de": "Cerro Hudson",
+    "en": "Mount Hudson",
+    "es": "Volcán Hudson",
+    "fr": "mont Hudson",
+    "it": "Monte Hudson",
+    "pl": "Volcan Hudson",
+    "pt": "Monte Hudson",
+    "sv": "Cerro Hudson",
+    "nl": "Monte Hudson"
+   }
+  },
+  "358060": {
+   "Q3044652": {
+    "en": "Lautaro",
+    "de": "Lautaro",
+    "fr": "Lautaro",
+    "nl": "Lautaro",
+    "pt": "Lautaro",
+    "cs": "Lautaro",
+    "es": "Volcán Lautaro",
+    "it": "Monte Lautaro"
+   }
+  },
+  "358063": {
+   "Q548229": {
+    "fr": "Reclus",
+    "nl": "Reclus",
+    "de": "Reclus",
+    "en": "Reclus",
+    "es": "Volcán Reclus"
+   }
+  },
+  "358070": {
+   "Q2269026": {
+    "en": "Monte Burney",
+    "nl": "Monte Burney",
+    "de": "Monte Burney",
+    "es": "Monte Burney",
+    "fr": "Monte Burney",
+    "it": "Monte Burney",
+    "pt": "Monte Burney",
+    "sv": "Monte Burney"
+   }
+  },
+  "360060": {
+   "Q1149310": {
+    "de": "Soufrière",
+    "en": "Soufrière",
+    "sv": "Soufrière",
+    "cs": "Soufrière",
+    "es": "La Soufrière",
+    "fr": "La Soufrière",
+    "it": "La Grande Soufrière",
+    "nl": "La Grande Soufrière",
+    "pl": "Soufrière",
+    "pt": "La Grande Soufrière",
+    "sw": "La Grande Soufrière"
+   },
+   "Q2974420": {
+    "en": "Citerne",
+    "nl": "La Citerne",
+    "sv": "La Citerne",
+    "fr": "Citerne"
+   },
+   "Q24875161": {
+    "cs": "Grande Découverte",
+    "de": "Grande Découverte",
+    "en": "Grande Découverte",
+    "es": "Grande Découverte",
+    "fr": "Grande Découverte",
+    "hu": "Grande Découverte",
+    "id": "Grande Découverte",
+    "it": "Grande Découverte",
+    "nl": "Grande Découverte",
+    "pl": "Grande Découverte",
+    "pt": "Grande Découverte",
+    "pt-br": "Grande Découverte",
+    "ro": "Grande Découverte",
+    "sv": "Grande Découverte (berg i Guadeloupe)",
+    "sw": "Grande Découverte"
+   },
+   "Q31181899": {
+    "en": "L'Échelle",
+    "fr": "L'Échelle",
+    "nl": "L'Échelle"
+   }
+  },
+  "360101": {
+   "Q1535776": {
+    "cs": "Morne Watt",
+    "de": "Morne Watt",
+    "en": "Morne Watt",
+    "es": "Morne Watt",
+    "fr": "Morne Watt",
+    "nl": "Morne Watt",
+    "sv": "Watt Mountain"
+   }
+  },
+  "360120": {
+   "Q76309": {
+    "fr": "montagne Pelée",
+    "sv": "Montagne Pelée",
+    "az": "Montan-Pele",
+    "cs": "Mont Pelée",
+    "de": "Montagne Pelée",
+    "en": "Mount Pelée",
+    "es": "Monte Pelée",
+    "hu": "Mont Pelée",
+    "id": "Gunung Mont Pelee",
+    "it": "La Pelée",
+    "nl": "Mont Pelée",
+    "pl": "Montagne Pelée",
+    "pt": "Monte Pelée",
+    "ro": "Muntele Pelée"
+   }
+  },
+  "360150": {
+   "Q26544": {
+    "fr": "la Soufrière",
+    "pl": "Soufrière",
+    "en": "La Soufrière",
+    "hu": "La Soufrière",
+    "id": "La Soufrière",
+    "it": "La Soufrière",
+    "pt": "La Soufrière",
+    "pt-br": "La Soufrière",
+    "de": "Soufrière",
+    "nl": "Soufrière",
+    "sv": "Soufrière",
+    "cs": "Soufrière",
+    "es": "La Soufrière"
+   }
+  },
+  "360160": {
+   "Q1740807": {
+    "de": "Kick-’em-Jenny",
+    "en": "Kick-'em-Jenny",
+    "es": "Kick-´Em-Jenny",
+    "fr": "Kick-'em-Jenny",
+    "it": "Kick 'em Jenny",
+    "nl": "Kick-'em-Jenny",
+    "sv": "Kick'em Jenny"
+   }
+  },
+  "371020": {
+   "Q335498": {
+    "de": "Þorbjörn",
+    "en": "Þorbjörn",
+    "fr": "Þorbjörn",
+    "nl": "Þorbjörn"
+   },
+   "Q1288839": {
+    "cs": "Svartsengi",
+    "de": "Svartsengi",
+    "en": "Svartsengi",
+    "es": "Svartsengi",
+    "fr": "Svartsengi",
+    "it": "Svartsengi",
+    "nl": "Vulkaansysteem Eldvörp-Svartsengi",
+    "sv": "Svartsengi"
+   },
+   "Q23925963": {
+    "fr": "Reykjanes",
+    "de": "Reykjanes (Vulkansystem)",
+    "en": "Reykjanes (volcanic system)",
+    "it": "Reykjanes (sistema vulcanico)",
+    "nl": "Reykjanes (vulkanisch systeem)"
+   }
+  },
+  "371022": {
+   "Q324541": {
+    "pl": "Eldey",
+    "az": "Eldey",
+    "de": "Eldey",
+    "en": "Eldey",
+    "es": "Eldey",
+    "fr": "Eldey",
+    "id": "Eldey",
+    "it": "Eldey",
+    "nl": "Eldey",
+    "pt": "Eldey",
+    "ro": "Eldey",
+    "sv": "Eldey",
+    "ha": "Eldey"
+   }
+  },
+  "371032": {
+   "Q27015522": {
+    "cs": "Fagradalsfjall",
+    "de": "Fagradalsfjall",
+    "en": "Fagradalsfjall",
+    "es": "Fagradalsfjall",
+    "fr": "Fagradalsfjall",
+    "it": "Fagradalsfjall",
+    "nl": "Fagradalsfjall",
+    "pl": "Fagradalsfjall",
+    "pt": "Fagradalsfjall",
+    "pt-br": "Fagradalsfjall",
+    "sv": "Fagradalsfjall"
+   }
+  },
+  "372010": {
+   "Q178124": {
+    "en": "Surtsey",
+    "es": "Surtsey",
+    "fr": "Surtsey",
+    "nl": "Surtsey",
+    "az": "Surtsey",
+    "cs": "Surtsey",
+    "de": "Surtsey",
+    "hu": "Surtsey",
+    "id": "Surtsey",
+    "it": "Surtsey",
+    "pl": "Surtsey",
+    "pt": "Surtsey",
+    "ro": "Surtsey",
+    "sv": "Surtsey"
+   },
+   "Q187251": {
+    "en": "Vestmannaeyjar",
+    "cs": "Vestmannaeyjar",
+    "de": "Vestmannaeyjar",
+    "es": "Islas Vestman",
+    "hu": "Vestmannaeyjar",
+    "id": "Vestmannaeyjar",
+    "it": "Vestmannaeyjar",
+    "nl": "Vestmannaeyjar",
+    "pl": "Vestmannaeyjar",
+    "pt": "Vestmannaeyjar",
+    "ro": "Vestmannaeyjar",
+    "sv": "Västmannaöarna",
+    "fr": "îles Vestmann"
+   },
+   "Q1715041": {
+    "en": "Jólnir",
+    "az": "Youlnir",
+    "de": "Jólnir",
+    "es": "Jólnir",
+    "fr": "Jólnir",
+    "hu": "Jólnir",
+    "id": "Jólnir",
+    "it": "Jólnir",
+    "nl": "Jólnir",
+    "pl": "Jólnir",
+    "sv": "Jólnir"
+   },
+   "Q1141849": {
+    "en": "Helgafell",
+    "sv": "Helgafell",
+    "de": "Helgafell",
+    "fr": "Helgafell",
+    "hu": "Helgafell",
+    "id": "Helgafell",
+    "it": "Helgafell",
+    "nl": "Helgafell",
+    "pl": "Helgafell",
+    "pt": "Helgafell"
+   },
+   "Q217274": {
+    "az": "Eldfetl",
+    "cs": "Eldfell",
+    "de": "Eldfell",
+    "en": "Eldfell",
+    "es": "Eldfell",
+    "fr": "Eldfell",
+    "hu": "Eldfell",
+    "it": "Eldfell",
+    "nl": "Eldfell",
+    "pl": "Eldfell",
+    "pt": "Eldfell",
+    "sv": "Eldfell"
+   },
+   "Q23925952": {
+    "en": "Vestmannaeyjar"
+   },
+   "Q3505479": {
+    "de": "Surtla",
+    "en": "Surtla",
+    "es": "Surtla",
+    "fr": "Surtla",
+    "nl": "Surtla"
+   },
+   "Q3509044": {
+    "de": "Syrtlingur",
+    "en": "Syrtlingur",
+    "es": "Syrtlingur",
+    "fr": "Syrtlingur",
+    "nl": "Syrtlingur",
+    "pl": "Syrtlingur",
+    "sv": "Syrtlingur"
+   }
+  },
+  "372020": {
+   "Q2723928": {
+    "nl": "Eyjafjöll",
+    "pl": "Eyjafjallajökull",
+    "ro": "Eyjafjallajökull",
+    "sv": "Eyjafjallajökull",
+    "en": "Eyjafjallajökull",
+    "fr": "Eyjafjöll",
+    "de": "Eyjafjallajökull",
+    "az": "Eyyafyatlayokudl",
+    "es": "Eyjafjallajökull",
+    "it": "Eyjafjöll"
+   }
+  },
+  "372030": {
+   "Q201914": {
+    "en": "Katla",
+    "sv": "Katla",
+    "de": "Katla",
+    "es": "Katla",
+    "fr": "Katla",
+    "hu": "Katla",
+    "it": "Katla",
+    "cs": "Katla",
+    "id": "Katla",
+    "nl": "Katla",
+    "pl": "Katla",
+    "pt": "Katla",
+    "ro": "Vulcanul Katla",
+    "uz": "Katla"
+   },
+   "Q388641": {
+    "de": "Eldgjá",
+    "en": "Eldgjá",
+    "es": "Eldgjá",
+    "fr": "Eldgjá",
+    "hu": "Eldgjá",
+    "id": "Eldgjá",
+    "it": "Eldgjá",
+    "nl": "Eldgjá",
+    "pl": "Eldgjá",
+    "pt": "Eldgjá",
+    "sv": "Eldgjá"
+   },
+   "Q23754534": {
+    "en": "Maelifell",
+    "es": "Maelifell",
+    "fr": "Mælifell",
+    "sv": "Mælifell"
+   }
+  },
+  "372070": {
+   "Q184975": {
+    "en": "Hekla",
+    "fr": "Hekla",
+    "cs": "Hekla",
+    "de": "Hekla",
+    "es": "Hekla",
+    "hu": "Hekla",
+    "id": "Hekla",
+    "it": "Hekla",
+    "nl": "Hekla",
+    "pl": "Hekla",
+    "pt": "Hekla",
+    "ro": "Hekla",
+    "sv": "Hekla",
+    "sw": "Hekla",
+    "az": "Hekla vulkanı",
+    "uz": "Gekla"
+   }
+  },
+  "373010": {
+   "Q182913": {
+    "az": "Grimsvötn",
+    "cs": "Grímsvötn",
+    "de": "Grímsvötn",
+    "en": "Grímsvötn",
+    "es": "Grímsvötn",
+    "fr": "Grímsvötn",
+    "hu": "Grímsvötn",
+    "id": "Grímsvötn",
+    "it": "Grímsvötn",
+    "nl": "Grímsvötn",
+    "pl": "Grímsvötn",
+    "pt": "Grímsvötn",
+    "ro": "Grímsvötn",
+    "sv": "Grímsvötn"
+   },
+   "Q203726": {
+    "en": "Laki",
+    "cs": "Laki",
+    "es": "Laki",
+    "ha": "Laki",
+    "it": "Laki",
+    "nl": "Laki",
+    "pl": "Laki",
+    "pt": "Laki",
+    "sv": "Laki",
+    "de": "Laki-Krater",
+    "fr": "Lakagígar",
+    "hu": "Laki vulkán",
+    "id": "Lakagígar"
+   },
+   "Q16653094": {
+    "en": "Laki",
+    "de": "Laki",
+    "es": "Laki",
+    "fr": "Laki"
+   }
+  },
+  "373012": {
+   "Q7796177": {
+    "en": "Thordarhyrna",
+    "es": "Thordarhyrna",
+    "fr": "Thordarhyrna",
+    "nl": "Thordarhyrna",
+    "pt": "Thordarhyrna",
+    "sv": "Þórðarhyrna"
+   }
+  },
+  "373030": {
+   "Q1018862": {
+    "cs": "Bárðarbunga",
+    "de": "Bárðarbunga",
+    "en": "Bárðarbunga",
+    "es": "Bárðarbunga",
+    "fr": "Bárðarbunga",
+    "hu": "Bárðarbunga",
+    "id": "Bárðarbunga",
+    "it": "Bárðarbunga",
+    "nl": "Bárðarbunga",
+    "pl": "Bárðarbunga",
+    "pt": "Bárðarbunga",
+    "sv": "Bárðarbunga",
+    "sw": "Bárðarbunga"
+   },
+   "Q2035435": {
+    "de": "Trölladyngja",
+    "en": "Trölladyngja",
+    "es": "Trölladyngja",
+    "fr": "Trölladyngja",
+    "nl": "Trölladyngja",
+    "sv": "Trölladyngja",
+    "it": "Trölladyngja",
+    "pl": "Trölladyngja"
+   }
+  },
+  "373050": {
+   "Q1435038": {
+    "de": "Kverkfjöll",
+    "en": "Kverkfjöll",
+    "es": "Kverkfjöll",
+    "fr": "Kverkfjöll",
+    "id": "Kverkfjöll",
+    "it": "Kverkfjöll",
+    "nl": "Kverkfjöll",
+    "pl": "Kverkfjöll",
+    "sv": "Kverkfjöll",
+    "sw": "Kverkfjöll"
+   }
+  },
+  "373060": {
+   "Q211665": {
+    "fr": "Askja",
+    "cs": "Askja",
+    "de": "Askja",
+    "en": "Askja",
+    "es": "Askja",
+    "hu": "Askja",
+    "id": "Askja",
+    "it": "Askja",
+    "nl": "Askja",
+    "pl": "Askja",
+    "pt": "Askja",
+    "pt-br": "Askja",
+    "sv": "Askja"
+   }
+  },
+  "373080": {
+   "Q752994": {
+    "cs": "Krafla",
+    "de": "Krafla",
+    "en": "Krafla",
+    "es": "Krafla",
+    "fr": "Krafla",
+    "it": "Krafla",
+    "nl": "Krafla",
+    "pl": "Krafla",
+    "pt": "Krafla",
+    "sv": "Krafla"
+   },
+   "Q2755688": {
+    "fr": "Leirhnjúkur",
+    "nl": "Leirhnjúkur",
+    "de": "Leirhnjúkur"
+   },
+   "Q1639571": {
+    "de": "Hverfjall",
+    "en": "Hverfjall",
+    "es": "Hverfjall",
+    "fr": "Hverfjall",
+    "it": "Hverfjall",
+    "nl": "Hverfjall",
+    "pl": "Hverfjall",
+    "sv": "Hverfjall"
+   },
+   "Q16508340": {
+    "de": "Hverarönd",
+    "en": "Hverarönd",
+    "es": "Hverarönd",
+    "fr": "Hverarönd"
+   }
+  },
+  "374020": {
+   "Q1367704": {
+    "de": "Esjufjöll",
+    "en": "Esjufjöll",
+    "es": "Esjufjöll",
+    "fr": "Esjufjöll",
+    "it": "Esjufjöll",
+    "nl": "Esjufjöll",
+    "pl": "Esjufjöll",
+    "sv": "Esjufjöll"
+   }
+  },
+  "376010": {
+   "Q14056": {
+    "en": "Jan Mayen",
+    "es": "Jan Mayen",
+    "az": "Yan Mayen",
+    "cs": "Jan Mayen",
+    "de": "Jan Mayen",
+    "fr": "île Jan Mayen",
+    "hu": "Jan Mayen-sziget",
+    "id": "Jan Mayen",
+    "it": "Jan Mayen",
+    "nl": "Jan Mayen",
+    "pl": "Jan Mayen",
+    "pt": "Jan Mayen",
+    "pt-br": "Jan Mayen",
+    "ro": "Insula Jan Mayen",
+    "sv": "Jan Mayen",
+    "sw": "Jan Mayen",
+    "uz": "Yan Mayen",
+    "yo": "Jan Mayen"
+   },
+   "Q814113": {
+    "de": "Beerenberg",
+    "en": "Beerenberg",
+    "cs": "Beerenberg",
+    "es": "Beerenberg",
+    "fr": "Beerenberg",
+    "hu": "Beerenberg",
+    "id": "Beerenberg",
+    "it": "Beerenberg",
+    "nl": "Beerenberg",
+    "pl": "Beerenberg",
+    "pt": "Beerenberg",
+    "pt-br": "Beerenberg",
+    "ro": "Beerenberg",
+    "sv": "Beerenberg",
+    "sw": "Beerenberg",
+    "az": "Berenberq vulkanı"
+   }
+  },
+  "382010": {
+   "Q657187": {
+    "pt": "Ilha do Faial",
+    "cs": "Faial",
+    "fr": "Faial",
+    "it": "Faial",
+    "nl": "Faial",
+    "pl": "Faial",
+    "sv": "Faial",
+    "sw": "Faial",
+    "de": "Ilha do Faial",
+    "en": "Faial Island",
+    "es": "Isla de Faial",
+    "hu": "Faial",
+    "id": "Pulau Faial",
+    "ro": "Insula Faial"
+   }
+  },
+  "382020": {
+   "Q928681": {
+    "pl": "Pico",
+    "en": "Mount Pico",
+    "cs": "Ponta do Pico",
+    "de": "Ponta do Pico",
+    "es": "Montaña del Pico",
+    "fr": "Ponta do Pico",
+    "hu": "Pico-hegy",
+    "id": "Gunung Pico",
+    "it": "Monte Pico",
+    "nl": "Ponta do Pico",
+    "pt": "Montanha do Pico",
+    "ro": "Muntele Pico",
+    "sv": "Ponta do Pico",
+    "sw": "Mlima Pico"
+   }
+  },
+  "382030": {
+   "Q743362": {
+    "de": "São Jorge",
+    "fr": "São Jorge",
+    "it": "São Jorge",
+    "nl": "São Jorge",
+    "pt": "Ilha de São Jorge",
+    "pl": "São Jorge",
+    "sv": "São Jorge",
+    "cs": "São Jorge",
+    "en": "São Jorge Island",
+    "es": "Isla de São Jorge",
+    "id": "Pulau São Jorge",
+    "sw": "São Jorge"
+   }
+  },
+  "382050": {
+   "Q215074": {
+    "sv": "Terceira",
+    "sw": "Terceira",
+    "pt": "Ilha Terceira",
+    "cs": "Terceira",
+    "de": "Terceira",
+    "en": "Terceira Island",
+    "es": "Isla Terceira",
+    "fr": "Terceira",
+    "hu": "Terceira",
+    "id": "Terceira",
+    "it": "Terceira",
+    "nl": "Terceira",
+    "pl": "Terceira",
+    "pt-br": "Ilha Terceira",
+    "ro": "Insula Terceira"
+   }
+  },
+  "383010": {
+   "Q1862375": {
+    "cs": "Cumbre Nueva",
+    "de": "Cumbre Nueva",
+    "en": "Cumbre Nueva",
+    "es": "Cumbre Nueva",
+    "fr": "Cumbre Nueva",
+    "nl": "Cumbre Nueva",
+    "sv": "Cumbre Nueva"
+   },
+   "Q1143757": {
+    "cs": "Cumbre Vieja",
+    "de": "Cumbre Vieja",
+    "en": "Cumbre Vieja",
+    "hu": "Cumbre Vieja",
+    "id": "Cumbre Vieja",
+    "it": "Cumbre Vieja",
+    "nl": "Cumbre Vieja",
+    "pl": "Cumbre Vieja",
+    "pt": "Cumbre Vieja",
+    "ro": "Cumbre Vieja",
+    "sv": "Cumbre Vieja",
+    "fr": "Cumbre Vieja",
+    "es": "Cumbre Vieja"
+   },
+   "Q1374413": {
+    "es": "Teneguía",
+    "nl": "Teneguía",
+    "cs": "Teneguía",
+    "de": "Teneguía",
+    "fr": "Teneguía",
+    "it": "Teneguía",
+    "pl": "Teneguía",
+    "pt": "Teneguía",
+    "en": "Teneguía"
+   },
+   "Q1420577": {
+    "sv": "La Caldera",
+    "es": "Caldera de Taburiente",
+    "cs": "Caldera de Taburiente",
+    "de": "Caldera de Taburiente",
+    "en": "Caldera de Taburiente",
+    "fr": "Caldeira de Taburiente",
+    "it": "Caldera de Taburiente",
+    "nl": "Caldera de Taburiente",
+    "pl": "Caldera de Taburiente"
+   },
+   "Q17500415": {
+    "de": "San Juan",
+    "cs": "Volcán de San Juan",
+    "en": "Volcano of San Juan",
+    "es": "Volcán de San Juan",
+    "fr": "Volcán de San Juan",
+    "nl": "Volcán de San Juan"
+   },
+   "Q22084497": {
+    "de": "Volcán de la Deseada",
+    "en": "Volcán de la Deseada",
+    "es": "Volcán de la Deseada",
+    "fr": "volcan de la Deseada",
+    "nl": "Volcán de la Deseada",
+    "sv": "Deseada"
+   },
+   "Q108739221": {
+    "cs": "Montaña de Todoque",
+    "en": "Montaña de Todoque",
+    "es": "Montaña de Todoque",
+    "fr": "montagne de Todoque",
+    "nl": "Montaña de Todoque"
+   }
+  },
+  "383020": {
+   "Q1036287": {
+    "az": "İerro",
+    "cs": "El Hierro",
+    "de": "El Hierro",
+    "en": "El Hierro",
+    "es": "El Hierro",
+    "fr": "El Hierro",
+    "hu": "Hierro",
+    "id": "El Hierro",
+    "it": "El Hierro",
+    "nl": "El Hierro",
+    "pl": "El Hierro",
+    "pt": "El Hierro",
+    "ro": "El Hierro",
+    "sv": "El Hierro",
+    "uz": "Ferro"
+   }
+  },
+  "383030": {
+   "Q38954": {
+    "az": "Teyde",
+    "cs": "Pico de Teide",
+    "de": "Teide",
+    "en": "Teide",
+    "es": "Teide",
+    "fr": "Teide",
+    "hu": "Teide",
+    "id": "Teide",
+    "it": "Teide",
+    "nl": "El Teide",
+    "pl": "Teide",
+    "pt": "Teide",
+    "ro": "Teide",
+    "sv": "Teide",
+    "sw": "Teide",
+    "yo": "Teide"
+   },
+   "Q40846": {
+    "es": "Tenerife",
+    "de": "Teneriffa",
+    "en": "Tenerife",
+    "pl": "Teneryfa",
+    "nl": "Tenerife",
+    "cs": "Tenerife",
+    "it": "Tenerife",
+    "pt": "Tenerife",
+    "az": "Tenerife",
+    "fr": "Ténérife",
+    "hu": "Tenerife",
+    "id": "Tenerife",
+    "pt-br": "Tenerife",
+    "ro": "Tenerife",
+    "sv": "Teneriffa",
+    "sw": "Tenerife",
+    "yo": "Tenerife"
+   },
+   "Q2092383": {
+    "cs": "Pico Viejo",
+    "de": "Pico Viejo",
+    "en": "Pico viejo",
+    "es": "Pico Viejo",
+    "fr": "Pico Viejo",
+    "it": "Pico Viejo",
+    "nl": "Pico Viejo",
+    "pl": "Pico Viejo",
+    "sv": "Pico Viejo",
+    "sw": "Pico viejo"
+   },
+   "Q5494685": {
+    "cs": "Alto de Guajara",
+    "de": "Guajara",
+    "en": "Mount Guajara",
+    "es": "Alto de Guajara",
+    "fr": "montaña de Guajara",
+    "it": "Montaña de Guajara",
+    "nl": "Mount Guajara"
+   },
+   "Q23987333": {
+    "cs": "Volcán Chinyero",
+    "de": "Vulkan Chinyero",
+    "en": "Chinyero Volcano",
+    "es": "Montaña El Chinyero",
+    "fr": "Chinyero",
+    "nl": "Montaña El Chinyero",
+    "pt": "Vulcão Chinyero",
+    "sv": "Montaña El Chinyero"
+   },
+   "Q2933741": {
+    "fr": "Caldeira de las Cañadas"
+   }
+  },
+  "384010": {
+   "Q499108": {
+    "cs": "Pico do Fogo",
+    "de": "Pico do Fogo",
+    "fr": "Pico do Fogo",
+    "ha": "Pico do Fogo",
+    "hu": "Pico do Fogo",
+    "id": "Pico do Fogo",
+    "it": "Pico do Fogo",
+    "pl": "Pico do Fogo",
+    "pt": "Pico do Fogo",
+    "pt-br": "Pico do Fogo",
+    "sw": "Pico do Fogo",
+    "nl": "Pico do Fogo",
+    "sv": "Pico",
+    "en": "Pico do Fogo",
+    "es": "Pico do Fogo"
+   },
+   "Q426555": {
+    "en": "Fogo",
+    "fr": "Fogo",
+    "cs": "Fogo",
+    "de": "Fogo",
+    "es": "Fogo",
+    "hu": "Fogo",
+    "it": "Fogo",
+    "nl": "Fogo",
+    "pl": "Fogo",
+    "sv": "Fogo",
+    "pt": "Ilha do Fogo",
+    "id": "Fogo, Tanjung Verde",
+    "sw": "Mlima Fogo"
+   }
+  },
+  "390020": {
+   "Q188982": {
+    "nl": "Erebus",
+    "it": "Erebus",
+    "pl": "Erebus",
+    "az": "Erebus vulkanı",
+    "cs": "Mount Erebus",
+    "de": "Mount Erebus",
+    "en": "Mount Erebus",
+    "es": "Monte Erebus",
+    "fr": "mont Erebus",
+    "hu": "Mount Erebus",
+    "id": "Gunung Erebus",
+    "pt": "Monte Erebus",
+    "ro": "Muntele Erebus",
+    "sv": "Mount Erebus",
+    "sw": "Mlima Erebus",
+    "uz": "Erebus"
+   }
+  }
+ }
+}

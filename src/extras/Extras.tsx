@@ -16,6 +16,7 @@ import RIOS from '../data/rios.json'
 import NOMES_LUGARES from '../data/nomesLugares.json'
 import NOMES_SIMBOLOS from '../data/nomesSimbolos.json'
 import NOMES_VIAS from '../data/nomesVias.json'
+import NOMES_VULCOES from '../data/nomesVulcoes.json'
 import LUGARES_NE from '../data/lugares.json'
 import ILHAS_GREGAS from '../data/ilhasGregas.json'
 import VULCOES from '../data/vulcoes.json'
@@ -140,6 +141,7 @@ function opcoesDeAno(certo: number, anos: number[], outraData?: number | null): 
 
 // Nome das listas de memória no idioma do app.
 const nomeVia = (pt: string) => textoDe({ pt, ...(NOMES_VIAS as Record<string, object>)[pt] })
+const nomeVulcao = (v: { id: string; nome: string }) => textoDe({ en: v.nome, ...(NOMES_VULCOES as Record<string, object>)[v.id] })
 const nomeSimbolo = (pt: string) => textoDe({ pt, ...(NOMES_SIMBOLOS as Record<string, object>)[pt] })
 
 // Numa rodada, no máximo dois do mesmo país: a Indonésia tem 68 vulcões, e a França, quase metade dos canais.
@@ -417,7 +419,7 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
   }
   if (tipo === 'semSaida') return simOuNao(validosQP, (p) => p.semSaida, (p) => Q.semSaida(nome(p.cca2)))
   if (tipo === 'vulcoes' || tipo === 'vulcoesAtivos') {
-    const validos = VULCOES.filter((v) => POR_CODIGO.has(v.pais) && (tipo === 'vulcoes' || v.ativo) && !entregaPais(v.nome, v.pais))
+    const validos = VULCOES.filter((v) => POR_CODIGO.has(v.pais) && (tipo === 'vulcoes' || v.ativo) && !entregaPais(v.nome, v.pais) && !entregaPais(nomeVulcao(v), v.pais))
     // Opções erradas só de países que também têm vulcão no quiz (sem isso, Catar ou Jordânia entregavam a resposta).
     const comVulcao = new Set(validos.map((v) => v.pais))
     return atePares(embaralhar(validos), (v) => v.pais)
@@ -426,8 +428,8 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
         const doMesmo = doContinente(POR_CODIGO.get(v.pais)!.continente).filter((c) => comVulcao.has(c))
         const pool = doMesmo.length >= 4 ? doMesmo : [...comVulcao] // shortcut: poucos países com vulcão no continente, usa o mundo todo
         // Há vulcões de mesmo nome em países diferentes (Cerro Azul: Equador e Chile).
-        const xaras = validos.filter((o) => o.nome === v.nome).map((o) => pais(o.pais))
-        return { texto: T.paisDoVulcao(v.nome), opcoes: quatro(pais(v.pais), pool.map(pais), xaras), certo: v.pais }
+        const xaras = validos.filter((o) => o.nome === v.nome || nomeVulcao(o) === nomeVulcao(v)).map((o) => pais(o.pais))
+        return { texto: T.paisDoVulcao(nomeVulcao(v)), opcoes: quatro(pais(v.pais), pool.map(pais), xaras), certo: v.pais }
       })
   }
   if (tipo === 'pontos') {
