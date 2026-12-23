@@ -120,6 +120,10 @@ describe('telas', { timeout: 30_000 }, () => {
     const achados = [...tela.querySelectorAll('.grade-opcoes button')].map((b) => b.textContent!)
     expect(achados.some((a) => a.startsWith('América do Sul'))).toBe(true)
     expect(achados.some((a) => a.startsWith('Venezuela'))).toBe(true)
+    // Cidade grande que não é capital nem estado: o quiz das cidades do país dela.
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(campo, 'Guarulhos')
+    await act(async () => campo.dispatchEvent(new Event('input', { bubbles: true })))
+    expect([...tela.querySelectorAll('.grade-opcoes button')].map((b) => b.textContent)).toEqual(['Brasil · Quiz das cidadesGuarulhos'])
   })
 
   it('pesquisa sem resultado oferece o modo complexo quando o quiz existe', async () => {

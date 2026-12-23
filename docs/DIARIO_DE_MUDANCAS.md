@@ -2078,3 +2078,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/build-estados-america.mjs`, 30 arquivos de `src/data/estadosAmerica/`, `src/data/partesPaises.test.ts` e `DATA_SOURCES.md`.
 - **Verificação:** li a lista de tudo que saiu e entrou, e conferi que nenhuma tradução perdeu a cidade dela. O teste agora confere que nenhum nome começa com minúscula. Todas as etapas do `npm run check` passaram (413 testes). Não abri na tela.
 - **Commit:** "Segunda limpeza dos nomes de cidade".
+
+### Rodada 237 — A pesquisa acha cidades
+- **O que mudou:** a pesquisa agora encontra 1.918 cidades com 300 mil habitantes ou mais, em 148 países. Quem digita "Campinas" vê "Brasil · Quiz das cidades" e abre a tela das cidades do Brasil.
+- **Por quê:** antes, a busca só conhecia países, capitais e estados, e uma cidade comum não trazia nada.
+- **O que ficou de fora:** cidades menores, para o app não carregar uma lista enorme na abertura. A busca usa o nome que o quiz mostra, então "Munich" acha e "München" ou "Munique" não. Se o quiz de cidades do país estiver bloqueado, a tela abre com o cadeado e a explicação de como liberar.
+- **Arquivos:** `src/App.tsx`, `src/data/cidadesGrandes.json` (novo, 23 KB), `src/data/partesPaises.test.ts`, `src/telas.test.tsx` e `DATA_SOURCES.md`.
+- **Verificação:** dois testes novos ou ampliados: a lista em dia com os dados, e a busca por "Guarulhos". Todas as etapas do `npm run check` passaram (415 testes). Na tela, em tamanho de celular, busquei Santos, Cali, Osaka, Munich e Campinas, e abri o resultado de Campinas.
+- **Commit:** "A pesquisa acha cidades".

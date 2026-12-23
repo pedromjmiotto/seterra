@@ -663,3 +663,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - A revisão de cidades guarda o palpite errado na hora, mesmo que o jogador saia antes de acertar.
 - Quando uma tela quebra, o aviso com "Tentar de novo" mostra também a mensagem do erro.
 - Mais 43 registros que não são cidade saíram dos quizzes, como centros de detenção e uma loja de empilhadeiras, e 56 nomes foram arrumados, quase todos por começarem com minúscula.
+- A pesquisa acha cidades de 300 mil habitantes ou mais ("Campinas", "Osaka") e leva ao quiz das cidades do país.

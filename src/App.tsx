@@ -38,6 +38,7 @@ import { estadosPorPais, nomeEstadoAmerica, paisDoEstado } from './data/nomesEst
 import { nomeDoPais, nomesCapitais, outrosNomesCapitais } from './data/nomesPaises'
 import { nomeRegiao } from './data/nomesRegioes'
 import NOMES_AMERICA from './data/estadosAmericaPaises.json'
+import CIDADES_GRANDES from './data/cidadesGrandes.json'
 import { divisao } from './dominio/divisoes'
 import { dominioRegiao, paisLiberado, porcento, temQuizEstados } from './game/dominio'
 import { podeSair } from './components/voltaAndroid'
@@ -292,7 +293,7 @@ function Jogo() {
       .map(({ a, nome }) => ({
         id: a,
         nome,
-        paises: estados[a],
+        paises: lugar === 'cidade' ? [...(estados[a] ?? []), ...((CIDADES_GRANDES as Record<string, string[]>)[a] ?? [])] : estados[a],
         apelidos: apelidosDe([a]),
         abrir: () => {
           const regiao = MUNDO.find((c) => c.subregioes.some((s) => s.paises.some((p) => p.alpha2 === a)))!.continente as Regiao
@@ -313,7 +314,9 @@ function Jogo() {
     if (buscar(doMundo, filtros.texto).length > 0) return [...doMundo, ...extras]
     const deEstados = modo === 'mapa' ? quizzesDe('estado').map((q) => ({ ...q, nome: `${q.nome} · ${TEXTOS.quizEstados(divisao(q.id, idioma))}` })) : []
     // E os quizzes dos países com essa capital: "Sucre" é estado na Colômbia e capital da Bolívia.
-    return [...quizzesMundo(true), ...deEstados, ...extras]
+    // Cidade grande ("Campinas"): o quiz das cidades do país. O estado já foi oferecido acima.
+    const deCidades = modo === 'mapa' ? quizzesDe('cidade').map((q) => ({ ...q, id: `cidades:${q.id}`, nome: `${q.nome} · ${TEXTOS.quizCidades}`, paises: (CIDADES_GRANDES as Record<string, string[]>)[q.id], apelidos: [] })) : []
+    return [...quizzesMundo(true), ...deEstados, ...deCidades, ...extras]
   }
 
   return (

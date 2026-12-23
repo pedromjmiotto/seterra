@@ -61,6 +61,18 @@ test('cidades de mesmo nome estão em dia com os dados', async () => {
   await expect(JSON.stringify(repetidas) + '\n').toMatchFileSnapshot('./cidadesRepetidas.json')
 })
 
+// cidadesGrandes.json também: por país, as cidades de 300 mil habitantes ou mais, para a busca achar sem carregar os arquivos dos países.
+test('cidades grandes estão em dia com os dados', async () => {
+  const grandes: Record<string, string[]> = {}
+  const juntar = (pais: string, cidades: { nome: string; pop: number }[]) => {
+    const nomes = [...new Set(cidades.filter((c) => c.pop >= 300_000).sort((a, b) => b.pop - a.pop).map((c) => c.nome))]
+    if (nomes.length) grandes[pais] = nomes
+  }
+  for (const [caminho, { estados }] of Object.entries(ARQUIVOS)) juntar(caminho.split('/').pop()!.replace('.json', ''), estados.flatMap((e) => e.cidades))
+  juntar('US', [...CIDADES_POR_FIPS.values()].flatMap((e) => e.cidades.map((c) => ({ nome: c.nome, pop: c.populacao }))))
+  await expect(JSON.stringify(grandes) + '\n').toMatchFileSnapshot('./cidadesGrandes.json')
+})
+
 test('museu, hotel, condado e distrito não contam como cidade', async () => {
   for (const [pais, estado, nome] of [['LY', '', 'Museum'], ['CN', 'Qinghai', 'Maqin County'], ['CH', 'Zürich', 'Seen (Kreis 3)'], ['RO', '', 'Bucharest metropolitan area'], ['CD', '', 'Bandundu Province'], ['LY', '', 'Village'], ['RU', '', 'MTF'], ['BG', '', 'm. Blazna']]) {
     const estados = (await import(`./estadosAmerica/${pais}.json`)).default.estados as { nome: string; cidades: { nome: string }[] }[]
