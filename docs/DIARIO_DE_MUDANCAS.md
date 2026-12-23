@@ -1380,3 +1380,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/build-lugares.mjs`, `scripts/dados/build-nomes-picos.mjs`, `data/fontes/wikidata-relevo.json`, `src/data/lugares.json`, `src/data/fisica.json`, `src/data/nomesPicos.json`, `src/extras/rodadas.test.ts`, `src/extras/picos.test.ts`, `DATA_SOURCES.md`.
 - **Verificação:** comparei os dados antes e depois: só o nome em português mudou, sem mexer nas formas nem nos outros idiomas. Joguei uma rodada de mares e uma de lagos no navegador, em 360 px, sem texto cortado. Todas as etapas do `npm run check` passaram (352 testes).
 - **Commit:** "Mares, montanhas e lagos com nomes do Brasil".
+
+### Rodada 154 — Lagos desenhados como água nos mapas
+- **O que mudou:** nos quizzes que destacam um lugar no mapa (lagos, rios, montanhas, desertos, mares, ilhas e outros), os lagos conhecidos agora aparecem em azul, como o mar.
+- **Por quê:** o contorno dos países cobre os lagos. No mapa do Lago Erie, os outros Grandes Lagos apareciam como terra, e faltava a melhor referência para reconhecer o lugar.
+- **Limite:** são os 147 lagos que o quiz já usa (Natural Earth); lagos menores continuam sem aparecer.
+- **Arquivos:** `src/extras/Extras.tsx`.
+- **Verificação:** vi o mapa do Lago Michigan e o do Rio St. Clair no navegador, em 360 px; os outros quizzes usam o mesmo mapa, mas não foram abertos. O toque na resposta levou de 1 a 16 ms no computador; não medi em celular. Todas as etapas do `npm run check` passaram (352 testes). Depois tirei uma classe sem uso e repeti lint, testes dos quizzes e build.
+- **Commit:** "Lagos desenhados como água nos mapas".

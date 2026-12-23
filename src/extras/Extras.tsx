@@ -1,6 +1,6 @@
 import { maiorParte } from '../components/mapaGeometria'
-import { geoBounds, geoCentroid, geoDistance, geoEqualEarth, geoMercator, geoPath } from 'd3-geo'
-import { useState } from 'react'
+import { geoBounds, geoCentroid, geoDistance, geoEqualEarth, geoMercator, geoPath, type GeoPermissibleObjects } from 'd3-geo'
+import { memo, useState } from 'react'
 import { useVoltaNivel } from '../components/voltaAndroid'
 import { CabecalhoTela } from '../components/Cabecalho'
 import { GeoMap, type EstadoRegiao } from '../components/GeoMap'
@@ -479,8 +479,11 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
     })
 }
 
-// Mapa com o mundo ao fundo e a montanha, o deserto ou o mar em destaque.
-function Destaque({ lugar, formas }: { lugar: Item; formas: Map<string, Item> }) {
+// Os contornos dos países cobrem os lagos: sem isto, os Grandes Lagos em volta do Erie apareciam como terra.
+const LAGOS = { type: 'GeometryCollection', geometries: LUGARES_NE.lagos.map((x) => x.geometry) } as unknown as GeoPermissibleObjects
+
+// Mapa com o mundo ao fundo e a montanha, o deserto ou o mar em destaque. memo: os lagos têm muitos pontos para refazer a cada toque.
+const Destaque = memo(function Destaque({ lugar, formas }: { lugar: Item; formas: Map<string, Item> }) {
   const [lon, lat] = geoCentroid(lugar)
   const projecao = geoEqualEarth().rotate([-lon, 0]).center([0, lat]).fitExtent([[60, 40], [240, 180]], lugar)
   // Lugar pequeno não pode ampliar até sumir a referência dos países.
@@ -492,13 +495,14 @@ function Destaque({ lugar, formas }: { lugar: Item; formas: Map<string, Item> })
       {[...formas].map(([id, x]) => (
         <path key={id} d={caminho(x) ?? ''} fill="var(--mapa-contexto)" stroke="#fff" strokeWidth="0.5" />
       ))}
+      <path d={caminho(LAGOS) ?? ''} fill="var(--mar)" />
       {/* Lugar minúsculo (Lipsi, na Grécia) não se vê sozinho: ganha um círculo em volta. */}
       {Math.max(x1 - x0, y1 - y0) < 8 && <circle cx={(x0 + x1) / 2} cy={(y0 + y1) / 2} r="9" fill="none" stroke="#dc2626" strokeWidth="2" />}
       {/* Rio é linha: sem preenchimento e mais grosso. */}
       <path d={caminho(lugar) ?? ''} fill={lugar.geometry.type === 'MultiLineString' ? 'none' : '#dc2626'} fillOpacity="0.7" stroke="#dc2626" strokeWidth={lugar.geometry.type === 'MultiLineString' ? 2.5 : 1} />
     </svg>
   )
-}
+})
 
 // Mapa em volta do país marcado: os demais ficam ao fundo.
 function Localizador({ alvo, formas }: { alvo: string; formas: Map<string, Item> }) {

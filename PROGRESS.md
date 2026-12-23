@@ -580,3 +580,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Quiz de moedas: nome da moeda sem o gentílico em 15 idiomas, e 181 países em português.
 - Quiz de idiomas: idioma com o nome do próprio país não vira pergunta, em nenhum dos 19 idiomas.
 - Mares, montanhas, desertos, penínsulas e lagos com nomes do português do Brasil (rótulos pt-br da Wikidata), e todo lago com a palavra "Lago".
+- Mapas de lagos, rios, montanhas e outros lugares desenham os 147 lagos conhecidos como água.
