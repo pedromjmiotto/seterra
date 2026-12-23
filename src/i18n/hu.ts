@@ -376,6 +376,7 @@ export const hu = {
   conteudoVazio: 'Tartalom később.',
   revisaoDoDia: 'Napi ismétlés',
   nenhumVencido: 'Ma nincs ismétlendő elem.',
+  comoFuncionaRevisao: 'A kvízekben megválaszolt országok, fővárosok és városok 1–30 nap múlva visszakerülnek ide ismétlésre.',
   itensVencidos: (n: number) => `${n} elem ismétlésre vár.`,
   paisesECapitaisRevisao: (n: number) => `Országok és fővárosok (${n})`,
   cidadesRevisao: (n: number) => `Városok (${n})`,

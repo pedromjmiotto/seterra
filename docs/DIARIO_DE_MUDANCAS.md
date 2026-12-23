@@ -1590,3 +1590,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/App.tsx`.
 - **Verificação:** percorri as telas da Oceania e da Europa e a pesquisa em 360 × 780, em português, e as da Europa em inglês. Todas as etapas do `npm run check` passaram (362 testes).
 - **Commit:** "Oceania sem botões repetidos".
+
+### Rodada 179 — Revisão do dia explicada
+- **O que mudou:** quando não há nada para revisar, a tela "Revisão do dia" explica que os países, capitais e cidades respondidos nos quizzes voltam ali de 1 a 30 dias depois. Em português, "Nenhum item vencido hoje" virou "Nada para revisar hoje".
+- **Por quê:** a tela ficava quase vazia e não dizia como a revisão funciona.
+- **O que também foi conferido:** percorri o app em inglês (menus, os 68 quizzes de "Mais quizzes", estudo, domínio, bandeiras, capitais, desafio diário e estatísticas) procurando textos esquecidos em português. Não achei nenhum. Nos quizzes, vi só as primeiras perguntas de cada um.
+- **O que ficou de fora:** as 19 frases são traduções minhas e pedem revisão de falantes nativos.
+- **Arquivos:** `src/estudo/Estudo.tsx` e os 19 arquivos de `src/i18n/`.
+- **Verificação:** vi a tela em português, em 360 × 780. Todas as etapas do `npm run check` passaram (362 testes).
+- **Commit:** "Revisão do dia explicada".

@@ -376,6 +376,7 @@ export const sw = {
   conteudoVazio: 'Maudhui yatajazwa baadaye.',
   revisaoDoDia: 'Marudio ya siku',
   nenhumVencido: 'Hakuna cha kurudia leo.',
+  comoFuncionaRevisao: 'Nchi, miji mikuu na miji unayojibu kwenye majaribio hurudi hapa kwa marudio, siku 1 hadi 30 baadaye.',
   itensVencidos: (n: number) => (n === 1 ? 'Kipengee 1 cha kurudia.' : `Vipengee ${n} vya kurudia.`),
   paisesECapitaisRevisao: (n: number) => `Nchi na miji mikuu (${n})`,
   cidadesRevisao: (n: number) => `Miji (${n})`,

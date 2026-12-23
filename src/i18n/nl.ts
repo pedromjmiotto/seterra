@@ -388,6 +388,7 @@ export const nl = {
   conteudoVazio: 'Inhoud volgt.',
   revisaoDoDia: 'Herhaling van vandaag',
   nenhumVencido: 'Vandaag staat er niets om te herhalen.',
+  comoFuncionaRevisao: 'Landen, hoofdsteden en steden die je in de quizzen beantwoordt, komen hier 1 tot 30 dagen later terug om te herhalen.',
   itensVencidos: (n: number) => (n === 1 ? '1 item om te herhalen.' : `${n} items om te herhalen.`),
   paisesECapitaisRevisao: (n: number) => `Landen en hoofdsteden (${n})`,
   cidadesRevisao: (n: number) => `Steden (${n})`,

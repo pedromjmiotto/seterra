@@ -376,6 +376,7 @@ export const az = {
   conteudoVazio: 'Məzmun əlavə olunacaq.',
   revisaoDoDia: 'Günün təkrarı',
   nenhumVencido: 'Bu gün təkrar ediləcək bir şey yoxdur.',
+  comoFuncionaRevisao: 'Viktorinalarda cavab verdiyiniz ölkələr, paytaxtlar və şəhərlər 1–30 gün sonra təkrar üçün bura qayıdır.',
   itensVencidos: (n: number) => `Təkrar ediləcək ${n} element.`,
   paisesECapitaisRevisao: (n: number) => `Ölkələr və paytaxtlar (${n})`,
   cidadesRevisao: (n: number) => `Şəhərlər (${n})`,

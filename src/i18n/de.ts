@@ -376,6 +376,7 @@ export const de = {
   conteudoVazio: 'Inhalt folgt.',
   revisaoDoDia: 'Wiederholung des Tages',
   nenhumVencido: 'Heute ist nichts zur Wiederholung fällig.',
+  comoFuncionaRevisao: 'Länder, Hauptstädte und Städte, die du in den Quizzen beantwortest, erscheinen hier 1 bis 30 Tage später zur Wiederholung.',
   itensVencidos: (n: number) => (n === 1 ? '1 Eintrag zur Wiederholung.' : `${n} Einträge zur Wiederholung.`),
   paisesECapitaisRevisao: (n: number) => `Länder und Hauptstädte (${n})`,
   cidadesRevisao: (n: number) => `Städte (${n})`,

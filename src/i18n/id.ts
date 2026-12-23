@@ -376,6 +376,7 @@ export const id = {
   conteudoVazio: 'Konten akan segera ditambahkan.',
   revisaoDoDia: 'Ulasan hari ini',
   nenhumVencido: 'Tidak ada yang perlu diulas hari ini.',
+  comoFuncionaRevisao: 'Negara, ibu kota, dan kota yang kamu jawab dalam kuis akan muncul lagi di sini untuk diulas, 1 sampai 30 hari kemudian.',
   itensVencidos: (n: number) => `${n} item perlu diulas.`,
   paisesECapitaisRevisao: (n: number) => `Negara dan ibu kota (${n})`,
   cidadesRevisao: (n: number) => `Kota (${n})`,

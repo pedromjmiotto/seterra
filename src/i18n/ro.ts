@@ -376,6 +376,7 @@ export const ro = {
   conteudoVazio: 'Conținut de completat.',
   revisaoDoDia: 'Recapitularea zilei',
   nenhumVencido: 'Nimic de recapitulat azi.',
+  comoFuncionaRevisao: 'Țările, capitalele și orașele la care răspunzi în quizuri revin aici pentru recapitulare după 1 până la 30 de zile.',
   itensVencidos: (n: number) => (n === 1 ? '1 element de recapitulat.' : n % 100 >= 1 && n % 100 <= 19 ? `${n} elemente de recapitulat.` : `${n} de elemente de recapitulat.`),
   paisesECapitaisRevisao: (n: number) => `Țări și capitale (${n})`,
   cidadesRevisao: (n: number) => `Orașe (${n})`,

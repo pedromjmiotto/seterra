@@ -376,6 +376,7 @@ export const pl = {
   conteudoVazio: 'Treść do uzupełnienia.',
   revisaoDoDia: 'Powtórka dnia',
   nenhumVencido: 'Dziś nie ma nic do powtórki.',
+  comoFuncionaRevisao: 'Kraje, stolice i miasta, na które odpowiadasz w quizach, wracają tutaj do powtórki po 1 do 30 dniach.',
   itensVencidos: (n: number) => (n === 1 ? '1 pozycja do powtórki.' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? `${n} pozycje do powtórki.` : `${n} pozycji do powtórki.`),
   paisesECapitaisRevisao: (n: number) => `Państwa i stolice (${n})`,
   cidadesRevisao: (n: number) => `Miasta (${n})`,

@@ -406,6 +406,7 @@ export function Estudo({ paises, onVoltar }: EstudoProps) {
         <VoltarTopo onClick={() => setTela({ t: 'lista' })} />
         <h2>{TEXTOS.revisaoDoDia}</h2>
         <p>{total === 0 ? TEXTOS.nenhumVencido : TEXTOS.itensVencidos(total)}</p>
+        {total === 0 && <p>{TEXTOS.comoFuncionaRevisao}</p>}
         <div className="lista-botoes">
           {vencidosAgora.paisesECapitais.length > 0 && (
             <button type="button" onClick={() => setRodadaRevisao(rodadaDe(vencidosAgora.paisesECapitais))}>

@@ -376,6 +376,7 @@ export const uz = {
   conteudoVazio: 'Mazmun keyinroq qo‘shiladi.',
   revisaoDoDia: 'Kunlik takror',
   nenhumVencido: 'Bugun takrorlanadigan narsa yo‘q.',
+  comoFuncionaRevisao: 'Viktorinalarda javob bergan davlatlar, poytaxtlar va shaharlar 1–30 kundan keyin takrorlash uchun shu yerga qaytadi.',
   itensVencidos: (n: number) => `Takrorlanadigan ${n} ta element.`,
   paisesECapitaisRevisao: (n: number) => `Davlatlar va poytaxtlar (${n})`,
   cidadesRevisao: (n: number) => `Shaharlar (${n})`,
