@@ -1,3 +1,4 @@
+import NOMES from './estadosAmericaNomes.json'
 import { describe, expect, it } from 'vitest'
 import CAPITAIS from './capitaisEstados.json'
 import paises from './estadosAmericaPaises.json'
@@ -72,4 +73,12 @@ it('capital de estado sem o tipo do município no nome', () => {
   const c = CAPITAIS as Record<string, Record<string, string>>
   expect(['CYP-3489', 'KOR-2506', 'TWN-1177', 'EGY-1550'].map((id) => c[id].pt)).toEqual(['Limassol', 'Muan', 'Taitung', 'El-Kharga'])
   for (const [id, nomes] of Object.entries(c)) for (const n of Object.values(nomes)) expect(n, id).not.toMatch(/ (Municipality|County|Township|District)$/)
+})
+
+it('nome de estado e de capital só em alfabeto latino, sem o país colado', () => {
+  for (const lista of [NOMES, CAPITAIS])
+    for (const [id, nomes] of Object.entries(lista)) for (const [idioma, nome] of Object.entries(nomes)) {
+      expect(nome, `${id} ${idioma}`).not.toMatch(/[\u0370-\u1dff]/)
+      expect(nome, `${id} ${idioma}`).not.toMatch(/, (Barbados|Kamerun|Botswana|Togo|Sierra Leone)$/)
+    }
 })

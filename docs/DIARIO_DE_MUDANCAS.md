@@ -1837,3 +1837,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/extras/Extras.tsx` e `src/extras/rodadas.test.ts`.
 - **Verificação:** medi 80 rodadas em cada um dos 19 idiomas: a certa é a mais comprida em 7% a 38% das perguntas (9% em português). Um teste novo vigia isso. Todas as etapas do `npm run check` passaram (391 testes).
 - **Commit:** "Tamanho do nome não entrega mais o país extinto".
+
+### Rodada 209 — Nomes de estados e capitais impossíveis de digitar
+- **O que mudou:** 121 nomes de estados e capitais foram consertados. Em azeri, 11 regiões da Estônia e 12 capitais tinham letras do alfabeto russo no meio, iguais às nossas na tela. Duas capitais da Indonésia apareciam em letras árabes. Quase todos os outros traziam o país ou uma nota colada, como "Saint James, Barbados", em romeno, suaíli, uzbeque e outros.
+- **Por quê:** no modo digitar, quem escrevia o nome certo desses lugares em azeri errava sempre. E o país colado só atrapalhava a leitura.
+- **Erro da fonte:** em iorubá, a província Oriental de Ruanda se chamava "região Oeste". O nome saiu, e o app usa o inglês.
+- **O que ficou de fora:** quatro lugares mantêm a nota porque ela separa dois nomes iguais ou faz parte do nome, como Vientiane (província e prefeitura). As cidades dos quizzes de domínio têm notas parecidas ("Zürich (Kreis 11)") e não foram mexidas.
+- **Arquivos:** `scripts/dados/build-nomes-regioes.mjs`, `src/data/estadosAmericaNomes.json`, `src/data/capitaisEstados.json` e `src/data/estadosAmerica.test.ts`.
+- **Verificação:** li as trocas uma a uma. O gerador, rodado de novo, não muda mais nada. Um teste novo barra letra de outro alfabeto. Todas as etapas do `npm run check` passaram (392 testes).
+- **Commit:** "Conserta nomes de estados e capitais impossíveis de digitar".

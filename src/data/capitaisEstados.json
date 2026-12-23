@@ -361,7 +361,7 @@
     "de": "Gjirokastra",
     "it": "Argirocastro",
     "nl": "Gjirokastër",
-    "pl": "Gjirokastёr",
+    "pl": "Gjirokastër",
     "ro": "Gjirokastra",
     "cs": "Gjirokastër",
     "sv": "Gjirokastra",
@@ -2375,7 +2375,7 @@
     "hu": "Mons",
     "id": "Mons",
     "sw": "Mons",
-    "az": "Mоns"
+    "az": "Mons"
   },
   "BFA-2829": {
     "pt": "Koupéla",
@@ -11859,7 +11859,7 @@
     "sv": "Kuressaare",
     "hu": "Kuressaare",
     "id": "Kuressaare",
-    "az": "Kurеssааrе",
+    "az": "Kuressaare",
     "uz": "Kuressaare"
   },
   "EGY-1539": {
@@ -13599,7 +13599,7 @@
     "hu": "Károlyváros",
     "id": "Karlovac",
     "sw": "Karlovac",
-    "az": "Kаrlоvаç"
+    "az": "Karlovaç"
   },
   "HRV-1608": {
     "pt": "Koprivnica",
@@ -13616,7 +13616,7 @@
     "hu": "Kapronca",
     "id": "Koprivnica",
     "sw": "Koprivnica",
-    "az": "Kоprivniçа",
+    "az": "Koprivniça",
     "uz": "Koprivnica"
   },
   "HRV-1607": {
@@ -13651,7 +13651,7 @@
     "hu": "Vukovár",
     "id": "Vukovar",
     "sw": "Vukovar",
-    "az": "Vуkоvаr"
+    "az": "Vukovar"
   },
   "HTI-1388": {
     "pt": "Porto Príncipe",
@@ -13878,7 +13878,7 @@
     "sv": "Krapina",
     "hu": "Korpona",
     "id": "Krapina",
-    "az": "Krаpinа"
+    "az": "Krapina"
   },
   "HND-645": {
     "pt": "Nacaome",
@@ -14692,7 +14692,6 @@
     "hu": "Padang",
     "id": "Padang",
     "sw": "Padang",
-    "az": "پادانگ",
     "uz": "Padang"
   },
   "IDN-1230": {
@@ -14804,7 +14803,6 @@
     "hu": "Pekanbaru",
     "id": "Pekanbaru",
     "sw": "Pekanbaru",
-    "az": "پکانبارو",
     "fil": "Pekanbaru"
   },
   "IDN-1226": {
@@ -15566,7 +15564,7 @@
     "sv": "Baquba",
     "hu": "Baakúba",
     "id": "Ba'qubah",
-    "az": "Bааkubа",
+    "az": "Baakuba",
     "fil": "Baqubah"
   },
   "IND-2443": {
@@ -15613,7 +15611,7 @@
     "sv": "Al-Amara",
     "hu": "Amára",
     "id": "Al-'Amarah",
-    "az": "Əl-Аmаrа"
+    "az": "Əl-Amara"
   },
   "IND-2445": {
     "pt": "Damão",
@@ -19557,7 +19555,7 @@
     "sv": "Vieux Fort"
   },
   "LCA-5078": {
-    "pt": "Choiseul, Santa Luzia",
+    "pt": "Choiseul",
     "en": "Choiseul",
     "es": "Choiseul",
     "fr": "Choiseul",
@@ -19883,7 +19881,7 @@
     "hu": "Alytus",
     "id": "Alytus",
     "sw": "Alytus",
-    "az": "Аlitus",
+    "az": "Alitus",
     "uz": "Alitus"
   },
   "MDA-1624": {
@@ -25694,7 +25692,7 @@
     "cs": "Nazvá",
     "sv": "Nizwa",
     "id": "Nizwa",
-    "az": "Nizvа",
+    "az": "Nizva",
     "uz": "Nizvo"
   },
   "NZL-3405": {
@@ -30293,7 +30291,7 @@
     "sv": "Žilina",
     "hu": "Zsolna",
     "id": "Žilina",
-    "az": "Jilinа",
+    "az": "Jilina",
     "uz": "Zilina"
   },
   "SWE-262": {
@@ -30393,7 +30391,7 @@
     "sv": "Nitra",
     "hu": "Nyitra",
     "id": "Nitra",
-    "az": "Nitrа",
+    "az": "Nitra",
     "uz": "Nitra"
   },
   "SWE-181": {

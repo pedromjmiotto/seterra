@@ -77,6 +77,32 @@ for (const [id, { nomes: novos }] of Object.entries(fonte)) {
     n++
   }
 }
+// Rótulos da Wikidata com defeito, em estados e capitais: letra cirílica no meio de nome latino ("Hiyumаа"), que ninguém consegue digitar;
+// nome em outro alfabeto, que sai (o app usa o inglês); e complemento que só desfaz ambiguidade ("Saint James, Barbados", "Sucre (stát)").
+const CAPITAIS = 'src/data/capitaisEstados.json'
+const capitais = JSON.parse(readFileSync(CAPITAIS, 'utf8'))
+const CIRILICO = { а: 'a', е: 'e', ё: 'ë', о: 'o', у: 'u', А: 'A' }
+const LISTA = /, .* (na|àti|y|și|a) / // "San Andrés, Providencia y Santa Catalina": a vírgula é do nome.
+const consertar = (v) => {
+  const latino = v.replace(/[\u0400-\u04ff]/g, (c) => CIRILICO[c] ?? c)
+  if (/[\u0370-\u1dff]/.test(latino)) return undefined
+  return LISTA.test(latino) ? latino : latino.replace(/ [([].*[)\]]$|,( .*)?$/, '')
+}
+let consertados = 0
+for (const lista of [nomes, capitais])
+  for (const [id, v] of Object.entries(lista))
+    for (const l of LANGS.filter((x) => x !== 'en' && v[x])) {
+      const novo = consertar(v[l])
+      if (novo === v[l] || (v.en === v[l] && novo)) continue
+      // Se o complemento separa dois estados do mesmo país, ele fica.
+      if (novo && Object.keys(lista).some((o) => o !== id && o.slice(0, 3) === id.slice(0, 3) && normal(lista[o][l] ?? lista[o].en) === normal(novo))) continue
+      if (novo) v[l] = novo
+      else delete v[l]
+      consertados++
+    }
+// Em iorubá, a Wikidata chama a província Oriental de Ruanda de "região Oeste".
+delete nomes['RWA-3493'].yo
+writeFileSync(CAPITAIS, JSON.stringify(capitais, null, 2) + '\n')
 // Dois estados do mesmo país com o mesmo nome (província e cidade de "Buenos Aires" em francês) travam o modo digitar e deixam a pergunta ambígua:
 // a tradução sai dos dois e o app usa o nome em inglês. Rodar de novo depois de build-nomes-idiomas.mjs, que regrava as traduções.
 let repetidos = 0
@@ -92,4 +118,4 @@ for (const arq of readdirSync('src/data/estadosAmerica')) {
   }
 }
 writeFileSync(SAIDA, JSON.stringify(nomes) + '\n')
-console.log('com par:', Object.keys(fonte).length, 'de', alvos.length, '- nomes gravados:', n, '- repetidos retirados:', repetidos)
+console.log('com par:', Object.keys(fonte).length, 'de', alvos.length, '- nomes gravados:', n, '- repetidos retirados:', repetidos, '- consertados:', consertados)
