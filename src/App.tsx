@@ -34,7 +34,7 @@ import { exportarProgresso, importarProgresso } from './game/backup'
 import { ESTADOS_EN, nomeEstado } from './data/geo'
 import { APELIDOS_EUA } from './data/siglasEua'
 import { estadosPorPais, nomeEstadoAmerica, paisDoEstado } from './data/nomesEstadosAmerica'
-import { nomeDoPais } from './data/nomesPaises'
+import { nomeDoPais, nomesCapitais, outrosNomesCapitais } from './data/nomesPaises'
 import { nomeRegiao } from './data/nomesRegioes'
 import NOMES_AMERICA from './data/estadosAmericaPaises.json'
 import { divisao } from './dominio/divisoes'
@@ -265,11 +265,11 @@ function Jogo() {
     // Apelidos e nome em inglês também acham ("EUA", "Germany"), como valem no modo digitar.
     const apelidos = Object.entries(aliasesDe(idioma))
     const apelidosDe = (ids: string[]) => apelidos.filter(([, id]) => ids.includes(id)).map(([apelido]) => apelido)
-    const quizzesMundo = () =>
+    const quizzesMundo = (comCapitais = false) =>
       QUIZZES_MUNDO.map((q) => ({
         id: q.id,
         nome: infoQuiz(q.id).titulo,
-        paises: [...PAISES.filter((p) => q.itens.includes(p.alpha2)).map((p) => nomeDoPais(p.alpha2, p.nome, idioma)), ...apelidosDe(q.itens)],
+        paises: [...PAISES.filter((p) => q.itens.includes(p.alpha2)).flatMap((p) => [nomeDoPais(p.alpha2, p.nome, idioma), ...(comCapitais ? [...nomesCapitais(p, idioma), ...Object.keys(outrosNomesCapitais(p, idioma))] : [])]), ...apelidosDe(q.itens)],
         abrir: () =>
           setTela(modo === 'mapa' ? { tipo: 'jogo', quizId: q.id, modo: resposta, pai: eu } : { tipo: 'perguntaDireta', modo, alvos: q.itens, resposta }),
       }))
@@ -290,8 +290,10 @@ function Jogo() {
     if (lugar !== 'pais') return quizzesDe(lugar)
     // Nenhum quiz de países com esse texto ("Califórnia"): oferece os quizzes de estados.
     const doMundo = quizzesMundo()
-    if (modo !== 'mapa' || buscar(doMundo, filtros.texto).length > 0) return doMundo
-    return quizzesDe('estado').map((q) => ({ ...q, nome: `${q.nome} · ${TEXTOS.quizEstados(divisao(q.id, idioma))}` }))
+    if (buscar(doMundo, filtros.texto).length > 0) return doMundo
+    const deEstados = modo === 'mapa' ? quizzesDe('estado').map((q) => ({ ...q, nome: `${q.nome} · ${TEXTOS.quizEstados(divisao(q.id, idioma))}` })) : []
+    // Nem país nem estado ("Paris"): os quizzes dos países com essa capital.
+    return buscar(deEstados, filtros.texto).length > 0 ? deEstados : quizzesMundo(true)
   }
 
   return (

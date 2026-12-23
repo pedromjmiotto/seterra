@@ -1566,3 +1566,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/extras/Extras.tsx`.
 - **Verificação:** joguei até o fim o quiz da OPEP e o de ordem em 360 × 780, e conferi que "Nova rodada" limpa a lista no da OPEP. Antes, medi os mapas de estados de mais de 90 países no celular, e nenhum precisou de correção. Todas as etapas do `npm run check` passaram (362 testes).
 - **Commit:** "Lista de erros nos quizzes de tocar e de ordem".
+
+### Rodada 176 — Pesquisa acha capitais
+- **O que mudou:** procurar pelo nome de uma capital, como "Paris", mostra os quizzes em que o país dela aparece. Vale também para o nome em inglês e outras grafias, como "Moscow" e "Moscovo".
+- **Por quê:** a pesquisa só conhecia países, estados e apelidos. "Paris" dava 0 quizzes, até no tipo "Capital → país".
+- **O que ficou de fora:** cidades que não são capital nem dão nome a um estado continuam sem resultado. No tipo "Mapa", um nome que também é de estado, como "Londres", continua levando ao quiz de estados.
+- **Arquivos:** `src/App.tsx`.
+- **Verificação:** fiz 12 buscas na tela, em português, nos tipos "Mapa" e "Capital → país". Todas as etapas do `npm run check` passaram (362 testes).
+- **Commit:** "Pesquisa acha capitais".
