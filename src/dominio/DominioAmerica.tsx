@@ -164,6 +164,9 @@ interface DominioAmericaProps {
 }
 
 // "Maiores" só quando todas as do nível têm população na fonte.
+// "Osrednjeslovenska" não cabe na meia largura do celular e quebrava no meio: palavra longa sai em letra menor.
+const NomeBotao = ({ nome }: { nome: string }) => (/[^\s-]{14}/.test(nome) ? <span className="nome-longo">{nome}</span> : nome)
+
 function rotuloNivel(cidades: CidadeAm[], n: number): string {
   if (n < 50 && n === cidades.length) return TEXTOS.todasCidades(n)
   return cidades.slice(0, n).every((c) => c.pop > 0) ? TEXTOS.nivelCidades(n) : TEXTOS.nCidades(n)
@@ -242,11 +245,11 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
           {ordenados.filter((a) => !soFalta || fracaoPais(a, soCidades) < 1).map((a) => (
             <button key={a} type="button" className={liberado(a) ? undefined : bloqueio.piscando === a ? 'bloqueado piscar' : 'bloqueado'} onClick={() => (liberado(a) ? abrir(a) : bloqueio.tocar(a, TEXTOS.bloqueadoPais(nomePais(a)), irQuizEstados(a)))}>
               {!liberado(a) && '🔒 '}
-              {nomePais(a)}{soCidades ? <br /> : " "}
+              <NomeBotao nome={nomePais(a)} />{soCidades ? <br /> : " "}
               {soCidades ? (
                 <small>{liberado(a) ? `${TEXTOS.cidadesRotulo} — ${porcento(fracaoCidades(a))}` : TEXTOS.liberaCom(faltamParaLiberar(progressoEstados(a), totalEstados(a)))}</small>
               ) : (
-                <small>— {porcento(fracaoPais(a, false))}</small>
+                <small>—&nbsp;{porcento(fracaoPais(a, false))}</small>
               )}
               {soCidades && (
                 <span className={liberado(a) ? "barra-desbloqueio sem-marca" : "barra-desbloqueio"} aria-hidden="true">
@@ -299,12 +302,12 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
         <div className="lista-botoes">
           {(doGrupo.length < 2 ? [] : (['clicar', 'digitar'] as const)).map((modo) => (
             <button key={modo} type="button" onClick={() => setTela({ t: 'quizEstados', pais, modo, ...noGrupo })}>
-              {TEXTOS.quizEstados(termo)} · {modo === 'clicar' ? TEXTOS.modoClicar : TEXTOS.modoDigitar} <small>— {porcento(fracaoNoGrupo(chavePais(pais), modo, grupo))}</small>
+              {TEXTOS.quizEstados(termo)} · {modo === 'clicar' ? TEXTOS.modoClicar : TEXTOS.modoDigitar} <small>—&nbsp;{porcento(fracaoNoGrupo(chavePais(pais), modo, grupo))}</small>
             </button>
           ))}
           {(comCapitais.length < 2 ? [] : (['clicar', 'digitar'] as const)).map((modo) => (
             <button key={`c-${modo}`} type="button" onClick={() => setTela({ t: 'quizEstados', pais, modo, capitais: true, ...noGrupo })}>
-              {TEXTOS.quizCapitais(termo)} · {modo === 'clicar' ? TEXTOS.modoClicar : TEXTOS.modoDigitar} <small>— {porcento(fracaoNoGrupo(`capitais:${pais}`, modo, grupo))}</small>
+              {TEXTOS.quizCapitais(termo)} · {modo === 'clicar' ? TEXTOS.modoClicar : TEXTOS.modoDigitar} <small>—&nbsp;{porcento(fracaoNoGrupo(`capitais:${pais}`, modo, grupo))}</small>
             </button>
           ))}
         </div>
@@ -315,7 +318,7 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
             <div className="lista-botoes">
               {grupos.map((ids, i) => (
                 <button key={i} type="button" onClick={() => setTela({ t: 'pais', pais, grupo: i })}>
-                  {TEXTOS.grupo(i + 1)} <small>— {porcento(fracaoGrupo(pais, i))}</small>
+                  {TEXTOS.grupo(i + 1)} <small>—&nbsp;{porcento(fracaoGrupo(pais, i))}</small>
                   <br />
                   <small>{ids.map((i) => nomeDe(i)).join(', ')}</small>
                 </button>
@@ -404,7 +407,7 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
               onClick={() => (aberta(id) ? setTela({ t: 'niveis', pais, id }) : bloqueio.tocar(id, `${TEXTOS.desbloqueioCidades(termo)} ${TEXTOS.faltamAcertos(faltamParaLiberar(progressoEstados(pais), doPais.length))}`, irQuizEstados(pais)))}
             >
               {aberta(id) ? '' : '🔒 '}
-              {nomeDe(id)} <small>— {porcento(dominioEstado(id))}</small>
+              <NomeBotao nome={nomeDe(id)} /> <small>—&nbsp;{porcento(dominioEstado(id))}</small>
             </button>
           ))}
         </div>

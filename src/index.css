@@ -545,6 +545,11 @@ button:hover {
   grid-template-columns: 1fr 1fr;
 }
 
+.nome-longo {
+  font-size: 0.82em;
+  hyphens: auto;
+}
+
 .aviso-versao {
   position: fixed;
   left: 50%;
@@ -622,14 +627,17 @@ button:hover {
   .hero-compacto h1 {
     font-size: 1.35rem;
   }
+
+  .seletor-modo button {
+    padding-inline: 2vw;
+    font-size: 0.9rem;
+    /* A aba nunca fica mais estreita que a palavra: em alemão saía "Länd/er". */
+    min-width: min-content;
+  }
 }
 
-/* Tela muito estreita: o nome do jogo cabe ao lado dos botões, e as abas não quebram no meio da palavra. */
+/* Tela muito estreita: o nome do jogo cabe ao lado dos botões. */
 @media (max-width: 359px) {
-  .seletor-modo button {
-    padding-inline: var(--espaco-1);
-  }
-
   .hero:not(.hero-compacto) h1 {
     font-size: 1.8rem;
   }

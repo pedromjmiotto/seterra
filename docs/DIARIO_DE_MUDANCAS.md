@@ -1901,3 +1901,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/dominio/DominioAmerica.tsx`.
 - **Verificação:** vi Liechtenstein na tela do celular, na lista de estados e no jogo, antes e depois. Não abri os outros 41 países. Todas as etapas do `npm run check` passaram (397 testes).
 - **Commit:** "Tira o mar falso em volta de país sem litoral".
+
+### Rodada 216 — Palavras cortadas no meio
+- **O que mudou:** no celular, as abas "Países / Estados / Modo domínio" não cortam mais palavras. Em alemão saía "Länd/er", "Bundeslän/der" e "Fortschrittsm/odus".
+- **Por quê:** o ajuste para telas estreitas só valia abaixo de 360 pixels de largura, e quase todo celular tem 360 ou mais. Agora vale até 480.
+- **Botões do modo domínio:** estados e países com palavra de 14 letras ou mais, como "Osrednjeslovenska", saem em letra um pouco menor e cabem inteiros. O "—" e a porcentagem também ficam sempre na mesma linha.
+- **O que ficou de fora:** as raríssimas palavras com mais de 17 letras, como "Hauptstadtterritorium" em alemão, ainda podem quebrar. O navegador põe hífen quando sabe separar as sílabas do idioma.
+- **Arquivos:** `src/index.css` e `src/dominio/DominioAmerica.tsx`.
+- **Verificação:** medi as abas de Mapas nos 19 idiomas, em telas de 360 e 320 pixels: nenhuma palavra cortada e nada fora da tela. As abas de Bandeiras usam o mesmo estilo e não foram medidas. Vi os botões da Eslovênia na tela e medi os da Hungria. Todas as etapas do `npm run check` passaram (397 testes).
+- **Commit:** "Abas e botões sem palavra cortada no celular".

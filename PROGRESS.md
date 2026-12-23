@@ -642,3 +642,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Quizzes de cidades sem dois pontos no mesmo lugar do mapa, e cidades dos EUA com o nome de uso ("Nashville", "Louisville").
 - Nomes de cidades sem restos da fonte (", Syria", "[historical]", tudo em maiúsculas), e sem lugar repetido no quiz das regiões pequenas.
 - Mapas de estados e cidades de 42 países sem litoral sem as faixas azuis de "mar" nas fronteiras.
+- Abas de Mapas e botões do modo domínio sem palavra cortada no meio no celular, nos 19 idiomas.
