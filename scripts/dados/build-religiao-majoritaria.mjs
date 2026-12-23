@@ -23,8 +23,10 @@ for (const l of linhas.slice(1)) {
   if (!cod) { sem.push(pais); continue }
   const valores = cab.slice(3).map((k, i) => [k, Number(c[i + 3])])
   const [k, v] = valores.reduce((a, b) => (b[1] > a[1] ? b : a))
+  const segunda = Math.max(...valores.filter(([x]) => x !== k).map(([, n]) => n))
   // Majoritária é mais da metade: na Nigéria (49,3% e 48,8%) a pergunta não teria resposta certa.
-  if (v <= 50) { semMaioria.push(cod); continue }
+  // Com menos de 10 pontos de vantagem (Bósnia, Países Baixos), a resposta pode ter mudado desde 2010.
+  if (v <= 50 || v - segunda < 10) { semMaioria.push(cod); continue }
   saida.push({ cca2: cod, categoria: k, pt: pt[k], en: en[k], percentual: v })
 }
 writeFileSync('src/data/religiaoMajoritaria.json', JSON.stringify(saida) + '\n')

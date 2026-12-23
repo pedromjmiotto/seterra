@@ -136,7 +136,7 @@ export const ha = {
       codigoIso: (n: string) => `Menene lambar ISO mai haruffa biyu ta ${n}?`,
       continentePais: (n: string) => `${n} tana a wace nahiya?`,
       codigoTelefone: (n: string) => `Menene lambar waya ta ƙasar ${n}?`,
-      semSaida: (n: string) => `Shin ${n} ba ta da teku?`,
+      semSaida: (n: string) => `Shin ${n} ƙasa ce da ba ta da teku?`,
       orgPergunta: 'Wannan ƙasa tana cikin wace ƙungiya?',
     },
     qualLugar: { rios: 'Wane kogi ne wannan?', montanhas: 'Wane tsauni ne wannan?', desertos: 'Wace hamada ce wannan?', mares: 'Wane teku ko teku ne wannan?', lagos: 'Wane tafki ne wannan?', cordilheiras: 'Wane tsauni ne wannan?', penisulas: 'Wace tsibirin ƙasa ce wannan?', golfos: 'Wane mashiga ne wannan?', ilhasCaribe: 'Wace tsibiri ce ta Caribbean wannan?', ilhasPacifico: 'Wace tsibiri ce ta Pasifik wannan?', ilhasIndonesia: 'Wace tsibiri ce ta Indonesiya wannan?', ilhasGregas: 'Wace tsibiri ce ta Girka wannan?' },

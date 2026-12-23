@@ -136,7 +136,7 @@ export const yo = {
       codigoIso: (n: string) => `Kí ni koodu ISO onílẹ́tà méjì ti ${n}?`,
       continentePais: (n: string) => `Kọ̀ńtínẹ́ǹtì wo ni ${n} wà?`,
       codigoTelefone: (n: string) => `Kí ni koodu ìpè ti ${n}?`,
-      semSaida: (n: string) => `Ṣé ${n} kò ní etí òkun?`,
+      semSaida: (n: string) => `Ṣé ${n} jẹ́ orílẹ̀-èdè tí kò ní etí òkun?`,
       orgPergunta: 'Orílẹ̀-èdè yìí jẹ́ ti àjọ wo nínú àwọn wọ̀nyí?',
     },
     qualLugar: { rios: 'Odò wo ni èyí?', montanhas: 'Ibi òkè wo ni èyí?', desertos: 'Aṣálẹ̀ wo ni èyí?', mares: 'Òkun wo ni èyí?', lagos: 'Adágún wo ni èyí?', cordilheiras: 'Ibi òkè wo ni èyí?', penisulas: 'Erékùṣù wo ni èyí?', golfos: 'Òkun kékeré wo ni èyí?', ilhasCaribe: 'Erékùṣù Karibeani wo ni èyí?', ilhasPacifico: 'Erékùṣù Pasifiki wo ni èyí?', ilhasIndonesia: 'Erékùṣù Indonéṣíà wo ni èyí?', ilhasGregas: 'Erékùṣù Gíríìsì wo ni èyí?' },

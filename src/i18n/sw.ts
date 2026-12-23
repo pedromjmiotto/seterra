@@ -136,7 +136,7 @@ export const sw = {
       codigoIso: (n: string) => `Msimbo wa ISO wa herufi mbili wa ${n} ni upi?`,
       continentePais: (n: string) => `${n} iko katika bara gani?`,
       codigoTelefone: (n: string) => `Msimbo wa simu wa ${n} ni upi?`,
-      semSaida: (n: string) => `Je, ${n} haina bahari?`,
+      semSaida: (n: string) => `Je, ${n} ni nchi isiyo na bahari?`,
       orgPergunta: 'Nchi hii ni ya shirika lipi kati ya haya?',
     },
     qualLugar: { rios: 'Huu ni mto upi?', montanhas: 'Hii ni safu gani ya milima?', desertos: 'Hili ni jangwa gani?', mares: 'Hii ni bahari gani?', lagos: 'Hili ni ziwa gani?', cordilheiras: 'Hii ni safu gani ya milima?', penisulas: 'Hii ni rasi gani?', golfos: 'Hii ni ghuba gani?', ilhasCaribe: 'Hiki ni kisiwa gani cha Karibea?', ilhasPacifico: 'Hiki ni kisiwa gani cha Pasifiki?', ilhasIndonesia: 'Hiki ni kisiwa gani cha Indonesia?', ilhasGregas: 'Hiki ni kisiwa gani cha Ugiriki?' },

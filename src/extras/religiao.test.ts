@@ -26,9 +26,9 @@ it('toda religião da fonte tem nome próprio em cada idioma', () => {
   }
 })
 
-it('religião: nenhum país do jogo some por código antigo, e só entra quem tem maioria', () => {
+it('religião: nenhum país do jogo some por código antigo, e só entra quem tem maioria folgada', () => {
   const codigos = new Set(RELIGIAO.map((r) => r.cca2))
-  const semMaioria = ['CI', 'GW', 'KR', 'MU', 'NG', 'SG', 'TG', 'TW', 'VN']
+  const semMaioria = ['BA', 'CI', 'GW', 'KR', 'MU', 'NG', 'NL', 'SG', 'TG', 'TW', 'VN']
   const doJogo = MUNDO.flatMap((c) => c.subregioes.flatMap((s) => s.paises.map((p) => p.alpha2)))
   expect(doJogo.filter((a) => !codigos.has(a)).sort()).toEqual(semMaioria)
   expect(RELIGIAO.filter((r) => r.percentual <= 50)).toEqual([])

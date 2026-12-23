@@ -1340,3 +1340,13 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/build-paises-idiomas.mjs`, `src/data/paisesIdiomas.json`, `src/extras/lugares.test.ts`, `DATA_SOURCES.md`.
 - **Verificação:** listei as respostas desses países em 150 rodadas de cada quiz. Os dois quizzes de contagem foram jogados no navegador em 360 px, em português. Todas as etapas do `npm run check` passaram (348 testes). O motivo de tirar cada país vem do meu conhecimento e pede revisão.
 - **Commit:** "Contagem de idiomas oficiais corrigida".
+
+### Rodada 150 — Religião com maioria folgada e pergunta do mar mais clara
+- **O que mudou:**
+  - "Religião majoritária": a Bósnia (52,3% e 45,2%) e os Países Baixos (50,6% e 42,1%) saíram. Agora só entra país em que a primeira religião tem mais de 50% e pelo menos 10 pontos de vantagem sobre a segunda. Ficaram 187 países.
+  - "Países sem saída para o mar" em suaíli, hauçá e iorubá: a pergunta era "X não tem mar?", e não dava para saber o que "sim" queria dizer. Agora é "X é um país sem mar?".
+- **Por quê:** os dados de religião são de 2010, e onde a diferença era pequena a resposta pode ter mudado.
+- **O que conferi e estava certo:** as respostas de todos os países em "sem saída para o mar".
+- **Arquivos:** `scripts/dados/build-religiao-majoritaria.mjs`, `src/data/religiaoMajoritaria.json`, `src/extras/religiao.test.ts`, `src/i18n/sw.ts`, `src/i18n/ha.ts`, `src/i18n/yo.ts`, `DATA_SOURCES.md`.
+- **Verificação:** só esses dois países saíram dos dados. Joguei 5 perguntas em suaíli no navegador, em 360 px; hauçá e iorubá não foram vistos na tela. As três frases são tradução minha e pedem revisão de um falante. Todas as etapas do `npm run check` passaram (348 testes).
+- **Commit:** "Religião com maioria folgada e pergunta do mar mais clara".
