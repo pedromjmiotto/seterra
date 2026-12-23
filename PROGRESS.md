@@ -621,3 +621,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Contraste medido nos temas claro e escuro, com alto contraste e com modo daltônico; cores fracas corrigidas, e o lugar perguntado fica laranja no modo daltônico.
 - A pesquisa mostra, embaixo de cada quiz, o país, o estado ou a capital que fez o quiz aparecer.
 - "Qual tem mais habitantes?", "Qual tem maior área?" e "Qual fica mais ao norte?" não repetem país na mesma rodada.
+- "Ordem por população" usa 40 países diferentes nas 10 rodadas da partida.

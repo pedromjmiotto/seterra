@@ -157,6 +157,24 @@ describe('telas', { timeout: 30_000 }, () => {
     expect(botao('Compartilhar')).toBeUndefined()
   })
 
+  it('ordem por população: joga até o fim sem repetir país', async () => {
+    await ativarComplexo()
+    for (const t of ['Modo treino', 'Mais quizzes', 'Ordem por população']) await tocar(t)
+    const vistos: string[] = []
+    for (let r = 0; r < 10; r++) {
+      const opcoes = () => [...tela.querySelectorAll<HTMLButtonElement>('.perg-opcoes button')]
+      vistos.push(...opcoes().map((b) => b.textContent!))
+      // Tenta cada país livre até os quatro ficarem em ordem.
+      for (let i = 0; i < 16 && !botao('Próxima'); i++) {
+        const livre = opcoes().filter((b) => !b.disabled)
+        await act(async () => livre[i % livre.length].click())
+      }
+      await tocar('Próxima')
+    }
+    await ver('Fim de jogo')
+    expect(new Set(vistos).size).toBe(40)
+  })
+
   it('digitar capitais diz que é para escrever a capital', async () => {
     await ativarComplexo()
     for (const t of ['Modo treino', 'Mapas', 'Estados', 'Domínio América', 'Estados Unidos', 'Capitais dos estados · Digitar']) await tocar(t)

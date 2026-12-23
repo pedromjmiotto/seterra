@@ -645,14 +645,20 @@ function Rota() {
 const POPULOSOS = PAISES.filter((p) => ficha[p.alpha2]?.populacao)
 function Ordem() {
   const pop = (a: string) => ficha[a].populacao!
-  const sortear = () => sortearDistintos(POPULOSOS, (p) => pop(p.alpha2), 4)
-  const [grupo, setGrupo] = useState(sortear)
+  // A partida inteira de uma vez: um país que volta já teria a população revelada.
+  const sortear = () => {
+    const grupos: Pais[][] = []
+    for (let i = 0; i < RODADA; i++) grupos.push(sortearDistintos(POPULOSOS.filter((p) => !grupos.flat().includes(p)), (p) => pop(p.alpha2), 4))
+    return grupos
+  }
+  const [grupos, setGrupos] = useState(sortear)
   const [feitos, setFeitos] = useState<string[]>([])
   const [erro, setErro] = useState<string | null>(null)
   // Uma rodada só conta como acerto quando a ordem inteira sai sem erro.
   const [errou, setErrou] = useState(false)
   const [rodadas, setRodadas] = useState({ rodada: 1, acertos: 0 })
   const [erros, setErros] = useState<Erro[]>([])
+  const grupo = grupos[Math.min(rodadas.rodada, RODADA) - 1]
   const certa = [...grupo].sort((a, b) => pop(b.alpha2) - pop(a.alpha2))
   const pronta = feitos.length === 4
   const gabarito = certa.map((p) => `${nome(p.alpha2)}: ${pop(p.alpha2).toLocaleString(IDIOMA)}`).join(' · ')
@@ -667,13 +673,13 @@ function Ordem() {
     if (errou) setErros([...erros, { pergunta: '', resposta: gabarito }])
     else setRodadas({ ...rodadas, acertos: rodadas.acertos + 1 })
   }
-  const abrir = (r: typeof rodadas) => { setGrupo(sortear()); setFeitos([]); setErro(null); setErrou(false); setRodadas(r) }
+  const abrir = (r: typeof rodadas) => { setFeitos([]); setErro(null); setErrou(false); setRodadas(r) }
   if (rodadas.rodada > RODADA)
     return (
       <section className="perg">
         <h2 key="fim" ref={focar} tabIndex={-1}>{TEXTOS.fimDeJogo}</h2>
         <p>{TEXTOS.resultadoPerguntas(rodadas.acertos, RODADA)}</p>
-        <button type="button" onClick={() => { abrir({ rodada: 1, acertos: 0 }); setErros([]) }}>
+        <button type="button" onClick={() => { setGrupos(sortear()); abrir({ rodada: 1, acertos: 0 }); setErros([]) }}>
           {TEXTOS.jogarDeNovoPerguntas}
         </button>
         <Erros erros={erros} />

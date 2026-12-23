@@ -1721,3 +1721,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/extras/Extras.tsx` e `src/extras/rodadas.test.ts`.
 - **Verificação:** sorteei cerca de 196 mil rodadas dos três quizzes, sem nenhuma repetição. Um teste novo confere isso. Todas as etapas do `npm run check` passaram (371 testes).
 - **Commit:** "Comparações sem repetir país na rodada".
+
+### Rodada 195 — "Ordem por população" sem repetir país
+- **O que mudou:** a partida inteira é sorteada de uma vez, com 40 países diferentes nas 10 rodadas.
+- **Por quê:** cada rodada era sorteada sem olhar as anteriores. Como o jogo mostra a população no fim de cada rodada, um país que voltava já chegava com a resposta conhecida.
+- **O que ficou de fora:** procurei também estados do mesmo país com nomes iguais, nos 19 idiomas, e não achei nenhum. Não mudei nada nos mapas.
+- **Arquivos:** `src/extras/Extras.tsx` e `src/telas.test.tsx`.
+- **Verificação:** um teste novo joga as 10 rodadas até o fim e conta 40 países diferentes. Não abri o quiz no navegador, porque a aparência não mudou. Todas as etapas do `npm run check` passaram (372 testes).
+- **Commit:** "Ordem por população sem repetir país".
