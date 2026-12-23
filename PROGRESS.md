@@ -669,3 +669,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Versão 0.101.0: a pesquisa mostra cada estado uma vez só, no idioma do jogo.
 - Terceira limpeza dos nomes de cidade: saíram restos do cadastro, como "Inspección de Policía" e "city", e registros que não são cidades.
 - Na pesquisa, os resultados aparecem logo abaixo do campo assim que se digita.
+- O modo de jogo escolhido (Clicar, Digitar, Contrarrelógio) fica amarelo, como na pesquisa, e a frase que explicava a marca saiu.

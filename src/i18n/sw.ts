@@ -11,7 +11,6 @@ export const sw = {
   pratoTipico: 'Chakula cha kawaida',
   escolhaModo: 'Chagua hali',
   jogar: 'Cheza',
-  tocarParaEscolher: 'Gusa hali ili kuichagua. Cheza huanza na hali iliyowekwa alama.',
   modoClicar: 'Bofya',
   modoDigitar: 'Andika',
   voltar: 'Rudi',

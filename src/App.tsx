@@ -575,7 +575,6 @@ function Jogo() {
           )}
           {/* Dificuldade fica nas configurações; aqui só o modo, o recorde dele e o botão de jogar. */}
           <p>{TEXTOS.escolhaModo}</p>
-          <p className="dica-modo">{TEXTOS.tocarParaEscolher}</p>
           <div className="lista-botoes modos-linha">
             {modos().map(({ modo, rotulo }) => (
               <button key={modo} type="button" aria-pressed={modo === escolhido} className={modo === escolhido ? 'ativo' : ''} onClick={() => setTela({ ...tela, escolhido: modo })}>

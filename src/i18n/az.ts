@@ -11,7 +11,6 @@ export const az = {
   pratoTipico: 'Tipik yemək',
   escolhaModo: 'Rejim seçin',
   jogar: 'Oyna',
-  tocarParaEscolher: 'Rejimi seçmək üçün toxunun. Oyna seçilmiş rejimlə başlayacaq.',
   modoClicar: 'Klik',
   modoDigitar: 'Yazı',
   voltar: 'Geri',

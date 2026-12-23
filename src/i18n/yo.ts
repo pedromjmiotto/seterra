@@ -11,7 +11,6 @@ export const yo = {
   pratoTipico: 'Oúnjẹ àṣà',
   escolhaModo: 'Yan ipò',
   jogar: 'Ṣeré',
-  tocarParaEscolher: 'Tẹ ipò kan láti yàn án. Ṣeré yóò bẹ̀rẹ̀ pẹ̀lú ipò tí a sàmì sí.',
   modoClicar: 'Tẹ̀',
   modoDigitar: 'Kọ̀wé',
   voltar: 'Padà',

@@ -11,7 +11,6 @@ export const sv = {
   pratoTipico: 'Typisk rätt',
   escolhaModo: 'Välj läge',
   jogar: 'Spela',
-  tocarParaEscolher: 'Tryck på ett läge för att välja det. Spela startar med det markerade läget.',
   modoClicar: 'Klicka',
   modoDigitar: 'Skriv',
   voltar: 'Tillbaka',

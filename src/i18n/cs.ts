@@ -11,7 +11,6 @@ export const cs = {
   pratoTipico: 'Typické jídlo',
   escolhaModo: 'Vyberte režim',
   jogar: 'Hrát',
-  tocarParaEscolher: 'Dotykem vyberte režim. Hrát začne s označeným režimem.',
   modoClicar: 'Klikání',
   modoDigitar: 'Psaní',
   voltar: 'Zpět',

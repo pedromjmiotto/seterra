@@ -11,7 +11,6 @@ export const uz = {
   pratoTipico: 'An’anaviy taom',
   escolhaModo: 'Rejim tanlang',
   jogar: 'O‘ynash',
-  tocarParaEscolher: 'Rejimni tanlash uchun bosing. O‘ynash belgilangan rejim bilan boshlanadi.',
   modoClicar: 'Bosish',
   modoDigitar: 'Yozish',
   voltar: 'Orqaga',

@@ -11,7 +11,6 @@ export const ro = {
   pratoTipico: 'Fel de mâncare tipic',
   escolhaModo: 'Alege modul',
   jogar: 'Joacă',
-  tocarParaEscolher: 'Atinge un mod ca să-l alegi. Joacă începe cu modul marcat.',
   modoClicar: 'Click',
   modoDigitar: 'Scriere',
   voltar: 'Înapoi',

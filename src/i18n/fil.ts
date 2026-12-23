@@ -11,7 +11,6 @@ export const fil = {
   pratoTipico: 'Tradisyunal na pagkain',
   escolhaModo: 'Pumili ng mode',
   jogar: 'Maglaro',
-  tocarParaEscolher: 'I-tap ang mode para piliin ito. Magsisimula ang Maglaro sa napiling mode.',
   modoClicar: 'Mag-click',
   modoDigitar: 'Mag-type',
   voltar: 'Bumalik',

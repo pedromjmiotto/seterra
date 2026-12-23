@@ -11,7 +11,6 @@ export const id = {
   pratoTipico: 'Makanan khas',
   escolhaModo: 'Pilih mode',
   jogar: 'Main',
-  tocarParaEscolher: 'Ketuk mode untuk memilihnya. Main dimulai dengan mode yang ditandai.',
   modoClicar: 'Klik',
   modoDigitar: 'Ketik',
   voltar: 'Kembali',

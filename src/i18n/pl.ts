@@ -11,7 +11,6 @@ export const pl = {
   pratoTipico: 'Typowe danie',
   escolhaModo: 'Wybierz tryb',
   jogar: 'Graj',
-  tocarParaEscolher: 'Dotknij trybu, aby go wybrać. Graj zaczyna się od zaznaczonego trybu.',
   modoClicar: 'Klikanie',
   modoDigitar: 'Pisanie',
   voltar: 'Wstecz',

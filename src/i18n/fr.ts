@@ -11,7 +11,6 @@ export const fr = {
   pratoTipico: 'Plat typique',
   escolhaModo: 'Choisissez le mode',
   jogar: 'Jouer',
-  tocarParaEscolher: 'Touchez un mode pour le choisir. Jouer commence avec le mode sélectionné.',
   modoClicar: 'Cliquer',
   modoDigitar: 'Écrire',
   voltar: 'Retour',

@@ -11,7 +11,6 @@ export const de = {
   pratoTipico: 'Typisches Gericht',
   escolhaModo: 'Wähle den Modus',
   jogar: 'Spielen',
-  tocarParaEscolher: 'Tippe auf einen Modus, um ihn auszuwählen. „Spielen“ startet mit dem markierten Modus.',
   modoClicar: 'Klicken',
   modoDigitar: 'Tippen',
   voltar: 'Zurück',

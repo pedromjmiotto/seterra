@@ -2126,3 +2126,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/pesquisa/Pesquisa.tsx` e `src/telas.test.tsx`.
 - **Verificação:** vi na tela, em tamanho de celular, digitando "osaka": os dois resultados aparecem e o cursor continua no campo. Também confirmei ali a mudança da rodada 240. Todas as etapas do `npm run check` passaram (415 testes).
 - **Commit:** "Resultados da pesquisa à vista".
+
+### Rodada 243 — O modo escolhido fica amarelo
+- **O que mudou:** antes de jogar, o modo marcado agora fica amarelo, a mesma cor usada na pesquisa. A frase "Toque em um modo para escolhê-lo. Jogar começa com o modo marcado." saiu, nos 19 idiomas. A cor nova vale também para o usuário atual, para as abas do histórico e para a etapa escolhida no modo estudo.
+- **Por quê:** a marca era só um contorno fino, fácil de confundir com o do teclado, e por isso a tela precisava de duas linhas de explicação.
+- **O que ficou de fora:** o jeito de jogar é o mesmo: escolher o modo e tocar em Jogar.
+- **Arquivos:** `src/index.css`, `src/App.tsx` e os 19 arquivos de idioma em `src/i18n`.
+- **Verificação:** vi a tela de modos em tamanho de celular, nos temas claro e escuro. Não vi as telas de usuários, histórico e estudo. Todas as etapas do `npm run check` passaram (415 testes).
+- **Commit:** "O modo escolhido fica amarelo".

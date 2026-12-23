@@ -11,7 +11,6 @@ export const hu = {
   pratoTipico: 'Jellegzetes étel',
   escolhaModo: 'Válassz módot',
   jogar: 'Játék',
-  tocarParaEscolher: 'Érintsd meg a módot a kiválasztáshoz. A Játék a kijelölt móddal indul.',
   modoClicar: 'Kattintás',
   modoDigitar: 'Gépelés',
   voltar: 'Vissza',

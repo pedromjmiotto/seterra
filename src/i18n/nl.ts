@@ -11,7 +11,6 @@ export const nl = {
   pratoTipico: 'Typisch gerecht',
   escolhaModo: 'Kies de modus',
   jogar: 'Spelen',
-  tocarParaEscolher: 'Tik op een modus om hem te kiezen. Spelen begint met de gemarkeerde modus.',
   modoClicar: 'Klikken',
   modoDigitar: 'Typen',
   voltar: 'Terug',

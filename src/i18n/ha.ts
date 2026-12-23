@@ -11,7 +11,6 @@ export const ha = {
   pratoTipico: 'Abincin gargajiya',
   escolhaModo: 'Zaɓi yanayi',
   jogar: 'Yi wasa',
-  tocarParaEscolher: 'Taɓa yanayi don zaɓa shi. Yi wasa zai fara da yanayin da aka alama.',
   modoClicar: 'Danna',
   modoDigitar: 'Rubuta',
   voltar: 'Koma',

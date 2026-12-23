@@ -375,11 +375,6 @@ button:hover {
   margin-bottom: var(--espaco-2);
 }
 
-.lista-botoes button.ativo {
-  outline: 3px solid var(--cor-foco);
-  outline-offset: 2px;
-}
-
 /* Modos lado a lado, do mesmo tamanho. */
 .modos-linha {
   display: flex;
@@ -732,7 +727,8 @@ button:hover {
   margin-bottom: 8px;
 }
 
-.busca-grupo button.ativo {
+.busca-grupo button.ativo,
+.lista-botoes button.ativo {
   background: var(--cor-destaque);
   border-color: var(--cor-destaque);
   color: #1b2430;
@@ -919,12 +915,6 @@ button {
   width: 1.4em;
   height: 1.4em;
   display: block;
-}
-
-.dica-modo {
-  font-size: 0.9rem;
-  opacity: 0.75;
-  margin: var(--espaco-1) 0 var(--espaco-2);
 }
 
 .botao-principal.jogar {

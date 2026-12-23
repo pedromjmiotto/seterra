@@ -11,7 +11,6 @@ export const it = {
   pratoTipico: 'Piatto tipico',
   escolhaModo: 'Scegli la modalità',
   jogar: 'Gioca',
-  tocarParaEscolher: 'Tocca una modalità per sceglierla. Gioca parte dalla modalità selezionata.',
   modoClicar: 'Clic',
   modoDigitar: 'Scrivi',
   voltar: 'Indietro',
