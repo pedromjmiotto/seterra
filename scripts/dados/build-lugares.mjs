@@ -51,7 +51,6 @@ const saida = {
   cordilheiras: regioes.filter((f) => reg(f) === 'Range/mtn').map((f, i) => item(`cord-${i}`, f, f.properties.NAME)),
   penisulas: regioes.filter((f) => /Pen|Peninsula/.test(reg(f))).map((f, i) => item(`pen-${i}`, f, f.properties.NAME)),
   golfos: marinhas.filter((f) => /^(gulf|bay)$/.test(f.properties.featurecla)).map((f, i) => item(`gol-${i}`, f, f.properties.name)),
-  ilhasCaribe: ilhas(/^West Indies$/).map((f, i) => item(`car-${i}`, f, f.properties.NAME)),
   ilhasPacifico: ilhas(/Polynesia|Micronesia/).map((f, i) => item(`pac-${i}`, f, f.properties.NAME)),
   ilhasIndonesia: ilhas(/Malay Archipelago/).map((f, i) => item(`ind-${i}`, f, f.properties.NAME)).filter(daIndonesia),
 }

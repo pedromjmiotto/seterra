@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import LUGARES from '../data/lugares.json'
+import CARIBE from '../data/ilhasCaribe.json'
 import GREGAS from '../data/ilhasGregas.json'
 import FISICA from '../data/fisica.json'
 
@@ -40,6 +41,11 @@ describe('lugares do mapa (Natural Earth)', () => {
     expect(new Set(GREGAS.map((x) => x.pt)).size).toBe(GREGAS.length)
     expect(GREGAS.find((x) => x.en === 'Corfu')).toMatchObject({ fr: 'Corfou', es: 'Corfú' })
     for (const x of GREGAS) for (const n of [x.pt, x.en, x.es]) expect(n).not.toMatch(/^(Ilha|Isla) | Island$/)
+  })
+  it('ilhas do Caribe: as conhecidas, cada uma com o próprio contorno', () => {
+    expect(CARIBE.map((x) => x.en)).toEqual(expect.arrayContaining(['Cuba', 'Puerto Rico', 'Barbados', 'Aruba', 'Martinique', 'Tobago']))
+    expect(CARIBE.length).toBeGreaterThan(25)
+    for (const c of [(x: (typeof CARIBE)[number]) => x.pt, (x: (typeof CARIBE)[number]) => x.en, (x: (typeof CARIBE)[number]) => JSON.stringify(x.geometry)]) expect(new Set(CARIBE.map(c)).size).toBe(CARIBE.length)
   })
   it('lago pouco conhecido fica no mapa, mas não vira pergunta', () => {
     const raros = new Set(LUGARES.lagos.filter((x) => 'raro' in x).map((x) => x.id))

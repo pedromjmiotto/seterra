@@ -1,0 +1,1243 @@
+{
+ "consultadoEm": "2026-12-23",
+ "ilhas": [
+  {
+   "id": "Q241",
+   "ponto": [
+    -79.5,
+    22
+   ],
+   "wikipedias": 272,
+   "rotulos": {
+    "yo": "Kúbà",
+    "es": "Cuba",
+    "hu": "Kuba",
+    "az": "Kuba",
+    "nl": "Cuba",
+    "ro": "Cuba",
+    "sw": "Kuba",
+    "sv": "Kuba",
+    "uz": "Kuba",
+    "pt": "Cuba",
+    "de": "Kuba",
+    "en": "Cuba",
+    "fr": "Cuba",
+    "id": "Kuba",
+    "it": "Cuba",
+    "pl": "Kuba",
+    "pt-br": "Cuba",
+    "cs": "Kuba",
+    "ha": "Cuba"
+   }
+  },
+  {
+   "id": "Q790",
+   "ponto": [
+    -72.8,
+    19
+   ],
+   "wikipedias": 240,
+   "rotulos": {
+    "en": "Haiti",
+    "fr": "Haïti",
+    "es": "Haití",
+    "nl": "Haïti",
+    "de": "Haiti",
+    "it": "Haiti",
+    "az": "Haiti",
+    "cs": "Haiti",
+    "hu": "Haiti",
+    "id": "Haiti",
+    "pl": "Haiti",
+    "pt": "Haiti",
+    "ro": "Haiti",
+    "sv": "Haiti",
+    "sw": "Haiti",
+    "uz": "Gaiti",
+    "yo": "Hàítì",
+    "pt-br": "Haiti",
+    "ha": "Haiti"
+   }
+  },
+  {
+   "id": "Q766",
+   "ponto": [
+    -77.4,
+    18.18
+   ],
+   "wikipedias": 246,
+   "rotulos": {
+    "en": "Jamaica",
+    "fr": "Jamaïque",
+    "es": "Jamaica",
+    "de": "Jamaika",
+    "nl": "Jamaica",
+    "sv": "Jamaica",
+    "hu": "Jamaica",
+    "az": "Yamayka",
+    "cs": "Jamajka",
+    "id": "Jamaika",
+    "it": "Giamaica",
+    "pl": "Jamajka",
+    "pt": "Jamaica",
+    "ro": "Jamaica",
+    "sw": "Jamaika",
+    "uz": "Yamayka",
+    "yo": "Jamáíkà",
+    "pt-br": "Jamaica",
+    "ha": "Jamaika"
+   }
+  },
+  {
+   "id": "Q786",
+   "ponto": [
+    -70.2,
+    18.8
+   ],
+   "wikipedias": 237,
+   "rotulos": {
+    "yo": "Orílẹ̀òmìnira Dómíníkì",
+    "es": "República Dominicana",
+    "hu": "Dominikai Köztársaság",
+    "az": "Dominikan Respublikası",
+    "ro": "Republica Dominicană",
+    "sw": "Jamhuri ya Dominika",
+    "uz": "Dominikana Respublikasi",
+    "pt": "República Dominicana",
+    "nl": "Dominicaanse Republiek",
+    "de": "Dominikanische Republik",
+    "en": "Dominican Republic",
+    "fr": "République dominicaine",
+    "id": "Republik Dominika",
+    "sv": "Dominikanska republiken",
+    "it": "Repubblica Dominicana",
+    "pl": "Dominikana",
+    "pt-br": "República Dominicana",
+    "cs": "Dominikánská republika",
+    "ha": "Jamhuriyar Dominika"
+   }
+  },
+  {
+   "id": "Q778",
+   "ponto": [
+    -77.4,
+    25
+   ],
+   "wikipedias": 240,
+   "rotulos": {
+    "en": "The Bahamas",
+    "de": "Bahamas",
+    "fr": "Bahamas",
+    "es": "Bahamas",
+    "nl": "Bahama's",
+    "az": "Baham adaları",
+    "cs": "Bahamy",
+    "hu": "Bahama-szigetek",
+    "id": "Bahama",
+    "it": "Bahamas",
+    "pl": "Bahamy",
+    "pt": "Bahamas",
+    "ro": "Bahamas",
+    "sv": "Bahamas",
+    "sw": "Bahamas",
+    "uz": "Bagamalar",
+    "yo": "Àwọn Bàhámà",
+    "pt-br": "Bahamas",
+    "ha": "Bahamas"
+   }
+  },
+  {
+   "id": "Q244",
+   "ponto": [
+    -59.5525,
+    13.17
+   ],
+   "wikipedias": 240,
+   "rotulos": {
+    "en": "Barbados",
+    "it": "Barbados",
+    "fr": "Barbade",
+    "de": "Barbados",
+    "es": "Barbados",
+    "nl": "Barbados",
+    "pt": "Barbados",
+    "pt-br": "Barbados",
+    "az": "Barbados",
+    "cs": "Barbados",
+    "hu": "Barbados",
+    "id": "Barbados",
+    "pl": "Barbados",
+    "ro": "Barbados",
+    "sv": "Barbados",
+    "sw": "Barbados",
+    "uz": "Barbados",
+    "yo": "Bárbádọ̀s",
+    "ha": "Barbados"
+   }
+  },
+  {
+   "id": "Q784",
+   "ponto": [
+    -61.333333,
+    15.416667
+   ],
+   "wikipedias": 229,
+   "rotulos": {
+    "en": "Dominica",
+    "fr": "Dominique",
+    "de": "Dominica",
+    "es": "Dominica",
+    "nl": "Dominica",
+    "it": "Dominica",
+    "az": "Dominika",
+    "cs": "Dominika",
+    "hu": "Dominikai Közösség",
+    "id": "Dominika",
+    "pl": "Dominika",
+    "pt": "Dominica",
+    "ro": "Dominica",
+    "sv": "Dominica",
+    "sw": "Dominica",
+    "uz": "Dominika",
+    "yo": "Dòmíníkà",
+    "pt-br": "Dominica",
+    "ha": "Dominika"
+   }
+  },
+  {
+   "id": "Q781",
+   "ponto": [
+    -61.85,
+    17.116666666
+   ],
+   "wikipedias": 235,
+   "rotulos": {
+    "en": "Antigua and Barbuda",
+    "fr": "Antigua-et-Barbuda",
+    "es": "Antigua y Barbuda",
+    "nl": "Antigua en Barbuda",
+    "az": "Antiqua və Barbuda",
+    "cs": "Antigua a Barbuda",
+    "de": "Antigua und Barbuda",
+    "hu": "Antigua és Barbuda",
+    "id": "Antigua dan Barbuda",
+    "it": "Antigua e Barbuda",
+    "pl": "Antigua i Barbuda",
+    "pt": "Antígua e Barbuda",
+    "ro": "Antigua și Barbuda",
+    "sv": "Antigua och Barbuda",
+    "sw": "Antigua na Barbuda",
+    "uz": "Antigua va Barbuda",
+    "yo": "Ántígúà àti Bàrbúdà",
+    "pt-br": "Antígua e Barbuda",
+    "ha": "Antigua da Barbuda"
+   }
+  },
+  {
+   "id": "Q769",
+   "ponto": [
+    -61.7,
+    12.1
+   ],
+   "wikipedias": 218,
+   "rotulos": {
+    "en": "Grenada",
+    "it": "Grenada",
+    "fr": "Grenade",
+    "es": "Granada",
+    "de": "Grenada",
+    "nl": "Grenada",
+    "az": "Qrenada",
+    "cs": "Grenada",
+    "hu": "Grenada",
+    "id": "Grenada",
+    "pl": "Grenada",
+    "pt": "Granada",
+    "pt-br": "Granada",
+    "ro": "Grenada",
+    "sv": "Grenada",
+    "sw": "Grenada",
+    "uz": "Grenada",
+    "yo": "Grẹ̀nádà",
+    "ha": "Grenada"
+   }
+  },
+  {
+   "id": "Q754",
+   "ponto": [
+    -61.516666666,
+    10.666666666
+   ],
+   "wikipedias": 219,
+   "rotulos": {
+    "en": "Trinidad and Tobago",
+    "de": "Trinidad und Tobago",
+    "pt": "Trindade e Tobago",
+    "fr": "Trinité-et-Tobago",
+    "es": "Trinidad y Tobago",
+    "nl": "Trinidad en Tobago",
+    "it": "Trinidad e Tobago",
+    "sw": "Trinidad na Tobago",
+    "az": "Trinidad və Tobaqo",
+    "cs": "Trinidad a Tobago",
+    "hu": "Trinidad és Tobago",
+    "id": "Trinidad dan Tobago",
+    "pl": "Trynidad i Tobago",
+    "ro": "Trinidad și Tobago",
+    "sv": "Trinidad och Tobago",
+    "uz": "Trinidad va Tobago",
+    "yo": "Trínídád àti Tòbágò",
+    "pt-br": "Trindade e Tobago",
+    "ha": "Trinidad da Tobago"
+   }
+  },
+  {
+   "id": "Q763",
+   "ponto": [
+    -62.666669444,
+    17.271666666
+   ],
+   "wikipedias": 203,
+   "rotulos": {
+    "en": "Saint Kitts and Nevis",
+    "fr": "Saint-Christophe-et-Niévès",
+    "de": "St. Kitts und Nevis",
+    "es": "San Cristóbal y Nieves",
+    "nl": "Saint Kitts en Nevis",
+    "az": "Sent-Kits və Nevis",
+    "cs": "Svatý Kryštof a Nevis",
+    "hu": "Saint Kitts és Nevis",
+    "id": "Saint Kitts dan Nevis",
+    "it": "Saint Kitts e Nevis",
+    "pl": "Saint Kitts i Nevis",
+    "pt": "São Cristóvão e Neves",
+    "ro": "Saint Kitts și Nevis",
+    "sv": "Saint Kitts och Nevis",
+    "sw": "Saint Kitts na Nevis",
+    "uz": "Saint Kitts va Nevis",
+    "yo": "Saint Kitts àti Nevis",
+    "pt-br": "São Cristóvão e Neves",
+    "ha": "Saint Kitts da Nevis"
+   }
+  },
+  {
+   "id": "Q757",
+   "ponto": [
+    -61.2,
+    13.25
+   ],
+   "wikipedias": 201,
+   "rotulos": {
+    "en": "Saint Vincent and the Grenadines",
+    "de": "St. Vincent und die Grenadinen",
+    "it": "Saint Vincent e Grenadine",
+    "fr": "Saint-Vincent-et-les-Grenadines",
+    "es": "San Vicente y las Granadinas",
+    "nl": "Saint Vincent en de Grenadines",
+    "pt": "São Vicente e Granadinas",
+    "az": "Sent-Vinsent və Qrenadina",
+    "cs": "Svatý Vincenc a Grenadiny",
+    "hu": "Saint Vincent és a Grenadine-szigetek",
+    "id": "Saint Vincent dan Grenadines",
+    "pl": "Saint Vincent i Grenadyny",
+    "ro": "Sfântul Vincențiu și Grenadinele",
+    "sv": "Saint Vincent och Grenadinerna",
+    "sw": "Saint Vincent na Grenadini",
+    "uz": "Sent Vinsent va Grenadinlar",
+    "yo": "Saint Vincent àti àwọn Grẹnadínì",
+    "pt-br": "São Vicente e Granadinas"
+   }
+  },
+  {
+   "id": "Q760",
+   "ponto": [
+    -60.966666666,
+    13.883333333
+   ],
+   "wikipedias": 208,
+   "rotulos": {
+    "en": "Saint Lucia",
+    "fr": "Sainte-Lucie",
+    "it": "Saint Lucia",
+    "de": "St. Lucia",
+    "es": "Santa Lucía",
+    "nl": "Saint Lucia",
+    "pt": "Santa Lúcia",
+    "sw": "Saint Lucia",
+    "az": "Sent-Lüsiya",
+    "cs": "Svatá Lucie",
+    "hu": "Saint Lucia",
+    "id": "Saint Lucia",
+    "pl": "Saint Lucia",
+    "ro": "Sfânta Lucia",
+    "sv": "Saint Lucia",
+    "uz": "Saint Lucia",
+    "yo": "Lùsíà Mímọ́",
+    "ha": "Saint Lucia"
+   }
+  },
+  {
+   "id": "Q21203",
+   "ponto": [
+    -69.975,
+    12.515
+   ],
+   "wikipedias": 172,
+   "rotulos": {
+    "pl": "Aruba",
+    "es": "Aruba",
+    "hu": "Aruba",
+    "sw": "Aruba",
+    "nl": "Aruba",
+    "pt": "Aruba",
+    "az": "Aruba",
+    "yo": "Àrúbà",
+    "it": "Aruba",
+    "cs": "Aruba",
+    "sv": "Aruba",
+    "fr": "Aruba",
+    "id": "Aruba",
+    "de": "Aruba",
+    "en": "Aruba",
+    "ro": "Aruba",
+    "uz": "Aruba"
+   }
+  },
+  {
+   "id": "Q25279",
+   "ponto": [
+    -69,
+    12.2
+   ],
+   "wikipedias": 142,
+   "rotulos": {
+    "pl": "Curaçao",
+    "es": "Curazao",
+    "hu": "Curaçao",
+    "sv": "Curaçao",
+    "nl": "Curaçao",
+    "pt": "Curaçau",
+    "fr": "Curaçao",
+    "yo": "Curaçao",
+    "it": "Curaçao",
+    "de": "Curaçao",
+    "id": "Curaçao",
+    "en": "Curaçao",
+    "ro": "Curaçao",
+    "cs": "Curaçao",
+    "sw": "Korsou",
+    "az": "Kürasao",
+    "uz": "Kyurasao",
+    "ha": "Curacao"
+   }
+  },
+  {
+   "id": "Q13353",
+   "ponto": [
+    -62.2,
+    16.75
+   ],
+   "wikipedias": 136,
+   "rotulos": {
+    "de": "Montserrat",
+    "fr": "Montserrat",
+    "en": "Montserrat",
+    "az": "Montserrat",
+    "cs": "Montserrat",
+    "es": "Montserrat",
+    "hu": "Montserrat",
+    "id": "Montserrat",
+    "it": "Montserrat",
+    "nl": "Montserrat",
+    "pl": "Montserrat",
+    "pt": "Monserrate",
+    "pt-br": "Montserrat",
+    "ro": "Montserrat",
+    "sv": "Montserrat",
+    "yo": "Montserrat",
+    "sw": "Montserrat",
+    "uz": "Montserrat"
+   }
+  },
+  {
+   "id": "Q26273",
+   "ponto": [
+    -63.067777777,
+    18.031944444
+   ],
+   "wikipedias": 114,
+   "rotulos": {
+    "pl": "Sint Maarten",
+    "es": "San Martín",
+    "hu": "Sint Maarten",
+    "sv": "Sint Maarten",
+    "nl": "Sint Maarten",
+    "pt": "São Martinho",
+    "fr": "Saint-Martin",
+    "it": "Sint Maarten",
+    "id": "Sint Maarten",
+    "de": "Sint Maarten",
+    "en": "Sint Maarten",
+    "ro": "Sint Maarten",
+    "cs": "Svatý Martin",
+    "pt-br": "São Martinho",
+    "sw": "Sint Maarten",
+    "az": "Sint-Marten"
+   }
+  },
+  {
+   "id": "Q25277",
+   "ponto": [
+    -71,
+    19
+   ],
+   "wikipedias": 115,
+   "rotulos": {
+    "pl": "Haiti",
+    "es": "La Española",
+    "hu": "Hispaniola",
+    "sw": "Hispaniola",
+    "sv": "Hispaniola",
+    "nl": "Hispaniola",
+    "pt": "Ilha de São Domingos",
+    "fr": "Hispaniola",
+    "yo": "Hispaniola",
+    "it": "Hispaniola",
+    "id": "Hispaniola",
+    "de": "Hispaniola",
+    "en": "Hispaniola",
+    "ro": "Hispaniola",
+    "cs": "Hispaniola",
+    "uz": "Gaiti",
+    "az": "Haiti adası",
+    "ha": "Hispaniola"
+   }
+  },
+  {
+   "id": "Q26180",
+   "ponto": [
+    -62.975,
+    17.495
+   ],
+   "wikipedias": 88,
+   "rotulos": {
+    "pl": "Sint Eustatius",
+    "es": "San Eustaquio",
+    "hu": "Sint Eustatius",
+    "sv": "Sint Eustatius",
+    "nl": "Sint Eustatius",
+    "pt": "Santo Eustáquio",
+    "fr": "Saint-Eustache",
+    "it": "Sint Eustatius",
+    "id": "Sint Eustatius",
+    "de": "Sint Eustatius",
+    "en": "Sint Eustatius",
+    "ro": "Sint Eustatius",
+    "cs": "Svatý Eustach",
+    "sw": "Sint Eustatius",
+    "az": "Sint-Estatius",
+    "uz": "Sint-Estatius"
+   }
+  },
+  {
+   "id": "Q25528",
+   "ponto": [
+    -63.2375,
+    17.6325
+   ],
+   "wikipedias": 91,
+   "rotulos": {
+    "pl": "Saba",
+    "es": "Saba",
+    "hu": "Saba",
+    "sv": "Saba",
+    "nl": "Saba",
+    "pt": "Saba",
+    "fr": "Saba",
+    "it": "Saba",
+    "id": "Pulau Saba",
+    "de": "Saba",
+    "en": "Saba",
+    "ro": "Saba",
+    "cs": "Saba",
+    "az": "Saba",
+    "sw": "Saba"
+   }
+  },
+  {
+   "id": "Q25359",
+   "ponto": [
+    -75.0126,
+    18.4027
+   ],
+   "wikipedias": 98,
+   "rotulos": {
+    "pl": "Navassa",
+    "es": "Isla de Navaza",
+    "hu": "Navassa-sziget",
+    "sv": "Navassaön",
+    "nl": "Navassa",
+    "pt": "Ilha de Navassa",
+    "az": "Navassa adası",
+    "fr": "île de la Navasse",
+    "yo": "Erékùṣù Navassa",
+    "it": "isola Navassa",
+    "de": "Navassa",
+    "id": "Pulau Navassa",
+    "en": "Navassa Island",
+    "ro": "Insula Navassa",
+    "cs": "Navassa",
+    "sw": "Navassa",
+    "uz": "Navassa oroli"
+   }
+  },
+  {
+   "id": "Q25596",
+   "ponto": [
+    -63.05,
+    18.06
+   ],
+   "wikipedias": 83,
+   "rotulos": {
+    "pl": "Sint Maarten",
+    "es": "San Martín",
+    "hu": "Szent Márton-sziget",
+    "sv": "Saint Martin",
+    "nl": "Sint Maarten",
+    "pt": "Ilha de São Martinho",
+    "fr": "Saint-Martin",
+    "yo": "Saint Martin",
+    "it": "Saint-Martin",
+    "id": "Saint Martin",
+    "de": "St. Martin",
+    "en": "Saint Martin",
+    "ro": "Insula Sfântul Martin",
+    "cs": "Svatý Martin",
+    "pt-br": "Ilha de São Martinho",
+    "sw": "Kisiwa cha Saint Martin",
+    "uz": "Sen-Marten"
+   }
+  },
+  {
+   "id": "Q128323",
+   "ponto": [
+    -61.248611111,
+    10.460555555
+   ],
+   "wikipedias": 78,
+   "rotulos": {
+    "pl": "Trynidad",
+    "es": "Isla Trinidad",
+    "hu": "Trinidad",
+    "nl": "Trinidad",
+    "sv": "Trinidad",
+    "pt": "Trindade",
+    "fr": "Trinité",
+    "yo": "Trínídád",
+    "it": "Trinidad",
+    "de": "Trinidad",
+    "id": "Trinidad",
+    "en": "Trinidad",
+    "cs": "Trinidad",
+    "az": "Trinidad",
+    "uz": "Trinidad",
+    "sw": "Trinidad",
+    "ha": "Trinidad",
+    "ro": "Insula Trinidad"
+   }
+  },
+  {
+   "id": "Q238752",
+   "ponto": [
+    -61.81,
+    17.64
+   ],
+   "wikipedias": 72,
+   "rotulos": {
+    "pl": "Barbuda",
+    "fr": "Barbuda",
+    "es": "Barbuda",
+    "yo": "Bàrbúdà",
+    "it": "Barbuda",
+    "de": "Barbuda",
+    "en": "Barbuda",
+    "nl": "Barbuda",
+    "sv": "Barbuda",
+    "pt": "Barbuda",
+    "cs": "Barbuda",
+    "ro": "Barbuda",
+    "id": "Barbuda",
+    "hu": "Barbuda",
+    "ha": "Yanayin yankin Barbuda"
+   }
+  },
+  {
+   "id": "Q316390",
+   "ponto": [
+    -61.8,
+    17.085
+   ],
+   "wikipedias": 66,
+   "rotulos": {
+    "pl": "Antigua",
+    "es": "Isla Antigua",
+    "nl": "Antigua",
+    "pt": "Antígua",
+    "yo": "Ántígúà",
+    "it": "Antigua",
+    "sv": "Antigua",
+    "fr": "Antigua",
+    "de": "Antigua",
+    "en": "Antigua",
+    "ro": "Antigua",
+    "cs": "Antigua",
+    "id": "Antigua",
+    "hu": "Antigua",
+    "uz": "Antigua",
+    "mul": "Antigua"
+   }
+  },
+  {
+   "id": "Q185111",
+   "ponto": [
+    -60.667,
+    11.25
+   ],
+   "wikipedias": 65,
+   "rotulos": {
+    "pl": "Tobago",
+    "fr": "Tobago",
+    "es": "Tobago",
+    "yo": "Tòbágò",
+    "hu": "Tobago",
+    "it": "Tobago",
+    "id": "Tobago",
+    "de": "Tobago",
+    "en": "Tobago",
+    "nl": "Tobago",
+    "sv": "Tobago",
+    "pt": "Tobago",
+    "cs": "Tobago",
+    "ro": "Tobago",
+    "sw": "Tobago",
+    "uz": "Tobago",
+    "ha": "Tobago"
+   }
+  },
+  {
+   "id": "Q115027",
+   "ponto": [
+    -82.85,
+    21.75
+   ],
+   "wikipedias": 60,
+   "rotulos": {
+    "pl": "Isla de la Juventud",
+    "fr": "île de la Jeunesse",
+    "es": "Isla de la Juventud",
+    "it": "Isola della Gioventù",
+    "de": "Isla de la Juventud",
+    "id": "Isla de la Juventud",
+    "en": "Isla de la Juventud",
+    "sv": "Isla de la Juventud",
+    "nl": "Isla de la Juventud",
+    "pt": "Ilha da Juventude",
+    "cs": "ostrov Mládeže",
+    "hu": "Isla de la Juventud",
+    "sw": "Isla de la Juventud",
+    "mul": "Isla de la Juventud"
+   }
+  },
+  {
+   "id": "Q207794",
+   "ponto": [
+    -62.583333333,
+    17.15
+   ],
+   "wikipedias": 55,
+   "rotulos": {
+    "pl": "Nevis",
+    "fr": "Niévès",
+    "es": "Isla Nieves",
+    "it": "Nevis",
+    "de": "Nevis",
+    "sv": "Nevis",
+    "nl": "Nevis",
+    "pt": "Neves",
+    "en": "Nevis",
+    "ro": "Insula Nevis",
+    "cs": "Nevis",
+    "hu": "Nevis",
+    "id": "Nevis"
+   }
+  },
+  {
+   "id": "Q204989",
+   "ponto": [
+    -62.747222,
+    17.319722
+   ],
+   "wikipedias": 54,
+   "rotulos": {
+    "pl": "Saint Kitts",
+    "fr": "Saint-Christophe",
+    "es": "Isla de San Cristóbal",
+    "it": "Saint Kitts",
+    "de": "St. Kitts",
+    "sv": "Saint Kitts",
+    "nl": "Saint Kitts",
+    "pt": "Ilha de São Cristóvão",
+    "en": "Saint Kitts",
+    "ro": "Saint Kitts",
+    "cs": "Svatý Kryštof",
+    "id": "Saint Kitts"
+   }
+  },
+  {
+   "id": "Q334738",
+   "ponto": [
+    -63.935555555,
+    10.986944444
+   ],
+   "wikipedias": 49,
+   "rotulos": {
+    "pl": "Margarita",
+    "fr": "île Margarita",
+    "it": "Margarita",
+    "de": "Isla Margarita",
+    "nl": "Isla Margarita",
+    "sv": "Isla Margarita",
+    "pt": "Ilha de Margarita",
+    "en": "Margarita Island",
+    "ro": "Insula Margarita",
+    "cs": "Isla de Margarita",
+    "hu": "Margarita",
+    "id": "Pulau Margarita",
+    "uz": "Margarita",
+    "es": "Isla de Margarita",
+    "az": "Marqarita"
+   }
+  },
+  {
+   "id": "Q457261",
+   "ponto": [
+    -62.345,
+    16.938333333
+   ],
+   "wikipedias": 51,
+   "rotulos": {
+    "pl": "Redonda",
+    "fr": "Redonda",
+    "es": "Isla Redonda",
+    "hu": "Redonda",
+    "it": "Redonda",
+    "de": "Redonda",
+    "en": "Redonda",
+    "nl": "Redonda",
+    "pt": "Redonda",
+    "cs": "Redonda",
+    "ro": "Redonda",
+    "sv": "Redonda",
+    "id": "Redonda",
+    "ha": "Zagaye"
+   }
+  },
+  {
+   "id": "Q379656",
+   "ponto": [
+    -61.2,
+    13.25
+   ],
+   "wikipedias": 48,
+   "rotulos": {
+    "pl": "Saint Vincent",
+    "fr": "Saint-Vincent",
+    "es": "Isla de San Vicente",
+    "it": "Saint Vincent",
+    "sw": "Saint Vincent",
+    "de": "St. Vincent",
+    "en": "Saint Vincent",
+    "nl": "Saint Vincent",
+    "sv": "Saint Vincent",
+    "pt": "São Vicente",
+    "cs": "Svatý Vincenc",
+    "az": "Sen-Vinsent",
+    "id": "Saint Vincent",
+    "ro": "Insula Saint Vincent"
+   }
+  },
+  {
+   "id": "Q20119933",
+   "ponto": [
+    -86.916666666,
+    20.416666666
+   ],
+   "wikipedias": 46,
+   "rotulos": {
+    "en": "Cozumel Island",
+    "es": "Isla Cozumel",
+    "de": "Cozumel",
+    "nl": "Cozumel",
+    "pl": "Cozumel",
+    "fr": "Cozumel",
+    "it": "Cozumel",
+    "id": "Cozumel",
+    "sv": "Cozumel",
+    "pt": "Cozumel",
+    "cs": "Cozumel",
+    "pt-br": "Cozumel",
+    "hu": "Cozumel",
+    "ro": "Cozumel",
+    "az": "Kosumel"
+   }
+  },
+  {
+   "id": "Q737624",
+   "ponto": [
+    -65.4323049,
+    18.1252646
+   ],
+   "wikipedias": 49,
+   "rotulos": {
+    "pt": "Vieques",
+    "pl": "Vieques",
+    "fr": "Vieques",
+    "en": "Vieques",
+    "es": "Vieques",
+    "it": "Vieques",
+    "de": "Vieques",
+    "cs": "Vieques",
+    "nl": "Vieques",
+    "id": "Vieques, Puerto Riko",
+    "sv": "Vieques"
+   }
+  },
+  {
+   "id": "Q208345",
+   "ponto": [
+    -72.79,
+    20.039722222
+   ],
+   "wikipedias": 46,
+   "rotulos": {
+    "pl": "Tortuga",
+    "fr": "île de la Tortue",
+    "es": "Isla de la Tortuga",
+    "it": "Tortuga",
+    "id": "Tortuga",
+    "de": "Île de la Tortue",
+    "en": "Tortuga",
+    "nl": "Île de la Tortue",
+    "sv": "Tortuga",
+    "pt": "Tortuga",
+    "ro": "Île de la Tortue",
+    "cs": "Tortuga",
+    "hu": "Tortuga",
+    "sw": "Latoti"
+   }
+  },
+  {
+   "id": "Q1183",
+   "ponto": [
+    -66.5,
+    18.25
+   ],
+   "wikipedias": 185,
+   "rotulos": {
+    "en": "Puerto Rico",
+    "fr": "Porto Rico",
+    "de": "Puerto Rico",
+    "it": "Porto Rico",
+    "es": "Puerto Rico",
+    "nl": "Puerto Rico",
+    "pt": "Porto Rico",
+    "pt-br": "Porto Rico",
+    "pl": "Portoryko",
+    "az": "Puerto Riko",
+    "cs": "Portoriko",
+    "hu": "Puerto Rico",
+    "id": "Puerto Riko",
+    "ro": "Puerto Rico",
+    "sv": "Puerto Rico",
+    "sw": "Puerto Rico",
+    "uz": "Puerto-Riko",
+    "yo": "Púẹ́rtò Ríkò",
+    "ha": "Puerto Rico"
+   }
+  },
+  {
+   "id": "Q17054",
+   "ponto": [
+    -61.015,
+    14.65
+   ],
+   "wikipedias": 156,
+   "rotulos": {
+    "fr": "Martinique",
+    "az": "Martinika",
+    "cs": "Martinik",
+    "de": "Martinique",
+    "en": "Martinique",
+    "es": "Martinica",
+    "hu": "Martinique",
+    "id": "Pulau Martinik",
+    "it": "Martinica",
+    "nl": "Martinique",
+    "pl": "Martynika",
+    "pt": "Martinica",
+    "ro": "Martinica",
+    "sv": "Martinique",
+    "sw": "Martinique",
+    "yo": "Mártíníkì",
+    "pt-br": "Martinica",
+    "uz": "Martinika",
+    "ha": "Martinique"
+   }
+  },
+  {
+   "id": "Q25396",
+   "ponto": [
+    -68.25,
+    12.2
+   ],
+   "wikipedias": 104,
+   "rotulos": {
+    "pl": "Bonaire",
+    "es": "Bonaire",
+    "hu": "Bonaire",
+    "sv": "Bonaire",
+    "nl": "Bonaire",
+    "pt": "Bonaire",
+    "fr": "Bonaire",
+    "yo": "Bonaire",
+    "it": "Bonaire",
+    "id": "Bonaire",
+    "de": "Bonaire",
+    "en": "Bonaire",
+    "ro": "Bonaire",
+    "cs": "Bonaire",
+    "sw": "Bonaire",
+    "az": "Boneyr adası",
+    "uz": "Bonayre",
+    "mul": "Bonaire"
+   }
+  },
+  {
+   "id": "Q25228",
+   "ponto": [
+    -63.048888888889,
+    18.227222222222
+   ],
+   "wikipedias": 149,
+   "rotulos": {
+    "pl": "Anguilla",
+    "es": "Anguila",
+    "hu": "Anguilla",
+    "sw": "Anguilla",
+    "sv": "Anguilla",
+    "nl": "Anguilla",
+    "pt": "Anguila",
+    "az": "Angilya",
+    "fr": "Anguilla",
+    "yo": "Àngúíllà",
+    "it": "Anguilla",
+    "id": "Anguilla",
+    "de": "Anguilla",
+    "en": "Anguilla",
+    "ro": "Anguilla",
+    "cs": "Anguilla",
+    "pt-br": "Anguilla",
+    "uz": "Angilya",
+    "mul": "Anguilla"
+   }
+  },
+  {
+   "id": "Q514070",
+   "ponto": [
+    -77.9,
+    24.45
+   ],
+   "wikipedias": 41,
+   "rotulos": {
+    "nl": "Andros",
+    "en": "Andros",
+    "pt": "Andros",
+    "de": "Andros",
+    "sv": "Andros, Bahamas",
+    "it": "Andros",
+    "fr": "Andros",
+    "pl": "Andros",
+    "es": "Andros",
+    "cs": "Andros",
+    "pt-br": "Andros",
+    "id": "Andros, Bahama",
+    "az": "Andros",
+    "ro": "Andros"
+   }
+  },
+  {
+   "id": "Q866345",
+   "ponto": [
+    -78.316666666667,
+    26.65
+   ],
+   "wikipedias": 33,
+   "rotulos": {
+    "pl": "Wielka Bahama",
+    "fr": "Grand Bahama",
+    "es": "Gran Bahama",
+    "en": "Grand Bahama",
+    "it": "Grand Bahama",
+    "de": "Grand Bahama",
+    "nl": "Grand Bahama",
+    "pt": "Grande Bahama",
+    "sv": "Grand Bahama Island",
+    "cs": "Velká Bahama",
+    "az": "Böyük Bahama",
+    "id": "Bahama Besar",
+    "ro": "Grand Bahama"
+   }
+  },
+  {
+   "id": "Q463937",
+   "ponto": [
+    -64.916666666,
+    18.333333333
+   ],
+   "wikipedias": 43,
+   "rotulos": {
+    "pl": "Saint Thomas",
+    "fr": "Saint Thomas",
+    "es": "Saint Thomas",
+    "it": "Saint Thomas",
+    "sw": "Saint Thomas",
+    "de": "Saint Thomas",
+    "en": "Saint Thomas",
+    "nl": "Saint Thomas",
+    "sv": "Saint Thomas",
+    "pt": "São Tomás",
+    "pt-br": "São Tomás",
+    "cs": "Svatý Tomáš",
+    "az": "Sen-Tomas",
+    "mul": "Saint Thomas"
+   }
+  },
+  {
+   "id": "Q642481",
+   "ponto": [
+    -64.748,
+    17.732
+   ],
+   "wikipedias": 44,
+   "rotulos": {
+    "pl": "Saint Croix",
+    "fr": "Sainte-Croix",
+    "es": "Saint Croix",
+    "it": "Saint Croix",
+    "de": "Saint Croix",
+    "en": "Saint Croix",
+    "nl": "Saint Croix",
+    "sv": "Saint Croix",
+    "pt": "Saint Croix",
+    "ro": "Saint Croix, Insulele Virgine Americane",
+    "hu": "Saint Croix sziget, USA Virgin-szigetek",
+    "cs": "Svatý Kříž",
+    "id": "Santo Croix"
+   }
+  },
+  {
+   "id": "Q827604",
+   "ponto": [
+    -64.583333333,
+    18.416666666
+   ],
+   "wikipedias": 41,
+   "rotulos": {
+    "pt": "Tortola",
+    "pl": "Tortola",
+    "fr": "Tortola",
+    "en": "Tortola",
+    "es": "Tórtola",
+    "it": "Tortola",
+    "de": "Tortola",
+    "sv": "Tortola",
+    "nl": "Tortola",
+    "hu": "Tortola",
+    "cs": "Tortola",
+    "id": "Tortola"
+   }
+  },
+  {
+   "id": "Q17012",
+   "ponto": [
+    -61.5,
+    16.25
+   ],
+   "wikipedias": 152,
+   "rotulos": {
+    "fr": "Guadeloupe",
+    "az": "Qvadelupa",
+    "cs": "Guadeloupe",
+    "de": "Guadeloupe",
+    "en": "Guadeloupe",
+    "es": "Guadalupe",
+    "hu": "Guadeloupe",
+    "id": "Guadeloupe",
+    "it": "Guadalupa",
+    "nl": "Guadeloupe",
+    "pl": "Gwadelupa",
+    "pt": "Guadalupe",
+    "ro": "Guadelupa",
+    "sv": "Guadeloupe",
+    "sw": "Guadeloupe",
+    "yo": "Guadeloupe",
+    "pt-br": "Guadalupe",
+    "uz": "Gvadelupa"
+   }
+  },
+  {
+   "id": "Q737765",
+   "ponto": [
+    -81.24,
+    19.33
+   ],
+   "wikipedias": 34,
+   "rotulos": {
+    "pt": "Grande Caimão",
+    "pl": "Wielki Kajman",
+    "fr": "Grand Cayman",
+    "es": "Gran Caimán",
+    "en": "Grand Cayman",
+    "it": "Grand Cayman",
+    "de": "Grand Cayman",
+    "nl": "Grand Cayman",
+    "sv": "Grand Cayman",
+    "pt-br": "Grande Caimão",
+    "cs": "Grand Cayman",
+    "hu": "Nagy-Kajmán",
+    "id": "Cayman Besar",
+    "ro": "Grand Cayman"
+   }
+  },
+  {
+   "id": "Q153822",
+   "ponto": [
+    -61.666666666667,
+    16.15
+   ],
+   "wikipedias": 26,
+   "rotulos": {
+    "de": "Basse-Terre",
+    "en": "Basse-Terre Island",
+    "es": "Isla de Basse-Terre",
+    "fr": "Basse-Terre",
+    "nl": "Basse-Terre",
+    "pl": "Basse-Terre",
+    "pt": "Ilha de Basse-Terre",
+    "pt-br": "Ilha de Basse-Terre",
+    "sv": "Basse-Terre",
+    "cs": "Basse-Terre"
+   }
+  }
+ ]
+}

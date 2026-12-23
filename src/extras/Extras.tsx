@@ -18,6 +18,7 @@ import NOMES_SIMBOLOS from '../data/nomesSimbolos.json'
 import NOMES_VIAS from '../data/nomesVias.json'
 import NOMES_VULCOES from '../data/nomesVulcoes.json'
 import LUGARES_NE from '../data/lugares.json'
+import ILHAS_CARIBE from '../data/ilhasCaribe.json'
 import ILHAS_GREGAS from '../data/ilhasGregas.json'
 import VULCOES from '../data/vulcoes.json'
 import QUIZ_PAISES from '../data/quizPaises.json'
@@ -172,7 +173,7 @@ function caixasCruzam([a0, a1]: [[number, number], [number, number]], [b0, b1]: 
 }
 
 // Lugares com forma no mapa: rios e relevo do projeto, e lagos, ilhas etc. do Natural Earth.
-const LUGARES = { rios: comNomes(RIOS), montanhas: FISICA.montanhas, desertos: FISICA.desertos, mares: FISICA.mares, ...LUGARES_NE, ilhasGregas: ILHAS_GREGAS } as unknown as Record<string, { id: string; pt: string; en: string; es: string; raro?: true; geometry: Item['geometry'] }[]>
+const LUGARES = { rios: comNomes(RIOS), montanhas: FISICA.montanhas, desertos: FISICA.desertos, mares: FISICA.mares, ...LUGARES_NE, ilhasCaribe: ILHAS_CARIBE, ilhasGregas: ILHAS_GREGAS } as unknown as Record<string, { id: string; pt: string; en: string; es: string; raro?: true; geometry: Item['geometry'] }[]>
 
 // Jerusalém é disputada: um lugar de um dos dois nunca traz o outro como opção errada.
 const JERUSALEM = ['IL', 'PS']
@@ -502,6 +503,9 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
 // Os contornos dos países cobrem os lagos: sem isto, os Grandes Lagos em volta do Erie apareciam como terra.
 const LAGOS = { type: 'GeometryCollection', geometries: LUGARES_NE.lagos.map((x) => x.geometry) } as unknown as GeoPermissibleObjects
 
+// Porto Rico, Guadalupe e Guam são territórios e não vêm no mapa de países: as vizinhas de uma ilha sumiam do fundo.
+const ILHAS = { type: 'GeometryCollection', geometries: [...ILHAS_CARIBE, ...LUGARES_NE.ilhasPacifico].map((x) => x.geometry) } as unknown as GeoPermissibleObjects
+
 // Mapa com o mundo ao fundo e a montanha, o deserto ou o mar em destaque. memo: os lagos têm muitos pontos para refazer a cada toque.
 const Destaque = memo(function Destaque({ lugar, formas }: { lugar: Item; formas: Map<string, Item> }) {
   const [lon, lat] = geoCentroid(lugar)
@@ -515,6 +519,7 @@ const Destaque = memo(function Destaque({ lugar, formas }: { lugar: Item; formas
   const [[x0, y0], [x1, y1]] = caminho.bounds(lugar)
   return (
     <svg viewBox="0 0 300 220" style={{ width: '100%', maxWidth: 420, background: 'var(--mar)' }} aria-hidden="true">
+      <path d={caminho(ILHAS) ?? ''} fill="var(--mapa-contexto)" />
       {[...formas].map(([id, x]) => (
         <path key={id} d={caminho(x) ?? ''} fill="var(--mapa-contexto)" stroke="#fff" strokeWidth="0.5" />
       ))}

@@ -1998,3 +1998,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/build-lugares.mjs`, `src/data/fisica.json`, `src/data/lugares.json`, `src/extras/Extras.tsx`, `src/extras/rodadas.test.ts` e `DATA_SOURCES.md`.
 - **Verificação:** desenhei num mapa todos os desertos, mares, cordilheiras, penínsulas, golfos e lagos que viram pergunta. Vi os dois oceanos na tela; a troca das opções veio depois e só foi conferida pelo teste. Todas as etapas do `npm run check` passaram (408 testes).
 - **Commit:** "Oceanos inteiros no quiz e cordilheira errada fora".
+
+### Rodada 227 — Ilhas do Caribe: de 7 para 31
+- **O que mudou:** o quiz de ilhas do Caribe ganhou 24 ilhas, como Barbados, Aruba, Curaçau, Martinica e Santa Lúcia. No fundo do mapa aparecem também as ilhas vizinhas que são territórios, como Porto Rico e Guadalupe. O quiz de ilhas do Pacífico ganhou o mesmo fundo.
+- **Por quê:** com 7 ilhas, a rodada tinha só 7 perguntas, sempre as mesmas. E o mapa de fundo só trazia países: uma ilha vizinha que é território sumia.
+- **O que ficou de fora:** Guadalupe, Ilhas Virgens e Grande Caimão só aparecem no mapa, sem virar pergunta. Bonaire, Martinica, Porto Rico e Anguilla entraram por escolha minha, porque a fonte as cadastra como território.
+- **Arquivos:** `scripts/dados/build-ilhas-caribe.mjs`, `data/fontes/wikidata-ilhas-caribe.json`, `src/data/ilhasCaribe.json`, `scripts/dados/build-lugares.mjs`, `src/data/lugares.json`, `src/extras/Extras.tsx`, `src/extras/lugares.test.ts` e `DATA_SOURCES.md`.
+- **Verificação:** desenhei as ilhas dos quatro quizzes de ilhas num mapa. Conferi por programa até 20 cidades de cada estado: nenhuma das 58.442 cai a mais de 8 km do estado dela. Vi Saba e Porto Rico na tela do celular simulado; o fundo novo do Pacífico não vi na tela. Todas as etapas do `npm run check` passaram (410 testes).
+- **Commit:** "Ilhas do Caribe com 31 ilhas e vizinhas no mapa".
