@@ -776,7 +776,7 @@ export function Extras({ paises, onVoltar }: { paises: Item[]; onVoltar: () => v
       {grupos.map(({ g, lista }) => (
         <div key={g}>
           <h3 className="grupo-titulo">{TEXTOS.extras.grupos[g]}</h3>
-          <div className="lista-botoes">
+          <div className="lista-botoes lista-quizzes">
             {lista.map((t) => (
               <button key={t} type="button" onClick={() => setTipo(t)}>
                 {TEXTOS.extras.tipos[t]}

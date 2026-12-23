@@ -335,6 +335,15 @@ button:hover {
   width: 100%;
 }
 
+/* "Mais quizzes" tem dezenas de botões: em tela larga, várias colunas. */
+@media (min-width: 768px) {
+  .lista-quizzes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    max-width: none;
+  }
+}
+
 /* Ícone e nome na mesma linha: o ícone em SVG é um bloco e empurrava o nome para baixo. */
 .lista-botoes button:has(> .icone-tile) {
   display: flex;
@@ -884,5 +893,6 @@ button {
 .botao-principal.jogar {
   display: block;
   width: 100%;
-  margin-top: var(--espaco-3);
+  max-width: 420px;
+  margin: var(--espaco-3) auto 0;
 }

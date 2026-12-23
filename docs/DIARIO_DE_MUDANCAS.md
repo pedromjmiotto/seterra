@@ -1502,3 +1502,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/diario/Diario.tsx`, `src/diario/Diario.css`.
 - **Verificação:** vi a tela em 1280 e 360 px em português, medi os títulos em alemão, inglês, francês e filipino em 360 px, e a seta volta para o início. Todas as etapas do `npm run check` passaram (361 testes).
 - **Commit:** "Seta de voltar do Desafio diário dentro do cabeçalho".
+
+### Rodada 168 — "Mais quizzes" em colunas no computador
+- **O que mudou:** a lista de "Mais quizzes" aparece em três colunas no computador e em duas no tablet. O botão Jogar ficou com a mesma largura dos botões de modo. No celular, nada mudou.
+- **Por quê:** os 68 quizzes ficavam numa coluna só, e era preciso rolar quase seis telas. A altura da página caiu de 4.143 para 1.753 px.
+- **O que ficou de fora:** no mapa da Europa no computador, a barra da pergunta cobre o sul do continente. Fica para a próxima rodada.
+- **Arquivos:** `src/extras/Extras.tsx`, `src/index.css`.
+- **Verificação:** vi a lista em 1280, 768 e 360 px em português, sem nome cortado. Todas as etapas do `npm run check` passaram (361 testes).
+- **Commit:** "Mais quizzes em colunas no computador".
