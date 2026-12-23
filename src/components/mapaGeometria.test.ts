@@ -181,7 +181,9 @@ it('quadros das ilhas: sobre o mar, sem cobrir uns aos outros, na direção verd
     const dados = pais as unknown as { estados: { id: string; geo: Item }[] }
     const itens: Item[] = dados.estados.map((e) => ({ type: 'Feature', id: e.id, properties: { name: e.id }, geometry: e.geo.geometry }))
     const e = enquadrarMapa(itens, 'continente')
-    const [[x0, y0], [, y1]] = geoPath(e.projecao).bounds({ type: 'FeatureCollection', features: itens.filter((f) => !(ilhas as readonly string[]).includes(f.id)) })
+    const [[x0, y0], [x1, y1]] = geoPath(e.projecao).bounds({ type: 'FeatureCollection', features: itens.filter((f) => !(ilhas as readonly string[]).includes(f.id)) })
+    // Os Açores não espremem mais os distritos de Portugal num canto.
+    if (pais === pt) expect((x1 - x0) / e.vbW).toBeGreaterThan(0.3)
     expect(e.quadros!.map((q) => q.id).sort()).toEqual([...ilhas].sort())
     for (const q of e.quadros!) {
       const [x, y, w, h] = q.caixa

@@ -2239,3 +2239,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/mapaLeve.ts`, `src/components/fundoLeve.test.ts` e `src/components/GeoMap.css`.
 - **Verificação:** medi a versão da rodada 254 e a nova alternadas, e comparei fotos de 6 mapas. Todas as etapas do `npm run check` passaram.
 - **Commit:** "Fundo dos mapas mais leve ao abrir".
+
+### Rodada 257 — Portugal maior no quiz dos distritos
+- **O que mudou:** no mapa de Portugal, o continente ficou 1,5 vez maior. Os quadros dos Açores e da Madeira foram para mais perto do litoral e mostram as ilhas na metade da escala.
+- **Por quê:** na escala do continente, os Açores são mais largos que Portugal. Os 18 distritos ficavam numa faixa estreita no canto da tela, difíceis de tocar.
+- **O que ficou de fora:** a régua de distância vale para o continente, não para as ilhas dentro dos dois quadros.
+- **Arquivos:** `src/components/mapaGeometria.ts` e `src/components/mapaGeometria.test.ts`.
+- **Verificação:** comparei fotos em tamanho de celular, nos modos clicar e digitar. O teste confere que os quadros ficam no mar, sem cobrir um ao outro, e que o país ocupa mais de 30% da largura. Todas as etapas do `npm run check` passaram.
+- **Commit:** "Portugal maior no quiz dos distritos".

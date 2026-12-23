@@ -168,15 +168,18 @@ function enquadrarEua(itens: Item[]): Enquadrado {
 // verdadeira da ilha: Canárias, Madeira, Ilhas Exteriores (Seicheles) e Annobón a sudoeste, Açores, Galápagos e Yap a oeste. O teste confere que não cobre terra.
 const LUGAR_DAS_ILHAS: Record<string, [number, number]> = {
   'ES-R-Canary Is.': [-12, 34.5],
-  'PRT-735': [-14.5, 39.5],
-  'PRT-736': [-12.5, 35],
+  'PRT-735': [-11.95, 39.6],
+  'PRT-736': [-10.8, 37],
   'ECU-1270': [-82.8, 0.1],
   'SYC-5197': [55.35, -4.98],
   'GNQ-1467': [8.45, 1.2],
   'FSM-4943': [147.4, 8.2],
 }
 
-// País no lugar; cada arquipélago num quadro sobre o mar, na mesma escala.
+// Açores e Madeira na metade da escala: no tamanho certo, os Açores são mais largos que Portugal e espremiam os distritos.
+const ESCALA_DAS_ILHAS: Record<string, number> = { 'PRT-735': 0.5, 'PRT-736': 0.5 }
+
+// País no lugar; cada arquipélago num quadro sobre o mar, na mesma escala (menos os de ESCALA_DAS_ILHAS).
 function enquadrarComQuadros(perto: Item[], longe: Item[], contorno: Item[]): Enquadrado {
   const colecao: FeatureCollection = { type: 'FeatureCollection', features: [...perto, ...contorno] }
   const centro = geoCentroid({ type: 'MultiPoint', coordinates: perto.map((f) => geoCentroid(f)) })
@@ -190,7 +193,7 @@ function enquadrarComQuadros(perto: Item[], longe: Item[], contorno: Item[]): En
       colecao,
     )
   const quadros: Quadro[] = longe.map((f) => {
-    const p = geoNaturalEarth1().rotate([-geoCentroid(f)[0], 0]).scale(projecao.scale()).translate([0, 0])
+    const p = geoNaturalEarth1().rotate([-geoCentroid(f)[0], 0]).scale(projecao.scale() * (ESCALA_DAS_ILHAS[f.id] ?? 1)).translate([0, 0])
     // Arquipélago mais largo que o próprio país (Ilhas Exteriores): o quadro mostra só a ilha maior.
     const inteiro = geoPath(p).bounds(f)
     const [[a, b], [c, d]] = inteiro[1][0] - inteiro[0][0] > LARGURA ? geoPath(p).bounds(maiorParte(f)) : inteiro
