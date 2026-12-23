@@ -1956,3 +1956,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/index.css` e `src/components/Cabecalho.tsx`.
 - **Verificação:** com letra grande, medi 14 telas principais em 8 idiomas (320 pixels), sem problema. Depois da correção, medi os 70 quizzes em alemão e holandês (360 pixels) e os 6 piores em 5 idiomas (320 pixels): nada cortado nem fora da tela. Todas as etapas do `npm run check` passaram (401 testes).
 - **Commit:** "Títulos longos cabem na faixa azul do celular".
+
+### Rodada 222 — "Em qual estado fica Springfield?"
+- **O que mudou:** na revisão de cidades do modo estudo, vale qualquer estado que tenha uma cidade com aquele nome. Quem desiste vê todos os estados certos.
+- **Por quê:** só valia o estado de onde a pergunta tinha vindo. "Springfield" existe em 7 estados das nossas listas, e 6 respostas certas davam erro. São 4.337 nomes repetidos dentro do mesmo país.
+- **O que ficou de fora:** cidades fora das listas do jogo não contam. A pergunta continua dizendo "estado" também em países com províncias ou departamentos.
+- **Arquivos:** `src/estudo/Estudo.tsx`, `src/game/revisao.ts`, `src/data/cidadesRepetidas.json` (novo, 46 KB compactado, só carrega no modo estudo), `src/data/partesPaises.test.ts`, `src/game/revisao.test.ts` e `DATA_SOURCES.md`.
+- **Verificação:** na tela, "Missouri" valeu para a Springfield guardada como Illinois, "Rio Grande do Norte" valeu para São Gonçalo do Amarante, e "Texas" continuou errado. Todas as etapas do `npm run check` passaram (404 testes).
+- **Commit:** "Revisão aceita todos os estados com a cidade perguntada".

@@ -27,7 +27,7 @@ import { useVoltaAndroid, useVoltaNivel } from '../components/voltaAndroid'
 import { GeoMap, type EstadoRegiao } from '../components/GeoMap'
 import { lerRegistros, registrarResposta, statusItem, vencidos, type Status } from '../game/leitner'
 import { montarRodada, opcoesEscolha, type Pergunta } from '../game/perguntas'
-import { separarVencidos, fipsECidade } from '../game/revisao'
+import { estadosDaCidade, separarVencidos, fipsECidade } from '../game/revisao'
 import { aliasesSemTipo } from '../game/dominio'
 import { desistir, concluido, iniciarDigitar, tentar, type EstadoDigitar } from '../game/typeMode'
 import { Perguntas } from '../perguntas/Perguntas'
@@ -334,7 +334,10 @@ function RevisaoCidades({ ids, onFim }: { ids: string[]; onFim: () => void }) {
   // Cidade dos EUA: id FIPS; da América: código do estado na Natural Earth.
   const estadoNome = nomeEstado(fips, IDIOMA) || nomeEstadoAmerica(fips, IDIOMA)
   const pais = /^\d\d$/.test(fips) ? 'US' : paisDoEstado(fips)
-  const e = estado ?? iniciarDigitar([{ id: fips, nome: estadoNome }], { ...aliasesSemTipo([{ id: fips, nome: estadoNome, ingles: nomeEstado(fips, 'en') || nomeEstadoAmerica(fips, 'en') }]), ...APELIDOS_EUA })
+  const donos = estadosDaCidade(pais, fips, nome).map((id) => ({ id, nome: nomeEstado(id, IDIOMA) || nomeEstadoAmerica(id, IDIOMA), ingles: nomeEstado(id, 'en') || nomeEstadoAmerica(id, 'en') }))
+  // Qualquer um dos donos é resposta certa: todos os nomes apontam para o estado da pergunta.
+  const aceitos = [...donos.map((d) => [d.nome, d.id]), ...Object.entries({ ...aliasesSemTipo(donos), ...APELIDOS_EUA })].filter(([, id]) => donos.some((d) => d.id === id)).map(([n]) => [n, fips])
+  const e = estado ?? iniciarDigitar([{ id: fips, nome: estadoNome }], Object.fromEntries(aceitos))
   const acabou = concluido(e) || e.desistiu
 
   function proxima(acertou: boolean) {
@@ -376,7 +379,7 @@ function RevisaoCidades({ ids, onFim }: { ids: string[]; onFim: () => void }) {
       {!acabou && mensagem && <p>{mensagem}</p>}
       {acabou && (
         <>
-          <p>{concluido(e) ? TEXTOS.certo : `${TEXTOS.errado} ${TEXTOS.resposta(estadoNome)}`}</p>
+          <p>{concluido(e) ? TEXTOS.certo : `${TEXTOS.errado} ${TEXTOS.resposta(donos.map((d) => d.nome).join(' · '))}`}</p>
           {pais && <NotasDisputa paises={[pais]} />}
           <button ref={focar} type="button" onClick={() => proxima(concluido(e) && !errou)}>
             {TEXTOS.proxima}

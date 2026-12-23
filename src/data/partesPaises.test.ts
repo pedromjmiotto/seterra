@@ -44,3 +44,19 @@ test('partes de cada país estão em dia com os dados', async () => {
   partes.US.total = eua.length
   await expect(JSON.stringify(partes) + '\n').toMatchFileSnapshot('./partesPaises.json')
 })
+
+// cidadesRepetidas.json também é gerado daqui: por país, os nomes de cidade que existem em mais de um estado.
+test('cidades de mesmo nome estão em dia com os dados', async () => {
+  const paises: [string, { id: string; cidades: { nome: string }[] }[]][] = [
+    ...Object.entries(ARQUIVOS).map(([caminho, { estados }]): [string, typeof estados] => [caminho.split('/').pop()!.replace('.json', ''), estados]),
+    ['US', [...CIDADES_POR_FIPS].map(([id, { cidades }]) => ({ id, cidades })).sort((a, b) => a.id.localeCompare(b.id))],
+  ]
+  const repetidas: Record<string, Record<string, string[]>> = {}
+  for (const [pais, estados] of paises) {
+    const donos = new Map<string, Set<string>>()
+    for (const e of estados) for (const c of e.cidades) donos.set(c.nome, (donos.get(c.nome) ?? new Set()).add(e.id))
+    const varios = [...donos].filter(([, ids]) => ids.size > 1).map(([nome, ids]) => [nome, [...ids]])
+    if (varios.length) repetidas[pais] = Object.fromEntries(varios)
+  }
+  await expect(JSON.stringify(repetidas) + '\n').toMatchFileSnapshot('./cidadesRepetidas.json')
+})
