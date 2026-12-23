@@ -4,7 +4,7 @@ import { pointer, select } from 'd3-selection'
 import { zoom, zoomIdentity, zoomTransform, type ZoomBehavior } from 'd3-zoom'
 import type { Item } from '../data/geo'
 import { LOCALE_NUMEROS, TEXTOS } from '../textos'
-import { ajustarVolta, alvoPerto, ALTURA, caixaEmGraus, enquadrarMapa, FIPS_HAVAI, LARGURA, larguraDoQuiz, LUPA_MAXIMA, maiorParte, poligonos, TAMANHO_AMPLIADO, TAMANHO_PEQUENO, unirCaixas, type Caixa } from './mapaGeometria'
+import { ajustarVolta, alvoPerto, ALTURA, caixaEmGraus, enquadrarMapa, FIPS_HAVAI, ilhasMinusculas, LARGURA, larguraDoQuiz, LUPA_MAXIMA, maiorParte, poligonos, TAMANHO_AMPLIADO, TAMANHO_PEQUENO, unirCaixas, type Caixa } from './mapaGeometria'
 import { fundoLeve, geometriasLeves } from './mapaLeve'
 import { gerarRelevo, type Relevo } from './relevo'
 import { arrumarRotulos, pontosSob } from './rotulos'
@@ -222,16 +222,17 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
         const tamanho = Math.max(a1 - a0, b1 - b0)
         // País inteiro pequeno (ilha, microestado): fino, e a lupa aumenta ele no próprio lugar, com a forma preservada.
         const miudo = tamanho > 0 && tamanho < TAMANHO_PEQUENO * escala
+        const ilhota = (fator: number) => (enquadramento === 'continente' || enquadramento === 'mundo') && ilhasMinusculas(partes(f), escala / fator) && (!miudo || isolada())
         if (lupa && miudo && (isolada() || ENCRAVADOS.has(f.id))) {
           const fator = Math.min(LUPA_MAXIMA, (TAMANHO_AMPLIADO * escala) / tamanho)
           const cx = (a0 + a1) / 2
           const cy = (b0 + b1) / 2
           const tf = `translate(${cx} ${cy}) scale(${fator.toFixed(3)}) translate(${-cx} ${-cy})`
           const d = caminhoDe(f) ?? ''
-          return { id: f.id, d, dLeve: d, tf, miudo, ampliado: true }
+          return { id: f.id, d, dLeve: d, tf, miudo, ampliado: true, ilhota: ilhota(fator) }
         }
         // assign, e não espalhar: espalhar calcularia os dois contornos já.
-        return Object.assign(caminhosDe(f, caminhoDe), { id: f.id, tf: undefined, miudo, ampliado: false })
+        return Object.assign(caminhosDe(f, caminhoDe), { id: f.id, tf: undefined, miudo, ampliado: false, ilhota: ilhota(1) })
       }),
       alvos,
       faixaV,
@@ -700,8 +701,9 @@ const travarVertical = useRef(false)
               {quadros.map((q) => (
                 <rect key={q.id} x={q.caixa[0]} y={q.caixa[1]} width={q.caixa[2]} height={q.caixa[3]} className="quadro" onClick={regioes.some((r) => r.id === q.id) ? () => clicar(q.id) : undefined} />
               ))}
+              {regioes.map((r) => r.ilhota && <path key={`f-${r.id}`} d={leve ? r.dLeve : r.d} transform={r.tf} className="ilhota-borda" />)}
               {regioes.map((r, n) => (
-                <path key={r.id} {...teclado(r.id, n, j === 0)} data-id={r.id} d={leve ? r.dLeve : r.d} transform={r.tf} style={cores?.[r.id] ? { fill: cores[r.id] } : undefined} className={`regiao ${r.miudo ? 'miudo' : ''} ${quadros.some((q) => q.id === r.id) ? 'sem-relevo' : ''} ${tons[r.id] ? `tom-${tons[r.id]}` : ''} ${classe(r.id)}`} onClick={() => clicar(r.id)} />
+                <path key={r.id} {...teclado(r.id, n, j === 0)} data-id={r.id} d={leve ? r.dLeve : r.d} transform={r.tf} style={cores?.[r.id] ? { fill: cores[r.id], stroke: r.ilhota ? cores[r.id] : undefined } : undefined} className={`regiao ${r.ilhota ? 'ilhota' : r.miudo ? 'miudo' : ''} ${quadros.some((q) => q.id === r.id) ? 'sem-relevo' : ''} ${tons[r.id] ? `tom-${tons[r.id]}` : ''} ${classe(r.id)}`} onClick={() => clicar(r.id)} />
               ))}
               {contornoPath.map((c) => (
                 <path key={`c-${c.id}`} d={c.d} className="contorno" />

@@ -347,6 +347,44 @@ html[data-tema='claro'] .regiao:not(.ponto, [class*='estado-']) {
   stroke-width: clamp(0.2px, calc(0.2px / var(--px, 1)), 2px);
 }
 
+/* País de ilhas minúsculas: traço de largura fixa na cor do país, para virar um ponto visível de longe e mostrar a forma de perto. */
+.geomap .geomap-svg .regiao.ilhota {
+  stroke: var(--mapa-neutro);
+  stroke-width: 3px;
+  stroke-dasharray: none;
+  stroke-linejoin: round;
+  stroke-opacity: 1;
+}
+
+.geomap .geomap-svg .regiao.ilhota.estado-correto {
+  stroke: var(--mapa-primeira);
+}
+
+.geomap .geomap-svg .regiao.ilhota.estado-parcial {
+  stroke: var(--mapa-segunda);
+}
+
+.geomap .geomap-svg .regiao.ilhota:is(.estado-errado, .estado-revelado) {
+  stroke: var(--mapa-vermelho);
+}
+
+.geomap .geomap-svg .regiao.ilhota.estado-destacado {
+  stroke: #93c5fd;
+}
+
+.geomap .geomap-svg .regiao.ilhota.estado-piscar {
+  stroke: var(--mapa-piscar);
+}
+
+.ilhota-borda {
+  fill: none;
+  stroke: #1e293b;
+  stroke-width: 4.5px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
 /* Dica de gestos, mostrada na primeira vez que um mapa aparece; some ao tocar. */
 
 /* Rios e lagos (desligados por padrão): traço fino em qualquer zoom, sem toque. */

@@ -2222,3 +2222,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/GeoMap.tsx`, `src/components/mapaLeve.ts`, `src/components/fundoLeve.test.ts` (novo) e `src/estudo/Estudo.tsx` (a regra saiu de lá e foi para o mapa).
 - **Verificação:** comparei 7 mapas antes e depois em tamanho de celular, e a olho nu são iguais. Todas as etapas do `npm run check` passaram.
 - **Commit:** "Mapas de continente e de país abrem mais rápido".
+
+### Rodada 255 — Ilhas minúsculas visíveis nos mapas
+- **O que mudou:** países de ilhas minúsculas, como Kiribati, Ilhas Marshall, Micronésia, Tonga e Maldivas, agora aparecem como pontos na cor do país, com uma borda escura fina. Vale nos quizzes de continente, no Mundo inteiro e no Modo estudo. Com zoom, cada ilha mostra a forma real.
+- **Por quê:** as ilhas tinham menos de 1 pixel no celular. O quiz da Oceania pedia para tocar em países que não dava para ver, e a cor da resposta também não aparecia.
+- **O que ficou de fora:** países pequenos em terra firme, como Mônaco e Luxemburgo, continuam iguais. Os mapas de regiões de um país (como os estados da Micronésia) também.
+- **Arquivos:** `src/components/GeoMap.tsx`, `src/components/GeoMap.css`, `src/components/mapaGeometria.ts` e `src/components/lupa.test.ts`.
+- **Verificação:** fotografei Oceania, América Central, Ásia, Mundo e três regiões do estudo em tamanho de celular, mais as cores de resposta e o mapa aproximado. Medi a abertura e o arraste depois da mudança. Todas as etapas do `npm run check` passaram.
+- **Commit:** "Ilhas minúsculas visíveis nos mapas".
