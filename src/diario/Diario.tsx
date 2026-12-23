@@ -56,53 +56,55 @@ export function Diario({ onVoltar }: { onVoltar: () => void }) {
   const diaBr = `${dia.slice(8, 10)}/${dia.slice(5, 7)}/${dia.slice(0, 4)}`
 
   return (
-    <section className="lista-botoes">
+    <>
       <CabecalhoTela titulo={TEXTOS.desafioDiario} onVoltar={onVoltar} />
-      <div className="calendario">
-        <div className="cal-topo">
-          <button type="button" onClick={() => setMesOffset(mesOffset - 1)} aria-label={TEXTOS.mesAnterior}>
-            ‹
-          </button>
-          <strong className="cal-mes">{tituloMes}</strong>
-          <button type="button" onClick={() => setMesOffset(mesOffset + 1)} aria-label={TEXTOS.proximoMes}>
-            ›
-          </button>
-        </div>
-        <div className="cal-grade">
-          {semana.map((s) => (
-            <span key={s} className="cal-dia-semana">
-              {s}
-            </span>
-          ))}
-          {celulas.map((d, i) => {
-            if (d === null) return <span key={`v${i}`} />
-            const chave = chaveDia(new Date(mes.getFullYear(), mes.getMonth(), d))
-            const feito = feitos[chave] && completoNoDia(feitos[chave])
-            const classe = `cal-dia${feito ? ' feito' : ''}${chave === dia ? ' hoje' : ''}`
-            return (
-              <span key={chave} className={classe} title={feito ? TEXTOS.diaFeito : undefined}>
-                {d}
+      <section className="lista-botoes diario">
+        <div className="calendario">
+          <div className="cal-topo">
+            <button type="button" onClick={() => setMesOffset(mesOffset - 1)} aria-label={TEXTOS.mesAnterior}>
+              ‹
+            </button>
+            <strong className="cal-mes">{tituloMes}</strong>
+            <button type="button" onClick={() => setMesOffset(mesOffset + 1)} aria-label={TEXTOS.proximoMes}>
+              ›
+            </button>
+          </div>
+          <div className="cal-grade">
+            {semana.map((s) => (
+              <span key={s} className="cal-dia-semana">
+                {s}
               </span>
-            )
-          })}
+            ))}
+            {celulas.map((d, i) => {
+              if (d === null) return <span key={`v${i}`} />
+              const chave = chaveDia(new Date(mes.getFullYear(), mes.getMonth(), d))
+              const feito = feitos[chave] && completoNoDia(feitos[chave])
+              const classe = `cal-dia${feito ? ' feito' : ''}${chave === dia ? ' hoje' : ''}`
+              return (
+                <span key={chave} className={classe} title={feito ? TEXTOS.diaFeito : undefined}>
+                  {d}
+                </span>
+              )
+            })}
+          </div>
+          <p className="cal-legenda">
+            <span className="cal-marca" aria-hidden="true">✓</span>
+            {TEXTOS.diaFeito}
+          </p>
         </div>
-        <p className="cal-legenda">
-          <span className="cal-marca" aria-hidden="true">✓</span>
-          {TEXTOS.diaFeito}
-        </p>
-      </div>
-      <p>{TEXTOS.desafioDoDia(diaBr)}</p>
-      {resultado && terminado ? (
-        <>
-          <p>{TEXTOS.jaFezHoje(resultado.acertos, resultado.total)}</p>
-          <BotaoCompartilhar texto={TEXTOS.textoDesafio(diaBr, resultado.acertos, resultado.total)} />
-          <Erros erros={erros} />
-        </>
-      ) : (
-        <button type="button" className="botao-principal" onClick={() => setJogando(true)}>
-          {resultado ? TEXTOS.continuarDesafio : TEXTOS.comecarDesafio}
-        </button>
-      )}
-    </section>
+        <p>{TEXTOS.desafioDoDia(diaBr)}</p>
+        {resultado && terminado ? (
+          <>
+            <p>{TEXTOS.jaFezHoje(resultado.acertos, resultado.total)}</p>
+            <BotaoCompartilhar texto={TEXTOS.textoDesafio(diaBr, resultado.acertos, resultado.total)} />
+            <Erros erros={erros} />
+          </>
+        ) : (
+          <button type="button" className="botao-principal" onClick={() => setJogando(true)}>
+            {resultado ? TEXTOS.continuarDesafio : TEXTOS.comecarDesafio}
+          </button>
+        )}
+      </section>
+    </>
   )
 }

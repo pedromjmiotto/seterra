@@ -1495,3 +1495,10 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/build-regioes-estudo.mjs`, `src/data/nomesRegioes.json`, `src/data/nomesRegioes.ts`, `src/data/nomesRegioes.test.ts`, `src/App.tsx`, `src/estudo/Estudo.tsx`, `DATA_SOURCES.md`.
 - **Verificação:** um teste novo confere os 18 idiomas. Na tela, vi os mapas e quatro continentes do modo estudo em alemão. Todas as etapas do `npm run check` passaram.
 - **Commit:** "Regiões do modo estudo no idioma do app".
+
+### Rodada 167 — Seta de voltar do Desafio diário no computador
+- **O que mudou:** a seta de voltar do Desafio diário fica dentro do cabeçalho, e o cabeçalho tem a mesma largura das outras telas. O título continua no centro.
+- **Por quê:** no computador e no exe, a seta aparecia solta no canto da janela, branca sobre fundo claro, quase invisível.
+- **Arquivos:** `src/diario/Diario.tsx`, `src/diario/Diario.css`.
+- **Verificação:** vi a tela em 1280 e 360 px em português, medi os títulos em alemão, inglês, francês e filipino em 360 px, e a seta volta para o início. Todas as etapas do `npm run check` passaram (361 testes).
+- **Commit:** "Seta de voltar do Desafio diário dentro do cabeçalho".

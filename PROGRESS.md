@@ -593,3 +593,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Inglês e espanhol usam o nome comum dos países ("Syria", "Corea del Sur"); o oficial ainda vale no modo digitar.
 - Tela inicial: Ajuda, Buscar e Ajustes dentro do cabeçalho, legíveis no computador e sem corte no celular.
 - Continentes e sub-regiões do modo estudo e dos mapas das Américas traduzidos nos 18 idiomas além do português.
+- Desafio diário: seta de voltar dentro do cabeçalho também no computador, e título longo sem ficar por baixo dela.
