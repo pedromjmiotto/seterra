@@ -4,7 +4,7 @@ import { VoltarTopo } from '../components/VoltarTopo'
 import { useState, type FormEvent } from 'react'
 import { useVoltaNivel } from '../components/voltaAndroid'
 import { BANDEIRAS, PAISES, type Pais } from '../data/paises'
-import { montarRodada, repetir, rodadaDe, TIPOS_PERGUNTA, type Pergunta, type TipoPergunta, type TipoSessao } from '../game/perguntas'
+import { aliasesBandeira, montarRodada, repetir, rodadaDe, TIPOS_PERGUNTA, type Pergunta, type TipoPergunta, type TipoSessao } from '../game/perguntas'
 import type { Item } from '../data/geo'
 import { Contorno } from './Contorno'
 import { registrarResposta } from '../game/leitner'
@@ -92,7 +92,8 @@ function PerguntaEscolha({ p, forma, onResposta, onProxima }: { p: Pergunta & { 
 function PerguntaDigitar({ p, forma, onResposta, onProxima }: { p: Pergunta; forma?: Item; onResposta: (acertou: boolean) => void; onProxima: () => void }) {
   const alvo = p.alvo
   const itens = p.tipo !== 'pais-capital' ? [{ id: alvo.alpha2, nome: nomeP(alvo) }] : nomesCapitais(alvo).map((c) => ({ id: c, nome: c }))
-  const [estado, setEstado] = useState<EstadoDigitar>(() => iniciarDigitar(itens, p.tipo === 'pais-capital' ? outrosNomesCapitais(alvo) : aliasesDe(IDIOMA)))
+  const bandeira = p.tipo === 'bandeira-pais' ? aliasesBandeira(alvo.alpha2, PAISES, aliasesDe(IDIOMA)) : undefined
+  const [estado, setEstado] = useState<EstadoDigitar>(() => iniciarDigitar(itens, p.tipo === 'pais-capital' ? outrosNomesCapitais(alvo) : (bandeira?.aliases ?? aliasesDe(IDIOMA))))
   const [texto, setTexto] = useState('')
   const [mensagem, setMensagem] = useState('')
   // Só vale ponto quem acerta sem errar antes.
@@ -111,7 +112,7 @@ function PerguntaDigitar({ p, forma, onResposta, onProxima }: { p: Pergunta; for
   }
 
   const pergunta = enunciado(p)
-  const resposta = p.tipo !== 'pais-capital' ? nomeP(alvo) : nomesCapitais(alvo).join(', ')
+  const resposta = p.tipo !== 'pais-capital' ? [nomeP(alvo), bandeira?.igual].filter(Boolean).join(' · ') : nomesCapitais(alvo).join(', ')
 
   return (
     <div className="perg">
@@ -134,7 +135,7 @@ function PerguntaDigitar({ p, forma, onResposta, onProxima }: { p: Pergunta; for
       {!acabou && mensagem && <p className="perg-msg">{mensagem}</p>}
       {acabou && (
         <>
-          <p className={`perg-msg ${concluido(estado) ? 'certo' : 'errado'}`}>{concluido(estado) ? `✓ ${errou ? TEXTOS.certoSemPonto : TEXTOS.certo}` : `✗ ${TEXTOS.errado} ${TEXTOS.resposta(resposta)}`}</p>
+          <p className={`perg-msg ${concluido(estado) ? 'certo' : 'errado'}`}>{concluido(estado) ? `✓ ${errou ? TEXTOS.certoSemPonto : TEXTOS.certo}${bandeira?.igual ? ` ${TEXTOS.resposta(resposta)}` : ''}` : `✗ ${TEXTOS.errado} ${TEXTOS.resposta(resposta)}`}</p>
           <button ref={focar} type="button" onClick={onProxima}>
             {TEXTOS.proxima}
           </button>

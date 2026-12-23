@@ -649,3 +649,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Versão 0.99.0: os erros do Desafio diário ficam guardados e podem ser revistos e treinados mais tarde no mesmo dia.
 - Títulos de quiz com palavra muito longa cabem na faixa azul do celular, sem empurrar a tela para o lado.
 - Revisão de cidades aceita todos os estados que têm uma cidade com o nome perguntado.
+- Digitar o país da bandeira: Chade e Romênia, e Mônaco e Indonésia, valem um pelo outro.

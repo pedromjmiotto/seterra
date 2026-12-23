@@ -29,6 +29,17 @@ export function repetir<T extends { opcoes?: unknown[]; ordemFixa?: true }>(erro
   return embaralhar(erros, aleatorio).map((p) => (p.opcoes && !p.ordemFixa ? { ...p, opcoes: embaralhar(p.opcoes, aleatorio) } : p))
 }
 
+// Bandeiras iguais a olho nu: Chade e Romênia, Mônaco e Indonésia. Quem digita não tem como saber qual das duas é.
+const BANDEIRA_IGUAL: Record<string, string> = { TD: 'RO', RO: 'TD', MC: 'ID', ID: 'MC' }
+
+// Nomes aceitos ao digitar o país da bandeira: o de bandeira igual também vale para o alvo.
+export function aliasesBandeira(alvo: string, paises: { alpha2: string; nome: string }[], aliases: Record<string, string>): { igual?: string; aliases: Record<string, string> } {
+  const igual = paises.find((p) => p.alpha2 === BANDEIRA_IGUAL[alvo])
+  if (!igual) return { aliases }
+  const nomeIgual = nomeDoPais(igual.alpha2, igual.nome)
+  return { igual: nomeIgual, aliases: { ...Object.fromEntries(Object.entries(aliases).map(([n, id]) => [n, id === igual.alpha2 ? alvo : id])), [nomeIgual]: alvo } }
+}
+
 // Distratores da mesma sub-região; sub-região pequena (menos de 4 países) usa o continente.
 export function poolDe(alvo: Pais, paises: Pais[]): Pais[] {
   const sub = paises.filter((p) => p.subregiao === alvo.subregiao)

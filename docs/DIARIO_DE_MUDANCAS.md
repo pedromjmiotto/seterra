@@ -1964,3 +1964,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/estudo/Estudo.tsx`, `src/game/revisao.ts`, `src/data/cidadesRepetidas.json` (novo, 46 KB compactado, só carrega no modo estudo), `src/data/partesPaises.test.ts`, `src/game/revisao.test.ts` e `DATA_SOURCES.md`.
 - **Verificação:** na tela, "Missouri" valeu para a Springfield guardada como Illinois, "Rio Grande do Norte" valeu para São Gonçalo do Amarante, e "Texas" continuou errado. Todas as etapas do `npm run check` passaram (404 testes).
 - **Commit:** "Revisão aceita todos os estados com a cidade perguntada".
+
+### Rodada 223 — Bandeiras iguais
+- **O que mudou:** ao digitar o país da bandeira, "Romênia" vale para a do Chade, e "Indonésia" vale para a de Mônaco, e vice-versa. Depois da resposta, o jogo mostra os dois nomes.
+- **Por quê:** essas bandeiras são iguais a olho nu. Quem digitava o outro país levava erro sem ter como saber.
+- **O que ficou de fora:** pares só parecidos, como Austrália e Nova Zelândia, continuam valendo um só, porque dá para distinguir. Nas perguntas de escolha nada mudou: as opções vêm da mesma região, e esses pares são de regiões diferentes. A lista de erros do fim mostra só o país sorteado.
+- **Arquivos:** `src/game/perguntas.ts`, `src/perguntas/Perguntas.tsx` e `src/game/perguntas.test.ts`.
+- **Verificação:** comparei por computador todas as bandeiras de países e as 116 de estados e regiões; nas de estados, nenhum par é igual. Teste novo nos 19 idiomas. Na tela, "Romênia" valeu para a bandeira do Chade. Todas as etapas do `npm run check` passaram (405 testes).
+- **Commit:** "Bandeiras iguais aceitam os dois países ao digitar".

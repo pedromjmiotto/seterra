@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import { PAISES, type Pais } from '../data/paises'
-import { capitalEntrega, montarRodada, opcoesEscolha, poolDe, repetir } from './perguntas'
+import { aliasesDe } from '../data/aliases'
+import { nomeDoPais } from '../data/nomesPaises'
+import { definirIdioma, IDIOMAS } from '../i18n/idiomas'
+import { iniciarDigitar, tentar } from './typeMode'
+import { aliasesBandeira, capitalEntrega, montarRodada, opcoesEscolha, poolDe, repetir } from './perguntas'
 
 const pais = (alpha2: string, sub: string, cont = 'Europa'): Pais => ({ alpha2, nome: alpha2, capitais: [`Cap${alpha2}`], continente: cont, subregiao: sub })
 const mundo: Pais[] = [
@@ -61,4 +65,18 @@ it('treino dos erros troca as opções de lugar, menos as de ordem fixa', () => 
   expect(repetir([p], () => 0)[0].opcoes).toEqual(['b', 'c', 'd', 'a'])
   expect(p.opcoes).toEqual(['a', 'b', 'c', 'd'])
   expect(repetir([fixa], () => 0)[0]).toBe(fixa)
+})
+
+it('digitar a bandeira: Chade e Romênia, e Mônaco e Indonésia, valem um pelo outro em todos os idiomas', () => {
+  const vale = (alvo: string, digitado: string) => {
+    const nome = (id: string) => nomeDoPais(id, PAISES.find((p) => p.alpha2 === id)!.nome)
+    return tentar(iniciarDigitar([{ id: alvo, nome: nome(alvo) }], aliasesBandeira(alvo, PAISES, aliasesDe(l)).aliases), nome(digitado)).resultado
+  }
+  let l = IDIOMAS[0]
+  for (l of IDIOMAS) {
+    definirIdioma(l)
+    for (const [a, b] of [['TD', 'RO'], ['RO', 'TD'], ['MC', 'ID'], ['ID', 'MC']]) expect([vale(a, a), vale(a, b), vale(a, 'FR')], `${l} ${a}`).toEqual(['acerto', 'acerto', 'erro'])
+    expect(vale('FR', 'RO')).toBe('erro')
+  }
+  definirIdioma('pt')
 })
