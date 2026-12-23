@@ -1919,3 +1919,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/diario/Diario.tsx`, `src/diario/Diario.css`, `src/data/nomesDatas.json` (novo), `scripts/dados/build-nomes-datas.mjs` (novo), `src/data/nomesDatas.test.ts` (novo) e `DATA_SOURCES.md`.
 - **Verificação:** medi 17 telas principais nos 19 idiomas, em 360 pixels, e 23 telas em 10 idiomas com letra grande: só o calendário em suaíli saía da tela. Depois da correção, medi o calendário nos 19 idiomas com letra grande e vi iorubá e suaíli na tela. Todas as etapas do `npm run check` passaram (399 testes).
 - **Commit:** "Calendário do desafio diário no idioma certo".
+
+### Rodada 218 — Pontuação dos números nos 19 idiomas
+- **O que mudou:** população, área, porcentagens e os outros números saem com a pontuação certa em azerbaijano, uzbeque, hauçá e iorubá. Em azerbaijano, a Costa Rica mostrava "5,152,950" e agora mostra "5.152.950".
+- **Por quê:** o navegador não conhece a pontuação desses idiomas. Usava a do inglês nos dois primeiros e a do idioma do aparelho nos outros dois.
+- **Como:** cada um usa o formato de um idioma que o navegador conhece e que é igual ao seu no CLDR: alemão, tcheco e inglês. Um teste novo compara os 19 idiomas com o CLDR que vem no Node.
+- **O que ficou de fora:** as datas do histórico de recordes seguem o formato do navegador nesses quatro idiomas.
+- **Arquivos:** `src/i18n/idiomas.ts`, `src/textos.ts`, `src/i18n/numeros.test.ts` (novo) e as telas que mostram números.
+- **Verificação:** vi a ficha da Costa Rica em azerbaijano. Nos outros três, conferi só o formato no navegador, sem abrir a ficha. Todas as etapas do `npm run check` passaram (400 testes).
+- **Commit:** "Números com a pontuação certa nos 19 idiomas".

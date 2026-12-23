@@ -39,7 +39,7 @@ import { nomeDoPais } from '../data/nomesPaises'
 import { PAISES, type Pais } from '../data/paises'
 import { embaralhar, repetir } from '../game/perguntas'
 import { tocar } from '../game/som'
-import { IDIOMA, TEXTOS, textoDe, textoDeItem } from '../textos'
+import { IDIOMA, LOCALE_NUMEROS, TEXTOS, textoDe, textoDeItem } from '../textos'
 import { Erros, type Erro } from '../perguntas/Erros'
 import '../perguntas/Perguntas.css'
 import { entrega } from './entrega'
@@ -287,7 +287,7 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
   if (tipo === 'maiorArea' || tipo === 'densidade') {
     // O par sai de rivalProximo, com 15%: Svalbard ou o Kosovo não podem mudar a resposta. Na densidade, 30%: população e área vêm de fontes diferentes.
     const [valores, texto, unidade, minimo] = tipo === 'maiorArea' ? [AREAS, T.quemTemMaisArea, ' km²', 1.15] as const : [DENSIDADES, T.quemTemMaisDensidade, '/km²', 1.3] as const
-    const numero = (c: string) => valores.get(c)!.toLocaleString(IDIOMA, tipo === 'densidade' ? { maximumFractionDigits: valores.get(c)! < 10 ? 1 : 0 } : undefined)
+    const numero = (c: string) => valores.get(c)!.toLocaleString(LOCALE_NUMEROS, tipo === 'densidade' ? { maximumFractionDigits: valores.get(c)! < 10 ? 1 : 0 } : undefined)
     const candidatos = PAISES.filter((p) => valores.has(p.alpha2))
     const alvos = embaralhar(candidatos).slice(0, RODADA)
     const usados = new Set(alvos.map((p) => p.alpha2))
@@ -306,7 +306,7 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
     return alvos.map((alvo) => {
       const a = alvo.alpha2
       const outro = rivalLivre(embaralhar(candidatos.filter((p) => p.continente === alvo.continente && Math.abs(lat.get(a)! - lat.get(p.alpha2)!) >= 5)), usados)
-      return { texto: T.quemMaisNorte, sobre: [a, outro], opcoes: embaralhar([a, outro]).map(pais), certo: lat.get(a)! > lat.get(outro)! ? a : outro, detalhe: [a, outro].map((c) => `${nome(c)}: ${lat.get(c)!.toLocaleString(IDIOMA, { maximumFractionDigits: 1 })}°`).join(' · ') }
+      return { texto: T.quemMaisNorte, sobre: [a, outro], opcoes: embaralhar([a, outro]).map(pais), certo: lat.get(a)! > lat.get(outro)! ? a : outro, detalhe: [a, outro].map((c) => `${nome(c)}: ${lat.get(c)!.toLocaleString(LOCALE_NUMEROS, { maximumFractionDigits: 1 })}°`).join(' · ') }
     })
   }
   if (tipo === 'continentePais') {
@@ -492,7 +492,7 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
     if (tipo === 'maior') {
       const pop = (c: string) => ficha[c].populacao!
       const outro = rivalProximo(alvo, elegiveis, pop, usados)
-      return { texto: T.quemTemMais, sobre: [a, outro], opcoes: embaralhar([a, outro]).map(pais), certo: pop(a) >= pop(outro) ? a : outro, detalhe: [a, outro].map((c) => `${nome(c)}: ${pop(c).toLocaleString(IDIOMA)}`).join(' · ') }
+      return { texto: T.quemTemMais, sobre: [a, outro], opcoes: embaralhar([a, outro]).map(pais), certo: pop(a) >= pop(outro) ? a : outro, detalhe: [a, outro].map((c) => `${nome(c)}: ${pop(c).toLocaleString(LOCALE_NUMEROS)}`).join(' · ') }
     }
     return { texto: T.qualMarcado, opcoes: quatro(pais(a), doContinente(alvo.continente).map(pais)), certo: a, marcado: a }
   })
@@ -674,7 +674,7 @@ function Ordem({ valores, instrucao, unidade, minimo }: { valores: Map<string, n
   const grupo = grupos[Math.min(rodadas.rodada, RODADA) - 1]
   const certa = [...grupo].sort((a, b) => valor(b.alpha2) - valor(a.alpha2))
   const pronta = feitos.length === 4
-  const gabarito = certa.map((p) => `${nome(p.alpha2)}: ${valor(p.alpha2).toLocaleString(IDIOMA)}${unidade}`).join(' · ')
+  const gabarito = certa.map((p) => `${nome(p.alpha2)}: ${valor(p.alpha2).toLocaleString(LOCALE_NUMEROS)}${unidade}`).join(' · ')
   const tocarPais = (a: string) => {
     if (pronta || feitos.includes(a)) return
     const acertou = a === certa[feitos.length].alpha2

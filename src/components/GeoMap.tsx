@@ -3,7 +3,7 @@ import { geoBounds, geoCentroid, geoDistance, geoPath } from 'd3-geo'
 import { pointer, select } from 'd3-selection'
 import { zoom, zoomIdentity, zoomTransform, type ZoomBehavior } from 'd3-zoom'
 import type { Item } from '../data/geo'
-import { IDIOMA, TEXTOS } from '../textos'
+import { LOCALE_NUMEROS, TEXTOS } from '../textos'
 import { ajustarVolta, ALTURA, enquadrarMapa, FIPS_HAVAI, LARGURA, LUPA_MAXIMA, maiorParte, TAMANHO_AMPLIADO, TAMANHO_PEQUENO } from './mapaGeometria'
 import { geometriasLeves } from './mapaLeve'
 import { gerarRelevo, type Relevo } from './relevo'
@@ -575,7 +575,7 @@ const travarVertical = useRef(false)
     const ll = projecao.invert?.([x, y])
     if (!ll || !Number.isFinite(ll[0]) || Math.abs(ll[1]) > 90) return
     const lon = P > 0 ? ((((ll[0] + 180) % 360) + 360) % 360) - 180 : ll[0]
-    const grau = (v: number, mais: string, menos: string) => `${Math.abs(v).toLocaleString(IDIOMA, { maximumFractionDigits: 1 })}° ${v >= 0 ? mais : menos}`
+    const grau = (v: number, mais: string, menos: string) => `${Math.abs(v).toLocaleString(LOCALE_NUMEROS, { maximumFractionDigits: 1 })}° ${v >= 0 ? mais : menos}`
     setPonto(`${grau(ll[1], 'N', 'S')}, ${grau(lon, TEXTOS.leste, TEXTOS.oeste)}`)
   }
 

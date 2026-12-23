@@ -27,10 +27,15 @@ export const IDIOMAS: Idioma[] = ['pt', 'en', 'es', 'fr', 'de', 'it', 'nl', 'pl'
 const DICIONARIOS: Partial<Record<Idioma, Textos>> = { pt, en, es, fr, de, it, nl, pl, ro, cs, sv, hu, id, sw, ha, yo, az, uz, fil }
 
 export let IDIOMA: Idioma = 'pt'
+
+// O navegador não traz a pontuação dos números destes idiomas. Cada um usa o formato igual ao seu no CLDR.
+const NUMEROS_COMO: Partial<Record<Idioma, Idioma>> = { az: 'de', uz: 'cs', ha: 'en', yo: 'en' }
+export let LOCALE_NUMEROS: Idioma = 'pt'
 export let TEXTOS: Textos = pt
 
 export function definirIdioma(idioma: Idioma): void {
   IDIOMA = idioma
+  LOCALE_NUMEROS = NUMEROS_COMO[idioma] ?? idioma
   TEXTOS = DICIONARIOS[idioma] ?? en
 }
 

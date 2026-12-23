@@ -31,7 +31,7 @@ import { separarVencidos, fipsECidade } from '../game/revisao'
 import { aliasesSemTipo } from '../game/dominio'
 import { desistir, concluido, iniciarDigitar, tentar, type EstadoDigitar } from '../game/typeMode'
 import { Perguntas } from '../perguntas/Perguntas'
-import { IDIOMA, TEXTOS, textoDe } from '../textos'
+import { IDIOMA, LOCALE_NUMEROS, TEXTOS, textoDe } from '../textos'
 import { campoDisputa, NotasDisputa } from '../components/NotasDisputa'
 
 type Etapa = 'identidades' | 'pistas' | 'curiosidades' | 'desafio'
@@ -196,7 +196,7 @@ const nomeDe = (alpha2: string) => nomeDoPais(alpha2, PAISES.find((p) => p.alpha
 // Curiosidade escrita para o país; sem ela, o ponto mais alto (quando há na fonte).
 function curiosidadeDe(e: ItemEstudo): string {
   const pico = FICHAS[e.alpha2]?.pontoMaisAlto
-  return e.curiosidade || (pico ? TEXTOS.pontoMaisAlto(textoDe(pico), pico.alt.toLocaleString(IDIOMA)) : '')
+  return e.curiosidade || (pico ? TEXTOS.pontoMaisAlto(textoDe(pico), pico.alt.toLocaleString(LOCALE_NUMEROS)) : '')
 }
 
 // População, área, idiomas e vizinhos.
@@ -204,8 +204,8 @@ function Numeros({ alpha2 }: { alpha2: string }) {
   const f = FICHAS[alpha2]
   if (!f) return null
   const linhas: [string, string][] = [
-    [TEXTOS.populacao, f.populacao?.toLocaleString(IDIOMA) ?? ''],
-    [TEXTOS.area, f.area ? `${f.area.toLocaleString(IDIOMA)} km²` : ''],
+    [TEXTOS.populacao, f.populacao?.toLocaleString(LOCALE_NUMEROS) ?? ''],
+    [TEXTOS.area, f.area ? `${f.area.toLocaleString(LOCALE_NUMEROS)} km²` : ''],
     [TEXTOS.idiomas, f.idiomas.map(([codigo, ingles]) => textoDe(NOMES_LINGUAS[codigo] ?? {}) || ingles).join(', ')],
     [TEXTOS.vizinhos, f.vizinhos.map(nomeDe).join(', ')],
     [TEXTOS.animalSimbolo, (SIMBOLOS[alpha2]?.animal ? nomeSimbolo(SIMBOLOS[alpha2].animal) : '')],

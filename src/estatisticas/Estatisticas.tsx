@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { lerEstatisticas, conquistas, CONQUISTAS, precisao } from '../game/estatisticas'
 import { diasFeitos } from '../game/diario'
 import { formatarTempo } from '../game/tempo'
-import { IDIOMA, TEXTOS } from '../textos'
+import { IDIOMA, LOCALE_NUMEROS, TEXTOS } from '../textos'
 import { CabecalhoTela } from '../components/Cabecalho'
 import { IconeInicio } from '../components/IconesInicio'
 import { iconeQuiz } from '../components/icones'
@@ -42,7 +42,7 @@ export function Estatisticas({ tituloDe, onVoltar }: { tituloDe: (quizId: string
         <>
           <div className="resumo">
             <div className="cartao-numero">
-              <span className="numero">{partidas.toLocaleString(IDIOMA)}</span>
+              <span className="numero">{partidas.toLocaleString(LOCALE_NUMEROS)}</span>
               <span className="rotulo">{TEXTOS.partidasTotal}</span>
             </div>
             <div className="cartao-numero">

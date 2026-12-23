@@ -1,6 +1,6 @@
 import { normalizar, variantes } from './normalizar'
 import { salvar } from './salvar'
-import { IDIOMA } from '../textos'
+import { LOCALE_NUMEROS } from '../textos'
 import PARTES from '../data/partesPaises.json'
 // Lógica pura e progresso do modo Domínio EUA. Progresso por estado e por nível fica no localStorage.
 export const NIVEIS = [5, 10, 20, 50]
@@ -40,7 +40,7 @@ export function fracao(p: { acertos: number; depois?: number; total: number }): 
 
 // "99,5%": uma casa, arredondada para baixo para 100% só aparecer quando foi tudo de primeira.
 export function porcento(f: number): string {
-  return `${(Math.floor(f * 1000 + 1e-6) / 10).toLocaleString(IDIOMA)}%`
+  return `${(Math.floor(f * 1000 + 1e-6) / 10).toLocaleString(LOCALE_NUMEROS)}%`
 }
 
 // Domínio de um estado: o melhor resultado entre os níveis já jogados (0 a 1).
