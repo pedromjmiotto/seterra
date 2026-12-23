@@ -143,6 +143,20 @@ describe('telas', { timeout: 30_000 }, () => {
     await ver(`1/${erros}`)
   })
 
+  it('no modo digitar, treina só os que faltaram sem gravar resultado', async () => {
+    for (const t of ['Começar', 'América', 'América do Sul', 'Digitar', 'Jogar']) await tocar(t)
+    await ver('0/12')
+    const campo = tela.querySelector<HTMLInputElement>('.digitar-form input')!
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(campo, 'Brasil')
+    await act(async () => campo.dispatchEvent(new Event('input', { bubbles: true })))
+    for (const t of ['Enviar', 'Desistir', 'Treinar só os erros']) await tocar(t)
+    await ver('1/12')
+    const gravado = localStorage.getItem('seterra:recordes') + String(localStorage.getItem('seterra:estatisticas'))
+    await tocar('Desistir')
+    expect(localStorage.getItem('seterra:recordes') + String(localStorage.getItem('seterra:estatisticas'))).toBe(gravado)
+    expect(botao('Compartilhar')).toBeUndefined()
+  })
+
   it('digitar capitais diz que é para escrever a capital', async () => {
     await ativarComplexo()
     for (const t of ['Modo treino', 'Mapas', 'Estados', 'Domínio América', 'Estados Unidos', 'Capitais dos estados · Digitar']) await tocar(t)

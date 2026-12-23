@@ -54,6 +54,8 @@ export function TypeGame(props: TypeGameProps) {
   const [inicio, setInicio] = useState(() => Date.now())
   const [fim, setFim] = useState<number | null>(null)
   const [agora, setAgora] = useState(() => Date.now())
+  // Treino só dos que faltaram: não grava resultado nem dá pontos.
+  const [treino, setTreino] = useState(false)
   const campo = useRef<HTMLInputElement>(null)
 
   const acabou = concluido(estado) || estado.desistiu
@@ -78,7 +80,7 @@ export function TypeGame(props: TypeGameProps) {
       if (concluido(novo)) {
         const t = Date.now()
         setFim(t)
-        onFim?.(t - inicio, novo.encontrados.length, true)
+        if (!treino) onFim?.(t - inicio, novo.encontrados.length, true)
       }
     } else {
       setMensagem(mensagens()[resultado] ?? '')
@@ -91,11 +93,13 @@ export function TypeGame(props: TypeGameProps) {
     setEstado(desistir(estado))
     setFim(t)
     faltantes(estado).forEach((id) => aoItem?.(id, false))
-    onFim?.(t - inicio, estado.encontrados.length, false)
+    if (!treino) onFim?.(t - inicio, estado.encontrados.length, false)
   }
 
-  function jogarDeNovo() {
-    setEstado(iniciarDigitar(itens, aliases))
+  // No treino, os já encontrados continuam no mapa e contam como citados.
+  function jogarDeNovo(encontrados: string[] = []) {
+    setEstado({ ...iniciarDigitar(itens, aliases), encontrados })
+    setTreino(encontrados.length > 0)
     setTexto('')
     setMensagem('')
     setInicio(Date.now())
@@ -154,15 +158,20 @@ export function TypeGame(props: TypeGameProps) {
 
         {concluido(estado) && (
           <p className="digitar-fim">
-            {TEXTOS.concluidoEm} {formatarTempo(tempo)}. {textoPontos(estado.encontrados.length, dificuldade)}
+            {TEXTOS.concluidoEm} {formatarTempo(tempo)}. {!treino && textoPontos(estado.encontrados.length, dificuldade)}
           </p>
         )}
         {acabou && (
           <div className="digitar-botoes">
-            <button type="button" onClick={jogarDeNovo}>
+            {estado.desistiu && estado.encontrados.length > 0 && (
+              <button type="button" onClick={() => jogarDeNovo(estado.encontrados)}>
+                {TEXTOS.treinarErros}
+              </button>
+            )}
+            <button type="button" onClick={() => jogarDeNovo()}>
               {TEXTOS.jogarDeNovo}
             </button>
-            <BotaoCompartilhar texto={TEXTOS.textoQuiz(tituloQuiz, TEXTOS.modoDigitar, estado.encontrados.length, estado.ids.length, formatarTempo(tempo))} />
+            {!treino && <BotaoCompartilhar texto={TEXTOS.textoQuiz(tituloQuiz, TEXTOS.modoDigitar, estado.encontrados.length, estado.ids.length, formatarTempo(tempo))} />}
           </div>
         )}
 

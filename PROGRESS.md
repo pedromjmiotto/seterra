@@ -616,3 +616,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - "Mais quizzes": saíram as perguntas que ainda entregavam a resposta, como Tailândia → Pad thai e África do Sul → África.
 - A pesquisa oferece a chave do Modo complexo quando só um quiz dele tem o texto digitado.
 - "Treinar só os erros" também no fim dos quizzes de bandeiras, capitais e "Mais quizzes".
+- Versão 0.96.0 (versionCode 125): "Treinar só os erros" também no modo digitar do mapa.

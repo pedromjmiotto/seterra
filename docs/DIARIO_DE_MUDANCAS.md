@@ -1681,3 +1681,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/perguntas/Perguntas.tsx`, `src/extras/Extras.tsx` e `src/telas.test.tsx`.
 - **Verificação:** joguei "Forma de governo" e bandeiras da Europa em 360 × 760 e repeti os erros nos dois. Um teste novo confere o botão. Todas as etapas do `npm run check` passaram (367 testes).
 - **Commit:** "Treinar só os erros nos quizzes de perguntas".
+
+### Rodada 190 — Treinar os que faltaram no modo digitar (versão 0.96.0)
+- **O que mudou:** quem desiste no modo digitar do mapa, depois de achar pelo menos um lugar, vê "Treinar só os erros". Os já encontrados continuam marcados, e só falta digitar os outros. O treino não grava recorde nem estatística e não dá pontos. A versão passou para 0.96.0.
+- **Por quê:** era o que faltava da rodada 189. Antes, a pessoa tinha de digitar tudo de novo.
+- **O que ficou de fora:** "Ordem por população", os mapas de membros, o desafio diário e a revisão do dia continuam sem o botão. As respostas do treino contam para a revisão espaçada, como já acontece no modo clicar.
+- **Arquivos:** `src/game/TypeGame.tsx`, `src/telas.test.tsx`, `package.json`, `package-lock.json`, `README.md` e `android/app/build.gradle`.
+- **Verificação:** joguei a América do Sul em 360 × 760: achei 3, desisti e completei os outros 9 no treino. Um teste novo confere que o treino não grava resultado. Todas as etapas do `npm run check` passaram (368 testes).
+- **Commit:** "Treinar só os erros no modo digitar (0.96.0)".
