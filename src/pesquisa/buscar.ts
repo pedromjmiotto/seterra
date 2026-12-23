@@ -1,4 +1,4 @@
-import { normalizar, semApostrofo } from '../game/normalizar'
+import { normalizar, variantes } from '../game/normalizar'
 
 export interface ResultadoBusca {
   id: string
@@ -14,13 +14,20 @@ export interface ResultadoBusca {
   abrir: () => void
 }
 
+// São uns 6 mil nomes, procurados a cada letra: guarda as formas de cada um.
+const prontas = new Map<string, string[]>()
+function formas(nome: string): string[] {
+  const f = prontas.get(nome) ?? variantes(nome)
+  prontas.set(nome, f)
+  return f
+}
+
 // Nome do quiz em qualquer trecho; país só pelo começo da palavra ("oma" acha Omã, não Romênia).
 export function buscar(resultados: ResultadoBusca[], texto: string): ResultadoBusca[] {
   const t = normalizar(texto)
   return resultados.flatMap((r) => {
     if (normalizar(r.nome).includes(t)) return [r]
-    // Com ou sem o apóstrofo: "ndjamena" acha N'Djamena, e "ozbekiston" acha Oʻzbekiston.
-    const tem = (p: string) => [p, semApostrofo(p)].some((x) => ` ${normalizar(x)}`.includes(` ${t}`))
+    const tem = (p: string) => formas(p).some((x) => ` ${x}`.includes(` ${t}`))
     const nomes = [...(r.paises ?? []).filter(tem), ...(r.apelidos ?? []).filter(([a]) => tem(a)).map(([, nome]) => nome)]
     // Sem repetir grafias ("Califórnia" e "California") nem o nome do próprio quiz, que já está no botão.
     const achou = nomes.filter((n, i) => n !== r.nome && nomes.findIndex((m) => normalizar(m) === normalizar(n)) === i)

@@ -1786,3 +1786,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/App.tsx`, `src/pesquisa/buscar.ts`, `src/game/normalizar.ts`, `src/game/typeMode.ts` e os testes `src/telas.test.tsx`, `src/pesquisa/buscar.test.ts` e `src/game/typeMode.test.ts`.
 - **Verificação:** contei as capitais escondidas nos 19 idiomas (de 84 a 121 em cada um). No navegador, em português, busquei Berlim, Paris, Califórnia, França, Nukualofa e Sucre. Três testes novos. Todas as etapas do `npm run check` passaram (382 testes).
 - **Commit:** "Pesquisa acha a capital que também é estado".
+
+### Rodada 203 — "Trinidad & Tobago" e "St. Lucia" valem
+- **O que mudou:** no modo digitar e na pesquisa, "&" vale no lugar do "e" de cada idioma, e "St.", "St" e "Saint" são a mesma coisa no começo do nome.
+- **Por quê:** são formas comuns, e contavam como erro. "Trinidad & Tobago" era recusado em 18 dos 19 idiomas.
+- **Também corrigido:** a rodada 202 podia quebrar um quiz se a forma sem apóstrofo de um nome fosse igual ao nome de outro item. Agora os nomes de verdade entram primeiro.
+- **O que ficou de fora:** nome pela metade, como "Bósnia" ou "Trinidad", continua recusado, porque o jogo pede o nome completo.
+- **Arquivos:** `src/game/normalizar.ts`, `src/game/typeMode.ts`, `src/game/typeMode.test.ts` e `src/pesquisa/buscar.ts`.
+- **Verificação:** testei essas formas em todos os países que as têm, nos 19 idiomas, e nenhuma é mais recusada. Dois testes novos. Todas as etapas do `npm run check` passaram (384 testes).
+- **Commit:** "Aceita & e St. ao digitar nomes".

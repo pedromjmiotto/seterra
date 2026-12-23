@@ -113,3 +113,13 @@ it('nome com apóstrofo vale com e sem ele', () => {
   const indice = indiceNomes([{ id: 'TD', nome: "N'Djamena" }, { id: 'UZ', nome: 'Oʻzbekiston' }], {})
   for (const [texto, id] of [["N'Djamena", 'TD'], ['ndjamena', 'TD'], ["O'zbekiston", 'UZ'], ['ozbekiston', 'UZ']]) expect(indice.get(normalizar(texto)), texto).toBe(id)
 })
+
+it('aceita "&" no lugar do "e", e St. no lugar de Saint', () => {
+  const indice = indiceNomes([{ id: 'KN', nome: 'Saint Kitts and Nevis' }, { id: 'TT', nome: 'Trinidad e Tobago' }, { id: 'VC', nome: 'S:t Vincent och Grenadinerna' }], {})
+  for (const [texto, id] of [['St. Kitts & Nevis', 'KN'], ['St Kitts and Nevis', 'KN'], ['Trinidad & Tobago', 'TT'], ['Saint Vincent och Grenadinerna', 'VC']]) expect(indice.get(normalizar(texto)), texto).toBe(id)
+  expect(indice.get('trinidad')).toBeUndefined()
+})
+
+it('variante não toma o lugar do nome de outro item', () => {
+  expect(indiceNomes([{ id: 'A', nome: "N'Ora" }, { id: 'B', nome: 'Nora' }], {}).get('nora')).toBe('B')
+})
