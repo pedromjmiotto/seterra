@@ -634,3 +634,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Quiz novo "Densidade de população" em "Mais quizzes", nos 19 idiomas.
 - Histórico de resultados, progresso do domínio e ajustes ignoram dados salvos estragados, sem perder o que está certo.
 - Nomes de cordilheiras, desertos e penínsulas não aparecem mais em maiúsculas em espanhol, alemão, polonês, húngaro e indonésio.
+- "Países que deixaram de existir": o nome mais comprido não entrega mais a resposta.

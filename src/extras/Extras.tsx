@@ -392,8 +392,14 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
     return atePares(embaralhar(lista), (x) => x.origem, 3).slice(0, RODADA).map((x) => ({ texto: T.quizPaises.origemDe(nome(x.iso)), sobre: [x.iso, x.origem].filter((a) => POR_CODIGO.has(a)), opcoes: quatro(origem(x.origem), origens), certo: x.origem }))
   }
   if (tipo === 'extintos') {
-    const atuais = Array.from(POR_CODIGO.keys())
-    return embaralhar(MEMORIA.extintos).slice(0, RODADA).map((d) => ({ texto: T.quizPaises.extinto, opcoes: embaralhar([{ id: d, rotulo: nomeVia(d) }, ...embaralhar(atuais).slice(0, 3).map(pais)]), certo: d }))
+    // Erradas entre os 6 nomes logo abaixo e os 6 logo acima em tamanho: o nome comprido não pode entregar a resposta.
+    const atuais = [...POR_CODIGO.keys()].map(pais).sort((x, y) => x.rotulo.length - y.rotulo.length)
+    return embaralhar(MEMORIA.extintos).slice(0, RODADA).map((d) => {
+      const certa = { id: d, rotulo: nomeVia(d) }
+      const maior = atuais.findIndex((p) => p.rotulo.length >= certa.rotulo.length)
+      const i = maior < 0 ? atuais.length : maior
+      return { texto: T.quizPaises.extinto, opcoes: embaralhar([certa, ...embaralhar(atuais.slice(Math.max(0, i - 6), i + 6)).slice(0, 3)]), certo: d }
+    })
   }
   if (tipo === 'canalPais' || tipo === 'ferrovias' || tipo === 'estreitos' || tipo === 'pontosFamosos' || tipo === 'sitiosPatrimonio') {
     // Estreito fica no mar: as opções erradas só vêm de países com costa (sem os sem saída para o mar, que seriam descartados de cara).

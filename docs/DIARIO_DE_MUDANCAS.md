@@ -1829,3 +1829,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/build-lugares.mjs`, `build-lote3-memoria.mjs` e `build-nomes-vias.mjs`; `src/data/fisica.json`, `lugares.json`, `lote3Memoria.json` e `nomesVias.json`; `data/fontes/wikidata-relevo.json`; `src/extras/rodadas.test.ts`.
 - **Verificação:** li as 116 trocas uma a uma e conferi que nada mais mudou nos dados. Um teste novo barra nome em maiúsculas. A varredura não achou opções iguais. Todas as etapas do `npm run check` passaram (390 testes).
 - **Commit:** "Corrige nomes de lugares em maiúsculas ou trocados".
+
+### Rodada 208 — O tamanho do nome entregava o país extinto
+- **O que mudou:** em "Países que deixaram de existir", as opções erradas agora são países atuais com nome de tamanho parecido. "Vietnã do Sul" aparece ao lado de "Coreia do Sul" e "Nova Zelândia".
+- **Por quê:** a resposta certa era a mais comprida em 68% das perguntas. Dava para acertar sem saber nada de história.
+- **O que ficou de fora:** em azeri e uzbeque, a certa ainda é a mais comprida em 32% e 38% das vezes, um pouco acima do acaso.
+- **Arquivos:** `src/extras/Extras.tsx` e `src/extras/rodadas.test.ts`.
+- **Verificação:** medi 80 rodadas em cada um dos 19 idiomas: a certa é a mais comprida em 7% a 38% das perguntas (9% em português). Um teste novo vigia isso. Todas as etapas do `npm run check` passaram (391 testes).
+- **Commit:** "Tamanho do nome não entrega mais o país extinto".

@@ -216,6 +216,17 @@ it('nome de lugar não vem em maiúsculas da fonte ("MONTES ELBURZ")', () => {
   for (const x of [...Object.values(FISICA), ...Object.values(LUGARES)].flat()) for (const [k, v] of Object.entries(x)) if (typeof v === 'string') expect(v, `${x.en} ${k}`).not.toMatch(/(?!VIII)\p{Lu}{4}/u)
 })
 
+it('países extintos: o tamanho do nome não entrega a resposta', () => {
+  let maisLonga = 0, total = 0
+  for (let i = 0; i < 60; i++) for (const p of montar('extintos', new Map())) {
+    const certa = p.opcoes.find((o) => o.id === p.certo)!.rotulo.length
+    expect(p.opcoes).toHaveLength(4)
+    total++
+    if (p.opcoes.every((o) => o.id === p.certo || o.rotulo.length < certa)) maisLonga++
+  }
+  expect(maisLonga / total).toBeLessThan(0.45)
+})
+
 describe('ilhas da Indonésia e vulcões', () => {
   it('sem ilhas das Filipinas, que a fonte põe no mesmo arquipélago', () => {
     const ilhas = LUGARES.ilhasIndonesia.map((x) => x.en)
