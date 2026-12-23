@@ -1689,3 +1689,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/game/TypeGame.tsx`, `src/telas.test.tsx`, `package.json`, `package-lock.json`, `README.md` e `android/app/build.gradle`.
 - **Verificação:** joguei a América do Sul em 360 × 760: achei 3, desisti e completei os outros 9 no treino. Um teste novo confere que o treino não grava resultado. Todas as etapas do `npm run check` passaram (368 testes).
 - **Commit:** "Treinar só os erros no modo digitar (0.96.0)".
+
+### Rodada 191 — Som e vibração em todos os quizzes
+- **O que mudou:** a vibração ao errar passou a depender só da chave dela. O modo digitar do mapa agora dá som ao acertar e ao errar, e vibra ao errar. A "Rota entre países" dá som ao chegar ao destino. Ao digitar capitais, cada tentativa toca o som certo.
+- **Por quê:** a vibração só funcionava com o som ligado. Como o som vem desligado e a vibração vem ligada, quem nunca mexeu nos ajustes não sentia nada. E quem errava uma capital e depois acertava ouvia o som de erro no acerto.
+- **O que ficou de fora:** na "Rota entre países", os passos do caminho continuam sem som, porque nenhum é certo ou errado.
+- **Arquivos:** `src/game/som.ts`, `src/game/som.test.ts` (novo), `src/game/TypeGame.tsx`, `src/perguntas/Perguntas.tsx` e `src/extras/Extras.tsx`.
+- **Verificação:** um teste novo confere que a vibração segue só a chave dela. Não ouvi os sons nem senti a vibração num celular. Todas as etapas do `npm run check` passaram (369 testes).
+- **Commit:** "Vibração e som corretos em todos os quizzes".

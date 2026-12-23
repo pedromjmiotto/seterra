@@ -6,6 +6,7 @@ import { TEXTOS } from '../textos'
 import { desistir, concluido, faltantes, iniciarDigitar, tentar, type EstadoDigitar } from './typeMode'
 import { formatarTempo } from './tempo'
 import { textoPontos } from './pontos'
+import { tocar } from './som'
 import { ALIASES } from '../data/aliases'
 import { BotaoCompartilhar } from '../components/Compartilhar'
 import { useAvisarSaida } from '../components/voltaAndroid'
@@ -73,6 +74,7 @@ export function TypeGame(props: TypeGameProps) {
     e.preventDefault()
     const { estado: novo, resultado, id } = tentar(estado, texto)
     setEstado(novo)
+    if (resultado === 'acerto' || resultado === 'erro') tocar(resultado)
     if (resultado === 'acerto') {
       if (id) aoItem?.(id, true)
       setTexto('')

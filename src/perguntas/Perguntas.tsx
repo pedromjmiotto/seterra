@@ -64,6 +64,7 @@ function PerguntaEscolha({ p, forma, onResposta, onProxima }: { p: Pergunta & { 
           return (
             <button key={o.alpha2} type="button" className={classe} disabled={respondeu} onClick={() => {
               setEscolhido(o.alpha2)
+              tocar(o.alpha2 === certo ? 'acerto' : 'erro')
               onResposta(o.alpha2 === certo)
             }}>
               {p.tipo === 'pais-bandeira' && <img className="perg-bandeira-opcao" src={BANDEIRAS[o.alpha2]} alt={respondeu ? '' : TEXTOS.bandeiraDe} />}
@@ -102,6 +103,7 @@ function PerguntaDigitar({ p, forma, onResposta, onProxima }: { p: Pergunta; for
     e.preventDefault()
     const r = tentar(estado, texto)
     setEstado(r.estado)
+    if (r.resultado === 'acerto' || r.resultado === 'erro') tocar(r.resultado)
     if (r.resultado === 'erro') setErrou(true)
     if (r.resultado === 'acerto' && concluido(r.estado)) onResposta(!errou)
     if (r.resultado === 'acerto') setTexto('')
@@ -122,6 +124,7 @@ function PerguntaDigitar({ p, forma, onResposta, onProxima }: { p: Pergunta; for
           <button type="submit">{TEXTOS.enviar}</button>
           <button type="button" onClick={() => {
             setEstado(desistir(estado))
+            tocar('erro')
             onResposta(false)
           }}>
             {TEXTOS.desistir}
@@ -207,10 +210,9 @@ export function Perguntas({ onVoltar, rodadaFixa, aoFim, aoResposta, inicio, tip
   }
 
   const p = fase.rodada[fase.i]
-  // Grava e toca no momento da resposta; "Próxima" só avança.
+  // Grava no momento da resposta; "Próxima" só avança.
   const responder = (acertou: boolean) => {
     registrarResposta(idRevisao(p), acertou)
-    tocar(acertou ? 'acerto' : 'erro')
     const acertos = fase.acertos + (acertou ? 1 : 0)
     setFase({ ...fase, acertos, erros: acertou ? fase.erros : [...fase.erros, p] })
     aoResposta?.(acertos, fase.i + 1, fase.rodada.length)

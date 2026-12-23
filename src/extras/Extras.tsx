@@ -620,7 +620,7 @@ function Rota() {
           <p>{TEXTOS.extras.faltam(faltam!)}</p>
           <div className="perg-opcoes">
             {passos.map((a) => (
-              <button key={a} type="button" onClick={() => setCaminho([...caminho, a])}>
+              <button key={a} type="button" onClick={() => { setCaminho([...caminho, a]); if (a === rota.destino) tocar('acerto') }}>
                 {nome(a)}
               </button>
             ))}

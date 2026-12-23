@@ -5,10 +5,10 @@ let contexto: AudioContext | undefined
 // Com o app em segundo plano, o áudio para; volta no próximo som.
 if (typeof document !== 'undefined') document.addEventListener('visibilitychange', () => document.hidden && void contexto?.suspend())
 
-// Sons gerados na hora, sem arquivos: acerto sobe, erro desce. Só toca se a opção estiver ligada.
+// Sons gerados na hora, sem arquivos: acerto sobe, erro desce. Som e vibração têm cada um a sua chave nos Ajustes.
 export function tocar(tipo: 'acerto' | 'erro'): void {
-  if (!lerConfig().som) return
   if (tipo === 'erro' && lerConfig().vibracao) navigator.vibrate?.(60)
+  if (!lerConfig().som) return
   try {
     const ctx = (contexto ??= new AudioContext())
     if (ctx.state === 'suspended') void ctx.resume()

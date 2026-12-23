@@ -617,3 +617,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - A pesquisa oferece a chave do Modo complexo quando só um quiz dele tem o texto digitado.
 - "Treinar só os erros" também no fim dos quizzes de bandeiras, capitais e "Mais quizzes".
 - Versão 0.96.0 (versionCode 125): "Treinar só os erros" também no modo digitar do mapa.
+- A vibração ao errar funciona mesmo com o som desligado; o modo digitar do mapa também dá som e vibra.
