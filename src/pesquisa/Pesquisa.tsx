@@ -64,6 +64,7 @@ export function Pesquisa({ filtros, onFiltros, dificuldade, onDificuldade, resul
         {achados.map((r) => (
           <button key={r.id} type="button" onClick={r.abrir}>
             {r.nome}
+            {!!r.achou?.length && <small className="busca-achou">{r.achou.slice(0, 3).join(', ')}{r.achou.length > 3 && '…'}</small>}
           </button>
         ))}
       </div>

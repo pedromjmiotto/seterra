@@ -685,6 +685,11 @@ button:hover {
 }
 
 /* Tela de pesquisa. */
+.busca-achou {
+  display: block;
+  font-weight: 400;
+  color: var(--cor-texto-suave);
+}
 .busca input[type="search"] {
   width: 100%;
   box-sizing: border-box;

@@ -1705,3 +1705,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/index.css`, `src/extras/Extras.tsx` e `src/usuarios/Usuarios.css`.
 - **Verificação:** medi o contraste de os textos de 12 telas em 360 × 760, nos temas claro e escuro, cada um normal, com alto contraste e com o modo daltônico. No fim, nenhum texto medido ficou abaixo do mínimo. Todas as etapas do `npm run check` passaram (369 testes).
 - **Commit:** "Cores legíveis no escuro e no modo daltônico".
+
+### Rodada 193 — A pesquisa diz por que o quiz apareceu
+- **O que mudou:** quando o texto procurado não está no nome do quiz, o botão mostra embaixo o que bateu. Procurar "moscovo" mostra "Moscou" embaixo de "Europa Oriental". Apelidos, siglas e nomes em inglês aparecem com o nome normal do jogo: "eua" mostra "Estados Unidos". São no máximo três nomes, com reticências quando há mais.
+- **Por quê:** quem procurava "Omã" recebia "Ásia Ocidental" sem nenhuma explicação.
+- **O que ficou de fora:** cidades que não são capital continuam sem resultado na pesquisa.
+- **Arquivos:** `src/pesquisa/buscar.ts`, `src/pesquisa/buscar.test.ts`, `src/pesquisa/Pesquisa.tsx`, `src/App.tsx` e `src/index.css`.
+- **Verificação:** fiz nove buscas em português em 360 × 760. Um teste novo confere o que aparece, sem repetir grafias. Não olhei a tela em outros idiomas. Todas as etapas do `npm run check` passaram (370 testes).
+- **Commit:** "Pesquisa mostra o que fez o quiz aparecer".

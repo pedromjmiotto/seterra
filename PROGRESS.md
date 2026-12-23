@@ -619,3 +619,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Versão 0.96.0 (versionCode 125): "Treinar só os erros" também no modo digitar do mapa.
 - A vibração ao errar funciona mesmo com o som desligado; o modo digitar do mapa também dá som e vibra.
 - Contraste medido nos temas claro e escuro, com alto contraste e com modo daltônico; cores fracas corrigidas, e o lugar perguntado fica laranja no modo daltônico.
+- A pesquisa mostra, embaixo de cada quiz, o país, o estado ou a capital que fez o quiz aparecer.
