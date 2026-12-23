@@ -208,8 +208,8 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
   if (tipo in LUGARES) {
     const itens = LUGARES[tipo].filter((x) => !x.raro).map((x) => ({ id: x.id, rotulo: textoDeItem(x), lugar: { type: 'Feature', id: x.id, properties: { name: textoDeItem(x) }, geometry: x.geometry } as unknown as Item })).map((x) => ({ ...x, centro: geoCentroid(x.lugar), caixa: geoBounds(x.lugar) }))
     // Lugar vizinho, contido no certo ou que o contém (Cordilheira Branca nos Andes) não entra como opção errada.
-    // As ilhas gregas e do Caribe ficam perto umas das outras, mas não se sobrepõem: ali todas servem.
-    const separadas = tipo === 'ilhasGregas' || tipo === 'ilhasCaribe'
+    // Ilhas e lagos ficam perto uns dos outros, mas não se sobrepõem: ali todos servem.
+    const separadas = tipo === 'lagos' || tipo.startsWith('ilhas')
     type Lugar = (typeof itens)[number]
     const perto = (a: Lugar, b: Lugar) => !separadas && (geoDistance(a.centro, b.centro) < 0.15 || caixasCruzam(a.caixa, b.caixa))
     // Erradas: três dos 12 mais próximos. Sorteadas do mundo inteiro, bastava descartar as de outro continente.

@@ -19,6 +19,11 @@ describe('lugares do mapa (Natural Earth)', () => {
     expect(lagos).toEqual(expect.arrayContaining(['Vitória', 'Titicaca', 'Baikal', 'Chade']))
     expect(new Set(lagos).size).toBe(lagos.length)
   })
+  it('o lago Alberto tem o vizinho Vitória entre as opções erradas', () => {
+    // Sorteia até achar (média de 36 rodadas; 400 sem achar é menos de 1 em 50 mil).
+    const achou = () => montar('lagos', new Map()).some((p) => ['Lago Alberto', 'Lago Vitória'].every((n) => p.opcoes.some((o) => o.rotulo === n)) && p.opcoes.find((o) => o.id === p.certo)?.rotulo === 'Lago Alberto')
+    expect(Array.from({ length: 400 }).some(achou)).toBe(true)
+  }, 30000)
   it('lago pouco conhecido fica no mapa, mas não vira pergunta', () => {
     const raros = new Set(LUGARES.lagos.filter((x) => 'raro' in x).map((x) => x.id))
     expect(LUGARES.lagos.length - raros.size).toBeGreaterThan(80)

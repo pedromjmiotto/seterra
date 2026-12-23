@@ -1404,3 +1404,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/build-lugares.mjs`, `data/fontes/wikidata-fama-lagos.json`, `src/data/lugares.json`, `src/extras/Extras.tsx`, `src/extras/lugares.test.ts`.
 - **Verificação:** comparei os dados antes e depois: só entrou a marca de lago raro. Joguei uma rodada inteira em português, em 360 px. Todas as etapas do `npm run check` passaram (354 testes, um novo).
 - **Commit:** "Quiz de lagos só com lagos conhecidos".
+
+### Rodada 157 — Opções erradas dos lagos e ilhas vêm dos vizinhos
+- **O que mudou:** nos quizzes de lagos, ilhas do Pacífico e ilhas da Indonésia, os lugares mais próximos agora podem aparecer como opção errada.
+- **Por quê:** o app descartava os vizinhos a menos de uns 950 km, para evitar lugares que se sobrepõem. No Lago Alberto, isso tirava Vitória, Eduardo e Kivu, e sobravam lagos da Ásia, fáceis de descartar.
+- **O que ficou de fora:** golfos e baías seguem com a regra antiga, porque uma baía pode ser parte de outra (James e Hudson).
+- **Arquivos:** `src/extras/Extras.tsx`, `src/extras/lugares.test.ts`.
+- **Verificação:** medi que nenhum lago ou ilha desses quizzes se sobrepõe a outro. Joguei uma rodada de cada um dos três, em português, em 360 px. O teste novo falha no código antigo. Todas as etapas do `npm run check` passaram (355 testes).
+- **Notado para depois:** no quiz do Pacífico, o mapa de uma ilha isolada (Ua Pou) mostra só mar, sem nenhuma referência.
+- **Commit:** "Opções erradas dos lagos e ilhas vêm dos vizinhos".
