@@ -667,3 +667,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Montes Transantárticos e Gates Ocidentais aparecem inteiros, e os lugares da Antártida são mostrados num mapa visto do polo.
 - Os lugares do Ártico aparecem sem achatamento nos quizzes de mapa, e os oceanos e mares não têm mais riscos no meio.
 - Versão 0.101.0: a pesquisa mostra cada estado uma vez só, no idioma do jogo.
+- Terceira limpeza dos nomes de cidade: saíram restos do cadastro, como "Inspección de Policía" e "city", e registros que não são cidades.

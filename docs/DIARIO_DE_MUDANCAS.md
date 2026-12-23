@@ -2110,3 +2110,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/data/nomesEstadosAmerica.ts`, `src/App.tsx`, `src/data/estadosPorPais.test.ts` e os quatro arquivos com o número da versão.
 - **Verificação:** o teste agora confere "osaka", "bavaria" e "california". Todas as etapas do `npm run check` passaram (415 testes). O APK e o exe são gerados depois deste commit.
 - **Commit:** "A pesquisa não repete o mesmo estado (0.101.0)".
+
+### Rodada 241 — Terceira limpeza dos nomes de cidade
+- **O que mudou:** nomes com resto do cadastro da fonte ficaram limpos. "Inspección de Policía Puerto Nuevo", na Colômbia, agora é "Puerto Nuevo", e "Tobruk city" é "Tobruk". Também saíram registros que não são cidades: associações de bairro da Bolívia, dois setores industriais do Brasil, uma aldeia SOS do Burundi, uma aldeia-escola de Israel e uma área de hortas da Áustria. Ao todo, 34 nomes deixaram de aparecer, e 18 entraram, quase todos os mesmos lugares com o nome limpo.
+- **Por quê:** esses nomes confundiam nos quizzes de cidades e eram impossíveis de digitar.
+- **O que ficou de fora:** os "Kilómetro 20" da Costa Rica e os acampamentos de refugiados da Argélia, que são lugares de verdade. Também ficaram os nomes em duas línguas, como "Racines - Ratschings".
+- **Arquivos:** `scripts/dados/build-estados-america.mjs`, dez arquivos de `src/data/estadosAmerica`, `src/data/cidadesRepetidas.json` e `src/data/partesPaises.test.ts`.
+- **Verificação:** comparei as listas antes e depois. O teste agora barra "city", "village" e "Inspección de Policía". Todas as etapas do `npm run check` passaram (415 testes). Não olhei na tela.
+- **Commit:** "Terceira limpeza dos nomes de cidade".

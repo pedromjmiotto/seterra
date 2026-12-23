@@ -15,7 +15,7 @@ const latino = (s) => !/[^\p{Script=Latin}\p{Script=Common}\p{Script=Inherited}]
 const chaveNome = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/\bsaint\b/g, 'st').replace(/\bfort\b/g, 'ft').replace(/[^\p{L}\p{N}]/gu, '')
 // Registro que não é nome de cidade: "Sangau ?E?", "El # Emboque", "17".
 // Também o que o próprio nome diz que não é cidade: "Museum", "Solti Hotel", "Maqin County", "Bandundu Province".
-const NAO_CIDADE = /\b(Museum|Resort|Hotel|School|Housing Estate|Business District|Industrial (Park|Area)|Hospital Militar|Municipality|Governorate|Arrondissement|metropolitan area|station de ski)\b|\b(County|Province|Parish|Department|Prison)$|^(Commune|District of) |\bpopulated ?\d|^Centro de detención|^Batallón|^Công ty |cell tower|\bpart of$|\btemp LL$|^(village|(district|turbaza)\b.*)$/iu
+const NAO_CIDADE = /\b(Museum|Resort|Hotel|School|Housing Estate|Business District|Industrial (Park|Area)|Hospital Militar|Municipality|Governorate|Arrondissement|metropolitan area|station de ski|Kleingartenverein|SOS Children's Village|youth village|stație de cale ferată)\b|\b(County|Province|Parish|Department|Prison)$|^(Commune|District of) |\bpopulated ?\d|^Centro de detención|^Batallón|^Organización (Territorial|Comunitaria)|^Setor .*Ind[uú]stria|^Công ty |cell tower|\bpart of$|\btemp LL$|^(village|(district|turbaza)\b.*)$/iu
 // Só uma sigla no lugar do nome ("MTF", "LH-07") ou localidade búlgara ("m. Blazna"; "M. Utói", de Moçambique, fica).
 const SO_SIGLA = /^(\p{Lu}{2,4}(-\d+)?|m\. .*)$/u
 // Parte de uma cidade: "Budapest XI. kerület", "Seen (Kreis 3)", "Turksib District". Yaren, em Nauru, é o único lugar do distrito dele.
@@ -24,7 +24,7 @@ const lixo = (s) => NAO_CIDADE.test(s) || SO_SIGLA.test(s) || /[?#*;]/.test(s) |
 // Resto que a fonte deixa no nome: "Mansura, Syria", "Dubočak [historical]", "Florida ( Pomacochas)" e "AL AMERYA". Siglas ficam.
 const SIGLAS = /^(FELDA|FELCRA|COOPA|DAMAC|EFCSA|LPRS|GIKO|[IVXL]+)$/
 const arrumar = (s) => {
-  const n = s.replace(/ *\[.*?\]/g, '').replace(/,.*/, '').replace(/\( /g, '(').replace(/ \((village|moshav)\)$/, '').replace(/^(gorod|thị xã) /, '').trim()
+  const n = s.replace(/ *\[.*?\]/g, '').replace(/,.*/, '').replace(/\( /g, '(').replace(/ \((village|moshav)\)$/, '').replace(/^(gorod|thị xã|Inspección de Policía) /, '').replace(/(?<! youth) (city|village)$/, '').trim()
     // Nome começa com maiúscula; "eMbalenhle", da África do Sul, é assim mesmo.
     .replace(/^(?!m\. )\p{Ll}(?!\p{Lu})/u, (l) => l.toUpperCase())
   const palavras = n.split(/([^\p{L}\p{M}]+)/u)
