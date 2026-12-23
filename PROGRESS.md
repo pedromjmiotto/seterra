@@ -666,3 +666,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - A pesquisa acha cidades de 300 mil habitantes ou mais ("Campinas", "Osaka") e leva ao quiz das cidades do país.
 - Montes Transantárticos e Gates Ocidentais aparecem inteiros, e os lugares da Antártida são mostrados num mapa visto do polo.
 - Os lugares do Ártico aparecem sem achatamento nos quizzes de mapa, e os oceanos e mares não têm mais riscos no meio.
+- Versão 0.101.0: a pesquisa mostra cada estado uma vez só, no idioma do jogo.

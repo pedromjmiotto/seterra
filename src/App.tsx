@@ -293,8 +293,8 @@ function Jogo() {
       .map(({ a, nome }) => ({
         id: a,
         nome,
-        paises: lugar === 'cidade' ? [...(estados[a] ?? []), ...((CIDADES_GRANDES as Record<string, string[]>)[a] ?? [])] : estados[a],
-        apelidos: apelidosDe([a]),
+        paises: lugar === 'cidade' ? (CIDADES_GRANDES as Record<string, string[]>)[a] : undefined,
+        apelidos: [...(estados[a] ?? []), ...apelidosDe([a])],
         abrir: () => {
           const regiao = MUNDO.find((c) => c.subregioes.some((s) => s.paises.some((p) => p.alpha2 === a)))!.continente as Regiao
           setTela({ tipo: 'dominioAmerica', regiao, modo: lugar === 'cidade' ? 'cidades' : 'estados', pai: eu, inicial: lugar === 'cidade' ? { t: 'cidades', pais: a } : { t: 'quizEstados', pais: a, modo: resposta } })
@@ -315,7 +315,7 @@ function Jogo() {
     const deEstados = modo === 'mapa' ? quizzesDe('estado').map((q) => ({ ...q, nome: `${q.nome} · ${TEXTOS.quizEstados(divisao(q.id, idioma))}` })) : []
     // E os quizzes dos países com essa capital: "Sucre" é estado na Colômbia e capital da Bolívia.
     // Cidade grande ("Campinas"): o quiz das cidades do país. O estado já foi oferecido acima.
-    const deCidades = modo === 'mapa' ? quizzesDe('cidade').map((q) => ({ ...q, id: `cidades:${q.id}`, nome: `${q.nome} · ${TEXTOS.quizCidades}`, paises: (CIDADES_GRANDES as Record<string, string[]>)[q.id], apelidos: [] })) : []
+    const deCidades = modo === 'mapa' ? quizzesDe('cidade').map((q) => ({ ...q, id: `cidades:${q.id}`, nome: `${q.nome} · ${TEXTOS.quizCidades}`, apelidos: [] })) : []
     return [...quizzesMundo(true), ...deEstados, ...deCidades, ...extras]
   }
 

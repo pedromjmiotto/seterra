@@ -19,12 +19,12 @@ export function paisDoEstado(id: string): string | undefined {
   return a3 ? (FORA_DO_ISO[a3] ?? countries.alpha3ToAlpha2(a3)) : id.split('-')[0]
 }
 
-// Nomes dos estados de cada país, no idioma pedido e em inglês, para a pesquisa.
-export function estadosPorPais(idioma: Idioma): Record<string, string[]> {
-  const r: Record<string, string[]> = { US: [...Object.keys(ESTADOS_EN).map((f) => nomeEstado(f, idioma)), ...Object.keys(APELIDOS_EUA)] }
+// Estados de cada país para a pesquisa: o que se digita (nome no idioma, em inglês ou sigla) e o nome a mostrar.
+export function estadosPorPais(idioma: Idioma): Record<string, [digitado: string, nome: string][]> {
+  const r: Record<string, [string, string][]> = { US: [...Object.keys(ESTADOS_EN).map((f) => [nomeEstado(f, idioma), f]), ...Object.entries(APELIDOS_EUA)].map(([digitado, f]) => [digitado, nomeEstado(f, idioma)]) }
   for (const id of Object.keys(NOMES)) {
     const pais = paisDoEstado(id)
-    if (pais) (r[pais] ??= []).push(nomeEstadoAmerica(id, idioma), nomeEstadoAmerica(id, 'en'))
+    if (pais) for (const digitado of [nomeEstadoAmerica(id, idioma), nomeEstadoAmerica(id, 'en')]) (r[pais] ??= []).push([digitado, nomeEstadoAmerica(id, idioma)])
   }
   return r
 }

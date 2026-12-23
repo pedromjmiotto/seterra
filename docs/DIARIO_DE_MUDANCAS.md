@@ -2102,3 +2102,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/extras/Extras.tsx`.
 - **Verificação:** desenhei os 24 lugares mais ao norte e olhei um por um. No app, em tamanho de celular, vi o Mar de Laptev, o Oceano Ártico e o Atlântico. Todas as etapas do `npm run check` passaram (415 testes).
 - **Commit:** "Ártico sem achatar e oceanos sem riscos".
+
+### Rodada 240 — A pesquisa não repete o mesmo estado (0.101.0)
+- **O que mudou:** quando a pesquisa acha um estado, mostra o nome dele uma vez só, no idioma do jogo. Antes, "osaka" trazia "Osaka, Ōsaka Prefecture", e "bavaria" mostrava o nome em inglês. A versão subiu para 0.101.0.
+- **Por quê:** o nome em inglês e a sigla entravam na lista como se fossem outros estados.
+- **O que ficou de fora:** nada mudou no que a pesquisa encontra. Sigla e nome em inglês continuam valendo.
+- **Arquivos:** `src/data/nomesEstadosAmerica.ts`, `src/App.tsx`, `src/data/estadosPorPais.test.ts` e os quatro arquivos com o número da versão.
+- **Verificação:** o teste agora confere "osaka", "bavaria" e "california". Todas as etapas do `npm run check` passaram (415 testes). O APK e o exe são gerados depois deste commit.
+- **Commit:** "A pesquisa não repete o mesmo estado (0.101.0)".
