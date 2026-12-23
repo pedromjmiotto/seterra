@@ -636,3 +636,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Nomes de cordilheiras, desertos e penínsulas não aparecem mais em maiúsculas em espanhol, alemão, polonês, húngaro e indonésio.
 - "Países que deixaram de existir": o nome mais comprido não entrega mais a resposta.
 - Nomes de estados e capitais sem letra russa escondida (não dava para digitar) e sem o país colado, em todos os idiomas.
+- Versão 0.98.0 (versionCode 127). Nomes de estados e capitais com inicial maiúscula e sem preposição solta em todos os idiomas.

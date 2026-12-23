@@ -1846,3 +1846,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/build-nomes-regioes.mjs`, `src/data/estadosAmericaNomes.json`, `src/data/capitaisEstados.json` e `src/data/estadosAmerica.test.ts`.
 - **Verificação:** li as trocas uma a uma. O gerador, rodado de novo, não muda mais nada. Um teste novo barra letra de outro alfabeto. Todas as etapas do `npm run check` passaram (392 testes).
 - **Commit:** "Conserta nomes de estados e capitais impossíveis de digitar".
+
+### Rodada 210 — Nomes de estados em minúscula ou cortados, e versão 0.98.0
+- **O que mudou:** cerca de 700 nomes de estados e capitais ganharam inicial maiúscula ("dipartimento di Oruro" virou "Dipartimento di Oruro"). Outros 81 perderam uma preposição solta ou saíram: "del Beni" virou "Beni", "d'Omsk" virou "Omsk".
+- **Por quê:** nas opções e no mapa, esses nomes destoavam dos outros. As preposições eram sobra de um corte antigo, que tirava a palavra "departamento" ou "província".
+- **Também saíram:** "uz", que aparecia como nome de Trnava em uzbeque, e um nome em alemão com a flexão errada. Nesses dois, o app usa o inglês.
+- **O que ficou de fora:** em polonês e francês, alguns estados continuam como adjetivo solto ("Brzeski", "Central"), porque a fonte só traz assim.
+- **Arquivos:** `scripts/dados/build-nomes-regioes.mjs`, `src/data/estadosAmericaNomes.json`, `src/data/capitaisEstados.json`, `src/data/estadosAmerica.test.ts` e os arquivos de versão.
+- **Verificação:** li as 81 trocas uma a uma. O teste agora também barra nome em minúscula. Todas as etapas do `npm run check` passaram (392 testes).
+- **Commit:** "Nomes de estados com maiúscula e sem preposição solta (0.98.0)".

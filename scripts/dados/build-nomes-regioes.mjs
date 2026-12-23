@@ -85,9 +85,13 @@ const CIRILICO = { а: 'a', е: 'e', ё: 'ë', о: 'o', у: 'u', А: 'A' }
 const LISTA = /, .* (na|àti|y|și|a) / // "San Andrés, Providencia y Santa Catalina": a vírgula é do nome.
 const consertar = (v) => {
   const latino = v.replace(/[\u0400-\u04ff]/g, (c) => CIRILICO[c] ?? c)
-  if (/[\u0370-\u1dff]/.test(latino)) return undefined
-  return LISTA.test(latino) ? latino : latino.replace(/ [([].*[)\]]$|,( .*)?$/, '')
+  if (/[\u0370-\u1dff]/.test(latino) || latino === 'uz' || /^der /.test(latino)) return undefined
+  if (latino === 'du Caire') return 'Le Caire'
+  const limpo = LISTA.test(latino) ? latino : latino.replace(/ [([].*[)\]]$|,( .*)?$/, '')
+  // Preposição que sobrou quando a palavra do tipo saiu: "del Beni", "d'Omsk", "de Homs".
+  return limpo.replace(/^(?:(?:del|du|des|de|della|dello|degli) |(?:d|dell|l)['’])(?=.)/, '')
 }
+const maiuscula = (v) => v[0].toUpperCase() + v.slice(1)
 let consertados = 0
 for (const lista of [nomes, capitais])
   for (const [id, v] of Object.entries(lista))
@@ -102,6 +106,7 @@ for (const lista of [nomes, capitais])
     }
 // Em iorubá, a Wikidata chama a província Oriental de Ruanda de "região Oeste".
 delete nomes['RWA-3493'].yo
+for (const lista of [nomes, capitais]) for (const v of Object.values(lista)) for (const l of LANGS) if (v[l]) v[l] = maiuscula(v[l])
 writeFileSync(CAPITAIS, JSON.stringify(capitais, null, 2) + '\n')
 // Dois estados do mesmo país com o mesmo nome (província e cidade de "Buenos Aires" em francês) travam o modo digitar e deixam a pergunta ambígua:
 // a tradução sai dos dois e o app usa o nome em inglês. Rodar de novo depois de build-nomes-idiomas.mjs, que regrava as traduções.

@@ -75,10 +75,11 @@ it('capital de estado sem o tipo do município no nome', () => {
   for (const [id, nomes] of Object.entries(c)) for (const n of Object.values(nomes)) expect(n, id).not.toMatch(/ (Municipality|County|Township|District)$/)
 })
 
-it('nome de estado e de capital só em alfabeto latino, sem o país colado', () => {
+it('nome de estado e de capital só em alfabeto latino, sem o país colado e com inicial maiúscula', () => {
   for (const lista of [NOMES, CAPITAIS])
     for (const [id, nomes] of Object.entries(lista)) for (const [idioma, nome] of Object.entries(nomes)) {
       expect(nome, `${id} ${idioma}`).not.toMatch(/[\u0370-\u1dff]/)
+      expect(nome, `${id} ${idioma}`).not.toMatch(/^\p{Ll}/u)
       expect(nome, `${id} ${idioma}`).not.toMatch(/, (Barbados|Kamerun|Botswana|Togo|Sierra Leone)$/)
     }
 })
