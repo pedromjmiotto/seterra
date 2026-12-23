@@ -2348,3 +2348,13 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/GeoMap.tsx`.
 - **Verificação:** fotos com o teclado aberto, fechado e com o mapa aproximado na Europa, Ásia do Sul, América Central e Oceania. Todas as etapas do `npm run check` passaram.
 - **Commit:** "Teclado aberto: o mapa se ajusta ao espaço que sobra".
+
+### Rodada 270 — O botão "+" aproxima os países do quiz
+- **O que mudou:** o primeiro toque no "+" leva os países do quiz para o meio da tela enquanto aproxima. Antes ele aproximava o meio da tela: na América Central ia para o Canadá, e na Europa, para a Escandinávia.
+- **Por quê:** a pessoa precisava aproximar e depois arrastar o mapa para achar os países.
+- **Detalhe:** o ponto é a mediana da altura dos países, para um país enorme como a Rússia não puxar o mapa. Do segundo toque em diante, ou depois de arrastar, o "+" aproxima o meio da tela, como antes.
+- **O que ficou de fora:** vale só nos mapas de continente e sub-região. O mapa-múndi e os de um país só continuam como eram.
+- **Versão:** 0.104.0, com APK e exe novos, porque é a rodada 270.
+- **Arquivos:** `src/components/GeoMap.tsx`, `src/components/mapaGeometria.ts` e o teste dele, `package.json`, `package-lock.json`, `android/app/build.gradle`, `README.md`.
+- **Verificação:** fotos depois de um e de dois toques na América Central (clicar e digitar), Europa, Ásia do Sul, Oceania e América do Sul. Todas as etapas do `npm run check` passaram.
+- **Commit:** "Botão + aproxima os países do quiz; versão 0.104.0".

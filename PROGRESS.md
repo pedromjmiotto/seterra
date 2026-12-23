@@ -694,3 +694,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Tela deitada: nos quizzes de clicar, o mapa abre abaixo da barra do topo, sem esconder o norte dos países.
 - Virar o celular no meio do quiz refaz o enquadramento do mapa.
 - Modo digitar: com o teclado do celular aberto, o mapa se ajusta e mostra o quiz inteiro.
+- Botão "+" do mapa: o primeiro toque aproxima os países do quiz, e não o meio da tela. Versão 0.104.0.

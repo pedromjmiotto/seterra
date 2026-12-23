@@ -4,7 +4,7 @@ import { pointer, select } from 'd3-selection'
 import { zoom, zoomIdentity, zoomTransform, type ZoomBehavior } from 'd3-zoom'
 import type { Item } from '../data/geo'
 import { LOCALE_NUMEROS, TEXTOS } from '../textos'
-import { ajustarVolta, alvoPerto, ALTURA, caixaEmGraus, enquadrarMapa, FIPS_HAVAI, ilhasMinusculas, LARGURA, larguraDoQuiz, subirDosBotoes, LUPA_MAXIMA, maiorParte, poligonos, TAMANHO_AMPLIADO, TAMANHO_PEQUENO, unirCaixas, type Caixa } from './mapaGeometria'
+import { ajustarVolta, alvoPerto, ALTURA, caixaEmGraus, enquadrarMapa, FIPS_HAVAI, ilhasMinusculas, LARGURA, larguraDoQuiz, meioDoQuiz, subirDosBotoes, LUPA_MAXIMA, maiorParte, poligonos, TAMANHO_AMPLIADO, TAMANHO_PEQUENO, unirCaixas, type Caixa } from './mapaGeometria'
 import { fundoLeve, geometriasLeves } from './mapaLeve'
 import { gerarRelevo, type Relevo } from './relevo'
 import { arrumarRotulos, pontosSob } from './rotulos'
@@ -108,7 +108,7 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
   const lupa = document.documentElement.dataset.lupa === 'sim'
   const contexto = useMemo(() => (enquadramento === 'continente' || enquadramento === 'pais' ? fundoLeve(features.length ? features : contorno, fundo) : fundo), [enquadramento, features, contorno, fundo])
   // Caminhos calculados uma vez por dado; o zoom não recalcula nada.
-  const { faixa, regioes, alvos, pontosXY, faixaV, foco, contornoPath, contextoPath, desenho, quadros, caixaPontos, periodo, limites, vbW, vbH, projecao, area, escala, caixasQuiz } = useMemo(() => {
+  const { faixa, regioes, alvos, pontosXY, faixaV, foco, contornoPath, contextoPath, desenho, quadros, caixaPontos, periodo, limites, vbW, vbH, projecao, area, escala, caixasQuiz, meioY } = useMemo(() => {
     const { projecao, quadros = [], vbW, vbH, periodo, limites, partes: medidas } = enquadrarMapa(features, enquadramento, contorno, centro)
     const caminho = geoPath(projecao)
     const caminhos = new Map(quadros.map((q) => [q.id, geoPath(q.projecao)]))
@@ -210,6 +210,7 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
     const area = unirCaixas(todosItens.flatMap(partes))
     return {
       caixasQuiz,
+      meioY: meioDoQuiz(features.map(partes)),
       escala,
       projecao,
       area,
@@ -662,8 +663,12 @@ const travarVertical = useRef(false)
   function aproximar(fator?: number) {
     if (!svgRef.current || !zoomRef.current) return
     const svg = select(svgRef.current)
-    if (fator) svg.call(zoomRef.current.scaleBy, fator)
-    else svg.call(zoomRef.current.transform, inicialRef.current)
+    if (fator) {
+      // Primeiro "+": leva os países do quiz para o meio da tela. Sem isso, na América Central ele aproximava o Canadá.
+      const mirar = fator > 1 && enquadramento === 'continente' && features.length > 0 && String(zoomTransform(svgRef.current)) === String(inicialRef.current)
+      svg.call(zoomRef.current.scaleBy, fator)
+      if (mirar) svg.call(zoomRef.current.translateTo, inicialRef.current.invertX(vbW / 2), meioY)
+    } else svg.call(zoomRef.current.transform, inicialRef.current)
   }
 
   // Jogar pelo teclado. O rótulo é um número: o nome entregaria a resposta.

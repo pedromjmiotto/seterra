@@ -148,6 +148,13 @@ export function subirDosBotoes(caixas: Caixa[], [[bx0, by0], [bx1]]: Caixa, altu
   return Math.max(0, Math.min(Math.max(...fundos) - by0 + 8, Math.min(...caixas.map((c) => c[0][1])) - topo))
 }
 
+// Altura do meio do quiz: a mediana dos países, cada um pela maior parte. Um país enorme (a Rússia) ou uma ilha longe não puxam o ponto.
+export function meioDoQuiz(partesPorPais: Caixa[][]): number {
+  const area = ([[x0, y0], [x1, y1]]: Caixa) => (x1 - x0) * (y1 - y0)
+  const meios = partesPorPais.filter((l) => l.length).map((l) => l.reduce((a, b) => (area(b) > area(a) ? b : a))).map((c) => (c[0][1] + c[1][1]) / 2)
+  return meios.sort((a, b) => a - b)[meios.length >> 1]
+}
+
 // EUA: Alasca no lugar verdadeiro (mesma projeção dos demais); Havaí, na mesma escala, dentro de um quadro mais perto.
 function enquadrarEua(itens: Item[]): Enquadrado {
   const base = geoAlbers()

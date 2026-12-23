@@ -13,7 +13,7 @@ import gq from '../data/estadosAmerica/GQ.json'
 import es from '../data/estadosAmerica/ES.json'
 import pt from '../data/estadosAmerica/PT.json'
 import sc from '../data/estadosAmerica/SC.json'
-import { ajustarVolta, alvoPerto, caixaEmGraus, enquadrarMapa, larguraDoQuiz, subirDosBotoes, unirCaixas } from './mapaGeometria'
+import { ajustarVolta, alvoPerto, caixaEmGraus, enquadrarMapa, larguraDoQuiz, meioDoQuiz, subirDosBotoes, unirCaixas } from './mapaGeometria'
 
 let paises: Item[]
 let estados: Item[]
@@ -221,4 +221,9 @@ it('o mapa sobe só quando um país do quiz abre embaixo dos botões de zoom', (
   expect(subirDosBotoes([mexico, [[325, 550], [329, 555]]], [[310, 30], [350, 160]], 740, 110)).toBe(0)
   // Sem espaço em cima, o topo do quiz não é cortado.
   expect(subirDosBotoes([[[10, 120], [150, 300]], [[325, 550], [329, 555]]], botoes, 740, 110)).toBe(10)
+})
+
+it('meio do quiz: país enorme e ilha longe não puxam o ponto do botão +', () => {
+  const enorme: [[number, number], [number, number]] = [[0, 0], [900, 200]]
+  expect(meioDoQuiz([[enorme], [[[0, 300], [10, 320]], [[0, 0], [1, 1]]], [[[0, 400], [10, 420]]]])).toBe(310)
 })
