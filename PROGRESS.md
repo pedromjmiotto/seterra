@@ -651,3 +651,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Revisão de cidades aceita todos os estados que têm uma cidade com o nome perguntado.
 - Digitar o país da bandeira: Chade e Romênia, e Mônaco e Indonésia, valem um pelo outro.
 - Revisão de cidades guarda cada resposta na hora, com som e as marcas de certo e errado.
+- Quiz de rios com 116 rios conhecidos (eram 48), com Paraná e Paraguai, e Columbia e Snake, separados.

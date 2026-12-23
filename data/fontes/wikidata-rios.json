@@ -1,0 +1,6063 @@
+{
+ "consultadoEm": "2026-12-23",
+ "consultados": [
+  "Araguaia River",
+  "River Araguaia",
+  "Araguaia (river)",
+  "Araguaia",
+  "Vaal River",
+  "River Vaal",
+  "Vaal (river)",
+  "Vaal",
+  "Aldan River",
+  "River Aldan",
+  "Aldan (river)",
+  "Aldan",
+  "Snake River",
+  "River Snake",
+  "Snake (river)",
+  "Snake",
+  "Columbia River",
+  "River Columbia",
+  "Columbia (river)",
+  "Columbia",
+  "São Francisco River",
+  "Rhine",
+  "Sukhona River",
+  "River Sukhona",
+  "Sukhona (river)",
+  "Sukhona",
+  "Shishhid Gol River",
+  "River Shishhid Gol",
+  "Shishhid Gol (river)",
+  "Shishhid Gol",
+  "Paranaíba River",
+  "River Paranaíba",
+  "Paranaíba (river)",
+  "Paranaíba",
+  "La Grande River",
+  "River La Grande",
+  "La Grande (river)",
+  "La Grande",
+  "Ucayali River",
+  "River Ucayali",
+  "Ucayali (river)",
+  "Ucayali",
+  "Rio Grande River",
+  "River Rio Grande",
+  "Rio Grande (river)",
+  "Rio Grande",
+  "Ural River",
+  "River Ural",
+  "Ural (river)",
+  "Ural",
+  "Saskatchewan River",
+  "River Saskatchewan",
+  "Saskatchewan (river)",
+  "Saskatchewan",
+  "Yenisei",
+  "IJssel River",
+  "River IJssel",
+  "IJssel (river)",
+  "IJssel",
+  "Ob River",
+  "River Ob",
+  "Ob (river)",
+  "Ob",
+  "Tocantins River",
+  "River Tocantins",
+  "Tocantins (river)",
+  "Tocantins",
+  "Dnieper River",
+  "River Dnieper",
+  "Dnieper (river)",
+  "Dnieper",
+  "North Saskatchewan River",
+  "River North Saskatchewan",
+  "North Saskatchewan (river)",
+  "North Saskatchewan",
+  "Bafing River",
+  "River Bafing",
+  "Bafing (river)",
+  "Bafing",
+  "Benue River",
+  "Tuotuo River",
+  "River Tuotuo",
+  "Tuotuo (river)",
+  "Tuotuo",
+  "Tigris",
+  "Pechora River",
+  "River Pechora",
+  "Pechora (river)",
+  "Pechora",
+  "Indaiá River",
+  "River Indaiá",
+  "Indaiá (river)",
+  "Indaiá",
+  "Kolyma River",
+  "River Kolyma",
+  "Kolyma (river)",
+  "Kolyma",
+  "Nmai River",
+  "River Nmai",
+  "Nmai (river)",
+  "Nmai",
+  "Magdalena River",
+  "River Magdalena",
+  "Magdalena (river)",
+  "Magdalena",
+  "Neuquén River",
+  "River Neuquén",
+  "Neuquén (river)",
+  "Neuquén",
+  "Nanpan River",
+  "River Nanpan",
+  "Nanpan (river)",
+  "Nanpan",
+  "Seine River",
+  "River Seine",
+  "Seine (river)",
+  "Seine",
+  "Lena River",
+  "River Lena",
+  "Lena (river)",
+  "Lena",
+  "Oder River",
+  "River Oder",
+  "Oder (river)",
+  "Oder",
+  "Arkansas River",
+  "River Arkansas",
+  "Arkansas (river)",
+  "Arkansas",
+  "Senegal River",
+  "Kyzyl-Khem River",
+  "River Kyzyl-Khem",
+  "Kyzyl-Khem (river)",
+  "Kyzyl-Khem",
+  "Salween River",
+  "River Salween",
+  "Salween (river)",
+  "Salween",
+  "Tigris River",
+  "River Tigris",
+  "Tigris (river)",
+  "Northern Dvina",
+  "River Benue",
+  "Benue (river)",
+  "Benue",
+  "Irrawaddy River",
+  "River Irrawaddy",
+  "Irrawaddy (river)",
+  "Irrawaddy",
+  "Rio Negro (Amazon)",
+  "Tongtian River",
+  "River Tongtian",
+  "Tongtian (river)",
+  "Tongtian",
+  "Nederrijn River",
+  "River Nederrijn",
+  "Nederrijn (river)",
+  "Nederrijn",
+  "Lek River",
+  "River Lek",
+  "Lek (river)",
+  "Lek",
+  "Malyy Yenisey River",
+  "River Malyy Yenisey",
+  "Malyy Yenisey (river)",
+  "Malyy Yenisey",
+  "Verkhniy Yenisey River",
+  "River Verkhniy Yenisey",
+  "Verkhniy Yenisey (river)",
+  "Verkhniy Yenisey",
+  "Hongshui River",
+  "River Hongshui",
+  "Hongshui (river)",
+  "Hongshui",
+  "Quan River",
+  "River Quan",
+  "Quan (river)",
+  "Quan",
+  "Xun River",
+  "River Xun",
+  "Xun (river)",
+  "Xun",
+  "Mountain Nile River",
+  "River Mountain Nile",
+  "Mountain Nile (river)",
+  "Mountain Nile",
+  "Rhine River",
+  "River Rhine",
+  "Rhine (river)",
+  "Waal River",
+  "River Waal",
+  "Waal (river)",
+  "Waal",
+  "Braco Menor River",
+  "River Braco Menor",
+  "Braco Menor (river)",
+  "Braco Menor",
+  "Ebro River",
+  "River Ebro",
+  "Ebro (river)",
+  "Ebro",
+  "Mississippi River",
+  "River Mississippi",
+  "Mississippi (river)",
+  "Mississippi",
+  "Stikine River",
+  "River Stikine",
+  "Stikine (river)",
+  "Stikine",
+  "San Juan River",
+  "River San Juan",
+  "San Juan (river)",
+  "San Juan",
+  "Yangtze River",
+  "River Yangtze",
+  "Yangtze (river)",
+  "Yangtze",
+  "Elbe River",
+  "River Elbe",
+  "Elbe (river)",
+  "Elbe",
+  "Thelon River",
+  "River Thelon",
+  "Thelon (river)",
+  "Thelon",
+  "Colorado River",
+  "River Colorado",
+  "Colorado (river)",
+  "Colorado",
+  "Grande River",
+  "River Grande",
+  "Grande (river)",
+  "Grande",
+  "Tagus",
+  "Vistula River",
+  "River Vistula",
+  "Vistula (river)",
+  "Vistula",
+  "Sacramento River",
+  "River Sacramento",
+  "Sacramento (river)",
+  "Sacramento",
+  "Neva River",
+  "River Neva",
+  "Neva (river)",
+  "Neva",
+  "Tennessee River",
+  "River Tennessee",
+  "Tennessee (river)",
+  "Tennessee",
+  "White Nile River",
+  "River White Nile",
+  "White Nile (river)",
+  "White Nile",
+  "Syr Darya River",
+  "River Syr Darya",
+  "Syr Darya (river)",
+  "Syr Darya",
+  "Naryn River",
+  "River Naryn",
+  "Naryn (river)",
+  "Naryn",
+  "Klamath River",
+  "River Klamath",
+  "Klamath (river)",
+  "Klamath",
+  "Athabasca River",
+  "River Athabasca",
+  "Athabasca (river)",
+  "Athabasca",
+  "Svir River",
+  "River Svir",
+  "Svir (river)",
+  "Svir",
+  "Black Volta River",
+  "River Black Volta",
+  "Black Volta (river)",
+  "Black Volta",
+  "Volta River",
+  "River Volta",
+  "Volta (river)",
+  "Volta",
+  "Culuene River",
+  "River Culuene",
+  "Culuene (river)",
+  "Culuene",
+  "Godavari River",
+  "Tobol River",
+  "River Tobol",
+  "Tobol (river)",
+  "Tobol",
+  "Nizhnyaya Tunguska River",
+  "River Nizhnyaya Tunguska",
+  "Nizhnyaya Tunguska (river)",
+  "Nizhnyaya Tunguska",
+  "Daugava",
+  "Marañón River",
+  "River Marañón",
+  "Marañón (river)",
+  "Marañón",
+  "Caquetá River",
+  "River Caquetá",
+  "Caquetá (river)",
+  "Caquetá",
+  "Holston River",
+  "River Holston",
+  "Holston (river)",
+  "Holston",
+  "Pamir River",
+  "River Pamir",
+  "Pamir (river)",
+  "Pamir",
+  "Fraser River",
+  "River Fraser",
+  "Fraser (river)",
+  "Fraser",
+  "Indigirka River",
+  "River Indigirka",
+  "Indigirka (river)",
+  "Indigirka",
+  "Sprague River",
+  "River Sprague",
+  "Sprague (river)",
+  "Sprague",
+  "Juruena River",
+  "River Juruena",
+  "Juruena (river)",
+  "Juruena",
+  "Vychegda River",
+  "River Vychegda",
+  "Vychegda (river)",
+  "Vychegda",
+  "Chixoy River",
+  "River Chixoy",
+  "Chixoy (river)",
+  "Chixoy",
+  "Bío-Bío River",
+  "River Bío-Bío",
+  "Bío-Bío (river)",
+  "Bío-Bío",
+  "Panj River",
+  "River Panj",
+  "Panj (river)",
+  "Panj",
+  "Santa Cruz River",
+  "River Santa Cruz",
+  "Santa Cruz (river)",
+  "Santa Cruz",
+  "Xingu River",
+  "River Xingu",
+  "Xingu (river)",
+  "Xingu",
+  "Tagus River",
+  "River Tagus",
+  "Tagus (river)",
+  "Amu Darya River",
+  "River Amu Darya",
+  "Amu Darya (river)",
+  "Amu Darya",
+  "Rosetta Branch River",
+  "River Rosetta Branch",
+  "Rosetta Branch (river)",
+  "Rosetta Branch",
+  "Tapajós River",
+  "River Tapajós",
+  "Tapajós (river)",
+  "Tapajós",
+  "Trofimovskaya Protoka River",
+  "River Trofimovskaya Protoka",
+  "Trofimovskaya Protoka (river)",
+  "Trofimovskaya Protoka",
+  "Tumatskaya Protoka River",
+  "River Tumatskaya Protoka",
+  "Tumatskaya Protoka (river)",
+  "Tumatskaya Protoka",
+  "Japurá River",
+  "River Japurá",
+  "Japurá (river)",
+  "Japurá",
+  "R. des Outaouais River",
+  "River R. des Outaouais",
+  "R. des Outaouais (river)",
+  "R. des Outaouais",
+  "Ottawa River",
+  "River Ottawa",
+  "Ottawa (river)",
+  "Ottawa",
+  "Kem River",
+  "River Kem",
+  "Kem (river)",
+  "Kem",
+  "Mur River",
+  "River Mur",
+  "Mur (river)",
+  "Mur",
+  "Damietta Branch River",
+  "River Damietta Branch",
+  "Damietta Branch (river)",
+  "Damietta Branch",
+  "Ishikari River",
+  "River Ishikari",
+  "Ishikari (river)",
+  "Ishikari",
+  "Kayan River",
+  "River Kayan",
+  "Kayan (river)",
+  "Kayan",
+  "Barito River",
+  "River Barito",
+  "Barito (river)",
+  "Barito",
+  "Purari River",
+  "River Purari",
+  "Purari (river)",
+  "Purari",
+  "Indragi River",
+  "River Indragi",
+  "Indragi (river)",
+  "Indragi",
+  "Bykovskaya Protoka River",
+  "River Bykovskaya Protoka",
+  "Bykovskaya Protoka (river)",
+  "Bykovskaya Protoka",
+  "Okavango River",
+  "River Okavango",
+  "Okavango (river)",
+  "Okavango",
+  "Cubango River",
+  "River Cubango",
+  "Cubango (river)",
+  "Cubango",
+  "Orange River",
+  "River Orange",
+  "Orange (river)",
+  "Orange",
+  "Semliki River",
+  "River Semliki",
+  "Semliki (river)",
+  "Semliki",
+  "Koukourou River",
+  "River Koukourou",
+  "Koukourou (river)",
+  "Koukourou",
+  "Chari River",
+  "River Chari",
+  "Chari (river)",
+  "Chari",
+  "Bamingui River",
+  "River Bamingui",
+  "Bamingui (river)",
+  "Bamingui",
+  "Dalälven River",
+  "River Dalälven",
+  "Dalälven (river)",
+  "Dalälven",
+  "Jordan River",
+  "River Jordan",
+  "Jordan (river)",
+  "Jordan",
+  "Olenekskaya Protoka River",
+  "River Olenekskaya Protoka",
+  "Olenekskaya Protoka (river)",
+  "Olenekskaya Protoka",
+  "Dniester River",
+  "River Dniester",
+  "Dniester (river)",
+  "Dniester",
+  "Ro Grande de Santiago River",
+  "River Ro Grande de Santiago",
+  "Ro Grande de Santiago (river)",
+  "Ro Grande de Santiago",
+  "Kuskokwim River",
+  "River Kuskokwim",
+  "Kuskokwim (river)",
+  "Kuskokwim",
+  "N. Fork Kuskokwim River",
+  "River N. Fork Kuskokwim",
+  "N. Fork Kuskokwim (river)",
+  "N. Fork Kuskokwim",
+  "Copper River",
+  "River Copper",
+  "Copper (river)",
+  "Copper",
+  "Susitna River",
+  "River Susitna",
+  "Susitna (river)",
+  "Susitna",
+  "Tanana River",
+  "River Tanana",
+  "Tanana (river)",
+  "Tanana",
+  "Porcupine River",
+  "River Porcupine",
+  "Porcupine (river)",
+  "Porcupine",
+  "St. Lawrence River",
+  "River St. Lawrence",
+  "St. Lawrence (river)",
+  "St. Lawrence",
+  "Koyukuk River",
+  "River Koyukuk",
+  "Koyukuk (river)",
+  "Koyukuk",
+  "Genale River",
+  "River Genale",
+  "Genale (river)",
+  "Genale",
+  "Yarkant River",
+  "River Yarkant",
+  "Yarkant (river)",
+  "Yarkant",
+  "Albany River",
+  "River Albany",
+  "Albany (river)",
+  "Albany",
+  "Churchill River",
+  "River Churchill",
+  "Churchill (river)",
+  "Churchill",
+  "Taz River",
+  "River Taz",
+  "Taz (river)",
+  "Taz",
+  "Liao River",
+  "River Liao",
+  "Liao (river)",
+  "Liao",
+  "Yuan River",
+  "River Yuan",
+  "Yuan (river)",
+  "Yuan",
+  "Rupert River",
+  "River Rupert",
+  "Rupert (river)",
+  "Rupert",
+  "San Joaquin River",
+  "River San Joaquin",
+  "San Joaquin (river)",
+  "San Joaquin",
+  "Chattahoochee River",
+  "River Chattahoochee",
+  "Chattahoochee (river)",
+  "Chattahoochee",
+  "Alabama River",
+  "River Alabama",
+  "Alabama (river)",
+  "Alabama",
+  "Tugaloo River",
+  "River Tugaloo",
+  "Tugaloo (river)",
+  "Tugaloo",
+  "Chattooga River",
+  "River Chattooga",
+  "Chattooga (river)",
+  "Chattooga",
+  "Savannah River",
+  "River Savannah",
+  "Savannah (river)",
+  "Savannah",
+  "Rhône",
+  "Rhône River",
+  "River Rhône",
+  "Rhône (river)",
+  "Vuoksi River",
+  "River Vuoksi",
+  "Vuoksi (river)",
+  "Vuoksi",
+  "Ord River",
+  "River Ord",
+  "Ord (river)",
+  "Ord",
+  "Sutlej River",
+  "River Sutlej",
+  "Sutlej (river)",
+  "Sutlej",
+  "Coppermine River",
+  "River Coppermine",
+  "Coppermine (river)",
+  "Coppermine",
+  "Danube River",
+  "River Danube",
+  "Danube (river)",
+  "Danube",
+  "Atbara River",
+  "River Atbara",
+  "Atbara (river)",
+  "Atbara",
+  "Biya River",
+  "River Biya",
+  "Biya (river)",
+  "Biya",
+  "Rainy River",
+  "River Rainy",
+  "Rainy (river)",
+  "Rainy",
+  "Winnipeg River",
+  "River Winnipeg",
+  "Winnipeg (river)",
+  "Winnipeg",
+  "Back River",
+  "River Back",
+  "Back (river)",
+  "Back",
+  "South Saskatchewan River",
+  "River South Saskatchewan",
+  "South Saskatchewan (river)",
+  "South Saskatchewan",
+  "White Volta River",
+  "River White Volta",
+  "White Volta (river)",
+  "White Volta",
+  "Kemijoki River",
+  "River Kemijoki",
+  "Kemijoki (river)",
+  "Kemijoki",
+  "Vilyuy River",
+  "River Vilyuy",
+  "Vilyuy (river)",
+  "Vilyuy",
+  "Ideriyn River",
+  "River Ideriyn",
+  "Ideriyn (river)",
+  "Ideriyn",
+  "Han River",
+  "River Han",
+  "Han (river)",
+  "Han",
+  "Mahäna Nadï River",
+  "River Mahäna Nadï",
+  "Mahäna Nadï (river)",
+  "Mahäna Nadï",
+  "Pit River",
+  "River Pit",
+  "Pit (river)",
+  "Pit",
+  "Sassandra River",
+  "River Sassandra",
+  "Sassandra (river)",
+  "Sassandra",
+  "Nelson River",
+  "River Nelson",
+  "Nelson (river)",
+  "Nelson",
+  "Vorma River",
+  "River Vorma",
+  "Vorma (river)",
+  "Vorma",
+  "Don River",
+  "River Don",
+  "Don (river)",
+  "Don",
+  "Gan River",
+  "River Gan",
+  "Gan (river)",
+  "Gan",
+  "Krishna River",
+  "River Krishna",
+  "Krishna (river)",
+  "Krishna",
+  "Selenga River",
+  "River Selenga",
+  "Selenga (river)",
+  "Selenga",
+  "Skeena River",
+  "River Skeena",
+  "Skeena (river)",
+  "Skeena",
+  "Liard River",
+  "River Liard",
+  "Liard (river)",
+  "Liard",
+  "Kwango River",
+  "River Kwango",
+  "Kwango (river)",
+  "Kwango",
+  "Kafue River",
+  "River Kafue",
+  "Kafue (river)",
+  "Kafue",
+  "Jequitinhonha River",
+  "River Jequitinhonha",
+  "Jequitinhonha (river)",
+  "Jequitinhonha",
+  "Chubut River",
+  "River Chubut",
+  "Chubut (river)",
+  "Chubut",
+  "Mendoza River",
+  "River Mendoza",
+  "Mendoza (river)",
+  "Mendoza",
+  "Salado River",
+  "River Salado",
+  "Salado (river)",
+  "Salado",
+  "Branco River",
+  "River Branco",
+  "Branco (river)",
+  "Branco",
+  "Purús River",
+  "River Purús",
+  "Purús (river)",
+  "Purús",
+  "Angara River",
+  "River Angara",
+  "Angara (river)",
+  "Angara",
+  "Meta River",
+  "River Meta",
+  "Meta (river)",
+  "Meta",
+  "Madre de Dios River",
+  "River Madre de Dios",
+  "Madre de Dios (river)",
+  "Madre de Dios",
+  "Paraiba River",
+  "River Paraiba",
+  "Paraiba (river)",
+  "Paraiba",
+  "Uruguay River",
+  "River Uruguay",
+  "Uruguay (river)",
+  "Uruguay",
+  "Pilcomayo River",
+  "River Pilcomayo",
+  "Pilcomayo (river)",
+  "Pilcomayo",
+  "Lom River",
+  "River Lom",
+  "Lom (river)",
+  "Lom",
+  "Tshuapa River",
+  "River Tshuapa",
+  "Tshuapa (river)",
+  "Tshuapa",
+  "Omo River",
+  "River Omo",
+  "Omo (river)",
+  "Omo",
+  "Mananantanana River",
+  "River Mananantanana",
+  "Mananantanana (river)",
+  "Mananantanana",
+  "Ouham River",
+  "River Ouham",
+  "Ouham (river)",
+  "Ouham",
+  "Irtysh",
+  "Amazon River",
+  "Kadéï River",
+  "River Kadéï",
+  "Kadéï (river)",
+  "Kadéï",
+  "Ruvuma River",
+  "River Ruvuma",
+  "Ruvuma (river)",
+  "Ruvuma",
+  "Thames River",
+  "River Thames",
+  "Thames (river)",
+  "Thames",
+  "Drau River",
+  "River Drau",
+  "Drau (river)",
+  "Drau",
+  "Duero River",
+  "River Duero",
+  "Duero (river)",
+  "Duero",
+  "Helmand River",
+  "River Helmand",
+  "Helmand (river)",
+  "Helmand",
+  "Red River",
+  "River Red",
+  "Red (river)",
+  "Red",
+  "Yamuna River",
+  "River Yamuna",
+  "Yamuna (river)",
+  "Yamuna",
+  "Narmada River",
+  "River Narmada",
+  "Narmada (river)",
+  "Narmada",
+  "Dadu River",
+  "River Dadu",
+  "Dadu (river)",
+  "Dadu",
+  "Irtysh River",
+  "River Irtysh",
+  "Irtysh (river)",
+  "Xar Moron River",
+  "River Xar Moron",
+  "Xar Moron (river)",
+  "Xar Moron",
+  "Kapuas River",
+  "River Kapuas",
+  "Kapuas (river)",
+  "Kapuas",
+  "Katherine River",
+  "River Katherine",
+  "Katherine (river)",
+  "Katherine",
+  "Taritatu River",
+  "River Taritatu",
+  "Taritatu (river)",
+  "Taritatu",
+  "Mitchell River",
+  "River Mitchell",
+  "Mitchell (river)",
+  "Mitchell",
+  "Chenab River",
+  "River Chenab",
+  "Chenab (river)",
+  "Chenab",
+  "Anadyr’ River",
+  "River Anadyr’",
+  "Anadyr’ (river)",
+  "Anadyr’",
+  "Olenëk River",
+  "River Olenëk",
+  "Olenëk (river)",
+  "Olenëk",
+  "Tom’ River",
+  "River Tom’",
+  "Tom’ (river)",
+  "Tom’",
+  "Kamchatka River",
+  "River Kamchatka",
+  "Kamchatka (river)",
+  "Kamchatka",
+  "Damqogkanbab River",
+  "River Damqogkanbab",
+  "Damqogkanbab (river)",
+  "Damqogkanbab",
+  "Coco River",
+  "River Coco",
+  "Coco (river)",
+  "Coco",
+  "Double Mountain Fork Brazos River",
+  "River Double Mountain Fork Brazos",
+  "Double Mountain Fork Brazos (river)",
+  "Double Mountain Fork Brazos",
+  "Beaver River",
+  "River Beaver",
+  "Beaver (river)",
+  "Beaver",
+  "Finlay River",
+  "River Finlay",
+  "Finlay (river)",
+  "Finlay",
+  "Verde River",
+  "River Verde",
+  "Verde (river)",
+  "Verde",
+  "S. Branch Potomac River",
+  "River S. Branch Potomac",
+  "S. Branch Potomac (river)",
+  "S. Branch Potomac",
+  "Hudson River",
+  "River Hudson",
+  "Hudson (river)",
+  "Hudson",
+  "Wabash River",
+  "River Wabash",
+  "Wabash (river)",
+  "Wabash",
+  "Saint John River",
+  "River Saint John",
+  "Saint John (river)",
+  "Saint John",
+  "Yadkin River",
+  "River Yadkin",
+  "Yadkin (river)",
+  "Yadkin",
+  "Fitzroy River",
+  "River Fitzroy",
+  "Fitzroy (river)",
+  "Fitzroy",
+  "Digul River",
+  "River Digul",
+  "Digul (river)",
+  "Digul",
+  "Willamette River",
+  "River Willamette",
+  "Willamette (river)",
+  "Willamette",
+  "Gila River",
+  "River Gila",
+  "Gila (river)",
+  "Gila",
+  "Limpopo River",
+  "River Limpopo",
+  "Limpopo (river)",
+  "Limpopo",
+  "Glma River",
+  "River Glma",
+  "Glma (river)",
+  "Glma",
+  "Mangoky River",
+  "River Mangoky",
+  "Mangoky (river)",
+  "Mangoky",
+  "Peace River",
+  "River Peace",
+  "Peace (river)",
+  "Peace",
+  "Setit River",
+  "River Setit",
+  "Setit (river)",
+  "Setit",
+  "Daly River",
+  "River Daly",
+  "Daly (river)",
+  "Daly",
+  "Mamberamo River",
+  "River Mamberamo",
+  "Mamberamo (river)",
+  "Mamberamo",
+  "Kheta River",
+  "River Kheta",
+  "Kheta (river)",
+  "Kheta",
+  "Chulyshman River",
+  "River Chulyshman",
+  "Chulyshman (river)",
+  "Chulyshman",
+  "Brazos River",
+  "River Brazos",
+  "Brazos (river)",
+  "Brazos",
+  "Pnuco River",
+  "River Pnuco",
+  "Pnuco (river)",
+  "Pnuco",
+  "Konqi River",
+  "River Konqi",
+  "Konqi (river)",
+  "Konqi",
+  "Tarim River",
+  "River Tarim",
+  "Tarim (river)",
+  "Tarim",
+  "Mackenzie River",
+  "River Mackenzie",
+  "Mackenzie (river)",
+  "Mackenzie",
+  "Trinity River",
+  "River Trinity",
+  "Trinity (river)",
+  "Trinity",
+  "Soroksari Duna River",
+  "River Soroksari Duna",
+  "Soroksari Duna (river)",
+  "Soroksari Duna",
+  "Ferenc Csatorna River",
+  "River Ferenc Csatorna",
+  "Ferenc Csatorna (river)",
+  "Ferenc Csatorna",
+  "Desaguadero River",
+  "River Desaguadero",
+  "Desaguadero (river)",
+  "Desaguadero",
+  "Bahr el Zeraf River",
+  "River Bahr el Zeraf",
+  "Bahr el Zeraf (river)",
+  "Bahr el Zeraf",
+  "Sanaga River",
+  "River Sanaga",
+  "Sanaga (river)",
+  "Sanaga",
+  "Busira River",
+  "River Busira",
+  "Busira (river)",
+  "Busira",
+  "Jubba River",
+  "River Jubba",
+  "Jubba (river)",
+  "Jubba",
+  "Gta lv River",
+  "River Gta lv",
+  "Gta lv (river)",
+  "Gta lv",
+  "Za River",
+  "River Za",
+  "Za (river)",
+  "Za",
+  "Xiliao River",
+  "River Xiliao",
+  "Xiliao (river)",
+  "Xiliao",
+  "Kokemenjoki River",
+  "River Kokemenjoki",
+  "Kokemenjoki (river)",
+  "Kokemenjoki",
+  "Great Pee Dee River",
+  "River Great Pee Dee",
+  "Great Pee Dee (river)",
+  "Great Pee Dee",
+  "Tisa River",
+  "River Tisa",
+  "Tisa (river)",
+  "Tisa",
+  "Sangha River",
+  "River Sangha",
+  "Sangha (river)",
+  "Sangha",
+  "Ruki River",
+  "River Ruki",
+  "Ruki (river)",
+  "Ruki",
+  "Sungari River",
+  "River Sungari",
+  "Sungari (river)",
+  "Sungari",
+  "Min River",
+  "River Min",
+  "Min (river)",
+  "Min",
+  "Khatanga River",
+  "River Khatanga",
+  "Khatanga (river)",
+  "Khatanga",
+  "Pend Orielle River",
+  "River Pend Orielle",
+  "Pend Orielle (river)",
+  "Pend Orielle",
+  "Paraná River",
+  "River Paraná",
+  "Paraná (river)",
+  "Paraná",
+  "Potomac River",
+  "River Potomac",
+  "Potomac (river)",
+  "Potomac",
+  "Lualaba River",
+  "River Lualaba",
+  "Lualaba (river)",
+  "Lualaba",
+  "Slave River",
+  "River Slave",
+  "Slave (river)",
+  "Slave",
+  "Mekong River",
+  "River Mekong",
+  "Mekong (river)",
+  "Mekong",
+  "Congo River",
+  "River Congo",
+  "Congo (river)",
+  "Congo",
+  "Brahmaputra River",
+  "River Brahmaputra",
+  "Brahmaputra (river)",
+  "Brahmaputra",
+  "Dihang River",
+  "River Dihang",
+  "Dihang (river)",
+  "Dihang",
+  "Bratul Chillia River",
+  "River Bratul Chillia",
+  "Bratul Chillia (river)",
+  "Bratul Chillia",
+  "Bratul Sfintu Gheorghe River",
+  "River Bratul Sfintu Gheorghe",
+  "Bratul Sfintu Gheorghe (river)",
+  "Bratul Sfintu Gheorghe",
+  "Nile River",
+  "River Nile",
+  "Nile (river)",
+  "Nile",
+  "Bratul Sulina River",
+  "River Bratul Sulina",
+  "Bratul Sulina (river)",
+  "Bratul Sulina",
+  "Borcea River",
+  "River Borcea",
+  "Borcea (river)",
+  "Borcea",
+  "Yukon River",
+  "River Yukon",
+  "Yukon (river)",
+  "Yukon",
+  "Murray River",
+  "River Murray",
+  "Murray (river)",
+  "Murray",
+  "Ganges River",
+  "River Ganges",
+  "Ganges (river)",
+  "Ganges",
+  "Indus River",
+  "River Indus",
+  "Indus (river)",
+  "Indus",
+  "Niger River",
+  "River Niger",
+  "Niger (river)",
+  "Niger",
+  "Victoria Nile River",
+  "River Victoria Nile",
+  "Victoria Nile (river)",
+  "Victoria Nile",
+  "Ubangi River",
+  "River Ubangi",
+  "Ubangi (river)",
+  "Ubangi",
+  "Teslin River",
+  "River Teslin",
+  "Teslin (river)",
+  "Teslin",
+  "Euphrates River",
+  "River Euphrates",
+  "Euphrates (river)",
+  "Euphrates",
+  "Shiquan River",
+  "River Shiquan",
+  "Shiquan (river)",
+  "Shiquan",
+  "Yellow River",
+  "Blue Nile",
+  "Volga River",
+  "River Volga",
+  "Volga (river)",
+  "Volga",
+  "Kama River",
+  "River Kama",
+  "Kama (river)",
+  "Kama",
+  "Kagera River",
+  "River Kagera",
+  "Kagera (river)",
+  "Kagera",
+  "Zambezi River",
+  "River Zambezi",
+  "Zambezi (river)",
+  "Zambezi",
+  "Shire River",
+  "River Shire",
+  "Shire (river)",
+  "Shire",
+  "Amur River",
+  "River Amur",
+  "Amur (river)",
+  "Amur",
+  "Blue Nile River",
+  "River Blue Nile",
+  "Blue Nile (river)",
+  "Hailar River",
+  "River Hailar",
+  "Hailar (river)",
+  "Hailar",
+  "Orinoco River",
+  "River Orinoco",
+  "Orinoco (river)",
+  "Orinoco",
+  "Weir River",
+  "River Weir",
+  "Weir (river)",
+  "Weir",
+  "Kibali River",
+  "River Kibali",
+  "Kibali (river)",
+  "Kibali",
+  "Madison River",
+  "River Madison",
+  "Madison (river)",
+  "Madison",
+  "Allegheny River",
+  "River Allegheny",
+  "Allegheny (river)",
+  "Allegheny",
+  "Kasai River",
+  "River Kasai",
+  "Kasai (river)",
+  "Kasai",
+  "Barwon River",
+  "River Barwon",
+  "Barwon (river)",
+  "Barwon",
+  "Uele River",
+  "River Uele",
+  "Uele (river)",
+  "Uele",
+  "Ergun River",
+  "River Ergun",
+  "Ergun (river)",
+  "Ergun",
+  "Darling River",
+  "River Darling",
+  "Darling (river)",
+  "Darling",
+  "Mamoré River",
+  "River Mamoré",
+  "Mamoré (river)",
+  "Mamoré",
+  "Niagara River",
+  "River Niagara",
+  "Niagara (river)",
+  "Niagara",
+  "St. Clair River",
+  "River St. Clair",
+  "St. Clair (river)",
+  "St. Clair",
+  "Missouri River",
+  "River Missouri",
+  "Missouri (river)",
+  "Missouri",
+  "Guaporé River",
+  "River Guaporé",
+  "Guaporé (river)",
+  "Guaporé",
+  "Madeira River",
+  "River Madeira",
+  "Madeira (river)",
+  "Madeira",
+  "Ohio River",
+  "River Ohio",
+  "Ohio (river)",
+  "Ohio",
+  "Shatt al Arab River",
+  "River Shatt al Arab",
+  "Shatt al Arab (river)",
+  "Shatt al Arab",
+  "Xi River",
+  "River Xi",
+  "Xi (river)",
+  "Xi",
+  "Albert Nile River",
+  "River Albert Nile",
+  "Albert Nile (river)",
+  "Albert Nile",
+  "Ariège River",
+  "River Ariège",
+  "Ariège (river)",
+  "Ariège",
+  "Garonne River",
+  "River Garonne",
+  "Garonne (river)",
+  "Garonne",
+  "Loire River",
+  "River Loire",
+  "Loire (river)",
+  "Loire",
+  "Hawea River",
+  "River Hawea",
+  "Hawea (river)",
+  "Hawea",
+  "Kawarau River",
+  "River Kawarau",
+  "Kawarau (river)",
+  "Kawarau",
+  "Mataura River",
+  "River Mataura",
+  "Mataura (river)",
+  "Mataura",
+  "Clutha River",
+  "River Clutha",
+  "Clutha (river)",
+  "Clutha",
+  "Whanganui River",
+  "River Whanganui",
+  "Whanganui (river)",
+  "Whanganui",
+  "Taieri River",
+  "River Taieri",
+  "Taieri (river)",
+  "Taieri",
+  "Rangitikei River",
+  "River Rangitikei",
+  "Rangitikei (river)",
+  "Rangitikei",
+  "Clarence River",
+  "River Clarence",
+  "Clarence (river)",
+  "Clarence",
+  "Oreti River",
+  "River Oreti",
+  "Oreti (river)",
+  "Oreti",
+  "Manawatu River",
+  "River Manawatu",
+  "Manawatu (river)",
+  "Manawatu",
+  "Buller River",
+  "River Buller",
+  "Buller (river)",
+  "Buller",
+  "Mohaka River",
+  "River Mohaka",
+  "Mohaka (river)",
+  "Mohaka",
+  "Wairau River",
+  "River Wairau",
+  "Wairau (river)",
+  "Wairau",
+  "Waimakariri River",
+  "River Waimakariri",
+  "Waimakariri (river)",
+  "Waimakariri",
+  "Waikato River",
+  "River Waikato",
+  "Waikato (river)",
+  "Waikato",
+  "Tongariro River",
+  "River Tongariro",
+  "Tongariro (river)",
+  "Tongariro",
+  "Po River",
+  "River Po",
+  "Po (river)",
+  "Po",
+  "Paraguay River",
+  "River Paraguay",
+  "Paraguay (river)",
+  "Paraguay"
+ ],
+ "itens": {
+  "Araguaia River": {
+   "id": "Q171847",
+   "nomes": {
+    "pt": "Rio Araguaia",
+    "en": "Araguaia River",
+    "es": "Río Araguaia"
+   },
+   "pontos": [
+    [
+     -53.0667,
+     -17.9667
+    ],
+    [
+     -48.7189,
+     -5.3761
+    ]
+   ],
+   "wikipedias": 51
+  },
+  "Vaal River": {
+   "id": "Q209530",
+   "nomes": {
+    "es": "Río Vaal",
+    "pt": "Rio Vaal",
+    "en": "Vaal River"
+   },
+   "pontos": [
+    [
+     23.636111111111,
+     -29.070833333333
+    ],
+    [
+     30.006795,
+     -26.31729
+    ]
+   ],
+   "wikipedias": 59
+  },
+  "Aldan (river)": {
+   "id": "Q191832",
+   "nomes": {
+    "es": "Río Aldán",
+    "pt": "Rio Aldan",
+    "en": "Aldan"
+   },
+   "pontos": [
+    [
+     123.79555555556,
+     56.424444444444
+    ],
+    [
+     129.56222222222,
+     63.440277777778
+    ]
+   ],
+   "wikipedias": 58
+  },
+  "Snake River": {
+   "id": "Q272074",
+   "nomes": {
+    "es": "Río Snake",
+    "en": "Snake River",
+    "pt": "Rio Snake"
+   },
+   "pontos": [
+    [
+     -119.029,
+     46.1861
+    ],
+    [
+     -110.2194,
+     44.1303
+    ]
+   ],
+   "wikipedias": 59
+  },
+  "Columbia River": {
+   "id": "Q2251",
+   "nomes": {
+    "en": "Columbia River",
+    "es": "Río Columbia",
+    "pt": "Rio Columbia"
+   },
+   "pontos": [
+    [
+     -115.85,
+     50.2167
+    ],
+    [
+     -124.05,
+     46.25
+    ]
+   ],
+   "wikipedias": 90
+  },
+  "São Francisco River": {
+   "id": "Q142148",
+   "nomes": {
+    "es": "Río São Francisco",
+    "en": "São Francisco River",
+    "pt": "Rio São Francisco"
+   },
+   "pontos": [
+    [
+     -36.394444444444,
+     -10.504166666667
+    ],
+    [
+     -46.447852777777776,
+     -20.06298333333333
+    ]
+   ],
+   "wikipedias": 75
+  },
+  "Rhine": {
+   "id": "Q584",
+   "nomes": {
+    "en": "Rhine",
+    "es": "Rin",
+    "pt": "Rio Reno"
+   },
+   "pontos": [
+    [
+     4.0930555555556,
+     51.980833333333
+    ],
+    [
+     8.67481,
+     46.632513
+    ],
+    [
+     9.1786,
+     47.6662
+    ]
+   ],
+   "wikipedias": 170
+  },
+  "Sukhona": {
+   "id": "Q82812",
+   "nomes": {
+    "en": "Sukhona",
+    "es": "Río Sújona"
+   },
+   "pontos": [
+    [
+     39.781111111111,
+     59.511111111111
+    ],
+    [
+     46.328055555556,
+     60.732777777778
+    ]
+   ],
+   "wikipedias": 40
+  },
+  "Paranaíba River": {
+   "id": "Q776155",
+   "nomes": {
+    "en": "Paranaíba River",
+    "es": "Río Paranaíba",
+    "pt": "Rio Paranaíba"
+   },
+   "pontos": [
+    [
+     -46.174444444444,
+     -19.2225
+    ],
+    [
+     -51.000595092773,
+     -20.08495385712
+    ]
+   ],
+   "wikipedias": 29
+  },
+  "La Grande River": {
+   "id": "Q31379",
+   "nomes": {
+    "en": "La Grande River",
+    "es": "Río La Grande"
+   },
+   "pontos": [
+    [
+     -70.933333333333,
+     53.208333333333
+    ],
+    [
+     -79.066666666667,
+     53.833333333333
+    ]
+   ],
+   "wikipedias": 15
+  },
+  "Ucayali River": {
+   "id": "Q200952",
+   "nomes": {
+    "es": "Ucayali",
+    "pt": "Ucayali",
+    "en": "Ucayali River"
+   },
+   "pontos": [
+    [
+     -73.4486111111111,
+     -4.4527777777777775
+    ],
+    [
+     -73.756111111111,
+     -10.700833333333
+    ]
+   ],
+   "wikipedias": 60
+  },
+  "Rio Grande": {
+   "id": "Q160636",
+   "nomes": {
+    "es": "Río Bravo",
+    "pt": "Rio Grande",
+    "en": "Rio Grande"
+   },
+   "pontos": [
+    [
+     -107.5384,
+     37.7978
+    ],
+    [
+     -97.1452,
+     25.9562
+    ]
+   ],
+   "wikipedias": 91
+  },
+  "Ural (river)": {
+   "id": "Q80240",
+   "nomes": {
+    "es": "Ural",
+    "pt": "Rio Ural",
+    "en": "Ural"
+   },
+   "pontos": [
+    [
+     59.4173,
+     54.7008
+    ],
+    [
+     51.616944444444,
+     46.883888888889
+    ]
+   ],
+   "wikipedias": 112
+  },
+  "Saskatchewan River": {
+   "id": "Q3047",
+   "nomes": {
+    "en": "Saskatchewan River",
+    "es": "Río Saskatchewan",
+    "pt": "Rio Saskatchewan"
+   },
+   "pontos": [
+    [
+     -105.0828,
+     53.235
+    ],
+    [
+     -99.2561,
+     53.185
+    ]
+   ],
+   "wikipedias": 48
+  },
+  "Yenisei": {
+   "id": "Q78707",
+   "nomes": {
+    "en": "Yenisei",
+    "es": "río Yeniséi",
+    "pt": "Rio Ienissei"
+   },
+   "pontos": [
+    [
+     82.7161,
+     71.8297
+    ],
+    [
+     94.4518,
+     51.7279
+    ]
+   ],
+   "wikipedias": 103
+  },
+  "IJssel": {
+   "id": "Q217818",
+   "nomes": {
+    "es": "Río IJssel",
+    "pt": "Rio Issel",
+    "en": "IJssel"
+   },
+   "pontos": [
+    [
+     5.84,
+     52.582777777778
+    ],
+    [
+     5.9524,
+     51.9512
+    ],
+    [
+     5.832,
+     52.5878
+    ]
+   ],
+   "wikipedias": 47
+  },
+  "Ob": {
+   "id": "Q973",
+   "nomes": {
+    "en": "Ob",
+    "es": "Obi",
+    "pt": "Rio Ob"
+   },
+   "pontos": [
+    [
+     84.9853,
+     52.4322
+    ],
+    [
+     71.7787,
+     66.3802
+    ]
+   ],
+   "wikipedias": 112
+  },
+  "Tocantins River": {
+   "id": "Q156054",
+   "nomes": {
+    "es": "Río Tocantins",
+    "pt": "Rio Tocantins",
+    "en": "Tocantins River"
+   },
+   "pontos": [
+    [
+     -49.1762,
+     -1.7287
+    ]
+   ],
+   "wikipedias": 71
+  },
+  "Dnieper": {
+   "id": "Q40855",
+   "nomes": {
+    "es": "río Dniéper",
+    "pt": "Rio Dniepre",
+    "en": "Dnieper"
+   },
+   "pontos": [
+    [
+     33.7239,
+     55.8721
+    ],
+    [
+     32.2872,
+     46.4964
+    ]
+   ],
+   "wikipedias": 120
+  },
+  "North Saskatchewan River": {
+   "id": "Q2237",
+   "nomes": {
+    "en": "North Saskatchewan River",
+    "es": "Río Saskatchewan Norte",
+    "pt": "Rio North Saskatchewan"
+   },
+   "pontos": [
+    [
+     -117.131469,
+     52.16341
+    ],
+    [
+     -105.08277777778,
+     53.235277777778
+    ],
+    [
+     -110.00158,
+     53.60017
+    ]
+   ],
+   "wikipedias": 35
+  },
+  "Bafing River": {
+   "id": "Q180558",
+   "nomes": {
+    "en": "Bafing River",
+    "es": "Río Bafing",
+    "pt": "Rio Bafing"
+   },
+   "pontos": [
+    [
+     -10.8284,
+     13.812
+    ],
+    [
+     -12.134,
+     10.3955
+    ]
+   ],
+   "wikipedias": 29
+  },
+  "Benue River": {
+   "id": "Q204806",
+   "nomes": {
+    "es": "Río Benue",
+    "en": "Benue River",
+    "pt": "Rio Benue"
+   },
+   "pontos": [
+    [
+     6.766667,
+     7.783333
+    ]
+   ],
+   "wikipedias": 72
+  },
+  "Tigris": {
+   "id": "Q35591",
+   "nomes": {
+    "es": "Tigris",
+    "pt": "Rio Tigre",
+    "en": "Tigris"
+   },
+   "pontos": [
+    [
+     39.5058,
+     38.5032
+    ],
+    [
+     47.4421,
+     31.0043
+    ]
+   ],
+   "wikipedias": 129
+  },
+  "Pechora (river)": {
+   "id": "Q8168",
+   "nomes": {
+    "en": "Pechora",
+    "es": "Pechora",
+    "pt": "Rio Pechora"
+   },
+   "pontos": [
+    [
+     59.4319,
+     62.2017
+    ],
+    [
+     54.4167,
+     68.3075
+    ]
+   ],
+   "wikipedias": 81
+  },
+  "Indaiá River": {
+   "id": "Q10362010",
+   "nomes": {
+    "pt": "Rio Indaiá",
+    "en": "Indaiá River"
+   },
+   "pontos": [
+    [
+     -45.15,
+     -20.16667
+    ]
+   ],
+   "wikipedias": 4
+  },
+  "Kolyma (river)": {
+   "id": "Q78879",
+   "nomes": {
+    "en": "Kolyma",
+    "es": "Kolymá",
+    "pt": "Rio Kolyma"
+   },
+   "pontos": [
+    [
+     147.7325,
+     62.2919
+    ],
+    [
+     161.3642,
+     69.5514
+    ]
+   ],
+   "wikipedias": 79
+  },
+  "Magdalena River": {
+   "id": "Q191829",
+   "nomes": {
+    "es": "Río Magdalena",
+    "pt": "Rio Magdalena",
+    "en": "Magdalena River"
+   },
+   "pontos": [
+    [
+     -75.4305,
+     2.7116
+    ],
+    [
+     -76.4294444,
+     2.1833333
+    ],
+    [
+     -74.851398468018,
+     11.102609889983
+    ]
+   ],
+   "wikipedias": 79
+  },
+  "Neuquén River": {
+   "id": "Q1472009",
+   "nomes": {
+    "es": "Neuquén",
+    "en": "Neuquén River"
+   },
+   "pontos": [
+    [
+     -70.65,
+     -36.416666666666664
+    ],
+    [
+     -67.99722222222222,
+     -38.99583333333333
+    ]
+   ],
+   "wikipedias": 25
+  },
+  "Nanpan River": {
+   "id": "Q1569231",
+   "nomes": {
+    "en": "Nanpan River",
+    "es": "Río Nanpan"
+   },
+   "pontos": [
+    [
+     106.141,
+     24.956
+    ]
+   ],
+   "wikipedias": 13
+  },
+  "Seine": {
+   "id": "Q1471",
+   "nomes": {
+    "en": "Seine",
+    "es": "Sena",
+    "pt": "Rio Sena"
+   },
+   "pontos": [
+    [
+     0.1175,
+     49.434722222222
+    ]
+   ],
+   "wikipedias": 121
+  },
+  "Lena River": {
+   "id": "Q46841",
+   "nomes": {
+    "es": "Lena",
+    "pt": "Rio Lena",
+    "en": "Lena River"
+   },
+   "pontos": [
+    [
+     108.09194444444,
+     53.935555555556
+    ],
+    [
+     126.6847,
+     72.4119
+    ]
+   ],
+   "wikipedias": 111
+  },
+  "Oder": {
+   "id": "Q552",
+   "nomes": {
+    "en": "Oder",
+    "es": "Óder",
+    "pt": "Rio Oder"
+   },
+   "pontos": [
+    [
+     17.5208,
+     49.6133
+    ],
+    [
+     14.5897,
+     53.6017
+    ]
+   ],
+   "wikipedias": 101
+  },
+  "Arkansas River": {
+   "id": "Q8319",
+   "nomes": {
+    "en": "Arkansas River",
+    "es": "río Arkansas",
+    "pt": "Rio Arkansas"
+   },
+   "pontos": [
+    [
+     -106.3439,
+     39.2583
+    ],
+    [
+     -91.1028,
+     33.775
+    ]
+   ],
+   "wikipedias": 73
+  },
+  "Senegal River": {
+   "id": "Q3569",
+   "nomes": {
+    "en": "Senegal River",
+    "es": "río Senegal",
+    "pt": "Rio Senegal"
+   },
+   "pontos": [
+    [
+     -10.8302,
+     13.8144
+    ],
+    [
+     -16.508611111111,
+     15.966666666667
+    ]
+   ],
+   "wikipedias": 86
+  },
+  "Salween River": {
+   "id": "Q26422",
+   "nomes": {
+    "es": "río Salween",
+    "en": "Salween River",
+    "pt": "Rio Salween"
+   },
+   "pontos": [
+    [
+     91.5347,
+     31.845
+    ],
+    [
+     97.557194444444,
+     16.150638888889
+    ]
+   ],
+   "wikipedias": 76
+  },
+  "Northern Dvina": {
+   "id": "Q8187",
+   "nomes": {
+    "en": "Northern Dvina",
+    "es": "Dviná Septentrional",
+    "pt": "Rio Duína do Norte"
+   },
+   "pontos": [
+    [
+     46.330277777778,
+     60.732222222222
+    ],
+    [
+     40.483333333333,
+     64.533333333333
+    ]
+   ],
+   "wikipedias": 77
+  },
+  "Irrawaddy River": {
+   "id": "Q26076",
+   "nomes": {
+    "es": "Irawadi",
+    "pt": "Rio Irauádi",
+    "en": "Irrawaddy River"
+   },
+   "pontos": [
+    [
+     97.498548,
+     25.709793
+    ],
+    [
+     95.063546,
+     15.777608
+    ]
+   ],
+   "wikipedias": 86
+  },
+  "Rio Negro (Amazon)": {
+   "id": "Q118771",
+   "nomes": {
+    "es": "Río Negro",
+    "en": "Rio Negro",
+    "pt": "Rio Negro"
+   },
+   "pontos": [
+    [
+     -67.116388888889,
+     2.0013888888889
+    ],
+    [
+     -59.895555555556,
+     -3.1244444444444
+    ]
+   ],
+   "wikipedias": 81
+  },
+  "Tongtian River": {
+   "id": "Q7821148",
+   "nomes": {
+    "en": "Tongtian River",
+    "es": "Río Tongtian"
+   },
+   "pontos": [
+    [
+     97.244164,
+     32.978392
+    ]
+   ],
+   "wikipedias": 3
+  },
+  "Nederrijn": {
+   "id": "Q1152951",
+   "nomes": {
+    "pt": "Rio Reno Baixo",
+    "en": "Nederrijn",
+    "es": "Nederrijn"
+   },
+   "pontos": [
+    [
+     5.35222,
+     51.9697
+    ],
+    [
+     5.9519444444444,
+     51.949722222222
+    ],
+    [
+     5.3522222222222,
+     51.969722222222
+    ]
+   ],
+   "wikipedias": 25
+  },
+  "Lek (river)": {
+   "id": "Q1143852",
+   "nomes": {
+    "pt": "Rio Lek",
+    "en": "Lek",
+    "es": "Río Lek"
+   },
+   "pontos": [
+    [
+     4.63156,
+     51.89034
+    ]
+   ],
+   "wikipedias": 34
+  },
+  "Hongshui River": {
+   "id": "Q615328",
+   "nomes": {
+    "en": "Hongshui River",
+    "es": "Río Hongshui"
+   },
+   "pontos": [
+    [
+     109.53172222222,
+     23.798861111111
+    ],
+    [
+     106.14138888888888,
+     24.956694444444445
+    ]
+   ],
+   "wikipedias": 14
+  },
+  "Quan River": {
+   "id": "Q11143225",
+   "nomes": {
+    "en": "Quan River"
+   },
+   "pontos": [
+    [
+     115.8357,
+     32.9068
+    ]
+   ],
+   "wikipedias": 5
+  },
+  "Xun River": {
+   "id": "Q856509",
+   "nomes": {
+    "en": "Xunjiang",
+    "es": "Xunjiang"
+   },
+   "pontos": [
+    [
+     111.306,
+     23.4681
+    ],
+    [
+     110.098751,
+     23.402095
+    ]
+   ],
+   "wikipedias": 9
+  },
+  "Waal (river)": {
+   "id": "Q216171",
+   "nomes": {
+    "es": "Waal",
+    "pt": "Rio Waal",
+    "en": "Waal"
+   },
+   "pontos": [
+    [
+     5.513605059892678,
+     51.889855420045926
+    ]
+   ],
+   "wikipedias": 52
+  },
+  "Ebro": {
+   "id": "Q10965",
+   "nomes": {
+    "es": "río Ebro",
+    "en": "Ebro",
+    "pt": "Rio Ebro"
+   },
+   "pontos": [
+    [
+     0.869293,
+     40.728527
+    ],
+    [
+     -4.37,
+     43.0375
+    ]
+   ],
+   "wikipedias": 87
+  },
+  "Mississippi River": {
+   "id": "Q1497",
+   "nomes": {
+    "en": "Mississippi River",
+    "es": "río Misisipi",
+    "pt": "Rio Mississípi"
+   },
+   "pontos": [
+    [
+     -95.2075,
+     47.2397
+    ],
+    [
+     -89.2508,
+     29.1536
+    ]
+   ],
+   "wikipedias": 173
+  },
+  "Stikine River": {
+   "id": "Q2092571",
+   "nomes": {
+    "en": "Stikine River",
+    "es": "Stikine"
+   },
+   "pontos": [
+    [
+     -128.2946,
+     57.22681
+    ],
+    [
+     -132.40444444444,
+     56.563888888889
+    ]
+   ],
+   "wikipedias": 19
+  },
+  "Yangtze": {
+   "id": "Q5413",
+   "nomes": {
+    "en": "Yangtze River",
+    "es": "Yangtsé",
+    "pt": "Rio Yangtzé"
+   },
+   "pontos": [
+    [
+     91.1825,
+     33.42888888888889
+    ],
+    [
+     121.98305555556,
+     31.393611111111
+    ],
+    [
+     94.51222222222222,
+     32.60388888888889
+    ]
+   ],
+   "wikipedias": 161
+  },
+  "Elbe": {
+   "id": "Q1644",
+   "nomes": {
+    "en": "Elbe",
+    "es": "Elba",
+    "pt": "Rio Elba"
+   },
+   "pontos": [
+    [
+     8.722222222222221,
+     53.922222222222224
+    ],
+    [
+     15.536436,
+     50.775549
+    ],
+    [
+     14.233055555555556,
+     50.8875
+    ]
+   ],
+   "wikipedias": 119
+  },
+  "Thelon River": {
+   "id": "Q2416760",
+   "nomes": {
+    "en": "Thelon River",
+    "pt": "Rio Thelon",
+    "es": "Río Thelon"
+   },
+   "pontos": [
+    [
+     -96.076389,
+     64.275
+    ],
+    [
+     -106.81830417700289,
+     62.515833605732126
+    ]
+   ],
+   "wikipedias": 21
+  },
+  "Colorado River": {
+   "id": "Q1265",
+   "nomes": {
+    "en": "Colorado River",
+    "es": "Río Colorado",
+    "pt": "Colorado"
+   },
+   "pontos": [
+    [
+     -105.8261,
+     40.4722
+    ],
+    [
+     -114.8,
+     31.815
+    ]
+   ],
+   "wikipedias": 97
+  },
+  "Tagus": {
+   "id": "Q14294",
+   "nomes": {
+    "en": "Tagus",
+    "es": "Tajo",
+    "pt": "Rio Tejo"
+   },
+   "pontos": [
+    [
+     -1.6975,
+     40.3197
+    ],
+    [
+     -9.0137,
+     38.8525
+    ]
+   ],
+   "wikipedias": 100
+  },
+  "Vistula": {
+   "id": "Q548",
+   "nomes": {
+    "en": "Vistula",
+    "es": "Vístula",
+    "pt": "Rio Vístula"
+   },
+   "pontos": [
+    [
+     19.003611111111113,
+     49.60583333333334
+    ],
+    [
+     18.951944444444443,
+     54.361666666666665
+    ]
+   ],
+   "wikipedias": 114
+  },
+  "Sacramento River": {
+   "id": "Q335575",
+   "nomes": {
+    "es": "Río Sacramento",
+    "en": "Sacramento River",
+    "pt": "Rio Sacramento"
+   },
+   "pontos": [
+    [
+     -122.420228,
+     40.717501
+    ],
+    [
+     -121.85277777778,
+     38.063333333333
+    ]
+   ],
+   "wikipedias": 55
+  },
+  "Neva": {
+   "id": "Q645",
+   "nomes": {
+    "en": "Neva",
+    "es": "Nevá",
+    "pt": "Rio Neva"
+   },
+   "pontos": [
+    [
+     31.0456,
+     59.9567
+    ],
+    [
+     30.3094,
+     59.9447
+    ]
+   ],
+   "wikipedias": 94
+  },
+  "Tennessee River": {
+   "id": "Q193737",
+   "nomes": {
+    "es": "Río Tennessee",
+    "en": "Tennessee River",
+    "pt": "Rio Tennessee"
+   },
+   "pontos": [
+    [
+     -83.8501808,
+     35.9592508
+    ],
+    [
+     -88.5647687,
+     37.0672787
+    ]
+   ],
+   "wikipedias": 68
+  },
+  "White Nile": {
+   "id": "Q4814791",
+   "nomes": {
+    "en": "White Nile",
+    "es": "Nilo Blanco",
+    "pt": "Nilo Branco"
+   },
+   "pontos": [
+    [
+     33.19558333333333,
+     0.4152222222222222
+    ],
+    [
+     32.501944444444,
+     15.623611111111
+    ]
+   ],
+   "wikipedias": 89
+  },
+  "Syr Darya": {
+   "id": "Q483159",
+   "nomes": {
+    "es": "Río Sir Daria",
+    "pt": "Rio Sir Dária",
+    "en": "Syr Darya"
+   },
+   "pontos": [
+    [
+     71.75805555555556,
+     40.900555555555556
+    ],
+    [
+     60.8736,
+     46.1542
+    ]
+   ],
+   "wikipedias": 94
+  },
+  "Naryn (river)": {
+   "id": "Q651195",
+   "nomes": {
+    "es": "Río Naryn",
+    "en": "Naryn River",
+    "pt": "Rio Naryn"
+   },
+   "pontos": [
+    [
+     78.0445,
+     41.818161111111
+    ],
+    [
+     71.75796,
+     40.902
+    ]
+   ],
+   "wikipedias": 48
+  },
+  "Klamath River": {
+   "id": "Q968640",
+   "nomes": {
+    "es": "Río Klamath",
+    "en": "Klamath River",
+    "pt": "Rio Klamath"
+   },
+   "pontos": [
+    [
+     -121.78277777778,
+     42.191388888889
+    ],
+    [
+     -124.08333333333,
+     41.546944444444
+    ]
+   ],
+   "wikipedias": 29
+  },
+  "Athabasca River": {
+   "id": "Q2216",
+   "nomes": {
+    "en": "Athabasca River",
+    "es": "río Athabasca",
+    "pt": "Rio Athabasca"
+   },
+   "pontos": [
+    [
+     -110.83517,
+     58.66696
+    ]
+   ],
+   "wikipedias": 48
+  },
+  "Svir": {
+   "id": "Q213067",
+   "nomes": {
+    "es": "Svir",
+    "pt": "Rio Svir",
+    "en": "Svir"
+   },
+   "pontos": [
+    [
+     35.491666666667,
+     61.008888888889
+    ],
+    [
+     32.798611111111,
+     60.509166666667
+    ],
+    [
+     32.801111111111,
+     60.510833333333
+    ]
+   ],
+   "wikipedias": 46
+  },
+  "Black Volta": {
+   "id": "Q1256528",
+   "nomes": {
+    "pt": "Rio Volta Negro",
+    "en": "Black Volta",
+    "es": "Río Volta Negro"
+   },
+   "pontos": [
+    [
+     -1.0091666666667,
+     8.6775
+    ],
+    [
+     -4.8176666666667,
+     11.311138888889
+    ],
+    [
+     -0.985,
+     8.65
+    ],
+    [
+     -0.98431,
+     8.64959
+    ]
+   ],
+   "wikipedias": 37
+  },
+  "Volta River": {
+   "id": "Q192415",
+   "nomes": {
+    "es": "Río Volta",
+    "pt": "Rio Volta",
+    "en": "Volta River"
+   },
+   "pontos": [
+    [
+     -0.982618,
+     8.648741
+    ],
+    [
+     0.67305555555556,
+     5.7711111111111
+    ],
+    [
+     0.67201,
+     5.77385
+    ]
+   ],
+   "wikipedias": 79
+  },
+  "Culuene River": {
+   "id": "Q1644776",
+   "nomes": {
+    "en": "Culuene River",
+    "pt": "Rio Culuene"
+   },
+   "pontos": [
+    [
+     -53.545555555556,
+     -11.938611111111
+    ]
+   ],
+   "wikipedias": 12
+  },
+  "Godavari River": {
+   "id": "Q191314",
+   "nomes": {
+    "es": "Río Godavari",
+    "pt": "Rio Godavari",
+    "en": "Godavari River"
+   },
+   "pontos": [
+    [
+     73.5275,
+     19.93
+    ],
+    [
+     82.3311,
+     16.7256
+    ]
+   ],
+   "wikipedias": 86
+  },
+  "Tobol": {
+   "id": "Q124653",
+   "nomes": {
+    "es": "Río Tobol",
+    "pt": "Rio Tobol",
+    "en": "Tobol"
+   },
+   "pontos": [
+    [
+     68.2153,
+     58.1539
+    ],
+    [
+     61.0085,
+     51.4667
+    ]
+   ],
+   "wikipedias": 59
+  },
+  "Nizhnyaya Tunguska": {
+   "id": "Q26428",
+   "nomes": {
+    "es": "Tunguska Inferior",
+    "pt": "Tunguska Inferior",
+    "en": "Nizhnyaya Tunguska"
+   },
+   "pontos": [
+    [
+     105.6775,
+     58.0451
+    ],
+    [
+     87.9556,
+     65.7833
+    ]
+   ],
+   "wikipedias": 58
+  },
+  "Daugava": {
+   "id": "Q8197",
+   "nomes": {
+    "en": "Daugava",
+    "es": "Duina",
+    "pt": "Duína Ocidental"
+   },
+   "pontos": [
+    [
+     32.54168769444444,
+     56.855540805555556
+    ],
+    [
+     24.0258,
+     57.0619
+    ]
+   ],
+   "wikipedias": 93
+  },
+  "Marañón River": {
+   "id": "Q200174",
+   "nomes": {
+    "es": "Marañón",
+    "pt": "Marañón",
+    "en": "Marañón River"
+   },
+   "pontos": [
+    [
+     -76.682364,
+     -9.988631
+    ],
+    [
+     -73.4522,
+     -4.4472
+    ]
+   ],
+   "wikipedias": 61
+  },
+  "Holston River": {
+   "id": "Q1333747",
+   "nomes": {
+    "en": "Holston River",
+    "es": "Río Holston"
+   },
+   "pontos": [
+    [
+     -83.8501808,
+     35.9592508
+    ],
+    [
+     -82.6123765,
+     36.5476
+    ]
+   ],
+   "wikipedias": 9
+  },
+  "Pamir River": {
+   "id": "Q8550",
+   "nomes": {
+    "en": "Pamir River",
+    "es": "Pamir",
+    "pt": "Rio Pamir"
+   },
+   "pontos": [
+    [
+     73.572006225586,
+     37.451149615276
+    ],
+    [
+     72.664898,
+     37.019858
+    ]
+   ],
+   "wikipedias": 38
+  },
+  "Fraser River": {
+   "id": "Q269710",
+   "nomes": {
+    "es": "Río Fraser",
+    "pt": "Rio Fraser",
+    "en": "Fraser River"
+   },
+   "pontos": [
+    [
+     -118.3167,
+     52.5183
+    ],
+    [
+     -123.1917,
+     49.1167
+    ]
+   ],
+   "wikipedias": 54
+  },
+  "Indigirka": {
+   "id": "Q82207",
+   "nomes": {
+    "en": "Indigirka",
+    "es": "Indiguirka",
+    "pt": "Rio Indigirka"
+   },
+   "pontos": [
+    [
+     148.903198,
+     70.816714
+    ],
+    [
+     144.18527777778,
+     63.111388888889
+    ],
+    [
+     150.86083333333,
+     71.445555555556
+    ]
+   ],
+   "wikipedias": 72
+  },
+  "Juruena River": {
+   "id": "Q472816",
+   "nomes": {
+    "en": "Juruena River",
+    "es": "Río Juruena",
+    "pt": "Rio Juruena"
+   },
+   "pontos": [
+    [
+     -59.1643,
+     -14.7469
+    ],
+    [
+     -58.1383,
+     -7.3502
+    ]
+   ],
+   "wikipedias": 31
+  },
+  "Vychegda": {
+   "id": "Q65383",
+   "nomes": {
+    "en": "Vychegda",
+    "es": "Víchegda"
+   },
+   "pontos": [
+    [
+     46.6,
+     61.282
+    ],
+    [
+     55.546879,
+     62.32928
+    ],
+    [
+     46.619444444444,
+     61.283333333333
+    ]
+   ],
+   "wikipedias": 53
+  },
+  "Chixoy River": {
+   "id": "Q1726738",
+   "nomes": {
+    "en": "Chixoy River",
+    "es": "Río Chixoy",
+    "pt": "Rio Chixoy"
+   },
+   "pontos": [
+    [
+     -90.54361111,
+     16.47972222
+    ],
+    [
+     -90.45374,
+     16.01665
+    ]
+   ],
+   "wikipedias": 10
+  },
+  "Panj (river)": {
+   "id": "Q8542",
+   "nomes": {
+    "en": "Panj River",
+    "es": "Panj",
+    "pt": "Rio Panj"
+   },
+   "pontos": [
+    [
+     72.6615,
+     37.0176
+    ],
+    [
+     68.3147,
+     37.1109
+    ]
+   ],
+   "wikipedias": 57
+  },
+  "Xingu River": {
+   "id": "Q49544",
+   "nomes": {
+    "es": "Xingú",
+    "en": "Xingu River",
+    "pt": "Rio Xingu"
+   },
+   "pontos": [
+    [
+     -53.5466,
+     -11.9385
+    ],
+    [
+     -51.8671,
+     -1.5242
+    ]
+   ],
+   "wikipedias": 53
+  },
+  "Amu Darya": {
+   "id": "Q8493",
+   "nomes": {
+    "en": "Amu Darya",
+    "es": "Amu Daria",
+    "pt": "Amu Dária"
+   },
+   "pontos": [
+    [
+     68.3063,
+     37.106
+    ],
+    [
+     59.6811,
+     44.1083
+    ]
+   ],
+   "wikipedias": 103
+  },
+  "Tapajós": {
+   "id": "Q752674",
+   "nomes": {
+    "pt": "Rio Tapajós",
+    "en": "Tapajós River",
+    "es": "Río Tapajós"
+   },
+   "pontos": [
+    [
+     -54.715691,
+     -2.409415
+    ],
+    [
+     -58.1383,
+     -7.3502
+    ],
+    [
+     -54.939,
+     -2.4262
+    ]
+   ],
+   "wikipedias": 48
+  },
+  "Japurá River": {
+   "id": "Q171840",
+   "nomes": {
+    "es": "Río Caquetá",
+    "en": "Japurá River",
+    "pt": "Rio Japurá"
+   },
+   "pontos": [
+    [
+     -64.780833333333,
+     -3.1655555555556
+    ]
+   ],
+   "wikipedias": 54
+  },
+  "Ottawa River": {
+   "id": "Q60974",
+   "nomes": {
+    "es": "Río Ottawa",
+    "en": "Ottawa River",
+    "pt": "Rio Ottawa"
+   },
+   "pontos": [
+    [
+     -74.083333333333,
+     45.45
+    ],
+    [
+     -75.64333333333333,
+     47.64388888888889
+    ],
+    [
+     -74.38254,
+     45.56678
+    ]
+   ],
+   "wikipedias": 55
+  },
+  "Kem (river)": {
+   "id": "Q1130713",
+   "nomes": {
+    "es": "Río Kem",
+    "en": "Kem River"
+   },
+   "pontos": [
+    [
+     34.674444,
+     64.955278
+    ],
+    [
+     31.939166666667,
+     64.878888888889
+    ],
+    [
+     34.674444444444,
+     64.955277777778
+    ],
+    [
+     34.67474,
+     64.95513
+    ]
+   ],
+   "wikipedias": 32
+  },
+  "Mur (river)": {
+   "id": "Q204040",
+   "nomes": {
+    "es": "Río Mura",
+    "pt": "Rio Mur",
+    "en": "Mur"
+   },
+   "pontos": [
+    [
+     13.3469,
+     47.13
+    ],
+    [
+     16.8858,
+     46.2983
+    ]
+   ],
+   "wikipedias": 56
+  },
+  "Ishikari River": {
+   "id": "Q1061515",
+   "nomes": {
+    "pt": "Rio Ishikari",
+    "es": "Río Ishikari",
+    "en": "Ishikari River"
+   },
+   "pontos": [
+    [
+     141.86944444444,
+     43.480277777778
+    ],
+    [
+     141.3717,
+     43.2674
+    ]
+   ],
+   "wikipedias": 39
+  },
+  "Kayan River": {
+   "id": "Q6380446",
+   "nomes": {
+    "en": "Kayan River",
+    "es": "Río Kayan"
+   },
+   "pontos": [
+    [
+     117.55391944444445,
+     2.911469444444444
+    ]
+   ],
+   "wikipedias": 11
+  },
+  "Barito River": {
+   "id": "Q979518",
+   "nomes": {
+    "en": "Barito River",
+    "es": "Río Barito",
+    "pt": "Rio Barito"
+   },
+   "pontos": [
+    [
+     114.49111111111111,
+     -3.515277777777778
+    ]
+   ],
+   "wikipedias": 39
+  },
+  "Purari River": {
+   "id": "Q1724008",
+   "nomes": {
+    "en": "Purari River",
+    "pt": "Rio Purari"
+   },
+   "pontos": [
+    [
+     144.25,
+     -6.4
+    ],
+    [
+     145.1816388888889,
+     -7.849972222222222
+    ]
+   ],
+   "wikipedias": 13
+  },
+  "Okavango River": {
+   "id": "Q188773",
+   "nomes": {
+    "es": "Okavango",
+    "pt": "Rio Cubango",
+    "en": "Okavango River"
+   },
+   "pontos": [
+    [
+     16.127178,
+     -12.653801
+    ],
+    [
+     22.173698,
+     -18.683788
+    ]
+   ],
+   "wikipedias": 79
+  },
+  "Orange River": {
+   "id": "Q181475",
+   "nomes": {
+    "es": "río Orange",
+    "pt": "Rio Orange",
+    "en": "Orange River"
+   },
+   "pontos": [
+    [
+     29.017944444444,
+     -28.896611111111
+    ],
+    [
+     16.45,
+     -28.630833333333
+    ]
+   ],
+   "wikipedias": 90
+  },
+  "Semliki River": {
+   "id": "Q205428",
+   "nomes": {
+    "en": "Semliki River",
+    "es": "Río Semliki",
+    "pt": "Rio Semliki"
+   },
+   "pontos": [
+    [
+     30.4628,
+     1.2625
+    ],
+    [
+     30.4428,
+     1.2514
+    ]
+   ],
+   "wikipedias": 35
+  },
+  "Chari River": {
+   "id": "Q135477",
+   "nomes": {
+    "es": "Río Chari",
+    "pt": "Rio Chari",
+    "en": "Chari River"
+   },
+   "pontos": [
+    [
+     19.056473,
+     8.570158
+    ],
+    [
+     14.565,
+     12.9094
+    ]
+   ],
+   "wikipedias": 64
+  },
+  "Dalälven": {
+   "id": "Q216627",
+   "nomes": {
+    "es": "Río Dal",
+    "pt": "Dalälven",
+    "en": "Dalälven"
+   },
+   "pontos": [
+    [
+     17.45,
+     60.641666666667
+    ],
+    [
+     15.133333333333,
+     60.55
+    ]
+   ],
+   "wikipedias": 42
+  },
+  "Jordan River": {
+   "id": "Q40059",
+   "nomes": {
+    "es": "río Jordán",
+    "pt": "Rio Jordão",
+    "en": "Jordan River"
+   },
+   "pontos": [
+    [
+     35.619166666667,
+     33.186666666667
+    ],
+    [
+     35.558333333333,
+     31.761388888889
+    ]
+   ],
+   "wikipedias": 118
+  },
+  "Dniester": {
+   "id": "Q131210",
+   "nomes": {
+    "es": "Dniéster",
+    "pt": "Rio Dniestre",
+    "en": "Dniester"
+   },
+   "pontos": [
+    [
+     30.233333333333,
+     46.35
+    ],
+    [
+     22.8883,
+     49.1755
+    ],
+    [
+     30.2736,
+     46.3041
+    ]
+   ],
+   "wikipedias": 101
+  },
+  "Kuskokwim River": {
+   "id": "Q60067",
+   "nomes": {
+    "pt": "Rio Kuskokwim",
+    "en": "Kuskokwim River",
+    "es": "Kuskokwim"
+   },
+   "pontos": [
+    [
+     -157.16666666667,
+     61.7
+    ],
+    [
+     -154.6425,
+     63.087777777778
+    ],
+    [
+     -162.33388888889,
+     60.083055555556
+    ]
+   ],
+   "wikipedias": 34
+  },
+  "Susitna River": {
+   "id": "Q60065",
+   "nomes": {
+    "es": "Susitna",
+    "en": "Susitna River",
+    "pt": "Rio Susitna"
+   },
+   "pontos": [
+    [
+     -147.198611,
+     63.436111
+    ],
+    [
+     -150.575833,
+     61.270556
+    ]
+   ],
+   "wikipedias": 19
+  },
+  "Tanana River": {
+   "id": "Q393769",
+   "nomes": {
+    "pt": "Rio Tanana",
+    "es": "Río Tanana",
+    "en": "Tanana River"
+   },
+   "pontos": [
+    [
+     -141.8644444,
+     63.0491667
+    ],
+    [
+     -151.97666666667,
+     65.158333333333
+    ]
+   ],
+   "wikipedias": 34
+  },
+  "Porcupine River": {
+   "id": "Q284603",
+   "nomes": {
+    "en": "Porcupine River",
+    "es": "Porcupine",
+    "pt": "Rio Porcupine"
+   },
+   "pontos": [
+    [
+     -139.53333333333,
+     65.466666666667
+    ],
+    [
+     -145.30888888889,
+     66.595
+    ]
+   ],
+   "wikipedias": 27
+  },
+  "St. Lawrence River": {
+   "id": "Q134750",
+   "nomes": {
+    "es": "río San Lorenzo",
+    "pt": "Rio São Lourenço",
+    "en": "St. Lawrence River"
+   },
+   "pontos": [
+    [
+     -64.5,
+     49.666666666667
+    ],
+    [
+     -76.01439444444445,
+     44.34971111111111
+    ]
+   ],
+   "wikipedias": 102
+  },
+  "Koyukuk River": {
+   "id": "Q1546553",
+   "nomes": {
+    "en": "Koyukuk River",
+    "es": "Río Koyukuk",
+    "pt": "Rio Koyukuk"
+   },
+   "pontos": [
+    [
+     -157.554,
+     64.9233
+    ],
+    [
+     -151.0739,
+     67.0469
+    ],
+    [
+     -157.5539,
+     64.9233
+    ]
+   ],
+   "wikipedias": 23
+  },
+  "Albany River": {
+   "id": "Q1241991",
+   "nomes": {
+    "en": "Albany River",
+    "es": "Río Albany",
+    "pt": "Rio Albany"
+   },
+   "pontos": [
+    [
+     -90.222222,
+     51.194444
+    ],
+    [
+     -81.50027777777778,
+     52.29055555555556
+    ]
+   ],
+   "wikipedias": 24
+  },
+  "Taz (river)": {
+   "id": "Q81555",
+   "nomes": {
+    "en": "Taz",
+    "es": "Taz",
+    "pt": "Rio Taz"
+   },
+   "pontos": [
+    [
+     78.85,
+     67.5667
+    ],
+    [
+     84.2392,
+     62.6486
+    ],
+    [
+     78.5558,
+     67.5515
+    ]
+   ],
+   "wikipedias": 39
+  },
+  "Liao River": {
+   "id": "Q559661",
+   "nomes": {
+    "es": "Río Liao",
+    "pt": "Rio Liao",
+    "en": "Liao River"
+   },
+   "pontos": [
+    [
+     122.14888888889,
+     40.669166666667
+    ],
+    [
+     123.5471,
+     42.9813
+    ],
+    [
+     121.8117,
+     40.9117
+    ]
+   ],
+   "wikipedias": 63
+  },
+  "Yuan River": {
+   "id": "Q1063190",
+   "nomes": {
+    "es": "Río Yuan",
+    "en": "Yuan River"
+   },
+   "pontos": [
+    [
+     110.38027777778,
+     28.426944444444
+    ],
+    [
+     112.01361,
+     28.93861
+    ]
+   ],
+   "wikipedias": 27
+  },
+  "Rupert River": {
+   "id": "Q427437",
+   "nomes": {
+    "es": "Río Rupert",
+    "en": "Rivière Rupert"
+   },
+   "pontos": [
+    [
+     -78.766666666667,
+     51.483333333333
+    ],
+    [
+     -73.7,
+     50.95
+    ]
+   ],
+   "wikipedias": 15
+  },
+  "San Joaquin River": {
+   "id": "Q751347",
+   "nomes": {
+    "en": "San Joaquin River",
+    "es": "Río San Joaquín",
+    "pt": "Rio San Joaquin"
+   },
+   "pontos": [
+    [
+     -119.18290555556,
+     37.532163888889
+    ],
+    [
+     -121.85106944444,
+     38.066586111111
+    ]
+   ],
+   "wikipedias": 35
+  },
+  "Chattahoochee River": {
+   "id": "Q1068297",
+   "nomes": {
+    "pt": "Rio Chattahoochee",
+    "es": "Río Chattahoochee",
+    "en": "Chattahoochee River"
+   },
+   "pontos": [
+    [
+     -84.8638097,
+     30.7088028
+    ],
+    [
+     -83.791402,
+     34.82423
+    ]
+   ],
+   "wikipedias": 29
+  },
+  "Alabama River": {
+   "id": "Q558643",
+   "nomes": {
+    "en": "Alabama River",
+    "es": "Río Alabama",
+    "pt": "Rio Alabama"
+   },
+   "pontos": [
+    [
+     -87.943331,
+     31.136009
+    ],
+    [
+     -86.2777475,
+     32.4862464
+    ]
+   ],
+   "wikipedias": 37
+  },
+  "Tugaloo River": {
+   "id": "Q2459279",
+   "nomes": {
+    "en": "Tugaloo River"
+   },
+   "pontos": [
+    [
+     -82.8561,
+     34.4436
+    ]
+   ],
+   "wikipedias": 5
+  },
+  "Chattooga River": {
+   "id": "Q834880",
+   "nomes": {
+    "pt": "Rio Chattooga",
+    "en": "Chattooga River"
+   },
+   "pontos": [
+    [
+     -83.115586111111,
+     35.068197222222
+    ],
+    [
+     -83.351944444444,
+     34.714444444444
+    ]
+   ],
+   "wikipedias": 6
+  },
+  "Savannah River": {
+   "id": "Q370750",
+   "nomes": {
+    "en": "Savannah River",
+    "es": "río Savannah",
+    "pt": "Rio Savannah"
+   },
+   "pontos": [
+    [
+     -80.8501103,
+     32.0377132
+    ],
+    [
+     -82.855974,
+     34.4437149
+    ]
+   ],
+   "wikipedias": 33
+  },
+  "Rhône": {
+   "id": "Q602",
+   "nomes": {
+    "en": "Rhône",
+    "es": "Ródano",
+    "pt": "Rio Ródano"
+   },
+   "pontos": [
+    [
+     8.3804,
+     46.5742
+    ],
+    [
+     4.8442,
+     43.3342
+    ]
+   ],
+   "wikipedias": 104
+  },
+  "Vuoksi": {
+   "id": "Q819448",
+   "nomes": {
+    "pt": "Rio Vuoksi",
+    "es": "Vuoksi",
+    "en": "Vuoksa"
+   },
+   "pontos": [
+    [
+     28.789444444444,
+     61.216666666667
+    ],
+    [
+     28.793138888889,
+     61.223527777778
+    ],
+    [
+     30.50797,
+     60.62422
+    ]
+   ],
+   "wikipedias": 38
+  },
+  "Ord River": {
+   "id": "Q2028742",
+   "nomes": {
+    "en": "Ord River"
+   },
+   "pontos": [
+    [
+     128.35,
+     -15.5
+    ],
+    [
+     127.3459,
+     -17.4167
+    ],
+    [
+     128.1369,
+     -15.0425
+    ]
+   ],
+   "wikipedias": 17
+  },
+  "Sutlej": {
+   "id": "Q171675",
+   "nomes": {
+    "es": "Río Sutlej",
+    "en": "Sutlej",
+    "pt": "Rio Sutlej"
+   },
+   "pontos": [
+    [
+     81.2046,
+     30.8442
+    ],
+    [
+     71.0282,
+     29.34926
+    ]
+   ],
+   "wikipedias": 70
+  },
+  "Coppermine River": {
+   "id": "Q1131514",
+   "nomes": {
+    "pt": "Rio Coppermine",
+    "en": "Coppermine River",
+    "es": "Río Coppermine"
+   },
+   "pontos": [
+    [
+     -115.06666666667,
+     67.816666666667
+    ],
+    [
+     -111.12305555556,
+     64.578055555556
+    ],
+    [
+     -115.08333333333,
+     67.816666666667
+    ]
+   ],
+   "wikipedias": 24
+  },
+  "Danube": {
+   "id": "Q1653",
+   "nomes": {
+    "en": "Danube",
+    "es": "Danubio",
+    "pt": "Rio Danúbio"
+   },
+   "pontos": [
+    [
+     29.743333333333332,
+     45.221944444444446
+    ],
+    [
+     8.15488888888889,
+     48.09511111111111
+    ]
+   ],
+   "wikipedias": 180
+  },
+  "Biya (river)": {
+   "id": "Q859934",
+   "nomes": {
+    "en": "Biya",
+    "es": "Río Biya"
+   },
+   "pontos": [
+    [
+     87.246,
+     51.786
+    ],
+    [
+     87.247777777778,
+     51.786666666667
+    ],
+    [
+     84.986944444444,
+     52.434444444444
+    ]
+   ],
+   "wikipedias": 41
+  },
+  "Winnipeg River": {
+   "id": "Q1400022",
+   "nomes": {
+    "en": "Winnipeg River",
+    "es": "Río Winnipeg",
+    "pt": "Rio Winnipeg"
+   },
+   "pontos": [
+    [
+     -94.524166666667,
+     49.771666666667
+    ],
+    [
+     -96.320277777778,
+     50.631666666667
+    ],
+    [
+     -95.1505,
+     50.23331
+    ]
+   ],
+   "wikipedias": 23
+  },
+  "South Saskatchewan River": {
+   "id": "Q2242",
+   "nomes": {
+    "en": "South Saskatchewan River",
+    "es": "Río Saskatchewan Sur",
+    "pt": "Rio South Saskatchewan"
+   },
+   "pontos": [
+    [
+     -105.08277777778,
+     53.235
+    ],
+    [
+     -111.69166666666666,
+     49.93333333333333
+    ]
+   ],
+   "wikipedias": 30
+  },
+  "White Volta": {
+   "id": "Q1259188",
+   "nomes": {
+    "pt": "Rio Volta Branco",
+    "en": "White Volta",
+    "es": "Río Volta Blanco"
+   },
+   "pontos": [
+    [
+     -1.25,
+     9.1666666666667
+    ],
+    [
+     -2.0761111111111,
+     13.951666666667
+    ],
+    [
+     -0.9825,
+     8.6486111111111
+    ],
+    [
+     -1.25,
+     9.16667
+    ]
+   ],
+   "wikipedias": 39
+  },
+  "Kemijoki": {
+   "id": "Q214779",
+   "nomes": {
+    "es": "Río Kemi",
+    "pt": "Kemijoki",
+    "en": "Kemijoki"
+   },
+   "pontos": [
+    [
+     24.45,
+     65.77
+    ],
+    [
+     28.9525,
+     67.9628
+    ]
+   ],
+   "wikipedias": 48
+  },
+  "Vilyuy": {
+   "id": "Q26433",
+   "nomes": {
+    "es": "Viliuy",
+    "pt": "Rio Vilyuy",
+    "en": "Vilyuy"
+   },
+   "pontos": [
+    [
+     103.51361111111,
+     65.978055555556
+    ],
+    [
+     126.415,
+     64.377222222222
+    ]
+   ],
+   "wikipedias": 58
+  },
+  "Pit River": {
+   "id": "Q1760800",
+   "nomes": {
+    "pt": "Rio Pit",
+    "en": "Pit River",
+    "es": "Río Pit"
+   },
+   "pontos": [
+    [
+     -122.370565,
+     40.756261
+    ],
+    [
+     -120.558355,
+     41.473225
+    ],
+    [
+     -122.023753,
+     40.823958
+    ]
+   ],
+   "wikipedias": 18
+  },
+  "Sassandra River": {
+   "id": "Q1535828",
+   "nomes": {
+    "en": "Sassandra River",
+    "es": "Río Sassandra",
+    "pt": "Rio Sassandra"
+   },
+   "pontos": [
+    [
+     -6.07722,
+     4.95972
+    ]
+   ],
+   "wikipedias": 30
+  },
+  "Nelson River": {
+   "id": "Q3292",
+   "nomes": {
+    "en": "Nelson River",
+    "es": "Nelson",
+    "pt": "Rio Nelson"
+   },
+   "pontos": [
+    [
+     -97.86434444444444,
+     53.697741666666666
+    ],
+    [
+     -92.333333333333,
+     57.15
+    ]
+   ],
+   "wikipedias": 43
+  },
+  "Vorma": {
+   "id": "Q576337",
+   "nomes": {
+    "en": "Vorma",
+    "es": "Río Vorma"
+   },
+   "pontos": [
+    [
+     11.4625,
+     60.144444444444
+    ],
+    [
+     11.230833,
+     60.395278
+    ]
+   ],
+   "wikipedias": 20
+  },
+  "Don (river)": {
+   "id": "Q1229",
+   "nomes": {
+    "en": "Don",
+    "es": "Don",
+    "pt": "Rio Don"
+   },
+   "pontos": [
+    [
+     38.2778,
+     54.0122
+    ],
+    [
+     39.2386,
+     47.0864
+    ]
+   ],
+   "wikipedias": 105
+  },
+  "Gan River": {
+   "id": "Q1046685",
+   "nomes": {
+    "es": "Río Gan",
+    "en": "Gan River"
+   },
+   "pontos": [
+    [
+     116.21166666667,
+     29.7475
+    ],
+    [
+     114.9352,
+     25.8798
+    ]
+   ],
+   "wikipedias": 35
+  },
+  "Krishna River": {
+   "id": "Q193499",
+   "nomes": {
+    "es": "Río Krishná",
+    "pt": "Rio Krishna",
+    "en": "Krishna River"
+   },
+   "pontos": [
+    [
+     73.66,
+     17.924444444444
+    ],
+    [
+     80.930557,
+     15.713347
+    ]
+   ],
+   "wikipedias": 81
+  },
+  "Selenga": {
+   "id": "Q75745",
+   "nomes": {
+    "es": "Selengá",
+    "pt": "Rio Selenga",
+    "en": "Selenga"
+   },
+   "pontos": [
+    [
+     100.6797,
+     49.2619
+    ],
+    [
+     106.2723,
+     52.2759
+    ]
+   ],
+   "wikipedias": 66
+  },
+  "Skeena River": {
+   "id": "Q2291822",
+   "nomes": {
+    "en": "Skeena River",
+    "es": "río Skeena"
+   },
+   "pontos": [
+    [
+     -130.11666667,
+     54.01666667
+    ],
+    [
+     -126.69138888889,
+     57.151666666667
+    ],
+    [
+     -130.09916666667,
+     54.1325
+    ]
+   ],
+   "wikipedias": 19
+  },
+  "Liard River": {
+   "id": "Q2249",
+   "nomes": {
+    "en": "Liard River",
+    "es": "Liard",
+    "pt": "Rio Liard"
+   },
+   "pontos": [
+    [
+     -131.6686,
+     61.2491
+    ],
+    [
+     -121.291809,
+     61.847079
+    ]
+   ],
+   "wikipedias": 44
+  },
+  "Kwango River": {
+   "id": "Q732790",
+   "nomes": {
+    "pt": "Rio Cuango",
+    "en": "Kwango River",
+    "es": "Río Kwango"
+   },
+   "pontos": [
+    [
+     17.358055555556,
+     -3.3713888888889
+    ],
+    [
+     17.36667,
+     -3.23333
+    ]
+   ],
+   "wikipedias": 46
+  },
+  "Kafue River": {
+   "id": "Q846063",
+   "nomes": {
+    "pt": "Rio Kafue",
+    "es": "Río Kafue",
+    "en": "Kafue River"
+   },
+   "pontos": [
+    [
+     27.1887,
+     -11.62553
+    ],
+    [
+     28.917358,
+     -15.943007
+    ]
+   ],
+   "wikipedias": 47
+  },
+  "Jequitinhonha River": {
+   "id": "Q2742774",
+   "nomes": {
+    "pt": "Rio Jequitinhonha",
+    "es": "Río Jequitinhonha",
+    "en": "Jequitinhonha River"
+   },
+   "pontos": [
+    [
+     -38.8575,
+     -15.85
+    ],
+    [
+     -43.4742,
+     -18.5289
+    ]
+   ],
+   "wikipedias": 19
+  },
+  "Chubut River": {
+   "id": "Q955354",
+   "nomes": {
+    "en": "Chubut River",
+    "es": "Río Chubut",
+    "pt": "Rio Chubut"
+   },
+   "pontos": [
+    [
+     -66.483333333333,
+     -43.699719444444
+    ],
+    [
+     -71.1485,
+     -41.9804
+    ],
+    [
+     -65.0536,
+     -43.3426
+    ]
+   ],
+   "wikipedias": 34
+  },
+  "Mendoza River": {
+   "id": "Q2363673",
+   "nomes": {
+    "en": "Rio Mendoza",
+    "es": "Río Mendoza",
+    "pt": "Rio Mendoza"
+   },
+   "pontos": [
+    [
+     -69.765263,
+     -32.8608038
+    ],
+    [
+     -68.2055161,
+     -32.1279096
+    ]
+   ],
+   "wikipedias": 20
+  },
+  "Branco River": {
+   "id": "Q1165761",
+   "nomes": {
+    "pt": "Rio Branco",
+    "en": "Branco River",
+    "es": "Río Branco"
+   },
+   "pontos": [
+    [
+     -60.90898,
+     1.10389
+    ],
+    [
+     -60.488662719727,
+     3.0225838706984
+    ],
+    [
+     -61.846160888672,
+     -1.3937529054268
+    ],
+    [
+     -61.849166666667,
+     -1.3922222222222
+    ]
+   ],
+   "wikipedias": 32
+  },
+  "Angara": {
+   "id": "Q162737",
+   "nomes": {
+    "es": "Angará",
+    "pt": "Rio Angara",
+    "en": "Angara"
+   },
+   "pontos": [
+    [
+     104.81944444444,
+     51.866666666667
+    ],
+    [
+     93,
+     58.1
+    ]
+   ],
+   "wikipedias": 84
+  },
+  "Meta River": {
+   "id": "Q655251",
+   "nomes": {
+    "en": "Meta River",
+    "es": "Río Meta",
+    "pt": "Rio Meta"
+   },
+   "pontos": [
+    [
+     -72.925,
+     4.1641666666667
+    ],
+    [
+     -67.460833333333,
+     6.1975
+    ]
+   ],
+   "wikipedias": 28
+  },
+  "Madre de Dios River": {
+   "id": "Q849693",
+   "nomes": {
+    "es": "Madre de Dios",
+    "en": "Madre de Dios River",
+    "pt": "Rio Madre de Dios"
+   },
+   "pontos": [
+    [
+     -70.866666666667,
+     -12.283333333333
+    ],
+    [
+     -70.919722222222,
+     -12.265555555556
+    ],
+    [
+     -66.079444444444,
+     -10.989166666667
+    ]
+   ],
+   "wikipedias": 41
+  },
+  "Uruguay River": {
+   "id": "Q18278",
+   "nomes": {
+    "es": "Río Uruguay",
+    "en": "Uruguay River",
+    "pt": "Rio Uruguai"
+   },
+   "pontos": [
+    [
+     -51.455833333333,
+     -27.608333333333
+    ],
+    [
+     -58.409444444444,
+     -33.945833333333
+    ],
+    [
+     -57.08015,
+     -29.7263
+    ]
+   ],
+   "wikipedias": 85
+  },
+  "Pilcomayo River": {
+   "id": "Q270569",
+   "nomes": {
+    "es": "Pilcomayo",
+    "en": "Pilcomayo River",
+    "pt": "Rio Pilcomayo"
+   },
+   "pontos": [
+    [
+     -57.665036,
+     -25.354048
+    ]
+   ],
+   "wikipedias": 52
+  },
+  "Lom (river)": {
+   "id": "Q2995554",
+   "nomes": {
+    "en": "Lom"
+   },
+   "pontos": [
+    [
+     22.84833333,
+     43.62138889
+    ],
+    [
+     22.6825,
+     43.3994
+    ],
+    [
+     23.2494,
+     43.8356
+    ]
+   ],
+   "wikipedias": 13
+  },
+  "Tshuapa River": {
+   "id": "Q2635327",
+   "nomes": {
+    "en": "Tshuapa River"
+   },
+   "pontos": [
+    [
+     20.78888889,
+     -0.34722222
+    ],
+    [
+     18.290836,
+     0.079994
+    ],
+    [
+     20.781944444444,
+     -0.34666666666667
+    ]
+   ],
+   "wikipedias": 21
+  },
+  "Omo River": {
+   "id": "Q273456",
+   "nomes": {
+    "es": "Valle bajo del Omo",
+    "pt": "Rio Omo",
+    "en": "Omo River"
+   },
+   "pontos": [
+    [
+     37.4899,
+     8.2563
+    ],
+    [
+     36.0138,
+     4.4969
+    ]
+   ],
+   "wikipedias": 60
+  },
+  "Mananantanana": {
+   "id": "Q12958300",
+   "nomes": {
+    "en": "Mananantanana",
+    "es": "Río Mananatanana"
+   },
+   "pontos": [
+    [
+     45.56666666666667,
+     -21.433333333333334
+    ]
+   ],
+   "wikipedias": 9
+  },
+  "Ouham River": {
+   "id": "Q2001150",
+   "nomes": {
+    "en": "Ouham River",
+    "es": "Río Sara",
+    "pt": "Rio Ouham"
+   },
+   "pontos": [
+    [
+     18.226261,
+     9.316381
+    ]
+   ],
+   "wikipedias": 18
+  },
+  "Irtysh": {
+   "id": "Q128102",
+   "nomes": {
+    "es": "Río Irtich",
+    "pt": "Rio Irtich",
+    "en": "Irtysh"
+   },
+   "pontos": [
+    [
+     90.215544444444,
+     47.414527777778
+    ],
+    [
+     68.830555555556,
+     61.080555555556
+    ]
+   ],
+   "wikipedias": 93
+  },
+  "Amazon River": {
+   "id": "Q3783",
+   "nomes": {
+    "es": "Amazonas",
+    "pt": "rio Amazonas",
+    "en": "Amazon River"
+   },
+   "pontos": [
+    [
+     -73.4559,
+     -4.44836
+    ],
+    [
+     -50.089444444444446,
+     0.7077777777777778
+    ]
+   ],
+   "wikipedias": 206
+  },
+  "Kadéï River": {
+   "id": "Q2591927",
+   "nomes": {
+    "en": "Kadeï"
+   },
+   "pontos": [
+    [
+     16.04305556,
+     3.51944444
+    ]
+   ],
+   "wikipedias": 17
+  },
+  "Ruvuma River": {
+   "id": "Q746779",
+   "nomes": {
+    "pt": "Rio Rovuma",
+    "es": "Río Rovuma",
+    "en": "Ruvuma River"
+   },
+   "pontos": [
+    [
+     35.6667,
+     -10.75
+    ],
+    [
+     40.4369,
+     -10.4744
+    ]
+   ],
+   "wikipedias": 42
+  },
+  "River Thames": {
+   "id": "Q19686",
+   "nomes": {
+    "en": "River Thames",
+    "es": "Támesis",
+    "pt": "Rio Tâmisa"
+   },
+   "pontos": [
+    [
+     0.61,
+     51.5
+    ],
+    [
+     -2.0297222222222224,
+     51.69444444444444
+    ]
+   ],
+   "wikipedias": 124
+  },
+  "Helmand River": {
+   "id": "Q8510",
+   "nomes": {
+    "en": "Helmand River",
+    "es": "Helmand",
+    "pt": "Rio Helmand"
+   },
+   "pontos": [
+    [
+     68.683577777778,
+     34.652902777778
+    ],
+    [
+     61.367986111111,
+     31.081077777778
+    ]
+   ],
+   "wikipedias": 66
+  },
+  "Yamuna": {
+   "id": "Q132726",
+   "nomes": {
+    "es": "Río Yamuna",
+    "pt": "Rio Yamuna",
+    "en": "Yamuna"
+   },
+   "pontos": [
+    [
+     78.455,
+     31.0225
+    ],
+    [
+     81.8875,
+     25.4225
+    ]
+   ],
+   "wikipedias": 98
+  },
+  "Narmada River": {
+   "id": "Q234004",
+   "nomes": {
+    "es": "río Narmada",
+    "pt": "Rio Narmada",
+    "en": "Narmada"
+   },
+   "pontos": [
+    [
+     74.9,
+     22.08
+    ],
+    [
+     81.75,
+     22.666666666667
+    ],
+    [
+     72.8132,
+     21.6617
+    ]
+   ],
+   "wikipedias": 67
+  },
+  "Dadu River": {
+   "id": "Q1075393",
+   "nomes": {
+    "en": "Dadu River",
+    "es": "Río Dadu",
+    "pt": "Rio Dadu"
+   },
+   "pontos": [
+    [
+     103.76472222222,
+     29.549444444444
+    ],
+    [
+     101.911408,
+     31.7996419
+    ]
+   ],
+   "wikipedias": 30
+  },
+  "Xar Moron River": {
+   "id": "Q1131680",
+   "nomes": {
+    "en": "Xar Moron River"
+   },
+   "pontos": [
+    [
+     116.947669,
+     42.887772
+    ],
+    [
+     120.777564,
+     43.432806
+    ]
+   ],
+   "wikipedias": 12
+  },
+  "Kapuas River": {
+   "id": "Q841359",
+   "nomes": {
+    "es": "Río Kapuas",
+    "en": "Kapuas River",
+    "pt": "Rio Kapuas"
+   },
+   "pontos": [
+    [
+     109.8754,
+     -0.266
+    ]
+   ],
+   "wikipedias": 56
+  },
+  "Katherine River": {
+   "id": "Q532543",
+   "nomes": {
+    "en": "Katherine River",
+    "es": "Río Katherine"
+   },
+   "pontos": [
+    [
+     131.70638888889,
+     -14.6575
+    ]
+   ],
+   "wikipedias": 12
+  },
+  "Taritatu River": {
+   "id": "Q2324718",
+   "nomes": {
+    "en": "Taritatu",
+    "es": "Taritatu",
+    "pt": "Taritatu"
+   },
+   "pontos": [
+    [
+     138.442154,
+     -2.923223
+    ]
+   ],
+   "wikipedias": 7
+  },
+  "Chenab River": {
+   "id": "Q216875",
+   "nomes": {
+    "es": "Río Chenab",
+    "en": "Chenab River",
+    "pt": "Rio Chenab"
+   },
+   "pontos": [
+    [
+     72.199166666667,
+     31.188888888889
+    ],
+    [
+     76.533508300781,
+     32.936081249037
+    ],
+    [
+     71.028156280518,
+     29.349262161592
+    ],
+    [
+     75.132777777778,
+     33.250555555556
+    ]
+   ],
+   "wikipedias": 73
+  },
+  "Kamchatka (river)": {
+   "id": "Q133476",
+   "nomes": {
+    "en": "Kamchatka River",
+    "es": "Río Kamchatka",
+    "pt": "Rio Kamtchatka"
+   },
+   "pontos": [
+    [
+     162.5,
+     56.233333333333
+    ],
+    [
+     157.53472222222,
+     54.233333333333
+    ],
+    [
+     162.48436111111,
+     56.209083333333
+    ]
+   ],
+   "wikipedias": 48
+  },
+  "Coco River": {
+   "id": "Q1468689",
+   "nomes": {
+    "pt": "Rio Coco",
+    "en": "Coco River",
+    "es": "Río Coco"
+   },
+   "pontos": [
+    [
+     -83.139166666667,
+     14.997222222222
+    ],
+    [
+     -83.1442044,
+     14.9982783
+    ]
+   ],
+   "wikipedias": 32
+  },
+  "Double Mountain Fork Brazos River": {
+   "id": "Q5299851",
+   "nomes": {
+    "en": "Double Mountain Fork Brazos River",
+    "pt": "Rio Double Mountain Fork Brazos"
+   },
+   "pontos": [
+    [
+     -100.011,
+     33.2675
+    ],
+    [
+     -101.64937,
+     33.05529
+    ]
+   ],
+   "wikipedias": 4
+  },
+  "Finlay River": {
+   "id": "Q280696",
+   "nomes": {
+    "pt": "Rio Finlay",
+    "en": "Finlay River",
+    "es": "Finlay"
+   },
+   "pontos": [
+    [
+     -124.9506,
+     56.894
+    ]
+   ],
+   "wikipedias": 27
+  },
+  "Verde River": {
+   "id": "Q4107580",
+   "nomes": {
+    "en": "Verde River",
+    "es": "Río Verde"
+   },
+   "pontos": [
+    [
+     -111.661,
+     33.5469
+    ],
+    [
+     -112.46083333333,
+     34.863888888889
+    ],
+    [
+     -111.6625,
+     33.546666666667
+    ]
+   ],
+   "wikipedias": 10
+  },
+  "Hudson River": {
+   "id": "Q3140",
+   "nomes": {
+    "en": "Hudson River",
+    "es": "Río Hudson",
+    "pt": "Rio Hudson"
+   },
+   "pontos": [
+    [
+     -73.9358,
+     44.1067
+    ],
+    [
+     -74.042,
+     40.6001
+    ]
+   ],
+   "wikipedias": 91
+  },
+  "Wabash River": {
+   "id": "Q196183",
+   "nomes": {
+    "pt": "Rio Wabash",
+    "en": "Wabash River",
+    "es": "Río Wabash"
+   },
+   "pontos": [
+    [
+     -84.765795,
+     40.351991
+    ],
+    [
+     -88.0272534,
+     37.7981003
+    ]
+   ],
+   "wikipedias": 35
+  },
+  "Yadkin River": {
+   "id": "Q1520726",
+   "nomes": {
+    "en": "Yadkin River",
+    "es": "Río Yadkin"
+   },
+   "pontos": [
+    [
+     -80.0597749,
+     35.3806969
+    ],
+    [
+     -81.6292711,
+     36.1442958
+    ]
+   ],
+   "wikipedias": 8
+  },
+  "Digul": {
+   "id": "Q575695",
+   "nomes": {
+    "en": "Digul River"
+   },
+   "pontos": [
+    [
+     138.7,
+     -7.1166666666667
+    ]
+   ],
+   "wikipedias": 23
+  },
+  "Willamette River": {
+   "id": "Q131071",
+   "nomes": {
+    "en": "Willamette River",
+    "es": "río Willamette",
+    "pt": "Rio Willamette"
+   },
+   "pontos": [
+    [
+     -123.02361111111,
+     44.023055555556
+    ],
+    [
+     -122.76472222222,
+     45.652777777778
+    ]
+   ],
+   "wikipedias": 35
+  },
+  "Gila River": {
+   "id": "Q838143",
+   "nomes": {
+    "pt": "Rio Gila",
+    "en": "Gila River",
+    "es": "Río Gila"
+   },
+   "pontos": [
+    [
+     -114.555,
+     32.7197
+    ],
+    [
+     -108.2061597,
+     33.1797914
+    ]
+   ],
+   "wikipedias": 43
+  },
+  "Limpopo River": {
+   "id": "Q173017",
+   "nomes": {
+    "es": "Limpopo",
+    "pt": "Rio Limpopo",
+    "en": "Limpopo River"
+   },
+   "pontos": [
+    [
+     26.8706,
+     -24.1912
+    ],
+    [
+     33.5147,
+     -25.2025
+    ]
+   ],
+   "wikipedias": 89
+  },
+  "Mangoky River": {
+   "id": "Q1288223",
+   "nomes": {
+    "en": "Mangoky River",
+    "es": "Río Mangoky",
+    "pt": "Rio Mangoky"
+   },
+   "pontos": [
+    [
+     43.533333333333,
+     -21.316666666667
+    ],
+    [
+     43.463234,
+     -21.443802
+    ],
+    [
+     45.5619,
+     -21.4306
+    ]
+   ],
+   "wikipedias": 29
+  },
+  "Peace River": {
+   "id": "Q2220",
+   "nomes": {
+    "en": "Peace River",
+    "es": "río de la Paz",
+    "pt": "Rio Peace"
+   },
+   "pontos": [
+    [
+     -123.8356,
+     55.9892
+    ],
+    [
+     -111.4106,
+     59.0003
+    ]
+   ],
+   "wikipedias": 48
+  },
+  "Mamberamo River": {
+   "id": "Q726986",
+   "nomes": {
+    "en": "Mamberamo River",
+    "es": "Río Mamberamo"
+   },
+   "pontos": [
+    [
+     137.90027777778,
+     -1.4658333333333
+    ]
+   ],
+   "wikipedias": 28
+  },
+  "Kheta (river)": {
+   "id": "Q920267",
+   "nomes": {
+    "pt": "Rio Kheta",
+    "es": "Jeta",
+    "en": "Kheta"
+   },
+   "pontos": [
+    [
+     95.785938888889,
+     70.170972222222
+    ],
+    [
+     102.07218611111,
+     71.910852777778
+    ]
+   ],
+   "wikipedias": 25
+  },
+  "Chulyshman": {
+   "id": "Q1808438",
+   "nomes": {
+    "en": "Chulyshman",
+    "es": "Río Chulyshman"
+   },
+   "pontos": [
+    [
+     87.76277778,
+     51.36416667
+    ],
+    [
+     89.7895,
+     50.4209
+    ],
+    [
+     87.7625,
+     51.3639
+    ]
+   ],
+   "wikipedias": 23
+  },
+  "Brazos River": {
+   "id": "Q903306",
+   "nomes": {
+    "en": "Brazos River",
+    "pt": "Rio Brazos",
+    "es": "Río Brazos"
+   },
+   "pontos": [
+    [
+     -95.3782747,
+     28.8758063
+    ],
+    [
+     -100.0103759,
+     33.2687074
+    ]
+   ],
+   "wikipedias": 42
+  },
+  "Konqi River": {
+   "id": "Q625404",
+   "nomes": {
+    "en": "Konqi River"
+   },
+   "pontos": [
+    [
+     90.004749,
+     40.68949
+    ],
+    [
+     86.743765,
+     41.826599
+    ],
+    [
+     90.144775,
+     40.600399
+    ]
+   ],
+   "wikipedias": 15
+  },
+  "Tarim River": {
+   "id": "Q237901",
+   "nomes": {
+    "es": "Río Tarim",
+    "pt": "Rio Tarim",
+    "en": "Tarim River"
+   },
+   "pontos": [
+    [
+     80.869444444444,
+     40.462777777778
+    ],
+    [
+     86.666666666667,
+     41.083333333333
+    ]
+   ],
+   "wikipedias": 55
+  },
+  "Mackenzie River": {
+   "id": "Q3411",
+   "nomes": {
+    "en": "Mackenzie River",
+    "es": "Río Mackenzie",
+    "pt": "Rio Mackenzie"
+   },
+   "pontos": [
+    [
+     -117.3477,
+     61.1936
+    ],
+    [
+     -135.022,
+     69.1977
+    ]
+   ],
+   "wikipedias": 81
+  },
+  "Bahr el Zeraf": {
+   "id": "Q1112393",
+   "nomes": {
+    "en": "Bahr el Zeraf"
+   },
+   "pontos": [
+    [
+     31.164444444444,
+     9.4125
+    ]
+   ],
+   "wikipedias": 10
+  },
+  "Sanaga River": {
+   "id": "Q1250532",
+   "nomes": {
+    "en": "Sanaga",
+    "es": "Río Sanaga",
+    "pt": "Rio Sanagá"
+   },
+   "pontos": [
+    [
+     9.652175,
+     3.5593388888889
+    ]
+   ],
+   "wikipedias": 41
+  },
+  "Busira River": {
+   "id": "Q106097547",
+   "nomes": {
+    "en": "Busira River"
+   },
+   "pontos": [
+    [
+     20.7804,
+     -0.3497
+    ]
+   ],
+   "wikipedias": 13
+  },
+  "Jubba River": {
+   "id": "Q138491",
+   "nomes": {
+    "es": "Río Juba",
+    "pt": "Rio Juba",
+    "en": "Jubba River"
+   },
+   "pontos": [
+    [
+     42.08,
+     4.1783333333333
+    ],
+    [
+     42.630555555556,
+     -0.25027777777778
+    ],
+    [
+     42.65,
+     -0.23638888888889
+    ]
+   ],
+   "wikipedias": 52
+  },
+  "Xiliao River": {
+   "id": "Q1416521",
+   "nomes": {
+    "en": "Xiliao River"
+   },
+   "pontos": [
+    [
+     123.54722222222,
+     42.981388888889
+    ],
+    [
+     120.78,
+     43.4332
+    ],
+    [
+     123.54,
+     42.98
+    ]
+   ],
+   "wikipedias": 15
+  },
+  "Sangha River": {
+   "id": "Q239883",
+   "nomes": {
+    "en": "Sangha",
+    "es": "Río Sangha",
+    "pt": "Rio Sangha"
+   },
+   "pontos": [
+    [
+     16.827777777778,
+     -1.2125
+    ]
+   ],
+   "wikipedias": 36
+  },
+  "Ruki River": {
+   "id": "Q3453117",
+   "nomes": {
+    "en": "Ruki",
+    "pt": "Rio Ruki"
+   },
+   "pontos": [
+    [
+     18.28104,
+     0.0767
+    ]
+   ],
+   "wikipedias": 21
+  },
+  "Khatanga (river)": {
+   "id": "Q82175",
+   "nomes": {
+    "en": "Khatanga",
+    "es": "Játanga",
+    "pt": "Rio Khatanga"
+   },
+   "pontos": [
+    [
+     106.20694444444,
+     73.187222222222
+    ],
+    [
+     102.09722222222,
+     71.916666666667
+    ],
+    [
+     106.14194444444,
+     73.132222222222
+    ]
+   ],
+   "wikipedias": 44
+  },
+  "Paraná River": {
+   "id": "Q127892",
+   "nomes": {
+    "es": "río Paraná",
+    "pt": "Rio Paraná",
+    "en": "Paraná River"
+   },
+   "pontos": [
+    [
+     -51.0006,
+     -20.085
+    ],
+    [
+     -58.409,
+     -33.946
+    ],
+    [
+     -59.25,
+     -33.716666666667
+    ]
+   ],
+   "wikipedias": 89
+  },
+  "Potomac River": {
+   "id": "Q179444",
+   "nomes": {
+    "es": "río Potomac",
+    "en": "Potomac River",
+    "pt": "Rio Potomac"
+   },
+   "pontos": [
+    [
+     -78.58777777777777,
+     39.528333333333336
+    ],
+    [
+     -76.335,
+     38
+    ]
+   ],
+   "wikipedias": 75
+  },
+  "Lualaba River": {
+   "id": "Q836812",
+   "nomes": {
+    "pt": "Rio Lualaba",
+    "en": "Lualaba River",
+    "es": "Lualaba"
+   },
+   "pontos": [
+    [
+     22.481944444444,
+     2.1477777777778
+    ]
+   ],
+   "wikipedias": 44
+  },
+  "Slave River": {
+   "id": "Q2226",
+   "nomes": {
+    "en": "Slave River",
+    "es": "Río de los Esclavos",
+    "pt": "Rio Slave"
+   },
+   "pontos": [
+    [
+     -111.19627777778,
+     58.702422222222
+    ],
+    [
+     -113.61027777778,
+     61.332611111111
+    ]
+   ],
+   "wikipedias": 39
+  },
+  "Mekong": {
+   "id": "Q41179",
+   "nomes": {
+    "es": "Mekong",
+    "pt": "Rio Mekong",
+    "en": "Mekong River"
+   },
+   "pontos": [
+    [
+     94.69555555555556,
+     33.70861111111111
+    ],
+    [
+     106.75,
+     10.19
+    ],
+    [
+     97.17777777777778,
+     31.13222222222222
+    ]
+   ],
+   "wikipedias": 118
+  },
+  "Congo River": {
+   "id": "Q3503",
+   "nomes": {
+    "es": "Congo",
+    "pt": "Congo",
+    "en": "Congo River"
+   },
+   "pontos": [
+    [
+     12.45,
+     -6.075
+    ]
+   ],
+   "wikipedias": 165
+  },
+  "Brahmaputra River": {
+   "id": "Q45403",
+   "nomes": {
+    "es": "Brahmaputra",
+    "pt": "Rio Bramaputra",
+    "en": "Brahmaputra River"
+   },
+   "pontos": [
+    [
+     91.746833333333,
+     26.200722222222
+    ]
+   ],
+   "wikipedias": 112
+  },
+  "Nile": {
+   "id": "Q3392",
+   "nomes": {
+    "en": "Nile",
+    "es": "Nilo",
+    "pt": "Rio Nilo"
+   },
+   "pontos": [
+    [
+     32.5055,
+     15.640138888888888
+    ],
+    [
+     30.3667,
+     31.4653
+    ]
+   ],
+   "wikipedias": 231
+  },
+  "Yukon River": {
+   "id": "Q104437",
+   "nomes": {
+    "es": "Yukón",
+    "pt": "Rio Yukon",
+    "en": "Yukon River"
+   },
+   "pontos": [
+    [
+     -134.5192,
+     60.5419
+    ],
+    [
+     -164.8,
+     62.5986
+    ]
+   ],
+   "wikipedias": 92
+  },
+  "Murray River": {
+   "id": "Q183078",
+   "nomes": {
+    "es": "río Murray",
+    "en": "Murray River",
+    "pt": "Rio Murray"
+   },
+   "pontos": [
+    [
+     148.1944,
+     -36.7961
+    ],
+    [
+     138.88,
+     -35.5589
+    ],
+    [
+     139.36666666667,
+     -35.366666666667
+    ]
+   ],
+   "wikipedias": 88
+  },
+  "Ganges": {
+   "id": "Q5089",
+   "nomes": {
+    "en": "Ganges",
+    "es": "río Ganges",
+    "pt": "Rio Ganges"
+   },
+   "pontos": [
+    [
+     90.9,
+     22
+    ],
+    [
+     78.5975,
+     30.145
+    ]
+   ],
+   "wikipedias": 172
+  },
+  "Indus River": {
+   "id": "Q7348",
+   "nomes": {
+    "en": "Indus River",
+    "es": "Indo",
+    "pt": "Rio Indo"
+   },
+   "pontos": [
+    [
+     67.4308,
+     23.9944
+    ],
+    [
+     81.7684,
+     31.2421
+    ]
+   ],
+   "wikipedias": 155
+  },
+  "Niger River": {
+   "id": "Q3542",
+   "nomes": {
+    "en": "Niger River",
+    "es": "Níger",
+    "pt": "Rio Níger"
+   },
+   "pontos": [
+    [
+     -10.682777777777778,
+     9.097222222222221
+    ],
+    [
+     6.469166666666666,
+     5.322222222222222
+    ]
+   ],
+   "wikipedias": 156
+  },
+  "Ubangi River": {
+   "id": "Q171649",
+   "nomes": {
+    "es": "Río Ubangui",
+    "en": "Ubangi River",
+    "pt": "Rio Ubangui"
+   },
+   "pontos": [
+    [
+     22.435277777778,
+     4.1230555555556
+    ],
+    [
+     17.708333333333,
+     -0.51083333333333
+    ]
+   ],
+   "wikipedias": 77
+  },
+  "Teslin River": {
+   "id": "Q284495",
+   "nomes": {
+    "en": "Teslin River",
+    "es": "Río Telsin"
+   },
+   "pontos": [
+    [
+     -134.90111111111,
+     61.574444444444
+    ]
+   ],
+   "wikipedias": 17
+  },
+  "Euphrates": {
+   "id": "Q34589",
+   "nomes": {
+    "es": "Éufrates",
+    "pt": "rio Eufrates",
+    "en": "Euphrates"
+   },
+   "pontos": [
+    [
+     40.2569,
+     39.7283
+    ],
+    [
+     47.442,
+     31.0043
+    ]
+   ],
+   "wikipedias": 140
+  },
+  "Yellow River": {
+   "id": "Q7355",
+   "nomes": {
+    "en": "Yellow River",
+    "es": "Río Amarillo",
+    "pt": "Rio Amarelo"
+   },
+   "pontos": [
+    [
+     116.09766666666667,
+     36.12419444444444
+    ]
+   ],
+   "wikipedias": 150
+  },
+  "Blue Nile": {
+   "id": "Q882739",
+   "nomes": {
+    "en": "Blue Nile",
+    "es": "Río Nilo Azul",
+    "pt": "Nilo Azul"
+   },
+   "pontos": [
+    [
+     37.408,
+     11.6206
+    ],
+    [
+     32.501944444444,
+     15.623611111111
+    ]
+   ],
+   "wikipedias": 93
+  },
+  "Volga": {
+   "id": "Q626",
+   "nomes": {
+    "en": "Volga",
+    "es": "Volga",
+    "pt": "Rio Volga"
+   },
+   "pontos": [
+    [
+     32.467965694444,
+     57.251331194444
+    ],
+    [
+     47.8975,
+     45.695
+    ]
+   ],
+   "wikipedias": 180
+  },
+  "Kama (river)": {
+   "id": "Q79082",
+   "nomes": {
+    "en": "Kama",
+    "es": "Kama",
+    "pt": "Rio Kama"
+   },
+   "pontos": [
+    [
+     49.997777777778,
+     55.363888888889
+    ],
+    [
+     53.754305555556,
+     58.195138888889
+    ],
+    [
+     51.5039,
+     55.5903
+    ]
+   ],
+   "wikipedias": 83
+  },
+  "Kagera River": {
+   "id": "Q2750140",
+   "nomes": {
+    "en": "Kagera River",
+    "es": "Río Kagera",
+    "pt": "Rio Kagera"
+   },
+   "pontos": [
+    [
+     31.7767,
+     -0.94472222222222
+    ],
+    [
+     30.780555555556,
+     -2.39
+    ],
+    [
+     31.776666666667,
+     -0.94472222222222
+    ]
+   ],
+   "wikipedias": 65
+  },
+  "Zambezi": {
+   "id": "Q43106",
+   "nomes": {
+    "es": "río Zambeze",
+    "pt": "Rio Zambeze",
+    "en": "Zambezi River"
+   },
+   "pontos": [
+    [
+     24.3083,
+     -11.3702
+    ],
+    [
+     36.47027777777778,
+     -18.570555555555554
+    ]
+   ],
+   "wikipedias": 110
+  },
+  "Shire River": {
+   "id": "Q2279579",
+   "nomes": {
+    "en": "Shire River",
+    "es": "Río Shire",
+    "pt": "Rio Chire"
+   },
+   "pontos": [
+    [
+     35.233333333333,
+     -14.416666666667
+    ],
+    [
+     35.319444444444,
+     -17.694444444444
+    ]
+   ],
+   "wikipedias": 49
+  },
+  "Amur": {
+   "id": "Q6862",
+   "nomes": {
+    "en": "Amur River",
+    "es": "Amur",
+    "pt": "Rio Amur"
+   },
+   "pontos": [
+    [
+     141.0467,
+     52.9911
+    ],
+    [
+     121.4814,
+     53.3333
+    ]
+   ],
+   "wikipedias": 113
+  },
+  "Orinoco": {
+   "id": "Q131792",
+   "nomes": {
+    "es": "Río Orinoco",
+    "pt": "Rio Orinoco",
+    "en": "Orinoco River"
+   },
+   "pontos": [
+    [
+     -60.5,
+     8.56
+    ],
+    [
+     -63.3617,
+     2.318
+    ]
+   ],
+   "wikipedias": 101
+  },
+  "Kibali River": {
+   "id": "Q1120933",
+   "nomes": {
+    "en": "Kibali"
+   },
+   "pontos": [
+    [
+     28.56666667,
+     3.61666667
+    ]
+   ],
+   "wikipedias": 10
+  },
+  "Madison River": {
+   "id": "Q947477",
+   "nomes": {
+    "en": "Madison River",
+    "es": "Río Madison",
+    "pt": "Rio Madison"
+   },
+   "pontos": [
+    [
+     -111.50805555556,
+     45.9275
+    ],
+    [
+     -110.86548888888889,
+     44.642155555555554
+    ]
+   ],
+   "wikipedias": 15
+  },
+  "Allegheny River": {
+   "id": "Q686021",
+   "nomes": {
+    "en": "Allegheny River",
+    "es": "Río Allegheny",
+    "pt": "Rio Allegheny"
+   },
+   "pontos": [
+    [
+     -77.874998,
+     41.8728449
+    ],
+    [
+     -80.01444444444445,
+     40.443333333333335
+    ]
+   ],
+   "wikipedias": 44
+  },
+  "Kasai River": {
+   "id": "Q186541",
+   "nomes": {
+    "es": "Río Kasai",
+    "en": "Kasai River",
+    "pt": "Rio Cassai"
+   },
+   "pontos": [
+    [
+     19.3156,
+     -10.9603
+    ],
+    [
+     16.1967,
+     -3.1765
+    ]
+   ],
+   "wikipedias": 74
+  },
+  "Uele River": {
+   "id": "Q171436",
+   "nomes": {
+    "pt": "Uele",
+    "es": "Uele",
+    "en": "Uele River"
+   },
+   "pontos": [
+    [
+     22.433333333333,
+     4.15
+    ],
+    [
+     28.5667,
+     3.6167
+    ],
+    [
+     22.4353,
+     4.1194
+    ]
+   ],
+   "wikipedias": 44
+  },
+  "Darling River": {
+   "id": "Q181482",
+   "nomes": {
+    "es": "Río Darling",
+    "en": "Darling River",
+    "pt": "Rio Darling"
+   },
+   "pontos": [
+    [
+     146.3078,
+     -29.9581
+    ],
+    [
+     141.9078,
+     -34.1117
+    ]
+   ],
+   "wikipedias": 73
+  },
+  "Mamoré River": {
+   "id": "Q117615",
+   "nomes": {
+    "es": "Río Mamoré",
+    "pt": "Rio Mamoré",
+    "en": "Mamoré River"
+   },
+   "pontos": [
+    [
+     -64.755883333333,
+     -15.944758333333
+    ],
+    [
+     -65.390281677246,
+     -10.382129145818
+    ]
+   ],
+   "wikipedias": 49
+  },
+  "Niagara River": {
+   "id": "Q182343",
+   "nomes": {
+    "es": "Río Niágara",
+    "pt": "Rio Niágara",
+    "en": "Niagara River"
+   },
+   "pontos": [
+    [
+     -79.07,
+     43.2625
+    ],
+    [
+     -78.91416666666667,
+     42.884166666666665
+    ]
+   ],
+   "wikipedias": 67
+  },
+  "St. Clair River": {
+   "id": "Q1054325",
+   "nomes": {
+    "en": "St. Clair River",
+    "es": "Río St. Clair",
+    "pt": "Rio St. Clair"
+   },
+   "pontos": [
+    [
+     -82.4826,
+     42.8055
+    ],
+    [
+     -82.4185,
+     43.005
+    ],
+    [
+     -82.6746,
+     42.5331
+    ]
+   ],
+   "wikipedias": 35
+  },
+  "Missouri River": {
+   "id": "Q5419",
+   "nomes": {
+    "en": "Missouri River",
+    "es": "Río Misuri",
+    "pt": "Rio Missouri"
+   },
+   "pontos": [
+    [
+     -111.5081,
+     45.9275
+    ],
+    [
+     -90.1197,
+     38.8136
+    ]
+   ],
+   "wikipedias": 105
+  },
+  "Guaporé River": {
+   "id": "Q916349",
+   "nomes": {
+    "pt": "Rio Guaporé",
+    "es": "Río Iténez",
+    "en": "Guaporé River"
+   },
+   "pontos": [
+    [
+     -58.953055555556,
+     -14.599444444444
+    ],
+    [
+     -65.031388888889,
+     -11.8875
+    ]
+   ],
+   "wikipedias": 40
+  },
+  "Madeira River": {
+   "id": "Q118251",
+   "nomes": {
+    "es": "Río Madeira",
+    "en": "Madeira River",
+    "pt": "Rio Madeira"
+   },
+   "pontos": [
+    [
+     -65.391682,
+     -10.37605
+    ],
+    [
+     -58.750880555555554,
+     -3.3685194444444444
+    ]
+   ],
+   "wikipedias": 80
+  },
+  "Ohio River": {
+   "id": "Q4915",
+   "nomes": {
+    "en": "Ohio River",
+    "es": "río Ohio",
+    "pt": "Rio Ohio"
+   },
+   "pontos": [
+    [
+     -80.0171244,
+     40.4430066
+    ],
+    [
+     -89.1311,
+     36.9867
+    ]
+   ],
+   "wikipedias": 88
+  },
+  "Xi River": {
+   "id": "Q216941",
+   "nomes": {
+    "es": "Río Xi",
+    "pt": "Xi-Jiang",
+    "en": "Xi River"
+   },
+   "pontos": [
+    [
+     111.3122749,
+     23.4692299
+    ],
+    [
+     113.4791565,
+     22.0601872
+    ]
+   ],
+   "wikipedias": 49
+  },
+  "Ariège (river)": {
+   "id": "Q18451",
+   "nomes": {
+    "en": "Ariège",
+    "es": "Ariège",
+    "pt": "Rio Ariège"
+   },
+   "pontos": [
+    [
+     1.7391666666667,
+     42.519166666667
+    ],
+    [
+     1.41,
+     43.517222222222
+    ]
+   ],
+   "wikipedias": 43
+  },
+  "Garonne": {
+   "id": "Q5077",
+   "nomes": {
+    "en": "Garonne",
+    "es": "Garona",
+    "pt": "Rio Garona"
+   },
+   "pontos": [
+    [
+     0.9689,
+     42.6178
+    ],
+    [
+     -0.6111,
+     45.0386
+    ]
+   ],
+   "wikipedias": 81
+  },
+  "Loire": {
+   "id": "Q1469",
+   "nomes": {
+    "en": "Loire",
+    "es": "Loira",
+    "pt": "Rio Loire"
+   },
+   "pontos": [
+    [
+     4.2186111111111,
+     44.841666666667
+    ],
+    [
+     -2.1844444444444,
+     47.27
+    ]
+   ],
+   "wikipedias": 105
+  },
+  "Kawarau River": {
+   "id": "Q863681",
+   "nomes": {
+    "en": "Kawarau River",
+    "es": "Kawarau River"
+   },
+   "pontos": [
+    [
+     169.2,
+     -45.05
+    ]
+   ],
+   "wikipedias": 10
+  },
+  "Mataura River": {
+   "id": "Q609560",
+   "nomes": {
+    "en": "Mataura River",
+    "es": "Río Mataura"
+   },
+   "pontos": [
+    [
+     168.7167,
+     -46.5667
+    ],
+    [
+     168.42,
+     -45.316
+    ]
+   ],
+   "wikipedias": 13
+  },
+  "Clutha River": {
+   "id": "Q613522",
+   "nomes": {
+    "en": "Clutha River / Mata-Au",
+    "es": "Río Clutha"
+   },
+   "pontos": [
+    [
+     169.1583,
+     -44.6649
+    ],
+    [
+     169.8,
+     -46.35
+    ]
+   ],
+   "wikipedias": 24
+  },
+  "Whanganui River": {
+   "id": "Q1940419",
+   "nomes": {
+    "en": "Whanganui River",
+    "es": "Whanganui"
+   },
+   "pontos": [
+    [
+     175.6342,
+     -39.1294
+    ],
+    [
+     174.9869,
+     -39.9475
+    ]
+   ],
+   "wikipedias": 29
+  },
+  "Taieri River": {
+   "id": "Q2307145",
+   "nomes": {
+    "es": "Río Taieri",
+    "en": "Taieri River"
+   },
+   "pontos": [
+    [
+     170.199673,
+     -46.054224
+    ],
+    [
+     169.69397,
+     -45.71073
+    ]
+   ],
+   "wikipedias": 14
+  },
+  "Clarence (river)": {
+   "id": "Q18603975",
+   "nomes": {
+    "en": "Clarence",
+    "pt": "Rio Clarence",
+    "es": "Clarence"
+   },
+   "pontos": [
+    [
+     2.64583333,
+     50.63777778
+    ]
+   ],
+   "wikipedias": 9
+  },
+  "Buller River": {
+   "id": "Q836930",
+   "nomes": {
+    "en": "Buller River",
+    "es": "Río Buller"
+   },
+   "pontos": [
+    [
+     171.58869444,
+     -41.72983333
+    ],
+    [
+     172.8222,
+     -41.8028
+    ]
+   ],
+   "wikipedias": 12
+  },
+  "Wairau River": {
+   "id": "Q2540733",
+   "nomes": {
+    "en": "Wairau River"
+   },
+   "pontos": [
+    [
+     174.0625,
+     -41.5
+    ],
+    [
+     172.7293,
+     -42.1509
+    ]
+   ],
+   "wikipedias": 9
+  },
+  "Waimakariri River": {
+   "id": "Q1535123",
+   "nomes": {
+    "en": "Waimakariri River",
+    "es": "Waimakariri",
+    "pt": "Rio Waimakariri"
+   },
+   "pontos": [
+    [
+     172.712,
+     -43.3905
+    ],
+    [
+     171.49666666666667,
+     -42.90361111111111
+    ]
+   ],
+   "wikipedias": 25
+  },
+  "Waikato River": {
+   "id": "Q1048219",
+   "nomes": {
+    "es": "Río Waikato",
+    "en": "Waikato River"
+   },
+   "pontos": [
+    [
+     174.70805555556,
+     -37.369444444444
+    ]
+   ],
+   "wikipedias": 45
+  },
+  "Tongariro River": {
+   "id": "Q1725372",
+   "nomes": {
+    "en": "Tongariro River",
+    "es": "Río Tongariro"
+   },
+   "pontos": [
+    [
+     175.834932,
+     -39.105512
+    ]
+   ],
+   "wikipedias": 10
+  },
+  "Po (river)": {
+   "id": "Q643",
+   "nomes": {
+    "es": "Río Po",
+    "en": "Po",
+    "pt": "Rio Pó"
+   },
+   "pontos": [
+    [
+     7.0930555555556,
+     44.701444444444
+    ],
+    [
+     12.546944444444,
+     44.97
+    ]
+   ],
+   "wikipedias": 108
+  },
+  "Paraguay River": {
+   "id": "Q179396",
+   "nomes": {
+    "es": "río Paraguay",
+    "en": "Paraguay River",
+    "pt": "Rio Paraguai"
+   },
+   "pontos": [
+    [
+     -58.60725402832,
+     -27.290027966206
+    ]
+   ],
+   "wikipedias": 79
+  }
+ }
+}

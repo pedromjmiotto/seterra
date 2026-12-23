@@ -1,5 +1,6 @@
 import { afterEach, expect, it } from 'vitest'
 import { definirIdioma } from '../i18n/idiomas'
+import RIOS from '../data/rios.json'
 import { montar } from './Extras'
 
 afterEach(() => definirIdioma('pt'))
@@ -17,6 +18,20 @@ it('rios e pontos turísticos saem no idioma do app', () => {
   expect(aparece('pontos', ['Freiheitsstatue'])).toBe(true)
   definirIdioma('id')
   expect(aparece('pontos', ['Patung Liberty', 'Patung Libertas'])).toBe(true)
+})
+
+it('rios: só conhecidos, um registro por rio e nenhum trecho de homônimo distante', () => {
+  const nomes = RIOS.map((r) => r.en)
+  expect(nomes).toEqual(expect.arrayContaining(['Rhine', 'Tigris', 'Ural', 'Don', 'Po', 'Rio Negro']))
+  expect(nomes).not.toContain('Madison River')
+  expect(new Set(RIOS.map((r) => r.id)).size).toBe(RIOS.length)
+  // Há outro Colorado na Argentina: o do quiz fica todo no hemisfério norte.
+  expect(RIOS.find((r) => r.en === 'Colorado River')!.geometry.coordinates.flat().every(([, lat]) => lat > 0)).toBe(true)
+  // A fonte junta o Paraguai ao Paraná, e o Snake ao Columbia.
+  const pontos = (nome: string) => RIOS.find((r) => r.en === nome)!.geometry.coordinates.flat()
+  expect(pontos('Paraná River').every(([lon, lat]) => lon > -57 || lat < -27)).toBe(true)
+  expect(pontos('Paraguay River').some(([, lat]) => lat > -15)).toBe(true)
+  expect(pontos('Columbia River').every(([, lat]) => lat > 45)).toBe(true)
 })
 
 it('nenhum ponto turístico traz o nome do país na pergunta', () => {

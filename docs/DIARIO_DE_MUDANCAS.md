@@ -1980,3 +1980,13 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/estudo/Estudo.tsx` e `src/telas.test.tsx`.
 - **Verificação:** teste novo com três cidades, conferindo o registro antes de "Próxima" e a ordem das perguntas. Vi na tela o acerto depois de erro e a desistência, em 360 px. Não ouvi os sons. Todas as etapas do `npm run check` passaram (406 testes).
 - **Commit:** "Revisão de cidades guarda a resposta na hora".
+
+### Rodada 225 — Rios que as pessoas conhecem
+- **O que mudou:** o quiz de rios passou de 48 para 116 rios. Entraram Reno, Tejo, Tigre, Ural, Don, Pó, São Francisco, Tocantins, Negro, Uruguai, Paraguai e outros. Saíram 9 pouco conhecidos, como Madison e St. Clair. A opção de mostrar rios no mapa usa a mesma lista.
+- **Por quê:** era o único quiz de lugares sem filtro de fama, e faltavam rios famosos porque o gerador só olhava os 48 que a fonte põe no topo e casavam pelo nome.
+- **Erro antigo corrigido:** o traçado do Paraná incluía o Rio Paraguai inteiro, porque a fonte dá o mesmo nome aos dois. O Snake também vinha com o nome de Columbia.
+- **O que ficou de fora:** Tapajós, Mamoré e outros com menos de 50 Wikipédias. O São Lourenço só tem 106 km de traçado na fonte. Em filipino não há nomes na fonte, então aparecem em inglês; em iorubá e hauçá, quase todos.
+- **Antes disso:** sorteei todos os quizzes 60 vezes à procura de perguntas com duas respostas certas, e não achei nenhuma.
+- **Arquivos:** `scripts/dados/build-rios.mjs`, `scripts/dados/build-nomes-lugares.mjs`, `src/data/rios.json`, `src/data/nomesLugares.json`, `data/fontes/wikidata-rios.json` (novo), `data/fontes/wikidata-lote3/nomes-lugares.json` e `src/extras/nomesLugares.test.ts`.
+- **Verificação:** desenhei todos os rios num mapa e conferi os traçados; foi assim que apareceu o erro do Paraná. Joguei três perguntas na tela antes de separar o Paraguai. Todas as etapas do `npm run check` passaram (407 testes). O arquivo pesa cerca de 130 KB compactado (antes, 100 KB).
+- **Commit:** "Quiz de rios com 116 rios conhecidos".
