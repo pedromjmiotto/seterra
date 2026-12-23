@@ -42,9 +42,13 @@ const M = {
     { iso: 'MU', valor: 'Sega' }, { iso: 'KR', valor: 'Talchum' }, { iso: 'FJ', valor: 'Meke' },
     { iso: 'HN', valor: 'Punta' }, { iso: 'TT', valor: 'Limbo' },
   ],
+  // A moeda usada logo antes da atual. Nome curto, sem o adjetivo do país ("Lira", não "Lira italiana"), que entregaria a resposta.
   moedas: [
-    { iso: 'ZW', valor: 'Dólar rodesiano' }, { iso: 'LK', valor: 'Rúpia do Ceilão' }, { iso: 'GH', valor: 'Libra da Costa do Ouro' },
-    { iso: 'CD', valor: 'Zaire' },
+    { iso: 'DE', valor: 'Marco' }, { iso: 'ES', valor: 'Peseta' }, { iso: 'PT', valor: 'Escudo' }, { iso: 'IT', valor: 'Lira' }, { iso: 'GR', valor: 'Dracma' },
+    { iso: 'AT', valor: 'Xelim' }, { iso: 'FI', valor: 'Markka' }, { iso: 'NL', valor: 'Florim' }, { iso: 'FR', valor: 'Franco' }, { iso: 'IE', valor: 'Libra' },
+    { iso: 'SI', valor: 'Tolar' }, { iso: 'EE', valor: 'Kroon' }, { iso: 'LV', valor: 'Lats' }, { iso: 'LT', valor: 'Litas' }, { iso: 'HR', valor: 'Kuna' },
+    { iso: 'SK', valor: 'Koruna' }, { iso: 'BG', valor: 'Lev' }, { iso: 'EC', valor: 'Sucre' }, { iso: 'SV', valor: 'Colón' }, { iso: 'PE', valor: 'Inti' }, { iso: 'AR', valor: 'Austral' },
+    { iso: 'UA', valor: 'Karbovanets' }, { iso: 'GN', valor: 'Syli' }, { iso: 'CD', valor: 'Zaire' }, { iso: 'BR', valor: 'Cruzeiro real' },
   ],
   // Usado nos dois sentidos: nome antigo do país e nome atual de cada nome antigo.
   nomesAntigos: [

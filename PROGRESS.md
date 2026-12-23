@@ -570,3 +570,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Quiz de ponto turístico famoso de 20 para 59 lugares e de Patrimônio Mundial de 20 para 80, com país conferido na Wikidata.
 - Quizzes de esporte nacional (12 → 24), instrumento típico (12 → 35) e dança típica (7 → 35), agora com nomes no idioma do app e sem opção errada que também combina com o país.
 - Quizzes históricos ampliados e traduzidos: nomes antigos (24), país que surgiu de outro (23, até três por origem em cada rodada) e países extintos (13); títulos sem datas erradas.
+- Quiz de moedas antigas refeito: 25 países (eram 4), pergunta "qual era a moeda antes da atual?" e nomes traduzidos.

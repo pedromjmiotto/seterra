@@ -148,10 +148,10 @@ it('esportes, instrumentos e danças: rodada cheia em todos os idiomas, sem opç
   definirIdioma('pt')
 })
 
-it('nomes antigos, fronteiras e países extintos: rodada cheia e traduzida, com quatro opções diferentes', () => {
+it('moedas e nomes antigos, fronteiras e países extintos: rodada cheia e traduzida, com quatro opções diferentes', () => {
   for (const idioma of IDIOMAS) {
     definirIdioma(idioma)
-    for (const tipo of ['nomesAntigos', 'mudouNome', 'fronteirasMudaram', 'extintos'] as const) for (let i = 0; i < 5; i++) {
+    for (const tipo of ['moedaAntiga', 'nomesAntigos', 'mudouNome', 'fronteirasMudaram', 'extintos'] as const) for (let i = 0; i < 5; i++) {
       const r = montar(tipo, new Map())
       expect(r, `${idioma} ${tipo}`).toHaveLength(10)
       for (const p of r) expect(new Set(p.opcoes.map((o) => o.rotulo)).size, `${idioma} ${p.texto}`).toBe(4)

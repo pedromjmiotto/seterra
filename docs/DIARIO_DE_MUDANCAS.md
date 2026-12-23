@@ -1275,3 +1275,14 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/build-lote3-memoria.mjs` e `build-nomes-vias.mjs`, `data/fontes/wikidata-lote3/nomes-vias.json`, `src/data/lote3Memoria.json` e `nomesVias.json`, `src/extras/Extras.tsx`, `src/extras/rodadas.test.ts`, `src/i18n/*.ts` (19), `DATA_SOURCES.md`.
 - **Verificação:** uma rodada dos quatro quizzes foi jogada no navegador em 360 px, em português, sem texto cortado. Um teste novo confere os quatro nos 19 idiomas. Todas as etapas do `npm run check` passaram (343 testes). As listas vêm do meu conhecimento (exceção autorizada) e pedem revisão, assim como as traduções de Ceilão, Birmânia, Sião, Pérsia e Daomé.
 - **Commit:** "Nomes antigos, fronteiras e países extintos: listas maiores e traduzidas".
+
+### Rodada 144 — Moedas antigas
+- **O que mudou:**
+  - O quiz passou de 4 para 25 países, como Marco (Alemanha), Peseta (Espanha), Sucre (Equador) e Cruzeiro real (Brasil).
+  - A pergunta agora é "qual era a moeda antes da atual?". Antes, falava da mudança de nome do país, e só 4 países cabiam nela. A pergunta e o título mudaram nos 19 idiomas.
+  - Os nomes são curtos ("Lira", não "Lira italiana"), para não entregar o país, e estão traduzidos onde o nome muda.
+  - Dólar rodesiano, Rúpia do Ceilão e Libra da Costa do Ouro saíram, porque não respondem à pergunta nova.
+- **Por quê:** com 4 perguntas e as mesmas 4 opções, o quiz se resolvia por eliminação.
+- **Arquivos:** `scripts/dados/build-lote3-memoria.mjs` e `build-nomes-vias.mjs`, `src/data/lote3Memoria.json` e `nomesVias.json`, `src/i18n/*.ts` (19), `src/extras/rodadas.test.ts`, `DATA_SOURCES.md`.
+- **Verificação:** uma rodada foi jogada no navegador em 360 px, em português, sem texto cortado. O teste dos quizzes históricos agora cobre este também, nos 19 idiomas. Todas as etapas do `npm run check` passaram (343 testes). A lista e as traduções vêm do meu conhecimento (exceção autorizada) e pedem revisão.
+- **Commit:** "Quiz de moedas antigas com 25 países".

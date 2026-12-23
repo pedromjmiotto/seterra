@@ -126,6 +126,16 @@ Object.assign(saida, {
   'Pérsia': { en: 'Persia', es: 'Persia', fr: 'Perse', de: 'Persien', it: 'Persia', nl: 'Perzië', pl: 'Persja', ro: 'Persia', cs: 'Persie', sv: 'Persien', hu: 'Perzsia', id: 'Persia' },
   'Daomé': { en: 'Dahomey', es: 'Dahomey', fr: 'Dahomey', de: 'Dahomey', it: 'Dahomey', nl: 'Dahomey', pl: 'Dahomej', ro: 'Dahomey', cs: 'Dahome', sv: 'Dahomey', hu: 'Dahomey', id: 'Dahomey' },
 })
+// Moedas antigas, com nome curto: os rótulos da Wikidata trazem o adjetivo do país. As que faltam aqui têm o mesmo nome em todos os idiomas.
+Object.assign(saida, {
+  Marco: { en: 'Mark', es: 'Marco', fr: 'Mark', de: 'Mark', it: 'Marco', nl: 'Mark', pl: 'Marka', ro: 'Marcă', cs: 'Marka', sv: 'Mark', hu: 'Márka' },
+  Dracma: { en: 'Drachma', es: 'Dracma', fr: 'Drachme', de: 'Drachme', it: 'Dracma', nl: 'Drachme', ro: 'Drahmă' },
+  Xelim: { en: 'Schilling', es: 'Chelín', it: 'Scellino', pl: 'Szyling', ro: 'Șiling', cs: 'Šilink' },
+  Florim: { en: 'Guilder', es: 'Florín', fr: 'Florin', de: 'Gulden', it: 'Fiorino', nl: 'Gulden', pl: 'Gulden', ro: 'Gulden', cs: 'Gulden', sv: 'Gulden', hu: 'Gulden', id: 'Gulden' },
+  Franco: { en: 'Franc', es: 'Franco', it: 'Franco', nl: 'Frank', pl: 'Frank', cs: 'Frank', hu: 'Frank' },
+  Libra: { en: 'Pound', es: 'Libra', fr: 'Livre', de: 'Pfund', it: 'Sterlina', nl: 'Pond', pl: 'Funt', ro: 'Liră', cs: 'Libra', sv: 'Pund', hu: 'Font' },
+  Lira: { en: 'Lira', fr: 'Lire', nl: 'Lire', pl: 'Lir', ro: 'Liră', hu: 'Líra' },
+})
 // Em português, a fonte mistura formas de Portugal ("Caminho de Ferro", "Comboio") e nomes em inglês: aqui, a forma brasileira.
 const PT_BR = {
   'Via Férrea de Semmering': 'Ferrovia de Semmering', 'Linha ferroviária Baikal-Amur': 'Ferrovia Baikal-Amur', 'Darjeeling Himalayan Railway': 'Ferrovia do Himalaia de Darjeeling',
