@@ -33,6 +33,8 @@ describe('lugares do mapa (Natural Earth)', () => {
     expect(nomes('cordilheiras')).toEqual(expect.arrayContaining(['Apennines', 'Serra da Mantiqueira', 'Aravalli Range']))
     expect(nomes('cordilheiras')).not.toContain('Yam-Alin Range')
     expect(nomes('penisulas').length).toBeGreaterThan(30)
+    expect(nomes('penisulas')).toEqual(expect.arrayContaining(['Iberian Peninsula', 'Anatolia', 'Jutland', 'Brittany']))
+    expect(nomes('penisulas').filter((n) => n.startsWith('Cape ') && !n.endsWith('Peninsula'))).toEqual([])
     expect(FISICA.desertos.filter((x) => 'raro' in x).map((x) => x.pt)).toEqual(expect.arrayContaining(['Deserto de Murzuq']))
     expect(FISICA.desertos.filter((x) => !('raro' in x)).map((x) => x.pt)).toEqual(expect.arrayContaining(['Deserto do Saara', 'Deserto de Atacama']))
   })

@@ -2014,3 +2014,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/build-ilhas-caribe-pacifico.mjs` (antes `build-ilhas-caribe.mjs`), `data/fontes/wikidata-ilhas-pacifico.json`, `src/data/ilhasPacifico.json`, `scripts/dados/build-lugares.mjs`, `src/data/lugares.json`, `src/extras/Extras.tsx`, `src/extras/lugares.test.ts` e `DATA_SOURCES.md`.
 - **Verificação:** vi Taiti, Vanua Levu e Ilha de Páscoa na tela do celular simulado. Nenhum nome se repete em nenhum dos 19 idiomas. Todas as etapas do `npm run check` passaram (412 testes). Durante a rodada escrevi por engano por cima de `scripts/dados/build-ilhas.mjs`; o original estava no git e foi restaurado igual.
 - **Commit:** "Ilhas do Pacífico só com as conhecidas".
+
+### Rodada 229 — Penínsulas famosas que faltavam
+- **O que mudou:** o quiz de penínsulas ganhou a Península Ibérica, a Anatólia, a Jutlândia e a Bretanha. O Cabo Chelyuskin deixou de ser pergunta. São 38 penínsulas.
+- **Por quê:** a fonte marca essas quatro como planalto ou região, e por isso o quiz não as pegava. E Chelyuskin é um cabo, dentro da península de Taimir, que já é pergunta.
+- **O que ficou de fora:** a Península Itálica e a do Sinai não têm contorno na fonte.
+- **Arquivos:** `scripts/dados/build-lugares.mjs`, `src/data/lugares.json`, `data/fontes/wikidata-relevo.json`, `src/extras/lugares.test.ts` e `DATA_SOURCES.md`.
+- **Verificação:** vi a Ibérica, a Jutlândia e a Anatólia na tela do celular simulado; a Bretanha só foi conferida pelo teste. Nenhum nome se repete nos 19 idiomas. Todas as etapas do `npm run check` passaram (412 testes).
+- **Commit:** "Penínsulas famosas que faltavam no quiz".

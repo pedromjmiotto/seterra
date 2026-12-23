@@ -46,10 +46,13 @@ const lagosDoQuiz = lagos.filter((f) => {
   return true
 })
 
+// Penínsulas que a fonte marca como planalto ou região. A Itálica e a do Sinai não existem nela.
+const OUTRAS_PENINSULAS = ['Iberian Peninsula', 'Anatolia', 'Jutland', 'Brittany']
+
 const saida = {
   lagos: lagosDoQuiz.map((f, i) => item(`lago-${i}`, f, f.properties.name)),
   cordilheiras: regioes.filter((f) => reg(f) === 'Range/mtn').map((f, i) => item(`cord-${i}`, f, f.properties.NAME)),
-  penisulas: regioes.filter((f) => /Pen|Peninsula/.test(reg(f))).map((f, i) => item(`pen-${i}`, f, f.properties.NAME)),
+  penisulas: [...regioes.filter((f) => /Pen|Peninsula/.test(reg(f))), ...regioes.filter((f) => OUTRAS_PENINSULAS.includes(f.properties.NAME_EN))].map((f, i) => item(`pen-${i}`, f, f.properties.NAME)),
   golfos: marinhas.filter((f) => /^(gulf|bay)$/.test(f.properties.featurecla)).map((f, i) => item(`gol-${i}`, f, f.properties.name)),
   ilhasIndonesia: ilhas(/Malay Archipelago/).map((f, i) => item(`ind-${i}`, f, f.properties.NAME)).filter(daIndonesia),
 }
@@ -141,9 +144,10 @@ for (const x of lugares) {
 // Medida: em quantas Wikipédias ele tem artigo (Wikidata, consulta salva; lugar sem número ali conta como raro).
 const { wikipedias } = JSON.parse(readFileSync('data/fontes/wikidata-fama.json', 'utf8'))
 // Conhecidos que a fonte liga ao código errado ou a nenhum (o do Eyre é só o da metade norte). A represa de Kakhovka esvaziou quando a barragem se rompeu, em 2023.
-const FAMOSOS = new Set(['Eyre North', 'Aravalli Range', 'Mount Lebanon Range', 'Tatra Mountains', 'Grampian Mountains', 'Serra do Espinhaço', 'Pakaraima Mountains', 'Serra Geral', 'Serra da Mantiqueira', 'Ahaggar Mountains', 'Apennines', 'Siwalik Hills', 'Guajira Peninsula', 'Arnhem Land'])
+const FAMOSOS = new Set(['Eyre North', 'Aravalli Range', 'Mount Lebanon Range', 'Tatra Mountains', 'Grampian Mountains', 'Serra do Espinhaço', 'Pakaraima Mountains', 'Serra Geral', 'Serra da Mantiqueira', 'Ahaggar Mountains', 'Apennines', 'Siwalik Hills', 'Guajira Peninsula', 'Arnhem Land', ...OUTRAS_PENINSULAS])
 // "Cordillera Blanca" é erro da fonte: ela dá esse nome a duas faixas da Cordilheira Central, uma na Colômbia e outra no Peru.
-const FORA = new Set(['Kakhovka', 'Cordillera Blanca'])
+// Chelyuskin é um cabo da península de Taimir, que já está no quiz.
+const FORA = new Set(['Kakhovka', 'Cordillera Blanca', 'Cape Chelyuskin'])
 for (const x of [saida.lagos, saida.cordilheiras, saida.penisulas, fisica.montanhas, fisica.desertos].flat()) if (FORA.has(x.en) || (!FAMOSOS.has(x.en) && !(wikipedias[codigo(x)] >= 30))) x.raro = true
 writeFileSync('src/data/lugares.json', JSON.stringify(saida) + '\n')
 writeFileSync('src/data/fisica.json', JSON.stringify(fisica) + '\n')
