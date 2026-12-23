@@ -1729,3 +1729,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/extras/Extras.tsx` e `src/telas.test.tsx`.
 - **Verificação:** um teste novo joga as 10 rodadas até o fim e conta 40 países diferentes. Não abri o quiz no navegador, porque a aparência não mudou. Todas as etapas do `npm run check` passaram (372 testes).
 - **Commit:** "Ordem por população sem repetir país".
+
+### Rodada 196 — Um erro não deixa mais o app em branco
+- **O que mudou:** se uma tela quebrar, o app mostra o nome e o botão "Tentar de novo", que volta ao início com o progresso guardado. As estatísticas abrem mesmo com um quiz que esta versão não tem. Na tela de usuários, a lista não encosta mais no cabeçalho.
+- **Por quê:** ao medir as estatísticas com dados de teste, um quiz desconhecido derrubou o app inteiro. Hoje isso só acontece com um progresso importado de outra versão, mas qualquer outro erro teria o mesmo efeito.
+- **O que ficou de fora:** o botão não diz qual foi o erro.
+- **Arquivos:** `src/components/Protecao.tsx` (novo), `src/main.tsx`, `src/App.tsx`, `src/usuarios/Usuarios.tsx`, `src/usuarios/Usuarios.css` e `src/telas.test.tsx`.
+- **Verificação:** provoquei os dois erros no navegador e em dois testes novos. Medi o contraste das estatísticas, da conquista aberta e da lista de usuários em 6 combinações de cor, e nenhum texto ficou abaixo do mínimo. Todas as etapas do `npm run check` passaram (374 testes).
+- **Commit:** "Um erro numa tela não deixa mais o app em branco".

@@ -17,6 +17,10 @@
   color: var(--cor-texto);
 }
 
+.lista-botoes.lista-usuarios {
+  margin-top: var(--espaco-4);
+}
+
 .adicionar-usuario {
   display: flex;
   flex-wrap: wrap;

@@ -42,7 +42,7 @@ export function TelaUsuarios({ usuarios, onMudar, onVoltar }: { usuarios: Usuari
   return (
     <>
       <CabecalhoTela titulo={TEXTOS.usuarios} onVoltar={onVoltar} />
-      <div className="lista-botoes">
+      <div className="lista-botoes lista-usuarios">
         {usuarios.lista.map((n, i) => (
           <button key={n} type="button" aria-pressed={i === usuarios.atual} className={i === usuarios.atual ? 'ativo' : ''} onClick={() => { trocarUsuario(i); onMudar() }}>
             {n}

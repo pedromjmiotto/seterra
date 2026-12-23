@@ -27,6 +27,7 @@ import './index.css'
 import './game/JogoTela.css'
 import { aplicarConfig, lerConfig } from './config'
 import App from './App.tsx'
+import { Protecao } from './components/Protecao'
 import { TEXTOS } from './textos'
 
 // Medição de FPS (?fps): só no servidor de desenvolvimento.
@@ -39,7 +40,9 @@ aplicarConfig(lerConfig())
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <Suspense>
-      <App />
+      <Protecao>
+        <App />
+      </Protecao>
       {MedidorFps && opcoes.has('fps') && <MedidorFps />}
     </Suspense>
   </StrictMode>,

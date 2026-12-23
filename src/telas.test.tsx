@@ -4,6 +4,7 @@ import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import App from './App'
+import { Protecao } from './components/Protecao'
 
 vi.mock('./components/GeoMap', () => ({
   GeoMap: ({ features, pontos = [], onClique }: { features: { id: string; properties: { name: string } }[]; pontos?: { id: string; nome: string }[]; onClique?: (id: string) => void }) => (
@@ -173,6 +174,21 @@ describe('telas', { timeout: 30_000 }, () => {
     }
     await ver('Fim de jogo')
     expect(new Set(vistos).size).toBe(40)
+  })
+
+  it('um erro numa tela mostra "Tentar de novo" em vez de deixar tudo em branco', async () => {
+    const calado = vi.spyOn(console, 'error').mockImplementation(() => {})
+    const Quebra = () => { throw new Error('teste') }
+    await act(async () => raiz.render(<Protecao><Quebra /></Protecao>))
+    calado.mockRestore()
+    expect(botao('Tentar de novo')).toBeTruthy()
+  })
+
+  it('estatísticas abrem mesmo com um quiz que esta versão não tem', async () => {
+    localStorage.setItem('seterra:estatisticas', JSON.stringify({ 'sub:Europa Central:clicar': { partidas: 1, completas: 1, melhorTempo: 9000, acertos: 5, total: 5, perfeitas: 1 } }))
+    await act(async () => tela.querySelectorAll<HTMLButtonElement>('.menu-topo button')[2].click())
+    await tocar('Estatísticas')
+    await ver('Europa Central · Clicar')
   })
 
   it('digitar capitais diz que é para escrever a capital', async () => {

@@ -137,7 +137,8 @@ function infoQuiz(quizId: string): { titulo: string; itens: string[]; estados: b
 
 // Nome nas estatísticas: os modos Domínio usam ids "dom:<tipo>:<lugar>".
 function tituloEstatistica(id: string, idioma: Idioma): string {
-  if (!id.startsWith('dom:')) return infoQuiz(id).titulo
+  // Progresso importado de outra versão pode trazer um quiz que esta não tem: fica o nome guardado no id.
+  if (!id.startsWith('dom:')) return [...QUIZZES, ...QUIZZES_MUNDO].some((q) => q.id === id) ? infoQuiz(id).titulo : nomeRegiao(id.slice(id.indexOf(':') + 1))
   const [, tipo, lugar] = id.split(':')
   if (tipo === 'eua') return `${TEXTOS.dominioEua} · ${lugar in ESTADOS_EN ? nomeEstado(lugar, idioma) : lugar}`
   if (tipo === 'am') {
