@@ -1893,3 +1893,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/build-estados-america.mjs`, `src/data/estadosAmerica/*.json`, `src/game/pequenas.ts` e os testes `src/game/pequenas.test.ts`, `src/data/estadosAmerica.test.ts` e `src/data/partesPaises.test.ts`.
 - **Verificação:** li as 51 listas uma a uma. Os testes agora barram esses restos e olham também as regiões pequenas. Abri o quiz das regiões pequenas de Liechtenstein na tela do celular: 34 cidades, todas separadas. Todas as etapas do `npm run check` passaram (397 testes).
 - **Commit:** "Nomes de cidades sem restos da fonte".
+
+### Rodada 215 — Mar em volta de país sem mar
+- **O que mudou:** no modo domínio, os mapas de estados e cidades de 42 países sem litoral não mostram mais faixas azuis nas fronteiras. Em Liechtenstein elas eram largas e pareciam mar.
+- **Por quê:** os vizinhos vêm de um mapa menos detalhado que o dos estados. Entre os dois sobrava um vão, e por ele aparecia o azul do fundo. Agora a forma simples do próprio país fica por baixo e tapa o vão.
+- **O que ficou de fora:** países com litoral, porque a forma simples passaria da costa. Neles o vão continua, mas quase não se nota nos dois que olhei, Eslovênia e Croácia. Azerbaijão, Cazaquistão e Turcomenistão também ficaram como eram: testei o Azerbaijão, e apareciam manchas verdes na costa do mar Cáspio.
+- **Arquivos:** `src/dominio/DominioAmerica.tsx`.
+- **Verificação:** vi Liechtenstein na tela do celular, na lista de estados e no jogo, antes e depois. Não abri os outros 41 países. Todas as etapas do `npm run check` passaram (397 testes).
+- **Commit:** "Tira o mar falso em volta de país sem litoral".

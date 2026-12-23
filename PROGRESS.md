@@ -641,3 +641,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Modo digitar das cidades aceita cada forma do nome composto ("Biel" ou "Bienne") e não trava mais nas regiões pequenas de São Cristóvão e Névis.
 - Quizzes de cidades sem dois pontos no mesmo lugar do mapa, e cidades dos EUA com o nome de uso ("Nashville", "Louisville").
 - Nomes de cidades sem restos da fonte (", Syria", "[historical]", tudo em maiúsculas), e sem lugar repetido no quiz das regiões pequenas.
+- Mapas de estados e cidades de 42 países sem litoral sem as faixas azuis de "mar" nas fronteiras.

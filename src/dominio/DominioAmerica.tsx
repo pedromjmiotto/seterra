@@ -12,6 +12,7 @@ import { podeSair, useVoltaAndroid } from '../components/voltaAndroid'
 import NOMES_CIDADES from '../data/nomesCidades.json'
 import NOMES_PAISES from '../data/estadosAmericaPaises.json'
 import MUNDO from '../data/world.json'
+import QUIZ_PAISES from '../data/quizPaises.json'
 import { carregarEstadosLonLat, nomeEstado, type Item } from '../data/geo'
 import { APELIDOS_EUA } from '../data/siglasEua'
 import { nomeDoPais } from '../data/nomesPaises'
@@ -274,7 +275,10 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
   // Nos EUA o mapa leva o Alasca e o Havaí em quadros, só com Canadá e México em volta.
   const eua = tela.pais === 'US'
   const mapa = eua ? { enquadramento: 'eua' as const } : { enquadramento: 'pais' as const }
-  const deFora = paises.filter((f) => (eua ? f.id === 'CA' || f.id === 'MX' : f.id !== tela.pais))
+  // Os vizinhos têm menos detalhe que os estados, e no vão entre os dois aparecia o azul do mar. Em país sem litoral, a forma
+  // simples dele fica por baixo e tapa o vão; com litoral (o do Cáspio também), ela passaria da costa.
+  const semSaida = QUIZ_PAISES.some((p) => p.cca2 === tela.pais && p.semSaida) && !['AZ', 'KZ', 'TM'].includes(tela.pais)
+  const deFora = paises.filter((f) => (eua ? f.id === 'CA' || f.id === 'MX' : f.id !== tela.pais || semSaida))
 
   if (tela.t === 'pais') {
     const { pais } = tela
