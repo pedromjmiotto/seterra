@@ -1542,3 +1542,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/extras/Extras.tsx`.
 - **Verificação:** medi todos os lugares desses quizzes e o que aparece em volta deles, e vi 15 mapas de lagos e ilhas da Indonésia na tela. Todas as etapas do `npm run check` passaram (361 testes).
 - **Commit:** "Mapa mais perto dos lugares pequenos".
+
+### Rodada 173 — Revisão de cidades sem pergunta impossível
+- **O que mudou:** as cidades jogadas em "Regiões pequenas" são guardadas para a revisão com o estado de origem. A revisão de cidades mostra o país ao lado do número da pergunta e, depois da resposta, as notas de território em disputa.
+- **Por quê:** essas cidades eram guardadas com um código que não é de nenhum estado. Na revisão, a pergunta "Em qual estado fica…?" não aceitava resposta nenhuma e mostrava a resposta vazia. As notas de disputa faltavam só nessa tela de perguntas do modo estudo.
+- **O que ficou de fora:** cidades de "Regiões pequenas" jogadas antes desta rodada saem da revisão, porque não dá para saber o estado delas só pelo código; voltam quando forem jogadas de novo. As cidades e os estados do Modo domínio continuam sem nota de disputa durante o jogo.
+- **Arquivos:** `src/dominio/DominioAmerica.tsx`, `src/estudo/Estudo.tsx`, `src/game/revisao.ts`, `src/game/revisao.test.ts`.
+- **Verificação:** na tela, revisei uma cidade da Índia e joguei três cidades de "Regiões pequenas" de Liechtenstein, duas com nome repetido. Todas as etapas do `npm run check` passaram (362 testes, 1 novo).
+- **Commit:** "Revisão de cidades sem pergunta impossível".

@@ -472,7 +472,11 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
   // O Havaí aparece sozinho no quadro dele.
   const vizinhos = id === '15' ? [] : [...deFora, ...doPais.filter((e) => e.estado.id !== id && e.estado.id !== '15' && !juntas.includes(e.estado.id)).map((e) => e.item)]
   const titulo = `${nomeDe(id)} · ${rotuloNivel(estado.cidades, cidades.length)}`
-  const aoCidade = (nome: string, acertou: boolean) => registrarResposta(`cidade:${id}:${nome}`, acertou)
+  // Nas regiões juntadas, a revisão pergunta pelo estado de origem, e o nome repetido perde o "(estado)", que daria a resposta.
+  const aoCidade = (nome: string, acertou: boolean) => {
+    const origem = cidades.find((c) => c.nome === nome)?.u ?? id
+    registrarResposta(`cidade:${origem}:${nome.replace(` (${POR_ID.get(origem)!.estado.nome})`, '')}`, acertou)
+  }
   const aoFim = (tempoMs: number, acertos: number, completo: boolean, valeTempo: boolean = true, depois: number = 0) => {
     registrarProgresso(id, pedido, { acertos, depois, total: cidades.length, tempoMs, completo: completo && valeTempo })
     registrarPartida(`dom:${eua ? 'eua' : 'am'}:${id}`, modo, { tempoMs, acertos, total: cidades.length, completo, valeTempo })

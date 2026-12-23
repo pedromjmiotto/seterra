@@ -599,3 +599,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Versão 0.94.0: rodadas 161 a 170. Nos quizzes de tocar no mapa, o mapa usa a largura do app em tela larga.
 - Modo estudo: o mapa da região cabe na tela do computador, com espaço até os botões.
 - Quizzes de lagos, ilhas, penínsulas, golfos e cordilheiras: o mapa chega mais perto dos lugares pequenos.
+- Revisão de cidades: mostra o país e as notas de disputa, e as cidades de "regiões pequenas" voltam com o estado certo.

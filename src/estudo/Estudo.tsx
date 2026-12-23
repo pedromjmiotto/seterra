@@ -9,7 +9,7 @@ import { nomeEstado, type Item } from '../data/geo'
 import { nomeDoPais, nomesCapitais } from '../data/nomesPaises'
 import { nomeRegiao } from '../data/nomesRegioes'
 import CARTOES_JSON from '../data/cartoesPaises.json'
-import { nomeEstadoAmerica } from '../data/nomesEstadosAmerica'
+import { nomeEstadoAmerica, paisDoEstado } from '../data/nomesEstadosAmerica'
 
 const CARTOES = CARTOES_JSON as Record<string, { en: string; nativo: string; moedas: { codigo: string; simbolo: string }[] }>
 import { CONTINENTES_ESTUDO, SUBREGIOES_ESTUDO, type ItemEstudo, type SubEstudo } from '../data/study'
@@ -31,7 +31,7 @@ import { separarVencidos, fipsECidade } from '../game/revisao'
 import { desistir, concluido, iniciarDigitar, tentar, type EstadoDigitar } from '../game/typeMode'
 import { Perguntas } from '../perguntas/Perguntas'
 import { IDIOMA, TEXTOS, textoDe } from '../textos'
-import { campoDisputa } from '../components/NotasDisputa'
+import { campoDisputa, NotasDisputa } from '../components/NotasDisputa'
 
 type Etapa = 'identidades' | 'pistas' | 'curiosidades' | 'desafio'
 const ETAPAS: Etapa[] = ['identidades', 'pistas', 'curiosidades', 'desafio']
@@ -328,6 +328,7 @@ function RevisaoCidades({ ids, onFim }: { ids: string[]; onFim: () => void }) {
   const { fips, nome } = fipsECidade(atual)
   // Cidade dos EUA: id FIPS; da América: código do estado na Natural Earth.
   const estadoNome = nomeEstado(fips, IDIOMA) || nomeEstadoAmerica(fips, IDIOMA)
+  const pais = /^\d\d$/.test(fips) ? 'US' : paisDoEstado(fips)
   const e = estado ?? iniciarDigitar([{ id: fips, nome: estadoNome }], { [nomeEstado(fips, 'en') || nomeEstadoAmerica(fips, 'en')]: fips, ...APELIDOS_EUA })
   const acabou = concluido(e) || e.desistiu
 
@@ -355,6 +356,7 @@ function RevisaoCidades({ ids, onFim }: { ids: string[]; onFim: () => void }) {
       <VoltarTopo onClick={onFim} />
       <p>
         {i + 1}/{ids.length}
+        {pais && ` · ${nomeDoPais(pais, PAISES.find((p) => p.alpha2 === pais)?.nome ?? '')}`}
       </p>
       <h2>{TEXTOS.emQualEstadoFica(nome)}</h2>
       {!acabou && (
@@ -370,6 +372,7 @@ function RevisaoCidades({ ids, onFim }: { ids: string[]; onFim: () => void }) {
       {acabou && (
         <>
           <p>{concluido(e) ? TEXTOS.certo : `${TEXTOS.errado} ${TEXTOS.resposta(estadoNome)}`}</p>
+          {pais && <NotasDisputa paises={[pais]} />}
           <button ref={focar} type="button" onClick={() => proxima(concluido(e) && !errou)}>
             {TEXTOS.proxima}
           </button>

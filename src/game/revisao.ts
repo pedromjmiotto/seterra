@@ -2,7 +2,8 @@
 export function separarVencidos(ids: string[]): { paisesECapitais: string[]; cidades: string[] } {
   return {
     paisesECapitais: ids.filter((id) => !id.startsWith('cidade:')),
-    cidades: ids.filter((id) => id.startsWith('cidade:')),
+    // '-pequenas' (várias regiões juntas) não é um estado: registros antigos com esse código não têm resposta.
+    cidades: ids.filter((id) => id.startsWith('cidade:') && !id.split(':')[1].endsWith('-pequenas')),
   }
 }
 

@@ -9,6 +9,10 @@ describe('revisão', () => {
     })
   })
 
+  it('deixa de fora cidade guardada sem o estado de verdade', () => {
+    expect(separarVencidos(['cidade:PT-pequenas:Horta', 'cidade:PRT-1:Horta']).cidades).toEqual(['cidade:PRT-1:Horta'])
+  })
+
   it('lê o FIPS e o nome da cidade, mesmo com dois-pontos no nome', () => {
     expect(fipsECidade('cidade:48:Dallas: Norte')).toEqual({ fips: '48', nome: 'Dallas: Norte' })
   })
