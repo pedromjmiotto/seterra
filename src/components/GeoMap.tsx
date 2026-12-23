@@ -185,7 +185,8 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
       // meioX: onde os países se concentram (cada um pesa igual), para quando o quiz não cabe na largura da tela.
       faixaV = { span: Math.abs(y1 - y0), largura: qx1 - qx0, meioX: projecao(geoCentroid({ type: 'MultiPoint', coordinates: features.map((f) => geoCentroid(f)) }))![0] }
       // Centro horizontal: o meio dos países do quiz, para as duas pontas (oeste e leste) ficarem nas bordas.
-      foco = [(qx0 + qx1) / 2, projecao([lon, (faixa[0] + faixa[1]) / 2])![1]]
+      // Na vertical, o meio do desenho, e não a latitude média: a projeção achata perto do polo, e o sul da Europa abria embaixo da resposta.
+      foco = [(qx0 + qx1) / 2, (y0 + y1) / 2]
     }
     // Mapa que abre aproximado (continente) precisa de menos aumento: mede pela altura que aparece na tela.
     const escala = faixaV && Number.isFinite(faixaV.span) ? Math.min(1.4, faixaV.span / 600) : 1

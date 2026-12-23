@@ -1510,3 +1510,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/extras/Extras.tsx`, `src/index.css`.
 - **Verificação:** vi a lista em 1280, 768 e 360 px em português, sem nome cortado. Todas as etapas do `npm run check` passaram (361 testes).
 - **Commit:** "Mais quizzes em colunas no computador".
+
+### Rodada 169 — Sul da Europa visível ao abrir o mapa
+- **O que mudou:** os mapas de continente abrem um pouco mais para cima. Na Europa, Malta, Creta e o sul da Grécia aparecem acima da barra com o nome do país.
+- **Por quê:** o mapa era centrado na latitude média, mas a projeção achata o desenho perto do polo. O meio da latitude não é o meio do desenho, e tudo abria cerca de 46 px mais para baixo numa tela de computador.
+- **O que não mudou:** o tamanho do desenho e a abertura até o polo, que você pediu.
+- **Arquivos:** `src/components/GeoMap.tsx`.
+- **Verificação:** medi os seis mapas de "Mapas" em 1280 × 720, e nenhum abre com país escondido, fora territórios distantes, como a Guiana Francesa. Vi a Europa também em 360 × 780. Não conferi sub-regiões, estados e "Mais quizzes". Todas as etapas do `npm run check` passaram (361 testes).
+- **Commit:** "Mapa de continente centrado no desenho".
