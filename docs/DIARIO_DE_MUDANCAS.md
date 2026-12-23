@@ -1396,3 +1396,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/build-nomes-lugares.mjs`, `scripts/dados/build-lugares.mjs`, `src/data/nomesLugares.json`, `src/data/lugares.json`, `src/extras/nomesLugares.test.ts`.
 - **Verificação:** comparei os dados antes e depois: os outros idiomas não mudaram. Joguei uma rodada de rios em português e uma de lagos em espanhol, em 360 px. Todas as etapas do `npm run check` passaram (353 testes, um novo).
 - **Commit:** "Rios e lagos com nome completo em português e espanhol".
+
+### Rodada 156 — Quiz de lagos só com lagos conhecidos
+- **O que mudou:** o quiz passou de 147 para 89 lagos. Só entra o lago com artigo em 30 ou mais Wikipédias. Os outros 58 continuam desenhados como água no mapa.
+- **Por quê:** apareciam nomes que quase ninguém conhece ("Lago Yarroto Pervoye", "Lago Neyto", "Lago Scott") e lagunas com nome errado ("Lago Madre").
+- **Exceções:** o Lago Eyre fica, porque o código dele na fonte é só o da metade norte, com 2 artigos. A represa de Kakhovka sai, porque a barragem se rompeu em 2023 (conhecimento do modelo).
+- **Arquivos:** `scripts/dados/build-lugares.mjs`, `data/fontes/wikidata-fama-lagos.json`, `src/data/lugares.json`, `src/extras/Extras.tsx`, `src/extras/lugares.test.ts`.
+- **Verificação:** comparei os dados antes e depois: só entrou a marca de lago raro. Joguei uma rodada inteira em português, em 360 px. Todas as etapas do `npm run check` passaram (354 testes, um novo).
+- **Commit:** "Quiz de lagos só com lagos conhecidos".

@@ -443,3 +443,5 @@ data/fontes/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR de n
 - **Nomes brasileiros de mares, relevo e lagos (2026-12-22):** rótulos "pt-br" da Wikidata (CC0), em `data/fontes/wikidata-relevo.json`, no lugar do português de Portugal da Natural Earth, menos os 4 nomes listados em `MANTER` no `build-lugares.mjs`. A palavra "Lago" antes do nome, quando a fonte não a traz, é do app.
 
 - Nomes de rios e pontos turísticos em português: rótulo "pt-br" da Wikidata (CC0) quando existe, da consulta já salva em `data/fontes/wikidata-lote3/nomes-lugares.json`. As palavras "Rio", "Río" e "Lago" são acrescentadas pelos scripts `build-nomes-lugares.mjs` e `build-lugares.mjs` quando a fonte não as traz.
+
+- Fama dos lagos: número de Wikipédias com artigo de cada lago, da Wikidata (CC0), consultado em 2026-12-22 e salvo em `data/fontes/wikidata-fama-lagos.json`. Serve só para escolher quais viram pergunta (30 ou mais). Duas exceções vêm do conhecimento do modelo e ficam **para revisão**: o Lago Eyre entra, e a represa de Kakhovka, esvaziada em 2023, sai.

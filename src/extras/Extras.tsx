@@ -170,7 +170,7 @@ function caixasCruzam([a0, a1]: [[number, number], [number, number]], [b0, b1]: 
 
 // Lugares com forma no mapa: rios e relevo do projeto, e lagos, ilhas etc. do Natural Earth.
 // Fora: as duas ilhotas gregas de nome Strongyli, que ninguém distingue numa lista.
-const LUGARES = { rios: comNomes(RIOS), montanhas: FISICA.montanhas, desertos: FISICA.desertos, mares: FISICA.mares, ...LUGARES_NE, ilhasGregas: ILHAS_GREGAS.filter((x) => x.en !== 'Strongyli') } as unknown as Record<string, { id: string; pt: string; en: string; es: string; geometry: Item['geometry'] }[]>
+const LUGARES = { rios: comNomes(RIOS), montanhas: FISICA.montanhas, desertos: FISICA.desertos, mares: FISICA.mares, ...LUGARES_NE, ilhasGregas: ILHAS_GREGAS.filter((x) => x.en !== 'Strongyli') } as unknown as Record<string, { id: string; pt: string; en: string; es: string; raro?: true; geometry: Item['geometry'] }[]>
 
 // Jerusalém é disputada: um lugar de um dos dois nunca traz o outro como opção errada.
 const JERUSALEM = ['IL', 'PS']
@@ -206,7 +206,7 @@ function quemTemMais(lista: { a: string; n: number }[], minimo: number, texto: s
 export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[] {
   const T = TEXTOS.extras
   if (tipo in LUGARES) {
-    const itens = LUGARES[tipo].map((x) => ({ id: x.id, rotulo: textoDeItem(x), lugar: { type: 'Feature', id: x.id, properties: { name: textoDeItem(x) }, geometry: x.geometry } as unknown as Item })).map((x) => ({ ...x, centro: geoCentroid(x.lugar), caixa: geoBounds(x.lugar) }))
+    const itens = LUGARES[tipo].filter((x) => !x.raro).map((x) => ({ id: x.id, rotulo: textoDeItem(x), lugar: { type: 'Feature', id: x.id, properties: { name: textoDeItem(x) }, geometry: x.geometry } as unknown as Item })).map((x) => ({ ...x, centro: geoCentroid(x.lugar), caixa: geoBounds(x.lugar) }))
     // Lugar vizinho, contido no certo ou que o contém (Cordilheira Branca nos Andes) não entra como opção errada.
     // As ilhas gregas e do Caribe ficam perto umas das outras, mas não se sobrepõem: ali todas servem.
     const separadas = tipo === 'ilhasGregas' || tipo === 'ilhasCaribe'

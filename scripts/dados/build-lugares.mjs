@@ -115,6 +115,13 @@ for (const x of lugares) {
     if (nome && nome !== x.en) x[l === 'id' ? 'nomeId' : l] = nome
   }
 }
+// Lago que quase ninguém conhece não vira pergunta ("raro"), mas continua desenhado como água no mapa.
+// Medida: em quantas Wikipédias ele tem artigo (Wikidata, consulta salva; lago sem número ali conta como raro).
+const { wikipedias } = JSON.parse(readFileSync('data/fontes/wikidata-fama-lagos.json', 'utf8'))
+// O código do Eyre na fonte é só o da metade norte, quase sem artigos. A represa de Kakhovka esvaziou quando a barragem se rompeu, em 2023.
+const FAMOSOS = new Set(['Eyre North'])
+const EXTINTOS = new Set(['Kakhovka'])
+for (const x of saida.lagos) if (EXTINTOS.has(x.en) || (!FAMOSOS.has(x.en) && !(wikipedias[codigo(x)] >= 30))) x.raro = true
 writeFileSync('src/data/lugares.json', JSON.stringify(saida) + '\n')
 writeFileSync('src/data/fisica.json', JSON.stringify(fisica) + '\n')
 console.log(Object.entries(fisica).map(([k, v]) => `${k}:${v.length}`).join(' '))

@@ -19,6 +19,12 @@ describe('lugares do mapa (Natural Earth)', () => {
     expect(lagos).toEqual(expect.arrayContaining(['Vitória', 'Titicaca', 'Baikal', 'Chade']))
     expect(new Set(lagos).size).toBe(lagos.length)
   })
+  it('lago pouco conhecido fica no mapa, mas não vira pergunta', () => {
+    const raros = new Set(LUGARES.lagos.filter((x) => 'raro' in x).map((x) => x.id))
+    expect(LUGARES.lagos.length - raros.size).toBeGreaterThan(80)
+    expect(LUGARES.lagos.filter((x) => ['Baikal', 'Titicaca', 'Eyre North'].includes(x.en)).some((x) => raros.has(x.id))).toBe(false)
+    for (let i = 0; i < 20; i++) for (const p of montar('lagos', new Map())) for (const o of p.opcoes) expect(raros.has(o.id)).toBe(false)
+  })
 })
 
 import CAPITAIS from '../data/capitaisRegioes.json'
