@@ -2046,3 +2046,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/build-estados-america.mjs`, 39 arquivos de `src/data/estadosAmerica/`, `src/data/partesPaises.test.ts` e `DATA_SOURCES.md`.
 - **Verificação:** comparei as listas de antes e depois e li todos os nomes que saíram e entraram. Todas as etapas do `npm run check` passaram (413 testes). Não abri na tela.
 - **Commit:** "Museu, hotel e distrito fora dos quizzes de cidades".
+
+### Rodada 233 — Treinar só os erros nos quizzes de ordem
+- **O que mudou:** no fim de "Ordem por população" e "Ordem por área" aparece o botão "Treinar só os erros". Ele repete só os grupos de quatro países que saíram com erro, embaralhados.
+- **Por quê:** os quizzes de escolha já tinham esse botão, e estes dois só mostravam a lista de erros.
+- **O que ficou de fora:** os quizzes de tocar no mapa, como os membros da União Europeia. Ali o erro é um país que não pertence ao grupo, então não há pergunta para repetir.
+- **Arquivos:** `src/extras/Extras.tsx` e `src/telas.test.tsx`.
+- **Verificação:** o teste dos dois quizzes agora joga até o fim e abre o treino dos erros. Todas as etapas do `npm run check` passaram (413 testes). Vi "Ordem por população" na tela, em tamanho de celular.
+- **Commit:** "Treinar só os erros nos quizzes de ordem".

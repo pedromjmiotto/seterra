@@ -42,7 +42,7 @@ import { PAISES, type Pais } from '../data/paises'
 import { embaralhar, repetir } from '../game/perguntas'
 import { tocar } from '../game/som'
 import { IDIOMA, LOCALE_NUMEROS, TEXTOS, textoDe, textoDeItem } from '../textos'
-import { Erros, type Erro } from '../perguntas/Erros'
+import { Erros } from '../perguntas/Erros'
 import '../perguntas/Perguntas.css'
 import { entrega } from './entrega'
 import { GOVERNOS, governoDe } from './governo'
@@ -677,11 +677,12 @@ function Ordem({ valores, instrucao, unidade, minimo }: { valores: Map<string, n
   // Uma rodada só conta como acerto quando a ordem inteira sai sem erro.
   const [errou, setErrou] = useState(false)
   const [rodadas, setRodadas] = useState({ rodada: 1, acertos: 0 })
-  const [erros, setErros] = useState<Erro[]>([])
-  const grupo = grupos[Math.min(rodadas.rodada, RODADA) - 1]
-  const certa = [...grupo].sort((a, b) => valor(b.alpha2) - valor(a.alpha2))
+  const [erros, setErros] = useState<Pais[][]>([])
+  const grupo = grupos[Math.min(rodadas.rodada, grupos.length) - 1]
+  const emOrdem = (g: Pais[]) => [...g].sort((a, b) => valor(b.alpha2) - valor(a.alpha2))
+  const certa = emOrdem(grupo)
   const pronta = feitos.length === 4
-  const gabarito = certa.map((p) => `${nome(p.alpha2)}: ${valor(p.alpha2).toLocaleString(LOCALE_NUMEROS)}${unidade}`).join(' · ')
+  const gabarito = (g: Pais[]) => emOrdem(g).map((p) => `${nome(p.alpha2)}: ${valor(p.alpha2).toLocaleString(LOCALE_NUMEROS)}${unidade}`).join(' · ')
   const tocarPais = (a: string) => {
     if (pronta || feitos.includes(a)) return
     const acertou = a === certa[feitos.length].alpha2
@@ -690,25 +691,27 @@ function Ordem({ valores, instrucao, unidade, minimo }: { valores: Map<string, n
     if (!acertou) return setErrou(true)
     setFeitos([...feitos, a])
     if (feitos.length < 3) return
-    if (errou) setErros([...erros, { pergunta: '', resposta: gabarito }])
+    if (errou) setErros([...erros, grupo])
     else setRodadas({ ...rodadas, acertos: rodadas.acertos + 1 })
   }
   const abrir = (r: typeof rodadas) => { setFeitos([]); setErro(null); setErrou(false); setRodadas(r) }
-  if (rodadas.rodada > RODADA)
+  const jogar = (g: Pais[][]) => { setGrupos(g); abrir({ rodada: 1, acertos: 0 }); setErros([]) }
+  if (rodadas.rodada > grupos.length)
     return (
       <section className="perg">
         <h2 key="fim" ref={focar} tabIndex={-1}>{TEXTOS.fimDeJogo}</h2>
-        <p>{TEXTOS.resultadoPerguntas(rodadas.acertos, RODADA)}</p>
-        <button type="button" onClick={() => { setGrupos(sortear()); abrir({ rodada: 1, acertos: 0 }); setErros([]) }}>
-          {TEXTOS.jogarDeNovoPerguntas}
-        </button>
-        <Erros erros={erros} />
+        <p>{TEXTOS.resultadoPerguntas(rodadas.acertos, grupos.length)}</p>
+        <div className="lista-botoes">
+          {erros.length > 0 && <button type="button" onClick={() => jogar(embaralhar(erros).map((g) => embaralhar(g)))}>{TEXTOS.treinarErros}</button>}
+          <button type="button" onClick={() => jogar(sortear())}>{TEXTOS.jogarDeNovoPerguntas}</button>
+        </div>
+        <Erros erros={erros.map((g) => ({ pergunta: '', resposta: gabarito(g) }))} />
       </section>
     )
   return (
     <section className="perg">
       <div className="perg-barra">
-        <span>{rodadas.rodada}/{RODADA}</span>
+        <span>{rodadas.rodada}/{grupos.length}</span>
         <span>{TEXTOS.acertos}: {rodadas.acertos}</span>
       </div>
       <h2 key={rodadas.rodada} ref={focar} tabIndex={-1}>{instrucao}</h2>
@@ -724,7 +727,7 @@ function Ordem({ valores, instrucao, unidade, minimo }: { valores: Map<string, n
       {pronta && (
         <>
           <p className="perg-msg certo">{errou ? TEXTOS.certoSemPonto : TEXTOS.extras.ordemCerta}</p>
-          <p>{gabarito}</p>
+          <p>{gabarito(grupo)}</p>
           <button ref={focar} type="button" onClick={() => abrir({ ...rodadas, rodada: rodadas.rodada + 1 })}>{TEXTOS.proxima}</button>
           {/* Depois do botão: quatro países juntam muitas notas. */}
           <NotasDisputa paises={grupo.map((p) => p.alpha2)} />

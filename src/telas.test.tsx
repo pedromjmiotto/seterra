@@ -169,10 +169,11 @@ describe('telas', { timeout: 30_000 }, () => {
     expect(botao('Compartilhar')).toBeUndefined()
   })
 
-  it.each(['Ordem por população', 'Ordem por área'])('%s: joga até o fim sem repetir país', async (quiz) => {
+  it.each(['Ordem por população', 'Ordem por área'])('%s: joga até o fim sem repetir país e treina só os erros', async (quiz) => {
     await ativarComplexo()
     for (const t of ['Modo treino', 'Mais quizzes', quiz]) await tocar(t)
     const vistos: string[] = []
+    let errados = 0
     for (let r = 0; r < 10; r++) {
       const opcoes = () => [...tela.querySelectorAll<HTMLButtonElement>('.perg-opcoes button')]
       vistos.push(...opcoes().map((b) => b.textContent!))
@@ -181,10 +182,14 @@ describe('telas', { timeout: 30_000 }, () => {
         const livre = opcoes().filter((b) => !b.disabled)
         await act(async () => livre[i % livre.length].click())
       }
+      if (tela.textContent!.includes('Certo, mas não de primeira')) errados++
       await tocar('Próxima')
     }
     await ver('Fim de jogo')
     expect(new Set(vistos).size).toBe(40)
+    await tocar('Treinar só os erros')
+    expect(tela.querySelector('.perg-barra')!.textContent).toContain(`1/${errados}`)
+    for (const b of tela.querySelectorAll('.perg-opcoes button')) expect(vistos).toContain(b.textContent)
   })
 
   it('um erro numa tela mostra "Tentar de novo" em vez de deixar tudo em branco', async () => {
