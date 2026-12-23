@@ -1413,3 +1413,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Verificação:** medi que nenhum lago ou ilha desses quizzes se sobrepõe a outro. Joguei uma rodada de cada um dos três, em português, em 360 px. O teste novo falha no código antigo. Todas as etapas do `npm run check` passaram (355 testes).
 - **Notado para depois:** no quiz do Pacífico, o mapa de uma ilha isolada (Ua Pou) mostra só mar, sem nenhuma referência.
 - **Commit:** "Opções erradas dos lagos e ilhas vêm dos vizinhos".
+
+### Rodada 158 — Mapa do Pacífico com terra em volta
+- **O que mudou:** no quiz de ilhas do Pacífico, o mapa agora abre até aparecer terra conhecida, como Austrália, Ásia, Nova Zelândia ou América.
+- **Por quê:** o mapa ficava tão perto que, em ilhas isoladas, só se via mar e um círculo. Não havia como responder sem chutar.
+- **Correção da rodada 157:** no Pacífico, voltei a tirar das opções as ilhas a menos de uns 950 km da certa. No mapa aberto, elas ficam quase no mesmo ponto. Lagos e ilhas da Indonésia seguem com os vizinhos.
+- **Arquivos:** `src/extras/Extras.tsx`.
+- **Verificação:** medi que as 46 ilhas têm terra grande no mapa. Vi três delas na tela, em 360 px. Todas as etapas do `npm run check` passaram (355 testes); não há teste automático para a escala do mapa.
+- **Commit:** "Mapa do Pacífico com terra em volta".

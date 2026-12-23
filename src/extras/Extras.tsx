@@ -208,8 +208,8 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
   if (tipo in LUGARES) {
     const itens = LUGARES[tipo].filter((x) => !x.raro).map((x) => ({ id: x.id, rotulo: textoDeItem(x), lugar: { type: 'Feature', id: x.id, properties: { name: textoDeItem(x) }, geometry: x.geometry } as unknown as Item })).map((x) => ({ ...x, centro: geoCentroid(x.lugar), caixa: geoBounds(x.lugar) }))
     // Lugar vizinho, contido no certo ou que o contém (Cordilheira Branca nos Andes) não entra como opção errada.
-    // Ilhas e lagos ficam perto uns dos outros, mas não se sobrepõem: ali todos servem.
-    const separadas = tipo === 'lagos' || tipo.startsWith('ilhas')
+    // Ilhas e lagos ficam perto uns dos outros, mas não se sobrepõem: ali todos servem. No mapa aberto do Pacífico, ilhas coladas viram o mesmo ponto.
+    const separadas = tipo === 'lagos' || (tipo.startsWith('ilhas') && tipo !== 'ilhasPacifico')
     type Lugar = (typeof itens)[number]
     const perto = (a: Lugar, b: Lugar) => !separadas && (geoDistance(a.centro, b.centro) < 0.15 || caixasCruzam(a.caixa, b.caixa))
     // Erradas: três dos 12 mais próximos. Sorteadas do mundo inteiro, bastava descartar as de outro continente.
@@ -487,7 +487,8 @@ const Destaque = memo(function Destaque({ lugar, formas }: { lugar: Item; formas
   const [lon, lat] = geoCentroid(lugar)
   const projecao = geoEqualEarth().rotate([-lon, 0]).center([0, lat]).fitExtent([[60, 40], [240, 180]], lugar)
   // Lugar pequeno não pode ampliar até sumir a referência dos países.
-  projecao.scale(Math.min(projecao.scale(), 600)).translate([150, 110])
+  // No Pacífico, com 600 só se via mar: 140 abre até aparecer a Oceania, a Ásia ou a América.
+  projecao.scale(Math.min(projecao.scale(), String(lugar.id).startsWith('pac-') ? 140 : 600)).translate([150, 110])
   const caminho = geoPath(projecao)
   const [[x0, y0], [x1, y1]] = caminho.bounds(lugar)
   return (
