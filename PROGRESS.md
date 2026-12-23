@@ -657,3 +657,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Quiz de ilhas do Pacífico só com as 36 mais conhecidas, como Taiti, Guam e Ilha de Páscoa.
 - Quiz de penínsulas com a Ibérica, a Anatólia, a Jutlândia e a Bretanha, e sem o Cabo Chelyuskin.
 - Versão 0.100.0: reúne as rodadas 221 a 230, com os quizzes de rios, oceanos, ilhas, penínsulas e cordilheiras revistos.
+- A revisão de cidades termina com o placar, a lista do que foi errado e o botão "Treinar só os erros".

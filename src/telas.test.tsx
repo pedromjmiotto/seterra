@@ -315,6 +315,14 @@ describe('telas', { timeout: 30_000 }, () => {
     expect(registro(cidades[1]).caixa).toBeGreaterThan(registro(cidades[0]).caixa)
     await tocar('Próxima')
     await ver('Seattle')
+    await act(async () => botao('Desistir')!.click())
+    await tocar('Próxima')
+    // No fim: o placar e a cidade errada com o estado dela; o treino traz só as erradas.
+    await ver('Você acertou 1 de 3.')
+    expect([...tela.querySelectorAll('.perg-erros li')].map((x) => x.textContent)).toEqual([expect.stringMatching(/Los Angeles.*Califórnia/), expect.stringMatching(/Seattle.*Washington/)])
+    await tocar('Treinar só os erros')
+    await ver('1/2')
+    await ver('Los Angeles')
   })
 
   it('abre configurações, estatísticas e sobre', async () => {

@@ -2030,3 +2030,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/build-lugares.mjs`, `scripts/dados/build-nomes-simbolos.mjs`, `src/data/lugares.json`, `src/data/fisica.json`, `src/data/nomesSimbolos.json`, `src/extras/lugares.test.ts`, `DATA_SOURCES.md` e os arquivos de versão.
 - **Verificação:** li as listas de cordilheiras, desertos e mares que viram pergunta. Todas as etapas do `npm run check` passaram (412 testes). Não vi a mudança na tela.
 - **Commit:** "Cordilheiras e desertos só com o que é (0.100.0)".
+
+### Rodada 231 — Fim da revisão de cidades mostra os erros
+- **O que mudou:** a revisão de cidades agora termina com uma tela de resultado: quantas você acertou, quais errou com o estado certo ao lado, e o botão "Treinar só os erros".
+- **Por quê:** depois da última cidade, a revisão fechava sem dizer nada. Os outros quizzes já mostravam o placar e os erros.
+- **O que ficou de fora:** quem erra o primeiro palpite e acerta depois também entra na lista de erros, porque a resposta não vale ponto. O treino dos erros volta a registrar a resposta, como nos outros quizzes.
+- **Arquivos:** `src/estudo/Estudo.tsx` e `src/telas.test.tsx`.
+- **Verificação:** joguei três cidades desistindo de todas, na tela do celular simulado, e vi o placar, a lista e o treino. O teste cobre também uma rodada com um acerto. Todas as etapas do `npm run check` passaram (412 testes).
+- **Commit:** "Revisão de cidades mostra os erros no fim".

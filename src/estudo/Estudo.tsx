@@ -1,4 +1,5 @@
 import { focar } from '../components/focar'
+import { Erros, type Erro } from '../perguntas/Erros'
 import ILHAS from '../data/ilhasOceania.json'
 import { CabecalhoTela } from '../components/Cabecalho'
 import { VoltarTopo } from '../components/VoltarTopo'
@@ -326,12 +327,33 @@ function Desafio({ sub, onVoltar }: { sub: SubEstudo; onVoltar: () => void }) {
 // Revisão de cidades: "Em qual estado fica X?", digitado. Uma por vez.
 function RevisaoCidades({ ids: vencidas, onFim }: { ids: string[]; onFim: () => void }) {
   // A lista fica fixa: a cidade respondida deixa de estar vencida e mudaria a ordem no meio da revisão.
-  const [ids] = useState(vencidas)
+  const [ids, setIds] = useState(vencidas)
   const [i, setI] = useState(0)
   const [estado, setEstado] = useState<EstadoDigitar | null>(null)
   const [texto, setTexto] = useState('')
   const [mensagem, setMensagem] = useState('')
   const [errou, setErrou] = useState(false)
+  const [erros, setErros] = useState<(Erro & { id: string })[]>([])
+
+  if (i >= ids.length)
+    return (
+      <section className="perg">
+        <VoltarTopo onClick={onFim} />
+        <h2 ref={focar} tabIndex={-1}>{TEXTOS.fimDeJogo}</h2>
+        <p>{TEXTOS.resultadoPerguntas(ids.length - erros.length, ids.length)}</p>
+        {erros.length > 0 && (
+          <button type="button" onClick={() => {
+            setIds(erros.map((x) => x.id))
+            setErros([])
+            setI(0)
+          }}>
+            {TEXTOS.treinarErros}
+          </button>
+        )}
+        <Erros erros={erros} />
+      </section>
+    )
+
   const atual = ids[i]
   const { fips, nome } = fipsECidade(atual)
   // Cidade dos EUA: id FIPS; da América: código do estado na Natural Earth.
@@ -342,14 +364,15 @@ function RevisaoCidades({ ids: vencidas, onFim }: { ids: string[]; onFim: () => 
   const aceitos = [...donos.map((d) => [d.nome, d.id]), ...Object.entries({ ...aliasesSemTipo(donos), ...APELIDOS_EUA })].filter(([, id]) => donos.some((d) => d.id === id)).map(([n]) => [n, fips])
   const e = estado ?? iniciarDigitar([{ id: fips, nome: estadoNome }], Object.fromEntries(aceitos))
   const acabou = concluido(e) || e.desistiu
+  const resposta = donos.map((d) => d.nome).join(' · ')
 
   function proxima() {
     setEstado(null)
     setTexto('')
     setMensagem('')
     setErrou(false)
-    if (i + 1 >= ids.length) onFim()
-    else setI(i + 1)
+    if (errou || e.desistiu) setErros([...erros, { id: atual, pergunta: TEXTOS.emQualEstadoFica(nome), resposta }])
+    setI(i + 1)
   }
 
   function enviar(ev: FormEvent) {
@@ -387,7 +410,7 @@ function RevisaoCidades({ ids: vencidas, onFim }: { ids: string[]; onFim: () => 
       {!acabou && mensagem && <p className="perg-msg">{mensagem}</p>}
       {acabou && (
         <>
-          <p className={`perg-msg ${concluido(e) ? 'certo' : 'errado'}`}>{concluido(e) ? `✓ ${errou ? TEXTOS.certoSemPonto : TEXTOS.certo}` : `✗ ${TEXTOS.errado} ${TEXTOS.resposta(donos.map((d) => d.nome).join(' · '))}`}</p>
+          <p className={`perg-msg ${concluido(e) ? 'certo' : 'errado'}`}>{concluido(e) ? `✓ ${errou ? TEXTOS.certoSemPonto : TEXTOS.certo}` : `✗ ${TEXTOS.errado} ${TEXTOS.resposta(resposta)}`}</p>
           {pais && <NotasDisputa paises={[pais]} />}
           <button ref={focar} type="button" onClick={proxima}>
             {TEXTOS.proxima}
