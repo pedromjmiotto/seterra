@@ -2166,3 +2166,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/GeoMap.tsx`, `src/components/mapaGeometria.ts` e `src/components/mapaGeometria.test.ts`.
 - **Verificação:** com o processador 6 vezes mais lento, antes e depois: mundo 2,8 → 1,7 s; Europa 2,3 → 1,2 s; Ásia 1,9 → 1,0 s; Espanha 2,2 → 1,4 s; Domínio Europa 2,4 → 1,4 s. O enquadramento dos mapas saiu igual ao de antes, e vi cinco mapas em tamanho de celular. Não testei num celular de verdade. Todas as etapas do `npm run check` passaram (420 testes).
 - **Commit:** "Mapas abrem mais rápido no celular".
+
+### Rodada 248 — Modo estudo e Mais quizzes abrem sem espera
+- **O que mudou:** enquanto a pessoa está na tela inicial, o app já prepara o mapa dos países e as telas pesadas, uma por vez. Antes ele baixava só uma parte e deixava o resto para a hora do toque.
+- **Por quê:** num celular lento simulado, o Modo estudo levava 2 segundos para aparecer, e o Mais quizzes, 1,1 segundo.
+- **O que ficou de fora:** quizzes com mapa, como Lagos, ainda levam cerca de 1,4 segundo, e o Desafio diário, cerca de 1 segundo. A preparação ocupa o celular por até 0,3 segundo, uma vez, logo depois de abrir o app.
+- **Arquivos:** `src/App.tsx`.
+- **Verificação:** com o processador 6 vezes mais lento, antes e depois: Modo estudo 2,0 → 0,35 s; Mais quizzes 1,1 → 0,4 s. Tocando só 1,5 segundo depois de abrir o app, o Modo estudo leva 0,6 s. Não testei num celular de verdade. Todas as etapas do `npm run check` passaram (420 testes).
+- **Commit:** "Modo estudo e Mais quizzes abrem sem espera".

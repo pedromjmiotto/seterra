@@ -220,13 +220,27 @@ function Jogo() {
     }
   }, [tela, dados, idioma, config.vista])
 
-  // Com o app parado, já traz o mapa do mundo e o modo domínio, para o primeiro quiz abrir sem espera.
+  // Com o app parado, já prepara os países e traz as telas pesadas, para abrirem sem espera. Uma etapa por folga, para não travar o toque.
   useEffect(() => {
-    const trazer = () => void Promise.all([import('world-atlas/countries-50m.json'), import('./dominio/DominioAmerica')]).catch(() => {})
     if (!window.requestIdleCallback) return
-    const id = window.requestIdleCallback(trazer, { timeout: 4000 })
-    return () => window.cancelIdleCallback(id)
-  }, [])
+    let id = 0
+    const etapas = [
+      () => import('world-atlas/countries-50m.json'),
+      () => CARGA.paises(idioma, config.vista).then((v) => id && setDados((d) => (d.paises ? d : { ...d, paises: v }))),
+      () => import('./estudo/Estudo'),
+      () => import('./extras/Extras'),
+      () => import('./dominio/DominioAmerica'),
+    ]
+    const proxima = () => {
+      const etapa = etapas.shift()
+      if (etapa) id = window.requestIdleCallback(() => void etapa().catch(() => {}).then(() => id && proxima()), { timeout: 4000 })
+    }
+    proxima()
+    return () => {
+      window.cancelIdleCallback(id)
+      id = 0
+    }
+  }, [idioma, config.vista])
 
   // Recarregar é o que refaz um import que falhou (o navegador guarda a falha).
   if (erro)
