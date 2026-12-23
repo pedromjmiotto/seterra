@@ -24,6 +24,13 @@ describe('lugares do mapa (Natural Earth)', () => {
     const achou = () => montar('lagos', new Map()).some((p) => ['Lago Alberto', 'Lago Vitória'].every((n) => p.opcoes.some((o) => o.rotulo === n)) && p.opcoes.find((o) => o.id === p.certo)?.rotulo === 'Lago Alberto')
     expect(Array.from({ length: 400 }).some(achou)).toBe(true)
   }, 30000)
+  it('cordilheiras, penínsulas e ilhas do Pacífico ficam só com as conhecidas', () => {
+    const nomes = (g: 'cordilheiras' | 'penisulas' | 'ilhasPacifico') => LUGARES[g].filter((x) => !('raro' in x)).map((x) => x.en)
+    expect(nomes('cordilheiras')).toEqual(expect.arrayContaining(['Apennines', 'Serra da Mantiqueira', 'Aravalli Range']))
+    expect(nomes('cordilheiras')).not.toContain('Yam-Alin Range')
+    expect(nomes('penisulas').length).toBeGreaterThan(30)
+    expect(nomes('ilhasPacifico').length).toBeGreaterThan(20)
+  })
   it('lago pouco conhecido fica no mapa, mas não vira pergunta', () => {
     const raros = new Set(LUGARES.lagos.filter((x) => 'raro' in x).map((x) => x.id))
     expect(LUGARES.lagos.length - raros.size).toBeGreaterThan(80)

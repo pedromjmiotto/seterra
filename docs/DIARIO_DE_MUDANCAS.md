@@ -1421,3 +1421,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/extras/Extras.tsx`.
 - **Verificação:** medi que as 46 ilhas têm terra grande no mapa. Vi três delas na tela, em 360 px. Todas as etapas do `npm run check` passaram (355 testes); não há teste automático para a escala do mapa.
 - **Commit:** "Mapa do Pacífico com terra em volta".
+
+### Rodada 159 — Cordilheiras, penínsulas e ilhas do Pacífico só com lugares conhecidos
+- **O que mudou:** a medida dos lagos (artigo em 30 ou mais Wikipédias) passou a valer aqui também. Cordilheiras: de 222 para 115. Penínsulas: de 68 para 35. Ilhas do Pacífico: de 46 para 28. O título "Cordilheiras (todas)" virou "Cordilheiras" nos 19 idiomas.
+- **Nomes corrigidos:** os Apeninos usavam, fora do português, o nome só do trecho da Ligúria. Em inglês, foram corrigidas as Montanhas Grampian, a Serra do Espinhaço, a Serra da Mantiqueira e as Montanhas de Hoggar.
+- **Por quê:** apareciam nomes que quase ninguém conhece ("Cordilheira Yam-Alin'", "Península de Taygonos").
+- **Exceções:** 13 lugares conhecidos ficam mesmo sem o número, porque a fonte os liga ao código errado ou a nenhum. A escolha é minha e fica para revisão.
+- **Arquivos:** `scripts/dados/build-lugares.mjs`, `data/fontes/wikidata-fama.json` (antes `wikidata-fama-lagos.json`), `data/fontes/wikidata-relevo.json`, `src/data/lugares.json`, `src/data/fisica.json`, `src/extras/lugares.test.ts`, `src/i18n/*.ts`.
+- **Verificação:** joguei uma rodada de penínsulas e uma de cordilheiras em português, em 360 px. Todas as etapas do `npm run check` passaram (356 testes). Depois mudei só o título e repeti lint, testes e build; o título novo não foi visto na tela.
+- **Commit:** "Cordilheiras, penínsulas e ilhas do Pacífico só com lugares conhecidos".

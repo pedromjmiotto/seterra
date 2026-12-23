@@ -100,8 +100,16 @@ const REPETIDO = new Set(['Mediterranean Sea uz'])
 // O português da Natural Earth é o de Portugal ("Mar das Caraíbas"): vale o rótulo brasileiro, quando a Wikidata tem.
 // Fora: nomes menos conhecidos no Brasil que o atual, e "Crimeia" e "Altai", que perdem a palavra que diz o que o lugar é.
 const MANTER = new Set(['Nicaragua', 'Tarawa', 'Crimean Peninsula', 'Altai Mountains'])
+// Nome inglês trocado na fonte ("Cruach nam Miseag" para as Grampian): vale o campo NAME dela.
+const INGLES = { 'Cruach nam Miseag': 'Grampian Mountains', 'Serra do Espinho': 'Serra do Espinhaço', 'Serra da Mantiquiera': 'Serra da Mantiqueira', Ahag: 'Ahaggar Mountains' }
 for (const x of lugares) {
   const p = propriedades.get(x.id)
+  if (INGLES[x.en]) x.en = INGLES[x.en]
+  // Os Apeninos inteiros vêm com o código e os nomes só do trecho da Ligúria: valem os da cadeia toda.
+  if (codigo(x) === 'Q377264') {
+    for (const l of ['pt', 'en', 'es', ...IDIOMAS]) if (nomeWikidata(rotulos.Q1285, l)) x[l === 'id' ? 'nomeId' : l] = lim(nomeWikidata(rotulos.Q1285, l))
+    continue
+  }
   const brasileiro = rotulos[codigo(x)]?.['pt-br']
   if (brasileiro && !MANTER.has(x.en)) x.pt = lim(brasileiro)
   // "dos Bosques" e "Eduardo" sozinhos não dizem que é um lago. O Syvash é uma laguna.
@@ -115,13 +123,13 @@ for (const x of lugares) {
     if (nome && nome !== x.en) x[l === 'id' ? 'nomeId' : l] = nome
   }
 }
-// Lago que quase ninguém conhece não vira pergunta ("raro"), mas continua desenhado como água no mapa.
-// Medida: em quantas Wikipédias ele tem artigo (Wikidata, consulta salva; lago sem número ali conta como raro).
-const { wikipedias } = JSON.parse(readFileSync('data/fontes/wikidata-fama-lagos.json', 'utf8'))
-// O código do Eyre na fonte é só o da metade norte, quase sem artigos. A represa de Kakhovka esvaziou quando a barragem se rompeu, em 2023.
-const FAMOSOS = new Set(['Eyre North'])
+// Lago, cordilheira, península ou ilha do Pacífico que quase ninguém conhece não vira pergunta ("raro"); o lago continua desenhado como água no mapa.
+// Medida: em quantas Wikipédias ele tem artigo (Wikidata, consulta salva; lugar sem número ali conta como raro).
+const { wikipedias } = JSON.parse(readFileSync('data/fontes/wikidata-fama.json', 'utf8'))
+// Conhecidos que a fonte liga ao código errado ou a nenhum (o do Eyre é só o da metade norte). A represa de Kakhovka esvaziou quando a barragem se rompeu, em 2023.
+const FAMOSOS = new Set(['Eyre North', 'Aravalli Range', 'Mount Lebanon Range', 'Tatra Mountains', 'Grampian Mountains', 'Serra do Espinhaço', 'Pakaraima Mountains', 'Serra Geral', 'Serra da Mantiqueira', 'Ahaggar Mountains', 'Apennines', 'Siwalik Hills', 'Guajira Peninsula', 'Arnhem Land'])
 const EXTINTOS = new Set(['Kakhovka'])
-for (const x of saida.lagos) if (EXTINTOS.has(x.en) || (!FAMOSOS.has(x.en) && !(wikipedias[codigo(x)] >= 30))) x.raro = true
+for (const x of [saida.lagos, saida.cordilheiras, saida.penisulas, saida.ilhasPacifico].flat()) if (EXTINTOS.has(x.en) || (!FAMOSOS.has(x.en) && !(wikipedias[codigo(x)] >= 30))) x.raro = true
 writeFileSync('src/data/lugares.json', JSON.stringify(saida) + '\n')
 writeFileSync('src/data/fisica.json', JSON.stringify(fisica) + '\n')
 console.log(Object.entries(fisica).map(([k, v]) => `${k}:${v.length}`).join(' '))

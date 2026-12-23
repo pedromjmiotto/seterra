@@ -585,3 +585,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Quiz de lagos com 89 lagos conhecidos (artigo em 30 ou mais Wikipédias); os outros só aparecem como água no mapa.
 - Quizzes de lagos, ilhas do Pacífico e da Indonésia usam os vizinhos mais próximos como opções erradas.
 - Quiz de ilhas do Pacífico com mapa aberto, que sempre mostra um continente ou terra grande como referência.
+- Quizzes de cordilheiras (115), penínsulas (35) e ilhas do Pacífico (28) só com lugares conhecidos; nomes dos Apeninos e de outras quatro cadeias corrigidos.
