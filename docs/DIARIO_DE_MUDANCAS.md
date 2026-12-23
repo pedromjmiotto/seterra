@@ -2323,3 +2323,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/mapaGeometria.ts` e `src/components/mapaGeometria.test.ts`.
 - **Verificação:** fotos da América Central nos dois modos, da Ásia do Sul no modo digitar e dos dois quizzes das Américas, em tela de 360x740. O teste da regra ganhou esse caso. Todas as etapas do `npm run check` passaram.
 - **Commit:** "Modo digitar volta a abrir no lugar certo".
+
+### Rodada 267 — Celular deitado: a barra do topo não cobre mais o norte do mapa
+- **O que mudou:** com o celular deitado, nos quizzes de clicar, o mapa abre logo abaixo da barra do topo. Antes, a barra cobria o norte de vários países, como a Galícia e o País Basco, na Espanha, e o extremo norte do Chile.
+- **Por quê:** todo o quiz tem de aparecer ao abrir. Deitado, o mapa usa toda a altura da tela, e a barra ficava por cima dele. O modo digitar já fazia certo.
+- **O que ficou de fora:** com o celular em pé nada muda. Deitado, os mapas ficam um pouco menores, porque a altura livre é pouca.
+- **Arquivos:** `src/game/JogoTela.css`.
+- **Verificação:** fotos de oito mapas em 740x340 e de dois em 1280x720 (computador, que segue a mesma regra). Todas as etapas do `npm run check` passaram.
+- **Commit:** "Celular deitado: a barra do topo não cobre o norte do mapa".

@@ -182,6 +182,14 @@
   height: calc(100% - 84px);
 }
 
+/* Tela deitada: o mapa usa toda a altura, e a barra do topo cobria o norte (Galícia, na Espanha). */
+@media (orientation: landscape) {
+  .jogo-tela > .clicar .geomap.tela-cheia .geomap-svg {
+    margin-top: 44px;
+    height: calc(100% - 128px);
+  }
+}
+
 /* Botões de zoom acima da resposta: nome comprido ocupa a largura toda e ficava por cima deles. */
 .jogo-tela > .clicar .geomap-zoom {
   bottom: 92px;
