@@ -30,6 +30,11 @@ describe('variantes de cidade', () => {
     expect(indice.get(normalizar('Ft. Worth'))).toBe('b')
     expect(variantesCidade('Santa Fe')).toEqual(['Santa Fe'])
   })
+  it('aceita cada forma do nome composto, menos a que serve para duas cidades', () => {
+    const itens = [{ id: 'a', nome: 'Donostia / San Sebastián' }, { id: 'b', nome: 'Frankfurt (Oder)' }, { id: 'c', nome: 'Auplaas (Ha Makhaola)' }, { id: 'd', nome: 'Auplaas (Ha Nkuebe)' }, { id: 'e', nome: 'Misato, Saitama' }, { id: 'f', nome: 'Vitoria (Norte)' }, { id: 'g', nome: 'Gasteiz', outros: ['Vitoria'] }, { id: 'h', nome: 'COOPA/DF' }]
+    const indice = indiceNomes(itens, aliasesCidades(itens))
+    expect(['donostia', 'san sebastian', 'frankfurt', 'auplaas', 'misato', 'vitoria', 'df', 'coopa'].map((n) => indice.get(n))).toEqual(['a', 'a', 'b', undefined, 'e', 'g', undefined, 'h'])
+  })
 })
 
 describe('aliasesSemTipo', () => {

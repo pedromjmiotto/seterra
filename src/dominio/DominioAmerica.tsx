@@ -504,7 +504,7 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
           pontos={pontos}
           contorno={contorno}
           contexto={vizinhos}
-          aliases={{ ...aliasesCidades(pontos), ...Object.fromEntries(cidades.flatMap((c) => [[c.nome, c.nome], ...(c.a ? [[c.a, c.nome]] : [])])) }}
+          aliases={aliasesCidades(pontos.map((p, i) => ({ ...p, outros: [cidades[i].nome, ...(cidades[i].a ? [cidades[i].a!] : [])] })))}
           aoItem={aoCidade}
           onFim={aoFim}
         />

@@ -1865,3 +1865,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/build-estados-america.mjs`, `src/data/estadosAmerica/*.json`, `src/data/partesPaises.json`, `src/data/estadosAmerica.test.ts` e `DATA_SOURCES.md`.
 - **Verificação:** comparei os dados antes e depois: nenhum estado sumiu, nenhum contorno mudou e os grupos onde o progresso é salvo são os mesmos. A Crimeia e Sevastopol continuam na Ucrânia. Um teste novo barra os nomes estragados e os distritos numerados. Todas as etapas do `npm run check` passaram (393 testes). Não abri os quizzes no navegador.
 - **Commit:** "Quizzes de cidades sem bairros nem nomes estragados".
+
+### Rodada 212 — Cidades de nome duplo no modo digitar
+- **O que mudou:** no modo digitar, cidade de nome composto aceita cada forma: "Biel" ou "Bienne", "Donostia" ou "San Sebastián", "Frankfurt" para "Frankfurt (Oder)". São 217 formas novas.
+- **Por quê:** antes era preciso escrever o nome inteiro, com as duas formas ou com a nota entre parênteses.
+- **Erro corrigido:** o quiz das regiões pequenas de São Cristóvão e Névis travava no modo digitar com todas as cidades. "Bayford's" existe em duas regiões, escrito com apóstrofos diferentes. Agora cada um leva o nome da região ao lado.
+- **O que não vale:** forma que serve para duas cidades do mesmo quiz, igual ao nome de outra cidade ou com menos de 3 letras. O nome antes da nota vale só em cidades; "Bósnia" para o país continua esperando a decisão do usuário.
+- **Arquivos:** `src/game/dominio.ts`, `src/game/pequenas.ts`, `src/dominio/DominioAmerica.tsx` e os testes `src/game/dominio.test.ts` e `src/data/estadosAmerica.test.ts`.
+- **Verificação:** um teste novo abre as listas completas de cidades no modo digitar, menos as dos EUA, e confere se cada nome é aceito; ele falhava antes da correção. Em Berna, na Suíça, digitei "Bienne" e o jogo aceitou. Todas as etapas do `npm run check` passaram (395 testes).
+- **Commit:** "Digitar aceita cada forma do nome da cidade".

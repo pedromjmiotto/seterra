@@ -1,4 +1,4 @@
-import { normalizar } from './normalizar'
+import { normalizar, variantes } from './normalizar'
 import { salvar } from './salvar'
 import { IDIOMA } from '../textos'
 import PARTES from '../data/partesPaises.json'
@@ -100,9 +100,18 @@ export function variantesCidade(nome: string): string[] {
   return [...variantes]
 }
 
-export function aliasesCidades(itens: { id: string; nome: string }[]): Record<string, string> {
+// Cada forma de um nome composto: "Biel/Bienne" vale "Biel" e "Bienne"; "Frankfurt (Oder)" vale "Frankfurt"; "Misato, Saitama" vale "Misato".
+const formas = (nome: string) => nome.replace(/ *[([].*/, '').split('/').map((f) => f.replace(/,.*/, '').trim())
+
+// 'outros': grafias que também valem, como a sem acento.
+export function aliasesCidades(itens: { id: string; nome: string; outros?: string[] }[]): Record<string, string> {
   const r: Record<string, string> = {}
-  for (const i of itens) for (const v of variantesCidade(i.nome)) r[v] = i.id
+  for (const i of itens) for (const v of [...variantesCidade(i.nome), ...(i.outros ?? [])]) r[v] = i.id
+  const usados = new Set(Object.keys(r).flatMap(variantes))
+  const donos = new Map<string, Set<string>>()
+  for (const i of itens) for (const f of formas(i.nome)) donos.set(normalizar(f), (donos.get(normalizar(f)) ?? new Set()).add(i.id))
+  // Forma curta demais ("DF"), igual ao nome de outra cidade ou com dois donos não vale.
+  for (const [f, ids] of donos) if (f.length > 2 && ids.size === 1 && !usados.has(f)) r[f] = [...ids][0]
   return r
 }
 

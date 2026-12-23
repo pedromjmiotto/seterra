@@ -638,3 +638,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Nomes de estados e capitais sem letra russa escondida (não dava para digitar) e sem o país colado, em todos os idiomas.
 - Versão 0.98.0 (versionCode 127). Nomes de estados e capitais com inicial maiúscula e sem preposição solta em todos os idiomas.
 - Quizzes de cidades dos estados sem bairros e distritos no meio das cidades, e sem nomes estragados na fonte.
+- Modo digitar das cidades aceita cada forma do nome composto ("Biel" ou "Bienne") e não trava mais nas regiões pequenas de São Cristóvão e Névis.

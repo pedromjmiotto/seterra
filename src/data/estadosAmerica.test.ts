@@ -3,11 +3,12 @@ import { describe, expect, it } from 'vitest'
 import CAPITAIS from './capitaisEstados.json'
 import paises from './estadosAmericaPaises.json'
 import { nomeEstadoAmerica } from './nomesEstadosAmerica'
-import { aliasesSemTipo, semRepetidos } from '../game/dominio'
+import { aliasesCidades, aliasesSemTipo, semRepetidos } from '../game/dominio'
+import { juntarPequenas } from '../game/pequenas'
 import { iniciarDigitar, normalizar, tentar } from '../game/typeMode'
 import { IDIOMAS, porIdioma } from '../i18n/idiomas'
 
-type Arquivo = { estados: { id: string; nome: string; cidades: { nome: string }[] }[] }
+type Arquivo = { estados: { id: string; nome: string; cidades: { nome: string; a?: string; pop: number }[] }[] }
 const arquivos = import.meta.glob<Arquivo>('./estadosAmerica/*.json', { eager: true, import: 'default' })
 const dados = { paises: Object.fromEntries(Object.entries(paises).map(([a, nome]) => [a, { nome, estados: arquivos[`./estadosAmerica/${a}.json`].estados }])) }
 const estados = Object.values(dados.paises).flatMap((p) => p.estados)
@@ -15,6 +16,14 @@ const estados = Object.values(dados.paises).flatMap((p) => p.estados)
 describe('estados da América', () => {
   it('não repete nome de cidade dentro do estado', () => {
     for (const e of estados) expect(new Set(e.cidades.map((c) => c.nome)).size, e.nome).toBe(e.cidades.length)
+  })
+  it('todo quiz de cidades abre no modo digitar e aceita o nome de cada uma', () => {
+    for (const p of Object.values(dados.paises))
+      for (const cidades of [...p.estados.map((e) => e.cidades), juntarPequenas(p.estados)?.cidades ?? []]) {
+        const itens = cidades.map((c) => ({ id: c.nome, nome: c.nome, outros: c.a ? [c.a] : [] }))
+        const jogo = iniciarDigitar(itens, aliasesCidades(itens))
+        for (const i of itens) expect(tentar(jogo, i.nome).id, i.nome).toBe(i.id)
+      }
   })
   it('cidade não tem símbolo solto no nome nem é distrito numerado de Zurique, Paris, Lyon ou Marselha', () => {
     const ruins = estados.flatMap((e) => e.cidades.map((c) => c.nome)).filter((n) => /[?#*;]|^[^\p{L}]*$|^Zürich \(|^(Paris|Lyon|Marseille) \d\d/u.test(n))
