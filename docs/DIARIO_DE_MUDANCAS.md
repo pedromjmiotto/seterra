@@ -1821,3 +1821,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/config.ts`, `src/game/usuarios.ts`, `src/game/dominio.ts` e os testes, com `src/config.test.ts` novo.
 - **Verificação:** três testes novos, que falham sem a correção. Todas as etapas do `npm run check` passaram (389 testes).
 - **Commit:** "Ignora dados estragados no histórico, no domínio e nos ajustes".
+
+### Rodada 207 — Nomes de lugares em maiúsculas ou trocados
+- **O que mudou:** 116 nomes de cordilheiras, desertos, penínsulas e ilhas foram corrigidos em espanhol, alemão, polonês, húngaro e indonésio: "MONTES ELBURZ" virou "Montes Elburz". Em espanhol, dois estavam errados: o Planalto das Guianas aparecia como "Guinea", e o Deserto de Chihuahua, como "Desierto de monterrey". "Transjordânia" saiu dos quizzes de nomes antigos, porque entrega "Jordânia".
+- **Por quê:** uma varredura de 64 mil perguntas, nos 19 idiomas, mostrou esses defeitos. Os nomes já vinham assim da fonte.
+- **O que ficou de fora:** alguns nomes continuam em inglês ou francês dentro de outro idioma ("Chaîne Annamitique" em húngaro), porque a fonte não traz outro. Em "Países que deixaram de existir", a resposta certa é a mais longa em 68% das perguntas; não mexi. Os quizzes que usam o mapa não entraram na varredura.
+- **Arquivos:** `scripts/dados/build-lugares.mjs`, `build-lote3-memoria.mjs` e `build-nomes-vias.mjs`; `src/data/fisica.json`, `lugares.json`, `lote3Memoria.json` e `nomesVias.json`; `data/fontes/wikidata-relevo.json`; `src/extras/rodadas.test.ts`.
+- **Verificação:** li as 116 trocas uma a uma e conferi que nada mais mudou nos dados. Um teste novo barra nome em maiúsculas. A varredura não achou opções iguais. Todas as etapas do `npm run check` passaram (390 testes).
+- **Commit:** "Corrige nomes de lugares em maiúsculas ou trocados".

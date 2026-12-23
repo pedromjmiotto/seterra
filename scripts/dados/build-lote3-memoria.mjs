@@ -57,7 +57,7 @@ const M = {
     { iso: 'BF', valor: 'Alto Volta' }, { iso: 'CD', valor: 'Zaire' }, { iso: 'BJ', valor: 'Daomé' }, { iso: 'LS', valor: 'Basutolândia' },
     { iso: 'BW', valor: 'Bechuanalândia' }, { iso: 'MW', valor: 'Niassalândia' }, { iso: 'VU', valor: 'Novas Hébridas' }, { iso: 'ML', valor: 'Sudão Francês' },
     { iso: 'CF', valor: 'Ubangui-Chari' }, { iso: 'BZ', valor: 'Honduras Britânicas' }, { iso: 'ID', valor: 'Índias Orientais Holandesas' }, { iso: 'BD', valor: 'Paquistão Oriental' },
-    { iso: 'NA', valor: 'Sudoeste Africano' }, { iso: 'JO', valor: 'Transjordânia' }, { iso: 'AE', valor: 'Estados da Trégua' }, { iso: 'KI', valor: 'Ilhas Gilbert' },
+    { iso: 'NA', valor: 'Sudoeste Africano' }, { iso: 'AE', valor: 'Estados da Trégua' }, { iso: 'KI', valor: 'Ilhas Gilbert' },
   ],
   // origem: código de país atual ou nome de país extinto.
   fronteirasMudaram: [

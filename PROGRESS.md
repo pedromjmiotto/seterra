@@ -633,3 +633,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Modo digitar aceita o estado sem o tipo ("Adana" para "Adana ili") em todos os idiomas, não só em português, inglês e espanhol.
 - Quiz novo "Densidade de população" em "Mais quizzes", nos 19 idiomas.
 - Histórico de resultados, progresso do domínio e ajustes ignoram dados salvos estragados, sem perder o que está certo.
+- Nomes de cordilheiras, desertos e penínsulas não aparecem mais em maiúsculas em espanhol, alemão, polonês, húngaro e indonésio.

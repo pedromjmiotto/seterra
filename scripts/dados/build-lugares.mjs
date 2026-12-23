@@ -87,7 +87,7 @@ const codigo = (x) => { const p = propriedades.get(x.id); return p.WIKIDATAID ||
 const lugares = [...Object.values(saida), ...Object.values(fisica)].flat()
 const faltam = [...new Set(lugares.map(codigo))].filter((q) => q && !(q in rotulos))
 for (let i = 0; i < faltam.length; i += 50) {
-  const url = `https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&props=labels&languages=${['mul', 'en', 'pt-br', ...IDIOMAS].join('|')}&ids=${faltam.slice(i, i + 50).join('|')}`
+  const url = `https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&props=labels&languages=${['mul', 'en', 'pt-br', 'es', ...IDIOMAS].join('|')}&ids=${faltam.slice(i, i + 50).join('|')}`
   const r = await fetch(url, { headers: { 'User-Agent': 'quiz-build-script/1.0 (offline data generation)' } })
   if (!r.ok) throw new Error('Wikidata: ' + r.status)
   // Item juntado a outro responde pelo código novo: a ordem da resposta não serve, mas `redirects` diz o antigo.
@@ -102,6 +102,10 @@ const REPETIDO = new Set(['Mediterranean Sea uz'])
 const MANTER = new Set(['Nicaragua', 'Tarawa', 'Crimean Peninsula', 'Altai Mountains'])
 // Nome inglês trocado na fonte ("Cruach nam Miseag" para as Grampian): vale o campo NAME dela.
 const INGLES = { 'Cruach nam Miseag': 'Grampian Mountains', 'Serra do Espinho': 'Serra do Espinhaço', 'Serra da Mantiquiera': 'Serra da Mantiqueira', Ahag: 'Ahaggar Mountains' }
+// A fonte traz alguns nomes em maiúsculas ("MONTES ELBURZ"): vale o rótulo da Wikidata; sem ele, o mesmo nome com as letras certas.
+const GRITADO = /(?!VIII)\p{Lu}{4}/u
+const MINUSCULAS = new Set(['de', 'del', 'd', 'górski', 'hegység', 'sivatag', 'félsziget', 'föld'])
+const semGritar = (n) => n.replace('CORD.', 'CORDILLERA').toLowerCase().replace(/\p{L}+/gu, (t, i) => (i > 0 && MINUSCULAS.has(t) ? t : t[0].toUpperCase() + t.slice(1)))
 for (const x of lugares) {
   const p = propriedades.get(x.id)
   if (INGLES[x.en]) x.en = INGLES[x.en]
@@ -109,6 +113,14 @@ for (const x of lugares) {
   if (codigo(x) === 'Q377264') {
     for (const l of ['pt', 'en', 'es', ...IDIOMAS]) if (nomeWikidata(rotulos.Q1285, l)) x[l === 'id' ? 'nomeId' : l] = lim(nomeWikidata(rotulos.Q1285, l))
     continue
+  }
+  // A fonte e a Wikidata trazem "Desierto de monterrey": vale o título do artigo da Wikipédia em espanhol (consulta de 2026-12-23).
+  if (x.en === 'Chihuahuan Desert') x.es = 'Desierto de Chihuahua'
+  for (const l of ['es', ...IDIOMAS]) {
+    const k = l === 'id' ? 'nomeId' : l
+    if (!GRITADO.test(x[k] ?? '')) continue
+    x[k] = lim(nomeWikidata(rotulos[codigo(x)], l) ?? semGritar(x[k]))
+    if (l !== 'es' && x[k] === x.en) delete x[k]
   }
   const brasileiro = rotulos[codigo(x)]?.['pt-br']
   if (brasileiro && !MANTER.has(x.en)) x.pt = lim(brasileiro)

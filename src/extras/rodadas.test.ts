@@ -212,6 +212,10 @@ it('nomes de lugares em português do Brasil, e lago com a palavra que diz o que
   expect(todos.filter((t) => /Caraíbas|Gronelândia|^d[aeo]s? /.test(t))).toEqual([])
 })
 
+it('nome de lugar não vem em maiúsculas da fonte ("MONTES ELBURZ")', () => {
+  for (const x of [...Object.values(FISICA), ...Object.values(LUGARES)].flat()) for (const [k, v] of Object.entries(x)) if (typeof v === 'string') expect(v, `${x.en} ${k}`).not.toMatch(/(?!VIII)\p{Lu}{4}/u)
+})
+
 describe('ilhas da Indonésia e vulcões', () => {
   it('sem ilhas das Filipinas, que a fonte põe no mesmo arquipélago', () => {
     const ilhas = LUGARES.ilhasIndonesia.map((x) => x.en)
