@@ -1713,3 +1713,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/pesquisa/buscar.ts`, `src/pesquisa/buscar.test.ts`, `src/pesquisa/Pesquisa.tsx`, `src/App.tsx` e `src/index.css`.
 - **Verificação:** fiz nove buscas em português em 360 × 760. Um teste novo confere o que aparece, sem repetir grafias. Não olhei a tela em outros idiomas. Todas as etapas do `npm run check` passaram (370 testes).
 - **Commit:** "Pesquisa mostra o que fez o quiz aparecer".
+
+### Rodada 194 — Comparações sem repetir país
+- **O que mudou:** em "Qual tem mais habitantes?", "Qual tem maior área?" e "Qual fica mais ao norte?", cada país aparece uma vez só por rodada, seja como resposta certa ou errada. Se um dia faltar país livre no continente, o jogo repete um em vez de quebrar.
+- **Por quê:** o mesmo país podia ser a resposta duas vezes na mesma rodada, e a segunda pergunta ficava fácil.
+- **O que ficou de fora:** os quizzes no mapa, que não são montados por esse código. Procurei também opções com o mesmo nome nos outros quizzes de "Mais quizzes", nos 19 idiomas, e não achei nenhuma.
+- **Arquivos:** `src/extras/Extras.tsx` e `src/extras/rodadas.test.ts`.
+- **Verificação:** sorteei cerca de 196 mil rodadas dos três quizzes, sem nenhuma repetição. Um teste novo confere isso. Todas as etapas do `npm run check` passaram (371 testes).
+- **Commit:** "Comparações sem repetir país na rodada".

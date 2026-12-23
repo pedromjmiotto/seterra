@@ -418,3 +418,11 @@ describe('sem segunda resposta certa', () => {
     for (const p of todas('pontos')) if (['IL', 'PS'].includes(p.certo)) expect(p.opcoes.filter((o) => ['IL', 'PS'].includes(o.id))).toHaveLength(1)
   })
 })
+
+it('qual tem mais, maior área e mais ao norte: nenhum país aparece duas vezes na rodada', () => {
+  for (let i = 0; i < 60; i++) for (const tipo of ['maior', 'maiorArea', 'maisAoNorte'] as const) {
+    const ids = montar(tipo, new Map()).flatMap((p) => p.opcoes.map((o) => o.id))
+    expect(ids).toHaveLength(20)
+    expect(new Set(ids).size, tipo).toBe(20)
+  }
+})

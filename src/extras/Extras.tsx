@@ -185,14 +185,21 @@ function simOuNao<T extends { cca2: string }>(lista: T[], eSim: (x: T) => boolea
   return embaralhar([...sins, ...naos]).map((x) => ({ texto: texto(x), sobre: [x.cca2], opcoes, certo: eSim(x) ? 'sim' : 'nao' }))
 }
 
+// Um dos 12 primeiros da lista que ainda não apareceu na rodada; se todos já apareceram, repete.
+function rivalLivre(lista: Pais[], usados: Set<string>): string {
+  const livres = lista.filter((p) => !usados.has(p.alpha2))
+  const rival = embaralhar((livres.length ? livres : lista).slice(0, 12))[0].alpha2
+  usados.add(rival)
+  return rival
+}
+
 // Par para "qual tem mais": mesmo continente, diferença mínima de 10% ou a pedida (resposta não discutível) e entre os 12 de valor mais próximo (não óbvia).
 function rivalProximo(alvo: Pais, candidatos: Pais[], valor: (a: string) => number, usados: Set<string>, minimo = 1.1): string {
   const razao = (c: string) => Math.max(valor(alvo.alpha2), valor(c)) / Math.min(valor(alvo.alpha2), valor(c))
   const perto = candidatos
-    .filter((p) => p.continente === alvo.continente && razao(p.alpha2) >= minimo && !usados.has([alvo.alpha2, p.alpha2].sort().join()))
+    .filter((p) => p.continente === alvo.continente && razao(p.alpha2) >= minimo)
     .sort((x, y) => razao(x.alpha2) - razao(y.alpha2))
-    .slice(0, 12)
-  return embaralhar(perto)[0].alpha2
+  return rivalLivre(perto, usados)
 }
 
 // "Qual tem mais": cada país é a resposta uma vez só, e as erradas saem dos 12 de valor mais próximo.
@@ -275,11 +282,11 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
     // Fora: a área de Saara Ocidental, Marrocos e Chipre depende de quem conta o território disputado.
     const areas = new Map((PAISES_FONTE as unknown as { cca2: string; area: number }[]).filter((p) => POR_CODIGO.has(p.cca2) && p.area > 0).map((p) => [p.cca2, p.area]))
     const candidatos = PAISES.filter((p) => areas.has(p.alpha2) && !['EH', 'MA', 'CY'].includes(p.alpha2))
-    const pares = new Set<string>()
-    return embaralhar(candidatos).slice(0, RODADA).map((alvo) => {
+    const alvos = embaralhar(candidatos).slice(0, RODADA)
+    const usados = new Set(alvos.map((p) => p.alpha2))
+    return alvos.map((alvo) => {
       const a = alvo.alpha2
-      const outro = rivalProximo(alvo, candidatos, (c) => areas.get(c)!, pares, 1.15)
-      pares.add([a, outro].sort().join())
+      const outro = rivalProximo(alvo, candidatos, (c) => areas.get(c)!, usados, 1.15)
       return { texto: T.quemTemMaisArea, sobre: [a, outro], opcoes: embaralhar([a, outro]).map(pais), certo: areas.get(a)! > areas.get(outro)! ? a : outro, detalhe: [a, outro].map((c) => `${nome(c)}: ${areas.get(c)!.toLocaleString(IDIOMA)} km²`).join(' · ') }
     })
   }
@@ -287,11 +294,11 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
     // Latitude do ponto de referência de countries.json (latlng). Só pares do mesmo continente com pelo menos 5° de diferença.
     const lat = new Map((PAISES_FONTE as unknown as { cca2: string; latlng: number[] }[]).filter((p) => POR_CODIGO.has(p.cca2) && p.latlng?.length === 2).map((p) => [p.cca2, p.latlng[0]]))
     const candidatos = PAISES.filter((p) => lat.has(p.alpha2))
-    const pares = new Set<string>()
-    return embaralhar(candidatos).slice(0, RODADA).map((alvo) => {
+    const alvos = embaralhar(candidatos).slice(0, RODADA)
+    const usados = new Set(alvos.map((p) => p.alpha2))
+    return alvos.map((alvo) => {
       const a = alvo.alpha2
-      const outro = embaralhar(candidatos.filter((p) => p.continente === alvo.continente && p.alpha2 !== a && Math.abs(lat.get(a)! - lat.get(p.alpha2)!) >= 5 && !pares.has([a, p.alpha2].sort().join())))[0].alpha2
-      pares.add([a, outro].sort().join())
+      const outro = rivalLivre(embaralhar(candidatos.filter((p) => p.continente === alvo.continente && Math.abs(lat.get(a)! - lat.get(p.alpha2)!) >= 5)), usados)
       return { texto: T.quemMaisNorte, sobre: [a, outro], opcoes: embaralhar([a, outro]).map(pais), certo: lat.get(a)! > lat.get(outro)! ? a : outro, detalhe: [a, outro].map((c) => `${nome(c)}: ${lat.get(c)!.toLocaleString(IDIOMA, { maximumFractionDigits: 1 })}°`).join(' · ') }
     })
   }
@@ -461,23 +468,21 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
     return embaralhar(todos.filter((e) => !BANDEIRA_COM_NOME.includes(e.id))).slice(0, RODADA).map((e) => ({ texto: T.qualEstado, opcoes: quatro(e, todos.filter((x) => x.pais === e.pais)), certo: e.id, imagem: e.imagem, detalhe: nome(e.pais) }))
   }
   const elegiveis = PAISES.filter((p) => (tipo === 'vizinhos' ? VIZINHOS[p.alpha2].length : tipo === 'maior' ? ficha[p.alpha2]?.populacao : formas.has(p.alpha2)))
-  const pares = new Set<string>()
-  return embaralhar(elegiveis)
-    .slice(0, RODADA)
-    .map((alvo) => {
-      const a = alvo.alpha2
-      if (tipo === 'vizinhos') {
-        const p = perguntaVizinho(VIZINHOS, a, doContinente(alvo.continente))
-        return { texto: T.quemFaz(nome(a)), sobre: [a, p.certo], opcoes: p.opcoes.map(pais), certo: p.certo }
-      }
-      if (tipo === 'maior') {
-        const pop = (c: string) => ficha[c].populacao!
-        const outro = rivalProximo(alvo, elegiveis, pop, pares)
-        pares.add([a, outro].sort().join())
-        return { texto: T.quemTemMais, sobre: [a, outro], opcoes: embaralhar([a, outro]).map(pais), certo: pop(a) >= pop(outro) ? a : outro, detalhe: [a, outro].map((c) => `${nome(c)}: ${pop(c).toLocaleString(IDIOMA)}`).join(' · ') }
-      }
-      return { texto: T.qualMarcado, opcoes: quatro(pais(a), doContinente(alvo.continente).map(pais)), certo: a, marcado: a }
-    })
+  const alvos = embaralhar(elegiveis).slice(0, RODADA)
+  const usados = new Set(alvos.map((p) => p.alpha2))
+  return alvos.map((alvo) => {
+    const a = alvo.alpha2
+    if (tipo === 'vizinhos') {
+      const p = perguntaVizinho(VIZINHOS, a, doContinente(alvo.continente))
+      return { texto: T.quemFaz(nome(a)), sobre: [a, p.certo], opcoes: p.opcoes.map(pais), certo: p.certo }
+    }
+    if (tipo === 'maior') {
+      const pop = (c: string) => ficha[c].populacao!
+      const outro = rivalProximo(alvo, elegiveis, pop, usados)
+      return { texto: T.quemTemMais, sobre: [a, outro], opcoes: embaralhar([a, outro]).map(pais), certo: pop(a) >= pop(outro) ? a : outro, detalhe: [a, outro].map((c) => `${nome(c)}: ${pop(c).toLocaleString(IDIOMA)}`).join(' · ') }
+    }
+    return { texto: T.qualMarcado, opcoes: quatro(pais(a), doContinente(alvo.continente).map(pais)), certo: a, marcado: a }
+  })
 }
 
 // Os contornos dos países cobrem os lagos: sem isto, os Grandes Lagos em volta do Erie apareciam como terra.
