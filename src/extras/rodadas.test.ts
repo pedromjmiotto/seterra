@@ -309,6 +309,13 @@ describe('quizzes de comparação (área, latitude) e de códigos', () => {
       expect(de(p.certo).area).toBe(Math.max(a, b))
     }
   })
+  it('densidade: a resposta certa tem mais gente por km², com pelo menos 30% de diferença', () => {
+    for (const p of rodadas('densidade')) {
+      const [a, b] = p.opcoes.map((o) => (FICHAS as unknown as Record<string, { populacao: number }>)[o.id].populacao / de(o.id).area)
+      expect(p.certo).toBe(p.opcoes[a > b ? 0 : 1].id)
+      expect(Math.max(a, b) / Math.min(a, b), p.detalhe).toBeGreaterThanOrEqual(1.3)
+    }
+  })
   it('mais ao norte: a resposta certa tem a maior latitude', () => {
     for (const p of rodadas('maisAoNorte')) {
       const [a, b] = p.opcoes.map((o) => de(o.id).latlng[0])
@@ -420,7 +427,7 @@ describe('sem segunda resposta certa', () => {
 })
 
 it('qual tem mais, maior área e mais ao norte: nenhum país aparece duas vezes na rodada', () => {
-  for (let i = 0; i < 60; i++) for (const tipo of ['maior', 'maiorArea', 'maisAoNorte'] as const) {
+  for (let i = 0; i < 60; i++) for (const tipo of ['maior', 'maiorArea', 'densidade', 'maisAoNorte'] as const) {
     const ids = montar(tipo, new Map()).flatMap((p) => p.opcoes.map((o) => o.id))
     expect(ids).toHaveLength(20)
     expect(new Set(ids).size, tipo).toBe(20)

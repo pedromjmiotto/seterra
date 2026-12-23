@@ -48,7 +48,7 @@ import { mapaDosMembros } from './mapaDosMembros'
 import { distancias, perguntaVizinho, sortearDistintos, sortearRota, type Vizinhos } from './logica'
 
 const RODADA = 10
-export const TIPOS = ['vizinhos', 'maior', 'maiorArea', 'maisAoNorte', 'continentePais', 'nomear', 'rota', 'ordem', 'ordemArea', 'rios', 'montanhas', 'desertos', 'mares', 'lagos', 'cordilheiras', 'penisulas', 'golfos', 'ilhasCaribe', 'ilhasPacifico', 'ilhasIndonesia', 'ilhasGregas', 'vulcoes', 'vulcoesAtivos', 'fusos', 'governo', 'anoCriacao', 'anoIndependencia', 'dominio', 'codigoTelefone', 'codigoIso', 'numVizinhos', 'orgs', 'membroUE', 'membroMercosul', 'membroOPEP', 'semSaida', 'religiao', 'fronteiras', 'idiomaPor', 'idiomaFra', 'idiomaAra', 'idiomaSpa', 'doisIdiomas', 'maisDeTresIdiomas', 'moedas', 'idiomas', 'pontos', 'fronteiraBR', 'fronteiraCN', 'fronteiraRU', 'fronteiraIN', 'fronteiraDE', 'montanhaAlta', 'picoContinente', 'canalPais', 'pratoTipico', 'animalSimbolo', 'ferrovias', 'estreitos', 'esportes', 'instrumentos', 'dancas', 'moedaAntiga', 'nomesAntigos', 'mudouNome', 'fronteirasMudaram', 'extintos', 'pontosFamosos', 'sitiosPatrimonio'] as const
+export const TIPOS = ['vizinhos', 'maior', 'maiorArea', 'densidade', 'maisAoNorte', 'continentePais', 'nomear', 'rota', 'ordem', 'ordemArea', 'rios', 'montanhas', 'desertos', 'mares', 'lagos', 'cordilheiras', 'penisulas', 'golfos', 'ilhasCaribe', 'ilhasPacifico', 'ilhasIndonesia', 'ilhasGregas', 'vulcoes', 'vulcoesAtivos', 'fusos', 'governo', 'anoCriacao', 'anoIndependencia', 'dominio', 'codigoTelefone', 'codigoIso', 'numVizinhos', 'orgs', 'membroUE', 'membroMercosul', 'membroOPEP', 'semSaida', 'religiao', 'fronteiras', 'idiomaPor', 'idiomaFra', 'idiomaAra', 'idiomaSpa', 'doisIdiomas', 'maisDeTresIdiomas', 'moedas', 'idiomas', 'pontos', 'fronteiraBR', 'fronteiraCN', 'fronteiraRU', 'fronteiraIN', 'fronteiraDE', 'montanhaAlta', 'picoContinente', 'canalPais', 'pratoTipico', 'animalSimbolo', 'ferrovias', 'estreitos', 'esportes', 'instrumentos', 'dancas', 'moedaAntiga', 'nomesAntigos', 'mudouNome', 'fronteirasMudaram', 'extintos', 'pontosFamosos', 'sitiosPatrimonio'] as const
 export type Tipo = (typeof TIPOS)[number]
 // Quizzes com tela própria, fora da lista de perguntas.
 const PROPRIOS = ['rota', 'ordem', 'ordemArea', 'membroUE', 'membroMercosul', 'membroOPEP', 'fronteiraBR', 'fronteiraCN', 'fronteiraRU', 'fronteiraIN', 'fronteiraDE'] as const
@@ -56,7 +56,7 @@ const PROPRIOS = ['rota', 'ordem', 'ordemArea', 'membroUE', 'membroMercosul', 'm
 export const GRUPOS = {
   mapas: ['vizinhos', 'nomear', 'rota', 'fronteiras', 'semSaida', 'fronteiraBR', 'fronteiraCN', 'fronteiraRU', 'fronteiraIN', 'fronteiraDE', 'membroUE', 'membroMercosul', 'membroOPEP'],
   fisica: ['rios', 'montanhas', 'cordilheiras', 'montanhaAlta', 'picoContinente', 'desertos', 'mares', 'lagos', 'penisulas', 'golfos', 'ilhasCaribe', 'ilhasPacifico', 'ilhasIndonesia', 'ilhasGregas', 'vulcoes', 'vulcoesAtivos', 'canalPais', 'estreitos', 'ferrovias', 'fusos'],
-  paises: ['maior', 'maiorArea', 'maisAoNorte', 'continentePais', 'ordem', 'ordemArea', 'governo', 'anoCriacao', 'anoIndependencia', 'dominio', 'codigoTelefone', 'codigoIso', 'numVizinhos', 'orgs', 'moedas', 'idiomas', 'idiomaPor', 'idiomaFra', 'idiomaAra', 'idiomaSpa', 'doisIdiomas', 'maisDeTresIdiomas', 'religiao'],
+  paises: ['maior', 'maiorArea', 'densidade', 'maisAoNorte', 'continentePais', 'ordem', 'ordemArea', 'governo', 'anoCriacao', 'anoIndependencia', 'dominio', 'codigoTelefone', 'codigoIso', 'numVizinhos', 'orgs', 'moedas', 'idiomas', 'idiomaPor', 'idiomaFra', 'idiomaAra', 'idiomaSpa', 'doisIdiomas', 'maisDeTresIdiomas', 'religiao'],
   cultura: ['pontos', 'pontosFamosos', 'sitiosPatrimonio', 'pratoTipico', 'animalSimbolo', 'esportes', 'instrumentos', 'dancas'],
   historico: ['moedaAntiga', 'nomesAntigos', 'mudouNome', 'fronteirasMudaram', 'extintos'],
 } as const satisfies Record<string, readonly Tipo[]>
@@ -197,6 +197,8 @@ function rivalLivre(lista: Pais[], usados: Set<string>): string {
 // Área em km² de countries.json. Fora: Saara Ocidental, Marrocos e Chipre, cuja área depende de quem conta o território disputado.
 const AREAS = new Map((PAISES_FONTE as unknown as { cca2: string; area: number }[]).filter((p) => POR_CODIGO.has(p.cca2) && p.area > 0 && !['EH', 'MA', 'CY'].includes(p.cca2)).map((p) => [p.cca2, p.area]))
 const POPULACOES = new Map(PAISES.flatMap((p) => { const n = ficha[p.alpha2]?.populacao; return n ? [[p.alpha2, n] as const] : [] }))
+// Habitantes por km², dos dois anteriores. O Vaticano fica de fora: 0,4 km² arredondado mudaria a conta.
+const DENSIDADES = new Map([...POPULACOES].flatMap(([a, n]) => { const area = AREAS.get(a); return area && a !== 'VA' ? [[a, n / area] as const] : [] }))
 
 // Par para "qual tem mais": mesmo continente, diferença mínima de 10% ou a pedida (resposta não discutível) e entre os 12 de valor mais próximo (não óbvia).
 function rivalProximo(alvo: Pais, candidatos: Pais[], valor: (a: string) => number, usados: Set<string>, minimo = 1.1): string {
@@ -282,16 +284,17 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
     const todos = dominios.map((p) => ({ id: p.d, rotulo: p.d }))
     return embaralhar(dominios).slice(0, RODADA).map((p) => ({ texto: Q.dominio(nome(p.a)), sobre: [p.a], opcoes: quatro({ id: p.d, rotulo: p.d }, codigosParecidos(p.d, todos)), certo: p.d }))
   }
-  if (tipo === 'maiorArea') {
-    // O par sai de rivalProximo, com 15%: Svalbard ou o Kosovo não podem mudar a resposta.
-    const areas = AREAS
-    const candidatos = PAISES.filter((p) => areas.has(p.alpha2))
+  if (tipo === 'maiorArea' || tipo === 'densidade') {
+    // O par sai de rivalProximo, com 15%: Svalbard ou o Kosovo não podem mudar a resposta. Na densidade, 30%: população e área vêm de fontes diferentes.
+    const [valores, texto, unidade, minimo] = tipo === 'maiorArea' ? [AREAS, T.quemTemMaisArea, ' km²', 1.15] as const : [DENSIDADES, T.quemTemMaisDensidade, '/km²', 1.3] as const
+    const numero = (c: string) => valores.get(c)!.toLocaleString(IDIOMA, tipo === 'densidade' ? { maximumFractionDigits: valores.get(c)! < 10 ? 1 : 0 } : undefined)
+    const candidatos = PAISES.filter((p) => valores.has(p.alpha2))
     const alvos = embaralhar(candidatos).slice(0, RODADA)
     const usados = new Set(alvos.map((p) => p.alpha2))
     return alvos.map((alvo) => {
       const a = alvo.alpha2
-      const outro = rivalProximo(alvo, candidatos, (c) => areas.get(c)!, usados, 1.15)
-      return { texto: T.quemTemMaisArea, sobre: [a, outro], opcoes: embaralhar([a, outro]).map(pais), certo: areas.get(a)! > areas.get(outro)! ? a : outro, detalhe: [a, outro].map((c) => `${nome(c)}: ${areas.get(c)!.toLocaleString(IDIOMA)} km²`).join(' · ') }
+      const outro = rivalProximo(alvo, candidatos, (c) => valores.get(c)!, usados, minimo)
+      return { texto, sobre: [a, outro], opcoes: embaralhar([a, outro]).map(pais), certo: valores.get(a)! > valores.get(outro)! ? a : outro, detalhe: [a, outro].map((c) => `${nome(c)}: ${numero(c)}${unidade}`).join(' · ') }
     })
   }
   if (tipo === 'maisAoNorte') {

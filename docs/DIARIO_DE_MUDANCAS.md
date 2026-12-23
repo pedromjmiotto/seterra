@@ -1804,3 +1804,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/game/dominio.ts`, `src/game/dominio.test.ts` e `src/estudo/Estudo.tsx`.
 - **Verificação:** montei os quizzes de estados e de capitais de todos os países nos 19 idiomas: nenhum quebra, e todo nome completo continua valendo. Um teste novo. Todas as etapas do `npm run check` passaram (385 testes).
 - **Commit:** "Digitar o estado sem o tipo em todos os idiomas".
+
+### Rodada 205 — Quiz novo "Densidade de população"
+- **O que mudou:** "Mais quizzes" ganhou "Densidade de população": dois países do mesmo continente, e a pergunta "Qual tem mais habitantes por km²?". Depois da resposta, aparece o número de cada um.
+- **Por quê:** o projeto já guardava população e área, e a densidade ensina algo que nenhuma das duas mostra sozinha.
+- **Cuidado com os dados:** os dois números vêm de fontes diferentes, então o par tem pelo menos 30% de diferença. Saara Ocidental, Marrocos, Chipre e Vaticano ficam de fora.
+- **O que ficou de fora:** as frases novas não foram revisadas por falantes nativos. Na tela, só vi o quiz em português.
+- **Arquivos:** `src/extras/Extras.tsx`, `src/extras/rodadas.test.ts`, os 19 arquivos de `src/i18n/` e `DATA_SOURCES.md`.
+- **Verificação:** li a lista de densidade de todos os países, sem achar valor absurdo. Um teste novo refaz a conta e confere a resposta e a diferença. Joguei quatro perguntas no navegador, em tamanho de celular. Todas as etapas do `npm run check` passaram (386 testes).
+- **Commit:** "Quiz novo: densidade de população".
