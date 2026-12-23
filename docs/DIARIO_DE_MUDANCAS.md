@@ -1558,3 +1558,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/game/ClickGame.tsx`, `src/game/TypeGame.tsx`, `src/dominio/DominioAmerica.tsx`.
 - **Verificação:** joguei o quiz das regiões da Ucrânia nos dois modos em 1280 × 720, e vi a nota aberta em 360 × 780 no modo de clicar. Não abri na tela os quizzes de capitais e de cidades, que usam os mesmos componentes. Todas as etapas do `npm run check` passaram (362 testes).
 - **Commit:** "Notas de disputa no Modo domínio".
+
+### Rodada 175 — Lista de erros nos quizzes de tocar e de ordem
+- **O que mudou:** no fim dos quizzes de tocar no mapa (membros da União Europeia, do Mercosul e da OPEP, e fronteiras de cinco países), os países errados aparecem numa lista e em vermelho no mapa. No fim de "Ordem por população", aparece a ordem certa de cada rodada em que houve erro.
+- **Por quê:** os outros quizzes de perguntas já mostravam os erros no fim, e nesses a pessoa só via quantos acertou.
+- **O que ficou de fora:** "Rota entre países" não tem resposta errada, só um mínimo de passos, e continua igual.
+- **Arquivos:** `src/extras/Extras.tsx`.
+- **Verificação:** joguei até o fim o quiz da OPEP e o de ordem em 360 × 780, e conferi que "Nova rodada" limpa a lista no da OPEP. Antes, medi os mapas de estados de mais de 90 países no celular, e nenhum precisou de correção. Todas as etapas do `npm run check` passaram (362 testes).
+- **Commit:** "Lista de erros nos quizzes de tocar e de ordem".

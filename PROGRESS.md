@@ -601,3 +601,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Quizzes de lagos, ilhas, penínsulas, golfos e cordilheiras: o mapa chega mais perto dos lugares pequenos.
 - Revisão de cidades: mostra o país e as notas de disputa, e as cidades de "regiões pequenas" voltam com o estado certo.
 - Modo domínio: os quizzes de estados, capitais e cidades mostram as notas de território em disputa do país.
+- Quizzes de tocar no mapa (membros e fronteiras) e "Ordem por população": lista dos erros no fim.

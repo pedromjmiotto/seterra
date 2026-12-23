@@ -642,8 +642,10 @@ function Ordem() {
   // Uma rodada só conta como acerto quando a ordem inteira sai sem erro.
   const [errou, setErrou] = useState(false)
   const [rodadas, setRodadas] = useState({ rodada: 1, acertos: 0 })
+  const [erros, setErros] = useState<Erro[]>([])
   const certa = [...grupo].sort((a, b) => pop(b.alpha2) - pop(a.alpha2))
   const pronta = feitos.length === 4
+  const gabarito = certa.map((p) => `${nome(p.alpha2)}: ${pop(p.alpha2).toLocaleString(IDIOMA)}`).join(' · ')
   const tocarPais = (a: string) => {
     if (pronta || feitos.includes(a)) return
     const acertou = a === certa[feitos.length].alpha2
@@ -651,7 +653,9 @@ function Ordem() {
     setErro(acertou ? null : a)
     if (!acertou) return setErrou(true)
     setFeitos([...feitos, a])
-    if (feitos.length === 3 && !errou) setRodadas({ ...rodadas, acertos: rodadas.acertos + 1 })
+    if (feitos.length < 3) return
+    if (errou) setErros([...erros, { pergunta: '', resposta: gabarito }])
+    else setRodadas({ ...rodadas, acertos: rodadas.acertos + 1 })
   }
   const abrir = (r: typeof rodadas) => { setGrupo(sortear()); setFeitos([]); setErro(null); setErrou(false); setRodadas(r) }
   if (rodadas.rodada > RODADA)
@@ -659,9 +663,10 @@ function Ordem() {
       <section className="perg">
         <h2 key="fim" ref={focar} tabIndex={-1}>{TEXTOS.fimDeJogo}</h2>
         <p>{TEXTOS.resultadoPerguntas(rodadas.acertos, RODADA)}</p>
-        <button type="button" onClick={() => abrir({ rodada: 1, acertos: 0 })}>
+        <button type="button" onClick={() => { abrir({ rodada: 1, acertos: 0 }); setErros([]) }}>
           {TEXTOS.jogarDeNovoPerguntas}
         </button>
+        <Erros erros={erros} />
       </section>
     )
   return (
@@ -683,7 +688,7 @@ function Ordem() {
       {pronta && (
         <>
           <p className="perg-msg certo">{errou ? TEXTOS.certoSemPonto : TEXTOS.extras.ordemCerta}</p>
-          <p>{certa.map((p) => `${nome(p.alpha2)}: ${pop(p.alpha2).toLocaleString(IDIOMA)}`).join(' · ')}</p>
+          <p>{gabarito}</p>
           <button ref={focar} type="button" onClick={() => abrir({ ...rodadas, rodada: rodadas.rodada + 1 })}>{TEXTOS.proxima}</button>
           {/* Depois do botão: quatro países juntam muitas notas. */}
           <NotasDisputa paises={grupo.map((p) => p.alpha2)} />
@@ -698,6 +703,7 @@ function Membros({ titulo, certos, formas }: { titulo: string; certos: string[];
   const [achados, setAchados] = useState<string[]>([])
   const [tentativas, setTentativas] = useState(0)
   const [ultimo, setUltimo] = useState<string | null>(null)
+  const [errados, setErrados] = useState<string[]>([])
   const [mapa] = useState(() => mapaDosMembros(certos, [...formas.values()]))
   const total = Math.min(RODADA, certos.filter((a) => formas.has(a)).length)
   const acabou = achados.length >= total
@@ -709,9 +715,12 @@ function Membros({ titulo, certos, formas }: { titulo: string; certos: string[];
     setTentativas((n) => n + 1)
     setUltimo(a)
     if (certo) setAchados([...achados, a])
+    else if (!errados.includes(a)) setErrados([...errados, a])
   }
   const estados: Record<string, EstadoRegiao> = Object.fromEntries(achados.map((a) => [a, 'correto']))
   if (ultimo && !acertou) estados[ultimo] = 'errado'
+  // No fim, todos os erros ficam marcados no mapa, além da lista.
+  if (acabou) for (const a of errados) estados[a] = 'errado'
   return (
     <section className="perg">
       <div className="perg-barra">
@@ -722,12 +731,13 @@ function Membros({ titulo, certos, formas }: { titulo: string; certos: string[];
       {acabou && (
         <>
           <p>{TEXTOS.resultadoPerguntas(achados.length, tentativas)}</p>
-          <button type="button" onClick={() => { setAchados([]); setTentativas(0); setUltimo(null) }}>{TEXTOS.jogarDeNovoPerguntas}</button>
+          <button type="button" onClick={() => { setAchados([]); setTentativas(0); setUltimo(null); setErrados([]) }}>{TEXTOS.jogarDeNovoPerguntas}</button>
         </>
       )}
       <div className={`membros-mapa ${mapa.enquadramento}`}>
         <GeoMap {...mapa} telaCheia={mapa.enquadramento === 'continente'} estados={estados} onClique={clicar} />
       </div>
+      {acabou && <Erros erros={errados.map((a) => ({ pergunta: '', resposta: nome(a) }))} />}
       {ultimo && <NotasDisputa paises={[ultimo]} />}
     </section>
   )
