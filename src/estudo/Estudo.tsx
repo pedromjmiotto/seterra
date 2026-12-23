@@ -4,7 +4,6 @@ import ILHAS from '../data/ilhasOceania.json'
 import { CabecalhoTela } from '../components/Cabecalho'
 import { VoltarTopo } from '../components/VoltarTopo'
 import { useMemo, useState, type FormEvent } from 'react'
-import { geoCentroid } from 'd3-geo'
 import { BANDEIRAS, PAISES, type Pais } from '../data/paises'
 import { nomeEstado, type Item } from '../data/geo'
 import { nomeDoPais, nomesCapitais } from '../data/nomesPaises'
@@ -26,6 +25,8 @@ import { IconeInicio } from '../components/IconesInicio'
 import { APELIDOS_EUA } from '../data/siglasEua'
 import { useVoltaAndroid, useVoltaNivel } from '../components/voltaAndroid'
 import { GeoMap, type EstadoRegiao } from '../components/GeoMap'
+import { geometriasLeves } from '../components/mapaLeve'
+import { caixaEmGraus, maiorParte, unirCaixas } from '../components/mapaGeometria'
 import { lerRegistros, registrarResposta, statusItem, vencidos, type Status } from '../game/leitner'
 import { montarRodada, opcoesEscolha, type Pergunta } from '../game/perguntas'
 import { estadosDaCidade, separarVencidos, fipsECidade } from '../game/revisao'
@@ -91,23 +92,11 @@ function contagem(sub: SubEstudo, regs: ReturnType<typeof lerRegistros>) {
   return c
 }
 
-// Países vizinhos (fora do grupo, dentro de uma faixa em volta dele): aparecem em verde escuro, sem clique, para mostrar que há terra ali.
-const MARGEM_VIZINHOS = 18
-function vizinhos(ids: Set<string>, paises: Item[]): { contexto: Item[]; faixa?: [number, number] } {
-  const centros = paises.filter((f) => ids.has(f.id)).map((f) => geoCentroid(f))
-  if (centros.length === 0) return { contexto: [] }
-  const lon0 = Math.min(...centros.map((c) => c[0])) - MARGEM_VIZINHOS
-  const lon1 = Math.max(...centros.map((c) => c[0])) + MARGEM_VIZINHOS
-  const lat0 = Math.min(...centros.map((c) => c[1])) - MARGEM_VIZINHOS
-  const lat1 = Math.max(...centros.map((c) => c[1])) + MARGEM_VIZINHOS
-  // Grupo que cruza o antimeridiano (ex.: Polinésia): sem vizinhos, para não enquadrar o mundo inteiro.
-  if (lon1 - lon0 > 120) return { contexto: [] }
-  const contexto = paises.filter((f) => {
-    if (ids.has(f.id)) return false
-    const [x, y] = geoCentroid(f)
-    return x >= lon0 && x <= lon1 && y >= lat0 && y <= lat1
-  })
-  return { contexto, faixa: [lat0, lat1] }
+// Latitudes da região, com folga, pela maior parte de cada país (a Guiana Francesa não puxa a Europa Ocidental para o equador).
+export function faixaDaRegiao(paises: Item[]): [number, number] | undefined {
+  if (paises.length === 0) return undefined
+  const [[, sul], [, norte]] = unirCaixas(paises.map((f) => caixaEmGraus(maiorParte(f))))
+  return [Math.max(-90, sul - 4), Math.min(90, norte + 4)]
 }
 
 function Mapa({ sub, paises, regs, selecionado, onSelecionar }: { sub: SubEstudo; paises: Item[]; regs: ReturnType<typeof lerRegistros>; selecionado: string | null; onSelecionar: (id: string) => void }) {
@@ -121,7 +110,17 @@ function Mapa({ sub, paises, regs, selecionado, onSelecionar }: { sub: SubEstudo
     () => paises.filter((f) => ids.has(f.id)).map((f) => ({ ...f, properties: { ...f.properties, name: nomeDoPais(f.id, PAISES.find((p) => p.alpha2 === f.id)?.nome ?? f.properties.name) } })),
     [paises, ids],
   )
-  const { contexto, faixa } = useMemo(() => vizinhos(ids, paises), [ids, paises])
+  // Todos os outros países em verde escuro, como nos quizzes de continente: escolhidos pelo centro, faltavam a Rússia e a China em volta da Ásia Central.
+  // Os que ficam longe da região usam o contorno leve: não aparecem ao abrir, e detalhados dobravam a espera.
+  const contexto = useMemo(() => {
+    const [[oeste, sul], [leste, norte]] = unirCaixas(features.map((f) => caixaEmGraus(maiorParte(f))))
+    return paises.filter((f) => !ids.has(f.id)).map((f) => {
+      const [[o, s], [l, n]] = caixaEmGraus(f)
+      const perto = s < norte + 12 && n > sul - 12 && (o > l || (o < leste + 20 && l > oeste - 20))
+      return perto ? f : { ...f, geometry: geometriasLeves().get(f.id) ?? f.geometry }
+    })
+  }, [ids, paises, features])
+  const faixa = useMemo(() => faixaDaRegiao(features), [features])
   // Austrália e Nova Zelândia só aparecem juntas nas regiões da Oceania.
   const oceania = ids.has('AU') || ids.has('FJ') || ids.has('PG')
   const cores: Record<string, string> = {}

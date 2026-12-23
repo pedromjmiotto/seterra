@@ -2206,3 +2206,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/game/ClickGame.tsx`, `src/game/ClickGame.css` e `src/game/JogoTela.css`.
 - **Verificação:** fotografei o Mundo e a Espanha em 360 px. Medi o placar com 199/199, 99 erros, mais de uma hora de jogo e as palavras mais longas de outros idiomas: cabe em todos. Todas as etapas do `npm run check` passaram (421 testes).
 - **Commit:** "Placar numa linha só e nota fora do mini-mapa".
+
+### Rodada 253 — Mapas do Modo estudo com a região grande e os vizinhos inteiros
+- **O que mudou:** no Modo estudo, o mapa abre na região estudada, que antes ocupava um canto. Todos os países em volta aparecem em verde escuro. O cinza de "novo" ficou mais escuro, para as ilhas não sumirem no mar.
+- **Por quê:** faltavam vizinhos no mapa. A Ásia Central aparecia sem Rússia e China, e o Caribe sem México, Estados Unidos e Brasil. O estudo escolhia os vizinhos pelo centro de cada país e perdia os grandes.
+- **O que ficou de fora:** desenhar mais países custa tempo. No celular lento simulado, a Ásia Central passou de 0,7 para 1,2 segundo para abrir. Com os países distantes em contorno leve, o Caribe leva 0,8 e a Polinésia 0,9. As ilhas da Polinésia e da Micronésia continuam minúsculas, porque a região é quase toda mar.
+- **Arquivos:** `src/estudo/Estudo.tsx`, `src/estudo/faixaDaRegiao.test.ts` (novo) e `src/index.css`.
+- **Verificação:** fotografei 10 regiões do estudo e as telas do Domínio, que usa o mesmo cinza, em tamanho de celular. Todas as etapas do `npm run check` passaram.
+- **Commit:** "Estudo: região grande e vizinhos inteiros no mapa".

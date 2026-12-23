@@ -679,3 +679,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Mais quizzes: os mapas desenham só o que está perto do lugar perguntado e abrem em cerca de metade do tempo (0.102.0).
 - Mais quizzes: mapas bem abertos usam o contorno leve, e tocar na resposta não refaz o mapa.
 - No celular, o placar do quiz de clicar cabe numa linha, e a nota de disputa não cobre o mini-mapa.
+- Modo estudo: o mapa abre na região estudada, com todos os países em volta em verde escuro.
