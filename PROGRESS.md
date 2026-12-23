@@ -684,3 +684,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Países de ilhas minúsculas (Kiribati, Micronésia, Tonga) aparecem como pontos na cor do país, em vez de sumir no mar.
 - Fundo dos mapas de continente mais leve ao abrir (Oceania e Europa), sem frestas entre os países de fundo.
 - Portugal 1,5 vez maior no quiz dos distritos: Açores e Madeira em quadros menores, perto do litoral.
+- Ilhas minúsculas visíveis também nos quizzes de estados (Maldivas, Micronésia, Tonga).

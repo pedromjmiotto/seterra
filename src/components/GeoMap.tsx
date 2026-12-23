@@ -222,7 +222,9 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
         const tamanho = Math.max(a1 - a0, b1 - b0)
         // País inteiro pequeno (ilha, microestado): fino, e a lupa aumenta ele no próprio lugar, com a forma preservada.
         const miudo = tamanho > 0 && tamanho < TAMANHO_PEQUENO * escala
-        const ilhota = (fator: number) => (enquadramento === 'continente' || enquadramento === 'mundo') && ilhasMinusculas(partes(f), escala / fator) && (!miudo || isolada())
+        // Ilha por ilha: as caixas de dois atóis vizinhos se cruzam sem que eles se encostem.
+        const semVizinho = () => !todosItens.some((g) => g !== f && cruzam(caixaEmGraus(f), caixaEmGraus(g)) && partes(g).some((q) => partes(f).some((p) => cruzam(p, q))))
+        const ilhota = (fator: number) => enquadramento !== 'eua' && ilhasMinusculas(partes(f), escala / fator) && ((!miudo && enquadramento !== 'pais') || semVizinho())
         if (lupa && miudo && (isolada() || ENCRAVADOS.has(f.id))) {
           const fator = Math.min(LUPA_MAXIMA, (TAMANHO_AMPLIADO * escala) / tamanho)
           const cx = (a0 + a1) / 2

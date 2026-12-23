@@ -2247,3 +2247,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/mapaGeometria.ts` e `src/components/mapaGeometria.test.ts`.
 - **Verificação:** comparei fotos em tamanho de celular, nos modos clicar e digitar. O teste confere que os quadros ficam no mar, sem cobrir um ao outro, e que o país ocupa mais de 30% da largura. Todas as etapas do `npm run check` passaram.
 - **Commit:** "Portugal maior no quiz dos distritos".
+
+### Rodada 258 — Ilhas visíveis também nos quizzes de estados
+- **O que mudou:** as ilhas minúsculas agora aparecem como pontos com borda escura também nos mapas de um país só. Ajudou mais nas Maldivas e na Micronésia, e em algumas ilhas de Tonga, Bahamas e Vanuatu.
+- **Por quê:** a rodada 255 fez isso só nos mapas de continente e do mundo. No quiz da Micronésia, três dos quatro estados quase não apareciam.
+- **Como:** o jogo compara ilha por ilha para saber se ela encosta em outra região. Antes comparava o retângulo do atol inteiro, e metade das Maldivas ficava de fora.
+- **O que ficou de fora:** Maldivas, Vanuatu e Tonga ainda abrem com ilhas atrás da barra de cima ou na borda de baixo. A ilha de Yap, dentro do quadro da Micronésia, continua pequena.
+- **Arquivos:** `src/components/GeoMap.tsx`.
+- **Verificação:** comparei fotos de 8 países de ilhas e conferi Oceania e América Central de novo. As Maldivas abrem em cerca de 1 s no celular lento simulado. Todas as etapas do `npm run check` passaram.
+- **Commit:** "Ilhas visíveis nos quizzes de estados".
