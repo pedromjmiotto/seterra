@@ -2214,3 +2214,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/estudo/Estudo.tsx`, `src/estudo/faixaDaRegiao.test.ts` (novo) e `src/index.css`.
 - **Verificação:** fotografei 10 regiões do estudo e as telas do Domínio, que usa o mesmo cinza, em tamanho de celular. Todas as etapas do `npm run check` passaram.
 - **Commit:** "Estudo: região grande e vizinhos inteiros no mapa".
+
+### Rodada 254 — Mapas de continente e de país abrem mais rápido
+- **O que mudou:** nos mapas de continente, de regiões de um país, do Domínio e do estudo, os países longe da região usam o contorno leve. No celular lento simulado, a África passou de 1,03 para 0,79 segundo para abrir, a Oceania de 1,06 para 0,76, a Ásia de 1,19 para 1,04 e a Europa de 1,33 para 1,25. No estudo, a Ásia Central passou de 1,17 para 0,99.
+- **Por quê:** o jogo desenhava o mundo inteiro em detalhe só para servir de fundo.
+- **O que ficou de fora:** Europa e Ásia ainda levam mais de 1 segundo, porque os próprios países do quiz têm muitos detalhes. Quem aproxima muito um país distante vê um contorno mais simples.
+- **Arquivos:** `src/components/GeoMap.tsx`, `src/components/mapaLeve.ts`, `src/components/fundoLeve.test.ts` (novo) e `src/estudo/Estudo.tsx` (a regra saiu de lá e foi para o mapa).
+- **Verificação:** comparei 7 mapas antes e depois em tamanho de celular, e a olho nu são iguais. Todas as etapas do `npm run check` passaram.
+- **Commit:** "Mapas de continente e de país abrem mais rápido".

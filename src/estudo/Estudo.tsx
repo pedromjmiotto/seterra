@@ -25,7 +25,6 @@ import { IconeInicio } from '../components/IconesInicio'
 import { APELIDOS_EUA } from '../data/siglasEua'
 import { useVoltaAndroid, useVoltaNivel } from '../components/voltaAndroid'
 import { GeoMap, type EstadoRegiao } from '../components/GeoMap'
-import { geometriasLeves } from '../components/mapaLeve'
 import { caixaEmGraus, maiorParte, unirCaixas } from '../components/mapaGeometria'
 import { lerRegistros, registrarResposta, statusItem, vencidos, type Status } from '../game/leitner'
 import { montarRodada, opcoesEscolha, type Pergunta } from '../game/perguntas'
@@ -111,15 +110,7 @@ function Mapa({ sub, paises, regs, selecionado, onSelecionar }: { sub: SubEstudo
     [paises, ids],
   )
   // Todos os outros países em verde escuro, como nos quizzes de continente: escolhidos pelo centro, faltavam a Rússia e a China em volta da Ásia Central.
-  // Os que ficam longe da região usam o contorno leve: não aparecem ao abrir, e detalhados dobravam a espera.
-  const contexto = useMemo(() => {
-    const [[oeste, sul], [leste, norte]] = unirCaixas(features.map((f) => caixaEmGraus(maiorParte(f))))
-    return paises.filter((f) => !ids.has(f.id)).map((f) => {
-      const [[o, s], [l, n]] = caixaEmGraus(f)
-      const perto = s < norte + 12 && n > sul - 12 && (o > l || (o < leste + 20 && l > oeste - 20))
-      return perto ? f : { ...f, geometry: geometriasLeves().get(f.id) ?? f.geometry }
-    })
-  }, [ids, paises, features])
+  const contexto = useMemo(() => paises.filter((f) => !ids.has(f.id)), [ids, paises])
   const faixa = useMemo(() => faixaDaRegiao(features), [features])
   // Austrália e Nova Zelândia só aparecem juntas nas regiões da Oceania.
   const oceania = ids.has('AU') || ids.has('FJ') || ids.has('PG')

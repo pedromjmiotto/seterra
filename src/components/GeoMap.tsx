@@ -5,7 +5,7 @@ import { zoom, zoomIdentity, zoomTransform, type ZoomBehavior } from 'd3-zoom'
 import type { Item } from '../data/geo'
 import { LOCALE_NUMEROS, TEXTOS } from '../textos'
 import { ajustarVolta, alvoPerto, ALTURA, caixaEmGraus, enquadrarMapa, FIPS_HAVAI, LARGURA, larguraDoQuiz, LUPA_MAXIMA, maiorParte, poligonos, TAMANHO_AMPLIADO, TAMANHO_PEQUENO, unirCaixas, type Caixa } from './mapaGeometria'
-import { geometriasLeves } from './mapaLeve'
+import { fundoLeve, geometriasLeves } from './mapaLeve'
 import { gerarRelevo, type Relevo } from './relevo'
 import { arrumarRotulos, pontosSob } from './rotulos'
 import { tonsVizinhos } from './tons'
@@ -94,7 +94,7 @@ function faixaDosItens(features: Item[]): [number, number] | undefined {
   return [sul < -50 ? -90 : Math.floor(sul) - 2, Math.min(90, Math.ceil(norte) + 1)]
 }
 
-function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PONTOS, contorno = SEM_ITENS, contexto = SEM_ITENS, estados = {}, cores, dificuldade = 'fronteiras', telaCheia = false, mostrarNome, mostrarErro, onClique, coordenadas, nomes, posicao }: GeoMapProps) {
+function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PONTOS, contorno = SEM_ITENS, contexto: fundo = SEM_ITENS, estados = {}, cores, dificuldade = 'fronteiras', telaCheia = false, mostrarNome, mostrarErro, onClique, coordenadas, nomes, posicao }: GeoMapProps) {
   const svgRef = useRef<SVGSVGElement>(null)
   const gRef = useRef<SVGGElement>(null)
   const zoomRef = useRef<ZoomBehavior<SVGSVGElement, unknown> | null>(null)
@@ -106,6 +106,7 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
 
   // Lido ao montar, como o mapa realista.
   const lupa = document.documentElement.dataset.lupa === 'sim'
+  const contexto = useMemo(() => (enquadramento === 'continente' || enquadramento === 'pais' ? fundoLeve(features.length ? features : contorno, fundo) : fundo), [enquadramento, features, contorno, fundo])
   // Caminhos calculados uma vez por dado; o zoom não recalcula nada.
   const { faixa, regioes, alvos, pontosXY, faixaV, foco, contornoPath, contextoPath, desenho, quadros, caixaPontos, periodo, limites, vbW, vbH, projecao, area, escala } = useMemo(() => {
     const { projecao, quadros = [], vbW, vbH, periodo, limites } = enquadrarMapa(features, enquadramento, contorno, centro)
