@@ -1430,3 +1430,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/build-lugares.mjs`, `data/fontes/wikidata-fama.json` (antes `wikidata-fama-lagos.json`), `data/fontes/wikidata-relevo.json`, `src/data/lugares.json`, `src/data/fisica.json`, `src/extras/lugares.test.ts`, `src/i18n/*.ts`.
 - **Verificação:** joguei uma rodada de penínsulas e uma de cordilheiras em português, em 360 px. Todas as etapas do `npm run check` passaram (356 testes). Depois mudei só o título e repeti lint, testes e build; o título novo não foi visto na tela.
 - **Commit:** "Cordilheiras, penínsulas e ilhas do Pacífico só com lugares conhecidos".
+
+### Rodada 160 — Desertos e principais cordilheiras só com lugares conhecidos; versão 0.93.0
+- **O que mudou:** o critério de 30 Wikipédias vale também para os desertos (de 33 para 24) e as principais cordilheiras (de 71 para 55). A versão do app subiu para 0.93.0, com as melhorias das rodadas do branch.
+- **Por quê:** apareciam nomes como "Sarïr Kalanshiyu ar Ramli al Kabi" e "‘Erg Chech". A versão nova é a do APK e do exe pedidos a cada 10 rodadas.
+- **Arquivos:** `scripts/dados/build-lugares.mjs`, `src/data/fisica.json`, `src/extras/lugares.test.ts`, `package.json`, `package-lock.json`, `android/app/build.gradle`, `README.md`.
+- **Verificação:** joguei uma rodada de cada quiz em português, em 360 px. Todas as etapas do `npm run check` passaram (356 testes). O APK e o exe são gerados depois deste commit.
+- **Publicação:** nada foi enviado ao GitHub. O APK abre o site publicado, que continua na 0.92.0.
+- **Commit:** "Desertos e principais cordilheiras só com lugares conhecidos (0.93.0)".

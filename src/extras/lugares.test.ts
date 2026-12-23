@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import LUGARES from '../data/lugares.json'
+import FISICA from '../data/fisica.json'
 
 describe('lugares do mapa (Natural Earth)', () => {
   it('cada grupo tem itens com nome em português e forma', () => {
@@ -29,6 +30,8 @@ describe('lugares do mapa (Natural Earth)', () => {
     expect(nomes('cordilheiras')).toEqual(expect.arrayContaining(['Apennines', 'Serra da Mantiqueira', 'Aravalli Range']))
     expect(nomes('cordilheiras')).not.toContain('Yam-Alin Range')
     expect(nomes('penisulas').length).toBeGreaterThan(30)
+    expect(FISICA.desertos.filter((x) => 'raro' in x).map((x) => x.pt)).toEqual(expect.arrayContaining(['Deserto de Murzuq']))
+    expect(FISICA.desertos.filter((x) => !('raro' in x)).map((x) => x.pt)).toEqual(expect.arrayContaining(['Deserto do Saara', 'Deserto de Atacama']))
     expect(nomes('ilhasPacifico').length).toBeGreaterThan(20)
   })
   it('lago pouco conhecido fica no mapa, mas não vira pergunta', () => {

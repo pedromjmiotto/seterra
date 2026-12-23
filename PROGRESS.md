@@ -586,3 +586,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Quizzes de lagos, ilhas do Pacífico e da Indonésia usam os vizinhos mais próximos como opções erradas.
 - Quiz de ilhas do Pacífico com mapa aberto, que sempre mostra um continente ou terra grande como referência.
 - Quizzes de cordilheiras (115), penínsulas (35) e ilhas do Pacífico (28) só com lugares conhecidos; nomes dos Apeninos e de outras quatro cadeias corrigidos.
+- Quizzes de desertos (24) e principais cordilheiras (55) só com lugares conhecidos. Versão 0.93.0 (2026-12-22), só no branch `melhorias-noite`: ainda não publicada.

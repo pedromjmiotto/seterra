@@ -448,3 +448,5 @@ data/fontes/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR de n
 
 - Fama de cordilheiras, penínsulas e ilhas do Pacífico: mesma medida dos lagos, consultada em 2026-12-22. O arquivo agora se chama `data/fontes/wikidata-fama.json`. Mantidos por escolha do modelo, **para revisão**, porque a Natural Earth os liga ao código errado ou a nenhum: Aravalli, Monte Líbano, Tatra, Grampian, Espinhaço, Pacaraima, Serra Geral, Mantiqueira, Hoggar, Apeninos, Sivalik, La Guajira e Terra de Arnhem.
 - Apeninos: nomes do item Q1285 da Wikidata (CC0), consultado em 2026-12-22 e salvo em `data/fontes/wikidata-relevo.json`. Nomes em inglês de Grampian, Espinhaço, Mantiqueira e Ahaggar: campo NAME da própria Natural Earth.
+
+- Desertos e principais cordilheiras usam a mesma medida de fama (`data/fontes/wikidata-fama.json`), desde 2026-12-22.
