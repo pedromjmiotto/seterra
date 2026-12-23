@@ -1320,3 +1320,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/build-nomes-vulcoes.mjs` (novo), `data/fontes/wikidata-nomes-vulcoes.json` (novo), `src/data/nomesVulcoes.json` (novo), `src/extras/Extras.tsx`, `src/extras/rodadas.test.ts`, `DATA_SOURCES.md`.
 - **Verificação:** uma rodada de cada quiz foi jogada no navegador em 360 px, em português, sem texto cortado. Um teste novo confere os nomes em português, húngaro e alemão. Todas as etapas do `npm run check` passaram (347 testes). Os outros idiomas não foram vistos na tela.
 - **Commit:** "Nomes dos vulcões no idioma do app".
+
+### Rodada 148 — Mares, montanhas e relevo em mais 8 idiomas
+- **O que mudou:** nos quizzes de mares, montanhas, desertos, lagos, cordilheiras, penínsulas, golfos e ilhas (Caribe, Pacífico e Indonésia), os nomes saíam em inglês em romeno, tcheco, suaíli, hauçá, iorubá, azeri, uzbeque e filipino. Agora usam o nome no idioma, onde a Wikidata tem. Alguns nomes que faltavam nos outros idiomas também entraram.
+- **Quanto foi coberto:** dos 48 mares e oceanos, têm nome próprio 48 em tcheco, suaíli e azeri, 47 em romeno, 45 em uzbeque, 15 em iorubá, 8 em hauçá e nenhum em filipino. No relevo a cobertura é menor: das 71 montanhas, por exemplo, 58 em tcheco, 44 em romeno e 21 em suaíli.
+- **Por quê:** quem joga nesses idiomas via a pergunta traduzida e as respostas em inglês.
+- **O que ficou de fora:** onde não há nome na fonte, continua o inglês. Em uzbeque, a Wikidata dá ao Mediterrâneo o mesmo nome do Mar Branco, então o Mediterrâneo fica em inglês.
+- **Arquivos:** `scripts/dados/build-lugares.mjs`, `data/fontes/wikidata-relevo.json` (novo), `src/data/fisica.json`, `src/data/lugares.json`, `src/extras/rodadas.test.ts`, `DATA_SOURCES.md`.
+- **Verificação:** comparei os dados antes e depois: nenhum nome que já existia e nenhuma forma no mapa mudou. Uma rodada de mares, uma de penínsulas e uma de montanhas foram jogadas no navegador em 360 px, em tcheco, sem texto cortado. Um teste novo confere três nomes e que não há dois lugares diferentes com o mesmo nome num quiz. Todas as etapas do `npm run check` passaram (348 testes).
+- **Commit:** "Mares, montanhas e relevo em mais 8 idiomas".

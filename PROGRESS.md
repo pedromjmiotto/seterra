@@ -574,3 +574,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Pratos típicos e animais símbolo traduzidos nos quizzes e na ficha do país (nomes da Wikidata; em inglês onde ela não traz o nome).
 - Pratos típicos e animais símbolo corrigidos em 24 países (a revisar).
 - Nomes dos vulcões no idioma do app (Wikidata, pelo número do Smithsonian).
+- Mares, montanhas, desertos, lagos, penínsulas, golfos e ilhas com nomes em mais 8 idiomas (Wikidata, pelo código da Natural Earth).

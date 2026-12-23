@@ -180,6 +180,21 @@ it('prato e animal saem no idioma do app, com quatro opções diferentes', () =>
   definirIdioma('pt')
 })
 
+it('mares e relevo têm nome nos idiomas que a Natural Earth não traz, sem dois lugares de mesmo nome', () => {
+  const mar = (en: string) => FISICA.mares.find((x) => x.en === en) as unknown as Record<string, string>
+  expect([mar('Black Sea').ro, mar('Black Sea').cs, mar('Black Sea').sw]).toEqual(['Marea Neagră', 'Černé moře', 'Bahari Nyeusi'])
+  for (const [quiz, lista] of Object.entries({ ...FISICA, ...LUGARES }) as unknown as [string, Record<string, string>[]][]) {
+    for (const l of ['ro', 'cs', 'sw', 'ha', 'yo', 'az', 'uz', 'fil']) {
+      const dono = new Map<string, string>()
+      for (const x of lista) {
+        const nome = x[l] ?? x.en
+        expect(dono.get(nome) ?? x.en, `${quiz} ${l} ${nome}`).toBe(x.en)
+        dono.set(nome, x.en)
+      }
+    }
+  }
+})
+
 describe('ilhas da Indonésia e vulcões', () => {
   it('sem ilhas das Filipinas, que a fonte põe no mesmo arquipélago', () => {
     const ilhas = LUGARES.ilhasIndonesia.map((x) => x.en)

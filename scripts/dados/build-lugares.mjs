@@ -1,7 +1,10 @@
 // Lugares do quiz de mapa (lagos, cordilheiras, penínsulas, golfos e baías, ilhas por região).
 // Fonte: Natural Earth (10m regions, 10m lakes, 50m marine), v5.1.2, domínio público. Gera src/data/lugares.json e src/data/fisica.json.
-import { readFileSync, writeFileSync } from 'node:fs'
+// Nos idiomas que ela não traz, o nome vem dos rótulos da Wikidata (CC0), pelo código que a própria Natural Earth dá a cada lugar.
+// A consulta fica salva em data/fontes/wikidata-relevo.json; só os códigos que faltam são consultados.
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { geoArea, geoContains } from 'd3-geo'
+import { nomeWikidata } from './nome-wikidata.mjs'
 
 const ler = (f) => JSON.parse(readFileSync(`data/fontes/${f}.geojson`, 'utf8')).features
 const regioes = ler('ne_10m_geography_regions_polys')
@@ -21,7 +24,11 @@ const nomes = (p, base) => {
   const outros = ['FR', 'DE', 'IT', 'NL', 'PL', 'SV', 'HU', 'ID'].filter((l) => p[`NAME_${l}`] || p[`name_${l.toLowerCase()}`]).map((l) => [l === 'ID' ? 'nomeId' : l.toLowerCase(), n(l)])
   return { pt: n('PT'), en, es: n('ES'), ...Object.fromEntries(outros.filter(([, v]) => v !== en)) }
 }
-const item = (id, f, base) => ({ id, ...nomes(f.properties, base), geometry: semAvesso(arredonda(f.geometry)) })
+const propriedades = new Map()
+const item = (id, f, base) => {
+  propriedades.set(id, f.properties)
+  return { id, ...nomes(f.properties, base), geometry: semAvesso(arredonda(f.geometry)) }
+}
 const ilhas = (sub) => regioes.filter((f) => /Island/.test(reg(f)) && reg(f) !== 'Island group' && sub.test(f.properties.SUBREGION ?? ''))
 
 // A fonte chama de "arquipélago malaio" as ilhas da Indonésia e as das Filipinas: ficam as que têm terra da Indonésia.
@@ -52,7 +59,6 @@ for (const [k, v] of Object.entries(saida)) {
   // Polígono sem área ou feature sem nome não entra.
   saida[k] = v.filter((x) => x.pt && geoArea({ type: 'Feature', properties: {}, geometry: x.geometry }) > 0)
 }
-writeFileSync('src/data/lugares.json', JSON.stringify(saida) + '\n')
 console.log(Object.entries(saida).map(([k, v]) => `${k}:${v.length}`).join(' '))
 
 // Montanhas, desertos, oceanos e mares mais conhecidos, um por nome, só com nome em português na fonte.
@@ -73,5 +79,33 @@ const fisica = {
   // Golfos e baías têm quiz próprio; estreitos e canais não são mar nem oceano.
   mares: grupo(marinhas, (p) => p.scalerank <= 3 && /^(ocean|sea)$/.test(p.featurecla), 'o'),
 }
+
+const FONTE = 'data/fontes/wikidata-relevo.json'
+const IDIOMAS = ['fr', 'de', 'it', 'nl', 'pl', 'ro', 'cs', 'sv', 'hu', 'id', 'sw', 'ha', 'yo', 'az', 'uz', 'fil']
+const rotulos = existsSync(FONTE) ? JSON.parse(readFileSync(FONTE, 'utf8')) : {}
+const codigo = (x) => { const p = propriedades.get(x.id); return p.WIKIDATAID || p.wikidataid }
+const lugares = [...Object.values(saida), ...Object.values(fisica)].flat()
+const faltam = [...new Set(lugares.map(codigo))].filter((q) => q && !(q in rotulos))
+for (let i = 0; i < faltam.length; i += 50) {
+  const url = `https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&props=labels&languages=${['mul', 'en', ...IDIOMAS].join('|')}&ids=${faltam.slice(i, i + 50).join('|')}`
+  const r = await fetch(url, { headers: { 'User-Agent': 'quiz-build-script/1.0 (offline data generation)' } })
+  if (!r.ok) throw new Error('Wikidata: ' + r.status)
+  // Item juntado a outro responde pelo código novo: a ordem da resposta não serve, mas `redirects` diz o antigo.
+  for (const [q, e] of Object.entries((await r.json()).entities)) rotulos[e.redirects?.from ?? q] = Object.fromEntries(Object.entries(e.labels ?? {}).map(([l, v]) => [l, v.value]))
+  writeFileSync(FONTE, JSON.stringify(rotulos, null, 1) + '\n')
+  await new Promise((ok) => setTimeout(ok, 5000)) // A Wikidata limita o ritmo (429).
+}
+// Em uzbeque, a Wikidata dá ao Mediterrâneo o mesmo nome do Mar Branco.
+const REPETIDO = new Set(['Mediterranean Sea uz'])
+for (const x of lugares) {
+  const p = propriedades.get(x.id)
+  for (const l of IDIOMAS) {
+    if (p[`NAME_${l.toUpperCase()}`] || p[`name_${l}`] || REPETIDO.has(`${x.en} ${l}`)) continue
+    const n = nomeWikidata(rotulos[codigo(x)], l)
+    const nome = n && lim(n.replace(/ \(.*\)$/, ''))
+    if (nome && nome !== x.en) x[l === 'id' ? 'nomeId' : l] = nome
+  }
+}
+writeFileSync('src/data/lugares.json', JSON.stringify(saida) + '\n')
 writeFileSync('src/data/fisica.json', JSON.stringify(fisica) + '\n')
 console.log(Object.entries(fisica).map(([k, v]) => `${k}:${v.length}`).join(' '))
