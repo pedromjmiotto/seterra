@@ -3827,6 +3827,54 @@
     "sv": "Vinson Massif",
     "sw": "Vinson Massif"
    }
+  },
+  {
+   "de": "TZ",
+   "item": "Q7296",
+   "nomes": {
+    "en": "Mount Kilimanjaro",
+    "fr": "Kilimandjaro",
+    "it": "Kilimangiaro",
+    "az": "Kilimancaro",
+    "cs": "Kilimandžáro",
+    "de": "Kilimandscharo",
+    "es": "Kilimanjaro",
+    "hu": "Kilimandzsáró",
+    "id": "Kilimanjaro",
+    "nl": "Kilimanjaro",
+    "pl": "Kilimandżaro",
+    "pt": "Kilimanjaro",
+    "ro": "Kilimanjaro",
+    "sv": "Kilimanjaro",
+    "sw": "Kilimanjaro",
+    "fil": "Kilimanjaro",
+    "uz": "Kilimanjaro",
+    "ha": "Dutsen Kilimanjaro"
+   }
+  },
+  {
+   "de": "África",
+   "item": "Q7296",
+   "nomes": {
+    "en": "Mount Kilimanjaro",
+    "fr": "Kilimandjaro",
+    "it": "Kilimangiaro",
+    "az": "Kilimancaro",
+    "cs": "Kilimandžáro",
+    "de": "Kilimandscharo",
+    "es": "Kilimanjaro",
+    "hu": "Kilimandzsáró",
+    "id": "Kilimanjaro",
+    "nl": "Kilimanjaro",
+    "pl": "Kilimandżaro",
+    "pt": "Kilimanjaro",
+    "ro": "Kilimanjaro",
+    "sv": "Kilimanjaro",
+    "sw": "Kilimanjaro",
+    "fil": "Kilimanjaro",
+    "uz": "Kilimanjaro",
+    "ha": "Dutsen Kilimanjaro"
+   }
   }
  ]
 }

@@ -74,5 +74,14 @@ for (const x of itens) {
   guardar(x.nome, certo.id)
 }
 for (const [nome, id] of Object.entries(CODIGOS)) guardar(nome, id)
+// Em português, a fonte mistura formas de Portugal ("Caminho de Ferro", "Comboio") e nomes em inglês: aqui, a forma brasileira.
+const PT_BR = {
+  'Via Férrea de Semmering': 'Ferrovia de Semmering', 'Linha ferroviária Baikal-Amur': 'Ferrovia Baikal-Amur', 'Darjeeling Himalayan Railway': 'Ferrovia do Himalaia de Darjeeling',
+  'Linha ferroviária do Hejaz': 'Ferrovia do Hejaz', 'Kalka–Shimla Railway': 'Ferrovia Kalka–Shimla', 'Nilgiri Mountain Railway': 'Ferrovia da Montanha Nilgiri',
+  'Caminho de Ferro do Jungfrau': 'Ferrovia de Jungfrau', 'Via ferroviária Turquestão–Sibéria': 'Ferrovia Turquestão–Sibéria', 'Caminho de Ferro Tanzânia–Zâmbia': 'Ferrovia Tanzânia–Zâmbia',
+  'Moscow-Saint Petersburg Railway': 'Ferrovia Moscou–São Petersburgo', 'Via Férrea de Talyllyn': 'Ferrovia de Talyllyn', 'Comboio de alta velocidade Colônia - Francoforte': 'Ferrovia de alta velocidade Colônia–Frankfurt',
+  'Belgrade–Bar railway': 'Ferrovia Belgrado–Bar', 'Amur Yakutsk Mainline': 'Ferrovia Amur–Yakutsk',
+}
+for (const [nome, pt] of Object.entries(PT_BR)) saida[nome].pt = pt
 writeFileSync('src/data/nomesVias.json', JSON.stringify(saida) + '\n')
 console.log(Object.keys(saida).length, 'nomes,', itens.length, 'vias e', Object.keys(CODIGOS).length, 'pontos;', JSON.stringify(conta))

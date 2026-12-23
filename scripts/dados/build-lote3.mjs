@@ -12,13 +12,15 @@ const unicos = (lista) => [...new Map(lista.map((x) => [x.nome, x])).values()].m
   return tambem.length ? { ...x, tambem } : x
 })
 // Um pico por país: o de maior altitude. Empate com outro pico (Colômbia) fica em `tambem`, para não virar opção errada.
-const todosAltos = raw('altos').map((x) => ({ iso: x.iso, montanha: x.pLabel, alt: Number(x.alt) }))
+// A fonte dá o cume (Kibo); a montanha é conhecida como Kilimanjaro (Q7296).
+const montanhaDe = (n) => (n === 'Kibo' ? 'Kilimanjaro' : n)
+const todosAltos = raw('altos').map((x) => ({ iso: x.iso, montanha: montanhaDe(x.pLabel), alt: Number(x.alt) }))
 const altos = [...new Set(todosAltos.map((x) => x.iso))].map((iso) => {
   const doPais = todosAltos.filter((x) => x.iso === iso).sort((x, y) => y.alt - x.alt)
   const tambem = [...new Set(doPais.filter((x) => x.alt === doPais[0].alt && x.montanha !== doPais[0].montanha).map((x) => x.montanha))]
   return tambem.length ? { ...doPais[0], tambem } : doPais[0]
 })
-const continentes = raw('continentes').map((x) => ({ continente: x.cLabel, montanha: x.pLabel, alt: Number(x.alt) }))
+const continentes = raw('continentes').map((x) => ({ continente: x.cLabel, montanha: montanhaDe(x.pLabel), alt: Number(x.alt) }))
 const canais = unicos(raw('canais').filter((x) => x.xLabel.startsWith('Canal ')).map((x) => ({ nome: x.xLabel, iso: x.iso })))
 const NAO_FERROVIA = /metr|\bline\b|linha \d|^u\d|tram|light railway|skytrain|monorail|funicular|elevador|carmelit|rer|tünel|ringbahn|carros|sistema|high line|crossrail|centraal|liverpool|stockton|kolhts|zamosk|filiov|butovsk|kakhov|kalin|kalujsk|liublin|serpukh|tagansk|bolshaya|socolhn|arbat|nekrasov|marunouchi|ginza|hibiya|tozai|karasuma|asakusa|yamanote|linha b|linha a|coast|love|transporte ferrovi/i
 const ferrovias = unicos(raw('ferrovias').filter((x) => !NAO_FERROVIA.test(x.xLabel)).sort((a, b) => b.s - a.s).map((x) => ({ nome: x.xLabel, iso: x.iso }))).slice(0, 40)

@@ -1227,3 +1227,15 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/extras/Extras.tsx`, `src/extras/rodadas.test.ts`, `src/data/lote3.json`, `src/data/simbolosPaises.json`, `data/fontes/simbolos-revisao.json`.
 - **Verificação:** uma rodada de cada quiz foi jogada no navegador em 360 px, sem texto cortado. Um teste novo confere as opções. Todas as etapas do `npm run check` passaram (338 testes). A lista de nomes equivalentes foi escrita por mim e só serve para evitar opções injustas.
 - **Commit:** "Pratos e animais sem opção equivalente à certa".
+
+### Rodada 140 — Kilimanjaro, canais e ferrovias
+- **O que mudou:**
+  - A montanha mais alta da Tanzânia e da África agora aparece como "Kilimanjaro". Antes aparecia "Kibo", que é o nome do cume.
+  - A Austrália saiu do quiz de montanha mais alta. A fonte dá o Pico Mawson, numa ilha distante, e quem conhece o Kosciuszko acharia a pergunta errada.
+  - Em canais, ferrovias, estreitos e pontos turísticos famosos, cada rodada tem no máximo dois do mesmo país, como já era nos vulcões. Quase metade dos canais é da França, e chutar "França" funcionava.
+  - 14 ferrovias ganharam nome brasileiro, como "Ferrovia de Jungfrau" no lugar de "Caminho de Ferro do Jungfrau" e "Ferrovia Moscou–São Petersburgo" no lugar do nome em inglês.
+- **Por quê:** respostas pouco conhecidas ou repetidas demais deixavam os quizzes injustos ou fáceis.
+- **O que ficou de fora:** "Mountain of Smoke" (Bahrein) e alguns nomes de canais e ferrovias, como "Tōhoku Shinkansen", continuam como na fonte.
+- **Arquivos:** `scripts/dados/build-lote3.mjs`, `build-nomes-picos.mjs` e `build-nomes-vias.mjs`, `data/fontes/wikidata-lote3/nomes-picos.json`, `src/data/lote3.json`, `nomesPicos.json` e `nomesVias.json`, `src/extras/Extras.tsx`, `src/extras/rodadas.test.ts`, `DATA_SOURCES.md`.
+- **Verificação:** uma rodada de cada quiz (montanha mais alta, ponto mais alto, canais e ferrovias) foi jogada no navegador em 360 px, sem texto cortado. Dois testes novos conferem o limite por país e o Kilimanjaro. Todas as etapas do `npm run check` passaram (340 testes). Os nomes brasileiros das ferrovias foram traduzidos por mim e pedem revisão.
+- **Commit:** "Kilimanjaro, canais e ferrovias".

@@ -139,6 +139,12 @@ function opcoesDeAno(certo: number, anos: number[], outraData?: number | null): 
   return emOrdemDeAno(quatro(ano(certo), erradas.map(ano)))
 }
 
+// Numa rodada, no máximo dois do mesmo país: a Indonésia tem 68 vulcões, e a França, quase metade dos canais.
+function atePares<X>(lista: X[], paisDe: (x: X) => string): X[] {
+  const usados: Record<string, number> = {}
+  return lista.filter((x) => (usados[paisDe(x)] = (usados[paisDe(x)] ?? 0) + 1) <= 2)
+}
+
 // O mesmo prato ou animal com outro nome: um não serve de opção errada para o outro.
 const SINONIMOS = [['Pilaf', 'Plov', 'Kabuli'], ['Ugali', 'Nshima', 'Nsima', 'Sadza', 'Sishwala', 'Papa'], ['Asado', 'Assado'], ['Kabsa', 'Machboos'], ['Camelo', 'Dromedário'], ['Torogoz', 'Udu'], ['Leopardo', 'Pantera']]
 function parecidos(a: string, b: string): boolean {
@@ -323,7 +329,8 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
   // Nome do pico no idioma do app (nomesPicos.json, Wikidata CC0).
   const pico = (m: string) => ({ id: m, rotulo: textoDe((NOMES_PICOS as Record<string, object>)[m] ?? { pt: m }) })
   if (tipo === 'montanhaAlta') {
-    const lista: { iso: string; montanha: string; tambem?: string[] }[] = LOTE3.altos.filter((x) => POR_CODIGO.has(x.iso) && !entregaPais(x.montanha, x.iso))
+    const lista: { iso: string; montanha: string; tambem?: string[] }[] = LOTE3.altos.filter((x) => POR_CODIGO.has(x.iso) && x.iso !== 'AU' && !entregaPais(x.montanha, x.iso))
+    // Fora a Austrália: a fonte traz o Pico Mawson, numa ilha distante, e não o Kosciuszko, o mais alto do continente.
     // Opções erradas: montanhas mais altas de outros países do mesmo continente.
     const erradas = (a: string) => lista.filter((y) => POR_CODIGO.get(y.iso)!.continente === POR_CODIGO.get(a)!.continente).map((y) => pico(y.montanha))
     return embaralhar(lista).slice(0, RODADA).map((x) => ({ texto: T.quizPaises.montanhaAlta(nome(x.iso)), sobre: [x.iso], opcoes: quatro(pico(x.montanha), erradas(x.iso), (x.tambem ?? []).map(pico)), certo: x.montanha }))
@@ -363,7 +370,7 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
       return rotulo && POR_CODIGO.has(x.iso) ? [{ ...x, rotulo, certos }] : []
     })
     const semDica = lista.filter((x) => !x.certos.some((a) => entregaPais(x.nome, a) || entregaPais(x.rotulo, a)))
-    return embaralhar(semDica).slice(0, RODADA).map((x) => {
+    return atePares(embaralhar(semDica), (x) => x.iso).slice(0, RODADA).map((x) => {
       // Há canais de mesmo nome em países diferentes (Canal du Centre: França e Bélgica).
       const tambem = lista.filter((o) => o.rotulo === x.rotulo).flatMap((o) => o.certos)
       return { texto: T.ondeFica(x.rotulo), opcoes: quatro(pais(x.iso), erradas(x.iso), tambem.map(pais)), certo: x.iso }
@@ -405,10 +412,7 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
     const validos = VULCOES.filter((v) => POR_CODIGO.has(v.pais) && (tipo === 'vulcoes' || v.ativo) && !entregaPais(v.nome, v.pais))
     // Opções erradas só de países que também têm vulcão no quiz (sem isso, Catar ou Jordânia entregavam a resposta).
     const comVulcao = new Set(validos.map((v) => v.pais))
-    // No máximo dois por país: só a Indonésia tem 68.
-    const usados: Record<string, number> = {}
-    return embaralhar(validos)
-      .filter((v) => (usados[v.pais] = (usados[v.pais] ?? 0) + 1) <= 2)
+    return atePares(embaralhar(validos), (v) => v.pais)
       .slice(0, RODADA)
       .map((v) => {
         const doMesmo = doContinente(POR_CODIGO.get(v.pais)!.continente).filter((c) => comVulcao.has(c))

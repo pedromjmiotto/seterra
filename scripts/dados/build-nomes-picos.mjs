@@ -1,4 +1,5 @@
 // Gera src/data/nomesPicos.json: nome de cada pico de lote3.json nos idiomas do app (rótulos do Wikidata, CC0).
+// Kilimanjaro (Q7296) foi acrescentado ao arquivo à parte: a consulta traz só o cume, Kibo.
 // A consulta fica salva em data/fontes/wikidata-lote3/nomes-picos.json; para consultar de novo, apague o arquivo.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { nomeWikidata } from './nome-wikidata.mjs'

@@ -103,6 +103,19 @@ it('prato e animal: nenhuma opção errada é o mesmo com outro nome', () => {
   }
 })
 
+it('canais e ferrovias: 10 perguntas e no máximo duas do mesmo país', () => {
+  for (let i = 0; i < 40; i++) for (const tipo of ['canalPais', 'ferrovias'] as const) {
+    const r = montar(tipo, new Map()).map((p) => p.certo)
+    expect(r).toHaveLength(10)
+    for (const c of r) expect(r.filter((x) => x === c).length, `${tipo} ${c}`).toBeLessThanOrEqual(2)
+  }
+})
+
+it('a montanha mais alta da Tanzânia e da África é o Kilimanjaro', () => {
+  expect(LOTE3.altos.find((x) => x.iso === 'TZ')!.montanha).toBe('Kilimanjaro')
+  expect(LOTE3.continentes.find((x) => x.continente === 'África')!.montanha).toBe('Kilimanjaro')
+})
+
 describe('ilhas da Indonésia e vulcões', () => {
   it('sem ilhas das Filipinas, que a fonte põe no mesmo arquipélago', () => {
     const ilhas = LUGARES.ilhasIndonesia.map((x) => x.en)
