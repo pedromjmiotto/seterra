@@ -1770,3 +1770,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/estatisticas/Estatisticas.tsx`, `src/telas.test.tsx`, `package.json`, `package-lock.json`, `android/app/build.gradle` e `README.md`.
 - **Verificação:** um teste novo confere a ordem na tela. Todas as etapas do `npm run check` passaram (378 testes).
 - **Commit:** "Estatísticas em ordem alfabética e versão 0.97.0".
+
+### Rodada 201 — Mesmo nome na nota de disputa e no mapa
+- **O que mudou:** a nota sobre as regiões da Ucrânia em conflito usa agora os nomes do mapa. Em português, "Quérson" virou "Kherson". Também mudou em francês, italiano, romeno, indonésio, azeri e uzbeque. Em húngaro, corrigi a grafia de Zaporizzsja.
+- **Por quê:** a nota aparece junto da pergunta, e a mesma região tinha dois nomes.
+- **O que ficou de fora:** em tcheco, polonês e húngaro o mapa traz o nome como adjetivo ("Donecki terület"), então a nota segue com o nome da cidade. Suaíli, hauçá, iorubá e filipino não têm nome próprio no mapa. Só comparei essa nota e a da Crimeia, que já estava certa.
+- **Arquivos:** `scripts/dados/build-disputas.mjs`, `scripts/dados/disputas-traducoes.mjs`, `src/data/disputas.json` (gerado de novo) e `src/extras/disputas.test.ts`.
+- **Verificação:** ao gerar o arquivo, só esses 8 nomes mudaram. Um teste novo compara a nota com o mapa em 12 idiomas. Todas as etapas do `npm run check` passaram (379 testes).
+- **Commit:** "Nota de disputa com os nomes do mapa".

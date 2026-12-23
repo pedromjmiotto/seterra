@@ -30,7 +30,7 @@ export const TRAD = {
     ['Antarctique (revendications qui se chevauchent)', "Revendications qui se chevauchent. Le Traité sur l'Antarctique (1959) suspend ces revendications."],
     ['Somaliland', "Contesté. Région qui a déclaré son indépendance en 1991, sans reconnaissance d'aucun pays ; la Somalie la revendique."],
     ['Crimée et Sébastopol', "Contesté. La Russie contrôle le territoire depuis 2014, et l'Ukraine le revendique."],
-    ['Donetsk, Louhansk, Zaporijjia et Kherson', "Contesté. Une partie du territoire est contrôlée par la Russie depuis 2022, et l'Ukraine le revendique."],
+    ['Donetsk, Lougansk, Zaporijjia et Kherson', "Contesté. Une partie du territoire est contrôlée par la Russie depuis 2022, et l'Ukraine le revendique."],
   ],
   de: [
     ['Kaschmir', 'Umstritten. Das Gebiet ist geteilt: Indien kontrolliert den größten Teil, Pakistan die westliche Region und China den Aksai Chin.'],
@@ -92,7 +92,7 @@ export const TRAD = {
     ['Antartide (rivendicazioni sovrapposte)', 'Rivendicazioni sovrapposte. Il Trattato Antartico (1959) sospende queste rivendicazioni.'],
     ['Somaliland', 'Contesa. Regione che si è dichiarata indipendente nel 1991, senza riconoscimento da nessun paese; la Somalia la rivendica.'],
     ['Crimea e Sebastopoli', 'Contesa. La Russia controlla il territorio dal 2014, e l\'Ucraina lo rivendica.'],
-    ['Donetsk, Luhansk, Zaporizhzhia e Kherson', 'Contesi. Una parte del territorio è controllata dalla Russia dal 2022, e l\'Ucraina lo rivendica.'],
+    ["Donec'k, Luhans'k, Zaporižžja e Cherson", 'Contesi. Una parte del territorio è controllata dalla Russia dal 2022, e l\'Ucraina lo rivendica.'],
   ],
   nl: [
     ['Kasjmir', 'Betwist. Het gebied is verdeeld: India controleert het grootste deel, Pakistan de westelijke regio en China Aksai Chin.'],
@@ -185,7 +185,7 @@ export const TRAD = {
     ['Antarctica (revendicări suprapuse)', 'Revendicări suprapuse. Tratatul Antarctic (1959) suspendă aceste revendicări.'],
     ['Somaliland', 'Disputat. Regiune care și-a declarat independența în 1991, fără recunoaștere de niciun stat; Somalia o revendică.'],
     ['Crimeea și Sevastopol', 'Disputate. Rusia controlează teritoriul din 2014, iar Ucraina îl revendică.'],
-    ['Donețk, Luhansk, Zaporojie și Herson', 'Disputate. O parte din teritoriu este controlată de Rusia din 2022, iar Ucraina o revendică.'],
+    ['Donețk, Lugansk, Zaporijjea și Herson', 'Disputate. O parte din teritoriu este controlată de Rusia din 2022, iar Ucraina o revendică.'],
   ],
   cs: [
     ['Kašmír', 'Sporné. Území je rozděleno: Indie kontroluje většinu, Pákistán západní oblast a Čína Aksai Chin.'],
@@ -278,7 +278,7 @@ export const TRAD = {
     ['Antarktisz (átfedő igények)', 'Átfedő igények. Az Antarktiszi Szerződés (1959) felfüggeszti ezeket az igényeket.'],
     ['Szomáliföld', 'Vitatott. A régió 1991-ben kiáltotta ki függetlenségét, amelyet egyetlen ország sem ismer el; Szomália igényt tart rá.'],
     ['Krím és Szevasztopol', 'Vitatott. Oroszország 2014 óta ellenőrzi a területet, Ukrajna pedig igényt tart rá.'],
-    ['Donyeck, Luhanszk, Zaporizzja és Herszon', 'Vitatott. A terület egy része 2022 óta Oroszország ellenőrzése alatt áll, Ukrajna pedig igényt tart rá.'],
+    ['Donyeck, Luhanszk, Zaporizzsja és Herszon', 'Vitatott. A terület egy része 2022 óta Oroszország ellenőrzése alatt áll, Ukrajna pedig igényt tart rá.'],
   ],
   id: [
     ['Kashmir', 'Disengketakan. Wilayah ini terbagi: India menguasai sebagian besar, Pakistan wilayah barat, dan China Aksai Chin.'],
@@ -309,7 +309,7 @@ export const TRAD = {
     ['Antarktika (klaim tumpang tindih)', 'Klaim yang tumpang tindih. Traktat Antarktika (1959) menangguhkan klaim-klaim ini.'],
     ['Somaliland', 'Disengketakan. Wilayah ini memproklamasikan kemerdekaan pada 1991, tanpa pengakuan negara mana pun; Somalia mengklaimnya.'],
     ['Krimea dan Sevastopol', 'Disengketakan. Rusia menguasai wilayah ini sejak 2014, dan Ukraina mengklaimnya.'],
-    ['Donetsk, Luhansk, Zaporizhzhia dan Kherson', 'Disengketakan. Sebagian wilayah dikuasai Rusia sejak 2022, dan Ukraina mengklaimnya.'],
+    ['Donetsk, Luhansk, Zaporizhia dan Kherson', 'Disengketakan. Sebagian wilayah dikuasai Rusia sejak 2022, dan Ukraina mengklaimnya.'],
   ],
   sw: [
     ['Kashmir', 'Yenye mgogoro. Eneo limegawanywa: India inadhibiti sehemu kubwa, Pakistan eneo la magharibi, na China Aksai Chin.'],
@@ -433,7 +433,7 @@ export const TRAD = {
     ['Antarktida (üst-üstə düşən iddialar)', 'Üst-üstə düşən iddialar. Antarktika müqaviləsi (1959) bu iddiaları dayandırır.'],
     ['Somaliland', 'Mübahisəlidir. Bölgə 1991-ci ildə müstəqilliyini elan etdi, heç bir ölkə tanımır; Somali onu iddia edir.'],
     ['Krım və Sevastopol', 'Mübahisəlidir. Rusiya 2014-cü ildən ərazini idarə edir, Ukrayna isə onu iddia edir.'],
-    ['Donetsk, Luhansk, Zaporojye və Kherson', 'Mübahisəlidir. Ərazinin bir hissəsi 2022-ci ildən Rusiya tərəfindən idarə olunur, Ukrayna isə onu iddia edir.'],
+    ['Donetsk, Luqansk, Zaporojya və Xerson', 'Mübahisəlidir. Ərazinin bir hissəsi 2022-ci ildən Rusiya tərəfindən idarə olunur, Ukrayna isə onu iddia edir.'],
   ],
   uz: [
     ['Kashmir', "Bahsli. Hudud bo'lingan: Hindiston ko'p qismini, Pokiston g'arbiy hududni, Xitoy esa Aksay Chinni nazorat qiladi."],
@@ -464,7 +464,7 @@ export const TRAD = {
     ['Antarktida (bir-biriga o\'xshash da\'volar)', "Bir-biriga o'xshash da'volar. Antarktika shartnomasi (1959) bu da'volarni to'xtatib turadi."],
     ['Somaliland', "Bahsli. Hudud 1991 yilda mustaqilligini e'lon qildi, hech bir davlat tan olmaydi; Somali uni da'vo qiladi."],
     ['Qrim va Sevastopol', "Bahsli. Rossiya 2014 yildan beri hududni boshqaradi, Ukraina esa uni da'vo qiladi."],
-    ['Donetsk, Luhansk, Zaporojye va Xerson', "Bahsli. Hududning bir qismi 2022 yildan beri Rossiya nazoratida, Ukraina esa uni da'vo qiladi."],
+    ['Donetsk, Lugansk, Zaporijya va Xerson', "Bahsli. Hududning bir qismi 2022 yildan beri Rossiya nazoratida, Ukraina esa uni da'vo qiladi."],
   ],
   fil: [
     ['Kashmir', 'Pinagtatalunan. Nahahati ang teritoryo: kinokontrol ng India ang karamihan, ang kanlurang rehiyon ng Pakistan, at ang Aksai Chin ng China.'],
