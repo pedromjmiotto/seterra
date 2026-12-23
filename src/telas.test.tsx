@@ -235,6 +235,22 @@ describe('telas', { timeout: 30_000 }, () => {
     await ver('2/10')
   })
 
+  it('desafio do dia: treina só os erros sem mudar a nota do dia', async () => {
+    const responder = async () => {
+      await act(async () => (tela.querySelector<HTMLButtonElement>('.perg-opcoes button') ?? botao('Desistir')!).click())
+      await tocar('Próxima')
+    }
+    for (const t of ['Desafio diário', 'Começar desafio']) await tocar(t)
+    for (let i = 0; i < 10; i++) await responder()
+    const nota = localStorage.getItem('seterra:diario')
+    const erros = tela.querySelectorAll('.perg-erros li').length
+    await tocar('Treinar só os erros')
+    await ver(`1/${erros}`)
+    for (let i = 0; i < erros; i++) await responder()
+    await ver('Fim de jogo')
+    expect(localStorage.getItem('seterra:diario')).toBe(nota)
+  })
+
   it('abre as bandeiras de estados pelo seletor da aba Bandeiras', async () => {
     for (const t of ['Modo treino', 'Bandeiras', 'Estados']) await tocar(t)
     await vi.waitFor(() => expect(tela.querySelector('.perg-bandeira-grande')).toBeTruthy(), 10_000)

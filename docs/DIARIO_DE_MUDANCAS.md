@@ -1928,3 +1928,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/i18n/idiomas.ts`, `src/textos.ts`, `src/i18n/numeros.test.ts` (novo) e as telas que mostram números.
 - **Verificação:** vi a ficha da Costa Rica em azerbaijano. Nos outros três, conferi só o formato no navegador, sem abrir a ficha. Todas as etapas do `npm run check` passaram (400 testes).
 - **Commit:** "Números com a pontuação certa nos 19 idiomas".
+
+### Rodada 219 — Treinar os erros do Desafio diário
+- **O que mudou:** no fim do Desafio diário aparece o botão "Treinar só os erros", que abre uma rodada só com as perguntas erradas. O mesmo botão aparece na revisão do dia (países e capitais) e no Desafio rápido do modo estudo.
+- **Por quê:** esses três eram exceção; nos outros quizzes de perguntas o botão já existia.
+- **A nota do dia não muda:** o treino é uma rodada à parte. O calendário e o placar continuam iguais.
+- **O que ficou de fora:** quem sai do desafio no meio e continua depois, ou volta à tela mais tarde, não vê a lista de erros nem o botão, porque o app guarda só o placar. Os quizzes de ordem, os mapas de países-membros e a revisão de cidades continuam sem o botão.
+- **Arquivos:** `src/perguntas/Perguntas.tsx`, `src/diario/Diario.tsx` e `src/telas.test.tsx`.
+- **Verificação:** joguei o desafio na tela de celular: 7 erros viraram uma rodada de 7, a nota ficou igual e o voltar retornou ao calendário. Um teste novo faz o mesmo caminho até o fim. Não abri a revisão do dia nem o Desafio rápido. Todas as etapas do `npm run check` passaram (401 testes).
+- **Commit:** "Treinar só os erros também no desafio diário".

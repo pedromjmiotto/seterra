@@ -3,6 +3,7 @@ import nomesDatas from '../data/nomesDatas.json'
 import { PAISES } from '../data/paises'
 import { BotaoCompartilhar } from '../components/Compartilhar'
 import { chaveDia, completoNoDia, desafioDoDia, lerDiario, registrarDiario, type ResultadoDiario } from '../game/diario'
+import { repetir, type Pergunta } from '../game/perguntas'
 import { useVoltaNivel } from '../components/voltaAndroid'
 import { Erros, type Erro } from '../perguntas/Erros'
 import { Perguntas } from '../perguntas/Perguntas'
@@ -18,6 +19,9 @@ export function Diario({ onVoltar }: { onVoltar: () => void }) {
   const [jogando, setJogando] = useState(false)
   // Só logo depois de jogar: o desafio guardado traz apenas o placar.
   const [erros, setErros] = useState<Erro[]>([])
+  const [erradas, setErradas] = useState<Pergunta[]>([])
+  // Treino dos erros: rodada à parte, não muda a nota do dia.
+  const [treino, setTreino] = useState<Pergunta[] | null>(null)
   const [rodada] = useState(() => desafioDoDia(PAISES, dia))
   const [mesOffset, setMesOffset] = useState(0)
   const [hoje] = useState(() => new Date())
@@ -29,6 +33,9 @@ export function Diario({ onVoltar }: { onVoltar: () => void }) {
     setResultado(lerDiario()[dia])
   }
   useVoltaNivel(jogando && !terminado, parar)
+  useVoltaNivel(treino !== null, () => setTreino(null))
+
+  if (treino) return <Perguntas onVoltar={() => setTreino(null)} rodadaFixa={treino} />
 
   if (jogando && !terminado) {
     return (
@@ -37,9 +44,10 @@ export function Diario({ onVoltar }: { onVoltar: () => void }) {
         rodadaFixa={rodada}
         inicio={resultado && { i: resultado.respondidas ?? 0, acertos: resultado.acertos }}
         aoResposta={(acertos, respondidas, total) => registrarDiario(dia, { acertos, total, respondidas })}
-        aoFim={(acertos, total, errados) => {
+        aoFim={(acertos, total, errados, perguntas) => {
           setResultado({ acertos, total })
           setErros(errados)
+          setErradas(perguntas)
         }}
       />
     )
@@ -100,6 +108,7 @@ export function Diario({ onVoltar }: { onVoltar: () => void }) {
           <>
             <p>{TEXTOS.jaFezHoje(resultado.acertos, resultado.total)}</p>
             <BotaoCompartilhar texto={TEXTOS.textoDesafio(diaBr, resultado.acertos, resultado.total)} />
+            {erros.length > 0 && <button type="button" onClick={() => setTreino(repetir(erradas))}>{TEXTOS.treinarErros}</button>}
             <Erros erros={erros} />
           </>
         ) : (

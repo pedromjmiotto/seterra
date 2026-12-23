@@ -149,7 +149,7 @@ interface PerguntasProps {
   onVoltar: () => void
   // Rodada pronta (desafio do estudo ou revisão do dia): pula o menu e não oferece nova rodada.
   rodadaFixa?: Pergunta[]
-  aoFim?: (acertos: number, total: number, erros: Erro[]) => void
+  aoFim?: (acertos: number, total: number, erros: Erro[], erradas: Pergunta[]) => void
   aoResposta?: (acertos: number, respondidas: number, total: number) => void
   // Retoma uma rodada pela metade.
   inicio?: { i: number; acertos: number }
@@ -193,7 +193,7 @@ export function Perguntas({ onVoltar, rodadaFixa, aoFim, aoResposta, inicio, tip
         <h2 ref={focar} tabIndex={-1}>{TEXTOS.fimDeJogo}</h2>
         <p>{TEXTOS.resultadoPerguntas(fase.acertos, fase.rodada.length)}</p>
         <div className="lista-botoes">
-          {!rodadaFixa && errosDe(fase).length > 0 && (
+          {errosDe(fase).length > 0 && (
             <button type="button" onClick={() => setFase({ t: 'jogo', tipo: fase.tipo, rodada: repetir(fase.erros), i: 0, acertos: 0, erros: [] })}>
               {TEXTOS.treinarErros}
             </button>
@@ -222,7 +222,7 @@ export function Perguntas({ onVoltar, rodadaFixa, aoFim, aoResposta, inicio, tip
       setFase({ ...fase, i: fase.i + 1 })
     } else {
       setFase({ t: 'fim', tipo: fase.tipo, rodada: fase.rodada, acertos: fase.acertos, erros: fase.erros })
-      aoFim?.(fase.acertos, fase.rodada.length, errosDe(fase))
+      aoFim?.(fase.acertos, fase.rodada.length, errosDe(fase), fase.erros)
     }
   }
 

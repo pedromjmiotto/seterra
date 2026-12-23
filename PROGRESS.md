@@ -645,3 +645,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Abas de Mapas e botões do modo domínio sem palavra cortada no meio no celular, nos 19 idiomas.
 - Calendário do Desafio diário no idioma certo em azerbaijano, uzbeque, hauçá e iorubá, e sem passar da tela em suaíli.
 - Números com a pontuação certa em azerbaijano, uzbeque, hauçá e iorubá.
+- "Treinar só os erros" também no Desafio diário, na revisão do dia e no Desafio rápido do estudo.
