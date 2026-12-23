@@ -310,17 +310,24 @@ describe('telas', { timeout: 30_000 }, () => {
     expect(registro(cidades[0])).not.toEqual(vencida)
     await tocar('Próxima')
     await ver('Houston')
-    const campo = tela.querySelector<HTMLInputElement>('.digitar-form input')!
-    await act(async () => {
-      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(campo, 'Texas')
-      campo.dispatchEvent(new Event('input', { bubbles: true }))
-    })
-    await act(async () => botao('Enviar')!.click())
+    const responder = async (texto: string) => {
+      const campo = tela.querySelector<HTMLInputElement>('.digitar-form input')!
+      await act(async () => {
+        Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(campo, texto)
+        campo.dispatchEvent(new Event('input', { bubbles: true }))
+      })
+      await act(async () => botao('Enviar')!.click())
+    }
+    await responder('Texas')
     expect(tela.querySelector('.perg-msg.certo')).toBeTruthy()
     expect(registro(cidades[1]).caixa).toBeGreaterThan(registro(cidades[0]).caixa)
     await tocar('Próxima')
     await ver('Seattle')
-    await act(async () => botao('Desistir')!.click())
+    // Palpite errado também é guardado antes de a pergunta acabar, e acertar depois não o apaga.
+    await responder('Oregon')
+    expect(registro(cidades[2])).not.toEqual(vencida)
+    await responder('Washington')
+    expect(registro(cidades[2]).caixa).toBe(1)
     await tocar('Próxima')
     // No fim: o placar e a cidade errada com o estado dela; o treino traz só as erradas.
     await ver('Você acertou 1 de 3.')

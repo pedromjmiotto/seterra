@@ -660,3 +660,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - A revisão de cidades termina com o placar, a lista do que foi errado e o botão "Treinar só os erros".
 - Os quizzes de cidades perderam 83 lugares que não são cidades, como "Museum", "Solti Hotel" e "Maqin County".
 - "Ordem por população" e "Ordem por área" têm o botão "Treinar só os erros" no fim.
+- A revisão de cidades guarda o palpite errado na hora, mesmo que o jogador saia antes de acertar.

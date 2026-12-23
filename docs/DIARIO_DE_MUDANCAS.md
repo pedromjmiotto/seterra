@@ -2054,3 +2054,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/extras/Extras.tsx` e `src/telas.test.tsx`.
 - **Verificação:** o teste dos dois quizzes agora joga até o fim e abre o treino dos erros. Todas as etapas do `npm run check` passaram (413 testes). Vi "Ordem por população" na tela, em tamanho de celular.
 - **Commit:** "Treinar só os erros nos quizzes de ordem".
+
+### Rodada 234 — Erro da revisão de cidades guardado na hora
+- **O que mudou:** na revisão de cidades, o primeiro palpite errado já fica guardado como erro. Antes, só ficava se o jogador acertasse depois ou tocasse em "Desistir".
+- **Por quê:** quem errava e saía da tela não tinha o erro contado na revisão.
+- **O que ficou de fora:** nada mudou na contagem. Acertar depois de errar continua valendo como erro.
+- **Arquivos:** `src/estudo/Estudo.tsx` e `src/telas.test.tsx`.
+- **Verificação:** o teste da revisão agora erra uma cidade, confere o registro, acerta e confere de novo. Todas as etapas do `npm run check` passaram (413 testes). Não abri na tela, porque a aparência não mudou.
+- **Commit:** "Erro da revisão de cidades guardado na hora".

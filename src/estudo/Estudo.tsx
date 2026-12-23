@@ -382,8 +382,10 @@ function RevisaoCidades({ ids: vencidas, onFim }: { ids: string[]; onFim: () => 
     if (r.resultado === 'acerto') setTexto('')
     else setMensagem(r.resultado === 'erro' ? TEXTOS.msgErro : '')
     if (r.resultado === 'acerto' || r.resultado === 'erro') tocar(r.resultado)
+    // O erro é guardado na hora: quem sai antes de acertar não perde o registro.
+    if (r.resultado === 'erro' && !errou) registrarResposta(atual, false)
     if (r.resultado === 'erro') setErrou(true)
-    if (r.resultado === 'acerto') registrarResposta(atual, !errou)
+    if (r.resultado === 'acerto' && !errou) registrarResposta(atual, true)
   }
 
   return (
