@@ -1,0 +1,905 @@
+{
+ "consultadoEm": "2026-12-22",
+ "ilhas": [
+  {
+   "id": "Q34374",
+   "ponto": [
+    24.893333333,
+    35.309722222
+   ],
+   "wikipedias": 158,
+   "rotulos": {
+    "pl": "Kreta",
+    "es": "Creta",
+    "hu": "Kréta",
+    "sv": "Kreta",
+    "nl": "Kreta",
+    "pt": "Creta",
+    "az": "Krit",
+    "fr": "Crète",
+    "it": "Creta",
+    "id": "Kreta",
+    "de": "Kreta",
+    "en": "Crete",
+    "ro": "Creta",
+    "cs": "Kréta",
+    "pt-br": "Creta",
+    "uz": "Krit",
+    "sw": "Krete",
+    "ha": "Crete"
+   }
+  },
+  {
+   "id": "Q43048",
+   "ponto": [
+    27.92,
+    36.17
+   ],
+   "wikipedias": 117,
+   "rotulos": {
+    "pl": "Rodos",
+    "es": "Rodas",
+    "hu": "Rodosz",
+    "sw": "Rhodos",
+    "nl": "Rodos",
+    "sv": "Rhodos",
+    "pt": "Rodes",
+    "az": "Rodos",
+    "fr": "Rhodes",
+    "it": "Rodi",
+    "de": "Rhodos",
+    "id": "Pulau Rodos",
+    "en": "Rhodes",
+    "ro": "Rodos",
+    "cs": "Rhodos",
+    "pt-br": "Rodes",
+    "uz": "Rodos"
+   }
+  },
+  {
+   "id": "Q121378",
+   "ponto": [
+    19.87,
+    39.6
+   ],
+   "wikipedias": 101,
+   "rotulos": {
+    "pl": "Korfu",
+    "es": "Corfú",
+    "hu": "Korfu",
+    "nl": "Korfoe",
+    "sv": "Korfu",
+    "pt": "Corfu",
+    "fr": "Corfou",
+    "it": "Corfù",
+    "id": "Kerkyra",
+    "de": "Korfu",
+    "en": "Corfu",
+    "ro": "Corfu",
+    "cs": "Korfu",
+    "uz": "Kerkira",
+    "pt-br": "Corfu",
+    "az": "Kerkira"
+   }
+  },
+  {
+   "id": "Q128087",
+   "ponto": [
+    26.28,
+    39.21
+   ],
+   "wikipedias": 94,
+   "rotulos": {
+    "pl": "Lesbos",
+    "es": "Lesbos",
+    "hu": "Leszbosz",
+    "nl": "Lesbos",
+    "sv": "Lesbos",
+    "pt": "Lesbos",
+    "az": "Lesbos",
+    "fr": "Lesbos",
+    "it": "Lesbo",
+    "id": "Lesbos",
+    "de": "Lesbos",
+    "en": "Lesbos",
+    "ro": "Lesbos",
+    "cs": "Lesbos",
+    "uz": "Lesbos",
+    "sw": "Lesbo"
+   }
+  },
+  {
+   "id": "Q129296",
+   "ponto": [
+    25.4325,
+    36.415
+   ],
+   "wikipedias": 89,
+   "rotulos": {
+    "pl": "Santoryn",
+    "es": "Santorini",
+    "hu": "Szantorini",
+    "sv": "Santorini",
+    "nl": "Thera",
+    "pt": "Santorini",
+    "fr": "Santorin",
+    "it": "Santorini",
+    "id": "Santorini",
+    "de": "Santorin",
+    "en": "Santorini",
+    "ro": "Santorini",
+    "cs": "Santorini",
+    "pt-br": "Santorini",
+    "az": "Santorini"
+   }
+  },
+  {
+   "id": "Q156882",
+   "ponto": [
+    26.8333,
+    37.75
+   ],
+   "wikipedias": 82,
+   "rotulos": {
+    "pl": "Samos",
+    "es": "Samos",
+    "sw": "Samos",
+    "sv": "Samos",
+    "nl": "Samos",
+    "pt": "Samos",
+    "fr": "Samos",
+    "it": "Samo",
+    "de": "Samos",
+    "id": "Samos",
+    "en": "Samos",
+    "ro": "Samos",
+    "cs": "Samos",
+    "pt-br": "Samos",
+    "hu": "Számosz",
+    "az": "Samos"
+   }
+  },
+  {
+   "id": "Q160483",
+   "ponto": [
+    26.016666666,
+    38.4
+   ],
+   "wikipedias": 81,
+   "rotulos": {
+    "pl": "Chios",
+    "es": "Isla de Quíos",
+    "hu": "Híosz",
+    "sv": "Chios",
+    "nl": "Chios",
+    "pt": "Quios",
+    "fr": "Chíos",
+    "it": "Chio",
+    "de": "Chios",
+    "id": "Khios",
+    "en": "Chios",
+    "ro": "Insula Chios",
+    "cs": "Chios",
+    "az": "Xios",
+    "pt-br": "Quios",
+    "sw": "Kios"
+   }
+  },
+  {
+   "id": "Q173148",
+   "ponto": [
+    25.26904,
+    37.38948
+   ],
+   "wikipedias": 80,
+   "rotulos": {
+    "pl": "Delos",
+    "fr": "Délos",
+    "es": "Delos",
+    "hu": "Délosz",
+    "it": "Delo",
+    "de": "Delos",
+    "nl": "Delos",
+    "sv": "Delos",
+    "pt": "Delos",
+    "en": "Delos",
+    "ro": "Delos",
+    "cs": "Délos",
+    "uz": "Delos",
+    "id": "Delos",
+    "az": "Dilos"
+   }
+  },
+  {
+   "id": "Q188527",
+   "ponto": [
+    25.466666666,
+    37.083333333
+   ],
+   "wikipedias": 80,
+   "rotulos": {
+    "pl": "Naksos",
+    "fr": "Naxos",
+    "es": "Naxos",
+    "hu": "Naxosz",
+    "it": "Nasso",
+    "de": "Naxos",
+    "id": "Naxos",
+    "en": "Naxos Island",
+    "nl": "Naxos",
+    "sv": "Naxos",
+    "pt": "Naxos",
+    "cs": "Naxos",
+    "pt-br": "Naxos",
+    "ro": "Naxos"
+   }
+  },
+  {
+   "id": "Q173096",
+   "ponto": [
+    24,
+    38.5
+   ],
+   "wikipedias": 78,
+   "rotulos": {
+    "pl": "Eubea",
+    "fr": "Eubée",
+    "es": "Eubea",
+    "hu": "Évia",
+    "it": "Eubea",
+    "id": "Euboia",
+    "de": "Euböa",
+    "en": "Euboea",
+    "nl": "Evia",
+    "sv": "Euboia",
+    "pt": "Eubeia",
+    "ro": "Evia",
+    "cs": "Euboia",
+    "pt-br": "Eubeia",
+    "az": "Euboea"
+   }
+  },
+  {
+   "id": "Q187027",
+   "ponto": [
+    27.110277777,
+    36.815277777
+   ],
+   "wikipedias": 78,
+   "rotulos": {
+    "pl": "Kos",
+    "fr": "Kos",
+    "es": "Cos",
+    "hu": "Kosz",
+    "it": "Coo",
+    "id": "Pulau Kos",
+    "de": "Kos",
+    "en": "Kos",
+    "sv": "Kos",
+    "nl": "Kos",
+    "pt": "Cós",
+    "ro": "Kos",
+    "cs": "Kós",
+    "sw": "Kos",
+    "uz": "Kos",
+    "az": "Kos"
+   }
+  },
+  {
+   "id": "Q178488",
+   "ponto": [
+    20.5525,
+    38.265
+   ],
+   "wikipedias": 77,
+   "rotulos": {
+    "pl": "Kefalinia",
+    "fr": "Céphalonie",
+    "es": "Cefalonia",
+    "it": "Cefalonia",
+    "id": "Kefalonia",
+    "de": "Kefalonia",
+    "en": "Cephalonia",
+    "sv": "Kefalinia",
+    "nl": "Kefalonia",
+    "pt": "Cefalónia",
+    "ro": "Cefalonia",
+    "cs": "Kefalonia",
+    "uz": "Kefaliniya",
+    "hu": "Kefaloniá",
+    "pt-br": "Cefalônia",
+    "az": "Kefaloniya"
+   }
+  },
+  {
+   "id": "Q187471",
+   "ponto": [
+    20.666666666,
+    38.416666666
+   ],
+   "wikipedias": 76,
+   "rotulos": {
+    "pl": "Itaka",
+    "fr": "Ithaque",
+    "es": "Ítaca",
+    "it": "Itaca",
+    "de": "Ithaka",
+    "id": "Ithaki",
+    "en": "Ithaca",
+    "nl": "Ithaka",
+    "sv": "Ithaka",
+    "pt": "Ítaca",
+    "ro": "Itaca",
+    "cs": "Ithaka",
+    "hu": "Itháki",
+    "az": "İtaka"
+   }
+  },
+  {
+   "id": "Q144880",
+   "ponto": [
+    20.75,
+    37.8
+   ],
+   "wikipedias": 74,
+   "rotulos": {
+    "en": "Zakynthos",
+    "it": "Zante",
+    "cs": "Zakynthos",
+    "id": "Zakynthos",
+    "es": "Zacinto",
+    "nl": "Zakynthos",
+    "ro": "Zakynthos",
+    "pl": "Zakintos",
+    "fr": "Zante",
+    "de": "Zakynthos",
+    "hu": "Zákinthosz",
+    "pt": "Zaquintos",
+    "sv": "Zakynthos"
+   }
+  },
+  {
+   "id": "Q190053",
+   "ponto": [
+    26.541666666,
+    37.325
+   ],
+   "wikipedias": 72,
+   "rotulos": {
+    "pl": "Patmos",
+    "fr": "Pátmos",
+    "es": "Patmos",
+    "hu": "Pátmosz",
+    "it": "Patmo",
+    "de": "Patmos",
+    "id": "Patmos",
+    "nl": "Patmos",
+    "sv": "Patmos",
+    "pt": "Patmos",
+    "en": "Patmos",
+    "ro": "insula Patmos",
+    "cs": "Patmos"
+   }
+  },
+  {
+   "id": "Q190210",
+   "ponto": [
+    25.328619,
+    37.445959
+   ],
+   "wikipedias": 71,
+   "rotulos": {
+    "pl": "Mykonos",
+    "fr": "Mykonos",
+    "es": "Miconos",
+    "hu": "Míkonosz",
+    "it": "Mykonos",
+    "id": "Mykonos",
+    "de": "Mykonos",
+    "en": "Mykonos",
+    "nl": "Mikonos",
+    "sv": "Mykonos",
+    "pt": "Míconos",
+    "cs": "Mykonos",
+    "pt-br": "Míconos",
+    "ro": "Mykonos"
+   }
+  },
+  {
+   "id": "Q191082",
+   "ponto": [
+    23.49,
+    37.73
+   ],
+   "wikipedias": 69,
+   "rotulos": {
+    "pl": "Egina",
+    "fr": "Égine",
+    "es": "Isla de Egina",
+    "hu": "Éjina",
+    "it": "Egina",
+    "de": "Ägina",
+    "id": "Aegina",
+    "nl": "Egina",
+    "sv": "Egina",
+    "pt": "Egina",
+    "en": "Aegina",
+    "ro": "Egina",
+    "cs": "Aigina",
+    "az": "Egina adası",
+    "uz": "Aegina"
+   }
+  },
+  {
+   "id": "Q192483",
+   "ponto": [
+    25.25,
+    39.916666666
+   ],
+   "wikipedias": 68,
+   "rotulos": {
+    "pl": "Lemnos",
+    "fr": "Lemnos",
+    "es": "Lemnos",
+    "it": "Lemno",
+    "id": "Lemnos",
+    "de": "Limnos",
+    "sv": "Lemnos",
+    "nl": "Limnos",
+    "pt": "Lemnos",
+    "en": "Lemnos",
+    "ro": "Lemnos",
+    "cs": "Lemnos",
+    "hu": "Limnosz",
+    "az": "Lemnos"
+   }
+  },
+  {
+   "id": "Q201272",
+   "ponto": [
+    25.183333333,
+    37.05
+   ],
+   "wikipedias": 68,
+   "rotulos": {
+    "pl": "Paros",
+    "fr": "Páros",
+    "es": "Paros",
+    "hu": "Párosz",
+    "it": "Paro",
+    "id": "Paros",
+    "de": "Paros",
+    "en": "Paros",
+    "nl": "Paros",
+    "sv": "Paros",
+    "pt": "Paros",
+    "ro": "Paros",
+    "cs": "Paros",
+    "pt-br": "Paros"
+   }
+  },
+  {
+   "id": "Q203979",
+   "ponto": [
+    24.423276,
+    36.743864
+   ],
+   "wikipedias": 65,
+   "rotulos": {
+    "pl": "Melos",
+    "fr": "Milos",
+    "es": "Milo",
+    "it": "Milo",
+    "de": "Milos",
+    "id": "Milos",
+    "nl": "Milos",
+    "sv": "Milos",
+    "pt": "Milos",
+    "en": "Milos",
+    "ro": "Milos",
+    "pt-br": "Milos",
+    "hu": "Mílosz",
+    "cs": "Milos"
+   }
+  },
+  {
+   "id": "Q202422",
+   "ponto": [
+    23.485277777,
+    37.938055555
+   ],
+   "wikipedias": 64,
+   "rotulos": {
+    "pl": "Salamina",
+    "fr": "Salamine",
+    "es": "Salamina",
+    "it": "Salamina",
+    "id": "Pulau Salamis",
+    "de": "Salamis",
+    "sv": "Salamis",
+    "nl": "Salamis",
+    "pt": "Salamina",
+    "en": "Salamis Island",
+    "ro": "Salamina",
+    "cs": "Salamis",
+    "az": "Salamin adası",
+    "hu": "Szalamisz",
+    "uz": "Salamis oroli"
+   }
+  },
+  {
+   "id": "Q175741",
+   "ponto": [
+    24.933333333,
+    37.833333333
+   ],
+   "wikipedias": 63,
+   "rotulos": {
+    "de": "Andros",
+    "en": "Andros",
+    "es": "Andros",
+    "fr": "Ándros",
+    "id": "Andros",
+    "it": "Andro",
+    "nl": "Andros",
+    "pl": "Andros",
+    "pt": "Andros",
+    "sv": "Andros",
+    "pt-br": "Andros",
+    "hu": "Ándrosz",
+    "ro": "Andros",
+    "cs": "Andros"
+   }
+  },
+  {
+   "id": "Q204757",
+   "ponto": [
+    27.133333333,
+    35.583333333
+   ],
+   "wikipedias": 63,
+   "rotulos": {
+    "pl": "Karpathos",
+    "fr": "Karpathos",
+    "es": "Kárpatos",
+    "it": "Scarpanto",
+    "de": "Karpathos",
+    "id": "Karpathos",
+    "sv": "Karpathos",
+    "nl": "Karpathos",
+    "pt": "Cárpatos",
+    "en": "Karpathos",
+    "cs": "Karpathos",
+    "ro": "Karpathos",
+    "hu": "Kárpáthosz"
+   }
+  },
+  {
+   "id": "Q203175",
+   "ponto": [
+    25.5875,
+    40.45
+   ],
+   "wikipedias": 62,
+   "rotulos": {
+    "pl": "Samotraka",
+    "fr": "Samothrace",
+    "es": "Samotracia",
+    "it": "Samotracia",
+    "de": "Samothraki",
+    "nl": "Samothrake",
+    "sv": "Samothrake",
+    "pt": "Samotrácia",
+    "en": "Samothrace",
+    "ro": "Samothraki",
+    "cs": "Sámothraké",
+    "hu": "Szamothraké",
+    "id": "Samotrakia",
+    "sw": "Samotrake"
+   }
+  },
+  {
+   "id": "Q209576",
+   "ponto": [
+    26.166666666,
+    37.583333333
+   ],
+   "wikipedias": 61,
+   "rotulos": {
+    "pl": "Ikaria",
+    "fr": "Icarie",
+    "es": "Icaria",
+    "it": "Icaria",
+    "de": "Ikaria",
+    "id": "Icaria",
+    "nl": "Ikaria",
+    "sv": "Ikaria",
+    "pt": "Icária",
+    "en": "Icaria",
+    "cs": "Ikaria",
+    "az": "İkariya",
+    "hu": "Ikaría"
+   }
+  },
+  {
+   "id": "Q190138",
+   "ponto": [
+    20.643889,
+    38.717778
+   ],
+   "wikipedias": 60,
+   "rotulos": {
+    "pl": "Leukada",
+    "fr": "Leucade",
+    "es": "Léucade",
+    "it": "Leucade",
+    "id": "Lefkada",
+    "de": "Lefkada",
+    "en": "Lefkada",
+    "nl": "Lefkada",
+    "sv": "Lefkas",
+    "pt": "Levkas",
+    "ro": "Lefkada",
+    "cs": "Lefkada",
+    "hu": "Lefkáda",
+    "az": "Lefkada"
+   }
+  },
+  {
+   "id": "Q208319",
+   "ponto": [
+    23.4725,
+    37.335
+   ],
+   "wikipedias": 59,
+   "rotulos": {
+    "pl": "Hydra",
+    "fr": "Hydra",
+    "es": "Hidra",
+    "hu": "Ídra",
+    "it": "Idra",
+    "de": "Hydra",
+    "nl": "Hydra",
+    "sv": "Hydra",
+    "pt": "Hidra",
+    "en": "Ýdra",
+    "cs": "Hydra",
+    "ro": "Hydra"
+   }
+  },
+  {
+   "id": "Q204096",
+   "ponto": [
+    24.661111111,
+    40.694166666
+   ],
+   "wikipedias": 57,
+   "rotulos": {
+    "pl": "Tasos",
+    "fr": "Thásos",
+    "es": "Tasos",
+    "hu": "Thászosz",
+    "it": "Taso",
+    "de": "Thasos",
+    "id": "Thasos",
+    "sv": "Thassos",
+    "nl": "Thasos",
+    "pt": "Tasos",
+    "en": "Thasos",
+    "ro": "Thasos",
+    "cs": "Thassos",
+    "pt-br": "Tasos",
+    "az": "Tasos adası"
+   }
+  },
+  {
+   "id": "Q211230",
+   "ponto": [
+    24.9,
+    37.45
+   ],
+   "wikipedias": 57,
+   "rotulos": {
+    "pl": "Síros",
+    "fr": "Syros",
+    "es": "Siros",
+    "it": "Siro",
+    "de": "Syros",
+    "sv": "Syros",
+    "nl": "Syros",
+    "pt": "Siro",
+    "en": "Syros",
+    "pt-br": "Siro",
+    "cs": "Syros",
+    "hu": "Szírosz",
+    "az": "Siros",
+    "id": "Syros"
+   }
+  },
+  {
+   "id": "Q207239",
+   "ponto": [
+    22.9975,
+    36.2575
+   ],
+   "wikipedias": 56,
+   "rotulos": {
+    "pl": "Kíthira",
+    "fr": "Cythère",
+    "es": "Citera",
+    "it": "Cerigo",
+    "de": "Kythira",
+    "id": "Kythira",
+    "sv": "Kythera",
+    "nl": "Kythira",
+    "pt": "Citera",
+    "en": "Kythira",
+    "cs": "Kythéra",
+    "hu": "Kíthira",
+    "ro": "Kythira"
+   }
+  },
+  {
+   "id": "Q208566",
+   "ponto": [
+    24.525,
+    38.8725
+   ],
+   "wikipedias": 56,
+   "rotulos": {
+    "pl": "Skyros",
+    "fr": "Skyros",
+    "es": "Esciros",
+    "it": "Sciro",
+    "de": "Skyros",
+    "id": "Skyros",
+    "sv": "Skyros",
+    "nl": "Skyros",
+    "pt": "Esquiro",
+    "cs": "Skyros",
+    "hu": "Szkírosz",
+    "ro": "Skyros",
+    "mul": "Skýros",
+    "en": "Scyros"
+   }
+  },
+  {
+   "id": "Q211285",
+   "ponto": [
+    25.166667,
+    37.533333
+   ],
+   "wikipedias": 56,
+   "rotulos": {
+    "pl": "Tinos",
+    "fr": "Tinos",
+    "es": "Tinos",
+    "it": "Tino",
+    "de": "Tinos",
+    "sv": "Tinos",
+    "pt": "Tinos",
+    "en": "Tinos",
+    "ro": "Tinos",
+    "nl": "Tinos",
+    "pt-br": "Tinos",
+    "cs": "Tinos",
+    "hu": "Tínosz"
+   }
+  },
+  {
+   "id": "Q212096",
+   "ponto": [
+    29.585,
+    36.145
+   ],
+   "wikipedias": 53,
+   "rotulos": {
+    "pl": "Mejisti",
+    "fr": "Kastellórizo",
+    "es": "Kastelorizo",
+    "it": "Castelrosso",
+    "de": "Kastelorizo",
+    "sv": "Kastellorizo",
+    "nl": "Kastelorizo",
+    "pt": "Kastelorizo",
+    "en": "Kastellorizo",
+    "cs": "Kastelorizo",
+    "hu": "Kasztelórizo",
+    "id": "Kastellorizo"
+   }
+  },
+  {
+   "id": "Q214109",
+   "ponto": [
+    24.34,
+    37.6125
+   ],
+   "wikipedias": 53,
+   "rotulos": {
+    "pl": "Keos",
+    "fr": "Kéa",
+    "es": "Ceos",
+    "it": "Ceo",
+    "de": "Kea",
+    "id": "Pulau Kea",
+    "sv": "Kea",
+    "nl": "Kea",
+    "pt": "Ceos",
+    "en": "Kea",
+    "cs": "Kea",
+    "hu": "Kéosz",
+    "ro": "Kea",
+    "az": "Keya"
+   }
+  },
+  {
+   "id": "Q216993",
+   "ponto": [
+    25.316666666,
+    36.716666666
+   ],
+   "wikipedias": 53,
+   "rotulos": {
+    "pl": "Ios",
+    "fr": "Ios",
+    "es": "Ios",
+    "it": "Io",
+    "de": "Ios",
+    "id": "Ios",
+    "sv": "Ios",
+    "nl": "Ios",
+    "pt": "Ios",
+    "en": "Ios",
+    "cs": "Ios",
+    "ro": "Ios",
+    "hu": "Íosz",
+    "ha": "Ios"
+   }
+  },
+  {
+   "id": "Q208587",
+   "ponto": [
+    25.8875,
+    36.840277777
+   ],
+   "wikipedias": 52,
+   "rotulos": {
+    "pl": "Amorgos",
+    "fr": "Amorgós",
+    "es": "Amorgós",
+    "it": "Amorgos",
+    "de": "Amorgos",
+    "en": "Amorgos",
+    "nl": "Amorgos",
+    "sv": "Amorgos",
+    "pt": "Amorgos",
+    "cs": "Amorgos",
+    "hu": "Amorgósz",
+    "ro": "Amorgos"
+   }
+  },
+  {
+   "id": "Q217214",
+   "ponto": [
+    24.5,
+    37.15
+   ],
+   "wikipedias": 52,
+   "rotulos": {
+    "pl": "Serifos",
+    "fr": "Sérifos",
+    "es": "Serifos",
+    "it": "Serifo",
+    "de": "Serifos",
+    "nl": "Serifos",
+    "sv": "Serifos",
+    "pt": "Sérifos",
+    "en": "Serifos",
+    "pt-br": "Sérifos",
+    "cs": "Serifos",
+    "ro": "Serifos",
+    "id": "Serifos"
+   }
+  }
+ ]
+}

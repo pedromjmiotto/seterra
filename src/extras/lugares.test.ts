@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import LUGARES from '../data/lugares.json'
+import GREGAS from '../data/ilhasGregas.json'
 import FISICA from '../data/fisica.json'
 
 describe('lugares do mapa (Natural Earth)', () => {
@@ -33,6 +34,12 @@ describe('lugares do mapa (Natural Earth)', () => {
     expect(FISICA.desertos.filter((x) => 'raro' in x).map((x) => x.pt)).toEqual(expect.arrayContaining(['Deserto de Murzuq']))
     expect(FISICA.desertos.filter((x) => !('raro' in x)).map((x) => x.pt)).toEqual(expect.arrayContaining(['Deserto do Saara', 'Deserto de Atacama']))
     expect(nomes('ilhasPacifico').length).toBeGreaterThan(20)
+  })
+  it('ilhas gregas: as famosas, com contorno e nome traduzido', () => {
+    expect(GREGAS.map((x) => x.pt)).toEqual(expect.arrayContaining(['Creta', 'Rodes', 'Corfu', 'Santorini', 'Míconos', 'Lemnos']))
+    expect(new Set(GREGAS.map((x) => x.pt)).size).toBe(GREGAS.length)
+    expect(GREGAS.find((x) => x.en === 'Corfu')).toMatchObject({ fr: 'Corfou', es: 'Corfú' })
+    for (const x of GREGAS) for (const n of [x.pt, x.en, x.es]) expect(n).not.toMatch(/^(Ilha|Isla) | Island$/)
   })
   it('lago pouco conhecido fica no mapa, mas não vira pergunta', () => {
     const raros = new Set(LUGARES.lagos.filter((x) => 'raro' in x).map((x) => x.id))

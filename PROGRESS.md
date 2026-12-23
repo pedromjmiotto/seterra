@@ -588,3 +588,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Quizzes de cordilheiras (115), penínsulas (35) e ilhas do Pacífico (28) só com lugares conhecidos; nomes dos Apeninos e de outras quatro cadeias corrigidos.
 - Quizzes de desertos (24) e principais cordilheiras (55) só com lugares conhecidos. Versão 0.93.0 (2026-12-22), só no branch `melhorias-noite`: ainda não publicada.
 - Quizzes de vulcões só com os conhecidos (211, sendo 44 ativos).
+- Quiz de ilhas gregas refeito: 35 ilhas conhecidas, com nomes traduzidos e mapa mais perto.

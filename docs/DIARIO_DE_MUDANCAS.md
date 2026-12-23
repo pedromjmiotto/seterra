@@ -1453,3 +1453,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/build-nomes-vulcoes.mjs`, `data/fontes/wikidata-fama.json`, `src/data/vulcoes.json`, `src/extras/Extras.tsx`, `src/extras/rodadas.test.ts`, `src/i18n/*.ts`.
 - **Verificação:** joguei uma rodada de cada quiz em português, em 360 px. Todas as etapas do `npm run check` passaram (357 testes, um novo). Depois mudei só o título e repeti lint, testes e build; o título novo não foi visto na tela.
 - **Commit:** "Quizzes de vulcões só com vulcões conhecidos".
+
+### Rodada 162 — Ilhas gregas famosas
+- **O que mudou:** o quiz de ilhas gregas passou de 14 para 35 ilhas, agora as conhecidas: Creta, Rodes, Corfu, Santorini, Míconos, Samos. Os nomes têm tradução nos idiomas em que a fonte traz. O mapa abre três vezes mais perto, e dá para reconhecer a ilha pela posição no Egeu.
+- **Por quê:** a lista antiga tinha ilhotas como "Prote" e "Dia" e não tinha Corfu nem Santorini. O mapa mostrava da Itália ao Iraque, com a ilha do tamanho de um ponto.
+- **O que ficou de fora:** Delos e Kastellorizo são conhecidas, mas não têm contorno na Natural Earth.
+- **Arquivos:** `scripts/dados/build-ilhas-gregas.mjs`, `data/fontes/wikidata-ilhas-gregas.json`, `src/data/ilhasGregas.json`, `src/extras/Extras.tsx`, `src/extras/lugares.test.ts`, `src/extras/entrega.test.ts`.
+- **Verificação:** joguei duas rodadas em português, em 360 px, e vi 10 mapas com a escala nova. Outros idiomas não foram vistos na tela. Todas as etapas do `npm run check` passaram (358 testes, um novo). Antes disso falhou um teste de idiomas que dependia de sorteio; o jogo estava certo, e corrigi o teste.
+- **Commit:** "Quiz de ilhas gregas com as ilhas famosas e mapa mais perto".

@@ -169,8 +169,7 @@ function caixasCruzam([a0, a1]: [[number, number], [number, number]], [b0, b1]: 
 }
 
 // Lugares com forma no mapa: rios e relevo do projeto, e lagos, ilhas etc. do Natural Earth.
-// Fora: as duas ilhotas gregas de nome Strongyli, que ninguém distingue numa lista.
-const LUGARES = { rios: comNomes(RIOS), montanhas: FISICA.montanhas, desertos: FISICA.desertos, mares: FISICA.mares, ...LUGARES_NE, ilhasGregas: ILHAS_GREGAS.filter((x) => x.en !== 'Strongyli') } as unknown as Record<string, { id: string; pt: string; en: string; es: string; raro?: true; geometry: Item['geometry'] }[]>
+const LUGARES = { rios: comNomes(RIOS), montanhas: FISICA.montanhas, desertos: FISICA.desertos, mares: FISICA.mares, ...LUGARES_NE, ilhasGregas: ILHAS_GREGAS } as unknown as Record<string, { id: string; pt: string; en: string; es: string; raro?: true; geometry: Item['geometry'] }[]>
 
 // Jerusalém é disputada: um lugar de um dos dois nunca traz o outro como opção errada.
 const JERUSALEM = ['IL', 'PS']
@@ -488,7 +487,9 @@ const Destaque = memo(function Destaque({ lugar, formas }: { lugar: Item; formas
   const projecao = geoEqualEarth().rotate([-lon, 0]).center([0, lat]).fitExtent([[60, 40], [240, 180]], lugar)
   // Lugar pequeno não pode ampliar até sumir a referência dos países.
   // No Pacífico, com 600 só se via mar: 140 abre até aparecer a Oceania, a Ásia ou a América.
-  projecao.scale(Math.min(projecao.scale(), String(lugar.id).startsWith('pac-') ? 140 : 600)).translate([150, 110])
+  // As ilhas gregas são próximas umas das outras: 1800 mostra o contorno e ainda deixa ver a Grécia ou a Turquia.
+  const maximo = String(lugar.id).startsWith('pac-') ? 140 : String(lugar.id).startsWith('grecia-') ? 1800 : 600
+  projecao.scale(Math.min(projecao.scale(), maximo)).translate([150, 110])
   const caminho = geoPath(projecao)
   const [[x0, y0], [x1, y1]] = caminho.bounds(lugar)
   return (
@@ -497,7 +498,7 @@ const Destaque = memo(function Destaque({ lugar, formas }: { lugar: Item; formas
         <path key={id} d={caminho(x) ?? ''} fill="var(--mapa-contexto)" stroke="#fff" strokeWidth="0.5" />
       ))}
       <path d={caminho(LAGOS) ?? ''} fill="var(--mar)" />
-      {/* Lugar minúsculo (Lipsi, na Grécia) não se vê sozinho: ganha um círculo em volta. */}
+      {/* Lugar minúsculo (Santorini, na Grécia) não se vê sozinho: ganha um círculo em volta. */}
       {Math.max(x1 - x0, y1 - y0) < 8 && <circle cx={(x0 + x1) / 2} cy={(y0 + y1) / 2} r="9" fill="none" stroke="#dc2626" strokeWidth="2" />}
       {/* Rio é linha: sem preenchimento e mais grosso. */}
       <path d={caminho(lugar) ?? ''} fill={lugar.geometry.type === 'MultiLineString' ? 'none' : '#dc2626'} fillOpacity="0.7" stroke="#dc2626" strokeWidth={lugar.geometry.type === 'MultiLineString' ? 2.5 : 1} />

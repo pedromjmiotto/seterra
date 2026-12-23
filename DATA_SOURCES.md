@@ -251,8 +251,8 @@ data/fontes/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR de n
 - Itália: a bandeira de Emília-Romanha é "de facto" (licença a conferir no arquivo do Commons).
 - China: sem bandeiras encontradas no Wikidata com as consultas feitas. Item 205 não feito.
 
-## Ilhas gregas (2026-12-14)
-- `src/data/ilhasGregas.json` (gerado por `scripts/dados/build-ilhas-gregas.mjs`). Formas: Natural Earth 10m (domínio público): `ne_10m_minor_islands` (sem nome) e `ne_10m_geography_regions_polys` (Creta, Rodes, Lesbos). Nomes e coordenadas: Wikidata (CC0), ligados à forma mais próxima (até ~0,03°). Só 14 itens; a fonte tem poucas ilhas gregas com nome. ⚠ Revisar: "Strongyli" e "Strongili" podem ser a mesma ilha.
+## Ilhas gregas (refeito em 2026-12-22)
+- `src/data/ilhasGregas.json` (gerado por `scripts/dados/build-ilhas-gregas.mjs`). Contornos: Natural Earth 10m, países (domínio público). Nomes, coordenadas e fama: Wikidata (CC0), consulta de 2026-12-22 salva em `data/fontes/wikidata-ilhas-gregas.json`: ilhas da Grécia com artigo em 50 ou mais Wikipédias. Cada ilha usa o polígono que contém a coordenada dela; Lemnos e Tinos, com coordenada no mar, usam o mais próximo (até 0,1°). Sem contorno na fonte: Delos e Kastellorizo.
 
 ## Vulcões com erupções desde 1900 (2026-12-14)
 - `src/data/vulcoes.json` (gerado por `scripts/dados/build-vulcoes.mjs`) a partir de `volcanoes_erupted_since_1900.csv` do projeto Live Atlas (github.com/liveatlasearth/most-active-volcanoes-since-1900), licença CC BY 4.0. Os dados são do Smithsonian Global Volcanism Program (GVP), que pede citação: Global Volcanism Program, Volcanoes of the World (v. 5.4.x), Smithsonian. Crédito a incluir na tela Sobre.

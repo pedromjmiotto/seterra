@@ -70,8 +70,10 @@ it('idioma com o nome do próprio país não vira pergunta, em nenhum idioma do 
   for (const idioma of ['pt', 'sw', 'yo'] as const) {
     definirIdioma(idioma)
     const certas = new Set<string>()
-    for (let i = 0; i < 100; i++) for (const p of montar('idiomas', new Map())) certas.add(`${p.sobre![0]} ${p.certo}`)
+    // Sorteio: em 100 rodadas a Índia com hindi às vezes não saía, e o teste falhava sem erro no jogo.
+    const devemSair = ['BR por', 'IN hin', 'IR fas']
+    for (let i = 0; i < 100 || (i < 2000 && !devemSair.every((c) => certas.has(c))); i++) for (const p of montar('idiomas', new Map())) certas.add(`${p.sobre![0]} ${p.certo}`)
     for (const c of ['JP jpn', 'LV lav', 'CZ ces', 'TR tur', 'DE deu', 'UZ uzb', 'KZ kaz']) expect(certas.has(c), `${idioma} ${c}`).toBe(false)
-    for (const c of ['BR por', 'IN hin', 'IR fas']) expect(certas.has(c), `${idioma} ${c}`).toBe(true)
+    for (const c of devemSair) expect(certas.has(c), `${idioma} ${c}`).toBe(true)
   }
 })
