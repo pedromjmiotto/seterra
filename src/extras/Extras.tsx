@@ -221,14 +221,15 @@ function quemTemMais(lista: { a: string; n: number }[], minimo: number, texto: s
 export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[] {
   const T = TEXTOS.extras
   if (tipo in LUGARES) {
-    const itens = LUGARES[tipo].filter((x) => !x.raro).map((x) => ({ id: x.id, rotulo: textoDeItem(x), lugar: { type: 'Feature', id: x.id, properties: { name: textoDeItem(x) }, geometry: x.geometry } as unknown as Item })).map((x) => ({ ...x, centro: geoCentroid(x.lugar), caixa: geoBounds(x.lugar) }))
+    const itens = LUGARES[tipo].filter((x) => !x.raro).map((x) => ({ id: x.id, rotulo: textoDeItem(x), oceano: x.en.endsWith(' Ocean'), lugar: { type: 'Feature', id: x.id, properties: { name: textoDeItem(x) }, geometry: x.geometry } as unknown as Item })).map((x) => ({ ...x, centro: geoCentroid(x.lugar), caixa: geoBounds(x.lugar) }))
     // Lugar vizinho, contido no certo ou que o contém (Cordilheira Branca nos Andes) não entra como opção errada.
     // Ilhas e lagos ficam perto uns dos outros, mas não se sobrepõem: ali todos servem. No mapa aberto do Pacífico, ilhas coladas viram o mesmo ponto.
     const separadas = tipo === 'lagos' || (tipo.startsWith('ilhas') && tipo !== 'ilhasPacifico')
     type Lugar = (typeof itens)[number]
     const perto = (a: Lugar, b: Lugar) => !separadas && (geoDistance(a.centro, b.centro) < 0.15 || caixasCruzam(a.caixa, b.caixa))
     // Erradas: três dos 12 mais próximos. Sorteadas do mundo inteiro, bastava descartar as de outro continente.
-    const rivais = (x: Lugar) => itens.filter((o) => o.rotulo !== x.rotulo && !perto(o, x)).sort((a, b) => geoDistance(a.centro, x.centro) - geoDistance(b.centro, x.centro)).slice(0, 12)
+    // Oceano só disputa com oceano, mesmo vizinho: entre mares, a palavra "Oceano" entregava a resposta.
+    const rivais = (x: Lugar) => itens.filter((o) => o.rotulo !== x.rotulo && (x.oceano ? o.oceano : !perto(o, x))).sort((a, b) => geoDistance(a.centro, x.centro) - geoDistance(b.centro, x.centro)).slice(0, 12)
     return embaralhar(itens).slice(0, RODADA).map((x) => ({ texto: T.qualLugar[tipo as keyof typeof T.qualLugar], opcoes: quatro(x, rivais(x)), certo: x.id, lugar: x.lugar }))
   }
   if (tipo === 'moedas' || tipo === 'idiomas') {

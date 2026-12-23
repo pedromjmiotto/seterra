@@ -62,13 +62,17 @@ for (const [k, v] of Object.entries(saida)) {
 console.log(Object.entries(saida).map(([k, v]) => `${k}:${v.length}`).join(' '))
 
 // Montanhas, desertos, oceanos e mares mais conhecidos, um por nome, só com nome em português na fonte.
+// Atlântico e Pacífico vêm em metades norte e sul com o mesmo nome: viram um oceano só.
 function grupo(features, filtro, n) {
   const vistos = new Set()
+  const partes = (g) => (g.type === 'Polygon' ? [g.coordinates] : g.coordinates)
   return features.flatMap((f) => {
     const p = Object.fromEntries(Object.entries(f.properties).map(([k, v]) => [k.toLowerCase(), v]))
     if (!filtro(p) || !p.name_pt || !p.name_en || !p.name_es || vistos.has(p.name_pt)) return []
     vistos.add(p.name_pt)
-    return [item(`${n}-${vistos.size}`, f, p.name_en)]
+    const metades = p.featurecla === 'ocean' ? features.filter((o) => o.properties.name_pt === p.name_pt) : [f]
+    const inteiro = metades.length > 1 ? { ...f, geometry: { type: 'MultiPolygon', coordinates: metades.flatMap((o) => partes(o.geometry)) } } : f
+    return [item(`${n}-${vistos.size}`, inteiro, p.name_en)]
   })
 }
 // A fonte marca o Punjab (região agrícola) e a Caatinga (bioma) como deserto; não são.
@@ -101,7 +105,7 @@ const REPETIDO = new Set(['Mediterranean Sea uz'])
 // Fora: nomes menos conhecidos no Brasil que o atual, e "Crimeia" e "Altai", que perdem a palavra que diz o que o lugar é.
 const MANTER = new Set(['Nicaragua', 'Tarawa', 'Crimean Peninsula', 'Altai Mountains'])
 // Nome inglês trocado na fonte ("Cruach nam Miseag" para as Grampian): vale o campo NAME dela.
-const INGLES = { 'Cruach nam Miseag': 'Grampian Mountains', 'Serra do Espinho': 'Serra do Espinhaço', 'Serra da Mantiquiera': 'Serra da Mantiqueira', Ahag: 'Ahaggar Mountains' }
+const INGLES = { 'Cruach nam Miseag': 'Grampian Mountains', 'Serra do Espinho': 'Serra do Espinhaço', 'Serra da Mantiquiera': 'Serra da Mantiqueira', Ahag: 'Ahaggar Mountains', Nyanza: 'Lake Victoria' }
 // A fonte traz alguns nomes em maiúsculas ("MONTES ELBURZ"): vale o rótulo da Wikidata; sem ele, o mesmo nome com as letras certas.
 const GRITADO = /(?!VIII)\p{Lu}{4}/u
 const MINUSCULAS = new Set(['de', 'del', 'd', 'górski', 'hegység', 'sivatag', 'félsziget', 'föld'])
@@ -140,8 +144,9 @@ for (const x of lugares) {
 const { wikipedias } = JSON.parse(readFileSync('data/fontes/wikidata-fama.json', 'utf8'))
 // Conhecidos que a fonte liga ao código errado ou a nenhum (o do Eyre é só o da metade norte). A represa de Kakhovka esvaziou quando a barragem se rompeu, em 2023.
 const FAMOSOS = new Set(['Eyre North', 'Aravalli Range', 'Mount Lebanon Range', 'Tatra Mountains', 'Grampian Mountains', 'Serra do Espinhaço', 'Pakaraima Mountains', 'Serra Geral', 'Serra da Mantiqueira', 'Ahaggar Mountains', 'Apennines', 'Siwalik Hills', 'Guajira Peninsula', 'Arnhem Land'])
-const EXTINTOS = new Set(['Kakhovka'])
-for (const x of [saida.lagos, saida.cordilheiras, saida.penisulas, saida.ilhasPacifico, fisica.montanhas, fisica.desertos].flat()) if (EXTINTOS.has(x.en) || (!FAMOSOS.has(x.en) && !(wikipedias[codigo(x)] >= 30))) x.raro = true
+// "Cordillera Blanca" é erro da fonte: ela dá esse nome a duas faixas da Cordilheira Central, uma na Colômbia e outra no Peru.
+const FORA = new Set(['Kakhovka', 'Cordillera Blanca'])
+for (const x of [saida.lagos, saida.cordilheiras, saida.penisulas, saida.ilhasPacifico, fisica.montanhas, fisica.desertos].flat()) if (FORA.has(x.en) || (!FAMOSOS.has(x.en) && !(wikipedias[codigo(x)] >= 30))) x.raro = true
 writeFileSync('src/data/lugares.json', JSON.stringify(saida) + '\n')
 writeFileSync('src/data/fisica.json', JSON.stringify(fisica) + '\n')
 console.log(Object.entries(fisica).map(([k, v]) => `${k}:${v.length}`).join(' '))

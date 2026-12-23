@@ -46,12 +46,23 @@ describe('quizzes de lugar', () => {
 
 it('lugar: a opção errada não contém o certo, e nenhum contorno está do avesso', () => {
   for (const [tipo, lista] of Object.entries({ ...FISICA, ...LUGARES })) for (const x of lista) expect(geoArea(x.geometry as never), `${tipo} ${x.en}`).toBeLessThan(2 * Math.PI)
-  const pares = [['desertos', 'Grand Erg Oriental', 'Sahara'], ['montanhas', 'Cordillera Blanca', 'Andes']] as const
+  const pares = [['desertos', 'Grand Erg Oriental', 'Sahara'], ['montanhas', 'Siwalik', 'Himalaya']] as const
   for (const [tipo, menor, maior] of pares) {
     const id = (en: string) => FISICA[tipo].find((x) => x.en.startsWith(en))!.id
     const [a, b] = [id(menor), id(maior)]
     for (let i = 0; i < 60; i++) for (const p of montar(tipo, new Map())) if (p.certo === a || p.certo === b) expect(p.opcoes.filter((o) => o.id === a || o.id === b)).toHaveLength(1)
   }
+})
+
+it('Atlântico e Pacífico inteiros, e nenhuma pergunta sobre a "Cordilheira Branca" trocada na fonte', () => {
+  for (const en of ['Atlantic Ocean', 'Pacific Ocean']) {
+    const lats = FISICA.mares.find((x) => x.en === en)!.geometry.coordinates.flat(3).filter((_, i) => i % 2)
+    expect([Math.min(...lats) < -50, Math.max(...lats) > 50], en).toEqual([true, true])
+  }
+  const oceanos = FISICA.mares.filter((x) => x.en.endsWith(' Ocean')).map((x) => x.id)
+  expect(oceanos).toHaveLength(5)
+  for (let i = 0; i < 40; i++) for (const p of montar('mares', new Map())) if (oceanos.includes(p.certo)) expect(p.opcoes.every((o) => oceanos.includes(o.id))).toBe(true)
+  for (const x of [...FISICA.montanhas, ...LUGARES.cordilheiras]) if (x.en === 'Cordillera Blanca') expect(x).toHaveProperty('raro', true)
 })
 
 it('bandeiras de estados: nenhuma pergunta mostra bandeira com o nome escrito', () => {

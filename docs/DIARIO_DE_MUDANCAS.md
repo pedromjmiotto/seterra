@@ -1990,3 +1990,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/build-rios.mjs`, `scripts/dados/build-nomes-lugares.mjs`, `src/data/rios.json`, `src/data/nomesLugares.json`, `data/fontes/wikidata-rios.json` (novo), `data/fontes/wikidata-lote3/nomes-lugares.json` e `src/extras/nomesLugares.test.ts`.
 - **Verificação:** desenhei todos os rios num mapa e conferi os traçados; foi assim que apareceu o erro do Paraná. Joguei três perguntas na tela antes de separar o Paraguai. Todas as etapas do `npm run check` passaram (407 testes). O arquivo pesa cerca de 130 KB compactado (antes, 100 KB).
 - **Commit:** "Quiz de rios com 116 rios conhecidos".
+
+### Rodada 226 — Oceanos inteiros e uma cordilheira trocada
+- **O que mudou:** no quiz de oceanos e mares, o Atlântico e o Pacífico aparecem inteiros, e as opções erradas de um oceano são outros oceanos. A "Cordilheira Branca" saiu dos dois quizzes de cordilheiras. Em inglês, o Lago Vitória deixou de se chamar "Nyanza".
+- **Por quê:** o mapa só pintava a metade norte dos dois oceanos. Com mares como opções, a única resposta com a palavra "Oceano" entregava a certa. E a fonte dava o nome de Cordilheira Branca a duas faixas da Cordilheira Central, uma delas na Colômbia; a verdadeira fica no Peru e é bem menor.
+- **O que ficou de fora:** a verdadeira Cordilheira Branca não tem contorno na fonte. Nos dois oceanos aparece uma linha fina no equador, onde as metades se juntam, e outra no Pacífico, em 180°.
+- **Arquivos:** `scripts/dados/build-lugares.mjs`, `src/data/fisica.json`, `src/data/lugares.json`, `src/extras/Extras.tsx`, `src/extras/rodadas.test.ts` e `DATA_SOURCES.md`.
+- **Verificação:** desenhei num mapa todos os desertos, mares, cordilheiras, penínsulas, golfos e lagos que viram pergunta. Vi os dois oceanos na tela; a troca das opções veio depois e só foi conferida pelo teste. Todas as etapas do `npm run check` passaram (408 testes).
+- **Commit:** "Oceanos inteiros no quiz e cordilheira errada fora".
