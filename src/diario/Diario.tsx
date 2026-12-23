@@ -57,6 +57,8 @@ export function Diario({ onVoltar }: { onVoltar: () => void }) {
   const mes = new Date(hoje.getFullYear(), hoje.getMonth() + mesOffset, 1)
   const dias = new Date(mes.getFullYear(), mes.getMonth() + 1, 0).getDate()
   const celulas: (number | null)[] = [...Array<null>(mes.getDay()).fill(null), ...Array.from({ length: dias }, (_, i) => i + 1)]
+  const chaveDe = (d: number) => chaveDia(new Date(mes.getFullYear(), mes.getMonth(), d))
+  const estaFeito = (d: number | null) => d !== null && !!feitos[chaveDe(d)] && completoNoDia(feitos[chaveDe(d)])
   // Idiomas que o navegador não traz: nomes do CLDR guardados no projeto.
   const nomes = (nomesDatas as Record<string, { dias: string[]; meses: string[] }>)[IDIOMA]
   const semana = nomes?.dias ?? Array.from({ length: 7 }, (_, i) => new Date(2026, 0, 4 + i).toLocaleDateString(LOCALE, { weekday: 'short' }))
@@ -87,8 +89,8 @@ export function Diario({ onVoltar }: { onVoltar: () => void }) {
             ))}
             {celulas.map((d, i) => {
               if (d === null) return <span key={`v${i}`} />
-              const chave = chaveDia(new Date(mes.getFullYear(), mes.getMonth(), d))
-              const feito = feitos[chave] && completoNoDia(feitos[chave])
+              const chave = chaveDe(d)
+              const feito = estaFeito(d)
               const classe = `cal-dia${feito ? ' feito' : ''}${chave === dia ? ' hoje' : ''}`
               return (
                 <span key={chave} className={classe} title={feito ? TEXTOS.diaFeito : undefined}>
@@ -97,15 +99,18 @@ export function Diario({ onVoltar }: { onVoltar: () => void }) {
               )
             })}
           </div>
-          <p className="cal-legenda">
-            <span className="cal-marca" aria-hidden="true">✓</span>
-            {TEXTOS.diaFeito}
-          </p>
+          {/* Sem nenhum dia feito no mês, a legenda parecia dizer que o desafio de hoje já estava feito. */}
+          {celulas.some(estaFeito) && (
+            <p className="cal-legenda">
+              <span className="cal-marca" aria-hidden="true">✓</span>
+              {TEXTOS.diaFeito}
+            </p>
+          )}
         </div>
-        <p>{TEXTOS.desafioDoDia(diaBr)}</p>
+        <p className="cal-data">{TEXTOS.desafioDoDia(diaBr)}</p>
         {resultado && terminado ? (
           <>
-            <p>{TEXTOS.jaFezHoje(resultado.acertos, resultado.total)}</p>
+            <p className="cal-data">{TEXTOS.jaFezHoje(resultado.acertos, resultado.total)}</p>
             <BotaoCompartilhar texto={TEXTOS.textoDesafio(diaBr, resultado.acertos, resultado.total)} />
             {erradas.length > 0 && <button type="button" onClick={() => setTreino(repetir(erradas))}>{TEXTOS.treinarErros}</button>}
             <Erros erros={erradas.map(erroDe)} />

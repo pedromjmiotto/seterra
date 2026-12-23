@@ -35,7 +35,7 @@
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
-  margin-top: 1rem;
+  margin: 0.6rem 0 0;
   font-weight: 600;
 }
 
@@ -75,6 +75,18 @@
   padding: 0.4rem 0;
   border-radius: 0.5rem;
   border: 1px solid transparent;
+}
+
+/* Celular baixo: os dias encolhem um pouco para o botão de começar caber na tela. */
+@media (max-height: 620px) {
+  .cal-dia {
+    padding: 0.2rem 0;
+  }
+}
+
+.cal-data {
+  margin: 0.6rem 0;
+  text-align: center;
 }
 
 .cal-dia.feito {

@@ -2358,3 +2358,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/GeoMap.tsx`, `src/components/mapaGeometria.ts` e o teste dele, `package.json`, `package-lock.json`, `android/app/build.gradle`, `README.md`.
 - **Verificação:** fotos depois de um e de dois toques na América Central (clicar e digitar), Europa, Ásia do Sul, Oceania e América do Sul. Todas as etapas do `npm run check` passaram.
 - **Commit:** "Botão + aproxima os países do quiz; versão 0.104.0".
+
+### Rodada 271 — Desafio diário: o botão de começar cabe na tela e o calendário não engana
+- **O que mudou:** a legenda "✓ Dia feito" só aparece quando o mês tem algum dia feito. A data e a frase do resultado ficam no centro, como o resto da tela. Em celular baixo, os dias do calendário encolhem um pouco.
+- **Por quê:** sem nenhum dia feito, a legenda parecia dizer que o desafio de hoje já estava feito. No celular pequeno (320x568), o botão "Começar desafio" abria cortado.
+- **O que ficou de fora:** conferi também a Europa, a Espanha e os Lagos no celular pequeno, e a Europa, a América Central e a Espanha no tablet. Abriram bem, então não mudei nada neles.
+- **Arquivos:** `src/diario/Diario.tsx`, `src/diario/Diario.css`.
+- **Verificação:** fotos em 320x568 e 360x740 sem dia feito, com um dia passado feito e com o de hoje feito. A frase do resultado foi centralizada depois das fotos. Todas as etapas do `npm run check` passaram.
+- **Commit:** "Desafio diário: botão de começar cabe na tela, legenda só com dia feito".
