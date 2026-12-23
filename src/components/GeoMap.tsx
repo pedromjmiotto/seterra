@@ -297,7 +297,7 @@ const travarVertical = useRef(false)
   // Mapa com contornos leves já abre neles: os detalhados só são calculados se a pessoa aproximar.
   const temLeve = enquadramento === 'mundo' || features.some((f) => f.leve)
   const [leve, setLeve] = useState(temLeve)
-  const [giros, setGiros] = useState(0)
+  const enquadrarRef = useRef<((medidaNova?: { virou: boolean }) => void) | undefined>(undefined)
   const leveRef = useRef(temLeve)
   const temLeveRef = useRef(temLeve)
   const enquadramentoRef = useRef(enquadramento)
@@ -517,13 +517,14 @@ const travarVertical = useRef(false)
     // Antes de qualquer gesto, já esconde as cópias que estão fora da tela (sem isso, parado pinta as 4 cópias).
     pendente = { k: 1, x: 0, y: 0 }
     aplicar()
-    let largura = no.clientWidth
+    let [largura, altura] = [no.clientWidth, no.clientHeight]
     const observador = new ResizeObserver(() => {
       aplicar()
-      // Celular virado: refaz o enquadramento. Só pela largura, porque o teclado do celular muda a altura e não pode mexer no mapa.
-      if (no.clientWidth === largura) return
-      largura = no.clientWidth
-      setGiros((n) => n + 1)
+      // Celular virado ou teclado aberto: refaz o enquadramento para o espaço que sobrou.
+      const virou = no.clientWidth !== largura
+      if (!virou && no.clientHeight === altura) return
+      ;[largura, altura] = [no.clientWidth, no.clientHeight]
+      enquadrarRef.current?.({ virou })
     })
     observador.observe(svgRef.current)
     return () => {
@@ -536,7 +537,6 @@ const travarVertical = useRef(false)
     }
   }, [])
 
-  // giros não é lido no efeito: só faz o enquadramento ser medido de novo quando a tela vira.
   // Limite de arraste: no mundo é infinito na horizontal; no continente, fica na área dos países do quiz.
   useEffect(() => {
     if (!zoomRef.current || !svgRef.current) return
@@ -550,48 +550,57 @@ const travarVertical = useRef(false)
           // Continente: o arraste fica na área do desenho (e do mar em volta), sem ir além dela.
           : [[Math.min(0, area[0][0]) - 20, Math.min(0, area[0][1]) - 20], [Math.max(vbW, area[1][0]) + 20, Math.max(vbH, area[1][1]) + 20]],
     )
-    travarVertical.current = enquadramento === 'continente'
-    if (enquadramento === 'continente') {
-      // Zoom inicial centrado no quiz; o limite de afastamento continua sendo a área do quiz.
-      // Celular em pé: abre com o continente inteiro na largura; aproximado, cortava os lados (ex.: Indonésia).
-      const tela = svgRef.current.getBoundingClientRect()
-      let k = tela.width < tela.height ? 1 : ZOOM_INICIAL_CONTINENTE
-      let [focoX, focoY] = foco
-      if (faixaV && svgRef.current) {
-        // Tela medida: com o desenho em "caber" (meet), a altura visível em unidades é altura da tela / escala base.
-        const r = svgRef.current.getBoundingClientRect()
-        const escala = Math.min(r.width / vbW, r.height / vbH)
-        k = Math.max(1, (r.height * 0.9) / (escala * faixaV.span))
-        // Todo país do quiz aparece ao abrir: no celular em pé, quem manda é a largura (a Espanha abria cortada).
-        if (faixaV.lados) {
-          const [oeste, leste] = faixaV.lados
-          k = Math.max(1, Math.min(k, (r.width * 0.94) / (escala * (leste - oeste))))
-          // Se nem tudo cabe (a Rússia, na Europa), o centro é o dos outros países.
-          if (faixaV.largura! * escala * k > r.width) focoX = (oeste + leste) / 2
+    const enquadrar = (medidaNova?: { virou: boolean }) => {
+      if (!zoomRef.current || !svgRef.current) return
+      const antes = inicialRef.current
+      travarVertical.current = enquadramento === 'continente'
+      if (enquadramento === 'continente') {
+        // Zoom inicial centrado no quiz; o limite de afastamento continua sendo a área do quiz.
+        // Celular em pé: abre com o continente inteiro na largura; aproximado, cortava os lados (ex.: Indonésia).
+        const tela = svgRef.current.getBoundingClientRect()
+        let k = tela.width < tela.height ? 1 : ZOOM_INICIAL_CONTINENTE
+        let [focoX, focoY] = foco
+        if (faixaV && svgRef.current) {
+          // Tela medida: com o desenho em "caber" (meet), a altura visível em unidades é altura da tela / escala base.
+          const r = svgRef.current.getBoundingClientRect()
+          const escala = Math.min(r.width / vbW, r.height / vbH)
+          k = Math.max(1, (r.height * 0.9) / (escala * faixaV.span))
+          // Todo país do quiz aparece ao abrir: no celular em pé, quem manda é a largura (a Espanha abria cortada).
+          if (faixaV.lados) {
+            const [oeste, leste] = faixaV.lados
+            k = Math.max(1, Math.min(k, (r.width * 0.94) / (escala * (leste - oeste))))
+            // Se nem tudo cabe (a Rússia, na Europa), o centro é o dos outros países.
+            if (faixaV.largura! * escala * k > r.width) focoX = (oeste + leste) / 2
+          }
+          const b = svgRef.current.closest('.geomap')?.querySelector('.geomap-zoom')?.getBoundingClientRect()
+          if (b) {
+            const naTela = ([x, y]: [number, number]): [number, number] => [r.width / 2 + (x - focoX) * escala * k, r.height / 2 + (y - focoY) * escala * k]
+            const subir = subirDosBotoes(caixasQuiz.map(([p, q]) => [naTela(p), naTela(q)]), [[b.left - r.left, b.top - r.top], [b.right - r.left, b.bottom - r.top]], r.height, r.height * 0.15)
+            // Só sobe até a borda de baixo do desenho: além dela não há mapa.
+            const sobra = naTela([0, Math.max(vbH, area[1][1])])[1] - r.height
+            focoY += Math.max(0, Math.min(subir, sobra)) / (escala * k)
+          }
         }
-        const b = svgRef.current.closest('.geomap')?.querySelector('.geomap-zoom')?.getBoundingClientRect()
-        if (b) {
-          const naTela = ([x, y]: [number, number]): [number, number] => [r.width / 2 + (x - focoX) * escala * k, r.height / 2 + (y - focoY) * escala * k]
-          const subir = subirDosBotoes(caixasQuiz.map(([p, q]) => [naTela(p), naTela(q)]), [[b.left - r.left, b.top - r.top], [b.right - r.left, b.bottom - r.top]], r.height, r.height * 0.15)
-          // Só sobe até a borda de baixo do desenho: além dela não há mapa.
-          const sobra = naTela([0, Math.max(vbH, area[1][1])])[1] - r.height
-          focoY += Math.max(0, Math.min(subir, sobra)) / (escala * k)
-        }
+        inicialRef.current = zoomIdentity.translate(vbW / 2, vbH / 2).scale(k).translate(-focoX, -focoY)
+      } else {
+        inicialRef.current = zoomIdentity
       }
-      inicialRef.current = zoomIdentity.translate(vbW / 2, vbH / 2).scale(k).translate(-focoX, -focoY)
-    } else {
-      inicialRef.current = zoomIdentity
+      if (caixaPontos) {
+        const [x0, y0, x1, y1] = caixaPontos
+        // 2: folga em volta das cidades, para o contorno ainda dar noção de lugar. Só aproxima quando elas ocupam bem menos que o mapa.
+        const k = Math.min(3, vbW / ((x1 - x0) * 2), vbH / ((y1 - y0) * 2))
+        if (k > 1.8) inicialRef.current = zoomIdentity.translate(vbW / 2, vbH / 2).scale(k).translate(-(x0 + x1) / 2, -(y0 + y1) / 2)
+      }
+      // O zoom inicial é o mínimo: a pessoa não afasta além do enquadramento do quiz (não aparece mar extra).
+      zoomRef.current.scaleExtent([inicialRef.current.k, 1000])
+      // Teclado aberto ou fechado: quem já aproximou o mapa fica onde está. Celular virado: enquadra sempre.
+      const aproximado = zoomTransform(svgRef.current).k > Math.max(antes.k, inicialRef.current.k) * 1.001
+      if (medidaNova && !medidaNova.virou && (aproximado || String(antes) === String(inicialRef.current))) return
+      select(svgRef.current).call(zoomRef.current.transform, inicialRef.current)
     }
-    if (caixaPontos) {
-      const [x0, y0, x1, y1] = caixaPontos
-      // 2: folga em volta das cidades, para o contorno ainda dar noção de lugar. Só aproxima quando elas ocupam bem menos que o mapa.
-      const k = Math.min(3, vbW / ((x1 - x0) * 2), vbH / ((y1 - y0) * 2))
-      if (k > 1.8) inicialRef.current = zoomIdentity.translate(vbW / 2, vbH / 2).scale(k).translate(-(x0 + x1) / 2, -(y0 + y1) / 2)
-    }
-    // O zoom inicial é o mínimo: a pessoa não afasta além do enquadramento do quiz (não aparece mar extra).
-    zoomRef.current.scaleExtent([inicialRef.current.k, 1000])
-    select(svgRef.current).call(zoomRef.current.transform, inicialRef.current)
-  }, [enquadramento, limites, vbW, vbH, faixaV, foco, caixaPontos, faixa, periodo, quadros, area, caixasQuiz, giros])
+    enquadrarRef.current = enquadrar
+    enquadrar()
+  }, [enquadramento, limites, vbW, vbH, faixaV, foco, caixaPontos, faixa, periodo, quadros, area, caixasQuiz])
 
   useEffect(() => {
     if (svgRef.current) arrumarRotulos(svgRef.current)

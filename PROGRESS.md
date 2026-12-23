@@ -693,3 +693,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Quizzes de estados: corrigido o erro da 0.103.0 que fazia Chile, Japão, Costa Rica, Reino Unido e África do Sul abrirem pequenos por causa de ilhas distantes.
 - Tela deitada: nos quizzes de clicar, o mapa abre abaixo da barra do topo, sem esconder o norte dos países.
 - Virar o celular no meio do quiz refaz o enquadramento do mapa.
+- Modo digitar: com o teclado do celular aberto, o mapa se ajusta e mostra o quiz inteiro.

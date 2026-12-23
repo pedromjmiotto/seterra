@@ -2339,3 +2339,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/GeoMap.tsx`.
 - **Verificação:** fotos em pé, deitado e em pé de novo da Europa (clicar e digitar), da América Central e do Mundo. Todas as etapas do `npm run check` passaram.
 - **Commit:** "Virar o celular ajusta o mapa de novo".
+
+### Rodada 269 — Modo digitar com o teclado aberto mostra o quiz inteiro
+- **O que mudou:** no modo digitar, quando o teclado abre, o mapa encolhe para caber no espaço que sobra. Quando o teclado fecha, ele volta ao tamanho cheio. Antes, na América Central quase todos os países sumiam, e na Europa o sul ficava cortado.
+- **Por quê:** é com o teclado aberto que se joga esse modo. Na rodada 268 eu tinha deixado o teclado de fora do ajuste, e isso estava errado.
+- **Detalhe:** quem já aproximou o mapa continua onde estava. Ao virar o celular, o mapa sempre se ajusta.
+- **O que ficou de fora:** o teclado foi simulado encurtando a tela para 440 px de altura. Não testei com o teclado de um celular de verdade.
+- **Arquivos:** `src/components/GeoMap.tsx`.
+- **Verificação:** fotos com o teclado aberto, fechado e com o mapa aproximado na Europa, Ásia do Sul, América Central e Oceania. Todas as etapas do `npm run check` passaram.
+- **Commit:** "Teclado aberto: o mapa se ajusta ao espaço que sobra".
