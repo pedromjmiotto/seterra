@@ -121,6 +121,8 @@ for (const x of lugares) {
   }
   // A fonte e a Wikidata trazem "Desierto de monterrey": vale o título do artigo da Wikipédia em espanhol (consulta de 2026-12-23).
   if (x.en === 'Chihuahuan Desert') x.es = 'Desierto de Chihuahua'
+  // A fonte diz "Monte Wuyi", no singular: é uma cordilheira ("Wuyi Mountains", "Monts Wuyi", "Monti Wuyi").
+  if (x.en === 'Wuyi Mountains') Object.assign(x, { pt: 'Montes Wuyi', es: 'Montes Wuyi', it: 'Monti Wuyi' })
   for (const l of ['es', ...IDIOMAS]) {
     const k = l === 'id' ? 'nomeId' : l
     if (!GRITADO.test(x[k] ?? '')) continue
@@ -147,7 +149,8 @@ const { wikipedias } = JSON.parse(readFileSync('data/fontes/wikidata-fama.json',
 const FAMOSOS = new Set(['Eyre North', 'Aravalli Range', 'Mount Lebanon Range', 'Tatra Mountains', 'Grampian Mountains', 'Serra do Espinhaço', 'Pakaraima Mountains', 'Serra Geral', 'Serra da Mantiqueira', 'Ahaggar Mountains', 'Apennines', 'Siwalik Hills', 'Guajira Peninsula', 'Arnhem Land', ...OUTRAS_PENINSULAS])
 // "Cordillera Blanca" é erro da fonte: ela dá esse nome a duas faixas da Cordilheira Central, uma na Colômbia e outra no Peru.
 // Chelyuskin é um cabo da península de Taimir, que já está no quiz.
-const FORA = new Set(['Kakhovka', 'Cordillera Blanca', 'Cape Chelyuskin'])
+// A fonte marca como cordilheira a geleira Vatnajökull e a região de Hadramaute, e como deserto o planalto de Tassili n'Ajjer.
+const FORA = new Set(['Kakhovka', 'Cordillera Blanca', 'Cape Chelyuskin', 'Vatnajökull', 'Hadhramaut', "Tassili n'Ajjer"])
 for (const x of [saida.lagos, saida.cordilheiras, saida.penisulas, fisica.montanhas, fisica.desertos].flat()) if (FORA.has(x.en) || (!FAMOSOS.has(x.en) && !(wikipedias[codigo(x)] >= 30))) x.raro = true
 writeFileSync('src/data/lugares.json', JSON.stringify(saida) + '\n')
 writeFileSync('src/data/fisica.json', JSON.stringify(fisica) + '\n')

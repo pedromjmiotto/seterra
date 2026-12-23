@@ -2022,3 +2022,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/build-lugares.mjs`, `src/data/lugares.json`, `data/fontes/wikidata-relevo.json`, `src/extras/lugares.test.ts` e `DATA_SOURCES.md`.
 - **Verificação:** vi a Ibérica, a Jutlândia e a Anatólia na tela do celular simulado; a Bretanha só foi conferida pelo teste. Nenhum nome se repete nos 19 idiomas. Todas as etapas do `npm run check` passaram (412 testes).
 - **Commit:** "Penínsulas famosas que faltavam no quiz".
+
+### Rodada 230 — Cordilheiras que não eram cordilheiras (versão 0.100.0)
+- **O que mudou:** a geleira Vatnajökull e a região de Hadramaute saíram das perguntas de cordilheira, e o planalto de Tassili n'Ajjer saiu das de deserto. "Monte Wuyi" virou "Montes Wuyi". Em uzbeque, o animal "TAKIN" deixou de aparecer em maiúsculas.
+- **Por quê:** a fonte põe esses três lugares na categoria errada, e o quiz perguntava "que cordilheira é essa?" mostrando uma geleira.
+- **Versão:** 0.100.0 (código 129 no Android), com APK e exe novos.
+- **Arquivos:** `scripts/dados/build-lugares.mjs`, `scripts/dados/build-nomes-simbolos.mjs`, `src/data/lugares.json`, `src/data/fisica.json`, `src/data/nomesSimbolos.json`, `src/extras/lugares.test.ts`, `DATA_SOURCES.md` e os arquivos de versão.
+- **Verificação:** li as listas de cordilheiras, desertos e mares que viram pergunta. Todas as etapas do `npm run check` passaram (412 testes). Não vi a mudança na tela.
+- **Commit:** "Cordilheiras e desertos só com o que é (0.100.0)".

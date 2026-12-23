@@ -58,7 +58,8 @@ for (const x of simbolos) {
   for (const l of IDIOMAS) {
     const n = item && nomeWikidata(item.nomes, l)
     const nome = n && !latim(n) && n[0].toUpperCase() + n.slice(1)
-    if (nome && nome !== x.en) nomes[l] = nome
+    // A Wikidata traz "TAKIN" em uzbeque.
+    if (nome && nome.toLowerCase() !== x.en.toLowerCase()) nomes[l] = nome
   }
   saida[x.pt] ??= nomes
 }
