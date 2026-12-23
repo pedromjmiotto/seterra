@@ -7,7 +7,16 @@ import { geoArea, geoContains } from 'd3-geo'
 import { nomeWikidata } from './nome-wikidata.mjs'
 
 const ler = (f) => JSON.parse(readFileSync(`data/fontes/${f}.geojson`, 'utf8')).features
-const regioes = ler('ne_10m_geography_regions_polys')
+const partes = (g) => (g.type === 'Polygon' ? [g.coordinates] : g.coordinates)
+// Cordilheiras que a fonte corta em dois pedaços: as da Antártida na linha dos 180°, e a dos Gates Ocidentais na ponta sul. Viram uma só.
+const PARTIDAS = ['Transantarctic Mountains', 'Queen Maud Mountains', 'Western Ghats']
+const regioes = ler('ne_10m_geography_regions_polys').flatMap((f, _, todas) => {
+  if (!PARTIDAS.includes(f.properties.NAME_EN)) return [f]
+  const pedacos = todas.filter((o) => o.properties.NAME_EN === f.properties.NAME_EN)
+  // Fica o pedaço que traz o código da Wikidata.
+  if (f !== pedacos.find((o) => o.properties.WIKIDATAID)) return []
+  return [{ ...f, geometry: { type: 'MultiPolygon', coordinates: pedacos.flatMap((o) => partes(o.geometry)) } }]
+})
 const lagos = ler('ne_10m_lakes')
 const marinhas = ler('ne_50m_geography_marine_polys')
 const reg = (f) => f.properties.FEATURECLA
@@ -66,7 +75,6 @@ console.log(Object.entries(saida).map(([k, v]) => `${k}:${v.length}`).join(' '))
 // Atlântico e Pacífico vêm em metades norte e sul com o mesmo nome: viram um oceano só.
 function grupo(features, filtro, n) {
   const vistos = new Set()
-  const partes = (g) => (g.type === 'Polygon' ? [g.coordinates] : g.coordinates)
   return features.flatMap((f) => {
     const p = Object.fromEntries(Object.entries(f.properties).map(([k, v]) => [k.toLowerCase(), v]))
     if (!filtro(p) || !p.name_pt || !p.name_en || !p.name_es || vistos.has(p.name_pt)) return []

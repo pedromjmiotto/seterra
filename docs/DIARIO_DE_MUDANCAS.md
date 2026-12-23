@@ -2086,3 +2086,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/App.tsx`, `src/data/cidadesGrandes.json` (novo, 23 KB), `src/data/partesPaises.test.ts`, `src/telas.test.tsx` e `DATA_SOURCES.md`.
 - **Verificação:** dois testes novos ou ampliados: a lista em dia com os dados, e a busca por "Guarulhos". Todas as etapas do `npm run check` passaram (415 testes). Na tela, em tamanho de celular, busquei Santos, Cali, Osaka, Munich e Campinas, e abri o resultado de Campinas.
 - **Commit:** "A pesquisa acha cidades".
+
+### Rodada 238 — Antártida vista do polo e cordilheiras inteiras
+- **O que mudou:** os Montes Transantárticos e os Gates Ocidentais, que vinham em dois pedaços, agora são uma cordilheira só. Os lugares da Antártida (cordilheiras, penínsulas e mares) aparecem num mapa visto do polo sul, com o continente inteiro e a ponta da América do Sul.
+- **Por quê:** os Transantárticos podiam cair duas vezes na mesma rodada, cada vez com meio desenho, e os Gates Ocidentais estavam sem a ponta sul. No mapa comum, a Antártida virava um risco no pé da tela.
+- **O que ficou de fora:** os mares do Ártico continuam no mapa comum, onde aparecem achatados no alto. No Mar de Ross ainda se vê uma linha fina na emenda dos 180°.
+- **Arquivos:** `scripts/dados/build-lugares.mjs`, `src/data/lugares.json`, `src/data/fisica.json`, `src/extras/Extras.tsx`, `src/extras/lugares.test.ts` e `DATA_SOURCES.md`.
+- **Verificação:** comparei os dados de antes e depois: só as três cordilheiras mudaram. Um teste novo confere que nenhuma vem repetida. Todas as etapas do `npm run check` passaram (415 testes). Vi na tela os Transantárticos, os Gates Ocidentais e o Mar de Ross.
+- **Commit:** "Antártida vista do polo e cordilheiras inteiras".

@@ -32,6 +32,8 @@ describe('lugares do mapa (Natural Earth)', () => {
     const nomes = (g: 'cordilheiras' | 'penisulas') => LUGARES[g].filter((x) => !('raro' in x)).map((x) => x.en)
     expect(nomes('cordilheiras')).toEqual(expect.arrayContaining(['Apennines', 'Serra da Mantiqueira', 'Aravalli Range']))
     expect(nomes('cordilheiras')).not.toContain('Yam-Alin Range')
+    // Nenhuma cordilheira em dois pedaços; Serra Nevada são duas de verdade, na Espanha e na Califórnia.
+    expect(nomes('cordilheiras').filter((n, i, todas) => todas.indexOf(n) !== i)).toEqual(['Sierra Nevada'])
     expect(nomes('cordilheiras')).not.toContain('Vatnajökull')
     expect(FISICA.montanhas.find((x) => x.en === 'Wuyi Mountains')?.pt).toBe('Montes Wuyi')
     expect(nomes('penisulas').length).toBeGreaterThan(30)

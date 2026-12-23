@@ -1,5 +1,5 @@
 import { maiorParte } from '../components/mapaGeometria'
-import { geoBounds, geoCentroid, geoDistance, geoEqualEarth, geoMercator, geoPath, type GeoPermissibleObjects } from 'd3-geo'
+import { geoAzimuthalEqualArea, geoBounds, geoCentroid, geoDistance, geoEqualEarth, geoMercator, geoPath, type GeoPermissibleObjects } from 'd3-geo'
 import { memo, useState } from 'react'
 import { useVoltaNivel } from '../components/voltaAndroid'
 import { CabecalhoTela } from '../components/Cabecalho'
@@ -510,7 +510,9 @@ const ILHAS = { type: 'GeometryCollection', geometries: [...ILHAS_CARIBE, ...ILH
 // Mapa com o mundo ao fundo e a montanha, o deserto ou o mar em destaque. memo: os lagos têm muitos pontos para refazer a cada toque.
 const Destaque = memo(function Destaque({ lugar, formas }: { lugar: Item; formas: Map<string, Item> }) {
   const [lon, lat] = geoCentroid(lugar)
-  const projecao = geoEqualEarth().rotate([-lon, 0]).center([0, lat]).fitExtent([[60, 40], [240, 180]], lugar)
+  // Perto do polo sul, o mapa comum achata a Antártida num risco: ali ele é visto do polo, com o continente inteiro e a ponta da América do Sul.
+  const polar = lat < -65
+  const projecao = polar ? geoAzimuthalEqualArea().rotate([0, 90]).scale(150) : geoEqualEarth().rotate([-lon, 0]).center([0, lat]).fitExtent([[60, 40], [240, 180]], lugar)
   // Lugar pequeno não pode ampliar até sumir a referência dos países: de 600 a 1000, até ele ter uns 40 de largura (um quarto do que encheria o quadro).
   // No Pacífico, com 600 só se via mar: 140 abre até aparecer a Oceania, a Ásia ou a América.
   // As ilhas gregas são próximas umas das outras: 1800 mostra o contorno e ainda deixa ver a Grécia ou a Turquia.
