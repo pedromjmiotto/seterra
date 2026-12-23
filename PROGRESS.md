@@ -691,8 +691,8 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Mapa do Mundo abre em cerca de 1,1 s no teste com processador lento (antes, 1,9 s): cada país é medido uma vez só.
 - América Central e Ásia do Sul: nenhuma ilha do quiz abre escondida embaixo dos botões de zoom.
 - Quizzes de estados: corrigido o erro da 0.103.0 que fazia Chile, Japão, Costa Rica, Reino Unido e África do Sul abrirem pequenos por causa de ilhas distantes.
-- Tela deitada: nos quizzes de clicar, o mapa abre abaixo da barra do topo, sem esconder o norte dos países.
-- Virar o celular no meio do quiz refaz o enquadramento do mapa.
+- Tela deitada (navegador e computador; o app instalado fica em pé): nos quizzes de clicar, o mapa abre abaixo da barra do topo, sem esconder o norte dos países.
+- Virar a tela ou mudar a largura da janela no meio do quiz refaz o enquadramento do mapa (navegador e computador).
 - Modo digitar: com o teclado do celular aberto, o mapa se ajusta e mostra o quiz inteiro.
 - Botão "+" do mapa: o primeiro toque aproxima os países do quiz, e não o meio da tela. Versão 0.104.0.
 - Desafio diário: a legenda "Dia feito" só aparece com algum dia feito, e o botão de começar cabe no celular pequeno.

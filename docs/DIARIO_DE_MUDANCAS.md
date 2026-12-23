@@ -2374,3 +2374,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/estudo/Estudo.css`.
 - **Verificação:** fotos do Caribe, Polinésia, Sudeste Asiático e Europa Setentrional em celular em pé, e de parte deles deitado e em tamanho de computador. Todas as etapas do `npm run check` passaram.
 - **Commit:** "Modo estudo: botões de zoom embaixo do mapa, sem cobrir países".
+
+### Rodada 273 — Correção do diário: o app instalado no celular fica sempre em pé
+- **O que mudou:** só textos. As rodadas 267, 268 e 272 falam em "celular deitado" e em "virar o celular", mas o app instalado no celular é travado em pé, por decisão do projeto. Aquelas correções valem no navegador e no computador. No app instalado, elas não aparecem.
+- **Por quê:** o diário dava a entender que a melhoria chegaria ao app do celular.
+- **O que ficou de fora:** a trava continua como está. Também conferi como o app busca versão nova: ele procura ao abrir e ao voltar para ele, e mostra um aviso para tocar. Não precisou mudar. Os testes com fotos na tela não rodaram nesta rodada, então os botões que cobrem o leste de Hokkaido, no modo digitar do Japão, ficam para depois.
+- **Arquivos:** `docs/DIARIO_DE_MUDANCAS.md`, `PROGRESS.md`.
+- **Verificação:** a trava está em `vite.config.ts` e no `AndroidManifest.xml`. Nenhum código mudou.
+- **Commit:** "Diário: tela deitada vale no navegador e no computador".
