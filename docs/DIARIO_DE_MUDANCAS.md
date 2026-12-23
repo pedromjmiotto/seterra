@@ -1657,3 +1657,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/game/perguntas.ts` e `src/game/perguntas.test.ts`.
 - **Verificação:** listei as capitais que entregam o país nos 19 idiomas. Um teste novo sorteia 40 rodadas de cada modo. Não abri no navegador, porque a tela não mudou. Todas as etapas do `npm run check` passaram (365 testes).
 - **Commit:** "Capitais que dizem o país ficam por último".
+
+### Rodada 187 — Últimas perguntas que entregavam a resposta em "Mais quizzes"
+- **O que mudou:** a regra que tira perguntas com dica agora compara as 4 primeiras letras de cada palavra. Em português saíram: Afeganistão → Afegane, Tailândia → Pad thai e Muay thai, Malásia → Tigre-malaio. Também passaram a usar a regra: o quiz de continentes (África do Sul, República Centro-Africana e Estados Unidos), o de organizações (Emirados Árabes e Arábia Saudita com a Liga Árabe, África do Sul e República Centro-Africana com a União Africana) e o de países que surgiram de outro (Tchéquia → Tchecoslováquia).
+- **Por quê:** dava para acertar só comparando as palavras.
+- **O que ficou de fora:** nomes como "Deserto de Gobi" em "Que deserto é esse?" continuam, porque todas as opções são desertos. Entre vizinhos, "Guiné" e "Guiné-Bissau" também continuam. A regra às vezes tira uma pergunta boa por coincidência, como o "Schwingen" da Suíça em alemão.
+- **Arquivos:** `src/extras/entrega.ts`, `src/extras/Extras.tsx` e `src/extras/entrega.test.ts`.
+- **Verificação:** comparei as perguntas de 18 quizzes antes e depois, nos 19 idiomas: cada quiz perdeu no máximo 4. O de organizações não entrou nessa comparação. Não abri no navegador, porque a tela não mudou. Todas as etapas do `npm run check` passaram (365 testes).
+- **Commit:** "Mais quizzes sem respostas entregues pelo nome".

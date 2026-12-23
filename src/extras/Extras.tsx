@@ -299,7 +299,7 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
     // Continente de cada país nos dados do projeto; as opções são os cinco continentes, no idioma do app.
     const regioes = TEXTOS.regioes as Record<string, string>
     const continentes = ['Américas', 'Europa', 'África', 'Ásia', 'Oceania'].map((c) => ({ id: c, rotulo: regioes[c] ?? c }))
-    return embaralhar(PAISES).slice(0, RODADA).map((p) => ({ texto: Q.continentePais(nome(p.alpha2)), sobre: [p.alpha2], opcoes: continentes, certo: p.continente }))
+    return embaralhar(PAISES.filter((p) => !entregaPais(regioes[p.continente] ?? p.continente, p.alpha2))).slice(0, RODADA).map((p) => ({ texto: Q.continentePais(nome(p.alpha2)), sobre: [p.alpha2], opcoes: continentes, certo: p.continente }))
   }
   if (tipo === 'codigoIso') {
     // Código ISO 3166-1 alfa-2 (cca2 de countries.json). Kosovo (XK) não tem código ISO oficial; por isso não é cobrado como pergunta nem opção.
@@ -336,7 +336,7 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
     const usados = new Set<string>()
     return Array.from({ length: RODADA }, (_, i) => {
       const certa = orgs[i % orgs.length]
-      const p = membros.find((m) => (m.orgs as string[]).includes(certa.id) && !usados.has(m.cca2))!
+      const p = membros.find((m) => (m.orgs as string[]).includes(certa.id) && !usados.has(m.cca2) && !entregaPais(certa.rotulo, m.cca2))!
       usados.add(p.cca2)
       return { texto: `${nome(p.cca2)}: ${Q.orgPergunta}`, sobre: [p.cca2], opcoes: quatro(certa, orgs.filter((o) => !(p.orgs as string[]).includes(o.id))), certo: certa.id }
     })
@@ -372,7 +372,7 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
   }
   if (tipo === 'fronteirasMudaram') {
     const origem = (o: string) => (POR_CODIGO.has(o) ? pais(o) : { id: o, rotulo: nomeVia(o) })
-    const lista = MEMORIA.fronteirasMudaram.filter((x) => POR_CODIGO.has(x.iso) && !(POR_CODIGO.has(x.origem) && entregaPais(nome(x.iso), x.origem)))
+    const lista = MEMORIA.fronteirasMudaram.filter((x) => POR_CODIGO.has(x.iso) && !(POR_CODIGO.has(x.origem) && entregaPais(nome(x.iso), x.origem)) && !entregaPais(origem(x.origem).rotulo, x.iso))
     const origens = [...new Set(lista.map((x) => x.origem))].map(origem)
     // Metade da lista saiu da União Soviética: no máximo três por origem.
     return atePares(embaralhar(lista), (x) => x.origem, 3).slice(0, RODADA).map((x) => ({ texto: T.quizPaises.origemDe(nome(x.iso)), sobre: [x.iso, x.origem].filter((a) => POR_CODIGO.has(a)), opcoes: quatro(origem(x.origem), origens), certo: x.origem }))

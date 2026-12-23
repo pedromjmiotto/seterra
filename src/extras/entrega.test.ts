@@ -12,6 +12,8 @@ it('reconhece o nome do país e o gentílico', () => {
   expect(entrega('Peso chileno', ['Chile'])).toBe(true)
   expect(entrega('Grande Muralha da China', ['China'])).toBe(true)
   expect(entrega('polonês', ['Polônia'])).toBe(true)
+  expect(entrega('Tigre-malaio', ['Malásia'])).toBe(true)
+  expect(entrega('Afegane', ['Afeganistão'])).toBe(true)
   expect(entrega('Euro', ['França'])).toBe(false)
   expect(entrega('Estátua da Liberdade', ['Estados Unidos'])).toBe(false)
   expect(entrega('Statue of Liberty', ['United States of America'])).toBe(false)
