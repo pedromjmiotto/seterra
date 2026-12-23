@@ -1239,3 +1239,14 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/build-lote3.mjs`, `build-nomes-picos.mjs` e `build-nomes-vias.mjs`, `data/fontes/wikidata-lote3/nomes-picos.json`, `src/data/lote3.json`, `nomesPicos.json` e `nomesVias.json`, `src/extras/Extras.tsx`, `src/extras/rodadas.test.ts`, `DATA_SOURCES.md`.
 - **Verificação:** uma rodada de cada quiz (montanha mais alta, ponto mais alto, canais e ferrovias) foi jogada no navegador em 360 px, sem texto cortado. Dois testes novos conferem o limite por país e o Kilimanjaro. Todas as etapas do `npm run check` passaram (340 testes). Os nomes brasileiros das ferrovias foram traduzidos por mim e pedem revisão.
 - **Commit:** "Kilimanjaro, canais e ferrovias".
+
+### Rodada 141 — Mais pontos turísticos e sítios do Patrimônio Mundial
+- **O que mudou:**
+  - "Ponto turístico famoso por país" passou de 20 para 59 lugares, como Portão de Brandemburgo, Burj Khalifa, Moais e Montanha da Mesa.
+  - "Patrimônio Mundial por país" passou de 20 para 80 sítios, como Persépolis, Timbuktu, Baía de Ha Long e Delta do Okavango.
+  - No Parque Nacional do Iguaçu, a Argentina nunca aparece como opção errada, porque tem um parque de mesmo nome do outro lado das cataratas.
+- **Por quê:** com 20 lugares e 10 perguntas por rodada, os dois quizzes se repetiam já na segunda partida.
+- **O que ficou de fora:** lugares divididos entre países ou em território disputado (Cataratas Vitória, Muro das Lamentações) e sítios que a Wikidata não confirmou como Patrimônio Mundial.
+- **Arquivos:** `scripts/dados/build-lote3-memoria.mjs` e `build-nomes-vias.mjs`, `data/fontes/wikidata-lote3/nomes-vias.json`, `src/data/lote3Memoria.json` e `nomesVias.json`, `src/extras/rodadas.test.ts`, `DATA_SOURCES.md`.
+- **Verificação:** o país de cada lugar novo, e a condição de Patrimônio Mundial de cada sítio novo, foram conferidos na Wikidata. Uma rodada de cada quiz foi jogada no navegador em 360 px, em português, sem texto cortado. Todas as etapas do `npm run check` passaram (341 testes). A escolha dos lugares e os nomes em português são meus e pedem revisão.
+- **Commit:** "Mais pontos turísticos e sítios do Patrimônio Mundial".

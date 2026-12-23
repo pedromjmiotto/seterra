@@ -4,6 +4,7 @@ import LUGARES from '../data/lugares.json'
 import { describe, expect, it } from 'vitest'
 import QUIZ_PAISES from '../data/quizPaises.json'
 import LOTE3 from '../data/lote3.json'
+import MEMORIA from '../data/lote3Memoria.json'
 import VULCOES from '../data/vulcoes.json'
 import PAISES_FONTE from '../data/fontes/countries.json'
 import { montar, TIPOS } from './Extras'
@@ -114,6 +115,18 @@ it('canais e ferrovias: 10 perguntas e no máximo duas do mesmo país', () => {
 it('a montanha mais alta da Tanzânia e da África é o Kilimanjaro', () => {
   expect(LOTE3.altos.find((x) => x.iso === 'TZ')!.montanha).toBe('Kilimanjaro')
   expect(LOTE3.continentes.find((x) => x.continente === 'África')!.montanha).toBe('Kilimanjaro')
+})
+
+it('pontos turísticos e sítios: nome próprio na lista, em todos os idiomas, e Argentina nunca errada no Iguaçu', () => {
+  for (const lista of [MEMORIA.pontos, MEMORIA.sitios]) expect(new Set(lista.map((x) => x.nome)).size).toBe(lista.length)
+  for (let i = 0; i < 80; i++) for (const tipo of ['pontosFamosos', 'sitiosPatrimonio'] as const) {
+    const r = montar(tipo, new Map())
+    expect(r).toHaveLength(10)
+    for (const p of r) {
+      expect(p.opcoes).toHaveLength(4)
+      if (p.texto.includes('Iguaçu')) expect(p.opcoes.map((o) => o.id)).not.toContain('AR')
+    }
+  }
 })
 
 describe('ilhas da Indonésia e vulcões', () => {

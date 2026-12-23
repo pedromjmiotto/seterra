@@ -305,7 +305,8 @@ data/fontes/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR de n
 - Exceção do usuário (2026-12-14): dados de memória. Dados em `src/data/lote3Memoria.json` (chaves `pontos` e `sitios`), gerados por `scripts/dados/build-lote3-memoria.mjs`.
 - Conferência: cada item foi conferido no artigo da Wikipedia em inglês do próprio ponto ou sítio (intro), verificando se o nome do país aparece no texto. Resultado em data/fontes/wikidata-consultas/_l3/verif249.out (temporário).
 - ⚠ Cristo Redentor: a intro da Wikipedia não cita o Brasil, mas o item é do Rio de Janeiro. Revisar.
-- ⚠ Revisar a lista: 20 pontos e 20 sítios escolhidos de memória. Nomes em português; os textos em inglês e espanhol usam o mesmo nome.
+- Ampliação (2026-12-22): mais 39 pontos e 60 sítios, escolhidos pelo modelo. Para cada um, o país (P17) e, nos sítios, a condição de Patrimônio Mundial (P1435 ou P757) foram conferidos na Wikidata (CC0); os códigos e o resultado estão em `data/fontes/wikidata-lote3/nomes-vias.json`, chave `conferidos`. Os nomes nos outros idiomas são rótulos da Wikidata, e os nomes em português são a forma brasileira escolhida pelo modelo. ⚠ Revisar.
+- ⚠ Revisar a lista original: 20 pontos e 20 sítios escolhidos de memória. Nomes em português; os textos em inglês e espanhol usam o mesmo nome.
 
 ## Data de independência (2026-12-16, item 226)
 - `src/data/independencia.json` (gerado por `scripts/dados/build-independencia.mjs`): data de independência de cada um dos 198 países da lista. Conhecimento do modelo, autorizado pelo usuário em 2026-12-16 (CLAUDE.md). Sem arquivo de fonte.

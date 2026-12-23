@@ -2616,6 +2616,2487 @@
    "en": "Quito",
    "ha": "Quito",
    "descricao": "capital of Ecuador"
+  },
+  "Q82425": {
+   "pl": "Brama Brandenburska",
+   "es": "Puerta de Brandeburgo",
+   "hu": "Brandenburgi kapu",
+   "sv": "Brandenburger Tor",
+   "nl": "Brandenburger Tor",
+   "pt": "Portão de Brandemburgo",
+   "fr": "porte de Brandebourg",
+   "it": "Porta di Brandeburgo",
+   "id": "Gerbang Brandenburg",
+   "de": "Brandenburger Tor",
+   "en": "Brandenburg Gate",
+   "ro": "Poarta Brandenburg",
+   "cs": "Braniborská brána",
+   "az": "Brandenburq qapısı",
+   "uz": "Brandenburg darvozasi",
+   "mul": "Brandenburger Tor",
+   "descricao": "triumphal arch in Berlin, Germany"
+  },
+  "Q4152": {
+   "de": "Schloss Neuschwanstein",
+   "fr": "château de Neuschwanstein",
+   "en": "Neuschwanstein Castle",
+   "it": "castello di Neuschwanstein",
+   "nl": "Slot Neuschwanstein",
+   "cs": "Neuschwanstein",
+   "es": "Neuschwanstein",
+   "hu": "Neuschwanstein",
+   "id": "Neuschwanstein Castle",
+   "pl": "Neuschwanstein",
+   "pt": "Castelo de Neuschwanstein",
+   "ro": "Castelul Neuschwanstein",
+   "sv": "Neuschwanstein",
+   "az": "Nöyşvanştayn qəsri",
+   "pt-br": "Castelo de Neuschwanstein",
+   "uz": "Noyshvanshteyn",
+   "mul": "Neuschwanstein",
+   "descricao": "castle in Bavaria, Germany, Europe"
+  },
+  "Q12506": {
+   "en": "Hagia Sophia",
+   "fr": "Sainte-Sophie",
+   "it": "Santa Sofia",
+   "de": "Hagia Sophia",
+   "az": "Aya Sofya",
+   "cs": "Hagia Sofia",
+   "hu": "Hagia Szophia",
+   "id": "Hagia Sofia",
+   "nl": "Hagia Sophia",
+   "pl": "Hagia Sofia",
+   "pt": "Basílica de Santa Sofia",
+   "ro": "Hagia Sofia din Istanbul",
+   "sv": "Hagia Sofia",
+   "sw": "Hagia Sophia",
+   "uz": "Sofiya ibodatxonasi",
+   "ha": "Hagia Sophia",
+   "pt-br": "Santa Sofia",
+   "es": "Santa Sofía",
+   "descricao": "mosque, museum, and former church in Istanbul, Turkey"
+  },
+  "Q12495": {
+   "en": "Burj Khalifa",
+   "fr": "Burj Khalifa",
+   "it": "Burj Khalifa",
+   "az": "Bürc Xəlifə",
+   "cs": "Burdž Chalífa",
+   "de": "Burj Khalifa",
+   "es": "Burj Khalifa",
+   "hu": "Burdzs Kalifa",
+   "id": "Menara Khalifa",
+   "nl": "Burj Khalifa",
+   "pl": "Burdż Chalifa",
+   "pt": "Burj Khalifa",
+   "ro": "Burj Khalifa",
+   "sv": "Burj Khalifa",
+   "sw": "Burj Khalifa",
+   "uz": "Burj Dubay",
+   "pt-br": "Burj Khalifa",
+   "ha": "Burj Khalifa",
+   "descricao": "skyscraper in Dubai, United Arab Emirates"
+  },
+  "Q39231": {
+   "pl": "Fudżi",
+   "es": "Monte Fuji",
+   "hu": "Fudzsi",
+   "sv": "Fuji",
+   "nl": "Fuji",
+   "pt": "Monte Fuji",
+   "az": "Fudzi",
+   "fr": "mont Fuji",
+   "it": "Fuji",
+   "de": "Fuji",
+   "id": "Gunung Fuji",
+   "en": "Mount Fuji",
+   "ro": "Fuji",
+   "cs": "Fudži",
+   "sw": "Mlima Fuji",
+   "uz": "Fudziyama",
+   "mul": "富士山",
+   "descricao": "volcano in Yamanashi and Shizuoka Prefectures, Japan"
+  },
+  "Q80290": {
+   "pl": "Zakazane Miasto",
+   "es": "Ciudad Prohibida",
+   "hu": "Tiltott Város",
+   "sw": "Mji Haramu",
+   "sv": "Förbjudna staden",
+   "nl": "Verboden Stad",
+   "pt": "Cidade Proibida",
+   "az": "Yasaq şəhər",
+   "fr": "Cité interdite",
+   "it": "Città Proibita",
+   "de": "Verbotene Stadt",
+   "id": "Kota Terlarang",
+   "ro": "Orașul Interzis",
+   "cs": "Zakázané město",
+   "uz": "Imperator saroyi",
+   "ha": "Haramtaccen Birni",
+   "en": "Forbidden City",
+   "descricao": "Chinese imperial palace in Beijing"
+  },
+  "Q47672": {
+   "pl": "Terakotowa Armia",
+   "es": "Guerreros de Terracota",
+   "hu": "Agyaghadsereg",
+   "sv": "Terrakottaarmén",
+   "nl": "Terracottaleger",
+   "pt": "Exército de terracota",
+   "az": "Terrakota ordusu",
+   "fr": "Armée de terre cuite",
+   "it": "Esercito di terracotta",
+   "de": "Terrakotta-Armee",
+   "id": "Pasukan terakota",
+   "en": "Terracotta Army",
+   "ro": "Armata de Teracotă",
+   "cs": "Terakotová armáda",
+   "uz": "Tarakota armiyasi",
+   "descricao": "collection of ancient Chinese military statues"
+  },
+  "Q20350": {
+   "fr": "moaï",
+   "az": "Moai",
+   "cs": "moai",
+   "de": "Moai",
+   "en": "moai",
+   "es": "moái",
+   "hu": "Moai",
+   "id": "moai",
+   "it": "Moai",
+   "nl": "moai",
+   "pl": "Moai",
+   "pt": "moai",
+   "ro": "Moai",
+   "sv": "Moai",
+   "uz": "Moai",
+   "descricao": "monolithic humanoid figures"
+  },
+  "Q44440": {
+   "pl": "most Golden Gate",
+   "es": "puente Golden Gate",
+   "hu": "Golden Gate-híd",
+   "sw": "Golden Gate Bridge",
+   "nl": "Golden Gate Bridge",
+   "sv": "Golden Gate-bron",
+   "pt": "Ponte Golden Gate",
+   "fr": "pont du Golden Gate",
+   "it": "Golden Gate Bridge",
+   "id": "Jembatan Golden Gate",
+   "de": "Golden Gate Bridge",
+   "en": "Golden Gate Bridge",
+   "ro": "Podul Golden Gate",
+   "cs": "Golden Gate Bridge",
+   "az": "Golden Gate körpüsü",
+   "pt-br": "Ponte Golden Gate",
+   "uz": "Golden gate koʻprigi",
+   "descricao": "suspension bridge on the San Francisco Bay"
+  },
+  "Q83125": {
+   "pl": "Tower Bridge",
+   "es": "puente de la Torre",
+   "hu": "Tower Bridge",
+   "nl": "Tower Bridge",
+   "sv": "Tower Bridge",
+   "pt": "Tower Bridge",
+   "az": "Tauer körpüsü",
+   "fr": "Tower Bridge",
+   "it": "Tower Bridge",
+   "id": "Jembatan Menara",
+   "de": "Tower Bridge",
+   "en": "Tower Bridge",
+   "ro": "Tower Bridge",
+   "cs": "Tower Bridge",
+   "pt-br": "Tower Bridge",
+   "uz": "Tauer ko'prigi",
+   "sw": "Daraja la Mnara",
+   "descricao": "bascule and suspension bridge in London"
+  },
+  "Q19675": {
+   "pl": "Luwr",
+   "uz": "Luvr",
+   "es": "Museo del Louvre",
+   "hu": "Louvre",
+   "sw": "Louvre",
+   "nl": "Louvre",
+   "pt": "Museu do Louvre",
+   "az": "Luvr muzeyi",
+   "it": "Museo del Louvre",
+   "cs": "Louvre",
+   "sv": "Louvren",
+   "fr": "Musée du Louvre",
+   "id": "Museum Louvre",
+   "de": "Louvre",
+   "en": "Louvre",
+   "ro": "Muzeul Luvru",
+   "pt-br": "Museu do Louvre",
+   "descricao": "art and archeology museum in Paris, France"
+  },
+  "Q20892": {
+   "fr": "Le Mont-Saint-Michel",
+   "cs": "Mont-Saint-Michel",
+   "de": "Le Mont-Saint-Michel",
+   "en": "Mont-Saint-Michel",
+   "es": "Monte Saint-Michel",
+   "hu": "Mont-Saint-Michel",
+   "id": "Mont Saint-Michel",
+   "it": "Le Mont-Saint-Michel",
+   "nl": "Le Mont-Saint-Michel",
+   "pl": "Mont-Saint-Michel",
+   "pt": "Monte Saint-Michel",
+   "ro": "Mont Saint-Michel",
+   "sv": "Le Mont-Saint-Michel",
+   "uz": "Le Mont-Saint-Michel",
+   "pt-br": "Monte Saint-Michel",
+   "az": "Mont Sankt-Mişel",
+   "sw": "Le Mont-Saint-Michel",
+   "mul": "Le Mont-Saint-Michel",
+   "descricao": "French commune in the Manche department"
+  },
+  "Q215003": {
+   "pl": "Torre de Belém",
+   "fr": "tour de Belém",
+   "es": "Torre de Belém",
+   "hu": "Belém-torony",
+   "it": "Torre di Belém",
+   "de": "Torre de Belém",
+   "nl": "Torre de Belém",
+   "sv": "Belémtornet",
+   "pt": "Torre de Belém",
+   "en": "Belém Tower",
+   "cs": "Belémská věž",
+   "az": "Belem qalası",
+   "id": "Menara Belém",
+   "ro": "Turnul Belém",
+   "descricao": "fortified tower located in the civil parish of Santa Maria de Belém in the municipality of Lisbon, Portugal"
+  },
+  "Q180901": {
+   "pl": "Atomium",
+   "es": "Atomium",
+   "hu": "Atomium",
+   "it": "Atomium",
+   "id": "Atomium",
+   "sv": "Atomium",
+   "pt": "Atomium",
+   "cs": "Atomium",
+   "ro": "Atomium",
+   "pt-br": "Atomium",
+   "mul": "Atomium",
+   "descricao": "architectural landmark originally constructed as the centerpiece for Expo 58 in Brussels, Belgium"
+  },
+  "Q193369": {
+   "pl": "Zamek Praski",
+   "fr": "château de Prague",
+   "es": "Castillo de Praga",
+   "it": "castello di Praga",
+   "de": "Prager Burg",
+   "id": "Kastil Praha",
+   "nl": "Praagse burcht",
+   "pt": "Castelo de Praga",
+   "en": "Prague Castle",
+   "ro": "Cetatea din Praga",
+   "cs": "Pražský hrad",
+   "sv": "Pragborgen",
+   "az": "Praqa qalası",
+   "hu": "prágai vár",
+   "uz": "Praga qal'asi",
+   "descricao": "castle complex in Prague, Czech Republic, dating from the 9th century"
+  },
+  "Q185382": {
+   "pl": "Fontanna di Trevi",
+   "fr": "fontaine de Trevi",
+   "es": "Fontana di Trevi",
+   "hu": "Trevi-kút",
+   "it": "Fontana di Trevi",
+   "de": "Trevi-Brunnen",
+   "sv": "Fontana di Trevi",
+   "nl": "Trevifontein",
+   "pt": "Fontana di Trevi",
+   "en": "Trevi Fountain",
+   "ro": "Fontana di Trevi",
+   "cs": "Fontána di Trevi",
+   "az": "Trevi fəvvarəsi",
+   "id": "Air Mancur Trevi",
+   "pt-br": "Fontana di Trevi",
+   "mul": "Fontana di Trevi",
+   "descricao": "Baroque fountain in Rome, Italy"
+  },
+  "Q129846": {
+   "pl": "Cerkiew Wasyla Błogosławionego",
+   "es": "Catedral de San Basilio",
+   "hu": "Boldog Vazul-székesegyház",
+   "nl": "Pokrovkathedraal",
+   "sv": "Vasilijkatedralen",
+   "pt": "Catedral de São Basílio",
+   "az": "Vasili Blajennı kilsəsi",
+   "fr": "cathédrale Saint-Basile-le-Bienheureux",
+   "it": "cattedrale di San Basilio",
+   "id": "Katedral Santo Basil",
+   "de": "Basilius-Kathedrale",
+   "en": "St. Basil's Cathedral",
+   "ro": "Catedrala Sfântul Vasile din Moscova",
+   "cs": "Chrám Vasila Blaženého",
+   "mul": "H s",
+   "ha": "Cocin Saint Basil",
+   "descricao": "church in Moscow"
+  },
+  "Q131330": {
+   "pl": "Pałac Schönbrunn",
+   "es": "Palacio de Schönbrunn",
+   "hu": "schönbrunni kastély",
+   "sv": "Schönbrunn",
+   "nl": "Schloss Schönbrunn",
+   "pt": "Palácio de Schönbrunn",
+   "fr": "château de Schönbrunn",
+   "it": "castello di Schönbrunn",
+   "de": "Schloss Schönbrunn",
+   "id": "Istana Schönbrunn",
+   "en": "Schönbrunn Palace",
+   "ro": "Palatul Schönbrunn",
+   "cs": "Schönbrunn",
+   "pt-br": "Palácio de Schönbrunn",
+   "az": "Şönbrun sarayı",
+   "descricao": "palace in Vienna, Austria"
+  },
+  "Q83063": {
+   "pl": "Petronas Towers",
+   "es": "Torres Petronas",
+   "hu": "Petronas-ikertorony",
+   "sv": "Petronas Twin Towers",
+   "nl": "Petronas Twin Towers",
+   "pt": "Petronas Twin Towers",
+   "az": "Petronas qüllələri",
+   "fr": "tours Petronas",
+   "it": "Petronas Twin Towers",
+   "id": "Menara Kembar Petronas",
+   "de": "Petronas Towers",
+   "en": "Petronas Towers",
+   "ro": "Turnurile Petronas",
+   "cs": "Petronas Twin Towers",
+   "pt-br": "Petronas Twin Towers",
+   "descricao": "twin skyscrapers in Kuala Lumpur, Malaysia"
+  },
+  "Q548679": {
+   "es": "Marina Bay Sands",
+   "de": "Marina Bay Sands",
+   "en": "Marina Bay Sands",
+   "fr": "Marina Bay Sands",
+   "id": "Marina Bay Sands",
+   "it": "Marina Bay Sands",
+   "pt": "Marina Bay Sands",
+   "nl": "Marina Bay Sands",
+   "az": "Marina Bay Sands",
+   "cs": "Marina Bay Sands",
+   "sv": "Marina Bay Sands",
+   "ha": "Marina Bay Sands",
+   "pl": "Marina Bay Sands",
+   "descricao": "integrated resort in Singapore"
+  },
+  "Q208760": {
+   "cs": "Merlion",
+   "de": "Merlion",
+   "en": "Merlion",
+   "es": "Merlión",
+   "fr": "Merlion",
+   "hu": "Merlion",
+   "id": "Merlion",
+   "it": "Merlion",
+   "nl": "Merlion",
+   "az": "Merlion",
+   "pt": "Merlion",
+   "sv": "Merlion",
+   "mul": "Merlion",
+   "ro": "Merlion",
+   "descricao": "fountain statue in Singapore"
+  },
+  "Q464535": {
+   "pl": "Pagoda Shwe Dagon",
+   "fr": "pagode Shwedagon",
+   "es": "Shwedagon",
+   "it": "Pagoda Shwedagon",
+   "de": "Shwedagon",
+   "id": "Shwedagon",
+   "nl": "Schwedagonpagode",
+   "sv": "Shwedagon",
+   "pt": "Pagode Shwedagon",
+   "en": "Shwedagon Pagoda",
+   "ro": "Pagoda Shwe Dagon",
+   "cs": "Šweitigoumská pagoda",
+   "hu": "Svedagon pagoda",
+   "az": "Qızıl Daqon Paqodası",
+   "descricao": "religious building in Yangon, Myanmar"
+  },
+  "Q724970": {
+   "pt": "Wat Arun",
+   "pl": "Wat Arun",
+   "fr": "Wat Arun",
+   "es": "Wat Arun",
+   "en": "Wat Arun",
+   "hu": "Vat Arun",
+   "it": "Wat Arun",
+   "id": "Wat Arun",
+   "de": "Wat Arun",
+   "sv": "Wat Arun",
+   "nl": "Wat Arun",
+   "cs": "Wat Arun",
+   "mul": "Wat Arun",
+   "descricao": "Buddhist temple in central Bangkok, Thailand"
+  },
+  "Q213360": {
+   "pl": "Góra Stołowa",
+   "fr": "montagne de la Table",
+   "es": "Montaña de la Mesa",
+   "it": "Montagna della Tavola",
+   "sw": "Mlima wa Meza",
+   "id": "Gunung Meja",
+   "de": "Tafelberg",
+   "en": "Table Mountain",
+   "nl": "Tafelberg",
+   "sv": "Taffelberget",
+   "pt": "Tábua do Cabo",
+   "cs": "Stolová hora",
+   "ro": "Muntele Masă",
+   "hu": "Tábla-hegy",
+   "descricao": "mountain in Cape Town, South Africa"
+  },
+  "Q41346": {
+   "pl": "Meczet Hassana II",
+   "fr": "mosquée Hassan-II",
+   "es": "Mezquita Hassan II",
+   "it": "moschea di Hassan II",
+   "de": "Hassan-II.-Moschee",
+   "id": "Masjid Hassan II",
+   "en": "Hassan II Mosque",
+   "sv": "Hassan II:s moské",
+   "nl": "Hassan II-moskee",
+   "pt": "Mesquita Hassan II",
+   "cs": "Mešita Hasana II.",
+   "az": "İkinci Həsən məscidi",
+   "ro": "Moscheea lui Hassan al II-lea",
+   "uz": "Hasan II masjidi",
+   "ha": "Masallacin Hassan II",
+   "descricao": "Mosque in Casablanca, Morocco"
+  },
+  "Q831389": {
+   "es": "Obelisco de Buenos Aires",
+   "de": "Obelisk von Buenos Aires",
+   "en": "Obelisco de Buenos Aires",
+   "fr": "obélisque de Buenos Aires",
+   "it": "Obelisco di Buenos Aires",
+   "pl": "El Obelisco",
+   "pt": "Obelisco de Buenos Aires",
+   "pt-br": "Obelisco de Buenos Aires",
+   "nl": "Obelisco de Buenos Aires",
+   "sv": "Obelisco (monument)",
+   "hu": "Buenos Aires-i obeliszk",
+   "cs": "Obelisk v Buenos Aires",
+   "descricao": "Iconic historical monument in Buenos Aires, Argentina"
+  },
+  "Q76122": {
+   "pl": "Salar de Uyuni",
+   "fr": "Salar d'Uyuni",
+   "es": "Salar de Uyuni",
+   "hu": "Salar de Uyuni",
+   "it": "Salar de Uyuni",
+   "de": "Salar de Uyuni",
+   "id": "Salar de Uyuni",
+   "sv": "Salar de Uyuni",
+   "nl": "Salar de Uyuni",
+   "pt": "Salar de Uyuni",
+   "en": "Salar de Uyuni",
+   "cs": "Salar de Uyuni",
+   "az": "Uyuni şoranlığı",
+   "ro": "Salar de Uyuni",
+   "pt-br": "Salar de Uyuni",
+   "descricao": "salt flat in Bolivia"
+  },
+  "Q210722": {
+   "pl": "Głowa Cukru",
+   "fr": "mont du Pain de Sucre",
+   "es": "Pan de Azúcar",
+   "it": "Pan di Zucchero",
+   "id": "Sugarloaf Mountain",
+   "de": "Zuckerhut",
+   "sv": "Sockertoppen",
+   "nl": "Suikerbroodberg",
+   "pt": "Pão de Açúcar",
+   "en": "Sugarloaf Mountain",
+   "ro": "Pão de Açúcar",
+   "cs": "Homole cukru",
+   "hu": "Cukorsüveg-hegy",
+   "pt-br": "Pão de Açúcar",
+   "descricao": "peak situated in Rio de Janeiro, Brazil"
+  },
+  "Q181172": {
+   "pl": "Tikál",
+   "fr": "Tikal",
+   "es": "Tikal",
+   "hu": "Tikal",
+   "it": "Tikal",
+   "de": "Tikal",
+   "id": "Tikal",
+   "en": "Tikal",
+   "nl": "Tikal",
+   "sv": "Tikal",
+   "pt": "Tikal",
+   "cs": "Tikal",
+   "az": "Tikal",
+   "uz": "Tikal",
+   "ro": "Tikal",
+   "pt-br": "Tikal",
+   "descricao": "ruins of major ancient Maya city"
+  },
+  "Q1373583": {
+   "de": "Registan",
+   "en": "Registan",
+   "fr": "Régistan",
+   "nl": "Registan",
+   "pt": "Registan",
+   "sv": "Registan",
+   "uz": "Registon majmuasi (Ulugʻbek, Sherdor, Tilla Kori)",
+   "es": "Registán",
+   "az": "Registan meydanı",
+   "it": "Registan",
+   "cs": "Registán",
+   "pl": "Registan (Samarkanda)",
+   "id": "Registan",
+   "hu": "Regisztán",
+   "descricao": "historical center of Samarkand, Uzbekistan"
+  },
+  "Q239477": {
+   "pl": "Klify Moher",
+   "fr": "Falaises de Moher",
+   "es": "Acantilados de Moher",
+   "hu": "Moher-sziklák",
+   "it": "Scogliere di Moher",
+   "id": "Tebing Moher",
+   "de": "Cliffs of Moher",
+   "nl": "Klippen van Moher",
+   "sv": "Cliffs of Moher",
+   "pt": "Falésias de Moher",
+   "en": "Cliffs of Moher",
+   "cs": "Moherské útesy",
+   "pt-br": "Falésias de Moher",
+   "descricao": "cliffs in Western Ireland, on the Atlantic shore"
+  },
+  "Q33910": {
+   "pl": "Uluru",
+   "es": "Uluru",
+   "hu": "Ayers Rock",
+   "nl": "Uluṟu",
+   "sv": "Uluru",
+   "pt": "Uluru",
+   "fr": "Uluru",
+   "it": "Uluṟu",
+   "id": "Uluru",
+   "de": "Uluṟu",
+   "en": "Uluru",
+   "ro": "Uluru",
+   "cs": "Uluru",
+   "az": "Uluru",
+   "pt-br": "Uluru",
+   "sw": "Ayers Rock",
+   "descricao": "large sandstone isolated mount in Australia"
+  },
+  "Q187197": {
+   "de": "Milford Sound",
+   "cs": "Milford Sound",
+   "en": "Milford Sound / Piopiotahi",
+   "es": "Milford Sound",
+   "fr": "Milford Sound",
+   "id": "Milford Sound",
+   "it": "Milford Sound",
+   "nl": "Milford Sound",
+   "pl": "Zatoka Milforda",
+   "pt": "Milford Sound",
+   "sv": "Milford Sound",
+   "hu": "Milford Sound",
+   "pt-br": "Milford Sound",
+   "uz": "\"Milford ovozi\" sayyohlik yoʻnalishi",
+   "descricao": "fiord in the southwest of New Zealand's South Island"
+  },
+  "Q390275": {
+   "pl": "Zamek w Branie",
+   "fr": "château de Bran",
+   "es": "castillo de Bran",
+   "hu": "törcsvári kastély",
+   "it": "castello di Bran",
+   "de": "Schloss Bran",
+   "id": "Istana Bran",
+   "en": "Bran Castle",
+   "sv": "Slottet Bran",
+   "pt": "Castelo de Bran",
+   "ro": "Castelul Bran",
+   "cs": "Bran",
+   "nl": "Kasteel Bran",
+   "az": "Bran qalası",
+   "uz": "Bran qal'asi",
+   "descricao": "Medieval castle in Braşov county, Romania"
+  },
+  "Q190804": {
+   "pl": "Rijksmuseum",
+   "fr": "Rijksmuseum",
+   "es": "Rijksmuseum",
+   "it": "Rijksmuseum",
+   "de": "Rijksmuseum",
+   "sv": "Rijksmuseum",
+   "nl": "Rijksmuseum Amsterdam",
+   "pt": "Rijksmuseum",
+   "en": "Rijksmuseum",
+   "ro": "Rijksmuseum",
+   "cs": "Rijksmuseum",
+   "hu": "Rijksmuseum",
+   "az": "Reyksmüzyem",
+   "id": "Rijksmuseum",
+   "uz": "Rijks muzeyi",
+   "pt-br": "Museu Estatal de Amsterdã",
+   "descricao": "museum in Amsterdam, Netherlands"
+  },
+  "Q271466": {
+   "pl": "Hallgrímskirkja",
+   "fr": "Hallgrímskirkja",
+   "es": "Hallgrímskirkja",
+   "hu": "Hallgrímskirkja",
+   "it": "Hallgrímskirkja",
+   "de": "Hallgrímskirkja",
+   "sv": "Hallgrímskirkja",
+   "nl": "Hallgrímskirkja",
+   "pt": "Hallgrímskirkja",
+   "en": "Hallgrímskirkja",
+   "cs": "Hallgrímskirkja",
+   "id": "Hallgrímskirkja",
+   "descricao": "church in Reykjavík, Iceland"
+  },
+  "Q11819": {
+   "fr": "Parlement hongrois",
+   "en": "Hungarian Parliament Building",
+   "de": "Parlamentsgebäude",
+   "cs": "Országház",
+   "es": "Parlamento de Budapest",
+   "hu": "Országház",
+   "id": "Gedung Parlemen Hongaria",
+   "it": "Palazzo del Parlamento",
+   "nl": "Hongaars parlementsgebouw",
+   "pl": "budynek parlamentu w Budapeszcie",
+   "pt": "Parlamento de Budapeste",
+   "pt-br": "Parlamento de Budapeste",
+   "ro": "Parlamentul din Budapesta",
+   "sv": "Ungerns parlamentsbyggnad",
+   "az": "Macarıstan Parlament Binası",
+   "uz": "Vengriya parlamenti binosi",
+   "descricao": "Neo-Gothic government building and landmark in Budapest, Hungary"
+  },
+  "Q188528": {
+   "pl": "Stary Most w Mostarze",
+   "fr": "Stari Most",
+   "es": "puente de Mostar",
+   "hu": "Öreg híd",
+   "it": "Stari Most",
+   "de": "Stari most",
+   "sv": "Stari most",
+   "nl": "Stari Most",
+   "pt": "Stari Most",
+   "en": "Stari Most",
+   "ro": "Stari Most",
+   "cs": "Starý most",
+   "az": "Mostar körpüsü",
+   "id": "Stari Most",
+   "ha": "Stari Most",
+   "descricao": "bridge in Mostar over the river Neretva"
+  },
+  "Q207590": {
+   "pl": "Lalibela",
+   "fr": "Lalibela",
+   "es": "Lalibela",
+   "it": "Lalibela",
+   "de": "Lalibela",
+   "nl": "Lalibela",
+   "sv": "Lalibela",
+   "pt": "Lalibela",
+   "en": "Lalibela",
+   "ro": "Lalibela",
+   "cs": "Lalibela",
+   "sw": "Lalibela, Ethiopia",
+   "id": "Lalibela",
+   "az": "Lalibela",
+   "mul": "Lalibela",
+   "descricao": "Town of Ethiopia"
+  },
+  "Q742315": {
+   "pt": "Parque Nacional do Iguaçu",
+   "fr": "parc national de l'Iguaçu",
+   "en": "Iguaçu National Park",
+   "es": "Parque nacional de Iguazú",
+   "hu": "Iguaçu Nemzeti Park",
+   "cs": "Národní park Iguaçu",
+   "sv": "Iguaçu nationalpark",
+   "nl": "Nationaal park Iguaçu",
+   "it": "Parco nazionale dell'Iguaçu",
+   "de": "Nationalpark Iguaçu",
+   "pl": "Park Narodowy Iguaçu",
+   "id": "Taman Nasional Iguaçu",
+   "pt-br": "Parque Nacional do Iguaçu",
+   "ro": "Parcul Național Iguaçu",
+   "descricao": "national park in Brazil"
+  },
+  "Q214827": {
+   "pl": "Copán",
+   "fr": "Copán",
+   "es": "Copán",
+   "hu": "Copán",
+   "it": "Copán",
+   "de": "Copán",
+   "en": "Copán",
+   "sv": "Copán",
+   "nl": "Copán",
+   "pt": "Copán",
+   "cs": "Copán",
+   "id": "Copán",
+   "descricao": "maya archaeological site in western Honduras"
+  },
+  "Q181427": {
+   "pl": "Palenque",
+   "fr": "Palenque",
+   "es": "Palenque",
+   "hu": "Palenque",
+   "it": "Palenque",
+   "id": "Palenque",
+   "de": "Palenque",
+   "en": "Palenque",
+   "nl": "Palenque",
+   "sv": "Palenque",
+   "pt": "Palenque",
+   "ro": "Palenque",
+   "cs": "Palenque",
+   "az": "Palenke",
+   "descricao": "former Maya city state in southern Mexico"
+  },
+  "Q277540": {
+   "hu": "Chan Chan",
+   "cs": "Chan Chan",
+   "de": "Chan Chan",
+   "en": "Chan Chan",
+   "es": "Chan Chan",
+   "fr": "Chan Chan",
+   "it": "Chan Chan",
+   "nl": "Chan Chan",
+   "pl": "Chan Chan",
+   "pt": "Chan Chan",
+   "sv": "Chan Chan",
+   "az": "Çan-Çan",
+   "ro": "Chan Chan",
+   "id": "Taman Nasional Chan-Chan",
+   "sw": "Chan Chan",
+   "descricao": "archaeological site in Peru"
+  },
+  "Q61750": {
+   "pl": "Tiahuanaco",
+   "fr": "Tiwanaku",
+   "es": "Tiwanaku",
+   "hu": "Tiwanaku",
+   "it": "Tiahuanaco",
+   "id": "Tiwanaku",
+   "de": "Tiwanaku",
+   "sv": "Tiwanaku",
+   "nl": "Tiwanaku",
+   "pt": "Tiwanaku",
+   "en": "Tiwanaku",
+   "ro": "Tiwanaku",
+   "cs": "Tiwanaku",
+   "az": "Tiauanako",
+   "uz": "Tiwanaku",
+   "descricao": "archaeological site in Bolivia"
+  },
+  "Q1763364": {
+   "pt": "Parque Nacional Rapa Nui",
+   "fr": "parc national de Rapa Nui",
+   "es": "Parque Nacional Rapa Nui",
+   "en": "Rapa Nui National Park",
+   "ro": "Parcul Național Rapa Nui",
+   "it": "parco nazionale di Rapa Nui",
+   "cs": "Národní park Rapa Nui",
+   "hu": "Rapa Nui Nemzeti Park",
+   "nl": "Rapa Nui National Park",
+   "de": "Nationalpark Rapa Nui",
+   "az": "Rapanui Milli Parkı",
+   "id": "Taman Nasional Rapa Nui",
+   "descricao": "Chilean national park, in Easter Island"
+  },
+  "Q1165566": {
+   "pt": "Havana Velha",
+   "fr": "La Habana Vieja",
+   "en": "Old Havana",
+   "es": "La Habana Vieja",
+   "it": "La Habana Vieja",
+   "de": "Alt-Havanna",
+   "sv": "Gamla Havanna",
+   "nl": "Oud Havana en haar vestingwerken",
+   "hu": "Torrelavega",
+   "az": "Qədim Havana",
+   "id": "Havana Lama",
+   "ha": "Tsohuwar Havana",
+   "pl": "Stare miasto w Hawanie",
+   "descricao": "World Heritage site and municipality of Havana, Cuba"
+  },
+  "Q2114279": {
+   "fr": "Vieux-Québec",
+   "en": "Old Quebec",
+   "es": "Centro histórico de Quebec",
+   "nl": "Historisch district van Oud Quebec",
+   "pl": "Vieux-Québec",
+   "de": "Altstadt von Québec",
+   "it": "Vieux-Québec",
+   "sv": "gamla stan i staden Québec",
+   "ro": "Vechiul Québec",
+   "descricao": "historic neighborhood in Quebec City, Canada, designated a UNESCO World Heritage Site"
+  },
+  "Q220289": {
+   "pl": "Park Narodowy Wielkiego Kanionu",
+   "fr": "parc national du Grand Canyon",
+   "es": "Parque nacional del Gran Cañón",
+   "it": "parco nazionale del Grand Canyon",
+   "id": "Taman Nasional Grand Canyon",
+   "de": "Grand-Canyon-Nationalpark",
+   "nl": "Nationaal Park Grand Canyon",
+   "pt": "Parque Nacional do Grand Canyon",
+   "en": "Grand Canyon National Park",
+   "cs": "Národní park Grand Canyon",
+   "az": "Böyük Kanyon Milli Parkı",
+   "hu": "Grand Canyon Nemzeti Park",
+   "pt-br": "Parque Nacional do Grand Canyon",
+   "ro": "Parcul Național Grand Canyon",
+   "descricao": "national park in Coconino and Mohave counties in Arizona, United States"
+  },
+  "Q153430": {
+   "pl": "Bryggen",
+   "fr": "Bryggen",
+   "es": "Bryggen",
+   "hu": "Bryggen",
+   "it": "Bryggen",
+   "de": "Bryggen",
+   "en": "Bryggen",
+   "sv": "Bryggen i Bergen",
+   "nl": "Bryggen",
+   "cs": "Bryggen",
+   "id": "Bryggen",
+   "pt": "Bryggen",
+   "az": "Brüqqen",
+   "ro": "Bryggen",
+   "descricao": "series of Hanseatic commercial buildings in Bergen, Norway"
+  },
+  "Q62378": {
+   "pl": "Tower of London",
+   "es": "Torre de Londres",
+   "hu": "Londoni Tower",
+   "nl": "Tower of London",
+   "sv": "Towern",
+   "pt": "Torre de Londres",
+   "az": "London qalası",
+   "fr": "tour de Londres",
+   "it": "Torre di Londra",
+   "de": "Tower of London",
+   "id": "Menara London",
+   "en": "Tower of London",
+   "ro": "Turnul Londrei",
+   "cs": "Tower",
+   "uz": "London minorasi",
+   "mul": "Tower of London",
+   "descricao": "castle in central London, United Kingdom"
+  },
+  "Q2946": {
+   "fr": "château de Versailles",
+   "es": "Palacio de Versalles",
+   "en": "Palace of Versailles",
+   "cs": "Versailles",
+   "de": "Schloss Versailles",
+   "hu": "versailles-i kastély",
+   "id": "Palace of Versailles",
+   "it": "Reggia di Versailles",
+   "nl": "Kasteel van Versailles",
+   "pl": "Pałac Wersalski",
+   "pt": "Palácio de Versalhes",
+   "pt-br": "Palácio de Versalhes",
+   "ro": "Palatul Versailles",
+   "sv": "Slottet i Versailles",
+   "az": "Versal sarayı",
+   "uz": "Versal saroyi",
+   "descricao": "palace in Versailles, France and location of the Museum of the History of France"
+  },
+  "Q180274": {
+   "pl": "Katedra w Chartres",
+   "fr": "cathédrale Notre-Dame de Chartres",
+   "es": "catedral de Chartres",
+   "hu": "Notre-Dame székesegyház",
+   "it": "cattedrale di Chartres",
+   "id": "Katedral Chartres",
+   "de": "Kathedrale von Chartres",
+   "en": "Chartres Cathedral",
+   "nl": "kathedraal van Chartres",
+   "sv": "Notre-Dame de Chartres",
+   "pt": "catedral de Chartres",
+   "ro": "Catedrala Notre-Dame din Chartres",
+   "cs": "Katedrála Notre-Dame",
+   "az": "Şartr kafedralı",
+   "descricao": "medieval Catholic cathedral in Chartres, France"
+  },
+  "Q4176": {
+   "de": "Kölner Dom",
+   "fr": "cathédrale de Cologne",
+   "en": "Cologne Cathedral",
+   "nl": "Dom van Keulen",
+   "it": "duomo di Colonia",
+   "es": "Catedral de Colonia",
+   "az": "Köln Kafedralı",
+   "cs": "Katedrála svatého Petra v Kolíně nad Rýnem",
+   "hu": "Kölni dóm",
+   "id": "Katedral Köln",
+   "pl": "Katedra w Kolonii",
+   "pt": "Catedral de Colônia",
+   "ro": "Domul din Köln",
+   "sv": "Kölnerdomen",
+   "uz": "Kyoln sobori",
+   "descricao": "Roman-Catholic cathedral in Cologne, Germany"
+  },
+  "Q151963": {
+   "pl": "Wyspa Muzeów",
+   "fr": "île aux Musées",
+   "es": "Isla de los Museos",
+   "hu": "Múzeum-sziget",
+   "it": "Isola dei musei",
+   "id": "Museumsinsel",
+   "de": "Museumsinsel",
+   "nl": "Museumsinsel",
+   "sv": "Museumsinsel",
+   "pt": "Ilha dos Museus",
+   "en": "Museum Island",
+   "cs": "Ostrov muzeí",
+   "az": "Muzeylər adası",
+   "ro": "Insula Muzeelor din Berlin",
+   "descricao": "northern part of Spree Island in the Spree river in central Berlin"
+  },
+  "Q47476": {
+   "pl": "Alhambra",
+   "es": "Alhambra",
+   "hu": "Alhambra",
+   "sv": "Alhambra",
+   "nl": "Alhambra",
+   "pt": "Alhambra",
+   "az": "Əlhambra sarayı",
+   "fr": "Alhambra",
+   "it": "Alhambra",
+   "id": "Alhambra",
+   "de": "Alhambra",
+   "en": "Alhambra",
+   "ro": "Alhambra",
+   "cs": "Alhambra",
+   "uz": "Al-humro saroyi",
+   "descricao": "palace and fortress complex in Granada, Andalusia, Spain"
+  },
+  "Q272781": {
+   "pl": "klasztor Hieronimitów",
+   "fr": "monastère des Hiéronymites",
+   "es": "Monasterio de los Jerónimos de Belém",
+   "hu": "Szent Jeromos-kolostor",
+   "it": "Monastero dos Jerónimos",
+   "de": "Mosteiro dos Jerónimos",
+   "nl": "Mosteiro dos Jerónimos",
+   "sv": "Mosteiro dos Jerónimos",
+   "pt": "Mosteiro dos Jerónimos",
+   "en": "Jerónimos Monastery",
+   "cs": "Klášter svatého Jeronýma",
+   "id": "Biara Jerónimos",
+   "az": "Jeronimuş monastrı",
+   "ha": "Masallacin Jeronimos",
+   "ro": "Mănăstirea Jerónimos",
+   "descricao": "building in Santa Maria de Belém, Lisbon District, Portugal"
+  },
+  "Q3125051": {
+   "hu": "Meteorák",
+   "es": "Meteora",
+   "it": "Meteora",
+   "en": "Meteora",
+   "cs": "Meteora",
+   "az": "Meteora",
+   "id": "Meteora",
+   "nl": "Meteora",
+   "pt": "Metéora",
+   "ro": "Meteora",
+   "pl": "Meteory",
+   "fr": "monastères des Météores",
+   "yo": "Meteora",
+   "de": "Meteora",
+   "sv": "Meteora",
+   "pt-br": "Metéora",
+   "descricao": "rock formation with cluster of Greek Orthodox monasteries"
+  },
+  "Q189849": {
+   "pl": "Park Narodowy Jezior Plitwickich",
+   "fr": "parc national des lacs de Plitvice",
+   "es": "Parque Nacional de los Lagos de Plitvice",
+   "hu": "Plitvicei-tavak",
+   "it": "parco nazionale dei laghi di Plitvice",
+   "id": "Danau Plitvice",
+   "de": "Nationalpark Plitvicer Seen",
+   "en": "Plitvice Lakes National Park",
+   "nl": "Nationaal park Plitvicemeren",
+   "sv": "Plitvicesjöarnas nationalpark",
+   "pt": "Parque Nacional dos Lagos de Plitvice",
+   "ro": "Parcul Național Lacurile Plitvice",
+   "cs": "Plitvická jezera",
+   "az": "Plitviçka Gölləri Milli Parkı",
+   "pt-br": "Parque Nacional dos Lagos de Plitvice",
+   "descricao": "national park of Croatia, a UNESCO World Heritage Site"
+  },
+  "Q7341": {
+   "de": "KZ Auschwitz",
+   "en": "Auschwitz",
+   "fr": "Auschwitz",
+   "az": "Auşvits həbs düşərgəsi",
+   "cs": "Koncentrační tábor Osvětim",
+   "es": "Campo de concentración de Auschwitz",
+   "hu": "auschwitzi koncentrációs tábor",
+   "id": "Auschwitz",
+   "it": "campo di concentramento di Auschwitz",
+   "nl": "Auschwitz",
+   "pl": "Auschwitz-Birkenau",
+   "pt": "Auschwitz",
+   "pt-br": "Auschwitz-Birkenau",
+   "ro": "Lagărul de concentrare Auschwitz",
+   "sv": "Auschwitz",
+   "sw": "Kambi ya Auschwitz",
+   "uz": "Osvensim konslageri",
+   "mul": "Auschwitz",
+   "descricao": "German network of concentration and extermination camps in occupied Poland during World War II"
+  },
+  "Q1292442": {
+   "it": "Suomenlinna",
+   "fr": "Suomenlinna",
+   "cs": "Suomenlinna",
+   "hu": "Suomenlinna erődítménye",
+   "id": "Suomenlinna",
+   "es": "Suomenlinna",
+   "nl": "Suomenlinna",
+   "pt": "Suomenlinna",
+   "ro": "Suomenlinna",
+   "pl": "Suomenlinna",
+   "sv": "Sveaborg",
+   "en": "Suomenlinna",
+   "de": "Suomenlinna",
+   "descricao": "sea fortress by Helsinki, Finland"
+  },
+  "Q5513": {
+   "en": "Lake Baikal",
+   "de": "Baikalsee",
+   "fr": "lac Baïkal",
+   "it": "lago Bajkal",
+   "az": "Baykal",
+   "cs": "Bajkal",
+   "es": "Baikal",
+   "hu": "Bajkál-tó",
+   "id": "Danau Baikal",
+   "nl": "Baikalmeer",
+   "pl": "Bajkał",
+   "pt": "Lago Baikal",
+   "pt-br": "Lago Baikal",
+   "ro": "Lacul Baikal",
+   "sv": "Bajkalsjön",
+   "sw": "Baikal",
+   "uz": "Baykal",
+   "descricao": "freshwater rift lake in southern Siberia, Russia; the greatest mountain lake in Asia and the most voluminous freshwater lake in the world"
+  },
+  "Q47611": {
+   "pl": "Efez",
+   "es": "Éfeso",
+   "hu": "Epheszosz",
+   "sw": "Efeso",
+   "nl": "Efeze",
+   "sv": "Efesos",
+   "pt": "Éfeso",
+   "az": "Efes",
+   "fr": "Éphèse",
+   "it": "Efeso",
+   "id": "Ephesos",
+   "de": "Ephesos",
+   "en": "Ephesus",
+   "ro": "Efes",
+   "cs": "Efez",
+   "uz": "Efes",
+   "pt-br": "Éfeso",
+   "descricao": "ancient Greek city in Anatolia"
+  },
+  "Q5747": {
+   "en": "Palmyra",
+   "de": "Palmyra",
+   "az": "Palmira",
+   "cs": "Palmýra",
+   "es": "Palmira",
+   "fr": "Palmyre",
+   "hu": "Palmüra",
+   "it": "Palmira",
+   "nl": "Palmyra",
+   "pl": "Palmyra",
+   "pt": "Palmira",
+   "ro": "Palmira",
+   "sv": "Palmyra",
+   "id": "Tadmur",
+   "pt-br": "Palmira",
+   "uz": "Palmira",
+   "descricao": "ancient city in Homs Governorate, Syria"
+  },
+  "Q178835": {
+   "pl": "Baalbek",
+   "fr": "Baalbek",
+   "es": "Baalbek",
+   "hu": "Baalbek",
+   "it": "Baalbek",
+   "de": "Baalbek",
+   "id": "Baalbek",
+   "nl": "Baalbek",
+   "sv": "Baalbek",
+   "pt": "Baalbek",
+   "en": "Baalbek",
+   "ro": "Baalbek",
+   "cs": "Baalbek",
+   "uz": "Baʼlabak",
+   "az": "Bəəlbək",
+   "sw": "Baalbek",
+   "descricao": "city in Baalbek-Hermel, Lebanon"
+  },
+  "Q173532": {
+   "pl": "Byblos",
+   "fr": "Byblos",
+   "es": "Biblos",
+   "hu": "Büblosz",
+   "it": "Biblo",
+   "de": "Byblos",
+   "id": "Jubail",
+   "en": "Byblos",
+   "sv": "Byblos",
+   "nl": "Byblos",
+   "pt": "Biblos",
+   "ro": "Byblos",
+   "cs": "Byblos",
+   "uz": "Jubayl",
+   "pt-br": "Biblos",
+   "az": "Cübeyl",
+   "descricao": "Mediterranean city in the Mount Lebanon Governorate, Lebanon, a main Canaanite-Phoenician city"
+  },
+  "Q129072": {
+   "pl": "Persepolis",
+   "es": "Persépolis",
+   "hu": "Perszepolisz",
+   "nl": "Persepolis",
+   "sv": "Persepolis",
+   "pt": "Persépolis",
+   "az": "Persepolis",
+   "fr": "Persépolis",
+   "it": "Persepoli",
+   "de": "Persepolis",
+   "id": "Persepolis",
+   "en": "Persepolis",
+   "ro": "Persepolis",
+   "cs": "Persepolis",
+   "pt-br": "Persépolis",
+   "uz": "Persepol",
+   "sw": "Persepolis",
+   "descricao": "ancient city in Marvdasht County, Iranian national heritage site and World heritage site"
+  },
+  "Q466614": {
+   "pl": "Hatra",
+   "fr": "Hatra",
+   "es": "Hatra",
+   "hu": "Hatra",
+   "it": "Hatra",
+   "de": "Hatra",
+   "sv": "Hatra",
+   "nl": "Hatra",
+   "pt": "Hatra",
+   "en": "Hatra",
+   "cs": "Hatra",
+   "az": "Hatra",
+   "id": "Hatra",
+   "ro": "Hatra",
+   "descricao": "ancient city in northern Iraq"
+  },
+  "Q5725": {
+   "de": "Mohenjo-Daro",
+   "az": "Mohenco-daro",
+   "cs": "Mohendžodaro",
+   "es": "Mohenjo-Daro",
+   "fr": "Mohenjo-daro",
+   "hu": "Mohendzsodáro",
+   "id": "Mohenjo-daro",
+   "it": "Mohenjo-daro",
+   "nl": "Mohenjodaro",
+   "pl": "Mohendżo-Daro",
+   "pt": "Mohenjo-daro",
+   "ro": "Mohenjo-daro",
+   "sv": "Mohenjodaro",
+   "uz": "Mohenjo-daro",
+   "en": "Mohenjo-daro",
+   "sw": "Mohenjo-Daro",
+   "descricao": "archaeological site in the province of Sindh, Pakistan"
+  },
+  "Q156093": {
+   "pl": "Taksila",
+   "fr": "Taxila",
+   "es": "Taxila",
+   "it": "Taxila",
+   "id": "Taxila",
+   "de": "Taxila",
+   "sv": "Taxila",
+   "nl": "Taxila",
+   "pt": "Taxila",
+   "en": "Taxila",
+   "cs": "Takšašíla",
+   "hu": "Takszila",
+   "uz": "Taksila",
+   "ro": "Taxila",
+   "az": "Taxila",
+   "descricao": "archaeological site of the ancient Indian subcontinent, at Taxila, Punjab, Pakistan"
+  },
+  "Q184427": {
+   "pl": "Adżanta",
+   "fr": "Ajantâ",
+   "es": "Cuevas de Ajantā",
+   "it": "grotte di Ajanta",
+   "id": "Gua Ajanta",
+   "de": "Ajanta-Höhlen",
+   "sv": "Ajantagrottorna",
+   "nl": "Ajanta",
+   "pt": "Grutas de Ajanta",
+   "en": "Ajanta Caves",
+   "ro": "Grotele Ajanta",
+   "cs": "Adžanta",
+   "hu": "Adzsantai barlangtemplomok",
+   "uz": "Ajanta",
+   "descricao": "2nd century BCE to 1st century CE Buddhist cave monuments located in Maharashtra, India"
+  },
+  "Q272153": {
+   "pl": "Sigirija",
+   "fr": "Sigirîya",
+   "es": "Sigiriya",
+   "it": "Sigiriya",
+   "id": "Sigiriya",
+   "de": "Sigiriya",
+   "nl": "Sigiriya",
+   "sv": "Sigiriya",
+   "pt": "Cidade Antiga de Sigiriya",
+   "en": "Sigiriya",
+   "ro": "Sigiriya",
+   "cs": "Sigiriya",
+   "hu": "Szigirija",
+   "sw": "Sigiriya",
+   "descricao": "ancient rock fortress near Dambulla, Sri Lanka."
+  },
+  "Q29317": {
+   "pl": "Pagan",
+   "fr": "Bagan",
+   "es": "Bagan",
+   "it": "Bagan",
+   "id": "Bagan",
+   "de": "Bagan",
+   "en": "Bagan",
+   "nl": "Pagan",
+   "sv": "Pagan",
+   "pt": "Pagã",
+   "az": "Baqan",
+   "hu": "Bagan",
+   "cs": "Pagan",
+   "pt-br": "Pagã",
+   "sw": "Bagan",
+   "descricao": "ancient city in Myanmar"
+  },
+  "Q1025100": {
+   "en": "Ayutthaya Historical Park",
+   "de": "Geschichtspark Ayutthaya",
+   "nl": "Historisch Park Ayutthaya",
+   "pt": "Cidade Histórica de Ayutthaya",
+   "fr": "Parc historique d'Ayutthaya",
+   "it": "parco storico di Ayutthaya",
+   "cs": "Historický park Ajutthaja",
+   "es": "Parque histórico de Ayutthaya",
+   "pl": "Park historyczny Ajutthaja",
+   "id": "Taman Bersejarah Ayutthaya",
+   "descricao": "historical park in Thailand"
+  },
+  "Q190165": {
+   "pl": "Louangphrabang",
+   "fr": "Luang Prabang",
+   "es": "Lūang Phabāng",
+   "hu": "Luangprabang",
+   "it": "Luang Prabang",
+   "de": "Luang Prabang",
+   "id": "Luang Prabang",
+   "sv": "Louang Prabang",
+   "nl": "Luang Prabang",
+   "pt": "Luang Prabang",
+   "en": "Luang Prabang",
+   "cs": "Luang Prabang",
+   "uz": "Luangprabang",
+   "ro": "Luang Prabang",
+   "az": "Luanqpxabanq",
+   "ha": "Luang Prabang",
+   "descricao": "The municipality is located in north-central Laos"
+  },
+  "Q190128": {
+   "pl": "Hạ Long",
+   "fr": "baie d'Along",
+   "es": "bahía de Ha-Long",
+   "hu": "Ha Long-öböl",
+   "it": "baia di Ha Long",
+   "id": "Teluk Ha Long",
+   "de": "Vịnh Hạ Long",
+   "nl": "Hạ Longbaai",
+   "sv": "Ha Long-bukten",
+   "pt": "Baía de Ha Long",
+   "en": "Hạ Long Bay",
+   "cs": "Ha Long",
+   "az": "Halonq buxtası",
+   "ro": "Golful Ha Long",
+   "descricao": "UNESCO World Heritage Site in Vietnam"
+  },
+  "Q42798": {
+   "pl": "Borobudur",
+   "es": "Borobudur",
+   "hu": "Borobudur",
+   "nl": "Borobudur",
+   "sv": "Borobudur",
+   "pt": "Borobudur",
+   "fr": "Borobudur",
+   "it": "Borobudur",
+   "de": "Borobudur",
+   "id": "Candi Borobudur",
+   "en": "Borobudur",
+   "ro": "Borobudur",
+   "cs": "Borobudur",
+   "pt-br": "Borobudur",
+   "uz": "Borobudur",
+   "az": "Borubudur",
+   "descricao": "Buddhist temple in Java, Indonesia"
+  },
+  "Q47721": {
+   "pl": "Prambanan",
+   "fr": "temple de Prambanan",
+   "es": "Prambanan",
+   "hu": "Prambanani templomegyüttes",
+   "it": "Prambanan",
+   "de": "Prambanan",
+   "id": "Candi Prambanan",
+   "sv": "Prambanan",
+   "nl": "Prambanan",
+   "pt": "Conjunto de Prambanan",
+   "en": "Prambanan",
+   "cs": "Prambanan",
+   "az": "Prambanan",
+   "uz": "Prambanan",
+   "ro": "Prambanan",
+   "descricao": "Hindu temple in Yogyakarta and Central Java, Indonesia"
+  },
+  "Q43286": {
+   "pl": "Jaskinie Mogao",
+   "fr": "grottes de Mogao",
+   "es": "Cuevas de Mogao",
+   "it": "grotte di Mogao",
+   "de": "Mogao-Grotten",
+   "id": "Gua Mogao",
+   "nl": "Mogao-grotten",
+   "sv": "Mogaogrottorna",
+   "pt": "Grutas de Mogao",
+   "en": "Mogao Caves",
+   "ro": "Grotele Mogao",
+   "cs": "Mo-kao",
+   "uz": "Ming uy",
+   "hu": "Mokao-barlangok",
+   "az": "Moqao mağaraları",
+   "ha": "Kogon Mogao",
+   "descricao": "caves in Dunhuang City, Gansu, China"
+  },
+  "Q188754": {
+   "pl": "Zamek Himeji",
+   "fr": "château de Himeji",
+   "es": "Castillo Himeji",
+   "hu": "Himedzsi várkastély",
+   "it": "castello di Himeji",
+   "de": "Himeji-jō",
+   "id": "Istana Himeji",
+   "en": "Himeji Castle",
+   "sv": "Himeji slott",
+   "nl": "Kasteel Himeji",
+   "pt": "Castelo de Himeji",
+   "cs": "Himedži",
+   "az": "Himeci qəsri",
+   "ro": "Castelul Himeji",
+   "uz": "Himeji qalʼasi",
+   "mul": "Himeji Castle",
+   "descricao": "Japanese castle complex"
+  },
+  "Q191763": {
+   "pl": "Itsukushima Jinja",
+   "fr": "sanctuaire d'Itsukushima",
+   "es": "Santuario Itsukushima",
+   "hu": "Icukusimai szentély",
+   "it": "santuario di Itsukushima",
+   "de": "Itsukushima-Schrein",
+   "id": "Kuil Itsukushima",
+   "nl": "Itsukushima-schrijn",
+   "sv": "Itsukushima",
+   "pt": "Santuário de Itsukushima",
+   "en": "Itsukushima Shrine",
+   "cs": "Svatyně Icukušima",
+   "az": "İtsukuşima məbədi",
+   "uz": "Itsukushima ibodatxonasi",
+   "ro": "Sanctuarul șintoist Itsukushima",
+   "descricao": "Shinto shrine in Hiroshima Prefecture, Japan"
+  },
+  "Q482423": {
+   "pt": "Fortaleza de Hwasong",
+   "fr": "forteresse de Hwaseong",
+   "en": "Hwaseong Fortress",
+   "es": "Fortaleza de Hwasong",
+   "it": "Fortezza di Hwaseong",
+   "id": "Benteng Hwaseong",
+   "cs": "Hwasong",
+   "sv": "Hwasong",
+   "nl": "Hwaseong-vesting",
+   "de": "Festung Hwaseong",
+   "hu": "Hvaszong erődítmény",
+   "ro": "Fortăreața Hwaseong",
+   "descricao": "fortress in Suwon, South Korea"
+  },
+  "Q7343": {
+   "en": "Great Barrier Reef",
+   "fr": "grande barrière de corail",
+   "it": "Grande barriera corallina",
+   "de": "Great Barrier Reef",
+   "az": "Böyük Sədd rifi",
+   "cs": "Velký bariérový útes",
+   "es": "Gran barrera de coral",
+   "hu": "Nagy-korallzátony",
+   "id": "Karang Penghalang Besar",
+   "nl": "Groot Barrièrerif",
+   "pl": "Wielka Rafa Koralowa",
+   "pt": "Grande Barreira de Coral",
+   "pt-br": "Grande Barreira de Coral",
+   "ro": "Marea Barieră de Corali",
+   "sv": "Stora barriärrevet",
+   "sw": "Great Barrier Reef",
+   "uz": "Katta toʻsiq rifi",
+   "descricao": "over 2300 km long coral reef off Australia's northeast coast, UNESCO World Heritage Site"
+  },
+  "Q202845": {
+   "de": "Tongariro-Nationalpark",
+   "en": "Tongariro National Park",
+   "es": "Parque Nacional de Tongariro",
+   "fr": "parc national de Tongariro",
+   "it": "Parco nazionale del Tongariro",
+   "nl": "Nationaal park Tongariro",
+   "pl": "Park Narodowy Tongariro",
+   "pt": "Parque Nacional de Tongariro",
+   "ro": "Parcul Național Tongariro",
+   "sv": "Tongariro nationalpark",
+   "cs": "Národní park Tongariro",
+   "hu": "Tongariro Nemzeti Park",
+   "descricao": "national park in New Zealand"
+  },
+  "Q134140": {
+   "pl": "Abu Simbel",
+   "es": "Abu Simbel",
+   "sv": "Templen i Abu Simbel",
+   "nl": "Aboe Simbel tempel",
+   "pt": "Abu Simbel",
+   "az": "Əbu Simbəl",
+   "it": "Abu Simbel",
+   "id": "Abu Simbel",
+   "en": "Abu Simbel",
+   "ro": "Abu Simbel",
+   "cs": "Abú Simbel",
+   "fr": "temples d'Abou Simbel",
+   "de": "Tempel von Abu Simbel",
+   "hu": "Abu Szimbel-i templomok",
+   "uz": "Abu simbal",
+   "sw": "Mahekalu ya Abu Simbel",
+   "ha": "Abu Simbel",
+   "descricao": "UNESCO World Heritage Site in southern Egypt"
+  },
+  "Q191504": {
+   "pl": "Leptis Magna",
+   "fr": "Leptis Magna",
+   "es": "Leptis Magna",
+   "hu": "Leptis Magna",
+   "it": "Leptis Magna",
+   "sw": "Leptis Magna",
+   "de": "Leptis Magna",
+   "id": "Leptis Magna",
+   "nl": "Leptis Magna",
+   "sv": "Leptis Magna",
+   "pt": "Léptis Magna",
+   "en": "Leptis Magna",
+   "ro": "Leptis Magna",
+   "cs": "Leptis Magna",
+   "az": "Leptis-Maqna",
+   "descricao": "ancient city in modern Libya"
+  },
+  "Q459629": {
+   "pl": "Timgad",
+   "fr": "Timgad",
+   "es": "Timgad",
+   "hu": "Tímgád",
+   "it": "Timgad",
+   "de": "Timgad",
+   "sv": "Timgad",
+   "nl": "Timgad",
+   "pt": "Timgad",
+   "en": "Timgad",
+   "pt-br": "Timgad",
+   "az": "Timqad",
+   "sw": "Timgad",
+   "id": "Timgad",
+   "ha": "Timgad",
+   "descricao": "Roman ruins in Algeria"
+  },
+  "Q309436": {
+   "pl": "Ajt Bin Haddu",
+   "fr": "Ksar Aït-ben-Haddou",
+   "es": "Ksar de Ait Ben Hadu",
+   "it": "Ait-Ben-Haddou",
+   "de": "Ksar Aït-Ben-Haddou",
+   "nl": "AitBenHaddou",
+   "sv": "Ksar Aït Benhaddou",
+   "pt": "Aït-Ben-Haddou",
+   "en": "Aït Benhaddou",
+   "hu": "Aït Benhaddou",
+   "id": "Aït Benhaddou",
+   "cs": "Ait Ben Haddou",
+   "ro": "Aït-ben-Haddou",
+   "sw": "Ait Benhaddou",
+   "az": "Ayt-Ben-Xaddu",
+   "ha": "Aït Benhaddou",
+   "descricao": "Historical village in southeastern Morocco"
+  },
+  "Q391215": {
+   "pl": "Volubilis",
+   "fr": "Oualili",
+   "es": "Volubilis",
+   "it": "Volubilis",
+   "de": "Volubilis",
+   "nl": "Volubilis",
+   "sv": "Volubilis",
+   "pt": "Volubilis",
+   "en": "Volubilis",
+   "ro": "Volubilis",
+   "hu": "Volubilis",
+   "id": "Volubilis",
+   "cs": "Volubilis",
+   "az": "Volyubilis",
+   "mul": "Oualili",
+   "descricao": "archaeological site in Morocco"
+  },
+  "Q9427": {
+   "en": "Timbuktu",
+   "fr": "Tombouctou",
+   "de": "Timbuktu",
+   "cs": "Timbuktu",
+   "es": "Tombuctú",
+   "hu": "Timbuktu",
+   "id": "Timbuktu",
+   "it": "Timbuctù",
+   "nl": "Timboektoe",
+   "pl": "Timbuktu",
+   "pt": "Tombuctu",
+   "pt-br": "Tombuctu",
+   "ro": "Tombouctou",
+   "sv": "Timbuktu",
+   "sw": "Timbuktu",
+   "yo": "Timbuktu",
+   "uz": "Tombuktu",
+   "az": "Timbuktu",
+   "ha": "Timbuktu",
+   "descricao": "city in Mali"
+  },
+  "Q5832": {
+   "en": "Axum",
+   "de": "Aksum",
+   "fr": "Aksoum",
+   "cs": "Aksúm",
+   "es": "Aksum",
+   "hu": "Akszúm",
+   "id": "Aksum",
+   "it": "Axum",
+   "nl": "Aksum",
+   "pl": "Aksum",
+   "pt": "Aksum",
+   "pt-br": "Aksum",
+   "ro": "Axum",
+   "sv": "Aksum",
+   "sw": "Axum",
+   "az": "Aksum",
+   "ha": "Axum",
+   "descricao": "town in Tigray Region, Ethiopia"
+  },
+  "Q272799": {
+   "pl": "Lamu",
+   "fr": "Lamu",
+   "es": "Lamu",
+   "it": "Lamu",
+   "sw": "Lamu",
+   "id": "Lamu",
+   "de": "Lamu",
+   "sv": "Lamu",
+   "nl": "Lamu",
+   "pt": "Lamu",
+   "en": "Lamu",
+   "ro": "Lamu",
+   "hu": "Lamu",
+   "az": "Lamu",
+   "ha": "Lamu",
+   "descricao": "town on Lamu Island, Kenya"
+  },
+  "Q192493": {
+   "pl": "Robbeneiland",
+   "fr": "Robben Island",
+   "es": "Isla Robben",
+   "yo": "Erékùṣù Robben",
+   "hu": "Robben-sziget",
+   "it": "Robben Island",
+   "sw": "Robben Island",
+   "de": "Robben Island",
+   "en": "Robben Island",
+   "sv": "Robben Island",
+   "nl": "Robbeneiland",
+   "pt": "Ilha Robben",
+   "cs": "Robben Island",
+   "pt-br": "Ilha Robben",
+   "id": "Pulau Robben",
+   "ro": "Insula Robben",
+   "descricao": "island in Table Bay, South Africa"
+  },
+  "Q244347": {
+   "pl": "Gorée",
+   "fr": "île de Gorée",
+   "es": "Isla de Gorea",
+   "it": "Gorée",
+   "sw": "Gorée",
+   "de": "Gorée",
+   "id": "Goree",
+   "nl": "Gorée",
+   "sv": "Gorée",
+   "pt": "Goreia",
+   "en": "Gorée",
+   "cs": "Gorée",
+   "pt-br": "Goreia",
+   "az": "Qore adası",
+   "ha": "Gorée",
+   "hu": "Gorée-sziget",
+   "descricao": "one of the 19 communes d'arrondissement (i.e. districts) of the city of Dakar, Senegal; World Heritage Site"
+  },
+  "Q500397": {
+   "pt": "Parque Nacional Impenetrável de Bwindi",
+   "pl": "Park Narodowy Nieprzeniknionego Lasu Bwindi",
+   "fr": "forêt impénétrable de Bwindi",
+   "es": "Parque nacional de la Selva Impenetrable de Bwindi",
+   "en": "Bwindi Impenetrable National Park",
+   "hu": "Bwindi Nemzeti Park",
+   "it": "Parco nazionale impenetrabile di Bwindi",
+   "de": "Bwindi Nationalpark",
+   "sv": "Bwindis ogenomträngliga nationalpark",
+   "nl": "Bwindi Impenetrable National Park",
+   "az": "Bvindi keçilməz Milli Parkı",
+   "sw": "Hifadhi ya Taifa ya Bwindi",
+   "descricao": "national park in Uganda"
+  },
+  "Q650872": {
+   "pl": "Delta Okawango",
+   "fr": "delta de l'Okavango",
+   "es": "Delta del Okavango",
+   "hu": "Okavango-delta",
+   "it": "Delta dell'Okavango",
+   "de": "Okavangodelta",
+   "nl": "Okavangodelta",
+   "sv": "Okavangodeltat",
+   "en": "Okavango Delta",
+   "ro": "Delta Okavango",
+   "az": "Okavanqo deltası",
+   "cs": "delta Okavanga",
+   "pt": "Delta do Cubango",
+   "id": "Delta Okavango",
+   "ha": "Okavango Delta",
+   "descricao": "river delta in Botswana"
+  },
+  "Q272768": {
+   "pl": "Aldabra",
+   "fr": "Aldabra",
+   "es": "Aldabra",
+   "it": "Aldabra",
+   "de": "Aldabra",
+   "nl": "Aldabra",
+   "sv": "Aldabra",
+   "pt": "Aldabra",
+   "en": "Aldabra",
+   "ro": "Atolul Aldabra",
+   "cs": "Aldabra",
+   "id": "Aldabra",
+   "az": "Aldabra",
+   "uz": "Aldabra",
+   "ha": "Aldabra",
+   "descricao": "atoll"
+  },
+  "Q207945": {
+   "pl": "Rylski Monastyr",
+   "fr": "monastère de Rila",
+   "es": "Monasterio de Rila",
+   "hu": "rilai kolostor",
+   "it": "Monastero di Rila",
+   "de": "Kloster Rila",
+   "sv": "Rilaklostret",
+   "nl": "Rilaklooster",
+   "pt": "Mosteiro de Rila",
+   "en": "Rila Monastery",
+   "ro": "Mănăstirea Rila",
+   "cs": "Rilský klášter",
+   "id": "Biara Rila",
+   "descricao": "Eastern Orthodox monastery in Bulgaria"
+  },
+  "Q107370": {
+   "pl": "Þingvellir",
+   "fr": "Þingvellir",
+   "es": "Þingvellir",
+   "hu": "Þingvellir Nemzeti Park",
+   "it": "parco nazionale Þingvellir",
+   "id": "Taman Nasional Thingvellir",
+   "de": "Þingvellir",
+   "nl": "Þingvellir",
+   "sv": "Þingvellir nationalpark",
+   "pt": "Þingvellir",
+   "en": "Thingvellir National Park",
+   "cs": "Þingvellir",
+   "az": "Sinqvellir Milli Parkı",
+   "descricao": "national park in Iceland"
+  },
+  "Q207193": {
+   "fr": "Skellig Michael",
+   "es": "Skellig Michael",
+   "hu": "Skellig Michael",
+   "it": "Skellig Michael",
+   "de": "Skellig Michael",
+   "sv": "Skellig Michael",
+   "pt": "Skellig Michael",
+   "en": "Skellig Michael",
+   "cs": "Skellig Michael",
+   "nl": "Skellig Michael",
+   "pl": "Skellig Michael",
+   "ro": "Skellig Michael",
+   "id": "Skellig Michael",
+   "descricao": "UNESCO heritage island off coast of Kerry, Ireland"
+  }
+ },
+ "conferidos": {
+  "consultadoEm": "2026-12-22",
+  "nota": "País (P17) e Patrimônio Mundial (P1435 = Q9259 ou P757) de cada ponto e sítio acrescentado.",
+  "itens": {
+   "Q82425": {
+    "nome": "Portão de Brandemburgo",
+    "pais": [
+     "Q183",
+     "Q16957",
+     "Q1206012",
+     "Q27306"
+    ],
+    "patrimonio": false
+   },
+   "Q4152": {
+    "nome": "Castelo de Neuschwanstein",
+    "pais": [
+     "Q183"
+    ],
+    "patrimonio": true
+   },
+   "Q12506": {
+    "nome": "Santa Sofia (Istambul)",
+    "pais": [
+     "Q43"
+    ],
+    "patrimonio": true
+   },
+   "Q12495": {
+    "nome": "Burj Khalifa",
+    "pais": [
+     "Q878"
+    ],
+    "patrimonio": false
+   },
+   "Q39231": {
+    "nome": "Monte Fuji",
+    "pais": [
+     "Q17"
+    ],
+    "patrimonio": true
+   },
+   "Q80290": {
+    "nome": "Cidade Proibida",
+    "pais": [
+     "Q148"
+    ],
+    "patrimonio": true
+   },
+   "Q47672": {
+    "nome": "Exército de Terracota",
+    "pais": [
+     "Q148"
+    ],
+    "patrimonio": false
+   },
+   "Q20350": {
+    "nome": "Moais",
+    "pais": [
+     "Q298"
+    ],
+    "patrimonio": false
+   },
+   "Q44440": {
+    "nome": "Ponte Golden Gate",
+    "pais": [
+     "Q30"
+    ],
+    "patrimonio": false
+   },
+   "Q83125": {
+    "nome": "Tower Bridge",
+    "pais": [
+     "Q145"
+    ],
+    "patrimonio": false
+   },
+   "Q19675": {
+    "nome": "Museu do Louvre",
+    "pais": [
+     "Q142"
+    ],
+    "patrimonio": false
+   },
+   "Q20892": {
+    "nome": "Monte Saint-Michel",
+    "pais": [
+     "Q142"
+    ],
+    "patrimonio": false
+   },
+   "Q215003": {
+    "nome": "Torre de Belém",
+    "pais": [
+     "Q45"
+    ],
+    "patrimonio": true
+   },
+   "Q180901": {
+    "nome": "Atomium",
+    "pais": [
+     "Q31"
+    ],
+    "patrimonio": false
+   },
+   "Q193369": {
+    "nome": "Castelo de Praga",
+    "pais": [
+     "Q213"
+    ],
+    "patrimonio": false
+   },
+   "Q185382": {
+    "nome": "Fontana di Trevi",
+    "pais": [
+     "Q38"
+    ],
+    "patrimonio": false
+   },
+   "Q129846": {
+    "nome": "Catedral de São Basílio",
+    "pais": [
+     "Q159",
+     "Q34266",
+     "Q15180",
+     "Q186096"
+    ],
+    "patrimonio": false
+   },
+   "Q131330": {
+    "nome": "Palácio de Schönbrunn",
+    "pais": [
+     "Q40"
+    ],
+    "patrimonio": false
+   },
+   "Q83063": {
+    "nome": "Torres Petronas",
+    "pais": [
+     "Q833"
+    ],
+    "patrimonio": false
+   },
+   "Q548679": {
+    "nome": "Marina Bay Sands",
+    "pais": [
+     "Q334"
+    ],
+    "patrimonio": false
+   },
+   "Q208760": {
+    "nome": "Merlion",
+    "pais": [
+     "Q334"
+    ],
+    "patrimonio": false
+   },
+   "Q464535": {
+    "nome": "Pagode Shwedagon",
+    "pais": [
+     "Q836"
+    ],
+    "patrimonio": false
+   },
+   "Q724970": {
+    "nome": "Wat Arun",
+    "pais": [
+     "Q869"
+    ],
+    "patrimonio": false
+   },
+   "Q213360": {
+    "nome": "Montanha da Mesa",
+    "pais": [
+     "Q258"
+    ],
+    "patrimonio": false
+   },
+   "Q41346": {
+    "nome": "Mesquita Hassan II",
+    "pais": [
+     "Q1028"
+    ],
+    "patrimonio": false
+   },
+   "Q831389": {
+    "nome": "Obelisco de Buenos Aires",
+    "pais": [
+     "Q414"
+    ],
+    "patrimonio": false
+   },
+   "Q76122": {
+    "nome": "Salar de Uyuni",
+    "pais": [
+     "Q750"
+    ],
+    "patrimonio": false
+   },
+   "Q210722": {
+    "nome": "Pão de Açúcar",
+    "pais": [
+     "Q155"
+    ],
+    "patrimonio": false
+   },
+   "Q181172": {
+    "nome": "Tikal",
+    "pais": [
+     "Q774"
+    ],
+    "patrimonio": false
+   },
+   "Q1373583": {
+    "nome": "Registan",
+    "pais": [
+     "Q265"
+    ],
+    "patrimonio": false
+   },
+   "Q239477": {
+    "nome": "Falésias de Moher",
+    "pais": [
+     "Q27"
+    ],
+    "patrimonio": false
+   },
+   "Q33910": {
+    "nome": "Uluru",
+    "pais": [
+     "Q408"
+    ],
+    "patrimonio": false
+   },
+   "Q187197": {
+    "nome": "Milford Sound",
+    "pais": [
+     "Q664"
+    ],
+    "patrimonio": false
+   },
+   "Q390275": {
+    "nome": "Castelo de Bran",
+    "pais": [
+     "Q218"
+    ],
+    "patrimonio": false
+   },
+   "Q190804": {
+    "nome": "Rijksmuseum",
+    "pais": [
+     "Q55"
+    ],
+    "patrimonio": false
+   },
+   "Q271466": {
+    "nome": "Hallgrímskirkja",
+    "pais": [
+     "Q189"
+    ],
+    "patrimonio": false
+   },
+   "Q11819": {
+    "nome": "Parlamento de Budapeste",
+    "pais": [
+     "Q28"
+    ],
+    "patrimonio": false
+   },
+   "Q188528": {
+    "nome": "Stari Most (Mostar)",
+    "pais": [
+     "Q225"
+    ],
+    "patrimonio": false
+   },
+   "Q207590": {
+    "nome": "Igrejas de Lalibela",
+    "pais": [
+     "Q115"
+    ],
+    "patrimonio": false
+   },
+   "Q742315": {
+    "nome": "Parque Nacional do Iguaçu",
+    "pais": [
+     "Q155"
+    ],
+    "patrimonio": true
+   },
+   "Q214827": {
+    "nome": "Copán",
+    "pais": [
+     "Q783"
+    ],
+    "patrimonio": true
+   },
+   "Q181427": {
+    "nome": "Palenque",
+    "pais": [
+     "Q96"
+    ],
+    "patrimonio": true
+   },
+   "Q277540": {
+    "nome": "Chan Chan",
+    "pais": [
+     "Q419"
+    ],
+    "patrimonio": true
+   },
+   "Q61750": {
+    "nome": "Tiwanaku",
+    "pais": [
+     "Q750"
+    ],
+    "patrimonio": true
+   },
+   "Q1763364": {
+    "nome": "Parque Nacional Rapa Nui",
+    "pais": [
+     "Q298"
+    ],
+    "patrimonio": true
+   },
+   "Q1165566": {
+    "nome": "Havana Velha",
+    "pais": [
+     "Q241"
+    ],
+    "patrimonio": true
+   },
+   "Q2114279": {
+    "nome": "Cidade velha de Quebec",
+    "pais": [
+     "Q16"
+    ],
+    "patrimonio": true
+   },
+   "Q220289": {
+    "nome": "Parque Nacional do Grand Canyon",
+    "pais": [
+     "Q30"
+    ],
+    "patrimonio": true
+   },
+   "Q153430": {
+    "nome": "Bryggen",
+    "pais": [
+     "Q20"
+    ],
+    "patrimonio": true
+   },
+   "Q62378": {
+    "nome": "Torre de Londres",
+    "pais": [
+     "Q145"
+    ],
+    "patrimonio": true
+   },
+   "Q2946": {
+    "nome": "Palácio de Versalhes",
+    "pais": [
+     "Q142"
+    ],
+    "patrimonio": true
+   },
+   "Q180274": {
+    "nome": "Catedral de Chartres",
+    "pais": [
+     "Q142"
+    ],
+    "patrimonio": true
+   },
+   "Q4176": {
+    "nome": "Catedral de Colônia",
+    "pais": [
+     "Q183"
+    ],
+    "patrimonio": true
+   },
+   "Q151963": {
+    "nome": "Ilha dos Museus",
+    "pais": [
+     "Q183"
+    ],
+    "patrimonio": true
+   },
+   "Q47476": {
+    "nome": "Alhambra",
+    "pais": [
+     "Q29"
+    ],
+    "patrimonio": true
+   },
+   "Q272781": {
+    "nome": "Mosteiro dos Jerônimos",
+    "pais": [
+     "Q45"
+    ],
+    "patrimonio": true
+   },
+   "Q3125051": {
+    "nome": "Meteora",
+    "pais": [
+     "Q41"
+    ],
+    "patrimonio": true
+   },
+   "Q189849": {
+    "nome": "Parque Nacional dos Lagos de Plitvice",
+    "pais": [
+     "Q224"
+    ],
+    "patrimonio": true
+   },
+   "Q7341": {
+    "nome": "Auschwitz-Birkenau",
+    "pais": [
+     "Q36"
+    ],
+    "patrimonio": true
+   },
+   "Q1292442": {
+    "nome": "Suomenlinna",
+    "pais": [
+     "Q33"
+    ],
+    "patrimonio": true
+   },
+   "Q5513": {
+    "nome": "Lago Baikal",
+    "pais": [
+     "Q159"
+    ],
+    "patrimonio": true
+   },
+   "Q47611": {
+    "nome": "Éfeso",
+    "pais": [
+     "Q43"
+    ],
+    "patrimonio": true
+   },
+   "Q5747": {
+    "nome": "Palmira",
+    "pais": [
+     "Q858"
+    ],
+    "patrimonio": true
+   },
+   "Q178835": {
+    "nome": "Baalbek",
+    "pais": [
+     "Q822"
+    ],
+    "patrimonio": true
+   },
+   "Q173532": {
+    "nome": "Biblos",
+    "pais": [
+     "Q822",
+     "Q41642"
+    ],
+    "patrimonio": true
+   },
+   "Q129072": {
+    "nome": "Persépolis",
+    "pais": [
+     "Q794"
+    ],
+    "patrimonio": true
+   },
+   "Q466614": {
+    "nome": "Hatra",
+    "pais": [
+     "Q796"
+    ],
+    "patrimonio": true
+   },
+   "Q5725": {
+    "nome": "Mohenjo-daro",
+    "pais": [
+     "Q843"
+    ],
+    "patrimonio": true
+   },
+   "Q156093": {
+    "nome": "Taxila",
+    "pais": [
+     "Q843"
+    ],
+    "patrimonio": true
+   },
+   "Q184427": {
+    "nome": "Cavernas de Ajanta",
+    "pais": [
+     "Q668"
+    ],
+    "patrimonio": true
+   },
+   "Q272153": {
+    "nome": "Sigiriya",
+    "pais": [
+     "Q854"
+    ],
+    "patrimonio": true
+   },
+   "Q29317": {
+    "nome": "Bagan",
+    "pais": [
+     "Q836"
+    ],
+    "patrimonio": true
+   },
+   "Q1025100": {
+    "nome": "Ayutthaya",
+    "pais": [
+     "Q869"
+    ],
+    "patrimonio": true
+   },
+   "Q190165": {
+    "nome": "Luang Prabang",
+    "pais": [
+     "Q819"
+    ],
+    "patrimonio": true
+   },
+   "Q190128": {
+    "nome": "Baía de Ha Long",
+    "pais": [
+     "Q881"
+    ],
+    "patrimonio": true
+   },
+   "Q42798": {
+    "nome": "Borobudur",
+    "pais": [
+     "Q252"
+    ],
+    "patrimonio": true
+   },
+   "Q47721": {
+    "nome": "Prambanan",
+    "pais": [
+     "Q252"
+    ],
+    "patrimonio": true
+   },
+   "Q43286": {
+    "nome": "Cavernas de Mogao",
+    "pais": [
+     "Q148"
+    ],
+    "patrimonio": true
+   },
+   "Q188754": {
+    "nome": "Castelo de Himeji",
+    "pais": [
+     "Q17"
+    ],
+    "patrimonio": true
+   },
+   "Q191763": {
+    "nome": "Santuário de Itsukushima",
+    "pais": [
+     "Q17"
+    ],
+    "patrimonio": true
+   },
+   "Q482423": {
+    "nome": "Fortaleza de Hwaseong",
+    "pais": [
+     "Q884"
+    ],
+    "patrimonio": true
+   },
+   "Q7343": {
+    "nome": "Grande Barreira de Coral",
+    "pais": [
+     "Q408"
+    ],
+    "patrimonio": true
+   },
+   "Q202845": {
+    "nome": "Parque Nacional de Tongariro",
+    "pais": [
+     "Q664"
+    ],
+    "patrimonio": true
+   },
+   "Q134140": {
+    "nome": "Abu Simbel",
+    "pais": [
+     "Q79"
+    ],
+    "patrimonio": true
+   },
+   "Q191504": {
+    "nome": "Léptis Magna",
+    "pais": [
+     "Q1016",
+     "Q1747689"
+    ],
+    "patrimonio": true
+   },
+   "Q459629": {
+    "nome": "Timgad",
+    "pais": [
+     "Q262"
+    ],
+    "patrimonio": true
+   },
+   "Q309436": {
+    "nome": "Aït Ben Haddou",
+    "pais": [
+     "Q1028"
+    ],
+    "patrimonio": true
+   },
+   "Q391215": {
+    "nome": "Volubilis",
+    "pais": [
+     "Q1028"
+    ],
+    "patrimonio": true
+   },
+   "Q9427": {
+    "nome": "Timbuktu",
+    "pais": [
+     "Q912"
+    ],
+    "patrimonio": true
+   },
+   "Q5832": {
+    "nome": "Aksum",
+    "pais": [
+     "Q115"
+    ],
+    "patrimonio": true
+   },
+   "Q272799": {
+    "nome": "Cidade velha de Lamu",
+    "pais": [
+     "Q114"
+    ],
+    "patrimonio": true
+   },
+   "Q192493": {
+    "nome": "Ilha Robben",
+    "pais": [
+     "Q258"
+    ],
+    "patrimonio": true
+   },
+   "Q244347": {
+    "nome": "Ilha de Goreia",
+    "pais": [
+     "Q1041"
+    ],
+    "patrimonio": true
+   },
+   "Q500397": {
+    "nome": "Floresta Impenetrável de Bwindi",
+    "pais": [
+     "Q1036"
+    ],
+    "patrimonio": true
+   },
+   "Q650872": {
+    "nome": "Delta do Okavango",
+    "pais": [
+     "Q963"
+    ],
+    "patrimonio": true
+   },
+   "Q272768": {
+    "nome": "Atol de Aldabra",
+    "pais": [
+     "Q1042"
+    ],
+    "patrimonio": true
+   },
+   "Q207945": {
+    "nome": "Mosteiro de Rila",
+    "pais": [
+     "Q219"
+    ],
+    "patrimonio": true
+   },
+   "Q107370": {
+    "nome": "Parque Nacional de Thingvellir",
+    "pais": [
+     "Q189"
+    ],
+    "patrimonio": true
+   },
+   "Q207193": {
+    "nome": "Skellig Michael",
+    "pais": [
+     "Q27"
+    ],
+    "patrimonio": true
+   }
   }
  }
 }
