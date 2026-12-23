@@ -158,9 +158,9 @@ describe('telas', { timeout: 30_000 }, () => {
     expect(botao('Compartilhar')).toBeUndefined()
   })
 
-  it('ordem por população: joga até o fim sem repetir país', async () => {
+  it.each(['Ordem por população', 'Ordem por área'])('%s: joga até o fim sem repetir país', async (quiz) => {
     await ativarComplexo()
-    for (const t of ['Modo treino', 'Mais quizzes', 'Ordem por população']) await tocar(t)
+    for (const t of ['Modo treino', 'Mais quizzes', quiz]) await tocar(t)
     const vistos: string[] = []
     for (let r = 0; r < 10; r++) {
       const opcoes = () => [...tela.querySelectorAll<HTMLButtonElement>('.perg-opcoes button')]

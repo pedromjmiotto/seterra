@@ -1745,3 +1745,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/game/salvar.ts`, `src/game/salvar.test.ts`, `src/game/diario.ts`, `src/game/estatisticas.ts` e `src/game/leitner.ts`.
 - **Verificação:** antes, 35 de 594 aberturas com dados estragados caíam. Depois da correção, repeti 108 aberturas com esses três registros, e nenhuma caiu. Um teste novo confere o leitor. Todas as etapas do `npm run check` passaram (375 testes).
 - **Commit:** "Progresso estragado não impede o app de abrir".
+
+### Rodada 198 — Quiz novo "Ordem por área"
+- **O que mudou:** "Mais quizzes" ganhou "Ordem por área": toque em quatro países, do maior para o menor. São 10 grupos por partida, sem repetir país. Em indonésio, a instrução de "Ordem por população" dizia "mais densamente povoado" e agora diz "mais populoso".
+- **Por quê:** o projeto já guardava as áreas e já tinha a tela de ordenar, então o quiz novo usa os dois.
+- **Cuidado com os dados:** dois países do mesmo grupo têm pelo menos 15% de diferença de área. Saara Ocidental, Marrocos e Chipre ficam de fora, por causa dos territórios disputados.
+- **O que ficou de fora:** as frases novas não foram revisadas por falantes nativos. Na tela, só vi o quiz em português.
+- **Arquivos:** `src/extras/Extras.tsx`, `src/extras/logica.ts`, `src/telas.test.tsx`, os 19 arquivos de `src/i18n/` e `DATA_SOURCES.md`.
+- **Verificação:** um teste joga a partida inteira e confere que nenhum país se repete. Também joguei um grupo no navegador, em tamanho de celular. Todas as etapas do `npm run check` passaram (376 testes).
+- **Commit:** "Quiz novo: ordem por área".
