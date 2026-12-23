@@ -2315,3 +2315,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/mapaGeometria.ts` e `src/components/enquadrarPais.test.ts`.
 - **Verificação:** fotos de dez países em tela de 360x740 depois da correção. Teste novo com o Chile e o Japão. Todas as etapas do `npm run check` passaram.
 - **Commit:** "Chile, Japão e outros países voltam a abrir grandes".
+
+### Rodada 266 — Modo digitar volta a abrir no lugar certo
+- **O que mudou:** no modo digitar, a América Central abria encostada no alto da tela, com a América do Sul ocupando o resto. Agora abre no lugar de antes, com todos os países visíveis.
+- **Por quê:** foi um erro meu, da rodada 264. O ajuste que tira o Caribe de trás dos botões de zoom valia também no modo digitar, onde os botões ficam no alto. Agora só vale quando eles estão embaixo.
+- **O que ficou de fora:** no Japão, no modo digitar, a ponta leste de Hokkaido fica atrás de um botão.
+- **Arquivos:** `src/components/mapaGeometria.ts` e `src/components/mapaGeometria.test.ts`.
+- **Verificação:** fotos da América Central nos dois modos, da Ásia do Sul no modo digitar e dos dois quizzes das Américas, em tela de 360x740. O teste da regra ganhou esse caso. Todas as etapas do `npm run check` passaram.
+- **Commit:** "Modo digitar volta a abrir no lugar certo".

@@ -217,6 +217,8 @@ it('o mapa sobe só quando um país do quiz abre embaixo dos botões de zoom', (
   // Barbados no meio dos botões: sobe até a ilha passar deles.
   expect(subirDosBotoes([mexico, [[325, 550], [329, 555]]], botoes, 740, 110)).toBe(43)
   expect(subirDosBotoes([mexico], botoes, 740, 110)).toBe(0)
+  // Botões no alto (modo digitar): o mapa fica onde está.
+  expect(subirDosBotoes([mexico, [[325, 550], [329, 555]]], [[310, 30], [350, 160]], 740, 110)).toBe(0)
   // Sem espaço em cima, o topo do quiz não é cortado.
   expect(subirDosBotoes([[[10, 120], [150, 300]], [[325, 550], [329, 555]]], botoes, 740, 110)).toBe(10)
 })
