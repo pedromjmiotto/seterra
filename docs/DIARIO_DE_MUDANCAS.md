@@ -1534,3 +1534,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/estudo/Estudo.css`.
 - **Verificação:** medi as 22 regiões em 1280 × 720, vi três delas na tela e medi "Europa Meridional" em 360 × 780. Todas as etapas do `npm run check` passaram (361 testes).
 - **Commit:** "Mapa do modo estudo cabe na tela do computador".
+
+### Rodada 172 — Mapa mais perto dos lugares pequenos
+- **O que mudou:** nos quizzes que marcam um lugar em vermelho no mapa, os lugares pequenos aparecem até 1,7 vez maiores. Vale para lagos, ilhas do Caribe e da Indonésia, penínsulas, golfos e cordilheiras.
+- **Por quê:** lugares como o Mar Morto e o Lago Léman quase sumiam. Entre os lagos conhecidos, os que tinham menos de 8 unidades num mapa de 300 de largura caíram de 22 para 6, e esses 6 têm um círculo em volta.
+- **O que ficou de fora:** as ilhas do Pacífico continuam com o mapa aberto, porque de perto só se via mar. O mapa do Lago Grande Salgado agora mostra quase só terra dos Estados Unidos, com pouca referência em volta.
+- **Arquivos:** `src/extras/Extras.tsx`.
+- **Verificação:** medi todos os lugares desses quizzes e o que aparece em volta deles, e vi 15 mapas de lagos e ilhas da Indonésia na tela. Todas as etapas do `npm run check` passaram (361 testes).
+- **Commit:** "Mapa mais perto dos lugares pequenos".

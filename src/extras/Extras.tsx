@@ -485,10 +485,10 @@ const LAGOS = { type: 'GeometryCollection', geometries: LUGARES_NE.lagos.map((x)
 const Destaque = memo(function Destaque({ lugar, formas }: { lugar: Item; formas: Map<string, Item> }) {
   const [lon, lat] = geoCentroid(lugar)
   const projecao = geoEqualEarth().rotate([-lon, 0]).center([0, lat]).fitExtent([[60, 40], [240, 180]], lugar)
-  // Lugar pequeno não pode ampliar até sumir a referência dos países.
+  // Lugar pequeno não pode ampliar até sumir a referência dos países: de 600 a 1000, até ele ter uns 40 de largura (um quarto do que encheria o quadro).
   // No Pacífico, com 600 só se via mar: 140 abre até aparecer a Oceania, a Ásia ou a América.
   // As ilhas gregas são próximas umas das outras: 1800 mostra o contorno e ainda deixa ver a Grécia ou a Turquia.
-  const maximo = String(lugar.id).startsWith('pac-') ? 140 : String(lugar.id).startsWith('grecia-') ? 1800 : 600
+  const maximo = String(lugar.id).startsWith('pac-') ? 140 : String(lugar.id).startsWith('grecia-') ? 1800 : Math.min(1000, Math.max(600, projecao.scale() / 4))
   projecao.scale(Math.min(projecao.scale(), maximo)).translate([150, 110])
   const caminho = geoPath(projecao)
   const [[x0, y0], [x1, y1]] = caminho.bounds(lugar)
