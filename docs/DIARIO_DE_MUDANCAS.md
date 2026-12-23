@@ -1438,3 +1438,9 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Verificação:** joguei uma rodada de cada quiz em português, em 360 px. Todas as etapas do `npm run check` passaram (356 testes). O APK e o exe são gerados depois deste commit.
 - **Publicação:** nada foi enviado ao GitHub. O APK abre o site publicado, que continua na 0.92.0.
 - **Commit:** "Desertos e principais cordilheiras só com lugares conhecidos (0.93.0)".
+
+**Entrega da rodada 160 — APK e exe 0.93.0**
+- **Correção:** `npm run dist` falhava, porque o `package.json` apontava para `scripts/dados/build-electron.mjs`. O arquivo tinha ido para `scripts/release/` numa reorganização antiga.
+- **Exe:** `release/PeTerra-0.93.0-portable.exe` (143 MB). Abri o app empacotado (`win-unpacked`) num perfil separado, criei um usuário e entrei no quiz de desertos.
+- **APK:** `PeTerra-0.93.0.apk`, versionCode 122, com o certificado igual ao de `assetlinks.json`. Não foi instalado em celular.
+- **Commit:** "Caminho do script do exe corrigido".

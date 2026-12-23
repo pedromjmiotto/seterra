@@ -16,7 +16,7 @@
     "build:cities": "node scripts/dados/build-cities.mjs",
     "validate:cities": "node scripts/validacao/validate-cities.mjs",
     "check": "npm run validate && npm run validate:world && npm run validate:cities && npm run build",
-    "build:electron": "vite build --mode electron && tsc -p tsconfig.electron.json && node scripts/dados/build-electron.mjs",
+    "build:electron": "vite build --mode electron && tsc -p tsconfig.electron.json && node scripts/release/build-electron.mjs",
     "electron:dev": "npm run build:electron && electron .",
     "dist": "npm run build:electron && electron-builder --win portable",
     "dados": "node scripts/dados/build-world.mjs && node scripts/dados/build-estados-america.mjs && node scripts/dados/build-cities.mjs && npm run validate:world && npm run validate:cities"
