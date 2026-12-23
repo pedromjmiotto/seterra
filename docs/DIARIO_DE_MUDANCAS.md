@@ -1550,3 +1550,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/dominio/DominioAmerica.tsx`, `src/estudo/Estudo.tsx`, `src/game/revisao.ts`, `src/game/revisao.test.ts`.
 - **Verificação:** na tela, revisei uma cidade da Índia e joguei três cidades de "Regiões pequenas" de Liechtenstein, duas com nome repetido. Todas as etapas do `npm run check` passaram (362 testes, 1 novo).
 - **Commit:** "Revisão de cidades sem pergunta impossível".
+
+### Rodada 174 — Notas de disputa no Modo domínio
+- **O que mudou:** os quizzes de estados, capitais e cidades de um país com território em disputa mostram a nota dele no canto do mapa, como já acontecia nos quizzes de países. No modo de clicar, ela aparece depois da primeira resposta; no de digitar, só no fim.
+- **Por quê:** a regra do projeto pede a nota nas perguntas sobre países em disputa, e o Modo domínio não mostrava nenhuma. No modo de digitar ela espera o fim porque às vezes cita uma resposta, como "Arunachal Pradesh".
+- **O que ficou de fora:** a nota é do país inteiro, não de cada estado.
+- **Arquivos:** `src/game/ClickGame.tsx`, `src/game/TypeGame.tsx`, `src/dominio/DominioAmerica.tsx`.
+- **Verificação:** joguei o quiz das regiões da Ucrânia nos dois modos em 1280 × 720, e vi a nota aberta em 360 × 780 no modo de clicar. Não abri na tela os quizzes de capitais e de cidades, que usam os mesmos componentes. Todas as etapas do `npm run check` passaram (362 testes).
+- **Commit:** "Notas de disputa no Modo domínio".

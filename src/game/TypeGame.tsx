@@ -26,6 +26,8 @@ interface TypeGameProps {
   aoItem?: (id: string, acertou: boolean) => void
   onFim?: (tempoMs: number, acertos: number, completo: boolean) => void
   tituloQuiz?: string
+  // País dos estados ou cidades do quiz: a nota de disputa é a dele, e só no fim, porque pode citar uma resposta.
+  pais?: { alpha2: string; nome: string }
   // Texto do campo vazio, quando não se digita o nome do próprio lugar (capitais).
   dica?: string
 }
@@ -40,7 +42,7 @@ const mensagens = (): Record<string, string> => ({
 const SEM_PONTOS: Ponto[] = []
 
 export function TypeGame(props: TypeGameProps) {
-  const { aliases = ALIASES, dificuldade = lerConfig().dificuldade, aoItem, onFim, tituloQuiz = '', dica = TEXTOS.dicaCampo } = props
+  const { aliases = ALIASES, dificuldade = lerConfig().dificuldade, aoItem, onFim, tituloQuiz = '', dica = TEXTOS.dicaCampo, pais } = props
   // Fixados no início: o pai recria essas listas ao gravar o resultado, o que refaria o mapa e o zoom.
   const [{ features, enquadramento, centro, faixaLat, pontos = SEM_PONTOS, contorno, contexto }] = useState(props)
   const itens = [...features.map((f) => ({ id: f.id, nome: f.properties.name })), ...pontos.map((p) => ({ id: p.id, nome: p.nome }))]
@@ -127,7 +129,7 @@ export function TypeGame(props: TypeGameProps) {
       </div>
 
       <GeoMap telaCheia features={features} enquadramento={enquadramento} centro={centro} faixaLat={faixaLat} pontos={pontos} contorno={contorno} contexto={contexto} dificuldade={dificuldade} estados={estados} />
-      {ultimo && <DisputaNoMapa key={ultimo} alpha2={ultimo} nome={nomes.get(ultimo)!} />}
+      {pais ? acabou && <DisputaNoMapa {...pais} /> : ultimo && <DisputaNoMapa key={ultimo} alpha2={ultimo} nome={nomes.get(ultimo)!} />}
 
       <div className="digitar-painel">
         {!acabou && (

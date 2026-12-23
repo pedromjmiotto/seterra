@@ -30,6 +30,8 @@ interface ClickGameProps {
   // acertos: só os de primeira; depois: achados depois de errar (os revelados não entram em nenhum).
   onFim?: (tempoMs: number, acertos: number, completo: boolean, valeTempo?: boolean, depois?: number) => void
   tituloQuiz?: string
+  // País dos estados ou cidades do quiz: a nota de disputa é a dele. Sem isto, cada item é um país.
+  pais?: { alpha2: string; nome: string }
 }
 
 
@@ -46,7 +48,7 @@ function contar(e: EstadoClicar) {
 }
 
 export function ClickGame(props: ClickGameProps) {
-  const { dificuldade = lerConfig().dificuldade, limiteMs, aoItem, onFim, tituloQuiz = '' } = props
+  const { dificuldade = lerConfig().dificuldade, limiteMs, aoItem, onFim, tituloQuiz = '', pais } = props
   // Fixados no início: o pai recria essas listas ao gravar o resultado, o que refaria o mapa e o zoom.
   const [{ features, enquadramento, centro, faixaLat, pontos = SEM_PONTOS, contorno, contexto }] = useState(props)
   const ids = useMemo(() => [...features.map((f) => f.id), ...pontos.map((p) => p.id)], [features, pontos])
@@ -173,7 +175,7 @@ export function ClickGame(props: ClickGameProps) {
         mostrarErro={piscando ?? undefined}
         onClique={clicarMapa}
       />
-      {ultimo && <DisputaNoMapa key={ultimo} alpha2={ultimo} nome={nomes.get(ultimo)!} />}
+      {ultimo && (pais ? <DisputaNoMapa {...pais} /> : <DisputaNoMapa key={ultimo} alpha2={ultimo} nome={nomes.get(ultimo)!} />)}
 
       {!terminou && alvo && (
         <div className={`clicar-alvo ${(nomes.get(alvo)?.length ?? 0) > 18 ? 'longo' : ''}`} aria-live="polite">

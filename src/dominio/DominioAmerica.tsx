@@ -349,6 +349,7 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
         <Jogo
           key={`e-${chaveQuiz}`}
           tituloQuiz={`${nomePais(pais)} · ${titulo}`}
+          pais={{ alpha2: pais, nome: nomePais(pais) }}
           dica={capitais ? titulo : undefined}
           features={itens}
           contexto={[...deFora, ...doPais.filter((e) => !itens.some((i) => i.id === e.estado.id)).map((e) => e.item)]}
@@ -490,11 +491,12 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
       </button>
         <MiniMapa paises={paises} pais={pais} />
       {modo === 'clicar' ? (
-        <ClickGame key={`c-${id}-${pedido}`} tituloQuiz={titulo} features={[]} {...mapa} centro={centro} pontos={pontos} contorno={contorno} contexto={vizinhos} aoItem={aoCidade} onFim={aoFim} />
+        <ClickGame key={`c-${id}-${pedido}`} tituloQuiz={titulo} pais={{ alpha2: pais, nome: nomePais(pais) }} features={[]} {...mapa} centro={centro} pontos={pontos} contorno={contorno} contexto={vizinhos} aoItem={aoCidade} onFim={aoFim} />
       ) : (
         <TypeGame
           key={`d-${id}-${pedido}`}
           tituloQuiz={titulo}
+          pais={{ alpha2: pais, nome: nomePais(pais) }}
           features={[]}
           {...mapa}
           centro={centro}
