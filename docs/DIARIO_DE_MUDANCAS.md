@@ -1526,3 +1526,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/perguntas/Perguntas.css`, `package.json`, `package-lock.json`, `android/app/build.gradle`, `README.md`.
 - **Verificação:** vi os mapas da OPEP e da União Europeia em 1280 × 720, medi o da União Europeia em 768 × 1024 e o da OPEP em 1920 × 1000, sem barra de rolagem. Todas as etapas do `npm run check` passaram (361 testes).
 - **Commit:** "Mapa maior nos quizzes de tocar (0.94.0)".
+
+### Rodada 171 — Mapa do modo estudo cabe na tela do computador
+- **O que mudou:** o mapa de cada região do modo estudo tem, no computador, a altura que sobra embaixo do título e dos botões. Também ganhou um espaço até os botões, que antes encostavam nele, inclusive no celular.
+- **Por quê:** o mapa era um quadrado de 976 px, maior que a tela. Em "Europa Meridional", os países estudados ficavam cortados embaixo, e era preciso rolar para ver.
+- **O que ficou de fora:** na América do Norte, o extremo norte do Canadá abre cortado, como já acontecia. Dá para arrastar.
+- **Arquivos:** `src/estudo/Estudo.css`.
+- **Verificação:** medi as 22 regiões em 1280 × 720, vi três delas na tela e medi "Europa Meridional" em 360 × 780. Todas as etapas do `npm run check` passaram (361 testes).
+- **Commit:** "Mapa do modo estudo cabe na tela do computador".

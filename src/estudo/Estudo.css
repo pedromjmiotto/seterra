@@ -165,10 +165,16 @@
   margin: 0 0 var(--espaco-2);
 }
 
-/* Modo estudo: mapa quadrado, para a tela continuar rolando. Mapa alto demais prendia o dedo e escondia a ficha. */
+.estudo-mapa {
+  margin-top: var(--espaco-3);
+}
+
+/* Modo estudo: mapa quadrado, para a tela continuar rolando. Mapa alto demais prendia o dedo e escondia a ficha.
+   No computador, o quadrado passava da tela: a altura para no que cabe embaixo do título e dos botões (240px). */
 .estudo-mapa .geomap.tela-cheia {
   height: auto;
   aspect-ratio: 1 / 1;
+  max-height: max(360px, calc(100vh - 240px));
 }
 
 .estudo-mapa .geomap.tela-cheia .geomap-svg {

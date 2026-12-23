@@ -597,3 +597,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - "Mais quizzes" em duas ou três colunas em tela larga; botão Jogar na largura dos modos.
 - Mapas de continente abrem centrados no desenho: o sul da Europa não fica mais embaixo da barra da pergunta.
 - Versão 0.94.0: rodadas 161 a 170. Nos quizzes de tocar no mapa, o mapa usa a largura do app em tela larga.
+- Modo estudo: o mapa da região cabe na tela do computador, com espaço até os botões.
