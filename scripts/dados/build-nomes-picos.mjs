@@ -54,7 +54,7 @@ for (const x of [...altos.flatMap((a) => [a.montanha, ...(a.tambem ?? [])].map((
     const nome = n && n[0].toUpperCase() + n.slice(1)
     if (nome && nome !== nomes.en) nomes[l] = nome
   }
-  nomes.pt = x.m
+  nomes.pt = x.m.replace('Quénia', 'Quênia') // o rótulo português é o de Portugal
   saida[x.m] = nomes
 }
 writeFileSync('src/data/nomesPicos.json', JSON.stringify(saida) + '\n')

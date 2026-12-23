@@ -9,7 +9,7 @@ afterEach(() => definirIdioma('pt'))
 it('todo pico dos dois quizzes tem nome em português e inglês', () => {
   const nomes = NOMES_PICOS as Record<string, { pt?: string; en?: string }>
   for (const m of [...LOTE3.altos, ...LOTE3.continentes].map((x) => x.montanha)) {
-    expect(nomes[m]?.pt, m).toBe(m)
+    expect(nomes[m]?.pt, m).toBe(m.replace('Quénia', 'Quênia'))
     expect(nomes[m]?.en, m).toBeTruthy()
   }
 })

@@ -1370,3 +1370,13 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/extras/Extras.tsx`, `src/extras/entrega.test.ts`.
 - **Verificação:** contei países e opções em 120 rodadas em cada um dos 19 idiomas; todas as perguntas têm 4 opções. Joguei uma rodada em português no navegador, em 360 px, sem texto cortado. Um teste novo cobre português, suaíli e iorubá. Todas as etapas do `npm run check` passaram (351 testes).
 - **Commit:** "Quiz de idiomas sem entregar o país".
+
+### Rodada 153 — Mares, montanhas e lagos com nomes do Brasil
+- **O que mudou:**
+  - "Mar das Caraíbas" virou "Mar do Caribe"; "Mar da Gronelândia", "Mar da Groenlândia"; "Deserto do Sara", "Deserto do Saara"; "Himalaias", "Himalaia"; "Corno de África", "Chifre da África"; "Andes", "Cordilheira dos Andes"; "Arábia", "Península Arábica"; "Monte Quénia", "Monte Quênia".
+  - Mais de 80 lagos apareciam sem a palavra que diz o que são ("dos Bosques", "Eduardo", "Superior"). Agora é "Lago dos Bosques", "Lago Eduardo", "Lago Superior".
+- **Por quê:** o português da Natural Earth é o de Portugal, e o app é em português do Brasil.
+- **O que ficou de fora:** onde a Wikidata não tem rótulo brasileiro, o nome continua o mesmo ("Mar das Laquedivas", "Albufeira de Smallwood"). Ficaram como estavam, por escolha minha: Lago Nicarágua (a Wikidata diz "Cocibolca"), Tarawa, Península da Crimeia e Montanhas Altai.
+- **Arquivos:** `scripts/dados/build-lugares.mjs`, `scripts/dados/build-nomes-picos.mjs`, `data/fontes/wikidata-relevo.json`, `src/data/lugares.json`, `src/data/fisica.json`, `src/data/nomesPicos.json`, `src/extras/rodadas.test.ts`, `src/extras/picos.test.ts`, `DATA_SOURCES.md`.
+- **Verificação:** comparei os dados antes e depois: só o nome em português mudou, sem mexer nas formas nem nos outros idiomas. Joguei uma rodada de mares e uma de lagos no navegador, em 360 px, sem texto cortado. Todas as etapas do `npm run check` passaram (352 testes).
+- **Commit:** "Mares, montanhas e lagos com nomes do Brasil".

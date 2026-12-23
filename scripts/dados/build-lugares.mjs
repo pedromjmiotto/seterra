@@ -87,7 +87,7 @@ const codigo = (x) => { const p = propriedades.get(x.id); return p.WIKIDATAID ||
 const lugares = [...Object.values(saida), ...Object.values(fisica)].flat()
 const faltam = [...new Set(lugares.map(codigo))].filter((q) => q && !(q in rotulos))
 for (let i = 0; i < faltam.length; i += 50) {
-  const url = `https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&props=labels&languages=${['mul', 'en', ...IDIOMAS].join('|')}&ids=${faltam.slice(i, i + 50).join('|')}`
+  const url = `https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&props=labels&languages=${['mul', 'en', 'pt-br', ...IDIOMAS].join('|')}&ids=${faltam.slice(i, i + 50).join('|')}`
   const r = await fetch(url, { headers: { 'User-Agent': 'quiz-build-script/1.0 (offline data generation)' } })
   if (!r.ok) throw new Error('Wikidata: ' + r.status)
   // Item juntado a outro responde pelo código novo: a ordem da resposta não serve, mas `redirects` diz o antigo.
@@ -97,8 +97,15 @@ for (let i = 0; i < faltam.length; i += 50) {
 }
 // Em uzbeque, a Wikidata dá ao Mediterrâneo o mesmo nome do Mar Branco.
 const REPETIDO = new Set(['Mediterranean Sea uz'])
+// O português da Natural Earth é o de Portugal ("Mar das Caraíbas"): vale o rótulo brasileiro, quando a Wikidata tem.
+// Fora: nomes menos conhecidos no Brasil que o atual, e "Crimeia" e "Altai", que perdem a palavra que diz o que o lugar é.
+const MANTER = new Set(['Nicaragua', 'Tarawa', 'Crimean Peninsula', 'Altai Mountains'])
 for (const x of lugares) {
   const p = propriedades.get(x.id)
+  const brasileiro = rotulos[codigo(x)]?.['pt-br']
+  if (brasileiro && !MANTER.has(x.en)) x.pt = lim(brasileiro)
+  // "dos Bosques" e "Eduardo" sozinhos não dizem que é um lago. O Syvash é uma laguna.
+  if (x.id.startsWith('lago-') && !/^(Lago|Lagoa|Lac|Mar|Represa|Reservatório|Albufeira|Syvash)\b/.test(x.pt)) x.pt = `Lago ${x.pt}`
   for (const l of IDIOMAS) {
     if (p[`NAME_${l.toUpperCase()}`] || p[`name_${l}`] || REPETIDO.has(`${x.en} ${l}`)) continue
     const n = nomeWikidata(rotulos[codigo(x)], l)

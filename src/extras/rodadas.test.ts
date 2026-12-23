@@ -195,6 +195,12 @@ it('mares e relevo têm nome nos idiomas que a Natural Earth não traz, sem dois
   }
 })
 
+it('nomes de lugares em português do Brasil, e lago com a palavra que diz o que é', () => {
+  const todos = Object.values({ ...FISICA, ...LUGARES } as unknown as Record<string, { pt: string }[]>).flat().map((x) => x.pt)
+  for (const n of ['Mar do Caribe', 'Mar da Groenlândia', 'Deserto do Saara', 'Himalaia', 'Lago dos Bosques', 'Lago Nicarágua', 'Lagoa Mirim']) expect(todos, n).toContain(n)
+  expect(todos.filter((t) => /Caraíbas|Gronelândia|^d[aeo]s? /.test(t))).toEqual([])
+})
+
 describe('ilhas da Indonésia e vulcões', () => {
   it('sem ilhas das Filipinas, que a fonte põe no mesmo arquipélago', () => {
     const ilhas = LUGARES.ilhasIndonesia.map((x) => x.en)

@@ -55,7 +55,8 @@
   "az": "Vinnipeq gölü",
   "id": "Danau Winnipeg",
   "sw": "Ziwa Winnipeg",
-  "uz": "Vinnipeg"
+  "uz": "Vinnipeg",
+  "pt-br": "Lago Winnipeg"
  },
  "Q5492": {
   "de": "Eriesee",
@@ -71,7 +72,8 @@
   "sv": "Eriesjön",
   "sw": "Erie",
   "az": "Eri gölü",
-  "uz": "Eri"
+  "uz": "Eri",
+  "pt-br": "Lago Erie"
  },
  "Q1062": {
   "en": "Lake Ontario",
@@ -87,7 +89,8 @@
   "ro": "Lacul Ontario",
   "sv": "Ontariosjön",
   "uz": "Ontario",
-  "az": "Ontario gölü"
+  "az": "Ontario gölü",
+  "pt-br": "Lago Ontário"
  },
  "Q736707": {
   "fr": "lac Sainte-Claire",
@@ -110,7 +113,8 @@
   "pl": "Okeechobee",
   "sv": "Lake Okeechobee",
   "hu": "Okeechobbee-tó",
-  "ro": "Lacul Okeechobee"
+  "ro": "Lacul Okeechobee",
+  "pt-br": "Lago Okeechobee"
  },
  "Q173862": {
   "pl": "Jezioro Nikaragua",
@@ -129,7 +133,8 @@
   "sw": "Ziwa Nikaragua",
   "mul": "Lake Nicaragua",
   "ha": "Lago Cocibolca",
-  "yo": "Lago Cocibolca"
+  "yo": "Lago Cocibolca",
+  "pt-br": "Lago Cocibolca"
  },
  "Q1640500": {
   "de": "Wollaston Lake",
@@ -164,7 +169,8 @@
   "nl": "Lake of the Woods",
   "sv": "Lake of the Woods",
   "az": "Meşəli göl",
-  "ro": "Lacul Pădurilor"
+  "ro": "Lacul Pădurilor",
+  "pt-br": "Lago dos Bosques"
  },
  "Q122184": {
   "de": "Nipigonsee",
@@ -179,7 +185,8 @@
   "az": "Nipiqon gölü",
   "id": "Danau Nipigon",
   "uz": "Nipigon ko'li",
-  "ro": "Lacul Nipigon"
+  "ro": "Lacul Nipigon",
+  "pt-br": "Lago Nipigon"
  },
  "Q645901": {
   "pl": "Manitoba",
@@ -452,7 +459,8 @@
   "ro": "Lacul Superior",
   "sv": "Övre sjön",
   "sw": "Ziwa Superior",
-  "uz": "Yuqori koʻl"
+  "uz": "Yuqori koʻl",
+  "pt-br": "Lago Superior"
  },
  "Q1169": {
   "en": "Lake Michigan",
@@ -468,7 +476,8 @@
   "sv": "Michigansjön",
   "sw": "Ziwa Michigan",
   "uz": "Michigan",
-  "az": "Miçiqan gölü"
+  "az": "Miçiqan gölü",
+  "pt-br": "Lago Michigan"
  },
  "Q1383": {
   "en": "Lake Huron",
@@ -484,7 +493,8 @@
   "ro": "Lacul Huron",
   "sv": "Huronsjön",
   "sw": "Ziwa Huron",
-  "uz": "Guron"
+  "uz": "Guron",
+  "pt-br": "Lago Huron"
  },
  "Q15288": {
   "fr": "lac Ladoga",
@@ -516,7 +526,8 @@
   "cs": "Balchaš",
   "uz": "Balxash",
   "id": "Danau Balkhash",
-  "sw": "Ziwa Balkhash"
+  "sw": "Ziwa Balkhash",
+  "pt-br": "Lago Balkhash"
  },
  "Q5513": {
   "en": "Lake Baikal",
@@ -532,7 +543,8 @@
   "ro": "Lacul Baikal",
   "sv": "Bajkalsjön",
   "sw": "Baikal",
-  "uz": "Baykal"
+  "uz": "Baykal",
+  "pt-br": "Lago Baikal"
  },
  "Q125888": {
   "pl": "Jezioro Alberta",
@@ -566,7 +578,8 @@
   "sw": "Nyasa",
   "uz": "Nyasa",
   "ha": "Tabkin Malawi",
-  "az": "Nyasa"
+  "az": "Nyasa",
+  "pt-br": "Lago Niassa"
  },
  "Q5511": {
   "de": "Tanganjikasee",
@@ -584,7 +597,8 @@
   "sw": "Ziwa Tanganyika",
   "uz": "Tanganika",
   "ha": "Tafkin Tanganyika",
-  "mul": "Tanganyika"
+  "mul": "Tanganyika",
+  "pt-br": "Lago Tanganica"
  },
  "Q5505": {
   "de": "Victoriasee",
@@ -601,7 +615,8 @@
   "sv": "Victoriasjön",
   "sw": "Ziwa Victoria",
   "uz": "Viktoriya",
-  "ha": "Tafkin Victoria"
+  "ha": "Tafkin Victoria",
+  "pt-br": "Lago Vitória"
  },
  "Q125309": {
   "pl": "Czad",
@@ -619,7 +634,8 @@
   "cs": "Čadské jezero",
   "uz": "Chad",
   "ha": "Tabkin Chadi",
-  "mul": "Lake Chad"
+  "mul": "Lake Chad",
+  "pt-br": "Lago Chade"
  },
  "Q173596": {
   "pl": "Wener",
@@ -635,7 +651,8 @@
   "az": "Vanern gölü",
   "uz": "Venern",
   "id": "Vänern",
-  "sw": "Ziwa Vänern"
+  "sw": "Ziwa Vänern",
+  "pt-br": "Lago Vänern"
  },
  "Q166162": {
   "pl": "Onega",
@@ -651,7 +668,8 @@
   "cs": "Oněžské jezero",
   "hu": "Onyega-tó",
   "uz": "Onega",
-  "id": "Danau Onega"
+  "id": "Danau Onega",
+  "pt-br": "Lago Onega"
  },
  "Q116685": {
   "pl": "Jezioro Tana",
@@ -684,7 +702,8 @@
   "en": "Titicaca",
   "ro": "Lacul Titicaca",
   "cs": "Titicaca",
-  "uz": "Titikaka"
+  "uz": "Titikaka",
+  "pt-br": "Lago Titicaca"
  },
  "Q192770": {
   "pl": "Saimaa",
@@ -700,7 +719,8 @@
   "uz": "Sayma",
   "az": "Sayma gölü",
   "sw": "Ziwa Saimaa",
-  "ro": "Lacul Saimaa"
+  "ro": "Lacul Saimaa",
+  "pt-br": "Saimaa"
  },
  "Q503842": {
   "it": "lago Buenos Aires",
@@ -713,7 +733,8 @@
   "nl": "Lake General Carrera/Buenos Aires",
   "sv": "Lago Buenos Aires",
   "hu": "General Carrera-tó",
-  "ha": "Janar Carrera Lake"
+  "ha": "Janar Carrera Lake",
+  "pt-br": "Lago Buenos Aires/General Carrera"
  },
  "Q826464": {
   "pl": "Llanquihue",
@@ -752,7 +773,8 @@
   "az": "Xövsgöl",
   "ro": "Hubsugul",
   "uz": "Xubsugul",
-  "nl": "Hövsgöl Nuur"
+  "nl": "Hövsgöl Nuur",
+  "pt-br": "Lago Khuvsgul"
  },
  "Q213769": {
   "pl": "Päijänne",
@@ -796,7 +818,8 @@
   "ro": "Lacul Chanka",
   "cs": "Chanka",
   "az": "Xanka gölü",
-  "uz": "Xanka"
+  "uz": "Xanka",
+  "pt-br": "Lago Khanka"
  },
  "Q199938": {
   "pl": "Tonle Sap",
@@ -881,7 +904,8 @@
   "cs": "Čudsko-pskovské jezero",
   "uz": "Chud-pskov koʻli",
   "sw": "Ziwa Peipus",
-  "ro": "Lacul Peipus"
+  "ro": "Lacul Peipus",
+  "pt-br": "Lago Peipus"
  },
  "Q125912": {
   "pl": "Kiwu",
@@ -914,7 +938,8 @@
   "id": "Danau Edward",
   "az": "Eduard gölü",
   "ha": "Tafkin Edward",
-  "ro": "Lacul Edward"
+  "ro": "Lacul Edward",
+  "pt-br": "Lago Eduardo"
  },
  "Q140712": {
   "pl": "Tai Hu",
@@ -941,7 +966,8 @@
   "sv": "Lago Argentino",
   "hu": "Argentino-tó",
   "id": "Danau Argentino",
-  "ro": "Lacul Argentino"
+  "ro": "Lacul Argentino",
+  "pt-br": "Lago Argentino"
  },
  "Q651294": {
   "pl": "Nam Co",
@@ -1107,7 +1133,8 @@
   "sv": "Vättern",
   "cs": "Vättern",
   "az": "Vettern gölü",
-  "ro": "Lacul Vättern"
+  "ro": "Lacul Vättern",
+  "pt-br": "Lago Vättern"
  },
  "Q845868": {
   "pl": "Tajmyr",
@@ -1133,7 +1160,8 @@
   "sv": "Mälaren",
   "nl": "Mälarmeer",
   "cs": "Mälaren",
-  "ro": "Lacul Mälaren"
+  "ro": "Lacul Mälaren",
+  "pt-br": "Mälaren"
  },
  "Q216621": {
   "pl": "Zajsan",
@@ -1564,7 +1592,8 @@
   "id": "Laut Mati",
   "en": "Dead Sea",
   "ro": "Marea Moartă",
-  "uz": "Oʻlik dengiz"
+  "uz": "Oʻlik dengiz",
+  "pt-br": "Mar Morto"
  },
  "Q199551": {
   "pl": "Urmia",
@@ -1617,7 +1646,8 @@
   "it": "Mar Chiquita",
   "sv": "Mar Chiquita",
   "pl": "Mar Chiquita",
-  "ro": "Mar Chiquita"
+  "ro": "Mar Chiquita",
+  "pt-br": "Mar Chiquita"
  },
  "Q211823": {
   "pl": "Tuz",
@@ -2130,7 +2160,8 @@
   "cs": "Taurus",
   "uz": "Tavr togʻlari",
   "az": "Tavr dağları",
-  "sw": "Milima ya Taurus"
+  "sw": "Milima ya Taurus",
+  "pt-br": "Montes Tauro"
  },
  "Q23821373": {
   "sv": "Böhmerwald",
@@ -2198,7 +2229,8 @@
   "en": "Vosges Mountains",
   "ro": "Munții Vosgi",
   "cs": "Vogézy",
-  "id": "Pegunungan Vosges"
+  "id": "Pegunungan Vosges",
+  "pt-br": "Vosges"
  },
  "Q152131": {
   "pl": "Sudety",
@@ -2242,7 +2274,8 @@
   "ro": "Ardeni",
   "cs": "Ardeny",
   "az": "Ardenlər",
-  "id": "Hutan Ardennes"
+  "id": "Hutan Ardennes",
+  "pt-br": "Ardenas"
  },
  "Q178611": {
   "pl": "Jura",
@@ -2423,7 +2456,8 @@
  },
  "Q7455221": {
   "en": "Serra da Ibiapaba",
-  "sv": "Serra da Ibiapaba"
+  "sv": "Serra da Ibiapaba",
+  "pt-br": "Serra da Ibiapaba"
  },
  "Q3621380": {
   "en": "Acarai Mountains",
@@ -2470,7 +2504,8 @@
   "sv": "Serra do Mar",
   "cs": "Serra do Mar",
   "pl": "Serra do Mar",
-  "ro": "Serra do Mar"
+  "ro": "Serra do Mar",
+  "pt-br": "Serra do Mar"
  },
  "Q22041906": {
   "sv": "Serra Geral",
@@ -2680,7 +2715,8 @@
   "it": "monti Qin",
   "hu": "Csinling-hegység",
   "id": "Qinling",
-  "ro": "Qinling"
+  "ro": "Qinling",
+  "pt-br": "Qinling"
  },
  "Q1158071": {
   "de": "Dalou Shan",
@@ -2759,7 +2795,8 @@
   "ro": "Caucazul Mic",
   "uz": "Kichik Kavkaz",
   "hu": "Kis-Kaukázus",
-  "id": "Kaukasus Kecil"
+  "id": "Kaukasus Kecil",
+  "pt-br": "Cáucaso Menor"
  },
  "Q519263": {
   "de": "Pontisches Gebirge",
@@ -2806,7 +2843,8 @@
   "cs": "Dinárské hory",
   "id": "Alpen Dinari",
   "uz": "Dinara togʻligi",
-  "az": "Dinar dağları"
+  "az": "Dinar dağları",
+  "pt-br": "Alpes Dináricos"
  },
  "Q208076": {
   "pl": "Góry Kantabryjskie",
@@ -2942,7 +2980,8 @@
   "ha": "Tsaunukan Air",
   "id": "Pegunungan Aïr",
   "mul": "Aïr Mountains",
-  "ro": "Munții Aïr"
+  "ro": "Munții Aïr",
+  "pt-br": "Montanhas de Aïr"
  },
  "Q404600": {
   "de": "Kleines Hinggan-Gebirge",
@@ -2967,7 +3006,8 @@
   "ro": "Sihote-Alin",
   "cs": "Sichote-Aliň",
   "az": "Sixote-Alin",
-  "uz": "Sixotealin"
+  "uz": "Sixotealin",
+  "pt-br": "Sijote-Alín"
  },
  "Q215917": {
   "pl": "Góry Wierchojańskie",
@@ -3060,7 +3100,8 @@
   "cs": "Východní Ghát",
   "uz": "Sharqiy gat togʻlari",
   "sv": "Östra Ghats",
-  "ro": "Gații de Est"
+  "ro": "Gații de Est",
+  "pt-br": "Gates Orientais"
  },
  "Q271435": {
   "pl": "Windhja",
@@ -3164,7 +3205,8 @@
   "ro": "Munții Carpați",
   "sv": "Karpaterna",
   "uz": "Karpat togʻlari",
-  "sw": "Karpati"
+  "sw": "Karpati",
+  "pt-br": "Cárpatos"
  },
  "Q377264": {
   "de": "Ligurischer Apennin",
@@ -3189,7 +3231,8 @@
   "sv": "Pyrenéerna",
   "sw": "Pirenei",
   "uz": "Pireney togʻlari",
-  "az": "Pireney dağları"
+  "az": "Pireney dağları",
+  "pt-br": "Pireneus"
  },
  "Q1029702": {
   "pl": "Sierra Madre Południowa",
@@ -3356,7 +3399,8 @@
   "id": "Zagros",
   "sw": "Milima ya Zagros",
   "ha": "Stauni Zagros",
-  "ro": "Munții Zagros"
+  "ro": "Munții Zagros",
+  "pt-br": "Cordilheira de Zagros"
  },
  "Q5955": {
   "en": "Altai Mountains",
@@ -3372,7 +3416,8 @@
   "sv": "Altaj",
   "uz": "Oltoy togʻlari",
   "az": "Altay dağları",
-  "sw": "Milima ya Altai"
+  "sw": "Milima ya Altai",
+  "pt-br": "Altai"
  },
  "Q293713": {
   "pl": "Wielki Chingan",
@@ -3462,7 +3507,8 @@
   "id": "Karakoram",
   "uz": "Qoraqurum",
   "sw": "Karakoram",
-  "az": "Karakorum"
+  "az": "Karakorum",
+  "pt-br": "Caracórum"
  },
  "Q187871": {
   "pl": "Kunlun",
@@ -3478,7 +3524,8 @@
   "cs": "Kchun-lun-šan",
   "uz": "Kunlun",
   "az": "Kunlun dağları",
-  "sw": "Milima ya Kunlun"
+  "sw": "Milima ya Kunlun",
+  "pt-br": "Kunlun"
  },
  "Q130135": {
   "pl": "Atlas",
@@ -3562,7 +3609,8 @@
   "nl": "Alaskagebergte",
   "sv": "Alaska Range",
   "cs": "Aljašské hory",
-  "uz": "Alyaska tizmasi"
+  "uz": "Alyaska tizmasi",
+  "pt-br": "Cordilheira do Alasca"
  },
  "Q192583": {
   "pl": "Wielkie Góry Wododziałowe",
@@ -3594,7 +3642,8 @@
   "ro": "Alpi",
   "sv": "Alperna",
   "sw": "Alpi",
-  "ha": "Alps"
+  "ha": "Alps",
+  "pt-br": "Alpes"
  },
  "Q5474": {
   "de": "Tienshan",
@@ -3611,7 +3660,8 @@
   "sv": "Tian Shan",
   "uz": "Tyan-Shan",
   "sw": "Tian Shan",
-  "ha": "Tian Shan"
+  "ha": "Tian Shan",
+  "pt-br": "Tian Shan"
  },
  "Q35600": {
   "pl": "Ural",
@@ -3643,7 +3693,8 @@
   "ro": "Munții Caucaz",
   "sv": "Kaukasus",
   "sw": "Kaukazi",
-  "uz": "Kavkaz togʻlari"
+  "uz": "Kavkaz togʻlari",
+  "pt-br": "Cordilheira do Cáucaso"
  },
  "Q5451": {
   "de": "Himalaya",
@@ -3661,7 +3712,8 @@
   "sw": "Himalaya",
   "yo": "Himalaya",
   "uz": "Himolay",
-  "ha": "Himalaya"
+  "ha": "Himalaya",
+  "pt-br": "Himalaia"
  },
  "Q5456": {
   "de": "Anden",
@@ -3678,7 +3730,8 @@
   "sv": "Anderna",
   "sw": "Andes",
   "uz": "And togʻlari",
-  "ha": "Andes"
+  "ha": "Andes",
+  "pt-br": "Cordilheira dos Andes"
  },
  "Q5463": {
   "de": "Rocky Mountains",
@@ -3694,7 +3747,8 @@
   "ro": "Munții Stâncoși",
   "sv": "Klippiga bergen",
   "sw": "Rocky Mountains",
-  "uz": "Qoyali togʻlar"
+  "uz": "Qoyali togʻlar",
+  "pt-br": "Montanhas Rochosas"
  },
  "Q359194": {
   "fr": "chaîne de l'Amirauté",
@@ -3741,7 +3795,8 @@
   "hu": "Transzantarktiszi-hegység",
   "cs": "Transantarktické pohoří",
   "az": "Transantarktika dağları",
-  "sw": "Milima ya kuvukia Antaktiki"
+  "sw": "Milima ya kuvukia Antaktiki",
+  "pt-br": "Montes Transantárticos"
  },
  "Q2913098": {
   "en": "Pensacola Mountains",
@@ -3751,7 +3806,8 @@
   "cs": "Pensacolské pohoří",
   "it": "Monti Pensacola",
   "pl": "Pensacola Mountains",
-  "fr": "monts Pensacola"
+  "fr": "monts Pensacola",
+  "pt-br": "Montes Pensacola"
  },
  "Q1139110": {
   "pl": "Góry Ellswortha",
@@ -3775,7 +3831,8 @@
   "de": "Flood Range",
   "nl": "Flood Range",
   "cs": "Floodovo pohoří",
-  "ha": "Yankin Ambaliyar Ruwa"
+  "ha": "Yankin Ambaliyar Ruwa",
+  "pt-br": "Cordilheira de Flood"
  },
  "Q4529916": {
   "en": "Ford Ranges",
@@ -4072,7 +4129,8 @@
   "ro": "Peninsula Ciukotsk",
   "uz": "Chukotka yarim oroli",
   "az": "Çukot yarımadası",
-  "sw": "Rasi ya Chukchi"
+  "sw": "Rasi ya Chukchi",
+  "pt-br": "Península de Chukotka"
  },
  "Q3815319": {
   "en": "Cumberland Peninsula",
@@ -4133,7 +4191,8 @@
   "ro": "Peninsula Coreeană",
   "cs": "Korejský poloostrov",
   "fr": "péninsule de Corée",
-  "it": "Penisola coreana"
+  "it": "Penisola coreana",
+  "pt-br": "Península da Coreia"
  },
  "Q837325": {
   "pl": "Czeluskin",
@@ -4218,7 +4277,8 @@
   "ro": "Crimeea",
   "sv": "Krim",
   "uz": "Qrim",
-  "sw": "Krim"
+  "sw": "Krim",
+  "pt-br": "Crimeia"
  },
  "Q165608": {
   "pl": "Półwysep Kolski",
@@ -4238,7 +4298,8 @@
  },
  "Q1394226": {
   "en": "Cape Cà Mau",
-  "id": "Tanjung Cà Mau"
+  "id": "Tanjung Cà Mau",
+  "pt-br": "Cabo de Cà Mau"
  },
  "Q178543": {
   "pl": "Półwysep Kalifornijski",
@@ -4255,7 +4316,8 @@
   "uz": "Kaliforniya",
   "az": "Kaliforniya yarımadası",
   "sw": "Rasi ya Baja Kalifornia",
-  "mul": "বাহা কালিফোর্নিয়া উপদ্বীপ"
+  "mul": "বাহা কালিফোর্নিয়া উপদ্বীপ",
+  "pt-br": "Península da Baixa Califórnia"
  },
  "Q130978": {
   "pl": "Jukatan",
@@ -4271,7 +4333,8 @@
   "cs": "Yukatánský poloostrov",
   "uz": "Yukatan",
   "az": "Yukatan yarımadası",
-  "sw": "Rasi ya Yucatan"
+  "sw": "Rasi ya Yucatan",
+  "pt-br": "Península de Iucatã"
  },
  "Q60064": {
   "pl": "Alaska",
@@ -4287,7 +4350,8 @@
   "uz": "Alyaska",
   "az": "Alyaska yarımadası",
   "sw": "Rasi ya Alaska",
-  "sv": "Alaskahalvön"
+  "sv": "Alaskahalvön",
+  "pt-br": "Península do Alasca"
  },
  "Q812": {
   "en": "Florida",
@@ -4306,7 +4370,8 @@
   "uz": "Florida",
   "yo": "Florida",
   "ha": "Florida",
-  "mul": "Florida"
+  "mul": "Florida",
+  "pt-br": "Flórida"
  },
  "Q213237": {
   "pl": "Półwysep Valdés",
@@ -4333,7 +4398,8 @@
   "nl": "Shandong Peninsula",
   "az": "Şandun yarımadası",
   "it": "Penisola dello Shandong",
-  "ro": "Peninsula Shandong"
+  "ro": "Peninsula Shandong",
+  "pt-br": "Península de Shandong"
  },
  "Q37056": {
   "pl": "Tajmyr",
@@ -4381,7 +4447,8 @@
   "sv": "Kamtjatka",
   "uz": "Kamchatka",
   "sw": "Kamchatka",
-  "ha": "Yankin Kamchatka"
+  "ha": "Yankin Kamchatka",
+  "pt-br": "Península de Kamchatka"
  },
  "Q18758": {
   "pl": "Półwysep Malajski",
@@ -4414,7 +4481,8 @@
   "sw": "Pembe la Afrika",
   "az": "Afrika buynuzu",
   "en": "Horn of Africa",
-  "uz": "Somali (yarim orol)"
+  "uz": "Somali (yarim orol)",
+  "pt-br": "Chifre da África"
  },
  "Q23522": {
   "pl": "Półwysep Bałkański",
@@ -4430,7 +4498,8 @@
   "id": "Balkan",
   "en": "Balkans",
   "ro": "Peninsula Balcanică",
-  "uz": "Bolqon yarim oroli"
+  "uz": "Bolqon yarim oroli",
+  "pt-br": "Bálcãs"
  },
  "Q60140": {
   "pl": "subkontynent indyjski",
@@ -4446,7 +4515,8 @@
   "ro": "subcontinentul Indian",
   "cs": "Indický subkontinent",
   "id": "anak benua India",
-  "ha": "Geology na yankin Indiya"
+  "ha": "Geology na yankin Indiya",
+  "pt-br": "Subcontinente indiano"
  },
  "Q21195": {
   "pl": "Skandynawia",
@@ -4462,7 +4532,8 @@
   "de": "Skandinavien",
   "en": "Scandinavia",
   "ro": "Scandinavia",
-  "uz": "Skandinaviya"
+  "uz": "Skandinaviya",
+  "pt-br": "Escandinávia"
  },
  "Q27617163": {
   "pl": "Indochiny",
@@ -4495,7 +4566,8 @@
   "en": "Arabian Peninsula",
   "ro": "Peninsula Arabică",
   "uz": "Arabiston yarim oroli",
-  "ha": "Yankin Larabawa"
+  "ha": "Yankin Larabawa",
+  "pt-br": "Península Arábica"
  },
  "Q2680905": {
   "fr": "péninsule de Mawson",
@@ -4642,7 +4714,8 @@
   "ro": "Golful Bengal",
   "cs": "Bengálský záliv",
   "uz": "Bengaliya qo‘ltig‘i",
-  "az": "Benqal körfəzi"
+  "az": "Benqal körfəzi",
+  "pt-br": "Golfo de Bengala"
  },
  "Q12630": {
   "nl": "Golf van Mexico",
@@ -4724,7 +4797,8 @@
   "de": "Persischer Golf",
   "en": "Persian Gulf",
   "ro": "Golful Persic",
-  "cs": "Perský záliv"
+  "cs": "Perský záliv",
+  "pt-br": "Golfo Pérsico"
  },
  "Q41573": {
   "pl": "Zatoka Biskajska",
@@ -4740,7 +4814,8 @@
   "cs": "Biskajský záliv",
   "az": "Biskay körfəzi",
   "uz": "Biskay qoʻltigʻi",
-  "sw": "Ghuba ya Biskaya"
+  "sw": "Ghuba ya Biskaya",
+  "pt-br": "Golfo da Biscaia"
  },
  "Q41430": {
   "pl": "Zatoka Gwinejska",
@@ -4758,7 +4833,8 @@
   "ro": "Golful Guineei",
   "cs": "Guinejský záliv",
   "uz": "Gvineya qoʻltigʻi",
-  "ha": "Tekun Guinea"
+  "ha": "Tekun Guinea",
+  "pt-br": "Golfo da Guiné"
  },
  "Q61304": {
   "pl": "Campeche",
@@ -4820,7 +4896,8 @@
   "cs": "Adenský záliv",
   "uz": "Adan qoʻltigʻi",
   "az": "Ədən körfəzi",
-  "ha": "Tekun Aden"
+  "ha": "Tekun Aden",
+  "pt-br": "Golfo de Áden"
  },
  "Q79948": {
   "pl": "Zatoka Omańska",
@@ -4836,7 +4913,8 @@
   "en": "Gulf of Oman",
   "ro": "Golful Oman",
   "cs": "Ománský záliv",
-  "uz": "Ummon qoʻltigʻi"
+  "uz": "Ummon qoʻltigʻi",
+  "pt-br": "Golfo de Omã"
  },
  "Q223810": {
   "pl": "Zatoka Jamesa",
@@ -4926,7 +5004,8 @@
   "ro": "Golful Finic",
   "sv": "Finska viken",
   "uz": "Fin qoʻltigʻi",
-  "sw": "Ghuba ya Ufini"
+  "sw": "Ghuba ya Ufini",
+  "pt-br": "Golfo da Finlândia"
  },
  "Q210118": {
   "pl": "Zatoka Lwia",
@@ -4939,7 +5018,8 @@
   "ro": "Golful Lion",
   "cs": "Lví záliv",
   "sw": "Ghuba ya Simba",
-  "az": "Lion körfəzi"
+  "az": "Lion körfəzi",
+  "pt-br": "Golfo de Leão"
  },
  "Q140290": {
   "it": "baia dell'Abbondanza",
@@ -4967,7 +5047,8 @@
   "az": "Müqqəddəs Lavrentiya körfəzi",
   "hu": "Szent Lőrinc-öböl",
   "sw": "Ghuba ya Saint Lawrence",
-  "uz": "San-lavrentiy qoʻltigʻi"
+  "uz": "San-lavrentiy qoʻltigʻi",
+  "pt-br": "Golfo de São Lourenço"
  },
  "Q212428": {
   "pl": "Zatoka Tonkińska",
@@ -4982,7 +5063,8 @@
   "hu": "Vietnámi-öböl",
   "uz": "Bakbo qo‘ltig‘i",
   "sw": "Ghuba ya Tonkin",
-  "az": "Bakbo körfəzi"
+  "az": "Bakbo körfəzi",
+  "pt-br": "Golfo de Tonkin"
  },
  "Q181857": {
   "pl": "Zatoka Fundy",
@@ -5014,7 +5096,8 @@
   "sv": "Río de la Plata",
   "sw": "Rio de la Plata",
   "uz": "La-Plata",
-  "az": "Rio-de-La-Plata"
+  "az": "Rio-de-La-Plata",
+  "pt-br": "Rio da Prata"
  },
  "Q1129590": {
   "fr": "golfe de Cook",
@@ -5062,7 +5145,8 @@
   "az": "Men körfəzi",
   "uz": "Men qoʻltigʻi",
   "sw": "Ghuba ya Maine",
-  "ro": "Golful Maine"
+  "ro": "Golful Maine",
+  "pt-br": "Golfo do Maine"
  },
  "Q216868": {
   "pl": "Zatoka Chesapeake",
@@ -5077,7 +5161,8 @@
   "cs": "Chesapeakská zátoka",
   "id": "Teluk Chesapeake",
   "az": "Çesapik körfəzi",
-  "ro": "Golful Chesapeake"
+  "ro": "Golful Chesapeake",
+  "pt-br": "Baía de Chesapeake"
  },
  "Q1536292": {
   "en": "San Jorge Gulf",
@@ -5134,7 +5219,8 @@
   "en": "Gulf of Panama",
   "ro": "Golful Panama",
   "cs": "Panamský záliv",
-  "sw": "Ghuba ya Panama"
+  "sw": "Ghuba ya Panama",
+  "pt-br": "Golfo do Panamá"
  },
  "Q1974744": {
   "nl": "Golf van Amundsen",
@@ -5172,7 +5258,8 @@
   "cs": "Andros",
   "id": "Andros, Bahama",
   "az": "Andros",
-  "ro": "Andros"
+  "ro": "Andros",
+  "pt-br": "Andros"
  },
  "Q866345": {
   "pl": "Wielka Bahama",
@@ -5262,7 +5349,8 @@
   "pl": "Tarawa",
   "sv": "Tarawa",
   "az": "Tarawa",
-  "uz": "Tarawa"
+  "uz": "Tarawa",
+  "pt-br": "Taraua"
  },
  "Q271901": {
   "pl": "Banaba",
@@ -5346,7 +5434,8 @@
   "sw": "Fatu Hiva",
   "cs": "Fatu Hiva",
   "id": "Fatu Hiva",
-  "ro": "Fatu Hiva"
+  "ro": "Fatu Hiva",
+  "pt-br": "Fatu Hiva"
  },
  "Q319836": {
   "pl": "Pohnpei",
@@ -5358,7 +5447,8 @@
   "ro": "Pohnpei",
   "de": "Pohnpei",
   "id": "Pohnpei",
-  "cs": "Pohnpei"
+  "cs": "Pohnpei",
+  "pt-br": "Pohnpei"
  },
  "Q51679": {
   "en": "Saipan",
@@ -5372,7 +5462,8 @@
   "pl": "Saipan",
   "sv": "Saipan",
   "ro": "Saipan",
-  "hu": "Saipan"
+  "hu": "Saipan",
+  "pt-br": "Saipan"
  },
  "Q949090": {
   "pl": "Rota",
@@ -5429,7 +5520,8 @@
   "nl": "Lanai",
   "pl": "Lānaʻi",
   "sv": "Lanai",
-  "id": "Lanai"
+  "id": "Lanai",
+  "pt-br": "Lanai"
  },
  "Q239743": {
   "pl": "Ni'ihau",
@@ -5651,7 +5743,8 @@
   "sv": "Palmerston",
   "it": "Palmerston",
   "pl": "Palmerston",
-  "id": "Pulau Palmerston"
+  "id": "Pulau Palmerston",
+  "pt-br": "Ilha Palmerston"
  },
  "Q1531438": {
   "de": "Tematangi",
@@ -5684,7 +5777,8 @@
   "id": "Tatakoto",
   "pl": "Tatakoto",
   "ro": "Tatakoto",
-  "sv": "Tatakoto"
+  "sv": "Tatakoto",
+  "pt-br": "Tatakoto"
  },
  "Q976570": {
   "de": "Vostok",
@@ -5873,7 +5967,8 @@
   "sw": "Lombok",
   "az": "Lombok",
   "mul": "Pulau Lombok",
-  "ro": "Insula Lombok"
+  "ro": "Insula Lombok",
+  "pt-br": "Lombok"
  },
  "Q4648": {
   "en": "Bali Island",
@@ -5890,7 +5985,8 @@
   "uz": "Bali",
   "az": "Bali",
   "sw": "Bali",
-  "mul": "Pulau Bali"
+  "mul": "Pulau Bali",
+  "pt-br": "Bali"
  },
  "Q208134": {
   "pl": "Madura",
@@ -5906,7 +6002,8 @@
   "az": "Madura adası",
   "uz": "Madura oroli",
   "ro": "Madura",
-  "mul": "Pulau Madura"
+  "mul": "Pulau Madura",
+  "pt-br": "Madura"
  },
  "Q334771": {
   "pl": "Belitung",
@@ -5919,7 +6016,8 @@
   "en": "Belitung Island",
   "cs": "Belitung",
   "az": "Belitung",
-  "mul": "Pulau Belitung"
+  "mul": "Pulau Belitung",
+  "pt-br": "Belitung"
  },
  "Q188428": {
   "pl": "Bangka",
@@ -5934,7 +6032,8 @@
   "uz": "Banka",
   "sw": "Bangka",
   "az": "Banqka",
-  "mul": "Pulau Bangka"
+  "mul": "Pulau Bangka",
+  "pt-br": "Bangka"
  },
  "Q267725": {
   "en": "Bunguran Island",
@@ -5968,7 +6067,8 @@
   "cs": "Siberut",
   "sv": "Siberut",
   "nl": "Siberut",
-  "mul": "Pulau Siberut"
+  "mul": "Pulau Siberut",
+  "pt-br": "Siberut"
  },
  "Q505707": {
   "pl": "Nias",
@@ -5982,7 +6082,8 @@
   "sw": "Nias",
   "az": "Nias adası",
   "cs": "Nias",
-  "mul": "Pulau Nias"
+  "mul": "Pulau Nias",
+  "pt-br": "Nias"
  },
  "Q3809449": {
   "en": "Simeulue Island",
@@ -6012,7 +6113,8 @@
   "az": "Timor",
   "uz": "Timor",
   "ha": "Timor",
-  "mul": "Timor"
+  "mul": "Timor",
+  "pt-br": "Timor"
  },
  "Q3812": {
   "en": "Sulawesi",
@@ -6047,7 +6149,8 @@
   "az": "Yava",
   "sw": "Java",
   "uz": "Yava",
-  "ha": "Java"
+  "ha": "Java",
+  "pt-br": "Java"
  },
  "Q36117": {
   "pl": "Borneo",
@@ -6082,7 +6185,8 @@
   "sw": "Sumatra",
   "uz": "Sumatra",
   "ha": "Sumatra",
-  "mul": "Sumatra"
+  "mul": "Sumatra",
+  "pt-br": "Sumatra"
  },
  "Q3326866": {
   "en": "Murzuq Desert",
@@ -6110,7 +6214,8 @@
   "cs": "Ténéré",
   "az": "Tenere",
   "ha": "Ténéré",
-  "id": "Gurun Ténéré"
+  "id": "Gurun Ténéré",
+  "pt-br": "Ténéré"
  },
  "Q190048": {
   "pl": "Tasili Wan Ahdżar",
@@ -6137,7 +6242,8 @@
   "nl": "Oostelijke Grote Erg",
   "cs": "Velký východní erg",
   "it": "Grande Erg Orientale",
-  "az": "Böyük Şərqi Erq"
+  "az": "Böyük Şərqi Erq",
+  "pt-br": "Grande Erg Oriental"
  },
  "Q1537020": {
   "de": "Westlicher Großer Erg",
@@ -6178,7 +6284,8 @@
   "id": "Gurun Chihuahua",
   "az": "Çiuaua",
   "cs": "Čivavská poušť",
-  "sv": "Chihuahuaöknen"
+  "sv": "Chihuahuaöknen",
+  "pt-br": "Deserto de Chihuahua"
  },
  "Q189429": {
   "pl": "Pustynia Sonora",
@@ -6193,7 +6300,8 @@
   "cs": "Sonorská poušť",
   "az": "Sonora",
   "id": "Gurun Sonora",
-  "sw": "Jangwa la Sonora"
+  "sw": "Jangwa la Sonora",
+  "pt-br": "Deserto de Sonora"
  },
  "Q1548386": {
   "en": "Great Salt Lake Desert",
@@ -6282,7 +6390,8 @@
   "ro": "Deșertul Namib",
   "cs": "Namibská poušť",
   "uz": "Namib",
-  "az": "Namib səhrası"
+  "az": "Namib səhrası",
+  "pt-br": "Deserto do Namibe"
  },
  "Q14314106": {
   "de": "Westliche Wüste",
@@ -6432,7 +6541,8 @@
   "uz": "Atakama",
   "az": "Atakama",
   "sw": "Atacama",
-  "mul": "Atacama"
+  "mul": "Atacama",
+  "pt-br": "Deserto de Atacama"
  },
  "Q1359850": {
   "pl": "Betpakdała",
@@ -6445,7 +6555,8 @@
   "it": "Betpak-Dala",
   "cs": "Hladová step",
   "sv": "Betpaqdala",
-  "ro": "Betpak-Dala"
+  "ro": "Betpak-Dala",
+  "pt-br": "Betpak-Dala"
  },
  "Q229269": {
   "pl": "Ar-Rab al-Chali",
@@ -6460,7 +6571,8 @@
   "az": "Rub-əl-Xali",
   "uz": "Rubʼ ul-xoli",
   "hu": "Rab-el-Háli",
-  "id": "Rub' Al-Khali"
+  "id": "Rub' Al-Khali",
+  "pt-br": "Rub' al-Khali"
  },
  "Q47700": {
   "pl": "Kalahari",
@@ -6494,7 +6606,8 @@
   "uz": "Gobi",
   "az": "Qobi",
   "sw": "Jangwa la Gobi",
-  "ha": "Hamadar Gobi"
+  "ha": "Hamadar Gobi",
+  "pt-br": "Deserto de Gobi"
  },
  "Q6583": {
   "de": "Sahara",
@@ -6513,7 +6626,8 @@
   "uz": "Sahroi Kabir",
   "yo": "Sàhárà",
   "ha": "Sahara",
-  "mul": "Sahara"
+  "mul": "Sahara",
+  "pt-br": "deserto do Saara"
  },
  "Q788": {
   "en": "Arctic Ocean",
@@ -6532,7 +6646,8 @@
   "yo": "Òkun Árktìkì",
   "uz": "Shimoliy Muz okeani",
   "ha": "Tekun Arewa Mai Sanyi",
-  "mul": "Arctic Ocean"
+  "mul": "Arctic Ocean",
+  "pt-br": "Oceano Ártico"
  },
  "Q7354": {
   "en": "Southern Ocean",
@@ -6549,7 +6664,8 @@
   "sv": "Antarktiska oceanen",
   "sw": "Bahari ya Kusini",
   "yo": "Òkun Apáagúúsù",
-  "uz": "Janubiy okean"
+  "uz": "Janubiy okean",
+  "pt-br": "Oceano Antártico"
  },
  "Q97": {
   "en": "Atlantic Ocean",
@@ -6567,7 +6683,8 @@
   "sw": "Atlantiki",
   "uz": "Atlantika okeani",
   "yo": "Òkun Atlántíkì",
-  "ha": "Tekun Atalanta"
+  "ha": "Tekun Atalanta",
+  "pt-br": "Oceano Atlântico"
  },
  "Q98": {
   "en": "Pacific Ocean",
@@ -6585,7 +6702,8 @@
   "sw": "Pasifiki",
   "uz": "Tinch okeani",
   "yo": "Òkun Pàsífíkì",
-  "ha": "Pacific Ocean"
+  "ha": "Pacific Ocean",
+  "pt-br": "Oceano Pacífico"
  },
  "Q1239": {
   "en": "Indian Ocean",
@@ -6603,7 +6721,8 @@
   "sw": "Bahari ya Hindi",
   "uz": "Hind okeani",
   "yo": "Òkun Índíà",
-  "ha": "Tekun Indiya"
+  "ha": "Tekun Indiya",
+  "pt-br": "Oceano Índico"
  },
  "Q166": {
   "fr": "mer Noire",
@@ -6621,7 +6740,8 @@
   "sw": "Bahari Nyeusi",
   "uz": "Qora dengiz",
   "yo": "Òkun Dúdú",
-  "ha": "Black Sea"
+  "ha": "Black Sea",
+  "pt-br": "mar Negro"
  },
  "Q159183": {
   "pl": "Morze Filipińskie",
@@ -6669,7 +6789,8 @@
   "ro": "Marea Chinei de Sud",
   "cs": "Jihočínské moře",
   "uz": "Janubiy Xitoy dengizi",
-  "az": "Cənubi Çin dənizi"
+  "az": "Cənubi Çin dənizi",
+  "pt-br": "Mar da China Meridional"
  },
  "Q58705": {
   "pl": "Morze Arabskie",
@@ -6687,7 +6808,8 @@
   "cs": "Arabské moře",
   "uz": "Arabiston dengizi",
   "sw": "Bahari ya Kiarabu",
-  "ha": "Tekun Larabawa"
+  "ha": "Tekun Larabawa",
+  "pt-br": "Mar Arábico"
  },
  "Q131274": {
   "pl": "Morze Beauforta",
@@ -6721,7 +6843,8 @@
   "sv": "Karibiska havet",
   "sw": "Bahari ya Karibi",
   "yo": "Òkun Kàríbẹ́ánì",
-  "uz": "Karib dengizi"
+  "uz": "Karib dengizi",
+  "pt-br": "Mar do Caribe"
  },
  "Q184189": {
   "pl": "Morze Labradorskie",
@@ -6736,7 +6859,8 @@
   "cs": "Labradorské moře",
   "az": "Labrador dənizi",
   "hu": "Labrador-tenger",
-  "sw": "Bahari ya Labrador"
+  "sw": "Bahari ya Labrador",
+  "pt-br": "Mar do Labrador"
  },
  "Q5484": {
   "de": "Kaspisches Meer",
@@ -6753,7 +6877,8 @@
   "sv": "Kaspiska havet",
   "sw": "Bahari ya Kaspi",
   "uz": "Kaspiy dengizi",
-  "ha": "Caspian Sea"
+  "ha": "Caspian Sea",
+  "pt-br": "Mar Cáspio"
  },
  "Q23406": {
   "pl": "Morze Czerwone",
@@ -6771,7 +6896,8 @@
   "en": "Red Sea",
   "ro": "Marea Roșie",
   "uz": "Qizil dengiz",
-  "ha": "Red Sea"
+  "ha": "Red Sea",
+  "pt-br": "Mar Vermelho"
  },
  "Q41602": {
   "pl": "Morze Ochockie",
@@ -6821,7 +6947,8 @@
   "sw": "Bahari ya Mediteranea",
   "yo": "Òkun Mẹditéránì",
   "uz": "Oq dengiz",
-  "ha": "Bahar Rum"
+  "ha": "Bahar Rum",
+  "pt-br": "Mar Mediterrâneo"
  },
  "Q164466": {
   "pl": "Morze Rossa",
@@ -6856,7 +6983,8 @@
   "uz": "Marjon dengizi",
   "az": "Mərcan dənizi",
   "id": "Laut Karang",
-  "sw": "Bahari ya Matumbawe"
+  "sw": "Bahari ya Matumbawe",
+  "pt-br": "Mar de Coral"
  },
  "Q27092": {
   "cs": "Japonské moře",
@@ -6874,7 +7002,8 @@
   "uz": "Yapon dengizi",
   "az": "Yapon dənizi",
   "ha": "Tekun Japan",
-  "mul": "Sea of Japan"
+  "mul": "Sea of Japan",
+  "pt-br": "Mar do Japão"
  },
  "Q19270": {
   "pl": "Morze Celebes",
@@ -6891,7 +7020,8 @@
   "az": "Sulavesi dənizi",
   "uz": "Sulavesi",
   "sw": "Bahari ya Celebes",
-  "mul": "Celebes Sea"
+  "mul": "Celebes Sea",
+  "pt-br": "Mar de Celebes"
  },
  "Q160194": {
   "pl": "Morze Sulu",
@@ -6940,7 +7070,8 @@
   "cs": "Grónské moře",
   "uz": "Grenlandiya dengizi",
   "az": "Qrenland dənizi",
-  "sw": "Bahari ya Greenland"
+  "sw": "Bahari ya Greenland",
+  "pt-br": "mar da Groenlândia"
  },
  "Q171510": {
   "pl": "Morze Banda",
@@ -6970,7 +7101,8 @@
   "cs": "moře Scotia",
   "az": "Skotia dənizi",
   "sw": "Bahari ya Scotia",
-  "ha": "Tekun scotia"
+  "ha": "Tekun scotia",
+  "pt-br": "Mar de Scotia"
  },
  "Q545": {
   "pl": "Morze Bałtyckie",
@@ -6987,7 +7119,8 @@
   "sv": "Östersjön",
   "sw": "Bahari ya Baltiki",
   "uz": "Boltiq dengizi",
-  "ha": "Tekun Baltic"
+  "ha": "Tekun Baltic",
+  "pt-br": "Mar Báltico"
  },
  "Q45823": {
   "pl": "Morze Barentsa",
@@ -7020,7 +7153,8 @@
   "ro": "Marea Nordului",
   "sv": "Nordsjön",
   "sw": "Bahari ya Kaskazini",
-  "uz": "Shimoliy dengiz"
+  "uz": "Shimoliy dengiz",
+  "pt-br": "Mar do Norte"
  },
  "Q41735": {
   "pl": "Morze Irlandzkie",
@@ -7036,7 +7170,8 @@
   "id": "Laut Irlandia",
   "az": "İrland dənizi",
   "uz": "Irlandiya dengizi",
-  "sw": "Bahari ya Eire"
+  "sw": "Bahari ya Eire",
+  "pt-br": "Mar da Irlanda"
  },
  "Q49364": {
   "id": "Laut Jawa",
@@ -7052,7 +7187,8 @@
   "sv": "Javasjön",
   "az": "Yava dənizi",
   "uz": "Yava dengizi",
-  "sw": "Bahari ya Java"
+  "sw": "Bahari ya Java",
+  "pt-br": "Mar de Java"
  },
  "Q47632": {
   "pl": "Morze Andamańskie",
@@ -7068,7 +7204,8 @@
   "cs": "Andamanské moře",
   "uz": "Andaman dengizi",
   "az": "Andaman dənizi",
-  "sw": "Bahari ya Andamani"
+  "sw": "Bahari ya Andamani",
+  "pt-br": "Mar de Andamão"
  },
  "Q37960": {
   "pl": "Morze Żółte",
@@ -7229,7 +7366,8 @@
   "sv": "Laptevhavet",
   "uz": "Laptev dengizi",
   "az": "Laptevlər dənizi",
-  "sw": "Bahari ya Laptev"
+  "sw": "Bahari ya Laptev",
+  "pt-br": "Mar de Laptev"
  },
  "Q44725": {
   "pl": "Morze Beringa",
@@ -7310,6 +7448,7 @@
   "ro": "Marea Adriatică",
   "sv": "Adriatiska havet",
   "sw": "Adria",
-  "uz": "Adriatika dengizi"
+  "uz": "Adriatika dengizi",
+  "pt-br": "Mar Adriático"
  }
 }
