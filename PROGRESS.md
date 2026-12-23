@@ -623,3 +623,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - "Qual tem mais habitantes?", "Qual tem maior área?" e "Qual fica mais ao norte?" não repetem país na mesma rodada.
 - "Ordem por população" usa 40 países diferentes nas 10 rodadas da partida.
 - Um erro numa tela mostra "Tentar de novo" em vez de deixar o app em branco; as estatísticas abrem mesmo com um quiz que a versão não conhece.
+- O app abre mesmo com o progresso guardado estragado: ignora o registro ruim e mantém os outros.

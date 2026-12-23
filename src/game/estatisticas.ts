@@ -1,4 +1,4 @@
-import { salvar } from './salvar'
+import { lerRegistro, salvar } from './salvar'
 // Estatísticas por quiz e modo, e conquistas. A função `atualizar` é pura; o armazenamento fica embaixo.
 // Precisão: no clicar, acertos de primeira sobre o total; no digitar, itens encontrados sobre o total.
 export interface Estatistica {
@@ -87,13 +87,7 @@ export function conquistas(stats: Estatisticas, diarioDias: string[]): Set<Conqu
 
 const CHAVE = 'seterra:estatisticas'
 
-export function lerEstatisticas(): Estatisticas {
-  try {
-    return JSON.parse(localStorage.getItem(CHAVE) ?? '{}') as Estatisticas
-  } catch {
-    return {}
-  }
-}
+export const lerEstatisticas = (): Estatisticas => lerRegistro<Estatistica>(CHAVE)
 
 export function registrarPartida(quizId: string, modo: string, r: Resultado): void {
   try {

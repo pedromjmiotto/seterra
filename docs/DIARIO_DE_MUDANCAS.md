@@ -1737,3 +1737,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/Protecao.tsx` (novo), `src/main.tsx`, `src/App.tsx`, `src/usuarios/Usuarios.tsx`, `src/usuarios/Usuarios.css` e `src/telas.test.tsx`.
 - **Verificação:** provoquei os dois erros no navegador e em dois testes novos. Medi o contraste das estatísticas, da conquista aberta e da lista de usuários em 6 combinações de cor, e nenhum texto ficou abaixo do mínimo. Todas as etapas do `npm run check` passaram (374 testes).
 - **Commit:** "Um erro numa tela não deixa mais o app em branco".
+
+### Rodada 197 — Progresso estragado não impede o app de abrir
+- **O que mudou:** o desafio diário, as estatísticas e a revisão usam agora um leitor só, que ignora o registro estragado e mantém os outros.
+- **Por quê:** um valor nulo no desafio diário derrubava o app já na abertura, e recarregar caía de novo. O app não grava valores assim, mas um arquivo de progresso editado poderia trazer.
+- **O que ficou de fora:** o histórico dos 10 últimos resultados não passou por esse teste. Um registro com os campos errados, mas no formato certo, ainda é aceito.
+- **Arquivos:** `src/game/salvar.ts`, `src/game/salvar.test.ts`, `src/game/diario.ts`, `src/game/estatisticas.ts` e `src/game/leitner.ts`.
+- **Verificação:** antes, 35 de 594 aberturas com dados estragados caíam. Depois da correção, repeti 108 aberturas com esses três registros, e nenhuma caiu. Um teste novo confere o leitor. Todas as etapas do `npm run check` passaram (375 testes).
+- **Commit:** "Progresso estragado não impede o app de abrir".

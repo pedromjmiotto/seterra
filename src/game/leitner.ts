@@ -1,4 +1,4 @@
-import { salvar } from './salvar'
+import { lerRegistro, salvar } from './salvar'
 // Repetição espaçada (Leitner, 5 caixas). Lógica pura; o armazenamento fica no fim do arquivo.
 export const INTERVALOS_DIAS = [1, 3, 7, 14, 30]
 const DIA_MS = 24 * 60 * 60 * 1000
@@ -28,13 +28,7 @@ export function vencidos(registros: Record<string, Registro>, agora: number): st
 // Armazenamento: uma chave com todos os registros. Falha de armazenamento não quebra o jogo.
 const CHAVE = 'seterra:leitner'
 
-export function lerRegistros(): Record<string, Registro> {
-  try {
-    return JSON.parse(localStorage.getItem(CHAVE) ?? '{}') as Record<string, Registro>
-  } catch {
-    return {}
-  }
-}
+export const lerRegistros = (): Record<string, Registro> => lerRegistro<Registro>(CHAVE)
 
 export function registrarResposta(id: string, acertou: boolean, agora = Date.now()): void {
   try {

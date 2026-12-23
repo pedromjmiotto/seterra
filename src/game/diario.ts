@@ -1,4 +1,4 @@
-import { salvar } from './salvar'
+import { lerRegistro, salvar } from './salvar'
 // Desafio diário sem servidor: o mesmo dia gera as mesmas perguntas em qualquer aparelho.
 import type { Pais } from '../data/paises'
 import { montarRodada, type Pergunta } from './perguntas'
@@ -49,13 +49,7 @@ export const completoNoDia = (r: ResultadoDiario) => (r.respondidas ?? r.total) 
 
 const CHAVE = 'seterra:diario'
 
-export function lerDiario(): Record<string, ResultadoDiario> {
-  try {
-    return JSON.parse(localStorage.getItem(CHAVE) ?? '{}') as Record<string, ResultadoDiario>
-  } catch {
-    return {}
-  }
-}
+export const lerDiario = (): Record<string, ResultadoDiario> => lerRegistro<ResultadoDiario>(CHAVE)
 
 export function registrarDiario(dia: string, r: ResultadoDiario): void {
   try {
