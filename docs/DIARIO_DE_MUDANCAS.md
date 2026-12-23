@@ -2094,3 +2094,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/build-lugares.mjs`, `src/data/lugares.json`, `src/data/fisica.json`, `src/extras/Extras.tsx`, `src/extras/lugares.test.ts` e `DATA_SOURCES.md`.
 - **Verificação:** comparei os dados de antes e depois: só as três cordilheiras mudaram. Um teste novo confere que nenhuma vem repetida. Todas as etapas do `npm run check` passaram (415 testes). Vi na tela os Transantárticos, os Gates Ocidentais e o Mar de Ross.
 - **Commit:** "Antártida vista do polo e cordilheiras inteiras".
+
+### Rodada 239 — Ártico sem achatar e oceanos sem riscos
+- **O que mudou:** nos quizzes de mapa, todo lugar acima de 60° de latitude norte aparece num mapa centrado nele, com a forma de verdade. Vale para mares, baías, lagos, penínsulas e cordilheiras, como o Mar de Kara, a Baía de Baffin e os Montes Chersky. Os oceanos e mares perderam o contorno, e com ele os riscos que apareciam no meio.
+- **Por quê:** o mapa comum achatava o norte, e o Oceano Ártico virava uma faixa fina no alto da tela.
+- **O que ficou de fora:** os recortes retos dos mares, como o do Ártico, vêm assim da fonte.
+- **Arquivos:** `src/extras/Extras.tsx`.
+- **Verificação:** desenhei os 24 lugares mais ao norte e olhei um por um. No app, em tamanho de celular, vi o Mar de Laptev, o Oceano Ártico e o Atlântico. Todas as etapas do `npm run check` passaram (415 testes).
+- **Commit:** "Ártico sem achatar e oceanos sem riscos".

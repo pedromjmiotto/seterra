@@ -665,3 +665,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Mais 43 registros que não são cidade saíram dos quizzes, como centros de detenção e uma loja de empilhadeiras, e 56 nomes foram arrumados, quase todos por começarem com minúscula.
 - A pesquisa acha cidades de 300 mil habitantes ou mais ("Campinas", "Osaka") e leva ao quiz das cidades do país.
 - Montes Transantárticos e Gates Ocidentais aparecem inteiros, e os lugares da Antártida são mostrados num mapa visto do polo.
+- Os lugares do Ártico aparecem sem achatamento nos quizzes de mapa, e os oceanos e mares não têm mais riscos no meio.

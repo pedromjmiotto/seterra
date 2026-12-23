@@ -511,8 +511,9 @@ const ILHAS = { type: 'GeometryCollection', geometries: [...ILHAS_CARIBE, ...ILH
 const Destaque = memo(function Destaque({ lugar, formas }: { lugar: Item; formas: Map<string, Item> }) {
   const [lon, lat] = geoCentroid(lugar)
   // Perto do polo sul, o mapa comum achata a Antártida num risco: ali ele é visto do polo, com o continente inteiro e a ponta da América do Sul.
-  const polar = lat < -65
-  const projecao = polar ? geoAzimuthalEqualArea().rotate([0, 90]).scale(150) : geoEqualEarth().rotate([-lon, 0]).center([0, lat]).fitExtent([[60, 40], [240, 180]], lugar)
+  const projecao = lat < -65 ? geoAzimuthalEqualArea().rotate([0, 90]).scale(150)
+    // No Ártico, o achatamento some com o mapa centrado no próprio lugar.
+    : (lat > 60 ? geoAzimuthalEqualArea().rotate([-lon, -lat]) : geoEqualEarth().rotate([-lon, 0]).center([0, lat])).fitExtent([[60, 40], [240, 180]], lugar)
   // Lugar pequeno não pode ampliar até sumir a referência dos países: de 600 a 1000, até ele ter uns 40 de largura (um quarto do que encheria o quadro).
   // No Pacífico, com 600 só se via mar: 140 abre até aparecer a Oceania, a Ásia ou a América.
   // As ilhas gregas são próximas umas das outras: 1800 mostra o contorno e ainda deixa ver a Grécia ou a Turquia.
@@ -529,8 +530,8 @@ const Destaque = memo(function Destaque({ lugar, formas }: { lugar: Item; formas
       <path d={caminho(LAGOS) ?? ''} fill="var(--mar)" />
       {/* Lugar minúsculo (Santorini, na Grécia) não se vê sozinho: ganha um círculo em volta. */}
       {Math.max(x1 - x0, y1 - y0) < 8 && <circle cx={(x0 + x1) / 2} cy={(y0 + y1) / 2} r="9" fill="none" stroke="var(--mapa-piscar)" strokeWidth="2" />}
-      {/* Rio é linha: sem preenchimento e mais grosso. */}
-      <path d={caminho(lugar) ?? ''} fill={lugar.geometry.type === 'MultiLineString' ? 'none' : 'var(--mapa-piscar)'} fillOpacity="0.7" stroke="var(--mapa-piscar)" strokeWidth={lugar.geometry.type === 'MultiLineString' ? 2.5 : 1} />
+      {/* Rio é linha: sem preenchimento e mais grosso. Oceano e mar (id "o-…") vão sem contorno, que riscava as emendas dos 180° e do equador. */}
+      <path d={caminho(lugar) ?? ''} fill={lugar.geometry.type === 'MultiLineString' ? 'none' : 'var(--mapa-piscar)'} fillOpacity="0.7" stroke="var(--mapa-piscar)" strokeWidth={lugar.geometry.type === 'MultiLineString' ? 2.5 : String(lugar.id).startsWith('o-') ? 0 : 1} />
     </svg>
   )
 })
