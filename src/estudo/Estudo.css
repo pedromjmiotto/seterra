@@ -32,6 +32,27 @@
   text-align: center;
 }
 
+.legenda-status {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--espaco-1) var(--espaco-4);
+  list-style: none;
+  padding: 0;
+  margin: var(--espaco-2) 0 0;
+  font-size: var(--texto-s);
+  opacity: 1;
+}
+
+.legenda-status i {
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  margin-right: 0.4em;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+
 /* Países do grupo: duas bandeiras por linha, em vez de uma faixa inteira. */
 .estudo-grade {
   list-style: none;

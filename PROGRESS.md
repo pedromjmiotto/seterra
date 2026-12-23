@@ -608,3 +608,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Revisão do dia vazia explica como os itens chegam até ela, nos 19 idiomas.
 - Versão 0.95.0: a pesquisa acha também "Bandeiras", "Capitais" e, com o Modo complexo ligado, os quizzes de "Mais quizzes".
 - Com "Cores para daltonismo" ligado, os textos que explicam as cores citam as cores que aparecem no mapa, nos 19 idiomas.
+- Mapa do Modo estudo com legenda de bolinhas coloridas (novo, aprendendo, dominado), sempre visível.

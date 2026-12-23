@@ -1,4 +1,3 @@
-import { textoComCores } from '../daltonico'
 import { focar } from '../components/focar'
 import ILHAS from '../data/ilhasOceania.json'
 import { CabecalhoTela } from '../components/Cabecalho'
@@ -147,10 +146,14 @@ function Mapa({ sub, paises, regs, selecionado, onSelecionar }: { sub: SubEstudo
       </div>
       <button type="button" onClick={pedirPosicao} disabled={!navigator.geolocation}>{TEXTOS.minhaPosicao}</button>
       {semPosicao && <p className="legenda-mapa">{TEXTOS.posicaoIndisponivel}</p>}
-      <details className="legenda-mapa">
-        <summary>{TEXTOS.legenda}</summary>
-        {textoComCores(TEXTOS.legendaDominio)}
-      </details>
+      <ul className="legenda-mapa legenda-status">
+        {(Object.keys(COR_STATUS) as Status[]).map((s) => (
+          <li key={s}>
+            <i style={{ background: COR_STATUS[s] }} />
+            {TEXTOS[s]}
+          </li>
+        ))}
+      </ul>
     </>
   )
 }
