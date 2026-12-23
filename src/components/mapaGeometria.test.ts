@@ -8,6 +8,8 @@ import { geoPath } from 'd3-geo'
 import { carregarEstadosLonLat, carregarPaises, type Item } from '../data/geo'
 import { QUIZZES } from '../data/quizzes'
 import ec from '../data/estadosAmerica/EC.json'
+import fm from '../data/estadosAmerica/FM.json'
+import gq from '../data/estadosAmerica/GQ.json'
 import es from '../data/estadosAmerica/ES.json'
 import pt from '../data/estadosAmerica/PT.json'
 import sc from '../data/estadosAmerica/SC.json'
@@ -175,7 +177,7 @@ describe('ajustarVolta: o desenho repetido fica igual a cada volta', () => {
 
 it('quadros das ilhas: sobre o mar, sem cobrir uns aos outros, na direção verdadeira', () => {
   const terra = feature(mundo as unknown as Topology, (mundo as unknown as Topology).objects.land as GeometryCollection) as FeatureCollection
-  for (const [pais, ilhas] of [[es, ['ES-R-Canary Is.']], [pt, ['PRT-735', 'PRT-736']], [ec, ['ECU-1270']], [sc, ['SYC-5197']]] as const) {
+  for (const [pais, ilhas] of [[es, ['ES-R-Canary Is.']], [pt, ['PRT-735', 'PRT-736']], [ec, ['ECU-1270']], [sc, ['SYC-5197']], [gq, ['GNQ-1467']], [fm, ['FSM-4943']]] as const) {
     const dados = pais as unknown as { estados: { id: string; geo: Item }[] }
     const itens: Item[] = dados.estados.map((e) => ({ type: 'Feature', id: e.id, properties: { name: e.id }, geometry: e.geo.geometry }))
     const e = enquadrarMapa(itens, 'continente')
@@ -183,9 +185,9 @@ it('quadros das ilhas: sobre o mar, sem cobrir uns aos outros, na direção verd
     expect(e.quadros!.map((q) => q.id).sort()).toEqual([...ilhas].sort())
     for (const q of e.quadros!) {
       const [x, y, w, h] = q.caixa
-      // Todas ficam a oeste do país; as do sul (Canárias, Madeira, Ilhas Exteriores) também abaixo do meio dele.
+      // Todas ficam a oeste do país; as do sul (Canárias, Madeira, Ilhas Exteriores, Annobón) também abaixo do meio dele.
       expect(x + w / 2).toBeLessThan(x0 + w / 2)
-      if (q.id !== 'PRT-735' && q.id !== 'ECU-1270') expect(y + h / 2).toBeGreaterThan((y0 + y1) / 2)
+      if (!['PRT-735', 'ECU-1270', 'FSM-4943'].includes(q.id)) expect(y + h / 2).toBeGreaterThan((y0 + y1) / 2)
       for (let i = 0; i <= 8; i++)
         for (let k = 0; k <= 8; k++) expect(geoContains(terra, e.projecao.invert!([x + (w * i) / 8, y + (h * k) / 8])!)).toBe(false)
       for (const o of e.quadros!.filter((o) => o !== q)) {

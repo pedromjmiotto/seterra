@@ -2174,3 +2174,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/App.tsx`.
 - **Verificação:** com o processador 6 vezes mais lento, antes e depois: Modo estudo 2,0 → 0,35 s; Mais quizzes 1,1 → 0,4 s. Tocando só 1,5 segundo depois de abrir o app, o Modo estudo leva 0,6 s. Não testei num celular de verdade. Todas as etapas do `npm run check` passaram (420 testes).
 - **Commit:** "Modo estudo e Mais quizzes abrem sem espera".
+
+### Rodada 249 — Guiné Equatorial e Micronésia abrem maiores
+- **O que mudou:** no quiz de regiões da Guiné Equatorial, a ilha de Annobón foi para um quadrinho sobre o mar, e o resto do país abre com quase o dobro do tamanho. Na Micronésia, Yap ganhou o mesmo quadrinho, e o mapa abre cerca de uma vez e meia maior.
+- **Por quê:** uma ilha distante encolhia o mapa inteiro (pendência da rodada 246).
+- **O que ficou de fora:** Tonga e Granada ficam como estavam. Em Tonga, o quadro ia parar embaixo da barra do topo. Em Granada, as três ilhas já aparecem em bom tamanho. As ilhas da Micronésia continuam minúsculas, porque o país é quase todo mar.
+- **Arquivos:** `src/components/mapaGeometria.ts`, `src/components/mapaGeometria.test.ts` e `src/components/enquadrarPais.test.ts`.
+- **Verificação:** fotografei em tamanho de celular 21 quizzes de "Mais quizzes", e em todos os que têm mapa o lugar perguntado aparece inteiro. Fotografei também 8 mapas de regiões de ilhas. O mini-mapa do canto cobre parte do país em cerca de 4 países; os outros cantos seriam piores. Todas as etapas do `npm run check` passaram (420 testes).
+- **Commit:** "Guiné Equatorial e Micronésia abrem maiores".

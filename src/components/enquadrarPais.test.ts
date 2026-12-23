@@ -8,8 +8,8 @@ const ARQUIVOS = import.meta.glob<{ estados: { id: string; nome: string; geo: { 
 it('mapa de estados abre no próprio país: todo estado dentro da tela, e o país ocupa a tela', () => {
   for (const [arquivo, { estados }] of Object.entries(ARQUIVOS)) {
     const itens = estados.map((e): Item => ({ type: 'Feature', id: e.id, properties: { name: e.nome }, geometry: e.geo.geometry }))
-    // Espanha, Portugal, Equador e Seicheles têm as ilhas distantes em quadros próprios (testados em mapaGeometria.test.ts).
-    if (/\/(ES|PT|EC|SC)\.json$/.test(arquivo)) continue
+    // Espanha, Portugal, Equador, Seicheles, Guiné Equatorial e Micronésia têm as ilhas distantes em quadros próprios (testados em mapaGeometria.test.ts).
+    if (/\/(ES|PT|EC|SC|GQ|FM)\.json$/.test(arquivo)) continue
     const { projecao, vbW, vbH } = enquadrarMapa(itens, 'pais')
     const [[x0, y0], [x1, y1]] = geoPath(projecao).bounds({ type: 'FeatureCollection', features: itens.map(maiorParte) })
     expect(Math.min(x0, y0), arquivo).toBeGreaterThan(0)

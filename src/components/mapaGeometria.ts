@@ -146,13 +146,15 @@ function enquadrarEua(itens: Item[]): Enquadrado {
 
 // Ilhas longe do resto do país: sem o quadro, encolheriam o mapa inteiro no quiz das regiões.
 // Cada quadro fica num ponto de mar (longitude, latitude do mapa principal), perto do litoral e na direção
-// verdadeira da ilha: Canárias, Madeira e Ilhas Exteriores (Seicheles) a sudoeste, Açores e Galápagos a oeste. O teste confere que não cobre terra.
+// verdadeira da ilha: Canárias, Madeira, Ilhas Exteriores (Seicheles) e Annobón a sudoeste, Açores, Galápagos e Yap a oeste. O teste confere que não cobre terra.
 const LUGAR_DAS_ILHAS: Record<string, [number, number]> = {
   'ES-R-Canary Is.': [-12, 34.5],
   'PRT-735': [-14.5, 39.5],
   'PRT-736': [-12.5, 35],
   'ECU-1270': [-82.8, 0.1],
   'SYC-5197': [55.35, -4.98],
+  'GNQ-1467': [8.45, 1.2],
+  'FSM-4943': [147.4, 8.2],
 }
 
 // País no lugar; cada arquipélago num quadro sobre o mar, na mesma escala.
