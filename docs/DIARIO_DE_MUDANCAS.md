@@ -2070,3 +2070,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/Protecao.tsx` e `src/telas.test.tsx`.
 - **Verificação:** o teste do aviso agora confere a mensagem. Provoquei um erro de propósito no app compilado e vi o aviso em tamanho de celular. Todas as etapas do `npm run check` passaram (413 testes).
 - **Commit:** "O aviso de erro diz qual foi o erro".
+
+### Rodada 236 — Segunda limpeza dos nomes de cidade
+- **O que mudou:** 43 registros que não são cidade saíram dos quizzes. Entre eles, 14 centros de detenção do Uruguai, uma loja de empilhadeiras no Vietnã, uma torre de celular no Butão e siglas soltas na Rússia. Outras 56 cidades tiveram o nome arrumado, quase todas porque começavam com minúscula, como "les Escaldes" e "tobruk city". Nenhuma cidade nova entrou.
+- **Por quê:** a rodada 232 tirou museus e hotéis, mas sobravam registros assim, alguns entre os 20 maiores do estado.
+- **O que ficou de fora:** aldeias numeradas de Papua-Nova Guiné ("Gena Number 2") e nomes duplos como "Biel/Bienne", que são nomes de verdade. Alguns nomes arrumados continuam estranhos, como "Tobruk city". A fonte não traz população para muitos deles.
+- **Arquivos:** `scripts/dados/build-estados-america.mjs`, 30 arquivos de `src/data/estadosAmerica/`, `src/data/partesPaises.test.ts` e `DATA_SOURCES.md`.
+- **Verificação:** li a lista de tudo que saiu e entrou, e conferi que nenhuma tradução perdeu a cidade dela. O teste agora confere que nenhum nome começa com minúscula. Todas as etapas do `npm run check` passaram (413 testes). Não abri na tela.
+- **Commit:** "Segunda limpeza dos nomes de cidade".

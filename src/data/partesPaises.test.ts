@@ -62,11 +62,14 @@ test('cidades de mesmo nome estão em dia com os dados', async () => {
 })
 
 test('museu, hotel, condado e distrito não contam como cidade', async () => {
-  for (const [pais, estado, nome] of [['LY', '', 'Museum'], ['CN', 'Qinghai', 'Maqin County'], ['CH', 'Zürich', 'Seen (Kreis 3)'], ['RO', '', 'Bucharest metropolitan area'], ['CD', '', 'Bandundu Province']]) {
+  for (const [pais, estado, nome] of [['LY', '', 'Museum'], ['CN', 'Qinghai', 'Maqin County'], ['CH', 'Zürich', 'Seen (Kreis 3)'], ['RO', '', 'Bucharest metropolitan area'], ['CD', '', 'Bandundu Province'], ['LY', '', 'Village'], ['RU', '', 'MTF'], ['BG', '', 'm. Blazna']]) {
     const estados = (await import(`./estadosAmerica/${pais}.json`)).default.estados as { nome: string; cidades: { nome: string }[] }[]
     expect(estados.length, pais).toBeGreaterThan(1)
     expect(estados.filter((e) => e.nome.includes(estado)).flatMap((e) => e.cidades.map((c) => c.nome)), pais).not.toContain(nome)
   }
+  // Nome começa com maiúscula, menos o prefixo zulu ("eMbalenhle").
+  const minusculos = Object.values(ARQUIVOS).flatMap(({ estados }) => estados.flatMap((e) => e.cidades.map((c) => c.nome))).filter((n) => /^\p{Ll}(?!\p{Lu})/u.test(n))
+  expect(minusculos).toEqual([])
   // Onde o estado é uma cidade só, os distritos ficam: sem eles o quiz não teria o que perguntar.
   const hungria = (await import('./estadosAmerica/HU.json')).default.estados
   expect(hungria.find((e) => e.nome === 'Budapest')!.cidades.length).toBeGreaterThan(20)
