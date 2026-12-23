@@ -565,3 +565,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Quizzes "Países com mais fusos horários" e "Países com mais vizinhos" sem contas discutíveis (China, França e outros), sem resposta repetida na rodada e com opções de valor mais próximo.
 - Quiz de ano de criação só com os 140 países em que as duas listas do projeto concordam; nos dois quizzes de ano, opções próximas e sem a outra data do mesmo país.
 - Quiz "Organização de cada país" com 8 organizações em vez de 3: entraram OTAN, ASEAN, Liga Árabe, União Africana e Commonwealth, nos 19 idiomas.
+- Quizzes de prato típico e animal símbolo sem opção errada equivalente à certa (Plov e Pilaf, Águia e Águia-real), e sem pratos de países da mesma região.

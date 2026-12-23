@@ -1217,3 +1217,13 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/baixar-organizacoes.mjs`, `data/fontes/wikidata-lote3/organizacoes.json`, `src/data/quizPaises.json`, `src/extras/Extras.tsx`, `src/extras/organizacoes.test.ts`, `src/i18n/*.ts` (19 idiomas), `DATA_SOURCES.md`.
 - **Verificação:** os membros vêm da Wikidata, e um teste novo confere o total de cada lista: OTAN 32, ASEAN 11, Liga Árabe 22, União Africana 54 e Commonwealth 56. Os outros dados dos países não mudaram. O quiz foi jogado no navegador em 360 px, em português. Todas as etapas do `npm run check` passaram (337 testes). Os nomes nos outros idiomas não foram vistos na tela; em hauçá e iorubá, três ficaram em inglês.
 - **Commit:** "Oito organizações no quiz de organizações".
+
+### Rodada 139 — Pratos e animais sem opção equivalente à certa
+- **O que mudou:**
+  - Nos quizzes "Prato típico por país" e "Animal símbolo por país", o mesmo prato ou animal com outro nome não aparece mais como opção errada. Exemplos: Plov e Pilaf, Ugali e Nshima, Camelo e Dromedário, Águia e Águia-real, Torogoz e Udu.
+  - No de pratos, as opções erradas vêm de países de outras regiões. Cuscuz, por exemplo, também se come no Egito, e não pode ser a opção "errada" para ele.
+  - "Lémure-de-cauda-anelada" virou "Lêmure-de-cauda-anelada", como se escreve no Brasil.
+- **Por quê:** quem escolhia "Pilaf" para um país do Plov era marcado como errado sem merecer.
+- **Arquivos:** `src/extras/Extras.tsx`, `src/extras/rodadas.test.ts`, `src/data/lote3.json`, `src/data/simbolosPaises.json`, `data/fontes/simbolos-revisao.json`.
+- **Verificação:** uma rodada de cada quiz foi jogada no navegador em 360 px, sem texto cortado. Um teste novo confere as opções. Todas as etapas do `npm run check` passaram (338 testes). A lista de nomes equivalentes foi escrita por mim e só serve para evitar opções injustas.
+- **Commit:** "Pratos e animais sem opção equivalente à certa".

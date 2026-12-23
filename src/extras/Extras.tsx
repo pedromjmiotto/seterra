@@ -139,6 +139,14 @@ function opcoesDeAno(certo: number, anos: number[], outraData?: number | null): 
   return emOrdemDeAno(quatro(ano(certo), erradas.map(ano)))
 }
 
+// O mesmo prato ou animal com outro nome: um não serve de opção errada para o outro.
+const SINONIMOS = [['Pilaf', 'Plov', 'Kabuli'], ['Ugali', 'Nshima', 'Nsima', 'Sadza', 'Sishwala', 'Papa'], ['Asado', 'Assado'], ['Kabsa', 'Machboos'], ['Camelo', 'Dromedário'], ['Torogoz', 'Udu'], ['Leopardo', 'Pantera']]
+function parecidos(a: string, b: string): boolean {
+  // Primeira palavra igual também conta: Águia e Águia-real, Lobo e Lobo-cinzento.
+  const [x, y] = [a, b].map((s) => s.split(/[\s-]/)[0])
+  return x === y || SINONIMOS.some((g) => g.includes(x) && g.includes(y))
+}
+
 // Rios e pontos turísticos: nomes nos outros idiomas (Wikidata), pelo código do lugar.
 const comNomes = <X extends { id: string }>(lista: X[]) => lista.map((x) => ({ ...x, ...(NOMES_LUGARES as Record<string, object>)[x.id] }))
 
@@ -364,8 +372,10 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
   if (tipo === 'pratoTipico' || tipo === 'animalSimbolo') {
     const chave = tipo === 'pratoTipico' ? 'prato' : 'animal'
     const lista = LOTE3.prato.filter((x) => POR_CODIGO.has(x.iso) && x[chave] !== null && !entregaPais(x[chave], x.iso))
-    const todas = lista.map((y) => ({ id: y[chave]!, rotulo: y[chave]! }))
-    return embaralhar(lista).slice(0, RODADA).map((x) => ({ texto: tipo === 'pratoTipico' ? T.quizPaises.pratoTipico(nome(x.iso)) : T.quizPaises.animalSimbolo(nome(x.iso)), sobre: [x.iso], opcoes: quatro({ id: x[chave]!, rotulo: x[chave]! }, todas), certo: x[chave]! }))
+    // Prato de país da mesma região também seria aceitável (cuscuz no Egito), então as erradas vêm de outras regiões.
+    const regiao = (a: string) => POR_CODIGO.get(a)!.subregiao
+    const erradas = (x: (typeof lista)[number]) => lista.filter((y) => !parecidos(x[chave]!, y[chave]!) && (tipo === 'animalSimbolo' || regiao(y.iso) !== regiao(x.iso))).map((y) => ({ id: y[chave]!, rotulo: y[chave]! }))
+    return embaralhar(lista).slice(0, RODADA).map((x) => ({ texto: tipo === 'pratoTipico' ? T.quizPaises.pratoTipico(nome(x.iso)) : T.quizPaises.animalSimbolo(nome(x.iso)), sobre: [x.iso], opcoes: quatro({ id: x[chave]!, rotulo: x[chave]! }, erradas(x)), certo: x[chave]! }))
   }
   if (['idiomaPor', 'idiomaFra', 'idiomaAra', 'idiomaSpa', 'doisIdiomas', 'maisDeTresIdiomas'].includes(tipo)) {
     if (tipo === 'doisIdiomas') return simOuNao(dadosIdioma.filter((p) => !p.duvida.length || p.idiomas.length > 2), (p) => p.idiomas.length === 2, (p) => T.quizPaises.dois(nome(p.cca2)))

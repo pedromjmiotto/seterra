@@ -92,6 +92,17 @@ it('anos: opções próximas, a pelo menos 3 anos, e sem a outra data do mesmo p
   }
 })
 
+it('prato e animal: nenhuma opção errada é o mesmo com outro nome', () => {
+  const primeira = (s: string) => s.split(/[\s-]/)[0]
+  for (let i = 0; i < 60; i++) for (const tipo of ['pratoTipico', 'animalSimbolo'] as const) for (const p of montar(tipo, new Map())) {
+    expect(p.opcoes).toHaveLength(4)
+    const outras = p.opcoes.filter((o) => o.id !== p.certo).map((o) => primeira(o.rotulo))
+    expect(outras, p.texto).not.toContain(primeira(p.certo))
+    if (p.certo === 'Plov') expect(outras).not.toContain('Pilaf')
+    if (p.certo === 'Dromedário') expect(outras).not.toContain('Camelo')
+  }
+})
+
 describe('ilhas da Indonésia e vulcões', () => {
   it('sem ilhas das Filipinas, que a fonte põe no mesmo arquipélago', () => {
     const ilhas = LUGARES.ilhasIndonesia.map((x) => x.en)
