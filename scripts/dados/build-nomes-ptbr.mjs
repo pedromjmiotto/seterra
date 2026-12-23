@@ -103,5 +103,11 @@ const EM_PT = {
   'LAO-3283': 'Prefeitura de Vientiane', 'PER-587': 'Província de Lima', 'BHS-5010': 'Freeport', 'AE-R-Neutral Zone': 'Zona Neutra',
 }
 for (const [id, pt] of Object.entries(EM_PT)) estados[id].pt = pt
+// Erro de digitação no rótulo da Wikidata de alguns idiomas: vale a grafia em que os outros idiomas do mesmo item concordam.
+const DIGITACAO = {
+  Charlottr: 'Charlotte', Marborough: 'Marlborough', Trashiyangste: 'Trashiyangtse', Sonsoral: 'Sonsorol', Shishelweni: 'Shiselweni',
+  'Benishangul-Gumaz': 'Benishangul-Gumuz', Kompot: 'Kampot', 'Mŏṇarāgala': 'Moneragala', 'Suss-Massa-Draa': 'Souss-Massa-Draa',
+}
+for (const lugares of [estados, capitais]) for (const nomes of Object.values(lugares)) for (const [l, n] of Object.entries(nomes)) if (DIGITACAO[n]) nomes[l] = DIGITACAO[n]
 writeFileSync('src/data/estadosAmericaNomes.json', JSON.stringify(estados) + '\n')
 writeFileSync('src/data/capitaisEstados.json', JSON.stringify(capitais, null, 2) + '\n')

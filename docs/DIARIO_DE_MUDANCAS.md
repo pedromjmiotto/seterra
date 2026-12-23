@@ -2270,6 +2270,15 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **O que mudou:** nos quizzes de estados do modo clicar, se o mini-mapa cobre uma região do quiz ao abrir, ele vai para o canto inferior esquerdo, desde que ali cubra menos. A versão passou para 0.103.0.
 - **Por quê:** na Argentina, o mini-mapa escondia a província de Misiones inteira. Em São Vicente, cobria parte da ilha principal.
 - **O que ficou de fora:** no modo digitar o mini-mapa continua em cima, porque embaixo fica a caixa de texto. Em São Vicente, ele ainda cobre metade de uma ilha pequena no sul.
-- **Arquivos:** `src/components/MiniMapa.tsx`, `src/components/MiniMapa.css` e os arquivos com o número da versão.
+- **Arquivos:** `src/components/MiniMapa.tsx`, `src/components/MiniMapa.css`, `src/components/mapaGeometria.ts` (a área de cada ilha é calculada uma vez só), `src/components/enquadrarPais.test.ts` e os arquivos com o número da versão.
 - **Verificação:** comparei fotos de 8 países antes e depois e conferi os Estados Unidos. O mini-mapa só mudou de lugar na Argentina e em São Vicente. Todas as etapas do `npm run check` passaram.
 - **Commit:** "Mini-mapa sai da frente do país (0.103.0)".
+
+### Rodada 261 — Nomes de estados com erro de digitação
+- **O que mudou:** 9 nomes escritos errado foram corrigidos nos idiomas em que apareciam, 21 trocas ao todo. Em português: Charlotte ("Charlottr"), Marlborough ("Marborough"), Trashiyangtse, Sonsorol, Shiselweni, Benishangul-Gumuz e Moneragala.
+- **Por quê:** o erro vinha do rótulo da Wikidata em alguns idiomas. No modo digitar, quem escrevia o nome certo não acertava.
+- **Como:** comparei cada nome com a forma em que os outros idiomas do mesmo lugar concordam. Só entraram os erros claros; traduções como "Berlim" e "Lácio" ficaram como estão.
+- **O que ficou de fora:** revisei as diferenças em português, espanhol e inglês. Nos outros 16 idiomas, só corrigi esses mesmos 9 nomes.
+- **Arquivos:** `scripts/dados/build-nomes-ptbr.mjs`, `src/data/estadosAmericaNomes.json`, `src/data/capitaisEstados.json` e `DATA_SOURCES.md`.
+- **Verificação:** comparei os dois arquivos de nomes antes e depois, e só essas 21 trocas aparecem. Todas as etapas do `npm run check` passaram.
+- **Commit:** "Nomes de estados com erro de digitação corrigidos".
