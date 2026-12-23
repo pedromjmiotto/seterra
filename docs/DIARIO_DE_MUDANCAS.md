@@ -1599,3 +1599,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/estudo/Estudo.tsx` e os 19 arquivos de `src/i18n/`.
 - **Verificação:** vi a tela em português, em 360 × 780. Todas as etapas do `npm run check` passaram (362 testes).
 - **Commit:** "Revisão do dia explicada".
+
+### Rodada 180 — Pesquisa acha todos os tipos de quiz (versão 0.95.0)
+- **O que mudou:** digitar "bandeira" ou "capitais" na pesquisa mostra essas telas. Com o Modo complexo ligado, ela acha também os quizzes de "Mais quizzes", como "opep", "vulcões" e "lagos". Tocar no resultado abre o quiz direto, e voltar retorna à pesquisa com o texto digitado.
+- **Por quê:** essas buscas davam "0 quizzes", mesmo existindo o quiz.
+- **O que ficou de fora:** com o Modo complexo desligado, "opep" continua sem resultado, porque esses quizzes ficam escondidos de propósito. Os novos resultados só aparecem com o tipo "Mapa" e o lugar "País", que são os iniciais.
+- **Arquivos:** `src/App.tsx`, `src/extras/Extras.tsx` e os arquivos com o número da versão.
+- **Verificação:** testei 10 buscas em 360 × 780 com o Modo complexo ligado e 3 com ele desligado, e o voltar pela seta e pelo navegador. Todas as etapas do `npm run check` passaram (362 testes).
+- **Commit:** "Pesquisa acha todos os tipos de quiz (0.95.0)".

@@ -49,7 +49,7 @@ import { distancias, perguntaVizinho, sortearDistintos, sortearRota, type Vizinh
 
 const RODADA = 10
 export const TIPOS = ['vizinhos', 'maior', 'maiorArea', 'maisAoNorte', 'continentePais', 'nomear', 'rota', 'ordem', 'rios', 'montanhas', 'desertos', 'mares', 'lagos', 'cordilheiras', 'penisulas', 'golfos', 'ilhasCaribe', 'ilhasPacifico', 'ilhasIndonesia', 'ilhasGregas', 'vulcoes', 'vulcoesAtivos', 'fusos', 'governo', 'anoCriacao', 'anoIndependencia', 'dominio', 'codigoTelefone', 'codigoIso', 'numVizinhos', 'orgs', 'membroUE', 'membroMercosul', 'membroOPEP', 'semSaida', 'religiao', 'fronteiras', 'idiomaPor', 'idiomaFra', 'idiomaAra', 'idiomaSpa', 'doisIdiomas', 'maisDeTresIdiomas', 'moedas', 'idiomas', 'pontos', 'fronteiraBR', 'fronteiraCN', 'fronteiraRU', 'fronteiraIN', 'fronteiraDE', 'montanhaAlta', 'picoContinente', 'canalPais', 'pratoTipico', 'animalSimbolo', 'ferrovias', 'estreitos', 'esportes', 'instrumentos', 'dancas', 'moedaAntiga', 'nomesAntigos', 'mudouNome', 'fronteirasMudaram', 'extintos', 'pontosFamosos', 'sitiosPatrimonio'] as const
-type Tipo = (typeof TIPOS)[number]
+export type Tipo = (typeof TIPOS)[number]
 // Quizzes com tela própria, fora da lista de perguntas.
 const PROPRIOS = ['rota', 'ordem', 'membroUE', 'membroMercosul', 'membroOPEP', 'fronteiraBR', 'fronteiraCN', 'fronteiraRU', 'fronteiraIN', 'fronteiraDE'] as const
 // Agrupa os quizzes da lista por assunto (ver src/extras/grupos.test.ts).
@@ -762,12 +762,12 @@ function Partida({ tipo, formas }: { tipo: Tipo; formas: Map<string, Item> }) {
   return <Escolhas tipo={tipo} formas={formas} />
 }
 
-export function Extras({ paises, onVoltar }: { paises: Item[]; onVoltar: () => void }) {
-  const [tipo, setTipo] = useState<Tipo | null>(null)
+export function Extras({ paises, direto, onVoltar }: { paises: Item[]; direto?: Tipo; onVoltar: () => void }) {
+  const [tipo, setTipo] = useState<Tipo | null>(direto ?? null)
   const [busca, setBusca] = useState('')
   const [formas] = useState(() => new Map(paises.filter((f) => POR_CODIGO.has(f.id) || f.id === 'AQ').map((f) => [f.id, f])))
-  const sair = () => setTipo(null)
-  useVoltaNivel(tipo !== null, sair)
+  const sair = direto ? onVoltar : () => setTipo(null)
+  useVoltaNivel(tipo !== null && !direto, sair)
   if (tipo)
     return (
       <section>

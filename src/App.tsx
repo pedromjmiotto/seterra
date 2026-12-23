@@ -53,6 +53,7 @@ import { aliasesDe } from './data/aliases'
 import { IDIOMAS, NOMES_IDIOMAS, TEXTOS as T, type Idioma } from './i18n/idiomas'
 import pacote from '../package.json'
 import type { TipoPergunta, TipoSessao } from './game/perguntas'
+import type { Tipo as TipoExtra } from './extras/Extras'
 
 
 const TIPOS_BANDEIRA: TipoSessao[] = ['bandeira-pais', 'pais-bandeira']
@@ -94,7 +95,7 @@ type Tela =
   | { tipo: 'estatisticas' }
   | { tipo: 'sobre' }
   | { tipo: 'codigos' }
-  | { tipo: 'extras' }
+  | { tipo: 'extras'; direto?: TipoExtra } // direto: aberto pela pesquisa, sem passar pela lista
   | { tipo: 'continente'; nome: string }
   | { tipo: 'modo'; quizId: string; pai: Tela; escolhido?: Modo | 'relogio' }
   | { tipo: 'jogo'; quizId: string; modo: Modo | 'relogio'; pai: Tela }
@@ -291,10 +292,18 @@ function Jogo() {
     if (lugar !== 'pais') return quizzesDe(lugar)
     // Nenhum quiz de países com esse texto ("Califórnia"): oferece os quizzes de estados.
     const doMundo = quizzesMundo()
-    if (buscar(doMundo, filtros.texto).length > 0) return doMundo
+    // Estes não usam os filtros: só entram com texto digitado e nos filtros iniciais.
+    const extras = modo === 'mapa' && filtros.texto.trim()
+      ? [
+          { id: 'bandeiras', nome: TEXTOS.treinoBandeiras, abrir: () => setTela({ tipo: 'bandeiras' }) },
+          { id: 'capitais', nome: TEXTOS.treinoCapitais, abrir: () => setTela({ tipo: 'capitais' }) },
+          ...(config.modoComplexo ? (Object.entries(TEXTOS.extras.tipos) as [TipoExtra, string][]).map(([t, nome]) => ({ id: `extra:${t}`, nome, abrir: () => setTela({ tipo: 'extras', direto: t }) })) : []),
+        ]
+      : []
+    if (buscar(doMundo, filtros.texto).length > 0) return [...doMundo, ...extras]
     const deEstados = modo === 'mapa' ? quizzesDe('estado').map((q) => ({ ...q, nome: `${q.nome} · ${TEXTOS.quizEstados(divisao(q.id, idioma))}` })) : []
     // Nem país nem estado ("Paris"): os quizzes dos países com essa capital.
-    return buscar(deEstados, filtros.texto).length > 0 ? deEstados : quizzesMundo(true)
+    return [...(buscar(deEstados, filtros.texto).length > 0 ? deEstados : quizzesMundo(true)), ...extras]
   }
 
   return (
@@ -508,7 +517,7 @@ function Jogo() {
 
       {tela.tipo === 'codigos' && <Codigos onVoltar={() => setTela({ tipo: 'configuracoes' })} />}
 
-      {tela.tipo === 'extras' && <Extras paises={dados.paises ?? []} onVoltar={() => setTela({ tipo: 'treino' })} />}
+      {tela.tipo === 'extras' && <Extras paises={dados.paises ?? []} direto={tela.direto} onVoltar={() => setTela({ tipo: tela.direto ? 'pesquisa' : 'treino' })} />}
 
       {tela.tipo === 'estudo' && <Estudo paises={dados.paises ?? []} onVoltar={() => setTela({ tipo: 'inicio' })} />}
 
