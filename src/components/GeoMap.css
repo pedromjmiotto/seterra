@@ -157,7 +157,9 @@
 .contexto {
   fill: var(--mapa-contexto);
   stroke: var(--mapa-contexto);
-  stroke-width: 0.5px;
+  /* Largo o bastante para fechar as frestas entre um vizinho detalhado e um distante de contorno leve. */
+  stroke-width: 1.75px;
+  stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
   pointer-events: none;
 }

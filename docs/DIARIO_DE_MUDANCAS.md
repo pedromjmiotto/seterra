@@ -2230,3 +2230,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/GeoMap.tsx`, `src/components/GeoMap.css`, `src/components/mapaGeometria.ts` e `src/components/lupa.test.ts`.
 - **Verificação:** fotografei Oceania, América Central, Ásia, Mundo e três regiões do estudo em tamanho de celular, mais as cores de resposta e o mapa aproximado. Medi a abertura e o arraste depois da mudança. Todas as etapas do `npm run check` passaram.
 - **Commit:** "Ilhas minúsculas visíveis nos mapas".
+
+### Rodada 256 — Fundo dos mapas mais leve de verdade
+- **O que mudou:** os países de fundo distantes agora usam o contorno simples também no momento em que o mapa abre. "Distante" passou a ser medido país por país. O traço do fundo ficou um pouco mais grosso.
+- **Por quê:** a rodada 254 trocava o contorno só para o mapa aproximado, e ao abrir ainda valia o pesado. Na Oceania, que cruza a linha de data, quase o mundo todo contava como perto. O traço mais grosso fecha frestas claras que apareciam entre um vizinho detalhado e um distante.
+- **Resultado:** o desenho do fundo caiu de 32% a 41% nos quatro continentes medidos. Num celular lento simulado, a Oceania foi de cerca de 1,07 para 0,88 s e a Europa de 1,09 para 0,93 s. Ásia e África não mudaram de forma clara.
+- **O que ficou de fora:** com bastante zoom num país distante do quiz, as frestas ainda podem aparecer.
+- **Arquivos:** `src/components/mapaLeve.ts`, `src/components/fundoLeve.test.ts` e `src/components/GeoMap.css`.
+- **Verificação:** medi a versão da rodada 254 e a nova alternadas, e comparei fotos de 6 mapas. Todas as etapas do `npm run check` passaram.
+- **Commit:** "Fundo dos mapas mais leve ao abrir".
