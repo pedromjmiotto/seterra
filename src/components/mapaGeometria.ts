@@ -42,6 +42,31 @@ export function maiorParte(f: Item): Item {
   return { ...f, geometry: partes.reduce((a, b) => (geoArea(b) > geoArea(a) ? b : a)) }
 }
 
+// Oeste e leste do quiz no desenho: o que tem de caber na largura da tela ao abrir.
+// De cada país contam as partes grandes (a Guiana Francesa e os Açores não puxam a tela). Um país que sozinho
+// ocupa mais da metade da largura e esticaria muito a dos outros (a Rússia, na Europa) aparece só em parte.
+export function larguraDoQuiz(features: Item[], projecao: GeoProjection): [number, number] {
+  const caminho = geoPath(projecao)
+  const lados = features.flatMap((f) => {
+    const partes = f.geometry.type === 'MultiPolygon' ? f.geometry.coordinates.map((coordinates) => ({ type: 'Polygon' as const, coordinates })) : [f.geometry]
+    const areas = partes.map((p) => caminho.area(p))
+    const minimo = Math.max(...areas) * 0.2
+    const xs = partes.filter((_, i) => areas[i] >= minimo).flatMap((p) => caminho.bounds(p).map((c) => c[0])).filter(Number.isFinite)
+    return xs.length ? [[Math.min(...xs), Math.max(...xs)] as [number, number]] : []
+  })
+  const unir = (l: [number, number][]): [number, number] => [Math.min(...l.map((a) => a[0])), Math.max(...l.map((a) => a[1]))]
+  const todos = unir(lados)
+  const total = todos[1] - todos[0]
+  const resto = lados.filter((a) => {
+    if (a[1] - a[0] <= total / 2) return true
+    const outros = lados.filter((b) => b !== a)
+    if (!outros.length) return true
+    const [x0, x1] = unir(outros)
+    return x1 - x0 > total * 0.5
+  })
+  return resto.length ? unir(resto) : todos
+}
+
 // EUA: Alasca no lugar verdadeiro (mesma projeção dos demais); Havaí, na mesma escala, dentro de um quadro mais perto.
 function enquadrarEua(itens: Item[]): Enquadrado {
   const base = geoAlbers()

@@ -2134,3 +2134,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/index.css`, `src/App.tsx` e os 19 arquivos de idioma em `src/i18n`.
 - **Verificação:** vi a tela de modos em tamanho de celular, nos temas claro e escuro. Não vi as telas de usuários, histórico e estudo. Todas as etapas do `npm run check` passaram (415 testes).
 - **Commit:** "O modo escolhido fica amarelo".
+
+### Rodada 244 — Mapas inteiros ao abrir e arraste mais leve
+- **O que mudou:** no celular em pé, o mapa abre com todos os países do quiz na largura da tela. Na Europa, Espanha, Portugal, Irlanda e Islândia abriam cortados ou fora da tela; na Ásia, 22 países. Arrastar agora move uma imagem pronta, e o mapa só é redesenhado quando o dedo solta.
+- **Por quê:** pedido do usuário em 2026-12-23: enquadramento errado e jogo travado.
+- **O que ficou de fora:** a Rússia continua aparecendo só em parte no quiz da Europa, porque inteira deixaria os outros países minúsculos. Territórios distantes, como a Guiana Francesa e os Açores, também ficam fora da abertura. O mapa-múndi não ficou mais rápido.
+- **Arquivos:** `src/components/GeoMap.tsx`, `src/components/GeoMap.css`, `src/components/mapaGeometria.ts` e `src/components/mapaGeometria.test.ts`.
+- **Verificação:** celular simulado (360x740, processador 6x mais lento, sem placa de vídeo), em todos os continentes, no mundo, no estudo, no domínio e em quizzes de membros e vizinhos; três mapas também em tamanho de computador. No arraste da Europa, a pintura caiu de cerca de 580 para 70 ms; o computador já fazia 59 quadros por segundo antes, então a lentidão do celular não foi reproduzida. Não testei num celular de verdade. Todas as etapas do `npm run check` passaram (417 testes).
+- **Commit:** "Mapas inteiros ao abrir e arraste mais leve".

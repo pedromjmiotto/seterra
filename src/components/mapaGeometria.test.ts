@@ -9,7 +9,7 @@ import { carregarEstadosLonLat, carregarPaises, type Item } from '../data/geo'
 import { QUIZZES } from '../data/quizzes'
 import es from '../data/estadosAmerica/ES.json'
 import pt from '../data/estadosAmerica/PT.json'
-import { ajustarVolta, enquadrarMapa } from './mapaGeometria'
+import { ajustarVolta, enquadrarMapa, larguraDoQuiz } from './mapaGeometria'
 
 let paises: Item[]
 let estados: Item[]
@@ -24,6 +24,31 @@ function itensDe(quizId: string, fonte: Item[]): Item[] {
   const ids = QUIZZES.find((q) => q.id === quizId)!.itens
   return ids.map((id) => fonte.find((f) => f.id === id)).filter((f): f is Item => !!f)
 }
+
+describe('largura que tem de caber na tela ao abrir', () => {
+  // [oeste, leste] do quiz e do país, no mesmo desenho.
+  const medir = (itens: Item[], id: string) => {
+    const { projecao } = enquadrarMapa(itens, 'continente')
+    return [larguraDoQuiz(itens, projecao), larguraDoQuiz(itens.filter((f) => f.id === id), projecao)]
+  }
+
+  it('Europa: Portugal, Espanha, Islândia e Ucrânia cabem; a Rússia não estica a tela', () => {
+    const itens = itensDe('europa', paises)
+    for (const id of ['PT', 'ES', 'IS', 'UA']) {
+      const [[oeste, leste], [x0, x1]] = medir(itens, id)
+      expect(x0, id).toBeGreaterThanOrEqual(oeste)
+      expect(x1, id).toBeLessThanOrEqual(leste)
+    }
+    const [[, leste], [, russia]] = medir(itens, 'RU')
+    expect(russia).toBeGreaterThan(leste)
+  })
+
+  it('América Central: o México é grande, mas cabe inteiro', () => {
+    const itens = paises.filter((f) => ['MX', 'GT', 'BZ', 'HN', 'SV', 'NI', 'CR', 'PA', 'CU', 'HT', 'DO', 'JM', 'BB', 'TT'].includes(String(f.id)))
+    const [[oeste], [mexico]] = medir(itens, 'MX')
+    expect(mexico).toBeGreaterThanOrEqual(oeste)
+  })
+})
 
 describe('quiz de continente: tudo dentro da área, arraste limitado a ela', () => {
   for (const quizId of ['europa', 'america']) {

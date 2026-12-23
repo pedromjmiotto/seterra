@@ -1,10 +1,10 @@
 import { memo, useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
-import { geoBounds, geoCentroid, geoDistance, geoPath } from 'd3-geo'
+import { geoBounds, geoDistance, geoPath } from 'd3-geo'
 import { pointer, select } from 'd3-selection'
 import { zoom, zoomIdentity, zoomTransform, type ZoomBehavior } from 'd3-zoom'
 import type { Item } from '../data/geo'
 import { LOCALE_NUMEROS, TEXTOS } from '../textos'
-import { ajustarVolta, ALTURA, enquadrarMapa, FIPS_HAVAI, LARGURA, LUPA_MAXIMA, maiorParte, TAMANHO_AMPLIADO, TAMANHO_PEQUENO } from './mapaGeometria'
+import { ajustarVolta, ALTURA, enquadrarMapa, FIPS_HAVAI, LARGURA, larguraDoQuiz, LUPA_MAXIMA, maiorParte, TAMANHO_AMPLIADO, TAMANHO_PEQUENO } from './mapaGeometria'
 import { geometriasLeves } from './mapaLeve'
 import { gerarRelevo, type Relevo } from './relevo'
 import { arrumarRotulos, pontosSob } from './rotulos'
@@ -68,6 +68,8 @@ export const GeoMap = memo(GeoMapBase)
 const SEM_PONTOS: Ponto[] = []
 const SEM_ITENS: Item[] = []
 const COPIAS = [-1, 0, 1, 2]
+// Quanto do mundo repetido fica pronto além de cada lado da tela, em larguras do desenho: aparece ao arrastar, antes de redesenhar.
+const FOLGA_ARRASTE = 0.5
 // Continente abre aproximado; a pessoa afasta até a área inteira do quiz, e arrasta para ver os extremos.
 const ZOOM_INICIAL_CONTINENTE = 1.5
 // Ilhas menores que isto (em pixels do mapa) ganham um círculo de toque transparente, para o dedo acertar.
@@ -93,6 +95,7 @@ function faixaDosItens(features: Item[]): [number, number] | undefined {
 function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PONTOS, contorno = SEM_ITENS, contexto = SEM_ITENS, estados = {}, cores, dificuldade = 'fronteiras', telaCheia = false, mostrarNome, mostrarErro, onClique, coordenadas, nomes, posicao }: GeoMapProps) {
   const svgRef = useRef<SVGSVGElement>(null)
   const gRef = useRef<SVGGElement>(null)
+  const alvosRef = useRef<SVGGElement>(null)
   const zoomRef = useRef<ZoomBehavior<SVGSVGElement, unknown> | null>(null)
   const arrastou = useRef(false)
   const periodoRef = useRef(0)
@@ -171,7 +174,7 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
     // Faixa de latitude: o zoom inicial mostra essa altura na tela (medida no efeito de zoom).
     // Centro horizontal: o meio dos países do quiz.
     const [[qx0], [qx1]] = caminho.bounds({ type: 'FeatureCollection', features })
-    let faixaV: { span: number; largura?: number; meioX?: number } | undefined
+    let faixaV: { span: number; largura?: number; lados?: [number, number] } | undefined
     let foco: [number, number] = [vbW / 2, vbH / 2]
     const faixa = faixaLat ?? (enquadramento === 'continente' ? faixaDosItens(features) : undefined)
     if (enquadramento === 'continente' && faixa && faixa[1] - faixa[0] > 180) {
@@ -182,8 +185,7 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
       const lon = -(projecao as { rotate(): number[] }).rotate()[0]
       const y0 = projecao([lon, faixa[0]])![1]
       const y1 = projecao([lon, faixa[1]])![1]
-      // meioX: onde os países se concentram (cada um pesa igual), para quando o quiz não cabe na largura da tela.
-      faixaV = { span: Math.abs(y1 - y0), largura: qx1 - qx0, meioX: projecao(geoCentroid({ type: 'MultiPoint', coordinates: features.map((f) => geoCentroid(f)) }))![0] }
+      faixaV = { span: Math.abs(y1 - y0), largura: qx1 - qx0, lados: larguraDoQuiz(features, projecao) }
       // Centro horizontal: o meio dos países do quiz, para as duas pontas (oeste e leste) ficarem nas bordas.
       // Na vertical, o meio do desenho, e não a latitude média: a projeção achata perto do polo, e o sul da Europa abria embaixo da resposta.
       foco = [(qx0 + qx1) / 2, (y0 + y1) / 2]
@@ -255,7 +257,6 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
   // Só nos mapas de estados (ids FIPS ou com traço): nos de países o mar e os vizinhos já separam.
   const tons = useMemo(() => (enquadramento === 'eua' || features.every((f) => String(f.id).includes('-')) ? tonsVizinhos(features) : {}), [features, enquadramento])
   const recorte = useId()
-  const moldura = useId()
   const [relevo, setRelevo] = useState<Relevo>()
   useEffect(() => {
     const [[x0, y0], [x1, y1]] = area
@@ -320,8 +321,8 @@ const travarVertical = useRef(false)
     if (!svgRef.current) return
     let pendente: { k: number; x: number; y: number } | null = null
     let agendado = false
-    // Redesenhar o mapa a cada quadro da pinça derruba o FPS (medido: 9 no mundo). Durante o gesto só a
-    // imagem pronta é ampliada (CSS, feito pela placa de vídeo); o mapa é redesenhado quando o dedo solta.
+    // Redesenhar o mapa a cada quadro do gesto derruba o FPS (medido: 9 no mundo). Durante o gesto só a
+    // imagem pronta é movida e ampliada (CSS, feito pela placa de vídeo); o mapa é redesenhado quando o dedo solta.
     let desenhado: { k: number; x: number; y: number } | null = null
     let emGesto = false
     let ctmParado: DOMMatrix | null = null
@@ -333,9 +334,12 @@ const travarVertical = useRef(false)
       const d = desenhado
       if (!d) return false
       const r = t.k / d.k
-      // Ampliação grande demais fica borrada ou deixa o mapa sem bordas: redesenha no meio do gesto.
-      // Afastar nunca é feito por CSS: a imagem encolhida some fora do quadro do svg. Afastando, redesenha.
-      if (Math.abs(r - 1) < 1e-6 || r > 3 || r < 1) return false
+      // Ampliação grande demais fica borrada, e encolhida demais mostra o que não foi desenhado: redesenha no meio do gesto.
+      if (r > 3 || r < 0.5) return false
+      // Mundo repetido: só vale enquanto a tela está dentro das cópias desenhadas (FOLGA_ARRASTE de cada lado).
+      const L = vbWRef.current
+      const F = L * FOLGA_ARRASTE
+      if (periodoRef.current > 0 && (-t.x / t.k < (-d.x - F) / d.k || (L - t.x) / t.k > (L + F - d.x) / d.k)) return false
       const m = (ctmParado ??= ctmOriginal())
       if (!m) return false
       const caixa = no.getBoundingClientRect()
@@ -346,6 +350,8 @@ const travarVertical = useRef(false)
       const oy = (no.clientHeight || caixa.height) / 2 - (vb.height * escala) / 2
       // Camada própria na placa de vídeo só durante o gesto: fixa, gastaria memória.
       no.style.willChange = 'transform'
+      // Os alvos invisíveis (um por ilhota, centenas no mundo) pesam em cada quadro e não servem no meio do gesto.
+      if (alvosRef.current) alvosRef.current.style.display = 'none'
       no.style.transformOrigin = '0 0'
       no.style.transform = `translate(${(1 - r) * ox + escala * (t.x - r * d.x)}px, ${(1 - r) * oy + escala * (t.y - r * d.y)}px) scale(${r})`
       return true
@@ -358,6 +364,7 @@ const travarVertical = useRef(false)
       if (ctmParado) {
         no.style.transform = ''
         no.style.willChange = ''
+        if (alvosRef.current) alvosRef.current.style.display = ''
         ctmParado = null
       }
       desenhado = { k: t.k, x: t.x, y: t.y }
@@ -379,8 +386,9 @@ const travarVertical = useRef(false)
       if (escala > 0) gRef.current?.style.setProperty('--px', String(1 / (escala * k)))
       // Cópia do mundo só é desenhada se cai na tela: fora dela, some do DOM de desenho.
       const [a, b] = faixaRef.current
-      const esq = -x / k
-      const dir = (vbWRef.current - x) / k
+      const folga = vbWRef.current * FOLGA_ARRASTE
+      const esq = (-x - folga) / k
+      const dir = (vbWRef.current + folga - x) / k
       const P = periodoRef.current
       COPIAS.forEach((j, i) => {
         const el = copiasRef.current[i]
@@ -426,7 +434,10 @@ const travarVertical = useRef(false)
       .on('end', () => {
         if (!emGesto) return
         emGesto = false
-        if (!agendado) {
+        // Já, e não no próximo quadro: o clique vem logo depois, e o dedo que tremeu ainda tem de acertar a ilhota.
+        if (alvosRef.current) alvosRef.current.style.display = ''
+        // Toque sem arraste: a imagem não saiu do lugar, nada a redesenhar.
+        if (!agendado && ctmParado) {
           agendado = true
           requestAnimationFrame(aplicar)
         }
@@ -529,10 +540,14 @@ const travarVertical = useRef(false)
         // Tela medida: com o desenho em "caber" (meet), a altura visível em unidades é altura da tela / escala base.
         const r = svgRef.current.getBoundingClientRect()
         const escala = Math.min(r.width / vbW, r.height / vbH)
-        // Altura de polo a polo cabe na tela. A largura pode passar: a pessoa move o mapa na horizontal para ver as pontas.
         k = Math.max(1, (r.height * 0.9) / (escala * faixaV.span))
-        // Um só país comprido (Rússia) ou um território distante (Guiana Francesa) não puxa a abertura para longe dos outros.
-        if (faixaV.meioX !== undefined && faixaV.largura! * escala * k > r.width) focoX = faixaV.meioX
+        // Todo país do quiz aparece ao abrir: no celular em pé, quem manda é a largura (a Espanha abria cortada).
+        if (faixaV.lados) {
+          const [oeste, leste] = faixaV.lados
+          k = Math.max(1, Math.min(k, (r.width * 0.94) / (escala * (leste - oeste))))
+          // Se nem tudo cabe (a Rússia, na Europa), o centro é o dos outros países.
+          if (faixaV.largura! * escala * k > r.width) focoX = (oeste + leste) / 2
+        }
       }
       inicialRef.current = zoomIdentity.translate(vbW / 2, vbH / 2).scale(k).translate(-focoX, -foco[1])
     } else {
@@ -639,16 +654,10 @@ const travarVertical = useRef(false)
       className={`geomap ${dificuldade === 'fronteiras' ? '' : dificuldade} ${telaCheia ? 'tela-cheia' : ''} ${relevo ? 'realista' : ''}`}
       style={telaCheia ? undefined : { maxWidth: `min(100%, ${((vbW / vbH) * 72).toFixed(1)}vh)` }}
     >
+      <div className="geomap-quadro">
       <svg ref={svgRef} className="geomap-svg" viewBox={`0 0 ${vbW} ${vbH}`} role="img" aria-label={TEXTOS.mapaInterativo} tabIndex={0} onKeyDown={teclaSetas} onClick={marcarPonto}>
-        <clipPath id={moldura}>
-          <rect width={vbW} height={vbH} />
-        </clipPath>
-        {/* Só o que cabe no quadro aparece: o resto (ex.: a Antártida) fica cortado, como numa máscara. */}
-        {/* Em tela cheia o mar e o desenho passam da moldura de propósito: só os mapas com quadro são cortados. */}
-        <g clipPath={telaCheia ? undefined : `url(#${moldura})`}>
-        {/* O mar é só a área do desenho: fora dela, a tela fica sem cor de mar. */}
-        {/* Em tela cheia, o mar é maior que o desenho: cresce com o zoom e cobre a tela. Nos outros mapas, só a área do desenho. */}
-        <rect x={telaCheia ? -vbW * 20 : 0} y={telaCheia ? -vbH * 20 : 0} width={telaCheia ? vbW * 41 : vbW} height={telaCheia ? vbH * 41 : vbH} className="mar-mapa" />
+        {/* O mar é maior que o desenho, para cobrir a tela durante o gesto. Quem corta o que passa do quadro é a caixa .geomap-quadro. */}
+        <rect x={-vbW * 20} y={-vbH * 20} width={vbW * 41} height={vbH * 41} className="mar-mapa" />
         {relevo && (
           // Recorte pela terra: o mar continua liso.
           <clipPath id={recorte}>
@@ -682,9 +691,11 @@ const travarVertical = useRef(false)
             </g>
           ))}
           {riosPath && <path d={riosPath} className="rio" />}
-          {alvos.map((a, i) => (
-            <circle key={`a-${a.id}-${i}`} cx={a.cx} cy={a.cy} className="regiao alvo" onClick={() => clicar(a.id)} />
-          ))}
+          <g ref={alvosRef}>
+            {alvos.map((a, i) => (
+              <circle key={`a-${a.id}-${i}`} cx={a.cx} cy={a.cy} className="regiao alvo" onClick={() => clicar(a.id)} />
+            ))}
+          </g>
           {/* O alvo que pisca é desenhado por último, por cima dos vizinhos. */}
           {pontosXY
             .map((p, n) => [p, n] as const)
@@ -729,8 +740,8 @@ const travarVertical = useRef(false)
             </text>
           )}
         </g>
-        </g>
       </svg>
+      </div>
       <div ref={escalaRef} className="escala-mapa" aria-hidden="true" hidden />
       {ponto && <output className="coordenadas">{ponto}</output>}
       <div className="geomap-zoom">

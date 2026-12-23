@@ -670,3 +670,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Terceira limpeza dos nomes de cidade: saíram restos do cadastro, como "Inspección de Policía" e "city", e registros que não são cidades.
 - Na pesquisa, os resultados aparecem logo abaixo do campo assim que se digita.
 - O modo de jogo escolhido (Clicar, Digitar, Contrarrelógio) fica amarelo, como na pesquisa, e a frase que explicava a marca saiu.
+- No celular, os mapas abrem com todos os países do quiz na largura da tela (a Rússia, na Europa, só em parte), e arrastar move uma imagem pronta em vez de redesenhar.
