@@ -139,3 +139,15 @@
   width: 48px;
   border: 1px solid var(--cor-borda);
 }
+
+/* Quizzes de tocar no mapa: em tela larga, o mapa usa a largura do app, até onde cabe na altura; país pequeno fica mais fácil de acertar.
+   330px é o que há em volta dele (cabeçalho, pergunta e botões); 2 é a proporção do mapa do mundo. */
+@media (min-width: 768px) {
+  .perg:has(> .membros-mapa) {
+    max-width: none;
+  }
+
+  .perg > .membros-mapa {
+    width: clamp(640px, (100vh - 330px) * 2, 100%);
+  }
+}

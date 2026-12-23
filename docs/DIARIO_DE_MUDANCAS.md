@@ -1518,3 +1518,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/GeoMap.tsx`.
 - **Verificação:** medi os seis mapas de "Mapas" em 1280 × 720, e nenhum abre com país escondido, fora territórios distantes, como a Guiana Francesa. Vi a Europa também em 360 × 780. Não conferi sub-regiões, estados e "Mais quizzes". Todas as etapas do `npm run check` passaram (361 testes).
 - **Commit:** "Mapa de continente centrado no desenho".
+
+### Rodada 170 — Mapa maior nos quizzes de tocar, e versão 0.94.0
+- **O que mudou:** em "Membros da OPEP", "Membros da União Europeia", "Países com fronteira com a Alemanha" e parecidos, o mapa ficou maior no computador: de 640 para 780 px de largura numa tela de 1280 × 720, e 976 px numa tela grande. No celular, nada mudou. A versão subiu para 0.94.0, com APK e exe.
+- **Por quê:** o mapa usava metade da tela, e país pequeno era difícil de clicar.
+- **Conferido também:** os 16 mapas de continente e sub-região das Américas, Europa, África e Ásia, depois da correção da rodada 169. Só territórios distantes, como a Guiana Francesa, abrem fora da tela.
+- **Arquivos:** `src/perguntas/Perguntas.css`, `package.json`, `package-lock.json`, `android/app/build.gradle`, `README.md`.
+- **Verificação:** vi os mapas da OPEP e da União Europeia em 1280 × 720, medi o da União Europeia em 768 × 1024 e o da OPEP em 1920 × 1000, sem barra de rolagem. Todas as etapas do `npm run check` passaram (361 testes).
+- **Commit:** "Mapa maior nos quizzes de tocar (0.94.0)".
