@@ -5,6 +5,8 @@ export interface ResultadoBusca {
   nome: string
   // Países dentro do quiz: a busca também acha o quiz por eles.
   paises?: string[]
+  // Quiz do Modo complexo, que está desligado: não aparece, mas a pesquisa avisa.
+  complexo?: boolean
   abrir: () => void
 }
 

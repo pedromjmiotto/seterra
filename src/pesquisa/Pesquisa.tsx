@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { divisao } from '../dominio/divisoes'
 import { CabecalhoTela } from '../components/Cabecalho'
 import { IconeInicio } from '../components/IconesInicio'
@@ -24,6 +25,8 @@ interface Props {
   onDificuldade: (d: Dificuldade) => void
   // Quizzes possíveis com os filtros atuais.
   resultados: ResultadoBusca[]
+  // Aparece quando só quizzes do Modo complexo têm o texto.
+  chaveComplexo: ReactNode
   onVoltar: () => void
 }
 
@@ -40,10 +43,11 @@ function Escolha<T extends string>({ titulo, opcoes, valor, onEscolher }: { titu
   )
 }
 
-export function Pesquisa({ filtros, onFiltros, dificuldade, onDificuldade, resultados, onVoltar }: Props) {
+export function Pesquisa({ filtros, onFiltros, dificuldade, onDificuldade, resultados, chaveComplexo, onVoltar }: Props) {
   const { modo, lugar, resposta, texto } = filtros
   const T = TEXTOS.busca
-  const achados = buscar(resultados, texto)
+  const todos = buscar(resultados, texto)
+  const achados = todos.filter((r) => !r.complexo)
   // Capitais, bandeiras e contorno só existem para países; bandeira não se digita.
   const mudarModo = (m: ModoBusca) => onFiltros({ ...filtros, modo: m, lugar: m === 'mapa' ? lugar : 'pais', resposta: m === 'pais-bandeira' ? 'clicar' : resposta })
   return (
@@ -63,6 +67,7 @@ export function Pesquisa({ filtros, onFiltros, dificuldade, onDificuldade, resul
           </button>
         ))}
       </div>
+      {achados.length === 0 && todos.length > 0 && chaveComplexo}
     </section>
   )
 }

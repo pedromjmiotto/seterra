@@ -110,6 +110,24 @@ describe('telas', { timeout: 30_000 }, () => {
     expect(botao('Estados dos EUA')).toBeUndefined()
   })
 
+  it('pesquisa sem resultado oferece o modo complexo quando o quiz existe', async () => {
+    await act(async () => tela.querySelectorAll<HTMLButtonElement>('.menu-topo button')[1].click())
+    const escrever = async (texto: string) => {
+      const campo = tela.querySelector<HTMLInputElement>('input[type=search]')!
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(campo, texto)
+      await act(async () => campo.dispatchEvent(new Event('input', { bubbles: true })))
+    }
+    const chave = () => tela.querySelector<HTMLInputElement>('.busca .chave')
+    await vi.waitFor(() => expect(tela.querySelector('input[type=search]')).toBeTruthy())
+    await escrever('xyzw')
+    expect(chave()).toBeNull()
+    await escrever('opep')
+    expect(tela.querySelectorAll('.grade-opcoes button')).toHaveLength(0)
+    await act(async () => chave()!.click())
+    expect(chave()).toBeNull()
+    expect(tela.querySelector('.grade-opcoes')!.textContent).toMatch(/opep/i)
+  })
+
   it('digitar capitais diz que é para escrever a capital', async () => {
     await ativarComplexo()
     for (const t of ['Modo treino', 'Mapas', 'Estados', 'Domínio América', 'Estados Unidos', 'Capitais dos estados · Digitar']) await tocar(t)

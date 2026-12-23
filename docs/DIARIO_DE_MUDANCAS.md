@@ -1665,3 +1665,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/extras/entrega.ts`, `src/extras/Extras.tsx` e `src/extras/entrega.test.ts`.
 - **Verificação:** comparei as perguntas de 18 quizzes antes e depois, nos 19 idiomas: cada quiz perdeu no máximo 4. O de organizações não entrou nessa comparação. Não abri no navegador, porque a tela não mudou. Todas as etapas do `npm run check` passaram (365 testes).
 - **Commit:** "Mais quizzes sem respostas entregues pelo nome".
+
+### Rodada 188 — A pesquisa avisa sobre o Modo complexo
+- **O que mudou:** com o "Modo complexo" desligado, uma pesquisa sem resultados que combine com um dos "Mais quizzes" (como "opep") mostra a chave desse modo ali mesmo. Ao ligar, o quiz aparece na lista.
+- **Por quê:** a tela dizia só "0 quizzes", e nada indicava que o quiz existia.
+- **O que ficou de fora:** se a pesquisa já acha outro quiz, a chave não aparece, para não atrapalhar enquanto a pessoa digita.
+- **Arquivos:** `src/App.tsx`, `src/pesquisa/Pesquisa.tsx`, `src/pesquisa/buscar.ts` e `src/telas.test.tsx`.
+- **Verificação:** pesquisei "opep" em 375 × 812, liguei a chave, e "Membros da OPEP" apareceu. Um teste novo faz o mesmo e confere que uma palavra sem sentido não mostra a chave. Todas as etapas do `npm run check` passaram (366 testes).
+- **Commit:** "Pesquisa oferece o Modo complexo".

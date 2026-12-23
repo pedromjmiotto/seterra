@@ -614,3 +614,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Quiz de bandeiras de estados não pergunta mais as 27 bandeiras que trazem o próprio nome escrito.
 - "Capital → país" deixa por último as capitais que já dizem o país, como Cidade do México.
 - "Mais quizzes": saíram as perguntas que ainda entregavam a resposta, como Tailândia → Pad thai e África do Sul → África.
+- A pesquisa oferece a chave do Modo complexo quando só um quiz dele tem o texto digitado.

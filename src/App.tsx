@@ -262,6 +262,8 @@ function Jogo() {
     </button>
   )
 
+  const chaveComplexo = <Chave rotulo={TEXTOS.modoComplexo} marcado={config.modoComplexo} onChange={(v) => mudarConfig({ ...config, modoComplexo: v })} />
+
   // Quizzes que os filtros da pesquisa permitem, cada um com o que abrir.
   const resultadosBusca = () => {
     const eu: Tela = { tipo: 'pesquisa' }
@@ -299,7 +301,7 @@ function Jogo() {
       ? [
           { id: 'bandeiras', nome: TEXTOS.treinoBandeiras, abrir: () => setTela({ tipo: 'bandeiras' }) },
           { id: 'capitais', nome: TEXTOS.treinoCapitais, abrir: () => setTela({ tipo: 'capitais' }) },
-          ...(config.modoComplexo ? (Object.entries(TEXTOS.extras.tipos) as [TipoExtra, string][]).map(([t, nome]) => ({ id: `extra:${t}`, nome, abrir: () => setTela({ tipo: 'extras', direto: t }) })) : []),
+          ...(Object.entries(TEXTOS.extras.tipos) as [TipoExtra, string][]).map(([t, nome]) => ({ id: `extra:${t}`, nome, complexo: !config.modoComplexo, abrir: () => setTela({ tipo: 'extras', direto: t }) })),
         ]
       : []
     if (buscar(doMundo, filtros.texto).length > 0) return [...doMundo, ...extras]
@@ -370,7 +372,7 @@ function Jogo() {
               <Chave rotulo={TEXTOS.reduzirMovimento} marcado={config.reduzirMovimento} onChange={(v) => mudarConfig({ ...config, reduzirMovimento: v })} />
               <Chave rotulo={TEXTOS.lupa} marcado={config.lupa} onChange={(v) => mudarConfig({ ...config, lupa: v })} />
               <Chave rotulo={TEXTOS.mapaRealista} marcado={config.realista} onChange={(v) => mudarConfig({ ...config, realista: v })} />
-              <Chave rotulo={TEXTOS.modoComplexo} marcado={config.modoComplexo} onChange={(v) => mudarConfig({ ...config, modoComplexo: v })} />
+              {chaveComplexo}
             </section>
             <section className="ajustes-grupo">
               <h3>{T.grupoAparencia}</h3>
@@ -462,7 +464,7 @@ function Jogo() {
       )}
 
       {tela.tipo === 'pesquisa' && (
-        <Pesquisa filtros={filtros} onFiltros={setFiltros} dificuldade={dificuldade} onDificuldade={(d) => mudarConfig({ ...config, dificuldade: d })} resultados={resultadosBusca()} onVoltar={() => setTela({ tipo: 'inicio' })} />
+        <Pesquisa filtros={filtros} onFiltros={setFiltros} dificuldade={dificuldade} onDificuldade={(d) => mudarConfig({ ...config, dificuldade: d })} resultados={resultadosBusca()} chaveComplexo={chaveComplexo} onVoltar={() => setTela({ tipo: 'inicio' })} />
       )}
 
       {tela.tipo === 'perguntaDireta' && (
