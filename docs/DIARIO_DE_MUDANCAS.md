@@ -1620,7 +1620,16 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **O que mudou:** embaixo do mapa do Modo estudo, três bolinhas mostram as cores de "novo", "aprendendo" e "dominado". Elas ficam sempre à vista e crescem com o "texto grande".
 - **Por quê:** a legenda ficava recolhida, em letra miúda, e descrevia as cores por escrito ("dominado: verde"). As bolinhas usam a cor do próprio mapa, então valem também no modo daltonismo, sem trocar palavras.
 - **O que foi apagado:** os dois textos antigos da legenda, nos 19 idiomas.
-- **O que também foi conferido:** com texto grande e tela de 340 px, passei por cerca de 20 telas em português, alemão e húngaro procurando texto cortado ou saindo da tela. Não achei nenhum. Não passei pelas partidas dos quizzes de "Mais quizzes" nem pelas telas de fim de jogo.
+- **O que também foi conferido:** com texto grande e tela de 340 px, passei por cerca de 20 telas em português, alemão e húngaro procurando texto cortado ou saindo da tela. Não achei nenhum. (Correção feita na rodada 183: por um erro no script, as telas de dentro do Modo treino não chegaram a abrir nessa medição.)
 - **Arquivos:** `src/estudo/Estudo.tsx`, `src/estudo/Estudo.css`, `src/daltonico.test.ts` e os 19 arquivos de `src/i18n/`.
 - **Verificação:** vi a legenda em português, com texto grande e modo daltonismo, e em húngaro no tema escuro. Todas as etapas do `npm run check` passaram (363 testes).
 - **Commit:** "Legenda de bolinhas no mapa de estudo".
+
+### Rodada 183 — Texto grande em tela estreita
+- **O que mudou:** com texto grande no celular, as respostas ficam uma por linha, e "República semipresidencialista" cabe no botão. A barra de escala dos mapas ficou um pouco mais larga, e "2000 km" não vaza mais.
+- **Por quê:** os dois textos passavam da borda numa tela de 340 px.
+- **O que também foi arrumado:** dois círculos de toque de Tuvalu usavam a mesma identificação interna, o que gerava avisos de erro no console.
+- **O que ficou de fora:** nos quizzes de mapa, medi a tela de jogo, mas não a de fim.
+- **Arquivos:** `src/perguntas/Perguntas.css` e `src/components/GeoMap.tsx`.
+- **Verificação:** com texto grande e 340 px de largura, abri os 68 quizzes de "Mais quizzes" em português e em alemão e joguei até o fim os 58 que são de perguntas. Depois da correção, repeti em alemão e nos três quizzes com defeito em português, sem nenhum texto vazando. Medi também mapas, domínio, bandeiras, capitais e desafio diário em português. Todas as etapas do `npm run check` passaram (363 testes).
+- **Commit:** "Respostas e escala cabem com texto grande".

@@ -387,7 +387,7 @@ const travarVertical = useRef(false)
         if (el) el.style.display = P === 0 || (b + j * P >= esq && a + j * P <= dir) ? '' : 'none'
       })
       agendarRotulos()
-      // Escala de distância: quantos km cabem em até 80 px no meio da tela, arredondado para 1, 2 ou 5.
+      // Escala de distância: quantos km cabem em até 120 px no meio da tela, arredondado para 1, 2 ou 5 (a barra fica com 48 px ou mais, e "2000 km" cabe).
       const barra = escalaRef.current
       if (barra && vb && escala > 0) {
         const cx = (vbWRef.current / 2 - x) / k
@@ -397,7 +397,7 @@ const travarVertical = useRef(false)
         const kmPorPx = a && b ? (geoDistance(a, b) * 6371) / 100 / (escala * k) : 0
         barra.hidden = !(kmPorPx > 0)
         if (kmPorPx > 0) {
-          const maximo = kmPorPx * 80
+          const maximo = kmPorPx * 120
           const base = 10 ** Math.floor(Math.log10(maximo))
           const km = (maximo >= 5 * base ? 5 : maximo >= 2 * base ? 2 : 1) * base
           barra.style.width = `${km / kmPorPx}px`
@@ -682,8 +682,8 @@ const travarVertical = useRef(false)
             </g>
           ))}
           {riosPath && <path d={riosPath} className="rio" />}
-          {alvos.map((a) => (
-            <circle key={`a-${a.id}-${a.cx}-${a.cy}`} cx={a.cx} cy={a.cy} className="regiao alvo" onClick={() => clicar(a.id)} />
+          {alvos.map((a, i) => (
+            <circle key={`a-${a.id}-${i}`} cx={a.cx} cy={a.cy} className="regiao alvo" onClick={() => clicar(a.id)} />
           ))}
           {/* O alvo que pisca é desenhado por último, por cima dos vizinhos. */}
           {pontosXY
