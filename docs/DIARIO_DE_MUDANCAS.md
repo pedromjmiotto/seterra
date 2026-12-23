@@ -1262,3 +1262,16 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/build-lote3-memoria.mjs` e `build-nomes-vias.mjs`, `data/fontes/wikidata-lote3/nomes-vias.json`, `src/data/lote3Memoria.json` e `nomesVias.json`, `src/extras/Extras.tsx`, `src/extras/rodadas.test.ts`, `DATA_SOURCES.md`.
 - **Verificação:** uma rodada de cada quiz foi jogada no navegador em 360 px, em português, sem texto cortado. Um teste novo confere os três quizzes nos 19 idiomas. Todas as etapas do `npm run check` passaram (342 testes). A ligação de cada item com o país vem do meu conhecimento (exceção autorizada) e pede revisão.
 - **Commit:** "Esportes, instrumentos e danças: mais países e nomes traduzidos".
+
+### Rodada 143 — Nomes antigos, fronteiras e países extintos
+- **O que mudou:**
+  - "Nome antigo de país" e "Países que mudaram de nome" passaram para 24 nomes (eram 13 e 14) e usam a mesma lista. Suazilândia e Macedônia saíram, para as duas listas ficarem iguais.
+  - "País que surgiu de outro" passou de 9 para 23 países, com no máximo três da mesma origem em cada rodada. O Sudão do Sul não é perguntado, porque o nome já dá a resposta.
+  - "Países que deixaram de existir" passou de 7 para 13. O Zaire saiu, porque o país só mudou de nome.
+  - Tudo aparece no idioma do app, ou em inglês quando falta tradução. Antes ficava em português.
+  - Os títulos perderam "(últimos 50 anos)" e "(após 1990)" nos 19 idiomas, porque não batiam com as listas: Pérsia virou Irã em 1935.
+- **Por quê:** listas curtas, nomes sem tradução e títulos com informação errada.
+- **O que ficou de fora:** as moedas antigas continuam com 4 perguntas e em português.
+- **Arquivos:** `scripts/dados/build-lote3-memoria.mjs` e `build-nomes-vias.mjs`, `data/fontes/wikidata-lote3/nomes-vias.json`, `src/data/lote3Memoria.json` e `nomesVias.json`, `src/extras/Extras.tsx`, `src/extras/rodadas.test.ts`, `src/i18n/*.ts` (19), `DATA_SOURCES.md`.
+- **Verificação:** uma rodada dos quatro quizzes foi jogada no navegador em 360 px, em português, sem texto cortado. Um teste novo confere os quatro nos 19 idiomas. Todas as etapas do `npm run check` passaram (343 testes). As listas vêm do meu conhecimento (exceção autorizada) e pedem revisão, assim como as traduções de Ceilão, Birmânia, Sião, Pérsia e Daomé.
+- **Commit:** "Nomes antigos, fronteiras e países extintos: listas maiores e traduzidas".

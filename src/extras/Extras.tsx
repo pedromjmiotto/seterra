@@ -65,8 +65,6 @@ const ficha = FICHAS as unknown as Record<string, { vizinhos?: string[]; populac
 // Só fronteiras entre países que o app tem.
 const VIZINHOS: Vizinhos = Object.fromEntries(PAISES.map((p) => [p.alpha2, (ficha[p.alpha2]?.vizinhos ?? []).filter((a) => POR_CODIGO.has(a))]))
 const nome = (a: string) => nomeDoPais(a, POR_CODIGO.get(a)!.nome)
-// Listas que guardam só o nome em português: acha o código dos países que ainda existem.
-const codigosDosNomes = (...nomes: string[]) => PAISES.filter((p) => nomes.includes(p.nome)).map((p) => p.alpha2)
 // Nem toda lista tem nome no idioma do app: confere também em português e inglês.
 const entregaPais = (texto: string, a: string) => entrega(texto, [nome(a), POR_CODIGO.get(a)!.nome, nomeDoPais(a, '', 'en')])
 const doContinente = (c: string) => PAISES.filter((p) => p.continente === c).map((p) => p.alpha2)
@@ -139,10 +137,13 @@ function opcoesDeAno(certo: number, anos: number[], outraData?: number | null): 
   return emOrdemDeAno(quatro(ano(certo), erradas.map(ano)))
 }
 
+// Nome das listas de memória no idioma do app.
+const nomeVia = (pt: string) => textoDe({ pt, ...(NOMES_VIAS as Record<string, object>)[pt] } as Parameters<typeof textoDe>[0])
+
 // Numa rodada, no máximo dois do mesmo país: a Indonésia tem 68 vulcões, e a França, quase metade dos canais.
-function atePares<X>(lista: X[], paisDe: (x: X) => string): X[] {
+function atePares<X>(lista: X[], paisDe: (x: X) => string, max = 2): X[] {
   const usados: Record<string, number> = {}
-  return lista.filter((x) => (usados[paisDe(x)] = (usados[paisDe(x)] ?? 0) + 1) <= 2)
+  return lista.filter((x) => (usados[paisDe(x)] = (usados[paisDe(x)] ?? 0) + 1) <= max)
 }
 
 // O mesmo prato ou animal com outro nome: um não serve de opção errada para o outro.
@@ -343,22 +344,24 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
   if (tipo === 'esportes' || tipo === 'instrumentos' || tipo === 'dancas' || tipo === 'moedaAntiga' || tipo === 'nomesAntigos') {
     const lista = tipo === 'esportes' ? MEMORIA.esportes : tipo === 'instrumentos' ? MEMORIA.instrumentos : tipo === 'dancas' ? MEMORIA.dancas : tipo === 'moedaAntiga' ? MEMORIA.moedas : MEMORIA.nomesAntigos
     const texto = tipo === 'esportes' ? T.quizPaises.esporte : tipo === 'instrumentos' ? T.quizPaises.instrumento : tipo === 'dancas' ? T.quizPaises.danca : tipo === 'moedaAntiga' ? T.quizPaises.moedaAntiga : T.quizPaises.nomeAntigo
-    const rotulo = (valor: string) => textoDe({ pt: valor, ...(NOMES_VIAS as Record<string, object>)[valor] } as Parameters<typeof textoDe>[0])
-    const validos = (lista as { iso: string; valor: string; evita?: string[]; comum?: boolean }[]).filter((x) => POR_CODIGO.has(x.iso) && !entregaPais(rotulo(x.valor), x.iso))
-    const opcao = (valor: string) => ({ id: valor, rotulo: rotulo(valor) })
+    const validos = (lista as { iso: string; valor: string; evita?: string[]; comum?: boolean }[]).filter((x) => POR_CODIGO.has(x.iso) && !entregaPais(nomeVia(x.valor), x.iso))
+    const opcao = (valor: string) => ({ id: valor, rotulo: nomeVia(valor) })
     return embaralhar(validos).slice(0, RODADA).map((x) => ({ texto: texto(nome(x.iso)), sobre: [x.iso], opcoes: quatro(opcao(x.valor), validos.filter((y) => !y.comum && !x.evita?.includes(y.valor)).map((y) => opcao(y.valor))), certo: x.valor }))
   }
   if (tipo === 'mudouNome') {
-    const todas = MEMORIA.mudouNome.map((y) => ({ id: y.atual, rotulo: y.atual }))
-    return embaralhar(MEMORIA.mudouNome).map((x) => ({ texto: T.quizPaises.nomeAtual(x.antigo), sobre: codigosDosNomes(x.atual), opcoes: quatro({ id: x.atual, rotulo: x.atual }, todas), certo: x.atual }))
+    const lista = MEMORIA.nomesAntigos.filter((x) => POR_CODIGO.has(x.iso) && !entregaPais(nomeVia(x.valor), x.iso))
+    return embaralhar(lista).slice(0, RODADA).map((x) => ({ texto: T.quizPaises.nomeAtual(nomeVia(x.valor)), sobre: [x.iso], opcoes: quatro(pais(x.iso), lista.map((y) => pais(y.iso))), certo: x.iso }))
   }
   if (tipo === 'fronteirasMudaram') {
-    const origens = [...new Set(MEMORIA.fronteirasMudaram.map((y) => y.origem))].map((o) => ({ id: o, rotulo: o }))
-    return embaralhar(MEMORIA.fronteirasMudaram).map((x) => ({ texto: T.quizPaises.origemDe(x.novo), sobre: codigosDosNomes(x.novo, x.origem), opcoes: quatro({ id: x.origem, rotulo: x.origem }, origens), certo: x.origem }))
+    const origem = (o: string) => (POR_CODIGO.has(o) ? pais(o) : { id: o, rotulo: nomeVia(o) })
+    const lista = MEMORIA.fronteirasMudaram.filter((x) => POR_CODIGO.has(x.iso) && !(POR_CODIGO.has(x.origem) && entregaPais(nome(x.iso), x.origem)))
+    const origens = [...new Set(lista.map((x) => x.origem))].map(origem)
+    // Metade da lista saiu da União Soviética: no máximo três por origem.
+    return atePares(embaralhar(lista), (x) => x.origem, 3).slice(0, RODADA).map((x) => ({ texto: T.quizPaises.origemDe(nome(x.iso)), sobre: [x.iso, x.origem].filter((a) => POR_CODIGO.has(a)), opcoes: quatro(origem(x.origem), origens), certo: x.origem }))
   }
   if (tipo === 'extintos') {
     const atuais = Array.from(POR_CODIGO.keys())
-    return embaralhar(MEMORIA.extintos).slice(0, RODADA).map((d) => ({ texto: T.quizPaises.extinto, opcoes: embaralhar([{ id: d, rotulo: d }, ...embaralhar(atuais).slice(0, 3).map(pais)]), certo: d }))
+    return embaralhar(MEMORIA.extintos).slice(0, RODADA).map((d) => ({ texto: T.quizPaises.extinto, opcoes: embaralhar([{ id: d, rotulo: nomeVia(d) }, ...embaralhar(atuais).slice(0, 3).map(pais)]), certo: d }))
   }
   if (tipo === 'canalPais' || tipo === 'ferrovias' || tipo === 'estreitos' || tipo === 'pontosFamosos' || tipo === 'sitiosPatrimonio') {
     // Estreito fica no mar: as opções erradas só vêm de países com costa (sem os sem saída para o mar, que seriam descartados de cara).

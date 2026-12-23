@@ -148,6 +148,22 @@ it('esportes, instrumentos e danças: rodada cheia em todos os idiomas, sem opç
   definirIdioma('pt')
 })
 
+it('nomes antigos, fronteiras e países extintos: rodada cheia e traduzida, com quatro opções diferentes', () => {
+  for (const idioma of IDIOMAS) {
+    definirIdioma(idioma)
+    for (const tipo of ['nomesAntigos', 'mudouNome', 'fronteirasMudaram', 'extintos'] as const) for (let i = 0; i < 5; i++) {
+      const r = montar(tipo, new Map())
+      expect(r, `${idioma} ${tipo}`).toHaveLength(10)
+      for (const p of r) expect(new Set(p.opcoes.map((o) => o.rotulo)).size, `${idioma} ${p.texto}`).toBe(4)
+      if (tipo === 'fronteirasMudaram') expect(r.filter((p) => p.certo === 'União Soviética').length).toBeLessThanOrEqual(3)
+    }
+  }
+  definirIdioma('en')
+  const en = Array.from({ length: 30 }, () => montar('mudouNome', new Map())).flat()
+  expect(en.find((p) => p.texto.includes('Burma'))?.certo).toBe('MM')
+  definirIdioma('pt')
+})
+
 describe('ilhas da Indonésia e vulcões', () => {
   it('sem ilhas das Filipinas, que a fonte põe no mesmo arquipélago', () => {
     const ilhas = LUGARES.ilhasIndonesia.map((x) => x.en)

@@ -56,6 +56,13 @@ const CODIGOS = {
   'Valsa': 'Q193434', 'Legong': 'Q1209720', 'Khon': 'Q915953', 'Dança apsara': 'Q7340705', 'Tinikling': 'Q1552228', 'Kizomba': 'Q1597549',
   'Dabke': 'Q1156570', 'Dança do ventre': 'Q182863', 'Halling': 'Q1571738', 'Kolo': 'Q1076115', 'Hora': 'Q653485', 'Sega': 'Q1781796',
   'Talchum': 'Q905351', 'Meke': 'Q6810549', 'Punta': 'Q283405', 'Limbo': 'Q1756379',
+  // Nomes antigos e países extintos
+  'Rodésia do Sul': 'Q750583', 'Costa do Ouro': 'Q503623', 'Rodésia do Norte': 'Q953903', 'Abissínia': 'Q4702431', 'Alto Volta': 'Q797422', 'Zaire': 'Q6500954',
+  'Basutolândia': 'Q2340665', 'Bechuanalândia': 'Q747314', 'Niassalândia': 'Q1649306', 'Novas Hébridas': 'Q752431', 'Sudão Francês': 'Q508014', 'Ubangui-Chari': 'Q1421888',
+  'Honduras Britânicas': 'Q1643555', 'Índias Orientais Holandesas': 'Q188161', 'Paquistão Oriental': 'Q842931', 'Sudoeste Africano': 'Q953068', 'Transjordânia': 'Q1121819', 'Estados da Trégua': 'Q1852345',
+  'Ilhas Gilbert': 'Q271876', 'União Soviética': 'Q15180', 'Iugoslávia': 'Q36704', 'Tchecoslováquia': 'Q33946', 'Alemanha Oriental': 'Q16957', 'Iêmen do Sul': 'Q199841',
+  'Império Austro-Húngaro': 'Q28513', 'Império Otomano': 'Q12560', 'Prússia': 'Q38872', 'República Árabe Unida': 'Q170468', 'Vietnã do Sul': 'Q180573', 'Sérvia e Montenegro': 'Q37024',
+  'Grã-Colômbia': 'Q199821', 'República do Texas': 'Q170588',
 }
 const cabecalho = { headers: { 'User-Agent': 'DataCheck/1.0 (local build)', Accept: 'application/json' } }
 const pausa = () => new Promise((ok) => setTimeout(ok, 1500))
@@ -111,6 +118,14 @@ for (const x of itens) {
   guardar(x.nome, certo.id)
 }
 for (const [nome, id] of Object.entries(CODIGOS)) guardar(nome, id)
+// Nomes antigos sem item próprio na Wikidata (o item é o do país atual): traduções do modelo, para revisão.
+Object.assign(saida, {
+  'Ceilão': { en: 'Ceylon', es: 'Ceilán', fr: 'Ceylan', de: 'Ceylon', it: 'Ceylon', nl: 'Ceylon', pl: 'Cejlon', ro: 'Ceylon', cs: 'Cejlon', sv: 'Ceylon', hu: 'Ceylon', id: 'Ceylon' },
+  'Birmânia': { en: 'Burma', es: 'Birmania', fr: 'Birmanie', de: 'Birma', it: 'Birmania', nl: 'Birma', pl: 'Birma', ro: 'Birmania', cs: 'Barma', sv: 'Burma', hu: 'Burma', id: 'Burma' },
+  'Sião': { en: 'Siam', es: 'Siam', fr: 'Siam', de: 'Siam', it: 'Siam', nl: 'Siam', pl: 'Syjam', ro: 'Siam', cs: 'Siam', sv: 'Siam', hu: 'Sziám', id: 'Siam' },
+  'Pérsia': { en: 'Persia', es: 'Persia', fr: 'Perse', de: 'Persien', it: 'Persia', nl: 'Perzië', pl: 'Persja', ro: 'Persia', cs: 'Persie', sv: 'Persien', hu: 'Perzsia', id: 'Persia' },
+  'Daomé': { en: 'Dahomey', es: 'Dahomey', fr: 'Dahomey', de: 'Dahomey', it: 'Dahomey', nl: 'Dahomey', pl: 'Dahomej', ro: 'Dahomey', cs: 'Dahome', sv: 'Dahomey', hu: 'Dahomey', id: 'Dahomey' },
+})
 // Em português, a fonte mistura formas de Portugal ("Caminho de Ferro", "Comboio") e nomes em inglês: aqui, a forma brasileira.
 const PT_BR = {
   'Via Férrea de Semmering': 'Ferrovia de Semmering', 'Linha ferroviária Baikal-Amur': 'Ferrovia Baikal-Amur', 'Darjeeling Himalayan Railway': 'Ferrovia do Himalaia de Darjeeling',

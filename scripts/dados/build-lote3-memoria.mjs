@@ -46,26 +46,23 @@ const M = {
     { iso: 'ZW', valor: 'Dólar rodesiano' }, { iso: 'LK', valor: 'Rúpia do Ceilão' }, { iso: 'GH', valor: 'Libra da Costa do Ouro' },
     { iso: 'CD', valor: 'Zaire' },
   ],
+  // Usado nos dois sentidos: nome antigo do país e nome atual de cada nome antigo.
   nomesAntigos: [
-    { iso: 'LK', valor: 'Ceilão' }, { iso: 'ZW', valor: 'Rodésia do Sul' }, { iso: 'MM', valor: 'Birmânia' },
-    { iso: 'TH', valor: 'Sião' }, { iso: 'IR', valor: 'Pérsia' }, { iso: 'GH', valor: 'Costa do Ouro' },
-    { iso: 'ZM', valor: 'Rodésia do Norte' }, { iso: 'ET', valor: 'Abissínia' }, { iso: 'BF', valor: 'Alto Volta' },
-    { iso: 'CD', valor: 'Zaire' }, { iso: 'BJ', valor: 'Daomé' }, { iso: 'LS', valor: 'Basutolândia' }, { iso: 'BW', valor: 'Bechuanalândia' },
+    { iso: 'LK', valor: 'Ceilão' }, { iso: 'ZW', valor: 'Rodésia do Sul' }, { iso: 'MM', valor: 'Birmânia' }, { iso: 'TH', valor: 'Sião' },
+    { iso: 'IR', valor: 'Pérsia' }, { iso: 'GH', valor: 'Costa do Ouro' }, { iso: 'ZM', valor: 'Rodésia do Norte' }, { iso: 'ET', valor: 'Abissínia' },
+    { iso: 'BF', valor: 'Alto Volta' }, { iso: 'CD', valor: 'Zaire' }, { iso: 'BJ', valor: 'Daomé' }, { iso: 'LS', valor: 'Basutolândia' },
+    { iso: 'BW', valor: 'Bechuanalândia' }, { iso: 'MW', valor: 'Niassalândia' }, { iso: 'VU', valor: 'Novas Hébridas' }, { iso: 'ML', valor: 'Sudão Francês' },
+    { iso: 'CF', valor: 'Ubangui-Chari' }, { iso: 'BZ', valor: 'Honduras Britânicas' }, { iso: 'ID', valor: 'Índias Orientais Holandesas' }, { iso: 'BD', valor: 'Paquistão Oriental' },
+    { iso: 'NA', valor: 'Sudoeste Africano' }, { iso: 'JO', valor: 'Transjordânia' }, { iso: 'AE', valor: 'Estados da Trégua' }, { iso: 'KI', valor: 'Ilhas Gilbert' },
   ],
-  mudouNome: [
-    { antigo: 'Rodésia do Sul', atual: 'Zimbábue' }, { antigo: 'Birmânia', atual: 'Mianmar' },
-    { antigo: 'Suazilândia', atual: 'Eswatini' }, { antigo: 'Macedônia', atual: 'Macedônia do Norte' },
-    { antigo: 'Alto Volta', atual: 'Burkina Faso' },
-    { antigo: 'Ceilão', atual: 'Sri Lanka' }, { antigo: 'Pérsia', atual: 'Irã' }, { antigo: 'Sião', atual: 'Tailândia' },
-    { antigo: 'Costa do Ouro', atual: 'Gana' }, { antigo: 'Rodésia do Norte', atual: 'Zâmbia' }, { antigo: 'Daomé', atual: 'Benim' },
-    { antigo: 'Zaire', atual: 'República Democrática do Congo' }, { antigo: 'Basutolândia', atual: 'Lesoto' }, { antigo: 'Bechuanalândia', atual: 'Botsuana' },
-  ],
+  // origem: código de país atual ou nome de país extinto.
   fronteirasMudaram: [
-    { novo: 'Eslováquia', origem: 'Tchecoslováquia' }, { novo: 'Tchéquia', origem: 'Tchecoslováquia' },
-    { novo: 'Croácia', origem: 'Iugoslávia' }, { novo: 'Eslovênia', origem: 'Iugoslávia' },
-    { novo: 'Ucrânia', origem: 'União Soviética' }, { novo: 'Cazaquistão', origem: 'União Soviética' },
-    { novo: 'Eritreia', origem: 'Etiópia' }, { novo: 'Timor-Leste', origem: 'Indonésia' },
-    { novo: 'Sudão do Sul', origem: 'Sudão' },
+    { iso: 'SK', origem: 'Tchecoslováquia' }, { iso: 'CZ', origem: 'Tchecoslováquia' }, { iso: 'HR', origem: 'Iugoslávia' }, { iso: 'SI', origem: 'Iugoslávia' },
+    { iso: 'BA', origem: 'Iugoslávia' }, { iso: 'MK', origem: 'Iugoslávia' }, { iso: 'UA', origem: 'União Soviética' }, { iso: 'KZ', origem: 'União Soviética' },
+    { iso: 'BY', origem: 'União Soviética' }, { iso: 'MD', origem: 'União Soviética' }, { iso: 'GE', origem: 'União Soviética' }, { iso: 'AM', origem: 'União Soviética' },
+    { iso: 'AZ', origem: 'União Soviética' }, { iso: 'UZ', origem: 'União Soviética' }, { iso: 'TM', origem: 'União Soviética' }, { iso: 'KG', origem: 'União Soviética' },
+    { iso: 'TJ', origem: 'União Soviética' }, { iso: 'ER', origem: 'ET' }, { iso: 'TL', origem: 'ID' },
+    { iso: 'BD', origem: 'PK' }, { iso: 'SG', origem: 'MY' }, { iso: 'NA', origem: 'ZA' }, { iso: 'SS', origem: 'SD' },
   ],
   pontos: [{"nome":"Torre Eiffel","iso":"FR"},{"nome":"Cristo Redentor","iso":"BR"},{"nome":"Machu Picchu","iso":"PE"},{"nome":"Coliseu","iso":"IT"},{"nome":"Taj Mahal","iso":"IN"},{"nome":"Grande Muralha da China","iso":"CN"},{"nome":"Pirâmides de Gizé","iso":"EG"},{"nome":"Estátua da Liberdade","iso":"US"},{"nome":"Big Ben","iso":"GB"},{"nome":"Sagrada Família","iso":"ES"},{"nome":"Torre de Pisa","iso":"IT"},{"nome":"Acrópole de Atenas","iso":"GR"},{"nome":"Angkor Wat","iso":"KH"},{"nome":"Petra","iso":"JO"},{"nome":"Ópera de Sydney","iso":"AU"},{"nome":"Kremlin de Moscou","iso":"RU"},{"nome":"Chichén Itzá","iso":"MX"},{"nome":"Monte Rushmore","iso":"US"},{"nome":"Stonehenge","iso":"GB"},{"nome":"Torre CN","iso":"CA"},
     // Acrescentados em 2026-12-22, com país conferido na Wikidata.
@@ -99,7 +96,9 @@ const M = {
     { nome: "Atol de Aldabra", iso: 'SC' }, { nome: "Mosteiro de Rila", iso: 'BG' }, { nome: "Parque Nacional de Thingvellir", iso: 'IS' }, { nome: "Skellig Michael", iso: 'IE' },
   ],
   extintos: [
-    'União Soviética', 'Iugoslávia', 'Tchecoslováquia', 'Alemanha Oriental', 'Iêmen do Sul', 'Zaire', 'Império Austro-Húngaro',
+    'União Soviética', 'Iugoslávia', 'Tchecoslováquia', 'Alemanha Oriental', 'Iêmen do Sul', 'Império Austro-Húngaro',
+    'Império Otomano', 'Prússia', 'República Árabe Unida', 'Vietnã do Sul', 'Sérvia e Montenegro', 'Grã-Colômbia',
+    'República do Texas',
   ],
 }
 writeFileSync('src/data/lote3Memoria.json', JSON.stringify(M) + '\n')
