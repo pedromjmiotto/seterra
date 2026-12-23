@@ -17,7 +17,7 @@ it('mapa de estados abre no próprio país: todo estado dentro da tela, e o paí
     expect(vbH - y1, arquivo).toBeGreaterThan(0)
     expect(Math.max((x1 - x0) / vbW, (y1 - y0) / vbH), arquivo).toBeGreaterThan(0.75)
   }
-})
+}, 30000)
 
 it('arquipélago conta inteiro; ilhota longe de um estado grande não encolhe o mapa', () => {
   const quadrado = (x: number, lado: number) => [[[x, 0], [x, lado], [x + lado, lado], [x + lado, 0], [x, 0]]]

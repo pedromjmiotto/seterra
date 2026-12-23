@@ -686,3 +686,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Portugal 1,5 vez maior no quiz dos distritos: Açores e Madeira em quadros menores, perto do litoral.
 - Ilhas minúsculas visíveis também nos quizzes de estados (Maldivas, Micronésia, Tonga).
 - Países de ilhas (Vanuatu, Ilhas Marshall, Maldivas, Fiji) abrem inteiros no quiz de estados.
+- 0.103.0: mini-mapa muda de canto quando cobre uma região do quiz (Misiones, na Argentina, ficava escondida).

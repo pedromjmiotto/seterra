@@ -37,15 +37,16 @@ const FOLGA_DO_QUADRO = 14
 
 // Só a maior parte: a cauda de ilhas Aleutas não encolhe o mapa inteiro.
 export function maiorParte(f: Item): Item {
-  if (f.geometry.type !== 'MultiPolygon') return f
-  const partes = f.geometry.coordinates.map((coordinates) => ({ type: 'Polygon' as const, coordinates }))
-  return { ...f, geometry: partes.reduce((a, b) => (geoArea(b) > geoArea(a) ? b : a)) }
+  return partePrincipal(f, 0)
 }
 
 // O que precisa caber na tela: arquipélago sem ilha dominante (Tafea, Railik) conta inteiro; nos outros, a ilhota distante não encolhe o mapa.
-export function partePrincipal(f: Item): Item {
-  const maior = maiorParte(f)
-  return geoArea(maior) < 0.6 * geoArea(f) ? f : maior
+export function partePrincipal(f: Item, minimo = 0.6): Item {
+  if (f.geometry.type !== 'MultiPolygon') return f
+  const partes = f.geometry.coordinates.map((coordinates) => ({ type: 'Polygon' as const, coordinates }))
+  const areas = partes.map((p) => geoArea(p))
+  const maior = Math.max(...areas)
+  return maior < minimo * areas.reduce((a, b) => a + b, 0) ? f : { ...f, geometry: partes[areas.indexOf(maior)] }
 }
 
 // A ilhota mais perto do toque, até a distância do raio. No mundo repetido, vale em qualquer cópia.

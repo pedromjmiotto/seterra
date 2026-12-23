@@ -2265,3 +2265,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/mapaGeometria.ts` e `src/components/enquadrarPais.test.ts`.
 - **Verificação:** calculei o efeito nos países com quiz de estados e comparei fotos de 8 deles. Todas as etapas do `npm run check` passaram.
 - **Commit:** "Países de ilhas abrem inteiros no quiz de estados".
+
+### Rodada 260 — Mini-mapa sai da frente do país (0.103.0)
+- **O que mudou:** nos quizzes de estados do modo clicar, se o mini-mapa cobre uma região do quiz ao abrir, ele vai para o canto inferior esquerdo, desde que ali cubra menos. A versão passou para 0.103.0.
+- **Por quê:** na Argentina, o mini-mapa escondia a província de Misiones inteira. Em São Vicente, cobria parte da ilha principal.
+- **O que ficou de fora:** no modo digitar o mini-mapa continua em cima, porque embaixo fica a caixa de texto. Em São Vicente, ele ainda cobre metade de uma ilha pequena no sul.
+- **Arquivos:** `src/components/MiniMapa.tsx`, `src/components/MiniMapa.css` e os arquivos com o número da versão.
+- **Verificação:** comparei fotos de 8 países antes e depois e conferi os Estados Unidos. O mini-mapa só mudou de lugar na Argentina e em São Vicente. Todas as etapas do `npm run check` passaram.
+- **Commit:** "Mini-mapa sai da frente do país (0.103.0)".

@@ -10,6 +10,14 @@
   pointer-events: none;
 }
 
+/* Acima da pergunta, à esquerda: os botões de zoom ficam à direita. */
+.mini-mapa.embaixo {
+  top: auto;
+  right: auto;
+  bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+  left: 8px;
+}
+
 .mini-terra {
   fill: var(--cor-texto-suave);
 }
