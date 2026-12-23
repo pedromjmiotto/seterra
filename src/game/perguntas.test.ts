@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { PAISES, type Pais } from '../data/paises'
-import { capitalEntrega, montarRodada, opcoesEscolha, poolDe } from './perguntas'
+import { capitalEntrega, montarRodada, opcoesEscolha, poolDe, repetir } from './perguntas'
 
 const pais = (alpha2: string, sub: string, cont = 'Europa'): Pais => ({ alpha2, nome: alpha2, capitais: [`Cap${alpha2}`], continente: cont, subregiao: sub })
 const mundo: Pais[] = [
@@ -52,4 +52,13 @@ describe('montarRodada', () => {
       if (r.tipo.includes('bandeira')) expect(r).toHaveProperty('opcoes')
     }
   })
+})
+
+it('treino dos erros troca as opções de lugar, menos as de ordem fixa', () => {
+  const p = { opcoes: ['a', 'b', 'c', 'd'] }
+  const fixa = { opcoes: ['1810', '1822'], ordemFixa: true as const }
+  // Gerador que sempre dá 0: a lista gira uma posição.
+  expect(repetir([p], () => 0)[0].opcoes).toEqual(['b', 'c', 'd', 'a'])
+  expect(p.opcoes).toEqual(['a', 'b', 'c', 'd'])
+  expect(repetir([fixa], () => 0)[0]).toBe(fixa)
 })

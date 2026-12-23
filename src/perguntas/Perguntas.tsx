@@ -4,7 +4,7 @@ import { VoltarTopo } from '../components/VoltarTopo'
 import { useState, type FormEvent } from 'react'
 import { useVoltaNivel } from '../components/voltaAndroid'
 import { BANDEIRAS, PAISES, type Pais } from '../data/paises'
-import { embaralhar, montarRodada, rodadaDe, TIPOS_PERGUNTA, type Pergunta, type TipoPergunta, type TipoSessao } from '../game/perguntas'
+import { montarRodada, repetir, rodadaDe, TIPOS_PERGUNTA, type Pergunta, type TipoPergunta, type TipoSessao } from '../game/perguntas'
 import type { Item } from '../data/geo'
 import { Contorno } from './Contorno'
 import { registrarResposta } from '../game/leitner'
@@ -194,7 +194,7 @@ export function Perguntas({ onVoltar, rodadaFixa, aoFim, aoResposta, inicio, tip
         <p>{TEXTOS.resultadoPerguntas(fase.acertos, fase.rodada.length)}</p>
         <div className="lista-botoes">
           {!rodadaFixa && errosDe(fase).length > 0 && (
-            <button type="button" onClick={() => setFase({ t: 'jogo', tipo: fase.tipo, rodada: embaralhar(fase.erros), i: 0, acertos: 0, erros: [] })}>
+            <button type="button" onClick={() => setFase({ t: 'jogo', tipo: fase.tipo, rodada: repetir(fase.erros), i: 0, acertos: 0, erros: [] })}>
               {TEXTOS.treinarErros}
             </button>
           )}

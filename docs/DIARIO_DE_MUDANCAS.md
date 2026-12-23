@@ -1754,3 +1754,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/extras/Extras.tsx`, `src/extras/logica.ts`, `src/telas.test.tsx`, os 19 arquivos de `src/i18n/` e `DATA_SOURCES.md`.
 - **Verificação:** um teste joga a partida inteira e confere que nenhum país se repete. Também joguei um grupo no navegador, em tamanho de celular. Todas as etapas do `npm run check` passaram (376 testes).
 - **Commit:** "Quiz novo: ordem por área".
+
+### Rodada 199 — Opções trocam de lugar no treino dos erros
+- **O que mudou:** em "Treinar só os erros", as opções da pergunta repetida são embaralhadas de novo. Vale para bandeiras, capitais e "Mais quizzes".
+- **Por quê:** a pergunta voltava com as opções no mesmo lugar, logo depois de o jogo mostrar a certa. Dava para acertar lembrando só a posição do botão.
+- **O que ficou de fora:** anos, número de vizinhos, "Sim/Não", formas de governo e continentes continuam na mesma ordem, que é de propósito. Como a troca é por sorteio, às vezes a certa cai no mesmo lugar.
+- **Arquivos:** `src/game/perguntas.ts`, `src/game/perguntas.test.ts`, `src/perguntas/Perguntas.tsx` e `src/extras/Extras.tsx`.
+- **Verificação:** um teste novo confere a troca e a ordem fixa. Não abri no navegador, porque a aparência não muda. Todas as etapas do `npm run check` passaram (377 testes).
+- **Commit:** "Treino dos erros embaralha as opções de novo".

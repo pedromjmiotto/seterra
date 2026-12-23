@@ -37,7 +37,7 @@ import PAISES_FONTE from '../data/fontes/countries.json'
 import type { Item } from '../data/geo'
 import { nomeDoPais } from '../data/nomesPaises'
 import { PAISES, type Pais } from '../data/paises'
-import { embaralhar } from '../game/perguntas'
+import { embaralhar, repetir } from '../game/perguntas'
 import { tocar } from '../game/som'
 import { IDIOMA, TEXTOS, textoDe, textoDeItem } from '../textos'
 import { Erros, type Erro } from '../perguntas/Erros'
@@ -79,6 +79,7 @@ interface Opcao {
 interface Pergunta {
   texto: string
   opcoes: Opcao[]
+  ordemFixa?: true
   certo: string
   // Países de que a pergunta trata, para as notas de disputa; sem isto, vale a resposta certa.
   sobre?: string[]
@@ -182,7 +183,7 @@ function simOuNao<T extends { cca2: string }>(lista: T[], eSim: (x: T) => boolea
   const opcoes = [{ id: 'sim', rotulo: Q.sim }, { id: 'nao', rotulo: Q.nao }]
   const sins = embaralhar(lista.filter(eSim)).slice(0, 4 + Math.floor(Math.random() * 3))
   const naos = embaralhar(lista.filter((x) => !eSim(x))).slice(0, RODADA - sins.length)
-  return embaralhar([...sins, ...naos]).map((x) => ({ texto: texto(x), sobre: [x.cca2], opcoes, certo: eSim(x) ? 'sim' : 'nao' }))
+  return embaralhar([...sins, ...naos]).map((x) => ({ texto: texto(x), sobre: [x.cca2], opcoes, ordemFixa: true as const, certo: eSim(x) ? 'sim' : 'nao' }))
 }
 
 // Um dos 12 primeiros da lista que ainda não apareceu na rodada; se todos já apareceram, repete.
@@ -266,13 +267,13 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
     // Só países cujos valores apontam para uma única categoria (ver governo.ts).
     const validos = validosQP.flatMap((p) => { const g = governoDe(p.cca2, p.governo); return g ? [{ a: p.cca2, g }] : [] })
     const opcoes = GOVERNOS.map((g) => ({ id: g, rotulo: Q.governos[g] }))
-    return embaralhar(validos).slice(0, RODADA).map((p) => ({ texto: Q.governo(nome(p.a)), sobre: [p.a], opcoes, certo: p.g }))
+    return embaralhar(validos).slice(0, RODADA).map((p) => ({ texto: Q.governo(nome(p.a)), sobre: [p.a], opcoes, ordemFixa: true, certo: p.g }))
   }
   if (tipo === 'anoCriacao') {
     // Só quando a Wikidata e a lista de independência dão o mesmo ano: sozinha, ela às vezes traz outro marco (Kuwait 1991, Afeganistão 2021).
     const validos = validosQP.flatMap((p) => (p.inicio && p.inicio >= 1800 && anoIndependencia(p.cca2) === p.inicio ? [{ cca2: p.cca2, inicio: p.inicio }] : []))
     const anos = validos.map((p) => p.inicio)
-    return embaralhar(validos).slice(0, RODADA).map((p) => ({ texto: Q.ano(nome(p.cca2)), sobre: [p.cca2], opcoes: opcoesDeAno(p.inicio, anos), certo: String(p.inicio) }))
+    return embaralhar(validos).slice(0, RODADA).map((p) => ({ texto: Q.ano(nome(p.cca2)), sobre: [p.cca2], opcoes: opcoesDeAno(p.inicio, anos), ordemFixa: true, certo: String(p.inicio) }))
   }
   // Data de independência (src/data/independencia.json, conhecimento do modelo, marcado para revisão). Só países sem observação.
   if (tipo === 'dominio') {
@@ -309,7 +310,7 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
     // Continente de cada país nos dados do projeto; as opções são os cinco continentes, no idioma do app.
     const regioes = TEXTOS.regioes as Record<string, string>
     const continentes = ['Américas', 'Europa', 'África', 'Ásia', 'Oceania'].map((c) => ({ id: c, rotulo: regioes[c] ?? c }))
-    return embaralhar(PAISES.filter((p) => !entregaPais(regioes[p.continente] ?? p.continente, p.alpha2))).slice(0, RODADA).map((p) => ({ texto: Q.continentePais(nome(p.alpha2)), sobre: [p.alpha2], opcoes: continentes, certo: p.continente }))
+    return embaralhar(PAISES.filter((p) => !entregaPais(regioes[p.continente] ?? p.continente, p.alpha2))).slice(0, RODADA).map((p) => ({ texto: Q.continentePais(nome(p.alpha2)), sobre: [p.alpha2], opcoes: continentes, ordemFixa: true, certo: p.continente }))
   }
   if (tipo === 'codigoIso') {
     // Código ISO 3166-1 alfa-2 (cca2 de countries.json). Kosovo (XK) não tem código ISO oficial; por isso não é cobrado como pergunta nem opção.
@@ -321,7 +322,7 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
     // Fora: Brasil, Suriname, França e Espanha, cuja conta muda com a Guiana Francesa ou Gibraltar, que não são países do app.
     const contagens = PAISES.filter((p) => !['BR', 'SR', 'FR', 'ES'].includes(p.alpha2)).map((p) => ({ a: p.alpha2, n: String(VIZINHOS[p.alpha2].length) }))
     const todas = [...new Set(contagens.map((c) => c.n))].map((n) => ({ id: n, rotulo: n }))
-    return embaralhar(contagens).slice(0, RODADA).map((c) => ({ texto: Q.quantosVizinhos(nome(c.a)), sobre: [c.a], opcoes: emOrdemDeAno(quatro({ id: c.n, rotulo: c.n }, todas)), certo: c.n }))
+    return embaralhar(contagens).slice(0, RODADA).map((c) => ({ texto: Q.quantosVizinhos(nome(c.a)), sobre: [c.a], opcoes: emOrdemDeAno(quatro({ id: c.n, rotulo: c.n }, todas)), ordemFixa: true, certo: c.n }))
   }
   if (tipo === 'codigoTelefone') {
     // Código de discagem (campo idd de countries.json): raiz + sufixo quando o país tem um só (+1876 Jamaica); senão só a raiz (+1, +7).
@@ -337,7 +338,7 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
     const validos = Object.entries(INDEPENDENCIA).flatMap(([a, x]) => (x.data && !x.nota && POR_CODIGO.has(a) ? [{ a, ano: anoIndependencia(a)! }] : []))
     const anos = validos.map((p) => p.ano)
     const criacao = new Map(validosQP.map((p) => [p.cca2, p.inicio]))
-    return embaralhar(validos).slice(0, RODADA).map((p) => ({ texto: Q.anoInd(nome(p.a)), sobre: [p.a], opcoes: opcoesDeAno(p.ano, anos, criacao.get(p.a)), certo: String(p.ano) }))
+    return embaralhar(validos).slice(0, RODADA).map((p) => ({ texto: Q.anoInd(nome(p.a)), sobre: [p.a], opcoes: opcoesDeAno(p.ano, anos, criacao.get(p.a)), ordemFixa: true, certo: String(p.ano) }))
   }
   if (tipo === 'orgs') {
     // As 8 organizações se revezam, para o continente não bastar. Erradas: só as de que o país não é membro.
@@ -556,7 +557,7 @@ function Escolhas({ tipo, formas }: { tipo: TipoEscolha; formas: Map<string, Ite
         <h2 key="fim" ref={focar} tabIndex={-1}>{TEXTOS.fimDeJogo}</h2>
         <p>{TEXTOS.resultadoPerguntas(acertos, rodada.length)}</p>
         <div className="lista-botoes">
-          {erros.length > 0 && <button type="button" onClick={() => jogar(embaralhar(erros))}>{TEXTOS.treinarErros}</button>}
+          {erros.length > 0 && <button type="button" onClick={() => jogar(repetir(erros))}>{TEXTOS.treinarErros}</button>}
           <button type="button" onClick={() => jogar(montar(tipo, formas))}>{TEXTOS.jogarDeNovoPerguntas}</button>
         </div>
         <Erros erros={erros.map((e) => ({ pergunta: e.texto, resposta: e.opcoes.find((o) => o.id === e.certo)!.rotulo, imagem: e.imagem }))} />

@@ -24,6 +24,11 @@ export function embaralhar<T>(lista: T[], aleatorio: () => number = Math.random)
   return r
 }
 
+// Repete as perguntas erradas com as opções em outra posição, para não valer decorar o lugar do botão. `ordemFixa`: anos, Sim/Não etc. ficam onde estão.
+export function repetir<T extends { opcoes?: unknown[]; ordemFixa?: true }>(erros: T[], aleatorio: () => number = Math.random): T[] {
+  return embaralhar(erros, aleatorio).map((p) => (p.opcoes && !p.ordemFixa ? { ...p, opcoes: embaralhar(p.opcoes, aleatorio) } : p))
+}
+
 // Distratores da mesma sub-região; sub-região pequena (menos de 4 países) usa o continente.
 export function poolDe(alvo: Pais, paises: Pais[]): Pais[] {
   const sub = paises.filter((p) => p.subregiao === alvo.subregiao)

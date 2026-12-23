@@ -625,3 +625,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Um erro numa tela mostra "Tentar de novo" em vez de deixar o app em branco; as estatísticas abrem mesmo com um quiz que a versão não conhece.
 - O app abre mesmo com o progresso guardado estragado: ignora o registro ruim e mantém os outros.
 - Quiz novo "Ordem por área" em "Mais quizzes", nos 19 idiomas.
+- "Treinar só os erros" embaralha de novo as opções das perguntas repetidas.
