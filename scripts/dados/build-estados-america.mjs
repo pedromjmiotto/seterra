@@ -14,7 +14,11 @@ const SRC = 'data/fontes'
 const latino = (s) => !/[^\p{Script=Latin}\p{Script=Common}\p{Script=Inherited}]/u.test(s)
 const chaveNome = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/\bsaint\b/g, 'st').replace(/\bfort\b/g, 'ft').replace(/[^\p{L}\p{N}]/gu, '')
 // Registro que não é nome de cidade: "Sangau ?E?", "El # Emboque", "17".
-const lixo = (s) => /[?#*;]/.test(s) || !/\p{L}/u.test(s) || s.split('(').length !== s.split(')').length
+// Também o que o próprio nome diz que não é cidade: "Museum", "Solti Hotel", "Maqin County", "Bandundu Province".
+const NAO_CIDADE = /\b(Museum|Resort|Hotel|School|Housing Estate|Business District|Industrial (Park|Area)|Hospital Militar|Municipality|Governorate|Arrondissement|metropolitan area|station de ski)\b|\b(County|Province|Parish|Department|Prison)$|^(Commune|District of) |\bpopulated ?\d/iu
+// Parte de uma cidade: "Budapest XI. kerület", "Seen (Kreis 3)", "Turksib District". Yaren, em Nauru, é o único lugar do distrito dele.
+const DISTRITO = /\bkerület$|\(Kreis \d+\)$|(?<!^Yaren) district$/iu
+const lixo = (s) => NAO_CIDADE.test(s) || /[?#*;]/.test(s) || !/\p{L}/u.test(s) || s.split('(').length !== s.split(')').length
 // Resto que a fonte deixa no nome: "Mansura, Syria", "Dubočak [historical]", "Florida ( Pomacochas)" e "AL AMERYA". Siglas ficam.
 const SIGLAS = /^(FELDA|FELCRA|COOPA|DAMAC|EFCSA|LPRS|GIKO|[IVXL]+)$/
 const arrumar = (s) => {
@@ -32,7 +36,7 @@ const cidades = readFileSync(`${SRC}/geonames-cities500.txt`, 'utf8')
   .trim()
   .split('\n')
   .map((l) => l.split('\t'))
-  .map((c) => ({ nome: arrumar(latino(c[1]) ? c[1] : c[2]), alt: arrumar(c[2]), lat: Number(c[4]), lon: Number(c[5]), pais: c[8], pop: Number(c[14]), bairro: c[7] === 'PPLX' || /^(Paris|Lyon|Marseille) \d\d/.test(c[1]) }))
+  .map((c) => ({ nome: arrumar(latino(c[1]) ? c[1] : c[2]), alt: arrumar(c[2]), lat: Number(c[4]), lon: Number(c[5]), pais: c[8], pop: Number(c[14]), bairro: c[7] === 'PPLX' || DISTRITO.test(c[1]) || /^(Paris|Lyon|Marseille) \d\d/.test(c[1]) }))
   .filter((c) => c.nome && c.pop > 0 && !lixo(c.nome))
 const mundo = JSON.parse(readFileSync('src/data/world.json', 'utf8'))
 const america = mundo.find((c) => c.continente === 'Américas').subregioes.flatMap((s) => s.paises).filter((p) => p.alpha2 !== 'US')
@@ -47,7 +51,7 @@ for (const arq of ['geonames-extra.txt', 'osm-extra.txt', 'wikidata-extra.txt'].
   for (const l of readFileSync(`${SRC}/${arq}`, 'utf8').trim().split(/\r?\n/)) {
     const [id, bruto, lat, lon, pop] = l.split('\t')
     const nome = arrumar(bruto)
-    if (latino(nome) && !lixo(nome)) extras.set(id, [...(extras.get(id) ?? []), { nome, lat: Number(lat), lon: Number(lon), pop: Number(pop), ...(arq === 'osm-extra.txt' && { o: 1 }) }])
+    if (latino(nome) && !lixo(nome) && !DISTRITO.test(nome)) extras.set(id, [...(extras.get(id) ?? []), { nome, lat: Number(lat), lon: Number(lon), pop: Number(pop), ...(arq === 'osm-extra.txt' && { o: 1 }) }])
   }
 // Campo 'region' do Natural Earth vira a unidade do quiz (senão seriam de dezenas a centenas de municípios).
 const POR_REGIAO = new Set(['FR', 'IT', 'ES', 'GB', 'IE', 'SI', 'LV', 'MT', 'MK', 'XK', 'PH', 'TH', 'AZ', 'UG'])

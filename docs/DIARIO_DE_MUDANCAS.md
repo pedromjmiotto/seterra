@@ -2038,3 +2038,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/estudo/Estudo.tsx` e `src/telas.test.tsx`.
 - **Verificação:** joguei três cidades desistindo de todas, na tela do celular simulado, e vi o placar, a lista e o treino. O teste cobre também uma rodada com um acerto. Todas as etapas do `npm run check` passaram (412 testes).
 - **Commit:** "Revisão de cidades mostra os erros no fim".
+
+### Rodada 232 — Museu e hotel não são cidade
+- **O que mudou:** 83 lugares saíram dos quizzes de cidades, em 39 países, porque o próprio nome diz que não são cidades. Exemplos: "Museum" (Líbia), "Solti Hotel" (Nepal), "Maqin County" (China), nove resorts do Egito e distritos de Almaty e Zurique. Entraram 14 cidades no lugar.
+- **Por quê:** o jogador precisava achar no mapa um museu ou um distrito como se fosse cidade.
+- **O que ficou de fora:** os distritos de Budapeste continuam, porque ali o estado é a própria cidade, como em Berlim. Campos de refugiados, missões e fazendas que viraram vila também continuam. Taher (Argélia) só existia na lista como "District of Taher" e ficou sem a cidade. Um nome estranho sem palavra que o denuncie ainda pode ter escapado.
+- **Arquivos:** `scripts/dados/build-estados-america.mjs`, 39 arquivos de `src/data/estadosAmerica/`, `src/data/partesPaises.test.ts` e `DATA_SOURCES.md`.
+- **Verificação:** comparei as listas de antes e depois e li todos os nomes que saíram e entraram. Todas as etapas do `npm run check` passaram (413 testes). Não abri na tela.
+- **Commit:** "Museu, hotel e distrito fora dos quizzes de cidades".
