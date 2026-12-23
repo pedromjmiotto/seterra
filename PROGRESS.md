@@ -612,3 +612,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Com texto grande em tela estreita, as respostas ficam uma por linha e a barra de escala comporta "2000 km".
 - Quizzes de opções respondem às teclas 1 a 9, com o número visível em computadores.
 - Quiz de bandeiras de estados não pergunta mais as 27 bandeiras que trazem o próprio nome escrito.
+- "Capital → país" deixa por último as capitais que já dizem o país, como Cidade do México.

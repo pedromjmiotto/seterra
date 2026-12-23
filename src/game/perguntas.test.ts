@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import type { Pais } from '../data/paises'
-import { montarRodada, opcoesEscolha, poolDe } from './perguntas'
+import { PAISES, type Pais } from '../data/paises'
+import { capitalEntrega, montarRodada, opcoesEscolha, poolDe } from './perguntas'
 
 const pais = (alpha2: string, sub: string, cont = 'Europa'): Pais => ({ alpha2, nome: alpha2, capitais: [`Cap${alpha2}`], continente: cont, subregiao: sub })
 const mundo: Pais[] = [
@@ -33,6 +33,16 @@ describe('montarRodada', () => {
     const alvos = rodada.map((r) => r.alvo.alpha2)
     expect(new Set(alvos).size).toBe(alvos.length)
     expect(alvos).not.toContain('H')
+  })
+
+  it('capital que já diz o país só é perguntada se faltarem outras', () => {
+    const mexico = PAISES.find((p) => p.alpha2 === 'MX')!
+    expect(capitalEntrega(mexico)).toBe(true)
+    for (let i = 0; i < 40; i++) {
+      expect(montarRodada(PAISES, 'capital-pais', 10).some((r) => capitalEntrega(r.alvo))).toBe(false)
+      expect(montarRodada(PAISES, 'misto', 10).some((r) => r.tipo === 'capital-pais' && capitalEntrega(r.alvo))).toBe(false)
+    }
+    expect(montarRodada([mexico], 'capital-pais', 10)).toHaveLength(1)
   })
 
   it('no modo misto cada pergunta tem um dos quatro tipos', () => {

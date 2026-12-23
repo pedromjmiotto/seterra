@@ -1,5 +1,7 @@
 // Lógica pura dos quizzes de capital e bandeira. Sem interface; a digitação usa typeMode.
 import type { Pais } from '../data/paises'
+import { nomeDoPais, nomesCapitais } from '../data/nomesPaises'
+import { entrega } from '../extras/entrega'
 
 // 'contorno' (reconhecer o país pelo formato) só aparece pela pesquisa: precisa do mapa.
 export type TipoPergunta = 'capital-pais' | 'pais-capital' | 'bandeira-pais' | 'pais-bandeira' | 'contorno'
@@ -36,22 +38,33 @@ export function opcoesEscolha(alvo: Pais, paises: Pais[], aleatorio: () => numbe
   return embaralhar([alvo, ...distratores], aleatorio)
 }
 
+// "Cidade do México" já diz de que país é a capital.
+export const capitalEntrega = (p: Pais) => p.capitais.length > 0 && entrega(nomesCapitais(p)[0], [nomeDoPais(p.alpha2, p.nome)])
+
+// Sorteia os alvos. De capital para país, as que entregam ficam por último: só entram se faltarem outras.
+function sortearAlvos(alvos: Pais[], tipo: TipoSessao, n: number, aleatorio: () => number): Pais[] {
+  const r = embaralhar(alvos, aleatorio)
+  return (tipo === 'capital-pais' ? r.sort((a, b) => Number(capitalEntrega(a)) - Number(capitalEntrega(b))) : r).slice(0, n)
+}
+
 // Rodada pedida pela pesquisa: alvos de um lugar, distratores de qualquer país.
 export function rodadaDe(alvos: Pais[], todos: Pais[], tipo: TipoPergunta, n: number, aleatorio: () => number = Math.random): Pergunta[] {
   const elegiveis = tipo.includes('capital') ? alvos.filter((p) => p.capitais.length > 0) : alvos
-  return embaralhar(elegiveis, aleatorio)
-    .slice(0, n)
+  return sortearAlvos(elegiveis, tipo, n, aleatorio)
     .map((alvo) => ({ tipo, alvo, opcoes: opcoesEscolha(alvo, todos.filter((p) => !tipo.includes('capital') || p.capitais.length > 0), aleatorio) }) as Pergunta)
 }
 
 // Perguntas com capital ficam só com países que têm capital no dado.
 export function montarRodada(paises: Pais[], tipo: TipoSessao, n: number, aleatorio: () => number = Math.random): Pergunta[] {
-  const elegiveis = embaralhar(
+  const elegiveis = sortearAlvos(
     paises.filter((p) => p.capitais.length > 0),
+    tipo,
+    n,
     aleatorio,
-  ).slice(0, n)
+  )
   return elegiveis.map((alvo) => {
-    const t = tipo === 'misto' ? TIPOS_PERGUNTA[Math.floor(aleatorio() * TIPOS_PERGUNTA.length)] : tipo
+    const sorteado = tipo === 'misto' ? TIPOS_PERGUNTA[Math.floor(aleatorio() * TIPOS_PERGUNTA.length)] : tipo
+    const t = tipo === 'misto' && sorteado === 'capital-pais' && capitalEntrega(alvo) ? 'pais-capital' : sorteado
     return t === 'bandeira-pais' || t === 'pais-bandeira'
       ? { tipo: t, alvo, opcoes: opcoesEscolha(alvo, paises, aleatorio) }
       : { tipo: t, alvo }

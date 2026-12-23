@@ -1649,3 +1649,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/extras/Extras.tsx` e `src/extras/rodadas.test.ts`.
 - **Verificação:** olhei as 110 bandeiras em miniatura e 38 delas em 240 px, a largura da pergunta. Um teste novo sorteia 60 rodadas e confere que nenhuma das 27 é perguntada. Todas as etapas do `npm run check` passaram (364 testes).
 - **Commit:** "Quiz de estados sem bandeiras com o nome escrito".
+
+### Rodada 186 — Capitais que entregavam o país
+- **O que mudou:** em "Capital → país", as capitais que já trazem o nome do país (17 em português, como Cidade do México, Luxemburgo e Argel) só aparecem se faltarem outras no lugar escolhido. No misto e no desafio diário, a pergunta desses países passa a ser "País → capital". A regra usa os nomes do idioma do jogo.
+- **Por quê:** a pergunta trazia a resposta.
+- **O que ficou de fora:** "País → capital" não mudou, porque ali o nome do país não revela que a capital é parecida. No desafio diário, os países seguem os mesmos em todo aparelho, mas uma pergunta pode ter outro tipo conforme o idioma.
+- **Arquivos:** `src/game/perguntas.ts` e `src/game/perguntas.test.ts`.
+- **Verificação:** listei as capitais que entregam o país nos 19 idiomas. Um teste novo sorteia 40 rodadas de cada modo. Não abri no navegador, porque a tela não mudou. Todas as etapas do `npm run check` passaram (365 testes).
+- **Commit:** "Capitais que dizem o país ficam por último".
