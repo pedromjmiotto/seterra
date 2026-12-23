@@ -1486,3 +1486,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/App.tsx`, `src/index.css`.
 - **Verificação:** medi os 19 idiomas em 320 e 360 px, e nenhum passa da borda. Vi a tela em português (320, 360 e 1280 px) e em alemão (360 px), e abri as três telas pelos botões. Todas as etapas do `npm run check` passaram (359 testes).
 - **Commit:** "Ajuda, Buscar e Ajustes dentro do cabeçalho".
+
+### Rodada 166 — Regiões do modo estudo no idioma do app
+- **O que mudou:** os nomes de continentes e sub-regiões agora aparecem no idioma escolhido. Antes, "América", "África Setentrional", "Caribe", "América do Norte e Central" e outros saíam em português nos 18 outros idiomas.
+- **Por quê:** quem joga em alemão via "América do Norte e Central · Länder" no meio da tela.
+- **O que ficou de fora:** o quiz "América do Sul e Caribe" aparece como "Südamerika + Karibik", juntando dois nomes que o app já tinha, porque a fonte não traz esse grupo.
+- **Erro meu, já corrigido:** gravei o script novo por cima de `build-nomes-regioes.mjs`, que já existia e cuida dos nomes de estados. Restaurei o original pelo git antes do commit, e o novo ficou com outro nome.
+- **Arquivos:** `scripts/dados/build-regioes-estudo.mjs`, `src/data/nomesRegioes.json`, `src/data/nomesRegioes.ts`, `src/data/nomesRegioes.test.ts`, `src/App.tsx`, `src/estudo/Estudo.tsx`, `DATA_SOURCES.md`.
+- **Verificação:** um teste novo confere os 18 idiomas. Na tela, vi os mapas e quatro continentes do modo estudo em alemão. Todas as etapas do `npm run check` passaram.
+- **Commit:** "Regiões do modo estudo no idioma do app".

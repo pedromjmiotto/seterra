@@ -35,6 +35,7 @@ import { ESTADOS_EN, nomeEstado } from './data/geo'
 import { APELIDOS_EUA } from './data/siglasEua'
 import { estadosPorPais, nomeEstadoAmerica, paisDoEstado } from './data/nomesEstadosAmerica'
 import { nomeDoPais } from './data/nomesPaises'
+import { nomeRegiao } from './data/nomesRegioes'
 import NOMES_AMERICA from './data/estadosAmericaPaises.json'
 import { divisao } from './dominio/divisoes'
 import { dominioRegiao, paisLiberado, porcento, temQuizEstados } from './game/dominio'
@@ -53,8 +54,6 @@ import { IDIOMAS, NOMES_IDIOMAS, TEXTOS as T, type Idioma } from './i18n/idiomas
 import pacote from '../package.json'
 import type { TipoPergunta, TipoSessao } from './game/perguntas'
 
-// Nome de continente ou sub-região no idioma atual (os dados guardam o nome em português).
-const tr = (nome: string) => T.regioes[nome] ?? nome
 
 const TIPOS_BANDEIRA: TipoSessao[] = ['bandeira-pais', 'pais-bandeira']
 const TIPOS_CAPITAL: TipoSessao[] = ['capital-pais', 'pais-capital']
@@ -129,7 +128,7 @@ function infoQuiz(quizId: string): { titulo: string; itens: string[]; estados: b
   if (base) return { titulo: T.quizzes[quizId], itens: base.itens, estados: quizId === 'estados-eua', pontos: [], faixaLat: quizId === 'europa' ? FAIXA_LAT_EUROPA : undefined }
   const m = QUIZZES_MUNDO.find((q) => q.id === quizId)!
   // Títulos de continente e do mundo são montados aqui, no idioma atual.
-  const titulo = m.id === 'mundo' ? T.mundoInteiro : m.id.startsWith('cont:') ? `${tr(m.titulo)} · ${T.continenteInteiro}` : tr(m.titulo)
+  const titulo = m.id === 'mundo' ? T.mundoInteiro : m.id.startsWith('cont:') ? `${nomeRegiao(m.titulo)} · ${T.continenteInteiro}` : nomeRegiao(m.titulo)
   return { titulo, itens: m.itens, estados: false, centro: m.centro, faixaLat: m.faixaLat, pontos: pontosDe(m) }
 }
 
@@ -423,8 +422,8 @@ function Jogo() {
             <div className="lista-botoes">
               {/* Ordem pedida: Mundo, Europa, África, Ásia, Oceania; as Américas em dois quizzes. */}
               {botao(`${TEXTOS.mundo} · ${TEXTOS.rotuloPaises}`, () => setTela({ tipo: 'mundo' }), iconeQuiz('mundo'))}
-              {QUIZZES_AMERICAS.map((q) => botao(`${tr(q.titulo)} · ${TEXTOS.rotuloPaises}`, () => abrir(q.id, tela), iconeQuiz(q.id)))}
-              {['Europa', 'África', 'Ásia', 'Oceania'].map((nome) => botao(`${tr(nome)} · ${TEXTOS.rotuloPaises}`, () => abrir(`cont:${nome}`, tela), iconeQuiz(`cont:${nome}`)))}
+              {QUIZZES_AMERICAS.map((q) => botao(`${nomeRegiao(q.titulo)} · ${TEXTOS.rotuloPaises}`, () => abrir(q.id, tela), iconeQuiz(q.id)))}
+              {['Europa', 'África', 'Ásia', 'Oceania'].map((nome) => botao(`${nomeRegiao(nome)} · ${TEXTOS.rotuloPaises}`, () => abrir(`cont:${nome}`, tela), iconeQuiz(`cont:${nome}`)))}
             </div>
           ) : modoMapas === 'estados' ? (
             <div className="lista-botoes">
@@ -516,7 +515,7 @@ function Jogo() {
           <p>{TEXTOS.escolhaContinente}</p>
           <div className="lista-botoes">
             {botao(TEXTOS.mundoInteiro, () => abrir(QUIZ_MUNDO.id, tela))}
-            {CONTINENTES.map((c) => botao(tr(c.nome), () => setTela({ tipo: 'continente', nome: c.nome })))}
+            {CONTINENTES.map((c) => botao(nomeRegiao(c.nome), () => setTela({ tipo: 'continente', nome: c.nome })))}
           </div>
         </>
       )}
@@ -526,11 +525,11 @@ function Jogo() {
         const eu: Tela = tela
         return (
           <>
-            <CabecalhoTela titulo={tr(c.nome)} onVoltar={() => setTela({ tipo: 'mundo' })} />
+            <CabecalhoTela titulo={nomeRegiao(c.nome)} onVoltar={() => setTela({ tipo: 'mundo' })} />
             <p>{TEXTOS.escolhaSubregiao}</p>
             <div className="lista-botoes">
               {botao(c.quiz.titulo, () => abrir(c.quiz.id, eu))}
-              {c.subregioes.map((s) => botao(tr(s.titulo), () => abrir(s.id, eu)))}
+              {c.subregioes.map((s) => botao(nomeRegiao(s.titulo), () => abrir(s.id, eu)))}
             </div>
           </>
         )

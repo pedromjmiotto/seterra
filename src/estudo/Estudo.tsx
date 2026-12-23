@@ -7,6 +7,7 @@ import { geoCentroid } from 'd3-geo'
 import { BANDEIRAS, PAISES, type Pais } from '../data/paises'
 import { nomeEstado, type Item } from '../data/geo'
 import { nomeDoPais, nomesCapitais } from '../data/nomesPaises'
+import { nomeRegiao } from '../data/nomesRegioes'
 import CARTOES_JSON from '../data/cartoesPaises.json'
 import { nomeEstadoAmerica } from '../data/nomesEstadosAmerica'
 
@@ -35,8 +36,6 @@ import { campoDisputa } from '../components/NotasDisputa'
 type Etapa = 'identidades' | 'pistas' | 'curiosidades' | 'desafio'
 const ETAPAS: Etapa[] = ['identidades', 'pistas', 'curiosidades', 'desafio']
 const rotuloEtapa = (e: Etapa): string => ({ identidades: TEXTOS.etapaIdentidades, pistas: TEXTOS.etapaPistas, curiosidades: TEXTOS.etapaCuriosidades, desafio: TEXTOS.etapaDesafio })[e]
-// Nome de continente ou sub-região no idioma atual.
-const tr = (nome: string) => TEXTOS.regioes[nome] ?? nome
 const COR_STATUS: Record<Status, string> = { novo: 'var(--dominio-nenhum)', aprendendo: 'var(--dominio-parcial)', dominado: 'var(--dominio-completo)' }
 
 type Tela = { t: 'lista' } | { t: 'continente'; nome: string } | { t: 'sub'; nome: string; etapa: Etapa } | { t: 'revisao' }
@@ -425,13 +424,13 @@ export function Estudo({ paises, onVoltar }: EstudoProps) {
     return (
       <section className="estudo">
         <VoltarTopo onClick={() => setTela({ t: 'lista' })} />
-        <h2>{tr(cont.nome)}</h2>
+        <h2>{nomeRegiao(cont.nome)}</h2>
         <div className="lista-botoes grade-inicio">
           {cont.subregioes.map((s) => (
             <CartaoEstudo
               key={s.subregiao}
               emoji={EMOJI_CONTINENTE[cont.nome]}
-              nome={tr(s.subregiao)}
+              nome={nomeRegiao(s.subregiao)}
               c={somar([s], regs)}
               onClick={() => setTela({ t: 'sub', nome: s.subregiao, etapa: 'identidades' })}
             />
@@ -446,7 +445,7 @@ export function Estudo({ paises, onVoltar }: EstudoProps) {
     return (
       <section className="estudo">
         <VoltarTopo onClick={() => setTela({ t: 'continente', nome: sub.continente })} />
-        <h2>{tr(sub.subregiao)}</h2>
+        <h2>{nomeRegiao(sub.subregiao)}</h2>
         <div className="lista-botoes">
           {ETAPAS.filter((e) => temConteudo(sub, e)).map((e) => (
             <button key={e} type="button" className={e === tela.etapa ? 'ativo' : ''} onClick={() => setTela({ ...tela, etapa: e })}>
@@ -475,7 +474,7 @@ export function Estudo({ paises, onVoltar }: EstudoProps) {
           <CartaoEstudo
             key={cont.nome}
             emoji={EMOJI_CONTINENTE[cont.nome]}
-            nome={tr(cont.nome)}
+            nome={nomeRegiao(cont.nome)}
             c={somar(cont.subregioes, regs)}
             onClick={() => setTela({ t: 'continente', nome: cont.nome })}
           />
