@@ -676,3 +676,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Mapas abrem em cerca de metade a dois terços do tempo no celular: cada país é medido uma vez só, e o contorno detalhado entra conforme o zoom na tela.
 - Na tela inicial, o app já prepara o mapa dos países e as telas pesadas: Modo estudo e Mais quizzes abrem quase na hora no celular.
 - Nos quizzes de regiões, Annobón (Guiné Equatorial) e Yap (Micronésia) também ficam num quadro sobre o mar.
+- Mais quizzes: os mapas desenham só o que está perto do lugar perguntado e abrem em cerca de metade do tempo (0.102.0).

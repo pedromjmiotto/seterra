@@ -2182,3 +2182,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/mapaGeometria.ts`, `src/components/mapaGeometria.test.ts` e `src/components/enquadrarPais.test.ts`.
 - **Verificação:** fotografei em tamanho de celular 21 quizzes de "Mais quizzes", e em todos os que têm mapa o lugar perguntado aparece inteiro. Fotografei também 8 mapas de regiões de ilhas. O mini-mapa do canto cobre parte do país em cerca de 4 países; os outros cantos seriam piores. Todas as etapas do `npm run check` passaram (420 testes).
 - **Commit:** "Guiné Equatorial e Micronésia abrem maiores".
+
+### Rodada 250 — Mapas dos Mais quizzes abrem mais rápido (versão 0.102.0)
+- **O que mudou:** nos quizzes de "Mais quizzes" com mapa, o app desenha só os países e lagos perto do lugar perguntado. Num celular lento simulado, Lagos passou de 1,3 para 0,6 segundo, Rios de 1,4 para 0,6, Desertos de 1,0 para 0,3 e Nomear no mapa de 0,8 para 0,4.
+- **Por quê:** cada pergunta calculava o mundo inteiro para mostrar um pedaço, e a tela ficava parada nesse tempo.
+- **O que ficou de fora:** Ilhas do Pacífico continua em cerca de 1,2 segundo, porque o mapa mostra quase meio mundo.
+- **Arquivos:** `src/components/mapaGeometria.ts`, `src/extras/Extras.tsx`, `src/extras/pertoDoQuadro.test.ts` (novo) e os arquivos de versão (`package.json`, `package-lock.json`, `android/app/build.gradle`, `README.md`).
+- **Verificação:** o teste novo percorre todos os lugares e países e confere que nenhum país visível some do mapa. Fotografei 7 quizzes em tamanho de celular, e os mapas saem completos. Todas as etapas do `npm run check` passaram. O APK e o exe desta versão são gerados depois do commit.
+- **Commit:** "Mapas dos Mais quizzes abrem mais rápido (0.102.0)".

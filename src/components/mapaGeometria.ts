@@ -1,5 +1,5 @@
 // Cálculo do enquadramento do mapa, sem React: a mesma regra serve ao componente e aos testes.
-import { geoAlbers, geoArea, geoBounds, geoCentroid, geoConicEqualArea, geoNaturalEarth1, geoPath, type GeoProjection } from 'd3-geo'
+import { geoAlbers, geoArea, geoBounds, geoCentroid, geoConicEqualArea, geoDistance, geoNaturalEarth1, geoPath, type GeoProjection } from 'd3-geo'
 import type { FeatureCollection } from 'geojson'
 import type { Item } from '../data/geo'
 import type { Enquadramento } from './GeoMap'
@@ -80,6 +80,25 @@ export function caixaEmGraus(f: Item): Caixa {
     caixasEmGraus.set(f.geometry, c)
   }
   return c
+}
+
+// Diz se um país ou lago pode aparecer num mapa de largura x altura: projetar o mundo todo para mostrar um pedaço travava o celular.
+export function pertoDoQuadro(projecao: GeoProjection, largura: number, altura: number): (f: Item) => boolean {
+  const graus = 180 / Math.PI
+  const centro = projecao.invert!([largura / 2, altura / 2])!
+  const [lon, lat] = centro
+  // Círculo no globo que cobre o quadro, com folga; canto fora do mapa dá NaN, e aí tudo conta como perto.
+  const cantos = [[0, 0], [largura, 0], [0, altura], [largura, altura], [largura / 2, 0], [largura / 2, altura]]
+  const raio = Math.max(...cantos.map((q) => geoDistance(centro, projecao.invert!(q as [number, number])!))) * graus * 1.1
+  if (!(raio < 90)) return () => true
+  const meia = Math.abs(lat) + raio < 90 ? Math.asin(Math.sin(raio / graus) / Math.cos(lat / graus)) * graus : 180
+  return (f) => {
+    const [[oeste, sul], [leste, norte]] = caixaEmGraus(f)
+    if (sul > lat + raio || norte < lat - raio) return false
+    if (meia === 180 || leste - oeste >= 360) return true
+    const doOeste = (((lon - oeste) % 360) + 360) % 360
+    return doOeste <= ((leste - oeste + 360) % 360) + meia || doOeste >= 360 - meia
+  }
 }
 
 // Oeste e leste do quiz no desenho: o que tem de caber na largura da tela ao abrir.

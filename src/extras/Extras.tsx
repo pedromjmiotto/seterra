@@ -1,4 +1,4 @@
-import { maiorParte } from '../components/mapaGeometria'
+import { maiorParte, pertoDoQuadro } from '../components/mapaGeometria'
 import { geoAzimuthalEqualArea, geoBounds, geoCentroid, geoDistance, geoEqualEarth, geoMercator, geoPath, type GeoPermissibleObjects } from 'd3-geo'
 import { memo, useState } from 'react'
 import { useVoltaNivel } from '../components/voltaAndroid'
@@ -223,12 +223,14 @@ function quemTemMais(lista: { a: string; n: number }[], minimo: number, texto: s
 export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[] {
   const T = TEXTOS.extras
   if (tipo in LUGARES) {
-    const itens = LUGARES[tipo].filter((x) => !x.raro).map((x) => ({ id: x.id, rotulo: textoDeItem(x), oceano: x.en.endsWith(' Ocean'), lugar: { type: 'Feature', id: x.id, properties: { name: textoDeItem(x) }, geometry: x.geometry } as unknown as Item })).map((x) => ({ ...x, centro: geoCentroid(x.lugar), caixa: geoBounds(x.lugar) }))
-    // Lugar vizinho, contido no certo ou que o contém (Cordilheira Branca nos Andes) não entra como opção errada.
     // Ilhas e lagos ficam perto uns dos outros, mas não se sobrepõem: ali todos servem. No mapa aberto do Pacífico, ilhas coladas viram o mesmo ponto.
     const separadas = tipo === 'lagos' || (tipo.startsWith('ilhas') && tipo !== 'ilhasPacifico')
+    const itens = LUGARES[tipo].filter((x) => !x.raro).map((x) => ({ id: x.id, rotulo: textoDeItem(x), oceano: x.en.endsWith(' Ocean'), lugar: { type: 'Feature', id: x.id, properties: { name: textoDeItem(x) }, geometry: x.geometry } as unknown as Item })).map((x) => ({ ...x, centro: geoCentroid(x.lugar) }))
+    // Lugar vizinho, contido no certo ou que o contém (Cordilheira Branca nos Andes) não entra como opção errada.
     type Lugar = (typeof itens)[number]
-    const perto = (a: Lugar, b: Lugar) => !separadas && (geoDistance(a.centro, b.centro) < 0.15 || caixasCruzam(a.caixa, b.caixa))
+    const caixas = new Map(separadas ? [] : itens.map((x) => [x.id, geoBounds(x.lugar)]))
+    const caixa = (x: Lugar) => caixas.get(x.id)!
+    const perto = (a: Lugar, b: Lugar) => !separadas && (geoDistance(a.centro, b.centro) < 0.15 || caixasCruzam(caixa(a), caixa(b)))
     // Erradas: três dos 12 mais próximos. Sorteadas do mundo inteiro, bastava descartar as de outro continente.
     // Oceano só disputa com oceano, mesmo vizinho: entre mares, a palavra "Oceano" entregava a resposta.
     const rivais = (x: Lugar) => itens.filter((o) => o.rotulo !== x.rotulo && (x.oceano ? o.oceano : !perto(o, x))).sort((a, b) => geoDistance(a.centro, x.centro) - geoDistance(b.centro, x.centro)).slice(0, 12)
@@ -502,13 +504,13 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
 }
 
 // Os contornos dos países cobrem os lagos: sem isto, os Grandes Lagos em volta do Erie apareciam como terra.
-const LAGOS = { type: 'GeometryCollection', geometries: LUGARES_NE.lagos.map((x) => x.geometry) } as unknown as GeoPermissibleObjects
+const LAGOS = LUGARES_NE.lagos.map((x) => ({ type: 'Feature', id: x.id, properties: { name: '' }, geometry: x.geometry }) as Item)
 
 // Porto Rico, Guadalupe e Guam são territórios e não vêm no mapa de países: as vizinhas de uma ilha sumiam do fundo.
 const ILHAS = { type: 'GeometryCollection', geometries: [...ILHAS_CARIBE, ...ILHAS_PACIFICO].map((x) => x.geometry) } as unknown as GeoPermissibleObjects
 
-// Mapa com o mundo ao fundo e a montanha, o deserto ou o mar em destaque. memo: os lagos têm muitos pontos para refazer a cada toque.
-const Destaque = memo(function Destaque({ lugar, formas }: { lugar: Item; formas: Map<string, Item> }) {
+// Projeção do mapa de um lugar, num quadro de 300 x 220.
+export function projecaoDoLugar(lugar: Item) {
   const [lon, lat] = geoCentroid(lugar)
   // Perto do polo sul, o mapa comum achata a Antártida num risco: ali ele é visto do polo, com o continente inteiro e a ponta da América do Sul.
   const projecao = lat < -65 ? geoAzimuthalEqualArea().rotate([0, 90]).scale(150)
@@ -518,16 +520,22 @@ const Destaque = memo(function Destaque({ lugar, formas }: { lugar: Item; formas
   // No Pacífico, com 600 só se via mar: 140 abre até aparecer a Oceania, a Ásia ou a América.
   // As ilhas gregas são próximas umas das outras: 1800 mostra o contorno e ainda deixa ver a Grécia ou a Turquia.
   const maximo = String(lugar.id).startsWith('pac-') ? 140 : String(lugar.id).startsWith('grecia-') ? 1800 : Math.min(1000, Math.max(600, projecao.scale() / 4))
-  projecao.scale(Math.min(projecao.scale(), maximo)).translate([150, 110])
+  return projecao.scale(Math.min(projecao.scale(), maximo)).translate([150, 110])
+}
+
+// Mapa com o mundo ao fundo e a montanha, o deserto ou o mar em destaque. memo: os lagos têm muitos pontos para refazer a cada toque.
+const Destaque = memo(function Destaque({ lugar, formas }: { lugar: Item; formas: Map<string, Item> }) {
+  const projecao = projecaoDoLugar(lugar)
+  const perto = pertoDoQuadro(projecao, 300, 220)
   const caminho = geoPath(projecao)
   const [[x0, y0], [x1, y1]] = caminho.bounds(lugar)
   return (
     <svg viewBox="0 0 300 220" style={{ width: '100%', maxWidth: 420, background: 'var(--mar)' }} aria-hidden="true">
       <path d={caminho(ILHAS) ?? ''} fill="var(--mapa-contexto)" />
-      {[...formas].map(([id, x]) => (
+      {[...formas].filter(([, x]) => perto(x)).map(([id, x]) => (
         <path key={id} d={caminho(x) ?? ''} fill="var(--mapa-contexto)" stroke="#fff" strokeWidth="0.5" />
       ))}
-      <path d={caminho(LAGOS) ?? ''} fill="var(--mar)" />
+      <path d={LAGOS.filter(perto).map((x) => caminho(x) ?? '').join('')} fill="var(--mar)" />
       {/* Lugar minúsculo (Santorini, na Grécia) não se vê sozinho: ganha um círculo em volta. */}
       {Math.max(x1 - x0, y1 - y0) < 8 && <circle cx={(x0 + x1) / 2} cy={(y0 + y1) / 2} r="9" fill="none" stroke="var(--mapa-piscar)" strokeWidth="2" />}
       {/* Rio é linha: sem preenchimento e mais grosso. Oceano e mar (id "o-…") vão sem contorno, que riscava as emendas dos 180° e do equador. */}
@@ -544,6 +552,7 @@ function Localizador({ alvo, formas }: { alvo: string; formas: Map<string, Item>
   // Microestado não pode ser ampliado sem limite, senão some a vizinhança.
   projecao.scale(Math.min(projecao.scale(), 900)).translate([150, 110])
   projecao.center([0, lat])
+  const perto = pertoDoQuadro(projecao, 300, 220)
   const caminho = geoPath(projecao)
   // Marcador só quando nem a maior parte do país dá para ver; envolve todas as ilhas dele.
   const [[a0, b0], [a1, b1]] = caminho.bounds(maiorParte(f))
@@ -551,7 +560,7 @@ function Localizador({ alvo, formas }: { alvo: string; formas: Map<string, Item>
   const minusculo = Math.max(a1 - a0, b1 - b0) < 12
   return (
     <svg viewBox="0 0 300 220" style={{ width: '100%', maxWidth: 420, background: 'var(--mar)' }} aria-hidden="true">
-      {[...formas].map(([id, x]) => (
+      {[...formas].filter(([, x]) => perto(x)).map(([id, x]) => (
         <path key={id} d={caminho(x) ?? ''} fill={id === alvo ? 'var(--mapa-piscar)' : 'var(--mapa-contexto)'} stroke="#fff" strokeWidth="0.5" />
       ))}
       {minusculo && (
