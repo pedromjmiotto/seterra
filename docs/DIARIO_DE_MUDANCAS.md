@@ -1479,3 +1479,10 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/build-nomes-paises.mjs`, `src/data/nomesPaisesCldr.json`, `src/data/nomesAceitos.json`, `src/data/nomesPaises.ts`, `src/data/aliases.ts`, `src/extras/entrega.ts` e testes.
 - **Verificação:** joguei 12 rodadas do quiz de vizinhos em cada um dos dois idiomas e conferi os nomes. O modo digitar foi conferido por teste automático, não na tela. Todas as etapas do `npm run check` passaram (359 testes, um novo).
 - **Commit:** "Nomes comuns de países em inglês e espanhol".
+
+### Rodada 165 — Ajuda, Buscar e Ajustes dentro do cabeçalho
+- **O que mudou:** na tela inicial, os três botões do topo ficaram dentro do cabeçalho azul, cada um com o ícone e o nome juntos. O nome também é clicável agora. Em idiomas de palavras longas, o título desce uma linha para caber tudo.
+- **Por quê:** no celular, o nome do botão de ajustes saía da borda ("Einstellungen", em alemão, ficava pela metade). No computador e no exe, os três nomes ficavam brancos sobre fundo claro, sem dar para ler.
+- **Arquivos:** `src/App.tsx`, `src/index.css`.
+- **Verificação:** medi os 19 idiomas em 320 e 360 px, e nenhum passa da borda. Vi a tela em português (320, 360 e 1280 px) e em alemão (360 px), e abri as três telas pelos botões. Todas as etapas do `npm run check` passaram (359 testes).
+- **Commit:** "Ajuda, Buscar e Ajustes dentro do cabeçalho".

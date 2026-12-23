@@ -432,30 +432,45 @@ button:hover {
   margin-top: var(--espaco-4);
 }
 
-/* Botão de configurações: três tracinhos no canto superior direito. */
-.menu-config {
-  position: fixed;
-  top: 12px;
-  right: 12px;
-  width: 44px;
-  height: 44px;
-  padding: 10px;
+/* Ajuda, busca e ajustes, dentro do cabeçalho. Em idioma de palavras longas ("Einstellungen") não cabem ao lado do título, e ele desce uma linha. */
+.hero-inicio {
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 5px;
-  background: var(--cor-marca);
-  border: 0;
-  border-radius: 10px;
-  cursor: pointer;
-  z-index: 2;
+  flex-wrap: wrap-reverse;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-2);
+  padding: var(--espaco-4) 12px var(--espaco-4) 20px;
 }
 
-.menu-config span {
-  display: block;
-  height: 3px;
-  border-radius: 2px;
-  background: #ffffff;
+.menu-topo {
+  display: flex;
+  gap: 4px;
+  margin-inline-start: auto;
+}
+
+.menu-topo button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 44px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.menu-topo button:hover {
+  background: rgb(255 255 255 / 0.15);
+}
+
+.menu-topo b {
+  font-size: 1.5rem;
+  line-height: 24px;
 }
 
 .voltar-topo {
@@ -588,14 +603,10 @@ button:hover {
   }
 }
 
-/* Tela muito estreita: o nome do jogo não passa por baixo do botão Ajuda, e as abas não quebram no meio da palavra. */
+/* Tela muito estreita: o nome do jogo cabe ao lado dos botões, e as abas não quebram no meio da palavra. */
 @media (max-width: 359px) {
   .seletor-modo button {
     padding-inline: var(--espaco-1);
-  }
-
-  .hero:not(.hero-compacto) {
-    padding-inline: var(--espaco-4);
   }
 
   .hero:not(.hero-compacto) h1 {
@@ -701,43 +712,6 @@ input.chave {
 input.chave:checked {
   border-color: var(--cor-certo);
   background: radial-gradient(circle closest-side, #fff 80%, transparent 85%) right / 20px 20px no-repeat var(--cor-certo);
-}
-
-/* Lupa de pesquisa na tela inicial: ao lado do botão de configurações. */
-.menu-busca {
-  position: fixed;
-  top: 12px;
-  right: 64px;
-  width: 44px;
-  height: 44px;
-  min-width: 44px;
-  min-height: 44px;
-  padding: 0;
-  display: grid;
-  place-items: center;
-  color: #ffffff;
-  background: var(--cor-marca);
-  border: 0;
-  border-radius: 10px;
-  z-index: 2;
-}
-
-/* Botão de ajuda (?): ao lado da lupa. */
-.menu-ajuda {
-  position: fixed;
-  top: 12px;
-  right: 116px;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  font-size: 1.4rem;
-  font-weight: 700;
-  line-height: 1;
-  color: #ffffff;
-  background: var(--cor-marca);
-  border: 0;
-  border-radius: 10px;
-  z-index: 2;
 }
 
 /* Configurações: grupos de linhas de mesma altura e largura, com o valor alinhado à direita. */
@@ -874,22 +848,6 @@ button {
   overflow-wrap: break-word;
 }
 
-/* Rótulos embaixo dos botões do topo (lupa, ?, ajustes): leigo entende sem adivinhar. */
-.menu-rotulo {
-  position: fixed;
-  top: 58px;
-  width: 44px;
-  text-align: center;
-  font-size: 0.75rem;
-  font-weight: 600;
-  line-height: 1.1;
-  color: #fff;
-  z-index: 2;
-  pointer-events: none;
-}
-.menu-rotulo-busca { right: 64px; }
-.menu-rotulo-ajuda { right: 116px; }
-.menu-rotulo-ajustes { right: 12px; }
 
 /* Texto do botão com descrição curta embaixo do nome. */
 .botao-texto {
