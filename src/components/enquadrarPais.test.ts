@@ -11,7 +11,7 @@ it('mapa de estados abre no próprio país: todo estado dentro da tela, e o paí
     // Espanha, Portugal, Equador, Seicheles, Guiné Equatorial e Micronésia têm as ilhas distantes em quadros próprios (testados em mapaGeometria.test.ts).
     if (/\/(ES|PT|EC|SC|GQ|FM)\.json$/.test(arquivo)) continue
     const { projecao, vbW, vbH } = enquadrarMapa(itens, 'pais')
-    const [[x0, y0], [x1, y1]] = geoPath(projecao).bounds({ type: 'FeatureCollection', features: itens.length > 1 ? itens.map(partePrincipal) : itens.map(maiorParte) })
+    const [[x0, y0], [x1, y1]] = geoPath(projecao).bounds({ type: 'FeatureCollection', features: itens.length > 1 ? itens.map((f) => partePrincipal(f)) : itens.map(maiorParte) })
     expect(Math.min(x0, y0), arquivo).toBeGreaterThan(0)
     expect(vbW - x1, arquivo).toBeGreaterThan(0)
     expect(vbH - y1, arquivo).toBeGreaterThan(0)
@@ -25,4 +25,13 @@ it('arquipélago conta inteiro; ilhota longe de um estado grande não encolhe o 
   const arquipelago = item(quadrado(0, 1), quadrado(5, 1), quadrado(10, 1))
   expect(partePrincipal(arquipelago)).toBe(arquipelago)
   expect(partePrincipal(item(quadrado(0, 5), quadrado(30, 1))).geometry).toEqual({ type: 'Polygon', coordinates: quadrado(0, 5) })
+})
+
+it('Chile e Japão abrem grandes: a Ilha de Páscoa e as ilhas de Tóquio não encolhem o mapa', () => {
+  for (const [sigla, minimo] of [['CL', 0.75], ['JP', 0.6]] as const) {
+    const itens = ARQUIVOS[`../data/estadosAmerica/${sigla}.json`].estados.map((e): Item => ({ type: 'Feature', id: e.id, properties: { name: e.nome }, geometry: e.geo.geometry }))
+    const { projecao, vbH } = enquadrarMapa(itens, 'pais')
+    const [[, y0], [, y1]] = geoPath(projecao).bounds({ type: 'FeatureCollection', features: itens.map((f) => maiorParte(f)) })
+    expect((y1 - y0) / vbH, sigla).toBeGreaterThan(minimo)
+  }
 })

@@ -2307,3 +2307,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/mapaGeometria.ts`, `src/components/GeoMap.tsx` e `src/components/mapaGeometria.test.ts`.
 - **Verificação:** fotos de dez mapas em tela de 360x740; só esses dois mudaram. Teste novo para a regra. Todas as etapas do `npm run check` passaram.
 - **Commit:** "Caribe sai de trás dos botões de zoom".
+
+### Rodada 265 — Chile, Japão e outros países voltam a abrir grandes
+- **O que mudou:** nos quizzes de estados, o Chile abria como uma tira fina no canto, e o Japão abria minúsculo. Agora os dois abrem no tamanho da tela. Costa Rica, Reino Unido e África do Sul também abrem maiores.
+- **Por quê:** foi um erro meu, da rodada 260. Uma mudança feita para o mini-mapa fez as ilhas distantes, como a Ilha de Páscoa, voltarem a contar no tamanho do mapa. O teste tinha o mesmo engano, por isso não avisou.
+- **O que ficou de fora:** as ilhas distantes desses países ficam fora da tela ou aparecem como pontinhos. A Noruega continua pequena, porque Svalbard é uma das regiões do quiz. O exe 0.103.0 foi gerado na rodada 260 e tem esse erro.
+- **Arquivos:** `src/components/mapaGeometria.ts` e `src/components/enquadrarPais.test.ts`.
+- **Verificação:** fotos de dez países em tela de 360x740 depois da correção. Teste novo com o Chile e o Japão. Todas as etapas do `npm run check` passaram.
+- **Commit:** "Chile, Japão e outros países voltam a abrir grandes".

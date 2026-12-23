@@ -246,7 +246,7 @@ const FOLGA_DO_PAIS = 60
 
 // Estados de um país: a tela é o próprio país, não o mundo de polo a polo (a Áustria abria na África).
 function enquadrarPais(itens: Item[], centro?: [number, number]): Enquadrado {
-  const colecao: FeatureCollection = { type: 'FeatureCollection', features: itens.length > 1 ? itens.map(partePrincipal) : itens.map(maiorParte) }
+  const colecao: FeatureCollection = { type: 'FeatureCollection', features: itens.length > 1 ? itens.map((f) => partePrincipal(f)) : itens.map(maiorParte) }
   const [lon] = centro ?? geoCentroid({ type: 'MultiPoint', coordinates: colecao.features.map((f) => geoCentroid(f)) })
   const projecao = geoNaturalEarth1().rotate([-lon, 0]).fitSize([LARGURA, ALTURA], colecao)
   const [[x0, y0], [x1, y1]] = geoPath(projecao).bounds(colecao)
