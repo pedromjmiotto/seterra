@@ -292,6 +292,31 @@ describe('telas', { timeout: 30_000 }, () => {
     await ver('0/5')
   })
 
+  it('revisão de cidades guarda cada resposta na hora e não pula nenhuma', async () => {
+    const vencida = { caixa: 1, proxima: 1 }
+    const cidades = ['cidade:06:Los Angeles', 'cidade:48:Houston', 'cidade:53:Seattle']
+    localStorage.setItem('seterra:leitner', JSON.stringify(Object.fromEntries(cidades.map((c) => [c, vencida]))))
+    const registro = (id: string) => JSON.parse(localStorage.getItem('seterra:leitner')!)[id]
+    for (const t of ['Modo estudo', 'Revisão do dia', 'Cidades']) await tocar(t)
+    await ver('Los Angeles')
+    await act(async () => botao('Desistir')!.click())
+    expect(tela.querySelector('.perg-msg.errado')?.textContent).toContain('Califórnia')
+    // Sem tocar em "Próxima", o erro já está guardado.
+    expect(registro(cidades[0])).not.toEqual(vencida)
+    await tocar('Próxima')
+    await ver('Houston')
+    const campo = tela.querySelector<HTMLInputElement>('.digitar-form input')!
+    await act(async () => {
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(campo, 'Texas')
+      campo.dispatchEvent(new Event('input', { bubbles: true }))
+    })
+    await act(async () => botao('Enviar')!.click())
+    expect(tela.querySelector('.perg-msg.certo')).toBeTruthy()
+    expect(registro(cidades[1]).caixa).toBeGreaterThan(registro(cidades[0]).caixa)
+    await tocar('Próxima')
+    await ver('Seattle')
+  })
+
   it('abre configurações, estatísticas e sobre', async () => {
     await act(async () => tela.querySelector<HTMLButtonElement>('.menu-config')!.click())
     await tocar('Estatísticas')

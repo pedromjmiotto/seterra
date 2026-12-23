@@ -1972,3 +1972,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/game/perguntas.ts`, `src/perguntas/Perguntas.tsx` e `src/game/perguntas.test.ts`.
 - **Verificação:** comparei por computador todas as bandeiras de países e as 116 de estados e regiões; nas de estados, nenhum par é igual. Teste novo nos 19 idiomas. Na tela, "Romênia" valeu para a bandeira do Chade. Todas as etapas do `npm run check` passaram (405 testes).
 - **Commit:** "Bandeiras iguais aceitam os dois países ao digitar".
+
+### Rodada 224 — Revisão de cidades guarda na hora
+- **O que mudou:** a revisão de cidades do modo estudo guarda o resultado assim que a pessoa acerta ou desiste. Ela também ganhou som, ✓ verde, ✗ vermelho e o aviso de acerto depois de erro.
+- **Por quê:** o resultado só era guardado ao tocar em "Próxima". Quem desistia e saía da tela perdia o registro. A tela também respondia diferente das outras perguntas digitadas.
+- **O que ficou de fora:** um palpite errado sem acertar nem desistir ainda não é guardado, igual às outras perguntas digitadas. A revisão de cidades continua sem lista de erros no fim.
+- **Arquivos:** `src/estudo/Estudo.tsx` e `src/telas.test.tsx`.
+- **Verificação:** teste novo com três cidades, conferindo o registro antes de "Próxima" e a ordem das perguntas. Vi na tela o acerto depois de erro e a desistência, em 360 px. Não ouvi os sons. Todas as etapas do `npm run check` passaram (406 testes).
+- **Commit:** "Revisão de cidades guarda a resposta na hora".

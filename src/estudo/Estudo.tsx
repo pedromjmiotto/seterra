@@ -29,6 +29,7 @@ import { lerRegistros, registrarResposta, statusItem, vencidos, type Status } fr
 import { montarRodada, opcoesEscolha, type Pergunta } from '../game/perguntas'
 import { estadosDaCidade, separarVencidos, fipsECidade } from '../game/revisao'
 import { aliasesSemTipo } from '../game/dominio'
+import { tocar } from '../game/som'
 import { desistir, concluido, iniciarDigitar, tentar, type EstadoDigitar } from '../game/typeMode'
 import { Perguntas } from '../perguntas/Perguntas'
 import { IDIOMA, LOCALE_NUMEROS, TEXTOS, textoDe } from '../textos'
@@ -323,7 +324,9 @@ function Desafio({ sub, onVoltar }: { sub: SubEstudo; onVoltar: () => void }) {
 }
 
 // Revisão de cidades: "Em qual estado fica X?", digitado. Uma por vez.
-function RevisaoCidades({ ids, onFim }: { ids: string[]; onFim: () => void }) {
+function RevisaoCidades({ ids: vencidas, onFim }: { ids: string[]; onFim: () => void }) {
+  // A lista fica fixa: a cidade respondida deixa de estar vencida e mudaria a ordem no meio da revisão.
+  const [ids] = useState(vencidas)
   const [i, setI] = useState(0)
   const [estado, setEstado] = useState<EstadoDigitar | null>(null)
   const [texto, setTexto] = useState('')
@@ -340,8 +343,7 @@ function RevisaoCidades({ ids, onFim }: { ids: string[]; onFim: () => void }) {
   const e = estado ?? iniciarDigitar([{ id: fips, nome: estadoNome }], Object.fromEntries(aceitos))
   const acabou = concluido(e) || e.desistiu
 
-  function proxima(acertou: boolean) {
-    registrarResposta(atual, acertou)
+  function proxima() {
     setEstado(null)
     setTexto('')
     setMensagem('')
@@ -356,7 +358,9 @@ function RevisaoCidades({ ids, onFim }: { ids: string[]; onFim: () => void }) {
     setEstado(r.estado)
     if (r.resultado === 'acerto') setTexto('')
     else setMensagem(r.resultado === 'erro' ? TEXTOS.msgErro : '')
+    if (r.resultado === 'acerto' || r.resultado === 'erro') tocar(r.resultado)
     if (r.resultado === 'erro') setErrou(true)
+    if (r.resultado === 'acerto') registrarResposta(atual, !errou)
   }
 
   return (
@@ -371,17 +375,21 @@ function RevisaoCidades({ ids, onFim }: { ids: string[]; onFim: () => void }) {
         <form className="digitar-form" onSubmit={enviar}>
           <input type="text" value={texto} onChange={(ev) => setTexto(ev.target.value)} autoFocus autoComplete="off" aria-label={TEXTOS.campoNome} />
           <button type="submit">{TEXTOS.enviar}</button>
-          <button type="button" onClick={() => setEstado(desistir(e))}>
+          <button type="button" onClick={() => {
+            setEstado(desistir(e))
+            tocar('erro')
+            registrarResposta(atual, false)
+          }}>
             {TEXTOS.desistir}
           </button>
         </form>
       )}
-      {!acabou && mensagem && <p>{mensagem}</p>}
+      {!acabou && mensagem && <p className="perg-msg">{mensagem}</p>}
       {acabou && (
         <>
-          <p>{concluido(e) ? TEXTOS.certo : `${TEXTOS.errado} ${TEXTOS.resposta(donos.map((d) => d.nome).join(' · '))}`}</p>
+          <p className={`perg-msg ${concluido(e) ? 'certo' : 'errado'}`}>{concluido(e) ? `✓ ${errou ? TEXTOS.certoSemPonto : TEXTOS.certo}` : `✗ ${TEXTOS.errado} ${TEXTOS.resposta(donos.map((d) => d.nome).join(' · '))}`}</p>
           {pais && <NotasDisputa paises={[pais]} />}
-          <button ref={focar} type="button" onClick={() => proxima(concluido(e) && !errou)}>
+          <button ref={focar} type="button" onClick={proxima}>
             {TEXTOS.proxima}
           </button>
         </>
