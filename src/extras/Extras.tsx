@@ -501,9 +501,9 @@ const Destaque = memo(function Destaque({ lugar, formas }: { lugar: Item; formas
       ))}
       <path d={caminho(LAGOS) ?? ''} fill="var(--mar)" />
       {/* Lugar minúsculo (Santorini, na Grécia) não se vê sozinho: ganha um círculo em volta. */}
-      {Math.max(x1 - x0, y1 - y0) < 8 && <circle cx={(x0 + x1) / 2} cy={(y0 + y1) / 2} r="9" fill="none" stroke="#dc2626" strokeWidth="2" />}
+      {Math.max(x1 - x0, y1 - y0) < 8 && <circle cx={(x0 + x1) / 2} cy={(y0 + y1) / 2} r="9" fill="none" stroke="var(--mapa-piscar)" strokeWidth="2" />}
       {/* Rio é linha: sem preenchimento e mais grosso. */}
-      <path d={caminho(lugar) ?? ''} fill={lugar.geometry.type === 'MultiLineString' ? 'none' : '#dc2626'} fillOpacity="0.7" stroke="#dc2626" strokeWidth={lugar.geometry.type === 'MultiLineString' ? 2.5 : 1} />
+      <path d={caminho(lugar) ?? ''} fill={lugar.geometry.type === 'MultiLineString' ? 'none' : 'var(--mapa-piscar)'} fillOpacity="0.7" stroke="var(--mapa-piscar)" strokeWidth={lugar.geometry.type === 'MultiLineString' ? 2.5 : 1} />
     </svg>
   )
 })
@@ -524,10 +524,10 @@ function Localizador({ alvo, formas }: { alvo: string; formas: Map<string, Item>
   return (
     <svg viewBox="0 0 300 220" style={{ width: '100%', maxWidth: 420, background: 'var(--mar)' }} aria-hidden="true">
       {[...formas].map(([id, x]) => (
-        <path key={id} d={caminho(x) ?? ''} fill={id === alvo ? '#dc2626' : 'var(--mapa-contexto)'} stroke="#fff" strokeWidth="0.5" />
+        <path key={id} d={caminho(x) ?? ''} fill={id === alvo ? 'var(--mapa-piscar)' : 'var(--mapa-contexto)'} stroke="#fff" strokeWidth="0.5" />
       ))}
       {minusculo && (
-        <circle cx={(x0 + x1) / 2} cy={(y0 + y1) / 2} style={{ r: `calc(${Math.max(12, Math.hypot(x1 - x0, y1 - y0) / 2 + 4)}px * var(--marcador, 1))` }} fill="none" stroke="#dc2626" strokeWidth="2" strokeDasharray="2 4" strokeLinecap="round" />
+        <circle cx={(x0 + x1) / 2} cy={(y0 + y1) / 2} style={{ r: `calc(${Math.max(12, Math.hypot(x1 - x0, y1 - y0) / 2 + 4)}px * var(--marcador, 1))` }} fill="none" stroke="var(--mapa-piscar)" strokeWidth="2" strokeDasharray="2 4" strokeLinecap="round" />
       )}
     </svg>
   )

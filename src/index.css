@@ -132,6 +132,18 @@
   --dominio-completo: #60a5fa;
 }
 
+/* No fundo escuro, os textos de certo e errado pedem tons claros de azul e laranja. */
+[data-tema='escuro'][data-daltonico='sim'] {
+  --cor-certo: #93c5fd;
+  --cor-errado: #fdba74;
+}
+@media (prefers-color-scheme: dark) {
+  [data-daltonico='sim']:not([data-tema='claro']) {
+    --cor-certo: #93c5fd;
+    --cor-errado: #fdba74;
+  }
+}
+
 body {
   margin: 0;
   font-family: var(--fonte);
@@ -644,9 +656,9 @@ button:hover {
 .dominio > .lixeira {
   align-self: flex-end;
   margin-top: auto;
-  color: #c62828;
+  color: var(--cor-errado);
   background: none;
-  border-color: #c62828;
+  border-color: var(--cor-errado);
 }
 .dominio > :not(.lixeira) ~ .dominio-rodape:last-child {
   margin-top: auto;
@@ -656,9 +668,9 @@ button:hover {
 }
 .apagar-dados {
   max-width: 20rem;
-  border: 2px solid #c62828;
+  border: 2px solid var(--cor-errado);
   border-radius: 12px;
-  color: #c62828;
+  color: var(--cor-errado);
   background: var(--cor-fundo);
 }
 .apagar-dados form {
@@ -720,7 +732,7 @@ input.chave {
 
 input.chave:checked {
   border-color: var(--cor-certo);
-  background: radial-gradient(circle closest-side, #fff 80%, transparent 85%) right / 20px 20px no-repeat var(--cor-certo);
+  background: radial-gradient(circle closest-side, var(--cor-botao) 80%, transparent 85%) right / 20px 20px no-repeat var(--cor-certo);
 }
 
 /* Configurações: grupos de linhas de mesma altura e largura, com o valor alinhado à direita. */

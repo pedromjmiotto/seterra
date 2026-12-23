@@ -29,7 +29,7 @@
 }
 
 .erro-nome {
-  color: var(--mapa-vermelho);
+  color: var(--cor-errado);
   margin: 0;
   width: 100%;
 }

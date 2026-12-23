@@ -1697,3 +1697,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/game/som.ts`, `src/game/som.test.ts` (novo), `src/game/TypeGame.tsx`, `src/perguntas/Perguntas.tsx` e `src/extras/Extras.tsx`.
 - **Verificação:** um teste novo confere que a vibração segue só a chave dela. Não ouvi os sons nem senti a vibração num celular. Todas as etapas do `npm run check` passaram (369 testes).
 - **Commit:** "Vibração e som corretos em todos os quizzes".
+
+### Rodada 192 — Cores legíveis no escuro e no modo daltônico
+- **O que mudou:** no tema escuro com o modo daltônico, os avisos de certo e errado ficaram em azul e laranja claros. O lugar perguntado em "Mais quizzes" (desertos, rios, lagos e outros) fica laranja no modo daltônico, em vez de vermelho sobre verde. No tema escuro, a bolinha das chaves dos Ajustes ficou escura, e os textos de apagar dados, em vermelho claro. O aviso de nome repetido na tela de usuários ficou mais escuro no tema claro.
+- **Por quê:** o aviso de erro tinha contraste de 3,3, e o mínimo recomendado para texto é 4,5. O vermelho sobre verde é a dupla que o modo daltônico existe para evitar. A bolinha branca quase sumia no verde claro.
+- **O que ficou de fora:** não medi os nomes escritos dentro dos mapas, as estatísticas, a tela de usuários nem os fundos com degradê.
+- **Arquivos:** `src/index.css`, `src/extras/Extras.tsx` e `src/usuarios/Usuarios.css`.
+- **Verificação:** medi o contraste de os textos de 12 telas em 360 × 760, nos temas claro e escuro, cada um normal, com alto contraste e com o modo daltônico. No fim, nenhum texto medido ficou abaixo do mínimo. Todas as etapas do `npm run check` passaram (369 testes).
+- **Commit:** "Cores legíveis no escuro e no modo daltônico".
