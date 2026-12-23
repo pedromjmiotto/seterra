@@ -1762,3 +1762,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/game/perguntas.ts`, `src/game/perguntas.test.ts`, `src/perguntas/Perguntas.tsx` e `src/extras/Extras.tsx`.
 - **Verificação:** um teste novo confere a troca e a ordem fixa. Não abri no navegador, porque a aparência não muda. Todas as etapas do `npm run check` passaram (377 testes).
 - **Commit:** "Treino dos erros embaralha as opções de novo".
+
+### Rodada 200 — Estatísticas em ordem alfabética e versão 0.97.0
+- **O que mudou:** a lista "Seus quizzes", nas Estatísticas, fica em ordem alfabética, no idioma do app. A versão passou para 0.97.0 (código 126 no Android).
+- **Por quê:** a lista seguia a ordem em que cada quiz foi jogado pela primeira vez, e achar um deles exigia ler tudo. A versão sobe porque a cada 10 rodadas saem o APK e o exe.
+- **O que ficou de fora:** não há escolha de outra ordem, como por acertos.
+- **Arquivos:** `src/estatisticas/Estatisticas.tsx`, `src/telas.test.tsx`, `package.json`, `package-lock.json`, `android/app/build.gradle` e `README.md`.
+- **Verificação:** um teste novo confere a ordem na tela. Todas as etapas do `npm run check` passaram (378 testes).
+- **Commit:** "Estatísticas em ordem alfabética e versão 0.97.0".

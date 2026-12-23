@@ -19,6 +19,14 @@ export function Estatisticas({ tituloDe, onVoltar }: { tituloDe: (quizId: string
   const stats = lerEstatisticas()
   const ok = conquistas(stats, diasFeitos())
   const linhas = Object.entries(stats).filter(([, e]) => e.partidas > 0)
+  // Em ordem alfabética, para achar um quiz sem ler a lista toda.
+  const quizzes = linhas
+    .map(([chave, e]) => {
+      const corte = chave.lastIndexOf(':')
+      const quizId = chave.slice(0, corte)
+      return { chave, e, quizId, titulo: `${tituloDe(quizId)} · ${chave.slice(corte + 1) === 'clicar' ? TEXTOS.modoClicar : TEXTOS.modoDigitar}` }
+    })
+    .sort((a, b) => a.titulo.localeCompare(b.titulo, IDIOMA))
   const partidas = linhas.reduce((soma, [, e]) => soma + e.partidas, 0)
   const acertos = linhas.reduce((soma, [, e]) => soma + e.acertos, 0)
   const total = linhas.reduce((soma, [, e]) => soma + e.total, 0)
@@ -51,10 +59,7 @@ export function Estatisticas({ tituloDe, onVoltar }: { tituloDe: (quizId: string
             <section className="painel">
               <h2>{TEXTOS.seusQuizzes}</h2>
               <ul className="lista-quizzes">
-                {linhas.map(([chave, e]) => {
-                  const corte = chave.lastIndexOf(':')
-                  const quizId = chave.slice(0, corte)
-                  const modo = chave.slice(corte + 1)
+                {quizzes.map(({ chave, e, quizId, titulo }) => {
                   const pct = Math.floor(precisao(e) * 100 + 1e-9)
                   return (
                     <li key={chave} className="linha-quiz">
@@ -63,7 +68,7 @@ export function Estatisticas({ tituloDe, onVoltar }: { tituloDe: (quizId: string
                       </span>
                       <div className="corpo">
                         <p className="titulo">
-                          {tituloDe(quizId)} · {modo === 'clicar' ? TEXTOS.modoClicar : TEXTOS.modoDigitar}
+                          {titulo}
                         </p>
                         <div className="barra" role="progressbar" aria-label={TEXTOS.precisao} aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}>
                           <span className={`faixa-${faixa(pct)}`} style={{ width: `${pct}%` }} />

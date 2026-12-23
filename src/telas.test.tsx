@@ -184,6 +184,18 @@ describe('telas', { timeout: 30_000 }, () => {
     expect(botao('Tentar de novo')).toBeTruthy()
   })
 
+  it('estatísticas listam os quizzes em ordem alfabética', async () => {
+    const e = { partidas: 1, completas: 1, melhorTempo: 1000, acertos: 5, total: 10, perfeitas: 0 }
+    localStorage.setItem('seterra:estatisticas', JSON.stringify({ 'mundo:clicar': e, 'cont:Europa:digitar': e, 'cont:África:clicar': e, 'cont:Europa:clicar': e }))
+    await act(async () => tela.querySelectorAll<HTMLButtonElement>('.menu-topo button')[2].click())
+    await tocar('Estatísticas')
+    await vi.waitFor(() => expect(tela.querySelector('.linha-quiz')).toBeTruthy())
+    const titulos = [...tela.querySelectorAll('.linha-quiz .titulo')].map((p) => p.textContent!)
+    expect(titulos).toHaveLength(4)
+    expect(titulos[0]).toMatch(/^África/)
+    expect(titulos).toEqual([...titulos].sort((a, b) => a.localeCompare(b, 'pt')))
+  })
+
   it('estatísticas abrem mesmo com um quiz que esta versão não tem', async () => {
     localStorage.setItem('seterra:estatisticas', JSON.stringify({ 'sub:Europa Central:clicar': { partidas: 1, completas: 1, melhorTempo: 9000, acertos: 5, total: 5, perfeitas: 1 } }))
     await act(async () => tela.querySelectorAll<HTMLButtonElement>('.menu-topo button')[2].click())
