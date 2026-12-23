@@ -13,7 +13,7 @@ import gq from '../data/estadosAmerica/GQ.json'
 import es from '../data/estadosAmerica/ES.json'
 import pt from '../data/estadosAmerica/PT.json'
 import sc from '../data/estadosAmerica/SC.json'
-import { ajustarVolta, alvoPerto, caixaEmGraus, enquadrarMapa, larguraDoQuiz } from './mapaGeometria'
+import { ajustarVolta, alvoPerto, caixaEmGraus, enquadrarMapa, larguraDoQuiz, unirCaixas } from './mapaGeometria'
 
 let paises: Item[]
 let estados: Item[]
@@ -199,3 +199,14 @@ it('quadros das ilhas: sobre o mar, sem cobrir uns aos outros, na direção verd
     }
   }
 }, 30000)
+
+it('as medidas feitas na escala padrão batem com o desenho final', () => {
+  const e = enquadrarMapa(paises, 'mundo')
+  const caminho = geoPath(e.projecao)
+  for (const f of paises) {
+    const [[a, b], [c, d]] = unirCaixas(e.partes!.get(f)!)
+    const [[x0, y0], [x1, y1]] = caminho.bounds(f)
+    // Meia unidade: num mapa de quase mil, não dá para ver.
+    for (const [m, v] of [[a, x0], [b, y0], [c, x1], [d, y1]]) expect(Math.abs(m - v), f.id).toBeLessThan(0.5)
+  }
+})

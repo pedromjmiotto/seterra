@@ -2282,3 +2282,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/build-nomes-ptbr.mjs`, `src/data/estadosAmericaNomes.json`, `src/data/capitaisEstados.json` e `DATA_SOURCES.md`.
 - **Verificação:** comparei os dois arquivos de nomes antes e depois, e só essas 21 trocas aparecem. Todas as etapas do `npm run check` passaram.
 - **Commit:** "Nomes de estados com erro de digitação corrigidos".
+
+### Rodada 262 — Mapa do Mundo abre mais rápido
+- **O que mudou:** o mapa do Mundo abre em cerca de 1,1 s, e antes levava 1,9 s. A Ásia foi de 1,3 para 1,1 s. São médias de três medições alternadas, num navegador com o processador 6 vezes mais lento.
+- **Por quê:** para escolher o tamanho do mapa, o jogo calculava a posição de todos os países três vezes. Agora mede cada ilha e cada país uma vez só e acha o resto por conta simples.
+- **O que ficou de fora:** os mapas de estados de um país usam outro cálculo e não mudaram. Nada foi medido num celular de verdade.
+- **Arquivos:** `src/components/mapaGeometria.ts`, `src/components/GeoMap.tsx` e `src/components/mapaGeometria.test.ts`.
+- **Verificação:** fotos de antes e depois do Mundo, Ásia, Europa, Oceania e Ásia Central sem diferença visível. Um teste novo confere que as medidas batem com o desenho final em todos os países. Todas as etapas do `npm run check` passaram.
+- **Commit:** "Mapa do Mundo abre mais rápido".

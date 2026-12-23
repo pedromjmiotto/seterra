@@ -109,12 +109,12 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
   const contexto = useMemo(() => (enquadramento === 'continente' || enquadramento === 'pais' ? fundoLeve(features.length ? features : contorno, fundo) : fundo), [enquadramento, features, contorno, fundo])
   // Caminhos calculados uma vez por dado; o zoom não recalcula nada.
   const { faixa, regioes, alvos, pontosXY, faixaV, foco, contornoPath, contextoPath, desenho, quadros, caixaPontos, periodo, limites, vbW, vbH, projecao, area, escala } = useMemo(() => {
-    const { projecao, quadros = [], vbW, vbH, periodo, limites } = enquadrarMapa(features, enquadramento, contorno, centro)
+    const { projecao, quadros = [], vbW, vbH, periodo, limites, partes: medidas } = enquadrarMapa(features, enquadramento, contorno, centro)
     const caminho = geoPath(projecao)
     const caminhos = new Map(quadros.map((q) => [q.id, geoPath(q.projecao)]))
     const desenho = (id: string) => caminhos.get(id) ?? caminho
     // Caixa de cada parte do país no desenho, medida uma vez: projetar de novo a cada uso travava a abertura por segundos no celular.
-    const partesDe = new Map<Item, Caixa[]>()
+    const partesDe = new Map<Item, Caixa[]>(medidas)
     const partes = (f: Item) => {
       let l = partesDe.get(f)
       if (!l) {
