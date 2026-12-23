@@ -198,6 +198,8 @@ describe('telas', { timeout: 30_000 }, () => {
     await act(async () => raiz.render(<Protecao><Quebra /></Protecao>))
     calado.mockRestore()
     expect(botao('Tentar de novo')).toBeTruthy()
+    // A mensagem aparece para dar para relatar o problema.
+    expect(tela.textContent).toContain('Error: teste')
   })
 
   it('estatísticas listam os quizzes em ordem alfabética', async () => {

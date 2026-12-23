@@ -2062,3 +2062,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/estudo/Estudo.tsx` e `src/telas.test.tsx`.
 - **Verificação:** o teste da revisão agora erra uma cidade, confere o registro, acerta e confere de novo. Todas as etapas do `npm run check` passaram (413 testes). Não abri na tela, porque a aparência não mudou.
 - **Commit:** "Erro da revisão de cidades guardado na hora".
+
+### Rodada 235 — O aviso de erro diz qual foi o erro
+- **O que mudou:** quando uma tela quebra, embaixo do botão "Tentar de novo" aparece a mensagem do erro, como "TypeError: ...".
+- **Por quê:** o aviso não dizia nada, e quem joga no celular não tinha o que copiar ou fotografar para relatar o problema.
+- **O que ficou de fora:** a mensagem vem do navegador, quase sempre em inglês, e não é traduzida. Erros que não derrubam a tela continuam sem aviso.
+- **Arquivos:** `src/components/Protecao.tsx` e `src/telas.test.tsx`.
+- **Verificação:** o teste do aviso agora confere a mensagem. Provoquei um erro de propósito no app compilado e vi o aviso em tamanho de celular. Todas as etapas do `npm run check` passaram (413 testes).
+- **Commit:** "O aviso de erro diz qual foi o erro".
