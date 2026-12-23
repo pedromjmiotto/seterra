@@ -604,3 +604,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Quizzes de tocar no mapa (membros e fronteiras) e "Ordem por população": lista dos erros no fim.
 - Pesquisa: o nome de uma capital também acha os quizzes do país dela.
 - Contraste: botões verdes, botões bloqueados e linha da versão mais legíveis no tema claro.
+- Oceania abre o quiz direto, e o botão do continente inteiro diz isso e aparece no idioma escolhido.

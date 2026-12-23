@@ -120,6 +120,7 @@ function necessarios(t: Tela): (keyof Dados)[] {
   return []
 }
 
+// 'sub:Oceania' é igual a 'cont:Oceania' e não aparece nas telas: fica aqui para as estatísticas já guardadas com ele.
 const QUIZZES_MUNDO: QuizMundo[] = [QUIZ_MUNDO, ...CONTINENTES.flatMap((c) => [c.quiz, ...c.subregioes]), ...QUIZZES_AMERICAS]
 
 // Dados de um quiz, do quiz base (estados/países da Parte 1) ou de um quiz do mundo.
@@ -266,7 +267,7 @@ function Jogo() {
     const apelidos = Object.entries(aliasesDe(idioma))
     const apelidosDe = (ids: string[]) => apelidos.filter(([, id]) => ids.includes(id)).map(([apelido]) => apelido)
     const quizzesMundo = (comCapitais = false) =>
-      QUIZZES_MUNDO.map((q) => ({
+      QUIZZES_MUNDO.filter((q) => q.id !== 'sub:Oceania').map((q) => ({
         id: q.id,
         nome: infoQuiz(q.id).titulo,
         paises: [...PAISES.filter((p) => q.itens.includes(p.alpha2)).flatMap((p) => [nomeDoPais(p.alpha2, p.nome, idioma), ...(comCapitais ? [...nomesCapitais(p, idioma), ...Object.keys(outrosNomesCapitais(p, idioma))] : [])]), ...apelidosDe(q.itens)],
@@ -517,7 +518,8 @@ function Jogo() {
           <p>{TEXTOS.escolhaContinente}</p>
           <div className="lista-botoes">
             {botao(TEXTOS.mundoInteiro, () => abrir(QUIZ_MUNDO.id, tela))}
-            {CONTINENTES.map((c) => botao(nomeRegiao(c.nome), () => setTela({ tipo: 'continente', nome: c.nome })))}
+            {/* Continente de uma sub-região só (Oceania): não há o que escolher. */}
+            {CONTINENTES.map((c) => botao(nomeRegiao(c.nome), () => (c.subregioes.length > 1 ? setTela({ tipo: 'continente', nome: c.nome }) : abrir(c.quiz.id, tela))))}
           </div>
         </>
       )}
@@ -530,7 +532,7 @@ function Jogo() {
             <CabecalhoTela titulo={nomeRegiao(c.nome)} onVoltar={() => setTela({ tipo: 'mundo' })} />
             <p>{TEXTOS.escolhaSubregiao}</p>
             <div className="lista-botoes">
-              {botao(c.quiz.titulo, () => abrir(c.quiz.id, eu))}
+              {botao(infoQuiz(c.quiz.id).titulo, () => abrir(c.quiz.id, eu))}
               {c.subregioes.map((s) => botao(nomeRegiao(s.titulo), () => abrir(s.id, eu)))}
             </div>
           </>

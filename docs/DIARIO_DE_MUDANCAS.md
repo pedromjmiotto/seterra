@@ -1582,3 +1582,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/index.css`, `src/components/Bloqueado.css`.
 - **Verificação:** medi o contraste dos textos em cerca de 20 telas, nos temas claro e escuro, em 1280 × 720. Só as três coisas acima e a marca de "Dia feito", do mesmo verde, estavam abaixo do mínimo, e medi de novo as telas delas depois da mudança. Todas as etapas do `npm run check` passaram (362 testes).
 - **Commit:** "Textos mais legíveis no tema claro".
+
+### Rodada 178 — Oceania sem botões repetidos
+- **O que mudou:** em "Começar", tocar em "Oceania" abre o quiz direto. Nos outros continentes, o primeiro botão agora diz "Europa · continente inteiro", por exemplo, no idioma escolhido. A pesquisa deixou de mostrar a Oceania duas vezes.
+- **Por quê:** a tela da Oceania tinha dois botões "Oceania" que abriam o mesmo quiz, com os mesmos 14 países e o mesmo mapa. O botão do continente inteiro mostrava só o nome, sempre em português.
+- **O que ficou de fora:** recordes feitos pelo segundo botão da Oceania continuam nas estatísticas, mas não passam para o quiz que ficou.
+- **Arquivos:** `src/App.tsx`.
+- **Verificação:** percorri as telas da Oceania e da Europa e a pesquisa em 360 × 780, em português, e as da Europa em inglês. Todas as etapas do `npm run check` passaram (362 testes).
+- **Commit:** "Oceania sem botões repetidos".
