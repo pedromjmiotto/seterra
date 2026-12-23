@@ -53,7 +53,8 @@ const chave = (fips: string, nivel: number) => `seterra:dominio:${fips}:${nivel}
 export function lerProgresso(fips: string, nivel: number): Progresso | null {
   try {
     const bruto = localStorage.getItem(chave(fips, nivel))
-    return bruto === null ? null : (JSON.parse(bruto) as Progresso)
+    const p = JSON.parse(bruto ?? 'null') as Progresso | null
+    return Number.isFinite(p?.acertos) && Number.isFinite(p?.total) ? p : null
   } catch {
     return null
   }

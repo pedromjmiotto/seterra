@@ -41,3 +41,11 @@ it('histórico guarda o nome de quem jogou e só os 10 últimos', () => {
   expect(h[0]).toEqual({ usuario: 'Ana', valor: 11000, data: 11 })
   expect(lerHistorico('europa', 'digitar', 'fronteiras')).toEqual([])
 })
+
+it('resultado estragado sai do histórico, e os certos continuam', () => {
+  const bom = { usuario: 'Ana', valor: 1000, data: 1 }
+  for (const ruim of [null, 7, 'x', {}, { ...bom, usuario: {} }, { ...bom, valor: null }, { ...bom, data: 'ontem' }]) {
+    memoria.set('seterra:hist:europa:clicar:fronteiras', JSON.stringify([ruim, bom]))
+    expect(lerHistorico('europa', 'clicar', 'fronteiras'), JSON.stringify(ruim)).toEqual([bom])
+  }
+})

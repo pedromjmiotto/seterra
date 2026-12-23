@@ -81,3 +81,11 @@ describe('desbloqueio e medalhas', () => {
     expect([0.49, 0.5, 0.8, 1].map(medalha)).toEqual(['', '🥉', '🥈', '🥇'])
   })
 })
+
+it('progresso estragado conta como não jogado', () => {
+  for (const ruim of ['null', '7', '[]', '{}', '{"acertos":"x","total":5}', '{ruim']) {
+    vi.stubGlobal('localStorage', { getItem: () => ruim })
+    expect(lerProgresso('x', 0), ruim).toBeNull()
+  }
+  vi.unstubAllGlobals()
+})

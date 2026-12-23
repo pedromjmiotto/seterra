@@ -1813,3 +1813,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/extras/Extras.tsx`, `src/extras/rodadas.test.ts`, os 19 arquivos de `src/i18n/` e `DATA_SOURCES.md`.
 - **Verificação:** li a lista de densidade de todos os países, sem achar valor absurdo. Um teste novo refaz a conta e confere a resposta e a diferença. Joguei quatro perguntas no navegador, em tamanho de celular. Todas as etapas do `npm run check` passaram (386 testes).
 - **Commit:** "Quiz novo: densidade de população".
+
+### Rodada 206 — Dados estragados no histórico, no domínio e nos ajustes
+- **O que mudou:** se um dado salvo no aparelho estiver estragado, só ele é ignorado. No histórico dos 10 últimos resultados, sai o item ruim. No domínio, o nível conta como não jogado. Nos ajustes, a opção ruim volta ao padrão e as outras continuam.
+- **Por quê:** a rodada 197 protegeu estatísticas, desafio diário e estudo, mas essas três leituras tinham ficado de fora. Um item vazio no histórico, por exemplo, passava direto para a tela.
+- **O que ficou de fora:** não abri o app no navegador com esses dados; a conferência foi pelos testes.
+- **Arquivos:** `src/config.ts`, `src/game/usuarios.ts`, `src/game/dominio.ts` e os testes, com `src/config.test.ts` novo.
+- **Verificação:** três testes novos, que falham sem a correção. Todas as etapas do `npm run check` passaram (389 testes).
+- **Commit:** "Ignora dados estragados no histórico, no domínio e nos ajustes".

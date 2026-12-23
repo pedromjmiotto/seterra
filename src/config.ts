@@ -1,7 +1,7 @@
 import { salvar } from './game/salvar'
 // Preferências visuais e de idioma. Ficam no localStorage; o tema e o daltonismo viram atributos no <html>, lidos pelo CSS.
 import type { Dificuldade } from './components/GeoMap'
-import { definirIdioma, type Idioma } from './i18n/idiomas'
+import { definirIdioma, IDIOMAS, type Idioma } from './i18n/idiomas'
 
 export type Tema = 'automatico' | 'claro' | 'escuro'
 export interface Config {
@@ -34,7 +34,10 @@ const PADRAO: Config = { tema: 'automatico', daltonico: false, realista: false, 
 
 export function lerConfig(): Config {
   try {
-    return { ...PADRAO, ...(JSON.parse(localStorage.getItem(CHAVE) ?? '{}') as Partial<Config>) }
+    // Valor de tipo errado ou idioma que não existe volta ao padrão, sem perder o resto.
+    const salvos = Object.entries((JSON.parse(localStorage.getItem(CHAVE) ?? '{}') ?? {}) as Partial<Config>)
+    const bons = salvos.filter(([k, v]) => typeof v === typeof PADRAO[k as keyof Config] && (k !== 'idioma' || IDIOMAS.includes(v as Idioma)))
+    return { ...PADRAO, ...Object.fromEntries(bons) }
   } catch {
     return PADRAO
   }

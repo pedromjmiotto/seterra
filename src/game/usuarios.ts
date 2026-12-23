@@ -60,7 +60,8 @@ const chaveHistorico = (quizId: string, modo: string, dificuldade: string) => `s
 export function lerHistorico(quizId: string, modo: string, dificuldade: string): Resultado[] {
   try {
     const h = JSON.parse(localStorage.getItem(chaveHistorico(quizId, modo, dificuldade)) ?? '[]') as Resultado[]
-    return Array.isArray(h) ? h : []
+    // Só resultados inteiros: um item estragado derrubaria a tela do quiz.
+    return Array.isArray(h) ? h.filter((r) => typeof r?.usuario === 'string' && Number.isFinite(r.valor) && Number.isFinite(r.data)) : []
   } catch {
     return []
   }
