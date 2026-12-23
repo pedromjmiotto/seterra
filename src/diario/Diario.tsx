@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import nomesDatas from '../data/nomesDatas.json'
 import { PAISES } from '../data/paises'
 import { BotaoCompartilhar } from '../components/Compartilhar'
 import { chaveDia, completoNoDia, desafioDoDia, lerDiario, registrarDiario, type ResultadoDiario } from '../game/diario'
@@ -49,8 +50,10 @@ export function Diario({ onVoltar }: { onVoltar: () => void }) {
   const mes = new Date(hoje.getFullYear(), hoje.getMonth() + mesOffset, 1)
   const dias = new Date(mes.getFullYear(), mes.getMonth() + 1, 0).getDate()
   const celulas: (number | null)[] = [...Array<null>(mes.getDay()).fill(null), ...Array.from({ length: dias }, (_, i) => i + 1)]
-  const semana = Array.from({ length: 7 }, (_, i) => new Date(2026, 0, 4 + i).toLocaleDateString(LOCALE, { weekday: 'short' }))
-  const nomeMes = mes.toLocaleDateString(LOCALE, { month: 'long' })
+  // Idiomas que o navegador não traz: nomes do CLDR guardados no projeto.
+  const nomes = (nomesDatas as Record<string, { dias: string[]; meses: string[] }>)[IDIOMA]
+  const semana = nomes?.dias ?? Array.from({ length: 7 }, (_, i) => new Date(2026, 0, 4 + i).toLocaleDateString(LOCALE, { weekday: 'short' }))
+  const nomeMes = nomes?.meses[mes.getMonth()] ?? mes.toLocaleDateString(LOCALE, { month: 'long' })
   const tituloMes = `${nomeMes.charAt(0).toUpperCase()}${nomeMes.slice(1)} ${mes.getFullYear()}`
   // Data no formato dia/mês/ano (AAAA-MM-DD vira DD/MM/AAAA).
   const diaBr = `${dia.slice(8, 10)}/${dia.slice(5, 7)}/${dia.slice(0, 4)}`
@@ -71,7 +74,7 @@ export function Diario({ onVoltar }: { onVoltar: () => void }) {
           </div>
           <div className="cal-grade">
             {semana.map((s) => (
-              <span key={s} className="cal-dia-semana">
+              <span key={s} className={s.length > 5 ? 'cal-dia-semana longo' : 'cal-dia-semana'}>
                 {s}
               </span>
             ))}

@@ -52,7 +52,7 @@
 
 .cal-grade {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 0.3rem;
   text-align: center;
   margin-top: 0.5rem;
@@ -61,6 +61,14 @@
 .cal-dia-semana {
   font-size: 0.75rem;
   opacity: 0.7;
+}
+
+/* Suaíli e iorubá não têm forma curta dos dias: letra menor para caber na coluna do celular. */
+@media (max-width: 480px) {
+  .cal-dia-semana.longo {
+    font-size: 0.58rem;
+    align-self: center;
+  }
 }
 
 .cal-dia {

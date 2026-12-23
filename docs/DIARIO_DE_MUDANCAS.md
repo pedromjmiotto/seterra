@@ -1910,3 +1910,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/index.css` e `src/dominio/DominioAmerica.tsx`.
 - **Verificação:** medi as abas de Mapas nos 19 idiomas, em telas de 360 e 320 pixels: nenhuma palavra cortada e nada fora da tela. As abas de Bandeiras usam o mesmo estilo e não foram medidas. Vi os botões da Eslovênia na tela e medi os da Hungria. Todas as etapas do `npm run check` passaram (397 testes).
 - **Commit:** "Abas e botões sem palavra cortada no celular".
+
+### Rodada 217 — Calendário do Desafio diário no idioma certo
+- **O que mudou:** o calendário mostrava "M12 2026" no lugar do mês em azerbaijano e uzbeque, com os dias em inglês. Em hauçá e iorubá, mês e dias saíam em português. Agora os quatro mostram os nomes no próprio idioma, como "Dekabr 2026".
+- **Por quê:** o app pedia esses nomes ao navegador, que não traz esses idiomas. Os nomes agora ficam guardados no projeto e vêm do CLDR 48.0.
+- **Suaíli:** o calendário passava da borda direita da tela, porque os dias não têm forma curta na fonte. As colunas agora têm largura igual, e os nomes longos saem em letra menor.
+- **O que ficou de fora:** números grandes ainda usam a pontuação do navegador nesses quatro idiomas. Em tela de 320 pixels com letra grande, um dia em suaíli ainda fica apertado e a tela em alemão rola um pouco para o lado.
+- **Arquivos:** `src/diario/Diario.tsx`, `src/diario/Diario.css`, `src/data/nomesDatas.json` (novo), `scripts/dados/build-nomes-datas.mjs` (novo), `src/data/nomesDatas.test.ts` (novo) e `DATA_SOURCES.md`.
+- **Verificação:** medi 17 telas principais nos 19 idiomas, em 360 pixels, e 23 telas em 10 idiomas com letra grande: só o calendário em suaíli saía da tela. Depois da correção, medi o calendário nos 19 idiomas com letra grande e vi iorubá e suaíli na tela. Todas as etapas do `npm run check` passaram (399 testes).
+- **Commit:** "Calendário do desafio diário no idioma certo".

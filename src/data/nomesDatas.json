@@ -1,0 +1,102 @@
+{
+ "az": {
+  "dias": [
+   "B.",
+   "B.E.",
+   "Ç.A.",
+   "Ç.",
+   "C.A.",
+   "C.",
+   "Ş."
+  ],
+  "meses": [
+   "Yanvar",
+   "Fevral",
+   "Mart",
+   "Aprel",
+   "May",
+   "İyun",
+   "İyul",
+   "Avqust",
+   "Sentyabr",
+   "Oktyabr",
+   "Noyabr",
+   "Dekabr"
+  ]
+ },
+ "ha": {
+  "dias": [
+   "Lah",
+   "Lit",
+   "Tal",
+   "Lar",
+   "Alh",
+   "Jum",
+   "Asa"
+  ],
+  "meses": [
+   "Janairu",
+   "Faburairu",
+   "Maris",
+   "Afirilu",
+   "Mayu",
+   "Yuni",
+   "Yuli",
+   "Agusta",
+   "Satumba",
+   "Oktoba",
+   "Nuwamba",
+   "Disamba"
+  ]
+ },
+ "uz": {
+  "dias": [
+   "Yak",
+   "Dush",
+   "Sesh",
+   "Chor",
+   "Pay",
+   "Jum",
+   "Shan"
+  ],
+  "meses": [
+   "Yanvar",
+   "Fevral",
+   "Mart",
+   "Aprel",
+   "May",
+   "Iyun",
+   "Iyul",
+   "Avgust",
+   "Sentabr",
+   "Oktabr",
+   "Noyabr",
+   "Dekabr"
+  ]
+ },
+ "yo": {
+  "dias": [
+   "Àìkú",
+   "Ajé",
+   "Ìsẹ́gun",
+   "Ọjọ́rú",
+   "Ọjọ́bọ",
+   "Ẹtì",
+   "Àbámẹ́ta"
+  ],
+  "meses": [
+   "Oṣù Ṣẹ́rẹ́",
+   "Oṣù Èrèlè",
+   "Oṣù Ẹrẹ̀nà",
+   "Oṣù Ìgbé",
+   "Oṣù Ẹ̀bibi",
+   "Oṣù Òkúdu",
+   "Oṣù Agẹmọ",
+   "Oṣù Ògún",
+   "Oṣù Owewe",
+   "Oṣù Ọ̀wàrà",
+   "Oṣù Bélú",
+   "Oṣù Ọ̀pẹ̀"
+  ]
+ }
+}
