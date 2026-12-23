@@ -14,6 +14,7 @@ import FISICA from '../data/fisica.json'
 import PONTOS from '../data/pontos.json'
 import RIOS from '../data/rios.json'
 import NOMES_LUGARES from '../data/nomesLugares.json'
+import NOMES_SIMBOLOS from '../data/nomesSimbolos.json'
 import NOMES_VIAS from '../data/nomesVias.json'
 import LUGARES_NE from '../data/lugares.json'
 import ILHAS_GREGAS from '../data/ilhasGregas.json'
@@ -138,7 +139,8 @@ function opcoesDeAno(certo: number, anos: number[], outraData?: number | null): 
 }
 
 // Nome das listas de memória no idioma do app.
-const nomeVia = (pt: string) => textoDe({ pt, ...(NOMES_VIAS as Record<string, object>)[pt] } as Parameters<typeof textoDe>[0])
+const nomeVia = (pt: string) => textoDe({ pt, ...(NOMES_VIAS as Record<string, object>)[pt] })
+const nomeSimbolo = (pt: string) => textoDe({ pt, ...(NOMES_SIMBOLOS as Record<string, object>)[pt] })
 
 // Numa rodada, no máximo dois do mesmo país: a Indonésia tem 68 vulcões, e a França, quase metade dos canais.
 function atePares<X>(lista: X[], paisDe: (x: X) => string, max = 2): X[] {
@@ -383,11 +385,12 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
   }
   if (tipo === 'pratoTipico' || tipo === 'animalSimbolo') {
     const chave = tipo === 'pratoTipico' ? 'prato' : 'animal'
-    const lista = LOTE3.prato.filter((x) => POR_CODIGO.has(x.iso) && x[chave] !== null && !entregaPais(x[chave], x.iso))
+    const lista = LOTE3.prato.filter((x) => POR_CODIGO.has(x.iso) && x[chave] !== null && !entregaPais(x[chave], x.iso) && !entregaPais(nomeSimbolo(x[chave]), x.iso))
+    const opcao = (pt: string) => ({ id: pt, rotulo: nomeSimbolo(pt) })
     // Prato de país da mesma região também seria aceitável (cuscuz no Egito), então as erradas vêm de outras regiões.
     const regiao = (a: string) => POR_CODIGO.get(a)!.subregiao
-    const erradas = (x: (typeof lista)[number]) => lista.filter((y) => !parecidos(x[chave]!, y[chave]!) && (tipo === 'animalSimbolo' || regiao(y.iso) !== regiao(x.iso))).map((y) => ({ id: y[chave]!, rotulo: y[chave]! }))
-    return embaralhar(lista).slice(0, RODADA).map((x) => ({ texto: tipo === 'pratoTipico' ? T.quizPaises.pratoTipico(nome(x.iso)) : T.quizPaises.animalSimbolo(nome(x.iso)), sobre: [x.iso], opcoes: quatro({ id: x[chave]!, rotulo: x[chave]! }, erradas(x)), certo: x[chave]! }))
+    const erradas = (x: (typeof lista)[number]) => lista.filter((y) => !parecidos(x[chave]!, y[chave]!) && (tipo === 'animalSimbolo' || regiao(y.iso) !== regiao(x.iso))).map((y) => opcao(y[chave]!))
+    return embaralhar(lista).slice(0, RODADA).map((x) => ({ texto: tipo === 'pratoTipico' ? T.quizPaises.pratoTipico(nome(x.iso)) : T.quizPaises.animalSimbolo(nome(x.iso)), sobre: [x.iso], opcoes: quatro(opcao(x[chave]!), erradas(x)), certo: x[chave]! }))
   }
   if (['idiomaPor', 'idiomaFra', 'idiomaAra', 'idiomaSpa', 'doisIdiomas', 'maisDeTresIdiomas'].includes(tipo)) {
     if (tipo === 'doisIdiomas') return simOuNao(dadosIdioma.filter((p) => !p.duvida.length || p.idiomas.length > 2), (p) => p.idiomas.length === 2, (p) => T.quizPaises.dois(nome(p.cca2)))

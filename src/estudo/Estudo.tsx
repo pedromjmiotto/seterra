@@ -17,6 +17,7 @@ import FICHAS_JSON from '../data/fichasPaises.json'
 import NOMES_LINGUAS_JSON from '../data/nomesLinguas.json'
 import NOMES_MOEDAS_JSON from '../data/nomesMoedas.json'
 import DISPUTAS from '../data/disputas.json'
+import NOMES_SIMBOLOS from '../data/nomesSimbolos.json'
 import SIMBOLOS_JSON from '../data/simbolosPaises.json'
 import { useEsc } from '../components/useEsc'
 import { IconeInicio } from '../components/IconesInicio'
@@ -184,6 +185,7 @@ const FICHAS = FICHAS_JSON as unknown as Record<string, DadosFicha>
 
 type Nomes = Record<'pt' | 'en' | 'es', string>
 const SIMBOLOS = SIMBOLOS_JSON as unknown as Record<string, { animal?: Nomes; pratos?: Nomes[] }>
+const nomeSimbolo = (x: Nomes) => textoDe({ ...x, ...(NOMES_SIMBOLOS as Record<string, object>)[x.pt] })
 
 const nomeDe = (alpha2: string) => nomeDoPais(alpha2, PAISES.find((p) => p.alpha2 === alpha2)?.nome ?? alpha2)
 
@@ -202,8 +204,8 @@ function Numeros({ alpha2 }: { alpha2: string }) {
     [TEXTOS.area, f.area ? `${f.area.toLocaleString(IDIOMA)} km²` : ''],
     [TEXTOS.idiomas, f.idiomas.map(([codigo, ingles]) => textoDe(NOMES_LINGUAS[codigo] ?? {}) || ingles).join(', ')],
     [TEXTOS.vizinhos, f.vizinhos.map(nomeDe).join(', ')],
-    [TEXTOS.animalSimbolo, (SIMBOLOS[alpha2]?.animal ? textoDe(SIMBOLOS[alpha2].animal) : '')],
-    [TEXTOS.pratoTipico, SIMBOLOS[alpha2]?.pratos?.map((p) => textoDe(p)).join(', ') ?? ''],
+    [TEXTOS.animalSimbolo, (SIMBOLOS[alpha2]?.animal ? nomeSimbolo(SIMBOLOS[alpha2].animal) : '')],
+    [TEXTOS.pratoTipico, SIMBOLOS[alpha2]?.pratos?.map(nomeSimbolo).join(', ') ?? ''],
   ]
   return (
     <dl className="ficha-numeros">

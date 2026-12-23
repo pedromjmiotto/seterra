@@ -164,6 +164,21 @@ it('moedas e nomes antigos, fronteiras e países extintos: rodada cheia e traduz
   definirIdioma('pt')
 })
 
+it('prato e animal saem no idioma do app, com quatro opções diferentes', () => {
+  for (const idioma of IDIOMAS) {
+    definirIdioma(idioma)
+    for (const tipo of ['pratoTipico', 'animalSimbolo'] as const) for (let i = 0; i < 5; i++) {
+      const r = montar(tipo, new Map())
+      expect(r).toHaveLength(10)
+      for (const p of r) expect(new Set(p.opcoes.map((o) => o.rotulo)).size, `${idioma} ${p.texto}`).toBe(4)
+    }
+  }
+  definirIdioma('de')
+  const leao = Array.from({ length: 30 }, () => montar('animalSimbolo', new Map())).flat().flatMap((p) => p.opcoes).find((o) => o.id === 'Leão')
+  expect(leao?.rotulo).toBe('Löwe')
+  definirIdioma('pt')
+})
+
 describe('ilhas da Indonésia e vulcões', () => {
   it('sem ilhas das Filipinas, que a fonte põe no mesmo arquipélago', () => {
     const ilhas = LUGARES.ilhasIndonesia.map((x) => x.en)

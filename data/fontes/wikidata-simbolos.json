@@ -1,0 +1,5407 @@
+{
+ "consultadoEm": "2026-12-23",
+ "itens": {
+  "Golden eagle": {
+   "id": "Q41181",
+   "descricao": "species of bird of prey",
+   "cientifico": "Aquila chrysaetos",
+   "nomes": {
+    "pl": "Orzeł przedni",
+    "hu": "szirti sas",
+    "nl": "steenarend",
+    "az": "Berqut",
+    "it": "Aquila chrysaetos",
+    "cs": "orel skalní",
+    "sv": "kungsörn",
+    "fr": "Aigle royal",
+    "id": "Elang Emas",
+    "de": "Steinadler",
+    "en": "Golden Eagle",
+    "ro": "Acvilă de munte",
+    "uz": "Burgut",
+    "mul": "Aquila chrysaetos"
+   }
+  },
+  "Tavë kosi": {
+   "id": "Q1233453",
+   "descricao": "The national dish of Albania, baked lamb dish in sour cream",
+   "nomes": {
+    "de": "Tavë Elbasani",
+    "en": "Tavë Kosi",
+    "fr": "tave kosi",
+    "it": "Tavë kosi",
+    "hu": "tavë kosi",
+    "az": "Tava kosi",
+    "uz": "Tavë kosi",
+    "sv": "Tavë kosi"
+   }
+  },
+  "Flia": {
+   "id": "Q6524239",
+   "descricao": "Dish in Albanian and Kosovo Albanian cuisine consisting of multiple crepe-like layers brushed with cream and served with sour cream",
+   "nomes": {
+    "en": "Flia",
+    "de": "Flia",
+    "pl": "Flia",
+    "fr": "Flia",
+    "ro": "Flia",
+    "cs": "Flia",
+    "az": "Flia",
+    "uz": "Flia",
+    "sv": "Flia"
+   }
+  },
+  "Eagle": {
+   "id": "Q2092297",
+   "descricao": "large carnivorous bird",
+   "nomes": {
+    "de": "Adler",
+    "en": "eagle",
+    "hu": "sas",
+    "cs": "orel",
+    "fr": "aigle",
+    "ha": "shaho",
+    "id": "Elang",
+    "nl": "arend",
+    "pl": "orzeł",
+    "ro": "vultur",
+    "sv": "örnar",
+    "sw": "Tai",
+    "it": "aquila",
+    "uz": "Burgut",
+    "yo": "Eagle (Ẹyẹ Àṣá)",
+    "mul": "eagle"
+   }
+  },
+  "Pork knuckle": {
+   "id": "Q153976",
+   "descricao": "joint on the hog's leg",
+   "nomes": {
+    "pl": "golonka",
+    "fr": "jarret de porc",
+    "de": "Hachse",
+    "en": "ham hock",
+    "sv": "fläsklägg",
+    "nl": "eisbein",
+    "it": "stinco di maiale",
+    "cs": "vepřové koleno"
+   }
+  },
+  "Bratwurst": {
+   "id": "Q899882",
+   "descricao": "type of sausage",
+   "nomes": {
+    "en": "Bratwurst",
+    "de": "Bratwurst",
+    "sv": "Bratwurst",
+    "nl": "Braadworst",
+    "fr": "Bratwurst",
+    "it": "Bratwurst",
+    "id": "Bratwurst",
+    "cs": "Bratwurst",
+    "uz": "Bratwurst"
+   }
+  },
+  "Cow": {
+   "id": "Q830",
+   "descricao": "large, domesticated, cloven-hooved herbivores",
+   "nomes": {
+    "pl": "bydło domowe",
+    "en": "cattle",
+    "fr": "Bos taurus",
+    "it": "Bos taurus taurus",
+    "az": "Vəhşi öküz",
+    "cs": "tur domácí",
+    "de": "Hausrind",
+    "ha": "Shanu",
+    "hu": "szarvasmarha",
+    "id": "sapi",
+    "nl": "rund",
+    "ro": "vacă",
+    "sv": "nötkreatur",
+    "sw": "Ng'ombe",
+    "uz": "sigir",
+    "yo": "màlúù"
+   }
+  },
+  "Escudella i carn d'olla": {
+   "id": "Q3497851",
+   "descricao": "Spanish Catalan traditional meat and vegetable stew",
+   "nomes": {
+    "pl": "Escudella",
+    "en": "escudella",
+    "nl": "Escudella i carn d'olla",
+    "az": "Eskudelya",
+    "fr": "Escudella i carn d'olla",
+    "it": "Escudella i carn d'olla"
+   }
+  },
+  "Black eagle": {
+   "id": "Q795439",
+   "descricao": "species of bird",
+   "cientifico": "Ictinaetus malaiensis",
+   "nomes": {
+    "pl": "Orlik malajski",
+    "fr": "Aigle noir",
+    "en": "Black Eagle",
+    "id": "elang hitam",
+    "sv": "svartörn",
+    "nl": "Indische zwarte arend",
+    "de": "Malaienadler",
+    "it": "Ictinaetus malayensis",
+    "cs": "orel indomalajský",
+    "hu": "maláj sas",
+    "ro": "Ictinaetus malaiensis",
+    "mul": "Ictinaetus malaiensis",
+    "az": "Qara qartal"
+   }
+  },
+  "Wiener schnitzel": {
+   "id": "Q6497852",
+   "descricao": "breaded veal schnitzel",
+   "nomes": {
+    "de": "Wiener Schnitzel",
+    "en": "Wiener schnitzel",
+    "fr": "escalope à la viennoise",
+    "it": "Wiener Schnitzel",
+    "pl": "sznycel wiedeński",
+    "sv": "Wienerschnitzel",
+    "hu": "bécsi szelet",
+    "cs": "vídeňský řízek",
+    "id": "Wiener schnitzel",
+    "ro": "șnițel vienez",
+    "nl": "wienerschnitzel",
+    "az": "Vyana şnitzeli"
+   }
+  },
+  "Lion": {
+   "id": "Q140",
+   "descricao": "species of big cat",
+   "cientifico": "Panthera leo",
+   "nomes": {
+    "fr": "lion",
+    "it": "leone",
+    "de": "Löwe",
+    "cs": "lev",
+    "hu": "oroszlán",
+    "id": "Singa",
+    "nl": "leeuw",
+    "pl": "lew afrykański",
+    "sw": "simba",
+    "en": "lion",
+    "az": "Şir",
+    "ha": "Zaki",
+    "sv": "lejon",
+    "ro": "Panthera leo",
+    "yo": "Kìnìún",
+    "uz": "Arslon",
+    "mul": "Panthera leo"
+   }
+  },
+  "French fries": {
+   "id": "Q152088",
+   "descricao": "deep-fried potatoes",
+   "nomes": {
+    "pl": "frytki",
+    "fr": "frite",
+    "it": "patate fritte",
+    "id": "kentang goreng",
+    "de": "Pommes frites",
+    "en": "fries",
+    "sv": "pommes frites",
+    "nl": "patat",
+    "cs": "hranolky",
+    "ro": "cartofi prăjiți",
+    "hu": "hasábburgonya",
+    "sw": "vibanzi",
+    "uz": "kartoshka fri"
+   }
+  },
+  "Mussels and fries": {
+   "id": "Q1200514",
+   "descricao": "dish of mussels and fries",
+   "nomes": {
+    "de": "Moules-frites",
+    "fr": "moules-frites",
+    "en": "moules-frites",
+    "it": "moules-frites",
+    "sv": "moules frites",
+    "nl": "moules-frites",
+    "cs": "moules-frites",
+    "id": "moules-frites"
+   }
+  },
+  "Wolf": {
+   "id": "Q18498",
+   "descricao": "species of mammal",
+   "cientifico": "Canis lupus",
+   "nomes": {
+    "de": "Wolf",
+    "az": "adi canavar",
+    "cs": "vlk obecný",
+    "fr": "loup",
+    "hu": "szürke farkas",
+    "id": "serigala",
+    "nl": "wolf",
+    "pl": "wilk szary",
+    "sv": "varg",
+    "uz": "Boʻri",
+    "en": "grey wolf",
+    "mul": "Canis lupus"
+   }
+  },
+  "Ćevapi": {
+   "id": "Q945096",
+   "descricao": "dish from Southeast Europe",
+   "nomes": {
+    "de": "Ćevapčići",
+    "cs": "čevabčiči",
+    "en": "Ćevapi",
+    "fr": "Ćevapi",
+    "id": "Ćevapi",
+    "it": "Ćevapčići",
+    "pl": "Ćevapčići",
+    "sv": "Ćevapčići",
+    "nl": "Ćevapčići",
+    "ro": "Ćevapi"
+   }
+  },
+  "Bosnian pot": {
+   "id": "Q894347",
+   "descricao": "Bosnian dish",
+   "nomes": {
+    "de": "Bosanski Lonac",
+    "en": "Bosnian pot",
+    "pl": "bosanski lonac",
+    "fr": "Bosanski lonac",
+    "uz": "Bosniya xumchasi"
+   }
+  },
+  "Pine marten": {
+   "id": "Q26046",
+   "descricao": "species of mammal",
+   "cientifico": "Martes martes",
+   "nomes": {
+    "pl": "kuna leśna",
+    "hu": "nyuszt",
+    "sv": "mård",
+    "nl": "boommarter",
+    "fr": "Martre des pins",
+    "it": "Martes martes",
+    "de": "Baummarder",
+    "en": "European pine marten",
+    "cs": "kuna lesní",
+    "ro": "Martes martes",
+    "az": "Meşə dələsi",
+    "id": "Amunin tusam",
+    "mul": "Martes martes"
+   }
+  },
+  "Zagorski štrukli": {
+   "id": "Q2902532",
+   "descricao": "type of Dish",
+   "nomes": {
+    "nl": "Štrukli",
+    "en": "Zagorski štrukli",
+    "uz": "Zagor shtrukllari"
+   }
+  },
+  "Pašticada": {
+   "id": "Q3449266",
+   "descricao": "Croatian braised beef dish",
+   "nomes": {
+    "en": "Pašticada",
+    "sv": "Pašticada",
+    "uz": "Pashtisada"
+   }
+  },
+  "Red squirrel": {
+   "id": "Q4388",
+   "descricao": "species of tree squirrel common throughout Eurasia",
+   "cientifico": "Sciurus vulgaris",
+   "nomes": {
+    "de": "Eurasisches Eichhörnchen",
+    "fr": "écureuil roux",
+    "en": "Eurasian Red Squirrel",
+    "az": "Adi sincab",
+    "cs": "veverka obecná",
+    "hu": "európai mókus",
+    "id": "Bajing merah",
+    "it": "Sciurus vulgaris",
+    "nl": "eekhoorn",
+    "pl": "wiewiórka pospolita",
+    "sv": "europeisk ekorre",
+    "uz": "olmaxon",
+    "ro": "Sciurus vulgaris",
+    "mul": "Sciurus vulgaris"
+   }
+  },
+  "Stegt flæsk": {
+   "id": "Q7606723",
+   "descricao": "Danish recipe",
+   "nomes": {
+    "de": "Stegt flæsk",
+    "en": "Stegt flæsk",
+    "fr": "Stegt flæsk",
+    "nl": "Stegt flæsk",
+    "it": "Stegt flæsk"
+   }
+  },
+  "Smørrebrød": {
+   "id": "Q275621",
+   "descricao": "Danish/Norwegian open sandwich",
+   "nomes": {
+    "pl": "Smørrebrød",
+    "en": "smørrebrød",
+    "de": "Smørrebrød",
+    "sv": "smörrebröd",
+    "fr": "smeurebreud",
+    "nl": "smørrebrød",
+    "it": "smørrebrød",
+    "id": "roti lapis terbuka (Norwegia)",
+    "cs": "Smørrebrød",
+    "uz": "Smørrebrød",
+    "mul": "smørrebrød"
+   }
+  },
+  "Bull": {
+   "id": "Q693690",
+   "descricao": "uncastrated adult male cattle",
+   "nomes": {
+    "nl": "stier",
+    "en": "bull",
+    "fr": "taureau",
+    "pl": "buhaj",
+    "sv": "tjur",
+    "ro": "Taur",
+    "de": "Stier",
+    "it": "toro",
+    "az": "Öküz",
+    "id": "sapi jantan",
+    "uz": "Buqa",
+    "cs": "býk",
+    "ha": "Bijimin sa",
+    "hu": "bika"
+   }
+  },
+  "Paella": {
+   "id": "Q212121",
+   "descricao": "rice dish from the Valencian Community, Spain",
+   "nomes": {
+    "pl": "paella",
+    "fr": "paella",
+    "hu": "paella",
+    "it": "paella",
+    "id": "Paella",
+    "de": "Paella",
+    "nl": "paella",
+    "sv": "paella",
+    "en": "paella",
+    "ro": "Paella",
+    "cs": "Paella",
+    "uz": "Paella"
+   }
+  },
+  "Spanish omelette": {
+   "id": "Q281751",
+   "descricao": "egg, potato and onion dish .",
+   "nomes": {
+    "en": "Spanish omelette",
+    "de": "Spanische Tortilla",
+    "fr": "Tortilla de patatas",
+    "it": "tortilla di patate",
+    "nl": "Spaanse tortilla",
+    "pl": "Tortilla española",
+    "uz": "Ispan tortillasi",
+    "sv": "spansk omelett",
+    "cs": "Tortilla de patatas"
+   }
+  },
+  "Barn swallow": {
+   "id": "Q25429",
+   "descricao": "species of bird",
+   "cientifico": "Hirundo rustica",
+   "nomes": {
+    "pl": "dymówka",
+    "hu": "füsti fecske",
+    "nl": "boerenzwaluw",
+    "az": "Kənd qaranquşu",
+    "fr": "hirondelle rustique",
+    "it": "Hirundo rustica",
+    "id": "layang-layang api",
+    "de": "Rauchschwalbe",
+    "en": "Barn Swallow",
+    "cs": "vlaštovka obecná",
+    "ro": "rândunică",
+    "mul": "Hirundo rustica",
+    "sv": "ladusvala"
+   }
+  },
+  "Brown bear": {
+   "id": "Q36341",
+   "descricao": "species of mammal",
+   "cientifico": "Ursus arctos",
+   "nomes": {
+    "pl": "niedźwiedź brunatny",
+    "hu": "barnamedve",
+    "sv": "brunbjörn",
+    "nl": "bruine beer",
+    "az": "qonur ayı",
+    "fr": "Ours brun",
+    "it": "Ursus arctos",
+    "de": "Braunbär",
+    "id": "beruang cokelat",
+    "en": "brown bear",
+    "ro": "Ursus arctos",
+    "cs": "medvěd hnědý",
+    "uz": "Qoʻngʻir ayiq",
+    "mul": "Ursus arctos",
+    "yo": "òfàfà àwò igi"
+   }
+  },
+  "Ruisleipä": {
+   "id": "Q123383207",
+   "descricao": "Finnish rye bread",
+   "nomes": {
+    "en": "ruisleipä",
+    "sv": "Ruisleipä"
+   }
+  },
+  "Karelian pie": {
+   "id": "Q598113",
+   "descricao": "traditional pasties from Karelia",
+   "nomes": {
+    "pl": "Pierogi karelskie",
+    "de": "Karelische Pirogge",
+    "en": "Karelian pasty",
+    "fr": "Tarte carélienne",
+    "it": "Karjalanpiirakka",
+    "sv": "karelska piroger",
+    "nl": "Karelian pasty",
+    "uz": "Kalitkalar",
+    "id": "Pai Karelian"
+   }
+  },
+  "Gallic rooster": {
+   "id": "Q2488240",
+   "descricao": "unofficial national symbol of France",
+   "nomes": {
+    "fr": "Coq gaulois",
+    "en": "Gallic rooster",
+    "nl": "Gallische haan",
+    "ro": "Cocoșul galic",
+    "pl": "Kogut galijski",
+    "de": "Gallischer Hahn"
+   }
+  },
+  "Escargot": {
+   "id": "Q3230686",
+   "descricao": "flesh from snails",
+   "nomes": {
+    "id": "Escargot",
+    "sv": "Escargot",
+    "en": "snail as food",
+    "de": "Schnecke",
+    "az": "Eskarqo",
+    "pl": "Ślimaki w kuchni",
+    "nl": "escargot",
+    "it": "escargot",
+    "fr": "chair d'escargot",
+    "cs": "šneci jako jídlo"
+   }
+  },
+  "Pot-au-feu": {
+   "id": "Q10398",
+   "descricao": "French beef stew",
+   "nomes": {
+    "en": "pot-au-feu",
+    "fr": "pot-au-feu",
+    "de": "Potaufeu",
+    "it": "pot-au-feu",
+    "nl": "pot-au-feu",
+    "az": "Potofyu",
+    "hu": "pot-au-feu",
+    "sv": "Pot-au-feu",
+    "cs": "Pot-au-feu",
+    "id": "Pot-au-feu"
+   }
+  },
+  "Dolphin": {
+   "id": "Q7369",
+   "descricao": "marine mammal, closely related to whales and porpoises",
+   "nomes": {
+    "en": "dolphin",
+    "fr": "dauphin",
+    "it": "delfino",
+    "de": "Delfin",
+    "az": "delfin",
+    "hu": "delfin",
+    "id": "lumba-lumba",
+    "nl": "dolfijn",
+    "pl": "delfin",
+    "ro": "Delfin",
+    "sv": "delfiner",
+    "sw": "Pomboo",
+    "uz": "Delfinlar",
+    "cs": "delfín",
+    "yo": "Ẹja abániṣeré"
+   }
+  },
+  "Greek salad": {
+   "id": "Q240801",
+   "descricao": "dish made from tomatoes, cucumbers, onions, feta, olives, salt, oregano, and olive oil",
+   "nomes": {
+    "hu": "görög saláta",
+    "de": "Griechischer Salat",
+    "en": "Greek salad",
+    "fr": "salade grecque",
+    "nl": "Griekse salade",
+    "pl": "Sałatka grecka",
+    "sv": "grekisk sallad",
+    "it": "insalata greca",
+    "cs": "řecký salát",
+    "az": "Yunan salatı",
+    "id": "Salad Yunani",
+    "uz": "Grek salati"
+   }
+  },
+  "Moussaka": {
+   "id": "Q206918",
+   "descricao": "dish of eggplant, sauce and ground meat",
+   "nomes": {
+    "pl": "musaka",
+    "fr": "moussaka",
+    "hu": "muszaka",
+    "it": "Moussaka",
+    "de": "Mousakas",
+    "nl": "moussaka",
+    "sv": "moussaka",
+    "en": "moussaka",
+    "ro": "musaca",
+    "cs": "Musaka",
+    "id": "Moussaka",
+    "ha": "Moussaka"
+   }
+  },
+  "Black-tailed godwit": {
+   "id": "Q18841",
+   "descricao": "species of bird",
+   "cientifico": "Limosa limosa",
+   "nomes": {
+    "pl": "Rycyk",
+    "fr": "Barge à queue noire",
+    "hu": "nagy goda",
+    "it": "Limosa limosa",
+    "id": "biru-laut ekor-hitam",
+    "de": "Uferschnepfe",
+    "nl": "grutto",
+    "sv": "rödspov",
+    "en": "Black-tailed Godwit",
+    "cs": "břehouš černoocasý",
+    "az": "Böyük oxcüllüt",
+    "ro": "Limosa limosa",
+    "mul": "Limosa limosa"
+   }
+  },
+  "Stamppot": {
+   "id": "Q1346373",
+   "descricao": "Dutch potato dish",
+   "nomes": {
+    "de": "Stamppot",
+    "en": "Stamppot",
+    "fr": "Stamppot",
+    "id": "Stamppot",
+    "it": "stamppot",
+    "nl": "stamppot",
+    "pl": "Stamppot",
+    "sv": "stamppot"
+   }
+  },
+  "Soused herring": {
+   "id": "Q1749682",
+   "descricao": "raw herring soaked in a mild preserving liquid",
+   "nomes": {
+    "de": "Hollandse Nieuwe",
+    "en": "Hollandse Nieuwe",
+    "fr": "Hollandse Nieuwe",
+    "nl": "Hollandse Nieuwe",
+    "sv": "matjessill",
+    "it": "Hollandse nieuwe",
+    "pl": "Hollandse Nieuwe",
+    "ro": "Hollandse Nieuwe",
+    "id": "Haring basah"
+   }
+  },
+  "Irish hare": {
+   "id": "Q11931468",
+   "descricao": "subspecies of the mountain hare",
+   "cientifico": "Lepus timidus hibernicus",
+   "nomes": {
+    "de": "Lepus timidus hibernicus",
+    "en": "Irish hare",
+    "it": "Lepus timidus hibernicus",
+    "fr": "Lepus timidus hibernicus",
+    "nl": "Lepus timidus hibernicus",
+    "ro": "Lepus timidus hibernicus",
+    "pl": "Lepus timidus hibernicus",
+    "mul": "Lepus timidus hibernicus"
+   }
+  },
+  "Soda bread": {
+   "id": "Q2336063",
+   "descricao": "wheat bread leavened with baking soda",
+   "nomes": {
+    "id": "Roti soda",
+    "pl": "Proziaki",
+    "en": "soda bread",
+    "sv": "Bikarbonatbröd",
+    "nl": "Soda bread",
+    "de": "Soda Bread",
+    "fr": "pain au bicarbonate de soude",
+    "cs": "Soda bread"
+   }
+  },
+  "Irish stew": {
+   "id": "Q755730",
+   "descricao": "lamb or mutton and root vegetable stew native to Ireland",
+   "nomes": {
+    "pl": "Gulasz irlandzki",
+    "fr": "Irish stew",
+    "en": "Irish stew",
+    "hu": "irlandi ürügulyás",
+    "de": "Irish Stew",
+    "nl": "Irish stew",
+    "sv": "Irländsk gryta",
+    "it": "Irish stew",
+    "cs": "Irish stew"
+   }
+  },
+  "Gyrfalcon": {
+   "id": "Q177688",
+   "descricao": "species of bird",
+   "cientifico": "Falco rusticolus",
+   "nomes": {
+    "pl": "białozór",
+    "fr": "Faucon gerfaut",
+    "hu": "északi sólyom",
+    "it": "Falco rusticolus",
+    "de": "Gerfalke",
+    "sv": "jaktfalk",
+    "nl": "giervalk",
+    "en": "Gyrfalcon",
+    "cs": "raroh lovecký",
+    "az": "Şunqar",
+    "ro": "Falco rusticolus",
+    "mul": "Falco rusticolus",
+    "id": "Elang gyr"
+   }
+  },
+  "Lamb": null,
+  "Hákarl": {
+   "id": "Q1703796",
+   "descricao": "oi",
+   "nomes": {
+    "de": "Hákarl",
+    "en": "Hákarl",
+    "fr": "Hákarl",
+    "it": "Hákarl",
+    "nl": "Hákarl",
+    "sv": "Hákarl",
+    "id": "Hákarl",
+    "cs": "Hákarl",
+    "pl": "hákarl",
+    "ro": "Hákarl"
+   }
+  },
+  "Italian wolf": {
+   "id": "Q1188023",
+   "descricao": "subspecies of mammal",
+   "cientifico": "Canis lupus italicus",
+   "nomes": {
+    "de": "Italienischer Wolf",
+    "pl": "Wilk apeniński",
+    "fr": "Canis lupus italicus",
+    "hu": "olasz farkas",
+    "it": "Canis lupus italicus",
+    "en": "Italian wolf",
+    "nl": "Italian wolf",
+    "ro": "Canis lupus italicus",
+    "uz": "Italiya boʻrisi",
+    "mul": "Canis lupus italicus",
+    "id": "Serigala Italia"
+   }
+  },
+  "Pasta": {
+   "id": "Q178",
+   "descricao": "Italian food made from flour, eggs and water and shaped in different forms, usually cooked and served with a sauce",
+   "nomes": {
+    "en": "pasta",
+    "fr": "pâtes alimentaires",
+    "it": "pasta italiana",
+    "az": "makaron",
+    "cs": "těstoviny",
+    "de": "Pasta",
+    "hu": "olasz tészta",
+    "id": "pasta",
+    "nl": "pasta",
+    "pl": "makaron",
+    "sv": "pasta",
+    "sw": "pasta",
+    "ro": "paste",
+    "uz": "makaron mahsulotlari",
+    "ha": "pasta"
+   }
+  },
+  "Pizza": {
+   "id": "Q177",
+   "descricao": "Italian universal popular dish with a flat dough-based base and toppings",
+   "nomes": {
+    "de": "Pizza",
+    "az": "pitsa",
+    "id": "piza",
+    "uz": "pitsa",
+    "mul": "pizza",
+    "en": "pizza"
+   }
+  },
+  "White wagtail": {
+   "id": "Q25399",
+   "descricao": "species of bird",
+   "cientifico": "Motacilla alba",
+   "nomes": {
+    "pl": "pliszka siwa",
+    "hu": "barázdabillegető",
+    "nl": "Motacilla alba",
+    "sv": "sädesärla",
+    "fr": "Bergeronnette grise",
+    "it": "Motacilla alba",
+    "id": "kicuit perut-putih",
+    "de": "Motacilla alba",
+    "en": "White Wagtail",
+    "ro": "codobatură",
+    "cs": "konipas bílý",
+    "az": "Ağ çaydaçapan",
+    "uz": "Oq jiblajibon",
+    "mul": "Motacilla alba"
+   }
+  },
+  "Layered rye bread": {
+   "id": "Q7380415",
+   "descricao": "traditional Latvian dessert",
+   "nomes": {
+    "en": "Layered Rye Bread",
+    "fr": "Rupjmaizes kārtojums"
+   }
+  },
+  "Sklandrausis": {
+   "id": "Q2087110",
+   "descricao": "traditional Latvian dish",
+   "nomes": {
+    "en": "Sklandrausis",
+    "it": "sklandrausis",
+    "fr": "Sklandrausis",
+    "pl": "Sklandrausis",
+    "mul": "sklandrausis"
+   }
+  },
+  "Käsespätzle": {
+   "id": "Q1124851",
+   "descricao": "Dish of egg noodles with cheese",
+   "nomes": {
+    "de": "Käsespätzle",
+    "en": "Käsespätzle",
+    "it": "Käsespätzle",
+    "fr": "Spätzle au fromage",
+    "pl": "Käsespätzle"
+   }
+  },
+  "White stork": {
+   "id": "Q25352",
+   "descricao": "species of bird",
+   "cientifico": "Ciconia ciconia",
+   "nomes": {
+    "pl": "bocian biały",
+    "hu": "fehér gólya",
+    "nl": "ooievaar",
+    "az": "Ağ leylək",
+    "ha": "Galantoyi",
+    "fr": "Cigogne blanche",
+    "it": "Ciconia ciconia",
+    "de": "Weißstorch",
+    "en": "White stork",
+    "ro": "barză albă",
+    "cs": "čáp bílý",
+    "id": "bangau putih",
+    "uz": "Oq laylak",
+    "mul": "Ciconia ciconia",
+    "sv": "vit stork"
+   }
+  },
+  "Bigos": {
+   "id": "Q598222",
+   "descricao": "meat and cabbage stew from Poland",
+   "nomes": {
+    "hu": "Bigos",
+    "cs": "bigos",
+    "de": "Bigos",
+    "en": "bigos",
+    "fr": "Bigos",
+    "it": "bigos",
+    "nl": "Bigos",
+    "pl": "bigos",
+    "sv": "Bigos",
+    "ro": "Bigos",
+    "id": "Bigos"
+   }
+  },
+  "Cepelinai": {
+   "id": "Q431570",
+   "descricao": "Lithuanian potato dish",
+   "nomes": {
+    "en": "cepelinai",
+    "de": "Zeppelinai",
+    "fr": "Cepelinai",
+    "nl": "Cepelinai",
+    "pl": "kartacze",
+    "it": "Cepelinai",
+    "cs": "cepelíny",
+    "az": "Sepelinay",
+    "id": "Cepelinai"
+   }
+  },
+  "Judd mat Gaardebounen": {
+   "id": "Q6302328",
+   "descricao": "Savory dish from Luxembourg",
+   "nomes": {
+    "en": "Judd mat Gaardebounen",
+    "fr": "Judd mat Gaardebounen",
+    "id": "Judd mat Gaardebounen",
+    "uz": "Boqla loviya bilan choʻchqa boʻyni",
+    "it": "Judd mat Gaardebounen"
+   }
+  },
+  "Tavče gravče": {
+   "id": "Q2389120",
+   "descricao": "traditional Macedonian dish",
+   "nomes": {
+    "fr": "Tavtché gravtché",
+    "cs": "Tavče gravče",
+    "en": "Tavče Gravče",
+    "pl": "Tawcze grawcze",
+    "az": "Tavçe qravçe",
+    "hu": "Tavče gravče",
+    "uz": "Tavche gravche"
+   }
+  },
+  "Pharaoh hound": {
+   "id": "Q38808",
+   "descricao": "dog breed",
+   "nomes": {
+    "pl": "Pies faraona",
+    "fr": "Chien du Pharaon",
+    "en": "Pharaoh Hound",
+    "hu": "fáraókutya",
+    "it": "cane dei Faraoni",
+    "id": "Pharaoh Hound",
+    "de": "Pharaonenhund",
+    "cs": "Faraonský pes",
+    "nl": "Pharaohond",
+    "sv": "Faraohund"
+   }
+  },
+  "Stuffat tal-fenek": null,
+  "European hedgehog": {
+   "id": "Q6145",
+   "descricao": "species of hedgehog found in northern and western Europe",
+   "cientifico": "Erinaceus europaeus",
+   "nomes": {
+    "en": "European hedgehog",
+    "de": "Braunbrustigel",
+    "fr": "hérisson commun",
+    "az": "Adi kirpi",
+    "cs": "ježek západní",
+    "hu": "európai sün",
+    "it": "riccio comune",
+    "nl": "egel",
+    "pl": "Jeż zachodni",
+    "sv": "igelkott",
+    "ro": "Erinaceus europaeus",
+    "uz": "Yevropa tipratikani",
+    "mul": "Erinaceus europaeus",
+    "id": "Landak Eropa"
+   }
+  },
+  "Barbajuan": {
+   "id": "Q2294743",
+   "descricao": "southern European appetizer",
+   "nomes": {
+    "en": "Barbajuan",
+    "it": "Barbagiuai",
+    "sv": "Barbagiuan",
+    "fr": "barbajuan",
+    "cs": "Barbajuan",
+    "id": "Barbajuan"
+   }
+  },
+  "Njeguški pršut": {
+   "id": "Q3160844",
+   "descricao": "dry-cured ham from Njeguši",
+   "nomes": {
+    "fr": "Jambon de Njeguši",
+    "en": "Njeguška pršuta",
+    "de": "Njeguški pršut"
+   }
+  },
+  "Moose": {
+   "id": "Q35517",
+   "descricao": "species of mammal",
+   "cientifico": "Alces alces",
+   "nomes": {
+    "pl": "Łoś euroazjatycki",
+    "hu": "jávorszarvas",
+    "sw": "Elki",
+    "sv": "europeisk älg",
+    "nl": "eland",
+    "az": "Sığır",
+    "it": "Alces alces",
+    "de": "Elch",
+    "id": "Rusa besar",
+    "en": "moose",
+    "ro": "Elan",
+    "cs": "los evropský",
+    "fr": "élan",
+    "uz": "Los",
+    "mul": "Alces alces"
+   }
+  },
+  "Fårikål": {
+   "id": "Q890360",
+   "descricao": "lamb dish",
+   "nomes": {
+    "en": "Fårikål",
+    "sv": "får i kål",
+    "nl": "Fårikål",
+    "de": "Fårikål",
+    "cs": "Fårikål",
+    "pl": "Fårikål"
+   }
+  },
+  "Iberian Wolf": {
+   "id": "Q1068694",
+   "descricao": "subspecies of grey wolf",
+   "cientifico": "lobo de punta de nabo",
+   "nomes": {
+    "fr": "Loup ibérique",
+    "en": "Iberian wolf",
+    "hu": "ibériai farkas",
+    "it": "Canis lupus signatus",
+    "de": "Iberischer Wolf",
+    "nl": "Iberische wolf",
+    "pl": "Wilk iberyjski",
+    "cs": "vlk iberský",
+    "ro": "lup iberic",
+    "id": "Serigala Iberia",
+    "mul": "Canis lupus signatus"
+   }
+  },
+  "Bacalhau": {
+   "id": "Q10989778",
+   "descricao": "dish, also the name for dried salted cod in Portuguese cuisine",
+   "nomes": {
+    "en": "bacalhau",
+    "sv": "bacalhau",
+    "nl": "bacalhau",
+    "de": "bacalhau"
+   }
+  },
+  "Caldo verde": {
+   "id": "Q770977",
+   "descricao": "Portuguese soup",
+   "nomes": {
+    "az": "kaldu verde",
+    "mul": "caldo verde",
+    "de": "Caldo verde"
+   }
+  },
+  "Gray wolf": {
+   "id": "Q18498",
+   "descricao": "species of mammal",
+   "cientifico": "Canis lupus",
+   "nomes": {
+    "de": "Wolf",
+    "az": "adi canavar",
+    "cs": "vlk obecný",
+    "fr": "loup",
+    "hu": "szürke farkas",
+    "id": "serigala",
+    "nl": "wolf",
+    "pl": "wilk szary",
+    "sv": "varg",
+    "uz": "Boʻri",
+    "en": "grey wolf",
+    "mul": "Canis lupus"
+   }
+  },
+  "Sarma": null,
+  "Cheese fondue": {
+   "id": "Q190531",
+   "descricao": "category of dishes in which different types of food are dipped into a warm liquid",
+   "nomes": {
+    "pl": "Fondue",
+    "fr": "fondue",
+    "it": "fonduta",
+    "de": "Fondue",
+    "id": "Fondue",
+    "en": "fondue",
+    "sv": "Fondue",
+    "nl": "fondue",
+    "cs": "fondue",
+    "hu": "sajtfondü"
+   }
+  },
+  "Rösti": {
+   "id": "Q627331",
+   "descricao": "potato dish",
+   "nomes": {
+    "pl": "Rösti",
+    "fr": "rösti",
+    "it": "Rösti",
+    "de": "Rösti",
+    "nl": "rösti",
+    "sv": "Rösti",
+    "en": "rösti",
+    "cs": "rösti",
+    "az": "Röşti",
+    "id": "Rösti",
+    "ro": "Rostii",
+    "hu": "rösti",
+    "mul": "rösti"
+   }
+  },
+  "European bison": {
+   "id": "Q81091",
+   "descricao": "species of mammal",
+   "cientifico": "Bison bonasus",
+   "nomes": {
+    "pl": "żubr europejski",
+    "hu": "európai bölény",
+    "sv": "visent",
+    "nl": "wisent",
+    "az": "Zubr",
+    "fr": "Bison d'Europe",
+    "it": "Bison bonasus",
+    "de": "Wisent",
+    "id": "Bison Eropa",
+    "en": "Bison bonasus",
+    "ro": "Zimbru",
+    "cs": "zubr evropský",
+    "uz": "Zubr",
+    "mul": "Bison bonasus"
+   }
+  },
+  "Potato pancake": {
+   "id": "Q152981",
+   "descricao": "fried pancakes of grated or ground potato",
+   "nomes": {
+    "pl": "placki ziemniaczane",
+    "fr": "galette de pommes de terre",
+    "en": "potato pancake",
+    "it": "tortel di patate",
+    "de": "Kartoffelpuffer",
+    "cs": "bramborák",
+    "nl": "aardappelpannenkoekje",
+    "sv": "raggmunk",
+    "id": "kue dadar kentang",
+    "hu": "tócsni",
+    "uz": "Kartoshka quymoqlari",
+    "ha": "Fanken Dankali"
+   }
+  },
+  "Shopska salad": {
+   "id": "Q570038",
+   "descricao": "cold salad found all through Southeastern Europe",
+   "nomes": {
+    "de": "Schopska-Salat",
+    "cs": "šopský salát",
+    "en": "Shopska salad",
+    "fr": "Salade Chopska",
+    "hu": "sopszka saláta",
+    "pl": "sałatka szopska",
+    "sv": "Šopskasallad",
+    "ro": "Salată bulgărească",
+    "it": "insalata šopska",
+    "az": "Şop salatı",
+    "id": "Salad Shopska"
+   }
+  },
+  "Banitsa": {
+   "id": "Q2009256",
+   "descricao": "traditional Bulgarian pie",
+   "nomes": {
+    "de": "Baniza",
+    "en": "banitsa",
+    "nl": "Banitsa",
+    "pl": "Banica",
+    "it": "banitsa",
+    "hu": "Bánica",
+    "id": "Banitsa",
+    "uz": "Banitsa",
+    "fr": "banitsa",
+    "ro": "Banitsa"
+   }
+  },
+  "Vepřo knedlo zelo": {
+   "id": "Q107308168",
+   "descricao": "Czech national dish",
+   "nomes": {
+    "pl": "Vepřo knedlo zelo",
+    "cs": "Vepřo knedlo zelo",
+    "en": "Vepřo knedlo zelo"
+   }
+  },
+  "Turul": {
+   "id": "Q581083",
+   "descricao": "mythological bird of prey, mostly depicted as a hawk or falcon, in Hungarian tradition and a national symbol of modern Hungary and Transylvania (now part of Romania)",
+   "nomes": {
+    "az": "Toğrul",
+    "mul": "Turul"
+   }
+  },
+  "Goulash": {
+   "id": "Q205762",
+   "descricao": "Hungarian dish",
+   "nomes": {
+    "pl": "gulasz",
+    "fr": "goulasch",
+    "hu": "paprikás pörkölt",
+    "it": "gulasch",
+    "de": "Gulasch",
+    "nl": "goulash",
+    "sv": "Gulasch",
+    "en": "goulash",
+    "cs": "guláš",
+    "ro": "gulaș",
+    "id": "Goulash"
+   }
+  },
+  "Aurochs": {
+   "id": "Q168903",
+   "descricao": "species of mammal, the aurochs",
+   "cientifico": "Bos primigenius",
+   "nomes": {
+    "pl": "tur",
+    "hu": "őstulok",
+    "nl": "Oeros",
+    "az": "İbtidai öküz",
+    "it": "Bos taurus primigenius",
+    "cs": "pratur",
+    "sv": "Uroxe",
+    "fr": "aurochs",
+    "de": "Auerochse",
+    "en": "aurochs",
+    "ro": "Bos primigenius",
+    "id": "Bos primigenius",
+    "mul": "Bos primigenius"
+   }
+  },
+  "Mămăligă": {
+   "id": "Q1518603",
+   "descricao": "porridge made out of yellow maize flour, traditional in Romania and Moldova",
+   "nomes": {
+    "pl": "mamałyga",
+    "ro": "mămăligă",
+    "de": "Mamaliga",
+    "nl": "mămăligă",
+    "en": "mămăligă",
+    "fr": "mamaliga",
+    "id": "mămăligă",
+    "uz": "mamaliga",
+    "hu": "puliszka",
+    "it": "Mămăligă"
+   }
+  },
+  "Ghivetch": {
+   "id": "Q342208",
+   "descricao": "Turkish and Balkan cuisine dish",
+   "nomes": {
+    "en": "güveç",
+    "pl": "dzuveč",
+    "cs": "džuveč",
+    "de": "Duvec",
+    "nl": "đuveč",
+    "fr": "đuveč"
+   }
+  },
+  "Pierogi": {
+   "id": "Q697800",
+   "descricao": "unleavened stuffed bun of Central and Eastern European origin",
+   "nomes": {
+    "pl": "pierogi gotowane",
+    "cs": "piroh",
+    "sv": "Pirog",
+    "fr": "pierogi",
+    "en": "pierogi",
+    "de": "Pirogge",
+    "it": "pierogi",
+    "nl": "Pierogi",
+    "ro": "pierogi",
+    "hu": "Pierogi",
+    "id": "Pierogi"
+   }
+  },
+  "Eurasian Lynx": {
+   "id": "Q43375",
+   "descricao": "species of mammal",
+   "cientifico": "Lynx lynx",
+   "nomes": {
+    "pl": "ryś euroazjatycki",
+    "hu": "eurázsiai hiúz",
+    "nl": "Euraziatische lynx",
+    "sv": "lodjur",
+    "az": "Adi vaşaq",
+    "fr": "lynx boréal",
+    "it": "Lynx lynx",
+    "de": "Eurasischer Luchs",
+    "en": "Eurasian lynx",
+    "cs": "rys ostrovid",
+    "id": "Eurasian Lynx",
+    "uz": "Silovsin",
+    "ro": "Râs eurasiatic",
+    "mul": "Lynx lynx"
+   }
+  },
+  "Beef stroganoff": {
+   "id": "Q849058",
+   "descricao": "sautéed beef served in sauce",
+   "nomes": {
+    "pl": "Boeuf Stroganow",
+    "fr": "Bœuf Stroganov",
+    "en": "Beef Stroganoff",
+    "de": "Bœuf Stroganoff",
+    "sv": "biff Stroganoff",
+    "nl": "Bœuf Stroganoff",
+    "it": "filetto Stroganoff",
+    "cs": "Hovězí Stroganov",
+    "hu": "Sztroganov bélszín",
+    "id": "Stroganoff"
+   }
+  },
+  "Chicken Kiev": {
+   "id": "Q542283",
+   "descricao": "tsarist russian stuffed fried chicken dish",
+   "nomes": {
+    "de": "Kiewer Kotelett",
+    "en": "chicken Kiev",
+    "fr": "poulet à la Kiev",
+    "pl": "kotlet de volaille",
+    "cs": "kyjevský kotlet",
+    "az": "Kiyev kotleti",
+    "id": "Ayam Kiev",
+    "nl": "kip Kiev",
+    "hu": "kijevi csirke",
+    "it": "pollo alla Kiev",
+    "uz": "Kiyev kotletasi"
+   }
+  },
+  "Common nightingale": {
+   "id": "Q25393",
+   "descricao": "species of bird",
+   "cientifico": "Luscinia megarhynchos",
+   "nomes": {
+    "pl": "słowik rdzawy",
+    "hu": "fülemüle",
+    "nl": "Luscinia megarhynchos",
+    "sv": "sydnäktergal",
+    "az": "Qərb bülbülü",
+    "fr": "Rossignol philomèle",
+    "it": "Luscinia megarhynchos",
+    "de": "Luscinia megarhynchos",
+    "en": "Common Nightingale",
+    "ro": "privighetoare",
+    "cs": "slavík obecný",
+    "id": "sikatan londo",
+    "mul": "Luscinia megarhynchos"
+   }
+  },
+  "Borsch": {
+   "id": "Q4551",
+   "descricao": "Ukrainian beet soup",
+   "nomes": {
+    "pl": "barszcz czerwony",
+    "fr": "bortsch",
+    "hu": "borscs",
+    "it": "boršč",
+    "id": "borsch",
+    "de": "Borschtsch",
+    "en": "borscht",
+    "sv": "borsjtj",
+    "nl": "borsjtsj",
+    "cs": "boršč",
+    "az": "borş",
+    "uz": "Borsh"
+   }
+  },
+  "Snow leopard": {
+   "id": "Q30197",
+   "descricao": "large felid native to the mountains of Central and South Asia",
+   "cientifico": "Panthera uncia",
+   "nomes": {
+    "az": "Qar bəbiri",
+    "cs": "irbis",
+    "de": "Schneeleopard",
+    "fr": "panthère des neiges",
+    "hu": "hópárduc",
+    "id": "Macan Tutul Salju",
+    "it": "leopardo delle nevi",
+    "nl": "sneeuwpanter",
+    "pl": "Irbis śnieżny",
+    "ro": "Panthera uncia",
+    "sv": "snöleopard",
+    "sw": "Chui-theluji",
+    "uz": "Ilvirs",
+    "en": "snow leopard",
+    "mul": "Panthera uncia"
+   }
+  },
+  "Kabuli palaw": {
+   "id": "Q6344459",
+   "descricao": "Afghan dish",
+   "nomes": {
+    "en": "Kabuli pulaw",
+    "uz": "Kobul palovi",
+    "id": "Nasi Afghan",
+    "fr": "Kabuli Pulao",
+    "nl": "Kabuli palaw"
+   }
+  },
+  "Bengal tiger": {
+   "id": "Q80952",
+   "descricao": "subspecies of tiger",
+   "cientifico": "Panthera tigris tigris",
+   "nomes": {
+    "pl": "tygrys bengalski",
+    "fr": "tigre du Bengale",
+    "it": "Panthera tigris tigris",
+    "id": "Harimau Benggala",
+    "de": "Königstiger",
+    "en": "Bengal tiger",
+    "sv": "Bengalisk tiger",
+    "nl": "Bengaalse tijger",
+    "ro": "Tigru bengalez",
+    "cs": "tygr indický",
+    "az": "Benqal pələngi",
+    "hu": "bengáli tigris",
+    "uz": "Bengal yo'lbarsi",
+    "mul": "Panthera tigris tigris"
+   }
+  },
+  "Ilish": {
+   "id": "Q1709642",
+   "descricao": "species of fish",
+   "cientifico": "Tenualosa ilisha",
+   "nomes": {
+    "en": "Tenualosa ilisha",
+    "it": "Tenualosa ilisha",
+    "fr": "Alose hilsa",
+    "nl": "Tenualosa ilisha",
+    "id": "Hilsa",
+    "sv": "Indisk staksill",
+    "de": "Tenualosa ilisha",
+    "ro": "Tenualosa ilisha",
+    "pl": "Tenualosa ilisha",
+    "ha": "Hilsa",
+    "mul": "Tenualosa ilisha"
+   }
+  },
+  "Takin": {
+   "id": "Q193469",
+   "descricao": "species of artiodactyls",
+   "cientifico": "Budorcas taxicolor",
+   "nomes": {
+    "pl": "Takin złoty",
+    "fr": "Takin",
+    "hu": "takin",
+    "it": "Budorcas taxicolor",
+    "id": "Takin",
+    "de": "Takin",
+    "en": "Budorcas taxicolor",
+    "sv": "takin",
+    "nl": "Takin",
+    "ro": "Takin",
+    "cs": "Takin",
+    "uz": "TAKIN",
+    "mul": "Budorcas taxicolor"
+   }
+  },
+  "Ema datshi": {
+   "id": "Q2565922",
+   "descricao": "a cheese and chili-based dish from Bhutan",
+   "nomes": {
+    "cs": "Ema datsi",
+    "fr": "Ema datshi",
+    "en": "Ema datshi",
+    "nl": "Ema datshi",
+    "id": "Ema datshi",
+    "sv": "Ema datshi",
+    "uz": "Ema datshi",
+    "de": "Ema Datshi"
+   }
+  },
+  "Khichdi": {
+   "id": "Q2478703",
+   "descricao": "dish from the South Asia made from rice and lentils (dal)",
+   "nomes": {
+    "en": "khichri",
+    "nl": "Khichdi",
+    "de": "Khichdi",
+    "uz": "Kichri",
+    "sw": "Kichuri",
+    "id": "Khichdi",
+    "ha": "Khichdi"
+   }
+  },
+  "Chaat": {
+   "id": "Q153584",
+   "descricao": "savory Indian-originated snack",
+   "nomes": {
+    "en": "chaat",
+    "nl": "Chaat",
+    "de": "Chaat",
+    "fr": "Chaat",
+    "it": "Chaat (gastronomia)",
+    "ha": "Chaat",
+    "id": "Chaat",
+    "sv": "chaat"
+   }
+  },
+  "Persian lion": {
+   "id": "Q182347",
+   "descricao": "subspecies of lion",
+   "cientifico": "Panthera leo persica",
+   "nomes": {
+    "pl": "lew azjatycki",
+    "fr": "lion asiatique",
+    "hu": "ázsiai oroszlán",
+    "it": "leone asiatico",
+    "de": "Asiatischer Löwe",
+    "en": "Asiatic lion",
+    "sv": "Asiatiskt lejon",
+    "nl": "Perzische leeuw",
+    "cs": "lev indický",
+    "az": "Asiya şiri",
+    "id": "Singa Asia",
+    "ro": "Panthera leo persica",
+    "uz": "Osiyo sheri",
+    "sw": "Simba wa Asia",
+    "mul": "Panthera leo persica"
+   }
+  },
+  "Abgoosht": {
+   "id": "Q619414",
+   "descricao": "Iranian lamb dish",
+   "nomes": {
+    "en": "Abgoosht",
+    "de": "Ābguscht",
+    "nl": "Abgoosht",
+    "it": "Abgoosht",
+    "uz": "Obgusht",
+    "sv": "Abgoosht",
+    "id": "Abgusht"
+   }
+  },
+  "Chelow kabab": {
+   "id": "Q1069097",
+   "descricao": "Iranian dish of steamed rice and kabab",
+   "nomes": {
+    "en": "chelow kabab",
+    "de": "Chelo Kabab",
+    "sv": "Chelo kabab",
+    "nl": "Chelow kabab",
+    "pl": "Chelow kabab",
+    "az": "Düyü kababı",
+    "it": "Chelow kabab",
+    "fr": "Tchelow kabab",
+    "uz": "Chelow kabobi",
+    "id": "Kebab Chelow"
+   }
+  },
+  "Yellowfin tuna": {
+   "id": "Q269781",
+   "descricao": "species of fish",
+   "cientifico": "Thunnus albacares",
+   "nomes": {
+    "fr": "Thon jaune",
+    "it": "Thunnus albacares",
+    "id": "madidihang",
+    "de": "Gelbflossen-Thun",
+    "en": "yellowfin tuna",
+    "sv": "Gulfenad tonfisk",
+    "nl": "Geelvintonijn",
+    "az": "Sarıüzgəc tunes",
+    "cs": "tuňák žlutoploutvý",
+    "hu": "sárgaúszójú tonhal",
+    "pl": "Tuńczyk żółtopłetwy",
+    "ro": "Thunnus albacares",
+    "mul": "Thunnus albacares"
+   }
+  },
+  "Mas huni": {
+   "id": "Q6782232",
+   "descricao": "Maldivian dish",
+   "nomes": {
+    "en": "Mas huni"
+   }
+  },
+  "Gundruk": {
+   "id": "Q3630112",
+   "descricao": "Nepali fermented leafy vegetable",
+   "nomes": {
+    "en": "Gundruk",
+    "nl": "Gundruk",
+    "id": "Gundruk"
+   }
+  },
+  "Dhindo": {
+   "id": "Q15683666",
+   "descricao": "Nepalese flour dish",
+   "nomes": {
+    "en": "Dhindo"
+   }
+  },
+  "Markhor": {
+   "id": "Q187927",
+   "descricao": "species of mammal",
+   "cientifico": "Capra falconeri",
+   "nomes": {
+    "pl": "Markur śruborogi",
+    "fr": "Markhor",
+    "hu": "pödröttszarvú kecske",
+    "it": "Capra falconeri",
+    "de": "Schraubenziege",
+    "en": "Markhor",
+    "sv": "Skruvhornsget",
+    "nl": "schroefhoorngeit",
+    "cs": "koza šrouborohá",
+    "az": "Marxur",
+    "uz": "Morxoʻr",
+    "id": "Markhor",
+    "ro": "Capra falconeri",
+    "mul": "Capra falconeri"
+   }
+  },
+  "Biryani": {
+   "id": "Q271555",
+   "descricao": "rice dish from the Indian subcontinent",
+   "nomes": {
+    "pl": "Biriani",
+    "fr": "biryani",
+    "it": "biryani",
+    "id": "Biryani",
+    "de": "Biryani",
+    "en": "biryani",
+    "nl": "Biryani",
+    "cs": "biryani",
+    "ro": "Biryani",
+    "sv": "Biryani",
+    "az": "Biryani",
+    "uz": "Biryani",
+    "ha": "Biryani",
+    "mul": "biryānī"
+   }
+  },
+  "Nihari": {
+   "id": "Q7034226",
+   "descricao": "South Asian meat stew",
+   "nomes": {
+    "en": "nihari",
+    "nl": "Nihari",
+    "id": "Nihari",
+    "de": "Nihari"
+   }
+  },
+  "Grizzled giant squirrel": {
+   "id": "Q1055842",
+   "descricao": "species of Oriental giant squirrel",
+   "cientifico": "Ratufa macroura",
+   "nomes": {
+    "fr": "Écureuil géant de Ceylan",
+    "en": "Ratufa macroura",
+    "nl": "Ratufa macroura",
+    "cs": "ratufa černoprstá",
+    "hu": "Hosszúfarkú királymókus",
+    "sv": "Ratufa macroura",
+    "it": "Ratufa macroura",
+    "de": "Sri-Lanka-Riesenhörnchen",
+    "pl": "Wiewióra cejlońska",
+    "ro": "Ratufa macroura",
+    "mul": "Ratufa macroura"
+   }
+  },
+  "Arabian camel": {
+   "id": "Q71516",
+   "descricao": "a large camel of the genus Camelus with one hump on its back",
+   "cientifico": "Camelus dromedarius",
+   "nomes": {
+    "pl": "wielbłąd jednogarbny",
+    "hu": "egypúpú teve",
+    "nl": "dromedaris",
+    "sv": "dromedar",
+    "az": "birhürgüclü dəvə",
+    "fr": "dromadaire",
+    "it": "Camelus dromedarius",
+    "id": "Unta Arab",
+    "de": "Dromedar",
+    "en": "Camelus dromedarius",
+    "ro": "Dromader",
+    "cs": "velbloud jednohrbý",
+    "uz": "Dromedar",
+    "mul": "Camelus dromedarius"
+   }
+  },
+  "Kabsa": {
+   "id": "Q1720857",
+   "descricao": "Arab rice dish",
+   "nomes": {
+    "fr": "Kebsa",
+    "en": "Kabsa",
+    "de": "Kabsa",
+    "nl": "Kabsa",
+    "id": "Nasi kabsah",
+    "it": "Kabsa",
+    "ha": "Kabsa",
+    "uz": "Kabsa",
+    "pl": "Kabsa",
+    "cs": "makbús"
+   }
+  },
+  "Khorovats": {
+   "id": "Q5959435",
+   "descricao": "meat dish traditional in Armenia",
+   "nomes": {
+    "en": "Khorovats",
+    "pl": "Chorowac",
+    "fr": "Khorovats",
+    "it": "Khorovats"
+   }
+  },
+  "Harees": {
+   "id": "Q16841203",
+   "descricao": "traditional Arab dish made from wheat, meat or chicken, and ghee",
+   "nomes": {
+    "fr": "harees",
+    "id": "Harees",
+    "ha": "Harees",
+    "en": "harees"
+   }
+  },
+  "Karabakh horse": {
+   "id": "Q748655",
+   "descricao": "horse breed",
+   "nomes": {
+    "de": "Karabagh",
+    "az": "Qarabağ atı",
+    "en": "Karabakh horse",
+    "fr": "Karabakh",
+    "nl": "Karabach",
+    "pl": "Koń karabachski",
+    "sv": "Karabaghhäst",
+    "it": "Karabakh",
+    "cs": "Karabašský kůň"
+   }
+  },
+  "Dolma": {
+   "id": "Q339193",
+   "descricao": "category of dishes of stuffed vegetables, fruits, seafood and flowers",
+   "nomes": {
+    "it": "dolma",
+    "az": "Dolma",
+    "de": "Dolma",
+    "en": "dolma",
+    "fr": "dolma",
+    "nl": "dolma",
+    "sv": "Dolmar",
+    "id": "Dolma",
+    "uz": "Doʻlma",
+    "hu": "dolma",
+    "ro": "Sărmăluțe în foi de viță",
+    "pl": "dolma",
+    "cs": "dolma",
+    "ha": "Dolma"
+   }
+  },
+  "Arabian oryx": {
+   "id": "Q237286",
+   "descricao": "species of mammal",
+   "cientifico": "Oryx leucoryx",
+   "nomes": {
+    "pl": "oryks arabski",
+    "fr": "Oryx d'Arabie",
+    "hu": "arab bejza",
+    "it": "Oryx leucoryx",
+    "de": "Arabische Oryx",
+    "nl": "Arabische oryx",
+    "sv": "Arabisk oryx",
+    "en": "Arabian oryx",
+    "cs": "přímorožec arabský",
+    "az": "Ərəb köpgəröküzü",
+    "id": "Kijang arab",
+    "ro": "Oryx leucoryx",
+    "mul": "Oryx leucoryx"
+   }
+  },
+  "Cyprus mouflon": {
+   "id": "Q867506",
+   "descricao": "subspecies of mammal",
+   "cientifico": "Ovis gmelini ophion",
+   "nomes": {
+    "hu": "ciprusi vadjuh",
+    "nl": "Cypriotische moeflon",
+    "de": "Ovis gmelini ophion",
+    "it": "Ovis gmelini ophion",
+    "en": "Cyprus Mouflon",
+    "fr": "Ovis gmelini ophion",
+    "ro": "Ovis gmelini ophion",
+    "pl": "Ovis gmelini ophion",
+    "mul": "Ovis gmelini ophion"
+   }
+  },
+  "Souvla": {
+   "id": "Q7571549",
+   "descricao": "Cyprus skewered barbecue meat",
+   "nomes": {
+    "en": "Souvla"
+   }
+  },
+  "Kleftiko": {
+   "id": "Q56293139",
+   "descricao": "Greek meat dish",
+   "nomes": {
+    "de": "Kleftiko",
+    "en": "Kleftiko",
+    "it": "Kleftiko"
+   }
+  },
+  "Khachapuri": {
+   "id": "Q279575",
+   "descricao": "traditional Georgian dish of cheese-filled bread",
+   "nomes": {
+    "de": "Chatschapuri",
+    "en": "khachapuri",
+    "fr": "khatchapouri",
+    "it": "khach'ap'uri",
+    "nl": "chatsjapoeri",
+    "pl": "chaczapuri",
+    "sv": "chatjapuri",
+    "az": "xaçapuri",
+    "cs": "chačapuri",
+    "ro": "haciapuri",
+    "id": "khachapuri",
+    "uz": "xachapuri",
+    "hu": "khachapuri"
+   }
+  },
+  "Khinkali": {
+   "id": "Q971820",
+   "descricao": "Georgian dumplings",
+   "nomes": {
+    "pl": "Chinkali",
+    "az": "Gürcü xingalı",
+    "de": "Chinkali",
+    "en": "Khinkali",
+    "fr": "Khinkali",
+    "nl": "Chinkali",
+    "sv": "Chinkali",
+    "it": "Khinkali",
+    "id": "Khinkali",
+    "hu": "Khinkali",
+    "cs": "chinkali"
+   }
+  },
+  "Arabian leopard": {
+   "id": "Q719949",
+   "descricao": "subspecies of mammal",
+   "cientifico": "Panthera pardus nimr",
+   "nomes": {
+    "fr": "Panthera pardus nimr",
+    "hu": "Arab leopárd",
+    "it": "Panthera pardus nimr",
+    "nl": "Arabische luipaard",
+    "en": "Arabian leopard",
+    "az": "Ərəbistan bəbiri",
+    "de": "Arabischer Leopard",
+    "pl": "Lampart arabski",
+    "cs": "levhart arabský",
+    "id": "Macan tutul arabia",
+    "ro": "Panthera pardus nimr",
+    "mul": "Panthera pardus nimr"
+   }
+  },
+  "Saltah": {
+   "id": "Q3271515",
+   "descricao": "traditional Saudi food",
+   "nomes": {
+    "en": "Saltah",
+    "nl": "Saltah",
+    "fr": "Saltah"
+   }
+  },
+  "Chukar partridge": {
+   "id": "Q194043",
+   "descricao": "species of bird",
+   "cientifico": "Alectoris chukar",
+   "nomes": {
+    "pl": "Góropatwa azjatycka",
+    "fr": "Perdrix choukar",
+    "hu": "csukár",
+    "it": "Alectoris chukar",
+    "de": "Chukarhuhn",
+    "en": "Chukar Partridge",
+    "nl": "Aziatische steenpatrijs",
+    "sv": "berghöna",
+    "uz": "Kaklik",
+    "cs": "orebice čukar",
+    "az": "Xınalı kəklik",
+    "ro": "Alectoris chukar",
+    "id": "Alectoris chukar",
+    "mul": "Alectoris chukar"
+   }
+  },
+  "Masgouf": {
+   "id": "Q3297247",
+   "descricao": "Iraqi national dish",
+   "nomes": {
+    "fr": "Masgouf",
+    "en": "Masgouf",
+    "sv": "Mazgoof"
+   }
+  },
+  "Mountain gazelle": {
+   "id": "Q754520",
+   "descricao": "species of mammal",
+   "cientifico": "Gazella gazella",
+   "nomes": {
+    "pl": "Gazella gazella",
+    "fr": "Gazella gazella",
+    "en": "mountain gazelle",
+    "hu": "hegyi gazella",
+    "it": "Gazella gazella",
+    "de": "Edmigazelle",
+    "cs": "gazela obecná",
+    "sv": "Arabisk gasell",
+    "nl": "Berggazelle",
+    "ro": "Gazella gazella",
+    "id": "Gazel gunung",
+    "mul": "Gazella gazella"
+   }
+  },
+  "Falafel": {
+   "id": "Q188788",
+   "descricao": "Tamiyya or falafel  or  is an Egyptian fried  minced beans  dish which spread to other countries with some variations and alternatives as using  minced chickpeas  instead of minced beans",
+   "nomes": {
+    "pl": "falafel",
+    "fr": "falafel",
+    "hu": "falafel",
+    "it": "falafel",
+    "id": "falafel",
+    "de": "Falafel",
+    "en": "falafel",
+    "nl": "falafel",
+    "sv": "falafel",
+    "cs": "falafel",
+    "az": "falafel",
+    "uz": "Falafel",
+    "ro": "Falafel",
+    "ha": "Falafel",
+    "sw": "Falafel"
+   }
+  },
+  "Pita": {
+   "id": "Q211340",
+   "descricao": "soft, slightly leavened flatbread baked from wheat flour",
+   "nomes": {
+    "pl": "pita",
+    "fr": "pain pita",
+    "it": "Pita",
+    "id": "pita",
+    "de": "Pita",
+    "en": "pita",
+    "nl": "pitabroodje",
+    "sv": "pitabröd",
+    "cs": "pita",
+    "az": "Pide",
+    "hu": "pita",
+    "uz": "Pita",
+    "ro": "Pita"
+   }
+  },
+  "Mansaf": {
+   "id": "Q3273642",
+   "descricao": "lamb dish",
+   "nomes": {
+    "en": "Mansaf",
+    "de": "Mansaf",
+    "cs": "Mansaf",
+    "it": "Mansaf",
+    "id": "Mansaf",
+    "fr": "Mansaf",
+    "ro": "Mansaf",
+    "pl": "mansaf",
+    "uz": "Mansaf"
+   }
+  },
+  "Camel": {
+   "id": "Q7375",
+   "descricao": "genus of mammals",
+   "cientifico": "Camelus",
+   "nomes": {
+    "fr": "chameau",
+    "az": "Dəvə",
+    "cs": "velbloud",
+    "de": "Altweltkamele",
+    "ha": "raƙumi",
+    "hu": "teve",
+    "id": "unta",
+    "nl": "kamelen",
+    "pl": "wielbłąd",
+    "sv": "kamelsläktet",
+    "sw": "Ngamia",
+    "uz": "Tuya",
+    "mul": "Camelus"
+   }
+  },
+  "Striped hyena": {
+   "id": "Q188657",
+   "descricao": "species of hyena",
+   "cientifico": "Hyaena hyaena",
+   "nomes": {
+    "pl": "Hiena pręgowana",
+    "fr": "Hyène rayée",
+    "hu": "csíkos hiéna",
+    "it": "Hyaena hyaena",
+    "de": "Streifenhyäne",
+    "sv": "Strimmig hyena",
+    "nl": "gestreepte hyena",
+    "en": "striped hyena",
+    "cs": "hyena žíhaná",
+    "ro": "Hienă dungată",
+    "az": "Zolaqlı kaftar",
+    "id": "Hiena bergaris",
+    "uz": "sirtlon",
+    "mul": "Hyaena hyaena"
+   }
+  },
+  "Kibbeh": {
+   "id": "Q1644022",
+   "descricao": "dumplings made of bulgur with ground meat and onions",
+   "nomes": {
+    "fr": "kebbé",
+    "en": "kibbeh",
+    "de": "Kibbeh",
+    "nl": "kibbeh",
+    "id": "Kibbeh",
+    "sv": "Kibbeh",
+    "it": "quibe",
+    "az": "İçli küftə",
+    "cs": "kibbeh",
+    "pl": "kibbeh",
+    "ha": "Kibbeh"
+   }
+  },
+  "Tabbouleh": {
+   "id": "Q607690",
+   "descricao": "Middle East vegetarian dish",
+   "nomes": {
+    "it": "tabbouleh",
+    "az": "Tabule",
+    "de": "Taboulé",
+    "en": "Tabbouleh",
+    "fr": "taboulé",
+    "nl": "taboulé",
+    "pl": "Tabbouleh",
+    "sv": "taboulé",
+    "ro": "Taboulé",
+    "id": "tabbouleh",
+    "cs": "tabouleh",
+    "hu": "tabbouleh saláta",
+    "uz": "Tabbouleh"
+   }
+  },
+  "Quzi": {
+   "id": "Q7273069",
+   "descricao": "roasted goat or lamb dish popular in Oman and the UAE",
+   "nomes": {
+    "en": "Quzi",
+    "id": "Quzi"
+   }
+  },
+  "Palestine gazelle": null,
+  "Maqluba": {
+   "id": "Q2474403",
+   "descricao": "traditional food in Palestine",
+   "nomes": {
+    "fr": "Maglouba",
+    "en": "maqluba",
+    "it": "Makluba",
+    "nl": "Maqluba",
+    "sv": "Maqluba",
+    "pl": "makluba",
+    "uz": "maqluba",
+    "az": "məqlubə",
+    "id": "Maqluba",
+    "cs": "Maklúba"
+   }
+  },
+  "Musakhan": {
+   "id": "Q948994",
+   "descricao": "Palestinian Arab dish",
+   "nomes": {
+    "en": "musakhan",
+    "sv": "musakhan",
+    "id": "Musakhan",
+    "pl": "musakhan",
+    "it": "musakhan"
+   }
+  },
+  "Doner Kebab": {
+   "id": "Q20734",
+   "descricao": "Turkish dish",
+   "nomes": {
+    "de": "Döner Kebab",
+    "az": "Dönər",
+    "en": "doner kebab",
+    "id": "Döner kebab",
+    "nl": "Döner kebab",
+    "it": "doner kebab",
+    "ro": "kebab de döner",
+    "pl": "Szałarma",
+    "fr": "döner kebab",
+    "hu": "döner kebab",
+    "uz": "Doner kabob",
+    "sv": "dönerkebab"
+   }
+  },
+  "Dürüm": {
+   "id": "Q16834113",
+   "descricao": "Turkish cuisine fast food, similar to \"wrap\"",
+   "nomes": {
+    "en": "dürüm",
+    "it": "dürüm",
+    "fr": "dürüm",
+    "hu": "dürüm",
+    "de": "Dürüm",
+    "nl": "dürüm",
+    "cs": "dürüm",
+    "az": "Dürmək"
+   }
+  },
+  "Proboscis monkey": {
+   "id": "Q192029",
+   "descricao": "species of mammal",
+   "cientifico": "Nasalis larvatus",
+   "nomes": {
+    "pl": "nosacz sundajski",
+    "fr": "Nasalis larvatus",
+    "hu": "borneói nagyorrúmajom",
+    "it": "Nasalis larvatus",
+    "de": "Nasenaffe",
+    "id": "bekantan",
+    "en": "Nasalis larvatus",
+    "nl": "neusaap",
+    "sv": "Näsapa",
+    "cs": "kahau nosatý",
+    "az": "Uzunburun meymun",
+    "ro": "Nasalis larvatus",
+    "mul": "Nasalis larvatus"
+   }
+  },
+  "Ambuyat": {
+   "id": "Q4742021",
+   "descricao": "traditional Brunei, Sabah and Sarawak dish",
+   "nomes": {
+    "en": "ambuyat",
+    "id": "ambuyat",
+    "fr": "Ambuyat",
+    "de": "Ambuyat",
+    "cs": "Ambuyat"
+   }
+  },
+  "Kouprey": {
+   "id": "Q321255",
+   "descricao": "species of mammal",
+   "cientifico": "Bos sauveli",
+   "nomes": {
+    "pl": "Kuprej",
+    "fr": "Kouprey",
+    "hu": "kouprey",
+    "it": "Bos sauveli",
+    "de": "Kouprey",
+    "sv": "Kouprey",
+    "nl": "Kouprey",
+    "en": "Bos sauveli",
+    "cs": "Kuprej",
+    "az": "Kuprey",
+    "ro": "Bos sauveli",
+    "mul": "Bos sauveli",
+    "id": "Kouprey"
+   }
+  },
+  "Fish amok": {
+   "id": "Q4350424",
+   "descricao": "Cambodian steamed fish curry",
+   "nomes": {
+    "en": "fish amok",
+    "nl": "amok trey",
+    "de": "Amok Trei",
+    "fr": "poisson Amok",
+    "id": "Amok trei"
+   }
+  },
+  "Num banhchok": {
+   "id": "Q19695011",
+   "descricao": "lightly-fermented Cambodian rice noodles and breakfast noodle dish",
+   "nomes": {
+    "en": "num banhchok",
+    "fr": "num banh chok",
+    "id": "Num banhchok"
+   }
+  },
+  "Carabao": {
+   "id": "Q773939",
+   "descricao": "subspecies of mammal",
+   "cientifico": "Bubalus bubalis carabanesis",
+   "nomes": {
+    "de": "Carabao",
+    "en": "Carabao",
+    "it": "Bubalus bubalis carabanensis",
+    "nl": "Carabao",
+    "fr": "Carabao",
+    "sv": "Bubalus bubalis carabanesis",
+    "ro": "Bubalus bubalis carabanesis",
+    "pl": "Bubalus bubalis carabanesis",
+    "mul": "Bubalus bubalis carabanesis",
+    "id": "Kerbau Filipina"
+   }
+  },
+  "Sinigang": {
+   "id": "Q3544562",
+   "descricao": "Filipino sour soup",
+   "nomes": {
+    "en": "sinigang",
+    "fr": "sinigang",
+    "de": "Sinigang",
+    "nl": "sinigang",
+    "id": "Sinigang"
+   }
+  },
+  "Philippine adobo": {
+   "id": "Q11284032",
+   "descricao": "Filipino dish composed of chicken/pork cooked in soy sauce and vinegar",
+   "nomes": {
+    "en": "adobo",
+    "fr": "Adobo philippin",
+    "id": "Adobo Filipina",
+    "it": "adobo filippino",
+    "nl": "Adobo",
+    "uz": "Adobo",
+    "pl": "Adobo",
+    "cs": "Filipínské adobo"
+   }
+  },
+  "Komodo dragon": {
+   "id": "Q4504",
+   "descricao": "species of reptile",
+   "cientifico": "Varanus komodoensis",
+   "nomes": {
+    "pl": "waran z Komodo",
+    "hu": "komodói varánusz",
+    "sw": "Joka wa Komodo",
+    "nl": "komodovaraan",
+    "sv": "Komodovaran",
+    "fr": "dragon de Komodo",
+    "it": "Varanus komodoensis",
+    "id": "komodo",
+    "de": "Komodowaran",
+    "en": "Komodo dragon",
+    "cs": "varan komodský",
+    "ro": "Varanus komodoensis",
+    "az": "Komodo varanı",
+    "mul": "Varanus komodoensis"
+   }
+  },
+  "Nasi goreng": {
+   "id": "Q510666",
+   "descricao": "Malay, Javanese and Chinese Southeast Asia fried rice",
+   "nomes": {
+    "en": "nasi goreng",
+    "id": "nasi goreng",
+    "fr": "nasi goreng",
+    "az": "Nasi-qorenq",
+    "pl": "Nasi goreng",
+    "sv": "Nasi goreng",
+    "nl": "nasi goreng",
+    "it": "Nasi goreng",
+    "de": "Nasi Goreng",
+    "uz": "Nasi goreng",
+    "cs": "Nasi goreng"
+   }
+  },
+  "Mie goreng": {
+   "id": "Q1188729",
+   "descricao": "Indonesian and Malaysian dish",
+   "nomes": {
+    "id": "mie goreng",
+    "en": "mie goreng",
+    "de": "Bami Goreng",
+    "fr": "Mie goreng"
+   }
+  },
+  "Asian elephant": {
+   "id": "Q133006",
+   "descricao": "species of mammal",
+   "cientifico": "Elephas maximus",
+   "nomes": {
+    "pl": "słoń indyjski",
+    "hu": "ázsiai elefánt",
+    "nl": "Aziatische olifant",
+    "sv": "asiatisk elefant",
+    "az": "Adi Asiya fili",
+    "fr": "éléphant d'Asie",
+    "it": "Elephas maximus",
+    "de": "Asiatischer Elefant",
+    "id": "Gajah Asia",
+    "en": "Asian elephant",
+    "cs": "slon indický",
+    "ro": "Elephas maximus",
+    "uz": "Osiyo fili",
+    "mul": "Elephas maximus"
+   }
+  },
+  "Larb": {
+   "id": "Q3052288",
+   "descricao": "minced meat or fish salad in Lao and Isan cuisine",
+   "nomes": {
+    "en": "larb",
+    "nl": "Larb",
+    "de": "Larb",
+    "id": "Larb",
+    "az": "Lab",
+    "pl": "Larb",
+    "cs": "Larb",
+    "uz": "Lab (taom)",
+    "it": "Larb",
+    "fr": "larb"
+   }
+  },
+  "Sticky rice": {
+   "id": "Q115443",
+   "descricao": "type of rice grown mainly in Southeast and East Asia, with opaque grains, very low amylose content; especially sticky when cooked; does not contain gluten",
+   "nomes": {
+    "pl": "Ryż kleisty",
+    "fr": "riz gluant",
+    "en": "glutinous rice",
+    "it": "riso glutinoso",
+    "de": "Klebreis",
+    "sv": "klibbris",
+    "nl": "kleefrijst",
+    "hu": "ragacsos rizs",
+    "id": "Beras ketan",
+    "cs": "lepkavá rýže"
+   }
+  },
+  "Malayan tiger": {
+   "id": "Q215836",
+   "descricao": "subspecies of mammal",
+   "cientifico": "Panthera tigris jacksoni",
+   "nomes": {
+    "pl": "Tygrys malajski",
+    "fr": "tigre de Malaisie",
+    "hu": "maláj tigris",
+    "it": "Panthera tigris jacksoni",
+    "id": "Harimau Malaya",
+    "de": "Malaysia-Tiger",
+    "en": "Malayan tiger",
+    "nl": "Maleise tijger",
+    "sv": "Malayatiger",
+    "ro": "Tigru malaezian",
+    "az": "Malay pələngi",
+    "cs": "tygr malajský",
+    "uz": "Malay yoʻlbarsi",
+    "mul": "Panthera tigris jacksoni"
+   }
+  },
+  "Nasi lemak": {
+   "id": "Q1420553",
+   "descricao": "Malaysian rice dish cooked in coconut milk, served with sambal and side dishes.",
+   "nomes": {
+    "fr": "Nasi lemak",
+    "en": "Nasi lemak",
+    "id": "nasi lemak",
+    "de": "Lemak-Reis",
+    "sv": "Nasi lemak",
+    "nl": "Lemak rijst",
+    "cs": "Lemak rýže",
+    "uz": "Nasi lemak",
+    "it": "Nasi lemak",
+    "pl": "Nasi lemak"
+   }
+  },
+  "Satay": {
+   "id": "Q209253",
+   "descricao": "type of skewers dish from Indonesia",
+   "nomes": {
+    "pl": "satay",
+    "fr": "Sate",
+    "en": "satay",
+    "it": "saté",
+    "id": "sate",
+    "de": "Sate",
+    "sv": "Satay",
+    "nl": "saté",
+    "cs": "Saté",
+    "az": "Sate",
+    "uz": "Sate"
+   }
+  },
+  "Tiger": {
+   "id": "Q19939",
+   "descricao": "species of big cat",
+   "cientifico": "Panthera tigris",
+   "nomes": {
+    "cs": "tygr",
+    "de": "Tiger",
+    "en": "tiger",
+    "fr": "tigre",
+    "hu": "tigris",
+    "id": "harimau",
+    "it": "tigre",
+    "nl": "tijger",
+    "pl": "tygrys azjatycki",
+    "ro": "tigru",
+    "sv": "tiger",
+    "az": "Pələng",
+    "sw": "Chui milia",
+    "yo": "Àmọ̀tẹ́kùn",
+    "uz": "Yoʻlbars",
+    "ha": "damisa",
+    "mul": "Panthera tigris"
+   }
+  },
+  "Mohinga": {
+   "id": "Q1188066",
+   "descricao": "Burmese dish consisting of rice noodle and fish soup",
+   "nomes": {
+    "en": "Mohinga",
+    "ro": "Mohinga",
+    "pl": "Mohinga",
+    "fr": "Mohinga",
+    "de": "Mohinga",
+    "id": "Mohinga",
+    "it": "Mohinga",
+    "ha": "Mohinga"
+   }
+  },
+  "Lahpet": {
+   "id": "Q52666405",
+   "descricao": "Burmese pickled tea",
+   "nomes": {
+    "en": "lahpet",
+    "cs": "laphet",
+    "pl": "Lahpet",
+    "fr": "lahpet",
+    "id": "Lahpet"
+   }
+  },
+  "Hainanese chicken rice": {
+   "id": "Q3239751",
+   "descricao": "Rice and chicken dish originating from Hainan island",
+   "nomes": {
+    "id": "Nasi ayam Hainan",
+    "fr": "Riz au poulet hainanais",
+    "en": "Hainanese chicken rice",
+    "it": "riso con pollo all'hainanese"
+   }
+  },
+  "Pad thai": {
+   "id": "Q730298",
+   "descricao": "stir-fried noodle dish from Thailand",
+   "nomes": {
+    "fr": "Phat thai",
+    "de": "Phat Thai",
+    "en": "pad thai",
+    "sv": "Pad Thai",
+    "nl": "Pad thai",
+    "id": "Pad thai",
+    "it": "Pad Thai",
+    "cs": "phad thai",
+    "hu": "phat thaj",
+    "pl": "Pad thai",
+    "ro": "pad thai",
+    "az": "pad thai",
+    "uz": "pad thai",
+    "sw": "Pad thai",
+    "yo": "Pad thai",
+    "ha": "pad thai"
+   }
+  },
+  "Phat kaphrao": {
+   "id": "Q55629806",
+   "descricao": "Thai food",
+   "nomes": {
+    "en": "phat kaphrao",
+    "it": "Phad kaphrao",
+    "fr": "phat kaphrao",
+    "de": "Phat kaphrao",
+    "id": "Phat kaphrao",
+    "pl": "Phat kaphrao"
+   }
+  },
+  "Water buffalo": {
+   "id": "Q42710",
+   "descricao": "species of large bovid originating in South Asia",
+   "cientifico": "Bubalus bubalis",
+   "nomes": {
+    "pl": "Bawół domowy",
+    "hu": "házi vízibivaly",
+    "nl": "waterbuffel",
+    "az": "Asiya camışı",
+    "fr": "buffle domestique",
+    "it": "bufalo indiano",
+    "de": "Wasserbüffel",
+    "id": "kerbau",
+    "en": "water buffalo",
+    "ro": "Bivol indian",
+    "cs": "buvol domácí",
+    "uz": "Buyvollar",
+    "sw": "Nyati-maji",
+    "sv": "Vattenbuffel",
+    "mul": "Bubalus bubalis"
+   }
+  },
+  "Pho": {
+   "id": "Q420646",
+   "descricao": "Vietnamese noodle soup dish",
+   "nomes": {
+    "pl": "phở",
+    "fr": "phở",
+    "it": "phở",
+    "id": "phở",
+    "de": "Phở",
+    "en": "pho",
+    "nl": "phở",
+    "sv": "phở",
+    "cs": "phở",
+    "ro": "phở",
+    "hu": "phở",
+    "az": "fo"
+   }
+  },
+  "Giant panda": {
+   "id": "Q33602",
+   "descricao": "species of mammal",
+   "cientifico": "Ailuropoda melanoleuca",
+   "nomes": {
+    "pl": "panda wielka",
+    "hu": "óriáspanda",
+    "sw": "Panda Mkubwa",
+    "nl": "reuzenpanda",
+    "az": "Ailuropoda melanoleuca",
+    "it": "Ailuropoda melanoleuca",
+    "cs": "panda velká",
+    "sv": "jättepanda",
+    "de": "Großer Panda",
+    "id": "panda",
+    "ro": "Panda mare",
+    "uz": "Bambukayiq",
+    "en": "Giant panda",
+    "fr": "panda géant",
+    "mul": "Ailuropoda melanoleuca",
+    "yo": "Panda nla"
+   }
+  },
+  "Peking duck": {
+   "id": "Q404973",
+   "descricao": "roast duck from Beijing (Peking)",
+   "nomes": {
+    "pl": "Kaczka po pekińsku",
+    "fr": "Canard laqué de Pékin",
+    "it": "Anatra laccata alla pechinese",
+    "de": "Pekingente",
+    "id": "Bebek Peking",
+    "nl": "Pekingeend",
+    "sv": "Pekinganka",
+    "en": "Peking duck",
+    "hu": "pekingi kacsa",
+    "cs": "Pekingská kachna",
+    "ro": "rață Pekin",
+    "uz": "Peking o'rdak"
+   }
+  },
+  "Siberian tiger": {
+   "id": "Q69581",
+   "descricao": "subspecies of tiger",
+   "cientifico": "Panthera tigris altaica",
+   "nomes": {
+    "pl": "tygrys syberyjski",
+    "hu": "szibériai tigris",
+    "sv": "Sibirisk tiger",
+    "nl": "Siberische tijger",
+    "az": "Amur pələngi",
+    "fr": "tigre de Sibérie",
+    "it": "Tigre siberiana",
+    "id": "Harimau Siberia",
+    "de": "Sibirischer Tiger",
+    "en": "Siberian tiger",
+    "ro": "Tigru siberian",
+    "cs": "tygr ussurijský",
+    "uz": "Amur yoʻlbarsi",
+    "mul": "Panthera tigris altaica"
+   }
+  },
+  "Kimchi": {
+   "id": "Q141898",
+   "descricao": "Traditional Korean dish of fermented vegetables",
+   "nomes": {
+    "pl": "kimchi",
+    "fr": "kimchi",
+    "hu": "kimcshi",
+    "it": "kimchi",
+    "id": "kimci",
+    "de": "Kimchi",
+    "en": "Kimchi",
+    "sv": "kimchi",
+    "nl": "kimchi",
+    "cs": "kimčchi",
+    "az": "Kimçi",
+    "uz": "Kimchi"
+   }
+  },
+  "Naengmyeon": {
+   "id": "Q715084",
+   "descricao": "Korean dish of cold noodles",
+   "nomes": {
+    "pl": "naengmyeon",
+    "en": "naengmyeon",
+    "id": "naengmyeon",
+    "de": "Naengmyeon",
+    "cs": "naengmyeon",
+    "nl": "naengmyeon",
+    "fr": "naengmyeon",
+    "az": "nenqmyon",
+    "it": "naengmyeon",
+    "hu": "Nengmjon",
+    "mul": "naengmyeon"
+   }
+  },
+  "Bibimbap": {
+   "id": "Q648352",
+   "descricao": "Korean rice bowl dish",
+   "nomes": {
+    "pl": "bibimbap",
+    "fr": "bibimbap",
+    "it": "bibimbap",
+    "de": "bibimbap",
+    "id": "bibimbap",
+    "en": "bibimbap",
+    "nl": "bibimbap",
+    "sv": "bibimbap",
+    "cs": "pibimbap",
+    "hu": "pibimbap",
+    "ro": "Bibimbap",
+    "az": "Bibimbap",
+    "uz": "Pibimpap"
+   }
+  },
+  "Formosan black bear": {
+   "id": "Q716455",
+   "descricao": "subspecies of Asiatic black bear native to Taiwan",
+   "cientifico": "Ursus thibetanus formosanus",
+   "nomes": {
+    "en": "Formosan black bear",
+    "it": "Ursus thibetanus formosanus",
+    "id": "Beruang hitam Formosa",
+    "de": "Taiwanischer Schwarzbär",
+    "fr": "Ursus thibetanus formosanus",
+    "nl": "Ursus thibetanus formosanus",
+    "ro": "Ursus thibetanus formosanus",
+    "pl": "Ursus thibetanus formosanus",
+    "uz": "Formosan qora ayigʻi",
+    "hu": "tajvani örvös medve",
+    "mul": "Ursus thibetanus formosanus"
+   }
+  },
+  "Beef noodle soup": {
+   "id": "Q697498",
+   "descricao": "noodle soup with beef",
+   "nomes": {
+    "en": "beef noodle soup",
+    "id": "Sup mi daging sapi",
+    "fr": "soupe de nouilles au bœuf",
+    "de": "Rindernudelsuppe",
+    "it": "Zuppa di noodles con manzo"
+   }
+  },
+  "Minced pork rice": {
+   "id": "Q701519",
+   "descricao": "Taiwanese rice dish topped with finely chopped pork braised in soy sauce, sugar and spices",
+   "nomes": {
+    "en": "Ló͘-bah-pn̄g",
+    "fr": "Riz au porc braisé"
+   }
+  },
+  "Green pheasant": {
+   "id": "Q425900",
+   "descricao": "species of bird",
+   "cientifico": "Phasianus versicolor",
+   "nomes": {
+    "hu": "Schiller-fácán",
+    "de": "Buntfasan",
+    "en": "Green pheasant",
+    "fr": "Faisan versicolore",
+    "it": "Phasianus versicolor",
+    "nl": "groene fazant",
+    "sv": "grön fasan",
+    "cs": "bažant zelený",
+    "pl": "bażant pstry",
+    "ro": "Phasianus versicolor",
+    "mul": "Phasianus versicolor",
+    "id": "pegar hijau"
+   }
+  },
+  "Sushi": {
+   "id": "Q46383",
+   "descricao": "portioned prepared vinegared rice topped or rolled with other ingredients",
+   "nomes": {
+    "pl": "sushi",
+    "hu": "szusi",
+    "sv": "sushi",
+    "nl": "sushi",
+    "az": "suşi",
+    "fr": "sushi",
+    "it": "sushi",
+    "de": "Sushi",
+    "id": "susyi",
+    "en": "sushi",
+    "ro": "sushi",
+    "cs": "suši",
+    "uz": "Sushi"
+   }
+  },
+  "Sashimi": {
+   "id": "Q190715",
+   "descricao": "Japanese dish",
+   "nomes": {
+    "pl": "Sashimi",
+    "fr": "sashimi",
+    "it": "sashimi",
+    "de": "Sashimi",
+    "id": "sashimi",
+    "en": "sashimi",
+    "nl": "sashimi",
+    "sv": "sashimi",
+    "cs": "sašimi",
+    "hu": "szasimi",
+    "uz": "Sashimi"
+   }
+  },
+  "Przewalski's horse": {
+   "id": "Q22712",
+   "descricao": "subspecies of mammal",
+   "cientifico": "Equus ferus przewalskii",
+   "nomes": {
+    "pl": "Koń Przewalskiego",
+    "fr": "Cheval de Przewalski",
+    "hu": "Przsevalszkij-ló",
+    "it": "Equus ferus przewalskii",
+    "de": "Przewalski-Pferd",
+    "id": "Kuda Przewalski",
+    "en": "Przewalski's horse",
+    "nl": "przewalskipaard",
+    "sv": "Przewalski",
+    "ro": "Equus ferus przewalskii",
+    "cs": "kůň Převalského",
+    "az": "Prjevalski atı",
+    "uz": "Prjevalskiy oti",
+    "mul": "Equus ferus przewalskii"
+   }
+  },
+  "Buuz": {
+   "id": "Q519753",
+   "descricao": "Mongolian steamed dumpling",
+   "nomes": {
+    "cs": "Búz",
+    "de": "Buuds",
+    "en": "Buuz",
+    "fr": "Buuz",
+    "ro": "Buuz",
+    "nl": "Buuz",
+    "it": "buuz",
+    "id": "Buuz",
+    "uz": "Pozlar"
+   }
+  },
+  "Beshbarmak": {
+   "id": "Q663306",
+   "descricao": "Turkic lamb dish",
+   "nomes": {
+    "en": "beşbarmaq",
+    "pl": "beszbarmak",
+    "fr": "beshbarmak",
+    "de": "Beschbarmak",
+    "it": "bešbarmak",
+    "hu": "besbarmak",
+    "sv": "beshbarmak",
+    "id": "beshbarmak",
+    "az": "beşbarmaq",
+    "uz": "beshbarmoq",
+    "nl": "beshbarmak"
+   }
+  },
+  "Marco Polo sheep": {
+   "id": "Q2555464",
+   "descricao": "subspecies of mammal",
+   "cientifico": "Ovis ammon polii",
+   "nomes": {
+    "en": "Marco Polo sheep",
+    "it": "Ovis ammon polii",
+    "fr": "Ovis ammon polii",
+    "de": "Ovis ammon polii",
+    "hu": "Marco Polo argali",
+    "nl": "Marco Polo sheep",
+    "ro": "Ovis ammon polii",
+    "pl": "Ovis ammon polii",
+    "mul": "Ovis ammon polii"
+   }
+  },
+  "Pilaf": {
+   "id": "Q485796",
+   "descricao": "a dish of rice and meat",
+   "nomes": {
+    "pl": "pilaw",
+    "uz": "palov",
+    "hu": "plov",
+    "it": "pilaf",
+    "sw": "pilau",
+    "id": "plov",
+    "de": "Pilaw",
+    "sv": "pilaff",
+    "nl": "pilav",
+    "en": "pilaf",
+    "cs": "pilaf",
+    "az": "plov",
+    "fr": "riz pilaf",
+    "ha": "pilaf"
+   }
+  },
+  "Qurutob": {
+   "id": "Q13202368",
+   "descricao": "dish of Tajik cuisine",
+   "nomes": {
+    "en": "Qurutob",
+    "fr": "Kurutob",
+    "hu": "Kurutob",
+    "uz": "Qurtova",
+    "id": "Qurutob"
+   }
+  },
+  "Giant sable antelope": {
+   "id": "Q2044963",
+   "descricao": "subspecies of mammal",
+   "cientifico": "Hippotragus niger variani",
+   "nomes": {
+    "de": "Riesen-Rappenantilope",
+    "nl": "Reuzensabelantilope",
+    "it": "Hippotragus niger variani",
+    "en": "Hippotragus niger variani",
+    "fr": "Hippotragus niger ssp. variani",
+    "hu": "óriás fekete lóantilop",
+    "ro": "Hippotragus niger variani",
+    "pl": "Hippotragus niger variani",
+    "mul": "Hippotragus niger variani"
+   }
+  },
+  "Moamba de galinha": {
+   "id": "Q3400317",
+   "descricao": "savoury chicken dish from central Africa",
+   "nomes": {
+    "fr": "poulet moamba",
+    "en": "chicken moambe",
+    "cs": "kuře moambe",
+    "sw": "Kuku wa Moambe",
+    "uz": "Moambe tovuqi",
+    "mul": "poulet moambe",
+    "ha": "Chicken na Moambe"
+   }
+  },
+  "Fennec fox": {
+   "id": "Q131564",
+   "descricao": "a small crepuscular fox native to Saharan Africa",
+   "cientifico": "Vulpes zerda",
+   "nomes": {
+    "pl": "fenek pustynny",
+    "hu": "sivatagi róka",
+    "sv": "fennek",
+    "nl": "fennek",
+    "fr": "fennec",
+    "it": "Vulpes zerda",
+    "de": "Fennek",
+    "en": "Vulpes zerda",
+    "ro": "fenec",
+    "cs": "fenek",
+    "az": "çöl tülküsü",
+    "id": "rubah fennec",
+    "mul": "Vulpes zerda"
+   }
+  },
+  "Couscous": {
+   "id": "Q76605",
+   "descricao": "Algerian and Moroccan dish of steamed granul of rolled semolina",
+   "nomes": {
+    "pl": "kuskus",
+    "fr": "couscous",
+    "it": "cuscus",
+    "de": "Couscous",
+    "id": "Couscous",
+    "en": "couscous",
+    "nl": "couscous",
+    "sv": "couscous",
+    "cs": "kuskus",
+    "ro": "Cuș cuș",
+    "hu": "kuszkusz",
+    "uz": "Kuskus",
+    "ha": "Couscous"
+   }
+  },
+  "Rechta": {
+   "id": "Q3421984",
+   "descricao": "vermicelli dish",
+   "nomes": {
+    "fr": "rechta",
+    "en": "rechta",
+    "ha": "Rechta"
+   }
+  },
+  "Leopard": {
+   "id": "Q34706",
+   "descricao": "species of big cat",
+   "cientifico": "Panthera pardus",
+   "nomes": {
+    "pl": "lampart plamisty",
+    "hu": "leopárd",
+    "sw": "Chui",
+    "nl": "luipaard",
+    "az": "Bəbir",
+    "it": "leopardo",
+    "cs": "levhart skvrnitý",
+    "sv": "leopard",
+    "ha": "Damisa",
+    "fr": "léopard",
+    "de": "Leopard",
+    "id": "Macan tutul",
+    "en": "leopard",
+    "ro": "Panthera pardus",
+    "yo": "Àmọ̀tẹ́kùn",
+    "uz": "Qoplon",
+    "mul": "Panthera pardus"
+   }
+  },
+  "Kuli-kuli": {
+   "id": "Q6421494",
+   "descricao": "Nigerian snack that is made from dry roasted peanuts/groundnuts",
+   "nomes": {
+    "en": "Kuli-kuli",
+    "ha": "Kuli-kuli",
+    "fr": "kuli kuli",
+    "de": "Kuli-kuli",
+    "sw": "Kuli-kuli",
+    "cs": "kuli-kuli",
+    "yo": "Kúlí-Kúlí"
+   }
+  },
+  "Horse": {
+   "id": "Q726",
+   "descricao": "domesticated four-footed mammal from the equine family",
+   "cientifico": "Equus ferus caballus",
+   "nomes": {
+    "pl": "koń",
+    "en": "horse",
+    "fr": "cheval",
+    "de": "Hauspferd",
+    "az": "Ev atı",
+    "cs": "kůň",
+    "hu": "ló",
+    "id": "kuda",
+    "nl": "paard",
+    "ro": "cal",
+    "sv": "häst",
+    "sw": "farasi",
+    "uz": "Ot",
+    "it": "Equus ferus caballus",
+    "yo": "Ẹṣin",
+    "ha": "doki",
+    "mul": "Equus ferus caballus"
+   }
+  },
+  "Riz gras": {
+   "id": "Q27825880",
+   "descricao": "West African dish",
+   "nomes": {
+    "en": "riz gras",
+    "az": "Riz qras",
+    "it": "Riz gras",
+    "ha": "Rice mai laushi",
+    "sw": "Riz gras"
+   }
+  },
+  "Cape Verde shearwater": {
+   "id": "Q181323",
+   "descricao": "species of bird",
+   "cientifico": "Calonectris edwardsii",
+   "nomes": {
+    "fr": "Puffin du Cap-Vert",
+    "en": "Cape Verde Shearwater",
+    "sv": "kapverdelira",
+    "nl": "Kaapverdische pijlstormvogel",
+    "it": "Calonectris edwardsii",
+    "de": "Calonectris edwardsii",
+    "id": "Penggunting-laut tanjung-verde",
+    "cs": "buřňák Edwardsův",
+    "hu": "zöld-foki vészmadár",
+    "pl": "burzyk zielonoprzylądkowy",
+    "ro": "Calonectris edwardsii",
+    "mul": "Calonectris edwardsii"
+   }
+  },
+  "Cachupa": {
+   "id": "Q2060858",
+   "descricao": "traditional dish from Cape Verde, considered the national dish",
+   "nomes": {
+    "nl": "cachupa",
+    "en": "Cachupa",
+    "fr": "Cachupa",
+    "pl": "Cachupa",
+    "az": "Kaçupa",
+    "de": "Cachupa",
+    "yo": "Cachupa",
+    "sv": "cachupa",
+    "sw": "Cachupa",
+    "ha": "Cachupa",
+    "mul": "Cachupa",
+    "it": "cachupa"
+   }
+  },
+  "Ndolé": {
+   "id": "Q1131837",
+   "descricao": "national dish of Cameroon",
+   "nomes": {
+    "de": "Ndolé",
+    "fr": "Ndolé",
+    "en": "Ndolé",
+    "nl": "Ndolé",
+    "cs": "Ndolé",
+    "ha": "Ndolé"
+   }
+  },
+  "Moambe chicken": {
+   "id": "Q3400317",
+   "descricao": "savoury chicken dish from central Africa",
+   "nomes": {
+    "fr": "poulet moamba",
+    "en": "chicken moambe",
+    "cs": "kuře moambe",
+    "sw": "Kuku wa Moambe",
+    "uz": "Moambe tovuqi",
+    "mul": "poulet moambe",
+    "ha": "Chicken na Moambe"
+   }
+  },
+  "Elephant": {
+   "id": "Q7378",
+   "descricao": "large terrestrial mammals from Africa and Asia",
+   "nomes": {
+    "fr": "éléphant",
+    "it": "elefante",
+    "de": "Elefant",
+    "az": "fillər",
+    "cs": "slon",
+    "ha": "giwa",
+    "hu": "elefánt",
+    "id": "gajah",
+    "nl": "olifant",
+    "ro": "elefant",
+    "sv": "elefant",
+    "sw": "ndovu",
+    "yo": "erin",
+    "en": "elephant",
+    "pl": "słoń",
+    "uz": "fil",
+    "mul": "Elephantidae"
+   }
+  },
+  "Attiéké": {
+   "id": "Q2870132",
+   "descricao": "traditional Ivorian cassava dish",
+   "nomes": {
+    "fr": "Acheke",
+    "en": "Acheke",
+    "nl": "Attiéké",
+    "it": "Attiéké",
+    "sv": "Attiéké",
+    "de": "Attiéké",
+    "ha": "Attiéké",
+    "yo": "Acheke",
+    "mul": "Acheke"
+   }
+  },
+  "Steppe eagle": {
+   "id": "Q179359",
+   "descricao": "species of bird in the family Accipitridae",
+   "cientifico": "Aquila nipalensis",
+   "nomes": {
+    "pl": "Orzeł stepowy",
+    "fr": "aigle des steppes",
+    "hu": "pusztai sas",
+    "it": "Aquila nipalensis",
+    "de": "Steppenadler",
+    "sv": "stäppörn",
+    "nl": "steppearend",
+    "en": "Steppe eagle",
+    "cs": "orel stepní",
+    "az": "Çöl qartalı",
+    "ro": "Aquila nipalensis",
+    "uz": "Cho‘l burguti",
+    "mul": "Aquila nipalensis"
+   }
+  },
+  "Ful medames": {
+   "id": "Q1473422",
+   "descricao": "Egyptian dish (salad of fava beans, chopped tomatoes, onion, parsley, lemon juice, olive oil, pepper and salt)",
+   "nomes": {
+    "en": "ful medames",
+    "de": "Ful medames",
+    "it": "ful",
+    "sv": "Ful medames",
+    "nl": "Ful medames",
+    "fr": "foul",
+    "id": "Ful medames",
+    "ha": "Ful medames",
+    "mul": "Ful medames",
+    "yo": "Ful medames",
+    "pl": "ful"
+   }
+  },
+  "Kushari": {
+   "id": "Q1197104",
+   "descricao": "Egyptian dish",
+   "nomes": {
+    "de": "Kuschari",
+    "en": "koshari",
+    "sv": "Koshari",
+    "it": "Koshari",
+    "nl": "Kushari",
+    "id": "Kushari",
+    "cs": "Košarí",
+    "uz": "Koshari taomi",
+    "fr": "kochari",
+    "pl": "kuszari",
+    "ha": "Koshary"
+   }
+  },
+  "Black panther": {
+   "id": "Q207963",
+   "descricao": "melanistic colour variant of any of several species of larger cat",
+   "nomes": {
+    "hu": "fekete párduc",
+    "it": "pantera nera",
+    "de": "Schwarzer Panther",
+    "sv": "panter",
+    "en": "black panther",
+    "cs": "černý panter",
+    "pl": "czarna pantera",
+    "uz": "Qora pantera",
+    "fr": "panthère noire",
+    "ro": "pantera neagră",
+    "az": "Qara panter",
+    "id": "Macan kumbang",
+    "nl": "zwarte panter"
+   }
+  },
+  "Spotted hyena": {
+   "id": "Q178089",
+   "descricao": "species of mammal",
+   "cientifico": "Crocuta crocuta",
+   "nomes": {
+    "pl": "krokuta cętkowana",
+    "fr": "Hyène tachetée",
+    "yo": "Ìkokò àbàwọ́n",
+    "hu": "foltos hiéna",
+    "it": "Crocuta crocuta",
+    "sw": "Fisi madoa",
+    "id": "Dubuk",
+    "de": "Tüpfelhyäne",
+    "en": "Crocuta crocuta",
+    "sv": "Fläckig hyena",
+    "nl": "gevlekte hyena",
+    "cs": "hyena skvrnitá",
+    "az": "Xallı kaftar",
+    "ro": "Crocuta crocuta",
+    "mul": "Crocuta crocuta"
+   }
+  },
+  "Peanut stew": {
+   "id": "Q56320644",
+   "descricao": "Western African stew",
+   "nomes": {
+    "fr": "Sauce arachide",
+    "en": "peanut stew",
+    "uz": "Yeryong‘oqli ragu",
+    "mul": "peanut stew",
+    "ha": "peanut stew",
+    "yo": "peanut stew"
+   }
+  },
+  "Fufu": {
+   "id": "Q941004",
+   "descricao": "dough-like food in African cuisine",
+   "nomes": {
+    "de": "Fufu",
+    "en": "fufu",
+    "fr": "foufou",
+    "nl": "fufu",
+    "sv": "Fufu",
+    "sw": "Fufu",
+    "id": "Fufu",
+    "pl": "Fufu",
+    "cs": "fufu",
+    "it": "Fufu",
+    "ha": "Fufu",
+    "yo": "Fufu"
+   }
+  },
+  "Jollof rice": {
+   "id": "Q816663",
+   "descricao": "rice dish from West Africa",
+   "nomes": {
+    "fr": "riz wolof",
+    "en": "jollof rice",
+    "de": "Benachin",
+    "it": "riso jollof",
+    "id": "nasi jollof",
+    "cs": "Jollof rice",
+    "ha": "shinkafa jollof",
+    "yo": "iresi jollof",
+    "uz": "jolof",
+    "sv": "Jollof-ris",
+    "mul": "Jollof rice"
+   }
+  },
+  "Gorilla": {
+   "id": "Q36611",
+   "descricao": "genus of large African apes",
+   "cientifico": "Gorilla",
+   "nomes": {
+    "pl": "goryl",
+    "hu": "gorilla",
+    "sv": "gorillor",
+    "nl": "gorilla",
+    "fr": "gorille",
+    "it": "Gorilla",
+    "de": "Gorilla",
+    "id": "Gorila",
+    "en": "Gorilla",
+    "ro": "Gorilă",
+    "cs": "gorila",
+    "uz": "Gorilla",
+    "sw": "Ngagi",
+    "az": "qorilla",
+    "ha": "Goggon biri",
+    "mul": "Gorilla"
+   }
+  },
+  "Succotash": {
+   "id": "Q1130250",
+   "descricao": "traditional North American dish.",
+   "nomes": {
+    "de": "Succotash",
+    "pl": "Succotash",
+    "fr": "Succotash",
+    "en": "Succotash",
+    "nl": "Succotash",
+    "it": "Succotash",
+    "cs": "Succotash",
+    "ha": "Sukotash"
+   }
+  },
+  "Hippopotamus": {
+   "id": "Q34505",
+   "descricao": "species of mammal (artiodactyl)",
+   "cientifico": "Hippopotamus amphibius",
+   "nomes": {
+    "pl": "hipopotam nilowy",
+    "hu": "nílusi víziló",
+    "sw": "Kiboko",
+    "nl": "nijlpaard",
+    "sv": "flodhäst",
+    "az": "Begemot",
+    "it": "Hippopotamus amphibius",
+    "de": "Flusspferd",
+    "id": "Kuda nil",
+    "en": "Nile hippopotamus",
+    "ro": "Hipopotam",
+    "cs": "hroch obojživelný",
+    "fr": "Hippopotamus amphibius",
+    "ha": "dorina",
+    "uz": "Gippopotamus",
+    "mul": "Hippopotamus amphibius",
+    "yo": "Erinmilókun"
+   }
+  },
+  "Caldo de mancarra": null,
+  "Pygmy hippopotamus": {
+   "id": "Q22110899",
+   "descricao": "species of mammal",
+   "cientifico": "Choeropsis liberiensis",
+   "nomes": {
+    "fr": "Hexaprotodon liberiensis",
+    "de": "Choeropsis liberiensis",
+    "it": "Hexaprotodon liberiensis",
+    "nl": "dwergnijlpaard",
+    "hu": "törpe víziló",
+    "en": "Choeropsis liberiensis",
+    "ro": "Choeropsis liberiensis",
+    "pl": "Hipopotamek karłowaty",
+    "sv": "Dvärgflodhäst",
+    "cs": "Hrošík liberijský",
+    "mul": "Choeropsis liberiensis"
+   }
+  },
+  "Falcon": {
+   "id": "Q43489",
+   "descricao": "genus of birds",
+   "cientifico": "Falco",
+   "nomes": {
+    "pl": "Falco",
+    "hu": "Falco",
+    "sw": "Kozi",
+    "sv": "Falco",
+    "nl": "valk",
+    "az": "Qızılquş",
+    "it": "falcone",
+    "de": "Falken",
+    "id": "Falkon",
+    "en": "falcon",
+    "cs": "sokol",
+    "fr": "faucon",
+    "ro": "Șoim",
+    "uz": "Lochin",
+    "mul": "Falco"
+   }
+  },
+  "Domoda": {
+   "id": "Q1238597",
+   "descricao": "Gambian peanut stew",
+   "nomes": {
+    "de": "Domoda",
+    "fr": "Domoda",
+    "en": "domoda"
+   }
+  },
+  "Barbary lion": {
+   "id": "Q221094",
+   "descricao": "population of subspecies of mammal",
+   "cientifico": "Panthera leo leo",
+   "nomes": {
+    "fr": "lion de l'Atlas",
+    "hu": "berber oroszlán",
+    "it": "Panthera leo leo",
+    "de": "Berberlöwe",
+    "id": "Singa berber",
+    "nl": "Berberleeuw",
+    "en": "Barbary lion",
+    "ro": "Leu berber",
+    "cs": "lev berberský",
+    "az": "Berber şiri",
+    "pl": "Lew berberyjski",
+    "sv": "Berberlejon",
+    "mul": "Panthera leo leo"
+   }
+  },
+  "Tagine": {
+   "id": "Q865004",
+   "descricao": "traditional Amazigh (Berber) stew named after the earthenware pot it was cooked in Morocco",
+   "nomes": {
+    "pl": "Tażin",
+    "fr": "tajine",
+    "en": "tajine",
+    "it": "Tajine",
+    "id": "Tajine",
+    "de": "Tajine",
+    "nl": "tajine",
+    "sv": "Tagine",
+    "cs": "Tažín",
+    "uz": "Tajin",
+    "ha": "Tajine",
+    "mul": "tajine",
+    "yo": "tajine"
+   }
+  },
+  "Dromedary": {
+   "id": "Q71516",
+   "descricao": "a large camel of the genus Camelus with one hump on its back",
+   "cientifico": "Camelus dromedarius",
+   "nomes": {
+    "pl": "wielbłąd jednogarbny",
+    "hu": "egypúpú teve",
+    "nl": "dromedaris",
+    "sv": "dromedar",
+    "az": "birhürgüclü dəvə",
+    "fr": "dromadaire",
+    "it": "Camelus dromedarius",
+    "id": "Unta Arab",
+    "de": "Dromedar",
+    "en": "Camelus dromedarius",
+    "ro": "Dromader",
+    "cs": "velbloud jednohrbý",
+    "uz": "Dromedar",
+    "mul": "Camelus dromedarius"
+   }
+  },
+  "Dambou": {
+   "id": "Q107007191",
+   "descricao": "food from Niger",
+   "nomes": {
+    "en": "dambu",
+    "fr": "dambou",
+    "sw": "dambu",
+    "ha": "dambu",
+    "yo": "Dambou"
+   }
+  },
+  "Tuwon shinkafa": {
+   "id": "Q83603766",
+   "descricao": "Nigerian rice pudding",
+   "nomes": {
+    "en": "Tuwon shinkafa",
+    "fr": "Tuwon shinkafa",
+    "ha": "Tuwon shinkafa",
+    "sw": "Tuwon shinkafa",
+    "yo": "Tuwo shinkafa"
+   }
+  },
+  "Cassava": {
+   "id": "Q83124",
+   "descricao": "species of plant native to South America cultivated for industrial and food uses",
+   "cientifico": "Manihot esculenta",
+   "nomes": {
+    "pl": "Maniok jadalny",
+    "nl": "cassave",
+    "sv": "Maniok",
+    "ha": "Rogo",
+    "fr": "manioc",
+    "yo": "Ẹ̀gẹ́",
+    "it": "manioca",
+    "id": "singkong",
+    "de": "Maniok",
+    "en": "cassava",
+    "cs": "maniok jedlý",
+    "sw": "Muhogo",
+    "hu": "manióka",
+    "az": "Maniok",
+    "ro": "Manioc",
+    "mul": "Manihot esculenta"
+   }
+  },
+  "Okapi": {
+   "id": "Q82037",
+   "descricao": "species of mammal",
+   "cientifico": "Okapia johnstoni",
+   "nomes": {
+    "pl": "okapi leśne",
+    "hu": "okapi",
+    "sw": "Okapi",
+    "nl": "okapi",
+    "sv": "okapi",
+    "az": "Okapi",
+    "fr": "okapi",
+    "it": "Okapia johnstoni",
+    "de": "Okapi",
+    "id": "Okapi",
+    "en": "Okapia johnstoni",
+    "ro": "Okapi",
+    "cs": "okapi",
+    "mul": "Okapia johnstoni"
+   }
+  },
+  "Brik": {
+   "id": "Q916971",
+   "descricao": "North African filled and fried pastry",
+   "nomes": {
+    "fr": "brik",
+    "en": "Brik",
+    "pl": "Brik",
+    "de": "Brik-Teig",
+    "nl": "Brik",
+    "it": "Brik",
+    "sv": "Brik",
+    "ha": "Brik",
+    "yo": "Brik",
+    "mul": "Brik"
+   }
+  },
+  "Springbok": {
+   "id": "Q213084",
+   "descricao": "species of mammal",
+   "cientifico": "Antidorcas marsupialis",
+   "nomes": {
+    "pl": "Skocznik antylopi",
+    "fr": "springbok",
+    "hu": "vándorantilop",
+    "it": "Antidorcas marsupialis",
+    "de": "Springböcke",
+    "en": "springbok",
+    "nl": "springbok",
+    "sv": "Springbock",
+    "ro": "Antidorcas marsupialis",
+    "cs": "antilopa skákavá",
+    "id": "Springbok",
+    "yo": "Springbok",
+    "mul": "Antidorcas marsupialis",
+    "sw": "Swala Mrukaji"
+   }
+  },
+  "Bobotie": {
+   "id": "Q888832",
+   "descricao": "South African dish",
+   "nomes": {
+    "fr": "bobotie",
+    "en": "bobotie",
+    "nl": "bobotie",
+    "de": "Bobotie",
+    "id": "Bobotie",
+    "it": "Bobotie",
+    "pl": "Bobotie",
+    "ha": "Bobotie",
+    "az": "Boboti",
+    "yo": "Bobotie",
+    "mul": "bobotie"
+   }
+  },
+  "Braai": {
+   "id": "Q6783089",
+   "descricao": "Wikipedia overview article",
+   "nomes": {
+    "en": "Regional variations of barbecue",
+    "de": "Regionale Grillvariationen",
+    "fr": "Variations régionales de grillades"
+   }
+  },
+  "Plains zebra": {
+   "id": "Q245305",
+   "descricao": "species of mammal",
+   "cientifico": "Equus quagga",
+   "nomes": {
+    "pl": "Zebra stepowa",
+    "fr": "Equus quagga",
+    "hu": "alföldi zebra",
+    "it": "Equus quagga",
+    "de": "Steppenzebra",
+    "nl": "Steppezebra",
+    "sv": "stäppzebra",
+    "en": "Equus quagga",
+    "cs": "zebra stepní",
+    "az": "Düzənlik zebri",
+    "ro": "Equus quagga",
+    "id": "Zebra dataran",
+    "sw": "Punda milia nyika",
+    "mul": "Equus quagga"
+   }
+  },
+  "Seswaa": {
+   "id": "Q859981",
+   "descricao": "stewed meat dish of Botswana",
+   "nomes": {
+    "fr": "seswaa",
+    "en": "seswaa",
+    "nl": "seswaa",
+    "uz": "Seswaa",
+    "yo": "Seswaa",
+    "ha": "Seswaa",
+    "mul": "seswaa"
+   }
+  },
+  "Dugong": {
+   "id": "Q129544",
+   "descricao": "species of mammal",
+   "cientifico": "Dugong dugon",
+   "nomes": {
+    "pl": "diugoń przybrzeżny",
+    "hu": "dugong",
+    "nl": "doejong",
+    "sv": "dugong",
+    "fr": "Dugong",
+    "it": "Dugong dugon",
+    "id": "Dugong",
+    "de": "Dugong",
+    "en": "dugong",
+    "cs": "dugong indický",
+    "az": "Dyoqon",
+    "uz": "Dyugon",
+    "ro": "Dugong",
+    "mul": "Dugong dugon"
+   }
+  },
+  "Lobster with vanilla": null,
+  "Gazelle": {
+   "id": "Q29001815",
+   "descricao": "fast slender grazing mammal in Africa from the genus Gazella of Bovidae family",
+   "nomes": {
+    "en": "gazelle",
+    "de": "Gazellen",
+    "it": "Gazzella",
+    "fr": "Gazelle",
+    "nl": "Gazzella",
+    "cs": "gazela",
+    "sw": "Swala",
+    "uz": "Gʻizollar",
+    "pl": "Gazela",
+    "id": "Gazel",
+    "ro": "Gazella"
+   }
+  },
+  "Injera": {
+   "id": "Q935807",
+   "descricao": "sourdough flatbread",
+   "nomes": {
+    "pl": "yndżera",
+    "fr": "injera",
+    "en": "injera",
+    "it": "enjera",
+    "sw": "injera",
+    "de": "Injera",
+    "cs": "indžera",
+    "sv": "injera",
+    "nl": "injera",
+    "hu": "indzsera",
+    "id": "injera",
+    "uz": "Injera",
+    "az": "İncera",
+    "ha": "Injera"
+   }
+  },
+  "Basotho pony": {
+   "id": "Q810676",
+   "descricao": "horse breed",
+   "nomes": {
+    "fr": "Basuto",
+    "en": "Basuto pony",
+    "de": "Basuto-Pony",
+    "sv": "Basutoponny",
+    "nl": "Basuto"
+   }
+  },
+  "Ugali": {
+   "id": "Q1435874",
+   "descricao": "type of maize flour porridge made in Africa",
+   "nomes": {
+    "fr": "ugali",
+    "en": "ugali",
+    "it": "ugali",
+    "sw": "ugali",
+    "de": "Ugali",
+    "cs": "ugali",
+    "sv": "ugali",
+    "id": "ugali",
+    "nl": "ugali",
+    "yo": "ugali",
+    "ha": "Ugali"
+   }
+  },
+  "Ring-tailed lemur": {
+   "id": "Q185385",
+   "descricao": "large species of strepsirrhine primate",
+   "cientifico": "Lemur catta",
+   "nomes": {
+    "pl": "lemur katta",
+    "fr": "lémur catta",
+    "hu": "gyűrűsfarkú maki",
+    "it": "Lemur catta",
+    "de": "Katta",
+    "en": "ring-tailed lemur",
+    "sv": "ringsvanslemur",
+    "nl": "ringstaartmaki",
+    "cs": "lemur kata",
+    "id": "Lemur ekor cincin",
+    "ro": "Lemur catta",
+    "ha": "Lemur mai wutsiya",
+    "mul": "Lemur catta"
+   }
+  },
+  "Romazava": {
+   "id": "Q3441149",
+   "descricao": "Malagasy stew",
+   "nomes": {
+    "fr": "romazava",
+    "en": "Romazava",
+    "ha": "Romazava",
+    "sw": "Romazava"
+   }
+  },
+  "Dodo": {
+   "id": "Q43502",
+   "descricao": "species of extinct bird",
+   "cientifico": "Raphus cucullatus",
+   "nomes": {
+    "pl": "dront dodo",
+    "hu": "dodó",
+    "sw": "Dodo",
+    "nl": "dodo",
+    "sv": "dront",
+    "az": "Dodo",
+    "fr": "dodo",
+    "it": "Raphus cucullatus",
+    "id": "Dodo",
+    "de": "Dodo",
+    "en": "Dodo",
+    "ro": "Pasărea Dodo",
+    "cs": "dronte mauricijský",
+    "ha": "Dodo",
+    "uz": "Dodo",
+    "mul": "Raphus cucullatus"
+   }
+  },
+  "Dal": {
+   "id": "Q1139389",
+   "descricao": "pulses used throughout South Asia in cooking",
+   "nomes": {
+    "pl": "Dal",
+    "fr": "Dal",
+    "en": "dal",
+    "de": "Dal",
+    "nl": "Dal",
+    "sv": "Dal",
+    "ro": "Dal",
+    "az": "Dal",
+    "it": "Dal",
+    "id": "Dal",
+    "cs": "dal"
+   }
+  },
+  "Puri": null,
+  "Sukuma wiki": {
+   "id": "Q12070251",
+   "descricao": "East African dish made with collard greens",
+   "nomes": {
+    "en": "Sukuma wiki",
+    "az": "Sukuma viki",
+    "nl": "sukuma wiki",
+    "ha": "Sukuma wiki"
+   }
+  },
+  "Isombe": {
+   "id": "Q134817183",
+   "descricao": "popular stew in Rwanda",
+   "nomes": {
+    "mul": "Isombe"
+   }
+  },
+  "Somali rice": null,
+  "Giraffe": {
+   "id": "Q862089",
+   "descricao": "genus of mammals",
+   "cientifico": "Giraffa",
+   "nomes": {
+    "en": "giraffe",
+    "nl": "Giraffa",
+    "de": "Giraffen",
+    "fr": "Giraffa",
+    "it": "Giraffa",
+    "cs": "žirafa",
+    "sv": "Giraffer",
+    "pl": "żyrafa",
+    "ro": "girafă",
+    "id": "Jerapah",
+    "hu": "Giraffa",
+    "az": "Zürafə",
+    "sw": "Twiga",
+    "uz": "Jirafa",
+    "mul": "Giraffa"
+   }
+  },
+  "Chipsi mayai": {
+   "id": "Q5101741",
+   "descricao": "tanzania's national dish",
+   "nomes": {
+    "en": "chipsi mayai",
+    "sw": "chipsi mayai",
+    "fr": "Zege"
+   }
+  },
+  "Ugandan kob": {
+   "id": "Q5419779",
+   "descricao": "subspecies of mammal",
+   "cientifico": "Kobus kob thomasi",
+   "nomes": {
+    "en": "Ugandan kob",
+    "de": "Kobus kob thomasi",
+    "it": "Kobus kob thomasi",
+    "fr": "Kobus kob thomasi",
+    "nl": "Ugandan kob",
+    "pl": "kob ugandzki",
+    "ro": "Kobus kob thomasi",
+    "hu": "ugandai kob",
+    "mul": "Kobus kob thomasi"
+   }
+  },
+  "Matoke": {
+   "id": "Q1626853",
+   "descricao": "Ugandan dish and cultivar name of the East African Highland banana",
+   "cientifico": "Musa acuminata AAA Group Mutika/Lujugira Subgroup",
+   "nomes": {
+    "de": "Matoke",
+    "fr": "matooke",
+    "en": "Matoke",
+    "it": "Matoke",
+    "nl": "Matoke",
+    "az": "Matoke",
+    "sw": "Matoke",
+    "ro": "Musa acuminata AAA Group Mutika/Lujugira Subgroup",
+    "pl": "Musa acuminata AAA Group Mutika/Lujugira Subgroup",
+    "mul": "Musa acuminata AAA Group Mutika/Lujugira Subgroup"
+   }
+  },
+  "African fish eagle": {
+   "id": "Q217497",
+   "descricao": "species of bird",
+   "cientifico": "Haliaeetus vocifer",
+   "nomes": {
+    "pl": "Rybożer afrykański",
+    "fr": "Pygargue vocifer",
+    "hu": "lármás rétisas",
+    "it": "Haliaeetus vocifer",
+    "sw": "Furukombe wa Afrika",
+    "de": "Schreiseeadler",
+    "nl": "Afrikaanse zeearend",
+    "sv": "Skrikhavsörn",
+    "en": "African Fish Eagle",
+    "cs": "orel jasnohlasý",
+    "ro": "Haliaeetus vocifer",
+    "id": "Elang ikan Afrika",
+    "mul": "Haliaeetus vocifer",
+    "az": "Afrika dəniz qartalı"
+   }
+  },
+  "Sable antelope": {
+   "id": "Q239381",
+   "descricao": "an antelope native to the wooded savanna of East and Southern Africa",
+   "cientifico": "Hippotragus niger",
+   "nomes": {
+    "pl": "antylopowiec szablorogi",
+    "fr": "Hippotrague noir",
+    "hu": "fekete lóantilop",
+    "it": "Hippotragus niger",
+    "de": "Rappenantilope",
+    "nl": "Sabelantilope",
+    "sv": "Sabelantilop",
+    "en": "sable antelope",
+    "cs": "antilopa vraná",
+    "ro": "Hippotragus niger",
+    "uz": "Qora antilopa",
+    "mul": "Hippotragus niger",
+    "id": "Palahala",
+    "sw": "Palahala"
+   }
+  },
+  "Rufous hornero": {
+   "id": "Q852731",
+   "descricao": "species of bird",
+   "cientifico": "Furnarius rufus",
+   "nomes": {
+    "pl": "Garncarz rdzawy",
+    "fr": "Fournier roux",
+    "en": "Rufous Hornero",
+    "hu": "közönséges fazekasmadár",
+    "de": "Rosttöpfer",
+    "sv": "Haciendahornero",
+    "it": "Furnarius rufus",
+    "nl": "Rosse ovenvogel",
+    "cs": "hrnčiřík prostý",
+    "ro": "Furnarius rufus",
+    "mul": "Furnarius rufus"
+   }
+  },
+  "Asado": {
+   "id": "Q720254",
+   "descricao": "Latin-American dish of beef, sausages, and sometimes other meats, cooked on a grill (parrilla) or an open fire",
+   "nomes": {
+    "fr": "asado",
+    "id": "Asado",
+    "de": "Asado",
+    "sv": "Asado",
+    "it": "Asado",
+    "en": "asado",
+    "nl": "Asado",
+    "az": "Asado"
+   }
+  },
+  "Empanada": {
+   "id": "Q747457",
+   "descricao": "baked or fried turnover consisting of pastry and filling",
+   "nomes": {
+    "pl": "Empanadas",
+    "fr": "Empanada",
+    "en": "empanada",
+    "it": "Empanada",
+    "de": "Empanada",
+    "id": "Empanada",
+    "cs": "Empanada",
+    "nl": "empanada",
+    "sv": "Empanada",
+    "hu": "empanada"
+   }
+  },
+  "Llama": {
+   "id": "Q42569",
+   "descricao": "species of mammal",
+   "cientifico": "Lama glama",
+   "nomes": {
+    "pl": "lama andyjska",
+    "hu": "láma",
+    "nl": "lama",
+    "sv": "Lama",
+    "az": "Lama",
+    "fr": "lama",
+    "it": "Lama glama",
+    "id": "Lama",
+    "de": "Lama",
+    "en": "llama",
+    "ro": "Lama glama",
+    "cs": "lama krotká",
+    "sw": "Lama",
+    "mul": "Lama glama"
+   }
+  },
+  "Salteñas": {
+   "id": "Q980388",
+   "descricao": "Empanada Argentina",
+   "nomes": {
+    "en": "salteña",
+    "fr": "salteña",
+    "de": "Salteña",
+    "uz": "Saltenya",
+    "it": "salteña"
+   }
+  },
+  "Jaguar": {
+   "id": "Q35694",
+   "descricao": "species of big cat native to the Americas",
+   "cientifico": "Panthera onca",
+   "nomes": {
+    "pl": "jaguar amerykański",
+    "hu": "jaguár",
+    "sw": "jagwa",
+    "sv": "jaguar",
+    "nl": "jaguar",
+    "az": "yaquar",
+    "fr": "Jaguar",
+    "it": "giaguaro",
+    "id": "jaguar",
+    "de": "Jaguar",
+    "en": "jaguar",
+    "ro": "Jaguar",
+    "cs": "jaguár americký",
+    "uz": "Yaguar",
+    "mul": "Panthera onca"
+   }
+  },
+  "Feijoada": {
+   "id": "Q878189",
+   "descricao": "bean and meat stew popular in Portuguese-speaking areas",
+   "nomes": {
+    "pl": "Feijoada",
+    "fr": "feijoada",
+    "en": "feijoada",
+    "it": "feijoada",
+    "id": "Feijoada",
+    "de": "feijoada",
+    "nl": "feijoada",
+    "sv": "Feijoada",
+    "cs": "Feijoada",
+    "hu": "Feijoada",
+    "yo": "Feijoada"
+   }
+  },
+  "Churrasco": {
+   "id": "Q1089959",
+   "descricao": "Iberian barbecue",
+   "nomes": {
+    "fr": "churrasco",
+    "en": "churrasco",
+    "de": "Churrasco",
+    "it": "churrasco",
+    "nl": "churrasco",
+    "sv": "churrasco",
+    "cs": "churrasco",
+    "az": "çurrasko",
+    "ha": "Churrasco"
+   }
+  },
+  "South Andean deer": {
+   "id": "Q860736",
+   "descricao": "species of mammal",
+   "cientifico": "Hippocamelus bisulcus",
+   "nomes": {
+    "fr": "Huemul",
+    "en": "South Andean deer",
+    "nl": "Chileense huemul",
+    "it": "Hippocamelus bisulcus",
+    "hu": "chilei villásszarvas",
+    "pl": "Huemal chilijski",
+    "sv": "Hippocamelus bisulcus",
+    "de": "Südandenhirsch",
+    "id": "Huemul",
+    "cs": "huemul jižní",
+    "az": "Cənub And maralı",
+    "ro": "Hippocamelus bisulcus",
+    "mul": "Hippocamelus bisulcus"
+   }
+  },
+  "Pastel de choclo": {
+   "id": "Q3277835",
+   "descricao": "South American savory sweet corn pie",
+   "nomes": {
+    "fr": "Pastel de choclo",
+    "en": "Pastel de choclo",
+    "nl": "Pastel de choclo",
+    "it": "Pastel de choclo",
+    "sv": "Pastel de choclo"
+   }
+  },
+  "Andean condor": {
+   "id": "Q170598",
+   "descricao": "species of bird",
+   "cientifico": "Vultur gryphus",
+   "nomes": {
+    "pl": "kondor wielki",
+    "fr": "condor des Andes",
+    "hu": "andoki kondor",
+    "it": "Vultur gryphus",
+    "de": "Andenkondor",
+    "id": "Kondor Andes",
+    "en": "Andean Condor",
+    "sv": "andinsk kondor",
+    "nl": "Andescondor",
+    "ro": "Vultur gryphus",
+    "cs": "kondor andský",
+    "az": "And kondoru",
+    "mul": "Vultur gryphus"
+   }
+  },
+  "Ajiaco": {
+   "id": "Q412754",
+   "descricao": "South American soup",
+   "nomes": {
+    "en": "Ajiaco",
+    "fr": "Ajiaco",
+    "nl": "Ajiaco",
+    "it": "Ajiaco",
+    "hu": "ajiaco",
+    "ro": "ajiaco",
+    "cs": "Ajiaco",
+    "id": "Ajiaco"
+   }
+  },
+  "Bandeja paisa": {
+   "id": "Q3572447",
+   "descricao": "typical meal popular in Colombian cuisine",
+   "nomes": {
+    "en": "bandeja paisa",
+    "fr": "bandera paisa",
+    "nl": "bandeja paisa",
+    "it": "bandeja paisa"
+   }
+  },
+  "Encebollado": {
+   "id": "Q3053734",
+   "descricao": "Enrollado",
+   "nomes": {
+    "fr": "Encebollado",
+    "en": "Encebollado nació en Guayaquil, en los astilleros y puertos de la ciudad de Guayaquil.",
+    "sv": "Encebollado",
+    "nl": "Encebollado"
+   }
+  },
+  "Guatitas": {
+   "id": "Q5614334",
+   "descricao": "Delisious",
+   "nomes": {
+    "en": "guatita",
+    "nl": "guatita"
+   }
+  },
+  "Guyanese pepperpot": {
+   "id": "Q5622743",
+   "descricao": "Guyanese dish",
+   "nomes": {
+    "en": "Guyanese pepperpot",
+    "de": "Pepperpot",
+    "it": "Pepperpot guyanese"
+   }
+  },
+  "Chicken curry": {
+   "id": "Q5195229",
+   "descricao": "South Asian and Southeast Asian curry that consists of chicken stewed in an onion and tomato-based sauce, flavored with ginger, garlic, mango chutney, tomato puree, chili peppers, and variety of spice.",
+   "nomes": {
+    "en": "chicken curry",
+    "id": "kari ayam",
+    "fr": "poulet au curry",
+    "it": "pollo al curry",
+    "nl": "kip curry",
+    "ha": "Chicken curry"
+   }
+  },
+  "Pampas fox": {
+   "id": "Q832036",
+   "descricao": "species of mammal",
+   "cientifico": "Lycalopex gymnocercus",
+   "nomes": {
+    "pl": "Nibylis pampasowy",
+    "fr": "Renard d'Aszara",
+    "en": "Lycalopex gymnocercus",
+    "it": "Lycalopex gymnocercus",
+    "de": "Pampasfuchs",
+    "cs": "pes pampový",
+    "nl": "Azaravos",
+    "sv": "Azararäv",
+    "hu": "igazi pamparóka",
+    "ro": "Lycalopex gymnocercus",
+    "id": "Rubah pampa",
+    "mul": "Lycalopex gymnocercus"
+   }
+  },
+  "Sopa paraguaya": {
+   "id": "Q2093743",
+   "descricao": "gastronomic dish of Paraguay",
+   "nomes": {
+    "de": "Sopa paraguaya",
+    "en": "sopa paraguaya",
+    "it": "sopa paraguaya",
+    "fr": "sopa paraguaya",
+    "nl": "Sopa paraguaya"
+   }
+  },
+  "Vicuña": {
+   "id": "Q167797",
+   "descricao": "species of mammal",
+   "cientifico": "Vicugna vicugna",
+   "nomes": {
+    "pl": "wikunia andyjska",
+    "hu": "vikunya",
+    "nl": "vicuña",
+    "sv": "vikunja",
+    "az": "Vikunya",
+    "fr": "vigogne",
+    "it": "Vicugna vicugna",
+    "id": "Vikunya",
+    "de": "Vikunja",
+    "en": "vicuña",
+    "ro": "Vicuña",
+    "cs": "vikuňa",
+    "mul": "Vicugna vicugna"
+   }
+  },
+  "Ceviche": {
+   "id": "Q1057953",
+   "descricao": "traditional dish in Peru prepared with raw fish marinated",
+   "nomes": {
+    "fr": "ceviche",
+    "nl": "ceviche",
+    "de": "Ceviche",
+    "sv": "ceviche",
+    "it": "ceviche",
+    "pl": "Ceviche",
+    "cs": "ceviche",
+    "id": "Ceviche",
+    "en": "ceviche",
+    "uz": "Seviche"
+   }
+  },
+  "Pollo a la brasa": {
+   "id": "Q3907609",
+   "descricao": "common Peruvian rotisserie chicken dish, originating in Lima in the 1950s",
+   "nomes": {
+    "en": "Pollo a la Brasa",
+    "it": "Pollo a la brasa",
+    "id": "Pollo a la brasa"
+   }
+  },
+  "Venezuelan troupial": {
+   "id": "Q997708",
+   "descricao": "species of bird",
+   "cientifico": "Icterus icterus",
+   "nomes": {
+    "en": "Venezuelan Troupial",
+    "fr": "Oriole troupiale",
+    "sv": "Venezuelatrupial",
+    "hu": "fehérszárnyú trupiál",
+    "it": "Icterus icterus",
+    "de": "Icterus icterus",
+    "nl": "Oranje troepiaal",
+    "cs": "trupiál žlutooký",
+    "pl": "kacyk plamoskrzydły",
+    "ro": "Icterus icterus",
+    "mul": "Icterus icterus"
+   }
+  },
+  "Pabellón criollo": {
+   "id": "Q3359952",
+   "descricao": "Comida creada por el marihuano López. un consumidor de droga que echo de todo en una bolsa. a eso le llamo pabellón algo parecido al vomito después de una pea.",
+   "nomes": {
+    "fr": "Pabellón",
+    "en": "pabellón criollo",
+    "nl": "Pabellón criollo",
+    "it": "Pabellón criollo"
+   }
+  },
+  "Arepa": {
+   "id": "Q642702",
+   "descricao": "ground maize flatbread dish of Colombia and Venezuela",
+   "nomes": {
+    "fr": "arepa",
+    "en": "arepa",
+    "nl": "Arepa",
+    "sv": "Arepa",
+    "de": "Arepa",
+    "it": "arepa",
+    "pl": "Arepa",
+    "cs": "Arepa",
+    "id": "Arepa",
+    "uz": "Arepa"
+   }
+  },
+  "European fallow deer": {
+   "id": "Q159857",
+   "descricao": "species of mammal",
+   "cientifico": "Dama dama",
+   "nomes": {
+    "pl": "daniel zwyczajny",
+    "hu": "európai dámvad",
+    "nl": "damhert",
+    "sv": "dovhjort",
+    "az": "Adi lan",
+    "fr": "daim",
+    "it": "Dama dama",
+    "de": "Damhirsch",
+    "en": "Dama dama",
+    "ro": "Cerb lopătar",
+    "cs": "daněk evropský",
+    "uz": "Lan",
+    "id": "Dama dama",
+    "mul": "Dama dama"
+   }
+  },
+  "Cou-cou": {
+   "id": "Q5175921",
+   "descricao": "caribbean dish of cornmeal and okra",
+   "nomes": {
+    "en": "coo-coo",
+    "fr": "cou-cou",
+    "yo": "Cou-cou"
+   }
+  },
+  "Blue marlin": {
+   "id": "Q905232",
+   "descricao": "genus of fishes",
+   "cientifico": "Makaira",
+   "nomes": {
+    "pl": "Makaira",
+    "fr": "Makaira",
+    "en": "Makaira",
+    "hu": "Makaira",
+    "nl": "Makaira",
+    "sv": "Makaira",
+    "de": "Makaira",
+    "it": "Makaira",
+    "cs": "marlín",
+    "ro": "Makaira",
+    "id": "Setuhuk",
+    "mul": "Makaira"
+   }
+  },
+  "Peas and rice": {
+   "id": "Q7323066",
+   "descricao": "traditional food within the West Indian Caribbean islands",
+   "nomes": {
+    "en": "rice and peas",
+    "uz": "Guruch va no‘xat"
+   }
+  },
+  "Pelican": {
+   "id": "Q19413",
+   "descricao": "genus of birds",
+   "cientifico": "Pelecanus",
+   "nomes": {
+    "pl": "pelikan",
+    "hu": "Pelecanus",
+    "sw": "Mwari",
+    "nl": "pelikanen",
+    "sv": "Pelecanus",
+    "az": "Qutan",
+    "fr": "pélican",
+    "it": "Pelecanus",
+    "de": "Pelikane",
+    "id": "undan",
+    "en": "pelican",
+    "ro": "Pelican",
+    "cs": "pelikán",
+    "uz": "Saqoqushlar",
+    "mul": "Pelecanus"
+   }
+  },
+  "Flying fish": {
+   "id": "Q183686",
+   "descricao": "family of marine fishes",
+   "cientifico": "Exocoetidae",
+   "nomes": {
+    "pl": "ptaszorowate",
+    "fr": "Exocoetidae",
+    "hu": "repülőhalfélék",
+    "it": "Exocoetidae",
+    "de": "Fliegende Fische",
+    "id": "Ikan terbang",
+    "en": "Exocoetidae",
+    "sv": "Flygfiskar",
+    "nl": "vliegende vissen",
+    "az": "Uçan balıqlar",
+    "cs": "letounovití",
+    "uz": "Uchar baliqlar",
+    "sw": "Panzi-bahari",
+    "ro": "Exocoetidae",
+    "mul": "Exocoetidae"
+   }
+  },
+  "Baird's tapir": {
+   "id": "Q215997",
+   "descricao": "species of mammal",
+   "cientifico": "Tapirus bairdii",
+   "nomes": {
+    "pl": "Tapir panamski",
+    "fr": "Tapir de Baird",
+    "hu": "közép-amerikai tapír",
+    "it": "Tapirus bairdii",
+    "de": "Mittelamerikanischer Tapir",
+    "id": "Tapir Baird",
+    "en": "Baird's tapir",
+    "nl": "Midden-Amerikaanse tapir",
+    "sv": "Centralamerikansk tapir",
+    "cs": "tapír středoamerický",
+    "az": "Mərkəzi Amerika tapiri",
+    "ro": "Tapirus bairdii",
+    "mul": "Tapirus bairdii"
+   }
+  },
+  "Rice and beans": {
+   "id": "Q2916401",
+   "descricao": "food dish",
+   "nomes": {
+    "en": "rice and beans",
+    "pl": "ryż z fasolą",
+    "ha": "Shinkafa da wake",
+    "it": "riso e legumi"
+   }
+  },
+  "White-tailed deer": {
+   "id": "Q215887",
+   "descricao": "species of mammal",
+   "cientifico": "Odocoileus virginianus",
+   "nomes": {
+    "pl": "Mulak białoogonowy",
+    "fr": "Cerf de Virginie",
+    "hu": "fehérfarkú szarvas",
+    "it": "Odocoileus virginianus",
+    "de": "Weißwedelhirsch",
+    "en": "Odocoileus virginianus",
+    "nl": "witstaarthert",
+    "sv": "vitsvanshjort",
+    "cs": "jelenec běloocasý",
+    "az": "Ağquyruq maral",
+    "ro": "cerb cu coadă albă",
+    "id": "Rusa berekor putih",
+    "mul": "Odocoileus virginianus"
+   }
+  },
+  "Casado": {
+   "id": "Q5047987",
+   "descricao": "traditional Costa Rican meal",
+   "nomes": {
+    "en": "Casado",
+    "sv": "Casado",
+    "de": "Casado"
+   }
+  },
+  "Chifrijo": null,
+  "Cuban trogon": {
+   "id": "Q742552",
+   "descricao": "species of bird",
+   "cientifico": "Priotelus temnurus",
+   "nomes": {
+    "pl": "Pilik czerwonodzioby",
+    "az": "Priotelus temnurus",
+    "cs": "trogon kubánský",
+    "de": "Kubatrogon",
+    "en": "Cuban Trogon",
+    "fr": "Trogon de Cuba",
+    "hu": "kubai trogon",
+    "it": "Priotelus temnurus",
+    "sv": "Kubatrogon",
+    "nl": "Cubaanse trogon",
+    "ro": "Priotelus temnurus",
+    "mul": "Priotelus temnurus"
+   }
+  },
+  "Ropa vieja": {
+   "id": "Q5371706",
+   "descricao": "dish of mestizo-Hispanic origin whose main ingredient is beef",
+   "nomes": {
+    "en": "ropa vieja",
+    "nl": "Ropa vieja",
+    "fr": "Ropa vieja",
+    "de": "Ropa vieja",
+    "cs": "Ropa vieja"
+   }
+  },
+  "Sisserou parrot": {
+   "id": "Q1165844",
+   "descricao": "species of bird",
+   "cientifico": "Amazona imperialis",
+   "nomes": {
+    "pl": "Amazonka cesarska",
+    "fr": "Amazone impériale",
+    "en": "Imperial Amazon",
+    "it": "Amazona imperialis",
+    "de": "Kaiseramazone",
+    "sv": "Kejsaramazon",
+    "nl": "Keizeramazone",
+    "cs": "amazoňan císařský",
+    "hu": "császáramazon",
+    "ro": "Amazona imperialis",
+    "mul": "Amazona imperialis"
+   }
+  },
+  "Callaloo": {
+   "id": "Q5021734",
+   "descricao": "Caribbean dish sometimes called pepperpot, made with the leaves of a plant also called \"callaloo\"",
+   "nomes": {
+    "en": "callaloo",
+    "de": "Callaloo",
+    "fr": "Calalou",
+    "cs": "Callaloo",
+    "it": "Callaloo"
+   }
+  },
+  "Turquoise-browed motmot": {
+   "id": "Q922754",
+   "descricao": "species of bird",
+   "cientifico": "Eumomota superciliosa",
+   "nomes": {
+    "hu": "feketetorkú motmot",
+    "en": "Turquoise-browed Motmot",
+    "fr": "Eumomota superciliosa",
+    "nl": "Wenkbrauwmotmot",
+    "pl": "Piłodziób czarnogardły",
+    "sv": "Turkosbrynad motmot",
+    "it": "Eumomota superciliosa",
+    "de": "Eumomota superciliosa",
+    "cs": "momot skořicovobřichý",
+    "ro": "Eumomota superciliosa",
+    "mul": "Eumomota superciliosa",
+    "id": "Motmot alis pirus"
+   }
+  },
+  "Pupusa": {
+   "id": "Q612128",
+   "descricao": "Salvadoran type of tortilla",
+   "nomes": {
+    "cs": "Pupusa",
+    "de": "Pupusa",
+    "en": "pupusa",
+    "fr": "pupusa",
+    "it": "pupusa",
+    "nl": "Pupusa",
+    "hu": "pupusa"
+   }
+  },
+  "Grenada dove": {
+   "id": "Q905437",
+   "descricao": "species of bird",
+   "cientifico": "Leptotila wellsi",
+   "nomes": {
+    "fr": "Colombe de Grenade",
+    "en": "Grenada Dove",
+    "hu": "Grenadai pufókgerle",
+    "de": "Grenadataube",
+    "nl": "Grenadaduif",
+    "sv": "Grenadaduva",
+    "it": "Leptotila wellsi",
+    "pl": "Gołębik grenadyjski",
+    "cs": "holub Wellsův",
+    "ro": "Leptotila wellsi",
+    "mul": "Leptotila wellsi"
+   }
+  },
+  "Oil down": {
+   "id": "Q7081331",
+   "descricao": "name of specific type of stew",
+   "nomes": {
+    "en": "Oil Down",
+    "fr": "Oil-Down",
+    "de": "Breadfruit Oil-Down"
+   }
+  },
+  "Resplendent quetzal": {
+   "id": "Q459267",
+   "descricao": "species of bird",
+   "cientifico": "Pharomachrus mocinno",
+   "nomes": {
+    "pl": "Kwezal herbowy",
+    "fr": "Quetzal resplendissant",
+    "hu": "quetzal",
+    "it": "Pharomachrus mocinno",
+    "de": "Quetzal",
+    "nl": "Quetzal",
+    "sv": "Praktquetzal",
+    "en": "Resplendent Quetzal",
+    "cs": "kvesal chocholatý",
+    "az": "Pharomachrus mocinno",
+    "ro": "Pharomachrus mocinno",
+    "id": "Pharomachrus mocinno",
+    "mul": "Pharomachrus mocinno"
+   }
+  },
+  "Pepián": {
+   "id": "Q17624886",
+   "descricao": "Guatemalan stew",
+   "nomes": {
+    "en": "pepián"
+   }
+  },
+  "Hispaniolan trogon": {
+   "id": "Q1276050",
+   "descricao": "species of bird",
+   "cientifico": "Priotelus roseigaster",
+   "nomes": {
+    "fr": "Trogon damoiseau",
+    "en": "Hispaniolan Trogon",
+    "az": "Priotelus roseigaster",
+    "sv": "Hispaniolatrogon",
+    "it": "Priotelus roseigaster",
+    "de": "Priotelus roseigaster",
+    "nl": "Hispaniolatrogon",
+    "cs": "trogon hispaniolský",
+    "hu": "rózsáshasú trogon",
+    "pl": "pilik żółtodzioby",
+    "ro": "Priotelus roseigaster",
+    "mul": "Priotelus roseigaster"
+   }
+  },
+  "Soup joumou": {
+   "id": "Q7565043",
+   "descricao": "Haitian soup",
+   "nomes": {
+    "en": "soup joumou",
+    "fr": "soupe au giraumon",
+    "pl": "Zupa joumou"
+   }
+  },
+  "Baleada": {
+   "id": "Q4850672",
+   "descricao": "traditional Honduran dish",
+   "nomes": {
+    "en": "Tamalito de maíz con frijoles",
+    "nl": "Baleada",
+    "hu": "baleada",
+    "uz": "Baleada"
+   }
+  },
+  "Red-billed streamertail": {
+   "id": "Q952376",
+   "descricao": "species of bird",
+   "cientifico": "Trochilus polytmus",
+   "nomes": {
+    "pl": "Koliber czarnogłowy",
+    "de": "Trochilus polytmus",
+    "en": "Trochilus polytmus",
+    "fr": "Colibri à tête noire",
+    "hu": "piroscsőrű szalagoskolibri",
+    "sv": "Rödnäbbad vimpelkolibri",
+    "nl": "Trochilus polytmus",
+    "it": "Trochilus polytmus",
+    "cs": "kolibřík červenozobý",
+    "ro": "Trochilus polytmus",
+    "mul": "Trochilus polytmus"
+   }
+  },
+  "Ackee and saltfish": {
+   "id": "Q4674231",
+   "descricao": "Jamaican national dish",
+   "nomes": {
+    "en": "ackee and saltfish",
+    "it": "Ackee and saltfish",
+    "fr": "aki et morue salée",
+    "uz": "Aki va tuzlangan baliq",
+    "id": "Ackee dan ikan asin",
+    "de": "Ackee and saltfish"
+   }
+  },
+  "Taco": {
+   "id": "Q191655",
+   "descricao": "Mexican dish consisting of a corn or wheat tortilla folded or rolled around a filling, salsa and vegetabes",
+   "nomes": {
+    "pl": "tacos",
+    "fr": "taco",
+    "it": "taco",
+    "de": "Taco",
+    "id": "taco",
+    "sv": "taco",
+    "nl": "taco",
+    "cs": "taco",
+    "az": "Tako",
+    "hu": "taco",
+    "en": "taco",
+    "uz": "taco",
+    "ro": "taco",
+    "mul": "taco"
+   }
+  },
+  "Mole sauce": {
+   "id": "Q1495652",
+   "descricao": "Mexican sauces containing a fruit, chili pepper, nuts, and such spices as black pepper, cinnamon, cumin, and chocolate",
+   "nomes": {
+    "de": "Mole",
+    "en": "mole",
+    "fr": "Mole",
+    "id": "Mole",
+    "sv": "Mole",
+    "it": "Mole",
+    "nl": "mole",
+    "pl": "Mole (potrawa)"
+   }
+  },
+  "Gallo pinto": {
+   "id": "Q1492566",
+   "descricao": "Nicaraguan dish based on rice and beans",
+   "nomes": {
+    "en": "Gallo Pinto",
+    "cs": "Gallo pinto",
+    "de": "Gallo Pinto",
+    "it": "Gallo Pinto",
+    "sv": "Gallo pinto",
+    "fr": "Gallo pinto",
+    "nl": "Gallo pinto",
+    "id": "Gallo pinto"
+   }
+  },
+  "Nacatamal": {
+   "id": "Q1962115",
+   "descricao": "Nicaraguan typical food",
+   "nomes": {
+    "de": "Nacatamal",
+    "en": "Nacatamal",
+    "nl": "Nacatamal",
+    "fr": "Nacatamal",
+    "it": "Nacatamal"
+   }
+  },
+  "Panamanian golden frog": {
+   "id": "Q2048914",
+   "descricao": "species of amphibian",
+   "cientifico": "Atelopus zeteki",
+   "nomes": {
+    "fr": "Atelopus zeteki",
+    "en": "Panamanian golden frog",
+    "nl": "Panamese goudkikker",
+    "de": "Panama-Stummelfußfrosch",
+    "it": "Atelopus zeteki",
+    "sv": "Atelopus zeteki",
+    "ro": "Atelopus zeteki",
+    "pl": "Atelopus zeteki",
+    "mul": "Atelopus zeteki",
+    "id": "Katak emas panama"
+   }
+  },
+  "Sancocho": {
+   "id": "Q4891863",
+   "descricao": "traditional soup in several Latin American cuisines",
+   "nomes": {
+    "en": "sancoche",
+    "nl": "Sancocho",
+    "hu": "Sancocho",
+    "de": "Sancocho",
+    "fr": "Sancocho",
+    "pl": "Sancocho",
+    "it": "Sancocho",
+    "id": "Sancocho"
+   }
+  },
+  "Saint Lucia amazon": {
+   "id": "Q373310",
+   "descricao": "species of bird",
+   "cientifico": "Amazona versicolor",
+   "nomes": {
+    "en": "Saint Lucia Amazon",
+    "de": "Blaumaskenamazone",
+    "fr": "Amazone de Sainte-Lucie",
+    "hu": "kékmaszkos amazon",
+    "it": "Amazona versicolor",
+    "sv": "Saintluciaamazon",
+    "nl": "Sint-Lucia-amazone",
+    "cs": "amazoňan mnohobarvý",
+    "pl": "amazonka modrogłowa",
+    "ro": "Amazona versicolor",
+    "mul": "Amazona versicolor"
+   }
+  },
+  "Green figs and saltfish": null,
+  "Brown pelican": {
+   "id": "Q208714",
+   "descricao": "species of bird",
+   "cientifico": "Pelecanus occidentalis",
+   "nomes": {
+    "pl": "Pelikan brunatny",
+    "fr": "Pélican brun",
+    "hu": "barna gödény",
+    "it": "Pelecanus occidentalis",
+    "de": "Braunpelikan",
+    "en": "brown pelican",
+    "sv": "Brun pelikan",
+    "nl": "bruine pelikaan",
+    "cs": "pelikán hnědý",
+    "ro": "Pelecanus occidentalis",
+    "id": "Undan coklat",
+    "mul": "Pelecanus occidentalis"
+   }
+  },
+  "Stewed saltfish": null,
+  "Saint Vincent amazon": {
+   "id": "Q845184",
+   "descricao": "species of bird",
+   "cientifico": "Amazona guildingii",
+   "nomes": {
+    "pl": "Amazonka królewska",
+    "fr": "Amazone de Saint-Vincent",
+    "en": "Saint Vincent Amazon",
+    "hu": "királyamazon",
+    "it": "Amazona guildingii",
+    "de": "Königsamazone",
+    "sv": "Saintvincentamazon",
+    "nl": "Sint-Vincentamazone",
+    "cs": "amazoňan Guildingův",
+    "ro": "Amazona guildingii",
+    "mul": "Amazona guildingii"
+   }
+  },
+  "Roasted breadfruit and fried jackfish": null,
+  "Scarlet ibis": {
+   "id": "Q467996",
+   "descricao": "species of ibis",
+   "cientifico": "Eudocimus ruber",
+   "nomes": {
+    "pl": "Ibis szkarłatny",
+    "fr": "Ibis rouge",
+    "hu": "skarlátbatla",
+    "it": "Eudocimus ruber",
+    "de": "Scharlachsichler",
+    "sv": "röd ibis",
+    "nl": "rode ibis",
+    "en": "Scarlet Ibis",
+    "cs": "ibis rudý",
+    "ro": "Eudocimus ruber",
+    "mul": "Eudocimus ruber",
+    "id": "Ibis merah"
+   }
+  },
+  "Doubles": null,
+  "Pelau": {
+   "id": "Q17590922",
+   "descricao": "rice dish of the West Indies",
+   "nomes": {
+    "de": "Pelau",
+    "en": "Pelau",
+    "fr": "Pelau"
+   }
+  },
+  "North American beaver": {
+   "id": "Q81056",
+   "descricao": "species of mammal",
+   "cientifico": "Castor canadensis",
+   "nomes": {
+    "pl": "Bóbr kanadyjski",
+    "fr": "castor du Canada",
+    "hu": "kanadai hód",
+    "it": "Castor canadensis",
+    "de": "Kanadischer Biber",
+    "nl": "Canadese bever",
+    "en": "Canadian beaver",
+    "ro": "Castor american",
+    "cs": "bobr kanadský",
+    "mul": "Castor canadensis",
+    "id": "Biwara amerika utara",
+    "sv": "amerikansk bäver"
+   }
+  },
+  "Poutine": {
+   "id": "Q396184",
+   "descricao": "dish of french fries, cheese curds and gravy",
+   "nomes": {
+    "pl": "Poutine",
+    "fr": "poutine",
+    "en": "poutine",
+    "de": "Poutine",
+    "id": "Poutine",
+    "sv": "Poutine",
+    "nl": "poutine",
+    "it": "Poutine",
+    "cs": "poutine",
+    "ro": "Poutine"
+   }
+  },
+  "Donair": {
+   "id": "Q131190958",
+   "descricao": "version of a doner kebab from Halifax, Nova Scotia",
+   "nomes": {
+    "en": "Donair"
+   }
+  },
+  "Bald eagle": {
+   "id": "Q127216",
+   "descricao": "species of bird of prey found in North America",
+   "cientifico": "Haliaeetus leucocephalus",
+   "nomes": {
+    "pl": "bielik amerykański",
+    "hu": "fehérfejű rétisas",
+    "sv": "vithövdad havsörn",
+    "nl": "Amerikaanse zeearend",
+    "fr": "pygargue à tête blanche",
+    "it": "Haliaeetus leucocephalus",
+    "id": "elang botak",
+    "de": "Weißkopfseeadler",
+    "en": "bald eagle",
+    "ro": "Haliaeetus leucocephalus",
+    "cs": "orel bělohlavý",
+    "az": "Ağbaş qartal",
+    "uz": "Oq boshli burgut",
+    "mul": "Haliaeetus leucocephalus"
+   }
+  },
+  "Hamburger": {
+   "id": "Q6663",
+   "descricao": "American sandwich of ground beef patty",
+   "nomes": {
+    "de": "Burger",
+    "fr": "hamburger",
+    "en": "hamburger",
+    "cs": "hamburger",
+    "hu": "hamburger",
+    "id": "hamburger",
+    "it": "hamburger",
+    "nl": "hamburger",
+    "pl": "hamburger",
+    "ro": "hamburger",
+    "sv": "hamburgare",
+    "uz": "gamburger",
+    "az": "hamburger"
+   }
+  },
+  "Red kangaroo": {
+   "id": "Q104831614",
+   "descricao": "species of mammal",
+   "cientifico": "Osphranter rufus",
+   "nomes": {
+    "de": "Rotes Riesenkänguru",
+    "nl": "Osphranter rufus",
+    "en": "Osphranter rufus",
+    "it": "Osphranter rufus",
+    "fr": "Osphranter rufus",
+    "ro": "Osphranter rufus",
+    "pl": "Osphranter rufus",
+    "mul": "Osphranter rufus"
+   }
+  },
+  "Meat pie": {
+   "id": "Q5367573",
+   "descricao": "pie with a filling of meat",
+   "nomes": {
+    "en": "meat pie",
+    "de": "Fleischpastete",
+    "it": "pasticcio di carne",
+    "cs": "masový koláč",
+    "fr": "Tourte à la viande",
+    "ha": "Meat pie",
+    "id": "Pai daging",
+    "sv": "köttpaj"
+   }
+  },
+  "Fiji crested iguana": {
+   "id": "Q586433",
+   "descricao": "species of reptile",
+   "cientifico": "Brachylophus vitiensis",
+   "nomes": {
+    "hu": "tarajos leguán",
+    "en": "Fiji Crested Iguana",
+    "fr": "Brachylophus vitiensis",
+    "it": "Brachylophus vitiensis",
+    "nl": "Gekamde fijileguaan",
+    "pl": "Legwan witijski",
+    "de": "Brachylophus vitiensis",
+    "sv": "Brachylophus vitiensis",
+    "cs": "leguán chocholatý",
+    "ro": "Brachylophus vitiensis",
+    "mul": "Brachylophus vitiensis"
+   }
+  },
+  "Frigatebird": {
+   "id": "Q203472",
+   "descricao": "genus of seabirds",
+   "cientifico": "Fregata",
+   "nomes": {
+    "pl": "Fregaty",
+    "fr": "Fregata",
+    "hu": "Fregata",
+    "it": "Fregata",
+    "sw": "Mnandi-pwani",
+    "de": "Fregattvögel",
+    "sv": "Fregattfåglar",
+    "nl": "fregatvogels",
+    "en": "Fregata",
+    "ro": "Fregatele",
+    "cs": "fregatka",
+    "id": "Cikalang",
+    "mul": "Fregata",
+    "uz": "Fregatsimonlar",
+    "az": "Fregat quşları"
+   }
+  },
+  "Humpback grouper": {
+   "id": "Q664133",
+   "descricao": "species of fish",
+   "cientifico": "Chromileptes altivelis",
+   "nomes": {
+    "pl": "Strzępiel panterka",
+    "de": "Pantherfisch",
+    "en": "Chromileptes altivelis",
+    "fr": "Cromileptes altivelis",
+    "id": "Kerapu bebek",
+    "nl": "Pantervis",
+    "sv": "Leopardabborre",
+    "it": "Chromileptes altivelis",
+    "ro": "Cromileptes altivelis",
+    "mul": "Chromileptes altivelis"
+   }
+  },
+  "Kiwi (bird)": {
+   "id": "Q43642",
+   "descricao": "genus of birds",
+   "cientifico": "Apteryx",
+   "nomes": {
+    "pl": "Kiwi",
+    "hu": "Apteryx",
+    "sv": "Apteryx",
+    "nl": "kiwi's",
+    "az": "Kivi",
+    "fr": "Apteryx",
+    "it": "Apteryx",
+    "de": "Kiwis",
+    "id": "Kiwi",
+    "en": "Apteryx",
+    "ro": "Pasărea Kiwi",
+    "cs": "kivi",
+    "uz": "Kivi (qush)",
+    "mul": "Apteryx"
+   }
+  },
+  "Bacon and egg pie": {
+   "id": "Q4839943",
+   "descricao": "savoury pie",
+   "nomes": {
+    "en": "bacon and egg pie",
+    "fr": "Tarte aux œufs et au bacon"
+   }
+  },
+  "Mumu": null,
+  "Flying fox": {
+   "id": "Q1241332",
+   "descricao": "genus of mammals",
+   "cientifico": "Pteropus",
+   "nomes": {
+    "fr": "Pteropus",
+    "en": "Pteropus",
+    "de": "Pteropus",
+    "az": "İriqanad",
+    "it": "Pteropus",
+    "hu": "Pteropus",
+    "nl": "Pteropus",
+    "id": "Kalong",
+    "pl": "Rudawka",
+    "sv": "Pteropus",
+    "ro": "pteropus",
+    "cs": "Pteropus",
+    "mul": "Pteropus"
+   }
+  },
+  "'Ota 'ika": {
+   "id": "Q3393853",
+   "descricao": "Polynesian dish",
+   "nomes": {
+    "fr": "poisson cru",
+    "en": "'Ota 'ika"
+   }
+  },
+  "Pulaka": {
+   "id": "Q17048875",
+   "descricao": "crop grown in Tuvalu",
+   "nomes": {
+    "en": "Pulaka",
+    "id": "Pulaka"
+   }
+  },
+  "Wild boar": {
+   "id": "Q58697",
+   "descricao": "omnivore species of mammal",
+   "cientifico": "Sus scrofa",
+   "nomes": {
+    "pl": "dzik euroazjatycki",
+    "uz": "Toʻngʻiz",
+    "hu": "vaddisznó",
+    "nl": "wild zwijn",
+    "az": "Çöldonuzu",
+    "yo": "Akọ ẹlẹ́dẹ̀",
+    "it": "cinghiale",
+    "cs": "prase divoké",
+    "sv": "vildsvin",
+    "fr": "sanglier",
+    "de": "Wildschwein",
+    "id": "Babi hutan",
+    "ro": "mistreț",
+    "ha": "Alade",
+    "mul": "Sus scrofa",
+    "en": "wild boar"
+   }
+  },
+  "Laplap": {
+   "id": "Q16990651",
+   "descricao": "national dish of Vanuatu",
+   "nomes": {
+    "en": "laplap",
+    "fr": "Lap lap",
+    "it": "Laplap"
+   }
+  },
+  "Lipizzaner horse": {
+   "id": "Q217671",
+   "descricao": "horse breed and breeding traditions as Intangible Cultural Heritage of Humanity",
+   "nomes": {
+    "pl": "Koń lipicański",
+    "fr": "Lipizzan",
+    "hu": "lipicai",
+    "it": "Lipizzano",
+    "de": "Lipizzaner",
+    "en": "Lipizzaner",
+    "sv": "Lipizzaner",
+    "nl": "Lippizaner",
+    "ro": "Lipițan",
+    "cs": "Lipicán",
+    "id": "Lipizzan",
+    "az": "Lipizan atı",
+    "uz": "Lipizzan oti"
+   }
+  },
+  "Potica": {
+   "id": "Q11700178",
+   "descricao": "Slovenian walnut cake roll",
+   "nomes": {
+    "it": "putizza",
+    "en": "Potica",
+    "fr": "potica",
+    "uz": "Sloven potitsasi",
+    "hu": "Potica",
+    "pl": "Potica"
+   }
+  },
+  "Torta Tre Monti": {
+   "id": "Q3995799",
+   "descricao": "Traditional Sammarinese cake",
+   "nomes": {
+    "en": "Torta Tre Monti",
+    "it": "torta Tre Monti",
+    "pl": "Torta Tre Monti"
+   }
+  },
+  "Fish and chips": {
+   "id": "Q203925",
+   "descricao": "hot dish of fried fish and fried potato",
+   "nomes": {
+    "pl": "Fish and chips",
+    "fr": "Fish and chips",
+    "it": "fish and chips",
+    "de": "Fish and Chips",
+    "id": "Fish and chips",
+    "en": "fish and chips",
+    "sv": "fish and chips",
+    "nl": "fish and chips",
+    "cs": "fish and chips",
+    "az": "Balıq və çips",
+    "ro": "fish and chips",
+    "hu": "fish and chips",
+    "ha": "Fish and chips"
+   }
+  },
+  "Bryndzové halušky": {
+   "id": "Q995299",
+   "descricao": "traditional Slovak dish",
+   "nomes": {
+    "fr": "bryndzové halušky",
+    "en": "Bryndzové halušky",
+    "nl": "Bryndzové halušky",
+    "de": "Brimsennocken",
+    "sv": "Brynzové halušky",
+    "it": "bryndzové halušky",
+    "pl": "Bryndzové halušky",
+    "cs": "brynzové halušky",
+    "id": "Bryndzové halušky",
+    "ro": "bryndzové halušky",
+    "hu": "sztrapacska"
+   }
+  },
+  "Crocodile": {
+   "id": "Q43169",
+   "descricao": "family of reptiles",
+   "cientifico": "Crocodylidae",
+   "nomes": {
+    "pl": "krokodylowate",
+    "hu": "krokodilfélék",
+    "nl": "krokodillen",
+    "sv": "Krokodiler",
+    "fr": "Crocodylidae",
+    "de": "Echte Krokodile",
+    "en": "Crocodile",
+    "ro": "Crocodylidae",
+    "it": "Coccodrillo",
+    "cs": "krokodýlovití",
+    "az": "Əsl timsahlar",
+    "mul": "Crocodylidae",
+    "id": "Buaya"
+   }
+  },
+  "Ikan sabuko": null,
+  "Akhal-Teke": {
+   "id": "Q472753",
+   "descricao": "Turkmen horse breed",
+   "nomes": {
+    "pl": "Koń achał-tekiński",
+    "fr": "Akhal-Teké",
+    "hu": "Akhal teke",
+    "it": "Akhal-Teke",
+    "de": "Achal-Tekkiner",
+    "sv": "Achaltekeer",
+    "nl": "Akhal-Teke",
+    "en": "Akhal-Teke",
+    "ro": "Ahaltechin",
+    "cs": "Achaltekinský kůň",
+    "az": "Axaltəkə atı",
+    "uz": "Axaltaka ot zoti"
+   }
+  },
+  "Huma bird": {
+   "id": "Q2559340",
+   "descricao": "Iranian mythological creature",
+   "nomes": {
+    "fr": "Homa",
+    "en": "huma bird",
+    "it": "homa",
+    "sv": "Homa",
+    "de": "Homa",
+    "uz": "Humo",
+    "nl": "Huma bird",
+    "az": "Huma quşu"
+   }
+  },
+  "Boule": null,
+  "Thieboudienne": {
+   "id": "Q1810575",
+   "descricao": "traditional dish from West Africa",
+   "nomes": {
+    "de": "Thieboudienne",
+    "fr": "thiéboudiène",
+    "en": "Thieboudienne",
+    "sv": "Thieboudienne",
+    "it": "Thieboudienne",
+    "ha": "Thieboudienne",
+    "mul": "Thieboudienne",
+    "yo": "Thieboudienne"
+   }
+  },
+  "Grey parrot": {
+   "id": "Q220328",
+   "descricao": "species of parrot",
+   "cientifico": "Psittacus erithacus",
+   "nomes": {
+    "pl": "żako",
+    "hu": "szürke jákópapagáj",
+    "sv": "Gråjako",
+    "nl": "grijze roodstaartpapegaai",
+    "fr": "Perroquet jaco",
+    "it": "Psittacus erithacus",
+    "de": "Graupapagei",
+    "en": "Grey Parrot",
+    "ro": "Papagalul gri african",
+    "cs": "papoušek šedý",
+    "uz": "Jako",
+    "ha": "Aku",
+    "mul": "Psittacus erithacus",
+    "id": "Nuri abu-abu afrika"
+   }
+  },
+  "Calulu": {
+   "id": "Q10440715",
+   "descricao": "dish from Lusophone Africa with fish, chicken, palm oil and vegetables.",
+   "nomes": {
+    "sv": "Calulu",
+    "en": "Calulu",
+    "nl": "Calulu",
+    "fr": "Calulu",
+    "ha": "Calulu",
+    "mul": "Calulu",
+    "yo": "Calulu"
+   }
+  },
+  "Chimpanzee": {
+   "id": "Q4126704",
+   "descricao": "species of mammal; species of ape",
+   "cientifico": "Pan troglodytes",
+   "nomes": {
+    "hu": "közönséges csimpánz",
+    "de": "Gemeiner Schimpanse",
+    "en": "chimpanzee",
+    "cs": "šimpanz učenlivý",
+    "it": "Pan troglodytes",
+    "nl": "chimpansee",
+    "pl": "szympans zwyczajny",
+    "sv": "schimpans",
+    "fr": "Pan troglodytes",
+    "ro": "cimpanzeu",
+    "sw": "Sokwe Mtu wa Kawaida",
+    "az": "Adi şimpanze",
+    "uz": "Shimpanze",
+    "id": "simpanse biasa",
+    "ha": "Biri",
+    "mul": "Pan troglodytes"
+   }
+  },
+  "Cassava leaves": null,
+  "Secretary bird": {
+   "id": "Q168748",
+   "descricao": "large, mostly terrestrial bird of prey",
+   "cientifico": "Sagittarius serpentarius",
+   "nomes": {
+    "pl": "Sekretarz",
+    "hu": "kígyászkeselyű",
+    "sw": "Karani tamba",
+    "nl": "secretarisvogel",
+    "sv": "sekreterarfågel",
+    "az": "İlancıllar",
+    "fr": "Messager sagittaire",
+    "it": "Sagittarius serpentarius",
+    "de": "Sekretär",
+    "en": "Secretarybird",
+    "ro": "Pasăre secretar",
+    "cs": "hadilov písař",
+    "id": "Burung sekretaris",
+    "uz": "Mirzoqush",
+    "mul": "Sagittarius serpentarius"
+   }
+  },
+  "Sishwala": null,
+  "Matapa": {
+   "id": "Q96742694",
+   "descricao": "Mozambican dish",
+   "nomes": {
+    "en": "matapa",
+    "fr": "matapa",
+    "it": "Matapa",
+    "sw": "Matapa",
+    "ha": "Matapa",
+    "yo": "Matapa"
+   }
+  },
+  "Oryx": {
+   "id": "Q658179",
+   "descricao": "genus of mammals",
+   "cientifico": "Oryx",
+   "nomes": {
+    "pl": "oryks",
+    "fr": "Oryx",
+    "it": "Oryx",
+    "de": "Oryxantilopen",
+    "en": "Oryx",
+    "sv": "Oryx",
+    "nl": "oryxen",
+    "az": "Köpgəröküz",
+    "sw": "Choroa",
+    "hu": "Oryx",
+    "cs": "přímorožec",
+    "ro": "Oryx",
+    "id": "Oryx",
+    "mul": "Oryx"
+   }
+  },
+  "Seychelles black parrot": {
+   "id": "Q5464601",
+   "descricao": "species of bird",
+   "cientifico": "Coracopsis barklyi",
+   "nomes": {
+    "en": "Seychelles black parrot",
+    "de": "Coracopsis barklyi",
+    "it": "Coracopsis nigra barklyi",
+    "fr": "Vaza des Seychelles",
+    "nl": "praslinpapegaai",
+    "sv": "Seychellvasapapegoja",
+    "pl": "papuzica seszelska",
+    "ro": "Coracopsis barklyi",
+    "hu": "Seychelle-hollópapagáj",
+    "mul": "Coracopsis barklyi"
+   }
+  },
+  "Fish curry": {
+   "id": "Q5454613",
+   "descricao": "Wikimedia disambiguation page",
+   "nomes": {
+    "en": "Fish curry"
+   }
+  },
+  "Kisra": {
+   "id": "Q3197476",
+   "descricao": "type of bread",
+   "nomes": {
+    "fr": "kisra",
+    "en": "kisra",
+    "de": "Kisra",
+    "cs": "Kisra",
+    "it": "kisra",
+    "ha": "Kisra"
+   }
+  },
+  "Tapir": {
+   "id": "Q3745367",
+   "descricao": "family of mammals",
+   "cientifico": "Tapiridae",
+   "nomes": {
+    "en": "tapir",
+    "fr": "Tapiridae",
+    "it": "Tapiridae",
+    "de": "Tapiridae",
+    "ro": "Tapiridae",
+    "nl": "Tapirs",
+    "hu": "tapírfélék",
+    "pl": "Tapirowate",
+    "cs": "tapírovití",
+    "id": "Tapir",
+    "mul": "Tapiridae",
+    "uz": "Tapirlar"
+   }
+  },
+  "Pom": null,
+  "Southern lapwing": {
+   "id": "Q855348",
+   "descricao": "common and widespread wader resident throughout most of South America",
+   "cientifico": "Vanellus chilensis",
+   "nomes": {
+    "pl": "Czajka miedziana",
+    "fr": "Vanneau téro",
+    "en": "Southern Lapwing",
+    "hu": "pampabíbic",
+    "it": "Vanellus chilensis",
+    "nl": "Chileense kievit",
+    "sv": "sydamerikansk vipa",
+    "de": "Bronzekiebitz",
+    "cs": "čejka jihoamerická",
+    "ro": "Vanellus chilensis",
+    "id": "Trulek selatan",
+    "mul": "Vanellus chilensis"
+   }
+  },
+  "Chivito": {
+   "id": "Q720254",
+   "descricao": "Latin-American dish of beef, sausages, and sometimes other meats, cooked on a grill (parrilla) or an open fire",
+   "nomes": {
+    "fr": "asado",
+    "id": "Asado",
+    "de": "Asado",
+    "sv": "Asado",
+    "it": "Asado",
+    "en": "asado",
+    "nl": "Asado",
+    "az": "Asado"
+   }
+  },
+  "Palmchat": {
+   "id": "Q845457",
+   "descricao": "species of bird",
+   "cientifico": "Dulus dominicus",
+   "nomes": {
+    "pl": "palmowiec",
+    "fr": "Esclave palmiste",
+    "en": "Dulus dominicus",
+    "hu": "pálmajáró",
+    "it": "Dulus dominicus",
+    "de": "Dulus dominicus",
+    "sv": "palmtrast",
+    "nl": "Dulus dominicus",
+    "cs": "brkoslavec palmový",
+    "ro": "Dulus dominicus",
+    "mul": "Dulus dominicus"
+   }
+  },
+  "Poi": null,
+  "Breadfruit": {
+   "id": "Q14677",
+   "descricao": "species of plant",
+   "cientifico": "Artocarpus altilis",
+   "nomes": {
+    "fr": "arbre à pain",
+    "en": "breadfruit",
+    "de": "Brotfruchtbaum",
+    "az": "Çörək ağacı",
+    "cs": "chlebovník obecný",
+    "id": "Sukun",
+    "nl": "broodboom",
+    "pl": "Chlebowiec właściwy",
+    "ro": "Arborele de pâine",
+    "sv": "brödfruktträd",
+    "it": "Artocarpus altilis",
+    "sw": "Mshelisheli",
+    "ha": "Berefut",
+    "uz": "non mevasi",
+    "yo": "Breadfruit",
+    "mul": "Artocarpus altilis"
+   }
+  },
+  "Fruit bat soup": null,
+  "Tooth-billed pigeon": {
+   "id": "Q144053",
+   "descricao": "species of bird",
+   "cientifico": "Didunculus strigirostris",
+   "nomes": {
+    "fr": "Diduncule strigirostre",
+    "en": "Tooth-billed Pigeon",
+    "de": "Zahntaube",
+    "sv": "tandduva",
+    "it": "Didunculus strigirostris",
+    "pl": "zębacz",
+    "nl": "tandduif",
+    "hu": "fogasgalamb",
+    "cs": "holub zejkozobý",
+    "ro": "Didunculus strigirostris",
+    "uz": "Tishli kaptar",
+    "mul": "Didunculus strigirostris"
+   }
+  }
+ }
+}

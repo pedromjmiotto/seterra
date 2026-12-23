@@ -1286,3 +1286,15 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/build-lote3-memoria.mjs` e `build-nomes-vias.mjs`, `src/data/lote3Memoria.json` e `nomesVias.json`, `src/i18n/*.ts` (19), `src/extras/rodadas.test.ts`, `DATA_SOURCES.md`.
 - **Verificação:** uma rodada foi jogada no navegador em 360 px, em português, sem texto cortado. O teste dos quizzes históricos agora cobre este também, nos 19 idiomas. Todas as etapas do `npm run check` passaram (343 testes). A lista e as traduções vêm do meu conhecimento (exceção autorizada) e pedem revisão.
 - **Commit:** "Quiz de moedas antigas com 25 países".
+
+### Rodada 145 — Pratos e animais símbolo traduzidos
+- **O que mudou:**
+  - Os quizzes "Prato típico por país" e "Animal símbolo por país" mostravam as opções em português em todos os idiomas. Agora usam o nome no idioma do app.
+  - A ficha do país no modo de estudo usa os mesmos nomes.
+  - Uma pergunta não aparece se o nome traduzido entregar o país.
+  - Em inglês, o javali aparecia como "Pig". Agora é "Wild boar" ("Jabalí" em espanhol).
+- **Por quê:** o resto do jogo é traduzido, e quem joga em outro idioma não entendia as opções.
+- **O que ficou de fora:** onde a Wikidata não traz um nome comum, aparece o nome em inglês. São 377 nomes no total: francês, alemão e polonês têm uns 170 traduzidos, italiano 76, romeno 65, suaíli 44, hauçá 28, iorubá 22 e filipino 6. Parte dos que faltam são pratos com o mesmo nome em todo lugar, como "Sushi".
+- **Arquivos:** `scripts/dados/build-nomes-simbolos.mjs` (novo), `data/fontes/wikidata-simbolos.json` (novo), `src/data/nomesSimbolos.json` (novo), `src/extras/Extras.tsx`, `src/estudo/Estudo.tsx`, `src/extras/rodadas.test.ts`, `DATA_SOURCES.md`.
+- **Verificação:** uma rodada de cada quiz foi jogada no navegador em 360 px, em alemão, sem texto cortado. Um teste novo confere os dois nos 19 idiomas. Todas as etapas do `npm run check` passaram (345 testes). A ficha do país não foi aberta na tela.
+- **Commit:** "Pratos e animais símbolo traduzidos".
