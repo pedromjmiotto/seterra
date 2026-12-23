@@ -2198,3 +2198,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/extras/Extras.tsx`.
 - **Verificação:** medi 5 perguntas seguidas em cada quiz, antes e depois, e fotografei 7 mapas em tamanho de celular. Todas as etapas do `npm run check` passaram (421 testes).
 - **Commit:** "Próxima pergunta sem travar nos Mais quizzes".
+
+### Rodada 252 — Placar numa linha só e nota fora do mini-mapa
+- **O que mudou:** no celular, o placar do quiz de clicar fica numa linha só. No Mundo inteiro, com 199 países, ele quebrava em duas. Para caber, a palavra "Progresso:" some em telas de até 420 px, e fica só "3/199"; o leitor de tela continua lendo a palavra. A nota de disputa (como "Gibraltar, Ceuta e Melilha", na Espanha) não passa mais por cima do mini-mapa.
+- **Por quê:** os dois defeitos apareceram nas fotos em tamanho de celular.
+- **O que ficou de fora:** medi também a demora do toque num país: de 0,02 a 0,16 segundo num celular lento simulado, sem nada a corrigir. O mapa-múndi abre centrado no Pacífico por decisão antiga do projeto, para não cortar países; se deve mudar, é o usuário quem decide.
+- **Arquivos:** `src/game/ClickGame.tsx`, `src/game/ClickGame.css` e `src/game/JogoTela.css`.
+- **Verificação:** fotografei o Mundo e a Espanha em 360 px. Medi o placar com 199/199, 99 erros, mais de uma hora de jogo e as palavras mais longas de outros idiomas: cabe em todos. Todas as etapas do `npm run check` passaram (421 testes).
+- **Commit:** "Placar numa linha só e nota fora do mini-mapa".

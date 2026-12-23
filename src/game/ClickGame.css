@@ -4,6 +4,15 @@
   justify-content: center;
   padding: 6px 0;
   font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Celular estreito: com 199 países o placar quebrava em duas linhas. O leitor de tela continua lendo a palavra. */
+@media (max-width: 420px) {
+  .clicar-rotulo {
+    position: absolute;
+    clip-path: inset(50%);
+  }
 }
 
 .clicar-alvo {

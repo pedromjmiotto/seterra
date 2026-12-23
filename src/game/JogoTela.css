@@ -247,6 +247,11 @@
   font-size: var(--texto-s);
 }
 
+/* Não passa por cima do mini-mapa, que tem 96px. */
+.ajustada .disputa-mapa {
+  max-width: min(420px, calc(100% - 122px));
+}
+
 .disputa-mapa summary {
   padding: 10px 0;
   overflow: hidden;

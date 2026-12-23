@@ -150,7 +150,7 @@ export function ClickGame(props: ClickGameProps) {
     <section className="clicar">
       <div className="clicar-barra">
         <span>
-          {TEXTOS.progresso}: {feitos}/{total}
+          <span className="clicar-rotulo">{TEXTOS.progresso}: </span>{feitos}/{total}
         </span>
         <span>
           {TEXTOS.erros}: {estado.erros}
