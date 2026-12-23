@@ -10,7 +10,9 @@ import CLDR from './nomesPaisesCldr.json'
 countries.registerLocale(pt)
 countries.registerLocale(en)
 countries.registerLocale(es)
-for (const [locale, nomes] of Object.entries(CLDR)) countries.registerLocale({ locale, countries: nomes })
+// Em en e es, o arquivo traz só os países que o pacote chama pelo nome oficial ("Syrian Arab Republic").
+const PACOTE: Partial<Record<string, { countries: Record<string, string | string[]> }>> = { en, es }
+for (const [locale, nomes] of Object.entries(CLDR)) countries.registerLocale({ locale, countries: { ...PACOTE[locale]?.countries, ...nomes } })
 
 // Nome de um país no idioma atual. Sem tradução no pacote, cai no nome do dado.
 export function nomeDoPais(alpha2: string, nomePt: string, idioma: Idioma = IDIOMA): string {

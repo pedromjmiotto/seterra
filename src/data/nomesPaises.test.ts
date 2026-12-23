@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { IDIOMAS } from '../i18n/idiomas'
+import { aliasesDe } from './aliases'
 import { PAISES } from './paises'
 import { nomeDoPais, nomesCapitais } from './nomesPaises'
 import { carregarEstadosLonLat, nomeEstado } from './geo'
@@ -36,14 +37,25 @@ describe('nomes em cada idioma', () => {
     }
   })
 
+  it('em inglês e espanhol sai o nome comum, e o oficial ainda vale no modo digitar', () => {
+    for (const [idioma, id, comum, oficial] of [
+      ['en', 'SY', 'Syria', 'Syrian Arab Republic'], ['en', 'LA', 'Laos', "Lao People's Democratic Republic"], ['en', 'CN', 'China', "People's Republic of China"],
+      ['es', 'KR', 'Corea del Sur', 'República de Corea'], ['es', 'SY', 'Siria', 'República Árabe Siria'],
+    ] as const) {
+      expect(nomeDoPais(id, '', idioma)).toBe(comum)
+      expect(aliasesDe(idioma)[oficial], oficial).toBe(id)
+    }
+    for (const idioma of ['en', 'es'] as const) for (const p of PAISES) expect(nomeDoPais(p.alpha2, p.nome, idioma), p.alpha2).not.toMatch(/[,(]|Republic of (?!the Congo)|Federation|Popular/)
+  })
+
   it('o nome sai no idioma pedido, não em inglês', () => {
     expect(nomeDoPais('DE', 'Alemanha', 'fr')).toBe('Allemagne')
     expect(nomeDoPais('US', 'Estados Unidos', 'id')).toBe('Amerika Serikat')
     expect(nomeDoPais('PS', 'Palestina', 'it')).toBe('Palestina')
-    // Muitos nomes são iguais ao inglês (em filipino, 84%); se todos forem, o idioma não foi carregado.
+    // Muitos nomes são iguais ao inglês (em filipino, 91%); se todos forem, o idioma não foi carregado.
     for (const idioma of IDIOMAS.filter((i) => i !== 'pt' && i !== 'en')) {
       const iguais = PAISES.filter((p) => nomeDoPais(p.alpha2, '', idioma) === nomeDoPais(p.alpha2, '', 'en')).length
-      expect(iguais / PAISES.length, idioma).toBeLessThan(0.9)
+      expect(iguais / PAISES.length, idioma).toBeLessThan(0.95)
     }
   })
 

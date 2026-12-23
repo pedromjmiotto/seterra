@@ -1470,3 +1470,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/build-lote3.mjs`, `scripts/dados/build-nomes-vias.mjs`, `scripts/dados/nome-wikidata.mjs`, `data/fontes/wikidata-lote3/nomes-vias.json`, `src/data/lote3.json`, `src/data/nomesVias.json`, `src/extras/entrega.ts`, `src/extras/Extras.tsx` e testes.
 - **Verificação:** joguei cinco rodadas em português, em 360 px. Outros idiomas não foram vistos na tela. Todas as etapas do `npm run check` passaram (358 testes).
 - **Commit:** "Quiz de canais só com canais conhecidos, e o Canadá de volta".
+
+### Rodada 164 — Nomes comuns de países em inglês e espanhol
+- **O que mudou:** quem joga em inglês agora vê "Syria", "Laos", "Russia" e "Taiwan" no lugar de "Syrian Arab Republic", "Lao People's Democratic Republic", "Russian Federation" e "Taiwan, Province of China". Em espanhol, "Corea del Sur" e "Ciudad del Vaticano" no lugar de "República de Corea" e "Santa Sede". São 14 países em inglês e 12 em espanhol. No modo digitar valem o nome comum e o oficial.
+- **Por quê:** os nomes oficiais eram longos e confusos. Em inglês, digitar "Syria" ou "Laos" não estava entre as respostas aceitas.
+- **Também corrigido:** a Estátua da Liberdade sumia do quiz em italiano e holandês, porque "Statua" começa como "Stati Uniti". E o árabe da Síria, que nunca era perguntado, voltou.
+- **O que ficou de fora:** "United States of America" e "State of Palestine" continuam como estavam.
+- **Arquivos:** `scripts/dados/build-nomes-paises.mjs`, `src/data/nomesPaisesCldr.json`, `src/data/nomesAceitos.json`, `src/data/nomesPaises.ts`, `src/data/aliases.ts`, `src/extras/entrega.ts` e testes.
+- **Verificação:** joguei 12 rodadas do quiz de vizinhos em cada um dos dois idiomas e conferi os nomes. O modo digitar foi conferido por teste automático, não na tela. Todas as etapas do `npm run check` passaram (359 testes, um novo).
+- **Commit:** "Nomes comuns de países em inglês e espanhol".

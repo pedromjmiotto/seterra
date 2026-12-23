@@ -17,6 +17,8 @@ it('reconhece o nome do país e o gentílico', () => {
   expect(entrega('Statue of Liberty', ['United States of America'])).toBe(false)
   expect(entrega('Monte Branco', ['Montenegro'])).toBe(false)
   expect(entrega('Canal Rideau', ['Canadá'])).toBe(false)
+  expect(entrega('Statua della Libertà', ['Stati Uniti'])).toBe(false)
+  expect(entrega('dollaro statunitense', ['Stati Uniti'])).toBe(true)
   expect(entrega('Canal do Panamá', ['Panamá'])).toBe(true)
 })
 

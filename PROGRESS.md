@@ -590,3 +590,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Quizzes de vulcões só com os conhecidos (211, sendo 44 ativos).
 - Quiz de ilhas gregas refeito: 35 ilhas conhecidas, com nomes traduzidos e mapa mais perto.
 - Quiz de canais refeito: 44 canais conhecidos, e canais do Canadá voltaram a ser perguntados.
+- Inglês e espanhol usam o nome comum dos países ("Syria", "Corea del Sur"); o oficial ainda vale no modo digitar.

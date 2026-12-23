@@ -41,9 +41,10 @@ const ALIASES_PT: Record<string, string> = {
 
 export const ALIASES = ALIASES_PT
 
-// Apelidos no idioma do jogo (en e es: scripts/validacao/conferir-aliases-idiomas.mjs; os outros: scripts/dados/build-nomes-paises.mjs).
+// Apelidos no idioma do jogo (scripts/dados/build-nomes-paises.mjs; em en e es, também scripts/validacao/conferir-aliases-idiomas.mjs).
 function apelidosDe(idioma: Idioma): Record<string, string> {
-  return idioma === 'pt' ? ALIASES_PT : ({ ...NOMES_ACEITOS, ...OUTROS } as Partial<Record<Idioma, Record<string, string>>>)[idioma] ?? {}
+  type Apelidos = Partial<Record<Idioma, Record<string, string>>>
+  return idioma === 'pt' ? ALIASES_PT : { ...(NOMES_ACEITOS as Apelidos)[idioma], ...(OUTROS as Apelidos)[idioma] }
 }
 
 // Os apelidos do idioma e, junto, o nome em inglês ("Germany" para "Alemanha"), menos o que já é nome de outro país no idioma.

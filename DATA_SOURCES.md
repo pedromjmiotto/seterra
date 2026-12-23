@@ -452,3 +452,4 @@ data/fontes/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR de n
 - Desertos e principais cordilheiras usam a mesma medida de fama (`data/fontes/wikidata-fama.json`), desde 2026-12-22.
 
 - Fama dos vulcões: número de Wikipédias com artigo, da Wikidata (CC0), consultado em 2026-12-22 e salvo em `data/fontes/wikidata-fama.json`. Só vira pergunta o vulcão com 20 ou mais. Quando o número do Smithsonian tem vários itens (cratera, ilha), vale o maior.
+- **Nomes comuns de países em inglês e espanhol (2026-12-23):** o i18n-iso-countries (MIT) chama alguns países pelo nome oficial ("Syrian Arab Republic", "Santa Sede"). Em 14 países em inglês e 12 em espanhol, o app usa o nome do Unicode CLDR 48 (Unicode License v3), gravado em `src/data/nomesPaisesCldr.json` por `scripts/dados/build-nomes-paises.mjs`. Os nomes oficiais seguem aceitos no modo digitar (`src/data/nomesAceitos.json`).
