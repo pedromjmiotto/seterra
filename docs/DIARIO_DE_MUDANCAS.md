@@ -2150,3 +2150,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/GeoMap.tsx`, `src/components/GeoMap.css`, `src/components/mapaGeometria.ts` e `src/components/mapaGeometria.test.ts`.
 - **Verificação:** toques simulados ao lado de ilhas na Oceania e no mundo arrastado: Samoa, Nauru, Vanuatu, Ilhas Marshall e Timor-Leste responderam. No arraste do mundo, o quadro mais lento foi de 67 para 33 ms. Não testei num celular de verdade. Todas as etapas do `npm run check` passaram (419 testes).
 - **Commit:** "Toque em ilhota sem círculos invisíveis".
+
+### Rodada 246 — Seicheles e Equador abrem em bom tamanho
+- **O que mudou:** no quiz de regiões de Seicheles, as Ilhas Exteriores agora ficam num quadrinho sobre o mar, como as Canárias no mapa da Espanha. No Equador, Galápagos ganhou o mesmo quadrinho.
+- **Por quê:** uma ilha distante encolhia o mapa inteiro. Em Seicheles, as outras 25 regiões abriam até 17 vezes menores do que caberiam na tela; no Equador, quase 3 vezes.
+- **O que ficou de fora:** o quadro de Seicheles mostra só o atol maior, porque as Ilhas Exteriores se espalham por mais de mil quilômetros. Micronésia, Tonga, Guiné Equatorial e Granada têm um problema parecido, porém menor (cerca de 2 vezes).
+- **Arquivos:** `src/components/mapaGeometria.ts`, `src/components/mapaGeometria.test.ts` e `src/components/enquadrarPais.test.ts`.
+- **Verificação:** calculei o enquadramento de todos os países com três ou mais regiões. Vi Seicheles, Equador e Espanha em tamanho de celular. O teste confere que os quadros não cobrem terra. Todas as etapas do `npm run check` passaram (419 testes).
+- **Commit:** "Seicheles e Equador abrem em bom tamanho".

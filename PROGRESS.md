@@ -672,3 +672,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - O modo de jogo escolhido (Clicar, Digitar, Contrarrelógio) fica amarelo, como na pesquisa, e a frase que explicava a marca saiu.
 - No celular, os mapas abrem com todos os países do quiz na largura da tela (a Rússia, na Europa, só em parte), e arrastar move uma imagem pronta em vez de redesenhar.
 - O toque em ilhota é calculado na hora, sem os 1.497 círculos invisíveis do mapa-múndi, e vale também no mundo arrastado para o lado.
+- Nos quizzes de regiões, Galápagos (Equador) e as Ilhas Exteriores (Seicheles) ficam num quadro sobre o mar, e o resto do país abre em bom tamanho.

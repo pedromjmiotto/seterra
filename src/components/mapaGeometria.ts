@@ -119,11 +119,13 @@ function enquadrarEua(itens: Item[]): Enquadrado {
 
 // Ilhas longe do resto do país: sem o quadro, encolheriam o mapa inteiro no quiz das regiões.
 // Cada quadro fica num ponto de mar (longitude, latitude do mapa principal), perto do litoral e na direção
-// verdadeira da ilha: Canárias e Madeira a sudoeste, Açores a oeste. O teste confere que não cobre terra.
+// verdadeira da ilha: Canárias, Madeira e Ilhas Exteriores (Seicheles) a sudoeste, Açores e Galápagos a oeste. O teste confere que não cobre terra.
 const LUGAR_DAS_ILHAS: Record<string, [number, number]> = {
   'ES-R-Canary Is.': [-12, 34.5],
   'PRT-735': [-14.5, 39.5],
   'PRT-736': [-12.5, 35],
+  'ECU-1270': [-82.8, 0.1],
+  'SYC-5197': [55.35, -4.98],
 }
 
 // País no lugar; cada arquipélago num quadro sobre o mar, na mesma escala.
@@ -141,7 +143,9 @@ function enquadrarComQuadros(perto: Item[], longe: Item[], contorno: Item[]): En
     )
   const quadros: Quadro[] = longe.map((f) => {
     const p = geoNaturalEarth1().rotate([-geoCentroid(f)[0], 0]).scale(projecao.scale()).translate([0, 0])
-    const [[a, b], [c, d]] = geoPath(p).bounds(f)
+    // Arquipélago mais largo que o próprio país (Ilhas Exteriores): o quadro mostra só a ilha maior.
+    const inteiro = geoPath(p).bounds(f)
+    const [[a, b], [c, d]] = inteiro[1][0] - inteiro[0][0] > LARGURA ? geoPath(p).bounds(maiorParte(f)) : inteiro
     const [lx, ly] = projecao(LUGAR_DAS_ILHAS[f.id])!
     p.translate([lx - (a + c) / 2, ly - (b + d) / 2])
     const w = c - a + 2 * FOLGA_DO_QUADRO
@@ -159,7 +163,10 @@ function enquadrarComQuadros(perto: Item[], longe: Item[], contorno: Item[]): En
     const [tx, ty] = p.translate()
     p.translate([tx + dx, ty + dy])
   }
-  for (const q of quadros) q.caixa = [q.caixa[0] + dx, q.caixa[1] + dy, q.caixa[2], q.caixa[3]]
+  for (const q of quadros) {
+    const [x, y, w, h] = (q.caixa = [q.caixa[0] + dx, q.caixa[1] + dy, q.caixa[2], q.caixa[3]])
+    q.projecao.clipExtent([[x, y], [x + w, y + h]])
+  }
   return { projecao, quadros, vbW, vbH, periodo: 0, limites: [[0, 0], [vbW, vbH]] }
 }
 
