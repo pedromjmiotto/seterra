@@ -191,13 +191,27 @@
 }
 
 /* Modo estudo: mapa quadrado, para a tela continuar rolando. Mapa alto demais prendia o dedo e escondia a ficha.
-   No computador, o quadrado passava da tela: a altura para no que cabe embaixo do título e dos botões (240px). */
+   No computador, o quadrado passava da tela: a altura para no que cabe embaixo do título e dos botões, com a linha do zoom (300px).
+   Celular deitado: o mapa e a linha dos botões de zoom (60px) cabem juntos na tela. */
 .estudo-mapa .geomap.tela-cheia {
   height: auto;
   aspect-ratio: 1 / 1;
-  max-height: max(360px, calc(100vh - 240px));
+  max-height: min(max(360px, calc(100vh - 300px)), calc(100dvh - 60px));
 }
 
 .estudo-mapa .geomap.tela-cheia .geomap-svg {
   height: 100%;
+}
+
+/* Botões de zoom ao lado de "Minha posição", fora do mapa: no canto, cobriam Barbados, Granada e Trinidad. */
+.estudo-mapa .geomap-zoom {
+  top: calc(100% + 8px);
+  right: 0;
+  bottom: auto;
+  flex-direction: row;
+}
+
+.estudo-mapa + button {
+  max-width: calc(100% - 140px);
+  margin-top: 8px;
 }

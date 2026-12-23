@@ -2366,3 +2366,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/diario/Diario.tsx`, `src/diario/Diario.css`.
 - **Verificação:** fotos em 320x568 e 360x740 sem dia feito, com um dia passado feito e com o de hoje feito. A frase do resultado foi centralizada depois das fotos. Todas as etapas do `npm run check` passaram.
 - **Commit:** "Desafio diário: botão de começar cabe na tela, legenda só com dia feito".
+
+### Rodada 272 — Modo estudo: os botões de zoom não escondem mais países
+- **O que mudou:** no Modo estudo, os botões "+", "−" e "voltar" saíram de cima do mapa e ficam embaixo dele, ao lado de "Minha posição". Com o celular deitado, o mapa ficou um pouco mais baixo, para caber na tela junto com os botões.
+- **Por quê:** no Caribe, os botões cobriam Barbados, Granada e Trinidad e Tobago. No Sudeste Asiático, cobriam a ponta leste da Indonésia. O mapa não tinha folga para subir.
+- **O que ficou de fora:** nos quizzes os botões continuam sobre o mapa, porque lá ele ocupa a tela inteira.
+- **Arquivos:** `src/estudo/Estudo.css`.
+- **Verificação:** fotos do Caribe, Polinésia, Sudeste Asiático e Europa Setentrional em celular em pé, e de parte deles deitado e em tamanho de computador. Todas as etapas do `npm run check` passaram.
+- **Commit:** "Modo estudo: botões de zoom embaixo do mapa, sem cobrir países".

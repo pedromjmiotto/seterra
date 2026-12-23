@@ -696,3 +696,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Modo digitar: com o teclado do celular aberto, o mapa se ajusta e mostra o quiz inteiro.
 - Botão "+" do mapa: o primeiro toque aproxima os países do quiz, e não o meio da tela. Versão 0.104.0.
 - Desafio diário: a legenda "Dia feito" só aparece com algum dia feito, e o botão de começar cabe no celular pequeno.
+- Modo estudo: os botões de zoom ficam embaixo do mapa e não cobrem mais países pequenos do Caribe.
