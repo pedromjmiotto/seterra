@@ -53,3 +53,15 @@ it('moedas e idiomas não trazem o nome do país na resposta, e sobra quiz', () 
     }
   }
 })
+
+it('moeda de um país só aparece sem o gentílico, e nenhuma errada é do mesmo tipo da certa', () => {
+  definirIdioma('pt')
+  const nomeDe = new Map(PAISES.map((p) => [TEXTOS.extras.qualMoeda(nomeDoPais(p.alpha2, p.nome)), p.alpha2]))
+  const certas = new Map<string, string>()
+  for (let i = 0; i < 100; i++) for (const p of montar('moedas', new Map())) {
+    const certa = p.opcoes.find((o) => o.id === p.certo)!.rotulo
+    certas.set(nomeDe.get(p.texto)!, certa)
+    if (certa === 'Dólar') expect(p.opcoes.filter((o) => o.rotulo.startsWith('Dólar')), p.texto).toHaveLength(1)
+  }
+  expect([certas.get('MZ'), certas.get('JP'), certas.get('CL'), certas.get('PT')]).toEqual(['Metical', 'Iene', 'Peso', 'Euro'])
+})

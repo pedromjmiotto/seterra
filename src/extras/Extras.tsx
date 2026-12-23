@@ -23,6 +23,7 @@ import VULCOES from '../data/vulcoes.json'
 import QUIZ_PAISES from '../data/quizPaises.json'
 import INDEPENDENCIA from '../data/independencia.json'
 import FUSOS from '../data/fusosPaises.json'
+import MOEDAS_CURTAS from '../data/moedasCurtas.json'
 import RELIGIAO from '../data/religiaoMajoritaria.json'
 import IDIOMAS_PAISES from '../data/paisesIdiomas.json'
 import VIZINHOS_ALVO from '../data/vizinhosAlvo.json'
@@ -216,7 +217,9 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
     return embaralhar(itens).slice(0, RODADA).map((x) => ({ texto: T.qualLugar[tipo as keyof typeof T.qualLugar], opcoes: quatro(x, rivais(x)), certo: x.id, lugar: x.lugar }))
   }
   if (tipo === 'moedas' || tipo === 'idiomas') {
-    const porPais = codigosDe(tipo === 'moedas' ? 'currencies' : 'languages')
+    // "Metical moçambicano" entregava o país: a moeda de um país só aparece sem o gentílico ("Metical").
+    const curtas = MOEDAS_CURTAS as Record<string, { tipo: string; nomes: Record<string, string> }>
+    const porPais = tipo === 'idiomas' ? codigosDe('languages') : new Map([...codigosDe('currencies')].map(([a, o]) => [a, o.map((x) => ({ ...x, rotulo: curtas[x.id]?.nomes[IDIOMA] ?? x.rotulo }))]))
     // "Peso chileno" para o Chile não é pergunta: só entra moeda ou idioma que não traz o nome do país.
     // País com mais de uma moeda fica fora: a secundária viraria resposta (rand para Essuatíni).
     // Idioma que só uma fonte traz não entra como opção errada.
@@ -231,7 +234,7 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
       .slice(0, RODADA)
       .map(([a, certas]) => {
         const certa = embaralhar(semDica(a, certas))[0]
-        return { texto: tipo === 'moedas' ? T.qualMoeda(nome(a)) : T.qualIdioma(nome(a)), sobre: [a], opcoes: quatro(certa, tipo === 'moedas' ? todas : todas.filter((o) => !duvida.get(a)!.includes(o.id)), certas), certo: certa.id }
+        return { texto: tipo === 'moedas' ? T.qualMoeda(nome(a)) : T.qualIdioma(nome(a)), sobre: [a], opcoes: quatro(certa, todas.filter((o) => (tipo === 'moedas' ? curtas[o.id]?.tipo !== curtas[certa.id]?.tipo : !duvida.get(a)!.includes(o.id))), certas), certo: certa.id }
       })
   }
   // Dados de quizPaises.json (Wikidata CC0 e countries.json). Forma de governo, ano de criação, organizações e sem saída para o mar.

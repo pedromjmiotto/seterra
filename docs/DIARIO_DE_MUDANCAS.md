@@ -1350,3 +1350,13 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/build-religiao-majoritaria.mjs`, `src/data/religiaoMajoritaria.json`, `src/extras/religiao.test.ts`, `src/i18n/sw.ts`, `src/i18n/ha.ts`, `src/i18n/yo.ts`, `DATA_SOURCES.md`.
 - **Verificação:** só esses dois países saíram dos dados. Joguei 5 perguntas em suaíli no navegador, em 360 px; hauçá e iorubá não foram vistos na tela. As três frases são tradução minha e pedem revisão de um falante. Todas as etapas do `npm run check` passaram (348 testes).
 - **Commit:** "Religião com maioria folgada e pergunta do mar mais clara".
+
+### Rodada 151 — Quiz de moedas sem entregar o país
+- **O que mudou:** a resposta trazia o gentílico ("Moçambique: Metical moçambicano"), e dava para acertar sem saber. Agora a moeda de um país só aparece sem ele: "Metical", "Iene", "Peso", "Libra". Moeda de vários países continua com o nome inteiro: "Dólar americano", "Franco CFA de BEAC", "Dólar do Caribe Oriental".
+- **Mais países:** Brasil, Chile, China, México e muitos outros estavam fora porque o nome completo entregava a resposta. Em português, o quiz agora pergunta sobre 181 países.
+- **Opções erradas:** nenhuma é do mesmo tipo da certa. Quando a resposta é "Dólar", não aparece "Dólar australiano" ao lado.
+- **O que ficou de fora:** azeri, uzbeque, hauçá e iorubá continuam com o nome completo, porque nesses idiomas a palavra muda de forma sem o país.
+- **O que conferi e estava certo:** os membros de União Europeia, OTAN, OPEP, Mercosul, ASEAN, Liga Árabe, União Africana e Commonwealth. Os Emirados Árabes não estão na OPEP porque a fonte registra a saída em 1º de maio de 2026.
+- **Arquivos:** `scripts/dados/build-moedas-curtas.mjs` (novo), `src/data/moedasCurtas.json` (novo), `src/extras/Extras.tsx`, `src/extras/entrega.test.ts`, `DATA_SOURCES.md`.
+- **Verificação:** listei os nomes cortados nos 15 idiomas e as respostas de 300 rodadas em português, alemão, sueco e hauçá. Joguei uma rodada em português no navegador, em 360 px, sem texto cortado. Todas as etapas do `npm run check` passaram (350 testes).
+- **Commit:** "Quiz de moedas sem entregar o país".

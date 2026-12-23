@@ -577,3 +577,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Mares, montanhas, desertos, lagos, penínsulas, golfos e ilhas com nomes em mais 8 idiomas (Wikidata, pelo código da Natural Earth).
 - Quizzes de idiomas oficiais: contagem da Noruega corrigida, e países de contagem discutível fora da pergunta (a revisar).
 - Religião majoritária só com vantagem de 10 pontos ou mais; pergunta "sem saída para o mar" sem dupla negação em suaíli, hauçá e iorubá.
+- Quiz de moedas: nome da moeda sem o gentílico em 15 idiomas, e 181 países em português.
