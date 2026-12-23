@@ -32,7 +32,7 @@
   --cor-acento: #13305c;
   --cor-marca: #13305c;
   --cor-destaque: #f5b82e;
-  --cor-sucesso: #2f9e5b;
+  --cor-sucesso: #27824b;
   --cor-sobre-sucesso: #ffffff;
   --cor-certo: #166534;
   --cor-errado: #b91c1c;
@@ -437,7 +437,7 @@ button:hover {
 .versao {
   text-align: center;
   font-size: 0.75rem;
-  opacity: 0.6;
+  opacity: 0.7;
   margin-top: var(--espaco-4);
 }
 

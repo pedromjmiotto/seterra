@@ -1574,3 +1574,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/App.tsx`.
 - **Verificação:** fiz 12 buscas na tela, em português, nos tipos "Mapa" e "Capital → país". Todas as etapas do `npm run check` passaram (362 testes).
 - **Commit:** "Pesquisa acha capitais".
+
+### Rodada 177 — Textos mais legíveis no tema claro
+- **O que mudou:** o verde dos botões principais e da aba ativa ficou um pouco mais escuro. Os botões bloqueados e a linha com a versão do app ficaram menos apagados.
+- **Por quê:** o texto branco sobre o verde tinha contraste 3,4, e o mínimo recomendado para texto desse tamanho é 4,5. Os botões bloqueados tinham 3,6 e a versão, 4,1.
+- **O que ficou de fora:** não medi os textos dentro dos mapas, os modos daltônico e de contraste alto, a tela de estatísticas nem os outros idiomas.
+- **Arquivos:** `src/index.css`, `src/components/Bloqueado.css`.
+- **Verificação:** medi o contraste dos textos em cerca de 20 telas, nos temas claro e escuro, em 1280 × 720. Só as três coisas acima e a marca de "Dia feito", do mesmo verde, estavam abaixo do mínimo, e medi de novo as telas delas depois da mudança. Todas as etapas do `npm run check` passaram (362 testes).
+- **Commit:** "Textos mais legíveis no tema claro".
