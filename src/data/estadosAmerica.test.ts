@@ -1,6 +1,7 @@
 import NOMES from './estadosAmericaNomes.json'
 import { describe, expect, it } from 'vitest'
 import CAPITAIS from './capitaisEstados.json'
+import { CIDADES_POR_FIPS } from './cidadesEua'
 import paises from './estadosAmericaPaises.json'
 import { nomeEstadoAmerica } from './nomesEstadosAmerica'
 import { aliasesCidades, aliasesSemTipo, semRepetidos } from '../game/dominio'
@@ -8,7 +9,7 @@ import { juntarPequenas } from '../game/pequenas'
 import { iniciarDigitar, normalizar, tentar } from '../game/typeMode'
 import { IDIOMAS, porIdioma } from '../i18n/idiomas'
 
-type Arquivo = { estados: { id: string; nome: string; cidades: { nome: string; a?: string; pop: number }[] }[] }
+type Arquivo = { estados: { id: string; nome: string; cidades: { nome: string; a?: string; pop: number; lat: number; lon: number }[] }[] }
 const arquivos = import.meta.glob<Arquivo>('./estadosAmerica/*.json', { eager: true, import: 'default' })
 const dados = { paises: Object.fromEntries(Object.entries(paises).map(([a, nome]) => [a, { nome, estados: arquivos[`./estadosAmerica/${a}.json`].estados }])) }
 const estados = Object.values(dados.paises).flatMap((p) => p.estados)
@@ -24,6 +25,15 @@ describe('estados da América', () => {
         const jogo = iniciarDigitar(itens, aliasesCidades(itens))
         for (const i of itens) expect(tentar(jogo, i.nome).id, i.nome).toBe(i.id)
       }
+  })
+  it('duas cidades do mesmo quiz nunca ficam no mesmo ponto do mapa', () => {
+    const coladas: string[] = []
+    for (const { cidades } of [...estados, ...CIDADES_POR_FIPS.values()])
+      cidades.forEach((a, i) => {
+        for (const b of cidades.slice(0, i))
+          if (Math.hypot((a.lat - b.lat) * 111.2, (a.lon - b.lon) * 111.2 * Math.cos((a.lat * Math.PI) / 180)) < 0.5) coladas.push(`${b.nome} / ${a.nome}`)
+      })
+    expect(coladas).toEqual([])
   })
   it('cidade não tem símbolo solto no nome nem é distrito numerado de Zurique, Paris, Lyon ou Marselha', () => {
     const ruins = estados.flatMap((e) => e.cidades.map((c) => c.nome)).filter((n) => /[?#*;]|^[^\p{L}]*$|^Zürich \(|^(Paris|Lyon|Marseille) \d\d/u.test(n))

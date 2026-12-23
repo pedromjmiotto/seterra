@@ -26,7 +26,7 @@
     },
     {
       "posicao": 3,
-      "nome": "Augusta-Richmond County consolidated government (balance)",
+      "nome": "Augusta",
       "populacao": 201737,
       "lat": 33.365531,
       "lon": -82.073422,
@@ -35,7 +35,7 @@
     },
     {
       "posicao": 4,
-      "nome": "Macon-Bibb County",
+      "nome": "Macon",
       "populacao": 157056,
       "lat": 32.80899,
       "lon": -83.69406,
@@ -52,7 +52,7 @@
     },
     {
       "posicao": 6,
-      "nome": "Athens-Clarke County unified government (balance)",
+      "nome": "Athens",
       "populacao": 128691,
       "lat": 33.949597,
       "lon": -83.370088,

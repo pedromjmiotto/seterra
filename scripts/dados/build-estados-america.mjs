@@ -15,6 +15,8 @@ const latino = (s) => !/[^\p{Script=Latin}\p{Script=Common}\p{Script=Inherited}]
 const chaveNome = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/\bsaint\b/g, 'st').replace(/\bfort\b/g, 'ft').replace(/[^\p{L}\p{N}]/gu, '')
 // Registro que não é nome de cidade: "Sangau ?E?", "El # Emboque", "17".
 const lixo = (s) => /[?#*;]/.test(s) || !/\p{L}/u.test(s)
+// Dois pontos a menos de 500 m não se separam no clique: fica a cidade maior (as listas vêm da maior para a menor).
+const colada = (a, b) => Math.hypot((a.lat - b.lat) * 111.2, (a.lon - b.lon) * 111.2 * Math.cos((a.lat * Math.PI) / 180)) < 0.5
 const estados = JSON.parse(readFileSync(`${SRC}/ne_10m_admin_1_states_provinces.geojson`, 'utf8')).features
 // A fonte põe a Crimeia e Sevastopol na Rússia; no app ficam na Ucrânia, com a nota de disputa.
 for (const e of estados) if (['RUS-283', 'RUS-5482'].includes(e.properties.adm1_code)) e.properties.iso_a2 = 'UA'
@@ -83,10 +85,10 @@ for (const p of paises) {
     const cs = (semBairros.length >= 10 ? semBairros : dentro)
       // Nome repetido no estado, mesmo com grafia diferente: fica a maior (o nome é o id da cidade no quiz e na revisão).
       .filter((c, i, a) => c.nome && a.findIndex((x) => chaveNome(x.nome) === chaveNome(c.nome)) === i)
-      .slice(0, 50)
+      .reduce((a, c) => (a.length === 50 || a.some((x) => colada(x, c)) ? a : [...a, c]), [])
       // 'a': grafia ascii aceita no modo digitar quando difere do nome além do acento.
       .map((c) => ({ nome: c.nome, lat: c.lat, lon: c.lon, pop: c.pop, ...(c.alt && chaveNome(c.alt) !== chaveNome(c.nome) && { a: c.alt }) }))
-    for (const c of [...(extras.get(e.properties.adm1_code) ?? [])].sort((a, b) => b.pop - a.pop)) if (cs.length < 50 && !cs.some((x) => chaveNome(x.nome) === chaveNome(c.nome))) cs.push(c)
+    for (const c of [...(extras.get(e.properties.adm1_code) ?? [])].sort((a, b) => b.pop - a.pop)) if (cs.length < 50 && !cs.some((x) => chaveNome(x.nome) === chaveNome(c.nome) || colada(x, c))) cs.push(c)
     cs.sort((a, b) => b.pop - a.pop)
     const pr = e.properties
     nomes.set(pr.adm1_code, { pt: traduzido(pr.name_pt, pr.name), es: traduzido(pr.name_es, pr.name), en: traduzido(pr.name_en, pr.name) })

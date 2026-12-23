@@ -98,7 +98,7 @@
     },
     {
       "posicao": 12,
-      "nome": "Milford city (balance)",
+      "nome": "Milford",
       "populacao": 51004,
       "lat": 41.223644,
       "lon": -73.064556,
@@ -291,14 +291,6 @@
     },
     {
       "posicao": 36,
-      "nome": "Milford",
-      "populacao": 52759,
-      "lat": 41.22232,
-      "lon": -73.0565,
-      "ano": 2024
-    },
-    {
-      "posicao": 37,
       "nome": "Stratford",
       "populacao": 51384,
       "lat": 41.18454,
@@ -306,15 +298,7 @@
       "ano": 2024
     },
     {
-      "posicao": 38,
-      "nome": "City of Milford (balance)",
-      "populacao": 51271,
-      "lat": 41.22374,
-      "lon": -73.06164,
-      "ano": 2024
-    },
-    {
-      "posicao": 39,
+      "posicao": 37,
       "nome": "East Hartford",
       "populacao": 51252,
       "lat": 41.78232,
@@ -322,7 +306,7 @@
       "ano": 2024
     },
     {
-      "posicao": 40,
+      "posicao": 38,
       "nome": "Enfield",
       "populacao": 45212,
       "lat": 41.97621,
@@ -330,7 +314,7 @@
       "ano": 2024
     },
     {
-      "posicao": 41,
+      "posicao": 39,
       "nome": "Southington",
       "populacao": 43501,
       "lat": 41.59649,
@@ -338,7 +322,7 @@
       "ano": 2024
     },
     {
-      "posicao": 42,
+      "posicao": 40,
       "nome": "Trumbull",
       "populacao": 36018,
       "lat": 41.24287,
@@ -346,7 +330,7 @@
       "ano": 2024
     },
     {
-      "posicao": 43,
+      "posicao": 41,
       "nome": "West Torrington",
       "populacao": 36000,
       "lat": 41.81843,
@@ -354,7 +338,7 @@
       "ano": 2024
     },
     {
-      "posicao": 44,
+      "posicao": 42,
       "nome": "Glastonbury",
       "populacao": 31876,
       "lat": 41.71232,
@@ -362,7 +346,7 @@
       "ano": 2024
     },
     {
-      "posicao": 45,
+      "posicao": 43,
       "nome": "Manchester",
       "populacao": 30577,
       "lat": 41.77593,
@@ -370,7 +354,7 @@
       "ano": 2024
     },
     {
-      "posicao": 46,
+      "posicao": 44,
       "nome": "Newington",
       "populacao": 30562,
       "lat": 41.69788,
@@ -378,7 +362,7 @@
       "ano": 2024
     },
     {
-      "posicao": 47,
+      "posicao": 45,
       "nome": "Cheshire",
       "populacao": 29443,
       "lat": 41.49899,
@@ -386,7 +370,7 @@
       "ano": 2024
     },
     {
-      "posicao": 48,
+      "posicao": 46,
       "nome": "Branford",
       "populacao": 29438,
       "lat": 41.27954,
@@ -394,7 +378,7 @@
       "ano": 2024
     },
     {
-      "posicao": 49,
+      "posicao": 47,
       "nome": "East Haven",
       "populacao": 29257,
       "lat": 41.27621,
@@ -402,7 +386,7 @@
       "ano": 2024
     },
     {
-      "posicao": 50,
+      "posicao": 48,
       "nome": "Windsor",
       "populacao": 28778,
       "lat": 41.8526,

@@ -162,7 +162,7 @@
     },
     {
       "posicao": 20,
-      "nome": "Weymouth Town",
+      "nome": "Weymouth",
       "populacao": 60159,
       "lat": 42.2073,
       "lon": -70.943687,
@@ -210,7 +210,7 @@
     },
     {
       "posicao": 26,
-      "nome": "Barnstable Town",
+      "nome": "Barnstable",
       "populacao": 49831,
       "lat": 41.661478,
       "lon": -70.356951,
@@ -282,7 +282,7 @@
     },
     {
       "posicao": 35,
-      "nome": "Amherst Town",
+      "nome": "Amherst",
       "populacao": 40989,
       "lat": 42.363534,
       "lon": -72.507291,
@@ -306,7 +306,7 @@
     },
     {
       "posicao": 38,
-      "nome": "Braintree Town",
+      "nome": "Braintree",
       "populacao": 39134,
       "lat": 42.206188,
       "lon": -71.00232,
@@ -330,7 +330,7 @@
     },
     {
       "posicao": 41,
-      "nome": "Randolph Town",
+      "nome": "Randolph",
       "populacao": 35114,
       "lat": 42.178993,
       "lon": -71.052654,
@@ -338,7 +338,7 @@
     },
     {
       "posicao": 42,
-      "nome": "Franklin Town",
+      "nome": "Franklin",
       "populacao": 33742,
       "lat": 42.084858,
       "lon": -71.410571,
@@ -354,7 +354,7 @@
     },
     {
       "posicao": 44,
-      "nome": "North Attleborough Town",
+      "nome": "North Attleborough",
       "populacao": 31210,
       "lat": 41.970454,
       "lon": -71.33493,
@@ -378,7 +378,7 @@
     },
     {
       "posicao": 47,
-      "nome": "Bridgewater Town",
+      "nome": "Bridgewater",
       "populacao": 29167,
       "lat": 41.972376,
       "lon": -70.978773,
@@ -386,7 +386,7 @@
     },
     {
       "posicao": 48,
-      "nome": "West Springfield Town",
+      "nome": "West Springfield",
       "populacao": 29028,
       "lat": 42.125451,
       "lon": -72.649734,
@@ -394,7 +394,7 @@
     },
     {
       "posicao": 49,
-      "nome": "Agawam Town",
+      "nome": "Agawam",
       "populacao": 28749,
       "lat": 42.063891,
       "lon": -72.652959,

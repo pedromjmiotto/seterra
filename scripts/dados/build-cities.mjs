@@ -12,6 +12,16 @@ const LSAD_INCLUIDOS = new Set(['21', '25', '43', '47', '53', '37', '00', 'UG', 
 const ESPECIAL = { '53': 'cidade e município (borough consolidado)', '37': 'municipalidade consolidada', '00': 'parte de governo consolidado (balance)', UG: 'governo unificado', CG: 'governo consolidado', UC: 'condado urbano consolidado', MG: 'governo metropolitano', CN: 'corporação municipal' }
 const EXCLUIDOS_FIPS_ESTADO = new Set(['11', '72']) // DC e Porto Rico
 
+// Nome de uso no lugar do nome do censo: "Nashville-Davidson metropolitan government (balance)" vira "Nashville",
+// "Weymouth Town" (Massachusetts) vira "Weymouth". Conferidos com o GeoNames, menos North Attleborough, que lá tem outra grafia.
+const nomeDeUso = (nome, fips) => {
+  if (nome === 'Boise City') return 'Boise'
+  if (fips === '25') return nome.replace(/ Town$/, '')
+  if (!/ \(balance\)$| County$/.test(nome)) return nome
+  return nome.replace(/ \(balance\)$/, '').replace(/ city$/, '').replace(/[-/].*/, '')
+}
+// Mesma regra de build-estados-america.mjs: a menos de 500 m, os dois pontos não se separam no clique.
+const colada = (a, b) => Math.hypot((a.lat - b.lat) * 111.2, (a.lon - b.lon) * 111.2 * Math.cos((a.lat * Math.PI) / 180)) < 0.5
 const linhas = (arq) => readFileSync(arq, 'utf8').trim().split('\n').map((l) => l.split(','))
 const sub = linhas(`${RAW}/sub-est2024.csv`).slice(1)
 const populacao = new Map()
@@ -32,7 +42,7 @@ for (const [, geoid, , nomeGaz, lsad, , , , , , lat, lon] of gaz) {
   const pop = populacao.get(geoid)
   if (pop === undefined) { semPop.push(nomeGaz); continue }
   const nome = nomeGaz.replace(/ (city and borough|city|town|village|borough|municipality|metro township|corporation|consolidated government|unified government|urban county|metropolitan government)$/, '')
-  porEstado.get(fips).push({ nome, lsad, pop, lat: +lat, lon: +lon, nomeGaz })
+  porEstado.get(fips).push({ nome: nomeDeUso(nome, fips), lsad, pop, lat: +lat, lon: +lon, nomeGaz })
 }
 
 mkdirSync(SAIDA, { recursive: true })
@@ -71,7 +81,7 @@ for (const [fips] of porEstado) {
   const arq = `${SAIDA}/${slug(estados.get(fips))}.json`
   const dado = JSON.parse(readFileSync(arq, 'utf8'))
   for (const [id, nome, lat, lon, pop] of extras) {
-    if (id !== fips || dado.cidades.length >= TOP || dado.cidades.some((c) => c.nome === nome)) continue
+    if (id !== fips || dado.cidades.length >= TOP || dado.cidades.some((c) => c.nome === nome || colada(c, { lat: +lat, lon: +lon }))) continue
     dado.cidades.push({ posicao: dado.cidades.length + 1, nome, populacao: +pop, lat: +lat, lon: +lon, ano: ANO })
   }
   writeFileSync(arq, JSON.stringify(dado, null, 2) + '\n')

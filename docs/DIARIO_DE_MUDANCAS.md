@@ -1874,3 +1874,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/game/dominio.ts`, `src/game/pequenas.ts`, `src/dominio/DominioAmerica.tsx` e os testes `src/game/dominio.test.ts` e `src/data/estadosAmerica.test.ts`.
 - **Verificação:** um teste novo abre as listas completas de cidades no modo digitar, menos as dos EUA, e confere se cada nome é aceito; ele falhava antes da correção. Em Berna, na Suíça, digitei "Bienne" e o jogo aceitou. Todas as etapas do `npm run check` passaram (395 testes).
 - **Commit:** "Digitar aceita cada forma do nome da cidade".
+
+### Rodada 213 — Cidades no mesmo ponto do mapa
+- **O que mudou:** duas cidades do mesmo estado não ficam mais a menos de 500 m uma da outra no quiz. Saíram 2.382 lugares, sempre o menor de cada par, e entraram 94 no lugar.
+- **Por quê:** 1.539 pares tinham exatamente a mesma posição na fonte. Os dois pontos ficavam um em cima do outro, e acertar no clique era sorte.
+- **Efeito colateral:** 786 estados ficaram com menos cidades, a maioria só com uma ou duas a menos. O maior corte foi em Pécs, na Hungria, de 50 para 22. Cinco regiões pequenas, em 4 países, passaram para o quiz que junta as regiões pequenas, e o progresso delas em separado deixa de contar.
+- **Cidades dos EUA:** 19 nomes do censo viraram o nome de uso: "Nashville", "Louisville", "Indianapolis", "Augusta" e "Boise", por exemplo. Milford, em Connecticut, aparecia três vezes com nomes diferentes; ficou uma só.
+- **Arquivos:** `scripts/dados/build-estados-america.mjs`, `scripts/dados/build-cities.mjs`, `src/data/estadosAmerica/*.json`, `src/data/cities/*.json`, `src/data/partesPaises.json`, `src/data/estadosAmerica.test.ts` e `DATA_SOURCES.md`.
+- **Verificação:** um teste novo barra cidades coladas, nos EUA também; foi ele que achou Milford. Conferi 18 dos 19 nomes com o GeoNames. Todas as etapas do `npm run check` passaram (396 testes). Não abri os quizzes no navegador, e não medi cidades coladas de estados vizinhos no quiz que junta regiões pequenas.
+- **Commit:** "Cidades do quiz não ficam mais no mesmo ponto do mapa".
