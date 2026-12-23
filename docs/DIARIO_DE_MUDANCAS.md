@@ -2142,3 +2142,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/GeoMap.tsx`, `src/components/GeoMap.css`, `src/components/mapaGeometria.ts` e `src/components/mapaGeometria.test.ts`.
 - **Verificação:** celular simulado (360x740, processador 6x mais lento, sem placa de vídeo), em todos os continentes, no mundo, no estudo, no domínio e em quizzes de membros e vizinhos; três mapas também em tamanho de computador. No arraste da Europa, a pintura caiu de cerca de 580 para 70 ms; o computador já fazia 59 quadros por segundo antes, então a lentidão do celular não foi reproduzida. Não testei num celular de verdade. Todas as etapas do `npm run check` passaram (417 testes).
 - **Commit:** "Mapas inteiros ao abrir e arraste mais leve".
+
+### Rodada 245 — Toque em ilhota sem círculos invisíveis
+- **O que mudou:** o mapa-múndi tinha 1.497 círculos invisíveis, um por ilhota, só para o dedo acertar ilhas pequenas. Agora, na hora do toque, o jogo calcula qual ilhota está mais perto. Isso passou a valer também quando a pessoa arrasta o mundo para o lado, onde a ajuda não existia.
+- **Por quê:** o usuário pediu mais fluidez, e os círculos pesavam no arraste e ao redesenhar.
+- **O que ficou de fora:** montar as camadas do mapa-múndi ainda custa cerca de 690 ms por gesto na simulação. A causa não foi achada, mas o mapa já fica em 58 quadros por segundo. No computador, o cursor não vira mais mãozinha no mar em volta da ilhota.
+- **Arquivos:** `src/components/GeoMap.tsx`, `src/components/GeoMap.css`, `src/components/mapaGeometria.ts` e `src/components/mapaGeometria.test.ts`.
+- **Verificação:** toques simulados ao lado de ilhas na Oceania e no mundo arrastado: Samoa, Nauru, Vanuatu, Ilhas Marshall e Timor-Leste responderam. No arraste do mundo, o quadro mais lento foi de 67 para 33 ms. Não testei num celular de verdade. Todas as etapas do `npm run check` passaram (419 testes).
+- **Commit:** "Toque em ilhota sem círculos invisíveis".

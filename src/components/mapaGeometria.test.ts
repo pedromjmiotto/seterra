@@ -9,7 +9,7 @@ import { carregarEstadosLonLat, carregarPaises, type Item } from '../data/geo'
 import { QUIZZES } from '../data/quizzes'
 import es from '../data/estadosAmerica/ES.json'
 import pt from '../data/estadosAmerica/PT.json'
-import { ajustarVolta, enquadrarMapa, larguraDoQuiz } from './mapaGeometria'
+import { ajustarVolta, alvoPerto, enquadrarMapa, larguraDoQuiz } from './mapaGeometria'
 
 let paises: Item[]
 let estados: Item[]
@@ -24,6 +24,22 @@ function itensDe(quizId: string, fonte: Item[]): Item[] {
   const ids = QUIZZES.find((q) => q.id === quizId)!.itens
   return ids.map((id) => fonte.find((f) => f.id === id)).filter((f): f is Item => !!f)
 }
+
+describe('toque em ilhota', () => {
+  const alvos = [{ id: 'A', cx: 10, cy: 10 }, { id: 'B', cx: 20, cy: 10 }]
+
+  it('vale a mais perto, só dentro do raio', () => {
+    expect(alvoPerto(alvos, [14, 10], 12, 0)).toBe('A')
+    expect(alvoPerto(alvos, [16, 10], 12, 0)).toBe('B')
+    expect(alvoPerto(alvos, [10, 23], 12, 0)).toBeUndefined()
+  })
+
+  it('vale também nas cópias do mundo, dos dois lados', () => {
+    expect(alvoPerto(alvos, [212, 10], 5, 200)).toBe('A')
+    expect(alvoPerto(alvos, [-381, 10], 5, 200)).toBe('B')
+    expect(alvoPerto(alvos, [212, 10], 5, 0)).toBeUndefined()
+  })
+})
 
 describe('largura que tem de caber na tela ao abrir', () => {
   // [oeste, leste] do quiz e do país, no mesmo desenho.

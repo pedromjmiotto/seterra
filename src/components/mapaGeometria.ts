@@ -42,6 +42,19 @@ export function maiorParte(f: Item): Item {
   return { ...f, geometry: partes.reduce((a, b) => (geoArea(b) > geoArea(a) ? b : a)) }
 }
 
+// A ilhota mais perto do toque, até a distância do raio. No mundo repetido, vale em qualquer cópia.
+export function alvoPerto(alvos: { id: string; cx: number; cy: number }[], [x, y]: [number, number], raio: number, periodo: number): string | undefined {
+  let id: string | undefined
+  let menor = raio
+  for (const a of alvos) {
+    let dx = x - a.cx
+    if (periodo > 0) dx -= Math.round(dx / periodo) * periodo
+    const d = Math.hypot(dx, y - a.cy)
+    if (d <= menor) [id, menor] = [a.id, d]
+  }
+  return id
+}
+
 // Oeste e leste do quiz no desenho: o que tem de caber na largura da tela ao abrir.
 // De cada país contam as partes grandes (a Guiana Francesa e os Açores não puxam a tela). Um país que sozinho
 // ocupa mais da metade da largura e esticaria muito a dos outros (a Rússia, na Europa) aparece só em parte.

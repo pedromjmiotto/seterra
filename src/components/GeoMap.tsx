@@ -4,7 +4,7 @@ import { pointer, select } from 'd3-selection'
 import { zoom, zoomIdentity, zoomTransform, type ZoomBehavior } from 'd3-zoom'
 import type { Item } from '../data/geo'
 import { LOCALE_NUMEROS, TEXTOS } from '../textos'
-import { ajustarVolta, ALTURA, enquadrarMapa, FIPS_HAVAI, LARGURA, larguraDoQuiz, LUPA_MAXIMA, maiorParte, TAMANHO_AMPLIADO, TAMANHO_PEQUENO } from './mapaGeometria'
+import { ajustarVolta, alvoPerto, ALTURA, enquadrarMapa, FIPS_HAVAI, LARGURA, larguraDoQuiz, LUPA_MAXIMA, maiorParte, TAMANHO_AMPLIADO, TAMANHO_PEQUENO } from './mapaGeometria'
 import { geometriasLeves } from './mapaLeve'
 import { gerarRelevo, type Relevo } from './relevo'
 import { arrumarRotulos, pontosSob } from './rotulos'
@@ -70,6 +70,8 @@ const SEM_ITENS: Item[] = []
 const COPIAS = [-1, 0, 1, 2]
 // Quanto do mundo repetido fica pronto além de cada lado da tela, em larguras do desenho: aparece ao arrastar, antes de redesenhar.
 const FOLGA_ARRASTE = 0.5
+// Distância, em unidades do desenho, em que o dedo ainda acerta uma ilhota.
+const RAIO_TOQUE = 12
 // Continente abre aproximado; a pessoa afasta até a área inteira do quiz, e arrasta para ver os extremos.
 const ZOOM_INICIAL_CONTINENTE = 1.5
 // Ilhas menores que isto (em pixels do mapa) ganham um círculo de toque transparente, para o dedo acertar.
@@ -95,7 +97,6 @@ function faixaDosItens(features: Item[]): [number, number] | undefined {
 function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PONTOS, contorno = SEM_ITENS, contexto = SEM_ITENS, estados = {}, cores, dificuldade = 'fronteiras', telaCheia = false, mostrarNome, mostrarErro, onClique, coordenadas, nomes, posicao }: GeoMapProps) {
   const svgRef = useRef<SVGSVGElement>(null)
   const gRef = useRef<SVGGElement>(null)
-  const alvosRef = useRef<SVGGElement>(null)
   const zoomRef = useRef<ZoomBehavior<SVGSVGElement, unknown> | null>(null)
   const arrastou = useRef(false)
   const periodoRef = useRef(0)
@@ -350,8 +351,6 @@ const travarVertical = useRef(false)
       const oy = (no.clientHeight || caixa.height) / 2 - (vb.height * escala) / 2
       // Camada própria na placa de vídeo só durante o gesto: fixa, gastaria memória.
       no.style.willChange = 'transform'
-      // Os alvos invisíveis (um por ilhota, centenas no mundo) pesam em cada quadro e não servem no meio do gesto.
-      if (alvosRef.current) alvosRef.current.style.display = 'none'
       no.style.transformOrigin = '0 0'
       no.style.transform = `translate(${(1 - r) * ox + escala * (t.x - r * d.x)}px, ${(1 - r) * oy + escala * (t.y - r * d.y)}px) scale(${r})`
       return true
@@ -364,7 +363,6 @@ const travarVertical = useRef(false)
       if (ctmParado) {
         no.style.transform = ''
         no.style.willChange = ''
-        if (alvosRef.current) alvosRef.current.style.display = ''
         ctmParado = null
       }
       desenhado = { k: t.k, x: t.x, y: t.y }
@@ -434,8 +432,6 @@ const travarVertical = useRef(false)
       .on('end', () => {
         if (!emGesto) return
         emGesto = false
-        // Já, e não no próximo quadro: o clique vem logo depois, e o dedo que tremeu ainda tem de acertar a ilhota.
-        if (alvosRef.current) alvosRef.current.style.display = ''
         // Toque sem arraste: a imagem não saiu do lugar, nada a redesenhar.
         if (!agendado && ctmParado) {
           agendado = true
@@ -594,6 +590,17 @@ const travarVertical = useRef(false)
     setPonto(`${grau(ll[1], 'N', 'S')}, ${grau(lon, TEXTOS.leste, TEXTOS.oeste)}`)
   }
 
+  // Conta, e não um círculo invisível por ilhota: eram 1.497 no mundo, e pesavam em cada quadro do arraste.
+  function tocarIlhota(e: React.MouseEvent<SVGSVGElement>) {
+    if (!gRef.current || (e.target as Element).classList.contains('ponto')) return
+    const raio = (RAIO_TOQUE * (parseFloat(getComputedStyle(gRef.current).getPropertyValue('--marcador')) || 1)) / zoomTransform(e.currentTarget).k
+    const id = alvoPerto(alvos, pointer(e, gRef.current), raio, periodo)
+    if (id === undefined) return
+    e.stopPropagation()
+    marcarPonto(e)
+    clicar(id)
+  }
+
   // Setas do teclado arrastam o mapa (foco no mapa; Tab entra nele).
   function teclaSetas(e: KeyboardEvent<SVGSVGElement>) {
     const passo: Record<string, [number, number]> = { ArrowLeft: [40, 0], ArrowRight: [-40, 0], ArrowUp: [0, 40], ArrowDown: [0, -40] }
@@ -655,7 +662,7 @@ const travarVertical = useRef(false)
       style={telaCheia ? undefined : { maxWidth: `min(100%, ${((vbW / vbH) * 72).toFixed(1)}vh)` }}
     >
       <div className="geomap-quadro">
-      <svg ref={svgRef} className="geomap-svg" viewBox={`0 0 ${vbW} ${vbH}`} role="img" aria-label={TEXTOS.mapaInterativo} tabIndex={0} onKeyDown={teclaSetas} onClick={marcarPonto}>
+      <svg ref={svgRef} className="geomap-svg" viewBox={`0 0 ${vbW} ${vbH}`} role="img" aria-label={TEXTOS.mapaInterativo} tabIndex={0} onKeyDown={teclaSetas} onClickCapture={tocarIlhota} onClick={marcarPonto}>
         {/* O mar é maior que o desenho, para cobrir a tela durante o gesto. Quem corta o que passa do quadro é a caixa .geomap-quadro. */}
         <rect x={-vbW * 20} y={-vbH * 20} width={vbW * 41} height={vbH * 41} className="mar-mapa" />
         {relevo && (
@@ -691,11 +698,6 @@ const travarVertical = useRef(false)
             </g>
           ))}
           {riosPath && <path d={riosPath} className="rio" />}
-          <g ref={alvosRef}>
-            {alvos.map((a, i) => (
-              <circle key={`a-${a.id}-${i}`} cx={a.cx} cy={a.cy} className="regiao alvo" onClick={() => clicar(a.id)} />
-            ))}
-          </g>
           {/* O alvo que pisca é desenhado por último, por cima dos vizinhos. */}
           {pontosXY
             .map((p, n) => [p, n] as const)

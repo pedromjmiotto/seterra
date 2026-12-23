@@ -50,7 +50,7 @@
 }
 
 /* Contorno mais forte na região enquanto é tocada. */
-.regiao:active:not(.alvo, .ponto) {
+.regiao:active:not(.ponto) {
   stroke: var(--mapa-traco);
   stroke-width: 3px;
 }
@@ -78,17 +78,6 @@
 }
 
 /* No jogo o botão de voltar ocupa o canto de cima. */
-/* Alvo de clique invisível: só para tocar em país pequeno. Não ganha a cor da resposta;
-   só aparece piscando, senão um microestado revelado não seria achado. */
-.alvo {
-  r: calc(12px * var(--marcador, 1) / var(--k, 1));
-}
-
-.regiao.alvo:not(.estado-piscar) {
-  fill: transparent;
-  stroke: none;
-}
-
 /* Tamanhos que acompanham o zoom: --k é definido pelo GeoMap a cada quadro, sem re-render. */
 .ponto {
   r: calc(5px * var(--px, 1) * sqrt(var(--k, 1)));
@@ -202,11 +191,6 @@
   translate: 0 calc(-14px * var(--px, 1));
 }
 
-/* Círculo de toque dos países pequenos: invisível mesmo com o modo sem fronteiras. */
-.sem-fronteiras .regiao.alvo {
-  stroke: none;
-}
-
 .geomap-zoom {
   position: absolute;
   right: 8px;
@@ -305,27 +289,27 @@ html[data-mapa-limpo='sim'] .rotulo-mapa {
 }
 
 /* Traços das fronteiras no tema claro com mais contraste. */
-html[data-tema='claro'] .regiao:not(.ponto, .alvo, [class*='estado-']) {
+html[data-tema='claro'] .regiao:not(.ponto, [class*='estado-']) {
   stroke: #1e293b;
 }
 
 @media (prefers-color-scheme: light) {
-  html:not([data-tema='escuro']) .regiao:not(.ponto, .alvo, [class*='estado-']) {
+  html:not([data-tema='escuro']) .regiao:not(.ponto, [class*='estado-']) {
     stroke: #1e293b;
   }
 }
 
 /* Estudo: fronteiras internas discretas, a costa continua forte. */
-.estudo-mapa .regiao:not(.ponto, .alvo, [class*='estado-']) {
+.estudo-mapa .regiao:not(.ponto, [class*='estado-']) {
   stroke-opacity: 0.5;
 }
 
-.realista .regiao:not(.ponto, .alvo, .sem-relevo, [class*='estado-']) {
+.realista .regiao:not(.ponto, .sem-relevo, [class*='estado-']) {
   fill: transparent;
   stroke: #33413a;
 }
 
-.realista.sem-fronteiras .regiao:not(.ponto, .alvo, .sem-relevo, [class*='estado-']) {
+.realista.sem-fronteiras .regiao:not(.ponto, .sem-relevo, [class*='estado-']) {
   stroke: transparent;
 }
 
