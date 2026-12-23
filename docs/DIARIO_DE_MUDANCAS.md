@@ -2331,3 +2331,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/game/JogoTela.css`.
 - **Verificação:** fotos de oito mapas em 740x340 e de dois em 1280x720 (computador, que segue a mesma regra). Todas as etapas do `npm run check` passaram.
 - **Commit:** "Celular deitado: a barra do topo não cobre o norte do mapa".
+
+### Rodada 268 — Virar o celular no meio do quiz não estraga mais o mapa
+- **O que mudou:** quando a pessoa vira o celular durante o quiz, o mapa se ajusta de novo à tela. Antes ficava com o zoom da posição anterior: na Europa, Espanha, Itália e Grécia iam parar atrás da resposta, e não dava para afastar.
+- **Por quê:** o tamanho do mapa só era calculado ao abrir.
+- **O que ficou de fora:** ao virar, o mapa volta ao enquadramento inicial, então quem tinha aproximado perde o zoom. Abrir o teclado não mexe no mapa, porque só a mudança de largura conta. Não há teste automático, porque o ambiente de testes não desenha a tela.
+- **Arquivos:** `src/components/GeoMap.tsx`.
+- **Verificação:** fotos em pé, deitado e em pé de novo da Europa (clicar e digitar), da América Central e do Mundo. Todas as etapas do `npm run check` passaram.
+- **Commit:** "Virar o celular ajusta o mapa de novo".

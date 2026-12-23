@@ -297,6 +297,7 @@ const travarVertical = useRef(false)
   // Mapa com contornos leves já abre neles: os detalhados só são calculados se a pessoa aproximar.
   const temLeve = enquadramento === 'mundo' || features.some((f) => f.leve)
   const [leve, setLeve] = useState(temLeve)
+  const [giros, setGiros] = useState(0)
   const leveRef = useRef(temLeve)
   const temLeveRef = useRef(temLeve)
   const enquadramentoRef = useRef(enquadramento)
@@ -516,7 +517,14 @@ const travarVertical = useRef(false)
     // Antes de qualquer gesto, já esconde as cópias que estão fora da tela (sem isso, parado pinta as 4 cópias).
     pendente = { k: 1, x: 0, y: 0 }
     aplicar()
-    const observador = new ResizeObserver(() => aplicar())
+    let largura = no.clientWidth
+    const observador = new ResizeObserver(() => {
+      aplicar()
+      // Celular virado: refaz o enquadramento. Só pela largura, porque o teclado do celular muda a altura e não pode mexer no mapa.
+      if (no.clientWidth === largura) return
+      largura = no.clientWidth
+      setGiros((n) => n + 1)
+    })
     observador.observe(svgRef.current)
     return () => {
       observador.disconnect()
@@ -528,6 +536,7 @@ const travarVertical = useRef(false)
     }
   }, [])
 
+  // giros não é lido no efeito: só faz o enquadramento ser medido de novo quando a tela vira.
   // Limite de arraste: no mundo é infinito na horizontal; no continente, fica na área dos países do quiz.
   useEffect(() => {
     if (!zoomRef.current || !svgRef.current) return
@@ -582,7 +591,7 @@ const travarVertical = useRef(false)
     // O zoom inicial é o mínimo: a pessoa não afasta além do enquadramento do quiz (não aparece mar extra).
     zoomRef.current.scaleExtent([inicialRef.current.k, 1000])
     select(svgRef.current).call(zoomRef.current.transform, inicialRef.current)
-  }, [enquadramento, limites, vbW, vbH, faixaV, foco, caixaPontos, faixa, periodo, quadros, area, caixasQuiz])
+  }, [enquadramento, limites, vbW, vbH, faixaV, foco, caixaPontos, faixa, periodo, quadros, area, caixasQuiz, giros])
 
   useEffect(() => {
     if (svgRef.current) arrumarRotulos(svgRef.current)
