@@ -1855,3 +1855,13 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `scripts/dados/build-nomes-regioes.mjs`, `src/data/estadosAmericaNomes.json`, `src/data/capitaisEstados.json`, `src/data/estadosAmerica.test.ts` e os arquivos de versão.
 - **Verificação:** li as 81 trocas uma a uma. O teste agora também barra nome em minúscula. Todas as etapas do `npm run check` passaram (392 testes).
 - **Commit:** "Nomes de estados com maiúscula e sem preposição solta (0.98.0)".
+
+### Rodada 211 — Bairros misturados com cidades
+- **O que mudou:** os quizzes de cidades de 379 estados foram limpos de bairros, distritos e nomes estragados, como "Zürich (Kreis 11)" e "Paris 15 Vaugirard". Saíram 2.257 nomes e entraram 1.704 outros lugares, das mesmas fontes. Em Île-de-France, por exemplo, Montreuil e Saint-Denis entraram entre as 10 maiores.
+- **Por quê:** o quiz pede cidades, e em alguns estados quase todas as maiores eram bairros da mesma cidade.
+- **Nomes estragados que saíram:** "Sangau ?E?", "El # Emboque" e "17", por exemplo.
+- **Efeito colateral:** 140 estados ficaram com menos cidades que antes. O maior corte foi em Dubai, de 50 para 10.
+- **O que ficou de fora:** onde há menos de 10 cidades de verdade, como Berlim e Budapeste, os bairros continuam, senão o quiz acabaria. Bairros que a fonte marca como cidade também ficaram, como Sant Martí, em Barcelona. Nomes em maiúsculas ("AL AMERYA") ou com duas grafias juntas ("Biel/Bienne") não foram mexidos.
+- **Arquivos:** `scripts/dados/build-estados-america.mjs`, `src/data/estadosAmerica/*.json`, `src/data/partesPaises.json`, `src/data/estadosAmerica.test.ts` e `DATA_SOURCES.md`.
+- **Verificação:** comparei os dados antes e depois: nenhum estado sumiu, nenhum contorno mudou e os grupos onde o progresso é salvo são os mesmos. A Crimeia e Sevastopol continuam na Ucrânia. Um teste novo barra os nomes estragados e os distritos numerados. Todas as etapas do `npm run check` passaram (393 testes). Não abri os quizzes no navegador.
+- **Commit:** "Quizzes de cidades sem bairros nem nomes estragados".

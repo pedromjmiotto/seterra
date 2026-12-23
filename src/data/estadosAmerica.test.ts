@@ -16,6 +16,10 @@ describe('estados da América', () => {
   it('não repete nome de cidade dentro do estado', () => {
     for (const e of estados) expect(new Set(e.cidades.map((c) => c.nome)).size, e.nome).toBe(e.cidades.length)
   })
+  it('cidade não tem símbolo solto no nome nem é distrito numerado de Zurique, Paris, Lyon ou Marselha', () => {
+    const ruins = estados.flatMap((e) => e.cidades.map((c) => c.nome)).filter((n) => /[?#*;]|^[^\p{L}]*$|^Zürich \(|^(Paris|Lyon|Marseille) \d\d/u.test(n))
+    expect(ruins).toEqual([])
+  })
   it('todo estado tem nome nos três idiomas, sem repetir dentro do país', () => {
     for (const idioma of ['pt', 'es', 'en'] as const)
       for (const p of Object.values(dados.paises)) {
