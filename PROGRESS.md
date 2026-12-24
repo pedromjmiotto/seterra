@@ -707,3 +707,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Mapas de estados abrem mais rápido (Rússia: de 2,3 s para 1,4 s num celular simulado).
 - Modo Estados sem telas vazias: Kiribati, Mônaco e Saara Ocidental (uma região só) saem da lista e da porcentagem do continente.
 - Régua de distância embaixo dos mapas pequenos: no Domínio Europa ela cobria Portugal e o sul da Espanha.
+- Quizzes de cidades abrem com todas as cidades na tela: em 166 estados com ilhas ou partes separadas alguma ficava de fora (Kiribati era impossível de completar).

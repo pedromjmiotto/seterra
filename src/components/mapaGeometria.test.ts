@@ -13,9 +13,10 @@ import nz from '../data/estadosAmerica/NZ.json'
 import tw from '../data/estadosAmerica/TW.json'
 import gq from '../data/estadosAmerica/GQ.json'
 import es from '../data/estadosAmerica/ES.json'
+import ki from '../data/estadosAmerica/KI.json'
 import pt from '../data/estadosAmerica/PT.json'
 import sc from '../data/estadosAmerica/SC.json'
-import { ajustarVolta, alvoPerto, caixaEmGraus, enquadrarMapa, larguraDoQuiz, meioDoQuiz, subirDosBotoes, unirCaixas } from './mapaGeometria'
+import { ajustarVolta, alvoPerto, caixaComPontos, caixaEmGraus, enquadrarMapa, larguraDoQuiz, meioDoQuiz, subirDosBotoes, unirCaixas } from './mapaGeometria'
 
 let paises: Item[]
 let estados: Item[]
@@ -228,4 +229,16 @@ it('o mapa sobe só quando um país do quiz abre embaixo dos botões de zoom', (
 it('meio do quiz: país enorme e ilha longe não puxam o ponto do botão +', () => {
   const enorme: [[number, number], [number, number]] = [[0, 0], [900, 200]]
   expect(meioDoQuiz([[enorme], [[[0, 300], [10, 320]], [[0, 0], [1, 1]]], [[[0, 400], [10, 420]]]])).toBe(310)
+})
+
+it('quiz de cidades: o mapa abre com todas as cidades na tela, mesmo em ilhas distantes (Kiribati)', () => {
+  const [{ id, nome, geo, cidades }] = ki.estados
+  const item = { type: 'Feature', id, properties: { name: nome }, geometry: geo.geometry } as Item
+  const { projecao, vbW, vbH } = enquadrarMapa([], 'pais', [item], undefined, cidades)
+  for (const c of cidades) {
+    const [x, y] = projecao([c.lon, c.lat])!
+    expect(x > 0 && x < vbW && y > 0 && y < vbH, c.nome).toBe(true)
+  }
+  // Cidades já dentro da caixa: nada muda.
+  expect(caixaComPontos([[0, 0], [10, 10]], [[[0, 0], [10, 10]], [[50, 0], [51, 1]]], [[5, 5]])).toEqual([[0, 0], [10, 10]])
 })

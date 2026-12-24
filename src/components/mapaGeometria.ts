@@ -262,18 +262,31 @@ function enquadrarComQuadros(perto: Item[], longe: Item[], contorno: Item[]): En
 // Folga em volta do país: aparece um pouco dos vizinhos, e a barra do topo não cobre o norte.
 const FOLGA_DO_PAIS = 60
 
+type Lugar = { lon: number; lat: number }
+// Cidade fora da caixa (Tarawa, no quiz de Kiribati): a tela passa a ser as partes mais perto de cada cidade do quiz. Sem isso, não dava para chegar até ela.
+export function caixaComPontos(caixa: Caixa, partes: Caixa[], pontos: [number, number][]): Caixa {
+  const distancia = ([[x0, y0], [x1, y1]]: Caixa, [x, y]: [number, number]) => Math.hypot(Math.max(x0 - x, 0, x - x1), Math.max(y0 - y, 0, y - y1))
+  const lado = Math.max(caixa[1][0] - caixa[0][0], caixa[1][1] - caixa[0][1])
+  if (pontos.every((p) => distancia(caixa, p) < lado * 0.03)) return caixa
+  return unirCaixas(pontos.flatMap((p) => [[p, p] as Caixa, partes.reduce((a, b) => (distancia(b, p) < distancia(a, p) ? b : a), caixa)]))
+}
+
 // Estados de um país: a tela é o próprio país, não o mundo de polo a polo (a Áustria abria na África).
-function enquadrarPais(itens: Item[], centro?: [number, number]): Enquadrado {
+function enquadrarPais(itens: Item[], centro?: [number, number], pontos: Lugar[] = []): Enquadrado {
   const principais = itens.map((f) => (itens.length > 1 ? partePrincipal(f) : maiorParte(f)))
   const [lon] = centro ?? geoCentroid({ type: 'MultiPoint', coordinates: principais.map((f) => geoCentroid(f)) })
   const projecao = geoNaturalEarth1().rotate([-lon, 0]).translate([0, 0])
   // Cada parte de cada estado é medida uma vez só, na escala padrão; o resto é conta (como no mapa de continente).
   const caminho = geoPath(projecao)
   const medidas = new Map(itens.map((f) => [f, poligonos(f).map((coordinates) => ({ coordinates, caixa: caminho.bounds({ type: 'Polygon', coordinates }) }))] as const))
-  const [[x0, y0], [x1, y1]] = unirCaixas(itens.flatMap((f, i) => {
-    const daTela = new Set(poligonos(principais[i]))
-    return medidas.get(f)!.filter((p) => daTela.has(p.coordinates)).map((p) => p.caixa)
-  }))
+  const [[x0, y0], [x1, y1]] = caixaComPontos(
+    unirCaixas(itens.flatMap((f, i) => {
+      const daTela = new Set(poligonos(principais[i]))
+      return medidas.get(f)!.filter((p) => daTela.has(p.coordinates)).map((p) => p.caixa)
+    })),
+    itens.flatMap((f) => medidas.get(f)!.map((p) => p.caixa)),
+    pontos.flatMap((p) => [projecao([p.lon, p.lat]) ?? []].filter((q): q is [number, number] => q.length === 2)),
+  )
   const k = Math.min(LARGURA / (x1 - x0), ALTURA / (y1 - y0))
   const vbW = (x1 - x0) * k + 2 * FOLGA_DO_PAIS
   const vbH = (y1 - y0) * k + 2 * FOLGA_DO_PAIS
@@ -290,11 +303,11 @@ function enquadrarPais(itens: Item[], centro?: [number, number]): Enquadrado {
   return { projecao, vbW, vbH, periodo: 0, limites: [[0, 0], [vbW, vbH]], partes }
 }
 
-export function enquadrarMapa(features: Item[], enquadramento: Enquadramento, contorno: Item[] = [], centro?: [number, number]): Enquadrado {
+export function enquadrarMapa(features: Item[], enquadramento: Enquadramento, contorno: Item[] = [], centro?: [number, number], pontos: Lugar[] = []): Enquadrado {
   if (enquadramento === 'eua') return enquadrarEua([...features, ...contorno])
   const longe = features.filter((f) => f.id in LUGAR_DAS_ILHAS)
   if (longe.length && longe.length < features.length) return enquadrarComQuadros(features.filter((f) => !(f.id in LUGAR_DAS_ILHAS)), longe, contorno)
-  if (enquadramento === 'pais') return enquadrarPais([...features, ...contorno], centro)
+  if (enquadramento === 'pais') return enquadrarPais([...features, ...contorno], centro, pontos)
   // Sem centro definido (quiz de continente), o mapa abre no meio dos países: cada país pesa igual.
   const centroMapa = centro ?? geoCentroid({ type: 'MultiPoint', coordinates: features.map((ft) => geoCentroid(ft)) })
   const projecao = geoNaturalEarth1().rotate([-centroMapa[0], 0]).translate([0, 0])

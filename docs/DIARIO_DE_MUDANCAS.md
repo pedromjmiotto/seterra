@@ -2471,3 +2471,13 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/GeoMap.css`.
 - **Verificação:** fotos da Europa em 360 e 320 px de largura e da América em 360 px. Todas as etapas do `npm run check` passaram (430 testes).
 - **Commit:** "Régua de distância embaixo do mapa, sem cobrir países".
+
+### Rodada 284 — Quizzes de cidades mostram todas as cidades
+
+- **O que mudou:** o mapa do quiz de cidades abre com todas as cidades perguntadas na tela. Antes, ele mostrava só a maior ilha ou parte do estado.
+- **Por quê:** em 166 estados alguma cidade ficava fora da tela ao abrir. Em Kiribati eram 38 de 42, a milhares de quilômetros da ilha mostrada, e o mapa não deixava chegar até elas: era impossível acertar.
+- **Como:** se alguma cidade cai fora do quadro, ele passa a ser as partes do estado mais perto das cidades. Os outros mapas não mudam.
+- **O que ficou de fora:** em lugares muito espalhados, como Kiribati e Puducherry, as ilhas ficam pequenas e é preciso aproximar. O mesmo lugar aparece como "Kiribati" e "Quiribati", e "Saara Ocidental" como "Sara Ocidental": fica para outra rodada. Os estados dos EUA usam outro enquadramento e não foram medidos.
+- **Arquivos:** `src/components/mapaGeometria.ts`, `src/components/GeoMap.tsx`, `src/components/mapaGeometria.test.ts`.
+- **Verificação:** medi todos os estados com 5 e com até 50 cidades (6.164 combinações): nenhuma cidade fora, e 290 enquadramentos mudaram. Teste novo com Kiribati. Fotos de Kiribati (clicar e digitar), Açores, Canárias, Egeu Meridional e Creta. Todas as etapas do `npm run check` passaram (431 testes).
+- **Commit:** "Quizzes de cidades mostram todas as cidades".
