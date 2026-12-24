@@ -157,6 +157,7 @@ export const yo = {
   codigos: 'Àwọn kóòdù',
   campoCodigo: 'Kọ kóòdù kan',
   codigoDesconhecido: 'Kóòdù tí a kò mọ̀.',
+  mostrarFps: 'Fi FPS hàn',
   perguntaContorno: 'Ìjì yìí jẹ́ ti orílẹ̀-èdè wo?',
   ajuda: {
     titulo: 'Ìrànlọ́wọ́',
@@ -362,9 +363,9 @@ export const yo = {
   faltantes: 'Tó ṣẹ́kù',
   campoNome: 'Orúkọ agbègbè',
   dicaCampo: 'Kọ orúkọ',
-  concluidoEm: 'Gbogbo agbègbè ni a rí ní',
-  msgErro: 'Kò sí agbègbè pẹ̀lú orúkọ yẹn. Ṣàyẹ̀wò gbogbo ìkọ̀wé.',
-  msgRepetido: 'Agbègbè yẹn ti wà tẹ́lẹ̀.',
+  concluidoEm: 'Gbogbo rẹ̀ ni a rí ní',
+  msgErro: 'Orúkọ yẹn kò sí nínú ìdánwò yìí. Ṣàyẹ̀wò gbogbo ìkọ̀wé.',
+  msgRepetido: 'Orúkọ yẹn ti wà tẹ́lẹ̀.',
   msgVazio: 'Kọ orúkọ kan.',
   msgEncerrado: 'Eré ti parí.',
   // Ipò ẹ̀kọ́ àti àtúnyẹ̀wò

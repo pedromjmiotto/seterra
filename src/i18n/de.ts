@@ -157,6 +157,7 @@ export const de = {
   codigos: 'Codes',
   campoCodigo: 'Gib einen Code ein',
   codigoDesconhecido: 'Unbekannter Code.',
+  mostrarFps: 'FPS anzeigen',
   perguntaContorno: 'Zu welchem Land gehört diese Umrisslinie?',
   ajuda: {
     titulo: 'Hilfe',
@@ -362,9 +363,9 @@ export const de = {
   faltantes: 'Fehlend',
   campoNome: 'Name der Region',
   dicaCampo: 'Name eingeben',
-  concluidoEm: 'Alle Regionen gefunden in',
-  msgErro: 'Keine Region mit diesem Namen. Prüfe die vollständige Schreibweise.',
-  msgRepetido: 'Diese Region wurde schon genannt.',
+  concluidoEm: 'Alles gefunden in',
+  msgErro: 'Dieser Name kommt in diesem Quiz nicht vor. Prüfe die vollständige Schreibweise.',
+  msgRepetido: 'Dieser Name wurde schon genannt.',
   msgVazio: 'Gib einen Namen ein.',
   msgEncerrado: 'Das Spiel ist schon beendet.',
   // Lernmodus und Wiederholung

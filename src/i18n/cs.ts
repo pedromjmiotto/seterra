@@ -157,6 +157,7 @@ export const cs = {
   codigos: 'Kódy',
   campoCodigo: 'Zadejte kód',
   codigoDesconhecido: 'Neznámý kód.',
+  mostrarFps: 'Zobrazit FPS',
   perguntaContorno: 'Z jaké země je tento obrys?',
   ajuda: {
     titulo: 'Nápověda',
@@ -362,9 +363,9 @@ export const cs = {
   faltantes: 'Chybějící',
   campoNome: 'Název regionu',
   dicaCampo: 'Zadejte název',
-  concluidoEm: 'Všechny regiony nalezeny za',
-  msgErro: 'Žádný region s tímto názvem. Zkontrolujte celý pravopis.',
-  msgRepetido: 'Tento region už byl uveden.',
+  concluidoEm: 'Vše nalezeno za',
+  msgErro: 'Tento název v tomto kvízu není. Zkontrolujte celý pravopis.',
+  msgRepetido: 'Tento název už byl uveden.',
   msgVazio: 'Zadejte název.',
   msgEncerrado: 'Hra už skončila.',
   // Režim studia a opakování

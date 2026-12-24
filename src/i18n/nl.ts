@@ -169,6 +169,7 @@ export const nl = {
   codigos: 'Codes',
   campoCodigo: 'Typ een code',
   codigoDesconhecido: 'Onbekende code.',
+  mostrarFps: 'FPS tonen',
   perguntaContorno: 'Bij welk land hoort deze omtrek?',
   ajuda: {
     titulo: 'Hulp',
@@ -374,9 +375,9 @@ export const nl = {
   faltantes: 'Ontbrekend',
   campoNome: 'Naam van de regio',
   dicaCampo: 'Typ de naam',
-  concluidoEm: 'Alle regio’s gevonden in',
-  msgErro: 'Geen regio met deze naam. Controleer de volledige spelling.',
-  msgRepetido: 'Deze regio is al genoemd.',
+  concluidoEm: 'Alles gevonden in',
+  msgErro: 'Deze naam zit niet in deze quiz. Controleer de volledige spelling.',
+  msgRepetido: 'Deze naam is al genoemd.',
   msgVazio: 'Typ een naam.',
   msgEncerrado: 'Het spel is al afgelopen.',
   // Studie- en herhalingsmodus

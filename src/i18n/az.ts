@@ -157,6 +157,7 @@ export const az = {
   codigos: 'Kodlar',
   campoCodigo: 'Kod yazın',
   codigoDesconhecido: 'Naməlum kod.',
+  mostrarFps: 'FPS göstər',
   perguntaContorno: 'Bu kontur hansı ölkənindir?',
   ajuda: {
     titulo: 'Kömək',
@@ -362,9 +363,9 @@ export const az = {
   faltantes: 'Qalanlar',
   campoNome: 'Regionun adı',
   dicaCampo: 'Adı yazın',
-  concluidoEm: 'Bütün regionlar tapıldı:',
-  msgErro: 'Bu adda region yoxdur. Yazılışı yoxlayın.',
-  msgRepetido: 'Bu region artıq deyilib.',
+  concluidoEm: 'Hamısı tapıldı:',
+  msgErro: 'Bu ad bu viktorinada yoxdur. Yazılışı yoxlayın.',
+  msgRepetido: 'Bu ad artıq deyilib.',
   msgVazio: 'Ad yazın.',
   msgEncerrado: 'Oyun artıq bitib.',
   // Öyrənmə və təkrar rejimi

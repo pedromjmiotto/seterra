@@ -157,6 +157,7 @@ export const sw = {
   codigos: 'Misimbo',
   campoCodigo: 'Andika msimbo',
   codigoDesconhecido: 'Msimbo usiojulikana.',
+  mostrarFps: 'Onyesha FPS',
   perguntaContorno: 'Umbo hili ni la nchi gani?',
   ajuda: {
     titulo: 'Msaada',
@@ -362,9 +363,9 @@ export const sw = {
   faltantes: 'Zinazokosekana',
   campoNome: 'Jina la eneo',
   dicaCampo: 'Andika jina',
-  concluidoEm: 'Maeneo yote yamepatikana ndani ya',
-  msgErro: 'Hakuna eneo lenye jina hilo. Hakiki tahajia yote.',
-  msgRepetido: 'Eneo hilo limeshatajwa.',
+  concluidoEm: 'Yote yamepatikana ndani ya',
+  msgErro: 'Jina hilo halipo kwenye jaribio hili. Hakiki tahajia yote.',
+  msgRepetido: 'Jina hilo limeshatajwa.',
   msgVazio: 'Andika jina.',
   msgEncerrado: 'Mchezo umeshaisha.',
   // Hali ya kujifunza na kurudia

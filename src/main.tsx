@@ -1,4 +1,4 @@
-import { lazy, StrictMode, Suspense } from 'react'
+import { StrictMode, Suspense } from 'react'
 import { createRoot } from 'react-dom/client'
 // Fontes empacotadas no projeto (funcionam offline e no Electron).
 import '@fontsource-variable/fraunces'
@@ -30,10 +30,6 @@ import App from './App.tsx'
 import { Protecao } from './components/Protecao'
 import { TEXTOS } from './textos'
 
-// Medição de FPS (?fps): só no servidor de desenvolvimento.
-const MedidorFps = import.meta.env.DEV ? lazy(() => import('./dev/MedidorFps').then((m) => ({ default: m.MedidorFps }))) : null
-const opcoes = new URLSearchParams(location.search)
-
 // Aplica o tema antes da primeira pintura, para não piscar.
 aplicarConfig(lerConfig())
 
@@ -43,7 +39,6 @@ createRoot(document.getElementById('root')!).render(
       <Protecao>
         <App />
       </Protecao>
-      {MedidorFps && opcoes.has('fps') && <MedidorFps />}
     </Suspense>
   </StrictMode>,
 )

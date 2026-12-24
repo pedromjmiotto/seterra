@@ -274,6 +274,25 @@ describe('telas', { timeout: 30_000 }, () => {
     await vi.waitFor(() => expect(tela.querySelector('.perg-bandeira-grande')).toBeTruthy(), 10_000)
   })
 
+  it('a opção de FPS só aparece depois do código, e ligada mostra o medidor', async () => {
+    await tocar('Ajustes')
+    expect(tela.textContent).not.toContain('Mostrar FPS')
+    await tocar('Códigos')
+    await vi.waitFor(() => expect(tela.querySelector('.codigos input')).toBeTruthy(), 10_000)
+    const campo = tela.querySelector<HTMLInputElement>('.codigos input')!
+    await act(async () => {
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(campo, 'Fps')
+      campo.dispatchEvent(new Event('input', { bubbles: true }))
+    })
+    await tocar('Enviar')
+    await ver('Mostrar FPS')
+    await act(async () => tela.querySelector<HTMLButtonElement>('.botao-voltar')!.click())
+    const chave = [...tela.querySelectorAll('label')].find((l) => l.textContent!.includes('Mostrar FPS'))!.querySelector('input')!
+    await act(async () => chave.click())
+    await ver('FPS 0')
+    expect(JSON.parse(localStorage.getItem('seterra:config')!)).toMatchObject({ fpsLiberado: true, mostrarFps: true })
+  })
+
   it('abre os dois modos: estados e domínio (cidades)', async () => {
     await ativarComplexo()
     for (const t of ['Modo treino', 'Mapas', 'Estados', 'Domínio América', 'Brasil', 'Quiz dos estados · Clicar']) await tocar(t)

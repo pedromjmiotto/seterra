@@ -157,6 +157,7 @@ export const hu = {
   codigos: 'Kódok',
   campoCodigo: 'Írj be egy kódot',
   codigoDesconhecido: 'Ismeretlen kód.',
+  mostrarFps: 'FPS megjelenítése',
   perguntaContorno: 'Melyik országé ez a körvonal?',
   ajuda: {
     titulo: 'Súgó',
@@ -362,9 +363,9 @@ export const hu = {
   faltantes: 'Hiányzó',
   campoNome: 'A régió neve',
   dicaCampo: 'Írd be a nevet',
-  concluidoEm: 'Az összes régió megtalálva ennyi idő alatt:',
-  msgErro: 'Nincs ilyen nevű régió. Ellenőrizd a teljes helyesírást.',
-  msgRepetido: 'Ezt a régiót már említetted.',
+  concluidoEm: 'Minden megtalálva ennyi idő alatt:',
+  msgErro: 'Ez a név nincs ebben a kvízben. Ellenőrizd a teljes helyesírást.',
+  msgRepetido: 'Ezt a nevet már említetted.',
   msgVazio: 'Írj be egy nevet.',
   msgEncerrado: 'A játék már véget ért.',
   // Tanulási és ismétlési mód

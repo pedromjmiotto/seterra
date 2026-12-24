@@ -27,10 +27,13 @@ export interface Config {
   dificuldade: Dificuldade
   // Desligado (padrão): só países, continentes e bandeiras. Ligado: estados, ilhas, territórios e outros quizzes.
   modoComplexo: boolean
+  // A opção de FPS só aparece depois de digitar "FPS" em Códigos.
+  fpsLiberado: boolean
+  mostrarFps: boolean
 }
 
 const CHAVE = 'seterra:config'
-const PADRAO: Config = { tema: 'automatico', daltonico: false, realista: false, lupa: true, tamanhoTexto: 'normal', mapaEscuro: false, vibracao: true, reduzirMovimento: false, contraste: false, corMapa: 'padrao', fonteDislexia: false, mostrarRios: false, marcador: 'medio', vista: 'onu', mapaLimpo: false, idioma: 'pt', som: false, dificuldade: 'fronteiras', modoComplexo: false }
+const PADRAO: Config = { tema: 'automatico', daltonico: false, realista: false, lupa: true, tamanhoTexto: 'normal', mapaEscuro: false, vibracao: true, reduzirMovimento: false, contraste: false, corMapa: 'padrao', fonteDislexia: false, mostrarRios: false, marcador: 'medio', vista: 'onu', mapaLimpo: false, idioma: 'pt', som: false, dificuldade: 'fronteiras', modoComplexo: false, fpsLiberado: false, mostrarFps: false }
 
 export function lerConfig(): Config {
   try {

@@ -1,0 +1,988 @@
+{
+ "Águia-real": {
+  "it": "Aquila reale"
+ },
+ "Leão": {
+  "ro": "Leu",
+  "fil": "Leon"
+ },
+ "Lobo": {
+  "it": "Lupo",
+  "ro": "Lup",
+  "fil": "Lobo",
+  "sw": "Mbwa mwitu",
+  "ha": "Kyarkeci"
+ },
+ "Marta": {
+  "it": "Martora",
+  "ro": "Jder de copac"
+ },
+ "Cisne-branco": {
+  "it": "Cigno reale"
+ },
+ "Touro": {
+  "fil": "Toro"
+ },
+ "Andorinha-das-chaminés": {
+  "it": "Rondine comune"
+ },
+ "Urso-pardo": {
+  "it": "Orso bruno",
+  "ro": "Urs brun"
+ },
+ "Galo Gaulês": {
+  "it": "Gallo gallico",
+  "sv": "Galliska tuppen",
+  "cs": "Galský kohout",
+  "hu": "Gall kakas",
+  "id": "Ayam jantan Galia"
+ },
+ "Maçarico-de-bico-direito": {
+  "it": "Pittima reale",
+  "ro": "Sitar de mal"
+ },
+ "Lebre-irlandesa": {
+  "fr": "Lièvre d'Irlande",
+  "de": "Irischer Hase",
+  "it": "Lepre irlandese",
+  "nl": "Ierse haas",
+  "pl": "Zając irlandzki",
+  "ro": "Iepure irlandez",
+  "sv": "Irländsk hare",
+  "cs": "Zajíc irský",
+  "hu": "Ír nyúl"
+ },
+ "Falcão-gerifalte": {
+  "it": "Girfalco"
+ },
+ "Lobo-italiano": {
+  "fr": "Loup d'Italie",
+  "it": "Lupo italiano",
+  "nl": "Italiaanse wolf",
+  "ro": "Lup italian",
+  "sv": "Italiensk varg",
+  "cs": "Vlk italský",
+  "az": "İtaliya canavarı"
+ },
+ "Alvéola-branca": {
+  "de": "Bachstelze",
+  "it": "Ballerina bianca",
+  "nl": "Witte kwikstaart"
+ },
+ "Cegonha-branca": {
+  "it": "Cicogna bianca"
+ },
+ "Cão do faraó": {
+  "ro": "Câinele faraonilor"
+ },
+ "Ouriço-terrestre": {
+  "ro": "Arici"
+ },
+ "Alce": {
+  "it": "Alce"
+ },
+ "Lobo-ibérico": {
+  "it": "Lupo iberico",
+  "sv": "Iberisk varg"
+ },
+ "Lobo-cinzento": {
+  "it": "Lupo grigio",
+  "ro": "Lup cenușiu"
+ },
+ "Bisonte-europeu": {
+  "fr": "Bison d'Europe",
+  "it": "Bisonte europeo",
+  "id": "Bison Eropa"
+ },
+ "Auroque": {
+  "it": "Uro",
+  "ro": "Bour"
+ },
+ "Lince-euroasiático": {
+  "it": "Lince eurasiatica",
+  "id": "Lynx Eurasia"
+ },
+ "Rouxinol": {
+  "de": "Nachtigall",
+  "it": "Usignolo",
+  "nl": "Nachtegaal"
+ },
+ "Leopardo-das-neves": {
+  "ro": "Leopardul zăpezilor"
+ },
+ "Tigre-de-bengala": {
+  "it": "Tigre del Bengala"
+ },
+ "Leão-asiático": {
+  "ro": "Leu asiatic"
+ },
+ "Atum-amarelo": {
+  "it": "Tonno pinna gialla"
+ },
+ "Esquilo-gigante-cinzento": {
+  "it": "Scoiattolo gigante grigio",
+  "nl": "Grijze reuzeneekhoorn",
+  "sv": "Grå jätteekorre"
+ },
+ "Dromedário": {
+  "it": "Dromedario"
+ },
+ "Cavalo de Karabakh": {
+  "ro": "Cal de Karabah",
+  "hu": "Karabahi ló",
+  "id": "Kuda Karabakh"
+ },
+ "Órix-da-arábia": {
+  "fr": "Oryx d'Arabie",
+  "it": "Orice d'Arabia",
+  "ro": "Oryx arab"
+ },
+ "Muflão-do-chipre": {
+  "fr": "Mouflon de Chypre",
+  "de": "Zypern-Mufflon",
+  "it": "Muflone di Cipro",
+  "pl": "Muflon cypryjski",
+  "ro": "Muflon cipriot",
+  "sv": "Cypriotisk mufflon",
+  "cs": "Muflon kyperský",
+  "id": "Muflon Siprus"
+ },
+ "Leopardo-da-arábia": {
+  "fr": "Léopard d'Arabie",
+  "it": "Leopardo arabo",
+  "ro": "Leopard arab",
+  "sv": "Arabisk leopard"
+ },
+ "Perdiz-chucar": {
+  "it": "Coturnice orientale"
+ },
+ "Gazela-da-montanha": {
+  "fr": "Gazelle de montagne",
+  "it": "Gazzella di montagna",
+  "pl": "Gazela górska",
+  "ro": "Gazelă de munte"
+ },
+ "Camelo": {
+  "it": "Cammello",
+  "ro": "Cămilă",
+  "fil": "Kamelyo",
+  "yo": "Ràkúnmí"
+ },
+ "Hiena-riscada": {
+  "it": "Iena striata"
+ },
+ "Gazela-da-palestina": {
+  "fr": "Gazelle de Palestine",
+  "de": "Palästina-Gazelle",
+  "it": "Gazzella palestinese",
+  "nl": "Palestijnse gazelle",
+  "pl": "Gazela palestyńska",
+  "ro": "Gazelă palestiniană",
+  "sv": "Palestinsk gasell",
+  "cs": "Palestinská gazela",
+  "hu": "Palesztin gazella",
+  "id": "Gazel Palestina"
+ },
+ "Macaco-narigudo": {
+  "fr": "Nasique",
+  "it": "Nasica",
+  "ro": "Maimuță nazală"
+ },
+ "Dragão-de-komodo": {
+  "it": "Drago di Komodo",
+  "ro": "Dragon de Komodo"
+ },
+ "Elefante-asiático": {
+  "it": "Elefante asiatico",
+  "ro": "Elefant asiatic"
+ },
+ "Tigre-malaio": {
+  "it": "Tigre malese"
+ },
+ "Tigre": {
+  "fil": "Tigre"
+ },
+ "Búfalo-asiático": {
+  "fil": "Kalabaw"
+ },
+ "Panda-gigante": {
+  "it": "Panda gigante"
+ },
+ "Faisão-verde": {
+  "it": "Fagiano verde",
+  "ro": "Fazan verde"
+ },
+ "Cavalo-de-przewalski": {
+  "it": "Cavallo di Przewalski",
+  "ro": "Calul lui Przewalski"
+ },
+ "Urso-negro-de-formosa": {
+  "fr": "Ours noir de Formose",
+  "it": "Orso nero di Formosa",
+  "nl": "Formosaanse zwarte beer",
+  "pl": "Niedźwiedź formozański",
+  "ro": "Urs negru de Formosa",
+  "sv": "Formosansk svartbjörn"
+ },
+ "Carneiro-de-marco-polo": {
+  "fr": "Mouflon de Marco Polo",
+  "de": "Marco-Polo-Schaf",
+  "it": "Pecora di Marco Polo",
+  "nl": "Marco Poloschaap",
+  "pl": "Owca Marco Polo",
+  "ro": "Oaia lui Marco Polo",
+  "sv": "Marco Polo-får",
+  "cs": "Ovce Marco Polo",
+  "id": "Domba Marco Polo"
+ },
+ "Palanca-negra-gigante": {
+  "fr": "Hippotrague noir géant",
+  "it": "Ippotrago nero gigante",
+  "ro": "Antilopă neagră uriașă"
+ },
+ "Palanca-negra": {
+  "it": "Ippotrago nero",
+  "ro": "Antilopă neagră"
+ },
+ "Leopardo": {
+  "fil": "Leopardo"
+ },
+ "Cavalo": {
+  "it": "Cavallo",
+  "fil": "Kabayo"
+ },
+ "Cagarra-de-cabo-verde": {
+  "de": "Kapverdensturmtaucher",
+  "it": "Berta di Capo Verde"
+ },
+ "Águia-das-estepes": {
+  "it": "Aquila delle steppe",
+  "ro": "Acvilă de stepă",
+  "id": "Elang stepa"
+ },
+ "Pantera-negra": {
+  "fil": "Itim na panter"
+ },
+ "Hiena-malhada": {
+  "it": "Iena macchiata",
+  "ro": "Hienă pătată"
+ },
+ "Hipopótamo": {
+  "fr": "Hippopotame",
+  "it": "Ippopotamo",
+  "fil": "Hipopotamo"
+ },
+ "Hipopótamo-pigmeu": {
+  "fr": "Hippopotame nain",
+  "de": "Zwergflusspferd",
+  "it": "Ippopotamo pigmeo",
+  "ro": "Hipopotam pitic",
+  "id": "Kuda nil kerdil"
+ },
+ "Falcão": {
+  "pl": "Sokół",
+  "sv": "Falk",
+  "hu": "Sólyom"
+ },
+ "Leão-do-atlas": {
+  "it": "Leone berbero"
+ },
+ "Zebra-da-planície": {
+  "fr": "Zèbre des plaines",
+  "it": "Zebra di pianura",
+  "ro": "Zebră de câmpie"
+ },
+ "Dugongo": {
+  "it": "Dugongo",
+  "id": "Duyung"
+ },
+ "Gazela": {
+  "sv": "Gasell",
+  "hu": "Gazella",
+  "az": "Ceyran",
+  "ha": "Barewa"
+ },
+ "Cavalo basuto": {
+  "it": "Pony basuto",
+  "pl": "Kuc Basuto",
+  "ro": "Ponei Basotho",
+  "cs": "Basutský pony",
+  "hu": "Baszutó póni",
+  "id": "Kuda poni Basotho"
+ },
+ "Lêmure-de-cauda-anelada": {
+  "it": "Lemure dalla coda ad anelli",
+  "ro": "Lemur cu coadă inelată",
+  "id": "Lemur ekor cincin"
+ },
+ "Girafa": {
+  "fr": "Girafe",
+  "it": "Giraffa",
+  "hu": "Zsiráf",
+  "fil": "Dyirap",
+  "ha": "Raƙumin daji",
+  "yo": "Àgùnfọn"
+ },
+ "Cobo-de-uganda": {
+  "fr": "Cobe d'Ouganda",
+  "de": "Uganda-Grasantilope",
+  "it": "Kob dell'Uganda",
+  "nl": "Oegandese kob",
+  "ro": "Kob ugandez",
+  "sv": "Ugandakob",
+  "cs": "Voduška ugandská",
+  "id": "Kob Uganda"
+ },
+ "Águia-pescadora-africana": {
+  "it": "Aquila pescatrice africana",
+  "ro": "Vultur pescar african"
+ },
+ "João-de-barro": {
+  "it": "Fornaio rosso"
+ },
+ "Lhama": {
+  "it": "Lama",
+  "ro": "Lamă"
+ },
+ "Condor-dos-andes": {
+  "it": "Condor delle Ande",
+  "ro": "Condor andin"
+ },
+ "Raposa-dos-pampas": {
+  "it": "Volpe della pampa",
+  "ro": "Vulpe de pampas"
+ },
+ "Vicunha": {
+  "it": "Vigogna",
+  "ro": "Vigonie"
+ },
+ "Turpial": {
+  "de": "Orangetrupial",
+  "it": "Turpiale",
+  "ro": "Trupial venezuelean"
+ },
+ "Gamo": {
+  "it": "Daino"
+ },
+ "Marlim-azul": {
+  "fr": "Marlin bleu",
+  "de": "Blauer Marlin",
+  "it": "Marlin blu",
+  "nl": "Blauwe marlijn",
+  "pl": "Marlin błękitny",
+  "ro": "Marlin albastru",
+  "sv": "Blå marlin",
+  "hu": "Kék marlin"
+ },
+ "Pelicano": {
+  "it": "Pellicano",
+  "sv": "Pelikan",
+  "hu": "Pelikán",
+  "fil": "Pelikano"
+ },
+ "Anta-de-baird": {
+  "it": "Tapiro di Baird",
+  "ro": "Tapirul lui Baird"
+ },
+ "Cariacu": {
+  "it": "Cervo dalla coda bianca"
+ },
+ "Tocororo (surucuá-de-cuba)": {
+  "it": "Trogone di Cuba",
+  "ro": "Trogon cubanez"
+ },
+ "Papagaio-imperial": {
+  "it": "Amazzone imperiale"
+ },
+ "Torogoz (udu-de-sobrancelha-azul)": {
+  "fr": "Motmot à sourcils bleus",
+  "de": "Türkisbrauenmotmot",
+  "it": "Motmot dai sopraccigli turchesi",
+  "ro": "Motmot cu sprâncene turcoaz"
+ },
+ "Udu-de-sobrancelha-azul": {
+  "fr": "Motmot à sourcils bleus",
+  "de": "Türkisbrauenmotmot",
+  "it": "Motmot dai sopraccigli turchesi",
+  "ro": "Motmot cu sprâncene turcoaz"
+ },
+ "Pomba-de-granada": {
+  "it": "Colomba di Grenada",
+  "ro": "Porumbel de Grenada"
+ },
+ "Quetzal-resplandecente": {
+  "it": "Quetzal splendido",
+  "ro": "Quetzal strălucitor"
+ },
+ "Surucuá-de-hispaniola": {
+  "de": "Haititrogon",
+  "it": "Trogone di Hispaniola",
+  "ro": "Trogon de Hispaniola"
+ },
+ "Sapo-dourado-do-panamá": {
+  "fr": "Grenouille dorée du Panama",
+  "it": "Rana dorata di Panama",
+  "ro": "Broasca aurie din Panama",
+  "hu": "Panamai aranybéka"
+ },
+ "Papagaio-de-santa-lúcia": {
+  "it": "Amazzone di Saint Lucia"
+ },
+ "Papagaio-de-são-vicente": {
+  "it": "Amazzone di Saint Vincent"
+ },
+ "Pelicano-pardo": {
+  "it": "Pellicano bruno",
+  "ro": "Pelican brun"
+ },
+ "Íbis-vermelho": {
+  "it": "Ibis scarlatto",
+  "ro": "Ibis stacojiu"
+ },
+ "Castor-americano": {
+  "it": "Castoro americano",
+  "ro": "Castor american"
+ },
+ "Águia-de-cabeça-branca": {
+  "it": "Aquila calva",
+  "ro": "Vultur pleșuv"
+ },
+ "Canguru-vermelho": {
+  "fr": "Kangourou roux",
+  "it": "Canguro rosso",
+  "nl": "Rode reuzenkangoeroe",
+  "pl": "Kangur rudy",
+  "ro": "Cangur roșu",
+  "sv": "Röd jättekänguru",
+  "cs": "Klokan rudý",
+  "hu": "Vörös óriáskenguru",
+  "id": "Kanguru merah",
+  "uz": "Qizil kenguru"
+ },
+ "Iguana-de-crista-de-fiji": {
+  "fr": "Iguane à crête des Fidji",
+  "de": "Fidschi-Kammleguan",
+  "it": "Iguana crestata delle Figi",
+  "ro": "Iguană crestată din Fiji"
+ },
+ "Fragata": {
+  "fr": "Frégate",
+  "it": "Fregata",
+  "hu": "Fregattmadár"
+ },
+ "Ave-do-paraíso": {
+  "it": "Uccello del paradiso"
+ },
+ "Raposa-voadora": {
+  "fr": "Roussette",
+  "de": "Flughund",
+  "it": "Volpe volante",
+  "nl": "Vleerhond",
+  "ro": "Vulpe zburătoare",
+  "sv": "Flygande hund",
+  "cs": "Kaloň",
+  "hu": "Repülőkutya",
+  "fil": "Paniki"
+ },
+ "Javali": {
+  "fil": "Baboy-ramo"
+ },
+ "Crocodilo": {
+  "ro": "Crocodil",
+  "fil": "Buwaya",
+  "sw": "Mamba",
+  "ha": "Kada",
+  "uz": "Timsoh",
+  "yo": "Ọ̀nì"
+ },
+ "Cavalo Akhal-Teke": {
+  "id": "Kuda Akhal-Teke"
+ },
+ "Papagaio-cinzento": {
+  "it": "Pappagallo cenerino"
+ },
+ "Chimpanzé": {
+  "fr": "Chimpanzé",
+  "it": "Scimpanzé"
+ },
+ "Serpentário": {
+  "it": "Serpentario"
+ },
+ "Órix": {
+  "it": "Orice"
+ },
+ "Papagaio-negro-das-seicheles": {
+  "it": "Pappagallo nero delle Seychelles",
+  "ro": "Papagal negru de Seychelles"
+ },
+ "Anta": {
+  "it": "Tapiro"
+ },
+ "Quero-quero": {
+  "it": "Pavoncella sudamericana"
+ },
+ "Cigua-palmera": {
+  "de": "Palmenschwätzer"
+ },
+ "Águia": {
+  "az": "Qartal",
+  "fil": "Agila"
+ },
+ "Joelho de porco": {
+  "ro": "Ciolan de porc",
+  "hu": "Sertéscsülök"
+ },
+ "Panela bósnia": {
+  "it": "Pentola bosniaca",
+  "nl": "Bosnische stoofpot",
+  "ro": "Tocană bosniacă",
+  "sv": "Bosnisk gryta",
+  "cs": "Bosenský hrnec",
+  "hu": "Bosnyák fazék"
+ },
+ "Tortilha de batata": {
+  "ro": "Tortilla spaniolă",
+  "hu": "Spanyol tortilla"
+ },
+ "Salada grega": {
+  "ro": "Salată grecească"
+ },
+ "Arenque cru": {
+  "hu": "Ecetes hering"
+ },
+ "Ensopado irlandês": {
+  "fr": "Ragoût irlandais",
+  "it": "Stufato irlandese",
+  "nl": "Ierse stoofpot",
+  "ro": "Tocană irlandeză",
+  "cs": "Irský guláš"
+ },
+ "Pão de soda": {
+  "it": "Pane alla soda",
+  "nl": "Sodabrood",
+  "ro": "Pâine cu bicarbonat",
+  "cs": "Sodový chléb",
+  "hu": "Szódás kenyér"
+ },
+ "Cordeiro": {
+  "fr": "Agneau",
+  "de": "Lammfleisch",
+  "it": "Agnello",
+  "nl": "Lamsvlees",
+  "pl": "Jagnięcina",
+  "ro": "Miel",
+  "sv": "Lammkött",
+  "cs": "Jehněčí",
+  "hu": "Bárányhús",
+  "id": "Daging domba"
+ },
+ "Ervilhas cinzentas com bacon": {
+  "fr": "Pois gris au lard",
+  "de": "Graue Erbsen mit Speck",
+  "it": "Piselli grigi con pancetta",
+  "nl": "Grauwe erwten met spek",
+  "pl": "Szary groch z boczkiem",
+  "ro": "Mazăre cenușie cu slănină",
+  "sv": "Gråärtor med fläsk",
+  "cs": "Šedý hrách se slaninou",
+  "hu": "Szürkeborsó szalonnával"
+ },
+ "Presunto de Njeguši": {
+  "de": "Njeguški-Schinken",
+  "it": "Prosciutto di Njeguši",
+  "nl": "Njeguški-ham",
+  "pl": "Szynka z Njeguši",
+  "ro": "Prosciutto de Njeguši",
+  "sv": "Njeguši-skinka",
+  "cs": "Njegušský pršut",
+  "hu": "Njeguši sonka"
+ },
+ "Almôndegas suecas": {
+  "fr": "Boulettes de viande suédoises",
+  "de": "Schwedische Fleischbällchen",
+  "it": "Polpette svedesi",
+  "nl": "Zweedse gehaktballetjes",
+  "pl": "Szwedzkie klopsiki",
+  "ro": "Chiftele suedeze",
+  "sv": "Köttbullar",
+  "cs": "Švédské masové kuličky",
+  "hu": "Svéd húsgolyó",
+  "id": "Bakso Swedia"
+ },
+ "Fondue de queijo": {
+  "ro": "Fondue de brânză"
+ },
+ "Panqueca de batata": {
+  "ro": "Clătite de cartofi"
+ },
+ "Salada shopska": {
+  "nl": "Sjopskasalade"
+ },
+ "Arroz com curry": {
+  "fr": "Riz au curry",
+  "de": "Reis mit Curry",
+  "it": "Riso al curry",
+  "nl": "Rijst met curry",
+  "pl": "Ryż z curry",
+  "ro": "Orez cu curry",
+  "sv": "Ris med curry",
+  "cs": "Rýže s kari",
+  "hu": "Rizs curryvel",
+  "id": "Nasi kari"
+ },
+ "Amok de peixe": {
+  "it": "Amok di pesce",
+  "pl": "Amok z ryby",
+  "ro": "Amok de pește",
+  "sv": "Fiskamok",
+  "cs": "Rybí amok",
+  "hu": "Halas amok"
+ },
+ "Adobo filipino": {
+  "de": "Philippinisches Adobo",
+  "ro": "Adobo filipinez",
+  "sv": "Filippinsk adobo",
+  "hu": "Fülöp-szigeteki adobo"
+ },
+ "Arroz glutinoso": {
+  "ro": "Orez glutinos"
+ },
+ "Arroz com frango de Hainan": {
+  "de": "Hainan-Hühnerreis",
+  "nl": "Hainanese kiprijst",
+  "pl": "Ryż z kurczakiem po hajnańsku",
+  "ro": "Orez cu pui de Hainan",
+  "sv": "Hainanesiskt kycklingris",
+  "cs": "Hainanská kuřecí rýže",
+  "hu": "Hajnani csirkés rizs"
+ },
+ "Sopa de macarrão com carne": {
+  "nl": "Rundvleesnoedelsoep",
+  "pl": "Zupa z makaronem i wołowiną",
+  "ro": "Supă cu tăiței și vită",
+  "sv": "Nudelsoppa med nötkött",
+  "cs": "Hovězí nudlová polévka",
+  "hu": "Marhahúsos tésztaleves"
+ },
+ "Arroz com porco moído": {
+  "de": "Reis mit Schweinehack",
+  "it": "Riso con maiale tritato",
+  "nl": "Rijst met varkensgehakt",
+  "pl": "Ryż z mieloną wieprzowiną",
+  "ro": "Orez cu carne tocată de porc",
+  "sv": "Ris med fläskfärs",
+  "cs": "Rýže s mletým vepřovým",
+  "hu": "Rizs darált sertéshússal",
+  "id": "Nasi babi cincang"
+ },
+ "Cuscuz": {
+  "id": "Kuskus"
+ },
+ "Arroz jollof": {
+  "nl": "Jollofrijst",
+  "pl": "Ryż jollof",
+  "ro": "Orez jollof",
+  "cs": "Rýže jollof",
+  "hu": "Jollof rizs"
+ },
+ "Arroz com molho de folhas": {
+  "fr": "Riz sauce feuilles",
+  "de": "Reis mit Blättersauce",
+  "it": "Riso con salsa di foglie",
+  "nl": "Rijst met bladerensaus",
+  "pl": "Ryż z sosem z liści",
+  "ro": "Orez cu sos de frunze",
+  "sv": "Ris med bladsås",
+  "cs": "Rýže s listovou omáčkou",
+  "hu": "Rizs levélszósszal",
+  "id": "Nasi saus daun"
+ },
+ "Frango com molho de amendoim": {
+  "fr": "Poulet sauce arachide",
+  "de": "Hähnchen mit Erdnusssauce",
+  "it": "Pollo in salsa di arachidi",
+  "nl": "Kip met pindasaus",
+  "pl": "Kurczak w sosie orzechowym",
+  "ro": "Pui cu sos de arahide",
+  "sv": "Kyckling med jordnötssås",
+  "cs": "Kuře s arašídovou omáčkou",
+  "hu": "Csirke mogyorószósszal",
+  "id": "Ayam saus kacang"
+ },
+ "Ibiharage (feijão refogado)": {
+  "fr": "Ibiharage (haricots sautés)",
+  "de": "Ibiharage (gebratene Bohnen)",
+  "it": "Ibiharage (fagioli saltati)",
+  "nl": "Ibiharage (gebakken bonen)",
+  "pl": "Ibiharage (smażona fasola)",
+  "ro": "Ibiharage (fasole prăjită)",
+  "sv": "Ibiharage (stekta bönor)",
+  "cs": "Ibiharage (smažené fazole)",
+  "hu": "Ibiharage (sült bab)",
+  "id": "Ibiharage (kacang goreng)"
+ },
+ "Lagosta com baunilha": {
+  "fr": "Langouste à la vanille",
+  "de": "Hummer mit Vanille",
+  "it": "Aragosta alla vaniglia",
+  "nl": "Kreeft met vanille",
+  "pl": "Homar z wanilią",
+  "ro": "Homar cu vanilie",
+  "sv": "Hummer med vanilj",
+  "cs": "Humr s vanilkou",
+  "hu": "Vaníliás homár",
+  "id": "Lobster vanila"
+ },
+ "Papa de milho (pap)": {
+  "fr": "Pap (bouillie de maïs)",
+  "de": "Pap (Maisbrei)",
+  "it": "Pap (polenta di mais)",
+  "nl": "Pap (maïspap)",
+  "pl": "Pap (papka kukurydziana)",
+  "ro": "Pap (terci de porumb)",
+  "sv": "Pap (majsgröt)",
+  "cs": "Pap (kukuřičná kaše)",
+  "hu": "Pap (kukoricakása)",
+  "id": "Pap (bubur jagung)"
+ },
+ "Arroz somali (bariis)": {
+  "fr": "Riz somalien (bariis)",
+  "de": "Somalischer Reis (Bariis)",
+  "it": "Riso somalo (bariis)",
+  "nl": "Somalische rijst (bariis)",
+  "pl": "Ryż somalijski (bariis)",
+  "ro": "Orez somalez (bariis)",
+  "sv": "Somaliskt ris (bariis)",
+  "cs": "Somálská rýže (bariis)",
+  "hu": "Szomáli rizs (bariis)",
+  "id": "Nasi Somalia (bariis)"
+ },
+ "Frango ao curry": {
+  "de": "Hähnchencurry",
+  "pl": "Curry z kurczaka",
+  "ro": "Pui cu curry",
+  "sv": "Kycklingcurry",
+  "cs": "Kuře na kari",
+  "hu": "Csirkecurry"
+ },
+ "Fungie com pepperpot": {
+  "fr": "Fungee et pepperpot",
+  "de": "Fungee mit Pepperpot",
+  "it": "Fungee e pepperpot",
+  "nl": "Fungee met pepperpot",
+  "pl": "Fungee i pepperpot",
+  "ro": "Fungee și pepperpot",
+  "sv": "Fungee och pepperpot",
+  "cs": "Fungee a pepperpot",
+  "hu": "Fungee és pepperpot",
+  "id": "Fungee dan pepperpot"
+ },
+ "Caracol-gigante (conch)": {
+  "fr": "Lambi (conque)",
+  "de": "Riesenflügelschnecke",
+  "it": "Strombo gigante",
+  "nl": "Kroonslak"
+ },
+ "Ervilhas com arroz": {
+  "fr": "Riz aux pois",
+  "de": "Reis mit Erbsen",
+  "it": "Riso e piselli",
+  "nl": "Rijst met erwten",
+  "pl": "Ryż z groszkiem",
+  "ro": "Orez cu mazăre",
+  "sv": "Ris med ärtor",
+  "cs": "Rýže s hráškem",
+  "hu": "Borsós rizs",
+  "id": "Nasi kacang polong"
+ },
+ "Peixe-voador": {
+  "fr": "Poisson volant",
+  "it": "Pesce volante",
+  "ro": "Pește zburător"
+ },
+ "Arroz e feijão": {
+  "fr": "Riz et haricots",
+  "de": "Reis und Bohnen",
+  "nl": "Rijst met bonen",
+  "ro": "Orez cu fasole",
+  "sv": "Ris och bönor",
+  "cs": "Rýže s fazolemi",
+  "hu": "Rizs babbal",
+  "id": "Nasi dan kacang"
+ },
+ "Ackee com bacalhau": {
+  "de": "Ackee mit Stockfisch",
+  "it": "Ackee e baccalà",
+  "nl": "Ackee met zoute vis",
+  "pl": "Ackee z solonym dorszem",
+  "ro": "Ackee cu cod sărat",
+  "sv": "Ackee med saltad fisk",
+  "cs": "Ackee se slanou treskou",
+  "hu": "Ackee sózott hallal"
+ },
+ "Figos verdes com bacalhau": {
+  "fr": "Figues vertes et morue",
+  "de": "Grüne Bananen mit Stockfisch",
+  "it": "Banane verdi e baccalà",
+  "nl": "Groene bananen met zoute vis",
+  "pl": "Zielone banany z solonym dorszem",
+  "ro": "Banane verzi cu cod sărat",
+  "sv": "Gröna bananer med saltad fisk",
+  "cs": "Zelené banány se slanou treskou",
+  "hu": "Zöldbanán sózott hallal",
+  "id": "Pisang hijau dan ikan asin"
+ },
+ "Ensopado de bacalhau": {
+  "fr": "Ragoût de morue",
+  "de": "Stockfischeintopf",
+  "it": "Stufato di baccalà",
+  "nl": "Stoofpot van zoute vis",
+  "pl": "Gulasz z solonego dorsza",
+  "ro": "Tocană de cod sărat",
+  "sv": "Gryta på saltad fisk",
+  "cs": "Dušená slaná treska",
+  "hu": "Sózotthal-ragu",
+  "id": "Semur ikan asin"
+ },
+ "Fruta-pão assada com peixe": {
+  "fr": "Fruit à pain rôti et poisson frit",
+  "de": "Geröstete Brotfrucht mit gebratenem Fisch",
+  "it": "Frutto del pane arrosto e pesce fritto",
+  "nl": "Geroosterde broodvrucht met gebakken vis",
+  "pl": "Pieczony chlebowiec ze smażoną rybą",
+  "ro": "Fruct de pâine copt cu pește prăjit",
+  "sv": "Rostad brödfrukt med stekt fisk",
+  "cs": "Pečený chlebovník se smaženou rybou",
+  "hu": "Sült kenyérgyümölcs sült hallal",
+  "id": "Sukun panggang dan ikan goreng"
+ },
+ "Cordeiro assado": {
+  "fr": "Agneau rôti",
+  "de": "Lammbraten",
+  "it": "Agnello arrosto",
+  "nl": "Gebraden lam",
+  "pl": "Pieczona jagnięcina",
+  "ro": "Friptură de miel",
+  "sv": "Lammstek",
+  "cs": "Pečené jehněčí",
+  "hu": "Báránysült",
+  "id": "Domba panggang"
+ },
+ "Torta de carne": {
+  "nl": "Vleespastei",
+  "pl": "Pasztecik z mięsem",
+  "ro": "Plăcintă cu carne",
+  "hu": "Húsos pite"
+ },
+ "Bwiro (fruta-pão fermentada)": {
+  "fr": "Bwiro (fruit à pain fermenté)",
+  "de": "Bwiro (fermentierte Brotfrucht)",
+  "it": "Bwiro (frutto del pane fermentato)",
+  "nl": "Bwiro (gefermenteerde broodvrucht)",
+  "pl": "Bwiro (fermentowany chlebowiec)",
+  "ro": "Bwiro (fruct de pâine fermentat)",
+  "sv": "Bwiro (fermenterad brödfrukt)",
+  "cs": "Bwiro (fermentovaný chlebovník)",
+  "hu": "Bwiro (erjesztett kenyérgyümölcs)",
+  "id": "Bwiro (sukun fermentasi)"
+ },
+ "Torta de bacon e ovo": {
+  "de": "Speck-Eier-Pastete",
+  "it": "Torta di pancetta e uova",
+  "nl": "Pastei met spek en ei",
+  "pl": "Placek z boczkiem i jajkiem",
+  "ro": "Plăcintă cu bacon și ou",
+  "sv": "Bacon- och äggpaj",
+  "cs": "Koláč se slaninou a vejcem",
+  "hu": "Szalonnás-tojásos pite",
+  "id": "Pai bacon dan telur"
+ },
+ "Boule (bola de milhete)": {
+  "fr": "Boule (boule de mil)",
+  "de": "Boule (Hirseball)",
+  "it": "Boule (palla di miglio)",
+  "nl": "Boule (gierstbal)",
+  "pl": "Boule (kula z prosa)",
+  "ro": "Boule (bilă de mei)",
+  "sv": "Boule (hirsboll)",
+  "cs": "Boule (koule z prosa)",
+  "hu": "Boule (kölesgombóc)",
+  "id": "Boule (bola jawawut)"
+ },
+ "Folhas de mandioca": {
+  "fr": "Feuilles de manioc",
+  "de": "Maniokblätter",
+  "it": "Foglie di manioca",
+  "nl": "Cassavebladeren",
+  "pl": "Liście manioku",
+  "ro": "Frunze de manioc",
+  "sv": "Kassavablad",
+  "cs": "Maniokové listy",
+  "hu": "Maniókalevél",
+  "id": "Daun singkong"
+ },
+ "Curry de peixe": {
+  "fr": "Curry de poisson",
+  "de": "Fischcurry",
+  "it": "Curry di pesce",
+  "nl": "Viscurry",
+  "pl": "Curry z ryby",
+  "ro": "Curry de pește",
+  "sv": "Fiskcurry",
+  "cs": "Rybí kari",
+  "hu": "Halcurry",
+  "id": "Kari ikan"
+ },
+ "La bandera (arroz, feijão e carne)": {
+  "fr": "La bandera (riz, haricots et viande)",
+  "de": "La bandera (Reis, Bohnen und Fleisch)",
+  "it": "La bandera (riso, fagioli e carne)",
+  "nl": "La bandera (rijst, bonen en vlees)",
+  "pl": "La bandera (ryż, fasola i mięso)",
+  "ro": "La bandera (orez, fasole și carne)",
+  "sv": "La bandera (ris, bönor och kött)",
+  "cs": "La bandera (rýže, fazole a maso)",
+  "hu": "La bandera (rizs, bab és hús)",
+  "id": "La bandera (nasi, kacang, dan daging)"
+ },
+ "Pudim de mandioca": {
+  "fr": "Gâteau de manioc",
+  "de": "Maniokpudding",
+  "it": "Budino di manioca",
+  "nl": "Cassavepudding",
+  "pl": "Pudding z manioku",
+  "ro": "Budincă de manioc",
+  "sv": "Kassavapudding",
+  "cs": "Maniokový pudink",
+  "hu": "Maniókapuding",
+  "id": "Puding singkong"
+ },
+ "Fruta-pão": {
+  "it": "Frutto del pane",
+  "hu": "Kenyérgyümölcs"
+ },
+ "Peixe com coco": {
+  "fr": "Poisson au coco",
+  "de": "Kokosfisch",
+  "it": "Pesce al cocco",
+  "nl": "Kokosvis",
+  "pl": "Ryba w kokosie",
+  "ro": "Pește cu cocos",
+  "sv": "Kokosfisk",
+  "cs": "Ryba s kokosem",
+  "hu": "Kókuszos hal",
+  "id": "Ikan santan"
+ },
+ "Sopa de morcego-da-fruta": {
+  "fr": "Soupe de roussette",
+  "de": "Flughundsuppe",
+  "it": "Zuppa di pipistrello della frutta",
+  "nl": "Vleerhondsoep",
+  "pl": "Zupa z rudawki",
+  "ro": "Supă de liliac",
+  "sv": "Flyghundssoppa",
+  "cs": "Polévka z kaloně",
+  "hu": "Repülőkutya-leves",
+  "id": "Sup kelelawar buah"
+ }
+}

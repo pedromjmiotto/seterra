@@ -157,6 +157,7 @@ export const ha = {
   codigos: 'Lambobin ƙasa',
   campoCodigo: 'Rubuta lamba',
   codigoDesconhecido: 'Lamba da ba a sani ba.',
+  mostrarFps: 'Nuna FPS',
   perguntaContorno: 'Wannan siffar tana ta wace ƙasa?',
   ajuda: {
     titulo: 'Taimako',
@@ -362,9 +363,9 @@ export const ha = {
   faltantes: 'Waɗanda suka ɓace',
   campoNome: 'Sunan yanki',
   dicaCampo: 'Rubuta suna',
-  concluidoEm: 'An samu dukan yankuna cikin',
-  msgErro: 'Babu yanki mai wannan suna. Duba dukan rubutun.',
-  msgRepetido: 'An riga an ambaci wannan yanki.',
+  concluidoEm: 'An samu duka cikin',
+  msgErro: 'Wannan suna ba ya cikin wannan tambaya. Duba dukan rubutun.',
+  msgRepetido: 'An riga an ambaci wannan suna.',
   msgVazio: 'Rubuta suna.',
   msgEncerrado: 'Wasan ya riga ya ƙare.',
   // Yanayin karatu da sakewa

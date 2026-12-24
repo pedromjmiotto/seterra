@@ -157,6 +157,7 @@ export const fil = {
   codigos: 'Mga code',
   campoCodigo: 'Mag-type ng code',
   codigoDesconhecido: 'Hindi kilalang code.',
+  mostrarFps: 'Ipakita ang FPS',
   perguntaContorno: 'Sa aling bansa ang outline na ito?',
   ajuda: {
     titulo: 'Tulong',
@@ -362,9 +363,9 @@ export const fil = {
   faltantes: 'Nawawala',
   campoNome: 'Pangalan ng rehiyon',
   dicaCampo: 'Mag-type ng pangalan',
-  concluidoEm: 'Nahanap ang lahat ng rehiyon sa loob ng',
-  msgErro: 'Walang rehiyon na may ganyang pangalan. Suriin ang buong baybay.',
-  msgRepetido: 'Nabanggit na ang rehiyong iyon.',
+  concluidoEm: 'Nahanap ang lahat sa loob ng',
+  msgErro: 'Wala sa quiz na ito ang pangalang iyan. Suriin ang buong baybay.',
+  msgRepetido: 'Nabanggit na ang pangalang iyan.',
   msgVazio: 'Mag-type ng pangalan.',
   msgEncerrado: 'Tapos na ang laro.',
   // Mode ng pag-aaral at pagrerepaso

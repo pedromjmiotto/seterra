@@ -107,6 +107,8 @@ for (const [id, pt] of Object.entries(EM_PT)) estados[id].pt = pt
 const DIGITACAO = {
   Charlottr: 'Charlotte', Marborough: 'Marlborough', Trashiyangste: 'Trashiyangtse', Sonsoral: 'Sonsorol', Shishelweni: 'Shiselweni',
   'Benishangul-Gumaz': 'Benishangul-Gumuz', Kompot: 'Kampot', 'Mŏṇarāgala': 'Moneragala', 'Suss-Massa-Draa': 'Souss-Massa-Draa',
+  // Rodada 318, nos outros idiomas.
+  'Tocatins': 'Tocantins', 'Saint Paul Capesterre': 'Saint Paul Capisterre', 'Brčkói': 'Brčko', 'Raskai': 'Raška', 'Haifai': 'Haifa', 'Tel-Avivi': 'Tel-Aviv', 'Wouleu-Ntem': 'Woleu-Ntem', 'Gbapolu': 'Gbarpolu', 'Madinat ach Shamal': 'Madinat ash Shamal', 'Miszkolc': 'Miskolc', 'Tadila-Azilal': 'Tadla-Azilal', 'Västmanlan': 'Västmanland', 'Midland': 'Midlands', 'San Vincente': 'San Vicente', 'Žabljaks': 'Žabljak', 'Kolubare': 'Kolubara', 'Khyber Pukhtunkhwa': 'Khyber Pakhtunkhwa', 'Changhus': 'Changhua', 'Ajdabuya': 'Ajdabiya', 'Simiya': 'Simiyu', 'Souss-Massa-Daraâ': 'Souss-Massa-Drâa', 'Ulan Bato': 'Ulan Bator', 'Bluu Nile': 'Blue Nile', 'Umbra': 'Umbria', 'Bhumthang': 'Bumthang', 'Sekkim': 'Sikkim', 'Um Al Quwain': 'Umm Al Quwain',
 }
 for (const lugares of [estados, capitais]) for (const nomes of Object.values(lugares)) for (const [l, n] of Object.entries(nomes)) if (DIGITACAO[n]) nomes[l] = DIGITACAO[n]
 writeFileSync('src/data/estadosAmericaNomes.json', JSON.stringify(estados) + '\n')

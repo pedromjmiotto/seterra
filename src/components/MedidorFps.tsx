@@ -1,4 +1,4 @@
-// TEMPORÁRIO: contador de quadros por segundo. Ativado com ?fps na URL. Remover depois dos testes.
+// Quadros por segundo. Liga em Configurações, depois do código "FPS".
 import { useEffect, useState } from 'react'
 
 export function MedidorFps() {
@@ -21,7 +21,7 @@ export function MedidorFps() {
     return () => cancelAnimationFrame(id)
   }, [])
   return (
-    <div style={{ position: 'fixed', top: 4, right: 4, zIndex: 999, padding: '2px 6px', borderRadius: 6, background: 'rgba(0,0,0,0.7)', color: '#fff', font: '600 12px monospace', pointerEvents: 'none' }}>
+    <div aria-hidden="true" style={{ position: 'fixed', bottom: 4, left: 4, zIndex: 999, padding: '2px 6px', borderRadius: 6, background: 'rgba(0,0,0,0.7)', color: '#fff', font: '600 12px monospace', pointerEvents: 'none' }}>
       FPS {fps}
     </div>
   )

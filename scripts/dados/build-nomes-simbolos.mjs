@@ -48,6 +48,8 @@ for (let i = 0; i < faltam.length; i += 45) {
 }
 writeFileSync(FONTE, JSON.stringify(fonte, null, 1) + '\n')
 
+// Nomes que a Wikidata não traz, do conhecimento do modelo (autorizado em 2026-12-13): marcados para revisão em DATA_SOURCES.md.
+const MEMORIA = JSON.parse(readFileSync('data/fontes/nomes-simbolos-memoria.json', 'utf8'))
 const saida = {}
 for (const x of simbolos) {
   const item = SEM_PAR.has(x.en) ? null : fonte.itens[titulo(x.en)]
@@ -61,7 +63,7 @@ for (const x of simbolos) {
     // A Wikidata traz "TAKIN" em uzbeque.
     if (nome && nome.toLowerCase() !== x.en.toLowerCase()) nomes[l] = nome
   }
-  saida[x.pt] ??= nomes
+  saida[x.pt] ??= { ...MEMORIA[x.pt], ...nomes }
 }
 Object.assign(saida.Javali, { en: 'Wild boar', es: 'Jabalí' }) // A lista de origem diz só "Pig".
 writeFileSync('src/data/nomesSimbolos.json', JSON.stringify(saida) + '\n')

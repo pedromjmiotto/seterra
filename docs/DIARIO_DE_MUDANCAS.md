@@ -2806,3 +2806,18 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/dominio/DominioAmerica.tsx`, `src/index.css`, `src/telas.test.tsx`.
 - **Verificação:** sete telas fotografadas em 360×740. Todas as etapas do `npm run check` passaram (442 testes; dois deles passaram a procurar a seta e o título no cabeçalho novo).
 - **Commit:** "Estados e cidades: cabeçalho padrão nas telas de país".
+
+### Rodada 318 — Opção de FPS por código e pendências resolvidas (versão 0.109.0)
+
+- **O que mudou:**
+  - Em Configurações > Códigos, digitar "FPS" (maiúsculo, minúsculo ou "Fps") libera a opção "Mostrar FPS" nas Configurações. Ligada, mostra os quadros por segundo no canto de baixo da tela, à esquerda.
+  - 660 nomes de animais símbolo e pratos típicos que apareciam em inglês ganharam tradução, quase todos em francês, alemão, italiano, holandês, polonês, romeno, sueco, tcheco, húngaro e indonésio.
+  - 27 nomes de estados e uma capital com erro de digitação foram corrigidos em 12 idiomas, como "Tocatins" em húngaro.
+  - Textos revisados em português, inglês e espanhol: a contagem regressiva tem um nome só em cada idioma, a Ajuda usa os mesmos nomes do menu, e as três partidas perfeitas viraram "Trinca perfeita" (era "Mão cheia").
+  - No modo Digitar, o aviso de erro diz "Esse nome não está neste quiz", e não mais "Nenhuma região", que estava errado nos quizzes de cidades e países. Vale nos 19 idiomas.
+  - A pasta temporária `release-novo/` foi apagada; ela não fazia parte do projeto no git.
+- **Por quê:** pedido do usuário em 2026-12-24: a opção de FPS e as pendências que não dependem de decisão.
+- **O que ficou de fora:** nomes de regiões em português que a fonte só traz em inglês ("Mid-West", "Eastern Visayas"), porque não há autorização para traduzir por conta própria. Em filipino, suaíli, hauçá, iorubá, azeri e uzbeque, só os animais mais conhecidos foram traduzidos.
+- **Arquivos:** `src/components/MedidorFps.tsx` (veio de `src/dev/`), `src/components/Codigos.tsx`, `src/config.ts`, `src/App.tsx`, `src/main.tsx`, `src/i18n/*.ts`, `scripts/dados/build-nomes-simbolos.mjs`, `scripts/dados/build-nomes-ptbr.mjs`, `data/fontes/nomes-simbolos-memoria.json`, os três dados gerados, `src/telas.test.tsx` e a versão.
+- **Verificação:** teste novo digita o código, liga a opção e vê o medidor; fotos em 360×740. Todas as etapas do `npm run check` passaram (443 testes). As traduções não foram revisadas por falantes nativos.
+- **Commit:** "Versão 0.109.0: opção de FPS por código e pendências".

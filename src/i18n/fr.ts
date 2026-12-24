@@ -157,6 +157,7 @@ export const fr = {
   codigos: 'Codes',
   campoCodigo: 'Saisissez un code',
   codigoDesconhecido: 'Code inconnu.',
+  mostrarFps: 'Afficher les FPS',
   perguntaContorno: 'De quel pays est ce contour ?',
   ajuda: {
     titulo: 'Aide',
@@ -362,9 +363,9 @@ export const fr = {
   faltantes: 'Manquants',
   campoNome: 'Nom de la région',
   dicaCampo: 'Saisissez le nom',
-  concluidoEm: 'Toutes les régions trouvées en',
-  msgErro: 'Aucune région avec ce nom. Vérifiez l’orthographe complète.',
-  msgRepetido: 'Cette région a déjà été citée.',
+  concluidoEm: 'Tout trouvé en',
+  msgErro: 'Ce nom n’est pas dans ce quiz. Vérifiez l’orthographe complète.',
+  msgRepetido: 'Ce nom a déjà été donné.',
   msgVazio: 'Saisissez un nom.',
   msgEncerrado: 'La partie est déjà terminée.',
   // Modo estudo e revisão

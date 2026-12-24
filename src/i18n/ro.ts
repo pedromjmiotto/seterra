@@ -157,6 +157,7 @@ export const ro = {
   codigos: 'Coduri',
   campoCodigo: 'Scrie un cod',
   codigoDesconhecido: 'Cod necunoscut.',
+  mostrarFps: 'Afișează FPS',
   perguntaContorno: 'Din ce țară este acest contur?',
   ajuda: {
     titulo: 'Ajutor',
@@ -362,9 +363,9 @@ export const ro = {
   faltantes: 'Lipsă',
   campoNome: 'Numele regiunii',
   dicaCampo: 'Scrie numele',
-  concluidoEm: 'Toate regiunile găsite în',
-  msgErro: 'Nicio regiune cu acest nume. Verifică scrierea completă.',
-  msgRepetido: 'Această regiune a fost deja menționată.',
+  concluidoEm: 'Totul găsit în',
+  msgErro: 'Acest nume nu este în acest quiz. Verifică scrierea completă.',
+  msgRepetido: 'Acest nume a fost deja menționat.',
   msgVazio: 'Scrie un nume.',
   msgEncerrado: 'Jocul s-a încheiat deja.',
   // Mod de studiu și recapitulare

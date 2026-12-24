@@ -41,13 +41,15 @@ function Personagem({ cabelo, camisa, cacheado, nome }: (typeof PERSONAGENS)[str
   )
 }
 
-export function Codigos({ onVoltar }: { onVoltar: () => void }) {
+export function Codigos({ onVoltar, onFps }: { onVoltar: () => void; onFps: () => void }) {
   const [texto, setTexto] = useState('')
   const [enviado, setEnviado] = useState('')
+  const fps = chave(enviado) === 'fps'
   const personagem = PERSONAGENS[chave(enviado)]
   const enviar = (e: FormEvent) => {
     e.preventDefault()
     setEnviado(texto)
+    if (chave(texto) === 'fps') onFps()
   }
   return (
     <section className="codigos">
@@ -57,7 +59,7 @@ export function Codigos({ onVoltar }: { onVoltar: () => void }) {
         <button type="submit">{TEXTOS.enviar}</button>
       </form>
       <div aria-live="polite" style={{ textAlign: 'center' }}>
-        {personagem ? <Personagem {...personagem} nome={enviado} /> : enviado && <p>{TEXTOS.codigoDesconhecido}</p>}
+        {personagem ? <Personagem {...personagem} nome={enviado} /> : enviado && <p>{fps ? `✓ ${TEXTOS.configuracoes} → ${TEXTOS.mostrarFps}` : TEXTOS.codigoDesconhecido}</p>}
       </div>
     </section>
   )

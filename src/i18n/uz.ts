@@ -157,6 +157,7 @@ export const uz = {
   codigos: 'Kodlar',
   campoCodigo: 'Kod kiriting',
   codigoDesconhecido: 'Noma’lum kod.',
+  mostrarFps: 'FPSni ko‘rsatish',
   perguntaContorno: 'Bu kontur qaysi davlatniki?',
   ajuda: {
     titulo: 'Yordam',
@@ -362,9 +363,9 @@ export const uz = {
   faltantes: 'Yetishmayotganlar',
   campoNome: 'Mintaqa nomi',
   dicaCampo: 'Nomni yozing',
-  concluidoEm: 'Barcha mintaqalar topildi:',
-  msgErro: 'Bunday nomli mintaqa yo‘q. Imloni tekshiring.',
-  msgRepetido: 'Bu mintaqa allaqachon aytilgan.',
+  concluidoEm: 'Hammasi topildi:',
+  msgErro: 'Bunday nom bu viktorinada yo‘q. Imloni tekshiring.',
+  msgRepetido: 'Bu nom allaqachon aytilgan.',
   msgVazio: 'Ism kiriting.',
   msgEncerrado: 'O‘yin allaqachon tugagan.',
   // O‘rganish va takrorlash rejimi

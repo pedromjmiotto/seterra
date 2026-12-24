@@ -157,6 +157,7 @@ export const sv = {
   codigos: 'Koder',
   campoCodigo: 'Skriv en kod',
   codigoDesconhecido: 'Okänd kod.',
+  mostrarFps: 'Visa FPS',
   perguntaContorno: 'Från vilket land är den här konturen?',
   ajuda: {
     titulo: 'Hjälp',
@@ -362,9 +363,9 @@ export const sv = {
   faltantes: 'Saknas',
   campoNome: 'Regionens namn',
   dicaCampo: 'Skriv namnet',
-  concluidoEm: 'Alla regioner hittade på',
-  msgErro: 'Ingen region med det namnet. Kontrollera stavningen.',
-  msgRepetido: 'Den regionen har redan nämnts.',
+  concluidoEm: 'Allt hittat på',
+  msgErro: 'Det namnet finns inte i det här quizet. Kontrollera stavningen.',
+  msgRepetido: 'Det namnet har redan nämnts.',
   msgVazio: 'Skriv ett namn.',
   msgEncerrado: 'Spelet är redan slut.',
   // Studie- och repetitionsläge

@@ -741,3 +741,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Rodada 315: no Modo estudo, o desafio rápido estava vazio em 14 das 22 regiões e a Austrália abria cortada; os dois foram corrigidos, e as telas ganharam o cabeçalho padrão.
 - Rodada 316: o desafio rápido do Modo estudo tem uma seta de voltar só e o botão "Nova rodada" no fim.
 - Rodada 317: as telas de estados e cidades usam o cabeçalho padrão, e o espaço entre o cabeçalho e as grades de botões, perdido na 315, voltou.
+- Rodada 318 (versão 0.109.0): o código "FPS" libera a opção "Mostrar FPS"; 660 nomes de animais e pratos traduzidos, 27 nomes de estados corrigidos e textos revisados em português, inglês e espanhol.

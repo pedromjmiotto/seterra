@@ -157,6 +157,7 @@ export const it = {
   codigos: 'Codici',
   campoCodigo: 'Scrivi un codice',
   codigoDesconhecido: 'Codice sconosciuto.',
+  mostrarFps: 'Mostra FPS',
   perguntaContorno: 'Di quale paese è questo contorno?',
   ajuda: {
     titulo: 'Aiuto',
@@ -362,9 +363,9 @@ export const it = {
   faltantes: 'Mancanti',
   campoNome: 'Nome della regione',
   dicaCampo: 'Scrivi il nome',
-  concluidoEm: 'Tutte le regioni trovate in',
-  msgErro: 'Nessuna regione con questo nome. Controlla la grafia completa.',
-  msgRepetido: 'Questa regione è già stata citata.',
+  concluidoEm: 'Tutto trovato in',
+  msgErro: 'Questo nome non è in questo quiz. Controlla la grafia completa.',
+  msgRepetido: 'Questo nome è già stato dato.',
   msgVazio: 'Scrivi un nome.',
   msgEncerrado: 'La partita è già finita.',
   // Modalità studio e ripasso

@@ -1,5 +1,6 @@
 import { zerarQuiz } from './game/zerar'
 import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react'
+import { MedidorFps } from './components/MedidorFps'
 import { useNumeros } from './components/useNumeros'
 import { useVoltaAndroid } from './components/voltaAndroid'
 import { AvisoBloqueio, useBloqueio } from './components/Bloqueado'
@@ -335,6 +336,7 @@ function Jogo() {
 
   return (
     <main className="app">
+      {config.mostrarFps && <MedidorFps />}
       <Suspense fallback={<p>{TEXTOS.carregando}</p>}>
       {tela.tipo === 'inicio' && (
         <>
@@ -396,6 +398,7 @@ function Jogo() {
               <Chave rotulo={TEXTOS.lupa} marcado={config.lupa} onChange={(v) => mudarConfig({ ...config, lupa: v })} />
               <Chave rotulo={TEXTOS.mapaRealista} marcado={config.realista} onChange={(v) => mudarConfig({ ...config, realista: v })} />
               {chaveComplexo}
+              {config.fpsLiberado && <Chave rotulo={TEXTOS.mostrarFps} marcado={config.mostrarFps} onChange={(v) => mudarConfig({ ...config, mostrarFps: v })} />}
             </section>
             <section className="ajustes-grupo">
               <h3>{T.grupoAparencia}</h3>
@@ -542,7 +545,7 @@ function Jogo() {
       {tela.tipo === 'ajuda' && <Ajuda onVoltar={() => setTela({ tipo: 'inicio' })} />}
       {tela.tipo === 'sobre' && <Sobre onVoltar={() => setTela({ tipo: 'configuracoes' })} />}
 
-      {tela.tipo === 'codigos' && <Codigos onVoltar={() => setTela({ tipo: 'configuracoes' })} />}
+      {tela.tipo === 'codigos' && <Codigos onVoltar={() => setTela({ tipo: 'configuracoes' })} onFps={() => mudarConfig({ ...config, fpsLiberado: true })} />}
 
       {tela.tipo === 'extras' && <Extras paises={dados.paises ?? []} direto={tela.direto} onVoltar={() => setTela({ tipo: tela.direto ? 'pesquisa' : 'treino' })} />}
 

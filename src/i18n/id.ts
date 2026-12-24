@@ -157,6 +157,7 @@ export const id = {
   codigos: 'Kode',
   campoCodigo: 'Ketik sebuah kode',
   codigoDesconhecido: 'Kode tidak dikenal.',
+  mostrarFps: 'Tampilkan FPS',
   perguntaContorno: 'Ini garis tepi negara mana?',
   ajuda: {
     titulo: 'Bantuan',
@@ -362,9 +363,9 @@ export const id = {
   faltantes: 'Belum',
   campoNome: 'Nama wilayah',
   dicaCampo: 'Ketik nama',
-  concluidoEm: 'Semua wilayah ditemukan dalam',
-  msgErro: 'Tidak ada wilayah dengan nama itu. Periksa ejaan lengkapnya.',
-  msgRepetido: 'Wilayah ini sudah disebutkan.',
+  concluidoEm: 'Semua ditemukan dalam',
+  msgErro: 'Nama itu tidak ada di kuis ini. Periksa ejaan lengkapnya.',
+  msgRepetido: 'Nama ini sudah disebutkan.',
   msgVazio: 'Ketik sebuah nama.',
   msgEncerrado: 'Permainan sudah selesai.',
   // Mode belajar dan ulasan

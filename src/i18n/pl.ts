@@ -157,6 +157,7 @@ export const pl = {
   codigos: 'Kody',
   campoCodigo: 'Wpisz kod',
   codigoDesconhecido: 'Nieznany kod.',
+  mostrarFps: 'Pokaż FPS',
   perguntaContorno: 'Z jakiego państwa jest ten kontur?',
   ajuda: {
     titulo: 'Pomoc',
@@ -362,9 +363,9 @@ export const pl = {
   faltantes: 'Brakujące',
   campoNome: 'Nazwa regionu',
   dicaCampo: 'Wpisz nazwę',
-  concluidoEm: 'Wszystkie regiony znalezione w',
-  msgErro: 'Nie ma regionu o tej nazwie. Sprawdź pełną pisownię.',
-  msgRepetido: 'Ten region już został wymieniony.',
+  concluidoEm: 'Wszystko znalezione w',
+  msgErro: 'Tej nazwy nie ma w tym quizie. Sprawdź pełną pisownię.',
+  msgRepetido: 'Ta nazwa została już podana.',
   msgVazio: 'Wpisz nazwę.',
   msgEncerrado: 'Gra już się skończyła.',
   // Tryb nauki i powtórki
