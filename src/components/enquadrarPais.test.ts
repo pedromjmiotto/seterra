@@ -19,6 +19,17 @@ it('mapa de estados abre no próprio país: todo estado dentro da tela, e o paí
   }
 }, 30000)
 
+it('o país não sai achatado: um grau de latitude mede o mesmo que um grau de longitude corrigido', () => {
+  for (const [sigla, lon, lat] of [['RU', 90, 60], ['NO', 12, 65], ['BR', -53, -10]] as const) {
+    const itens = ARQUIVOS[`../data/estadosAmerica/${sigla}.json`].estados.map((e): Item => ({ type: 'Feature', id: e.id, properties: { name: e.nome }, geometry: e.geo.geometry }))
+    const { projecao } = enquadrarMapa(itens, 'pais')
+    const [[x, y], [xLeste], [, yNorte]] = [projecao([lon, lat])!, projecao([lon + 1, lat])!, projecao([lon, lat + 1])!]
+    const proporcao = (xLeste - x) / Math.cos((lat * Math.PI) / 180) / (y - yNorte)
+    expect(proporcao, sigla).toBeGreaterThan(0.8)
+    expect(proporcao, sigla).toBeLessThan(1.25)
+  }
+})
+
 it('arquipélago conta inteiro; ilhota longe de um estado grande não encolhe o mapa', () => {
   const quadrado = (x: number, lado: number) => [[[x, 0], [x, lado], [x + lado, lado], [x + lado, 0], [x, 0]]]
   const item = (...partes: number[][][][]): Item => ({ type: 'Feature', id: 'x', properties: { name: 'x' }, geometry: { type: 'MultiPolygon', coordinates: partes } })

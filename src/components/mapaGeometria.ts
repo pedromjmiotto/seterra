@@ -1,5 +1,5 @@
 // Cálculo do enquadramento do mapa, sem React: a mesma regra serve ao componente e aos testes.
-import { geoAlbers, geoArea, geoBounds, geoCentroid, geoConicEqualArea, geoDistance, geoNaturalEarth1, geoPath, type GeoProjection } from 'd3-geo'
+import { geoAlbers, geoArea, geoBounds, geoCentroid, geoConicEqualArea, geoDistance, geoNaturalEarth1, geoPath, geoProjection, type GeoProjection, type GeoRawProjection } from 'd3-geo'
 import type { FeatureCollection } from 'geojson'
 import type { Item } from '../data/geo'
 import type { Enquadramento } from './GeoMap'
@@ -291,11 +291,21 @@ export function caixaComPontos(caixa: Caixa, partes: Caixa[], pontos: [number, n
   return unirCaixas(pontos.flatMap((p) => [[p, p] as Caixa, partes.reduce((a, b) => (distancia(b, p) < distancia(a, p) ? b : a), caixa)]))
 }
 
+// Mapa de um país só: largura e altura na proporção certa na latitude dele. Com a projeção do mundo, a Rússia e o Canadá
+// saíam achatados (até o dobro da largura), e as regiões ficavam finas para o dedo.
+function projecaoDoPais(lat: number): GeoProjection {
+  const c = Math.cos((lat * Math.PI) / 180)
+  const conta: GeoRawProjection = (x, y) => [x * c, y]
+  conta.invert = (x, y) => [x / c, y]
+  return geoProjection(conta)
+}
+
 // Estados de um país: a tela é o próprio país, não o mundo de polo a polo (a Áustria abria na África).
 function enquadrarPais(itens: Item[], centro?: [number, number], pontos: Lugar[] = []): Enquadrado {
   const principais = itens.map((f) => (itens.length > 1 ? partePrincipal(f) : maiorParte(f)))
-  const [lon] = centro ?? geoCentroid({ type: 'MultiPoint', coordinates: principais.map((f) => geoCentroid(f)) })
-  const projecao = geoNaturalEarth1().rotate([-lon, 0]).translate([0, 0])
+  const meio = geoCentroid({ type: 'MultiPoint', coordinates: principais.map((f) => geoCentroid(f)) })
+  const [lon] = centro ?? meio
+  const projecao = projecaoDoPais(meio[1]).rotate([-lon, 0]).translate([0, 0])
   // Cada parte de cada estado é medida uma vez só, na escala padrão; o resto é conta (como no mapa de continente).
   const caminho = geoPath(projecao)
   const medidas = new Map(itens.map((f) => [f, poligonos(f).map((coordinates) => ({ coordinates, caixa: caminho.bounds({ type: 'Polygon', coordinates }) }))] as const))

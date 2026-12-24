@@ -2622,3 +2622,13 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/perguntas/Perguntas.css`.
 - **Verificação:** 12 perguntas de bandeiras de estados e 4 de países medidas e fotografadas em 360×640. Todas as etapas do `npm run check` passaram (436 testes).
 - **Commit:** "Bandeiras de estados: Próxima cabe na tela com letra grande".
+
+### Rodada 299 — Países do norte deixam de aparecer achatados
+
+- **O que mudou:** nos mapas de estados e de cidades de um país, a largura e a altura agora estão na proporção certa. Rússia, Canadá, Islândia, Noruega, Suécia, Finlândia e Reino Unido são os que mais mudam.
+- **Por quê:** esses mapas usavam a projeção do mapa-múndi, que alarga o que fica longe do equador. As 83 regiões da Rússia ficavam finas demais para o dedo.
+- **Ponto fraco:** no computador, onde a altura da tela limita o mapa, países altos (Noruega, Finlândia, Suécia) ficam mais estreitos que antes. No celular, parte de Svalbard fica atrás do mini-mapa.
+- **O que ficou de fora:** os 8 países com ilhas em quadros próprios (Espanha, Portugal, Equador, Seicheles, Guiné Equatorial, Micronésia, Nova Zelândia e Taiwan) seguem na projeção antiga. Os Estados Unidos já usavam uma projeção própria. Mapas de continente e do mundo não mudaram.
+- **Arquivos:** `src/components/mapaGeometria.ts`, `src/components/enquadrarPais.test.ts`.
+- **Verificação:** fotos de 12 países em 360×740, antes e depois de 4 deles também no computador, e quizzes de cidades do Canadá. Teste novo da proporção (Rússia, Noruega e Brasil) e o teste que confere todos os países dentro da tela. Todas as etapas do `npm run check` passaram (437 testes).
+- **Commit:** "Mapas de um país na proporção certa".
