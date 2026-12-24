@@ -320,13 +320,33 @@
   flex-direction: column;
 }
 
-/* Fim do modo clicar no celular: o resultado ocupa a metade de baixo, e o mapa encolhe para a de cima. */
-@media (max-width: 600px) and (orientation: portrait) {
+/* Fim do modo clicar com a tela em pé: o resultado ocupa a metade de baixo, e o mapa encolhe para a de cima. */
+@media (orientation: portrait) {
   .jogo-tela > .clicar:has(.clicar-resumo) .geomap.tela-cheia .geomap-svg {
     margin-top: 44px;
     height: calc(50% - 54px);
   }
+}
 
+/* Tela deitada: o resultado fica à direita, e o mapa usa o resto. No meio, ele cobria os países do quiz. */
+@media (orientation: landscape) {
+  .jogo-tela .clicar-resumo {
+    width: min(400px, 45%);
+    max-height: calc(100% - 64px);
+    margin: auto 12px 12px auto;
+  }
+
+  .jogo-tela > .clicar:has(.clicar-resumo) .geomap.tela-cheia .geomap-svg {
+    width: calc(100% - min(400px, 45%) - 24px);
+    height: calc(100% - 44px);
+  }
+
+  .jogo-tela > .clicar:has(.clicar-resumo) .geomap-zoom {
+    right: calc(min(400px, 45%) + 24px);
+  }
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
   /* Deitados no canto de baixo do mapa: em coluna, à direita, cobriam ilhas a leste (Baleares). */
   .jogo-tela.ajustada > :has(.digitar-faltantes, .clicar-resumo) .geomap-zoom {
     top: auto;

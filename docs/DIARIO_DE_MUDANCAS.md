@@ -2679,3 +2679,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/game/TypeGame.tsx`, `src/game/TypeGame.css`, `src/game/JogoTela.css`.
 - **Verificação:** medidas e fotos com 400, 640 e 740 px de altura, com letra grande, na desistência e em 1280×720. O painel ficou no mesmo lugar antes e depois do erro e do acerto. Todas as etapas do `npm run check` passaram (438 testes).
 - **Commit:** "Digitar: painel com altura fixa, sem cobrir o mapa".
+
+### Rodada 305 — O resultado não cobre mais o mapa no computador
+
+- **O que mudou:** no fim do quiz de clicar, com a tela deitada, a caixa "Fim de jogo" fica à direita e o mapa usa o resto da tela. No tablet em pé, o mapa encolhe para a metade de cima, como já era no celular.
+- **Por quê:** a caixa abria no meio e cobria os países do quiz (Ásia Central), justamente quando a pessoa quer ver onde errou.
+- **Conferido junto:** o mapa não pisca ao tocar em "Jogar de novo". Isso era uma dúvida desde a rodada 297.
+- **Arquivos:** `src/game/JogoTela.css`.
+- **Verificação:** quizzes jogados até o fim em 1280×720, 740×360, 768×1024 e 360×740, e também Suriname e Bélgica em 1280×720. O celular em pé ficou igual. Todas as etapas do `npm run check` passaram (438 testes).
+- **Commit:** "Fim de jogo: resultado ao lado do mapa em tela deitada".
