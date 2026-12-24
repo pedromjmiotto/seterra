@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { expect, it } from 'vitest'
-import { arrumarRotulos, copiaMaisPerto, lugarDoRotulo, quantoAndar } from './rotulos'
+import { areaLivre, arrumarRotulos, copiaMaisPerto, lugarDoRotulo, quantoAndar } from './rotulos'
 
 const mapa = { x: 0, y: 0, w: 300, h: 300 }
 
@@ -37,4 +37,18 @@ it('o nome vai para a cópia do mundo no meio da tela, e o mapa anda só o que f
   expect(quantoAndar(50, 100, 0.2, 0.8)).toBe(0)
   expect(quantoAndar(90, 100, 0.2, 0.8)).toBe(-10)
   expect(quantoAndar(-300, 100, 0.2, 0.8)).toBe(350)
+})
+
+it('o nome revelado não fica atrás da barra de cima do jogo', () => {
+  document.body.innerHTML = '<div class="jogo-tela"><div class="clicar-barra"></div><svg><g><text class="rotulo-revelado"></text></g></svg><div class="clicar-alvo"></div></div>'
+  const svg = document.querySelector('svg')!
+  const caixa = (seletor: string, r: DOMRect) => { document.querySelector(seletor)!.getBoundingClientRect = () => r }
+  caixa('svg', new DOMRect(0, 0, 300, 700))
+  caixa('.clicar-barra', new DOMRect(0, 0, 300, 40))
+  caixa('.clicar-alvo', new DOMRect(50, 640, 200, 50))
+  caixa('text', new DOMRect(100, 10, 80, 16))
+  expect(areaLivre(svg)).toEqual({ x: 0, y: 40, w: 300, h: 600 })
+  arrumarRotulos(svg)
+  // 30 px para baixo, menos os 14 que o nome já sobe no CSS.
+  expect(svg.querySelector('text')!.style.translate).toBe('0px 16px')
 })

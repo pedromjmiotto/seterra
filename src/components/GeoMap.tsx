@@ -7,7 +7,7 @@ import { LOCALE_NUMEROS, TEXTOS } from '../textos'
 import { ajustarVolta, alvoPerto, ALTURA, caixaEmGraus, enquadrarMapa, fazFronteira, FIPS_HAVAI, ilhasMinusculas, LARGURA, larguraDoQuiz, meioDoQuiz, subirDosBotoes, LUPA_MAXIMA, maiorParte, poligonos, TAMANHO_AMPLIADO, TAMANHO_PEQUENO, unirCaixas, type Caixa } from './mapaGeometria'
 import { fundoLeve, geometriasLeves } from './mapaLeve'
 import { gerarRelevo, type Relevo } from './relevo'
-import { arrumarRotulos, copiaMaisPerto, pontosSob, quantoAndar } from './rotulos'
+import { areaLivre, arrumarRotulos, copiaMaisPerto, pontosSob, quantoAndar } from './rotulos'
 import { tonsVizinhos } from './tons'
 import { usePintou } from './usePintou'
 import './GeoMap.css'
@@ -724,9 +724,11 @@ const travarVertical = useRef(false)
     const escala = Math.min(tela.width / vbW, tela.height / vbH)
     if (!(escala > 0)) return
     const naCopia = rotulo.x + copiaMaisPerto(rotulo.x, (vbW / 2 - t.x) / t.k, periodoRef.current)
-    // Anda só o necessário: centralizar Cabo Verde tirava metade da África da tela. Embaixo, a pergunta cobre o mapa.
+    // Anda só o necessário: centralizar Cabo Verde tirava metade da África da tela. Em cima do país ainda cabem o nome e a seta.
+    const livre = areaLivre(svg)
+    const topo = livre.y - tela.top
     const dx = quantoAndar(tela.width / 2 + (naCopia * t.k + t.x - vbW / 2) * escala, tela.width, 0.08, 0.92)
-    const dy = quantoAndar(tela.height / 2 + (rotulo.y * t.k + t.y - vbH / 2) * escala, tela.height, 0.12, 0.82)
+    const dy = quantoAndar(tela.height / 2 + (rotulo.y * t.k + t.y - vbH / 2) * escala, tela.height, (topo + (rotulo.minusculo ? 80 : 40)) / tela.height, (topo + livre.h - 24) / tela.height)
     if (dx || dy) select(svg).call(zoomRef.current.translateBy, dx / escala / t.k, dy / escala / t.k)
   }, [rotulo, vbW, vbH])
 

@@ -3065,3 +3065,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/GeoMap.tsx`, `src/components/rotulos.ts`, `src/components/rotulos.test.ts`.
 - **Verificação:** respostas reveladas de propósito em quatro mapas, com medida e fotos. Todas as etapas do `npm run check` passaram (452 testes). A mesma correção vale para os nomes das ilhas e "Minha posição" no Modo estudo, que não foram fotografados. Nada foi testado num celular de verdade.
 - **Commit:** "Nome da resposta revelada sempre na tela; mapa anda só o necessário".
+
+### Rodada 342 — O nome da resposta não fica mais atrás da barra de cima
+
+- **O que mudou:** quando a resposta revelada estava no alto do mapa (Ilhas Três Reis, na Nova Zelândia), o nome ficava escondido atrás da barra com "Erros" e "Tempo". Agora o jogo desconta a barra de cima e a pergunta de baixo: o mapa desce o que falta, e o nome e a seta aparecem inteiros.
+- **O que foi testado:** respostas reveladas de propósito nos estados de sete países (Estados Unidos, Chile, França, Indonésia, Japão, Noruega e Nova Zelândia), nas capitais dos Estados Unidos e nas cidades do Alabama. Nenhum outro nome ficou fora da tela.
+- **Modo estudo:** os nomes das ilhas e "Minha posição", que faltava conferir da rodada 341, aparecem no lugar certo.
+- **Arquivos:** `src/components/rotulos.ts`, `src/components/GeoMap.tsx`, `src/components/rotulos.test.ts`.
+- **Verificação:** nas Ilhas Três Reis, o nome passou a ficar a 55 pixels do topo, abaixo da barra, que termina em 42. Todas as etapas do `npm run check` passaram (453 testes). Nada foi testado num celular de verdade.
+- **Commit:** "Nome da resposta não fica atrás da barra de cima".

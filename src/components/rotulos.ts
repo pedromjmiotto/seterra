@@ -33,13 +33,23 @@ export function quantoAndar(p: number, tamanho: number, min: number, max: number
   return Math.max(0, min * tamanho - p) - Math.max(0, p - max * tamanho)
 }
 
+// Parte do mapa que se vê: no jogo, a barra de cima e a pergunta ficam por cima dele.
+export function areaLivre(svg: SVGSVGElement): Caixa {
+  const r = svg.getBoundingClientRect()
+  const jogo = svg.closest('.jogo-tela')
+  const topo = Math.max(r.top, jogo?.querySelector('.clicar-barra, .digitar-barra')?.getBoundingClientRect().bottom ?? r.top)
+  const base = Math.min(r.bottom, jogo?.querySelector('.clicar-alvo')?.getBoundingClientRect().top ?? r.bottom)
+  // Computador ou celular deitado, com a barra fora do mapa: vale o mapa inteiro.
+  return base > topo ? { x: r.left, y: topo, w: r.width, h: base - topo } : { x: r.left, y: r.top, w: r.width, h: r.height }
+}
+
 // Aplica no SVG já desenhado. --px (unidades do desenho por px da tela) é definido pelo GeoMap.
 export function arrumarRotulos(svg: SVGSVGElement) {
   const g = svg.querySelector('g')
   const px = Number(g?.style.getPropertyValue('--px')) || 1
   const r = svg.getBoundingClientRect()
-  const mapa = { x: r.left, y: r.top, w: r.width, h: r.height }
-  const naTela = (x: number, y: number) => x >= mapa.x && x <= mapa.x + mapa.w && y >= mapa.y && y <= mapa.y + mapa.h
+  const mapa = areaLivre(svg)
+  const naTela = (x: number, y: number) => x >= r.left && x <= r.right && y >= r.top && y <= r.bottom
   const ocupadas: Caixa[] = []
 
   // O alvo revelado e o erro (nomes centralizados) têm prioridade e só são empurrados para dentro do mapa.

@@ -765,3 +765,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Rodada 339: contorno detalhado só nas cópias do mundo que aparecem (parada ao soltar o zoom de ~170 para ~70 ms); San Marino e Vaticano por cima da Itália; o aumento da lupa diminui ao aproximar.
 - Rodada 340 (0.109.3): o traço grosso do mapa-múndi fica só com países de ilhas; Honduras, Panamá, Equador e outros de terra firme perderam o contorno grosso.
 - Rodada 341: o nome e a seta da resposta revelada vão para a cópia do mundo que está na tela (antes, 10 de 10 ficavam fora no mapa-múndi do celular); o mapa anda só o necessário para mostrar a resposta.
+- Rodada 342: o nome da resposta revelada desconta a barra de cima e a pergunta (Ilhas Três Reis ficava escondido); conferido em estados, capitais e cidades.
