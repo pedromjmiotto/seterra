@@ -81,6 +81,9 @@ const FOLGA_ARRASTE = 0.5
 const RAIO_TOQUE = 16
 // Cidades a menos disto uma da outra, em pixels da tela, não dá para escolher com o dedo: o toque aproxima em vez de responder.
 const AMONTOADAS = 8
+// Países menores que isto na tela, em pixels, podem ficar três ou mais debaixo da ponta do dedo (mundo inteiro no celular).
+const PAIS_MIUDO = 24
+const PONTA_DO_DEDO = 4
 // Continente abre aproximado; a pessoa afasta até a área inteira do quiz, e arrasta para ver os extremos.
 const ZOOM_INICIAL_CONTINENTE = 1.5
 // Ilhas menores que isto (em pixels do mapa) ganham um círculo de toque transparente, para o dedo acertar.
@@ -311,6 +314,7 @@ function GeoMapBase({ features: itens, enquadramento, centro, faixaLat, pontos =
   const zoomRef = useRef<ZoomBehavior<SVGSVGElement, unknown> | null>(null)
   const arrastou = useRef(false)
   const abriuGrupo = useRef(0)
+  const dedoRef = useRef<{ clientX: number; clientY: number } | null>(null)
   const onDuploRef = useRef(onDuplo)
   useEffect(() => {
     onDuploRef.current = onDuplo
@@ -572,6 +576,7 @@ const travarVertical = useRef(false)
     svg.on('pointerdown.gesto', (e: PointerEvent) => {
       const [x, y] = pointer(e, svg.node())
       inicio = { x, y }
+      dedoRef.current = { clientX: e.clientX, clientY: e.clientY }
       movido = false
       arrastou.current = false
       window.clearTimeout(segurar)
@@ -755,22 +760,46 @@ const travarVertical = useRef(false)
     setPonto(`${grau(ll[1], 'N', 'S')}, ${grau(lon, TEXTOS.leste, TEXTOS.oeste)}`)
   }
 
+  // Leva o amontoado para o meio da tela: aproximando no dedo, o lugar procurado podia sair pela borda.
+  function abrirGrupo(e: React.MouseEvent<SVGSVGElement>, [cx, cy]: [number, number], fator: number) {
+    e.stopPropagation()
+    abriuGrupo.current = Date.now()
+    select(e.currentTarget).call(zoomRef.current!.transform, zoomIdentity.translate(vbW / 2, vbH / 2).scale(zoomTransform(e.currentTarget).k * fator).translate(-cx, -cy))
+  }
+
+  const semResposta = (id: string) => !estados[id] || estados[id] === 'errado'
+
+  // Três ou mais países debaixo da ponta do dedo, e o tocado é miúdo: a resposta seria um sorteio.
+  function dedoCobreVarios(dedo: { clientX: number; clientY: number }, debaixo: Element, perto?: string) {
+    const regiao = debaixo.closest<SVGElement>('path.regiao[data-id]')
+    const r = regiao?.getBoundingClientRect()
+    if (r && Math.max(r.width, r.height) > PAIS_MIUDO) return false
+    const ids = new Set([regiao?.dataset.id, perto])
+    for (let i = 0; i < 8; i++) {
+      const a = (i * Math.PI) / 4
+      ids.add(document.elementFromPoint(dedo.clientX + PONTA_DO_DEDO * Math.cos(a), dedo.clientY + PONTA_DO_DEDO * Math.sin(a))?.closest<SVGElement>('path.regiao[data-id]')?.dataset.id)
+    }
+    ids.delete(undefined)
+    return ids.size > 2 && [...ids].some((id) => semResposta(id!))
+  }
+
   // Conta, e não um círculo invisível por ilhota: eram 1.497 no mundo, e pesavam em cada quadro do arraste.
   function tocarPerto(e: React.MouseEvent<SVGSVGElement>) {
     if (!gRef.current) return
+    // No celular, o navegador empurra o clique alguns pixels para o alvo que acha mais provável: tocar no Peru virava Equador. Vale onde o dedo encostou.
+    // detail 0: clique sem dedo nem mouse (leitor de tela).
+    const dedo = (e.detail && dedoRef.current) || e
+    dedoRef.current = null
+    const debaixo = document.elementFromPoint(dedo.clientX, dedo.clientY) ?? (e.target as Element)
+    const podeAbrir = !arrastou.current && !Object.values(estados).includes('piscar')
     const raio = RAIO_TOQUE * (parseFloat(gRef.current.style.getPropertyValue('--px')) || 1)
     // Quiz de cidades: vale a mais perto do dedo, mesmo tocando ao lado dela ou onde duas se cobrem.
     if (features.length === 0) {
-      const cidade = alvoPerto(pontosXY, pointer(e, gRef.current), raio, 0)
-      const livres = pontosXY.filter((p) => !estados[p.id] || estados[p.id] === 'errado')
-      const grupo = arrastou.current || Object.values(estados).includes('piscar') ? undefined : vizinhaColada(pontosXY, livres, cidade, AMONTOADAS * raio / RAIO_TOQUE)
-      const { k } = zoomTransform(e.currentTarget)
-      if (grupo && zoomRef.current && k < inicialRef.current.k * 100) {
-        e.stopPropagation()
-        abriuGrupo.current = Date.now()
-        // No meio da tela: aproximando no dedo, a cidade procurada podia sair pela borda.
+      const cidade = alvoPerto(pontosXY, pointer(dedo, gRef.current), raio, 0)
+      const grupo = !podeAbrir ? undefined : vizinhaColada(pontosXY, pontosXY.filter((p) => semResposta(p.id)), cidade, AMONTOADAS * raio / RAIO_TOQUE)
+      if (grupo && zoomTransform(e.currentTarget).k < inicialRef.current.k * 100) {
         const { cx, cy } = pontosXY.find((p) => p.id === cidade)!
-        select(e.currentTarget).call(zoomRef.current.transform, zoomIdentity.translate(vbW / 2, vbH / 2).scale(k * grupo.fator).translate(-cx, -cy))
+        abrirGrupo(e, [cx, cy], grupo.fator)
         return
       }
       const circulo = [...gRef.current.querySelectorAll<SVGCircleElement>('circle.ponto')].find((c) => c.dataset.id === cidade)
@@ -783,8 +812,12 @@ const travarVertical = useRef(false)
     if ((e.target as Element).classList.contains('ponto')) return
     // O ajuste "Marcador de país pequeno" também muda o alcance do toque.
     const marcador = parseFloat(getComputedStyle(gRef.current).getPropertyValue('--marcador')) || 1
-    const direto = (e.target as Element).closest<SVGElement>('path.regiao[data-id]')?.dataset.id
-    const toque = quemFoiTocado(alvos, pointer(e, gRef.current), raio * marcador, periodo, direto)
+    const direto = debaixo.closest<SVGElement>('path.regiao[data-id]')?.dataset.id
+    const toque = quemFoiTocado(alvos, pointer(dedo, gRef.current), raio * marcador, periodo, direto) ?? (direto ? [direto] as [string] : undefined)
+    if (podeAbrir && dedoCobreVarios(dedo, debaixo, toque?.[0])) {
+      abrirGrupo(e, pointer(dedo, gRef.current), 4)
+      return
+    }
     if (!toque) return
     e.stopPropagation()
     marcarPonto(e)

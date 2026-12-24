@@ -3124,3 +3124,14 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/GeoMap.tsx`, `src/components/mapaGeometria.ts`, `src/components/GeoMap.css`, `src/components/mapaGeometria.test.ts`.
 - **Verificação:** um robô com dedo simulado, tocando 3 pixels ao lado do ponto, jogou as 20 maiores cidades do Havaí, do Alabama, do Kansas e do Colorado: 80 de 80 certas, nenhum erro, no máximo dois toques por cidade. Todas as etapas do `npm run check` passaram (456 testes, um novo). Nada foi testado num celular de verdade.
 - **Commit:** "Toque em cidades amontoadas aproxima em vez de responder".
+
+### Rodada 348 — O toque vale onde o dedo encostou, e o amontoado de países aproxima
+
+- **O defeito:** no celular, o navegador empurra o toque alguns pixels para o alvo que acha mais provável. É uma ajuda para links de páginas, mas no mapa ela trocava o país: tocar dentro do Peru contava como Equador, e dentro do Cazaquistão, como Uzbequistão. A correção da rodada 344 não pegava isso, porque foi testada com cliques, e não com toques de dedo.
+- **O que mudou:** o jogo usa a posição exata em que o dedo encostou. E, se o dedo cobre três ou mais países e o tocado é miúdo na tela (Caribe, Bálcãs e Golfo no Mundo inteiro), o toque aproxima o mapa ali, sem contar como resposta.
+- **Medição (dedo simulado, 3 pixels ao lado do meio de cada país):** Mundo inteiro, de 34 para 57 certas em 70; América Central, de 19 para 21 em 21; Europa, de 43 para 45 em 45 só com a posição do dedo, e 43 em 45 na repetição com as duas mudanças (Croácia e Itália erraram).
+- **O que ainda erra:** quando o dedo cai de fato em cima de outro país miúdo, como Lesoto no lugar de Essuatíni.
+- **Conferido depois:** Havaí e Kansas, 40 de 40 cidades certas; toque duplo, arraste, pinça e segurar o dedo não marcam resposta; o jogo responde ao toque em até 101 ms com o processador 6 vezes mais lento.
+- **Arquivo:** `src/components/GeoMap.tsx`.
+- **Verificação:** todas as etapas do `npm run check` passaram (456 testes). Não há teste automático novo: o empurrão só acontece num navegador de verdade. Nada foi testado num celular de verdade.
+- **Commit:** "Toque vale onde o dedo encostou; amontoado de países aproxima".
