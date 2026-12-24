@@ -2659,3 +2659,14 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/mapaGeometria.ts` e os dois testes de enquadramento.
 - **Verificação:** fotos dos dois países em 360×740 e 1280×720. O teste confere que nenhum quadro cobre terra nem outro quadro. Todas as etapas do `npm run check` passaram (438 testes).
 - **Commit:** "Maurício e Palau: ilhas distantes em quadros".
+
+### Rodada 303 — Antígua e Barbuda aparece grande
+
+- **O que mudou:** no quiz de regiões, Barbuda e Redonda ficam em quadros, e a ilha de Antígua, com 6 das 8 regiões, enche a largura da tela.
+- **Por quê:** as duas ilhas distantes deixavam as 6 regiões espremidas num canto.
+- **Para revisar:** a posição dos 2 quadros foi escolhida à mão. Barbuda está na metade da escala e Redonda, três vezes maior.
+- **Junto:** o teste dos nomes de lugares dependia de sorteio e falhava de vez em quando. Agora sorteia até o nome aparecer.
+- **O que ficou de fora:** Fiji e Tonga foram olhados e ficam como estão. Em Fiji, as ilhas principais já usam a largura; Tonga é espalhado por natureza.
+- **Arquivos:** `src/components/mapaGeometria.ts`, os dois testes de enquadramento e `src/extras/nomesVias.test.ts`.
+- **Verificação:** fotos em 360×740 e 1280×720. O teste confere que nenhum quadro cobre terra nem outro quadro. Todas as etapas do `npm run check` passaram (438 testes).
+- **Commit:** "Antígua e Barbuda: ilhas distantes em quadros".

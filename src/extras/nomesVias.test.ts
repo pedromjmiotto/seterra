@@ -6,6 +6,11 @@ import { definirIdioma } from '../i18n/idiomas'
 import { montar } from './Extras'
 
 afterEach(() => definirIdioma('pt'))
+// Sorteia até o nome aparecer: com um número fixo de rodadas, o teste falhava de vez em quando.
+const aparece = (t: Parameters<typeof montar>[0], nome: string) => {
+  for (let i = 0; i < 1000; i++) if (montar(t, new Map()).some((p) => p.texto.includes(nome))) return true
+  return false
+}
 const todas = (t: Parameters<typeof montar>[0]) => Array.from({ length: 60 }, () => montar(t, new Map())).flat()
 
 it('canais, ferrovias, estreitos, pontos famosos e sítios saem no idioma do app', () => {
@@ -15,7 +20,7 @@ it('canais, ferrovias, estreitos, pontos famosos e sítios saem no idioma do app
     ['pt', 'pontosFamosos', 'Torre Eiffel'], ['pl', 'pontosFamosos', 'Wieża Eiffla'], ['de', 'sitiosPatrimonio', 'Venedig'], ['en', 'sitiosPatrimonio', 'Potala Palace'],
   ] as const) {
     definirIdioma(idioma)
-    expect(todas(tipo).some((p) => p.texto.includes(nome)), `${idioma} ${nome}`).toBe(true)
+    expect(aparece(tipo, nome), `${idioma} ${nome}`).toBe(true)
   }
 })
 

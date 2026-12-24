@@ -237,12 +237,16 @@ const LUGAR_DAS_ILHAS: Record<string, [number, number]> = {
   // Palau: Sonsorol e Hatobohei, a sudoeste.
   'PLW-5259': [134.15, 7.75],
   'PLW-5247': [134.22, 7.5],
+  // Antígua e Barbuda: Barbuda ao norte e Redonda a sudoeste.
+  'ATG-5091': [-61.79, 17.25],
+  'ATG-5092': [-61.885, 16.95],
 }
 
 // Açores e Madeira na metade da escala: no tamanho certo, os Açores são mais largos que Portugal e espremiam os distritos.
+// Barbuda também: é quase do tamanho de Antígua.
 // Hatobohei também: os dois recifes, longe um do outro, são mais largos que Palau.
-// Kermadec, Antípodas, Campbell e Sonsorol ampliadas: no tamanho certo seriam só um ponto.
-const ESCALA_DAS_ILHAS: Record<string, number> = { 'PRT-735': 0.5, 'PRT-736': 0.5, 'PLW-5247': 0.5, 'PLW-5259': 3, 'NZL-5471': 3, 'NZL-5477': 3, 'NZL-5478': 2 }
+// Kermadec, Antípodas, Campbell, Sonsorol e Redonda ampliadas: no tamanho certo seriam só um ponto.
+const ESCALA_DAS_ILHAS: Record<string, number> = { 'PRT-735': 0.5, 'PRT-736': 0.5, 'PLW-5247': 0.5, 'PLW-5259': 3, 'ATG-5091': 0.5, 'ATG-5092': 3, 'NZL-5471': 3, 'NZL-5477': 3, 'NZL-5478': 2 }
 
 // País no lugar; cada arquipélago num quadro sobre o mar, na mesma escala (menos os de ESCALA_DAS_ILHAS).
 function enquadrarComQuadros(perto: Item[], longe: Item[], contorno: Item[]): Enquadrado {
