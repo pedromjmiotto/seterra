@@ -3210,3 +3210,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/GeoMap.tsx`.
 - **Verificação:** todas as etapas do `npm run check` passaram (462 testes). Nada foi testado num celular de verdade.
 - **Commit:** "Oceania cobre a tela inteira no celular comprido".
+
+### Rodada 356 — Botões e régua no lugar certo nos quizzes de membros e fronteiras
+
+- **O que mudou:** no celular em pé, os botões de zoom dos quizzes "Membros de…" e "Países com fronteira com…" saíram de cima do mapa, no alto, e foram para baixo. A régua de distância fica na borda do mapa, e não mais solta no vazio embaixo dele.
+- **Por quê:** no alto, os botões cobriam o norte da Rússia no quiz dos vizinhos dela, e Svalbard no da União Europeia. Na OPEP e na Rússia, a régua ficava até 250 pixels abaixo do mapa.
+- **Medição:** nos 8 quizzes, em 4 tamanhos de celular, os botões não cobrem nenhum país do quiz ao abrir, com uma exceção: um pedaço da Grécia no quiz da Alemanha, em telas baixas (320 × 568 e 360 × 640). A régua fica a 8 pixels da borda do mapa, desce com ele ao aproximar e volta ao afastar.
+- **Arquivos:** `src/components/GeoMap.tsx` e `src/perguntas/Perguntas.css`.
+- **Verificação:** todas as etapas do `npm run check` passaram (462 testes). Nada foi testado num celular de verdade.
+- **Commit:** "Botões de zoom e régua sem cobrir países nos quizzes de membros".

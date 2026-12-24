@@ -193,13 +193,14 @@ section:has(> .perg > .membros-mapa) {
   height: 100%;
 }
 
-/* Celular em pé: botões de zoom deitados no alto, sobre o mar. Embaixo, cobriam países a tocar (Turquia, Filipinas). */
+/* Celular em pé: botões de zoom deitados embaixo, sobre a Antártida, a África ou o vazio. */
 @media (max-width: 600px) and (orientation: portrait) {
   .membros-mapa .geomap-zoom {
-    top: 8px;
-    bottom: auto;
     flex-direction: row;
   }
+}
+.membros-mapa .escala-mapa {
+  bottom: calc(8px + var(--sobra, 0px));
 }
 
 /* Fim da rodada: o que a pessoa errou, com a resposta certa. */

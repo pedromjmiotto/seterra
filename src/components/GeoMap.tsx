@@ -515,6 +515,10 @@ const travarVertical = useRef(false)
         const b = projecaoRef.current.invert?.([cx + 50, cy])
         const kmPorPx = a && b ? (geoDistance(a, b) * 6371) / 100 / (escala * k) : 0
         barra.hidden = !(kmPorPx > 0)
+        // Fundo que sobra abaixo do polo Sul: nos quizzes de membros, a régua fica na borda do mapa, e não solta no vazio.
+        const fimDoMapa = projecaoRef.current([0, -90])?.[1]
+        const sobra = travarVertical.current && fimDoMapa !== undefined ? tela.height / 2 - (t.y + fimDoMapa * k - vb.height / 2) * escala : 0
+        barra.style.setProperty('--sobra', `${Math.max(0, sobra)}px`)
         if (kmPorPx > 0) {
           const maximo = kmPorPx * 120
           const base = 10 ** Math.floor(Math.log10(maximo))
