@@ -21,6 +21,11 @@
   fill: var(--mar);
 }
 
+.fora-do-mapa {
+  fill: var(--cor-fundo);
+  pointer-events: none;
+}
+
 .geomap-svg {
   display: block;
   width: 100%;

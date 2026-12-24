@@ -4,7 +4,7 @@ import { pointer, select } from 'd3-selection'
 import { zoom, zoomIdentity, zoomTransform, type ZoomBehavior } from 'd3-zoom'
 import type { Item } from '../data/geo'
 import { LOCALE_NUMEROS, TEXTOS } from '../textos'
-import { ajustarVolta, alvoPerto, alvosSob, ALTURA, caixaEmGraus, cobrirPolos, enquadrarMapa, fazFronteira, FIPS_HAVAI, ilhasMinusculas, LARGURA, larguraDoQuiz, meioDoQuiz, subirDosBotoes, LUPA_MAXIMA, maiorParte, poligonos, TAMANHO_AMPLIADO, TAMANHO_PEQUENO, unirCaixas, type Caixa, quemFoiTocado, vizinhaColada } from './mapaGeometria'
+import { ajustarVolta, alvoPerto, alvosSob, ALTURA, caixaEmGraus, cobrirPolos, prenderNosPolos, enquadrarMapa, fazFronteira, FIPS_HAVAI, ilhasMinusculas, LARGURA, larguraDoQuiz, meioDoQuiz, subirDosBotoes, LUPA_MAXIMA, maiorParte, poligonos, TAMANHO_AMPLIADO, TAMANHO_PEQUENO, unirCaixas, type Caixa, quemFoiTocado, vizinhaColada } from './mapaGeometria'
 import { fundoLeve, geometriasLeves } from './mapaLeve'
 import { gerarRelevo, type Relevo } from './relevo'
 import { areaLivre, arrumarRotulos, copiaMaisPerto, pontosSob, quantoAndar } from './rotulos'
@@ -74,6 +74,7 @@ export const GeoMap = memo(function GeoMap(props: ComponentProps<typeof GeoMapBa
 // Listas padrão fixas: um [] novo a cada render refaria toda a geometria do mapa a cada tique do cronômetro.
 const SEM_PONTOS: Ponto[] = []
 const SEM_ITENS: Item[] = []
+const limitarPadrao = zoom<SVGSVGElement, unknown>().constrain()
 const COPIAS = [-1, 0, 1, 2]
 // Quanto do mundo repetido fica pronto além de cada lado da tela, em larguras do desenho: aparece ao arrastar, antes de redesenhar.
 const FOLGA_ARRASTE = 0.5
@@ -641,7 +642,16 @@ const travarVertical = useRef(false)
   // Limite de arraste: no mundo é infinito na horizontal; no continente, fica na área dos países do quiz.
   useEffect(() => {
     if (!zoomRef.current || !svgRef.current) return
-    const polos: [number, number] = [projecao([0, 90])![1], area[1][1]]
+    const polos: [number, number] = [projecao([0, 90])![1], projecao([0, -90])![1]]
+    // A parte do mapa que aparece na tela, no enquadramento que cobre de um polo ao outro.
+    const cobrir = () => {
+      const svg = svgRef.current!.getBoundingClientRect()
+      const mapa = svgRef.current!.closest('.geomap')!.getBoundingClientRect()
+      const jogo = svgRef.current!.closest('.jogo-tela')
+      const topo = jogo?.querySelector('.clicar-barra, .digitar-barra')?.getBoundingClientRect().bottom ?? mapa.top
+      const base = jogo?.querySelector('.digitar-painel')?.getBoundingClientRect().top ?? mapa.bottom
+      return svg.width > 0 && base > topo ? cobrirPolos([vbW, vbH], [svg.width, svg.height], [topo - svg.top, base - svg.top], polos) : undefined
+    }
     zoomRef.current.translateExtent(
       enquadramento === 'mundo'
         // Na vertical, a faixa do próprio mapa; na horizontal, só até onde há cópias do mundo desenhadas (sem borda).
@@ -662,6 +672,7 @@ const travarVertical = useRef(false)
         const tela = svgRef.current.getBoundingClientRect()
         let k = tela.width < tela.height ? 1 : ZOOM_INICIAL_CONTINENTE
         let [focoX, focoY] = foco
+        const c = quadros.length || caixaPontos ? undefined : cobrir()
         if (faixaV && svgRef.current) {
           // Tela medida: com o desenho em "caber" (meet), a altura visível em unidades é altura da tela / escala base.
           const r = svgRef.current.getBoundingClientRect()
@@ -671,6 +682,8 @@ const travarVertical = useRef(false)
           if (faixaV.lados) {
             const [oeste, leste] = faixaV.lados
             k = Math.max(1, Math.min(k, (r.width * 0.94) / (escala * (leste - oeste))))
+            // Aproxima até cobrir a tela de polo a polo, sem cortar país nos lados.
+            if (c) k = Math.max(k, Math.min(c.k, (r.width * 0.98) / (escala * (leste - oeste))))
             // Se nem tudo cabe (a Rússia, na Europa), o centro é o dos outros países.
             if (faixaV.largura! * escala * k > r.width) focoX = (oeste + leste) / 2
           }
@@ -682,19 +695,19 @@ const travarVertical = useRef(false)
             const sobra = naTela([0, Math.max(vbH, area[1][1])])[1] - r.height
             focoY += Math.max(0, Math.min(subir, sobra)) / (escala * k)
           }
-          // Abaixo do polo não há mapa: o desenho desce até a borda de baixo, se houver mapa escondido em cima para ocupar o lugar.
-          const naAltura = (y: number) => r.height / 2 + (y - focoY) * escala * k
-          focoY -= Math.max(0, Math.min(r.height - naAltura(area[1][1]), -naAltura(area[0][1]))) / (escala * k)
         }
-        inicialRef.current = zoomIdentity.translate(vbW / 2, vbH / 2).scale(k).translate(-focoX, -focoY)
+        let y = vbH / 2 - focoY * k
+        if (c) {
+          const [[, topo], [, base]] = c.janela
+          y = prenderNosPolos(y, k, [topo, base], polos)
+          // O d3 só conhece o viewBox; a tela em pé mostra bem mais, e arrastar passava dos polos.
+          zoomRef.current.extent([[0, topo], [vbW, base]]).constrain((t, tela, limite) =>
+            zoomIdentity.translate(limitarPadrao(t, tela, limite).x, prenderNosPolos(t.y, t.k, [topo, base], polos)).scale(t.k))
+        }
+        inicialRef.current = zoomIdentity.translate(vbW / 2 - focoX * k, y).scale(k)
       } else if (enquadramento === 'mundo') {
-        const svg = svgRef.current.getBoundingClientRect()
-        const mapa = svgRef.current.closest('.geomap')!.getBoundingClientRect()
-        const jogo = svgRef.current.closest('.jogo-tela')
-        const topo = jogo?.querySelector('.clicar-barra, .digitar-barra')?.getBoundingClientRect().bottom ?? mapa.top
-        const base = jogo?.querySelector('.digitar-painel')?.getBoundingClientRect().top ?? mapa.bottom
-        if (!(svg.width > 0 && base > topo)) return
-        const c = cobrirPolos([vbW, vbH], [svg.width, svg.height], [topo - svg.top, base - svg.top], polos)
+        const c = cobrir()
+        if (!c) return
         // O d3 só conhece o viewBox; a tela em pé mostra bem mais, e arrastar passava dos polos.
         zoomRef.current.extent(c.janela)
         inicialRef.current = zoomIdentity.translate(c.x, c.y).scale(c.k)
@@ -779,7 +792,7 @@ const travarVertical = useRef(false)
     const z = zoomRef.current!
     const t = zoomIdentity.translate(vbW / 2, vbH / 2).scale(zoomTransform(e.currentTarget).k * fator).translate(-cx, -cy)
     // Perto dos polos, o meio da tela mostraria mar que não existe.
-    select(e.currentTarget).call(z.transform, enquadramento === 'mundo' ? z.constrain()(t, z.extent().call(e.currentTarget, undefined), z.translateExtent()) : t)
+    select(e.currentTarget).call(z.transform, enquadramento === 'mundo' || enquadramento === 'continente' ? z.constrain()(t, z.extent().call(e.currentTarget, undefined), z.translateExtent()) : t)
   }
 
   const semResposta = (id: string) => !estados[id] || estados[id] === 'errado'
@@ -935,6 +948,8 @@ const travarVertical = useRef(false)
           </clipPath>
         )}
         <g ref={gRef} style={{ '--k': 1 } as CSSProperties}>
+        {/* Abaixo do polo Sul não há mar: o que sobra na tela é fundo. */}
+        {(enquadramento === 'mundo' || enquadramento === 'continente') && !quadros.length && <rect x={-vbW * 20} y={projecao([0, -90])![1]} width={vbW * 41} height={vbH * 20} className="fora-do-mapa" />}
           {/* Mapa-múndi e continentes: cópias lado a lado para o que cruza a linha de data aparecer inteiro. */}
           {(periodo > 0 ? COPIAS : [0]).map((j, i) => (
             <g key={j} ref={(el) => { copiasRef.current[i] = el }} transform={`translate(${j * periodo} 0)`}>

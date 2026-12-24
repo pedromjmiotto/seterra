@@ -416,6 +416,10 @@ export function cobrirPolos(vb: [number, number], svg: [number, number], visivel
   return { janela, k, x: (vb[0] / 2) * (1 - k), y: janela[0][1] - polos[0] * k }
 }
 
+// Posição vertical que não mostra nada além dos polos. Se o mapa não enche a tela, o polo Norte fica no topo.
+export const prenderNosPolos = (y: number, k: number, [topo, base]: [number, number], polos: [number, number]) =>
+  Math.min(topo - polos[0] * k, Math.max(y, base - polos[1] * k))
+
 // Posição horizontal dentro de uma volta: o desenho repetido fica igual a cada volta.
 export function ajustarVolta(x: number, periodo: number, k: number): number {
   const volta = periodo * k

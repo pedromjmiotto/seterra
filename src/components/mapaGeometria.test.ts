@@ -19,7 +19,7 @@ import es from '../data/estadosAmerica/ES.json'
 import ki from '../data/estadosAmerica/KI.json'
 import pt from '../data/estadosAmerica/PT.json'
 import sc from '../data/estadosAmerica/SC.json'
-import { ajustarVolta, alvoPerto, alvosSob, caixaComPontos, caixaEmGraus, cobrirPolos, enquadrarMapa, larguraDoQuiz, meioDoQuiz, quemFoiTocado, subirDosBotoes, vizinhaColada, unirCaixas } from './mapaGeometria'
+import { ajustarVolta, alvoPerto, alvosSob, caixaComPontos, caixaEmGraus, cobrirPolos, enquadrarMapa, larguraDoQuiz, meioDoQuiz, prenderNosPolos, quemFoiTocado, subirDosBotoes, vizinhaColada, unirCaixas } from './mapaGeometria'
 
 let paises: Item[]
 let estados: Item[]
@@ -93,6 +93,14 @@ describe('mundo sem mar além dos polos', () => {
     const naTela = (y: number) => h / 2 + (c.y + y * c.k - vbH / 2) * escala
     expect(naTela(norte)).toBeCloseTo(topo)
     expect(naTela(sul)).toBeCloseTo(base)
+  })
+
+  it('continente: anda só o que falta, e o mapa baixo demais encosta no topo', () => {
+    // Polos em 0 e 100, tela de 0 a 50 e zoom 1: a posição vai de -50 a 0.
+    expect(prenderNosPolos(-20, 1, [0, 50], [0, 100])).toBe(-20)
+    expect(prenderNosPolos(30, 1, [0, 50], [0, 100])).toBe(0)
+    expect(prenderNosPolos(-90, 1, [0, 50], [0, 100])).toBe(-50)
+    expect(prenderNosPolos(-20, 1, [0, 150], [0, 100])).toBe(0)
   })
 })
 
