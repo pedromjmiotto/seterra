@@ -231,11 +231,18 @@ const LUGAR_DAS_ILHAS: Record<string, [number, number]> = {
   'NZL-5477': [175.6, -46.3],
   'NZL-5478': [171.8, -48.4],
   'NZL-5479': [167.6, -49],
+  // Maurício: Agalega ao norte e Rodrigues a leste. Sem os quadros, a ilha principal ficava do tamanho de um botão.
+  'MUS-5180': [57.38, -20],
+  'MUS-5194': [57.71, -19.9],
+  // Palau: Sonsorol e Hatobohei, a sudoeste.
+  'PLW-5259': [134.15, 7.75],
+  'PLW-5247': [134.22, 7.5],
 }
 
 // Açores e Madeira na metade da escala: no tamanho certo, os Açores são mais largos que Portugal e espremiam os distritos.
-// Kermadec, Antípodas e Campbell ampliadas: no tamanho certo seriam só um ponto.
-const ESCALA_DAS_ILHAS: Record<string, number> = { 'PRT-735': 0.5, 'PRT-736': 0.5, 'NZL-5471': 3, 'NZL-5477': 3, 'NZL-5478': 2 }
+// Hatobohei também: os dois recifes, longe um do outro, são mais largos que Palau.
+// Kermadec, Antípodas, Campbell e Sonsorol ampliadas: no tamanho certo seriam só um ponto.
+const ESCALA_DAS_ILHAS: Record<string, number> = { 'PRT-735': 0.5, 'PRT-736': 0.5, 'PLW-5247': 0.5, 'PLW-5259': 3, 'NZL-5471': 3, 'NZL-5477': 3, 'NZL-5478': 2 }
 
 // País no lugar; cada arquipélago num quadro sobre o mar, na mesma escala (menos os de ESCALA_DAS_ILHAS).
 function enquadrarComQuadros(perto: Item[], longe: Item[], contorno: Item[]): Enquadrado {

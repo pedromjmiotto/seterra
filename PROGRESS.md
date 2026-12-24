@@ -725,3 +725,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Rodada 299: mapas de estados e cidades na proporção certa; Rússia, Canadá e países nórdicos não aparecem mais achatados.
 - Rodada 300 (versão 0.107.0): proporção certa também nos 8 países com ilhas em quadros, e o quadro de Kermadec saiu de trás do mini-mapa.
 - Rodada 301: o mini-mapa volta a descer quando cobre uma região do quiz (erro da rodada 297). Proporção certa nos continentes foi testada e desfeita, porque diminuía os países.
+- Rodada 302: Maurício e Palau abrem grandes no quiz de regiões, com as ilhas distantes em quadros (posição dos quadros para revisar).

@@ -2649,3 +2649,13 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/MiniMapa.tsx`, `src/components/miniMapaDesce.test.tsx`.
 - **Verificação:** fotos de 8 países em 360×740, e comparação com a versão anterior à rodada 297. O teste novo falha sem a correção. Todas as etapas do `npm run check` passaram (438 testes).
 - **Commit:** "Mini-mapa volta a sair de cima das regiões".
+
+### Rodada 302 — Maurício e Palau aparecem grandes
+
+- **O que mudou:** no quiz de regiões, as ilhas distantes ficam em quadros sobre o mar, como já era em Portugal e na Espanha. Em Maurício, são Agalega e Rodrigues. Em Palau, Sonsorol e Hatobohei.
+- **Por quê:** as ilhas ficam a centenas de quilômetros e encolhiam o resto. As outras 14 regiões de Maurício cabiam num espaço do tamanho de um botão, impossível de acertar sem aproximar.
+- **Para revisar:** a posição dos 4 quadros foi escolhida à mão. Os contornos continuam os da fonte. Hatobohei está na metade da escala e Sonsorol, três vezes maior.
+- **O que ficou de fora:** Tonga, Fiji (Rotuma) e Antígua e Barbuda têm o mesmo problema, em grau menor.
+- **Arquivos:** `src/components/mapaGeometria.ts` e os dois testes de enquadramento.
+- **Verificação:** fotos dos dois países em 360×740 e 1280×720. O teste confere que nenhum quadro cobre terra nem outro quadro. Todas as etapas do `npm run check` passaram (438 testes).
+- **Commit:** "Maurício e Palau: ilhas distantes em quadros".
