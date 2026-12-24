@@ -350,6 +350,12 @@ html[data-tema='claro'] .regiao:not(.ponto, [class*='estado-']) {
   pointer-events: none;
 }
 
+/* No modo digitar a seta mostra um acerto: a cor do acerto, e não a do erro. */
+.seta.certa {
+  fill: var(--mapa-primeira);
+  stroke: #1e293b;
+}
+
 /* Ilhas miúdas: traço fino, que engrossa com o zoom (até 2 px), para não cobrir a própria ilha. */
 .geomap .regiao.miudo,
 .geomap .regiao.miudo[class*='estado-'] {

@@ -112,6 +112,8 @@ export function TypeGame(props: TypeGameProps) {
 
   const faltando = faltantes(estado)
   const ultimo = estado.encontrados.at(-1)
+  // Mostra onde fica o que a pessoa acabou de escrever: num país pequeno só mudava um pontinho. A cidade já mostra o próprio nome.
+  const achado = !acabou && dificuldade !== 'sem-pistas' && !pontos.some((p) => p.id === ultimo) ? ultimo : undefined
   const tempo = (fim ?? agora) - inicio
 
   // Cor: encontrada = verde; desistiu = faltantes em vermelho; resto = neutro.
@@ -134,7 +136,7 @@ export function TypeGame(props: TypeGameProps) {
         </span>
       </div>
 
-      <GeoMap telaCheia features={features} enquadramento={enquadramento} centro={centro} faixaLat={faixaLat} pontos={pontos} contorno={contorno} contexto={contexto} dificuldade={dificuldade} estados={estados} />
+      <GeoMap telaCheia features={features} enquadramento={enquadramento} centro={centro} faixaLat={faixaLat} pontos={pontos} contorno={contorno} contexto={contexto} dificuldade={dificuldade} estados={estados} mostrarNome={achado} />
       {!pais && ultimo && <DisputaNoMapa key={ultimo} alpha2={ultimo} nome={nomes.get(ultimo)!} />}
 
       {/* Fora do painel: dentro dele, cada erro o fazia crescer e cobrir o sul do mapa. */}

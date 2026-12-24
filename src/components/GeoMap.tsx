@@ -915,7 +915,7 @@ const travarVertical = useRef(false)
             <g className="na-copia" data-x={rotulo.x}>
               {rotulo.minusculo && (
                 <g transform={`translate(${rotulo.x} ${rotulo.y})`}>
-                  <path className="seta" d="M-3,-46H3V-22H10L0,-6L-10,-22H-3Z" />
+                  <path className={`seta ${mostrarNome && estados[mostrarNome] === 'correto' ? 'certa' : ''}`} d="M-3,-46H3V-22H10L0,-6L-10,-22H-3Z" />
                 </g>
               )}
               <text x={rotulo.x} y={rotulo.y} className={`rotulo-mapa rotulo-revelado ${rotulo.minusculo ? 'com-seta' : ''}`} textAnchor="middle">

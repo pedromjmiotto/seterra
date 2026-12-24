@@ -3074,3 +3074,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/rotulos.ts`, `src/components/GeoMap.tsx`, `src/components/rotulos.test.ts`.
 - **Verificação:** nas Ilhas Três Reis, o nome passou a ficar a 55 pixels do topo, abaixo da barra, que termina em 42. Todas as etapas do `npm run check` passaram (453 testes). Nada foi testado num celular de verdade.
 - **Commit:** "Nome da resposta não fica atrás da barra de cima".
+
+### Rodada 343 — Modo Digitar mostra onde fica o país que você acertou
+
+- **O que mudou:** no modo Digitar, ao acertar um nome, o mapa mostra esse nome em cima do lugar e, nos pequenos, uma seta branca. Antes, ao escrever "Tuvalu" ou "Bahrein", só mudavam o contador e um pontinho. Se o lugar estiver fora da tela, o mapa anda até ele.
+- **Onde não vale:** na dificuldade "Sem pistas", que não mostra nomes, e nas cidades, que já mostravam o próprio nome.
+- **O que foi conferido e já estava bom:** Rota entre países, Vizinhos, membros da União Europeia e da OPEP e países com fronteira com a Rússia.
+- **Arquivos:** `src/game/TypeGame.tsx`, `src/components/GeoMap.tsx`, `src/components/GeoMap.css`.
+- **Verificação:** fotos com a tela na altura do teclado aberto, no Mundo inteiro, na Ásia Ocidental e na Noruega. Todas as etapas do `npm run check` passaram (453 testes). Nada foi testado num celular de verdade.
+- **Commit:** "Modo digitar mostra onde fica o país acertado".
