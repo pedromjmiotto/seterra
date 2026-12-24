@@ -2612,3 +2612,13 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/GeoMap.tsx`.
 - **Verificação:** desenho e enquadramento idênticos aos de antes em Europa (clicar e digitar), OPEP e estados do Brasil. Toque e arraste testados na Europa, e Modo estudo aberto na Europa Ocidental. Todas as etapas do `npm run check` passaram (436 testes).
 - **Commit:** "O quiz abre na hora do toque".
+
+### Rodada 298 — "Próxima" cabe na tela nas bandeiras de estados, com letra grande
+
+- **O que mudou:** com letra grande e celular baixo (tela de até 700 px de altura), a bandeira da pergunta fica menor.
+- **Por quê:** em 360×640, o botão "Próxima" terminava entre 638 e 690 px, quase sempre fora da tela, e era preciso rolar a cada pergunta. Agora termina entre 602 e 622 px.
+- **Tentado e desfeito:** mostrar as telas de escolher país (Estados e Modo domínio) antes do mapa, como na rodada 297. A tela reagia 0,67 s antes, mas o mapa e a lista, que são o que se usa ali, chegavam em média 0,36 s depois (8 medidas de cada lado).
+- **Rodada 297 medida de novo:** em Europa e África, 8 medidas de cada lado, a tela nova caiu de 1,05 s para 0,05 s e o mapa ficou pronto em 0,81 s, contra 1,05 s antes. A mudança fica.
+- **Arquivos:** `src/perguntas/Perguntas.css`.
+- **Verificação:** 12 perguntas de bandeiras de estados e 4 de países medidas e fotografadas em 360×640. Todas as etapas do `npm run check` passaram (436 testes).
+- **Commit:** "Bandeiras de estados: Próxima cabe na tela com letra grande".

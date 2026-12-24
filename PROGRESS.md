@@ -721,3 +721,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Rodada 295: nas perguntas, o botão "Próxima" cabe na tela em celular de 360 × 640, sem encolher mapa nem bandeira.
 - Rodada 296: com letra grande, perguntas com mapa ou bandeira usam duas colunas, e as quatro respostas cabem na tela.
 - Rodada 297: a tela do quiz aparece na hora do toque (de 0,6–1,0 s para menos de 0,1 s na simulação), e o mapa entra em seguida.
+- Rodada 298: com letra grande em celular baixo, a bandeira fica menor e o botão "Próxima" cabe na tela. Abrir as telas de escolha antes do mapa foi testado e desfeito, porque atrasava o mapa.
