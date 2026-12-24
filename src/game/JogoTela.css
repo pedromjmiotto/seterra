@@ -218,6 +218,30 @@
   height: calc(100% - 154px);
 }
 
+/* Celular: os botões descem para outra linha, e o painel com a lista de citados é mais alto. */
+@media (max-width: 600px) and (min-height: 521px) {
+  .jogo-tela > .digitar .geomap.tela-cheia .geomap-svg {
+    height: calc(100% - 199px);
+  }
+}
+
+/* Aviso de erro: faixa logo acima do campo, sobre a borda do mapa; some quando a pessoa volta a digitar. */
+.jogo-tela .digitar-msg {
+  position: relative;
+  z-index: 3;
+  box-sizing: border-box;
+  max-width: calc(100% - 16px);
+  margin: auto auto 6px;
+  padding: 6px 12px;
+  background: var(--cor-botao);
+  border: 1px solid var(--cor-errado);
+  border-radius: 8px;
+  font-size: var(--texto-s);
+}
+.jogo-tela .digitar-msg + .digitar-painel {
+  margin-top: 0;
+}
+
 /* Desistiu: a lista de faltantes ocupa até metade da tela, e o mapa encolhe para a outra metade. */
 .jogo-tela > .digitar:has(.digitar-faltantes) .geomap.tela-cheia .geomap-svg {
   height: calc(50% - 44px);
@@ -281,7 +305,7 @@
   /* País alto (Chile, Nova Zelândia): o mapa começa abaixo dos botões e do mini-mapa, senão eles cobriam o norte. */
   .jogo-tela.ajustada > .digitar:not(:has(.digitar-faltantes)) .geomap.tela-cheia .geomap-svg {
     margin-top: 108px;
-    height: calc(100% - 218px);
+    height: calc(100% - 263px);
   }
 }
 
@@ -333,4 +357,11 @@
 
 .disputa-mapa[open] summary {
   white-space: normal;
+}
+
+/* Teclado do celular aberto: a lista de citados sai, para sobrar mapa. */
+@media (max-height: 520px) {
+  .jogo-tela > .digitar:not(:has(.digitar-botoes)) .digitar-painel details {
+    display: none;
+  }
 }

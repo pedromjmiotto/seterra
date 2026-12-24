@@ -26,6 +26,11 @@
   text-align: center;
 }
 
+/* O lugar da lista já fica guardado antes do primeiro acerto: o painel não cresce, e o mapa não é coberto. */
+.digitar-painel details.vazio {
+  visibility: hidden;
+}
+
 .digitar-painel summary {
   padding: 10px 0;
   cursor: pointer;

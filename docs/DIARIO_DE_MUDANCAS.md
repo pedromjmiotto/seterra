@@ -2670,3 +2670,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/mapaGeometria.ts`, os dois testes de enquadramento e `src/extras/nomesVias.test.ts`.
 - **Verificação:** fotos em 360×740 e 1280×720. O teste confere que nenhum quadro cobre terra nem outro quadro. Todas as etapas do `npm run check` passaram (438 testes).
 - **Commit:** "Antígua e Barbuda: ilhas distantes em quadros".
+
+### Rodada 304 — No modo digitar, o painel não cobre mais o mapa
+
+- **O que mudou:** o painel do campo de texto fica sempre da mesma altura durante o jogo. O aviso de nome errado virou uma faixa acima do campo e some quando a pessoa volta a digitar. Com o teclado do celular aberto, a lista "Citados" sai, para sobrar mapa.
+- **Por quê:** a cada erro o painel crescia 85 px e, no primeiro acerto, 45 px. Isso cobria o sul do mapa (a ponta do Chile e da Argentina), e o aviso antigo continuava na tela durante a nova tentativa.
+- **O outro lado:** no celular, o mapa abre 45 px mais baixo do que antes, porque o lugar da lista já fica guardado. No computador, o tamanho é o mesmo.
+- **Arquivos:** `src/game/TypeGame.tsx`, `src/game/TypeGame.css`, `src/game/JogoTela.css`.
+- **Verificação:** medidas e fotos com 400, 640 e 740 px de altura, com letra grande, na desistência e em 1280×720. O painel ficou no mesmo lugar antes e depois do erro e do acerto. Todas as etapas do `npm run check` passaram (438 testes).
+- **Commit:** "Digitar: painel com altura fixa, sem cobrir o mapa".

@@ -137,6 +137,8 @@ export function TypeGame(props: TypeGameProps) {
       <GeoMap telaCheia features={features} enquadramento={enquadramento} centro={centro} faixaLat={faixaLat} pontos={pontos} contorno={contorno} contexto={contexto} dificuldade={dificuldade} estados={estados} />
       {!pais && ultimo && <DisputaNoMapa key={ultimo} alpha2={ultimo} nome={nomes.get(ultimo)!} />}
 
+      {/* Fora do painel: dentro dele, cada erro o fazia crescer e cobrir o sul do mapa. */}
+      {!acabou && mensagem && <p className="digitar-msg">{mensagem}</p>}
       <div className="digitar-painel">
         {!acabou && (
           <form className="digitar-form" onSubmit={enviar}>
@@ -144,7 +146,10 @@ export function TypeGame(props: TypeGameProps) {
               ref={campo}
               type="text"
               value={texto}
-              onChange={(e) => setTexto(e.target.value)}
+              onChange={(e) => {
+                setTexto(e.target.value)
+                setMensagem('')
+              }}
               placeholder={dica}
               autoFocus
               autoComplete="off"
@@ -156,7 +161,6 @@ export function TypeGame(props: TypeGameProps) {
             </button>
           </form>
         )}
-        {!acabou && mensagem && <p className="digitar-msg">{mensagem}</p>}
 
         {concluido(estado) && (
           <p className="digitar-fim">
@@ -188,8 +192,8 @@ export function TypeGame(props: TypeGameProps) {
         )}
 
         {/* Fechada por padrão: a lista cresce a cada acerto e cobriria o mapa. */}
-        {estado.encontrados.length > 0 && (
-          <details>
+        {(!acabou || estado.encontrados.length > 0) && (
+          <details className={estado.encontrados.length ? undefined : 'vazio'}>
             <summary>{TEXTOS.citados}</summary>
             <p>{estado.encontrados.map((id) => nomes.get(id)).join(', ')}</p>
           </details>
