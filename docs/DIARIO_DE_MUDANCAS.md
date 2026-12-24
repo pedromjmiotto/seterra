@@ -2967,3 +2967,14 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/extras/Extras.tsx`.
 - **Verificação:** fotos de 6 quizzes em celular baixo com texto grande e de 3 no computador, sem marcas nas bordas. Todas as etapas do `npm run check` passaram (448 testes). Não há teste automático de velocidade, e nada foi testado num celular de verdade.
 - **Commit:** "Perguntas com mapa trocam na hora".
+
+### Rodada 334 — Buscar responde na hora
+
+- **O que mudou:** na tela Buscar, cada letra aparece logo que é digitada, e os resultados vêm em seguida.
+- **Por quê:** a cada letra, o app limpava de novo os acentos de milhares de nomes e varria a lista inteira de apelidos de países para cada quiz.
+- **Como:** os nomes limpos ficam guardados, os apelidos são separados por país uma vez por busca, e a letra não espera mais a procura.
+- **Medidas (celular simulado 6 vezes mais lento, digitando "san paulo" e "texas"):** tempo até a letra aparecer, de 15–187 ms para 22–74 ms; a metade das letras, de cerca de 64 para 31 ms.
+- **O que foi medido e já estava bom:** cada letra no modo Digitar (Europa e mundo, até 35 ms), as chaves dos Ajustes (até 100 ms) e as fichas do Modo estudo (até 104 ms).
+- **Arquivos:** `src/pesquisa/buscar.ts`, `src/pesquisa/Pesquisa.tsx`, `src/App.tsx`.
+- **Verificação:** 16 buscas (sem texto, com acento, sigla, nome em inglês, capital, estado, cidade e texto sem resultado) deram exatamente a mesma lista na versão antiga e na nova, em português. Voltar do quiz mantém o texto. Todas as etapas do `npm run check` passaram (448 testes). Não testei num celular de verdade.
+- **Commit:** "Buscar responde na hora".

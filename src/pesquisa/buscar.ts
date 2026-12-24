@@ -14,23 +14,24 @@ export interface ResultadoBusca {
   abrir: () => void
 }
 
-// São uns 6 mil nomes, procurados a cada letra: guarda as formas de cada um.
-const prontas = new Map<string, string[]>()
-function formas(nome: string): string[] {
-  const f = prontas.get(nome) ?? variantes(nome)
-  prontas.set(nome, f)
-  return f
+// São uns 6 mil nomes, procurados a cada letra: guarda cada um já normalizado, e as formas dele num texto só, com espaço antes de cada palavra.
+const prontos = new Map<string, { chave: string; formas: string }>()
+function pronto(nome: string) {
+  let p = prontos.get(nome)
+  if (!p) prontos.set(nome, (p = { chave: normalizar(nome), formas: variantes(nome).map((v) => ` ${v}`).join('\n') }))
+  return p
 }
 
 // Nome do quiz em qualquer trecho; país só pelo começo da palavra ("oma" acha Omã, não Romênia).
 export function buscar(resultados: ResultadoBusca[], texto: string): ResultadoBusca[] {
   const t = normalizar(texto)
   return resultados.flatMap((r) => {
-    if (normalizar(r.nome).includes(t)) return [r]
-    const tem = (p: string) => formas(p).some((x) => ` ${x}`.includes(` ${t}`))
+    if (pronto(r.nome).chave.includes(t)) return [r]
+    const tem = (p: string) => pronto(p).formas.includes(` ${t}`)
     const nomes = [...(r.paises ?? []).filter(tem), ...(r.apelidos ?? []).filter(([a]) => tem(a)).map(([, nome]) => nome)]
     // Sem repetir grafias ("Califórnia" e "California") nem o nome do próprio quiz, que já está no botão.
-    const achou = nomes.filter((n, i) => n !== r.nome && nomes.findIndex((m) => normalizar(m) === normalizar(n)) === i)
+    const vistos = new Set<string>()
+    const achou = nomes.filter((n) => vistos.size < vistos.add(pronto(n).chave).size && n !== r.nome)
     return nomes.length ? [{ ...r, achou }] : []
   })
 }

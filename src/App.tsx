@@ -310,8 +310,13 @@ function Jogo() {
     const eu: Tela = { tipo: 'pesquisa' }
     const { modo, lugar, resposta } = filtros
     // Apelidos e nome em inglês também acham ("EUA", "Germany"), como valem no modo digitar.
-    const apelidos = Object.entries(aliasesDe(idioma))
-    const apelidosDe = (ids: string[]) => apelidos.filter(([, id]) => ids.includes(id)).map(([apelido, id]): [string, string] => [apelido, nomeDoPais(id, PAISES.find((p) => p.alpha2 === id)?.nome ?? apelido, idioma)])
+    const apelidos = new Map<string, [string, string][]>()
+    for (const [apelido, id] of Object.entries(aliasesDe(idioma))) {
+      const doPais = apelidos.get(id) ?? []
+      doPais.push([apelido, doPais[0]?.[1] ?? nomeDoPais(id, PAISES.find((p) => p.alpha2 === id)?.nome ?? apelido, idioma)])
+      apelidos.set(id, doPais)
+    }
+    const apelidosDe = (ids: string[]) => ids.flatMap((id) => apelidos.get(id) ?? [])
     const quizzesMundo = (comCapitais = false) =>
       QUIZZES_MUNDO.filter((q) => q.id !== 'sub:Oceania').map((q) => {
         const paises = PAISES.filter((p) => q.itens.includes(p.alpha2))

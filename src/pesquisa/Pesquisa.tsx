@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { startTransition, useMemo, useState, type ReactNode } from 'react'
 import { divisao } from '../dominio/divisoes'
 import { CabecalhoTela } from '../components/Cabecalho'
 import { IconeInicio } from '../components/IconesInicio'
@@ -43,10 +43,13 @@ function Escolha<T extends string>({ titulo, opcoes, valor, onEscolher }: { titu
   )
 }
 
-export function Pesquisa({ filtros, onFiltros, dificuldade, onDificuldade, resultados, chaveComplexo, onVoltar }: Props) {
-  const { modo, lugar, resposta, texto } = filtros
+export function Pesquisa({ filtros: aplicados, onFiltros, dificuldade, onDificuldade, resultados, chaveComplexo, onVoltar }: Props) {
+  const { modo, lugar, resposta, texto } = aplicados
+  // A letra aparece na hora; a procura, que pode demorar em celular lento, vem logo depois.
+  const [digitado, setDigitado] = useState(texto)
+  const filtros = { ...aplicados, texto: digitado }
   const T = TEXTOS.busca
-  const todos = buscar(resultados, texto)
+  const todos = useMemo(() => buscar(resultados, texto), [resultados, texto])
   const achados = todos.filter((r) => !r.complexo)
   // Capitais, bandeiras e contorno só existem para países; bandeira não se digita.
   const mudarModo = (m: ModoBusca) => onFiltros({ ...filtros, modo: m, lugar: m === 'mapa' ? lugar : 'pais', resposta: m === 'pais-bandeira' ? 'clicar' : resposta })
@@ -76,7 +79,11 @@ export function Pesquisa({ filtros, onFiltros, dificuldade, onDificuldade, resul
   return (
     <section className="busca">
       <CabecalhoTela titulo={T.titulo} icone={<IconeInicio nome="lupa" />} onVoltar={onVoltar} />
-      <input type="search" maxLength={60} value={texto} placeholder={T.campo} aria-label={T.campo} onChange={(e) => onFiltros({ ...filtros, texto: e.target.value })} />
+      <input type="search" maxLength={60} value={digitado} placeholder={T.campo} aria-label={T.campo} onChange={(e) => {
+        const texto = e.target.value
+        setDigitado(texto)
+        startTransition(() => onFiltros({ ...filtros, texto }))
+      }} />
       {/* Com texto, os resultados vêm antes: no celular, os filtros enchiam a tela e pareciam não achar nada. */}
       {texto.trim() ? <>{lista}{escolhas}</> : <>{escolhas}{lista}</>}
     </section>

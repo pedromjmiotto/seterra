@@ -757,3 +757,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Rodada 331: o contorno detalhado só entra depois do gesto de zoom (pior parada com o dedo na tela: de cerca de 0,2 para 0,05 s na simulação); nas perguntas com mapa, "Próxima" cabe em celular de 640 px de altura.
 - Rodada 332: a primeira abertura de Ajuda, Modo estudo, Desafio diário e Mais quizzes não espera mais 0,3 s com "Carregando" (na simulação, de 0,36–0,47 s para 0,05–0,16 s).
 - Rodada 333: nas perguntas com mapa (rios, lagos, mares, desertos…), a troca de pergunta caiu de cerca de 0,2 para 0,03 s na simulação; o mapa da próxima é preparado enquanto a pessoa lê.
+- Rodada 334: na tela Buscar, a letra aparece na hora e a procura ficou mais leve (na simulação, pior letra de 187 para 74 ms), com os mesmos resultados.
