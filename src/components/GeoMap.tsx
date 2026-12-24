@@ -184,7 +184,7 @@ function calcularMapa(features: Item[], enquadramento: Enquadramento, centro: [n
     const lon = -(projecao as { rotate(): number[] }).rotate()[0]
     const y0 = projecao([lon, faixa[0]])![1]
     const y1 = projecao([lon, faixa[1]])![1]
-    faixaV = { span: Math.abs(y1 - y0), largura: qx1 - qx0, lados: larguraDoQuiz(features, projecao) }
+    faixaV = { span: Math.abs(y1 - y0), largura: qx1 - qx0, lados: larguraDoQuiz(features, projecao, partes) }
     // Centro horizontal: o meio dos países do quiz, para as duas pontas (oeste e leste) ficarem nas bordas.
     // Na vertical, o meio do desenho, e não a latitude média: a projeção achata perto do polo, e o sul da Europa abria embaixo da resposta.
     foco = [(qx0 + qx1) / 2, (y0 + y1) / 2]

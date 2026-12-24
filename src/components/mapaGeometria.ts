@@ -113,13 +113,23 @@ export function pertoDoQuadro(projecao: GeoProjection, largura: number, altura: 
 // Oeste e leste do quiz no desenho: o que tem de caber na largura da tela ao abrir.
 // De cada país contam as partes grandes (a Guiana Francesa e os Açores não puxam a tela). Um país que sozinho
 // ocupa mais da metade da largura e esticaria muito a dos outros (a Rússia, na Europa) aparece só em parte.
-export function larguraDoQuiz(features: Item[], projecao: GeoProjection): [number, number] {
+// medidas: caixa de cada parte de um país no desenho, quando já calculada.
+export function larguraDoQuiz(features: Item[], projecao: GeoProjection, medidas?: (f: Item) => Caixa[]): [number, number] {
   const caminho = geoPath(projecao)
   const lados = features.flatMap((f) => {
-    const partes = f.geometry.type === 'MultiPolygon' ? f.geometry.coordinates.map((coordinates) => ({ type: 'Polygon' as const, coordinates })) : [f.geometry]
-    const areas = partes.map((p) => caminho.area(p))
-    const minimo = Math.max(...areas) * 0.2
-    const xs = partes.filter((_, i) => areas[i] >= minimo).flatMap((p) => caminho.bounds(p).map((c) => c[0])).filter(Number.isFinite)
+    const partes = poligonos(f).map((coordinates) => ({ type: 'Polygon' as const, coordinates }))
+    const caixas = medidas?.(f) ?? partes.map((p) => caminho.bounds(p))
+    // A área nunca passa da caixa: ilhota com caixa pequena sai sem medir a área, que é a conta cara. Parte única nem precisa dela.
+    const daCaixa = caixas.map(([[x0, y0], [x1, y1]]) => (x1 - x0) * (y1 - y0))
+    const areas = partes.map(() => 0)
+    let maior = 0
+    if (partes.length > 1)
+      for (const i of [...partes.keys()].sort((a, b) => daCaixa[b] - daCaixa[a])) {
+        if (daCaixa[i] < maior * 0.2) break
+        areas[i] = caminho.area(partes[i])
+        maior = Math.max(maior, areas[i])
+      }
+    const xs = caixas.filter((_, i) => areas[i] >= maior * 0.2).flatMap((c) => c.map((p) => p[0])).filter(Number.isFinite)
     return xs.length ? [[Math.min(...xs), Math.max(...xs)] as [number, number]] : []
   })
   const unir = (l: [number, number][]): [number, number] => [Math.min(...l.map((a) => a[0])), Math.max(...l.map((a) => a[1]))]

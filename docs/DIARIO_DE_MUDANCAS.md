@@ -2531,3 +2531,13 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/GeoMap.tsx`, `src/components/GeoMap.test.ts`.
 - **Verificação:** teste novo da comparação de listas. Fotos em 360 px do Domínio América, do Domínio Europa, das cidades dos EUA e dos estados da Espanha. Não testei o zoom guardado na tela nem num celular de verdade. Todas as etapas do `npm run check` passaram (435 testes).
 - **Commit:** "Lista de países responde na hora".
+
+### Rodada 290 — Menos contas ao abrir continentes (versão 0.106.0)
+
+- **O que mudou:** a conta que decide a largura do mapa de um continente leva um terço do tempo. No total, o ganho é pequeno: Países da Europa abriu em 1,36 e 1,58 s antes, e em 1,35 e 1,21 s depois, num celular simulado 6 vezes mais lento.
+- **Por quê:** ela media de novo cada ilha que o mapa já tinha medido.
+- **Versão:** 0.106.0 (versionCode 135), com as rodadas 281 a 290. APK e exe gerados, sem publicar.
+- **O que ficou de fora:** abrir um continente ainda leva mais de 1 segundo na simulação.
+- **Arquivos:** `src/components/mapaGeometria.ts`, `src/components/GeoMap.tsx`, `package.json`, `package-lock.json`, `android/app/build.gradle`, `README.md`.
+- **Verificação:** enquadramento idêntico ao de antes nos 18 mapas de continentes e regiões. Fotos de Europa, Ásia e Américas em 360 px. Também confirmei na tela a rodada 289: o zoom fica onde a pessoa deixou ao filtrar e ao tocar num país bloqueado; antes voltava ao começo. Todas as etapas do `npm run check` passaram (435 testes).
+- **Commit:** "Menos contas ao abrir continentes (0.106.0)".
