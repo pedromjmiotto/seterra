@@ -139,10 +139,6 @@
   bottom: auto;
 }
 
-.jogo-tela.ajustada > .clicar:has(.clicar-resumo) .geomap-zoom {
-  top: calc(var(--topo-mapa) + 60px);
-}
-
 .jogo-tela .geomap.tela-cheia {
   position: absolute;
   inset: 0;
@@ -255,9 +251,13 @@
   font-size: var(--texto-s);
 }
 
-/* Não passa por cima do mini-mapa, que tem 96px. */
+/* Quiz de um país: a nota vem no painel do resultado, fora do mapa. */
 .ajustada .disputa-mapa {
-  max-width: min(420px, calc(100% - 122px));
+  position: static;
+  max-width: none;
+  max-height: none;
+  margin: 8px 0;
+  text-align: left;
 }
 
 /* Celular em pé: botões de zoom deitados no alto, à esquerda do mini-mapa. Em coluna cobriam o leste do quiz (Hokkaido, no Japão). */
@@ -273,8 +273,7 @@
 }
 
 @media (max-width: 600px) and (min-height: 521px) and (orientation: portrait) {
-  .jogo-tela.ajustada > .digitar .geomap-zoom,
-  .jogo-tela.ajustada > .clicar:has(.clicar-resumo) .geomap-zoom {
+  .jogo-tela.ajustada > .digitar .geomap-zoom {
     top: var(--topo-mapa);
     right: 108px;
   }
@@ -286,15 +285,23 @@
   }
 }
 
-/* Mapa baixo (teclado aberto ou lista de faltantes): o norte do país abre junto do topo, então o mini-mapa sai e os botões ficam no canto. */
-.jogo-tela.ajustada:has(.digitar-faltantes) .mini-mapa {
+/* Mapa baixo (teclado aberto, lista de faltantes ou resultado): o norte do país abre junto do topo, então o mini-mapa sai e os botões ficam no canto. */
+.jogo-tela.ajustada:has(.digitar-faltantes, .clicar-resumo) .mini-mapa {
   display: none;
 }
 
-.jogo-tela.ajustada > .digitar:has(.digitar-faltantes) .geomap-zoom {
+.jogo-tela.ajustada > :has(.digitar-faltantes, .clicar-resumo) .geomap-zoom {
   top: var(--topo-mapa);
   right: 8px;
   flex-direction: column;
+}
+
+/* Fim do modo clicar no celular: o resultado ocupa a metade de baixo, e o mapa encolhe para a de cima. */
+@media (max-width: 600px) and (orientation: portrait) {
+  .jogo-tela > .clicar:has(.clicar-resumo) .geomap.tela-cheia .geomap-svg {
+    margin-top: 44px;
+    height: calc(50% - 54px);
+  }
 }
 
 @media (max-width: 600px) and (max-height: 520px) {

@@ -175,7 +175,7 @@ export function ClickGame(props: ClickGameProps) {
         mostrarErro={piscando ?? undefined}
         onClique={clicarMapa}
       />
-      {ultimo && (pais ? <DisputaNoMapa {...pais} /> : <DisputaNoMapa key={ultimo} alpha2={ultimo} nome={nomes.get(ultimo)!} />)}
+      {!pais && ultimo && <DisputaNoMapa key={ultimo} alpha2={ultimo} nome={nomes.get(ultimo)!} />}
 
       {!terminou && alvo && (
         <div className={`clicar-alvo ${(nomes.get(alvo)?.length ?? 0) > 18 ? 'longo' : ''}`} aria-live="polite">
@@ -216,6 +216,7 @@ export function ClickGame(props: ClickGameProps) {
             {TEXTOS.jogarDeNovo}
           </button>
           <BotaoCompartilhar texto={TEXTOS.textoQuiz(tituloQuiz, TEXTOS.modoClicar, contar(estado).primeira, ids.length, formatarTempo(tempo))} />
+          {pais && <DisputaNoMapa {...pais} />}
         </div>
       )}
     </section>

@@ -2418,3 +2418,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/mapaGeometria.ts`, `src/game/JogoTela.css`, `src/components/mapaGeometria.test.ts`, `src/components/enquadrarPais.test.ts`.
 - **Verificação:** fotos da Nova Zelândia (clicar, digitar, teclado aberto e desistir), do Chile, do Japão e da Espanha. O teste dos quadros agora inclui a Nova Zelândia. Todas as etapas do `npm run check` passaram.
 - **Commit:** "Nova Zelândia maior; no modo digitar o mapa começa abaixo dos botões".
+
+### Rodada 278 — No fim do quiz, o mapa aparece inteiro
+
+- **O que mudou:** no modo clicar, em celular em pé, o mapa encolhe para a metade de cima quando o resultado aparece, e o país inteiro fica à vista. Nos quizzes de um país, o mini-mapa some no resultado, e a nota sobre território em disputa vai para o painel do resultado, nos modos clicar e digitar.
+- **Por quê:** o resultado tapava metade do mapa, o mini-mapa ficava em cima da lista de erros, e a nota cobria regiões do país durante a partida toda.
+- **O que ficou de fora:** nos quizzes de países (Europa, América Central), a nota continua no alto do mapa, depois de cada resposta, porque muda a cada país. Na Espanha, os botões ainda ficam perto das Baleares no resultado.
+- **Arquivos:** `src/game/JogoTela.css`, `src/game/ClickGame.tsx`, `src/game/TypeGame.tsx`.
+- **Verificação:** partidas completas simuladas no modo clicar (Nova Zelândia, Espanha e América Central), com fotos do fim, e "Desistir" no Japão. Todas as etapas do `npm run check` passaram.
+- **Commit:** "Fim do quiz: mapa inteiro à vista e nota de disputa no resultado".
