@@ -2728,3 +2728,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/GeoMap.css`.
 - **Verificação:** fotos de Michigan nos temas claro e escuro e com o mapa bege, antes e depois de responder. Todas as etapas do `npm run check` passaram (438 testes; os testes foram repetidos com menos processos, porque o computador estava sem memória).
 - **Commit:** "Cidades: pontos escuros, fáceis de ver".
+
+### Rodada 310 — Nome do erro sempre dentro da tela (versão 0.108.0)
+
+- **O que mudou:** ao tocar numa cidade ou região errada perto da borda do mapa, o nome dela é puxado para dentro da tela.
+- **Por quê:** o nome saía cortado (Sterling Heights, em Michigan, passava 20 px da borda). Só o nome da resposta revelada tinha esse cuidado.
+- **Arquivos:** `src/components/rotulos.ts`, `src/components/GeoMap.tsx`; versão em `package.json`, `package-lock.json`, `README.md` e `android/app/build.gradle` (código 137).
+- **Verificação:** o mesmo toque medido na versão antiga e na nova, em 360×740. Todas as etapas do `npm run check` passaram (438 testes). APK e exe gerados depois do commit.
+- **Commit:** "Versão 0.108.0: nome do erro sempre dentro da tela".

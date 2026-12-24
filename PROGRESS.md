@@ -733,3 +733,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Rodada 307: enquadramento medido nos 193 países e nos 17 quizzes de continente, sem regiões escondidas. A nota de disputa dos quizzes de vizinhos fica sobre o mapa.
 - Rodada 308: aproximar o mapa com dois dedos trava menos (508–835 ms para 178–400 ms em simulação lenta, na Noruega e no Chile).
 - Rodada 309: nos quizzes de cidades, os pontos ainda sem resposta ficaram escuros com borda branca, fáceis de ver.
+- Rodada 310 (versão 0.108.0): o nome da cidade ou região errada não sai mais cortado na borda. O exe desta versão corrige o mini-mapa da 0.107.0.

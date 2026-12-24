@@ -659,7 +659,7 @@ const travarVertical = useRef(false)
 
   useEffect(() => {
     if (svgRef.current) arrumarRotulos(svgRef.current)
-  }, [estados, rotulo, pontosXY, tocado])
+  }, [estados, rotulo, errado, pontosXY, tocado])
 
   // Alvo revelado fora da tela (mapa aproximado): leva o mapa até ele.
   useEffect(() => {

@@ -31,17 +31,17 @@ export function arrumarRotulos(svg: SVGSVGElement) {
   const naTela = (x: number, y: number) => x >= mapa.x && x <= mapa.x + mapa.w && y >= mapa.y && y <= mapa.y + mapa.h
   const ocupadas: Caixa[] = []
 
-  // O alvo revelado (nome centralizado) tem prioridade e só é empurrado para dentro do mapa.
-  const revelado = svg.querySelector<SVGTextElement>('.rotulo-revelado')
-  if (revelado) {
-    revelado.style.translate = ''
-    const c = revelado.getBoundingClientRect()
+  // O alvo revelado e o erro (nomes centralizados) têm prioridade e só são empurrados para dentro do mapa.
+  for (const nome of svg.querySelectorAll<SVGTextElement>('.rotulo-revelado, .rotulo-errado')) {
+    nome.style.translate = ''
+    const c = nome.getBoundingClientRect()
     let dx = 0
     let dy = 0
     if (naTela(c.left + c.width / 2, c.top + c.height / 2)) {
       dx = Math.max(0, mapa.x - c.left) - Math.max(0, c.right - mapa.x - mapa.w)
       dy = Math.max(0, mapa.y - c.top) - Math.max(0, c.bottom - mapa.y - mapa.h)
-      if (dx || dy) revelado.style.translate = `${dx * px}px ${(dy + (revelado.classList.contains('com-seta') ? -54 : -14)) * px}px`
+      const subida = nome.classList.contains('com-seta') ? -54 : nome.classList.contains('rotulo-errado') ? -10 : -14
+      if (dx || dy) nome.style.translate = `${dx * px}px ${(dy + subida) * px}px`
     }
     ocupadas.push({ x: c.left + dx, y: c.top + dy, w: c.width, h: c.height })
   }
