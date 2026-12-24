@@ -2923,3 +2923,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/index.css`.
 - **Verificação:** medi e fotografei a tela num celular simulado de 360 × 740, antes e depois. Todas as etapas do `npm run check` passaram (447 testes).
 - **Commit:** "Domínio Europa: menos espaço vazio acima do mapa".
+
+### Rodada 330 — Modo estudo: mapa mais alto na tela (versão 0.109.2)
+
+- **O que mudou:** nas telas de região do Modo estudo, os botões "Identidades" e "Desafio rápido" ficam lado a lado. O mapa começa 56 px mais acima. Quando o texto não cabe, o segundo botão desce de linha, como antes.
+- **Por quê:** os dois botões ocupavam a largura inteira, um em cima do outro, e empurravam o mapa.
+- **Arquivos:** `src/estudo/Estudo.tsx`, `src/index.css`; versão em `package.json`, `package-lock.json`, `README.md` e `android/app/build.gradle` (código 140).
+- **Verificação:** celular simulado, nos 19 idiomas com texto grande, sem texto cortado. Todas as etapas do `npm run check` passaram (447 testes). Não testei num celular de verdade. APK e exe gerados depois do commit.
+- **Commit:** "Versão 0.109.2: Modo estudo com o mapa mais alto na tela".

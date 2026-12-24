@@ -351,6 +351,16 @@ button:hover {
   width: 100%;
 }
 
+/* Abas do Modo estudo lado a lado, para o mapa subir; a que não couber desce de linha. */
+.estudo-etapas {
+  flex-flow: row wrap;
+}
+
+.estudo-etapas button {
+  flex: 1 1 auto;
+  width: auto;
+}
+
 /* "Mais quizzes" tem dezenas de botões: em tela larga, várias colunas. */
 @media (min-width: 768px) {
   .lista-quizzes {

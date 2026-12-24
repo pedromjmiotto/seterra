@@ -481,7 +481,7 @@ export function Estudo({ paises, onVoltar }: EstudoProps) {
     return (
       <section className="estudo">
         <CabecalhoTela titulo={nomeRegiao(sub.subregiao)} icone={EMOJI_CONTINENTE[sub.continente]} onVoltar={() => setTela({ t: 'continente', nome: sub.continente })} />
-        <div className="lista-botoes">
+        <div className="lista-botoes estudo-etapas">
           {ETAPAS.filter((e) => temConteudo(sub, e)).map((e) => (
             <button key={e} type="button" className={e === tela.etapa ? 'ativo' : ''} onClick={() => setTela({ ...tela, etapa: e })}>
               {rotuloEtapa(e)}
