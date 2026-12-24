@@ -774,3 +774,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Rodada 348: o toque usa a posição exata do dedo (o navegador do celular desviava para o vizinho), e tocar num amontoado de países miúdos aproxima o mapa. Mundo inteiro: de 34 para 57 certas em 70, com o robô.
 - Rodada 349: o lugar pedido vale se está a até 4 pixels do dedo (divisas, costas e vizinhos já respondidos). Mundo inteiro: 66 de 70 com o robô; estados dos EUA, Japão e Brasil sem erros.
 - Rodada 350: versão 0.109.4, com o APK e o exe das rodadas 341 a 349.
+- Rodada 351: com várias ilhotas debaixo do dedo, todas contam (antes, só a mais próxima). Mundo inteiro: 109 de 110 com o robô.

@@ -4,7 +4,7 @@ import { pointer, select } from 'd3-selection'
 import { zoom, zoomIdentity, zoomTransform, type ZoomBehavior } from 'd3-zoom'
 import type { Item } from '../data/geo'
 import { LOCALE_NUMEROS, TEXTOS } from '../textos'
-import { ajustarVolta, alvoPerto, ALTURA, caixaEmGraus, enquadrarMapa, fazFronteira, FIPS_HAVAI, ilhasMinusculas, LARGURA, larguraDoQuiz, meioDoQuiz, subirDosBotoes, LUPA_MAXIMA, maiorParte, poligonos, TAMANHO_AMPLIADO, TAMANHO_PEQUENO, unirCaixas, type Caixa, quemFoiTocado, vizinhaColada } from './mapaGeometria'
+import { ajustarVolta, alvoPerto, alvosSob, ALTURA, caixaEmGraus, enquadrarMapa, fazFronteira, FIPS_HAVAI, ilhasMinusculas, LARGURA, larguraDoQuiz, meioDoQuiz, subirDosBotoes, LUPA_MAXIMA, maiorParte, poligonos, TAMANHO_AMPLIADO, TAMANHO_PEQUENO, unirCaixas, type Caixa, quemFoiTocado, vizinhaColada } from './mapaGeometria'
 import { fundoLeve, geometriasLeves } from './mapaLeve'
 import { gerarRelevo, type Relevo } from './relevo'
 import { areaLivre, arrumarRotulos, copiaMaisPerto, pontosSob, quantoAndar } from './rotulos'
@@ -771,7 +771,9 @@ const travarVertical = useRef(false)
 
   // Países sob a ponta do dedo: primeiro o do meio, depois os da volta (no mar, a costa encostada no dedo).
   function sobODedo({ clientX, clientY }: { clientX: number; clientY: number }) {
-    const pontos = [[0, 0], ...Array.from({ length: 8 }, (_, i) => [Math.cos((i * Math.PI) / 4), Math.sin((i * Math.PI) / 4)])]
+    const volta = Array.from({ length: 8 }, (_, i) => [Math.cos((i * Math.PI) / 4), Math.sin((i * Math.PI) / 4)])
+    // O anel do meio pega o país estreito que cabia entre o dedo e a volta.
+    const pontos = [[0, 0], ...volta.map(([x, y]) => [x / 2, y / 2]), ...volta]
     return pontos.flatMap(([x, y]) => document.elementFromPoint(clientX + PONTA_DO_DEDO * x, clientY + PONTA_DO_DEDO * y)?.closest<SVGElement>('path.regiao[data-id]') ?? [])
   }
 
@@ -823,7 +825,7 @@ const travarVertical = useRef(false)
     e.stopPropagation()
     marcarPonto(e)
     // Tudo o que está sob a ponta do dedo vale: na divisa, o toque caía no vizinho, e num vizinho já respondido não fazia nada.
-    clicar(toque[0], [...(toque[1] ?? []), ...debaixo.map((p) => p.dataset.id!)])
+    clicar(toque[0], [...(toque[1] ?? []), ...alvosSob(alvos, pointer(dedo, gRef.current), (raio * marcador) / 3, periodo), ...debaixo.map((p) => p.dataset.id!)])
   }
 
   function tocarPonto(circulo: SVGCircleElement) {

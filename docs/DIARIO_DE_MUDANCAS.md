@@ -3154,3 +3154,14 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `package.json`, `package-lock.json`, `README.md` e `android/app/build.gradle`.
 - **Verificação:** todas as etapas do `npm run check` passaram (456 testes).
 - **Commit:** "Versão 0.109.4".
+
+### Rodada 351 — Todo país miúdo debaixo do dedo conta
+
+- **O defeito:** com duas ilhotas debaixo do dedo, só a mais próxima contava. Tocar em Singapura valia como a ilha da Indonésia ao lado. Se a vizinha já estava respondida, o toque não fazia nada, por mais que a pessoa repetisse (Singapura, Granada e Haiti).
+- **O que mudou:** o país pedido vale se qualquer ilhota dele está debaixo do dedo (cerca de 5 pixels). O jogo também olha mais pontos em volta do dedo, para não pular países estreitos.
+- **Medição (dedo simulado, 3 pixels ao lado do meio de cada país):** Mundo inteiro, 109 de 110; Ásia, 47 de 48, e 48 de 48 tocando a 4 pixels; Japão, 47 de 47; América Central, 21 de 21. Antes da mudança, a África já tinha 54 de 54, a Oceania 14 de 14, a Itália 20 de 20 e a França 13 de 13.
+- **Não ficou fácil demais:** tocando 14 pixels ao lado, o robô errou 21 de 30 no Mundo inteiro.
+- **Limite:** o robô do Mundo inteiro jogou os 110 primeiros países sorteados, e não os 198.
+- **Arquivos:** `src/components/GeoMap.tsx`, `src/components/mapaGeometria.ts` e o teste dele.
+- **Verificação:** todas as etapas do `npm run check` passaram (457 testes, um novo). O jogo respondeu ao toque em até 132 ms com o processador 6 vezes mais lento. Nada foi testado num celular de verdade.
+- **Commit:** "Todo país miúdo debaixo do dedo conta".

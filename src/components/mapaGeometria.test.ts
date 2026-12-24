@@ -19,7 +19,7 @@ import es from '../data/estadosAmerica/ES.json'
 import ki from '../data/estadosAmerica/KI.json'
 import pt from '../data/estadosAmerica/PT.json'
 import sc from '../data/estadosAmerica/SC.json'
-import { ajustarVolta, alvoPerto, caixaComPontos, caixaEmGraus, enquadrarMapa, larguraDoQuiz, meioDoQuiz, quemFoiTocado, subirDosBotoes, vizinhaColada, unirCaixas } from './mapaGeometria'
+import { ajustarVolta, alvoPerto, alvosSob, caixaComPontos, caixaEmGraus, enquadrarMapa, larguraDoQuiz, meioDoQuiz, quemFoiTocado, subirDosBotoes, vizinhaColada, unirCaixas } from './mapaGeometria'
 
 let paises: Item[]
 let estados: Item[]
@@ -76,6 +76,12 @@ describe('toque em ilhota', () => {
     expect(quemFoiTocado(alvos, [10, 13], 12, 0, 'GRANDE')).toEqual(['A', ['A', 'GRANDE']])
     expect(quemFoiTocado(alvos, [10, 13], 12, 0)).toEqual(['A'])
     expect(quemFoiTocado(alvos, [10, 40], 12, 0, 'GRANDE')).toBeUndefined()
+  })
+
+  it('todas as ilhotas debaixo do dedo contam, também na cópia do mundo', () => {
+    const vizinhas = [{ id: 'SG', cx: 10, cy: 10 }, { id: 'ID', cx: 12, cy: 10 }, { id: 'MY', cx: 30, cy: 10 }]
+    expect(alvosSob(vizinhas, [13, 10], 4, 0)).toEqual(['SG', 'ID'])
+    expect(alvosSob(vizinhas, [113, 10], 4, 100)).toEqual(['SG', 'ID'])
   })
 })
 

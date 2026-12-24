@@ -51,14 +51,22 @@ export function partePrincipal(f: Item, minimo = 0.6): Item {
   return maior < minimo * areas.reduce((a, b) => a + b, 0) ? f : { ...f, geometry: partes[areas.indexOf(maior)] }
 }
 
-// A ilhota mais perto do toque, até a distância do raio. No mundo repetido, vale em qualquer cópia.
-export function alvoPerto(alvos: { id: string; cx: number; cy: number }[], [x, y]: [number, number], raio: number, periodo: number): string | undefined {
+// No mundo repetido, vale a cópia mais perto.
+function distancia(a: { cx: number; cy: number }, [x, y]: [number, number], periodo: number) {
+  const dx = x - a.cx
+  return Math.hypot(periodo > 0 ? dx - Math.round(dx / periodo) * periodo : dx, y - a.cy)
+}
+
+// Todas as ilhotas debaixo do dedo: tocar em Singapura contava só como a ilha da Indonésia que estava 1 pixel mais perto.
+export const alvosSob = (alvos: Parameters<typeof alvoPerto>[0], dedo: [number, number], raio: number, periodo: number) =>
+  alvos.filter((a) => distancia(a, dedo, periodo) <= raio).map((a) => a.id)
+
+// A ilhota mais perto do toque, até a distância do raio.
+export function alvoPerto(alvos: { id: string; cx: number; cy: number }[], dedo: [number, number], raio: number, periodo: number): string | undefined {
   let id: string | undefined
   let menor = raio
   for (const a of alvos) {
-    let dx = x - a.cx
-    if (periodo > 0) dx -= Math.round(dx / periodo) * periodo
-    const d = Math.hypot(dx, y - a.cy)
+    const d = distancia(a, dedo, periodo)
     if (d <= menor) [id, menor] = [a.id, d]
   }
   return id
