@@ -260,6 +260,49 @@
   max-width: min(420px, calc(100% - 122px));
 }
 
+/* Celular em pé: botões de zoom deitados no alto, à esquerda do mini-mapa. Em coluna cobriam o leste do quiz (Hokkaido, no Japão). */
+@media (max-width: 600px) and (orientation: portrait) {
+  .jogo-tela > .digitar .geomap-zoom,
+  .jogo-tela > .clicar:has(.clicar-resumo) .geomap-zoom {
+    flex-direction: row;
+  }
+
+  .disputa-mapa {
+    top: calc(var(--topo-mapa) + 46px);
+  }
+}
+
+@media (max-width: 600px) and (min-height: 521px) and (orientation: portrait) {
+  .jogo-tela.ajustada > .digitar .geomap-zoom,
+  .jogo-tela.ajustada > .clicar:has(.clicar-resumo) .geomap-zoom {
+    top: var(--topo-mapa);
+    right: 108px;
+  }
+}
+
+/* Mapa baixo (teclado aberto ou lista de faltantes): o norte do país abre junto do topo, então o mini-mapa sai e os botões ficam no canto. */
+.jogo-tela.ajustada:has(.digitar-faltantes) .mini-mapa {
+  display: none;
+}
+
+.jogo-tela.ajustada > .digitar:has(.digitar-faltantes) .geomap-zoom {
+  top: var(--topo-mapa);
+  right: 8px;
+  flex-direction: column;
+}
+
+@media (max-width: 600px) and (max-height: 520px) {
+  .jogo-tela.ajustada:has(> .digitar) .mini-mapa {
+    display: none;
+  }
+
+  .jogo-tela.ajustada > .digitar .geomap-zoom {
+    top: var(--topo-mapa);
+    right: 8px;
+    flex-direction: column;
+  }
+}
+
 .disputa-mapa summary {
   padding: 10px 0;
   overflow: hidden;

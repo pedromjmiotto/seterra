@@ -698,3 +698,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Desafio diário: a legenda "Dia feito" só aparece com algum dia feito, e o botão de começar cabe no celular pequeno.
 - Modo estudo: os botões de zoom ficam embaixo do mapa e não cobrem mais países pequenos do Caribe.
 - Rodada 274: a atualização do app baixa vários arquivos ao mesmo tempo (63 s para 23 s na simulação).
+- Modo digitar no celular: os botões de zoom ficam no alto, ao lado do mini-mapa, e não cobrem mais Hokkaido.

@@ -64,7 +64,9 @@ it('moeda de um país só aparece sem o gentílico, e nenhuma errada é do mesmo
   definirIdioma('pt')
   const nomeDe = new Map(PAISES.map((p) => [TEXTOS.extras.qualMoeda(nomeDoPais(p.alpha2, p.nome)), p.alpha2]))
   const certas = new Map<string, string>()
-  for (let i = 0; i < 100; i++) for (const p of montar('moedas', new Map())) {
+  // Sorteio: em 100 rodadas Portugal às vezes não saía, e o teste falhava sem erro no jogo.
+  const faltaSair = () => ['MZ', 'JP', 'CL', 'PT'].some((c) => !certas.has(c))
+  for (let i = 0; i < 100 || (i < 2000 && faltaSair()); i++) for (const p of montar('moedas', new Map())) {
     const certa = p.opcoes.find((o) => o.id === p.certo)!.rotulo
     certas.set(nomeDe.get(p.texto)!, certa)
     if (certa === 'Dólar') expect(p.opcoes.filter((o) => o.rotulo.startsWith('Dólar')), p.texto).toHaveLength(1)

@@ -2391,3 +2391,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `public/baixar-junto.js` (novo), `vite.config.ts`.
 - **Verificação:** lint, 429 testes, validações e build sem erro. Passagem simulada da 0.92.0 no Chrome, com 80 ms de espera por arquivo: 63 s antes, 23 s depois, com o botão no fim. Fechar o app no meio e abrir de novo também funcionou.
 - **Commit:** "Atualização do app baixa vários arquivos ao mesmo tempo".
+
+### Rodada 275 — Modo digitar: os botões de zoom não cobrem mais o leste do Japão
+
+- **O que mudou:** no celular em pé, nos quizzes de digitar, os botões "+", "−" e "voltar" ficam deitados no alto da tela, à esquerda do mini-mapa. Nos quizzes de um país, com o teclado aberto ou depois de "Desistir", o mini-mapa some e os botões vão para o canto direito.
+- **Por quê:** os botões em coluna cobriam a ponta leste de Hokkaido. Com o teclado aberto, o mini-mapa escondia Hokkaido.
+- **O que ficou de fora:** com o teclado aberto, na Espanha, os botões ainda cobrem parte das Baleares e a ponta da Catalunha. No celular de 320 px, o mini-mapa ainda encosta no norte de Hokkaido.
+- **Arquivos:** `src/game/JogoTela.css`, `src/extras/entrega.test.ts` (o teste das moedas falhava de vez em quando, porque Portugal nem sempre era sorteado; o jogo estava certo).
+- **Verificação:** fotos do Japão, Espanha, Europa e América Central em 360 px, do Japão e da Europa em 320 px, com o teclado aberto e depois de desistir. Todas as etapas do `npm run check` passaram, e o teste corrigido passou 10 vezes seguidas.
+- **Commit:** "Modo digitar: botões de zoom não cobrem o leste do quiz".
