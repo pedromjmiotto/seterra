@@ -3135,3 +3135,14 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivo:** `src/components/GeoMap.tsx`.
 - **Verificação:** todas as etapas do `npm run check` passaram (456 testes). Não há teste automático novo: o empurrão só acontece num navegador de verdade. Nada foi testado num celular de verdade.
 - **Commit:** "Toque vale onde o dedo encostou; amontoado de países aproxima".
+
+### Rodada 349 — O que está debaixo da ponta do dedo vale
+
+- **O que mudou:** se o lugar pedido está a até 4 pixels do ponto em que o dedo encostou, ele conta como tocado. Antes, na divisa, o toque caía no vizinho e virava erro; e, se o vizinho já estava respondido, o toque não fazia nada, por mais que a pessoa repetisse.
+- **No mar:** tocar encostado na costa vale para essa costa. Antes, podia valer uma ilhota mais distante de outro lugar (Kanagawa, no Japão).
+- **Medição (dedo simulado, 3 pixels ao lado do meio de cada lugar):** Estados Unidos 50 de 50, Japão 47 de 47, Brasil 27 de 27, Suíça 25 de 26, Europa 45 de 45 e América Central 21 de 21. Mundo inteiro: 66 de 70 (57 na rodada 348 e 34 antes dela).
+- **Não ficou fácil demais:** tocando 14 pixels ao lado, o robô errou 14 de 20 no Mundo inteiro.
+- **O que ainda falha:** alguns lugares minúsculos, como Cidade do Vaticano, Singapura e Appenzell Exterior.
+- **Arquivo:** `src/components/GeoMap.tsx`.
+- **Verificação:** todas as etapas do `npm run check` passaram (456 testes). Não há teste automático novo: a regra depende da tela de um navegador de verdade. O jogo respondeu ao toque em até 107 ms com o processador 6 vezes mais lento. Nada foi testado num celular de verdade.
+- **Commit:** "O que está debaixo da ponta do dedo vale".

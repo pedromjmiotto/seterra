@@ -769,18 +769,19 @@ const travarVertical = useRef(false)
 
   const semResposta = (id: string) => !estados[id] || estados[id] === 'errado'
 
+  // Países sob a ponta do dedo: primeiro o do meio, depois os da volta (no mar, a costa encostada no dedo).
+  function sobODedo({ clientX, clientY }: { clientX: number; clientY: number }) {
+    const pontos = [[0, 0], ...Array.from({ length: 8 }, (_, i) => [Math.cos((i * Math.PI) / 4), Math.sin((i * Math.PI) / 4)])]
+    return pontos.flatMap(([x, y]) => document.elementFromPoint(clientX + PONTA_DO_DEDO * x, clientY + PONTA_DO_DEDO * y)?.closest<SVGElement>('path.regiao[data-id]') ?? [])
+  }
+
   // Três ou mais países debaixo da ponta do dedo, e o tocado é miúdo: a resposta seria um sorteio.
-  function dedoCobreVarios(dedo: { clientX: number; clientY: number }, debaixo: Element, perto?: string) {
-    const regiao = debaixo.closest<SVGElement>('path.regiao[data-id]')
-    const r = regiao?.getBoundingClientRect()
+  function dedoCobreVarios(regioes: SVGElement[], perto?: string) {
+    const r = regioes[0]?.getBoundingClientRect()
     if (r && Math.max(r.width, r.height) > PAIS_MIUDO) return false
-    const ids = new Set([regiao?.dataset.id, perto])
-    for (let i = 0; i < 8; i++) {
-      const a = (i * Math.PI) / 4
-      ids.add(document.elementFromPoint(dedo.clientX + PONTA_DO_DEDO * Math.cos(a), dedo.clientY + PONTA_DO_DEDO * Math.sin(a))?.closest<SVGElement>('path.regiao[data-id]')?.dataset.id)
-    }
-    ids.delete(undefined)
-    return ids.size > 2 && [...ids].some((id) => semResposta(id!))
+    const ids = new Set(regioes.map((p) => p.dataset.id!))
+    if (perto) ids.add(perto)
+    return ids.size > 2 && [...ids].some(semResposta)
   }
 
   // Conta, e não um círculo invisível por ilhota: eram 1.497 no mundo, e pesavam em cada quadro do arraste.
@@ -790,7 +791,6 @@ const travarVertical = useRef(false)
     // detail 0: clique sem dedo nem mouse (leitor de tela).
     const dedo = (e.detail && dedoRef.current) || e
     dedoRef.current = null
-    const debaixo = document.elementFromPoint(dedo.clientX, dedo.clientY) ?? (e.target as Element)
     const podeAbrir = !arrastou.current && !Object.values(estados).includes('piscar')
     const raio = RAIO_TOQUE * (parseFloat(gRef.current.style.getPropertyValue('--px')) || 1)
     // Quiz de cidades: vale a mais perto do dedo, mesmo tocando ao lado dela ou onde duas se cobrem.
@@ -812,16 +812,18 @@ const travarVertical = useRef(false)
     if ((e.target as Element).classList.contains('ponto')) return
     // O ajuste "Marcador de país pequeno" também muda o alcance do toque.
     const marcador = parseFloat(getComputedStyle(gRef.current).getPropertyValue('--marcador')) || 1
-    const direto = debaixo.closest<SVGElement>('path.regiao[data-id]')?.dataset.id
+    const debaixo = sobODedo(dedo)
+    const direto = debaixo[0]?.dataset.id
     const toque = quemFoiTocado(alvos, pointer(dedo, gRef.current), raio * marcador, periodo, direto) ?? (direto ? [direto] as [string] : undefined)
-    if (podeAbrir && dedoCobreVarios(dedo, debaixo, toque?.[0])) {
+    if (podeAbrir && dedoCobreVarios(debaixo, toque?.[0])) {
       abrirGrupo(e, pointer(dedo, gRef.current), 4)
       return
     }
     if (!toque) return
     e.stopPropagation()
     marcarPonto(e)
-    clicar(...toque)
+    // Tudo o que está sob a ponta do dedo vale: na divisa, o toque caía no vizinho, e num vizinho já respondido não fazia nada.
+    clicar(toque[0], [...(toque[1] ?? []), ...debaixo.map((p) => p.dataset.id!)])
   }
 
   function tocarPonto(circulo: SVGCircleElement) {
