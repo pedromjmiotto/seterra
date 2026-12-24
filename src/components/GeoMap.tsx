@@ -800,14 +800,17 @@ const travarVertical = useRef(false)
     return estado === 'neutro' ? '' : `estado-${estado}`
   }
 
+  // Fora da tela cheia, o mapa que abre só numa parte do desenho (Europa) tem a forma dessa parte: com a do desenho inteiro, abria baixinho, com mar sobrando dos lados.
+  const proporcao = faixaV?.lados && faixaV.span < vbH ? (faixaV.lados[1] - faixaV.lados[0]) / 0.94 / (faixaV.span / 0.9) : vbW / vbH
+
   return (
     // Altura limitada pela tela: no computador, um continente alto não ocupa a página inteira.
     <div
       className={`geomap ${dificuldade === 'fronteiras' ? '' : dificuldade} ${telaCheia ? 'tela-cheia' : ''} ${relevo ? 'realista' : ''}`}
-      style={telaCheia ? undefined : { maxWidth: `min(100%, ${((vbW / vbH) * 72).toFixed(1)}vh)` }}
+      style={telaCheia ? undefined : { maxWidth: `min(100%, ${(proporcao * 72).toFixed(1)}vh)` }}
     >
       <div className="geomap-quadro">
-      <svg ref={svgRef} className="geomap-svg" viewBox={`0 0 ${vbW} ${vbH}`} role="img" aria-label={TEXTOS.mapaInterativo} tabIndex={0} onKeyDown={teclaSetas} onClickCapture={tocarPerto} onClick={marcarPonto}>
+      <svg ref={svgRef} className="geomap-svg" style={telaCheia ? undefined : { aspectRatio: proporcao }} viewBox={`0 0 ${vbW} ${vbH}`} role="img" aria-label={TEXTOS.mapaInterativo} tabIndex={0} onKeyDown={teclaSetas} onClickCapture={tocarPerto} onClick={marcarPonto}>
         {/* O mar é maior que o desenho, para cobrir a tela durante o gesto. Quem corta o que passa do quadro é a caixa .geomap-quadro. */}
         <rect x={-vbW * 20} y={-vbH * 20} width={vbW * 41} height={vbH * 41} className="mar-mapa" />
         {relevo && (

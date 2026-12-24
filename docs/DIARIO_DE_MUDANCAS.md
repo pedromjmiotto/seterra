@@ -2868,3 +2868,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/MiniMapa.tsx`, `src/components/MiniMapa.css`, `src/components/MiniMapa.test.ts`.
 - **Verificação:** fotos do Brasil, Portugal, Japão, Fiji, França e Nova Zelândia. O teste novo confere todos os países. Todas as etapas do `npm run check` passaram (445 testes).
 - **Commit:** "Mini-mapa: anel em volta de país pequeno".
+
+### Rodada 324 — "Domínio Europa" abre com o mapa maior
+
+- **O que mudou:** na tela "Domínio Europa", o mapa ficou mais alto e os países aparecem cerca de 1,4 vez maiores.
+- **Por quê:** o quadro tinha a forma do desenho inteiro, mais larga que a Europa. O mapa abria baixinho, com mar sobrando à esquerda de Portugal, e os países ficavam pequenos para o dedo.
+- **O que não mudou:** os outros continentes continuam abrindo de polo a polo.
+- **Arquivos:** `src/components/GeoMap.tsx`, `src/components/quadroDoMapa.test.tsx`.
+- **Verificação:** fotos da Europa no celular e no computador, e da América e da Ásia, que ficaram como antes. Todas as etapas do `npm run check` passaram (446 testes).
+- **Commit:** "Domínio Europa: mapa maior, sem mar sobrando".

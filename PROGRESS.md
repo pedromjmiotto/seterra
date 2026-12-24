@@ -747,3 +747,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Rodada 321: com texto grande em celular baixo, o botão "Próxima" dos quizzes com mapinha não sai mais cortado.
 - Rodada 322: os quizzes de capitais de estados e de cidades também abrem com o mapa pronto; na simulação, de 3 a 6 vezes mais rápido.
 - Rodada 323: no mini-mapa, país pequeno demais para se ver ganha um anel em volta.
+- Rodada 324: em "Domínio Europa", o quadro do mapa tem a forma da Europa; os países abrem cerca de 1,4 vez maiores.
