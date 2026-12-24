@@ -11,6 +11,8 @@ const FAMA = 50 // Wikipédias com artigo sobre o rio
 const PERTO = 0.05 // ~300 km, em radianos
 // O Omo já é ponto turístico, com o mesmo código.
 const FORA = new Set(['Omo River'])
+// A fonte só traz 106 km do São Lourenço (depois de Montreal ele é estuário): vira um risco no mapa, então não é pergunta.
+const INCOMPLETO = new Set(['St. Lawrence River'])
 const EMENDA = 0.015 // ~95 km: buraco que uma represa ou um trecho de outro nome deixa no traçado
 
 // O traçado usa o nome local em alguns trechos; o artigo em inglês tem outro.
@@ -95,7 +97,7 @@ for (const { e, linhas } of rios.values()) {
   })
   let ultimo
   const nome = (t) => t[0].toUpperCase() + t.slice(1)
-  saida.push({ id: e.id, pt: nome(e.nomes.pt), en: e.nomes.en, es: e.nomes.es, geometry: { type: 'MultiLineString', coordinates: dentro.map((t) => leve(t).map((c) => c.map((v) => Math.round(v * 100) / 100))) } })
+  saida.push({ id: e.id, pt: nome(e.nomes.pt), en: e.nomes.en, es: e.nomes.es, ...(INCOMPLETO.has(e.nomes.en) && { raro: true }), geometry: { type: 'MultiLineString', coordinates: dentro.map((t) => leve(t).map((c) => c.map((v) => Math.round(v * 100) / 100))) } })
 }
 if (saida.length < 60) throw new Error('poucos rios: ' + saida.length)
 writeFileSync('src/data/rios.json', JSON.stringify(saida) + '\n')

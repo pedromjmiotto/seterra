@@ -3024,3 +3024,13 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/extras/Extras.tsx`, `src/perguntas/Erros.tsx`, `src/perguntas/Perguntas.css`.
 - **Verificação:** medida em todos os países do quiz; fotos de 10 dos 15 que mudaram; lista de erros fotografada em celular comum e em celular baixo com texto grande. Todas as etapas do `npm run check` passaram (448 testes). Não há teste automático desse enquadramento, e nada foi testado num celular de verdade.
 - **Commit:** "França e Holanda em tamanho normal; mapa na lista de erros".
+
+### Rodada 338 — Contorno da França sem a Guiana, e dois lugares incompletos fora das perguntas
+
+- **Contorno da França e da Noruega:** a França vinha com a Guiana Francesa do outro lado do Atlântico e ocupava 46 de um quadro de 300. A Noruega vinha com Svalbard. Agora aparece só a parte principal.
+- **Contorno de atóis:** as ilhas da Micronésia, Maldivas, Kiribati, Tuvalu, Seicheles e Tonga tinham de 2 a 9 pontos e quase não se viam. A borda ficou mais grossa.
+- **Fora das perguntas:** o Rio São Lourenço, porque a fonte só traz 106 km dele, e o Mar de Scotia, porque a fonte só traz um pedaço de uns 480 km². Os dois apareciam como um risco. Continuam nos dados, marcados como "raro".
+- **O que foi medido e já estava bom:** os outros 636 lugares de 12 quizzes (rios, lagos, mares, ilhas, golfos…): nenhum fica cortado, e os pequenos são pequenos de verdade.
+- **Arquivos:** `src/perguntas/Contorno.tsx`, `src/perguntas/contorno.test.tsx` (novo), `scripts/dados/build-rios.mjs`, `scripts/dados/build-lugares.mjs`, `src/data/rios.json`, `src/data/fisica.json`.
+- **Verificação:** foto de 24 contornos. Os dados foram gerados de novo sem internet, e só esses dois itens mudaram. Todas as etapas do `npm run check` passaram (449 testes, um novo para o contorno). Nada foi testado num celular de verdade.
+- **Commit:** "Contorno da França sem a Guiana; lugares incompletos fora das perguntas".

@@ -161,5 +161,7 @@ const FAMOSOS = new Set(['Eyre North', 'Aravalli Range', 'Mount Lebanon Range', 
 const FORA = new Set(['Kakhovka', 'Cordillera Blanca', 'Cape Chelyuskin', 'Vatnajökull', 'Hadhramaut', "Tassili n'Ajjer"])
 for (const x of [saida.lagos, saida.cordilheiras, saida.penisulas, fisica.montanhas, fisica.desertos].flat()) if (FORA.has(x.en) || (!FAMOSOS.has(x.en) && !(wikipedias[codigo(x)] >= 30))) x.raro = true
 writeFileSync('src/data/lugares.json', JSON.stringify(saida) + '\n')
+// Do Mar de Scotia a fonte só traz um pedaço de 480 km²: não é pergunta.
+for (const x of fisica.mares) if (geoArea(x.geometry) * 6371 ** 2 < 1000) x.raro = true
 writeFileSync('src/data/fisica.json', JSON.stringify(fisica) + '\n')
 console.log(Object.entries(fisica).map(([k, v]) => `${k}:${v.length}`).join(' '))
