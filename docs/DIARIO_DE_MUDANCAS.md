@@ -2794,3 +2794,15 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/perguntas/Perguntas.tsx`, `src/estudo/Estudo.tsx`, `src/estudo/Estudo.css`.
 - **Verificação:** desafio jogado até o fim e recomeçado em 360×740, com fotos. Todas as etapas do `npm run check` passaram (442 testes).
 - **Commit:** "Desafio rápido: uma seta só e nova rodada".
+
+### Rodada 317 — Telas de estados e cidades com o cabeçalho do resto do app
+
+- **O que mudou:**
+  - As telas de um país (quizzes de estados), dos grupos, do quiz das cidades, da quantidade de cidades e da escolha do modo têm o cabeçalho azul com a seta dentro. O mapa e os botões subiram.
+  - Nessas telas, os botões ocupam a largura toda, como nas outras.
+  - O espaço entre o cabeçalho e as grades de botões (Modo treino, Modo estudo) voltou.
+- **Por quê:** essas telas tinham uma seta solta e um título cinza, diferente do resto do app. O espaço das grades tinha sumido por engano meu na rodada 315: troquei a regra em vez de somar outra. Esse erro nunca foi publicado.
+- **Conferido junto:** nenhum outro quiz mistura as duas listas de nomes de região que deixavam o desafio do estudo vazio.
+- **Arquivos:** `src/dominio/DominioAmerica.tsx`, `src/index.css`, `src/telas.test.tsx`.
+- **Verificação:** sete telas fotografadas em 360×740. Todas as etapas do `npm run check` passaram (442 testes; dois deles passaram a procurar a seta e o título no cabeçalho novo).
+- **Commit:** "Estados e cidades: cabeçalho padrão nas telas de país".

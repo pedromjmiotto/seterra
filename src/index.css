@@ -314,6 +314,7 @@ button:hover {
 
 /* Segunda grade da tela inicial: afastada da primeira, como as demais seções. O cabeçalho de tela também não encosta na grade. */
 .hero-compacto + .lista-botoes,
+.hero-compacto + .grade-inicio,
 .grade-inicio + .grade-inicio {
   margin-top: var(--espaco-4);
 }
@@ -667,6 +668,9 @@ body:has(.jogo-tela) .aviso-versao:disabled {
   display: flex;
   flex-direction: column;
   min-height: calc(100dvh - 2 * var(--espaco-3));
+}
+.dominio > .lista-botoes {
+  width: 100%;
 }
 .dominio-rodape {
   margin: var(--espaco-2) 0 0;
