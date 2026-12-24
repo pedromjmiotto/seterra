@@ -216,6 +216,11 @@ section:has(> .perg > .membros-mapa) {
   padding: 10px 0;
   border-top: 1px solid var(--cor-borda);
 }
+.perg-erros-mapa {
+  flex: none;
+  width: 150px;
+  line-height: 0;
+}
 .perg-erros img {
   width: 48px;
   border: 1px solid var(--cor-borda);

@@ -1,5 +1,5 @@
 import { geometriasLeves } from '../components/mapaLeve'
-import { caixaEmGraus, maiorParte, pertoDoQuadro } from '../components/mapaGeometria'
+import { caixaEmGraus, maiorParte, partePrincipal, pertoDoQuadro } from '../components/mapaGeometria'
 import { geoAzimuthalEqualArea, geoBounds, geoCentroid, geoDistance, geoEqualEarth, geoMercator, geoPath, type GeoPermissibleObjects } from 'd3-geo'
 import { useEffect, useState, type ReactElement } from 'react'
 import { usePintou } from '../components/usePintou'
@@ -232,12 +232,24 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
     const itens = LUGARES[tipo].filter((x) => !x.raro).map((x) => ({ id: x.id, rotulo: textoDeItem(x), oceano: x.en.endsWith(' Ocean'), lugar: { type: 'Feature', id: x.id, properties: { name: textoDeItem(x) }, geometry: x.geometry } as unknown as Item })).map((x) => ({ ...x, centro: geoCentroid(x.lugar) }))
     // Lugar vizinho, contido no certo ou que o contém (Cordilheira Branca nos Andes) não entra como opção errada.
     type Lugar = (typeof itens)[number]
-    const caixas = new Map(separadas ? [] : itens.map((x) => [x.id, geoBounds(x.lugar)]))
-    const caixa = (x: Lugar) => caixas.get(x.id)!
+    // A caixa de um rio longo é uma conta demorada: só a dos lugares próximos é feita, uma vez.
+    const caixas = new Map<string, ReturnType<typeof geoBounds>>()
+    const caixa = (x: Lugar) => {
+      const c = caixas.get(x.id) ?? geoBounds(x.lugar)
+      caixas.set(x.id, c)
+      return c
+    }
     const perto = (a: Lugar, b: Lugar) => !separadas && (geoDistance(a.centro, b.centro) < 0.15 || caixasCruzam(caixa(a), caixa(b)))
     // Erradas: três dos 12 mais próximos. Sorteadas do mundo inteiro, bastava descartar as de outro continente.
     // Oceano só disputa com oceano, mesmo vizinho: entre mares, a palavra "Oceano" entregava a resposta.
-    const rivais = (x: Lugar) => itens.filter((o) => o.rotulo !== x.rotulo && (x.oceano ? o.oceano : !perto(o, x))).sort((a, b) => geoDistance(a.centro, x.centro) - geoDistance(b.centro, x.centro)).slice(0, 12)
+    const rivais = (x: Lugar) => {
+      const achados: Lugar[] = []
+      for (const { o } of itens.map((o) => ({ o, d: geoDistance(o.centro, x.centro) })).sort((a, b) => a.d - b.d)) {
+        if (o.rotulo !== x.rotulo && (x.oceano ? o.oceano : !perto(o, x))) achados.push(o)
+        if (achados.length === 12) break
+      }
+      return achados
+    }
     return embaralhar(itens).slice(0, RODADA).map((x) => ({ texto: T.qualLugar[tipo as keyof typeof T.qualLugar], opcoes: quatro(x, rivais(x)), certo: x.id, lugar: x.lugar }))
   }
   if (tipo === 'moedas' || tipo === 'idiomas') {
@@ -560,7 +572,8 @@ function mapaDoLugar(lugar: Item, formas: Map<string, Item>) {
 
 // Mapa em volta do país marcado: os demais ficam ao fundo.
 function mapaDoMarcado(alvo: string, formas: Map<string, Item>) {
-  const f = formas.get(alvo)!
+  // Território distante não conta: com a Guiana Francesa e o Caribe holandês, a França e a Holanda saíam minúsculas.
+  const f = partePrincipal(formas.get(alvo)!)
   const [lon, lat] = geoCentroid(f)
   const projecao = geoMercator().rotate([-lon, 0]).center([0, lat]).fitExtent([[100, 70], [200, 150]], f)
   // Microestado não pode ser ampliado sem limite, senão some a vizinhança.
@@ -620,7 +633,7 @@ function Escolhas({ tipo, formas }: { tipo: TipoEscolha; formas: Map<string, Ite
           {erros.length > 0 && <button type="button" onClick={() => jogar(repetir(erros))}>{TEXTOS.treinarErros}</button>}
           <button type="button" onClick={() => jogar(montar(tipo, formas))}>{TEXTOS.jogarDeNovoPerguntas}</button>
         </div>
-        <Erros erros={erros.map((e) => ({ pergunta: e.texto, resposta: e.opcoes.find((o) => o.id === e.certo)!.rotulo, imagem: e.imagem }))} />
+        <Erros erros={erros.map((e) => ({ pergunta: e.lugar || e.marcado ? '' : e.texto, mapa: mapaDaPergunta(e, formas), resposta: e.opcoes.find((o) => o.id === e.certo)!.rotulo, imagem: e.imagem }))} />
       </section>
     )
 

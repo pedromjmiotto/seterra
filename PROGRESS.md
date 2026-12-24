@@ -760,3 +760,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Rodada 334: na tela Buscar, a letra aparece na hora e a procura ficou mais leve (na simulação, pior letra de 187 para 74 ms), com os mesmos resultados.
 - Rodada 335: nos quizzes de membros e fronteiras, o mapa vai até o fim da tela, e a faixa de mar abaixo da Antártida sumiu no Mercosul e na fronteira com o Brasil.
 - Rodada 336: nos quizzes de rios, lagos, mares e outros, a pergunta aparece antes do mapa (na simulação, mediana de 223 para 69 ms). O enquadramento das 19 regiões foi conferido no modo clicar.
+- Rodada 337: em "Nomear no mapa", 15 países (França, Holanda, Portugal…) deixaram de sair pequenos; no fim dos quizzes com mapa, cada erro mostra onde fica o lugar; Rios abre mais rápido.

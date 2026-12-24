@@ -3001,3 +3001,26 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/usePintou.ts` (novo), `src/components/GeoMap.tsx`, `src/extras/Extras.tsx`.
 - **Verificação:** em Lagos e "Nomear no mapa", nada muda de lugar quando o mapa entra. Todas as etapas do `npm run check` passaram (448 testes). Não há teste automático de velocidade, e nada foi testado num celular de verdade.
 - **Commit:** "Rios, lagos e outros abrem antes do mapa".
+
+### Rodada 337 — França e Holanda em tamanho normal, e mapa na lista de erros
+
+- **"Nomear no mapa":** 15 países saíam menores do que podiam, porque o quadro tentava mostrar também territórios distantes. Os piores eram a França (por causa da Guiana Francesa) e a Holanda (ilhas no Caribe), que ganhava um círculo atravessando o Atlântico. Agora o quadro segue a parte principal do país. Tamanho da maior parte do país, num quadro de 300 de largura:
+
+| País | Antes | Agora |
+|---|---|---|
+| Holanda | 6 | 69 |
+| França | 11 | 81 |
+| Portugal | 27 | 80 |
+| Japão | 34 | 88 |
+| Noruega | 35 | 80 |
+| Equador | 39 | 80 |
+| África do Sul | 43 | 91 |
+| Estados Unidos | 48 | 100 |
+| Espanha | 50 | 99 |
+
+  Mudaram também Austrália, Canadá, Reino Unido, Grécia, Papua Nova Guiné e Maurício.
+- **Lista de erros no fim do jogo:** em rios, lagos, mares, ilhas e "Nomear no mapa", cada erro mostra o mapa do lugar. Antes, a lista só repetia "Que rio é esse?".
+- **Abertura:** o sorteio só faz a conta demorada dos lugares próximos. Tempo até a pergunta aparecer, em celular simulado 6 vezes mais lento (uma medida antes, duas agora): Rios de 196 para 119–122 ms; Cordilheiras de 116 para 57–61; Lagos de 110 para 63–73. Penínsulas deu 46 antes e 71–72 agora; o código dela foi aliviado igual, e na rodada 336 ela tinha dado 89.
+- **Arquivos:** `src/extras/Extras.tsx`, `src/perguntas/Erros.tsx`, `src/perguntas/Perguntas.css`.
+- **Verificação:** medida em todos os países do quiz; fotos de 10 dos 15 que mudaram; lista de erros fotografada em celular comum e em celular baixo com texto grande. Todas as etapas do `npm run check` passaram (448 testes). Não há teste automático desse enquadramento, e nada foi testado num celular de verdade.
+- **Commit:** "França e Holanda em tamanho normal; mapa na lista de erros".
