@@ -31,8 +31,8 @@ export const MiniMapa = memo(function MiniMapa({ paises, pais }: { paises: Item[
   if (!alvo) return null
   return (
     <svg ref={ref} className="mini-mapa" viewBox="0 0 120 62" aria-hidden="true">
-      <path className="mini-terra" d={paises.map((f) => caminho(f) ?? '').join('')} />
-      <path className="mini-pais" d={caminho(alvo) ?? ''} />
+      <path className="mini-terra" d={paises.map((f) => caminho(f.leve ?? f) ?? '').join('')} />
+      <path className="mini-pais" d={caminho(alvo.leve ?? alvo) ?? ''} />
     </svg>
   )
 })

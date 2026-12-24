@@ -264,17 +264,30 @@ const FOLGA_DO_PAIS = 60
 
 // Estados de um país: a tela é o próprio país, não o mundo de polo a polo (a Áustria abria na África).
 function enquadrarPais(itens: Item[], centro?: [number, number]): Enquadrado {
-  const colecao: FeatureCollection = { type: 'FeatureCollection', features: itens.length > 1 ? itens.map((f) => partePrincipal(f)) : itens.map(maiorParte) }
-  const [lon] = centro ?? geoCentroid({ type: 'MultiPoint', coordinates: colecao.features.map((f) => geoCentroid(f)) })
-  const projecao = geoNaturalEarth1().rotate([-lon, 0]).fitSize([LARGURA, ALTURA], colecao)
-  const [[x0, y0], [x1, y1]] = geoPath(projecao).bounds(colecao)
-  const vbW = x1 - x0 + 2 * FOLGA_DO_PAIS
-  const vbH = y1 - y0 + 2 * FOLGA_DO_PAIS
-  const [tx, ty] = projecao.translate()
-  projecao.translate([tx - x0 + FOLGA_DO_PAIS, ty - y0 + FOLGA_DO_PAIS])
+  const principais = itens.map((f) => (itens.length > 1 ? partePrincipal(f) : maiorParte(f)))
+  const [lon] = centro ?? geoCentroid({ type: 'MultiPoint', coordinates: principais.map((f) => geoCentroid(f)) })
+  const projecao = geoNaturalEarth1().rotate([-lon, 0]).translate([0, 0])
+  // Cada parte de cada estado é medida uma vez só, na escala padrão; o resto é conta (como no mapa de continente).
+  const caminho = geoPath(projecao)
+  const medidas = new Map(itens.map((f) => [f, poligonos(f).map((coordinates) => ({ coordinates, caixa: caminho.bounds({ type: 'Polygon', coordinates }) }))] as const))
+  const [[x0, y0], [x1, y1]] = unirCaixas(itens.flatMap((f, i) => {
+    const daTela = new Set(poligonos(principais[i]))
+    return medidas.get(f)!.filter((p) => daTela.has(p.coordinates)).map((p) => p.caixa)
+  }))
+  const k = Math.min(LARGURA / (x1 - x0), ALTURA / (y1 - y0))
+  const vbW = (x1 - x0) * k + 2 * FOLGA_DO_PAIS
+  const vbH = (y1 - y0) * k + 2 * FOLGA_DO_PAIS
+  const [tx, ty] = [FOLGA_DO_PAIS - x0 * k, FOLGA_DO_PAIS - y0 * k]
+  projecao.scale(projecao.scale() * k).translate([tx, ty])
   // Nesta escala o resto do mundo ficaria enorme: desenha só o que está perto.
-  projecao.clipExtent([[-2 * LARGURA, -2 * ALTURA], [vbW + 2 * LARGURA, vbH + 2 * ALTURA]])
-  return { projecao, vbW, vbH, periodo: 0, limites: [[0, 0], [vbW, vbH]] }
+  const [e0, e1, e2, e3] = [-2 * LARGURA, -2 * ALTURA, vbW + 2 * LARGURA, vbH + 2 * ALTURA]
+  projecao.clipExtent([[e0, e1], [e2, e3]])
+  const partes = new Map(itens.map((f) => [f, medidas.get(f)!.map(({ caixa: [[a, b], [c, d]] }): Caixa => {
+    const caixa: Caixa = [[Math.max(e0, a * k + tx), Math.max(e1, b * k + ty)], [Math.min(e2, c * k + tx), Math.min(e3, d * k + ty)]]
+    // Ilha toda fora do desenho (Kiribati): caixa vazia, como a do geoPath, para não alargar o arraste.
+    return caixa[0][0] > caixa[1][0] || caixa[0][1] > caixa[1][1] ? [[Infinity, Infinity], [-Infinity, -Infinity]] : caixa
+  })] as const))
+  return { projecao, vbW, vbH, periodo: 0, limites: [[0, 0], [vbW, vbH]], partes }
 }
 
 export function enquadrarMapa(features: Item[], enquadramento: Enquadramento, contorno: Item[] = [], centro?: [number, number]): Enquadrado {

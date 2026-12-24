@@ -2445,3 +2445,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/game/JogoTela.css`, `package.json`, `package-lock.json`, `android/app/build.gradle`, `README.md`.
 - **Verificação:** fotos da Espanha, Japão, Nova Zelândia e Chile com o teclado aberto, depois de desistir ou no resultado. Todas as etapas do `npm run check` passaram.
 - **Commit:** "Botões de zoom no canto livre do mapa; versão 0.105.0".
+
+### Rodada 281 — Mapas de estados abrem mais rápido
+
+- **O que mudou:** o mapa de estados da Rússia abre em 1,4 s, e não mais em 2,3 s, num celular simulado 6 vezes mais lento que este computador. Os outros mapas de estados usam o mesmo código.
+- **Por quê:** o app media cada estado três vezes ao abrir, transformava cada ponto da fronteira em texto para achar os vizinhos e desenhava o mini-mapa com detalhe que não dá para ver. Agora mede uma vez, compara números e usa o contorno leve no mini-mapa.
+- **O que ficou de fora:** arrastar e tocar já estavam bons (57 a 60 quadros por segundo, resposta em até 23 ms), então não mexi. Kiribati tem uma região só, e a tela dele fica vazia: já era assim, fica para a próxima rodada.
+- **Arquivos:** `src/components/mapaGeometria.ts`, `src/components/tons.ts`, `src/components/MiniMapa.tsx`.
+- **Verificação:** comparei com o código antigo nos 195 países: o enquadramento ficou idêntico, e as cores também, menos no Canadá, onde mudou a combinação de tons. Fotos do Canadá, Rússia e França. Todas as etapas do `npm run check` passaram.
+- **Commit:** "Mapas de estados abrem mais rápido".

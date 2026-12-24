@@ -2,19 +2,21 @@ import type { Item } from '../data/geo'
 
 // Coloração gulosa: estados que dividem algum vértice são vizinhos e recebem tons diferentes (0 a 3).
 export function tonsVizinhos(features: Item[]): Record<string, number> {
-  const donos = new Map<string, Set<string>>()
+  const donos = new Map<number, string[]>()
   const vizinhos = new Map<string, Set<string>>(features.map((f) => [String(f.id), new Set()]))
   const andar = (c: unknown, id: string) => {
     if (!Array.isArray(c)) return
     if (typeof c[0] !== 'number') return c.forEach((x) => andar(x, id))
-    const chave = `${c[0].toFixed(2)},${(c[1] as number).toFixed(2)}`
-    const d = donos.get(chave) ?? new Set<string>()
+    // Centésimos de grau num número só: a chave em texto era um quinto da espera ao abrir a Rússia no celular.
+    const chave = Math.round(c[0] * 100) * 100000 + Math.round((c[1] as number) * 100)
+    const d = donos.get(chave)
+    if (!d) return void donos.set(chave, [id])
+    if (d.includes(id)) return
     for (const outro of d) {
-      if (outro === id) continue
       vizinhos.get(id)!.add(outro)
       vizinhos.get(outro)!.add(id)
     }
-    donos.set(chave, d.add(id))
+    d.push(id)
   }
   for (const f of features) andar((f.geometry as { coordinates?: unknown }).coordinates, String(f.id))
   const tons: Record<string, number> = {}
