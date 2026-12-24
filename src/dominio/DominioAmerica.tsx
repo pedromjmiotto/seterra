@@ -18,7 +18,7 @@ import { APELIDOS_EUA } from '../data/siglasEua'
 import { nomeDoPais } from '../data/nomesPaises'
 import { nomeEstadoAmerica } from '../data/nomesEstadosAmerica'
 import { ClickGame } from '../game/ClickGame'
-import { aliasesCidades, aliasesSemTipo, semRepetidos, corDominio, dominioEstado, lerProgresso, fracao, opcoesNivel, porcento, registrarProgresso, faltamParaLiberar, medalha, chaveModo, chaveGrupo, gruposDe, cidadesLiberadas, fracaoGrupo, fracaoNoGrupo, progressoEstados, fracaoPais, paisLiberado, fracaoEstados, fracaoCidades, totalEstados } from '../game/dominio'
+import { aliasesCidades, aliasesSemTipo, semRepetidos, corDominio, dominioEstado, lerProgresso, fracao, opcoesNivel, porcento, registrarProgresso, faltamParaLiberar, medalha, chaveModo, chaveGrupo, gruposDe, cidadesLiberadas, fracaoGrupo, fracaoNoGrupo, progressoEstados, fracaoPais, paisLiberado, fracaoEstados, fracaoCidades, temQuizEstados, totalEstados } from '../game/dominio'
 import { registrarResposta } from '../game/leitner'
 import { apagarDadosPais } from '../game/apagarPais'
 import { ApagarDados } from './ApagarDados'
@@ -181,7 +181,8 @@ function progressoTexto(id: string, nivel: number): string {
 
 export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: DominioAmericaProps) {
   const soCidades = alcance === 'cidades'
-  const daRegiao = Object.keys(PAISES).filter((a) => CONTINENTE.get(a) === regiao)
+  // Kiribati, Mônaco e Saara Ocidental têm uma região só: no modo Estados a tela deles abria sem nenhum quiz.
+  const daRegiao = Object.keys(PAISES).filter((a) => CONTINENTE.get(a) === regiao && (soCidades || temQuizEstados(a)))
   const [tela, setTela] = useState<Tela>(inicial ?? { t: 'paises' })
   useVoltaAndroid(tela, setTela)
   // Muda a cada partida para reler o progresso gravado.

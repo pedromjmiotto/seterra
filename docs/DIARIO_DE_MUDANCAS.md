@@ -2454,3 +2454,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/mapaGeometria.ts`, `src/components/tons.ts`, `src/components/MiniMapa.tsx`.
 - **Verificação:** comparei com o código antigo nos 195 países: o enquadramento ficou idêntico, e as cores também, menos no Canadá, onde mudou a combinação de tons. Fotos do Canadá, Rússia e França. Todas as etapas do `npm run check` passaram.
 - **Commit:** "Mapas de estados abrem mais rápido".
+
+### Rodada 282 — Fim das telas vazias no modo Estados
+
+- **O que mudou:** Kiribati, Mônaco e Saara Ocidental saíram da lista do modo Estados e da porcentagem do continente. Nas cidades (modo domínio) eles continuam.
+- **Por quê:** eles têm uma região só, então não existe quiz de estados. A tela deles abria vazia, e os três contavam 0% para sempre: Oceania, Europa e África nunca chegavam a 100% nesse modo.
+- **Arquivos:** `src/dominio/DominioAmerica.tsx`, `src/game/dominio.ts`, `src/game/dominio.test.ts`.
+- **Verificação:** teste novo da porcentagem; fotos da Oceania nos dois modos e da Europa no modo Estados. Todas as etapas do `npm run check` passaram (430 testes).
+- **Commit:** "Fim das telas vazias no modo Estados".

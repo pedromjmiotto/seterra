@@ -239,4 +239,5 @@ export function fracaoPais(pais: string, cidades = true): number {
   return media([...quizzes.flatMap(([q, pesos]) => ['clicar', 'digitar'].map((m) => feitoQuiz(q, m, pesos))), ...(cidades && p.cidades.length ? [fracaoCidades(pais)] : [])])
 }
 
-export const dominioRegiao = (paises: string[], cidades = true) => media(paises.map((a) => fracaoPais(a, cidades)))
+// No modo Estados, país de uma região só fica fora da média: sem quiz, ele contaria 0% para sempre.
+export const dominioRegiao = (paises: string[], cidades = true) => media(paises.filter((a) => cidades || temQuizEstados(a)).map((a) => fracaoPais(a, cidades)))

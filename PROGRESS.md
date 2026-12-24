@@ -705,3 +705,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Taiwan: Kinmen num quadro, mapa cerca de um terço maior. Medidos os 195 mapas de estados.
 - Quizzes de um país no celular: botões de zoom no canto livre quando o mapa está baixo. Versão 0.105.0.
 - Mapas de estados abrem mais rápido (Rússia: de 2,3 s para 1,4 s num celular simulado).
+- Modo Estados sem telas vazias: Kiribati, Mônaco e Saara Ocidental (uma região só) saem da lista e da porcentagem do continente.
