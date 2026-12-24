@@ -3194,7 +3194,7 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **O defeito:** no celular (360 × 740), a Europa e a Ásia abriam com 121 pixels de mar acima do polo Norte, a Oceania com 117 abaixo da Antártida, a América do Sul com 80, e o quiz da OPEP com 146 somando os dois lados. No computador, de 31 a 73 pixels em vários mapas.
 - **O que mudou:** o mapa anda até o polo encostar na borda e, quando falta altura, aproxima até onde nenhum país do quiz é cortado. Arrastar e aproximar também não passam dos polos.
 - **Onde não dava para cobrir tudo:** Ásia e OPEP, no celular, já usam a largura toda. O mapa termina na Antártida, e o resto é o fundo da tela, e não mar.
-- **Medição:** 0 pixel de mar além dos polos em 13 mapas (continentes, regiões, membros e estudo), no celular e, em 9 deles, também no computador, ao abrir. Arrastando, com e sem zoom, 0 nos mapas em que a medição terminou; Oceania e América Central pararam por tempo antes dessa parte.
+- **Medição:** 0 pixel de mar além dos polos ao abrir em 12 mapas no celular e, em 7 deles, também no computador. Arrastando, com e sem zoom, também 0, menos na Oceania (celular) e no Mercosul (computador), em que o tempo da medição acabou antes. A América Central e a Oceania no computador não foram medidas de novo depois da mudança.
 - **Toque (dedo simulado, 3 pixels ao lado do meio):** Europa 45 de 45, Ásia 48 de 48, América Central 21 de 21.
 - **Arquivos:** `src/components/GeoMap.tsx`, `src/components/GeoMap.css`, `src/components/mapaGeometria.ts` e o teste dele.
 - **Verificação:** todas as etapas do `npm run check` passaram (462 testes, um novo). Nada foi testado num celular de verdade.
