@@ -2490,3 +2490,14 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/mapaGeometria.ts`, `src/components/mapaGeometria.test.ts`.
 - **Verificação:** teste com o Alasca, para Unalaska (nas Aleutas) não sair da tela. Fotos de Califórnia (clicar e digitar), Flórida, Texas, Rhode Island, Alasca, Havaí e do quiz dos 50 estados. Todas as etapas do `npm run check` passaram (431 testes).
 - **Commit:** "Estados dos EUA maiores no quiz de cidades".
+
+### Rodada 286 — Kiribati, Saara Ocidental e Mônaco com um nome só
+
+- **O que mudou:** nesses três países, a única região é o país inteiro, e agora ela usa o nome do país nos 19 idiomas. Antes apareciam "Kiribati" e "Quiribati", "Saara Ocidental" e "Sara Ocidental", "Mônaco" e "Monaco-Ville".
+- **Por quê:** o nome da região vinha de outra fonte, com outra grafia, e o mesmo lugar parecia dois.
+- **O que ficou de fora:** a pesquisa não acha mais a região pelas grafias antigas; acha pelo nome do país.
+- **Também:** o limite de tempo de cada teste passou de 5 para 30 segundos no `npm run test`. Com o computador ocupado, testes que levam menos de 1,5 segundo passavam de 5 e falhavam sem defeito nenhum. Foi o que travou a publicação da 0.105.0 no GitHub.
+- **Como:** teste da equipe de modelos: o Sonnet programou e o Opus conferiu. A solução saiu igual à que o Opus tinha escrito antes.
+- **Arquivos:** `src/data/nomesEstadosAmerica.ts`, `src/data/estadosAmerica.test.ts`, `package.json`.
+- **Verificação:** o teste novo falha sem a mudança. Todas as etapas do `npm run check` passaram (432 testes). Não vi na tela.
+- **Commit:** "Kiribati, Saara Ocidental e Mônaco com um nome só".

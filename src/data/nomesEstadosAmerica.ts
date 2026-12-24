@@ -3,9 +3,18 @@ import countries from 'i18n-iso-countries'
 import { ESTADOS_EN, nomeEstado } from './geo'
 import { APELIDOS_EUA } from './siglasEua'
 import NOMES from './estadosAmericaNomes.json'
+import PAISES from './estadosAmericaPaises.json'
+import { nomeDoPais } from './nomesPaises'
 import { porIdioma, type Idioma } from '../i18n/idiomas'
 
+// Países de uma região só, que é o próprio país: a fonte dá outro nome ("Sara Ocidental"), e vale o do país.
+const REGIAO_E_O_PAIS = new Set(['KIR+00?', 'SAH+00?', 'MCO+00?'])
+
 export function nomeEstadoAmerica(id: string, idioma: Idioma): string {
+  if (REGIAO_E_O_PAIS.has(id)) {
+    const a2 = paisDoEstado(id)!
+    return nomeDoPais(a2, (PAISES as Record<string, string>)[a2], idioma)
+  }
   const nomes = (NOMES as Record<string, Partial<Record<Idioma, string>>>)[id]
   return (nomes && porIdioma(nomes, idioma)) ?? ''
 }

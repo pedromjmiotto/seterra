@@ -8,7 +8,7 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "test": "vitest run --passWithNoTests",
+    "test": "vitest run --passWithNoTests --testTimeout=30000",
     "validate": "npm run lint && npm run test",
     "validate:world": "node scripts/validacao/validate-world.mjs",
     "versao": "node scripts/release/versao.mjs",

@@ -105,3 +105,8 @@ it('nome de estado e de capital só em alfabeto latino, sem o país colado e com
       expect(nome, `${id} ${idioma}`).not.toMatch(/, (Barbados|Kamerun|Botswana|Togo|Sierra Leone)$/)
     }
 })
+
+it('país de uma região só usa na região o nome do país', () => {
+  expect(['KIR+00?', 'SAH+00?', 'MCO+00?'].map((id) => nomeEstadoAmerica(id, 'pt'))).toEqual(['Kiribati', 'Saara Ocidental', 'Mônaco'])
+  expect(['SAH+00?', 'MCO+00?'].map((id) => nomeEstadoAmerica(id, 'fr'))).toEqual(['Sahara occidental', 'Monaco'])
+})
