@@ -2697,3 +2697,13 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/perguntas/Perguntas.css`.
 - **Verificação:** medidas e fotos em 360×740, 360×640 e 1280×720 (China), e fotos de Brasil, Alemanha e Rússia em 360×740. Em 360×640 o mapa ficou do mesmo tamanho. Todas as etapas do `npm run check` passaram (438 testes).
 - **Commit:** "Quizzes de vizinhos: mapa até o fim da tela".
+
+### Rodada 307 — Medida geral do enquadramento, e nota de disputa à vista
+
+- **Medida:** abri no tamanho de celular (360×740) os quizzes de clicar dos 193 países e os 17 de continente, sub-região e mundo, à procura de regiões que abrem atrás de botões ou fora da tela. Os 17 também foram medidos em 360×640 e no modo digitar, com 740 e com 400 px (teclado aberto).
+- **Resultado:** nenhum país ou região abre escondido. Ficam em parte fora da tela, de propósito: a Rússia no mapa da Europa, os territórios de França e Holanda no Caribe, a Ilha de Páscoa (Chile) e Bornholm (Dinamarca).
+- **O que mudou:** nos quizzes de vizinhos e de membros, a nota de território em disputa virou uma linha sobre o mapa, que abre com um toque, igual aos outros quizzes de mapa.
+- **Por quê:** desde a rodada 306 ela começava no fim da tela, e só aparecia rolando.
+- **Arquivos:** `src/extras/Extras.tsx`, `src/perguntas/Perguntas.css`.
+- **Verificação:** fotos da nota fechada e aberta em 360×740, 360×640 e 1280×720. Todas as etapas do `npm run check` passaram (438 testes).
+- **Commit:** "Quizzes de vizinhos: nota de disputa sobre o mapa".

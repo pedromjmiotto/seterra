@@ -159,6 +159,9 @@
 
 /* Quiz de membros e vizinhos: mapa de continente alto, para os países pequenos caberem no dedo. */
 .membros-mapa {
+  /* A nota de disputa fica sobre o mapa; aqui não há barra do jogo por cima dele. */
+  position: relative;
+  --topo-mapa: 8px;
   width: 100%;
 }
 .membros-mapa .geomap,

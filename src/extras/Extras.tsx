@@ -7,7 +7,7 @@ import { CabecalhoTela } from '../components/Cabecalho'
 import { GeoMap, type EstadoRegiao } from '../components/GeoMap'
 import BANDEIRAS_ESTADOS from '../data/bandeirasEstados.json'
 import BANDEIRAS_REG from '../data/bandeirasRegioes.json'
-import { NotasDisputa } from '../components/NotasDisputa'
+import { DisputaNoMapa, NotasDisputa } from '../components/NotasDisputa'
 import { focar } from '../components/focar'
 import { IconeInicio } from '../components/IconesInicio'
 import FICHAS from '../data/fichasPaises.json'
@@ -794,9 +794,9 @@ function Membros({ titulo, certos, formas }: { titulo: string; certos: string[];
       )}
       <div className="membros-mapa">
         <GeoMap {...mapa} telaCheia estados={estados} onClique={clicar} />
+        {ultimo && <DisputaNoMapa key={ultimo} alpha2={ultimo} nome={nome(ultimo)} />}
       </div>
       {acabou && <Erros erros={errados.map((a) => ({ pergunta: '', resposta: nome(a) }))} />}
-      {ultimo && <NotasDisputa paises={[ultimo]} />}
     </section>
   )
 }
