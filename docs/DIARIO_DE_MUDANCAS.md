@@ -2877,3 +2877,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/GeoMap.tsx`, `src/components/quadroDoMapa.test.tsx`.
 - **Verificação:** fotos da Europa no celular e no computador, e da América e da Ásia, que ficaram como antes. Todas as etapas do `npm run check` passaram (446 testes).
 - **Commit:** "Domínio Europa: mapa maior, sem mar sobrando".
+
+### Rodada 325 — Nome comprido cabe no mapa
+
+- **O que mudou:** o nome mostrado em cima do mapa diminui quando é mais largo que ele.
+- **Por quê:** no Modo estudo, "Reino Unido · United Kingdom of Great Britain and Northern Ireland" passava 98 px da borda e saía cortado. "Timor-Leste · República Democrática de Timor-Leste" também não cabia.
+- **O que descartei:** fotografei os quizzes de fronteira e de membros. O enquadramento está certo: quem limita é a largura, e aproximar mais entregaria a resposta.
+- **Arquivos:** `src/components/rotulos.ts`, `src/components/rotulos.test.ts`.
+- **Verificação:** medi o nome de cada país em três regiões do Modo estudo (norte da Europa, leste da África e sudeste da Ásia). Todas as etapas do `npm run check` passaram (447 testes).
+- **Commit:** "Nome comprido cabe no mapa".

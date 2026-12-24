@@ -34,7 +34,13 @@ export function arrumarRotulos(svg: SVGSVGElement) {
   // O alvo revelado e o erro (nomes centralizados) têm prioridade e só são empurrados para dentro do mapa.
   for (const nome of svg.querySelectorAll<SVGTextElement>('.rotulo-revelado, .rotulo-errado')) {
     nome.style.translate = ''
-    const c = nome.getBoundingClientRect()
+    nome.style.fontSize = ''
+    let c = nome.getBoundingClientRect()
+    // Nome mais largo que o mapa ("Reino Unido · United Kingdom of Great Britain and Northern Ireland"): letra menor, senão saía cortado.
+    if (c.width > mapa.w - 8) {
+      nome.style.fontSize = `calc(${(14 * (mapa.w - 8)) / c.width}px * var(--px, 1))`
+      c = nome.getBoundingClientRect()
+    }
     let dx = 0
     let dy = 0
     if (naTela(c.left + c.width / 2, c.top + c.height / 2)) {
