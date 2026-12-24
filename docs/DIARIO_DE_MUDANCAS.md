@@ -3114,3 +3114,13 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/GeoMap.tsx`, `src/game/ClickGame.tsx`, `src/extras/Extras.tsx`, `src/telas.test.tsx`.
 - **Verificação:** com toque simulado, 12 toques duplos na África e na Oceania deram 0 erros (antes, 7 dos 12 mudavam o placar), e o zoom continua funcionando. Todas as etapas do `npm run check` passaram (455 testes, um novo). Nada foi testado num celular de verdade.
 - **Commit:** "Toque duplo para aproximar não marca erro".
+
+### Rodada 347 — Tocar em cidades amontoadas aproxima o mapa em vez de sortear a resposta
+
+- **O que mudou:** nos quizzes de cidades, quando duas cidades estão a menos de 8 pixels uma da outra, o toque aproxima o mapa ali, e o toque seguinte responde. O amontoado vai para o meio da tela, com os pontos separados.
+- **Por quê:** no Havaí, a maioria das 20 cidades fica empilhada em volta de Honolulu. Tocar a 5 pixels do ponto certo contava como outra cidade em 75% das vezes. Enquadrar melhor não resolvia, porque Hilo fica longe e também precisa aparecer.
+- **Também corrigido:** um ponto já respondido podia esconder a cidade certa, e o toque era ignorado. As bolinhas cresciam sem limite com o zoom e voltavam a se cobrir; agora param em 16 pixels.
+- **Quando não aproxima:** se a cidade tocada está sozinha, se as coladas já foram respondidas ou se a resposta está sendo revelada.
+- **Arquivos:** `src/components/GeoMap.tsx`, `src/components/mapaGeometria.ts`, `src/components/GeoMap.css`, `src/components/mapaGeometria.test.ts`.
+- **Verificação:** um robô com dedo simulado, tocando 3 pixels ao lado do ponto, jogou as 20 maiores cidades do Havaí, do Alabama, do Kansas e do Colorado: 80 de 80 certas, nenhum erro, no máximo dois toques por cidade. Todas as etapas do `npm run check` passaram (456 testes, um novo). Nada foi testado num celular de verdade.
+- **Commit:** "Toque em cidades amontoadas aproxima em vez de responder".

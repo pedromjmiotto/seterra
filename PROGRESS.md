@@ -770,3 +770,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Rodada 344: tocar dentro de um país perto de um vizinho pequeno não conta mais como o vizinho (1.064 de 14.600 toques simulados → 0).
 - Rodada 345: o toque ao lado de um país pequeno vale até 16 pixels da tela (no celular eram 4 no Mundo inteiro); a 9 pixels, Oceania foi de 55% para 83% de acerto.
 - Rodada 346: o toque duplo que aproxima o mapa não gasta mais uma tentativa (o erro do primeiro toque é desfeito).
+- Rodada 347: tocar em cidades amontoadas (Havaí, Kansas, Colorado) aproxima o mapa ali em vez de contar como resposta; bolinhas não passam de 16 pixels.

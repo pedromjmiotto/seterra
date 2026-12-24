@@ -19,7 +19,7 @@ import es from '../data/estadosAmerica/ES.json'
 import ki from '../data/estadosAmerica/KI.json'
 import pt from '../data/estadosAmerica/PT.json'
 import sc from '../data/estadosAmerica/SC.json'
-import { ajustarVolta, alvoPerto, caixaComPontos, caixaEmGraus, enquadrarMapa, larguraDoQuiz, meioDoQuiz, quemFoiTocado, subirDosBotoes, unirCaixas } from './mapaGeometria'
+import { ajustarVolta, alvoPerto, caixaComPontos, caixaEmGraus, enquadrarMapa, larguraDoQuiz, meioDoQuiz, quemFoiTocado, subirDosBotoes, vizinhaColada, unirCaixas } from './mapaGeometria'
 
 let paises: Item[]
 let estados: Item[]
@@ -57,6 +57,18 @@ describe('toque em ilhota', () => {
     expect(alvoPerto(alvos, [212, 10], 5, 200)).toBe('A')
     expect(alvoPerto(alvos, [-381, 10], 5, 200)).toBe('B')
     expect(alvoPerto(alvos, [212, 10], 5, 0)).toBeUndefined()
+  })
+
+  it('cidade colada em outra sem resposta pede para aproximar; sozinha, não', () => {
+    const cidades = [{ id: 'A', cx: 10, cy: 10 }, { id: 'B', cx: 14, cy: 10 }, { id: 'C', cx: 90, cy: 10 }]
+    expect(vizinhaColada(cidades, cidades, 'A', 8)).toEqual({ fator: 5 })
+    // A tocada já foi respondida, mas a colada não: aproxima, senão o toque seria ignorado para sempre.
+    expect(vizinhaColada(cidades, [cidades[1]], 'A', 8)).toEqual({ fator: 5 })
+    expect(vizinhaColada(cidades, [cidades[0]], 'A', 8)).toBeUndefined()
+    expect(vizinhaColada(cidades, cidades, 'C', 8)).toBeUndefined()
+    expect(vizinhaColada(cidades, cidades, 'D', 8)).toBeUndefined()
+    const juntas = [cidades[0], { id: 'E', cx: 10, cy: 10 }]
+    expect(vizinhaColada(juntas, juntas, 'A', 8)).toEqual({ fator: 20 })
   })
 
   it('perto de uma ilhota, o país debaixo do dedo também vale', () => {

@@ -4,7 +4,7 @@ import { pointer, select } from 'd3-selection'
 import { zoom, zoomIdentity, zoomTransform, type ZoomBehavior } from 'd3-zoom'
 import type { Item } from '../data/geo'
 import { LOCALE_NUMEROS, TEXTOS } from '../textos'
-import { ajustarVolta, alvoPerto, ALTURA, caixaEmGraus, enquadrarMapa, fazFronteira, FIPS_HAVAI, ilhasMinusculas, LARGURA, larguraDoQuiz, meioDoQuiz, subirDosBotoes, LUPA_MAXIMA, maiorParte, poligonos, TAMANHO_AMPLIADO, TAMANHO_PEQUENO, unirCaixas, type Caixa, quemFoiTocado } from './mapaGeometria'
+import { ajustarVolta, alvoPerto, ALTURA, caixaEmGraus, enquadrarMapa, fazFronteira, FIPS_HAVAI, ilhasMinusculas, LARGURA, larguraDoQuiz, meioDoQuiz, subirDosBotoes, LUPA_MAXIMA, maiorParte, poligonos, TAMANHO_AMPLIADO, TAMANHO_PEQUENO, unirCaixas, type Caixa, quemFoiTocado, vizinhaColada } from './mapaGeometria'
 import { fundoLeve, geometriasLeves } from './mapaLeve'
 import { gerarRelevo, type Relevo } from './relevo'
 import { areaLivre, arrumarRotulos, copiaMaisPerto, pontosSob, quantoAndar } from './rotulos'
@@ -79,6 +79,8 @@ const COPIAS = [-1, 0, 1, 2]
 const FOLGA_ARRASTE = 0.5
 // Distância, em pixels da tela, em que o dedo ainda acerta uma ilhota ou cidade. Folga maior atrapalharia o toque duplo que aproxima.
 const RAIO_TOQUE = 16
+// Cidades a menos disto uma da outra, em pixels da tela, não dá para escolher com o dedo: o toque aproxima em vez de responder.
+const AMONTOADAS = 8
 // Continente abre aproximado; a pessoa afasta até a área inteira do quiz, e arrasta para ver os extremos.
 const ZOOM_INICIAL_CONTINENTE = 1.5
 // Ilhas menores que isto (em pixels do mapa) ganham um círculo de toque transparente, para o dedo acertar.
@@ -308,6 +310,7 @@ function GeoMapBase({ features: itens, enquadramento, centro, faixaLat, pontos =
   const gRef = useRef<SVGGElement>(null)
   const zoomRef = useRef<ZoomBehavior<SVGSVGElement, unknown> | null>(null)
   const arrastou = useRef(false)
+  const abriuGrupo = useRef(0)
   const onDuploRef = useRef(onDuplo)
   useEffect(() => {
     onDuploRef.current = onDuplo
@@ -594,8 +597,10 @@ const travarVertical = useRef(false)
       const agora = Date.now()
       // Dois toques seguidos no mesmo lugar: aproxima ali.
       if (agora - ultimo.t < 300 && Math.hypot(x - ultimo.x, y - ultimo.y) < 30) {
+        // O primeiro toque já aproximou um amontoado de cidades: o segundo não desfaz.
+        if (agora - abriuGrupo.current < 400) arrastou.current = true
         // Com o mapa já aproximado, o toque duplo volta ao enquadramento inicial.
-        if (zoomTransform(no).k > inicialRef.current.k * 1.5) svg.call(comportamento.transform, inicialRef.current)
+        else if (zoomTransform(no).k > inicialRef.current.k * 1.5) svg.call(comportamento.transform, inicialRef.current)
         else aproximarEm([x, y], 2)
         ultimo = { t: 0, x: 0, y: 0 }
         // O clique deste segundo toque não conta como resposta.
@@ -757,6 +762,17 @@ const travarVertical = useRef(false)
     // Quiz de cidades: vale a mais perto do dedo, mesmo tocando ao lado dela ou onde duas se cobrem.
     if (features.length === 0) {
       const cidade = alvoPerto(pontosXY, pointer(e, gRef.current), raio, 0)
+      const livres = pontosXY.filter((p) => !estados[p.id] || estados[p.id] === 'errado')
+      const grupo = arrastou.current || Object.values(estados).includes('piscar') ? undefined : vizinhaColada(pontosXY, livres, cidade, AMONTOADAS * raio / RAIO_TOQUE)
+      const { k } = zoomTransform(e.currentTarget)
+      if (grupo && zoomRef.current && k < inicialRef.current.k * 100) {
+        e.stopPropagation()
+        abriuGrupo.current = Date.now()
+        // No meio da tela: aproximando no dedo, a cidade procurada podia sair pela borda.
+        const { cx, cy } = pontosXY.find((p) => p.id === cidade)!
+        select(e.currentTarget).call(zoomRef.current.transform, zoomIdentity.translate(vbW / 2, vbH / 2).scale(k * grupo.fator).translate(-cx, -cy))
+        return
+      }
       const circulo = [...gRef.current.querySelectorAll<SVGCircleElement>('circle.ponto')].find((c) => c.dataset.id === cidade)
       if (!circulo) return
       e.stopPropagation()

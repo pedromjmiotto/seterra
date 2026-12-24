@@ -64,6 +64,14 @@ export function alvoPerto(alvos: { id: string; cx: number; cy: number }[], [x, y
   return id
 }
 
+// Se a cidade tocada tem colada (a menos de `minimo`) outra ainda sem resposta, diz quanto aproximar para as duas ficarem a 2,5 vezes essa distância.
+export function vizinhaColada(cidades: { id: string; cx: number; cy: number }[], livres: typeof cidades, id: string | undefined, minimo: number): { fator: number } | undefined {
+  const a = cidades.find((c) => c.id === id)
+  if (!a) return undefined
+  const d = Math.min(...livres.filter((c) => c !== a).map((c) => Math.hypot(c.cx - a.cx, c.cy - a.cy)))
+  return d < minimo ? { fator: Math.min(20, (2.5 * minimo) / Math.max(d, 1e-6)) } : undefined
+}
+
 // Perto de uma ilhota, o país debaixo do dedo também vale: tocar no Senegal, perto da Gâmbia, contava como Gâmbia.
 // O primeiro é quem leva o erro: a ilhota, só se o toque foi bem perto dela.
 export function quemFoiTocado(alvos: Parameters<typeof alvoPerto>[0], dedo: [number, number], raio: number, periodo: number, direto?: string): [string, string[]?] | undefined {

@@ -80,7 +80,8 @@
 /* No jogo o botão de voltar ocupa o canto de cima. */
 /* Tamanhos que acompanham o zoom: --k é definido pelo GeoMap a cada quadro, sem re-render. */
 .ponto {
-  r: calc(5px * var(--px, 1) * sqrt(var(--k, 1)));
+  /* Cresce um pouco com o zoom, mas só até 8 px: maiores, as cidades vizinhas voltavam a se cobrir. */
+  r: calc(5px * var(--px, 1) * min(1.6, sqrt(var(--k, 1))));
   cursor: pointer;
 }
 
