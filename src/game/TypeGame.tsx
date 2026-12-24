@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { GeoMap, type Dificuldade, type Enquadramento, type EstadoRegiao, type Ponto } from '../components/GeoMap'
 import { DisputaNoMapa } from '../components/NotasDisputa'
 import type { Item } from '../data/geo'
-import { TEXTOS } from '../textos'
+import { IDIOMA, TEXTOS } from '../textos'
 import { desistir, concluido, faltantes, iniciarDigitar, tentar, type EstadoDigitar } from './typeMode'
 import { formatarTempo } from './tempo'
 import { textoPontos } from './pontos'
@@ -187,7 +187,7 @@ export function TypeGame(props: TypeGameProps) {
         {estado.desistiu && (
           <>
             <h3>{TEXTOS.faltantes}</h3>
-            <p className="digitar-faltantes">{faltando.map((id) => nomes.get(id)).join(', ')}</p>
+            <p className="digitar-faltantes">{faltando.map((id) => nomes.get(id)!).sort((x, y) => x.localeCompare(y, IDIOMA)).join(', ')}</p>
           </>
         )}
 

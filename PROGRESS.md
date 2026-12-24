@@ -737,3 +737,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Rodada 311: nos quizzes de cidades, o toque marca a cidade mais perto do dedo, mesmo com pontos colados.
 - Rodada 312: no fim dos quizzes de um país, no celular em pé, os botões de zoom não cobrem mais o sul do mapa.
 - Rodada 313: Tuvalu contava duas vezes; o modo digitar da Oceania e do mundo inteiro não terminava.
+- Rodada 314: faltantes em ordem alfabética no modo digitar; testes novos conferem que todo quiz de países, estados e cidades pode ser terminado.

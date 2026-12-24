@@ -2763,3 +2763,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/data/quizzesMundo.ts`, `src/App.tsx`, `src/data/quizzesMundo.test.ts`, `DATA_SOURCES.md`.
 - **Verificação:** os 14 países digitados na versão antiga (parou em 14/15) e na nova (terminou em 14/14). O quiz do mundo inteiro usa a mesma lista e não foi jogado até o fim. Todas as etapas do `npm run check` passaram (438 testes).
 - **Commit:** "Tuvalu uma vez só: os quizzes da Oceania e do mundo terminam".
+
+### Rodada 314 — Todo quiz de digitar tem fim, e os faltantes saem em ordem alfabética
+
+- **O que mudou:** no modo digitar, a lista "Faltantes" aparece em ordem alfabética, no idioma do jogo. Dois testes novos digitam todas as respostas de cada quiz e conferem que ele acaba.
+- **Por quê:** a lista saía numa ordem sem sentido (Zimbábue, Zâmbia, Iêmen). Os testes evitam que volte um erro como o da rodada 313, em que o quiz da Oceania não terminava.
+- **Resultado dos testes:** nenhum outro quiz preso. Cobrem os países (mundo, continentes e sub-regiões) e os estados em todos os idiomas, e todas as cidades. Os quizzes de capitais de estados não entram.
+- **Arquivos:** `src/game/TypeGame.tsx`, `src/data/terminar.test.ts` (novo).
+- **Verificação:** fotos do mundo inteiro e da Oceania em 360×740. Todas as etapas do `npm run check` passaram (440 testes; repetidos com menos processos, porque o computador estava sem memória).
+- **Commit:** "Digitar: faltantes em ordem alfabética e teste de que todo quiz termina".
