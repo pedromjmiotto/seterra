@@ -7,6 +7,7 @@ import App from './App'
 import { Protecao } from './components/Protecao'
 
 vi.mock('./components/GeoMap', () => ({
+  adiantarMapa: () => () => {},
   GeoMap: ({ features, pontos = [], onClique }: { features: { id: string; properties: { name: string } }[]; pontos?: { id: string; nome: string }[]; onClique?: (id: string) => void }) => (
     <div className="mapa-falso">
       {[...features.map((f) => [f.id, f.properties.name]), ...pontos.map((p) => [p.id, p.nome])].map(([id, nome]) => (

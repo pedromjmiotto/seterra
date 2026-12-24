@@ -49,7 +49,7 @@ import { GruposRegiao, paisesDoGrupo } from './perguntas/GruposRegiao'
 import { GloboDecorativo } from './components/GloboDecorativo'
 import { IconeInicio } from './components/IconesInicio'
 import { iconeQuiz } from './components/icones'
-import type { Dificuldade, Enquadramento } from './components/GeoMap'
+import { adiantarMapa, type Dificuldade, type Enquadramento } from './components/GeoMap'
 import { TEXTOS } from './textos'
 import { aplicarConfig, lerConfig, salvarConfig, type Config, type Tema } from './config'
 import { aliasesDe } from './data/aliases'
@@ -187,6 +187,16 @@ async function restaurarProgresso(arquivo: File | undefined) {
   else window.alert(TEXTOS.arquivoInvalido)
 }
 
+// O mapa que o quiz abre.
+function mapaDoQuiz(quizId: string, dados: Dados) {
+  const info = infoQuiz(quizId)
+  const features = ((info.estados ? dados.estadosLonLat : dados.paises) ?? []).filter((f) => info.itens.includes(f.id))
+  const enquadramento: Enquadramento = info.estados ? 'eua' : quizId === 'mundo' ? 'mundo' : 'continente'
+  // Continente: países vizinhos. Estados: os outros estados, para mostrar as fronteiras em volta do estado sorteado.
+  const contexto = enquadramento === 'continente' ? (dados.paises ?? []).filter((f) => !info.itens.includes(f.id)) : info.estados ? (dados.paises ?? []).filter((f) => f.id === 'CA' || f.id === 'MX') : (dados.paises ?? []).filter((f) => f.id === 'AQ')
+  return { features, enquadramento, contexto, centro: info.centro, faixaLat: info.faixaLat }
+}
+
 export default function App() {
   if (PaginaDev && window.location.pathname === '/dev')
     return (
@@ -242,6 +252,12 @@ function Jogo() {
       id = 0
     }
   }, [idioma, config.vista])
+
+  // Na escolha do modo, o mapa do quiz já vai sendo calculado.
+  const quizEscolhido = tela.tipo === 'modo' ? tela.quizId : undefined
+  useEffect(() => {
+    if (quizEscolhido && dados.paises && (dados.estadosLonLat || !infoQuiz(quizEscolhido).estados)) return adiantarMapa(mapaDoQuiz(quizEscolhido, dados))
+  }, [quizEscolhido, dados])
 
   // Recarregar é o que refaz um import que falhou (o navegador guarda a falha).
   if (erro)
@@ -615,10 +631,7 @@ function Jogo() {
 
       {tela.tipo === 'jogo' && (() => {
         const info = infoQuiz(tela.quizId)
-        const features = ((info.estados ? dados.estadosLonLat : dados.paises) ?? []).filter((f) => info.itens.includes(f.id))
-        const enquadramento: Enquadramento = info.estados ? 'eua' : tela.quizId === 'mundo' ? 'mundo' : 'continente'
-        // Continente: países vizinhos. Estados: os outros estados, para mostrar as fronteiras em volta do estado sorteado.
-        const contexto = enquadramento === 'continente' ? (dados.paises ?? []).filter((f) => !info.itens.includes(f.id)) : info.estados ? (dados.paises ?? []).filter((f) => f.id === 'CA' || f.id === 'MX') : (dados.paises ?? []).filter((f) => f.id === 'AQ')
+        const { features, enquadramento, contexto } = mapaDoQuiz(tela.quizId, dados)
         // Só partida concluída conta como recorde; desistir no modo digitar não grava tempo.
         const total = features.length
         // Países alimentam a revisão do dia. No digitar, só os acertos (desistir marcaria o mapa inteiro como erro).

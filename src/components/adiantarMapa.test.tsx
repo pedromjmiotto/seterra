@@ -1,0 +1,26 @@
+// @vitest-environment jsdom
+import { renderToString } from 'react-dom/server'
+import { expect, test, vi } from 'vitest'
+import type { Item } from '../data/geo'
+import { adiantarMapa, GeoMap } from './GeoMap'
+import { enquadrarMapa } from './mapaGeometria'
+
+vi.mock('./mapaGeometria', async (original) => {
+  const m = await original<typeof import('./mapaGeometria')>()
+  return { ...m, enquadrarMapa: vi.fn(m.enquadrarMapa) }
+})
+
+const quadrado = (id: string, x: number): Item =>
+  ({ type: 'Feature', id, properties: { name: id }, geometry: { type: 'Polygon', coordinates: [[[x, 40], [x, 50], [x + 10, 50], [x + 10, 40], [x, 40]]] } }) as Item
+
+test('o mapa adiantado na escolha do modo é o mesmo que o quiz usa', async () => {
+  window.requestIdleCallback = (f) => window.setTimeout(() => f({ didTimeout: false, timeRemaining: () => 50 }))
+  window.cancelIdleCallback = (id) => window.clearTimeout(id)
+  const a = quadrado('A', 0)
+  const b = quadrado('B', 10)
+  adiantarMapa({ features: [a], enquadramento: 'continente', contexto: [b] })
+  await vi.waitFor(() => expect(enquadrarMapa).toHaveBeenCalledTimes(1))
+  // O quiz monta listas novas com os mesmos países e a sua própria lista vazia de pontos.
+  renderToString(<GeoMap features={[a]} enquadramento="continente" contexto={[b]} pontos={[]} />)
+  expect(enquadrarMapa).toHaveBeenCalledTimes(1)
+})

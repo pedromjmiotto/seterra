@@ -271,12 +271,35 @@ export function mesmaLista(lista: Item[]): Item[] {
 // Os últimos mapas ficam prontos: voltar de um quiz para a lista de países não calcula tudo outra vez.
 const PRONTOS: { chave: unknown[]; mapa: ReturnType<typeof calcularMapa> }[] = []
 function mapaPronto(...chave: Parameters<typeof calcularMapa>) {
-  const pronto = PRONTOS.find((p) => p.chave.every((v, i) => v === chave[i]))
+  // Listas vazias contam como iguais: cada tela cria a sua.
+  const vazia = (v: unknown) => Array.isArray(v) && v.length === 0
+  const pronto = PRONTOS.find((p) => p.chave.every((v, i) => v === chave[i] || (vazia(v) && vazia(chave[i]))))
   if (pronto) return pronto.mapa
   const mapa = calcularMapa(...chave)
   PRONTOS.unshift({ chave, mapa })
   PRONTOS.length = Math.min(PRONTOS.length, 4)
   return mapa
+}
+
+const abreLeve = (features: Item[], enquadramento: Enquadramento) => enquadramento === 'mundo' || features.some((f) => f.leve)
+
+// Calcula o mapa na folga, enquanto a pessoa escolhe o modo: o quiz abre com ele pronto. Devolve como cancelar.
+export function adiantarMapa({ features, enquadramento, centro, faixaLat, contexto }: Pick<GeoMapProps, 'features' | 'enquadramento' | 'centro' | 'faixaLat'> & { contexto: Item[] }): () => void {
+  if (!window.requestIdleCallback) return () => {}
+  const lista = mesmaLista(features)
+  let id = window.requestIdleCallback(() => {
+    const { regioes, contextoPath } = mapaPronto(lista, enquadramento, centro, faixaLat, SEM_PONTOS, SEM_ITENS, mesmaLista(contexto), document.documentElement.dataset.lupa === 'sim')
+    const fila = [...contextoPath.lista, ...regioes]
+    const leve = abreLeve(lista, enquadramento)
+    id = window.requestIdleCallback(function contornos(prazo) {
+      do {
+        const r = fila.pop()
+        void (leve ? r?.dLeve : r?.d)
+      } while (fila.length && prazo.timeRemaining() > 5)
+      if (fila.length) id = window.requestIdleCallback(contornos)
+    })
+  })
+  return () => window.cancelIdleCallback(id)
 }
 
 function GeoMapBase({ features: itens, enquadramento, centro, faixaLat, pontos = SEM_PONTOS, contorno: borda = SEM_ITENS, contexto: volta = SEM_ITENS, estados = {}, cores, dificuldade = 'fronteiras', telaCheia = false, mostrarNome, mostrarErro, onClique, coordenadas, nomes, posicao }: GeoMapProps) {
@@ -340,7 +363,7 @@ const travarVertical = useRef(false)
   const [ponto, setPonto] = useState<string>()
   const projecaoRef = useRef(projecao)
   // Mapa com contornos leves já abre neles: os detalhados só são calculados se a pessoa aproximar.
-  const temLeve = enquadramento === 'mundo' || features.some((f) => f.leve)
+  const temLeve = abreLeve(features, enquadramento)
   const [leve, setLeve] = useState(temLeve)
   const enquadrarRef = useRef<((medidaNova?: { virou: boolean }) => void) | undefined>(undefined)
   const leveRef = useRef(temLeve)

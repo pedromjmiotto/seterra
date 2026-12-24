@@ -2821,3 +2821,13 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/MedidorFps.tsx` (veio de `src/dev/`), `src/components/Codigos.tsx`, `src/config.ts`, `src/App.tsx`, `src/main.tsx`, `src/i18n/*.ts`, `scripts/dados/build-nomes-simbolos.mjs`, `scripts/dados/build-nomes-ptbr.mjs`, `data/fontes/nomes-simbolos-memoria.json`, os três dados gerados, `src/telas.test.tsx` e a versão.
 - **Verificação:** teste novo digita o código, liga a opção e vê o medidor; fotos em 360×740. Todas as etapas do `npm run check` passaram (443 testes). As traduções não foram revisadas por falantes nativos.
 - **Commit:** "Versão 0.109.0: opção de FPS por código e pendências".
+
+### Rodada 319 — O mapa já está pronto quando a pessoa toca em Jogar
+
+- **O que mudou:** enquanto a pessoa escolhe entre Clicar e Digitar, o app já calcula o mapa do quiz. Ao tocar em Jogar, ele abre bem mais rápido.
+- **Por quê:** metade da espera para abrir um mapa grande era esse cálculo, feito só depois do toque.
+- **Medida (processador 6 vezes mais lento, 3 aberturas):** Europa de 466–831 ms para 111–196 ms; mundo de 546–972 ms para 209–296 ms. O cálculo não sumiu: ocupa de 0,2 a 0,3 s logo que a tela de escolha aparece, e um toque bem nesse instante espera por ele.
+- **O que ficou de fora:** os mapas de estados dos países e os de Mais quizzes não passam por essa tela de escolha e abrem como antes.
+- **Arquivos:** `src/components/GeoMap.tsx`, `src/App.tsx`, `src/components/adiantarMapa.test.tsx`.
+- **Verificação:** fotos iguais antes e depois, na Europa (clicar) e no mundo (digitar). O teste novo falha sem o ajuste. Todas as etapas do `npm run check` passaram (444 testes). Não testei num celular de verdade.
+- **Commit:** "Mapa do quiz calculado durante a escolha do modo".
