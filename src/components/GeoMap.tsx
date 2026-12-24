@@ -722,15 +722,25 @@ const travarVertical = useRef(false)
         inicialRef.current = zoomIdentity.translate(c.x, c.y).scale(c.k)
       } else {
         inicialRef.current = zoomIdentity
-        const l = enquadramento === 'pais' && !quadros.length && !caixaPontos ? livre() : undefined
+        const l = caixaPontos || (enquadramento === 'pais' && !quadros.length) ? livre() : undefined
         if (l) {
           // O país abre o maior possível: com a folga fixa em volta, o Chile usava metade da largura do celular.
           const { width, height } = l.svg
           const escala = Math.min(width / vbW, height / vbH)
           const alto = Math.min(l.base, height) - l.topo
-          let k = Math.max(1, Math.min(width / (vbW - 2 * FOLGA_DO_PAIS), alto / (vbH - 2 * FOLGA_DO_PAIS)) * 0.94 / escala)
+          const folga = enquadramento === 'pais' ? FOLGA_DO_PAIS : 0
+          let k = Math.max(1, Math.min(width / (vbW - 2 * folga), alto / (vbH - 2 * folga)) * 0.94 / escala)
+          let [x0, y0, x1, y1] = [folga, folga, vbW - folga, vbH - folga]
+          // Cidades juntas num canto do estado (São Paulo): abre nelas. Os 38% de folga mostram o contorno em volta, para dar noção de lugar.
+          if (caixaPontos) {
+            const [a0, b0, a1, b1] = caixaPontos
+            const perto = Math.min(3, Math.min(width / (a1 - a0), alto / (b1 - b0)) * 0.62 / escala)
+            if (perto > k) [k, x0, y0, x1, y1] = [perto, a0, b0, a1, b1]
+          }
+          const [cx, cy] = [(x0 + x1) / 2, (y0 + y1) / 2]
           const meio = l.topo + alto / 2
-          const caixas = (acima: number) => caixasQuiz.map((c) => c.map(([x, y]) => [width / 2 + (x - vbW / 2) * escala * k, meio - acima + (y - vbH / 2) * escala * k]) as typeof c)
+          const medidos = caixaPontos ? pontosXY.map((p): Caixa => [[p.cx, p.cy], [p.cx, p.cy]]) : caixasQuiz
+          const caixas = (acima: number) => medidos.map((c) => c.map(([x, y]) => [width / 2 + (x - cx) * escala * k, meio - acima + (y - cy) * escala * k]) as typeof c)
           const b = svgRef.current.closest('.geomap')?.querySelector('.geomap-zoom')?.getBoundingClientRect()
           const desviar = (acima: number, topo = l.topo + 8) => (b ? subirDosBotoes(caixas(acima), [[b.left - l.svg.left, b.top - l.svg.top], [b.right - l.svg.left, b.bottom - l.svg.top]], height, topo) : 0)
           let subir = desviar(0)
@@ -740,16 +750,10 @@ const travarVertical = useRef(false)
             subir = desviar(0)
           }
           // Botões no alto (modo digitar): desce para o norte aparecer, se sobra espaço embaixo.
-          const metade = ((vbH - 2 * FOLGA_DO_PAIS) * escala * k) / 2
+          const metade = ((y1 - y0) * escala * k) / 2
           if (b && b.top - l.svg.top < height / 2) subir = -Math.max(0, Math.min(b.bottom - l.svg.top + 8 - meio + metade, alto / 2 - metade - 8))
-          inicialRef.current = zoomIdentity.translate(vbW / 2, vbH / 2 + (meio - subir - height / 2) / escala).scale(k).translate(-vbW / 2, -vbH / 2)
+          inicialRef.current = zoomIdentity.translate(vbW / 2, vbH / 2 + (meio - subir - height / 2) / escala).scale(k).translate(-cx, -cy)
         }
-      }
-      if (caixaPontos) {
-        const [x0, y0, x1, y1] = caixaPontos
-        // 2: folga em volta das cidades, para o contorno ainda dar noção de lugar. Só aproxima quando elas ocupam bem menos que o mapa.
-        const k = Math.min(3, vbW / ((x1 - x0) * 2), vbH / ((y1 - y0) * 2))
-        if (k > 1.8) inicialRef.current = zoomIdentity.translate(vbW / 2, vbH / 2).scale(k).translate(-(x0 + x1) / 2, -(y0 + y1) / 2)
       }
       // O zoom inicial é o mínimo: a pessoa não afasta além do enquadramento do quiz (não aparece mar extra).
       zoomRef.current.scaleExtent([inicialRef.current.k, 1000])
@@ -760,7 +764,7 @@ const travarVertical = useRef(false)
     }
     enquadrarRef.current = enquadrar
     enquadrar()
-  }, [enquadramento, limites, vbW, vbH, faixaV, foco, caixaPontos, faixa, periodo, quadros, area, caixasQuiz, projecao])
+  }, [enquadramento, limites, vbW, vbH, faixaV, foco, caixaPontos, pontosXY, faixa, periodo, quadros, area, caixasQuiz, projecao])
 
   // Contornos detalhados calculados um a um com a tela parada: todos de uma vez, ao aproximar, travavam a Noruega por meio segundo.
   useEffect(() => {

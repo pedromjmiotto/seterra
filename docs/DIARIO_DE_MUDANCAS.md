@@ -3231,3 +3231,14 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/GeoMap.tsx`, `src/components/MiniMapa.tsx` e `src/components/mapaGeometria.ts`.
 - **Verificação:** todas as etapas do `npm run check` passaram (462 testes). Nada foi testado num celular de verdade.
 - **Commit:** "Mapas de estados abrem maiores no celular".
+
+### Rodada 358 — Quizzes de cidades abrem mais perto das cidades
+
+- **O que mudou:** o mapa do quiz de cidades abre no estado inteiro, no maior tamanho que cabe, ou mais perto quando as cidades ocupam só um pedaço dele. As cidades ficam com até 62% da tela, e o resto mostra o contorno do estado.
+- **Por quê:** no celular, as 20 cidades de São Paulo ocupavam 34% da largura e quase se cobriam. A regra antiga só aproximava em casos extremos e fazia a conta sem olhar o tamanho da tela.
+- **Medição (360 × 740, 20 cidades, 16 estados):** São Paulo passou de 34% para 62% da largura, e os pares de pontos encostados caíram de 30 para 17; em Buenos Aires, de 48 para 41; na Flórida, de 12 para 10. Nenhum piorou; Texas ficou igual. Nenhuma cidade abre atrás da barra, da resposta, dos botões ou do minimapa.
+- **Toque (dedo simulado, 3 pixels ao lado, processador 6 vezes mais lento):** São Paulo, Rio de Janeiro, Buenos Aires e Flórida, 20 de 20 cada, sem erro.
+- **Também conferido, sem precisar mudar:** 9 países com ilhas em quadros (Espanha, Equador, Nova Zelândia, Taiwan, Maurício, Seicheles, Micronésia, Antígua e Barbuda e Palau): nenhuma região escondida.
+- **Arquivos:** `src/components/GeoMap.tsx`.
+- **Verificação:** todas as etapas do `npm run check` passaram (462 testes). Nada foi testado num celular de verdade.
+- **Commit:** "Quizzes de cidades abrem mais perto das cidades".
