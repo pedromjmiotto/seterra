@@ -391,6 +391,12 @@ export const TAMANHO_PEQUENO = 10
 export const TAMANHO_AMPLIADO = 22
 export const LUPA_MAXIMA = 14
 export const TAMANHO_ILHOTA = 8
+// Países que se encostam têm pontos iguais na fronteira (a fonte guarda a linha uma vez só).
+export function fazFronteira(a: Item, b: Item): boolean {
+  const pontos = new Set(poligonos(a).flat(2).map(String))
+  return poligonos(b).some((p) => p.some((anel) => anel.some((x) => pontos.has(String(x)))))
+}
+
 // País de ilhas minúsculas (Kiribati, Maldivas): a ilha típica não chega a TAMANHO_ILHOTA e a maior passa pouco disso. Ganha traço grosso, senão some no mar.
 export function ilhasMinusculas(partes: Caixa[], escala: number): boolean {
   const lados = partes.map(([[x0, y0], [x1, y1]]) => Math.max(x1 - x0, y1 - y0)).sort((a, b) => a - b)

@@ -3045,3 +3045,13 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/GeoMap.tsx`, `src/components/lupaOrdem.test.tsx` (novo).
 - **Verificação:** fotos com zoom de San Marino, Vaticano, Malta e Jamaica. O toque no centro de San Marino e do Vaticano acerta neles. Todas as etapas do `npm run check` passaram (450 testes). O mapa realista com a lupa não foi fotografado, e nada foi testado num celular de verdade.
 - **Commit:** "Zoom do mundo mais leve; San Marino por cima da Itália; lupa diminui ao aproximar".
+
+### Rodada 340 — Honduras, Panamá e outros sem o contorno grosso; versão 0.109.3
+
+- **O que mudou:** no mapa-múndi, países de terra firme com muitas ilhotas na costa (Honduras, Panamá, Equador, Dinamarca, Grécia, Coreia do Sul…) ganhavam o traço grosso feito para países de ilhas. No mapa realista isso virava um anel verde em volta deles. Agora o traço grosso fica só com países de ilhas, como Bahamas, Kiribati e Maldivas.
+- **Por quê:** a regra olhava só o tamanho das ilhas. Agora também confere se o país faz fronteira com outro.
+- **Mapa realista:** conferido com as mudanças da rodada 339 (San Marino, Vaticano e Jamaica): está certo.
+- **Versão:** 0.109.3, com APK e exe novos.
+- **Arquivos:** `src/components/GeoMap.tsx`, `src/components/mapaGeometria.ts`, `src/components/fronteira.test.tsx` (novo), `package.json`, `package-lock.json`, `README.md`, `android/app/build.gradle`.
+- **Verificação:** lista dos países com traço grosso antes e depois; fotos do mapa comum e do realista. Todas as etapas do `npm run check` passaram (451 testes). Nada foi testado num celular de verdade.
+- **Commit:** "Traço grosso só em país de ilhas; versão 0.109.3".

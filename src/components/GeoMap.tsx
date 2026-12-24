@@ -4,7 +4,7 @@ import { pointer, select } from 'd3-selection'
 import { zoom, zoomIdentity, zoomTransform, type ZoomBehavior } from 'd3-zoom'
 import type { Item } from '../data/geo'
 import { LOCALE_NUMEROS, TEXTOS } from '../textos'
-import { ajustarVolta, alvoPerto, ALTURA, caixaEmGraus, enquadrarMapa, FIPS_HAVAI, ilhasMinusculas, LARGURA, larguraDoQuiz, meioDoQuiz, subirDosBotoes, LUPA_MAXIMA, maiorParte, poligonos, TAMANHO_AMPLIADO, TAMANHO_PEQUENO, unirCaixas, type Caixa } from './mapaGeometria'
+import { ajustarVolta, alvoPerto, ALTURA, caixaEmGraus, enquadrarMapa, fazFronteira, FIPS_HAVAI, ilhasMinusculas, LARGURA, larguraDoQuiz, meioDoQuiz, subirDosBotoes, LUPA_MAXIMA, maiorParte, poligonos, TAMANHO_AMPLIADO, TAMANHO_PEQUENO, unirCaixas, type Caixa } from './mapaGeometria'
 import { fundoLeve, geometriasLeves } from './mapaLeve'
 import { gerarRelevo, type Relevo } from './relevo'
 import { arrumarRotulos, pontosSob } from './rotulos'
@@ -220,7 +220,9 @@ function calcularMapa(features: Item[], enquadramento: Enquadramento, centro: [n
       const miudo = tamanho > 0 && tamanho < TAMANHO_PEQUENO * escala
       // Ilha por ilha: as caixas de dois atóis vizinhos se cruzam sem que eles se encostem.
       const semVizinho = () => !todosItens.some((g) => g !== f && cruzam(caixaEmGraus(f), caixaEmGraus(g)) && partes(g).some((q) => partes(f).some((p) => cruzam(p, q))))
-      const ilhota = (fator: number) => enquadramento !== 'eua' && ilhasMinusculas(partes(f), escala / fator) && ((!miudo && enquadramento !== 'pais') || semVizinho())
+      // País maior: o retângulo dos Estados Unidos cobre as Bahamas, então vale a fronteira de verdade. Sem isso, Honduras e Panamá, cheios de ilhotas, ganhavam traço grosso.
+      const semFronteira = () => !todosItens.some((g) => g !== f && cruzam(caixaEmGraus(f), caixaEmGraus(g)) && fazFronteira(f, g))
+      const ilhota = (fator: number) => enquadramento !== 'eua' && ilhasMinusculas(partes(f), escala / fator) && (!miudo && enquadramento !== 'pais' ? semFronteira() : semVizinho())
       if (lupa && miudo && (isolada() || ENCRAVADOS.has(f.id))) {
         const cheio = (TAMANHO_AMPLIADO * escala) / tamanho
         const fator = Math.min(LUPA_MAXIMA, cheio)
