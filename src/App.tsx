@@ -5,7 +5,7 @@ import { useVoltaAndroid } from './components/voltaAndroid'
 import { AvisoBloqueio, useBloqueio } from './components/Bloqueado'
 import { carregarEstadosLonLat, carregarPaises, type Item } from './data/geo'
 import { QUIZZES } from './data/quizzes'
-import { CONTINENTES, FAIXA_LAT_EUROPA, QUIZ_MUNDO, QUIZZES_AMERICAS, pontosDe, type QuizMundo } from './data/quizzesMundo'
+import { CONTINENTES, FAIXA_LAT_EUROPA, QUIZ_MUNDO, QUIZZES_AMERICAS, type QuizMundo } from './data/quizzesMundo'
 // Ferramenta de desenvolvimento: não entra no app publicado.
 const PaginaDev = import.meta.env.DEV ? lazy(() => import('./dev/PaginaDev')) : null
 // Telas pesadas (dados de cidades e de estudo) carregam só quando abertas.
@@ -48,7 +48,7 @@ import { GruposRegiao, paisesDoGrupo } from './perguntas/GruposRegiao'
 import { GloboDecorativo } from './components/GloboDecorativo'
 import { IconeInicio } from './components/IconesInicio'
 import { iconeQuiz } from './components/icones'
-import type { Dificuldade, Enquadramento, Ponto } from './components/GeoMap'
+import type { Dificuldade, Enquadramento } from './components/GeoMap'
 import { TEXTOS } from './textos'
 import { aplicarConfig, lerConfig, salvarConfig, type Config, type Tema } from './config'
 import { aliasesDe } from './data/aliases'
@@ -127,13 +127,13 @@ function necessarios(t: Tela): (keyof Dados)[] {
 const QUIZZES_MUNDO: QuizMundo[] = [QUIZ_MUNDO, ...CONTINENTES.flatMap((c) => [c.quiz, ...c.subregioes]), ...QUIZZES_AMERICAS]
 
 // Dados de um quiz, do quiz base (estados/países da Parte 1) ou de um quiz do mundo.
-function infoQuiz(quizId: string): { titulo: string; itens: string[]; estados: boolean; centro?: [number, number]; faixaLat?: [number, number]; pontos: Ponto[] } {
+function infoQuiz(quizId: string): { titulo: string; itens: string[]; estados: boolean; centro?: [number, number]; faixaLat?: [number, number] } {
   const base = QUIZZES.find((q) => q.id === quizId)
-  if (base) return { titulo: T.quizzes[quizId], itens: base.itens, estados: quizId === 'estados-eua', pontos: [], faixaLat: quizId === 'europa' ? FAIXA_LAT_EUROPA : undefined }
+  if (base) return { titulo: T.quizzes[quizId], itens: base.itens, estados: quizId === 'estados-eua', faixaLat: quizId === 'europa' ? FAIXA_LAT_EUROPA : undefined }
   const m = QUIZZES_MUNDO.find((q) => q.id === quizId)!
   // Títulos de continente e do mundo são montados aqui, no idioma atual.
   const titulo = m.id === 'mundo' ? T.mundoInteiro : m.id.startsWith('cont:') ? `${nomeRegiao(m.titulo)} · ${T.continenteInteiro}` : nomeRegiao(m.titulo)
-  return { titulo, itens: m.itens, estados: false, centro: m.centro, faixaLat: m.faixaLat, pontos: pontosDe(m) }
+  return { titulo, itens: m.itens, estados: false, centro: m.centro, faixaLat: m.faixaLat }
 }
 
 // Nome nas estatísticas: os modos Domínio usam ids "dom:<tipo>:<lugar>".
@@ -617,7 +617,7 @@ function Jogo() {
         // Continente: países vizinhos. Estados: os outros estados, para mostrar as fronteiras em volta do estado sorteado.
         const contexto = enquadramento === 'continente' ? (dados.paises ?? []).filter((f) => !info.itens.includes(f.id)) : info.estados ? (dados.paises ?? []).filter((f) => f.id === 'CA' || f.id === 'MX') : (dados.paises ?? []).filter((f) => f.id === 'AQ')
         // Só partida concluída conta como recorde; desistir no modo digitar não grava tempo.
-        const total = features.length + info.pontos.length
+        const total = features.length
         // Países alimentam a revisão do dia. No digitar, só os acertos (desistir marcaria o mapa inteiro como erro).
         const aoItem = info.estados ? undefined : (id: string, acertou: boolean) => {
           if (acertou || tela.modo !== 'digitar') registrarResposta(`pais:${id}`, acertou)
@@ -650,7 +650,6 @@ function Jogo() {
                 enquadramento={enquadramento}
                 centro={info.centro}
                 faixaLat={info.faixaLat}
-                pontos={info.pontos}
                 contexto={contexto}
                 dificuldade={dificuldade}
                 onFim={aoFim}
@@ -665,7 +664,6 @@ function Jogo() {
                 enquadramento={enquadramento}
                 centro={info.centro}
                 faixaLat={info.faixaLat}
-                pontos={info.pontos}
                 contexto={contexto}
                 dificuldade={dificuldade}
                 onFim={aoFim}

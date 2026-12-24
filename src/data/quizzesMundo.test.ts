@@ -1,7 +1,7 @@
 import MUNDO from './world.json'
 import { beforeAll, describe, expect, it } from 'vitest'
 import { carregarPaises } from './geo'
-import { CONTINENTES, QUIZ_MUNDO, pontosDe, type QuizMundo } from './quizzesMundo'
+import { CONTINENTES, QUIZ_MUNDO, type QuizMundo } from './quizzesMundo'
 
 const todos: QuizMundo[] = [QUIZ_MUNDO, ...CONTINENTES.flatMap((c) => [c.quiz, ...c.subregioes])]
 let comForma: Set<string>
@@ -18,10 +18,9 @@ describe('quizzes do mundo', () => {
     expect(QUIZ_MUNDO.itens).toHaveLength(198)
   })
 
-  it('todo item tem forma no mapa ou ponto de capital', () => {
+  it('todo item tem forma no mapa', () => {
     for (const q of todos) {
-      const pontos = new Set(pontosDe(q).map((p) => p.id))
-      const faltando = q.itens.filter((id) => !comForma.has(id) && !pontos.has(id))
+      const faltando = q.itens.filter((id) => !comForma.has(id))
       expect(faltando, q.id).toEqual([])
     }
   })

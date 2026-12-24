@@ -68,7 +68,7 @@ Pendências de dados do mundo (ver `docs/planos/REVISAO_MUNDO.md`):
 - África do Sul (três capitais) e Bolívia (duas capitais: Sucre e La Paz) mantêm as duas/três como oficiais.
 - Israel mantém Jerusalém, como vem da Natural Earth. Revisar a posição oficial.
 - Enquadramento por sub-região: `src/data/enquadramentos.json`, gerado por `scripts/dados/build-mapa.mjs` a partir da geometria (centro = média de um voto por país). A escala vem do ajuste automático da projeção.
-- Países sem forma no countries-50m: só Tuvalu. Marcador na capital (Funafuti). Lista em `src/data/semGeometria.json`.
+- Países sem forma no countries-50m: só Tuvalu. O desenho dele nos quizzes vem do Natural Earth 10m (`src/data/paisesFaltantes.json`). A lista em `src/data/semGeometria.json` só é usada na página de desenvolvimento.
 
 ## Apelidos (aliases.ts) conferidos
 - Cada apelido de `scripts/dados/apelidos-candidatos.json` foi consultado na API da Wikipédia em português (`scripts/validacao/conferir-aliases.mjs`, 2026-12-11). Só entra em `src/data/aliases.ts` se cair no mesmo artigo do nome oficial de `world.json`. Resultado: 28 de 32 confirmados (`scripts/dados/apelidos-confirmados.json`).

@@ -2755,3 +2755,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/game/JogoTela.css`.
 - **Verificação:** fotos do modo digitar em 360×740, antes e depois, em Michigan, Alabama, Chile e Espanha. A mesma regra vale no fim do modo clicar, que não foi fotografado depois da mudança. Todas as etapas do `npm run check` passaram (438 testes).
 - **Commit:** "Fim de jogo: mapa acima dos botões de zoom".
+
+### Rodada 313 — Tuvalu contava duas vezes, e o quiz da Oceania não terminava
+
+- **O que mudou:** Tuvalu entra uma vez só nos quizzes. A Oceania passa de 15 para 14 países, e o mundo inteiro, de 199 para 198.
+- **Por quê:** Tuvalu ganhou desenho próprio na versão 0.65.0, mas continuou também como um ponto na capital. No modo digitar, o jogo esperava uma resposta que não existia: quem acertava tudo parava em 14/15, e o quiz não acabava.
+- **Arquivos:** `src/data/quizzesMundo.ts`, `src/App.tsx`, `src/data/quizzesMundo.test.ts`, `DATA_SOURCES.md`.
+- **Verificação:** os 14 países digitados na versão antiga (parou em 14/15) e na nova (terminou em 14/14). O quiz do mundo inteiro usa a mesma lista e não foi jogado até o fim. Todas as etapas do `npm run check` passaram (438 testes).
+- **Commit:** "Tuvalu uma vez só: os quizzes da Oceania e do mundo terminam".

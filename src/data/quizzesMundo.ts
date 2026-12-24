@@ -1,11 +1,8 @@
 // Quizzes do mundo, gerados de world.json: um por sub-região, um por continente e um com o mundo inteiro.
-// Centro de cada quiz vem de enquadramentos.json (scripts/dados/build-mapa.mjs). Países sem forma usam ponto na capital.
+// Centro de cada quiz vem de enquadramentos.json (scripts/dados/build-mapa.mjs).
 import mundo from './world.json'
 import enquadramentos from './enquadramentos.json'
-import semGeometria from './semGeometria.json'
 import gruposRegiao from './gruposRegiao.json'
-import type { Ponto } from '../components/GeoMap'
-import { nomeDoPais } from './nomesPaises'
 
 export interface QuizMundo {
   id: string
@@ -46,7 +43,6 @@ interface Cont {
 }
 const dados = mundo as Cont[]
 const CENTROS = enquadramentos as Record<string, { centro: number[] }>
-const SEM_FORMA = semGeometria as { alpha2: string; nome: string; capital: { lat: number; lon: number } }[]
 
 // Europa abre da ponta da Itália (Sicília) até o norte da Noruega (71°N); o resto a pessoa alcança com zoom.
 export const FAIXA_LAT_EUROPA: [number, number] = [36, 90]
@@ -109,13 +105,3 @@ export const QUIZZES_AMERICAS: QuizMundo[] = [
   quiz('grupo:norte-central', 'América do Norte e Central', 'Américas', doGrupos(1)),
   quiz('grupo:sul-caribe', 'América do Sul e Caribe', 'Américas', doGrupos(2, 3)),
 ]
-
-// Pontos de capital para os países sem forma no countries-50m que pertencem ao quiz.
-export function pontosDe(q: QuizMundo): Ponto[] {
-  return SEM_FORMA.filter((p) => q.itens.includes(p.alpha2)).map((p) => ({
-    id: p.alpha2,
-    nome: nomeDoPais(p.alpha2, p.nome),
-    lon: p.capital.lon,
-    lat: p.capital.lat,
-  }))
-}
