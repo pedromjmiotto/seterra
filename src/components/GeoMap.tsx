@@ -4,7 +4,7 @@ import { pointer, select } from 'd3-selection'
 import { zoom, zoomIdentity, zoomTransform, type ZoomBehavior } from 'd3-zoom'
 import type { Item } from '../data/geo'
 import { LOCALE_NUMEROS, TEXTOS } from '../textos'
-import { ajustarVolta, alvoPerto, alvosSob, ALTURA, caixaEmGraus, cobrirPolos, prenderNosPolos, enquadrarMapa, fazFronteira, FIPS_HAVAI, ilhasMinusculas, LARGURA, larguraDoQuiz, meioDoQuiz, subirDosBotoes, LUPA_MAXIMA, maiorParte, poligonos, TAMANHO_AMPLIADO, TAMANHO_PEQUENO, unirCaixas, type Caixa, quemFoiTocado, vizinhaColada } from './mapaGeometria'
+import { ajustarVolta, alvoPerto, alvosSob, ALTURA, caixaEmGraus, cobrirPolos, FOLGA_DO_PAIS, prenderNosPolos, enquadrarMapa, fazFronteira, FIPS_HAVAI, ilhasMinusculas, LARGURA, larguraDoQuiz, meioDoQuiz, subirDosBotoes, LUPA_MAXIMA, maiorParte, poligonos, TAMANHO_AMPLIADO, TAMANHO_PEQUENO, unirCaixas, type Caixa, quemFoiTocado, vizinhaColada } from './mapaGeometria'
 import { fundoLeve, geometriasLeves } from './mapaLeve'
 import { gerarRelevo, type Relevo } from './relevo'
 import { areaLivre, arrumarRotulos, copiaMaisPerto, pontosSob, quantoAndar } from './rotulos'
@@ -647,14 +647,19 @@ const travarVertical = useRef(false)
   useEffect(() => {
     if (!zoomRef.current || !svgRef.current) return
     const polos: [number, number] = [projecao([0, 90])![1], projecao([0, -90])![1]]
-    // A parte do mapa que aparece na tela, no enquadramento que cobre de um polo ao outro.
-    const cobrir = () => {
+    // A parte do mapa que aparece, entre a barra do jogo e o painel de digitar.
+    const livre = () => {
       const svg = svgRef.current!.getBoundingClientRect()
       const mapa = svgRef.current!.closest('.geomap')!.getBoundingClientRect()
       const jogo = svgRef.current!.closest('.jogo-tela')
       const topo = jogo?.querySelector('.clicar-barra, .digitar-barra')?.getBoundingClientRect().bottom ?? mapa.top
       const base = jogo?.querySelector('.digitar-painel')?.getBoundingClientRect().top ?? mapa.bottom
-      return svg.width > 0 && base > topo ? cobrirPolos([vbW, vbH], [svg.width, svg.height], [topo - svg.top, base - svg.top], polos) : undefined
+      return svg.width > 0 && base > topo ? { svg, topo: topo - svg.top, base: base - svg.top } : undefined
+    }
+    // O enquadramento que cobre essa parte de um polo ao outro.
+    const cobrir = () => {
+      const l = livre()
+      return l && cobrirPolos([vbW, vbH], [l.svg.width, l.svg.height], [l.topo, l.base], polos)
     }
     zoomRef.current.translateExtent(
       enquadramento === 'mundo'
@@ -717,6 +722,28 @@ const travarVertical = useRef(false)
         inicialRef.current = zoomIdentity.translate(c.x, c.y).scale(c.k)
       } else {
         inicialRef.current = zoomIdentity
+        const l = enquadramento === 'pais' && !quadros.length && !caixaPontos ? livre() : undefined
+        if (l) {
+          // O país abre o maior possível: com a folga fixa em volta, o Chile usava metade da largura do celular.
+          const { width, height } = l.svg
+          const escala = Math.min(width / vbW, height / vbH)
+          const alto = Math.min(l.base, height) - l.topo
+          let k = Math.max(1, Math.min(width / (vbW - 2 * FOLGA_DO_PAIS), alto / (vbH - 2 * FOLGA_DO_PAIS)) * 0.94 / escala)
+          const meio = l.topo + alto / 2
+          const caixas = (acima: number) => caixasQuiz.map((c) => c.map(([x, y]) => [width / 2 + (x - vbW / 2) * escala * k, meio - acima + (y - vbH / 2) * escala * k]) as typeof c)
+          const b = svgRef.current.closest('.geomap')?.querySelector('.geomap-zoom')?.getBoundingClientRect()
+          const desviar = (acima: number, topo = l.topo + 8) => (b ? subirDosBotoes(caixas(acima), [[b.left - l.svg.left, b.top - l.svg.top], [b.right - l.svg.left, b.bottom - l.svg.top]], height, topo) : 0)
+          let subir = desviar(0)
+          // Sem espaço para subir (Filipinas), abre um pouco menor.
+          while (k > 1 && desviar(subir, -Infinity) > 0) {
+            k = Math.max(1, k * 0.95)
+            subir = desviar(0)
+          }
+          // Botões no alto (modo digitar): desce para o norte aparecer, se sobra espaço embaixo.
+          const metade = ((vbH - 2 * FOLGA_DO_PAIS) * escala * k) / 2
+          if (b && b.top - l.svg.top < height / 2) subir = -Math.max(0, Math.min(b.bottom - l.svg.top + 8 - meio + metade, alto / 2 - metade - 8))
+          inicialRef.current = zoomIdentity.translate(vbW / 2, vbH / 2 + (meio - subir - height / 2) / escala).scale(k).translate(-vbW / 2, -vbH / 2)
+        }
       }
       if (caixaPontos) {
         const [x0, y0, x1, y1] = caixaPontos

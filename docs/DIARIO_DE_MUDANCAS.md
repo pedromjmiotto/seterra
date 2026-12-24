@@ -3219,3 +3219,15 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/GeoMap.tsx` e `src/perguntas/Perguntas.css`.
 - **Verificação:** todas as etapas do `npm run check` passaram (462 testes). Nada foi testado num celular de verdade.
 - **Commit:** "Botões de zoom e régua sem cobrir países nos quizzes de membros".
+
+### Rodada 357 — Mapas de estados maiores no celular
+
+- **O que mudou:** nos quizzes de estados e regiões, o país abre o maior possível, até 94% da largura ou da altura livre. Antes havia uma folga fixa em volta: a Itália usava 81% da largura do celular, a Suécia 71% e o Chile 50%.
+- **Ganho:** pela conta, com a tela de 360 × 740, os mapas crescem 11% no caso do meio e até 25% (Moçambique), em 183 de 184 países. Ficam de fora os países com ilhas em quadros e os quizzes de cidades.
+- **Sem esconder nada:** se uma região cairia atrás dos botões de zoom, o mapa sobe; se não há espaço, abre um pouco menor (Filipinas). No modo digitar, com os botões no alto, o mapa desce quando sobra espaço (Itália e Japão).
+- **Minimapa:** países finos como o Chile ganharam o anel laranja, que faltava. Ao escolher o canto, esconder uma região inteira agora pesa mais que cobrir a beirada de outra. Ele também espera o zoom inicial ser desenhado antes de medir.
+- **Medição:** nenhuma região com o meio escondido em 37 países no celular (360 × 740), 10 deles também em outros dois tamanhos de tela. Parte deles foi medida antes dos últimos ajustes (minimapa e modo digitar).
+- **Toque (dedo simulado, 3 pixels ao lado do meio):** Japão 47 de 47. Itália 19 de 20: na Ligúria, uma faixa curva, o meio calculado pelo robô cai no mar; nenhum toque contou como erro.
+- **Arquivos:** `src/components/GeoMap.tsx`, `src/components/MiniMapa.tsx` e `src/components/mapaGeometria.ts`.
+- **Verificação:** todas as etapas do `npm run check` passaram (462 testes). Nada foi testado num celular de verdade.
+- **Commit:** "Mapas de estados abrem maiores no celular".

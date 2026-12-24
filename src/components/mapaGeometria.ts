@@ -318,7 +318,7 @@ function enquadrarComQuadros(perto: Item[], longe: Item[], contorno: Item[]): En
 }
 
 // Folga em volta do país: aparece um pouco dos vizinhos, e a barra do topo não cobre o norte.
-const FOLGA_DO_PAIS = 60
+export const FOLGA_DO_PAIS = 60
 
 type Lugar = { lon: number; lat: number }
 // Cidade fora da caixa (Tarawa, no quiz de Kiribati): a tela passa a ser as partes mais perto de cada cidade do quiz. Sem isso, não dava para chegar até ela.

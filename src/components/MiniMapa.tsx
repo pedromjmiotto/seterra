@@ -24,19 +24,30 @@ export function desenharTerra(paises: Item[], pronto: (d: string) => void) {
   setTimeout(fatia, 300)
 }
 
-// Quantos pontos do retângulo caem em cima de uma região do quiz.
+// Quantos pontos do retângulo caem em cima de uma região do quiz. Esconder o meio de uma região (um condado inteiro da Suécia) pesa mais que cobrir a beirada de várias.
 function regioesEmbaixo({ left, top, width, height }: DOMRect): number {
   let n = 0
+  const cobertas = new Set<Element>()
   for (let i = 0; i <= 6; i++)
-    for (let j = 0; j <= 4; j++) if (document.elementFromPoint?.(left + (width * i) / 6, top + (height * j) / 4)?.closest('.regiao, .quadro')) n++
+    for (let j = 0; j <= 4; j++) {
+      const regiao = document.elementFromPoint?.(left + (width * i) / 6, top + (height * j) / 4)?.closest('.regiao, .quadro')
+      if (!regiao) continue
+      n++
+      cobertas.add(regiao)
+    }
+  for (const regiao of cobertas) {
+    const r = regiao.getBoundingClientRect()
+    const [x, y] = [r.left + r.width / 2, r.top + r.height / 2]
+    if (x > left && x < left + width && y > top && y < top + height) n += 100
+  }
   return n
 }
 
 // País pequeno demais para se ver no mini-mapa (Portugal tem 2 px): o centro do anel que mostra onde ele fica.
 export function anelDoPais(pais: Item): [number, number] | undefined {
   const [[x0, y0], [x1, y1]] = caminho.bounds(maiorParte(pais))
-  // Perto da borda (Fiji, Noruega), o anel fica inteiro dentro do quadro.
-  return Math.max(x1 - x0, y1 - y0) < 7 ? [Math.min(112.5, Math.max(7.5, (x0 + x1) / 2)), Math.max(7.5, (y0 + y1) / 2)] : undefined
+  // Fino como o Chile também some, mesmo comprido. Perto da borda (Fiji, Noruega), o anel fica inteiro dentro do quadro.
+  return Math.max(x1 - x0, y1 - y0) < 7 || x1 - x0 < 4 ? [Math.min(112.5, Math.max(7.5, (x0 + x1) / 2)), Math.max(7.5, (y0 + y1) / 2)] : undefined
 }
 
 // Mundo em miniatura com o país do quiz em destaque. Só nos quizzes de dentro de um país: não entrega resposta.
@@ -56,10 +67,10 @@ export const MiniMapa = memo(function MiniMapa({ paises, pais }: { paises: Item[
       mini.classList.add('embaixo')
       if (regioesEmbaixo(mini.getBoundingClientRect()) >= emCima) mini.classList.remove('embaixo')
     }
-    // O mapa entra depois da tela (GeoMap): antes disso não há região para medir. Com ele na tela, mais um quadro para o zoom inicial.
+    // O mapa entra depois da tela (GeoMap): antes disso não há região para medir. Com ele na tela, mais dois quadros: o GeoMap desenha o zoom inicial no próximo.
     const esperar = () => {
       const quiz = ref.current?.closest('.ajustada')?.querySelector('.clicar')
-      if (quiz) quadro = requestAnimationFrame(quiz.querySelector('.regiao') ? conferir : esperar)
+      if (quiz) quadro = requestAnimationFrame(quiz.querySelector('.regiao') ? () => { quadro = requestAnimationFrame(conferir) } : esperar)
     }
     let quadro = requestAnimationFrame(esperar)
     return () => cancelAnimationFrame(quadro)
