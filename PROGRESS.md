@@ -751,3 +751,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Rodada 325: nome mais largo que o mapa (Reino Unido, Timor-Leste) diminui até caber.
 - Rodada 326: no fim do modo Clicar, os botões vêm antes da lista de erros, que ficou lado a lado.
 - Rodada 327: o mapa das perguntas de "Mais quizzes" cresce em tablet e monitor grande.
+- Rodada 328: aproximar o mapa logo ao abrir não espera mais os contornos detalhados (mapa-múndi: pior parada de cerca de 0,45 para 0,22 s).

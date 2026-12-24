@@ -369,6 +369,8 @@ const travarVertical = useRef(false)
   const enquadrarRef = useRef<((medidaNova?: { virou: boolean }) => void) | undefined>(undefined)
   const leveRef = useRef(temLeve)
   const temLeveRef = useRef(temLeve)
+  // Contornos detalhados já calculados? Até lá, aproximar mantém os leves: calcular todos de uma vez parava o mapa-múndi por 0,4 s.
+  const detalhadosRef = useRef(true)
   const enquadramentoRef = useRef(enquadramento)
   useEffect(() => {
     enquadramentoRef.current = enquadramento
@@ -456,7 +458,7 @@ const travarVertical = useRef(false)
       const deveLeve = temLeveRef.current && (kTela < 3 || (kTela < 3.5 && leveRef.current))
       if (deveLeve !== leveRef.current) {
         leveRef.current = deveLeve
-        setLeve(deveLeve)
+        setLeve(deveLeve || !detalhadosRef.current)
       }
       // Mede a tela antes de mexer no desenho: medir depois faz o navegador recalcular o estilo de todos os países.
       const tela = no.getBoundingClientRect()
@@ -675,12 +677,21 @@ const travarVertical = useRef(false)
   useEffect(() => {
     if (!temLeve || !window.requestIdleCallback) return
     const fila = [...contextoPath.lista, ...regioes]
+    detalhadosRef.current = false
     let id = window.requestIdleCallback(function adiantar(prazo) {
       // Durante um gesto o prazo nunca passa de um quadro (16 ms): mais que isso, a tela está parada.
-      if (prazo.timeRemaining() > 20) void fila.pop()?.d
+      // Já aproximado, o detalhe faz falta: anda mesmo com uma animação na tela, que nunca deixa 20 ms livres.
+      while (fila.length && prazo.timeRemaining() > (leveRef.current ? 20 : 5)) void fila.pop()?.d
       if (fila.length) id = window.requestIdleCallback(adiantar)
+      else {
+        detalhadosRef.current = true
+        setLeve(leveRef.current)
+      }
     })
-    return () => window.cancelIdleCallback(id)
+    return () => {
+      window.cancelIdleCallback(id)
+      detalhadosRef.current = true
+    }
   }, [temLeve, contextoPath, regioes])
 
   useEffect(() => {

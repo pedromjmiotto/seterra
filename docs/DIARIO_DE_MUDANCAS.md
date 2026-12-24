@@ -2904,3 +2904,14 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/extras/Extras.tsx`.
 - **Verificação:** medi o mapa em 360 × 740, 1366 × 768 e 800 × 1200. Todas as etapas do `npm run check` passaram (447 testes).
 - **Commit:** "Mapa das perguntas maior em telas altas".
+
+### Rodada 328 — Aproximar o mapa-múndi trava menos
+
+- **O que mudou:** quem aproxima muito o mapa logo depois de abrir o quiz continua vendo o contorno simples por um instante. O contorno detalhado entra quando fica pronto, em vez de parar o mapa para calcular tudo.
+- **Por quê:** no mapa-múndi, isso parava a tela por cerca de meio segundo.
+- **Como:** os contornos detalhados são calculados nas folgas do navegador. Antes, cada folga calculava um país só; agora aproveita a folga inteira.
+- **Medidas (celular simulado, 6 vezes mais lento):** pior parada no mapa-múndi de 396 a 526 ms para 172 a 278 ms. No Canadá, uma medição de cada: de 166 para 77 ms. Arrastar já estava liso, com 60 quadros por segundo em média.
+- **O que ficou de fora:** a troca de contorno do mapa-múndi ainda para a tela por até 0,3 s. Não há teste automático desta parte, porque o ambiente de testes não simula o gesto.
+- **Arquivos:** `src/components/GeoMap.tsx`.
+- **Verificação:** medição com gestos de toque no mundo, na Europa e no Canadá; foto do golfo Pérsico aproximado com o contorno detalhado. Todas as etapas do `npm run check` passaram (447 testes).
+- **Commit:** "Aproximar o mapa-múndi trava menos".
