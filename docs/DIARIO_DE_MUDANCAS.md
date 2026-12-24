@@ -2956,3 +2956,14 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/telaAdiada.tsx` e o teste, `src/App.tsx`.
 - **Verificação:** teste novo confere que a tela já trazida aparece sem "Carregando". Todas as etapas do `npm run check` passaram (448 testes). Não testei num celular de verdade.
 - **Commit:** "Telas abrem sem espera na primeira vez".
+
+### Rodada 333 — Perguntas com mapa trocam na hora
+
+- **O que mudou:** nos quizzes de rios, cordilheiras, desertos, mares, lagos, penínsulas, golfos, ilhas e "Nomear no mapa", a pergunta seguinte aparece logo depois do toque em "Próxima".
+- **Por quê:** o mapa de cada pergunta era feito na hora do toque e desenhava por inteiro os países vizinhos, mesmo o que ficava fora do quadro.
+- **Como:** o desenho para pouco além do quadro. Enquanto a pessoa lê uma pergunta, o app prepara o mapa da próxima.
+- **Medidas (celular simulado 6 vezes mais lento, perguntas sorteadas, 3 trocas por quiz):** rios de 192–294 para 25–27 ms; lagos de 133–218 para 22–39; penínsulas de 119–284 para 17–27; golfos de 141–215 para 20–35. Na segunda medição, o robô esperava 0,7 s em cada pergunta; quem toca mais rápido que isso ganha menos. Cordilheiras, desertos, oceanos, ilhas da Indonésia e ilhas gregas não entraram na medição final.
+- **O que ficou como estava:** o primeiro mapa de cada quiz ainda leva de 0,1 a 0,5 s, e o dos quizzes de vizinhos e membros entra cerca de 0,5 s depois da tela.
+- **Arquivos:** `src/extras/Extras.tsx`.
+- **Verificação:** fotos de 6 quizzes em celular baixo com texto grande e de 3 no computador, sem marcas nas bordas. Todas as etapas do `npm run check` passaram (448 testes). Não há teste automático de velocidade, e nada foi testado num celular de verdade.
+- **Commit:** "Perguntas com mapa trocam na hora".

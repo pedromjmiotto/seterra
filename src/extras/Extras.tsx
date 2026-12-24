@@ -1,7 +1,7 @@
 import { geometriasLeves } from '../components/mapaLeve'
 import { caixaEmGraus, maiorParte, pertoDoQuadro } from '../components/mapaGeometria'
 import { geoAzimuthalEqualArea, geoBounds, geoCentroid, geoDistance, geoEqualEarth, geoMercator, geoPath, type GeoPermissibleObjects } from 'd3-geo'
-import { memo, useState } from 'react'
+import { useEffect, useState, type ReactElement } from 'react'
 import { useVoltaNivel } from '../components/voltaAndroid'
 import { CabecalhoTela } from '../components/Cabecalho'
 import { GeoMap, type EstadoRegiao } from '../components/GeoMap'
@@ -529,14 +529,19 @@ export function projecaoDoLugar(lugar: Item) {
   return projecao.scale(Math.min(projecao.scale(), maximo)).translate([150, 110])
 }
 
-// Mapa com o mundo ao fundo e a montanha, o deserto ou o mar em destaque. memo: os lagos têm muitos pontos para refazer a cada toque.
-const Destaque = memo(function Destaque({ lugar, formas }: { lugar: Item; formas: Map<string, Item> }) {
+// O desenho para pouco além do quadro de 300 x 220: o Canadá inteiro para mostrar um lago deixava cada pergunta lenta.
+// A folga cobre o quadro mais largo do celular baixo, que mostra um pouco dos lados.
+const CORTE: [[number, number], [number, number]] = [[-60, -60], [360, 280]]
+
+// Mapa com o mundo ao fundo e a montanha, o deserto ou o mar em destaque.
+function mapaDoLugar(lugar: Item, formas: Map<string, Item>) {
   const projecao = projecaoDoLugar(lugar)
   const perto = pertoDoQuadro(projecao, 300, 220)
   const caminho = geoPath(projecao)
   // Mapa muito aberto (Pacífico, oceanos): o contorno detalhado não se vê e travava cada pergunta.
   const leves = projecao.scale() < 200 ? geometriasLeves() : undefined
   const [[x0, y0], [x1, y1]] = caminho.bounds(lugar)
+  projecao.clipExtent(CORTE)
   return (
     <svg viewBox="0 0 300 220" style={ESTILO_MAPA} aria-hidden="true">
       <path d={caminho(ILHAS) ?? ''} fill="var(--mapa-contexto)" />
@@ -550,10 +555,10 @@ const Destaque = memo(function Destaque({ lugar, formas }: { lugar: Item; formas
       <path d={caminho(lugar) ?? ''} fill={lugar.geometry.type === 'MultiLineString' ? 'none' : 'var(--mapa-piscar)'} fillOpacity="0.7" stroke="var(--mapa-piscar)" strokeWidth={lugar.geometry.type === 'MultiLineString' ? 2.5 : String(lugar.id).startsWith('o-') ? 0 : 1} />
     </svg>
   )
-})
+}
 
-// Mapa em volta do país marcado: os demais ficam ao fundo. memo: sem ele, tocar na resposta refazia o mapa.
-const Localizador = memo(function Localizador({ alvo, formas }: { alvo: string; formas: Map<string, Item> }) {
+// Mapa em volta do país marcado: os demais ficam ao fundo.
+function mapaDoMarcado(alvo: string, formas: Map<string, Item>) {
   const f = formas.get(alvo)!
   const [lon, lat] = geoCentroid(f)
   const projecao = geoMercator().rotate([-lon, 0]).center([0, lat]).fitExtent([[100, 70], [200, 150]], f)
@@ -566,6 +571,7 @@ const Localizador = memo(function Localizador({ alvo, formas }: { alvo: string; 
   const [[a0, b0], [a1, b1]] = caminho.bounds(maiorParte(f))
   const [[x0, y0], [x1, y1]] = caminho.bounds(f)
   const minusculo = Math.max(a1 - a0, b1 - b0) < 12
+  projecao.clipExtent(CORTE)
   return (
     <svg viewBox="0 0 300 220" style={ESTILO_MAPA} aria-hidden="true">
       {[...formas].filter(([, x]) => perto(x)).map(([id, x]) => (
@@ -576,7 +582,15 @@ const Localizador = memo(function Localizador({ alvo, formas }: { alvo: string; 
       )}
     </svg>
   )
-})
+}
+
+// Mapa de cada pergunta, desenhado uma vez só: tocar na resposta não o refaz, e o da próxima pergunta já fica pronto.
+const mapasProntos = new WeakMap<Pergunta, ReactElement>()
+function mapaDaPergunta(p: Pergunta, formas: Map<string, Item>) {
+  const mapa = mapasProntos.get(p) ?? (p.marcado ? mapaDoMarcado(p.marcado, formas) : p.lugar && mapaDoLugar(p.lugar, formas))
+  if (mapa) mapasProntos.set(p, mapa)
+  return mapa
+}
 
 function Escolhas({ tipo, formas }: { tipo: TipoEscolha; formas: Map<string, Item> }) {
   const [rodada, setRodada] = useState(() => montar(tipo, formas))
@@ -584,6 +598,14 @@ function Escolhas({ tipo, formas }: { tipo: TipoEscolha; formas: Map<string, Ite
   const [acertos, setAcertos] = useState(0)
   const [erros, setErros] = useState<Pergunta[]>([])
   const [escolhido, setEscolhido] = useState<string | null>(null)
+
+  // Enquanto a pessoa lê, o mapa da próxima pergunta vai sendo desenhado.
+  const seguinte = rodada[i + 1]
+  useEffect(() => {
+    if (!seguinte || !window.requestIdleCallback) return
+    const id = window.requestIdleCallback(() => mapaDaPergunta(seguinte, formas))
+    return () => window.cancelIdleCallback(id)
+  }, [seguinte, formas])
 
   const jogar = (r: Pergunta[]) => { setRodada(r); setI(0); setAcertos(0); setErros([]) }
 
@@ -608,8 +630,7 @@ function Escolhas({ tipo, formas }: { tipo: TipoEscolha; formas: Map<string, Ite
         <span>{TEXTOS.acertos}: {acertos}</span>
       </div>
       <h2 key={i} ref={focar} tabIndex={-1}>{p.texto}</h2>
-      {p.marcado && <Localizador alvo={p.marcado} formas={formas} />}
-      {p.lugar && <Destaque lugar={p.lugar} formas={formas} />}
+      {mapaDaPergunta(p, formas)}
       {p.imagem && <img className="perg-bandeira-grande" src={p.imagem} alt="" />}
       <div className="perg-opcoes">
         {p.opcoes.map(({ id, rotulo }) => (
