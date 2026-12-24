@@ -2915,3 +2915,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/GeoMap.tsx`.
 - **Verificação:** medição com gestos de toque no mundo, na Europa e no Canadá; foto do golfo Pérsico aproximado com o contorno detalhado. Todas as etapas do `npm run check` passaram (447 testes).
 - **Commit:** "Aproximar o mapa-múndi trava menos".
+
+### Rodada 329 — Menos espaço vazio acima do mapa em "Domínio Europa"
+
+- **O que mudou:** o vão entre os dois parágrafos no alto da tela caiu pela metade (de 34 para 17 px), e o mapa e a lista de países subiram junto.
+- **Por quê:** as margens dos dois parágrafos se somavam. No celular, isso empurrava o mapa para baixo.
+- **Arquivos:** `src/index.css`.
+- **Verificação:** medi e fotografei a tela num celular simulado de 360 × 740, antes e depois. Todas as etapas do `npm run check` passaram (447 testes).
+- **Commit:** "Domínio Europa: menos espaço vazio acima do mapa".

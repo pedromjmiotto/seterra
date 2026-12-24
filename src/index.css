@@ -672,6 +672,10 @@ body:has(.jogo-tela) .aviso-versao:disabled {
 .dominio > .lista-botoes {
   width: 100%;
 }
+/* Coluna flexível soma as margens de dois parágrafos seguidos: o vão dobrava e empurrava o mapa. */
+.dominio > p + .dominio-aviso {
+  margin-top: 0;
+}
 .dominio-rodape {
   margin: var(--espaco-2) 0 0;
   font-size: 0.6rem;
