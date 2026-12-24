@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { expect, it } from 'vitest'
-import { arrumarRotulos, lugarDoRotulo } from './rotulos'
+import { arrumarRotulos, copiaMaisPerto, lugarDoRotulo, quantoAndar } from './rotulos'
 
 const mapa = { x: 0, y: 0, w: 300, h: 300 }
 
@@ -27,4 +27,14 @@ it('nome revelado mais largo que o mapa diminui até caber; o que já cabe fica 
   largura = 200
   arrumarRotulos(svg)
   expect(nome.style.fontSize).toBe('')
+})
+
+it('o nome vai para a cópia do mundo no meio da tela, e o mapa anda só o que falta', () => {
+  expect(copiaMaisPerto(100, 1150, 1000)).toBe(1000)
+  expect(copiaMaisPerto(100, 150, 1000)).toBe(0)
+  expect(copiaMaisPerto(100, 5000, 0)).toBe(0)
+  expect(quantoAndar(10, 100, 0.2, 0.8)).toBe(10)
+  expect(quantoAndar(50, 100, 0.2, 0.8)).toBe(0)
+  expect(quantoAndar(90, 100, 0.2, 0.8)).toBe(-10)
+  expect(quantoAndar(-300, 100, 0.2, 0.8)).toBe(350)
 })

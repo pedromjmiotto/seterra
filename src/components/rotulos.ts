@@ -22,6 +22,17 @@ export function lugarDoRotulo(ponto: { x: number; y: number }, w: number, h: num
   return null
 }
 
+// Mundo repetido: o nome é desenhado uma vez só, na cópia mais perto do meio da tela (na primeira, ficava fora dela).
+export function copiaMaisPerto(x: number, meio: number, periodo: number) {
+  return periodo > 0 ? Math.round((meio - x) / periodo) * periodo : 0
+}
+
+// Leva o ponto (px da tela) para dentro de [min, max] do tamanho, andando só o que falta; fora da tela, leva para o meio.
+export function quantoAndar(p: number, tamanho: number, min: number, max: number) {
+  if (p < 0 || p > tamanho) return tamanho / 2 - p
+  return Math.max(0, min * tamanho - p) - Math.max(0, p - max * tamanho)
+}
+
 // Aplica no SVG já desenhado. --px (unidades do desenho por px da tela) é definido pelo GeoMap.
 export function arrumarRotulos(svg: SVGSVGElement) {
   const g = svg.querySelector('g')
@@ -32,7 +43,7 @@ export function arrumarRotulos(svg: SVGSVGElement) {
   const ocupadas: Caixa[] = []
 
   // O alvo revelado e o erro (nomes centralizados) têm prioridade e só são empurrados para dentro do mapa.
-  for (const nome of svg.querySelectorAll<SVGTextElement>('.rotulo-revelado, .rotulo-errado')) {
+  for (const nome of [...svg.querySelectorAll<SVGTextElement>('.rotulo-revelado'), ...svg.querySelectorAll<SVGTextElement>('.rotulo-errado')]) {
     nome.style.translate = ''
     nome.style.fontSize = ''
     let c = nome.getBoundingClientRect()
@@ -46,6 +57,9 @@ export function arrumarRotulos(svg: SVGSVGElement) {
     if (naTela(c.left + c.width / 2, c.top + c.height / 2)) {
       dx = Math.max(0, mapa.x - c.left) - Math.max(0, c.right - mapa.x - mapa.w)
       dy = Math.max(0, mapa.y - c.top) - Math.max(0, c.bottom - mapa.y - mapa.h)
+      // O nome do erro sai de cima do nome certo: logo abaixo dele.
+      const certo = ocupadas.find((o) => cruza(o, { x: c.left + dx, y: c.top + dy, w: c.width, h: c.height }))
+      if (certo) dy = certo.y + certo.h - c.top
       const subida = nome.classList.contains('com-seta') ? -54 : nome.classList.contains('rotulo-errado') ? -10 : -14
       if (dx || dy) nome.style.translate = `${dx * px}px ${(dy + subida) * px}px`
     }

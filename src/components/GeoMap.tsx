@@ -7,7 +7,7 @@ import { LOCALE_NUMEROS, TEXTOS } from '../textos'
 import { ajustarVolta, alvoPerto, ALTURA, caixaEmGraus, enquadrarMapa, fazFronteira, FIPS_HAVAI, ilhasMinusculas, LARGURA, larguraDoQuiz, meioDoQuiz, subirDosBotoes, LUPA_MAXIMA, maiorParte, poligonos, TAMANHO_AMPLIADO, TAMANHO_PEQUENO, unirCaixas, type Caixa } from './mapaGeometria'
 import { fundoLeve, geometriasLeves } from './mapaLeve'
 import { gerarRelevo, type Relevo } from './relevo'
-import { arrumarRotulos, pontosSob } from './rotulos'
+import { arrumarRotulos, copiaMaisPerto, pontosSob, quantoAndar } from './rotulos'
 import { tonsVizinhos } from './tons'
 import { usePintou } from './usePintou'
 import './GeoMap.css'
@@ -365,6 +365,11 @@ const travarVertical = useRef(false)
   // Cópias do mundo com contorno detalhado, um bit por cópia: só as que aparecem (as quatro de uma vez paravam a tela ao aproximar).
   const [detalhe, setDetalhe] = useState(temLeve ? 0 : -1)
   const detalheRef = useRef(detalhe)
+  // Nomes, seta e posição da pessoa: um desenho só, posto na cópia do mundo que está na tela.
+  const meioRef = useRef(0)
+  const porNaCopia = useCallback(() => {
+    for (const el of gRef.current?.querySelectorAll<SVGGElement>('.na-copia') ?? []) el.setAttribute('transform', `translate(${copiaMaisPerto(Number(el.dataset.x), meioRef.current, periodoRef.current)} 0)`)
+  }, [])
   const enquadrarRef = useRef<((medidaNova?: { virou: boolean }) => void) | undefined>(undefined)
   const leveRef = useRef(temLeve)
   const temLeveRef = useRef(temLeve)
@@ -486,6 +491,8 @@ const travarVertical = useRef(false)
         detalheRef.current = deveLeve ? 0 : temLeveRef.current ? detalheRef.current | visiveis : -1
         setDetalhe(detalhadosRef.current ? detalheRef.current : 0)
       }
+      meioRef.current = (vbWRef.current / 2 - x) / k
+      porNaCopia()
       agendarRotulos()
       // Escala de distância: quantos km cabem em até 120 px no meio da tela, arredondado para 1, 2 ou 5 (a barra fica com 48 px ou mais, e "2000 km" cabe).
       const barra = escalaRef.current
@@ -612,7 +619,7 @@ const travarVertical = useRef(false)
       no.getScreenCTM = ctmOriginal
       window.clearTimeout(segurar)
     }
-  }, [])
+  }, [porNaCopia])
 
   // Limite de arraste: no mundo é infinito na horizontal; no continente, fica na área dos países do quiz.
   useEffect(() => {
@@ -704,22 +711,23 @@ const travarVertical = useRef(false)
   }, [temLeve, contextoPath, regioes])
 
   useEffect(() => {
+    porNaCopia()
     if (svgRef.current) arrumarRotulos(svgRef.current)
-  }, [estados, rotulo, errado, pontosXY, tocado])
+  }, [estados, rotulo, errado, pontosXY, tocado, nomes, posicao, porNaCopia])
 
   // Alvo revelado fora da tela (mapa aproximado): leva o mapa até ele.
   useEffect(() => {
     const svg = svgRef.current
     if (!rotulo || !svg || !zoomRef.current) return
     const t = zoomTransform(svg)
-    const P = periodoRef.current
-    const x = ajustarVolta(t.x, P, t.k)
-    const sy = rotulo.y * t.k + t.y
-    const visivel = sy > vbH * 0.05 && sy < vbH * 0.95 && COPIAS.some((j) => {
-      const sx = (rotulo.x + j * P) * t.k + x
-      return sx > vbW * 0.05 && sx < vbW * 0.95
-    })
-    if (!visivel) select(svg).call(zoomRef.current.translateTo, rotulo.x, rotulo.y)
+    const tela = svg.getBoundingClientRect()
+    const escala = Math.min(tela.width / vbW, tela.height / vbH)
+    if (!(escala > 0)) return
+    const naCopia = rotulo.x + copiaMaisPerto(rotulo.x, (vbW / 2 - t.x) / t.k, periodoRef.current)
+    // Anda só o necessário: centralizar Cabo Verde tirava metade da África da tela. Embaixo, a pergunta cobre o mapa.
+    const dx = quantoAndar(tela.width / 2 + (naCopia * t.k + t.x - vbW / 2) * escala, tela.width, 0.08, 0.92)
+    const dy = quantoAndar(tela.height / 2 + (rotulo.y * t.k + t.y - vbH / 2) * escala, tela.height, 0.12, 0.82)
+    if (dx || dy) select(svg).call(zoomRef.current.translateBy, dx / escala / t.k, dy / escala / t.k)
   }, [rotulo, vbW, vbH])
 
   function marcarPonto(e: React.MouseEvent) {
@@ -885,27 +893,33 @@ const travarVertical = useRef(false)
           {nomes?.map((n) => {
             const p = projecao([n.lon, n.lat])
             return p ? (
-              <text key={n.nome} x={p[0]} y={p[1]} className="rotulo-mapa rotulo-ilha" textAnchor="middle">
-                {n.nome}
-              </text>
+              <g key={n.nome} className="na-copia" data-x={p[0]}>
+                <text x={p[0]} y={p[1]} className="rotulo-mapa rotulo-ilha" textAnchor="middle">
+                  {n.nome}
+                </text>
+              </g>
             ) : null
           })}
           {errado && (
-            <text x={errado.x} y={errado.y} className="rotulo-mapa rotulo-errado" textAnchor="middle">
-              {errado.nome}
-            </text>
-          )}
-          {posicao && projecao(posicao) && <circle cx={projecao(posicao)![0]} cy={projecao(posicao)![1]} r={6} className="minha-posicao" />}
-          {/* Seta apontando para o país minúsculo revelado, do mesmo tamanho em qualquer zoom. */}
-          {rotulo?.minusculo && (
-            <g transform={`translate(${rotulo.x} ${rotulo.y})`}>
-              <path className="seta" d="M-3,-46H3V-22H10L0,-6L-10,-22H-3Z" />
+            <g className="na-copia" data-x={errado.x}>
+              <text x={errado.x} y={errado.y} className="rotulo-mapa rotulo-errado" textAnchor="middle">
+                {errado.nome}
+              </text>
             </g>
           )}
+          {posicao && projecao(posicao) && <g className="na-copia" data-x={projecao(posicao)![0]}><circle cx={projecao(posicao)![0]} cy={projecao(posicao)![1]} r={6} className="minha-posicao" /></g>}
+          {/* Seta apontando para o país minúsculo revelado, do mesmo tamanho em qualquer zoom. */}
           {rotulo && (
-            <text x={rotulo.x} y={rotulo.y} className={`rotulo-mapa rotulo-revelado ${rotulo.minusculo ? 'com-seta' : ''}`} textAnchor="middle">
-              {rotulo.nome}
-            </text>
+            <g className="na-copia" data-x={rotulo.x}>
+              {rotulo.minusculo && (
+                <g transform={`translate(${rotulo.x} ${rotulo.y})`}>
+                  <path className="seta" d="M-3,-46H3V-22H10L0,-6L-10,-22H-3Z" />
+                </g>
+              )}
+              <text x={rotulo.x} y={rotulo.y} className={`rotulo-mapa rotulo-revelado ${rotulo.minusculo ? 'com-seta' : ''}`} textAnchor="middle">
+                {rotulo.nome}
+              </text>
+            </g>
           )}
         </g>
       </svg>

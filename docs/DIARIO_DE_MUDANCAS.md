@@ -3055,3 +3055,13 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/GeoMap.tsx`, `src/components/mapaGeometria.ts`, `src/components/fronteira.test.tsx` (novo), `package.json`, `package-lock.json`, `README.md`, `android/app/build.gradle`.
 - **Verificação:** lista dos países com traço grosso antes e depois; fotos do mapa comum e do realista. Todas as etapas do `npm run check` passaram (451 testes). Nada foi testado num celular de verdade.
 - **Commit:** "Traço grosso só em país de ilhas; versão 0.109.3".
+
+### Rodada 341 — O nome da resposta revelada aparece na tela
+
+- **Mapa-múndi:** depois de três erros o jogo mostra o país certo com o nome e, nos pequenos, uma seta. No celular o nome e a seta eram desenhados numa cópia do mundo que ficava fora da tela. Agora vão para a cópia que está no meio da tela.
+- **Medida:** antes, 10 de 10 nomes revelados no mapa-múndi ficavam fora da tela. Depois, nenhum, e também nenhum em mais 20 respostas da África e da Oceania.
+- **O mapa anda só o necessário:** quando a resposta estava na beirada (Cabo Verde), o mapa a levava para o meio e metade da África saía da tela. Agora anda só o que falta. Também conta que a pergunta cobre a parte de baixo do mapa.
+- **Nome do erro:** quando caía em cima do nome certo, os dois ficavam ilegíveis. Agora fica logo abaixo.
+- **Arquivos:** `src/components/GeoMap.tsx`, `src/components/rotulos.ts`, `src/components/rotulos.test.ts`.
+- **Verificação:** respostas reveladas de propósito em quatro mapas, com medida e fotos. Todas as etapas do `npm run check` passaram (452 testes). A mesma correção vale para os nomes das ilhas e "Minha posição" no Modo estudo, que não foram fotografados. Nada foi testado num celular de verdade.
+- **Commit:** "Nome da resposta revelada sempre na tela; mapa anda só o necessário".
