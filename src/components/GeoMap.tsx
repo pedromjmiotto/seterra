@@ -9,6 +9,7 @@ import { fundoLeve, geometriasLeves } from './mapaLeve'
 import { gerarRelevo, type Relevo } from './relevo'
 import { arrumarRotulos, pontosSob } from './rotulos'
 import { tonsVizinhos } from './tons'
+import { usePintou } from './usePintou'
 import './GeoMap.css'
 
 // 'parcial': acertou depois de errar. 'piscar': alvo revelado após 3 erros, pisca até ser clicado.
@@ -65,15 +66,7 @@ interface GeoMapProps {
 // Desenhar o mapa leva mais de 1 s em celular lento, com a tela anterior parada: o toque parecia não ter valido.
 // Em tela cheia, a tela nova aparece primeiro (o lugar do mapa já com o tamanho certo) e o mapa entra em seguida.
 export const GeoMap = memo(function GeoMap(props: ComponentProps<typeof GeoMapBase>) {
-  const [pintou, setPintou] = useState(!props.telaCheia)
-  useEffect(() => {
-    if (pintou) return
-    // O quadro sozinho roda antes da pintura; o timer dentro dele, depois.
-    let timer = 0
-    const quadro = requestAnimationFrame(() => { timer = window.setTimeout(() => setPintou(true)) })
-    return () => { cancelAnimationFrame(quadro); clearTimeout(timer) }
-  }, [pintou])
-  return pintou ? <GeoMapBase {...props} /> : <div className="geomap tela-cheia" />
+  return usePintou(!props.telaCheia) ? <GeoMapBase {...props} /> : <div className="geomap tela-cheia" />
 })
 
 // Listas padrão fixas: um [] novo a cada render refaria toda a geometria do mapa a cada tique do cronômetro.

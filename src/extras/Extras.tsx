@@ -2,6 +2,7 @@ import { geometriasLeves } from '../components/mapaLeve'
 import { caixaEmGraus, maiorParte, pertoDoQuadro } from '../components/mapaGeometria'
 import { geoAzimuthalEqualArea, geoBounds, geoCentroid, geoDistance, geoEqualEarth, geoMercator, geoPath, type GeoPermissibleObjects } from 'd3-geo'
 import { useEffect, useState, type ReactElement } from 'react'
+import { usePintou } from '../components/usePintou'
 import { useVoltaNivel } from '../components/voltaAndroid'
 import { CabecalhoTela } from '../components/Cabecalho'
 import { GeoMap, type EstadoRegiao } from '../components/GeoMap'
@@ -599,6 +600,7 @@ function Escolhas({ tipo, formas }: { tipo: TipoEscolha; formas: Map<string, Ite
   const [erros, setErros] = useState<Pergunta[]>([])
   const [escolhido, setEscolhido] = useState<string | null>(null)
 
+  const pintou = usePintou()
   // Enquanto a pessoa lê, o mapa da próxima pergunta vai sendo desenhado.
   const seguinte = rodada[i + 1]
   useEffect(() => {
@@ -630,7 +632,8 @@ function Escolhas({ tipo, formas }: { tipo: TipoEscolha; formas: Map<string, Ite
         <span>{TEXTOS.acertos}: {acertos}</span>
       </div>
       <h2 key={i} ref={focar} tabIndex={-1}>{p.texto}</h2>
-      {mapaDaPergunta(p, formas)}
+      {/* Na abertura, a pergunta aparece antes do mapa, que ainda leva um instante. */}
+      {pintou ? mapaDaPergunta(p, formas) : (p.marcado || p.lugar) && <svg viewBox="0 0 300 220" style={ESTILO_MAPA} aria-hidden="true" />}
       {p.imagem && <img className="perg-bandeira-grande" src={p.imagem} alt="" />}
       <div className="perg-opcoes">
         {p.opcoes.map(({ id, rotulo }) => (

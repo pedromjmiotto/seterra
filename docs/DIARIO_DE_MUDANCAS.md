@@ -2990,3 +2990,14 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/perguntas/Perguntas.css`, `src/components/GeoMap.tsx`.
 - **Verificação:** fotos em celular comum, celular baixo com texto grande e computador. Numa partida inteira do Mercosul, o mapa ficou parado até o fim do jogo. Américas, América do Sul, África, Ásia e Europa abrem iguais no computador. Todas as etapas do `npm run check` passaram (448 testes). Não há teste automático desse enquadramento, e nada foi testado num celular de verdade.
 - **Commit:** "Mapa de membros e fronteiras até o fim da tela".
+
+### Rodada 336 — Quizzes de rios, lagos e outros abrem antes do mapa
+
+- **O que mudou:** ao abrir um quiz de rios, lagos, mares, desertos, ilhas ou "Nomear no mapa", a pergunta e as opções aparecem primeiro, e o mapa entra em seguida.
+- **Por quê:** a tela antiga ficava parada até o primeiro mapa ficar pronto, e o toque parecia não ter funcionado.
+- **Como:** a mesma solução dos mapas grandes (rodada 297), agora numa peça só, usada nos dois lugares.
+- **Medidas (celular simulado 6 vezes mais lento, uma medida por quiz, 11 quizzes):** tempo até a pergunta aparecer, de 113–377 para 31–196 ms (mediana de 223 para 69). O mapa fica pronto no mesmo tempo de antes (mediana de 223 e 229 ms). O mais lento ainda é Rios, com 196 ms.
+- **Enquadramento conferido, sem mudança:** os 19 quizzes de região no modo clicar, em 360 × 740. Fora da tela só ficam territórios distantes (Guiana Francesa, Caribe holandês) e o leste da Rússia, na Europa. No modo digitar com o teclado aberto, medi 17 deles; as sub-regiões ficam pequenas, porque o mapa abre até o polo (escolha do usuário).
+- **Arquivos:** `src/components/usePintou.ts` (novo), `src/components/GeoMap.tsx`, `src/extras/Extras.tsx`.
+- **Verificação:** em Lagos e "Nomear no mapa", nada muda de lugar quando o mapa entra. Todas as etapas do `npm run check` passaram (448 testes). Não há teste automático de velocidade, e nada foi testado num celular de verdade.
+- **Commit:** "Rios, lagos e outros abrem antes do mapa".
