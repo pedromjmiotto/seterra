@@ -1,7 +1,7 @@
 import { geometriasLeves } from '../components/mapaLeve'
 import { caixaEmGraus, maiorParte, partePrincipal, pertoDoQuadro } from '../components/mapaGeometria'
 import { geoAzimuthalEqualArea, geoBounds, geoCentroid, geoDistance, geoEqualEarth, geoMercator, geoPath, type GeoPermissibleObjects } from 'd3-geo'
-import { useEffect, useState, type ReactElement } from 'react'
+import { useEffect, useRef, useState, type ReactElement } from 'react'
 import { usePintou } from '../components/usePintou'
 import { useVoltaNivel } from '../components/voltaAndroid'
 import { CabecalhoTela } from '../components/Cabecalho'
@@ -804,9 +804,20 @@ function Membros({ titulo, certos, formas }: { titulo: string; certos: string[];
   const total = Math.min(RODADA, certos.filter((a) => formas.has(a)).length)
   const acabou = achados.length >= total
   const acertou = ultimo !== null && certos.includes(ultimo)
+  // Um erro que era o começo de um toque duplo (zoom) é desfeito.
+  const antesDoErro = useRef<{ ultimo: string | null; errados: string[]; t: number } | null>(null)
+  const desfazerErro = () => {
+    const antes = antesDoErro.current
+    antesDoErro.current = null
+    if (!antes || Date.now() - antes.t > 500) return
+    setTentativas((n) => n - 1)
+    setUltimo(antes.ultimo)
+    setErrados(antes.errados)
+  }
   const clicar = (a: string) => {
     if (acabou || achados.includes(a)) return
     const certo = certos.includes(a)
+    antesDoErro.current = certo ? null : { ultimo, errados, t: Date.now() }
     tocar(certo ? 'acerto' : 'erro')
     setTentativas((n) => n + 1)
     setUltimo(a)
@@ -832,7 +843,7 @@ function Membros({ titulo, certos, formas }: { titulo: string; certos: string[];
         </>
       )}
       <div className="membros-mapa">
-        <GeoMap {...mapa} telaCheia estados={estados} onClique={clicar} />
+        <GeoMap {...mapa} telaCheia estados={estados} onClique={clicar} onDuplo={desfazerErro} />
         {ultimo && <DisputaNoMapa key={ultimo} alpha2={ultimo} nome={nome(ultimo)} />}
       </div>
       {acabou && <Erros erros={errados.map((a) => ({ pergunta: '', resposta: nome(a) }))} />}

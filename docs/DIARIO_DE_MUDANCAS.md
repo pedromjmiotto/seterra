@@ -3104,3 +3104,13 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/GeoMap.tsx`, `src/components/mapaGeometria.ts`.
 - **Verificação:** todas as etapas do `npm run check` passaram (454 testes). Os toques foram simulados; nada foi testado num celular de verdade.
 - **Commit:** "Alcance do toque em país pequeno medido em pixels da tela".
+
+### Rodada 346 — Aproximar com toque duplo não marca mais erro
+
+- **O que mudou:** no quiz de clicar, o toque duplo que aproxima o mapa gastava uma tentativa, porque o primeiro toque já valia como resposta. Agora, quando o segundo toque chega, o erro do primeiro é desfeito, e o segundo não conta. Vale também nos quizzes de membros e de fronteiras.
+- **Por que assim:** esperar para saber se vem outro toque atrasaria todas as respostas. O toque simples continua respondendo na hora.
+- **O que continua igual:** se o primeiro toque do toque duplo for no país certo, ele conta como acerto.
+- **O que foi conferido e já estava bom:** arrastar, ir e voltar, fazer pinça e segurar o dedo não marcam resposta (seis pontos do mapa em cada gesto, na África e na Oceania).
+- **Arquivos:** `src/components/GeoMap.tsx`, `src/game/ClickGame.tsx`, `src/extras/Extras.tsx`, `src/telas.test.tsx`.
+- **Verificação:** com toque simulado, 12 toques duplos na África e na Oceania deram 0 erros (antes, 7 dos 12 mudavam o placar), e o zoom continua funcionando. Todas as etapas do `npm run check` passaram (455 testes, um novo). Nada foi testado num celular de verdade.
+- **Commit:** "Toque duplo para aproximar não marca erro".

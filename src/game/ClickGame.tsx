@@ -60,6 +60,8 @@ export function ClickGame(props: ClickGameProps) {
   const [agora, setAgora] = useState(() => Date.now())
   const [piscando, setPiscando] = useState<string | null>(null)
   const timerPiscar = useRef<number | undefined>(undefined)
+  // Partida antes do último toque errado: se ele era o começo de um toque duplo (zoom), o erro é desfeito.
+  const antesDoErro = useRef<{ estado: EstadoClicar; t: number } | null>(null)
 
   // Treino só dos erros: não grava resultado.
   const [treino, setTreino] = useState(false)
@@ -109,7 +111,9 @@ export function ClickGame(props: ClickGameProps) {
     else tocar('erro')
     if (resultado === 'acerto' || resultado === 'revelado') aoItem?.(alvoAtual(estado)!, resultado === 'acerto' && !estado.errosPorItem[alvoAtual(estado)!])
     setEstado(novo)
+    antesDoErro.current = null
     if (resultado === 'erro' || resultado === 'revelar') {
+      antesDoErro.current = { estado, t: Date.now() }
       setPiscando(id)
       window.clearTimeout(timerPiscar.current)
       timerPiscar.current = window.setTimeout(() => setPiscando(null), DURACAO_PISCAR_MS)
@@ -120,6 +124,15 @@ export function ClickGame(props: ClickGameProps) {
       const r = contar(novo)
       if (!treino) onFim?.(t - inicio, r.primeira, true, !Object.values(novo.resolvidos).includes('revelado'), r.depois)
     }
+  }
+
+  function desfazerErro() {
+    const antes = antesDoErro.current
+    antesDoErro.current = null
+    if (!antes || Date.now() - antes.t > 500) return
+    window.clearTimeout(timerPiscar.current)
+    setPiscando(null)
+    setEstado(antes.estado)
   }
 
   const alvo = alvoAtual(estado)
@@ -140,10 +153,13 @@ export function ClickGame(props: ClickGameProps) {
   const tempo = (fim ?? agora) - inicio
   const errados = itensErrados(estado)
 
+  const desfazerRef = useRef(() => {})
   useEffect(() => {
+    desfazerRef.current = desfazerErro
     aoClicarRef.current = aoClicar
   })
   // Função estável: o mapa não é redesenhado só porque o cronômetro mudou.
+  const desfazerMapa = useCallback(() => desfazerRef.current(), [])
   const clicarMapa = useCallback((id: string, sob?: string[]) => aoClicarRef.current(id, sob), [])
 
   return (
@@ -174,6 +190,7 @@ export function ClickGame(props: ClickGameProps) {
         mostrarNome={estado.revelando ? alvo : undefined}
         mostrarErro={piscando ?? undefined}
         onClique={clicarMapa}
+        onDuplo={desfazerMapa}
       />
       {!pais && ultimo && <DisputaNoMapa key={ultimo} alpha2={ultimo} nome={nomes.get(ultimo)!} />}
 

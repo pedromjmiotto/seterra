@@ -8,8 +8,8 @@ import { Protecao } from './components/Protecao'
 
 vi.mock('./components/GeoMap', () => ({
   adiantarMapa: () => () => {},
-  GeoMap: ({ features, pontos = [], onClique }: { features: { id: string; properties: { name: string } }[]; pontos?: { id: string; nome: string }[]; onClique?: (id: string) => void }) => (
-    <div className="mapa-falso">
+  GeoMap: ({ features, pontos = [], onClique, onDuplo }: { features: { id: string; properties: { name: string } }[]; pontos?: { id: string; nome: string }[]; onClique?: (id: string) => void; onDuplo?: () => void }) => (
+    <div className="mapa-falso" onDoubleClick={onDuplo}>
       {[...features.map((f) => [f.id, f.properties.name]), ...pontos.map((p) => [p.id, p.nome])].map(([id, nome]) => (
         <button key={id} type="button" onClick={() => onClique?.(id)}>
           {nome}
@@ -76,6 +76,19 @@ describe('telas', { timeout: 30_000 }, () => {
     }
     await ver('Fim de jogo')
     await ver('Nenhum erro.')
+  })
+
+  it('o erro que era o começo de um toque duplo (zoom) é desfeito', async () => {
+    await ativarComplexo()
+    for (const t of ['Modo treino', 'Mapas', 'Estados', 'Domínio América', 'Estados Unidos', 'Quiz dos estados · Clicar']) await tocar(t)
+    await ver('Erros: 0')
+    const alvo = tela.querySelector('.clicar-alvo')!.firstChild!.textContent
+    const errado = [...tela.querySelectorAll<HTMLButtonElement>('.mapa-falso button')].find((x) => x.textContent !== alvo)!
+    await act(async () => errado.click())
+    await ver('Erros: 1')
+    await act(async () => errado.dispatchEvent(new MouseEvent('dblclick', { bubbles: true })))
+    await ver('Erros: 0')
+    expect(tela.querySelector('.clicar-alvo')!.firstChild!.textContent).toBe(alvo)
   })
 
   it('faz o desafio do dia', async () => {

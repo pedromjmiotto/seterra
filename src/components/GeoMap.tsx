@@ -54,6 +54,8 @@ interface GeoMapProps {
   mostrarErro?: string
   // `sob`: pontos cobertos pelo ponto tocado.
   onClique?: (id: string, sob?: string[]) => void
+  // Toque duplo (zoom): o primeiro toque já valeu como resposta, e o jogo pode desfazer.
+  onDuplo?: () => void
   // Modo estudo: mostra a latitude e a longitude do ponto tocado.
   coordenadas?: boolean
   // Posição do usuário [lon, lat], desenhada como ponto azul (modo estudo).
@@ -298,7 +300,7 @@ export function adiantarMapa({ features, enquadramento, centro, faixaLat, pontos
   return () => window.cancelIdleCallback(id)
 }
 
-function GeoMapBase({ features: itens, enquadramento, centro, faixaLat, pontos = SEM_PONTOS, contorno: borda = SEM_ITENS, contexto: volta = SEM_ITENS, estados = {}, cores, dificuldade = 'fronteiras', telaCheia = false, mostrarNome, mostrarErro, onClique, coordenadas, nomes, posicao }: GeoMapProps) {
+function GeoMapBase({ features: itens, enquadramento, centro, faixaLat, pontos = SEM_PONTOS, contorno: borda = SEM_ITENS, contexto: volta = SEM_ITENS, estados = {}, cores, dificuldade = 'fronteiras', telaCheia = false, mostrarNome, mostrarErro, onClique, onDuplo, coordenadas, nomes, posicao }: GeoMapProps) {
   const features = mesmaLista(itens)
   const contorno = mesmaLista(borda)
   const fundo = mesmaLista(volta)
@@ -306,6 +308,10 @@ function GeoMapBase({ features: itens, enquadramento, centro, faixaLat, pontos =
   const gRef = useRef<SVGGElement>(null)
   const zoomRef = useRef<ZoomBehavior<SVGSVGElement, unknown> | null>(null)
   const arrastou = useRef(false)
+  const onDuploRef = useRef(onDuplo)
+  useEffect(() => {
+    onDuploRef.current = onDuplo
+  })
   const periodoRef = useRef(0)
   const copiasRef = useRef<(SVGGElement | null)[]>([])
   const faixaRef = useRef<[number, number]>([0, 0])
@@ -592,6 +598,9 @@ const travarVertical = useRef(false)
         if (zoomTransform(no).k > inicialRef.current.k * 1.5) svg.call(comportamento.transform, inicialRef.current)
         else aproximarEm([x, y], 2)
         ultimo = { t: 0, x: 0, y: 0 }
+        // O clique deste segundo toque não conta como resposta.
+        arrastou.current = true
+        onDuploRef.current?.()
       } else {
         ultimo = { t: agora, x, y }
       }
