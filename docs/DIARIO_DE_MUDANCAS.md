@@ -2978,3 +2978,15 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/pesquisa/buscar.ts`, `src/pesquisa/Pesquisa.tsx`, `src/App.tsx`.
 - **Verificação:** 16 buscas (sem texto, com acento, sigla, nome em inglês, capital, estado, cidade e texto sem resultado) deram exatamente a mesma lista na versão antiga e na nova, em português. Voltar do quiz mantém o texto. Todas as etapas do `npm run check` passaram (448 testes). Não testei num celular de verdade.
 - **Commit:** "Buscar responde na hora".
+
+### Rodada 335 — Quizzes de membros e fronteiras com o mapa até o fim da tela
+
+- **O que mudou:** nos quizzes "Membros…" e "Países com fronteira com…", o mapa ocupa toda a tela abaixo da pergunta. No Mercosul e na fronteira com o Brasil, sumiu a faixa de mar embaixo da Antártida.
+- **Por quê:** a altura do mapa era uma conta fixa, que sobrava ou faltava conforme o tamanho do texto. E o mapa abria com uma folga embaixo mesmo quando já estava no polo sul, onde não há mais mapa.
+- **Como:** o mapa fica com o que sobra da tela (no mínimo 55% dela). Quando há faixa vazia abaixo do polo e mapa escondido em cima, o desenho desce até a borda.
+- **Medidas (celular de 360 × 740):** altura do mapa do Mercosul, da União Europeia e da OPEP de 450 para 483; faixa vazia do Mercosul de 23 para 0.
+- **O que ficou como estava:** na OPEP ainda há mar vazio abaixo da Antártida, porque o mapa inteiro já cabe na altura.
+- **O que foi medido e já estava bom:** Bandeiras (bandeira → país) e Contorno, com até 97 ms na primeira resposta e até 37 ms nas seguintes, em celular simulado 6 vezes mais lento.
+- **Arquivos:** `src/perguntas/Perguntas.css`, `src/components/GeoMap.tsx`.
+- **Verificação:** fotos em celular comum, celular baixo com texto grande e computador. Numa partida inteira do Mercosul, o mapa ficou parado até o fim do jogo. Américas, América do Sul, África, Ásia e Europa abrem iguais no computador. Todas as etapas do `npm run check` passaram (448 testes). Não há teste automático desse enquadramento, e nada foi testado num celular de verdade.
+- **Commit:** "Mapa de membros e fronteiras até o fim da tela".

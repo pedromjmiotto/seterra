@@ -652,6 +652,9 @@ const travarVertical = useRef(false)
             const sobra = naTela([0, Math.max(vbH, area[1][1])])[1] - r.height
             focoY += Math.max(0, Math.min(subir, sobra)) / (escala * k)
           }
+          // Abaixo do polo não há mapa: o desenho desce até a borda de baixo, se houver mapa escondido em cima para ocupar o lugar.
+          const naAltura = (y: number) => r.height / 2 + (y - focoY) * escala * k
+          focoY -= Math.max(0, Math.min(r.height - naAltura(area[1][1]), -naAltura(area[0][1]))) / (escala * k)
         }
         inicialRef.current = zoomIdentity.translate(vbW / 2, vbH / 2).scale(k).translate(-focoX, -focoY)
       } else {

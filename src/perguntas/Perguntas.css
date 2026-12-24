@@ -172,12 +172,25 @@
   position: relative;
   --topo-mapa: 8px;
   width: 100%;
+  /* O que sobra da tela abaixo do cabeçalho e da pergunta, que mudam de altura com o texto. */
+  flex: 1 0 55vh;
 }
-.membros-mapa .geomap,
+section:has(> .perg > .membros-mapa) {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 2 * var(--espaco-3));
+}
+.perg:has(> .membros-mapa) {
+  flex: 1;
+  width: 100%;
+}
+.membros-mapa .geomap {
+  position: absolute;
+  inset: 0;
+}
 .membros-mapa .geomap-svg {
   width: 100%;
-  /* Até o fim da tela, descontados o cabeçalho e a pergunta. */
-  height: max(55vh, 100vh - 290px);
+  height: 100%;
 }
 
 /* Celular em pé: botões de zoom deitados no alto, sobre o mar. Embaixo, cobriam países a tocar (Turquia, Filipinas). */
@@ -217,10 +230,5 @@
 
   .perg > .membros-mapa {
     width: clamp(640px, (100vh - 330px) * 2, 100%);
-  }
-
-  .membros-mapa .geomap,
-  .membros-mapa .geomap-svg {
-    height: max(55vh, 100vh - 235px);
   }
 }
