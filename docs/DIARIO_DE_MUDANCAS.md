@@ -2707,3 +2707,14 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/extras/Extras.tsx`, `src/perguntas/Perguntas.css`.
 - **Verificação:** fotos da nota fechada e aberta em 360×740, 360×640 e 1280×720. Todas as etapas do `npm run check` passaram (438 testes).
 - **Commit:** "Quizzes de vizinhos: nota de disputa sobre o mapa".
+
+### Rodada 308 — Aproximar o mapa trava menos
+
+- **O que mudou:** ao aproximar com dois dedos, o mapa troca o contorno simples pelo detalhado. Os contornos detalhados agora são calculados antes, um por vez, com a tela parada.
+- **Por quê:** o cálculo era feito de uma vez no fim do gesto e travava o mapa, principalmente em países recortados.
+- **Medida (processador 6 vezes mais lento):** a maior travada do gesto, na Noruega e no Chile, caiu de 508–835 ms para 178–400 ms. O tempo de abrir o quiz não aumentou. O maior cálculo adiantado levou 126 ms, uma vez, na Rússia.
+- **Medido junto:** o arraste ficou em 60 quadros por segundo (mediana) nos 8 países testados, entre eles Rússia e Canadá, que são os mais pesados.
+- **Limite:** quem aproxima logo ao abrir, antes de os cálculos terminarem, ainda sente parte da travada.
+- **Arquivos:** `src/components/GeoMap.tsx`.
+- **Verificação:** primeiro o computador ficou sem memória e a build falhou; repetido com tudo fechado, todas as etapas do `npm run check` passaram (438 testes).
+- **Commit:** "Mapa: contornos detalhados calculados com a tela parada".

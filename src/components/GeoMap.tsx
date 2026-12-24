@@ -645,6 +645,18 @@ const travarVertical = useRef(false)
     enquadrar()
   }, [enquadramento, limites, vbW, vbH, faixaV, foco, caixaPontos, faixa, periodo, quadros, area, caixasQuiz])
 
+  // Contornos detalhados calculados um a um com a tela parada: todos de uma vez, ao aproximar, travavam a Noruega por meio segundo.
+  useEffect(() => {
+    if (!temLeve || !window.requestIdleCallback) return
+    const fila = [...contextoPath.lista, ...regioes]
+    let id = window.requestIdleCallback(function adiantar(prazo) {
+      // Durante um gesto o prazo nunca passa de um quadro (16 ms): mais que isso, a tela está parada.
+      if (prazo.timeRemaining() > 20) void fila.pop()?.d
+      if (fila.length) id = window.requestIdleCallback(adiantar)
+    })
+    return () => window.cancelIdleCallback(id)
+  }, [temLeve, contextoPath, regioes])
+
   useEffect(() => {
     if (svgRef.current) arrumarRotulos(svgRef.current)
   }, [estados, rotulo, pontosXY, tocado])
