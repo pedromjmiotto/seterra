@@ -2409,3 +2409,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/main.tsx`, `src/index.css` e os 19 arquivos de `src/i18n/`.
 - **Verificação:** atualização simulada no Chrome: o aviso apareceu, sumiu dentro da partida e virou botão no fim. A falha no download não foi simulada. Todas as etapas do `npm run check` passaram.
 - **Commit:** "Aviso na tela enquanto a versão nova baixa".
+
+### Rodada 277 — Nova Zelândia abre maior, e países altos não ficam embaixo dos botões
+
+- **O que mudou:** no mapa de regiões da Nova Zelândia, as ilhas Kermadec, Chatham, Antípodas, Campbell e Auckland ficam em quadros no mar, na direção verdadeira de cada uma. O país abre cerca de 45% maior. No modo digitar, em celular em pé, o mapa dos quizzes de um país começa abaixo dos botões de zoom e do mini-mapa.
+- **Por quê:** as ilhas distantes encolhiam o país inteiro. E a linha de botões da rodada 275 cobria o norte de países altos.
+- **O que ficou de fora:** as cinco ilhas continuam no quiz. Kermadec e Antípodas aparecem 3 vezes maiores e Campbell, 2 vezes, para não serem só um ponto. Conferi mais 11 países no modo clicar, e nenhum abriu cortado. Depois de "Desistir", a nota sobre território em disputa cobre parte da Ilha Norte.
+- **Arquivos:** `src/components/mapaGeometria.ts`, `src/game/JogoTela.css`, `src/components/mapaGeometria.test.ts`, `src/components/enquadrarPais.test.ts`.
+- **Verificação:** fotos da Nova Zelândia (clicar, digitar, teclado aberto e desistir), do Chile, do Japão e da Espanha. O teste dos quadros agora inclui a Nova Zelândia. Todas as etapas do `npm run check` passaram.
+- **Commit:** "Nova Zelândia maior; no modo digitar o mapa começa abaixo dos botões".

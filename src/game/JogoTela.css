@@ -278,6 +278,12 @@
     top: var(--topo-mapa);
     right: 108px;
   }
+
+  /* País alto (Chile, Nova Zelândia): o mapa começa abaixo dos botões e do mini-mapa, senão eles cobriam o norte. */
+  .jogo-tela.ajustada > .digitar:not(:has(.digitar-faltantes)) .geomap.tela-cheia .geomap-svg {
+    margin-top: 108px;
+    height: calc(100% - 218px);
+  }
 }
 
 /* Mapa baixo (teclado aberto ou lista de faltantes): o norte do país abre junto do topo, então o mini-mapa sai e os botões ficam no canto. */

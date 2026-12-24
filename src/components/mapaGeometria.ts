@@ -203,10 +203,17 @@ const LUGAR_DAS_ILHAS: Record<string, [number, number]> = {
   'SYC-5197': [55.35, -4.98],
   'GNQ-1467': [8.45, 1.2],
   'FSM-4943': [147.4, 8.2],
+  // Nova Zelândia: Kermadec, Chatham, Antípodas, Campbell e Auckland.
+  'NZL-5471': [177.3, -35],
+  'NZL-5470': [177.3, -43.3],
+  'NZL-5477': [175.6, -46.3],
+  'NZL-5478': [171.8, -48.4],
+  'NZL-5479': [167.6, -49],
 }
 
 // Açores e Madeira na metade da escala: no tamanho certo, os Açores são mais largos que Portugal e espremiam os distritos.
-const ESCALA_DAS_ILHAS: Record<string, number> = { 'PRT-735': 0.5, 'PRT-736': 0.5 }
+// Kermadec, Antípodas e Campbell ampliadas: no tamanho certo seriam só um ponto.
+const ESCALA_DAS_ILHAS: Record<string, number> = { 'PRT-735': 0.5, 'PRT-736': 0.5, 'NZL-5471': 3, 'NZL-5477': 3, 'NZL-5478': 2 }
 
 // País no lugar; cada arquipélago num quadro sobre o mar, na mesma escala (menos os de ESCALA_DAS_ILHAS).
 function enquadrarComQuadros(perto: Item[], longe: Item[], contorno: Item[]): Enquadrado {
