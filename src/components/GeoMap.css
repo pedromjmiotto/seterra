@@ -84,6 +84,13 @@
   cursor: pointer;
 }
 
+/* Cidade ainda sem resposta: escura com borda branca. Na cor do estado, só o fio da borda aparecia. */
+.geomap .regiao.ponto:not([class*='estado-']) {
+  fill: var(--mapa-traco);
+  stroke: #fff;
+  stroke-width: 1.5px;
+}
+
 .estado-correto {
   fill: var(--mapa-primeira);
   stroke: var(--mapa-traco);

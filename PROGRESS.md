@@ -732,3 +732,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Rodada 306: nos quizzes de vizinhos e de membros, o mapa usa a tela até o fim e os botões de zoom não cobrem mais países no celular.
 - Rodada 307: enquadramento medido nos 193 países e nos 17 quizzes de continente, sem regiões escondidas. A nota de disputa dos quizzes de vizinhos fica sobre o mapa.
 - Rodada 308: aproximar o mapa com dois dedos trava menos (508–835 ms para 178–400 ms em simulação lenta, na Noruega e no Chile).
+- Rodada 309: nos quizzes de cidades, os pontos ainda sem resposta ficaram escuros com borda branca, fáceis de ver.

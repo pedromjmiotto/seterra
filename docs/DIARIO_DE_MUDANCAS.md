@@ -2718,3 +2718,13 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/GeoMap.tsx`.
 - **Verificação:** primeiro o computador ficou sem memória e a build falhou; repetido com tudo fechado, todas as etapas do `npm run check` passaram (438 testes).
 - **Commit:** "Mapa: contornos detalhados calculados com a tela parada".
+
+### Rodada 309 — Cidades fáceis de ver no mapa
+
+- **O que mudou:** nos quizzes com pontos no mapa (cidades), o ponto ainda sem resposta é verde-escuro com borda branca.
+- **Por quê:** ele tinha o mesmo verde do estado, e só um fio branco mostrava onde tocar.
+- **Medido junto:** nos quizzes de 10 cidades de 37 estados dos EUA, em 360×740, nenhuma cidade abre atrás de botões ou fora da tela.
+- **O que ficou de fora:** em Kansas, Michigan, Minnesota, Colorado e Havaí, várias cidades abrem coladas. Abrir mais perto cortaria o estado, então quem joga aproxima com os dedos. Perto da borda, o nome da cidade errada pode sair cortado (Sterling Heights, em Michigan).
+- **Arquivos:** `src/components/GeoMap.css`.
+- **Verificação:** fotos de Michigan nos temas claro e escuro e com o mapa bege, antes e depois de responder. Todas as etapas do `npm run check` passaram (438 testes; os testes foram repetidos com menos processos, porque o computador estava sem memória).
+- **Commit:** "Cidades: pontos escuros, fáceis de ver".
