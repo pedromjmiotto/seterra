@@ -19,7 +19,7 @@ import es from '../data/estadosAmerica/ES.json'
 import ki from '../data/estadosAmerica/KI.json'
 import pt from '../data/estadosAmerica/PT.json'
 import sc from '../data/estadosAmerica/SC.json'
-import { ajustarVolta, alvoPerto, alvosSob, caixaComPontos, caixaEmGraus, enquadrarMapa, larguraDoQuiz, meioDoQuiz, quemFoiTocado, subirDosBotoes, vizinhaColada, unirCaixas } from './mapaGeometria'
+import { ajustarVolta, alvoPerto, alvosSob, caixaComPontos, caixaEmGraus, cobrirPolos, enquadrarMapa, larguraDoQuiz, meioDoQuiz, quemFoiTocado, subirDosBotoes, vizinhaColada, unirCaixas } from './mapaGeometria'
 
 let paises: Item[]
 let estados: Item[]
@@ -82,6 +82,17 @@ describe('toque em ilhota', () => {
     const vizinhas = [{ id: 'SG', cx: 10, cy: 10 }, { id: 'ID', cx: 12, cy: 10 }, { id: 'MY', cx: 30, cy: 10 }]
     expect(alvosSob(vizinhas, [13, 10], 4, 0)).toEqual(['SG', 'ID'])
     expect(alvosSob(vizinhas, [113, 10], 4, 100)).toEqual(['SG', 'ID'])
+  })
+})
+
+describe('mundo sem mar além dos polos', () => {
+  it.each([['celular', [360, 656], [42, 740]], ['tablet', [768, 940], [42, 1024]], ['computador', [1280, 592], [-2, 676]], ['tela larga', [2560, 900], [0, 980]]] as const)('%s: polo Norte no topo e Sul na base', (_, [w, h], [topo, base]) => {
+    const [vbW, vbH, norte, sul] = [960, 480, 12, 470]
+    const c = cobrirPolos([vbW, vbH], [w, h], [topo, base], [norte, sul])
+    const escala = Math.min(w / vbW, h / vbH)
+    const naTela = (y: number) => h / 2 + (c.y + y * c.k - vbH / 2) * escala
+    expect(naTela(norte)).toBeCloseTo(topo)
+    expect(naTela(sul)).toBeCloseTo(base)
   })
 })
 

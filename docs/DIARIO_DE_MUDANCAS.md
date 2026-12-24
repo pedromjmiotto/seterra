@@ -3176,3 +3176,15 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/extras/Extras.tsx` e os quatro que guardam o número da versão.
 - **Verificação:** todas as etapas do `npm run check` passaram (457 testes). Não há teste automático novo. Nada foi testado num celular de verdade.
 - **Commit:** "Versão 0.109.5: toque nos quizzes de membros".
+
+### Rodada 353 — Mundo inteiro sem o mar que não existe
+
+- **Pedido do usuário (2026-12-24):** tirar a faixa de mar que não existe do Mundo inteiro, e não deixar afastar além disso.
+- **O defeito:** no celular (360 × 740), o mundo ocupava 175 dos 656 pixels de altura do mapa. O resto era mar acima do polo Norte e abaixo da Antártida. Com o mapa aproximado, arrastar também passava dos polos.
+- **O que mudou:** o mapa abre do polo Norte, encostado na barra, até a Antártida, na base da tela (no modo digitar, até o painel). Esse zoom é o mínimo, e arrastar não passa dos polos.
+- **Efeito:** no celular, os países ficam 3,9 vezes maiores, e o mundo não cabe mais na largura: arrasta-se para os lados, e ele dá a volta. O mapa continua abrindo no Pacífico.
+- **Medição:** 0 pixel além dos polos no celular, no tablet e no computador, em clicar e digitar, ao abrir, afastando e arrastando com e sem zoom. Também com o teclado aberto e o celular virado. O jogo respondeu ao toque em até 100 ms com o processador 6 vezes mais lento.
+- **O que falta:** os continentes ainda mostram um pouco desse mar (Oceania, cerca de 117 pixels embaixo; América do Sul, 80), e fica para a rodada seguinte.
+- **Arquivos:** `src/components/GeoMap.tsx`, `src/components/mapaGeometria.ts` e o teste dele.
+- **Verificação:** todas as etapas do `npm run check` passaram (461 testes, quatro novos). Nada foi testado num celular de verdade.
+- **Commit:** "Mundo inteiro sem mar além dos polos".

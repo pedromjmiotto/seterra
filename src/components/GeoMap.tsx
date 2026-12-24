@@ -4,7 +4,7 @@ import { pointer, select } from 'd3-selection'
 import { zoom, zoomIdentity, zoomTransform, type ZoomBehavior } from 'd3-zoom'
 import type { Item } from '../data/geo'
 import { LOCALE_NUMEROS, TEXTOS } from '../textos'
-import { ajustarVolta, alvoPerto, alvosSob, ALTURA, caixaEmGraus, enquadrarMapa, fazFronteira, FIPS_HAVAI, ilhasMinusculas, LARGURA, larguraDoQuiz, meioDoQuiz, subirDosBotoes, LUPA_MAXIMA, maiorParte, poligonos, TAMANHO_AMPLIADO, TAMANHO_PEQUENO, unirCaixas, type Caixa, quemFoiTocado, vizinhaColada } from './mapaGeometria'
+import { ajustarVolta, alvoPerto, alvosSob, ALTURA, caixaEmGraus, cobrirPolos, enquadrarMapa, fazFronteira, FIPS_HAVAI, ilhasMinusculas, LARGURA, larguraDoQuiz, meioDoQuiz, subirDosBotoes, LUPA_MAXIMA, maiorParte, poligonos, TAMANHO_AMPLIADO, TAMANHO_PEQUENO, unirCaixas, type Caixa, quemFoiTocado, vizinhaColada } from './mapaGeometria'
 import { fundoLeve, geometriasLeves } from './mapaLeve'
 import { gerarRelevo, type Relevo } from './relevo'
 import { areaLivre, arrumarRotulos, copiaMaisPerto, pontosSob, quantoAndar } from './rotulos'
@@ -641,10 +641,11 @@ const travarVertical = useRef(false)
   // Limite de arraste: no mundo é infinito na horizontal; no continente, fica na área dos países do quiz.
   useEffect(() => {
     if (!zoomRef.current || !svgRef.current) return
+    const polos: [number, number] = [projecao([0, 90])![1], area[1][1]]
     zoomRef.current.translateExtent(
       enquadramento === 'mundo'
         // Na vertical, a faixa do próprio mapa; na horizontal, só até onde há cópias do mundo desenhadas (sem borda).
-        ? [[faixa[0] - periodo, limites[0][1]], [faixa[1] + 2 * periodo, limites[1][1]]]
+        ? [[faixa[0] - periodo, polos[0]], [faixa[1] + 2 * periodo, polos[1]]]
         : quadros.length || caixaPontos
           // Mapas com quadros (ilhas afastadas) ou de cidades: o desenho pode sair do quadro principal, então o arraste fica livre.
           ? [[-LARGURA, -ALTURA], [2 * LARGURA, 2 * ALTURA]]
@@ -686,6 +687,17 @@ const travarVertical = useRef(false)
           focoY -= Math.max(0, Math.min(r.height - naAltura(area[1][1]), -naAltura(area[0][1]))) / (escala * k)
         }
         inicialRef.current = zoomIdentity.translate(vbW / 2, vbH / 2).scale(k).translate(-focoX, -focoY)
+      } else if (enquadramento === 'mundo') {
+        const svg = svgRef.current.getBoundingClientRect()
+        const mapa = svgRef.current.closest('.geomap')!.getBoundingClientRect()
+        const jogo = svgRef.current.closest('.jogo-tela')
+        const topo = jogo?.querySelector('.clicar-barra, .digitar-barra')?.getBoundingClientRect().bottom ?? mapa.top
+        const base = jogo?.querySelector('.digitar-painel')?.getBoundingClientRect().top ?? mapa.bottom
+        if (!(svg.width > 0 && base > topo)) return
+        const c = cobrirPolos([vbW, vbH], [svg.width, svg.height], [topo - svg.top, base - svg.top], polos)
+        // O d3 só conhece o viewBox; a tela em pé mostra bem mais, e arrastar passava dos polos.
+        zoomRef.current.extent(c.janela)
+        inicialRef.current = zoomIdentity.translate(c.x, c.y).scale(c.k)
       } else {
         inicialRef.current = zoomIdentity
       }
@@ -704,7 +716,7 @@ const travarVertical = useRef(false)
     }
     enquadrarRef.current = enquadrar
     enquadrar()
-  }, [enquadramento, limites, vbW, vbH, faixaV, foco, caixaPontos, faixa, periodo, quadros, area, caixasQuiz])
+  }, [enquadramento, limites, vbW, vbH, faixaV, foco, caixaPontos, faixa, periodo, quadros, area, caixasQuiz, projecao])
 
   // Contornos detalhados calculados um a um com a tela parada: todos de uma vez, ao aproximar, travavam a Noruega por meio segundo.
   useEffect(() => {
@@ -764,7 +776,10 @@ const travarVertical = useRef(false)
   function abrirGrupo(e: React.MouseEvent<SVGSVGElement>, [cx, cy]: [number, number], fator: number) {
     e.stopPropagation()
     abriuGrupo.current = Date.now()
-    select(e.currentTarget).call(zoomRef.current!.transform, zoomIdentity.translate(vbW / 2, vbH / 2).scale(zoomTransform(e.currentTarget).k * fator).translate(-cx, -cy))
+    const z = zoomRef.current!
+    const t = zoomIdentity.translate(vbW / 2, vbH / 2).scale(zoomTransform(e.currentTarget).k * fator).translate(-cx, -cy)
+    // Perto dos polos, o meio da tela mostraria mar que não existe.
+    select(e.currentTarget).call(z.transform, enquadramento === 'mundo' ? z.constrain()(t, z.extent().call(e.currentTarget, undefined), z.translateExtent()) : t)
   }
 
   const semResposta = (id: string) => !estados[id] || estados[id] === 'errado'

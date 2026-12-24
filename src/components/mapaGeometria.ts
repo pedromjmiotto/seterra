@@ -405,6 +405,17 @@ export function enquadrarMapa(features: Item[], enquadramento: Enquadramento, co
   }
 }
 
+// O mundo cobre a tela do polo Norte ao Sul: além deles não há mar. Este zoom é o inicial e o mínimo.
+// `vb` é o tamanho do desenho; `svg`, o dele na tela; `visivel`, o topo e a base da tela contados do alto do svg.
+export function cobrirPolos(vb: [number, number], svg: [number, number], visivel: [number, number], polos: [number, number]) {
+  const escala = Math.min(svg[0] / vb[0], svg[1] / vb[1])
+  const y = (px: number) => vb[1] / 2 + (px - svg[1] / 2) / escala
+  const lado = svg[0] / escala / 2
+  const janela: Caixa = [[vb[0] / 2 - lado, y(visivel[0])], [vb[0] / 2 + lado, y(visivel[1])]]
+  const k = (janela[1][1] - janela[0][1]) / (polos[1] - polos[0])
+  return { janela, k, x: (vb[0] / 2) * (1 - k), y: janela[0][1] - polos[0] * k }
+}
+
 // Posição horizontal dentro de uma volta: o desenho repetido fica igual a cada volta.
 export function ajustarVolta(x: number, periodo: number, k: number): number {
   const volta = periodo * k
