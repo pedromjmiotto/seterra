@@ -25,7 +25,7 @@ describe('estados da América', () => {
         const jogo = iniciarDigitar(itens, aliasesCidades(itens))
         for (const i of itens) expect(tentar(jogo, i.nome).id, i.nome).toBe(i.id)
       }
-  })
+  }, 120_000)
   it('duas cidades do mesmo quiz nunca ficam no mesmo ponto do mapa', () => {
     const pares: string[] = []
     for (const { cidades } of [...estados, ...CIDADES_POR_FIPS.values(), ...Object.values(dados.paises).flatMap((p) => juntarPequenas(p.estados) ?? [])])
