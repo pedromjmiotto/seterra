@@ -2541,3 +2541,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/mapaGeometria.ts`, `src/components/GeoMap.tsx`, `package.json`, `package-lock.json`, `android/app/build.gradle`, `README.md`.
 - **Verificação:** enquadramento idêntico ao de antes nos 18 mapas de continentes e regiões. Fotos de Europa, Ásia e Américas em 360 px. Também confirmei na tela a rodada 289: o zoom fica onde a pessoa deixou ao filtrar e ao tocar num país bloqueado; antes voltava ao começo. Todas as etapas do `npm run check` passaram (435 testes).
 - **Commit:** "Menos contas ao abrir continentes (0.106.0)".
+
+### Rodada 291 — Samoa aparece maior no mapa
+
+- **O que mudou:** nos mapas da Oceania e do mundo inteiro, Samoa agora é ampliada como as outras ilhas pequenas isoladas, e fica mais fácil de ver e tocar. A conta dos limites de países que cruzam a linha de data também ficou mais curta (Rússia: de 2,5 para 0,2 milésimo de segundo no computador).
+- **Por quê:** o app achava que Fiji dava a volta no mundo inteiro, de 180° oeste a 180° leste. Por isso Samoa, na mesma altura do mapa, contava como encostada em Fiji.
+- **O que ficou de fora:** a abertura do quiz da Europa não ficou comprovadamente mais rápida. Em três medidas de cada versão, deu de 1,03 a 2,03 s antes e de 1,04 a 1,35 s depois; a variação é grande demais para concluir.
+- **Arquivos:** `src/components/mapaGeometria.ts`, `src/components/mapaGeometria.test.ts`.
+- **Verificação:** limites comparados com os antigos nos 16 casos que passam de 180° de largura: só Fiji mudou. Desenho de cada país comparado nos mapas da Oceania e do mundo: entre os países do quiz, só Samoa mudou. Foto em 360 px. Todas as etapas do `npm run check` passaram (435 testes).
+- **Commit:** "Samoa aparece maior no mapa".

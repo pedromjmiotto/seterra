@@ -35,7 +35,9 @@ function itensDe(quizId: string, fonte: Item[]): Item[] {
 it('caixa em graus: igual à do d3, com folga de meio grau, também em quem cruza a linha de data', () => {
   for (const f of paises) {
     const nossa = caixaEmGraus(f).flat()
-    geoBounds(f).flat().forEach((v, i) => expect(Math.abs(v - nossa[i]), f.properties.name).toBeLessThan(0.5))
+    // Fiji: o d3 dá a volta ao mundo (-180 a 180), e Samoa deixava de contar como ilha isolada.
+    const certa = f.id === 'FJ' ? [[174.6, -21.7], [-178.2, -12.5]] : geoBounds(f)
+    certa.flat().forEach((v, i) => expect(Math.abs(v - nossa[i]), f.properties.name).toBeLessThan(0.5))
   }
 })
 

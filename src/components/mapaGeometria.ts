@@ -72,20 +72,25 @@ export const unirCaixas = (l: Caixa[]): Caixa => [
   [Math.max(...l.map((c) => c[1][0])), Math.max(...l.map((c) => c[1][1]))],
 ]
 
-// Caixa em graus, guardada por país. O geoBounds é lento e só faz falta para quem cruza a linha de data ou o polo.
+// Caixa em graus, guardada por país. Quem cruza a linha de data (Rússia) começa no leste e termina no oeste: [19, -169].
+// O geoBounds é lento e só faz falta para quem dá a volta no polo (Antártida).
 const caixasEmGraus = new WeakMap<Item['geometry'], Caixa>()
 export function caixaEmGraus(f: Item): Caixa {
   let c = caixasEmGraus.get(f.geometry)
   if (!c) {
     c = [[Infinity, Infinity], [-Infinity, -Infinity]]
+    let menorLeste = Infinity
+    let maiorOeste = -Infinity
     for (const poligono of poligonos(f))
       for (const [lon, lat] of poligono[0]) {
+        if (lon >= 0 && lon < menorLeste) menorLeste = lon
+        if (lon < 0 && lon > maiorOeste) maiorOeste = lon
         if (lon < c[0][0]) c[0][0] = lon
         if (lat < c[0][1]) c[0][1] = lat
         if (lon > c[1][0]) c[1][0] = lon
         if (lat > c[1][1]) c[1][1] = lat
       }
-    if (!(c[1][0] - c[0][0] < 180)) c = geoBounds(f)
+    if (!(c[1][0] - c[0][0] < 180)) c = menorLeste - maiorOeste > 10 && Number.isFinite(maiorOeste) ? [[menorLeste, c[0][1]], [maiorOeste, c[1][1]]] : geoBounds(f)
     caixasEmGraus.set(f.geometry, c)
   }
   return c
