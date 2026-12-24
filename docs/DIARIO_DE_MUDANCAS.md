@@ -2462,3 +2462,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/dominio/DominioAmerica.tsx`, `src/game/dominio.ts`, `src/game/dominio.test.ts`.
 - **Verificação:** teste novo da porcentagem; fotos da Oceania nos dois modos e da Europa no modo Estados. Todas as etapas do `npm run check` passaram (430 testes).
 - **Commit:** "Fim das telas vazias no modo Estados".
+
+### Rodada 283 — A régua de distância não cobre mais países
+
+- **O que mudou:** nos mapas pequenos, fora da tela cheia, a régua de distância ("2000 km") desceu para baixo do mapa, ao lado dos botões de zoom.
+- **Por quê:** no Domínio Europa ela ficava em cima de Portugal e do sul da Espanha.
+- **O que ficou de fora:** nos quizzes em tela cheia a régua continua no alto, como estava.
+- **Arquivos:** `src/components/GeoMap.css`.
+- **Verificação:** fotos da Europa em 360 e 320 px de largura e da América em 360 px. Todas as etapas do `npm run check` passaram (430 testes).
+- **Commit:** "Régua de distância embaixo do mapa, sem cobrir países".

@@ -416,9 +416,9 @@ html[data-tema='claro'] .regiao:not(.ponto, [class*='estado-']) {
 }
 
 
-/* Fora do jogo os botões ficam embaixo do mapa: a escala sobe junto. */
+/* Fora do jogo a escala fica embaixo do mapa, ao lado dos botões: em cima dele, cobria Portugal e o sul da Espanha. */
 .geomap:not(.tela-cheia) .escala-mapa {
-  bottom: 68px;
+  bottom: 22px;
 }
 
 /* Estados vizinhos em tons diferentes, só com fronteiras visíveis e antes de responder. */
