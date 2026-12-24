@@ -3146,3 +3146,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivo:** `src/components/GeoMap.tsx`.
 - **Verificação:** todas as etapas do `npm run check` passaram (456 testes). Não há teste automático novo: a regra depende da tela de um navegador de verdade. O jogo respondeu ao toque em até 107 ms com o processador 6 vezes mais lento. Nada foi testado num celular de verdade.
 - **Commit:** "O que está debaixo da ponta do dedo vale".
+
+### Rodada 350 — Versão 0.109.4, para o APK e o exe novos
+
+- **O que mudou:** só o número da versão (0.109.4) e o número interno do APK (142). O código do jogo é o da rodada 349.
+- **Por quê:** a cada 10 rodadas saem um APK e um exe novos. O exe leva as melhorias das rodadas 341 a 349, principalmente as do toque no mapa. O APK é uma janela para o site, então só mostra essas melhorias depois da publicação.
+- **Arquivos:** `package.json`, `package-lock.json`, `README.md` e `android/app/build.gradle`.
+- **Verificação:** todas as etapas do `npm run check` passaram (456 testes).
+- **Commit:** "Versão 0.109.4".
