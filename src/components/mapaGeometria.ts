@@ -156,11 +156,13 @@ export function meioDoQuiz(partesPorPais: Caixa[][]): number {
 }
 
 // EUA: Alasca no lugar verdadeiro (mesma projeção dos demais); Havaí, na mesma escala, dentro de um quadro mais perto.
-function enquadrarEua(itens: Item[]): Enquadrado {
+function enquadrarEua(itens: Item[], pontos: Lugar[] = []): Enquadrado {
   const base = geoAlbers()
   const caminhoBase = geoPath(base)
   const caixas = itens.filter((f) => f.id !== FIPS_HAVAI).map((f) => caminhoBase.bounds(f.id === FIPS_ALASCA ? maiorParte(f) : f))
   const itemHavai = itens.find((f) => f.id === FIPS_HAVAI)
+  // Cidades nas ilhas que a caixa do Alasca deixa de fora (Unalaska). As do Havaí ficam no quadro dele.
+  if (!itemHavai) for (const p of pontos) { const q = base([p.lon, p.lat]); if (q) caixas.push([q, q]) }
   let havai: GeoProjection | undefined
   let quadro: Quadro['caixa'] | undefined
   if (itemHavai) {
@@ -181,15 +183,18 @@ function enquadrarEua(itens: Item[]): Enquadrado {
   const dir = Math.max(...caixas.map((c) => c[1][0]))
   const fundo = Math.max(...caixas.map((c) => c[1][1]))
   const k = Math.min((LARGURA - 2 * MARGEM) / (dir - esq), (ALTURA - 2 * MARGEM) / (fundo - topo))
-  const dx = LARGURA / 2 - (k * (esq + dir)) / 2
-  const dy = ALTURA / 2 - (k * (topo + fundo)) / 2
+  // A tela é a caixa do que aparece: numa caixa deitada fixa, a Califórnia ocupava um terço da largura do celular.
+  const vbW = k * (dir - esq) + 2 * MARGEM
+  const vbH = k * (fundo - topo) + 2 * MARGEM
+  const dx = MARGEM - k * esq
+  const dy = MARGEM - k * topo
   for (const p of [base, ...(havai ? [havai] : [])]) {
     const [tx, ty] = p.translate()
     p.scale(p.scale() * k).translate([tx * k + dx, ty * k + dy])
   }
   if (quadro) quadro = [quadro[0] * k + dx, quadro[1] * k + dy, quadro[2] * k, quadro[3] * k]
   const quadros = havai && quadro ? [{ id: FIPS_HAVAI, projecao: havai, caixa: quadro }] : undefined
-  return { projecao: base, quadros, vbW: LARGURA, vbH: ALTURA, periodo: 0, limites: [[0, 0], [LARGURA, ALTURA]] }
+  return { projecao: base, quadros, vbW, vbH, periodo: 0, limites: [[0, 0], [vbW, vbH]] }
 }
 
 // Ilhas longe do resto do país: sem o quadro, encolheriam o mapa inteiro no quiz das regiões.
@@ -304,7 +309,7 @@ function enquadrarPais(itens: Item[], centro?: [number, number], pontos: Lugar[]
 }
 
 export function enquadrarMapa(features: Item[], enquadramento: Enquadramento, contorno: Item[] = [], centro?: [number, number], pontos: Lugar[] = []): Enquadrado {
-  if (enquadramento === 'eua') return enquadrarEua([...features, ...contorno])
+  if (enquadramento === 'eua') return enquadrarEua([...features, ...contorno], pontos)
   const longe = features.filter((f) => f.id in LUGAR_DAS_ILHAS)
   if (longe.length && longe.length < features.length) return enquadrarComQuadros(features.filter((f) => !(f.id in LUGAR_DAS_ILHAS)), longe, contorno)
   if (enquadramento === 'pais') return enquadrarPais([...features, ...contorno], centro, pontos)

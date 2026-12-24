@@ -231,7 +231,7 @@ it('meio do quiz: país enorme e ilha longe não puxam o ponto do botão +', () 
   expect(meioDoQuiz([[enorme], [[[0, 300], [10, 320]], [[0, 0], [1, 1]]], [[[0, 400], [10, 420]]]])).toBe(310)
 })
 
-it('quiz de cidades: o mapa abre com todas as cidades na tela, mesmo em ilhas distantes (Kiribati)', () => {
+it('quiz de cidades: o mapa abre com todas as cidades na tela, mesmo em ilhas distantes (Kiribati)', async () => {
   const [{ id, nome, geo, cidades }] = ki.estados
   const item = { type: 'Feature', id, properties: { name: nome }, geometry: geo.geometry } as Item
   const { projecao, vbW, vbH } = enquadrarMapa([], 'pais', [item], undefined, cidades)
@@ -239,6 +239,13 @@ it('quiz de cidades: o mapa abre com todas as cidades na tela, mesmo em ilhas di
     const [x, y] = projecao([c.lon, c.lat])!
     expect(x > 0 && x < vbW && y > 0 && y < vbH, c.nome).toBe(true)
   }
+  // EUA: a tela é a caixa do estado, com as cidades das Aleutas (Unalaska) dentro.
+  const alasca = (await carregarEstadosLonLat('pt')).filter((f) => f.id === '02')
+  const semCidade = enquadrarMapa([], 'eua', alasca)
+  const unalaska = { lon: -166.529041, lat: 53.910255 }
+  const comCidade = enquadrarMapa([], 'eua', alasca, undefined, [unalaska])
+  expect(semCidade.projecao([unalaska.lon, unalaska.lat])![0]).toBeLessThan(0)
+  expect(comCidade.projecao([unalaska.lon, unalaska.lat])![0]).toBeGreaterThan(0)
   // Cidades já dentro da caixa: nada muda.
   expect(caixaComPontos([[0, 0], [10, 10]], [[[0, 0], [10, 10]], [[50, 0], [51, 1]]], [[5, 5]])).toEqual([[0, 0], [10, 10]])
 })

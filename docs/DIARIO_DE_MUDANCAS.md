@@ -2481,3 +2481,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/mapaGeometria.ts`, `src/components/GeoMap.tsx`, `src/components/mapaGeometria.test.ts`.
 - **Verificação:** medi todos os estados com 5 e com até 50 cidades (6.164 combinações): nenhuma cidade fora, e 290 enquadramentos mudaram. Teste novo com Kiribati. Fotos de Kiribati (clicar e digitar), Açores, Canárias, Egeu Meridional e Creta. Todas as etapas do `npm run check` passaram (431 testes).
 - **Commit:** "Quizzes de cidades mostram todas as cidades".
+
+### Rodada 285 — Estados dos EUA maiores no quiz de cidades
+
+- **O que mudou:** nos quizzes de cidades dos EUA, o estado ocupa a largura do celular. A Califórnia ficou umas duas vezes e meia maior; Flórida, Texas, Alasca e Rhode Island também cresceram.
+- **Por quê:** o mapa usava sempre uma caixa deitada, e um estado alto ocupava só um terço da largura, com as cidades amontoadas.
+- **O que ficou de fora:** o quiz dos 50 estados continua pequeno por causa do Alasca, como o usuário decidiu.
+- **Arquivos:** `src/components/mapaGeometria.ts`, `src/components/mapaGeometria.test.ts`.
+- **Verificação:** teste com o Alasca, para Unalaska (nas Aleutas) não sair da tela. Fotos de Califórnia (clicar e digitar), Flórida, Texas, Rhode Island, Alasca, Havaí e do quiz dos 50 estados. Todas as etapas do `npm run check` passaram (431 testes).
+- **Commit:** "Estados dos EUA maiores no quiz de cidades".

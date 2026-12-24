@@ -708,3 +708,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Modo Estados sem telas vazias: Kiribati, Mônaco e Saara Ocidental (uma região só) saem da lista e da porcentagem do continente.
 - Régua de distância embaixo dos mapas pequenos: no Domínio Europa ela cobria Portugal e o sul da Espanha.
 - Quizzes de cidades abrem com todas as cidades na tela: em 166 estados com ilhas ou partes separadas alguma ficava de fora (Kiribati era impossível de completar).
+- Quizzes de cidades dos EUA: o estado ocupa a largura da tela (a Califórnia usava um terço).
