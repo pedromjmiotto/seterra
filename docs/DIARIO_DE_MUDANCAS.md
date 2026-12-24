@@ -2841,3 +2841,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/dominio/DominioAmerica.tsx`; versão em `package.json`, `package-lock.json`, `README.md` e `android/app/build.gradle` (código 139).
 - **Verificação:** fotos do Brasil e do Canadá antes e depois. Todas as etapas do `npm run check` passaram (444 testes). Não testei num celular de verdade. APK e exe gerados depois do commit.
 - **Commit:** "Versão 0.109.1: mapa de estados calculado na tela do país".
+
+### Rodada 321 — Botão "Próxima" inteiro com texto grande em celular baixo
+
+- **O que mudou:** com o texto grande numa tela de 360×640, o mapinha das perguntas ficou um pouco mais baixo. O botão "Próxima" cabe inteiro na tela.
+- **Por quê:** em 6 dos 10 quizzes medidos (mares, desertos, lagos, penínsulas, golfos e ilhas do Caribe) a página passava da tela em até 15 px e o botão saía cortado.
+- **Arquivos:** `src/perguntas/Perguntas.css`.
+- **Verificação:** os mesmos quizzes medidos de novo depois da mudança, com fotos. Com texto normal ou tela mais alta, nada muda. Todas as etapas do `npm run check` passaram (444 testes).
+- **Commit:** "Botão Próxima inteiro com texto grande em celular baixo".
