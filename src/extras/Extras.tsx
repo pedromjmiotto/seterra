@@ -784,15 +784,16 @@ function Membros({ titulo, certos, formas }: { titulo: string; certos: string[];
         <span>{achados.length}/{total}</span>
       </div>
       <h2>{acabou ? TEXTOS.fimDeJogo : titulo}</h2>
-      <p className={`perg-msg ${acertou ? 'certo' : 'errado'}`} role="status">{ultimo && `${acertou ? '✓' : '✗'} ${nome(ultimo)}`}</p>
+      {/* Vazia, a linha guarda o lugar: sem isso, a primeira resposta empurrava o mapa e o toque seguinte errava. */}
+      <p className={`perg-msg ${acertou ? 'certo' : 'errado'}`} role="status">{ultimo ? `${acertou ? '✓' : '✗'} ${nome(ultimo)}` : '\u00a0'}</p>
       {acabou && (
         <>
           <p>{TEXTOS.resultadoPerguntas(achados.length, tentativas)}</p>
           <button type="button" onClick={() => { setAchados([]); setTentativas(0); setUltimo(null); setErrados([]) }}>{TEXTOS.jogarDeNovoPerguntas}</button>
         </>
       )}
-      <div className={`membros-mapa ${mapa.enquadramento}`}>
-        <GeoMap {...mapa} telaCheia={mapa.enquadramento === 'continente'} estados={estados} onClique={clicar} />
+      <div className="membros-mapa">
+        <GeoMap {...mapa} telaCheia estados={estados} onClique={clicar} />
       </div>
       {acabou && <Erros erros={errados.map((a) => ({ pergunta: '', resposta: nome(a) }))} />}
       {ultimo && <NotasDisputa paises={[ultimo]} />}

@@ -2558,3 +2558,13 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/extras/mapaDosMembros.ts`, `src/extras/mapaDosMembros.test.ts`.
 - **Verificação:** fotos em 360 px dos dois quizzes, mais União Europeia e Rússia. Também fotografei os quizzes das 12 sub-regiões de Europa, África, Ásia e Américas: todos bem enquadrados. Teste novo e todas as etapas do `npm run check` passaram (436 testes).
 - **Commit:** "América do Sul maior nos quizzes do Brasil e do Mercosul".
+
+### Rodada 293 — Mapa da OPEP maior, e o mapa não pula mais depois da resposta
+
+- **O que mudou:**
+  - "Membros da OPEP" abre nas regiões onde há membros (América do Sul, norte e centro da África, oeste e sul da Ásia), com o resto do mundo de fundo. No celular, o mapa ficou quase duas vezes maior.
+  - Nos oito quizzes de membros e de fronteiras, o mapa não desce mais quando aparece a primeira resposta.
+- **Por quê:** o mundo inteiro cabia em 120 px de altura no celular, e países como o Kuwait quase sumiam. E a linha da resposta empurrava o mapa para baixo, então o segundo toque caía no lugar errado.
+- **Arquivos:** `src/extras/mapaDosMembros.ts`, `src/extras/mapaDosMembros.test.ts`, `src/extras/Extras.tsx`, `src/perguntas/Perguntas.css`.
+- **Verificação:** toquei em Kuwait, Venezuela e Emirados em seguida, em 360 × 740 e 1366 × 768. Antes da correção, o segundo e o terceiro toques erravam; agora os três acertam o país. Todas as etapas do `npm run check` passaram (436 testes).
+- **Commit:** "Mapa da OPEP maior e sem pular depois da resposta".

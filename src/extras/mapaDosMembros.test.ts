@@ -8,10 +8,12 @@ import { mapaDosMembros } from './mapaDosMembros'
 const paises = [...PAISES.map((p) => p.alpha2), 'AQ'].map((id) => ({ id }) as Item)
 const org = (o: string) => QUIZ_PAISES.filter((p) => (p.orgs as string[]).includes(o)).map((p) => p.cca2)
 
-it('abre no continente quando quase todos os certos são dele, ou em dois, senão no mundo', () => {
+it('abre no continente quando quase todos os certos são dele, ou em dois, senão nas sub-regiões deles', () => {
   expect(mapaDosMembros(org('ue'), paises).enquadramento).toBe('continente')
   expect(mapaDosMembros(VIZINHOS_ALVO.BR, paises).enquadramento).toBe('continente')
-  expect(mapaDosMembros(org('opep'), paises).enquadramento).toBe('mundo')
+  const opep = mapaDosMembros(org('opep'), paises).features.map((f) => f.id)
+  expect(opep).toEqual(expect.arrayContaining(['VE', 'BR', 'EG', 'KW', 'IN']))
+  for (const longe of ['US', 'FR', 'JP', 'AU']) expect(opep).not.toContain(longe)
   const russia = mapaDosMembros(VIZINHOS_ALVO.RU, paises)
   expect(russia.enquadramento).toBe('continente')
   expect(russia.features.map((f) => f.id)).not.toContain('BR')
