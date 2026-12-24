@@ -2521,3 +2521,13 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/MiniMapa.tsx`, `src/components/MiniMapa.test.ts`.
 - **Verificação:** o teste novo compara o desenho em pedaços com o original. Fotos de Brasil e Lisboa em 360 px. Só medi o Brasil; nada foi testado num celular de verdade. Todas as etapas do `npm run check` passaram (434 testes).
 - **Commit:** "Quizzes de um país abrem mais rápido".
+
+### Rodada 289 — Lista de países responde na hora
+
+- **O que mudou:** nas listas de países e de estados com mapa, ligar "Só o que falta" responde em 0,02 a 0,04 s, e antes travava de 0,3 a 0,7 s. Voltar de um país para a lista caiu de 0,77 para 0,12 s. Medido no Domínio América, num celular simulado 6 vezes mais lento que este computador.
+- **Por quê:** qualquer mudança na tela, até o aviso de país bloqueado, refazia a lista de países, e o mapa inteiro era calculado de novo. Pelo código, isso também devolvia o zoom ao começo.
+- **Como:** uma lista com o mesmo conteúdo conta como a mesma, e os quatro últimos mapas calculados ficam guardados.
+- **O que ficou de fora:** a primeira abertura da lista continua em cerca de 0,75 s na simulação.
+- **Arquivos:** `src/components/GeoMap.tsx`, `src/components/GeoMap.test.ts`.
+- **Verificação:** teste novo da comparação de listas. Fotos em 360 px do Domínio América, do Domínio Europa, das cidades dos EUA e dos estados da Espanha. Não testei o zoom guardado na tela nem num celular de verdade. Todas as etapas do `npm run check` passaram (435 testes).
+- **Commit:** "Lista de países responde na hora".

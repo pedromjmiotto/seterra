@@ -94,7 +94,181 @@ function faixaDosItens(features: Item[]): [number, number] | undefined {
   return [sul < -50 ? -90 : Math.floor(sul) - 2, Math.min(90, Math.ceil(norte) + 1)]
 }
 
-function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PONTOS, contorno = SEM_ITENS, contexto: fundo = SEM_ITENS, estados = {}, cores, dificuldade = 'fronteiras', telaCheia = false, mostrarNome, mostrarErro, onClique, coordenadas, nomes, posicao }: GeoMapProps) {
+function calcularMapa(features: Item[], enquadramento: Enquadramento, centro: [number, number] | undefined, faixaLat: [number, number] | undefined, pontos: Ponto[], contorno: Item[], fundo: Item[], lupa: boolean) {
+  const contexto = enquadramento === 'continente' || enquadramento === 'pais' ? fundoLeve(features.length ? features : contorno, fundo) : fundo
+  const { projecao, quadros = [], vbW, vbH, periodo, limites, partes: medidas } = enquadrarMapa(features, enquadramento, contorno, centro, pontos)
+  const caminho = geoPath(projecao)
+  const caminhos = new Map(quadros.map((q) => [q.id, geoPath(q.projecao)]))
+  const desenho = (id: string) => caminhos.get(id) ?? caminho
+  // Caixa de cada parte do país no desenho, medida uma vez: projetar de novo a cada uso travava a abertura por segundos no celular.
+  const partesDe = new Map<Item, Caixa[]>(medidas)
+  const partes = (f: Item) => {
+    let l = partesDe.get(f)
+    if (!l) {
+      l = poligonos(f).map((coordinates) => caminho.bounds({ type: 'Polygon', coordinates }))
+      partesDe.set(f, l)
+    }
+    return l
+  }
+  const caixaDe = (f: Item): Caixa => (caminhos.get(f.id)?.bounds(f) ?? unirCaixas(partes(f)))
+  // Contorno detalhado (d) e leve (dLeve), cada um calculado só quando é usado. No mundo, o leve é o mapa 110m.
+  const caminhosDe = (f: Item, caminhoDe: typeof caminho) => {
+    const leve = (enquadramento === 'mundo' && !f.proprio ? geometriasLeves().get(f.id) : undefined) ?? f.leve
+    let d: string | undefined
+    let dLeve: string | undefined
+    const detalhado = () => (d ??= caminhoDe(f) ?? '')
+    return {
+      get d() {
+        return detalhado()
+      },
+      get dLeve() {
+        return (dLeve ??= leve ? (caminhoDe({ ...f, geometry: leve }) ?? detalhado()) : detalhado())
+      },
+    }
+  }
+  const havai = quadros.find((q) => q.id === FIPS_HAVAI)?.projecao
+  // Região pequena (ex.: Mônaco) ganha um alvo de clique invisível no centro: ela aparece só no contorno.
+  const alvos = features.flatMap((f) => {
+    const d = desenho(f.id)
+    const pequeno = ([[x0, y0], [x1, y1]]: [[number, number], [number, number]]) => x1 - x0 < LIMITE_PEQUENA && y1 - y0 < LIMITE_PEQUENA
+    const ponto = (cx: number, cy: number) => (Number.isFinite(cx) && Number.isFinite(cy) ? [{ id: f.id, cx, cy }] : [])
+    const [[x0, y0], [x1, y1]] = caixaDe(f)
+    if (pequeno([[x0, y0], [x1, y1]])) {
+      const c = d.centroid(f)
+      return ponto(Number.isFinite(c[0]) ? c[0] : (x0 + x1) / 2, Number.isFinite(c[1]) ? c[1] : (y0 + y1) / 2)
+    }
+    // País de várias ilhas espalhadas (ex.: Kiribati): cada ilha pequena ganha o seu alvo.
+    if (f.geometry.type !== 'MultiPolygon') return []
+    return f.geometry.coordinates.flatMap((coordinates, i) => {
+      const c = caminhos.has(f.id) ? d.bounds({ type: 'Polygon', coordinates }) : partes(f)[i]
+      // Numa ilhota, o meio da caixa já medida serve de alvo: projetar de novo atrasava a abertura.
+      return pequeno(c) ? ponto((c[0][0] + c[1][0]) / 2, (c[0][1] + c[1][1]) / 2) : []
+    })
+  })
+  const xy = pontos.flatMap((p) => {
+    // Cidades do Havaí vão para o quadro.
+    const q = (havai && p.lon < -150 && p.lat < 25 ? havai : projecao)([p.lon, p.lat])
+    return q && Number.isFinite(q[0]) ? [{ ...p, cx: q[0], cy: q[1] }] : []
+  })
+  // Quiz de cidades muito juntas num estado grande: guarda a caixa delas para abrir já aproximado.
+  const caixaPontos = features.length === 0 && xy.length > 1
+    ? [Math.min(...xy.map((p) => p.cx)), Math.min(...xy.map((p) => p.cy)), Math.max(...xy.map((p) => p.cx)), Math.max(...xy.map((p) => p.cy))]
+    : undefined
+  const juntar = (lista: { d: string; dLeve: string }[]) => {
+    let d: string | undefined
+    let dLeve: string | undefined
+    return {
+      // Um por um, para o recorte do relevo: o navegador erra ao unir um desenho só muito complexo.
+      lista,
+      get d() {
+        return (d ??= lista.map((c) => c.d).join(''))
+      },
+      get dLeve() {
+        return (dLeve ??= lista.map((c) => c.dLeve).join(''))
+      },
+    }
+  }
+  // Zoom inicial de continente: com faixa de latitude, abre mostrando só essa faixa (ex.: Europa).
+  // Faixa de latitude: o zoom inicial mostra essa altura na tela (medida no efeito de zoom).
+  // Centro horizontal: o meio dos países do quiz.
+  const caixasQuiz = features.flatMap(partes)
+  const [[qx0], [qx1]] = unirCaixas(caixasQuiz)
+  let faixaV: { span: number; largura?: number; lados?: [number, number] } | undefined
+  let foco: [number, number] = [vbW / 2, vbH / 2]
+  const faixa = faixaLat ?? (enquadramento === 'continente' ? faixaDosItens(features) : undefined)
+  if (enquadramento === 'continente' && faixa && faixa[1] - faixa[0] > 180) {
+    // Faixa inteira: abre mostrando o desenho todo, sem zoom nem deslocamento (span infinito dá k = 1).
+    faixaV = { span: Infinity }
+  } else if (enquadramento === 'continente' && faixa) {
+    // A projeção já gira pela longitude do meio do quiz (com ou sem centro definido).
+    const lon = -(projecao as { rotate(): number[] }).rotate()[0]
+    const y0 = projecao([lon, faixa[0]])![1]
+    const y1 = projecao([lon, faixa[1]])![1]
+    faixaV = { span: Math.abs(y1 - y0), largura: qx1 - qx0, lados: larguraDoQuiz(features, projecao) }
+    // Centro horizontal: o meio dos países do quiz, para as duas pontas (oeste e leste) ficarem nas bordas.
+    // Na vertical, o meio do desenho, e não a latitude média: a projeção achata perto do polo, e o sul da Europa abria embaixo da resposta.
+    foco = [(qx0 + qx1) / 2, (y0 + y1) / 2]
+  }
+  // Mapa que abre aproximado (continente) precisa de menos aumento: mede pela altura que aparece na tela.
+  const escala = faixaV && Number.isFinite(faixaV.span) ? Math.min(1.4, faixaV.span / 600) : 1
+  // Faixa horizontal ocupada por uma volta do desenho: as cópias fora da tela não são mostradas.
+  const [[fx0], [fx1]] = unirCaixas([...features, ...contexto].flatMap(partes))
+  const todosItens = [...features, ...contexto, ...contorno]
+  const area = unirCaixas(todosItens.flatMap(partes))
+  return {
+    caixasQuiz,
+    meioY: meioDoQuiz(features.map(partes)),
+    escala,
+    projecao,
+    area,
+    faixa: [fx0, fx1] as [number, number],
+    // Os aumentados pela lupa vão por último, para ficarem por cima dos vizinhos.
+    regioes: features.map((f) => {
+      // A lupa só age em ilha que não encosta em outra terra, ou em microestado encravado.
+      const isolada = () => !todosItens.some((g) => g !== f && cruzam(caixaEmGraus(f), caixaEmGraus(g)))
+      const caminhoDe = desenho(f.id)
+      const [[a0, b0], [a1, b1]] = caixaDe(f)
+      const tamanho = Math.max(a1 - a0, b1 - b0)
+      // País inteiro pequeno (ilha, microestado): fino, e a lupa aumenta ele no próprio lugar, com a forma preservada.
+      const miudo = tamanho > 0 && tamanho < TAMANHO_PEQUENO * escala
+      // Ilha por ilha: as caixas de dois atóis vizinhos se cruzam sem que eles se encostem.
+      const semVizinho = () => !todosItens.some((g) => g !== f && cruzam(caixaEmGraus(f), caixaEmGraus(g)) && partes(g).some((q) => partes(f).some((p) => cruzam(p, q))))
+      const ilhota = (fator: number) => enquadramento !== 'eua' && ilhasMinusculas(partes(f), escala / fator) && ((!miudo && enquadramento !== 'pais') || semVizinho())
+      if (lupa && miudo && (isolada() || ENCRAVADOS.has(f.id))) {
+        const fator = Math.min(LUPA_MAXIMA, (TAMANHO_AMPLIADO * escala) / tamanho)
+        const cx = (a0 + a1) / 2
+        const cy = (b0 + b1) / 2
+        const tf = `translate(${cx} ${cy}) scale(${fator.toFixed(3)}) translate(${-cx} ${-cy})`
+        const d = caminhoDe(f) ?? ''
+        return { id: f.id, d, dLeve: d, tf, miudo, ampliado: true, ilhota: ilhota(fator) }
+      }
+      // assign, e não espalhar: espalhar calcularia os dois contornos já.
+      return Object.assign(caminhosDe(f, caminhoDe), { id: f.id, tf: undefined, miudo, ampliado: false, ilhota: ilhota(1) })
+    }),
+    alvos,
+    faixaV,
+    foco,
+    pontosXY: xy,
+    contornoPath: contorno.map((f) => ({ id: f.id, d: desenho(f.id)(f) ?? '' })),
+    // Vizinhos num desenho só: eram centenas de elementos, vezes as quatro cópias do mundo.
+    contextoPath: juntar(contexto.map((f) => caminhosDe(f, desenho(f.id)))),
+    desenho,
+    quadros,
+    caixaPontos,
+    // Mapa que abre inteiro não repete o desenho na horizontal: os pontos (cidades) não têm cópia e sumiriam.
+    periodo: faixaV?.span === Infinity ? 0 : periodo,
+    vbW,
+    vbH,
+    limites,
+  }
+}
+
+// As telas montam a lista de países de novo a cada mudança (filtro, aviso de bloqueio). Lista igual à de antes conta como a mesma:
+// senão o mapa inteiro era recalculado, travava o celular e perdia o zoom da pessoa.
+const LISTAS: Item[][] = []
+export function mesmaLista(lista: Item[]): Item[] {
+  const igual = LISTAS.find((l) => l === lista || (l.length === lista.length && l.every((a, i) => a.geometry === lista[i].geometry && a.id === lista[i].id && a.properties.name === lista[i].properties.name)))
+  if (igual) return igual
+  LISTAS.unshift(lista)
+  LISTAS.length = Math.min(LISTAS.length, 12)
+  return lista
+}
+
+// Os últimos mapas ficam prontos: voltar de um quiz para a lista de países não calcula tudo outra vez.
+const PRONTOS: { chave: unknown[]; mapa: ReturnType<typeof calcularMapa> }[] = []
+function mapaPronto(...chave: Parameters<typeof calcularMapa>) {
+  const pronto = PRONTOS.find((p) => p.chave.every((v, i) => v === chave[i]))
+  if (pronto) return pronto.mapa
+  const mapa = calcularMapa(...chave)
+  PRONTOS.unshift({ chave, mapa })
+  PRONTOS.length = Math.min(PRONTOS.length, 4)
+  return mapa
+}
+
+function GeoMapBase({ features: itens, enquadramento, centro, faixaLat, pontos = SEM_PONTOS, contorno: borda = SEM_ITENS, contexto: volta = SEM_ITENS, estados = {}, cores, dificuldade = 'fronteiras', telaCheia = false, mostrarNome, mostrarErro, onClique, coordenadas, nomes, posicao }: GeoMapProps) {
+  const features = mesmaLista(itens)
+  const contorno = mesmaLista(borda)
+  const fundo = mesmaLista(volta)
   const svgRef = useRef<SVGSVGElement>(null)
   const gRef = useRef<SVGGElement>(null)
   const zoomRef = useRef<ZoomBehavior<SVGSVGElement, unknown> | null>(null)
@@ -106,155 +280,11 @@ function GeoMapBase({ features, enquadramento, centro, faixaLat, pontos = SEM_PO
 
   // Lido ao montar, como o mapa realista.
   const lupa = document.documentElement.dataset.lupa === 'sim'
-  const contexto = useMemo(() => (enquadramento === 'continente' || enquadramento === 'pais' ? fundoLeve(features.length ? features : contorno, fundo) : fundo), [enquadramento, features, contorno, fundo])
   // Caminhos calculados uma vez por dado; o zoom não recalcula nada.
-  const { faixa, regioes, alvos, pontosXY, faixaV, foco, contornoPath, contextoPath, desenho, quadros, caixaPontos, periodo, limites, vbW, vbH, projecao, area, escala, caixasQuiz, meioY } = useMemo(() => {
-    const { projecao, quadros = [], vbW, vbH, periodo, limites, partes: medidas } = enquadrarMapa(features, enquadramento, contorno, centro, pontos)
-    const caminho = geoPath(projecao)
-    const caminhos = new Map(quadros.map((q) => [q.id, geoPath(q.projecao)]))
-    const desenho = (id: string) => caminhos.get(id) ?? caminho
-    // Caixa de cada parte do país no desenho, medida uma vez: projetar de novo a cada uso travava a abertura por segundos no celular.
-    const partesDe = new Map<Item, Caixa[]>(medidas)
-    const partes = (f: Item) => {
-      let l = partesDe.get(f)
-      if (!l) {
-        l = poligonos(f).map((coordinates) => caminho.bounds({ type: 'Polygon', coordinates }))
-        partesDe.set(f, l)
-      }
-      return l
-    }
-    const caixaDe = (f: Item): Caixa => (caminhos.get(f.id)?.bounds(f) ?? unirCaixas(partes(f)))
-    // Contorno detalhado (d) e leve (dLeve), cada um calculado só quando é usado. No mundo, o leve é o mapa 110m.
-    const caminhosDe = (f: Item, caminhoDe: typeof caminho) => {
-      const leve = (enquadramento === 'mundo' && !f.proprio ? geometriasLeves().get(f.id) : undefined) ?? f.leve
-      let d: string | undefined
-      let dLeve: string | undefined
-      const detalhado = () => (d ??= caminhoDe(f) ?? '')
-      return {
-        get d() {
-          return detalhado()
-        },
-        get dLeve() {
-          return (dLeve ??= leve ? (caminhoDe({ ...f, geometry: leve }) ?? detalhado()) : detalhado())
-        },
-      }
-    }
-    const havai = quadros.find((q) => q.id === FIPS_HAVAI)?.projecao
-    // Região pequena (ex.: Mônaco) ganha um alvo de clique invisível no centro: ela aparece só no contorno.
-    const alvos = features.flatMap((f) => {
-      const d = desenho(f.id)
-      const pequeno = ([[x0, y0], [x1, y1]]: [[number, number], [number, number]]) => x1 - x0 < LIMITE_PEQUENA && y1 - y0 < LIMITE_PEQUENA
-      const ponto = (cx: number, cy: number) => (Number.isFinite(cx) && Number.isFinite(cy) ? [{ id: f.id, cx, cy }] : [])
-      const [[x0, y0], [x1, y1]] = caixaDe(f)
-      if (pequeno([[x0, y0], [x1, y1]])) {
-        const c = d.centroid(f)
-        return ponto(Number.isFinite(c[0]) ? c[0] : (x0 + x1) / 2, Number.isFinite(c[1]) ? c[1] : (y0 + y1) / 2)
-      }
-      // País de várias ilhas espalhadas (ex.: Kiribati): cada ilha pequena ganha o seu alvo.
-      if (f.geometry.type !== 'MultiPolygon') return []
-      return f.geometry.coordinates.flatMap((coordinates, i) => {
-        const c = caminhos.has(f.id) ? d.bounds({ type: 'Polygon', coordinates }) : partes(f)[i]
-        // Numa ilhota, o meio da caixa já medida serve de alvo: projetar de novo atrasava a abertura.
-        return pequeno(c) ? ponto((c[0][0] + c[1][0]) / 2, (c[0][1] + c[1][1]) / 2) : []
-      })
-    })
-    const xy = pontos.flatMap((p) => {
-      // Cidades do Havaí vão para o quadro.
-      const q = (havai && p.lon < -150 && p.lat < 25 ? havai : projecao)([p.lon, p.lat])
-      return q && Number.isFinite(q[0]) ? [{ ...p, cx: q[0], cy: q[1] }] : []
-    })
-    // Quiz de cidades muito juntas num estado grande: guarda a caixa delas para abrir já aproximado.
-    const caixaPontos = features.length === 0 && xy.length > 1
-      ? [Math.min(...xy.map((p) => p.cx)), Math.min(...xy.map((p) => p.cy)), Math.max(...xy.map((p) => p.cx)), Math.max(...xy.map((p) => p.cy))]
-      : undefined
-    const juntar = (lista: { d: string; dLeve: string }[]) => {
-      let d: string | undefined
-      let dLeve: string | undefined
-      return {
-        // Um por um, para o recorte do relevo: o navegador erra ao unir um desenho só muito complexo.
-        lista,
-        get d() {
-          return (d ??= lista.map((c) => c.d).join(''))
-        },
-        get dLeve() {
-          return (dLeve ??= lista.map((c) => c.dLeve).join(''))
-        },
-      }
-    }
-    // Zoom inicial de continente: com faixa de latitude, abre mostrando só essa faixa (ex.: Europa).
-    // Faixa de latitude: o zoom inicial mostra essa altura na tela (medida no efeito de zoom).
-    // Centro horizontal: o meio dos países do quiz.
-    const caixasQuiz = features.flatMap(partes)
-    const [[qx0], [qx1]] = unirCaixas(caixasQuiz)
-    let faixaV: { span: number; largura?: number; lados?: [number, number] } | undefined
-    let foco: [number, number] = [vbW / 2, vbH / 2]
-    const faixa = faixaLat ?? (enquadramento === 'continente' ? faixaDosItens(features) : undefined)
-    if (enquadramento === 'continente' && faixa && faixa[1] - faixa[0] > 180) {
-      // Faixa inteira: abre mostrando o desenho todo, sem zoom nem deslocamento (span infinito dá k = 1).
-      faixaV = { span: Infinity }
-    } else if (enquadramento === 'continente' && faixa) {
-      // A projeção já gira pela longitude do meio do quiz (com ou sem centro definido).
-      const lon = -(projecao as { rotate(): number[] }).rotate()[0]
-      const y0 = projecao([lon, faixa[0]])![1]
-      const y1 = projecao([lon, faixa[1]])![1]
-      faixaV = { span: Math.abs(y1 - y0), largura: qx1 - qx0, lados: larguraDoQuiz(features, projecao) }
-      // Centro horizontal: o meio dos países do quiz, para as duas pontas (oeste e leste) ficarem nas bordas.
-      // Na vertical, o meio do desenho, e não a latitude média: a projeção achata perto do polo, e o sul da Europa abria embaixo da resposta.
-      foco = [(qx0 + qx1) / 2, (y0 + y1) / 2]
-    }
-    // Mapa que abre aproximado (continente) precisa de menos aumento: mede pela altura que aparece na tela.
-    const escala = faixaV && Number.isFinite(faixaV.span) ? Math.min(1.4, faixaV.span / 600) : 1
-    // Faixa horizontal ocupada por uma volta do desenho: as cópias fora da tela não são mostradas.
-    const [[fx0], [fx1]] = unirCaixas([...features, ...contexto].flatMap(partes))
-    const todosItens = [...features, ...contexto, ...contorno]
-    const area = unirCaixas(todosItens.flatMap(partes))
-    return {
-      caixasQuiz,
-      meioY: meioDoQuiz(features.map(partes)),
-      escala,
-      projecao,
-      area,
-      faixa: [fx0, fx1] as [number, number],
-      // Os aumentados pela lupa vão por último, para ficarem por cima dos vizinhos.
-      regioes: features.map((f) => {
-        // A lupa só age em ilha que não encosta em outra terra, ou em microestado encravado.
-        const isolada = () => !todosItens.some((g) => g !== f && cruzam(caixaEmGraus(f), caixaEmGraus(g)))
-        const caminhoDe = desenho(f.id)
-        const [[a0, b0], [a1, b1]] = caixaDe(f)
-        const tamanho = Math.max(a1 - a0, b1 - b0)
-        // País inteiro pequeno (ilha, microestado): fino, e a lupa aumenta ele no próprio lugar, com a forma preservada.
-        const miudo = tamanho > 0 && tamanho < TAMANHO_PEQUENO * escala
-        // Ilha por ilha: as caixas de dois atóis vizinhos se cruzam sem que eles se encostem.
-        const semVizinho = () => !todosItens.some((g) => g !== f && cruzam(caixaEmGraus(f), caixaEmGraus(g)) && partes(g).some((q) => partes(f).some((p) => cruzam(p, q))))
-        const ilhota = (fator: number) => enquadramento !== 'eua' && ilhasMinusculas(partes(f), escala / fator) && ((!miudo && enquadramento !== 'pais') || semVizinho())
-        if (lupa && miudo && (isolada() || ENCRAVADOS.has(f.id))) {
-          const fator = Math.min(LUPA_MAXIMA, (TAMANHO_AMPLIADO * escala) / tamanho)
-          const cx = (a0 + a1) / 2
-          const cy = (b0 + b1) / 2
-          const tf = `translate(${cx} ${cy}) scale(${fator.toFixed(3)}) translate(${-cx} ${-cy})`
-          const d = caminhoDe(f) ?? ''
-          return { id: f.id, d, dLeve: d, tf, miudo, ampliado: true, ilhota: ilhota(fator) }
-        }
-        // assign, e não espalhar: espalhar calcularia os dois contornos já.
-        return Object.assign(caminhosDe(f, caminhoDe), { id: f.id, tf: undefined, miudo, ampliado: false, ilhota: ilhota(1) })
-      }),
-      alvos,
-      faixaV,
-      foco,
-      pontosXY: xy,
-      contornoPath: contorno.map((f) => ({ id: f.id, d: desenho(f.id)(f) ?? '' })),
-      // Vizinhos num desenho só: eram centenas de elementos, vezes as quatro cópias do mundo.
-      contextoPath: juntar(contexto.map((f) => caminhosDe(f, desenho(f.id)))),
-      desenho,
-      quadros,
-      caixaPontos,
-      // Mapa que abre inteiro não repete o desenho na horizontal: os pontos (cidades) não têm cópia e sumiriam.
-      periodo: faixaV?.span === Infinity ? 0 : periodo,
-      vbW,
-      vbH,
-      limites,
-    }
-  }, [features, enquadramento, centro, faixaLat, pontos, contorno, contexto, lupa])
+  const { faixa, regioes, alvos, pontosXY, faixaV, foco, contornoPath, contextoPath, desenho, quadros, caixaPontos, periodo, limites, vbW, vbH, projecao, area, escala, caixasQuiz, meioY } = useMemo(
+    () => mapaPronto(features, enquadramento, centro, faixaLat, pontos, contorno, fundo, lupa),
+    [features, enquadramento, centro, faixaLat, pontos, contorno, fundo, lupa],
+  )
   // Lido ao montar: a chave fica nas Configurações, fora da tela do mapa.
   const realista = document.documentElement.dataset.realista === 'sim'
   // Rios e lagos: a chave fica nas Configurações e o arquivo só é carregado quando ela está ligada.
@@ -732,7 +762,7 @@ const travarVertical = useRef(false)
             <g key={j} ref={(el) => { copiasRef.current[i] = el }} transform={`translate(${j * periodo} 0)`}>
               {/* Por baixo das regiões, que ficam transparentes. */}
               {relevo && <image {...relevo} preserveAspectRatio="none" clipPath={`url(#${recorte})`} className="relevo" />}
-              {contexto.length > 0 && <path d={leve ? contextoPath.dLeve : contextoPath.d} className="contexto" />}
+              {fundo.length > 0 && <path d={leve ? contextoPath.dLeve : contextoPath.d} className="contexto" />}
               {quadros.map((q) => (
                 <rect key={q.id} x={q.caixa[0]} y={q.caixa[1]} width={q.caixa[2]} height={q.caixa[3]} className="quadro" onClick={regioes.some((r) => r.id === q.id) ? () => clicar(q.id) : undefined} />
               ))}
