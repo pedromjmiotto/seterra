@@ -2945,3 +2945,14 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/GeoMap.tsx`, `src/perguntas/Perguntas.css`.
 - **Verificação:** um robô jogou os quizzes de "Mais quizzes" em português num celular de 360 × 640; depois da correção, repetiu 17 deles em alemão. Todas as etapas do `npm run check` passaram (447 testes). O gesto não tem teste automático, e nada foi testado num celular de verdade.
 - **Commit:** "Zoom sem trancos durante o gesto; Próxima cabe em celular baixo".
+
+### Rodada 332 — As telas abrem sem espera na primeira vez
+
+- **O que mudou:** Ajuda, Modo estudo, Desafio diário, Mais quizzes e as outras telas carregadas à parte abrem logo no primeiro toque, sem o "Carregando" piscar.
+- **Por quê:** o React segurava a troca do "Carregando" pela tela por 300 ms, mesmo com a tela já baixada.
+- **Como:** com o app parado, as telas são trazidas uma a uma. Quem já chegou é mostrada direto (`telaAdiada`). Se a pessoa tocar antes disso, o "Carregando" aparece como antes.
+- **Medidas (celular simulado 6 vezes mais lento, uma medição de cada, primeira abertura):** Ajuda de 364 para 47 ms; Modo estudo de 466 para 160; Desafio diário de 370 para 133; Mais quizzes de 363 para 56. O tempo para abrir o app ficou igual.
+- **O que foi medido e já estava bom:** a resposta aos toques nas partidas (metade em até 32 a 48 ms, em 5 mapas) e arrastar o mapa-múndi aproximado, com e sem placa de vídeo.
+- **Arquivos:** `src/components/telaAdiada.tsx` e o teste, `src/App.tsx`.
+- **Verificação:** teste novo confere que a tela já trazida aparece sem "Carregando". Todas as etapas do `npm run check` passaram (448 testes). Não testei num celular de verdade.
+- **Commit:** "Telas abrem sem espera na primeira vez".

@@ -1,6 +1,7 @@
 import { zerarQuiz } from './game/zerar'
 import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react'
 import { MedidorFps } from './components/MedidorFps'
+import { telaAdiada } from './components/telaAdiada'
 import { useNumeros } from './components/useNumeros'
 import { useVoltaAndroid } from './components/voltaAndroid'
 import { AvisoBloqueio, useBloqueio } from './components/Bloqueado'
@@ -11,16 +12,16 @@ import { CONTINENTES, FAIXA_LAT_EUROPA, QUIZ_MUNDO, QUIZZES_AMERICAS, type QuizM
 const PaginaDev = import.meta.env.DEV ? lazy(() => import('./dev/PaginaDev')) : null
 // Telas pesadas (dados de cidades e de estudo) carregam só quando abertas.
 import type { Regiao } from './dominio/DominioAmerica'
-const DominioAmerica = lazy(() => import('./dominio/DominioAmerica').then((m) => ({ default: m.DominioAmerica })))
-const Perguntas = lazy(() => import('./perguntas/Perguntas').then((m) => ({ default: m.Perguntas })))
-const Extras = lazy(() => import('./extras/Extras').then((m) => ({ default: m.Extras })))
-const BandeirasEstados = lazy(() => import('./extras/Extras').then((m) => ({ default: m.BandeirasEstados })))
-const Estudo = lazy(() => import('./estudo/Estudo').then((m) => ({ default: m.Estudo })))
-const Diario = lazy(() => import('./diario/Diario').then((m) => ({ default: m.Diario })))
-const Sobre = lazy(() => import('./components/Sobre').then((m) => ({ default: m.Sobre })))
-const Ajuda = lazy(() => import('./ajuda/Ajuda').then((m) => ({ default: m.Ajuda })))
-const Codigos = lazy(() => import('./components/Codigos').then((m) => ({ default: m.Codigos })))
-const Estatisticas = lazy(() => import('./estatisticas/Estatisticas').then((m) => ({ default: m.Estatisticas })))
+const DominioAmerica = telaAdiada(() => import('./dominio/DominioAmerica').then((m) => m.DominioAmerica))
+const Perguntas = telaAdiada(() => import('./perguntas/Perguntas').then((m) => m.Perguntas))
+const Extras = telaAdiada(() => import('./extras/Extras').then((m) => m.Extras))
+const BandeirasEstados = telaAdiada(() => import('./extras/Extras').then((m) => m.BandeirasEstados))
+const Estudo = telaAdiada(() => import('./estudo/Estudo').then((m) => m.Estudo))
+const Diario = telaAdiada(() => import('./diario/Diario').then((m) => m.Diario))
+const Sobre = telaAdiada(() => import('./components/Sobre').then((m) => m.Sobre))
+const Ajuda = telaAdiada(() => import('./ajuda/Ajuda').then((m) => m.Ajuda))
+const Codigos = telaAdiada(() => import('./components/Codigos').then((m) => m.Codigos))
+const Estatisticas = telaAdiada(() => import('./estatisticas/Estatisticas').then((m) => m.Estatisticas))
 import { Pesquisa, FILTROS_INICIAIS, type Filtros } from './pesquisa/Pesquisa'
 import { buscar } from './pesquisa/buscar'
 import { PAISES } from './data/paises'
@@ -238,9 +239,16 @@ function Jogo() {
     const etapas = [
       () => import('world-atlas/countries-50m.json'),
       () => CARGA.paises(idioma, config.vista).then((v) => id && setDados((d) => (d.paises ? d : { ...d, paises: v }))),
-      () => import('./estudo/Estudo'),
-      () => import('./extras/Extras'),
-      () => import('./dominio/DominioAmerica'),
+      Perguntas.trazer,
+      Diario.trazer,
+      Ajuda.trazer,
+      Estudo.trazer,
+      Extras.trazer,
+      BandeirasEstados.trazer,
+      DominioAmerica.trazer,
+      Estatisticas.trazer,
+      Sobre.trazer,
+      Codigos.trazer,
     ]
     const proxima = () => {
       const etapa = etapas.shift()
