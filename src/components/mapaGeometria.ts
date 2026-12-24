@@ -70,7 +70,7 @@ export function quemFoiTocado(alvos: Parameters<typeof alvoPerto>[0], dedo: [num
   const perto = alvoPerto(alvos, dedo, raio, periodo)
   if (perto === undefined) return undefined
   if (!direto || direto === perto) return [perto]
-  return [alvoPerto(alvos, dedo, raio / 2, periodo) ?? direto, [perto, direto]]
+  return [alvoPerto(alvos, dedo, raio / 3, periodo) ?? direto, [perto, direto]]
 }
 
 export const poligonos = ({ geometry: g }: Item) => (g.type === 'MultiPolygon' ? g.coordinates : g.type === 'Polygon' ? [g.coordinates] : [])

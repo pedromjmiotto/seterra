@@ -3093,3 +3093,14 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/mapaGeometria.ts`, `src/components/GeoMap.tsx`, `src/components/mapaGeometria.test.ts`.
 - **Verificação:** todas as etapas do `npm run check` passaram (454 testes, um novo). Os toques foram simulados numa tela de 360 pixels; nada foi testado num celular de verdade.
 - **Commit:** "País debaixo do dedo vale mesmo perto de um vizinho pequeno".
+
+### Rodada 345 — Ficou mais fácil acertar ilhas pequenas com o dedo
+
+- **O que mudou:** o toque ao lado de um país pequeno agora vale até 16 pixels de distância na tela, como já era nas cidades. O ajuste "Marcador de país pequeno" continua mudando esse alcance.
+- **Por quê:** o alcance era medido em unidades do desenho e encolhia no celular: 4 pixels no Mundo inteiro e 7 na Ásia. Tocar ao lado de uma ilha, no mar, muitas vezes não fazia nada.
+- **Medição (toque a 9 pixels do meio, tela de 360):** o acerto foi de 55% para 83% na Oceania, de 9% para 59% na América Central, de 17% para 46% na Ásia, de 13% para 25% no Japão, de 73% para 77% na África e de 4% para 12% no Mundo inteiro.
+- **O outro lado:** toques que antes eram ignorados agora sempre contam. No Mundo inteiro sem zoom, onde os países ficam colados, parte deles vira erro (de 79% para 88% a 9 pixels).
+- **O que foi conferido e já estava bom:** nos estados de oito países, nenhum de 31.546 toques foi para o vizinho. O jogo respondeu ao toque em até 127 ms com o processador 6 vezes mais lento (Mundo inteiro e Europa).
+- **Arquivos:** `src/components/GeoMap.tsx`, `src/components/mapaGeometria.ts`.
+- **Verificação:** todas as etapas do `npm run check` passaram (454 testes). Os toques foram simulados; nada foi testado num celular de verdade.
+- **Commit:** "Alcance do toque em país pequeno medido em pixels da tela".

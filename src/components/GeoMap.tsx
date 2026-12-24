@@ -75,10 +75,8 @@ const SEM_ITENS: Item[] = []
 const COPIAS = [-1, 0, 1, 2]
 // Quanto do mundo repetido fica pronto além de cada lado da tela, em larguras do desenho: aparece ao arrastar, antes de redesenhar.
 const FOLGA_ARRASTE = 0.5
-// Distância, em unidades do desenho, em que o dedo ainda acerta uma ilhota.
-const RAIO_TOQUE = 12
-// Cidades: o ponto tem 5 px de raio, menos que a ponta do dedo. Folga maior atrapalharia o toque duplo que aproxima.
-const RAIO_TOQUE_CIDADE = 16
+// Distância, em pixels da tela, em que o dedo ainda acerta uma ilhota ou cidade. Folga maior atrapalharia o toque duplo que aproxima.
+const RAIO_TOQUE = 16
 // Continente abre aproximado; a pessoa afasta até a área inteira do quiz, e arrasta para ver os extremos.
 const ZOOM_INICIAL_CONTINENTE = 1.5
 // Ilhas menores que isto (em pixels do mapa) ganham um círculo de toque transparente, para o dedo acertar.
@@ -746,10 +744,10 @@ const travarVertical = useRef(false)
   // Conta, e não um círculo invisível por ilhota: eram 1.497 no mundo, e pesavam em cada quadro do arraste.
   function tocarPerto(e: React.MouseEvent<SVGSVGElement>) {
     if (!gRef.current) return
+    const raio = RAIO_TOQUE * (parseFloat(gRef.current.style.getPropertyValue('--px')) || 1)
     // Quiz de cidades: vale a mais perto do dedo, mesmo tocando ao lado dela ou onde duas se cobrem.
     if (features.length === 0) {
-      const px = parseFloat(gRef.current.style.getPropertyValue('--px')) || 1
-      const cidade = alvoPerto(pontosXY, pointer(e, gRef.current), RAIO_TOQUE_CIDADE * px, 0)
+      const cidade = alvoPerto(pontosXY, pointer(e, gRef.current), raio, 0)
       const circulo = [...gRef.current.querySelectorAll<SVGCircleElement>('circle.ponto')].find((c) => c.dataset.id === cidade)
       if (!circulo) return
       e.stopPropagation()
@@ -758,9 +756,10 @@ const travarVertical = useRef(false)
       return
     }
     if ((e.target as Element).classList.contains('ponto')) return
-    const raio = (RAIO_TOQUE * (parseFloat(getComputedStyle(gRef.current).getPropertyValue('--marcador')) || 1)) / zoomTransform(e.currentTarget).k
+    // O ajuste "Marcador de país pequeno" também muda o alcance do toque.
+    const marcador = parseFloat(getComputedStyle(gRef.current).getPropertyValue('--marcador')) || 1
     const direto = (e.target as Element).closest<SVGElement>('path.regiao[data-id]')?.dataset.id
-    const toque = quemFoiTocado(alvos, pointer(e, gRef.current), raio, periodo, direto)
+    const toque = quemFoiTocado(alvos, pointer(e, gRef.current), raio * marcador, periodo, direto)
     if (!toque) return
     e.stopPropagation()
     marcarPonto(e)
