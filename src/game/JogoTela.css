@@ -353,6 +353,11 @@
     bottom: calc(50% + 8px);
     flex-direction: row;
   }
+
+  /* O mapa termina acima deles: por cima, escondiam cidades do sul e os nomes delas. */
+  .jogo-tela.ajustada > :has(.digitar-faltantes, .clicar-resumo) .geomap.tela-cheia .geomap-svg {
+    height: calc(50% - 96px);
+  }
 }
 
 @media (max-width: 600px) and (max-height: 520px) {

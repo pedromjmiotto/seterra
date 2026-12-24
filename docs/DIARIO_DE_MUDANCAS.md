@@ -2746,3 +2746,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/GeoMap.tsx`.
 - **Verificação:** os mesmos toques na versão antiga e na nova, em 360×740. Todas as etapas do `npm run check` passaram (438 testes). Não testado em celular de verdade.
 - **Commit:** "Cidades: o toque marca a mais perto do dedo".
+
+### Rodada 312 — Fim de jogo: botões de zoom não cobrem mais o mapa
+
+- **O que mudou:** no celular em pé, ao terminar um quiz de estados ou de cidades de um país, o mapa abre acima dos botões de zoom.
+- **Por quê:** os botões cobriam o sul do mapa. Em Michigan, escondiam Ann Arbor e Warren e os nomes delas.
+- **O que se perde:** países altos, como o Chile, aparecem uns 15% menores nessa tela. Dá para aproximar.
+- **Arquivos:** `src/game/JogoTela.css`.
+- **Verificação:** fotos do modo digitar em 360×740, antes e depois, em Michigan, Alabama, Chile e Espanha. A mesma regra vale no fim do modo clicar, que não foi fotografado depois da mudança. Todas as etapas do `npm run check` passaram (438 testes).
+- **Commit:** "Fim de jogo: mapa acima dos botões de zoom".

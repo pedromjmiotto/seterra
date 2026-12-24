@@ -735,3 +735,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Rodada 309: nos quizzes de cidades, os pontos ainda sem resposta ficaram escuros com borda branca, fáceis de ver.
 - Rodada 310 (versão 0.108.0): o nome da cidade ou região errada não sai mais cortado na borda. O exe desta versão corrige o mini-mapa da 0.107.0.
 - Rodada 311: nos quizzes de cidades, o toque marca a cidade mais perto do dedo, mesmo com pontos colados.
+- Rodada 312: no fim dos quizzes de um país, no celular em pé, os botões de zoom não cobrem mais o sul do mapa.
