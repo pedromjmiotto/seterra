@@ -40,14 +40,20 @@ export const MiniMapa = memo(function MiniMapa({ paises, pais }: { paises: Item[
   }, [paises])
   // O país do quiz tem a vez: se o canto de cima cobre uma região e o de baixo cobre menos, o mini-mapa desce.
   useEffect(() => {
-    const quadro = requestAnimationFrame(() => {
+    const conferir = () => {
       const mini = ref.current
-      if (!mini?.closest('.ajustada')?.querySelector('.clicar')) return
+      if (!mini) return
       const emCima = regioesEmbaixo(mini.getBoundingClientRect())
       if (emCima === 0) return
       mini.classList.add('embaixo')
       if (regioesEmbaixo(mini.getBoundingClientRect()) >= emCima) mini.classList.remove('embaixo')
-    })
+    }
+    // O mapa entra depois da tela (GeoMap): antes disso não há região para medir. Com ele na tela, mais um quadro para o zoom inicial.
+    const esperar = () => {
+      const quiz = ref.current?.closest('.ajustada')?.querySelector('.clicar')
+      if (quiz) quadro = requestAnimationFrame(quiz.querySelector('.regiao') ? conferir : esperar)
+    }
+    let quadro = requestAnimationFrame(esperar)
     return () => cancelAnimationFrame(quadro)
   }, [pais])
   const alvo = paises.find((f) => f.id === pais)

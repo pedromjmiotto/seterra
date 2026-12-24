@@ -2640,3 +2640,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/mapaGeometria.ts`; versão em `package.json`, `package-lock.json`, `README.md` e `android/app/build.gradle` (código 136).
 - **Verificação:** fotos dos 8 países em 360×740, antes e depois. O teste que confere se os quadros não cobrem terra passou. Todas as etapas do `npm run check` passaram (437 testes). APK e exe gerados depois do commit.
 - **Commit:** "Versão 0.107.0: proporção certa nos países com ilhas em quadros".
+
+### Rodada 301 — O mini-mapa volta a sair de cima das regiões
+
+- **O que mudou:** nos quizzes de estados, o mini-mapa desce de novo quando cobre uma região do quiz. Na Noruega, Svalbard aparece inteira.
+- **Por quê:** erro criado na rodada 297. O mini-mapa conferia o que havia embaixo dele antes de o mapa entrar na tela, não achava nada e ficava parado. O exe 0.107.0 saiu com esse erro.
+- **Tentado e desfeito:** usar a proporção certa também nos mapas de continente. Os países ficavam do mesmo tamanho na Europa e menores nos outros (até 15% na América do Sul).
+- **Arquivos:** `src/components/MiniMapa.tsx`, `src/components/miniMapaDesce.test.tsx`.
+- **Verificação:** fotos de 8 países em 360×740, e comparação com a versão anterior à rodada 297. O teste novo falha sem a correção. Todas as etapas do `npm run check` passaram (438 testes).
+- **Commit:** "Mini-mapa volta a sair de cima das regiões".
