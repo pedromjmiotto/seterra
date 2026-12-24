@@ -711,3 +711,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Quizzes de cidades dos EUA: o estado ocupa a largura da tela (a Califórnia usava um terço).
 - Rodada 286: Kiribati, Saara Ocidental e Mônaco com um nome só na região e no país; limite de tempo dos testes em 30 s.
 - Rodada 287: no Modo domínio, país de uma região só (Kiribati, Mônaco, Saara Ocidental) abre direto na quantidade de cidades.
+- Rodada 288: quizzes de estados e cidades abrem uns 20% mais rápido (mini-mapa desenhado depois, em pedaços, e guardado).

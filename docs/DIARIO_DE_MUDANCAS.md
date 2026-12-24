@@ -2510,3 +2510,14 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/dominio/DominioAmerica.tsx`, `src/telas.test.tsx`.
 - **Verificação:** teste novo com Kiribati, ida e volta. Fotos em 360 px de Kiribati, Mônaco e Portugal. Também olhei 7 estados dos EUA no quiz de cidades (Tennessee, Michigan, Maryland, Massachusetts, Idaho, Nova Iorque e Delaware): bem enquadrados. Todas as etapas do `npm run check` passaram (433 testes).
 - **Commit:** "País de uma região só abre direto nas cidades".
+
+### Rodada 288 — Quizzes de um país abrem mais rápido
+
+- **O que mudou:** o mapa de estados do Brasil abre uns 20% mais rápido (de 690 para 542 ms numa comparação, de 879 para 694 ms em outra), num celular simulado 6 vezes mais lento que este computador. O mesmo código serve a todos os quizzes de estados e de cidades.
+- **Por quê:** o mundo em miniatura, no canto da tela, era redesenhado inteiro a cada quiz, antes de o mapa aparecer.
+- **Como:** ele agora é desenhado em pedaços curtos, logo depois que o quiz abre, e fica guardado para os próximos. O desenho é idêntico. No primeiro quiz, o país em destaque aparece antes do resto do mundo.
+- **O que foi tentado e desfeito:** um desenho mais simples, que riscava o mapa na Rússia e abria falhas nas divisas.
+- **O que ficou de fora:** digitar, buscar e voltar já respondiam em menos de 0,1 s. Abrir a lista de um continente (Domínio América) ainda trava cerca de 0,8 s na simulação.
+- **Arquivos:** `src/components/MiniMapa.tsx`, `src/components/MiniMapa.test.ts`.
+- **Verificação:** o teste novo compara o desenho em pedaços com o original. Fotos de Brasil e Lisboa em 360 px. Só medi o Brasil; nada foi testado num celular de verdade. Todas as etapas do `npm run check` passaram (434 testes).
+- **Commit:** "Quizzes de um país abrem mais rápido".

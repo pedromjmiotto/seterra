@@ -1,7 +1,27 @@
-import { memo, useEffect, useRef } from 'react'
+import { memo, useEffect, useRef, useState } from 'react'
 import { geoNaturalEarth1, geoPath } from 'd3-geo'
 import type { Item } from '../data/geo'
 import './MiniMapa.css'
+
+const caminho = geoPath(geoNaturalEarth1().fitSize([120, 62], { type: 'Sphere' })).digits(1)
+
+// O mundo é o mesmo em todo quiz e levava um terço do tempo de abrir cada um. Agora sai em fatias curtas, depois que o quiz já está na tela, e fica guardado.
+const TERRA = new WeakMap<Item[], string>()
+export function desenharTerra(paises: Item[], pronto: (d: string) => void) {
+  let d = ''
+  let i = 0
+  const fatia = () => {
+    const fim = performance.now() + 8
+    while (i < paises.length && performance.now() < fim) {
+      const f = paises[i++]
+      d += caminho(f.leve ?? f) ?? ''
+    }
+    if (i < paises.length) return void setTimeout(fatia)
+    TERRA.set(paises, d)
+    pronto(d)
+  }
+  setTimeout(fatia, 300)
+}
 
 // Quantos pontos do retângulo caem em cima de uma região do quiz.
 function regioesEmbaixo({ left, top, width, height }: DOMRect): number {
@@ -14,6 +34,10 @@ function regioesEmbaixo({ left, top, width, height }: DOMRect): number {
 // Mundo em miniatura com o país do quiz em destaque. Só nos quizzes de dentro de um país: não entrega resposta.
 export const MiniMapa = memo(function MiniMapa({ paises, pais }: { paises: Item[]; pais: string }) {
   const ref = useRef<SVGSVGElement>(null)
+  const [, setTerra] = useState('')
+  useEffect(() => {
+    if (!TERRA.has(paises)) desenharTerra(paises, setTerra)
+  }, [paises])
   // O país do quiz tem a vez: se o canto de cima cobre uma região e o de baixo cobre menos, o mini-mapa desce.
   useEffect(() => {
     const quadro = requestAnimationFrame(() => {
@@ -26,12 +50,11 @@ export const MiniMapa = memo(function MiniMapa({ paises, pais }: { paises: Item[
     })
     return () => cancelAnimationFrame(quadro)
   }, [pais])
-  const caminho = geoPath(geoNaturalEarth1().fitSize([120, 62], { type: 'Sphere' })).digits(1)
   const alvo = paises.find((f) => f.id === pais)
   if (!alvo) return null
   return (
     <svg ref={ref} className="mini-mapa" viewBox="0 0 120 62" aria-hidden="true">
-      <path className="mini-terra" d={paises.map((f) => caminho(f.leve ?? f) ?? '').join('')} />
+      <path className="mini-terra" d={TERRA.get(paises)} />
       <path className="mini-pais" d={caminho(alvo.leve ?? alvo) ?? ''} />
     </svg>
   )
