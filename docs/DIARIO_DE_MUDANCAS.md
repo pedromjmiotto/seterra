@@ -2436,3 +2436,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/mapaGeometria.ts`, `src/components/mapaGeometria.test.ts`, `src/components/enquadrarPais.test.ts`.
 - **Verificação:** fotos antes e depois em clicar, digitar e desistir. O teste dos quadros agora inclui Taiwan (não cobre terra e fica a oeste). Todas as etapas do `npm run check` passaram.
 - **Commit:** "Taiwan maior: Kinmen num quadro".
+
+### Rodada 280 — Botões de zoom no canto livre do mapa; versão 0.105.0
+
+- **O que mudou:** nos quizzes de um país, em celular em pé, os botões de zoom ficam deitados no canto de baixo do mapa quando ele está baixo: com o teclado aberto, depois de "Desistir" e no resultado. A versão subiu para 0.105.0.
+- **Por quê:** em coluna, à direita, eles cobriam as Baleares e a ponta da Catalunha, na Espanha.
+- **O que ficou de fora:** no Chile, com o teclado aberto, os botões ficam sobre as Malvinas, que não fazem parte desse quiz.
+- **Arquivos:** `src/game/JogoTela.css`, `package.json`, `package-lock.json`, `android/app/build.gradle`, `README.md`.
+- **Verificação:** fotos da Espanha, Japão, Nova Zelândia e Chile com o teclado aberto, depois de desistir ou no resultado. Todas as etapas do `npm run check` passaram.
+- **Commit:** "Botões de zoom no canto livre do mapa; versão 0.105.0".

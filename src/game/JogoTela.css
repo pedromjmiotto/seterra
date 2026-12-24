@@ -302,6 +302,13 @@
     margin-top: 44px;
     height: calc(50% - 54px);
   }
+
+  /* Deitados no canto de baixo do mapa: em coluna, à direita, cobriam ilhas a leste (Baleares). */
+  .jogo-tela.ajustada > :has(.digitar-faltantes, .clicar-resumo) .geomap-zoom {
+    top: auto;
+    bottom: calc(50% + 8px);
+    flex-direction: row;
+  }
 }
 
 @media (max-width: 600px) and (max-height: 520px) {
@@ -310,9 +317,9 @@
   }
 
   .jogo-tela.ajustada > .digitar .geomap-zoom {
-    top: var(--topo-mapa);
+    top: auto;
     right: 8px;
-    flex-direction: column;
+    bottom: 120px;
   }
 }
 

@@ -703,3 +703,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Nova Zelândia: ilhas distantes em quadros, país cerca de 45% maior. No modo digitar, países altos não abrem mais embaixo dos botões.
 - Fim do quiz no celular: o mapa encolhe e aparece inteiro acima do resultado; a nota de disputa de um país fica no painel.
 - Taiwan: Kinmen num quadro, mapa cerca de um terço maior. Medidos os 195 mapas de estados.
+- Quizzes de um país no celular: botões de zoom no canto livre quando o mapa está baixo. Versão 0.105.0.
