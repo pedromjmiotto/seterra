@@ -215,3 +215,8 @@
   max-width: calc(100% - 140px);
   margin-top: 8px;
 }
+
+/* Desafio dentro da tela da região: afastado dos botões de cima. */
+.estudo > .perg {
+  margin-top: var(--espaco-4);
+}

@@ -147,9 +147,11 @@ function PerguntaDigitar({ p, forma, onResposta, onProxima }: { p: Pergunta; for
 }
 
 interface PerguntasProps {
-  onVoltar: () => void
-  // Rodada pronta (desafio do estudo ou revisão do dia): pula o menu e não oferece nova rodada.
+  // Sem onVoltar, não há seta: a tela de fora já tem a dela (desafio do estudo).
+  onVoltar?: () => void
+  // Rodada pronta (desafio do estudo ou revisão do dia): pula o menu e só oferece outra se houver novaRodada.
   rodadaFixa?: Pergunta[]
+  novaRodada?: () => Pergunta[]
   aoFim?: (acertos: number, total: number) => void
   aoResposta?: (acertos: number, respondidas: number, total: number) => void
   // Retoma uma rodada pela metade.
@@ -163,14 +165,14 @@ interface PerguntasProps {
   direto?: { tipo: TipoPergunta; alvos: Pais[]; resposta: 'clicar' | 'digitar'; formas?: Map<string, Item> }
 }
 
-export function Perguntas({ onVoltar, rodadaFixa, aoFim, aoResposta, inicio, tipos, titulo, alvos, direto }: PerguntasProps) {
+export function Perguntas({ onVoltar, rodadaFixa, novaRodada, aoFim, aoResposta, inicio, tipos, titulo, alvos, direto }: PerguntasProps) {
   const novaDireta = (): Fase => ({ t: 'jogo', tipo: direto!.tipo, rodada: rodadaDe(direto!.alvos, PAISES, direto!.tipo, RODADA), i: 0, acertos: 0, erros: [] })
   const [fase, setFase] = useState<Fase>(() => (direto ? novaDireta() : rodadaFixa ? { t: 'jogo', tipo: 'misto', rodada: rodadaFixa, i: inicio?.i ?? 0, acertos: inicio?.acertos ?? 0, erros: [] } : { t: 'menu' }))
 
-  const iniciar = (tipo: TipoSessao) => setFase(direto ? novaDireta() : { t: 'jogo', tipo, rodada: montarRodada(alvos ?? PAISES, tipo, RODADA), i: 0, acertos: 0, erros: [] })
+  const iniciar = (tipo: TipoSessao) => setFase(direto ? novaDireta() : { t: 'jogo', tipo, rodada: novaRodada?.() ?? montarRodada(alvos ?? PAISES, tipo, RODADA), i: 0, acertos: 0, erros: [] })
 
   useVoltaNivel(!rodadaFixa && !direto && fase.t !== 'menu', () => setFase({ t: 'menu' }))
-  const sair = () => (rodadaFixa || direto ? onVoltar() : setFase({ t: 'menu' }))
+  const sair = () => (rodadaFixa || direto ? onVoltar?.() : setFase({ t: 'menu' }))
 
   if (fase.t === 'menu') {
     return (
@@ -190,7 +192,7 @@ export function Perguntas({ onVoltar, rodadaFixa, aoFim, aoResposta, inicio, tip
   if (fase.t === 'fim') {
     return (
       <section className="perg">
-        <VoltarTopo onClick={sair} />
+        {onVoltar && <VoltarTopo onClick={sair} />}
         <h2 ref={focar} tabIndex={-1}>{TEXTOS.fimDeJogo}</h2>
         <p>{TEXTOS.resultadoPerguntas(fase.acertos, fase.rodada.length)}</p>
         <div className="lista-botoes">
@@ -199,7 +201,7 @@ export function Perguntas({ onVoltar, rodadaFixa, aoFim, aoResposta, inicio, tip
               {TEXTOS.treinarErros}
             </button>
           )}
-          {!rodadaFixa && (
+          {(!rodadaFixa || novaRodada) && (
             <button type="button" onClick={() => iniciar(fase.tipo)}>
               {TEXTOS.jogarDeNovoPerguntas}
             </button>
@@ -230,7 +232,7 @@ export function Perguntas({ onVoltar, rodadaFixa, aoFim, aoResposta, inicio, tip
   return (
     <section className="perg">
       <div className="perg-barra">
-        <VoltarTopo onClick={sair} />
+        {onVoltar && <VoltarTopo onClick={sair} />}
         <span>
           {fase.i + 1}/{fase.rodada.length}
         </span>

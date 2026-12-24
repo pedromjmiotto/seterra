@@ -311,9 +311,10 @@ function Conteudo({ sub, campo }: { sub: SubEstudo; campo: 'pistaVisual' | 'mnem
 export const paisesDaSub = (sub: SubEstudo): Pais[] => PAISES.filter((p) => sub.paises.some((x) => x.alpha2 === p.alpha2))
 
 // Desafio: três perguntas misturadas dos países da sub-região.
-function Desafio({ sub, onVoltar }: { sub: SubEstudo; onVoltar: () => void }) {
-  const [rodada] = useState(() => montarRodada(paisesDaSub(sub), 'misto', 3))
-  return <Perguntas onVoltar={onVoltar} rodadaFixa={rodada} />
+function Desafio({ sub }: { sub: SubEstudo }) {
+  const nova = () => montarRodada(paisesDaSub(sub), 'misto', 3)
+  const [rodada] = useState(nova)
+  return <Perguntas rodadaFixa={rodada} novaRodada={nova} />
 }
 
 // Revisão de cidades: "Em qual estado fica X?", digitado. Uma por vez.
@@ -495,7 +496,7 @@ export function Estudo({ paises, onVoltar }: EstudoProps) {
           </>
         )}
         {tela.etapa === 'curiosidades' && <Conteudo sub={sub} campo="curiosidade" />}
-        {tela.etapa === 'desafio' && <Desafio key={sub.subregiao} sub={sub} onVoltar={() => setTela({ t: 'continente', nome: sub.continente })} />}
+        {tela.etapa === 'desafio' && <Desafio key={sub.subregiao} sub={sub} />}
       </section>
     )
   }

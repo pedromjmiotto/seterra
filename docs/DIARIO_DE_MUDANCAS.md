@@ -2785,3 +2785,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/estudo/Estudo.tsx`, `src/components/mapaGeometria.ts`, `src/index.css`, `src/estudo/faixaDaRegiao.test.ts`.
 - **Verificação:** dois testes novos (o desafio nas 22 regiões e a largura do mapa) e fotos em 360×740. Todas as etapas do `npm run check` passaram (442 testes; repetidos com um processo só, porque o computador estava sem memória).
 - **Commit:** "Modo estudo: desafio em todas as regiões e Austrália inteira no mapa".
+
+### Rodada 316 — Desafio rápido: uma seta só e nova rodada
+
+- **O que mudou:** o desafio rápido do Modo estudo tem só a seta de voltar do cabeçalho. No fim, há o botão "Nova rodada", com outras três perguntas sorteadas. O placar ficou afastado dos botões de cima.
+- **Por quê:** apareciam duas setas que faziam a mesma coisa, e, ao terminar, só dava para sair ou treinar os erros.
+- **Conferido junto:** os mapas de estudo de América Central, Caribe, América do Norte, Europa Meridional, Ásia Oriental, Ásia Central, África Setentrional, Micronésia, Melanésia e Polinésia abrem com a região na tela.
+- **Arquivos:** `src/perguntas/Perguntas.tsx`, `src/estudo/Estudo.tsx`, `src/estudo/Estudo.css`.
+- **Verificação:** desafio jogado até o fim e recomeçado em 360×740, com fotos. Todas as etapas do `npm run check` passaram (442 testes).
+- **Commit:** "Desafio rápido: uma seta só e nova rodada".
