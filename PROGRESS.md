@@ -743,3 +743,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Rodada 317: as telas de estados e cidades usam o cabeçalho padrão, e o espaço entre o cabeçalho e as grades de botões, perdido na 315, voltou.
 - Rodada 318 (versão 0.109.0): o código "FPS" libera a opção "Mostrar FPS"; 660 nomes de animais e pratos traduzidos, 27 nomes de estados corrigidos e textos revisados em português, inglês e espanhol.
 - Rodada 319: o mapa do quiz é calculado durante a escolha do modo; na simulação, Europa e mundo abrem de 2 a 4 vezes mais rápido.
+- Rodada 320 (versão 0.109.1): o mapa de estados é calculado já na tela do país; na simulação, Brasil e Canadá abrem de 3 a 5 vezes mais rápido.

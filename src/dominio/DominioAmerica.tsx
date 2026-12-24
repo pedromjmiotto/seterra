@@ -6,7 +6,7 @@ import type { GeometryCollection, Topology } from 'topojson-specification'
 import { geometriasSimples } from '../components/simplificar'
 import { useEffect, useState } from 'react'
 import { CabecalhoTela } from '../components/Cabecalho'
-import { GeoMap, type Ponto } from '../components/GeoMap'
+import { adiantarMapa, GeoMap, type Ponto } from '../components/GeoMap'
 import { podeSair, useVoltaAndroid } from '../components/voltaAndroid'
 import NOMES_CIDADES from '../data/nomesCidades.json'
 import NOMES_PAISES from '../data/estadosAmericaPaises.json'
@@ -178,6 +178,17 @@ function progressoTexto(id: string, nivel: number): string {
   return `${porcento(fracao(p))}${melhor}`
 }
 
+// Nos EUA o mapa leva o Alasca e o Havaí em quadros, só com Canadá e México em volta.
+const mapaDe = (pais: string) => (pais === 'US' ? { enquadramento: 'eua' as const } : { enquadramento: 'pais' as const })
+function vizinhosDe(paises: Item[], pais: string): Item[] {
+  // Os vizinhos têm menos detalhe que os estados, e no vão entre os dois aparecia o azul do mar. Em país sem litoral, a forma
+  // simples dele fica por baixo e tapa o vão; com litoral (o do Cáspio também), ela passaria da costa.
+  const semSaida = QUIZ_PAISES.some((p) => p.cca2 === pais && p.semSaida) && !['AZ', 'KZ', 'TM'].includes(pais)
+  return paises.filter((f) => (pais === 'US' ? f.id === 'CA' || f.id === 'MX' : f.id !== pais || semSaida))
+}
+// Em volta do quiz de estados: os vizinhos e, no quiz de um grupo, os outros estados do país.
+const contextoDe = (paises: Item[], pais: string, itens: Item[]) => [...vizinhosDe(paises, pais), ...POR_PAIS.get(pais)!.filter((e) => !itens.some((i) => i.id === e.estado.id)).map((e) => e.item)]
+
 export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: DominioAmericaProps) {
   const soCidades = alcance === 'cidades'
   // Kiribati, Mônaco e Saara Ocidental têm uma região só: no modo Estados a tela deles abria sem nenhum quiz.
@@ -204,6 +215,16 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
   useEffect(() => {
     if (paisAberto && !POR_PAIS.has(paisAberto)) carregarPais(paisAberto).then(() => setVersao((v) => v + 1), () => setFalhou(true))
   }, [paisAberto])
+
+  // Na tela do país, o mapa do quiz de estados já vai sendo calculado.
+  const naTelaDe = tela.t === 'pais' && POR_PAIS.has(tela.pais) ? tela.pais : undefined
+  const grupoAberto = tela.t === 'pais' ? tela.grupo : undefined
+  useEffect(() => {
+    if (!naTelaDe) return
+    const ids = grupoAberto === undefined ? null : gruposDe(naTelaDe)[grupoAberto]
+    const features = POR_PAIS.get(naTelaDe)!.map((e) => comNome(e.item)).filter((i) => !ids || ids.includes(i.id))
+    return adiantarMapa({ features, contexto: contextoDe(paises, naTelaDe, features), ...mapaDe(naTelaDe) })
+  }, [naTelaDe, grupoAberto, paises])
 
   const paisesOrdenados = [...daRegiao].sort((a, b) => nomePais(a).localeCompare(nomePais(b), IDIOMA))
   // Credita o OpenStreetMap só onde há cidade dele.
@@ -277,13 +298,9 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
   // País de uma região só (Kiribati, Mônaco): a lista de regiões teria um botão com o nome do próprio país; abre direto nos níveis.
   const unica = doPais.length === 1 ? doPais[0].estado.id : undefined
   const termo = divisao(tela.pais, IDIOMA)
-  // Nos EUA o mapa leva o Alasca e o Havaí em quadros, só com Canadá e México em volta.
   const eua = tela.pais === 'US'
-  const mapa = eua ? { enquadramento: 'eua' as const } : { enquadramento: 'pais' as const }
-  // Os vizinhos têm menos detalhe que os estados, e no vão entre os dois aparecia o azul do mar. Em país sem litoral, a forma
-  // simples dele fica por baixo e tapa o vão; com litoral (o do Cáspio também), ela passaria da costa.
-  const semSaida = QUIZ_PAISES.some((p) => p.cca2 === tela.pais && p.semSaida) && !['AZ', 'KZ', 'TM'].includes(tela.pais)
-  const deFora = paises.filter((f) => (eua ? f.id === 'CA' || f.id === 'MX' : f.id !== tela.pais || semSaida))
+  const mapa = mapaDe(tela.pais)
+  const deFora = vizinhosDe(paises, tela.pais)
 
   if (tela.t === 'pais') {
     const { pais } = tela
@@ -362,7 +379,7 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
           pais={{ alpha2: pais, nome: nomePais(pais) }}
           dica={capitais ? titulo : undefined}
           features={itens}
-          contexto={[...deFora, ...doPais.filter((e) => !itens.some((i) => i.id === e.estado.id)).map((e) => e.item)]}
+          contexto={contextoDe(paises, pais, itens)}
           {...mapa}
           aliases={{ ...aliasesSemTipo(itens.map((i) => ({ id: i.id, nome: i.properties.name, ingles: capitais ? capitalDe(i.id, 'en') : nomeDe(i.id, 'en') }))), ...(eua && !capitais ? APELIDOS_EUA : {}) }}
           onFim={(tempoMs: number, acertos: number, completo: boolean, valeTempo: boolean = true, depois: number = 0) => {

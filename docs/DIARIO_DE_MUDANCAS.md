@@ -2831,3 +2831,13 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/GeoMap.tsx`, `src/App.tsx`, `src/components/adiantarMapa.test.tsx`.
 - **Verificação:** fotos iguais antes e depois, na Europa (clicar) e no mundo (digitar). O teste novo falha sem o ajuste. Todas as etapas do `npm run check` passaram (444 testes). Não testei num celular de verdade.
 - **Commit:** "Mapa do quiz calculado durante a escolha do modo".
+
+### Rodada 320 — O mapa de estados também já está pronto (versão 0.109.1)
+
+- **O que mudou:** na tela de um país, com os botões dos quizzes, o app já calcula o mapa de estados. O quiz abre bem mais rápido, inclusive o de um grupo de estados.
+- **Por quê:** a rodada 319 fez isso só nos quizzes de países.
+- **Medida (processador 6 vezes mais lento, 3 aberturas):** Brasil de 307–598 ms para 101–108 ms; Canadá de 781–830 ms para 148–160 ms. O cálculo ocupa de 0,2 a 0,6 s logo que a tela do país aparece, em pedaços.
+- **O que ficou de fora:** o quiz das capitais dos estados, o de cidades e os de Mais quizzes abrem como antes.
+- **Arquivos:** `src/dominio/DominioAmerica.tsx`; versão em `package.json`, `package-lock.json`, `README.md` e `android/app/build.gradle` (código 139).
+- **Verificação:** fotos do Brasil e do Canadá antes e depois. Todas as etapas do `npm run check` passaram (444 testes). Não testei num celular de verdade. APK e exe gerados depois do commit.
+- **Commit:** "Versão 0.109.1: mapa de estados calculado na tela do país".
