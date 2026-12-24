@@ -75,8 +75,16 @@
 }
 
 .clicar-resumo ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px 14px;
   padding: 0;
   list-style: none;
+}
+
+.clicar-resumo > button + p {
+  margin-top: 10px;
 }
 
 .clicar-resumo > button {

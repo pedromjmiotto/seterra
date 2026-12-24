@@ -192,9 +192,18 @@ export function ClickGame(props: ClickGameProps) {
           </p>
           <p>{textoPontos(contar(estado).primeira, dificuldade)}</p>
           {limiteMs !== undefined && <p>{concluido(estado) ? TEXTOS.contrarrelogioVenceu : TEXTOS.contrarrelogioPerdeu}</p>}
-          {errados.length === 0 ? (
-            <p>{TEXTOS.nenhumErro}</p>
-          ) : (
+          {errados.length === 0 && <p>{TEXTOS.nenhumErro}</p>}
+          {errados.length > 0 && (
+            <button type="button" onClick={() => jogarDeNovo(errados)}>
+              {TEXTOS.treinarErros}
+            </button>
+          )}
+          <button type="button" onClick={() => jogarDeNovo()}>
+            {TEXTOS.jogarDeNovo}
+          </button>
+          <BotaoCompartilhar texto={TEXTOS.textoQuiz(tituloQuiz, TEXTOS.modoClicar, contar(estado).primeira, ids.length, formatarTempo(tempo))} />
+          {/* Depois dos botões: com muitos erros, a lista empurrava "Jogar de novo" para fora da tela. */}
+          {errados.length > 0 && (
             <>
               <p>{TEXTOS.itensComErro}</p>
               <ul>
@@ -207,15 +216,6 @@ export function ClickGame(props: ClickGameProps) {
               </ul>
             </>
           )}
-          {errados.length > 0 && (
-            <button type="button" onClick={() => jogarDeNovo(errados)}>
-              {TEXTOS.treinarErros}
-            </button>
-          )}
-          <button type="button" onClick={() => jogarDeNovo()}>
-            {TEXTOS.jogarDeNovo}
-          </button>
-          <BotaoCompartilhar texto={TEXTOS.textoQuiz(tituloQuiz, TEXTOS.modoClicar, contar(estado).primeira, ids.length, formatarTempo(tempo))} />
           {pais && <DisputaNoMapa {...pais} />}
         </div>
       )}

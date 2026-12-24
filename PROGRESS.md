@@ -749,3 +749,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Rodada 323: no mini-mapa, país pequeno demais para se ver ganha um anel em volta.
 - Rodada 324: em "Domínio Europa", o quadro do mapa tem a forma da Europa; os países abrem cerca de 1,4 vez maiores.
 - Rodada 325: nome mais largo que o mapa (Reino Unido, Timor-Leste) diminui até caber.
+- Rodada 326: no fim do modo Clicar, os botões vêm antes da lista de erros, que ficou lado a lado.

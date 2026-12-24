@@ -2886,3 +2886,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/rotulos.ts`, `src/components/rotulos.test.ts`.
 - **Verificação:** medi o nome de cada país em três regiões do Modo estudo (norte da Europa, leste da África e sudeste da Ásia). Todas as etapas do `npm run check` passaram (447 testes).
 - **Commit:** "Nome comprido cabe no mapa".
+
+### Rodada 326 — "Jogar de novo" à vista no fim do quiz
+
+- **O que mudou:** no fim do modo Clicar, os botões ("Treinar só os erros", "Jogar de novo", "Compartilhar") vêm antes da lista de erros, e os erros ficam lado a lado.
+- **Por quê:** com muitos erros, a lista tinha um nome por linha e empurrava os botões para fora da tela. O modo Digitar e as perguntas já punham os botões primeiro.
+- **Arquivos:** `src/game/ClickGame.tsx`, `src/game/ClickGame.css`.
+- **Verificação:** joguei o quiz de Portugal até o fim num celular simulado, com 41 erros, e comparei fotos de antes e depois. Todas as etapas do `npm run check` passaram (447 testes).
+- **Commit:** "Fim do quiz: botões antes da lista de erros".
