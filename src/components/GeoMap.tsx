@@ -456,7 +456,8 @@ const travarVertical = useRef(false)
       // Em tela estreita o desenho aparece menor: o detalhe só faz diferença com mais zoom (a Europa abria com 430 mil pontos no celular).
       const kTela = k * Math.min(1, no.clientWidth / vbWRef.current || 1)
       const deveLeve = temLeveRef.current && (kTela < 3 || (kTela < 3.5 && leveRef.current))
-      if (deveLeve !== leveRef.current) {
+      // Trocar o contorno de todos os países custa caro: espera o dedo sair da tela.
+      if (!emGesto && deveLeve !== leveRef.current) {
         leveRef.current = deveLeve
         setLeve(deveLeve || !detalhadosRef.current)
       }
@@ -521,7 +522,7 @@ const travarVertical = useRef(false)
         if (!emGesto) return
         emGesto = false
         // Toque sem arraste: a imagem não saiu do lugar, nada a redesenhar.
-        if (!agendado && ctmParado) {
+        if (!agendado && (ctmParado || arrastou.current)) {
           agendado = true
           requestAnimationFrame(aplicar)
         }

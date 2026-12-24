@@ -754,3 +754,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Rodada 328: aproximar o mapa logo ao abrir não espera mais os contornos detalhados (mapa-múndi: pior parada de cerca de 0,45 para 0,22 s).
 - Rodada 329: em "Domínio Europa", o vão entre os parágrafos acima do mapa caiu pela metade.
 - Rodada 330 (versão 0.109.2): no Modo estudo, as abas ficam lado a lado e o mapa sobe 56 px no celular.
+- Rodada 331: o contorno detalhado só entra depois do gesto de zoom (pior parada com o dedo na tela: de cerca de 0,2 para 0,05 s na simulação); nas perguntas com mapa, "Próxima" cabe em celular de 640 px de altura.

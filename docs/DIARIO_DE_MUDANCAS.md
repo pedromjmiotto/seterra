@@ -2931,3 +2931,17 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/estudo/Estudo.tsx`, `src/index.css`; versão em `package.json`, `package-lock.json`, `README.md` e `android/app/build.gradle` (código 140).
 - **Verificação:** celular simulado, nos 19 idiomas com texto grande, sem texto cortado. Todas as etapas do `npm run check` passaram (447 testes). Não testei num celular de verdade. APK e exe gerados depois do commit.
 - **Commit:** "Versão 0.109.2: Modo estudo com o mapa mais alto na tela".
+
+### Rodada 331 — Zoom sem trancos com o dedo na tela e "Próxima" sempre visível
+
+- **O que mudou:**
+  1. Ao aproximar o mapa com dois dedos, o contorno detalhado só entra depois que os dedos saem da tela.
+  2. Em celular baixo, o mapa das perguntas ficou um pouco menor e as respostas de duas linhas, menos espaçadas. O botão "Próxima" cabe na tela.
+- **Por quê:**
+  1. A troca de contorno acontecia no meio do gesto e dava um tranco.
+  2. Em 360 × 640, "Próxima" passava de 4 a 25 px da borda quando uma resposta ocupava duas linhas (cordilheiras, mares e ilhas da Indonésia).
+- **Medidas (mapa-múndi, celular simulado 6 vezes mais lento):** pior parada com o dedo na tela de 183–232 ms para 49–51 ms. Ao soltar, há uma parada de 153 a 220 ms.
+- **O que foi conferido e não precisou mudar:** enquadramento dos quizzes de estados dos 193 países e contraste dos textos em 9 telas, nos temas claro e escuro.
+- **Arquivos:** `src/components/GeoMap.tsx`, `src/perguntas/Perguntas.css`.
+- **Verificação:** um robô jogou os quizzes de "Mais quizzes" em português num celular de 360 × 640; depois da correção, repetiu 17 deles em alemão. Todas as etapas do `npm run check` passaram (447 testes). O gesto não tem teste automático, e nada foi testado num celular de verdade.
+- **Commit:** "Zoom sem trancos durante o gesto; Próxima cabe em celular baixo".

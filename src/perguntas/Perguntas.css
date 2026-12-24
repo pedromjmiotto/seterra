@@ -46,8 +46,12 @@
   border: 1px solid var(--cor-borda);
 }
 
-/* Texto grande em celular baixo: bandeira e mapa menores, para o botão "Próxima" caber na tela. */
+/* Celular baixo: mapa (e, com texto grande, bandeira) menor, para o botão "Próxima" caber na tela. */
 @media (max-width: 420px) and (max-height: 700px) {
+  .perg > svg {
+    height: 35vh;
+  }
+
   html[data-texto='grande'] .perg-bandeira-grande {
     width: auto;
     height: 15vh;
@@ -76,6 +80,7 @@
 
 .perg-opcoes button {
   min-height: 56px;
+  line-height: 1.25;
   display: flex;
   align-items: center;
   justify-content: center;
