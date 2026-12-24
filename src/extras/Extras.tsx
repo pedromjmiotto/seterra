@@ -733,11 +733,11 @@ function Ordem({ valores, instrucao, unidade, minimo }: { valores: Map<string, n
         <span>{TEXTOS.acertos}: {rodadas.acertos}</span>
       </div>
       <h2 key={rodadas.rodada} ref={focar} tabIndex={-1}>{instrucao}</h2>
-      <p>{feitos.map((a, i) => `${i + 1}. ${nome(a)}`).join(' · ')}</p>
       <div className="perg-opcoes">
         {grupo.map((p) => (
           <button key={p.alpha2} type="button" disabled={feitos.includes(p.alpha2) || pronta} className={feitos.includes(p.alpha2) ? 'certa' : erro === p.alpha2 ? 'errada' : ''} onClick={() => tocarPais(p.alpha2)}>
-            {nome(p.alpha2)}
+            {/* O número fica no botão: numa lista em cima, cada acerto empurrava os botões para baixo. */}
+            {feitos.includes(p.alpha2) && `${feitos.indexOf(p.alpha2) + 1}. `}{nome(p.alpha2)}
           </button>
         ))}
       </div>

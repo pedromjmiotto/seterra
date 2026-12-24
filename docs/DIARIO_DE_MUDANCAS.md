@@ -2568,3 +2568,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/extras/mapaDosMembros.ts`, `src/extras/mapaDosMembros.test.ts`, `src/extras/Extras.tsx`, `src/perguntas/Perguntas.css`.
 - **Verificação:** toquei em Kuwait, Venezuela e Emirados em seguida, em 360 × 740 e 1366 × 768. Antes da correção, o segundo e o terceiro toques erravam; agora os três acertam o país. Todas as etapas do `npm run check` passaram (436 testes).
 - **Commit:** "Mapa da OPEP maior e sem pular depois da resposta".
+
+### Rodada 294 — Quizzes de ordem: os botões ficam parados
+
+- **O que mudou:** em "Ordem por população" e "Ordem por área", cada país acertado mostra o seu número no próprio botão ("1. Marrocos"). A lista que aparecia em cima dos botões saiu.
+- **Por quê:** a lista crescia a cada acerto e empurrava os botões para baixo, uns 25 px de cada vez, bem na hora do toque seguinte.
+- **O que ficou de fora:** em "Rota entre países", o caminho também cresce em cima dos botões. Ali os países mudam a cada passo de qualquer jeito, então ficou como estava.
+- **Arquivos:** `src/extras/Extras.tsx`.
+- **Verificação:** posição dos botões medida a cada toque, em 360 × 740. Antes: 314, 339 e 365 px; agora, sempre a mesma. "Vizinhos", "Nomear no mapa", "Rios" e "Vulcões" já não pulavam. Todas as etapas do `npm run check` passaram (436 testes).
+- **Commit:** "Quizzes de ordem com botões parados".
