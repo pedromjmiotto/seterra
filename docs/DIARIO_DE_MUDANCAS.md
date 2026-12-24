@@ -2632,3 +2632,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/mapaGeometria.ts`, `src/components/enquadrarPais.test.ts`.
 - **Verificação:** fotos de 12 países em 360×740, antes e depois de 4 deles também no computador, e quizzes de cidades do Canadá. Teste novo da proporção (Rússia, Noruega e Brasil) e o teste que confere todos os países dentro da tela. Todas as etapas do `npm run check` passaram (437 testes).
 - **Commit:** "Mapas de um país na proporção certa".
+
+### Rodada 300 — Proporção certa também nos países com ilhas em quadros (versão 0.107.0)
+
+- **O que mudou:** Espanha, Portugal, Equador, Seicheles, Guiné Equatorial, Micronésia, Nova Zelândia e Taiwan também aparecem com a largura e a altura na proporção certa. Na Nova Zelândia, o quadro das ilhas Kermadec desceu e não fica mais atrás do mini-mapa.
+- **Por quê:** a rodada 299 corrigiu os outros países, e esses 8 tinham ficado na projeção antiga.
+- **Arquivos:** `src/components/mapaGeometria.ts`; versão em `package.json`, `package-lock.json`, `README.md` e `android/app/build.gradle` (código 136).
+- **Verificação:** fotos dos 8 países em 360×740, antes e depois. O teste que confere se os quadros não cobrem terra passou. Todas as etapas do `npm run check` passaram (437 testes). APK e exe gerados depois do commit.
+- **Commit:** "Versão 0.107.0: proporção certa nos países com ilhas em quadros".

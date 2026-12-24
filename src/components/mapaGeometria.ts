@@ -226,7 +226,7 @@ const LUGAR_DAS_ILHAS: Record<string, [number, number]> = {
   // Taiwan: Kinmen, encostada na China.
   'TWN-3415': [119.35, 24.4],
   // Nova Zelândia: Kermadec, Chatham, Antípodas, Campbell e Auckland.
-  'NZL-5471': [177.3, -35],
+  'NZL-5471': [177.3, -36.1],
   'NZL-5470': [177.3, -43.3],
   'NZL-5477': [175.6, -46.3],
   'NZL-5478': [171.8, -48.4],
@@ -241,7 +241,7 @@ const ESCALA_DAS_ILHAS: Record<string, number> = { 'PRT-735': 0.5, 'PRT-736': 0.
 function enquadrarComQuadros(perto: Item[], longe: Item[], contorno: Item[]): Enquadrado {
   const colecao: FeatureCollection = { type: 'FeatureCollection', features: [...perto, ...contorno] }
   const centro = geoCentroid({ type: 'MultiPoint', coordinates: perto.map((f) => geoCentroid(f)) })
-  const projecao = geoNaturalEarth1()
+  const projecao = projecaoDoPais(centro[1])
     .rotate([-centro[0], 0])
     .fitExtent(
       [
@@ -251,7 +251,8 @@ function enquadrarComQuadros(perto: Item[], longe: Item[], contorno: Item[]): En
       colecao,
     )
   const quadros: Quadro[] = longe.map((f) => {
-    const p = geoNaturalEarth1().rotate([-geoCentroid(f)[0], 0]).scale(projecao.scale() * (ESCALA_DAS_ILHAS[f.id] ?? 1)).translate([0, 0])
+    const [lon, lat] = geoCentroid(f)
+    const p = projecaoDoPais(lat).rotate([-lon, 0]).scale(projecao.scale() * (ESCALA_DAS_ILHAS[f.id] ?? 1)).translate([0, 0])
     // Arquipélago mais largo que o próprio país (Ilhas Exteriores): o quadro mostra só a ilha maior.
     const inteiro = geoPath(p).bounds(f)
     const [[a, b], [c, d]] = inteiro[1][0] - inteiro[0][0] > LARGURA ? geoPath(p).bounds(maiorParte(f)) : inteiro
