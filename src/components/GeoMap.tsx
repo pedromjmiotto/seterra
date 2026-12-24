@@ -1,4 +1,4 @@
-import { memo, useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
+import { memo, useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type ComponentProps } from 'react'
 import { geoDistance, geoPath } from 'd3-geo'
 import { pointer, select } from 'd3-selection'
 import { zoom, zoomIdentity, zoomTransform, type ZoomBehavior } from 'd3-zoom'
@@ -62,7 +62,19 @@ interface GeoMapProps {
 }
 
 // Só redesenha quando os dados ou o estado das regiões mudam; o cronômetro do jogo não força nova geometria.
-export const GeoMap = memo(GeoMapBase)
+// Desenhar o mapa leva mais de 1 s em celular lento, com a tela anterior parada: o toque parecia não ter valido.
+// Em tela cheia, a tela nova aparece primeiro (o lugar do mapa já com o tamanho certo) e o mapa entra em seguida.
+export const GeoMap = memo(function GeoMap(props: ComponentProps<typeof GeoMapBase>) {
+  const [pintou, setPintou] = useState(!props.telaCheia)
+  useEffect(() => {
+    if (pintou) return
+    // O quadro sozinho roda antes da pintura; o timer dentro dele, depois.
+    let timer = 0
+    const quadro = requestAnimationFrame(() => { timer = window.setTimeout(() => setPintou(true)) })
+    return () => { cancelAnimationFrame(quadro); clearTimeout(timer) }
+  }, [pintou])
+  return pintou ? <GeoMapBase {...props} /> : <div className="geomap tela-cheia" />
+})
 
 // Listas padrão fixas: um [] novo a cada render refaria toda a geometria do mapa a cada tique do cronômetro.
 const SEM_PONTOS: Ponto[] = []

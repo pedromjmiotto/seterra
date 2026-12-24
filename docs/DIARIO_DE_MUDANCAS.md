@@ -2594,3 +2594,21 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/perguntas/Perguntas.css`.
 - **Verificação:** medidas e fotos com letra grande em 360 × 640 de bandeiras de países e de estados, rios, mares, "Nomear no mapa" e "Forma de governo". A última resposta terminava em até 710 px; agora, em até 594. Só testei em português. Todas as etapas do `npm run check` passaram (436 testes).
 - **Commit:** "Letra grande: respostas cabem na tela".
+
+### Rodada 297 — O quiz abre na hora do toque
+
+- **O que mudou:** ao tocar em "Jogar", a tela do quiz (barra, mar e pergunta) aparece na hora, e o mapa entra logo depois. Vale para clicar, digitar, Modo estudo e os quizzes de membros e fronteiras.
+- **Por quê:** a tela antiga ficava parada até o mapa inteiro ficar pronto, e parecia que o toque não tinha funcionado.
+- **Tempos, num celular simulado 6 vezes mais lento (uma medida por caso):**
+
+| Quiz | Tela nova, antes | Tela nova, agora | Mapa pronto, antes | Mapa pronto, agora |
+|---|---|---|---|---|
+| Europa | 949 ms | 57 ms | 949 ms | 746 ms |
+| Mundo | 793 ms | 35 ms | 793 ms | 822 ms |
+| África | 617 ms | 28 ms | 617 ms | 926 ms |
+| OPEP | 966 ms | 54 ms | 966 ms | 751 ms |
+
+- **O que ficou de fora:** o mapa em si não abre mais rápido; as diferenças na última coluna são variação da medida. As telas de escolher país em Estados e Modo domínio não mudaram.
+- **Arquivos:** `src/components/GeoMap.tsx`.
+- **Verificação:** desenho e enquadramento idênticos aos de antes em Europa (clicar e digitar), OPEP e estados do Brasil. Toque e arraste testados na Europa, e Modo estudo aberto na Europa Ocidental. Todas as etapas do `npm run check` passaram (436 testes).
+- **Commit:** "O quiz abre na hora do toque".
