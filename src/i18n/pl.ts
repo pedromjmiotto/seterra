@@ -301,6 +301,7 @@ export const pl = {
   contrarrelogioVenceu: 'Wygrana: ukończone w czasie rekordu.',
   contrarrelogioPerdeu: 'Przegrana: czas rekordu minął.',
   novaVersao: 'Dostępna nowa wersja: dotknij, aby zaktualizować',
+  baixandoVersao: 'Pobieranie nowej wersji: nie zamykaj aplikacji',
   sobre: 'O aplikacji',
   exportar: 'Eksportuj postęp',
   importar: 'Importuj postęp',

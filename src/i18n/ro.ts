@@ -301,6 +301,7 @@ export const ro = {
   contrarrelogioVenceu: 'Câștigat: terminat în record.',
   contrarrelogioPerdeu: 'Pierdut: timpul recordului s-a scurs.',
   novaVersao: 'Versiune nouă disponibilă: atinge ca să actualizezi',
+  baixandoVersao: 'Se descarcă versiunea nouă: lasă aplicația deschisă',
   sobre: 'Despre',
   exportar: 'Exportă progresul',
   importar: 'Importă progresul',

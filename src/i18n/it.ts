@@ -301,6 +301,7 @@ export const it = {
   contrarrelogioVenceu: 'Vinto: finito entro il record.',
   contrarrelogioPerdeu: 'Perso: il tempo del record è scaduto.',
   novaVersao: 'Nuova versione disponibile: tocca per aggiornare',
+  baixandoVersao: 'Download della nuova versione: tieni aperta l’app',
   sobre: 'Info',
   exportar: 'Esporta i progressi',
   importar: 'Importa i progressi',

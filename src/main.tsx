@@ -50,18 +50,28 @@ createRoot(document.getElementById('root')!).render(
 
 // Nova versão: o service worker novo assume sozinho; a tela só troca quando a pessoa tocar.
 if (navigator.serviceWorker?.controller) {
-  navigator.serviceWorker.addEventListener(
-    'controllerchange',
-    () => {
-      const aviso = document.createElement('button')
-      aviso.type = 'button'
-      aviso.className = 'aviso-versao'
-      aviso.textContent = TEXTOS.novaVersao
-      aviso.onclick = () => location.reload()
-      document.body.append(aviso)
-    },
-    { once: true },
-  )
+  const aviso = document.createElement('button')
+  aviso.type = 'button'
+  aviso.className = 'aviso-versao'
+  aviso.onclick = () => location.reload()
+  const mostrar = (texto: string, baixando: boolean) => {
+    aviso.textContent = texto
+    aviso.disabled = baixando
+    document.body.append(aviso)
+  }
+  // O download leva de segundos a minutos: sem aviso, a pessoa fechava o app antes do fim.
+  void navigator.serviceWorker.getRegistration().then((r) => {
+    const baixando = () => {
+      const novo = r?.installing
+      if (!novo) return
+      mostrar(TEXTOS.baixandoVersao, true)
+      // Falhou (sem internet, por exemplo): o aviso sai, e o navegador tenta de novo depois.
+      novo.addEventListener('statechange', () => novo.state === 'redundant' && aviso.disabled && aviso.remove())
+    }
+    baixando()
+    r?.addEventListener('updatefound', baixando)
+  })
+  navigator.serviceWorker.addEventListener('controllerchange', () => mostrar(TEXTOS.novaVersao, false))
 }
 
 // O navegador só procura versão nova ao abrir o app; aqui procura também ao voltar para ele.

@@ -301,6 +301,7 @@ export const uz = {
   contrarrelogioVenceu: 'G‘alaba: rekord doirasida tugatdingiz.',
   contrarrelogioPerdeu: 'Mag‘lubiyat: rekord vaqti tugadi.',
   novaVersao: 'Yangi versiya bor: yangilash uchun bosing',
+  baixandoVersao: 'Yangi versiya yuklanmoqda: ilovani ochiq qoldiring',
   sobre: 'Ilova haqida',
   exportar: 'Taraqqiyotni eksport qilish',
   importar: 'Taraqqiyotni import qilish',

@@ -301,6 +301,7 @@ export const es: Textos = {
   contrarrelogioVenceu: "¡Ganaste: terminaste dentro de tu récord!",
   contrarrelogioPerdeu: "Perdiste: se acabó el tiempo de tu récord.",
   novaVersao: 'Nueva versión disponible: toca para actualizar',
+  baixandoVersao: 'Descargando la nueva versión: deja la app abierta',
   sobre: 'Acerca de',
   exportar: 'Exportar progreso',
   importar: 'Importar progreso',

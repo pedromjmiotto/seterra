@@ -301,6 +301,7 @@ export const id = {
   contrarrelogioVenceu: 'Menang: selesai dalam rekor.',
   contrarrelogioPerdeu: 'Kalah: waktu rekor sudah habis.',
   novaVersao: 'Versi baru tersedia: ketuk untuk memperbarui',
+  baixandoVersao: 'Mengunduh versi baru: biarkan aplikasi tetap terbuka',
   sobre: 'Tentang',
   exportar: 'Ekspor kemajuan',
   importar: 'Impor kemajuan',

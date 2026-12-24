@@ -301,6 +301,7 @@ export const sw = {
   contrarrelogioVenceu: 'Umeshinda: umemaliza ndani ya rekodi.',
   contrarrelogioPerdeu: 'Umeshindwa: muda wa rekodi umeisha.',
   novaVersao: 'Toleo jipya linapatikana: gusa ili kusasisha',
+  baixandoVersao: 'Toleo jipya linapakuliwa: acha programu ikiwa wazi',
   sobre: 'Kuhusu',
   exportar: 'Hamisha maendeleo',
   importar: 'Ingiza maendeleo',

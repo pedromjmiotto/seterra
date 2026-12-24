@@ -301,6 +301,7 @@ export const en: Textos = {
   contrarrelogioVenceu: "You won: finished within your record.",
   contrarrelogioPerdeu: "You lost: your record time ran out.",
   novaVersao: 'New version available: tap to update',
+  baixandoVersao: 'Downloading the new version: keep the app open',
   sobre: 'About',
   exportar: 'Export progress',
   importar: 'Import progress',

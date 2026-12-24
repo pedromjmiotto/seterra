@@ -301,6 +301,7 @@ export const cs = {
   contrarrelogioVenceu: 'Vyhráno: dokončeno v rámci rekordu.',
   contrarrelogioPerdeu: 'Prohráno: čas rekordu vypršel.',
   novaVersao: 'Je k dispozici nová verze: klepněte pro aktualizaci',
+  baixandoVersao: 'Stahuje se nová verze: nechte aplikaci otevřenou',
   sobre: 'O aplikaci',
   exportar: 'Exportovat pokrok',
   importar: 'Importovat pokrok',

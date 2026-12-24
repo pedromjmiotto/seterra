@@ -301,6 +301,7 @@ export const yo = {
   contrarrelogioVenceu: 'O borí: o parí nínú àkọsílẹ̀.',
   contrarrelogioPerdeu: 'O pàdánù: àkókò àkọsílẹ̀ ti tán.',
   novaVersao: 'Ẹ̀dà tuntun wà: tẹ̀ láti ṣe imudojuiwọn',
+  baixandoVersao: 'Ẹ̀dà tuntun ń wọlé: jẹ́ kí áàpù náà wà ní ṣíṣí',
   sobre: 'Nípa',
   exportar: 'Gbé ìtẹ̀síwájú jáde',
   importar: 'Gbé ìtẹ̀síwájú wọlé',

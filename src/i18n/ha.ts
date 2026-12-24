@@ -301,6 +301,7 @@ export const ha = {
   contrarrelogioVenceu: 'Ka ci nasara: an kammala cikin rikodin.',
   contrarrelogioPerdeu: 'Ka yi asara: lokacin rikodin ya ƙare.',
   novaVersao: 'Sabon sigar yana samuwa: taɓa don sabuntawa',
+  baixandoVersao: 'Ana sauke sabon sigar: bar manhajar a buɗe',
   sobre: 'Game da',
   exportar: 'Fitar da ci gaba',
   importar: 'Shigar da ci gaba',

@@ -301,6 +301,7 @@ export const hu = {
   contrarrelogioVenceu: 'Nyertél: a rekordon belül fejezted be.',
   contrarrelogioPerdeu: 'Vesztettél: lejárt a rekordidő.',
   novaVersao: 'Új verzió érhető el: érintsd meg a frissítéshez',
+  baixandoVersao: 'Az új verzió letöltése folyamatban: hagyd nyitva az alkalmazást',
   sobre: 'Névjegy',
   exportar: 'Haladás exportálása',
   importar: 'Haladás importálása',

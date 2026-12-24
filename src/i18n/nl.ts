@@ -313,6 +313,7 @@ export const nl = {
   contrarrelogioVenceu: 'Gewonnen: binnen het record afgerond.',
   contrarrelogioPerdeu: 'Verloren: de recordtijd is voorbij.',
   novaVersao: 'Nieuwe versie beschikbaar: tik om bij te werken',
+  baixandoVersao: 'Nieuwe versie wordt gedownload: houd de app open',
   sobre: 'Over',
   exportar: 'Voortgang exporteren',
   importar: 'Voortgang importeren',

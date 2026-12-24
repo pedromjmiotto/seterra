@@ -560,6 +560,18 @@ button:hover {
   font-weight: 700;
 }
 
+/* Baixando: só informa. Não bloqueia toques e, na partida, não cobre a pergunta. */
+.aviso-versao:disabled {
+  opacity: 1;
+  color: var(--cor-texto);
+  background: var(--cor-botao);
+  pointer-events: none;
+}
+
+body:has(.jogo-tela) .aviso-versao:disabled {
+  display: none;
+}
+
 /* Cópia do progresso: o seletor de arquivo fica dentro de um rótulo com cara de botão. */
 .botao-arquivo {
   display: flex;

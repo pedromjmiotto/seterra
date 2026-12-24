@@ -2400,3 +2400,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/game/JogoTela.css`, `src/extras/entrega.test.ts` (o teste das moedas falhava de vez em quando, porque Portugal nem sempre era sorteado; o jogo estava certo).
 - **Verificação:** fotos do Japão, Espanha, Europa e América Central em 360 px, do Japão e da Europa em 320 px, com o teclado aberto e depois de desistir. Todas as etapas do `npm run check` passaram, e o teste corrigido passou 10 vezes seguidas.
 - **Commit:** "Modo digitar: botões de zoom não cobrem o leste do quiz".
+
+### Rodada 276 — O app avisa quando está baixando uma versão nova
+
+- **O que mudou:** enquanto a atualização baixa, aparece embaixo da tela "Baixando a versão nova: deixe o app aberto". Quando termina, o mesmo aviso vira o botão "Nova versão disponível: toque para atualizar". Durante uma partida, o aviso de download fica escondido, para não cobrir a pergunta. Se o download falhar, ele some.
+- **Por quê:** nada na tela mostrava o download, e era fácil fechar o app antes do fim.
+- **O que ficou de fora:** o aviso não mostra a porcentagem. Ele só aparece a partir da atualização seguinte à que trouxer esta mudança. A frase nos 18 idiomas além do português foi traduzida pelo modelo e precisa de revisão.
+- **Arquivos:** `src/main.tsx`, `src/index.css` e os 19 arquivos de `src/i18n/`.
+- **Verificação:** atualização simulada no Chrome: o aviso apareceu, sumiu dentro da partida e virou botão no fim. A falha no download não foi simulada. Todas as etapas do `npm run check` passaram.
+- **Commit:** "Aviso na tela enquanto a versão nova baixa".

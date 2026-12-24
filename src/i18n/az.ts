@@ -301,6 +301,7 @@ export const az = {
   contrarrelogioVenceu: 'Qalib: rekord daxilində bitirdiniz.',
   contrarrelogioPerdeu: 'Məğlub: rekord vaxtı bitdi.',
   novaVersao: 'Yeni versiya var: yeniləmək üçün toxunun',
+  baixandoVersao: 'Yeni versiya yüklənir: tətbiqi açıq saxlayın',
   sobre: 'Haqqında',
   exportar: 'İrəliləyişi ixrac et',
   importar: 'İrəliləyişi idxal et',

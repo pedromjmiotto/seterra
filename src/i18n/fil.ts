@@ -301,6 +301,7 @@ export const fil = {
   contrarrelogioVenceu: 'Nanalo: natapos sa loob ng rekord.',
   contrarrelogioPerdeu: 'Natalo: naubos ang oras ng rekord.',
   novaVersao: 'May bagong bersyon: i-tap para i-update',
+  baixandoVersao: 'Dina-download ang bagong bersyon: hayaang bukas ang app',
   sobre: 'Tungkol',
   exportar: 'I-export ang progreso',
   importar: 'I-import ang progreso',

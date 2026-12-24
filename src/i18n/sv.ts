@@ -301,6 +301,7 @@ export const sv = {
   contrarrelogioVenceu: 'Vunnet: klarat inom rekordet.',
   contrarrelogioPerdeu: 'Förlorat: rekordtiden är slut.',
   novaVersao: 'Ny version finns: tryck för att uppdatera',
+  baixandoVersao: 'Ny version laddas ner: håll appen öppen',
   sobre: 'Om',
   exportar: 'Exportera framsteg',
   importar: 'Importera framsteg',
