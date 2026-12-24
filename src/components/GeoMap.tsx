@@ -222,16 +222,18 @@ function calcularMapa(features: Item[], enquadramento: Enquadramento, centro: [n
       const semVizinho = () => !todosItens.some((g) => g !== f && cruzam(caixaEmGraus(f), caixaEmGraus(g)) && partes(g).some((q) => partes(f).some((p) => cruzam(p, q))))
       const ilhota = (fator: number) => enquadramento !== 'eua' && ilhasMinusculas(partes(f), escala / fator) && ((!miudo && enquadramento !== 'pais') || semVizinho())
       if (lupa && miudo && (isolada() || ENCRAVADOS.has(f.id))) {
-        const fator = Math.min(LUPA_MAXIMA, (TAMANHO_AMPLIADO * escala) / tamanho)
+        const cheio = (TAMANHO_AMPLIADO * escala) / tamanho
+        const fator = Math.min(LUPA_MAXIMA, cheio)
         const cx = (a0 + a1) / 2
         const cy = (b0 + b1) / 2
-        const tf = `translate(${cx} ${cy}) scale(${fator.toFixed(3)}) translate(${-cx} ${-cy})`
+        // O aumento diminui conforme a pessoa aproxima (--lupa): fixo, a Jamaica cobria o Haiti. O Vaticano, que nem com o máximo fica visível, continua no máximo.
+        const tf = { transform: `translate(${cx}px, ${cy}px) scale(max(1, min(${fator.toFixed(3)}, ${cheio.toFixed(3)} * var(--lupa, 1)))) translate(${-cx}px, ${-cy}px)` }
         const d = caminhoDe(f) ?? ''
         return { id: f.id, d, dLeve: d, tf, miudo, ampliado: true, ilhota: ilhota(fator) }
       }
       // assign, e não espalhar: espalhar calcularia os dois contornos já.
       return Object.assign(caminhosDe(f, caminhoDe), { id: f.id, tf: undefined, miudo, ampliado: false, ilhota: ilhota(1) })
-    }),
+    }).sort((a, b) => Number(a.ampliado) - Number(b.ampliado)),
     alvos,
     faixaV,
     foco,
@@ -358,7 +360,9 @@ const travarVertical = useRef(false)
   const projecaoRef = useRef(projecao)
   // Mapa com contornos leves já abre neles: os detalhados só são calculados se a pessoa aproximar.
   const temLeve = abreLeve(features, enquadramento)
-  const [leve, setLeve] = useState(temLeve)
+  // Cópias do mundo com contorno detalhado, um bit por cópia: só as que aparecem (as quatro de uma vez paravam a tela ao aproximar).
+  const [detalhe, setDetalhe] = useState(temLeve ? 0 : -1)
+  const detalheRef = useRef(detalhe)
   const enquadrarRef = useRef<((medidaNova?: { virou: boolean }) => void) | undefined>(undefined)
   const leveRef = useRef(temLeve)
   const temLeveRef = useRef(temLeve)
@@ -450,10 +454,8 @@ const travarVertical = useRef(false)
       const kTela = k * Math.min(1, no.clientWidth / vbWRef.current || 1)
       const deveLeve = temLeveRef.current && (kTela < 3 || (kTela < 3.5 && leveRef.current))
       // Trocar o contorno de todos os países custa caro: espera o dedo sair da tela.
-      if (!emGesto && deveLeve !== leveRef.current) {
-        leveRef.current = deveLeve
-        setLeve(deveLeve || !detalhadosRef.current)
-      }
+      const trocar = !emGesto
+      if (trocar) leveRef.current = deveLeve
       // Mede a tela antes de mexer no desenho: medir depois faz o navegador recalcular o estilo de todos os países.
       const tela = no.getBoundingClientRect()
       const vb = no.viewBox.baseVal
@@ -462,6 +464,7 @@ const travarVertical = useRef(false)
       const x = ajustarVolta(t.x, periodoRef.current, k)
       gRef.current?.setAttribute('transform', `translate(${x} ${t.y}) scale(${k})`)
       gRef.current?.style.setProperty('--k', String(k))
+      no.style.setProperty('--lupa', String(Math.sqrt(inicialRef.current.k / k)))
       // Unidades do desenho que valem 1 px da tela: pontos e nomes têm o mesmo tamanho em qualquer aparelho.
       if (escala > 0) gRef.current?.style.setProperty('--px', String(1 / (escala * k)))
       // Cópia do mundo só é desenhada se cai na tela: fora dela, some do DOM de desenho.
@@ -470,10 +473,17 @@ const travarVertical = useRef(false)
       const esq = (-x - folga) / k
       const dir = (vbWRef.current + folga - x) / k
       const P = periodoRef.current
+      let visiveis = 0
       COPIAS.forEach((j, i) => {
+        const visivel = P === 0 || (b + j * P >= esq && a + j * P <= dir)
+        if (visivel) visiveis |= 1 << i
         const el = copiasRef.current[i]
-        if (el) el.style.display = P === 0 || (b + j * P >= esq && a + j * P <= dir) ? '' : 'none'
+        if (el) el.style.display = visivel ? '' : 'none'
       })
+      if (trocar) {
+        detalheRef.current = deveLeve ? 0 : temLeveRef.current ? detalheRef.current | visiveis : -1
+        setDetalhe(detalhadosRef.current ? detalheRef.current : 0)
+      }
       agendarRotulos()
       // Escala de distância: quantos km cabem em até 120 px no meio da tela, arredondado para 1, 2 ou 5 (a barra fica com 48 px ou mais, e "2000 km" cabe).
       const barra = escalaRef.current
@@ -682,7 +692,7 @@ const travarVertical = useRef(false)
       if (fila.length) id = window.requestIdleCallback(adiantar)
       else {
         detalhadosRef.current = true
-        setLeve(leveRef.current)
+        setDetalhe(detalheRef.current)
       }
     })
     return () => {
@@ -828,7 +838,7 @@ const travarVertical = useRef(false)
               <path key={`k-${i}`} d={c.d} />
             ))}
             {regioes.filter((r) => !quadros.some((q) => q.id === r.id)).map((r) => (
-              <path key={`r-${r.id}`} d={r.d} transform={r.tf} />
+              <path key={`r-${r.id}`} d={r.d} style={r.tf} />
             ))}
             {contornoPath.map((c) => (
               <path key={`c-${c.id}`} d={c.d} />
@@ -841,13 +851,13 @@ const travarVertical = useRef(false)
             <g key={j} ref={(el) => { copiasRef.current[i] = el }} transform={`translate(${j * periodo} 0)`}>
               {/* Por baixo das regiões, que ficam transparentes. */}
               {relevo && <image {...relevo} preserveAspectRatio="none" clipPath={`url(#${recorte})`} className="relevo" />}
-              {fundo.length > 0 && <path d={leve ? contextoPath.dLeve : contextoPath.d} className="contexto" />}
+              {fundo.length > 0 && <path d={detalhe & (1 << i) ? contextoPath.d : contextoPath.dLeve} className="contexto" />}
               {quadros.map((q) => (
                 <rect key={q.id} x={q.caixa[0]} y={q.caixa[1]} width={q.caixa[2]} height={q.caixa[3]} className="quadro" onClick={regioes.some((r) => r.id === q.id) ? () => clicar(q.id) : undefined} />
               ))}
-              {regioes.map((r) => r.ilhota && <path key={`f-${r.id}`} d={leve ? r.dLeve : r.d} transform={r.tf} className="ilhota-borda" />)}
+              {regioes.map((r) => r.ilhota && <path key={`f-${r.id}`} d={detalhe & (1 << i) ? r.d : r.dLeve} style={r.tf} className="ilhota-borda" />)}
               {regioes.map((r, n) => (
-                <path key={r.id} {...teclado(r.id, n, j === 0)} data-id={r.id} d={leve ? r.dLeve : r.d} transform={r.tf} style={cores?.[r.id] ? { fill: cores[r.id], stroke: r.ilhota ? cores[r.id] : undefined } : undefined} className={`regiao ${r.ilhota ? 'ilhota' : r.miudo ? 'miudo' : ''} ${quadros.some((q) => q.id === r.id) ? 'sem-relevo' : ''} ${tons[r.id] ? `tom-${tons[r.id]}` : ''} ${classe(r.id)}`} onClick={() => clicar(r.id)} />
+                <path key={r.id} {...teclado(r.id, n, j === 0)} data-id={r.id} d={detalhe & (1 << i) ? r.d : r.dLeve} style={cores?.[r.id] ? { ...r.tf, fill: cores[r.id], stroke: r.ilhota ? cores[r.id] : undefined } : r.tf} className={`regiao ${r.ilhota ? 'ilhota' : r.miudo ? 'miudo' : ''} ${quadros.some((q) => q.id === r.id) ? 'sem-relevo' : ''} ${tons[r.id] ? `tom-${tons[r.id]}` : ''} ${classe(r.id)}`} onClick={() => clicar(r.id)} />
               ))}
               {contornoPath.map((c) => (
                 <path key={`c-${c.id}`} d={c.d} className="contorno" />

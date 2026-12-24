@@ -3034,3 +3034,14 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/perguntas/Contorno.tsx`, `src/perguntas/contorno.test.tsx` (novo), `scripts/dados/build-rios.mjs`, `scripts/dados/build-lugares.mjs`, `src/data/rios.json`, `src/data/fisica.json`.
 - **Verificação:** foto de 24 contornos. Os dados foram gerados de novo sem internet, e só esses dois itens mudaram. Todas as etapas do `npm run check` passaram (449 testes, um novo para o contorno). Nada foi testado num celular de verdade.
 - **Commit:** "Contorno da França sem a Guiana; lugares incompletos fora das perguntas".
+
+### Rodada 339 — Zoom forte no mapa-múndi mais leve; San Marino aparece inteiro; Jamaica do tamanho certo
+
+- **Zoom no mapa-múndi:** o mundo é desenhado quatro vezes lado a lado, para poder girar. Ao aproximar muito, as quatro cópias recebiam o contorno detalhado. Agora só recebem as que aparecem na tela.
+- **Medida (celular simulado, 6 vezes mais lento):** a parada ao soltar o dedo caiu de 154–186 ms para 56–89 ms, e o desenho guardado ficou 59% menor (de 7,1 para 2,9 milhões de letras).
+- **San Marino e Vaticano:** a Itália era desenhada por cima deles, e de San Marino só se via um triângulo na costa. A ordem certa tinha se perdido numa reforma antiga. Agora ficam por cima, e um teste novo guarda isso.
+- **Jamaica e outras ilhas aumentadas pela lupa:** o aumento continuava igual com o mapa aproximado, e a Jamaica cobria parte do Haiti. Agora ele diminui conforme a pessoa aproxima. O Vaticano, que é minúsculo, continua com o aumento máximo.
+- **O que foi conferido e já estava bom:** as 22 regiões do Modo estudo e 13 telas em tablet (768 de largura) e em celular estreito (320): nada cortado, nenhum botão pequeno demais.
+- **Arquivos:** `src/components/GeoMap.tsx`, `src/components/lupaOrdem.test.tsx` (novo).
+- **Verificação:** fotos com zoom de San Marino, Vaticano, Malta e Jamaica. O toque no centro de San Marino e do Vaticano acerta neles. Todas as etapas do `npm run check` passaram (450 testes). O mapa realista com a lupa não foi fotografado, e nada foi testado num celular de verdade.
+- **Commit:** "Zoom do mundo mais leve; San Marino por cima da Itália; lupa diminui ao aproximar".

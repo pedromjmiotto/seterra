@@ -762,3 +762,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Rodada 336: nos quizzes de rios, lagos, mares e outros, a pergunta aparece antes do mapa (na simulação, mediana de 223 para 69 ms). O enquadramento das 19 regiões foi conferido no modo clicar.
 - Rodada 337: em "Nomear no mapa", 15 países (França, Holanda, Portugal…) deixaram de sair pequenos; no fim dos quizzes com mapa, cada erro mostra onde fica o lugar; Rios abre mais rápido.
 - Rodada 338: contornos da França e da Noruega sem os territórios distantes, atóis mais visíveis; Rio São Lourenço e Mar de Scotia saíram das perguntas (desenho incompleto na fonte).
+- Rodada 339: contorno detalhado só nas cópias do mundo que aparecem (parada ao soltar o zoom de ~170 para ~70 ms); San Marino e Vaticano por cima da Itália; o aumento da lupa diminui ao aproximar.
