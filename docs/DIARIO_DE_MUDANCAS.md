@@ -2688,3 +2688,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/game/JogoTela.css`.
 - **Verificação:** quizzes jogados até o fim em 1280×720, 740×360, 768×1024 e 360×740, e também Suriname e Bélgica em 1280×720. O celular em pé ficou igual. Todas as etapas do `npm run check` passaram (438 testes).
 - **Commit:** "Fim de jogo: resultado ao lado do mapa em tela deitada".
+
+### Rodada 306 — Mapa maior nos quizzes de vizinhos e de membros
+
+- **O que mudou:** nos quizzes "Países com fronteira com…" e nos de membros (União Europeia, Mercosul, OPEP), o mapa vai até o fim da tela. No celular em pé, os botões de zoom foram para o alto.
+- **Por quê:** o mapa tinha altura fixa de 55% da tela e sobrava espaço vazio. Os botões cobriam países que a pessoa precisa tocar, como Turquia, Filipinas e Indonésia.
+- **O outro lado:** a nota de território em disputa, que aparece embaixo do mapa, agora começa no fim da tela; é preciso rolar para ler.
+- **Arquivos:** `src/perguntas/Perguntas.css`.
+- **Verificação:** medidas e fotos em 360×740, 360×640 e 1280×720 (China), e fotos de Brasil, Alemanha e Rússia em 360×740. Em 360×640 o mapa ficou do mesmo tamanho. Todas as etapas do `npm run check` passaram (438 testes).
+- **Commit:** "Quizzes de vizinhos: mapa até o fim da tela".

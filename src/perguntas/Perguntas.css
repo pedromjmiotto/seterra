@@ -164,7 +164,17 @@
 .membros-mapa .geomap,
 .membros-mapa .geomap-svg {
   width: 100%;
-  height: 55vh;
+  /* Até o fim da tela, descontados o cabeçalho e a pergunta. */
+  height: max(55vh, 100vh - 290px);
+}
+
+/* Celular em pé: botões de zoom deitados no alto, sobre o mar. Embaixo, cobriam países a tocar (Turquia, Filipinas). */
+@media (max-width: 600px) and (orientation: portrait) {
+  .membros-mapa .geomap-zoom {
+    top: 8px;
+    bottom: auto;
+    flex-direction: row;
+  }
 }
 
 /* Fim da rodada: o que a pessoa errou, com a resposta certa. */
@@ -195,5 +205,10 @@
 
   .perg > .membros-mapa {
     width: clamp(640px, (100vh - 330px) * 2, 100%);
+  }
+
+  .membros-mapa .geomap,
+  .membros-mapa .geomap-svg {
+    height: max(55vh, 100vh - 235px);
   }
 }

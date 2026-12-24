@@ -729,3 +729,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Rodada 303: Antígua e Barbuda abre grande no quiz de regiões, com Barbuda e Redonda em quadros (posição para revisar). Teste de nomes de lugares não depende mais de sorte.
 - Rodada 304: no modo digitar, erro e acerto não fazem mais o painel subir sobre o mapa; o aviso de erro some ao voltar a digitar.
 - Rodada 305: no computador, o resultado do quiz de clicar fica ao lado do mapa, sem cobrir os países.
+- Rodada 306: nos quizzes de vizinhos e de membros, o mapa usa a tela até o fim e os botões de zoom não cobrem mais países no celular.
