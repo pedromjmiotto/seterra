@@ -84,6 +84,8 @@ const COPIAS = [-1, 0, 1, 2]
 const FOLGA_ARRASTE = 0.5
 // Distância, em unidades do desenho, em que o dedo ainda acerta uma ilhota.
 const RAIO_TOQUE = 12
+// Cidades: o ponto tem 5 px de raio, menos que a ponta do dedo. Folga maior atrapalharia o toque duplo que aproxima.
+const RAIO_TOQUE_CIDADE = 16
 // Continente abre aproximado; a pessoa afasta até a área inteira do quiz, e arrasta para ver os extremos.
 const ZOOM_INICIAL_CONTINENTE = 1.5
 // Ilhas menores que isto (em pixels do mapa) ganham um círculo de toque transparente, para o dedo acertar.
@@ -688,14 +690,32 @@ const travarVertical = useRef(false)
   }
 
   // Conta, e não um círculo invisível por ilhota: eram 1.497 no mundo, e pesavam em cada quadro do arraste.
-  function tocarIlhota(e: React.MouseEvent<SVGSVGElement>) {
-    if (!gRef.current || (e.target as Element).classList.contains('ponto')) return
+  function tocarPerto(e: React.MouseEvent<SVGSVGElement>) {
+    if (!gRef.current) return
+    // Quiz de cidades: vale a mais perto do dedo, mesmo tocando ao lado dela ou onde duas se cobrem.
+    if (features.length === 0) {
+      const px = parseFloat(gRef.current.style.getPropertyValue('--px')) || 1
+      const cidade = alvoPerto(pontosXY, pointer(e, gRef.current), RAIO_TOQUE_CIDADE * px, 0)
+      const circulo = [...gRef.current.querySelectorAll<SVGCircleElement>('circle.ponto')].find((c) => c.dataset.id === cidade)
+      if (!circulo) return
+      e.stopPropagation()
+      marcarPonto(e)
+      tocarPonto(circulo)
+      return
+    }
+    if ((e.target as Element).classList.contains('ponto')) return
     const raio = (RAIO_TOQUE * (parseFloat(getComputedStyle(gRef.current).getPropertyValue('--marcador')) || 1)) / zoomTransform(e.currentTarget).k
     const id = alvoPerto(alvos, pointer(e, gRef.current), raio, periodo)
     if (id === undefined) return
     e.stopPropagation()
     marcarPonto(e)
     clicar(id)
+  }
+
+  function tocarPonto(circulo: SVGCircleElement) {
+    const id = circulo.dataset.id!
+    if (estados[id] === 'correto' || estados[id] === 'parcial') setTocado(id)
+    clicar(id, pontosSob(circulo))
   }
 
   // Setas do teclado arrastam o mapa (foco no mapa; Tab entra nele).
@@ -763,7 +783,7 @@ const travarVertical = useRef(false)
       style={telaCheia ? undefined : { maxWidth: `min(100%, ${((vbW / vbH) * 72).toFixed(1)}vh)` }}
     >
       <div className="geomap-quadro">
-      <svg ref={svgRef} className="geomap-svg" viewBox={`0 0 ${vbW} ${vbH}`} role="img" aria-label={TEXTOS.mapaInterativo} tabIndex={0} onKeyDown={teclaSetas} onClickCapture={tocarIlhota} onClick={marcarPonto}>
+      <svg ref={svgRef} className="geomap-svg" viewBox={`0 0 ${vbW} ${vbH}`} role="img" aria-label={TEXTOS.mapaInterativo} tabIndex={0} onKeyDown={teclaSetas} onClickCapture={tocarPerto} onClick={marcarPonto}>
         {/* O mar é maior que o desenho, para cobrir a tela durante o gesto. Quem corta o que passa do quadro é a caixa .geomap-quadro. */}
         <rect x={-vbW * 20} y={-vbH * 20} width={vbW * 41} height={vbH * 41} className="mar-mapa" />
         {relevo && (
@@ -805,10 +825,7 @@ const travarVertical = useRef(false)
             .map((p, n) => [p, n] as const)
             .sort(([a], [b]) => Number(estados[a.id] === 'piscar') - Number(estados[b.id] === 'piscar'))
             .map(([p, n]) => (
-            <circle key={`p-${p.id}`} data-id={p.id} {...teclado(p.id, regioes.length + n, true)} cx={p.cx} cy={p.cy} className={`regiao ponto ${classe(p.id)}`} onClick={(e) => {
-              if (estados[p.id] === 'correto' || estados[p.id] === 'parcial') setTocado(p.id)
-              clicar(p.id, pontosSob(e.currentTarget))
-            }} />
+            <circle key={`p-${p.id}`} data-id={p.id} {...teclado(p.id, regioes.length + n, true)} cx={p.cx} cy={p.cy} className={`regiao ponto ${classe(p.id)}`} onClick={(e) => tocarPonto(e.currentTarget)} />
           ))}
           {/* Nome só depois do acerto (cidades) e no alvo revelado. Nunca no hover, para não entregar a resposta. */}
           {pontosXY

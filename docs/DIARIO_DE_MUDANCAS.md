@@ -2736,3 +2736,13 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/rotulos.ts`, `src/components/GeoMap.tsx`; versão em `package.json`, `package-lock.json`, `README.md` e `android/app/build.gradle` (código 137).
 - **Verificação:** o mesmo toque medido na versão antiga e na nova, em 360×740. Todas as etapas do `npm run check` passaram (438 testes). APK e exe gerados depois do commit.
 - **Commit:** "Versão 0.108.0: nome do erro sempre dentro da tela".
+
+### Rodada 311 — O toque marca a cidade mais perto do dedo
+
+- **O que mudou:** nos quizzes de clicar em cidades, o jogo marca a cidade mais perto do toque, mesmo quando os pontos se cobrem.
+- **Por quê:** com cidades coladas, valia o ponto desenhado por cima. Tocar em Detroit marcava Dearborn e contava erro.
+- **Medido:** 34 toques simulados em cidades coladas de Michigan, Minnesota e Kansas. Antes, 17 marcaram a cidade mais perto; agora, 30. Nos outros 4, dois marcaram outra cidade perto de Warren (Michigan) e dois não mostraram erro.
+- **Medido junto:** os 13 estados dos EUA que faltavam e as 13 províncias e territórios do Canadá abrem sem cidade escondida atrás de botões ou fora da tela.
+- **Arquivos:** `src/components/GeoMap.tsx`.
+- **Verificação:** os mesmos toques na versão antiga e na nova, em 360×740. Todas as etapas do `npm run check` passaram (438 testes). Não testado em celular de verdade.
+- **Commit:** "Cidades: o toque marca a mais perto do dedo".
