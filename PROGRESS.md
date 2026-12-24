@@ -745,3 +745,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Rodada 319: o mapa do quiz é calculado durante a escolha do modo; na simulação, Europa e mundo abrem de 2 a 4 vezes mais rápido.
 - Rodada 320 (versão 0.109.1): o mapa de estados é calculado já na tela do país; na simulação, Brasil e Canadá abrem de 3 a 5 vezes mais rápido.
 - Rodada 321: com texto grande em celular baixo, o botão "Próxima" dos quizzes com mapinha não sai mais cortado.
+- Rodada 322: os quizzes de capitais de estados e de cidades também abrem com o mapa pronto; na simulação, de 3 a 6 vezes mais rápido.

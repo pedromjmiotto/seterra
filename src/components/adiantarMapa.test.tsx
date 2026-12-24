@@ -23,4 +23,10 @@ test('o mapa adiantado na escolha do modo é o mesmo que o quiz usa', async () =
   // O quiz monta listas novas com os mesmos países e a sua própria lista vazia de pontos.
   renderToString(<GeoMap features={[a]} enquadramento="continente" contexto={[b]} pontos={[]} />)
   expect(enquadrarMapa).toHaveBeenCalledTimes(1)
+  // Quiz de capitais: mesmas formas, outros nomes.
+  renderToString(<GeoMap features={[{ ...a, properties: { name: 'Capital de A' } }]} enquadramento="continente" contexto={[b]} />)
+  expect(enquadrarMapa).toHaveBeenCalledTimes(1)
+  // Outra forma com o mesmo id: calcula de novo.
+  renderToString(<GeoMap features={[quadrado('A', 0)]} enquadramento="continente" contexto={[b]} />)
+  expect(enquadrarMapa).toHaveBeenCalledTimes(2)
 })

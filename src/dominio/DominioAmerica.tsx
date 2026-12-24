@@ -189,6 +189,21 @@ function vizinhosDe(paises: Item[], pais: string): Item[] {
 // Em volta do quiz de estados: os vizinhos e, no quiz de um grupo, os outros estados do país.
 const contextoDe = (paises: Item[], pais: string, itens: Item[]) => [...vizinhosDe(paises, pais), ...POR_PAIS.get(pais)!.filter((e) => !itens.some((i) => i.id === e.estado.id)).map((e) => e.item)]
 
+// Quiz de cidades: as N mais populosas do estado; o contorno dele enquadra o mapa e os outros estados do país aparecem em volta.
+function mapaDasCidades(paises: Item[], pais: string, id: string, pedido: number) {
+  const { estado, item } = POR_ID.get(id)!
+  const cidades = estado.cidades.slice(0, pedido)
+  // Cidades de outro alfabeto têm o nome no idioma escolhido, quando a fonte traz; o id continua o do dado.
+  const nomeCidade = (c: CidadeAm) => (NOMES_CIDADES as Record<string, Partial<Record<typeof IDIOMA, string>>>)[`${c.u ?? id}:${c.nome}`]?.[IDIOMA] ?? c.nome
+  const pontos: Ponto[] = cidades.map((c) => ({ id: c.nome, nome: nomeCidade(c), lon: c.lon, lat: c.lat }))
+  const juntas = id === idPequenas(pais) ? PEQUENAS.get(pais)! : []
+  const contorno = juntas.length ? juntas.map((j) => POR_ID.get(j)!.item) : [item]
+  const centro = pais === 'US' ? undefined : geoCentroid({ type: 'FeatureCollection', features: contorno })
+  // O Havaí aparece sozinho no quadro dele.
+  const contexto = id === '15' ? [] : [...vizinhosDe(paises, pais), ...POR_PAIS.get(pais)!.filter((e) => e.estado.id !== id && e.estado.id !== '15' && !juntas.includes(e.estado.id)).map((e) => e.item)]
+  return { cidades, mapa: { features: [], ...mapaDe(pais), centro, pontos, contorno, contexto } }
+}
+
 export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: DominioAmericaProps) {
   const soCidades = alcance === 'cidades'
   // Kiribati, Mônaco e Saara Ocidental têm uma região só: no modo Estados a tela deles abria sem nenhum quiz.
@@ -225,6 +240,13 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
     const features = POR_PAIS.get(naTelaDe)!.map((e) => comNome(e.item)).filter((i) => !ids || ids.includes(i.id))
     return adiantarMapa({ features, contexto: contextoDe(paises, naTelaDe, features), ...mapaDe(naTelaDe) })
   }, [naTelaDe, grupoAberto, paises])
+
+  // Na escolha do modo, o das cidades também.
+  const cidadesDe = tela.t === 'modo' && POR_PAIS.has(tela.pais) ? tela.id : undefined
+  const pedidoAberto = tela.t === 'modo' ? tela.pedido : 0
+  useEffect(() => {
+    if (cidadesDe && paisAberto) return adiantarMapa(mapaDasCidades(paises, paisAberto, cidadesDe, pedidoAberto).mapa)
+  }, [cidadesDe, paisAberto, pedidoAberto, paises])
 
   const paisesOrdenados = [...daRegiao].sort((a, b) => nomePais(a).localeCompare(nomePais(b), IDIOMA))
   // Credita o OpenStreetMap só onde há cidade dele.
@@ -485,18 +507,9 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
     )
   }
 
-  // Jogo: as cidades são as N mais populosas do estado; o contorno dele enquadra o mapa e os outros estados do país aparecem em volta.
   const { pais, id, pedido, modo } = tela
-  const { estado, item } = POR_ID.get(id)!
-  const cidades = estado.cidades.slice(0, pedido)
-  // Cidades de outro alfabeto têm o nome no idioma escolhido, quando a fonte traz; o id continua o do dado.
-  const nomeCidade = (c: CidadeAm) => (NOMES_CIDADES as Record<string, Partial<Record<typeof IDIOMA, string>>>)[`${c.u ?? id}:${c.nome}`]?.[IDIOMA] ?? c.nome
-  const pontos: Ponto[] = cidades.map((c) => ({ id: c.nome, nome: nomeCidade(c), lon: c.lon, lat: c.lat }))
-  const juntas = id === idPequenas(pais) ? PEQUENAS.get(pais)! : []
-  const contorno = juntas.length ? juntas.map((j) => POR_ID.get(j)!.item) : [item]
-  const centro = eua ? undefined : geoCentroid({ type: 'FeatureCollection', features: contorno })
-  // O Havaí aparece sozinho no quadro dele.
-  const vizinhos = id === '15' ? [] : [...deFora, ...doPais.filter((e) => e.estado.id !== id && e.estado.id !== '15' && !juntas.includes(e.estado.id)).map((e) => e.item)]
+  const { estado } = POR_ID.get(id)!
+  const { cidades, mapa: doJogo } = mapaDasCidades(paises, pais, id, pedido)
   const titulo = `${nomeDe(id)} · ${rotuloNivel(estado.cidades, cidades.length)}`
   // Nas regiões juntadas, a revisão pergunta pelo estado de origem, e o nome repetido perde o "(estado)", que daria a resposta.
   const aoCidade = (nome: string, acertou: boolean) => {
@@ -516,19 +529,14 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
       </button>
         <MiniMapa paises={paises} pais={pais} />
       {modo === 'clicar' ? (
-        <ClickGame key={`c-${id}-${pedido}`} tituloQuiz={titulo} pais={{ alpha2: pais, nome: nomePais(pais) }} features={[]} {...mapa} centro={centro} pontos={pontos} contorno={contorno} contexto={vizinhos} aoItem={aoCidade} onFim={aoFim} />
+        <ClickGame key={`c-${id}-${pedido}`} tituloQuiz={titulo} pais={{ alpha2: pais, nome: nomePais(pais) }} {...doJogo} aoItem={aoCidade} onFim={aoFim} />
       ) : (
         <TypeGame
           key={`d-${id}-${pedido}`}
           tituloQuiz={titulo}
           pais={{ alpha2: pais, nome: nomePais(pais) }}
-          features={[]}
-          {...mapa}
-          centro={centro}
-          pontos={pontos}
-          contorno={contorno}
-          contexto={vizinhos}
-          aliases={aliasesCidades(pontos.map((p, i) => ({ ...p, outros: [cidades[i].nome, ...(cidades[i].a ? [cidades[i].a!] : [])] })))}
+          {...doJogo}
+          aliases={aliasesCidades(doJogo.pontos.map((p, i) => ({ ...p, outros: [cidades[i].nome, ...(cidades[i].a ? [cidades[i].a!] : [])] })))}
           aoItem={aoCidade}
           onFim={aoFim}
         />

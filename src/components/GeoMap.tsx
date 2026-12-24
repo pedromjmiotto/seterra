@@ -269,11 +269,13 @@ export function mesmaLista(lista: Item[]): Item[] {
 }
 
 // Os últimos mapas ficam prontos: voltar de um quiz para a lista de países não calcula tudo outra vez.
+// O desenho não usa o nome das regiões: o quiz de capitais aproveita o mapa do quiz de estados.
+type Peca = Partial<Item & Ponto> | number
+const mesmaPeca = (a: Peca, b: Peca) => a === b || (typeof a === 'object' && typeof b === 'object' && a.id === b.id && a.geometry === b.geometry && a.nome === b.nome && a.lon === b.lon && a.lat === b.lat)
+const mesmoDesenho = (a: unknown, b: unknown) => a === b || (Array.isArray(a) && Array.isArray(b) && a.length === b.length && a.every((x, i) => mesmaPeca(x, b[i])))
 const PRONTOS: { chave: unknown[]; mapa: ReturnType<typeof calcularMapa> }[] = []
 function mapaPronto(...chave: Parameters<typeof calcularMapa>) {
-  // Listas vazias contam como iguais: cada tela cria a sua.
-  const vazia = (v: unknown) => Array.isArray(v) && v.length === 0
-  const pronto = PRONTOS.find((p) => p.chave.every((v, i) => v === chave[i] || (vazia(v) && vazia(chave[i]))))
+  const pronto = PRONTOS.find((p) => p.chave.every((v, i) => mesmoDesenho(v, chave[i])))
   if (pronto) return pronto.mapa
   const mapa = calcularMapa(...chave)
   PRONTOS.unshift({ chave, mapa })
@@ -284,13 +286,12 @@ function mapaPronto(...chave: Parameters<typeof calcularMapa>) {
 const abreLeve = (features: Item[], enquadramento: Enquadramento) => enquadramento === 'mundo' || features.some((f) => f.leve)
 
 // Calcula o mapa na folga, enquanto a pessoa escolhe o modo: o quiz abre com ele pronto. Devolve como cancelar.
-export function adiantarMapa({ features, enquadramento, centro, faixaLat, contexto }: Pick<GeoMapProps, 'features' | 'enquadramento' | 'centro' | 'faixaLat'> & { contexto: Item[] }): () => void {
+export function adiantarMapa({ features, enquadramento, centro, faixaLat, pontos = SEM_PONTOS, contorno = SEM_ITENS, contexto = SEM_ITENS }: GeoMapProps): () => void {
   if (!window.requestIdleCallback) return () => {}
-  const lista = mesmaLista(features)
   let id = window.requestIdleCallback(() => {
-    const { regioes, contextoPath } = mapaPronto(lista, enquadramento, centro, faixaLat, SEM_PONTOS, SEM_ITENS, mesmaLista(contexto), document.documentElement.dataset.lupa === 'sim')
+    const { regioes, contextoPath } = mapaPronto(features, enquadramento, centro, faixaLat, pontos, contorno, contexto, document.documentElement.dataset.lupa === 'sim')
     const fila = [...contextoPath.lista, ...regioes]
-    const leve = abreLeve(lista, enquadramento)
+    const leve = abreLeve(features, enquadramento)
     id = window.requestIdleCallback(function contornos(prazo) {
       do {
         const r = fila.pop()

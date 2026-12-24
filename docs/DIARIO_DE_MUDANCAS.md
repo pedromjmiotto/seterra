@@ -2849,3 +2849,13 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/perguntas/Perguntas.css`.
 - **Verificação:** os mesmos quizzes medidos de novo depois da mudança, com fotos. Com texto normal ou tela mais alta, nada muda. Todas as etapas do `npm run check` passaram (444 testes).
 - **Commit:** "Botão Próxima inteiro com texto grande em celular baixo".
+
+### Rodada 322 — Capitais de estados e cidades também abrem rápido
+
+- **O que mudou:** o quiz das capitais aproveita o mapa já calculado para o quiz de estados. O de cidades é calculado enquanto a pessoa escolhe entre Clicar e Digitar.
+- **Por quê:** eram os quizzes de mapa que as rodadas 319 e 320 deixaram de fora, e levavam até 0,8 s para abrir.
+- **Medida (processador 6 vezes mais lento, 2 aberturas):** capitais do Canadá de 759–806 ms para 142–152 ms; capitais do Brasil de 387–452 ms para 86–112 ms; cidades de Ontário de 744–800 ms para 112–130 ms; cidades do Texas de 262–437 ms para 89–100 ms.
+- **O que ficou de fora:** os quizzes de mapa de Mais quizzes abrem como antes.
+- **Arquivos:** `src/components/GeoMap.tsx`, `src/dominio/DominioAmerica.tsx`, `src/components/adiantarMapa.test.tsx`.
+- **Verificação:** fotos iguais antes e depois no Canadá, no Texas e em Ontário. O teste confere que nomes diferentes aproveitam o mapa e que formas diferentes não. Todas as etapas do `npm run check` passaram (444 testes). Não testei num celular de verdade.
+- **Commit:** "Capitais e cidades: mapa pronto antes de abrir o quiz".
