@@ -767,3 +767,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Rodada 341: o nome e a seta da resposta revelada vão para a cópia do mundo que está na tela (antes, 10 de 10 ficavam fora no mapa-múndi do celular); o mapa anda só o necessário para mostrar a resposta.
 - Rodada 342: o nome da resposta revelada desconta a barra de cima e a pergunta (Ilhas Três Reis ficava escondido); conferido em estados, capitais e cidades.
 - Rodada 343: no modo Digitar, o último nome acertado aparece no mapa, com seta branca nos lugares pequenos (menos em "Sem pistas").
+- Rodada 344: tocar dentro de um país perto de um vizinho pequeno não conta mais como o vizinho (1.064 de 14.600 toques simulados → 0).

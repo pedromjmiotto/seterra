@@ -4,7 +4,7 @@ import { pointer, select } from 'd3-selection'
 import { zoom, zoomIdentity, zoomTransform, type ZoomBehavior } from 'd3-zoom'
 import type { Item } from '../data/geo'
 import { LOCALE_NUMEROS, TEXTOS } from '../textos'
-import { ajustarVolta, alvoPerto, ALTURA, caixaEmGraus, enquadrarMapa, fazFronteira, FIPS_HAVAI, ilhasMinusculas, LARGURA, larguraDoQuiz, meioDoQuiz, subirDosBotoes, LUPA_MAXIMA, maiorParte, poligonos, TAMANHO_AMPLIADO, TAMANHO_PEQUENO, unirCaixas, type Caixa } from './mapaGeometria'
+import { ajustarVolta, alvoPerto, ALTURA, caixaEmGraus, enquadrarMapa, fazFronteira, FIPS_HAVAI, ilhasMinusculas, LARGURA, larguraDoQuiz, meioDoQuiz, subirDosBotoes, LUPA_MAXIMA, maiorParte, poligonos, TAMANHO_AMPLIADO, TAMANHO_PEQUENO, unirCaixas, type Caixa, quemFoiTocado } from './mapaGeometria'
 import { fundoLeve, geometriasLeves } from './mapaLeve'
 import { gerarRelevo, type Relevo } from './relevo'
 import { areaLivre, arrumarRotulos, copiaMaisPerto, pontosSob, quantoAndar } from './rotulos'
@@ -759,11 +759,12 @@ const travarVertical = useRef(false)
     }
     if ((e.target as Element).classList.contains('ponto')) return
     const raio = (RAIO_TOQUE * (parseFloat(getComputedStyle(gRef.current).getPropertyValue('--marcador')) || 1)) / zoomTransform(e.currentTarget).k
-    const id = alvoPerto(alvos, pointer(e, gRef.current), raio, periodo)
-    if (id === undefined) return
+    const direto = (e.target as Element).closest<SVGElement>('path.regiao[data-id]')?.dataset.id
+    const toque = quemFoiTocado(alvos, pointer(e, gRef.current), raio, periodo, direto)
+    if (!toque) return
     e.stopPropagation()
     marcarPonto(e)
-    clicar(id)
+    clicar(...toque)
   }
 
   function tocarPonto(circulo: SVGCircleElement) {

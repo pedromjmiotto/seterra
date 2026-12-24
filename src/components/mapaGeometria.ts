@@ -64,6 +64,15 @@ export function alvoPerto(alvos: { id: string; cx: number; cy: number }[], [x, y
   return id
 }
 
+// Perto de uma ilhota, o país debaixo do dedo também vale: tocar no Senegal, perto da Gâmbia, contava como Gâmbia.
+// O primeiro é quem leva o erro: a ilhota, só se o toque foi bem perto dela.
+export function quemFoiTocado(alvos: Parameters<typeof alvoPerto>[0], dedo: [number, number], raio: number, periodo: number, direto?: string): [string, string[]?] | undefined {
+  const perto = alvoPerto(alvos, dedo, raio, periodo)
+  if (perto === undefined) return undefined
+  if (!direto || direto === perto) return [perto]
+  return [alvoPerto(alvos, dedo, raio / 2, periodo) ?? direto, [perto, direto]]
+}
+
 export const poligonos = ({ geometry: g }: Item) => (g.type === 'MultiPolygon' ? g.coordinates : g.type === 'Polygon' ? [g.coordinates] : [])
 
 export type Caixa = [[number, number], [number, number]]

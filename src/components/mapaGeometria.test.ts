@@ -19,7 +19,7 @@ import es from '../data/estadosAmerica/ES.json'
 import ki from '../data/estadosAmerica/KI.json'
 import pt from '../data/estadosAmerica/PT.json'
 import sc from '../data/estadosAmerica/SC.json'
-import { ajustarVolta, alvoPerto, caixaComPontos, caixaEmGraus, enquadrarMapa, larguraDoQuiz, meioDoQuiz, subirDosBotoes, unirCaixas } from './mapaGeometria'
+import { ajustarVolta, alvoPerto, caixaComPontos, caixaEmGraus, enquadrarMapa, larguraDoQuiz, meioDoQuiz, quemFoiTocado, subirDosBotoes, unirCaixas } from './mapaGeometria'
 
 let paises: Item[]
 let estados: Item[]
@@ -57,6 +57,13 @@ describe('toque em ilhota', () => {
     expect(alvoPerto(alvos, [212, 10], 5, 200)).toBe('A')
     expect(alvoPerto(alvos, [-381, 10], 5, 200)).toBe('B')
     expect(alvoPerto(alvos, [212, 10], 5, 0)).toBeUndefined()
+  })
+
+  it('perto de uma ilhota, o país debaixo do dedo também vale', () => {
+    expect(quemFoiTocado(alvos, [10, 18], 12, 0, 'GRANDE')).toEqual(['GRANDE', ['A', 'GRANDE']])
+    expect(quemFoiTocado(alvos, [10, 13], 12, 0, 'GRANDE')).toEqual(['A', ['A', 'GRANDE']])
+    expect(quemFoiTocado(alvos, [10, 13], 12, 0)).toEqual(['A'])
+    expect(quemFoiTocado(alvos, [10, 40], 12, 0, 'GRANDE')).toBeUndefined()
   })
 })
 

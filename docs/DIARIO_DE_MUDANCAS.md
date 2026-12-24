@@ -3083,3 +3083,13 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/game/TypeGame.tsx`, `src/components/GeoMap.tsx`, `src/components/GeoMap.css`.
 - **Verificação:** fotos com a tela na altura do teclado aberto, no Mundo inteiro, na Ásia Ocidental e na Noruega. Todas as etapas do `npm run check` passaram (453 testes). Nada foi testado num celular de verdade.
 - **Commit:** "Modo digitar mostra onde fica o país acertado".
+
+### Rodada 344 — Tocar num país não conta mais como o vizinho pequeno
+
+- **O que mudou:** ao tocar dentro de um país, perto de um vizinho pequeno, o jogo podia entender o vizinho: Senegal virava Gâmbia, e Gabão virava Guiné Equatorial. Agora o país debaixo do dedo também vale. Se nenhum dos dois for o pedido, o erro só vai para o pequeno quando o toque foi bem perto dele.
+- **Por quê:** a ajuda para acertar países minúsculos roubava toques certos dos países maiores.
+- **Medição:** 14.600 toques dentro dos países maiores, em seis mapas (Mundo inteiro, Oceania, América Central, Europa, África e Ásia). Antes, 1.064 iam para o vizinho; agora, nenhum. Os países pequenos continuam tão fáceis de acertar quanto antes.
+- **O que continua igual:** no Mundo inteiro sem aproximar, um toque a 5 pixels do meio de um país pequeno quase sempre cai em outro; ali é preciso dar zoom.
+- **Arquivos:** `src/components/mapaGeometria.ts`, `src/components/GeoMap.tsx`, `src/components/mapaGeometria.test.ts`.
+- **Verificação:** todas as etapas do `npm run check` passaram (454 testes, um novo). Os toques foram simulados numa tela de 360 pixels; nada foi testado num celular de verdade.
+- **Commit:** "País debaixo do dedo vale mesmo perto de um vizinho pequeno".
