@@ -17,6 +17,14 @@ it('abre no continente quando quase todos os certos são dele, ou em dois, senã
   expect(russia.features.map((f) => f.id)).not.toContain('BR')
 })
 
+it('Canadá e EUA só de fundo quando nenhuma resposta fica lá', () => {
+  for (const certos of [org('mercosul'), VIZINHOS_ALVO.BR]) {
+    const { features, contexto } = mapaDosMembros(certos, paises)
+    expect(features).toHaveLength(33)
+    expect(contexto.map((f) => f.id)).toEqual(expect.arrayContaining(['US', 'CA']))
+  }
+})
+
 it('todo país certo pode ser tocado, e a Antártida não', () => {
   for (const certos of [org('ue'), org('mercosul'), org('opep'), ...Object.values(VIZINHOS_ALVO)]) {
     const ids = mapaDosMembros(certos, paises).features.map((f) => f.id)

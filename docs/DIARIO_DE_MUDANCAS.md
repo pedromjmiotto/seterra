@@ -2550,3 +2550,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/mapaGeometria.ts`, `src/components/mapaGeometria.test.ts`.
 - **Verificação:** limites comparados com os antigos nos 16 casos que passam de 180° de largura: só Fiji mudou. Desenho de cada país comparado nos mapas da Oceania e do mundo: entre os países do quiz, só Samoa mudou. Foto em 360 px. Todas as etapas do `npm run check` passaram (435 testes).
 - **Commit:** "Samoa aparece maior no mapa".
+
+### Rodada 292 — América do Sul maior em "fronteira com o Brasil" e "Membros do Mercosul"
+
+- **O que mudou:** nesses dois quizzes, o mapa abre com a América do Sul uns 30% maior no celular. Canadá e Estados Unidos aparecem só de fundo, em verde escuro, e não podem mais ser tocados. Sobram 33 países para escolher.
+- **Por quê:** nenhuma resposta fica na América do Norte, mas o Alasca obrigava o mapa a abrir muito largo, e os países certos ficavam pequenos.
+- **Arquivos:** `src/extras/mapaDosMembros.ts`, `src/extras/mapaDosMembros.test.ts`.
+- **Verificação:** fotos em 360 px dos dois quizzes, mais União Europeia e Rússia. Também fotografei os quizzes das 12 sub-regiões de Europa, África, Ásia e Américas: todos bem enquadrados. Teste novo e todas as etapas do `npm run check` passaram (436 testes).
+- **Commit:** "América do Sul maior nos quizzes do Brasil e do Mercosul".

@@ -715,3 +715,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Rodada 289: listas de países com mapa respondem na hora ao filtro, ao aviso de bloqueio e ao voltar (o mapa não é mais recalculado).
 - Rodada 290 (0.106.0): menos contas ao abrir mapas de continente; APK e exe gerados, sem publicar.
 - Rodada 291: Samoa ampliada nos mapas da Oceania e do mundo (Fiji contava como se desse a volta no mundo).
+- Rodada 292: América do Sul maior nos quizzes de fronteira com o Brasil e de membros do Mercosul.
