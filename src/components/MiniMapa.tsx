@@ -1,6 +1,7 @@
 import { memo, useEffect, useRef, useState } from 'react'
 import { geoNaturalEarth1, geoPath } from 'd3-geo'
 import type { Item } from '../data/geo'
+import { maiorParte } from './mapaGeometria'
 import './MiniMapa.css'
 
 const caminho = geoPath(geoNaturalEarth1().fitSize([120, 62], { type: 'Sphere' })).digits(1)
@@ -31,6 +32,13 @@ function regioesEmbaixo({ left, top, width, height }: DOMRect): number {
   return n
 }
 
+// País pequeno demais para se ver no mini-mapa (Portugal tem 2 px): o centro do anel que mostra onde ele fica.
+export function anelDoPais(pais: Item): [number, number] | undefined {
+  const [[x0, y0], [x1, y1]] = caminho.bounds(maiorParte(pais))
+  // Perto da borda (Fiji, Noruega), o anel fica inteiro dentro do quadro.
+  return Math.max(x1 - x0, y1 - y0) < 7 ? [Math.min(112.5, Math.max(7.5, (x0 + x1) / 2)), Math.max(7.5, (y0 + y1) / 2)] : undefined
+}
+
 // Mundo em miniatura com o país do quiz em destaque. Só nos quizzes de dentro de um país: não entrega resposta.
 export const MiniMapa = memo(function MiniMapa({ paises, pais }: { paises: Item[]; pais: string }) {
   const ref = useRef<SVGSVGElement>(null)
@@ -58,10 +66,12 @@ export const MiniMapa = memo(function MiniMapa({ paises, pais }: { paises: Item[
   }, [pais])
   const alvo = paises.find((f) => f.id === pais)
   if (!alvo) return null
+  const anel = anelDoPais(alvo)
   return (
     <svg ref={ref} className="mini-mapa" viewBox="0 0 120 62" aria-hidden="true">
       <path className="mini-terra" d={TERRA.get(paises)} />
       <path className="mini-pais" d={caminho(alvo.leve ?? alvo) ?? ''} />
+      {anel && <circle className="mini-anel" cx={anel[0]} cy={anel[1]} r={6} />}
     </svg>
   )
 })

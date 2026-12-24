@@ -2859,3 +2859,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/GeoMap.tsx`, `src/dominio/DominioAmerica.tsx`, `src/components/adiantarMapa.test.tsx`.
 - **Verificação:** fotos iguais antes e depois no Canadá, no Texas e em Ontário. O teste confere que nomes diferentes aproveitam o mapa e que formas diferentes não. Todas as etapas do `npm run check` passaram (444 testes). Não testei num celular de verdade.
 - **Commit:** "Capitais e cidades: mapa pronto antes de abrir o quiz".
+
+### Rodada 323 — Mini-mapa mostra onde fica o país pequeno
+
+- **O que mudou:** no mini-mapa do canto, país pequeno ganha um anel laranja em volta.
+- **Por quê:** o mini-mapa serve para mostrar onde o país fica, e em Portugal o destaque tinha 2 px: não se via nada. Países grandes, como o Brasil e o Canadá, continuam só pintados.
+- **O que descartei:** medi todos os toques de menu num celular simulado 6 vezes mais lento. Sobram travadas de 0,4 a 0,5 s em "Domínio Europa", nas fichas do Modo estudo e em "Países com fronteira com a China". Baratear a conta das caixas do fundo pouparia cerca de 30 ms, então não mexi.
+- **Arquivos:** `src/components/MiniMapa.tsx`, `src/components/MiniMapa.css`, `src/components/MiniMapa.test.ts`.
+- **Verificação:** fotos do Brasil, Portugal, Japão, Fiji, França e Nova Zelândia. O teste novo confere todos os países. Todas as etapas do `npm run check` passaram (445 testes).
+- **Commit:** "Mini-mapa: anel em volta de país pequeno".

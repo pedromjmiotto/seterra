@@ -25,3 +25,9 @@
 .mini-pais {
   fill: #e8890c;
 }
+
+.mini-anel {
+  fill: none;
+  stroke: #e8890c;
+  stroke-width: 2.5;
+}
