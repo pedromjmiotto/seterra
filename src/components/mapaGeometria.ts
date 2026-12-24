@@ -203,6 +203,8 @@ const LUGAR_DAS_ILHAS: Record<string, [number, number]> = {
   'SYC-5197': [55.35, -4.98],
   'GNQ-1467': [8.45, 1.2],
   'FSM-4943': [147.4, 8.2],
+  // Taiwan: Kinmen, encostada na China.
+  'TWN-3415': [119.35, 24.4],
   // Nova Zelândia: Kermadec, Chatham, Antípodas, Campbell e Auckland.
   'NZL-5471': [177.3, -35],
   'NZL-5470': [177.3, -43.3],

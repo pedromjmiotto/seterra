@@ -10,6 +10,7 @@ import { QUIZZES } from '../data/quizzes'
 import ec from '../data/estadosAmerica/EC.json'
 import fm from '../data/estadosAmerica/FM.json'
 import nz from '../data/estadosAmerica/NZ.json'
+import tw from '../data/estadosAmerica/TW.json'
 import gq from '../data/estadosAmerica/GQ.json'
 import es from '../data/estadosAmerica/ES.json'
 import pt from '../data/estadosAmerica/PT.json'
@@ -178,7 +179,7 @@ describe('ajustarVolta: o desenho repetido fica igual a cada volta', () => {
 
 it('quadros das ilhas: sobre o mar, sem cobrir uns aos outros, na direção verdadeira', () => {
   const terra = feature(mundo as unknown as Topology, (mundo as unknown as Topology).objects.land as GeometryCollection) as FeatureCollection
-  for (const [pais, ilhas] of [[es, ['ES-R-Canary Is.']], [pt, ['PRT-735', 'PRT-736']], [ec, ['ECU-1270']], [sc, ['SYC-5197']], [gq, ['GNQ-1467']], [fm, ['FSM-4943']], [nz, ['NZL-5470', 'NZL-5471', 'NZL-5477', 'NZL-5478', 'NZL-5479']]] as const) {
+  for (const [pais, ilhas] of [[es, ['ES-R-Canary Is.']], [pt, ['PRT-735', 'PRT-736']], [ec, ['ECU-1270']], [sc, ['SYC-5197']], [gq, ['GNQ-1467']], [fm, ['FSM-4943']], [tw, ['TWN-3415']], [nz, ['NZL-5470', 'NZL-5471', 'NZL-5477', 'NZL-5478', 'NZL-5479']]] as const) {
     const dados = pais as unknown as { estados: { id: string; geo: Item }[] }
     const itens: Item[] = dados.estados.map((e) => ({ type: 'Feature', id: e.id, properties: { name: e.id }, geometry: e.geo.geometry }))
     const e = enquadrarMapa(itens, 'continente')
@@ -190,7 +191,7 @@ it('quadros das ilhas: sobre o mar, sem cobrir uns aos outros, na direção verd
       const [x, y, w, h] = q.caixa
       // As da Nova Zelândia ficam em volta do país; as outras, a oeste, e as do sul (Canárias, Madeira, Ilhas Exteriores, Annobón) também abaixo do meio dele.
       if (pais !== nz) expect(x + w / 2).toBeLessThan(x0 + w / 2)
-      if (!['PRT-735', 'ECU-1270', 'FSM-4943', 'NZL-5470', 'NZL-5471'].includes(q.id)) expect(y + h / 2).toBeGreaterThan((y0 + y1) / 2)
+      if (!['PRT-735', 'ECU-1270', 'FSM-4943', 'TWN-3415', 'NZL-5470', 'NZL-5471'].includes(q.id)) expect(y + h / 2).toBeGreaterThan((y0 + y1) / 2)
       for (let i = 0; i <= 8; i++)
         for (let k = 0; k <= 8; k++) expect(geoContains(terra, e.projecao.invert!([x + (w * i) / 8, y + (h * k) / 8])!)).toBe(false)
       for (const o of e.quadros!.filter((o) => o !== q)) {

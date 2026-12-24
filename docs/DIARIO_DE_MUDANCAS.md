@@ -2427,3 +2427,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/game/JogoTela.css`, `src/game/ClickGame.tsx`, `src/game/TypeGame.tsx`.
 - **Verificação:** partidas completas simuladas no modo clicar (Nova Zelândia, Espanha e América Central), com fotos do fim, e "Desistir" no Japão. Todas as etapas do `npm run check` passaram.
 - **Commit:** "Fim do quiz: mapa inteiro à vista e nota de disputa no resultado".
+
+### Rodada 279 — Taiwan abre maior
+
+- **O que mudou:** no mapa de regiões de Taiwan, a ilha de Kinmen fica num quadro no mar, a oeste. Taiwan abre cerca de um terço maior.
+- **Por quê:** medi os 195 mapas de estados para ver quanto cada um poderia crescer. Fora os que já têm quadros, Taiwan era o pior: Kinmen fica encostada na China e encolhia o resto.
+- **O que ficou de fora:** Kinmen continua no quiz. O Japão poderia crescer um pouco, mas as ilhas dele são parte grande do país. Nos outros mapas o ganho seria pequeno.
+- **Arquivos:** `src/components/mapaGeometria.ts`, `src/components/mapaGeometria.test.ts`, `src/components/enquadrarPais.test.ts`.
+- **Verificação:** fotos antes e depois em clicar, digitar e desistir. O teste dos quadros agora inclui Taiwan (não cobre terra e fica a oeste). Todas as etapas do `npm run check` passaram.
+- **Commit:** "Taiwan maior: Kinmen num quadro".
