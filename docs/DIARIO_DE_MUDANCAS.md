@@ -3199,3 +3199,14 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/GeoMap.tsx`, `src/components/GeoMap.css`, `src/components/mapaGeometria.ts` e o teste dele.
 - **Verificação:** todas as etapas do `npm run check` passaram (462 testes, um novo). Nada foi testado num celular de verdade.
 - **Commit:** "Continentes sem mar além dos polos".
+
+### Rodada 355 — Oceania cheia no celular comprido, e a medição que faltava
+
+- **O que mudou:** para cobrir a tela, o mapa do continente agora pode aproximar até os países encostarem nas bordas laterais (antes parava com 1% de folga de cada lado).
+- **Por quê:** em celular comprido (412 × 915), a Oceania ainda deixava 15 pixels sem mapa embaixo. Agora são 0. Na Ásia, a sobra de fundo caiu de 193 para 179 pixels nessa tela e de 104 para 92 em 360 × 740; mais que isso cortaria países.
+- **Medição que faltava na rodada 354:** Oceania e América Central (celular e computador), Mercosul e fronteira com a Rússia (computador): 0 pixel de mar além dos polos, ao abrir e arrastando, com e sem zoom.
+- **Países escondidos:** em 8 mapas e 4 tamanhos de tela, nenhum país do quiz abre com o meio atrás da barra, da resposta ou dos botões. A exceção é a Rússia nos mapas da Europa: o meio dela fica na Ásia, fora da tela, mas a parte europeia aparece.
+- **Fluidez:** arrastar o Mundo inteiro com o processador 6 vezes mais lento continua em um quadro a cada 17 ms, como na versão 0.109.5 (pior caso: 17 ms antes, 34 ms agora, uma vez).
+- **Arquivos:** `src/components/GeoMap.tsx`.
+- **Verificação:** todas as etapas do `npm run check` passaram (462 testes). Nada foi testado num celular de verdade.
+- **Commit:** "Oceania cobre a tela inteira no celular comprido".

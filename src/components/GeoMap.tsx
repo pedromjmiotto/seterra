@@ -682,8 +682,8 @@ const travarVertical = useRef(false)
           if (faixaV.lados) {
             const [oeste, leste] = faixaV.lados
             k = Math.max(1, Math.min(k, (r.width * 0.94) / (escala * (leste - oeste))))
-            // Aproxima até cobrir a tela de polo a polo, sem cortar país nos lados.
-            if (c) k = Math.max(k, Math.min(c.k, (r.width * 0.98) / (escala * (leste - oeste))))
+            // Aproxima até cobrir a tela de polo a polo, sem cortar país nos lados (eles podem encostar na borda).
+            if (c) k = Math.max(k, Math.min(c.k, r.width / (escala * (leste - oeste))))
             // Se nem tudo cabe (a Rússia, na Europa), o centro é o dos outros países.
             if (faixaV.largura! * escala * k > r.width) focoX = (oeste + leste) / 2
           }

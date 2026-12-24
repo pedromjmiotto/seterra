@@ -778,3 +778,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Rodada 352: nos quizzes de membros, o membro debaixo do dedo vale (a Itália contava como Vaticano). Versão 0.109.5, publicada no site com as rodadas 331 a 352.
 - Rodada 353: o Mundo inteiro abre cobrindo a tela do polo Norte à Antártida, e esse é o zoom mínimo (no celular, 73% da tela era mar que não existe). Falta fazer o mesmo nos continentes.
 - Rodada 354: continentes, regiões, membros e estudo também não mostram mar além dos polos, ao abrir, afastando ou arrastando.
+- Rodada 355: Oceania cobre a tela inteira no celular comprido; medição dos polos completada nos mapas que faltavam.
