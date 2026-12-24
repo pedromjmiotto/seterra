@@ -2577,3 +2577,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/extras/Extras.tsx`.
 - **Verificação:** posição dos botões medida a cada toque, em 360 × 740. Antes: 314, 339 e 365 px; agora, sempre a mesma. "Vizinhos", "Nomear no mapa", "Rios" e "Vulcões" já não pulavam. Todas as etapas do `npm run check` passaram (436 testes).
 - **Commit:** "Quizzes de ordem com botões parados".
+
+### Rodada 295 — O botão "Próxima" cabe na tela em celular baixo
+
+- **O que mudou:** nas telas de perguntas (bandeiras, capitais e "Mais quizzes"), o espaço em volta do título e dos textos ficou menor. Mapas, bandeiras e botões continuam do mesmo tamanho.
+- **Por quê:** o espaço estava sendo contado duas vezes. Num celular de 360 × 640, o "Próxima" das bandeiras de estados ficava fora da tela (começava em até 658 px), e o dos quizzes com mapa, cortado. Era preciso rolar a cada pergunta.
+- **Arquivos:** `src/perguntas/Perguntas.css`.
+- **Verificação:** em 360 × 640, o "Próxima" agora termina em 631 px nas bandeiras de estados (antes, 702) e em 615 nos rios (antes, 650). Medi também bandeiras de países e pratos, e vi fotos de sete telas. Não medi com letra grande. Todas as etapas do `npm run check` passaram (436 testes).
+- **Commit:** "Botão Próxima cabe na tela em celular baixo".

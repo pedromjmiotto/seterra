@@ -136,6 +136,12 @@
   text-align: center;
 }
 
+/* O gap já separa: com as margens somadas, o botão "Próxima" saía da tela em celular baixo. */
+.perg > h2,
+.perg > p {
+  margin-block: 0;
+}
+
 /* O enunciado (e o caminho, na Rota) recebe foco só para o teclado e o leitor de tela partirem dele. */
 .perg [tabindex='-1']:focus-visible {
   outline: none;
