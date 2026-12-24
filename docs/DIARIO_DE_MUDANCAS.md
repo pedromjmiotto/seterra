@@ -2585,3 +2585,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/perguntas/Perguntas.css`.
 - **Verificação:** em 360 × 640, o "Próxima" agora termina em 631 px nas bandeiras de estados (antes, 702) e em 615 nos rios (antes, 650). Medi também bandeiras de países e pratos, e vi fotos de sete telas. Não medi com letra grande. Todas as etapas do `npm run check` passaram (436 testes).
 - **Commit:** "Botão Próxima cabe na tela em celular baixo".
+
+### Rodada 296 — Letra grande: as quatro respostas cabem na tela
+
+- **O que mudou:** com a letra grande ligada, as perguntas com mapa ou bandeira mostram as respostas em duas colunas, como na letra normal. As perguntas só de texto continuam com uma resposta por linha.
+- **Por quê:** em uma coluna, num celular de 360 × 640, a última resposta saía da tela. A coluna única existe por causa de palavras longas como "semipresidencialista", que ficam nas perguntas só de texto.
+- **O que ficou de fora:** com letra grande em 360 × 640, o botão "Próxima" ainda sai da tela nas bandeiras de estados (termina em até 696 px) e fica cortado em "Oceanos e mares" (até 669). Em 360 × 740, cabe.
+- **Arquivos:** `src/perguntas/Perguntas.css`.
+- **Verificação:** medidas e fotos com letra grande em 360 × 640 de bandeiras de países e de estados, rios, mares, "Nomear no mapa" e "Forma de governo". A última resposta terminava em até 710 px; agora, em até 594. Só testei em português. Todas as etapas do `npm run check` passaram (436 testes).
+- **Commit:** "Letra grande: respostas cabem na tela".

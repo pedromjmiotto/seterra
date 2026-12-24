@@ -53,9 +53,10 @@
   width: 100%;
 }
 
-/* Texto grande em tela estreita: uma resposta por linha, para "República semipresidencialista" caber. */
+/* Texto grande em tela estreita: uma resposta por linha, para "República semipresidencialista" caber.
+   Com mapa ou bandeira em cima, seguem duas: em uma coluna, a última resposta saía da tela. */
 @media (max-width: 420px) {
-  html[data-texto='grande'] .perg-opcoes:not(.perg-opcoes-bandeira) {
+  html[data-texto='grande'] .perg:not(:has(> svg, > img)) > .perg-opcoes:not(.perg-opcoes-bandeira) {
     grid-template-columns: 1fr;
   }
 }
