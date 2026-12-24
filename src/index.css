@@ -313,7 +313,7 @@ button:hover {
 }
 
 /* Segunda grade da tela inicial: afastada da primeira, como as demais seções. O cabeçalho de tela também não encosta na grade. */
-.hero-compacto + .grade-inicio,
+.hero-compacto + .lista-botoes,
 .grade-inicio + .grade-inicio {
   margin-top: var(--espaco-4);
 }
@@ -660,11 +660,6 @@ body:has(.jogo-tela) .aviso-versao:disabled {
   .hero:not(.hero-compacto) h1 {
     font-size: 1.8rem;
   }
-}
-
-.dominio > .cabecalho-tela + .lista-botoes,
-.dominio > header + .lista-botoes {
-  margin-top: var(--espaco-4);
 }
 
 /* Domínio: lixeira e fontes dos dados encostadas no fim da tela. */

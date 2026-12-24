@@ -143,7 +143,8 @@ export function larguraDoQuiz(features: Item[], projecao: GeoProjection, medidas
   const resto = lados.filter((a) => {
     if (a[1] - a[0] <= total / 2) return true
     const outros = lados.filter((b) => b !== a)
-    if (!outros.length) return true
+    // Com dois países, os dois têm de caber (Austrália e Nova Zelândia).
+    if (outros.length < 2) return true
     const [x0, x1] = unir(outros)
     return x1 - x0 > total * 0.5
   })

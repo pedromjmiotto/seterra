@@ -307,10 +307,12 @@ function Conteudo({ sub, campo }: { sub: SubEstudo; campo: 'pistaVisual' | 'mnem
   )
 }
 
+// Pelo código do país: os nomes das regiões do estudo não são os mesmos de PAISES, e o desafio de metade delas saía vazio.
+export const paisesDaSub = (sub: SubEstudo): Pais[] => PAISES.filter((p) => sub.paises.some((x) => x.alpha2 === p.alpha2))
+
 // Desafio: três perguntas misturadas dos países da sub-região.
 function Desafio({ sub, onVoltar }: { sub: SubEstudo; onVoltar: () => void }) {
-  const [rodada] = useState(() => montarRodada(PAISES.filter((p) => p.subregiao === sub.subregiao), 'misto', 3))
-  if (rodada.length === 0) return <p>{TEXTOS.semCapital}</p>
+  const [rodada] = useState(() => montarRodada(paisesDaSub(sub), 'misto', 3))
   return <Perguntas onVoltar={onVoltar} rodadaFixa={rodada} />
 }
 
@@ -434,8 +436,7 @@ export function Estudo({ paises, onVoltar }: EstudoProps) {
     const total = vencidosAgora.paisesECapitais.length + vencidosAgora.cidades.length
     return (
       <section className="estudo">
-        <VoltarTopo onClick={() => setTela({ t: 'lista' })} />
-        <h2>{TEXTOS.revisaoDoDia}</h2>
+        <CabecalhoTela titulo={TEXTOS.revisaoDoDia} icone={<IconeInicio nome="estudo" />} onVoltar={() => setTela({ t: 'lista' })} />
         <p>{total === 0 ? TEXTOS.nenhumVencido : TEXTOS.itensVencidos(total)}</p>
         {total === 0 && <p>{TEXTOS.comoFuncionaRevisao}</p>}
         <div className="lista-botoes">
@@ -458,8 +459,7 @@ export function Estudo({ paises, onVoltar }: EstudoProps) {
     const cont = CONTINENTES_ESTUDO.find((c) => c.nome === tela.nome)!
     return (
       <section className="estudo">
-        <VoltarTopo onClick={() => setTela({ t: 'lista' })} />
-        <h2>{nomeRegiao(cont.nome)}</h2>
+        <CabecalhoTela titulo={nomeRegiao(cont.nome)} icone={EMOJI_CONTINENTE[cont.nome]} onVoltar={() => setTela({ t: 'lista' })} />
         <div className="lista-botoes grade-inicio">
           {cont.subregioes.map((s) => (
             <CartaoEstudo
@@ -479,8 +479,7 @@ export function Estudo({ paises, onVoltar }: EstudoProps) {
     const sub = SUBREGIOES_ESTUDO.find((s) => s.subregiao === tela.nome)!
     return (
       <section className="estudo">
-        <VoltarTopo onClick={() => setTela({ t: 'continente', nome: sub.continente })} />
-        <h2>{nomeRegiao(sub.subregiao)}</h2>
+        <CabecalhoTela titulo={nomeRegiao(sub.subregiao)} icone={EMOJI_CONTINENTE[sub.continente]} onVoltar={() => setTela({ t: 'continente', nome: sub.continente })} />
         <div className="lista-botoes">
           {ETAPAS.filter((e) => temConteudo(sub, e)).map((e) => (
             <button key={e} type="button" className={e === tela.etapa ? 'ativo' : ''} onClick={() => setTela({ ...tela, etapa: e })}>

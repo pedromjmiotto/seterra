@@ -2772,3 +2772,16 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/game/TypeGame.tsx`, `src/data/terminar.test.ts` (novo).
 - **Verificação:** fotos do mundo inteiro e da Oceania em 360×740. Todas as etapas do `npm run check` passaram (440 testes; repetidos com menos processos, porque o computador estava sem memória).
 - **Commit:** "Digitar: faltantes em ordem alfabética e teste de que todo quiz termina".
+
+### Rodada 315 — Modo estudo: desafio rápido funciona em todas as regiões, e a Austrália abre inteira
+
+- **O que mudou:**
+  - O "Desafio rápido" faz três perguntas em todas as regiões, só com países da região (duas em "América do Norte" e "Austrália e Nova Zelândia", que têm dois países).
+  - O mapa de "Austrália e Nova Zelândia" abre com os dois países inteiros.
+  - As telas de continente, de região e de revisão do dia usam o mesmo cabeçalho azul do resto do app.
+- **Por quê:**
+  - Em 14 das 22 regiões, o desafio mostrava só "sem capital". Ele procurava a região por um nome que a lista de países não usa. Na Europa Ocidental, sorteava entre 35 países em vez de 9.
+  - A Austrália abria cortada ao meio: a conta de largura deixa de fora um país enorme que estica os outros (regra feita para a Rússia), e com dois países sobrava só a Nova Zelândia.
+- **Arquivos:** `src/estudo/Estudo.tsx`, `src/components/mapaGeometria.ts`, `src/index.css`, `src/estudo/faixaDaRegiao.test.ts`.
+- **Verificação:** dois testes novos (o desafio nas 22 regiões e a largura do mapa) e fotos em 360×740. Todas as etapas do `npm run check` passaram (442 testes; repetidos com um processo só, porque o computador estava sem memória).
+- **Commit:** "Modo estudo: desafio em todas as regiões e Austrália inteira no mapa".

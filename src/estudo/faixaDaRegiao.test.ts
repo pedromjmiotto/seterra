@@ -1,7 +1,9 @@
 import { expect, it } from 'vitest'
 import { carregarPaises } from '../data/geo'
 import { CONTINENTES_ESTUDO } from '../data/study'
-import { faixaDaRegiao } from './Estudo'
+import { enquadrarMapa, larguraDoQuiz } from '../components/mapaGeometria'
+import { montarRodada } from '../game/perguntas'
+import { faixaDaRegiao, paisesDaSub } from './Estudo'
 
 it('o mapa do estudo abre na região, sem ir até territórios distantes', async () => {
   const paises = await carregarPaises('pt')
@@ -15,4 +17,20 @@ it('o mapa do estudo abre na região, sem ir até territórios distantes', async
   expect(faixa('Ásia Central')[0]).toBeGreaterThan(25)
   expect(faixa('Ásia Central')[1]).toBeLessThan(65)
   expect(faixaDaRegiao([])).toBeUndefined()
+})
+
+it('Austrália e Nova Zelândia: o mapa abre com as duas', async () => {
+  const itens = (await carregarPaises('pt')).filter((f) => ['AU', 'NZ'].includes(f.id))
+  const { projecao } = enquadrarMapa(itens, 'continente')
+  const [oeste, leste] = larguraDoQuiz(itens, projecao)
+  expect(oeste).toBeLessThan(projecao([115, -25])![0])
+  expect(leste).toBeGreaterThan(projecao([178, -38])![0])
+})
+
+it('o desafio rápido tem três perguntas da própria região em todas elas', () => {
+  for (const sub of CONTINENTES_ESTUDO.flatMap((c) => c.subregioes)) {
+    const rodada = montarRodada(paisesDaSub(sub), 'misto', 3)
+    expect(rodada, sub.subregiao).toHaveLength(Math.min(3, sub.paises.length))
+    expect(rodada.every((p) => sub.paises.some((x) => x.alpha2 === p.alvo.alpha2)), sub.subregiao).toBe(true)
+  }
 })
