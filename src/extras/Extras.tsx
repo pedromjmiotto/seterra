@@ -814,7 +814,9 @@ function Membros({ titulo, certos, formas }: { titulo: string; certos: string[];
     setUltimo(antes.ultimo)
     setErrados(antes.errados)
   }
-  const clicar = (a: string) => {
+  const clicar = (tocado: string, sob: string[] = []) => {
+    // Membro ainda não achado debaixo do dedo vale: tocar na Itália, perto de Roma, contava como Vaticano.
+    const a = [tocado, ...sob].find((x) => certos.includes(x) && !achados.includes(x)) ?? tocado
     if (acabou || achados.includes(a)) return
     const certo = certos.includes(a)
     antesDoErro.current = certo ? null : { ultimo, errados, t: Date.now() }

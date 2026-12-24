@@ -3165,3 +3165,14 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/GeoMap.tsx`, `src/components/mapaGeometria.ts` e o teste dele.
 - **Verificação:** todas as etapas do `npm run check` passaram (457 testes, um novo). O jogo respondeu ao toque em até 132 ms com o processador 6 vezes mais lento. Nada foi testado num celular de verdade.
 - **Commit:** "Todo país miúdo debaixo do dedo conta".
+
+### Rodada 352 — Toque nos quizzes de membros, e versão 0.109.5
+
+- **O defeito:** nos quizzes de membros (União Europeia, Mercosul e OPEP), só o país mais próximo do dedo contava. Tocar na Itália, perto de Roma, dava erro como Cidade do Vaticano.
+- **O que mudou:** se há um membro ainda não achado debaixo do dedo, ele vale, como já era no quiz de clicar.
+- **Medição (dedo simulado, 3 pixels ao lado do meio):** União Europeia, 27 de 27 membros aceitos; Mercosul, 4 de 4; OPEP, 5 de 8 na primeira tentativa. Na OPEP, o toque no Gabão contou como Guiné Equatorial, o do Congo valeu com o nome "Congo", que o robô não reconheceu, e a Guiné Equatorial já estava achada.
+- **Erros continuam erros:** de 8 países europeus que não são membros, 7 deram erro. A Suíça, tocada na divisa, contou como Alemanha.
+- **Versão:** 0.109.5 (número interno do APK: 143), publicada a pedido do usuário. Os ciclos param aqui, também a pedido.
+- **Arquivos:** `src/extras/Extras.tsx` e os quatro que guardam o número da versão.
+- **Verificação:** todas as etapas do `npm run check` passaram (457 testes). Não há teste automático novo. Nada foi testado num celular de verdade.
+- **Commit:** "Versão 0.109.5: toque nos quizzes de membros".
