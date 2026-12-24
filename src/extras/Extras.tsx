@@ -51,6 +51,8 @@ import { mapaDosMembros } from './mapaDosMembros'
 import { distancias, perguntaVizinho, sortearDistintos, sortearRota, type Vizinhos } from './logica'
 
 const RODADA = 10
+// Em tela alta (tablet, monitor grande) o mapa cresce: com 420 px fixos, sobrava meia tela vazia.
+const ESTILO_MAPA = { width: '100%', maxWidth: 'max(420px, 50vh)', background: 'var(--mar)' }
 export const TIPOS = ['vizinhos', 'maior', 'maiorArea', 'densidade', 'maisAoNorte', 'continentePais', 'nomear', 'rota', 'ordem', 'ordemArea', 'rios', 'montanhas', 'desertos', 'mares', 'lagos', 'cordilheiras', 'penisulas', 'golfos', 'ilhasCaribe', 'ilhasPacifico', 'ilhasIndonesia', 'ilhasGregas', 'vulcoes', 'vulcoesAtivos', 'fusos', 'governo', 'anoCriacao', 'anoIndependencia', 'dominio', 'codigoTelefone', 'codigoIso', 'numVizinhos', 'orgs', 'membroUE', 'membroMercosul', 'membroOPEP', 'semSaida', 'religiao', 'fronteiras', 'idiomaPor', 'idiomaFra', 'idiomaAra', 'idiomaSpa', 'doisIdiomas', 'maisDeTresIdiomas', 'moedas', 'idiomas', 'pontos', 'fronteiraBR', 'fronteiraCN', 'fronteiraRU', 'fronteiraIN', 'fronteiraDE', 'montanhaAlta', 'picoContinente', 'canalPais', 'pratoTipico', 'animalSimbolo', 'ferrovias', 'estreitos', 'esportes', 'instrumentos', 'dancas', 'moedaAntiga', 'nomesAntigos', 'mudouNome', 'fronteirasMudaram', 'extintos', 'pontosFamosos', 'sitiosPatrimonio'] as const
 export type Tipo = (typeof TIPOS)[number]
 // Quizzes com tela própria, fora da lista de perguntas.
@@ -536,7 +538,7 @@ const Destaque = memo(function Destaque({ lugar, formas }: { lugar: Item; formas
   const leves = projecao.scale() < 200 ? geometriasLeves() : undefined
   const [[x0, y0], [x1, y1]] = caminho.bounds(lugar)
   return (
-    <svg viewBox="0 0 300 220" style={{ width: '100%', maxWidth: 420, background: 'var(--mar)' }} aria-hidden="true">
+    <svg viewBox="0 0 300 220" style={ESTILO_MAPA} aria-hidden="true">
       <path d={caminho(ILHAS) ?? ''} fill="var(--mapa-contexto)" />
       {[...formas].filter(([, x]) => perto(x)).map(([id, x]) => (
         <path key={id} d={caminho(leves?.get(id) ?? x) ?? ''} fill="var(--mapa-contexto)" stroke="#fff" strokeWidth="0.5" />
@@ -565,7 +567,7 @@ const Localizador = memo(function Localizador({ alvo, formas }: { alvo: string; 
   const [[x0, y0], [x1, y1]] = caminho.bounds(f)
   const minusculo = Math.max(a1 - a0, b1 - b0) < 12
   return (
-    <svg viewBox="0 0 300 220" style={{ width: '100%', maxWidth: 420, background: 'var(--mar)' }} aria-hidden="true">
+    <svg viewBox="0 0 300 220" style={ESTILO_MAPA} aria-hidden="true">
       {[...formas].filter(([, x]) => perto(x)).map(([id, x]) => (
         <path key={id} d={caminho(x) ?? ''} fill={id === alvo ? 'var(--mapa-piscar)' : 'var(--mapa-contexto)'} stroke="#fff" strokeWidth="0.5" />
       ))}

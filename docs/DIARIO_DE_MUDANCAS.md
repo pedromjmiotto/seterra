@@ -2894,3 +2894,13 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/game/ClickGame.tsx`, `src/game/ClickGame.css`.
 - **Verificação:** joguei o quiz de Portugal até o fim num celular simulado, com 41 erros, e comparei fotos de antes e depois. Todas as etapas do `npm run check` passaram (447 testes).
 - **Commit:** "Fim do quiz: botões antes da lista de erros".
+
+### Rodada 327 — Mapa maior nos quizzes de rios e parecidos em telas altas
+
+- **O que mudou:** em "Mais quizzes", o mapa das perguntas ("Que rio é esse?", "Qual é o país marcado?") cresce em tablet e monitor grande.
+- **Por quê:** ele parava em 420 px de largura. Num tablet em pé, ocupava metade da largura e sobrava meia tela vazia.
+- **O que não mudou:** no celular e no notebook, o mapa tem o mesmo tamanho de antes.
+- **O que também conferi:** finais de partida com letra grande, telas em tablet e textos cortados em 19 idiomas (8 telas, 360 × 640, letra grande). Não achei defeito.
+- **Arquivos:** `src/extras/Extras.tsx`.
+- **Verificação:** medi o mapa em 360 × 740, 1366 × 768 e 800 × 1200. Todas as etapas do `npm run check` passaram (447 testes).
+- **Commit:** "Mapa das perguntas maior em telas altas".
