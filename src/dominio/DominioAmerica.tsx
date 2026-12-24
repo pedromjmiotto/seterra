@@ -275,6 +275,8 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
       </section>
     )
   const doPais = POR_PAIS.get(tela.pais)!
+  // País de uma região só (Kiribati, Mônaco): a lista de regiões teria um botão com o nome do próprio país; abre direto nos níveis.
+  const unica = doPais.length === 1 ? doPais[0].estado.id : undefined
   const termo = divisao(tela.pais, IDIOMA)
   // Nos EUA o mapa leva o Alasca e o Havaí em quadros, só com Canadá e México em volta.
   const eua = tela.pais === 'US'
@@ -374,7 +376,7 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
     )
   }
 
-  if (tela.t === 'cidades') {
+  if (tela.t === 'cidades' && !unica) {
     const { pais } = tela
     const comCidades = doPais.map((e) => e.estado).filter((e) => e.cidades.length > 0).sort(porNome)
     const cores: Record<string, string> = {}
@@ -418,8 +420,9 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
     )
   }
 
-  if (tela.t === 'niveis') {
-    const { pais, id } = tela
+  if (tela.t === 'niveis' || tela.t === 'cidades') {
+    const { pais } = tela
+    const id = tela.t === 'niveis' ? tela.id : unica!
     const { estado } = POR_ID.get(id)!
     const disponiveis = estado.cidades.length
     // Níveis acima do total do estado viram o mesmo quiz: mostra só o primeiro deles.
@@ -429,9 +432,9 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
     if (juntas.length && disponiveis > 50) opcoes.push({ pedido: disponiveis, efetivo: disponiveis })
     return (
       <section className="dominio">
-        <VoltarTopo onClick={() => setTela({ t: 'cidades', pais })} />
+        <VoltarTopo onClick={() => setTela(unica ? { t: 'paises' } : { t: 'cidades', pais })} />
         <h2>
-          {nomeDe(id)} ({nomePais(pais)})
+          {unica ? nomePais(pais) : `${nomeDe(id)} (${nomePais(pais)})`}
         </h2>
         {juntas.length > 0 && <p className="dominio-aviso">{juntas.map((i) => nomeDe(i)).join(', ')}</p>}
         <div className="lista-botoes">
@@ -451,7 +454,7 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
     const { estado } = POR_ID.get(id)!
     return (
       <section className="dominio">
-        <VoltarTopo onClick={() => setTela({ t: 'niveis', pais, id })} />
+        <VoltarTopo onClick={() => setTela(unica ? { t: 'cidades', pais } : { t: 'niveis', pais, id })} />
         <h2>
           {nomeDe(id)} · {rotuloNivel(estado.cidades, Math.min(pedido, estado.cidades.length))}
         </h2>

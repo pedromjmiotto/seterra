@@ -710,3 +710,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Quizzes de cidades abrem com todas as cidades na tela: em 166 estados com ilhas ou partes separadas alguma ficava de fora (Kiribati era impossível de completar).
 - Quizzes de cidades dos EUA: o estado ocupa a largura da tela (a Califórnia usava um terço).
 - Rodada 286: Kiribati, Saara Ocidental e Mônaco com um nome só na região e no país; limite de tempo dos testes em 30 s.
+- Rodada 287: no Modo domínio, país de uma região só (Kiribati, Mônaco, Saara Ocidental) abre direto na quantidade de cidades.

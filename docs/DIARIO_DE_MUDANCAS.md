@@ -2501,3 +2501,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/data/nomesEstadosAmerica.ts`, `src/data/estadosAmerica.test.ts`, `package.json`.
 - **Verificação:** o teste novo falha sem a mudança. Todas as etapas do `npm run check` passaram (432 testes). Não vi na tela.
 - **Commit:** "Kiribati, Saara Ocidental e Mônaco com um nome só".
+
+### Rodada 287 — País de uma região só abre direto nas cidades
+
+- **O que mudou:** no Modo domínio, Kiribati, Mônaco e Saara Ocidental abrem direto na escolha da quantidade de cidades. O botão voltar também pula a etapa que saiu.
+- **Por quê:** antes havia uma tela no meio com um mapa e um único botão, com o nome do próprio país. Depois da rodada 286, o título seguinte ainda ficaria "Kiribati (Kiribati)".
+- **O que ficou de fora:** países com duas ou mais regiões não mudam.
+- **Arquivos:** `src/dominio/DominioAmerica.tsx`, `src/telas.test.tsx`.
+- **Verificação:** teste novo com Kiribati, ida e volta. Fotos em 360 px de Kiribati, Mônaco e Portugal. Também olhei 7 estados dos EUA no quiz de cidades (Tennessee, Michigan, Maryland, Massachusetts, Idaho, Nova Iorque e Delaware): bem enquadrados. Todas as etapas do `npm run check` passaram (433 testes).
+- **Commit:** "País de uma região só abre direto nas cidades".

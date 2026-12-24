@@ -306,6 +306,18 @@ describe('telas', { timeout: 30_000 }, () => {
     await ver('0/5')
   })
 
+  it('país de uma região só abre direto na quantidade de cidades, e o voltar não para no meio', async () => {
+    await ativarComplexo()
+    for (const t of ['Modo treino', 'Mapas', 'Modo domínio', 'Domínio Oceania', 'Kiribati', 'Top 5']) await tocar(t)
+    await ver('Kiribati · ')
+    const voltar = () => act(async () => tela.querySelector<HTMLButtonElement>('.voltar-topo')!.click())
+    await voltar()
+    await ver('Top 5')
+    expect(tela.querySelector('h2')!.textContent).toBe('Kiribati')
+    await voltar()
+    await ver('Fiji')
+  })
+
   it('revisão de cidades guarda cada resposta na hora e não pula nenhuma', async () => {
     const vencida = { caixa: 1, proxima: 1 }
     const cidades = ['cidade:06:Los Angeles', 'cidade:48:Houston', 'cidade:53:Seattle']
