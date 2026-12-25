@@ -98,3 +98,16 @@
 - **Verificação:** todas as etapas do `npm run check` (485 testes). Fotos antes e depois de Barbados, Santa Lúcia, Antígua, Jamaica e Malta. Pinça e arrasto no celular simulado lento: mesma velocidade. Enquadramento de Mundo, Oceania, Ásia e África igual. Não testado num celular de verdade.
 - **Versão:** 0.109.14, com APK e exe. Fora do site.
 - **Commit:** "Ilhas com contorno detalhado nos mapas".
+
+### Rodada 411 — Desafio diário: correções do print do usuário
+
+- **O que mudou:**
+  - Tocar num número ou texto não seleciona mais nada nem abre a busca do Google. Vale para o app inteiro no celular; os campos de digitar seguem normais.
+  - A barra do topo do celular tem a cor do fundo do app, no claro e no escuro. Era azul forte em qualquer tema.
+  - O calendário usa a largura da tela (237 para até 352 px), com as setas nas pontas. A do próximo mês apaga no mês atual.
+  - "Dia feito" virou uma legenda discreta: brilhando logo acima de "Começar desafio", parecia um botão e parecia falar de hoje.
+  - Android: com o celular no tema escuro, a barra de baixo segue o fundo do app. Só vale com o próximo APK.
+- **Por quê:** print do usuário no celular, em 2026-12-25.
+- **Arquivos:** `src/index.css`, `src/config.ts`, `index.html`, `src/diario/Diario.tsx`, `src/diario/Diario.css`, `android/app/src/main/res/values-night/colors.xml`.
+- **Verificação:** todas as etapas do `npm run check` (485 testes); fotos em 320, 360 e 411 px; `sobras.mjs`, 350 jogadas, 0 achados. A barra de baixo e a busca do Google não foram conferidas num celular de verdade.
+- **Commit:** "Desafio diário: toque não abre a busca, barra do topo e calendário".

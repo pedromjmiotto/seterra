@@ -52,6 +52,8 @@ export function aplicarConfig(c: Config): void {
   el.lang = c.idioma
   if (c.tema === 'automatico') delete el.dataset.tema
   else el.dataset.tema = c.tema
+  // Barra do topo do celular com a cor do fundo; no automático, cada meta vale no seu tema do aparelho.
+  for (const m of document.querySelectorAll<HTMLMetaElement>('meta[name=theme-color]')) m.content = (c.tema === 'automatico' ? m.media.includes('dark') : c.tema === 'escuro') ? '#0c1c2b' : '#eef4f5'
   if (c.daltonico) el.dataset.daltonico = 'sim'
   else delete el.dataset.daltonico
   if (c.realista) el.dataset.realista = 'sim'

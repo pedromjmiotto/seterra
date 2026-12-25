@@ -158,6 +158,21 @@ body {
   color: var(--cor-texto);
 }
 
+/* Toque no celular não seleciona texto: tocar num número abria a busca do Google por cima do jogo. Campo de digitar segue normal. */
+@media (pointer: coarse) {
+  body {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  input,
+  textarea {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+}
+
 h1,
 h2 {
   color: var(--cor-texto);

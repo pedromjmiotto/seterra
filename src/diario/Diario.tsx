@@ -77,7 +77,7 @@ export function Diario({ onVoltar }: { onVoltar: () => void }) {
               ‹
             </button>
             <strong className="cal-mes">{tituloMes}</strong>
-            <button type="button" onClick={() => setMesOffset(mesOffset + 1)} aria-label={TEXTOS.proximoMes}>
+            <button type="button" disabled={mesOffset === 0} onClick={() => setMesOffset(mesOffset + 1)} aria-label={TEXTOS.proximoMes}>
               ›
             </button>
           </div>

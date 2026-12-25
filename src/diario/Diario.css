@@ -1,4 +1,5 @@
 .calendario {
+  width: 100%;
   max-width: 22rem;
   margin: 0 auto;
 }
@@ -36,18 +37,18 @@
   justify-content: center;
   gap: 0.6rem;
   margin: 0.6rem 0 0;
-  font-weight: 600;
+  font-size: 0.9rem;
 }
 
 .cal-marca {
   display: grid;
   place-items: center;
-  width: 1.8rem;
-  height: 1.8rem;
-  border-radius: 50%;
+  width: 1.3rem;
+  height: 1.3rem;
+  border-radius: 0.35rem;
+  font-size: 0.8rem;
   background: var(--cor-sucesso);
   color: var(--cor-sobre-sucesso);
-  box-shadow: 0 0 0 3px rgb(255 255 255 / 0.15), 0 0 12px var(--cor-sucesso);
 }
 
 .cal-grade {
@@ -96,4 +97,14 @@
 
 .cal-dia.hoje {
   border-color: var(--cor-destaque);
+}
+
+/* Setas do mês nas pontas do calendário. A do próximo mês apaga no mês atual: não há desafio no futuro. */
+.lista-botoes .cal-topo button {
+  flex: none;
+  width: 44px;
+}
+
+.lista-botoes .cal-topo button:disabled {
+  opacity: 0.35;
 }

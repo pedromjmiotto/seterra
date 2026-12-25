@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Celular no tema escuro: barras com a cor do fundo do app (--cor-fundo). -->
+    <color name="cor_marca">#0c1c2b</color>
+</resources>
