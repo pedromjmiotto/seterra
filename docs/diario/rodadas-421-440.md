@@ -148,7 +148,18 @@
 - **Por quê:** pedido do usuário: a porcentagem vale mais que o tempo.
 - **Também mudou:** partida com lugar revelado agora entra no ranking (antes ficava de fora, pelo tempo), e desistir no Digitar entra se houve algum acerto. O limite da contagem regressiva não mudou. São guardados 10 por pessoa.
 - **Resultados antigos:** não tinham porcentagem guardada; continuam na lista, só com o tempo, depois dos novos.
-- **FPS baixo nos prints do usuário (Ásia Digitar, 10; Europa contagem regressiva, 6):** o celular usa a versão do site, 0.110.0, sem as rodadas 417 a 421. Maior tarefa da placa de vídeo em seis gestos, tema escuro (acima de 40 ms trava): Ásia 118 na 0.110.0 e 28 agora; Europa 136 e 16. No tema claro, Américas 109 e 12. Outros seis quizzes na versão nova: até 25, menos a Rússia, que marcou 41 uma vez e no máximo 13 em duas repetições.
+- **FPS baixo nos prints do usuário (Ásia Digitar, 10; Europa contagem regressiva, 6):** o celular usa a versão do site, 0.110.0, sem as rodadas 417 a 421. Maior tarefa da placa de vídeo em seis gestos, tema escuro (acima de 40 ms trava): Ásia 118 na 0.110.0 e 28 agora; Europa 136 e 16. No tema claro, Américas 109 e 12. Outros seis quizzes na versão nova: até 25, menos a Rússia, que marcou 41 ao afastar (a repetição com 13 não valeu: o mapa já estava afastado; ver a rodada 435).
 - **Arquivos:** `src/game/usuarios.ts` e teste, `src/usuarios/Usuarios.tsx`, `src/App.tsx`, `src/i18n/*.ts`, docs.
 - **Verificação:** todas as etapas do `npm run check` (497 testes); ranking e desistência vistos na tela em 360 × 740. Não testado num celular de verdade. Título traduzido pelo modelo, a revisar.
 - **Commit:** "Ranking com a porcentagem de acerto".
+
+### Rodada 435 — Contagem regressiva no ranking e estados mais leves ao afastar
+
+- **Contagem regressiva:** a lista dela dizia "Ainda sem resultados" para sempre, porque o modo deixou de gravar na 0.67.0. Agora guarda porcentagem e tempo, mesmo quando o tempo acaba (0% não entra). Resultados de antes da 0.67.0 aparecem no fim, com o número de acertos, como eram.
+- **Ranking:** com letra grande, o número da posição saía cortado na esquerda. Conferido em 320 × 568 com letra grande e fonte de dislexia, em alemão, e com nome de 29 letras.
+- **Afastar o mapa de estados:** os vizinhos detalhados eram dois terços do trabalho da placa de vídeo. Com os dedos afastando, o contorno leve entra mais cedo; ao soltar perto, o detalhado volta (conferido).
+- **Medição (maior tarefa ao afastar, em ms; acima de 40 trava):** Rússia com mapa realista e rios, 39 a 47 → 27; sem eles, 25 → 20. Canadá sem eles, 35 → 16; com eles, 18 a 26 → 18. Américas, mundo e Noruega, iguais. Quadros do processador, 6 vezes mais lento, iguais.
+- **Correção:** a repetição da Rússia na rodada 434 não valia.
+- **Arquivos:** `src/components/GeoMap.tsx`, `src/App.tsx`, `src/game/usuarios.ts`, `src/usuarios/Usuarios.tsx` e `.css`, docs.
+- **Verificação:** todas as etapas do `npm run check` (497 testes); partida de contagem regressiva jogada pelo robô (26,6% entrou na lista). Não testado num celular de verdade.
+- **Commit:** "Contagem regressiva no ranking e estados mais leves ao afastar".

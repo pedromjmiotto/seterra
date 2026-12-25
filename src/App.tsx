@@ -678,6 +678,9 @@ function Jogo() {
           if (acertou || tela.modo !== 'digitar') registrarResposta(`pais:${id}`, acertou)
         }
         const aoFim = (ms: number, acertos: number, completo: boolean, valeTempo = true, depois = 0) => {
+          // A porcentagem vem antes do tempo, então o ranking aceita partida com revelados, com desistência no digitar ou com o tempo esgotado.
+          const feito = fracao({ acertos, depois, total })
+          if (completo || feito > 0) registrarHistorico(tela.quizId, tela.modo, dificuldade, ms, feito)
           if (tela.modo === 'relogio') {
             // Terminar dentro do recorde também melhora o recorde de tempo.
             if (completo && valeTempo) registrarRecorde(tela.quizId, 'clicar', ms, dificuldade)
@@ -685,8 +688,6 @@ function Jogo() {
             return
           }
           if (completo && valeTempo) registrarRecorde(tela.quizId, tela.modo, ms, dificuldade)
-          // A porcentagem vem antes do tempo, então o ranking aceita partida com revelados ou com desistência no digitar.
-          if (completo || acertos > 0) registrarHistorico(tela.quizId, tela.modo, dificuldade, ms, fracao({ acertos, depois, total }))
           registrarPartida(tela.quizId, tela.modo, { tempoMs: ms, acertos, total, completo, valeTempo })
           setVersaoRecordes((v) => v + 1)
         }

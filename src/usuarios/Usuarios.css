@@ -43,7 +43,9 @@
 }
 
 .historico ol {
-  padding-left: 20px;
+  /* Número dentro da linha: fora dela, o "10." saía da tela com letra grande. */
+  list-style-position: inside;
+  padding-left: 0;
 }
 
 .historico li {

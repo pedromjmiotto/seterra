@@ -48,7 +48,7 @@ export function nomeAtual(): string {
   return u.lista[u.atual] ?? ''
 }
 
-// Um resultado: `valor` é o tempo em ms (modos de tempo) ou o número de acertos (contrarrelógio).
+// Um resultado: `valor` é o tempo em ms. No contrarrelógio até a 0.66, sem `fracao`, era o número de acertos.
 export interface Resultado {
   usuario: string
   valor: number
@@ -66,9 +66,7 @@ export function lerHistorico(quizId: string, modo: string, dificuldade: string):
   try {
     const h = JSON.parse(localStorage.getItem(chaveHistorico(quizId, modo, dificuldade)) ?? '[]') as Resultado[]
     // Só resultados inteiros: um item estragado derrubaria a tela do quiz.
-    const certos = Array.isArray(h) ? h.filter((r) => typeof r?.usuario === 'string' && Number.isFinite(r.valor) && Number.isFinite(r.data) && (r.fracao === undefined || Number.isFinite(r.fracao))) : []
-    // No contrarrelógio o valor são acertos, não tempo: fica na ordem em que foi guardado.
-    return modo === 'relogio' ? certos : certos.sort(melhorPrimeiro)
+    return Array.isArray(h) ? h.filter((r) => typeof r?.usuario === 'string' && Number.isFinite(r.valor) && Number.isFinite(r.data) && (r.fracao === undefined || Number.isFinite(r.fracao))).sort(melhorPrimeiro) : []
   } catch {
     return []
   }

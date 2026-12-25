@@ -557,13 +557,15 @@ const travarVertical = useRef(false)
         no.style.willChange = ''
         ctmParado = null
       }
+      const desenhadoAntes = desenhado?.k ?? 0
       desenhado = { k: t.k, x: t.x, y: t.y }
       if (naPagina) no.style.touchAction = rolaPagina() ? 'pan-y' : ''
       const k = t.k
       // Histerese: entra no contorno leve abaixo de 3x e volta ao detalhado acima de 3,5x, sem piscar na fronteira.
+      // Com os dedos afastando, o leve entra já em 7x: os vizinhos detalhados pesavam na placa de vídeo. Ao soltar, vale a regra de sempre.
       // Em tela estreita o desenho aparece menor: o detalhe só faz diferença com mais zoom (a Europa abria com 430 mil pontos no celular).
       const kTela = k * Math.min(1, no.clientWidth / vbWRef.current || 1)
-      const deveLeve = temLeveRef.current && (kTela < 3 || (kTela < 3.5 && leveRef.current))
+      const deveLeve = temLeveRef.current && (kTela < 3 || (kTela < 3.5 && leveRef.current) || (emGesto && kTela < 7 && (leveRef.current || t.k < desenhadoAntes)))
       // Trocar o contorno de todos os países custa caro: espera o dedo sair da tela. Afastando, o leve entra já, porque redesenhar com o detalhado custa mais.
       const trocar = !emGesto || (deveLeve && !leveRef.current)
       if (trocar) leveRef.current = deveLeve

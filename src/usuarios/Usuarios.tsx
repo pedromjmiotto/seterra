@@ -74,7 +74,6 @@ export function Historico({ quizId, dificuldade, usuarios, modoFixo }: { quizId:
   const modo = modoFixo ?? modoLocal
   const [quem, setQuem] = useState('')
   const lista = lerHistorico(quizId, modo, dificuldade).filter((r) => !quem || r.usuario === quem).slice(0, MAX_HISTORICO)
-  const texto = (valor: number) => (modo === 'relogio' ? String(valor) : formatarTempo(valor))
   return (
     <section className="historico">
       <h2>{TEXTOS.melhoresResultados}</h2>
@@ -99,7 +98,7 @@ export function Historico({ quizId, dificuldade, usuarios, modoFixo }: { quizId:
         <ol>
           {lista.map((r) => (
             <li key={r.data}>
-              <strong>{r.fracao === undefined ? texto(r.valor) : porcento(r.fracao)}</strong>{r.fracao !== undefined && ` · ${texto(r.valor)}`} · {r.usuario || TEXTOS.semNome} · <small>{new Date(r.data).toLocaleDateString(IDIOMA)}</small>
+              <strong>{r.fracao !== undefined ? porcento(r.fracao) : modo === 'relogio' ? r.valor : formatarTempo(r.valor)}</strong>{r.fracao !== undefined && ` · ${formatarTempo(r.valor)}`} · {r.usuario || TEXTOS.semNome} · <small>{new Date(r.data).toLocaleDateString(IDIOMA)}</small>
             </li>
           ))}
         </ol>
