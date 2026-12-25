@@ -52,6 +52,11 @@
     height: 35vh;
   }
 
+  /* Oceano: o mundo só cobre o quadro sem os lados a mais; esticado, sobrava mar que não existe. */
+  .perg > svg.mapa-oceano {
+    width: auto !important;
+  }
+
   @media (max-height: 600px) {
     .perg > svg {
       /* Nunca mais largo que 2:1, a forma do desenho: sobrava mar falso dos lados. */

@@ -3306,3 +3306,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/extras/Extras.tsx`, `src/extras/pertoDoQuadro.test.ts`.
 - **Verificação:** fotos de antes e depois e 10 perguntas do quiz de verdade. Todas as etapas do `npm run check` passaram (462 testes). Nada foi testado num celular de verdade.
 - **Commit:** "Mapinhas das perguntas sem mar falso".
+
+### Rodada 365 — Oceanos sem mar falso também em celular baixo
+
+- **O que mudou:** em celular baixo, o mapa dos oceanos Atlântico, Pacífico, Índico e Antártico fica um pouco mais estreito, sem os lados que mostravam mar que não existe. Os mares pequenos continuam na largura toda.
+- **Por quê:** era a sobra anotada na rodada 364.
+- **Conferido sem mudar nada:** os mapas de 10 regiões do modo estudo, em celular e computador. Os países aparecem inteiros. Só a Rússia, na Europa Oriental em celular em pé, passa da borda direita, como já era combinado.
+- **Arquivos:** `src/extras/Extras.tsx`, `src/perguntas/Perguntas.css`.
+- **Verificação:** fotos do Atlântico, do Pacífico e do Antártico em 360 x 600 e tamanho do quadro medido em mais 4 telas. O Índico só teve o tamanho medido. Todas as etapas do `npm run check` passaram (462 testes). Nada foi testado num celular de verdade.
+- **Commit:** "Oceanos sem mar falso em celular baixo".

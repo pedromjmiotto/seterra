@@ -573,7 +573,7 @@ function mapaDoLugar(lugar: Item, formas: Map<string, Item>) {
   const [[x0, y0], [x1, y1]] = caminho.bounds(lugar)
   projecao.clipExtent(CORTE)
   return (
-    <svg viewBox="0 0 300 220" style={ESTILO_MAPA} aria-hidden="true">
+    <svg className={projecao.scale() < 125 ? 'mapa-oceano' : undefined} viewBox="0 0 300 220" style={ESTILO_MAPA} aria-hidden="true">
       <path d={caminho(ILHAS) ?? ''} fill="var(--mapa-contexto)" />
       {[...formas].filter(([, x]) => perto(x)).map(([id, x]) => (
         <path key={id} d={caminho(leves?.get(id) ?? x) ?? ''} fill="var(--mapa-contexto)" stroke="#fff" strokeWidth="0.5" />
