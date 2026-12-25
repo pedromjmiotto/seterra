@@ -1,0 +1,40 @@
+# Progresso antigo, parte 6
+
+- Rodada 338: contornos da França e da Noruega sem os territórios distantes, atóis mais visíveis; Rio São Lourenço e Mar de Scotia saíram das perguntas (desenho incompleto na fonte).
+- Rodada 339: contorno detalhado só nas cópias do mundo que aparecem (parada ao soltar o zoom de ~170 para ~70 ms); San Marino e Vaticano por cima da Itália; o aumento da lupa diminui ao aproximar.
+- Rodada 340 (0.109.3): o traço grosso do mapa-múndi fica só com países de ilhas; Honduras, Panamá, Equador e outros de terra firme perderam o contorno grosso.
+- Rodada 341: o nome e a seta da resposta revelada vão para a cópia do mundo que está na tela (antes, 10 de 10 ficavam fora no mapa-múndi do celular); o mapa anda só o necessário para mostrar a resposta.
+- Rodada 342: o nome da resposta revelada desconta a barra de cima e a pergunta (Ilhas Três Reis ficava escondido); conferido em estados, capitais e cidades.
+- Rodada 343: no modo Digitar, o último nome acertado aparece no mapa, com seta branca nos lugares pequenos (menos em "Sem pistas").
+- Rodada 344: tocar dentro de um país perto de um vizinho pequeno não conta mais como o vizinho (1.064 de 14.600 toques simulados → 0).
+- Rodada 345: o toque ao lado de um país pequeno vale até 16 pixels da tela (no celular eram 4 no Mundo inteiro); a 9 pixels, Oceania foi de 55% para 83% de acerto.
+- Rodada 346: o toque duplo que aproxima o mapa não gasta mais uma tentativa (o erro do primeiro toque é desfeito).
+- Rodada 347: tocar em cidades amontoadas (Havaí, Kansas, Colorado) aproxima o mapa ali em vez de contar como resposta; bolinhas não passam de 16 pixels.
+- Rodada 348: o toque usa a posição exata do dedo (o navegador do celular desviava para o vizinho), e tocar num amontoado de países miúdos aproxima o mapa. Mundo inteiro: de 34 para 57 certas em 70, com o robô.
+- Rodada 349: o lugar pedido vale se está a até 4 pixels do dedo (divisas, costas e vizinhos já respondidos). Mundo inteiro: 66 de 70 com o robô; estados dos EUA, Japão e Brasil sem erros.
+- Rodada 350: versão 0.109.4, com o APK e o exe das rodadas 341 a 349.
+- Rodada 351: com várias ilhotas debaixo do dedo, todas contam (antes, só a mais próxima). Mundo inteiro: 109 de 110 com o robô.
+- Rodada 352: nos quizzes de membros, o membro debaixo do dedo vale (a Itália contava como Vaticano). Versão 0.109.5, publicada no site com as rodadas 331 a 352.
+- Rodada 353: o Mundo inteiro abre cobrindo a tela do polo Norte à Antártida, e esse é o zoom mínimo (no celular, 73% da tela era mar que não existe). Falta fazer o mesmo nos continentes.
+- Rodada 354: continentes, regiões, membros e estudo também não mostram mar além dos polos, ao abrir, afastando ou arrastando.
+- Rodada 355: Oceania cobre a tela inteira no celular comprido; medição dos polos completada nos mapas que faltavam.
+- Rodada 356: nos quizzes de membros e fronteiras, no celular, os botões de zoom ficam embaixo e a régua acompanha a borda do mapa.
+- Rodada 357: mapas de estados abrem no maior tamanho que cabe, sem região escondida; minimapa marca países finos (Chile).
+- Rodada 358: quizzes de cidades abrem mais perto quando as cidades ocupam só um pedaço do estado (São Paulo quase dobrou).
+- Rodada 359: no fim do jogo, o mapa do continente cabe acima do resultado. Pendente de decisão: projeção sem cantos arredondados, para tirar o mar falso dos lados.
+- Rodada 360: versão 0.109.6, com as rodadas 353 a 359.
+- Rodada 361: o cartão de fim de jogo cabe inteiro em celular pequeno, sem a frase repetida "Nenhum erro.".
+- Rodada 362: em celular pequeno, as respostas cabem nos botões e o "Próxima" não sai da tela.
+- Rodada 363: com letra grande e fonte para dislexia, os nomes não partem mais no meio nas respostas; abertura e resposta dos quizzes medidas (até 0,7 s e 50 ms).
+- Rodada 364: os mapinhas das perguntas (Nomear no mapa, ilhas, oceanos) não mostram mais mar fora do planeta, com teste permanente.
+- Rodada 365: mapas dos oceanos sem mar falso também em celular baixo; modo estudo conferido em 10 regiões.
+- Rodada 366: placar dos quizzes de clicar cabe na tela do celular com letra grande e fonte para dislexia.
+- Rodada 367: cartão de resultado, ajustes e régua do mapa cabem na tela com letra grande e fonte para dislexia.
+- Rodada 368: no mapa realista, Filipinas, Samoa e outras ilhas sem buracos nem relevo do mar; fluidez medida com realista e rios (60 quadros por segundo).
+- Rodada 369: relevo do mapa realista sem quadradinhos, mais rápido e com pausas menores ao abrir.
+- Rodada 370: versão 0.109.7 (APK e exe).
+- Rodada 371: conferência do resultado com erros em 19 idiomas e dos mapas em tablet; nenhum defeito para corrigir.
+- Rodada 372: no celular em pé, o modo Digitar abre o país abaixo dos botões de zoom e do mini-mapa; placar em indonésio cabe em 320 px.
+- Rodada 373: no celular, o mapa do modo Digitar termina onde a caixa de escrever começa (ilhas em quadros e o sul dos EUA abriam cortados).
+- Rodada 374: no modo Digitar, os botões de zoom saem enquanto o teclado do celular está aberto (cobriam estados e países inteiros).
+- Rodada 375: versão 0.109.8; o Modo domínio responde ao toque na hora e o mapa do mundo é medido aos poucos.

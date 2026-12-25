@@ -1,0 +1,178 @@
+# Progresso antigo, parte 1
+
+# Progresso
+
+Status das partes do projeto. Atualizar ao fim de cada parte.
+
+- [x] Parte 0 — Base do projeto (Vite + React + TypeScript, dependências, CLAUDE.md, DATA_SOURCES.md, .gitignore)
+- [x] Parte 1 — Dados: geo.ts (países e estados), quizzes.ts (europa, america, estados-eua), aliases.ts e validação (npm run validate)
+- [x] Parte 2 — Componente GeoMap (SVG, fitExtent, identidade para EUA, zoom/arrastar, marcadores de centroide) e página /dev
+- [x] Parte 3 — Modo clicar: lógica em src/game/clickMode.ts (testes), tela ClickGame com progresso, erros, cronômetro e resumo
+- [x] Parte 4 — Modo digitar: normalização e correspondência exata em src/game/typeMode.ts (testes), tela TypeGame com contador, cronômetro e Desistir
+- [x] Parte 5 — App navegável: tela inicial, escolha de modo, recordes em localStorage (try/catch), tema claro/escuro, layout responsivo, textos em src/textos.ts
+- [x] Parte 6 — Dados do mundo: 195 países em src/data/world.json, bandeiras conferidas, nomes das capitais em português, Nauru e Palestina sem capital (inexistente), validate:world passando. Revisar: capitais de Tanzânia, Benin e Costa do Marfim.
+- [x] Parte 7 — Mapa-mundo: enquadramento por sub-região (dados), Pacífico, marcadores na capital para países sem forma, /dev mostra as 13 sub-regiões. Pendente: conferência visual de Fiji, Kiribati e Rússia no antimeridiano.
+- [x] Parte 8 — Quizzes do mundo: um por sub-região (13), um por continente (5) e um com o mundo inteiro. Menu em níveis: Mundo > continente > sub-região > modo. Mapa dos EUA voltou ao sentido certo. Aliases conferidos na Wikipédia.
+- [x] Parte 9 — Domínio EUA: 50 estados com progresso e cor por domínio; níveis 5/10/20/50 com aviso quando o estado tem menos cidades; mapa ampliado com pontos que crescem com o zoom e rótulo no hover/acerto; modos clicar e digitar (com St./Saint e Ft./Fort); progresso por estado e nível; rodapé com a fonte.
+- [x] Ajuste do modo clicar: nome nunca aparece no hover; acerto de primeira fica verde, depois de erro fica amarelo; após 3 erros seguidos o alvo pisca cinza claro e vermelho com o nome na frente até ser clicado.
+- [x] Parte 10 — Capitais e bandeiras: perguntas capital→país, país→capital (digitar, com aliases), bandeira→país e país→bandeira (4 opções da mesma sub-região); modo misto; dificuldade do mapa (com fronteiras, sem fronteiras, sem pistas). Pendente: dificuldade ainda não se aplica às perguntas de texto.
+- [x] Parte 11 — Modo estudo e revisão: 4 etapas por sub-região (identidades com mapa de domínio, pistas e mnemônicos, curiosidades, desafio de 3 perguntas); estrutura vazia em src/data/study/ (conteúdo a escrever pelo usuário); repetição espaçada Leitner com 5 caixas para países, capitais e cidades; Revisão do dia.
+- [x] Parte 12 — Polimento visual e desempenho: tokens de design (cores, espaçamento, tipografia) com tema claro, escuro e automático; modo daltonismo (azul e laranja) com sinal além da cor (traço sólido, pontilhado ou tracejado no mapa, ✓ e ✗ nos textos); animações de até 200 ms, desligadas com prefers-reduced-motion; zoom do mapa sem re-render do React; alvos de toque de 44 px e mapa limitado no celular no modo digitar; foco visível; PWA instalável e offline (vite-plugin-pwa); dados geográficos e telas pesadas sob demanda.
+- [x] Parte 13 — Acabamento final: estatísticas por quiz e modo (melhor tempo e precisão), cinco conquistas, desafio diário com semente pela data e compartilhamento (Web Share API, com cópia como alternativa); idiomas pt-BR, en e es (textos em src/i18n, nomes de países pelo i18n-iso-countries, estados e cidades dos EUA com nome oficial em inglês); testes de normalização, aliases, caixas Leitner, estatísticas, diário e compartilhamento; npm run check e GitHub Actions; README final com fontes e licenças.
+- [x] Parte 14 — Tradução completa: capitais em en e es, estados em pt e es (en pelo Census), testes de cobertura dos nomes. Cidades dos EUA continuam em inglês.
+- [x] Parte 15 — Executável para Windows: Electron em electron/main.ts e electron/preload.ts (janela 1280x800, mínimo 900x600, contextIsolation ligado, nodeIntegration desligado, sandbox ligado, pedidos externos bloqueados, links abrem no navegador); build separado com npm run build:electron (base ./, sem service worker, sem módulos ES para funcionar em file://); npm run electron:dev e npm run dist (release/Seterra-0.1.0-portable.exe, portátil, ícone do app). Testado: app renderiza, localStorage sobrevive a fechar e reabrir, exe portátil abre offline. Executável não é assinado.
+- [x] Parte 16 — Interface: tipografia (Fraunces e Atkinson Hyperlegible, offline), paleta azul-mar, tela inicial em blocos, mapas de continente centralizados no celular e no computador.
+- [x] Parte 17 — Mapas: mapa-múndi com rolagem horizontal infinita (países que cruzam a linha de data aparecem inteiros); quizzes de continente com arraste limitado à área dos países.
+- [x] Parte 18 — Zoom dos continentes: área de desenho acompanha o quiz, que abre maior e cabe na tela; altura limitada pela tela no computador; arraste e zoom mínimo não saem da área do quiz.
+- [x] Parte 19 — Cores do mapa: verde = não clicado; branco = acertou de primeira; amarelo = acertou de segunda; vermelho = revelado; errado 3 vezes pisca branco e vermelho até clicar, então fica vermelho.
+- [x] Parte 20 — Visual novo: marca azul-marinho com dourado e verde de sucesso, bloco de topo na tela inicial, tela de estatísticas em cartões (resumo, lista de quizzes com barra e percentual, conquistas), com layouts para computador, tablet e celular.
+- [x] Parte 21 — Ícones por quiz, botão verde de ação principal, cabeçalho comum nas telas de modo, estudo, domínio, perguntas, desafio diário e estatísticas.
+- [x] Parte 22 — Testes da geometria do mapa (enquadramento de continente, limite de arraste, repetição do mundo, período); cálculo movido para src/components/mapaGeometria.ts.
+- [x] Parte 23 — Domínio EUA: cinza sem progresso, amarelo parcial, verde completo. Aviso de lint no Estudo corrigido. Versão 0.2.1.
+- [x] Parte 24 — Continentes: terra de fora do quiz em verde escuro, sem clique (0.3.0).
+- [x] Parte 25 — Quizzes de mapa em tela cheia (sem caixa, sem botão de resetar, botão de voltar flutuante); continentes abrem com zoom 1,5 e arrasto livre dentro da área do quiz (0.4.0).
+- [x] Parte 26 — Ferramentas temporárias de medição: contador de FPS (?fps) e benchmark de 10 quizzes (?bench). Versão mantida em 0.4.0 (não é release).
+- [x] Parte 27 — Desempenho do mapa: cópias do mundo só quando aparecem na tela, uma aplicação de zoom por quadro, hover sem filtro. Medição antes em docs/medicoes/fps-antes.md (0.4.1).
+
+As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no Git (`git log`).
+
+## 0.15.0 — Domínio América por país
+- Mapa inicial só com países; lista com dois por linha; vizinhos em verde escuro em todos os mapas do modo.
+- Corrigidos os mapas de estados e cidades (antes de cabeça para baixo na 0.14.0).
+- Pendente: traduzir nomes dos estados.
+
+## 0.15.1 — correções (Bloco 1 do docs/planos/PLANO_50.md)
+- Revisão de cidades da América; cidades sem nome repetido por estado; fontes no cache offline; "sem pistas" sem destaque.
+- Voltar do Android nos modos Domínio, perguntas e desafio; mapa não volta ao zoom inicial no fim da partida.
+- Ponto só para acerto de primeira; desafio do dia pela metade é retomado; recorde por dificuldade e sem itens revelados.
+
+## 0.16.0 — idiomas (Bloco 2 do docs/planos/PLANO_50.md)
+- Estados da América, países do Domínio América, capitais-ponto e calendário no idioma escolhido.
+- Apelidos em inglês e espanhol conferidos na Wikipédia; nomes nativos e moeda da Micronésia revistos.
+- Pendente: capital da Guiné Equatorial (Malabo no projeto, Ciudad de la Paz na Wikidata).
+
+## 0.17.0 — mapas e jogo (Bloco 3 do docs/planos/PLANO_50.md)
+- EUA clicáveis no mapa das Américas; Canadá e México nos mapas dos EUA; botões de zoom; digitar no quiz dos estados.
+- Pular, treinar erros, confirmar saída, vibração, dificuldade lembrada, contrarrelógio de 60 s.
+- Capital da Guiné Equatorial: Ciudad de la Paz.
+
+## 0.18.0 — telas e usabilidade (Bloco 4 do docs/planos/PLANO_50.md)
+- Uma entrada só para Europa e Américas; Domínio EUA no mesmo visual; modos Domínio nas estatísticas; quizzes de país alimentam a revisão.
+- Exportar e importar progresso, tela Sobre, aviso de nova versão, teclado no mapa, Esc nas janelas, cores de domínio no modo daltonismo, sequência de dias.
+
+## 0.19.0 — estudo (Bloco 5) e mapas dos EUA
+- Alasca na posição verdadeira e Havaí num quadro, na mesma escala.
+- Ficha do país com população, área, idiomas e vizinhos; aba de pistas escondida quando vazia; curiosidade (ponto mais alto) na América do Sul.
+
+## 0.20.0 — desempenho e manutenção (Bloco 6 do docs/planos/PLANO_50.md)
+- Domínio América carrega um país por vez; publicação só depois de `npm run check`; ferramentas de medição fora do app publicado.
+- `npm run versao`, `npm run apk`, testes das telas (jsdom), README atualizado, .exe gerado.
+- Pendente de autorização: apagar arquivos antigos (item 49).
+
+## 0.20.1 — cidades no celular e Havaí
+- Bolinhas e nomes das cidades com tamanho em pixels da tela; nome não herda mais o estilo das estatísticas; hover só com mouse.
+- Havaí: 50 cidades (GeoNames) e ilhas visíveis no quiz.
+- Os 431 quizzes de cidades dos dois modos Domínio jogados até o fim em tela de celular.
+
+## 0.20.2 — anel em volta da região tocada
+- O contorno de foco do navegador (ampliado pelo zoom do SVG) saiu do mapa; ponto respondido mantém o tamanho.
+
+## 0.21.0 — modo clicar
+- Botão Pular removido.
+- Com o alvo piscando, clique errado continua ficando vermelho por um instante (sem somar erro); o 3º erro também fica vermelho.
+
+## 0.22.0 — tela de mapas
+- Seletor Modo treino / Modo domínio no topo; quizzes na ordem Mundo, Américas, Europa, África, Ásia, Oceania, Estados dos EUA.
+- docs/planos/PLANO_100.md com as próximas 100 coisas.
+
+## 0.22.1 (PLANO_100, itens 1 a 4)
+- Alvo que pisca fora da tela: o mapa vai até ele.
+- Cidade coberta por outra bolinha: tocar em cima conta.
+- Nomes de cidades não se sobrepõem nem saem da tela; sem espaço, o nome fica oculto até aproximar.
+
+## 0.23.0 (ficha e PLANO_100, itens 5 a 9)
+- Ficha do país: animal símbolo e prato típico (Wikipédia); para revisar.
+- Falha de carregamento: botão de tentar de novo (mapa e Domínio América, que também ganhou voltar).
+- Domínio EUA: lista ordenada no idioma; modo digitar aceita siglas; bandeira dos EUA em imagem.
+
+## 0.23.1
+- Animal símbolo e prato típico completados e revisados (de memória, autorizado; para revisão).
+
+## 0.24.0
+- Modo domínio: Europa (novo) e Caribe (dentro de América).
+
+## 0.25.0
+- Estados completados até 50 cidades com GeoNames completo; modo domínio da África, Ásia e Oceania.
+
+## 0.25.1 (PLANO_200, lote 1)
+- Nomes em português do Brasil (itens 251, 252), título e botões do mapa de domínio (139, 140, 201), animais em espanhol (182), aviso quando não salva (232).
+
+## 0.26.0
+- Domínio EUA começa pelo quiz dos 50 estados; as cidades abrem com 80%, como nos outros países.
+
+## 0.26.1
+- A bolinha não aparece mais em regiões pequenas (Rhode Island) depois de respondidas.
+
+## 0.27.0
+- Mais cidades: estados e províncias completados com lugares do OpenStreetMap.
+
+## 0.28.0 (PLANO_200, itens 101-120)
+- Feitos: 101, 102, 103, 104, 105, 107, 108, 113 (aviso), 114 (Mônaco, Kiribati, Saara Ocidental), 116, 117, 118, 119, 120.
+- Não feitos: 106 (a fonte guardada não diz o tipo do lugar), 109 e 110 (sem fonte de tradução no projeto), 111, 112 e 115 (decisão do usuário).
+
+## 0.28.1
+- A porcentagem do modo domínio conta só os acertos de primeira; os feitos depois de errar aparecem à parte. Registro antigo é substituído na próxima partida.
+
+## 0.28.2
+- Acerto depois de errar vale metade na porcentagem (ex.: 99 de primeira e 1 de segunda em 100 = 99,5%).
+
+## 0.29.0
+- Tela "Pesquisar quiz": tipo (mapa, capitais, bandeiras, contorno), lugar (país, estado, cidade), clicar ou digitar e dificuldade.
+- Modo novo: contorno do país.
+
+## 0.30.0
+- Aba Códigos nas configurações, com dois personagens desenhados.
+- Cidades repostas nas vagas abertas pela limpeza de nomes repetidos (GeoNames e OpenStreetMap). Lista em docs/planos/ESTADOS_ABAIXO_DE_50.md.
+
+## 0.31.0
+- Cidades de outros alfabetos com nome em português, inglês ou espanhol, quando o GeoNames traz.
+
+## 0.32.0
+- "Mais quizzes" no modo treino: vizinhos, qual é maior, nomear no mapa e rota entre países.
+
+## 0.33.0
+- Mais quizzes: montanhas, desertos, oceanos e mares, moedas, idiomas, pontos turísticos e bandeiras de estados (Brasil e EUA, sem Mississippi).
+- Falta o quiz de rios: a fonte baixada não traz os nomes em português.
+
+## 0.34.0
+- Quiz de rios (48 rios).
+- Antártida no mapa-múndi e no fundo dos quizzes.
+
+## 0.35.0
+- Chave "Mapa realista" nas Configurações (desligada por padrão): relevo, vegetação, desertos e áreas urbanas.
+- Chaves liga/desliga nas Configurações.
+- Bandeira do Mississippi no quiz de bandeiras de estados.
+
+## 0.36.0
+- 1.034 cidades novas da Wikidata (abaixo de 50: de 505 para 478 unidades).
+- Quiz "Regiões pequenas": unidades com menos de 10 cidades jogam juntas (25 países).
+
+## 0.37.0
+- Zoom máximo 5x maior.
+- Lupa (ligada por padrão): países minúsculos aparecem aumentados, com a mesma forma.
+- Seta no país minúsculo revelado; nome no meio da maior ilha.
+- Nome do país clicado por engano aparece no mapa.
+
+## 0.38.0
+- Ilhas miúdas com traço fino, que engrossa com o zoom.
+
+## 0.39.0
+- O app procura atualização também ao voltar para ele.
+
+## 0.40.0
+- Corrigido: países pequenos aumentados pela lupa mantêm a forma (sem partes soltas, linhas cruzadas nem áreas vazias); traço igual para todos os países do mesmo tamanho.
+
+## 0.41.0
+- Pesquisa: lupa ao lado de Configurações, sem texto; saiu da lista da tela inicial.
+- Configurações em grupos (Jogo, Aparência, Dados, Sobre), com linhas de mesma altura e valores alinhados à direita.
+

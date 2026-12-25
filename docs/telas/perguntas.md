@@ -1,0 +1,8 @@
+# Perguntas e "Mais quizzes"
+
+- **Capitais e bandeiras:** `src/perguntas/Perguntas.tsx`; sorteio em `src/game/perguntas.ts`.
+- **Mais quizzes** (rios, lagos, vizinhos, moedas, membros…): `src/extras/Extras.tsx`. A lista está em `GRUPOS`, e cada pergunta é montada em `montar`. Regras em `logica.ts`, `governo.ts` e `mapaDosMembros.ts`.
+- `entrega.ts` tira pergunta em que o nome entrega a resposta.
+- O mapa da próxima pergunta é preparado antes; a pergunta aparece antes do mapa.
+- Alternativas não podem ter duas respostas certas: países com dado duvidoso ficam fora da pergunta.
+- Nota de país em disputa: `src/components/NotasDisputa.tsx` e `src/data/disputas.json`.

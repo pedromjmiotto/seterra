@@ -1,0 +1,14 @@
+// Joga errando em vários idiomas e mede o cartão de resultado. Como usar: docs/testes/robos.md
+import { c, ev, fim, URL_SITE, z } from './robo.mjs'
+import { mkdirSync, writeFileSync } from 'node:fs'
+mkdirSync('capturas/robo',{recursive:true})
+await c('Emulation.setDeviceMetricsOverride',{width:360,height:640,deviceScaleFactor:1,mobile:true})
+let idx;const CAM=['Começar','Américas','América do Sul','Clicar','Jogar']
+for(const l of (process.argv[2]??'pt,en,es,fr,de,it,nl,pl,ro,cs,sv,hu,id,sw,ha,yo,az,uz,fil').split(',')){try{await c('Page.addScriptToEvaluateOnNewDocument',{source:"localStorage.setItem('seterra:config',JSON.stringify({modoComplexo:true,idioma:'"+l+"'}))"});await c('Page.navigate',{url:URL_SITE});await z(500)
+const B="[...document.querySelectorAll('button')].filter(b=>b.offsetParent)"
+if(!idx){idx=JSON.parse(await ev("const o=[];for(const p of "+JSON.stringify(CAM)+"){let k=-1,L;for(let q=0;q<40&&k<0;q++){await z(50);L="+B+";k=L.indexOf(b(p))}o.push(k);L[k]?.click();await z(300)}return JSON.stringify(o)"));console.log('indices',idx.join())}
+else await ev("for(const k of "+JSON.stringify(idx)+"){let L=[];for(let q=0;q<40&&!L[k];q++){await z(50);L="+B+"}L[k].click();await z(250)}")
+const r=await ev("for(let q=0;q<40&&!document.querySelector('.geomap-svg');q++)await z(50);for(let v=0;v<90&&!document.querySelector('.clicar-resumo');v++){const s=document.querySelector('.geomap-svg');let f=s[Object.keys(s).find(k=>k.startsWith('__reactFiber'))],a,cl;for(let g=f;g;g=g.return){const q=g.memoizedProps;if(!a&&q?.features?.length)a=q.features;if(!cl&&typeof q?.onClique==='function')cl=q.onClique}window.QN??={};const alvo=document.querySelector('.clicar-alvo')?.innerText.trim().split('\\n')[0];const certo=a.find(p=>p.properties.name===alvo)?.id;const errado=a.find(p=>p.id!==certo).id;cl(v%4===3||!alvo?certo:errado);await z(70)}await z(500);const r=document.querySelector('.clicar-resumo');if(!r)return 'sem cartao '+document.body.innerText.slice(0,80);const R=r.getBoundingClientRect();const nt=document.querySelector('.disputa-mapa')?.getBoundingClientRect(),nm=[...document.querySelectorAll('.rotulo-revelado')].map(e=>e.getBoundingClientRect()).find(q=>q.width);const nota='nota '+!!nt+' nome '+!!nm+' cobre '+!!(nt&&nm&&nt.left<nm.right&&nt.right>nm.left&&nt.top<nm.bottom&&nt.bottom>nm.top)+' | ';const bs=[...r.querySelectorAll('button')];return nota+'cartao '+Math.round(R.height)+' botoes '+bs.length+' cortados: '+bs.filter(b=>b.getBoundingClientRect().bottom>Math.min(R.bottom,innerHeight)+1).map(b=>b.innerText).join(' / ')")
+console.log(l,r)
+if(['pt','de','hu'].includes(l)){const s=await c('Page.captureScreenshot',{format:'png'});writeFileSync('capturas/robo/resultado-'+l+'.png',Buffer.from(s.result.data,'base64'))}}catch(e){console.log(l,'ERRO',String(e).slice(0,100))}}
+await fim()

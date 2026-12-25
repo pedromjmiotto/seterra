@@ -1,0 +1,162 @@
+# Diário: rodadas 1 a 20
+
+### Rodada 1 — Registro do trabalho de idiomas no PROGRESS.md
+- **O que mudou:** o `PROGRESS.md` agora tem uma seção "Sem versão ainda" que conta o que foi feito desde a 0.92.0: 16 idiomas novos, capitais e estados traduzidos, fontes para outras escritas e a reorganização das pastas.
+- **Por quê:** a regra 7 do projeto manda registrar cada parte no `PROGRESS.md`, e esse trabalho ainda não estava lá.
+- **Arquivos:** `PROGRESS.md`, `docs/DIARIO_DE_MUDANCAS.md`.
+- **Verificação:** só texto mudou; `npm run check` rodado no fim da rodada.
+- **Commit:** "Registra no PROGRESS o trabalho de idiomas e a reorganização".
+
+### Rodada 2 — Remoção da página temporária de benchmark
+- **O que mudou:** apaguei `src/dev/Benchmark.tsx`, a página que rodava um roteiro de desempenho do mapa-múndi (aberta com `?bench`). O contador de FPS (`?fps`) continua.
+- **Por quê:** o próprio arquivo dizia "TEMPORÁRIO… remover depois dos testes", só funcionava no modo de desenvolvimento e ninguém mais usava. Menos código para manter.
+- **Arquivos:** `src/dev/Benchmark.tsx` (apagado), `src/main.tsx`.
+- **Verificação:** `npm run check` passou (40 arquivos de teste, 150 testes, build ok). O arquivo está no Git e pode ser recuperado se for preciso.
+- **Commit:** "Remove a página temporária de benchmark".
+
+### Rodada 3 — Limpeza de aviso no script de vulcões
+- **O que mudou:** tirei duas variáveis (`lat` e `lon`) que o script `build-vulcoes.mjs` declarava e nunca usava.
+- **Por quê:** eram os únicos avisos de lint que eram lixo de verdade. Os outros avisos (efeitos de React com lista de dependências curta, e arquivos que exportam mais que componentes) são intencionais e mudá-los poderia quebrar o jogo, então deixei como estão.
+- **Arquivos:** `scripts/dados/build-vulcoes.mjs`.
+- **Verificação:** `npm run check` passou (40 arquivos de teste, 150 testes, build ok).
+- **Commit:** "Tira variáveis sem uso do script de vulcões".
+
+### Rodada 4 — Auditoria dos dados dos quizzes e correção de um nome de lago
+- **O que mudou:** rodei uma auditoria em todos os arquivos de dados dos quizzes (nomes vazios, repetidos, com espaços sobrando, sem tradução). O único erro real era o lago "Lago de  Erepecu", com dois espaços no nome. O script `build-lugares.mjs` agora limpa espaços repetidos nos nomes (pt, en e es) e o `lugares.json` foi gerado de novo; só esse nome mudou.
+- **Por quê:** o nome vem do Natural Earth já com o erro, e no modo digitar quem escreve com um espaço só não acertaria.
+- **Arquivos:** `scripts/dados/build-lugares.mjs`, `src/data/lugares.json`.
+- **Verificação:** comparei o arquivo novo com o anterior e só esse nome mudou; `npm run check` passou (40 arquivos de teste, 150 testes, build ok).
+- **Nomes repetidos (resolvido na rodada 7):** lagos e cordilheiras com o mesmo nome em lugares diferentes não geram problema no quiz; ver a rodada 7.
+- **Commit:** "Limpa espaços repetidos nos nomes de lugares".
+
+### Rodada 5 — Conferência dos dicionários de idiomas e "animal nacional" em espanhol
+- **O que mudou:** conferi os 18 dicionários (os 16 novos, mais en e es) contra o português: nenhum texto ficou vazio e nenhum dos 16 novos ficou igual ao português. Em espanhol, "Animal símbolo" (jeito português de dizer) virou "Animal nacional", e a pergunta ficou "¿Cuál es el animal nacional de …?".
+- **Por quê:** o texto antigo era compreensível, mas soava como português; "animal nacional" é o termo natural em espanhol.
+- **Arquivos:** `src/i18n/es.ts`.
+- **Verificação:** `npm run check` passou (40 arquivos de teste, 150 testes, build ok).
+- **Limite da conferência:** ela só mostra texto não traduzido ou vazio; não mede se a tradução está boa. Isso ainda precisa de falantes nativos.
+- **Commit:** "Espanhol: animal nacional no lugar de animal símbolo".
+
+### Rodada 6 — Teste que impede nomes com espaço duplo
+- **O que mudou:** novo teste `src/data/nomesLimpos.test.ts`. Ele abre todos os arquivos JSON de dados e falha se algum nome (`pt`, `en` ou `es`) tiver espaço duplo ou espaço no começo ou no fim.
+- **Por quê:** o erro "Lago de  Erepecu" (rodada 4) veio de uma fonte aberta. Sem o teste, ele poderia voltar na próxima vez que um script de dados for rodado de novo.
+- **Arquivos:** `src/data/nomesLimpos.test.ts` (novo).
+- **Verificação:** o teste passa nos 40 arquivos de dados e o `npm run check` completo passou (41 arquivos de teste, 190 testes, build ok).
+- **Tropeço desta rodada:** a primeira versão do teste usava `node:fs`, e o build recusou porque o app não tem os tipos do Node. Eu commitei sem olhar o resultado final do check, então esse commit saiu com o build quebrado. Corrigi logo em seguida trocando por `import.meta.glob` do Vite, e passei a olhar o código de saída do check antes de commitar.
+- **Commits:** "Teste: nomes dos dados sem espaço duplo" (com o build quebrado) e "Teste de nomes: lê os JSON pelo Vite" (corrige).
+
+### Rodada 7 — Conferência de três pontos, sem mudar código
+- **O que mudou:** nada no código. Conferi três coisas e anotei o resultado.
+  1. **Idioma da página:** o app já atualiza o atributo `lang` do HTML a cada troca de idioma (`src/config.ts`). Isso ajuda leitores de tela e a escolha certa da fonte. Está certo.
+  2. **Nomes repetidos em lagos e cordilheiras:** a função que sorteia as quatro opções (`quatro`, em `src/extras/Extras.tsx`) já tira das opções erradas qualquer lugar com o mesmo nome da resposta certa. Então "Grand Lake" ou "Serra Nevada" nunca aparecem duas vezes na mesma pergunta. Não precisa de correção.
+  3. **Peso das fontes:** as fontes para escritas ainda sem idioma no jogo (árabe, hebraico, indianas, tailandesa, chinesa, japonesa, coreana etc.) somam cerca de 8,7 MB e entram no pacote que o app guarda para funcionar sem internet. Hoje ninguém consegue escolher esses idiomas, então é peso sem uso por enquanto. Não removi, porque foi pedido instalar essas fontes para quando os idiomas chegarem. Se esses idiomas demorarem, vale tirar.
+- **Por quê:** evitar "consertar" o que já funciona e deixar registrado o que foi checado.
+- **Arquivos:** `docs/DIARIO_DE_MUDANCAS.md`.
+- **Verificação:** nenhuma mudança de código; o último `npm run check` (rodada 6) passou.
+- **Commit:** "Diário: conferências da rodada 7".
+
+### Rodada 8 — Quiz novo: "Ano de independência do país"
+- **O que mudou:** novo quiz em "Mais quizzes", grupo "Países e governo". A pergunta é "Em que ano {país} se tornou independente?", com quatro anos como opção. Usa os 156 países de `independencia.json` que têm data e nenhuma observação especial (países com datas ambíguas, como França, Portugal ou Hungria, ficam de fora de propósito). O nome do quiz e a pergunta foram escritos nos 19 idiomas do app.
+- **Por quê:** o arquivo de datas de independência (item 226) existia mas nenhum quiz o usava. É um quiz a mais sem precisar de dado novo.
+- **Arquivos:** `src/extras/Extras.tsx`, `src/i18n/*.ts` (19), `src/data/independencia.test.ts` (novo), `DATA_SOURCES.md`, `PROGRESS.md`.
+- **Verificação:** `npm run check` passou (42 arquivos de teste, 192 testes, build ok). O teste novo confere o formato e a faixa dos anos, e que o quiz tem pelo menos 100 países e 30 anos diferentes.
+- **Atenção:** as datas vêm do conhecimento do modelo (exceção que você autorizou em 2026-12-16) e continuam marcadas para sua revisão. As frases nos 16 idiomas novos foram escritas pelo modelo e precisam de revisão de falantes nativos. Não abri o app para ver o quiz na tela.
+- **Commit:** "Novo quiz: ano de independência do país".
+
+### Rodada 9 — Controles nativos escuros no tema claro (corrigido) e teste do quiz novo na tela
+- **O que mudou:** corrigi um defeito visual em `src/index.css`. Com o tema em "automático" e o computador no modo claro, o app marcava os controles do navegador como escuros. Resultado: o seletor de Idioma nas Configurações aparecia como uma caixa escura com texto cinza, quase ilegível (e a barra de rolagem também escurecia). Agora o escurecimento automático só vale quando o sistema está mesmo no modo escuro; o tema escuro escolhido à mão continua igual.
+- **Como achei:** abri o app no navegador do app (servidor de desenvolvimento), liguei o "Modo complexo" e olhei as Configurações com uma captura de tela.
+- **Teste na tela do quiz da rodada 8:** apareceu em "Mais quizzes" com o nome "Ano de independência do país". A pergunta saiu certa ("Em que ano Bielorrússia se tornou independente?"), com quatro anos diferentes e boa aparência.
+- **Para olhar depois (não mexi):** as perguntas usam o nome do país sem artigo ("Bielorrússia" em vez de "a Bielorrússia"). Esse é o padrão que os outros quizzes já têm; arrumar bem exige uma regra de artigos por país e idioma.
+- **Arquivos:** `src/index.css`.
+- **Verificação:** `npm run check` passou (42 arquivos de teste, 192 testes, build ok); confirmei na tela o seletor claro no tema claro e escuro no tema escuro. O servidor de teste que eu abri foi encerrado.
+- **Commit:** "Tema automático: controles nativos escuros só com o sistema escuro".
+
+### Rodada 10 — Ícones iguais nos quizzes de países da lista de Mapas
+- **O que mudou:** na lista de Mapas > Países, três quizzes (América do Norte e Central, América do Sul e Caribe, Europa) apareciam com o ícone de mapa dobrado, enquanto Mundo, África, Ásia e Oceania usavam o globo. Agora todos usam o globo. A tela da Europa já usava o globo no cabeçalho, então a lista estava inconsistente com ela.
+- **Por quê:** os ícones estavam ligados a nomes antigos de quiz (`europa`, `america`); os nomes atuais (`cont:Europa`, `grupo:norte-central`, `grupo:sul-caribe`) caíam no ícone padrão. A tela de estatísticas usa a mesma função e também fica certa.
+- **Como achei:** abri o app em tamanho de celular (375 pixels) no navegador do app e olhei as telas inicial, Modo treino e Mapas.
+- **Arquivos:** `src/components/icones.ts`.
+- **Verificação:** `npm run check` passou (42 arquivos de teste, 192 testes, build ok) e conferi na tela depois da mudança. O navegador voltou ao tamanho normal e o servidor de teste que eu abri foi encerrado.
+- **Commit:** "Ícone de globo nos quizzes de Europa e Américas".
+
+### Rodada 11 — Anos em ordem nos quizzes de ano
+- **O que mudou:** nos quizzes "Ano de criação do país" e "Ano de independência do país", as quatro opções agora aparecem em ordem cronológica (por exemplo 1948, 1960, 1964, 1991) em vez de embaralhadas.
+- **Por quê:** com anos, a ordem natural ajuda a comparar e a raciocinar ("foi antes ou depois da Segunda Guerra?"). Embaralhado, o jogador perde tempo só lendo.
+- **Arquivos:** `src/extras/Extras.tsx`.
+- **Verificação:** `npm run check` passou (42 arquivos de teste, 192 testes, build ok). Não conferi na tela desta vez; a mudança é uma ordenação simples e o tipo foi checado pelo build.
+- **Commit:** "Opções de ano em ordem cronológica".
+
+### Rodada 12 — Procura por código e dados sem uso (nada para apagar)
+- **O que mudou:** nada no app. Só este registro.
+- **Por quê:** o objetivo pede apagar o que não é necessário. Procurei arquivos de código que ninguém importa e arquivos de dados que ninguém cita.
+- **Resultado:** o único arquivo de código sem importador é `src/main.tsx`, que é a entrada do app (normal). Os arquivos de dados "sem citação" (`cities/`, `estadosAmerica/`, `study/`) são carregados em bloco por `import.meta.glob`, então estão em uso. Os avisos do lint que sobram são os já conhecidos e intencionais.
+- **Arquivos:** `docs/DIARIO_DE_MUDANCAS.md`.
+- **Verificação:** só leitura; não mudei código, então não precisei rodar o `npm run check` de novo (o último, da rodada 11, passou).
+- **Commit:** "Diário: conferências da rodada 12".
+
+### Rodada 13 — Teste com datas de independência bem conhecidas
+- **O que mudou:** novo teste em `src/data/independencia.test.ts` que confere o ano de 10 países cuja data todo mundo sabe (Brasil 1822, EUA 1776, Índia 1947, México 1821, Argentina 1816, Nigéria 1960, Quênia 1963, Paquistão 1947, Ucrânia 1991, Angola 1975).
+- **Por quê:** os dados do quiz vêm do conhecimento do modelo e esperam revisão sua. Esse teste impede que uma edição futura estrague as datas mais óbvias sem ninguém notar. Conferi os dez valores antes: estão certos.
+- **Arquivos:** `src/data/independencia.test.ts`.
+- **Verificação:** `npm run check` passou (42 arquivos, 193 testes, build ok).
+- **Commit:** "Teste: datas de independência conhecidas".
+
+### Rodada 14 — Teste geral das rodadas dos quizzes extras
+- **O que mudou:** novo teste `src/extras/rodadas.test.ts`. Ele monta uma rodada de cada um dos quizzes extras e confere, em cada pergunta, que a resposta certa está entre as opções e que não há opções repetidas. Para isso a função `montar` em `src/extras/Extras.tsx` passou a ser exportada (nenhuma outra mudança no app).
+- **Por quê:** são 61 tipos de quiz e só alguns tinham teste. Um erro de dados que repetisse uma opção ou perdesse a resposta certa passaria despercebido. Agora o `npm run check` pega isso.
+- **Limite honesto:** os quizzes que precisam das formas do mapa (como "Nomear no mapa") não entram, porque o teste não carrega o mapa; ele exige que pelo menos 40 dos 61 sejam verificados, para não passar vazio.
+- **Arquivos:** `src/extras/rodadas.test.ts`, `src/extras/Extras.tsx`.
+- **Verificação:** a primeira tentativa falhou no `npm run check` (erro de tipo no teste, nada foi commitado); corrigi e o check passou. Nenhum problema de dados apareceu.
+- **Commit:** "Teste geral das rodadas dos quizzes extras".
+
+### Rodada 15 — Teste também pega texto quebrado nas perguntas
+- **O que mudou:** o teste geral das rodadas (`src/extras/rodadas.test.ts`) agora também confere que o texto da pergunta e o rótulo de cada opção não estão vazios e não contêm "undefined", "NaN" nem "[object".
+- **Por quê:** esses são os sinais típicos de um dado faltando ou de um texto mal montado, e apareceriam só para o jogador. Agora o `npm run check` avisa antes.
+- **Resultado:** nenhum problema encontrado nos quizzes verificados.
+- **Arquivos:** `src/extras/rodadas.test.ts`.
+- **Verificação:** `npm run check` passou.
+- **Commit:** "Teste: sem texto quebrado nas perguntas extras".
+
+### Rodada 16 — Quais quizzes extras ficam de fora do teste geral (só leitura)
+- **O que mudou:** nada no app. Só este registro.
+- **Por quê:** o teste da rodada 14 ignora quizzes que dão erro sem o mapa. Quis saber se algum erro escondia um defeito de verdade.
+- **Resultado:** 11 quizzes dão rodada vazia só porque dependem do mapa (Nomear no mapa, Rota, Ordem e os de fronteira/membros: UE, Mercosul, OPEP, Brasil, China, Rússia, Índia, Alemanha). Isso é esperado. Nenhum quiz dá erro de programa.
+- **Para olhar depois (não mexi):** três quizzes têm poucas perguntas por rodada, por terem lista curta de dados: Estreitos (3), Moedas antigas (3) e Países que mudaram de nome (5). Não é bug, mas a rodada acaba cedo; ampliar exige novos dados de fonte registrada.
+- **Arquivos:** `docs/DIARIO_DE_MUDANCAS.md`. Usei um teste temporário e apaguei em seguida.
+- **Verificação:** sem mudança de código, então não rodei o `npm run check` de novo (o da rodada 15 passou).
+- **Commit:** "Diário: conferências da rodada 16".
+
+### Rodada 17 — Teste: toda pergunta traduzida cita o país
+- **O que mudou:** novo teste `src/i18n/perguntas.test.ts`. Para cada um dos 19 idiomas, ele chama cada pergunta com nome de país dos quizzes de países e confere que o nome aparece no texto.
+- **Por quê:** as traduções foram feitas em lote para 19 idiomas. Uma pergunta que esquecesse o nome do país ("Em que ano … se tornou independente?") seria um quiz impossível de entender, e ninguém notaria sem falar o idioma.
+- **Resultado:** nenhum defeito achado; as perguntas de todos os idiomas citam o país.
+- **Arquivos:** `src/i18n/perguntas.test.ts`.
+- **Verificação:** `npm run check` passou.
+- **Commit:** "Teste: perguntas traduzidas citam o país".
+
+### Rodada 18 — Teste: nomes de quiz únicos e não vazios em cada idioma
+- **O que mudou:** novo teste `src/i18n/titulos.test.ts`. Em cada um dos 19 idiomas, confere que os nomes dos quizzes extras no menu não estão vazios e que nenhum nome se repete.
+- **Por quê:** com tradução em lote, dois quizzes podiam acabar com o mesmo nome (por exemplo, duas formas de dizer "Rios"). No menu o jogador não saberia qual é qual.
+- **Resultado:** nenhum problema; todos os nomes são distintos em todos os idiomas.
+- **Arquivos:** `src/i18n/titulos.test.ts`.
+- **Verificação:** `npm run check` passou.
+- **Commit:** "Teste: nomes de quiz únicos em cada idioma".
+
+### Rodada 19 — Bug: nomes de 6 quizzes saíam no idioma errado (português, inglês e espanhol)
+- **O que mudou:** em `src/i18n/pt.ts`, `en.ts` e `es.ts`, seis nomes de quiz estavam trocados: Capitais de províncias do Canadá, de estados australianos, de regiões da Rússia e de províncias da Argentina, e Bandeiras de províncias do Canadá e de regiões da Itália. Quem usava o app em português via esses seis em **espanhol**; quem usava em inglês ou em espanhol via em **português**. Agora cada idioma mostra o seu (o inglês ganhou tradução nova, por exemplo "Capitals of Canadian provinces").
+- **Como achei:** comparei os nomes de quiz do inglês com os dos outros idiomas e vi seis iguais ao espanhol.
+- **Por quê importa:** é a primeira coisa que a pessoa lê no menu, e o idioma principal do app (português) estava errado nesses seis.
+- **Teste novo:** `src/i18n/titulos.test.ts` agora garante que o nome em inglês nunca repete o do português nem o do espanhol (nomes de uma palavra só ficam de fora, porque podem coincidir de verdade).
+- **Arquivos:** `src/i18n/pt.ts`, `src/i18n/en.ts`, `src/i18n/es.ts`, `src/i18n/titulos.test.ts`.
+- **Verificação:** `npm run check` passou. Não vi na tela; a conferência foi pelos textos e pelo teste.
+- **Para revisão sua:** as seis traduções em inglês foram escritas por mim.
+- **Commit:** "Corrige nomes de 6 quizzes trocados entre pt, en e es".
+
+### Rodada 20 — Mais um texto em português nos idiomas inglês e espanhol
+- **O que mudou:** a linha de fonte das cidades ("Fonte: Natural Earth 10m, cidades mais populosas de cada país (domínio público).") aparecia em **português** também no inglês e no espanhol. Agora o inglês diz "Source: Natural Earth 10m, most populous cities of each country (public domain)." e o espanhol "Fuente: Natural Earth 10m, ciudades más pobladas de cada país (dominio público).". Também ajustei no espanhol "América Central (incl. Caribe)" para "(incl. el Caribe)".
+- **Como achei:** comparei todos os textos de cada idioma com os do português e listei os que eram idênticos e longos. Os outros 16 idiomas estão limpos; no espanhol sobraram só frases que valem nos dois idiomas.
+- **Arquivos:** `src/i18n/en.ts`, `src/i18n/es.ts`.
+- **Verificação:** `npm run check` passou. Não vi na tela. As duas traduções novas foram escritas por mim e esperam sua revisão.
+- **Commit:** "Fonte das cidades traduzida em inglês e espanhol".
+

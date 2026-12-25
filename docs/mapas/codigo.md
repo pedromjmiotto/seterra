@@ -1,0 +1,20 @@
+# Mapa: onde está no código
+
+| Para mexer em | Vá em |
+|---|---|
+| Desenho, zoom, arraste e toque | `src/components/GeoMap.tsx`: `GeoMapBase`; `enquadrar` põe o mapa na tela |
+| Conta pesada, guardada para reuso | `GeoMap.tsx`: `calcularMapa`, `mapaPronto` |
+| Preparar o mapa enquanto a pessoa escolhe o modo | `GeoMap.tsx`: `adiantarMapa`; `mapaGeometria.ts`: `medidasAdiantadas` |
+| Projeção e tamanho | `src/components/mapaGeometria.ts`: `enquadrarMapa`, `enquadrarPais`, `enquadrarEua` |
+| Polos e zoom mínimo | `mapaGeometria.ts`: `cobrirPolos`, `prenderNosPolos` |
+| Ilhas em quadros à parte | `mapaGeometria.ts`: `LUGAR_DAS_ILHAS`, `enquadrarComQuadros` |
+| Qual lugar foi tocado | `mapaGeometria.ts`: `alvoPerto`, `alvosSob`, `quemFoiTocado` |
+| Nomes e setas | `src/components/rotulos.ts` |
+| Relevo do "Mapa realista" | `src/components/relevo.ts` |
+| Contorno leve durante o gesto | `src/components/mapaLeve.ts`, `simplificar.ts` |
+| Mini-mapa do canto | `src/components/MiniMapa.tsx` |
+| Altura do mapa nos jogos | `src/game/JogoTela.css` |
+
+- `enquadramento`: `mundo`, `continente` (polo a polo), `pais` (estados e cidades) ou `eua`.
+- Os alvos do toque seguem a ordem das partes em `geometry.coordinates`: trocar por contorno leve desalinha.
+- A altura da caixa de escrever está reservada em `JogoTela.css`. Se a caixa crescer, o mapa abre cortado.

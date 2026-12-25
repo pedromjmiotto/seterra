@@ -1,0 +1,121 @@
+# Progresso antigo, parte 4
+
+- Tema escuro: resposta certa e errada dos quizzes de pergunta com letra escura sobre o fundo claro (antes, quase ilegível).
+- "Contraste alto" passa a valer também no tema automático com o sistema no escuro.
+- Quizzes de pergunta jogáveis só com o teclado: depois de responder, Enter vai para a próxima, e o foco volta ao enunciado novo.
+- "Rota entre países" jogável pelo teclado, e notas de disputa da "Ordem por população" depois do botão "Próxima".
+- "Ordem por população": o placar conta rodadas certas sem erro (de 10), e não cada país tocado.
+- População dos países atualizada: Banco Mundial, 2025, o mesmo ano para todos (Vaticano, Taiwan e Saara Ocidental seguem com a Wikidata).
+- "Ordem por população" só sorteia países com pelo menos 10% de diferença entre si, como "Qual tem mais habitantes".
+- Quiz de maior área sem respostas discutíveis: diferença mínima de 15%, e sem Saara Ocidental, Marrocos e Chipre.
+- Fronteiras conferidas com o mapa: Sri Lanka deixou de ser vizinho da Índia em todos os quizzes; "quantos vizinhos" sem os países cuja conta depende de territórios.
+- Quiz de moedas só com países de moeda única; moedas conferidas com a Wikidata. Países sem saída para o mar conferidos com o mapa, sem erros.
+- Idiomas oficiais cruzados com a Wikidata: nos quizzes de idioma, só conta o que as duas fontes confirmam.
+- Alemão da Áustria e da Suíça corrigido na ficha de estudo e nos quizzes de idioma; Áustria e Grécia voltam a ter idioma confirmado.
+- Idiomas da ficha de estudo com nome traduzido em arquivo (CLDR e Wikidata), sem depender do navegador.
+- Quizzes de moedas e idiomas com nomes em arquivo: voltaram a funcionar em azerbaijano e uzbeque, e não saem mais em português em hauçá e iorubá.
+- Quiz de ilhas gregas consertado (só mostrava a resposta certa) e lugares minúsculos com círculo vermelho no mapa.
+- Quizzes de membros (UE, Mercosul) e de vizinhos no mapa com mapa mais alto: no celular, os países abrem com mais que o dobro do tamanho.
+- Notas de disputa depois do botão "Próxima" em todos os quizzes de pergunta: o botão não é mais empurrado para baixo.
+- Posição das capitais comparada com a Wikidata; a de Niamei (Níger) estava errada e foi corrigida.
+- Quiz "País → bandeira": depois da resposta, cada bandeira mostra o nome do país. Bandeiras com borda visível e ícone de prédio no treino de capitais.
+- Digitar os estados dos EUA aceita o nome em inglês e formas como "Nova York". O quiz de bandeiras de estados não usa mais territórios e mostra o país depois da resposta.
+- Fim de rodada dos quizzes de pergunta mostra o que a pessoa errou, com a resposta certa.
+- Desafio diário mostra os erros logo depois de jogar. Revisão de cidades com seta de voltar, voltar do Android e nomes em inglês aceitos.
+- Pesquisa acha quizzes por apelidos e pelo nome do país em inglês ("EUA", "Germany").
+- Pesquisa acha o país pelo nome de um estado ("Califórnia", "Baviera"). Países de uma região só saíram dos quizzes de estados da Pesquisa.
+- Conquistas "Explorador" e "Colecionador" contam cada quiz de país como um quiz diferente. Singular e plural de "partida" corrigidos nas Estatísticas.
+- Singular e plural certos nos textos com números, e tela inicial e abas ajustadas para celulares muito estreitos (320 px).
+- Quiz "Ilhas da Indonésia" sem as 9 ilhas das Filipinas. Nomes de vulcões sem "Mount" e "Volcano".
+- Quizzes de vulcões: Rússia e França voltaram a aparecer, saíram os vulcões de fronteira e os de nome técnico, e cada rodada tem no máximo dois por país.
+- Quiz de religião majoritária com 15 países que faltavam (França, Reino Unido, Rússia, Turquia...) e sem os 9 em que nenhuma religião passa de 50%.
+- "Montanhas" e "Cordilheiras" viraram "Principais cordilheiras" e "Cordilheiras (todas)", lado a lado no menu, nos 19 idiomas.
+- Quizzes de lugares (rios, desertos, cordilheiras, mares...): opções erradas próximas do lugar perguntado, sem nenhum que contenha o certo, e contorno corrigido de Montes Chugach e Grande Deserto de Vitória.
+- Quizzes de código ISO, domínio de internet e código telefônico com opções que começam igual à certa; Vaticano e Saara Ocidental fora do código telefônico (a fonte não dava um código válido).
+- Quizzes "Países com mais fusos horários" e "Países com mais vizinhos" sem contas discutíveis (China, França e outros), sem resposta repetida na rodada e com opções de valor mais próximo.
+- Quiz de ano de criação só com os 140 países em que as duas listas do projeto concordam; nos dois quizzes de ano, opções próximas e sem a outra data do mesmo país.
+- Quiz "Organização de cada país" com 8 organizações em vez de 3: entraram OTAN, ASEAN, Liga Árabe, União Africana e Commonwealth, nos 19 idiomas.
+- Quizzes de prato típico e animal símbolo sem opção errada equivalente à certa (Plov e Pilaf, Águia e Águia-real), e sem pratos de países da mesma região.
+- Kilimanjaro no lugar de "Kibo"; Austrália fora do quiz de montanha mais alta; no máximo dois canais e duas ferrovias por país em cada rodada; 14 ferrovias com nome brasileiro.
+- Quiz de ponto turístico famoso de 20 para 59 lugares e de Patrimônio Mundial de 20 para 80, com país conferido na Wikidata.
+- Quizzes de esporte nacional (12 → 24), instrumento típico (12 → 35) e dança típica (7 → 35), agora com nomes no idioma do app e sem opção errada que também combina com o país.
+- Quizzes históricos ampliados e traduzidos: nomes antigos (24), país que surgiu de outro (23, até três por origem em cada rodada) e países extintos (13); títulos sem datas erradas.
+- Quiz de moedas antigas refeito: 25 países (eram 4), pergunta "qual era a moeda antes da atual?" e nomes traduzidos.
+- Pratos típicos e animais símbolo traduzidos nos quizzes e na ficha do país (nomes da Wikidata; em inglês onde ela não traz o nome).
+- Pratos típicos e animais símbolo corrigidos em 24 países (a revisar).
+- Nomes dos vulcões no idioma do app (Wikidata, pelo número do Smithsonian).
+- Mares, montanhas, desertos, lagos, penínsulas, golfos e ilhas com nomes em mais 8 idiomas (Wikidata, pelo código da Natural Earth).
+- Quizzes de idiomas oficiais: contagem da Noruega corrigida, e países de contagem discutível fora da pergunta (a revisar).
+- Religião majoritária só com vantagem de 10 pontos ou mais; pergunta "sem saída para o mar" sem dupla negação em suaíli, hauçá e iorubá.
+- Quiz de moedas: nome da moeda sem o gentílico em 15 idiomas, e 181 países em português.
+- Quiz de idiomas: idioma com o nome do próprio país não vira pergunta, em nenhum dos 19 idiomas.
+- Mares, montanhas, desertos, penínsulas e lagos com nomes do português do Brasil (rótulos pt-br da Wikidata), e todo lago com a palavra "Lago".
+- Mapas de lagos, rios, montanhas e outros lugares desenham os 147 lagos conhecidos como água.
+- Rios com "Rio"/"Río" e lagos com "Lago" em português e espanhol; nomes brasileiros nos rios e pontos turísticos.
+- Quiz de lagos com 89 lagos conhecidos (artigo em 30 ou mais Wikipédias); os outros só aparecem como água no mapa.
+- Quizzes de lagos, ilhas do Pacífico e da Indonésia usam os vizinhos mais próximos como opções erradas.
+- Quiz de ilhas do Pacífico com mapa aberto, que sempre mostra um continente ou terra grande como referência.
+- Quizzes de cordilheiras (115), penínsulas (35) e ilhas do Pacífico (28) só com lugares conhecidos; nomes dos Apeninos e de outras quatro cadeias corrigidos.
+- Quizzes de desertos (24) e principais cordilheiras (55) só com lugares conhecidos. Versão 0.93.0 (2026-12-22), só no branch `melhorias-noite`: ainda não publicada.
+- Quizzes de vulcões só com os conhecidos (211, sendo 44 ativos).
+- Quiz de ilhas gregas refeito: 35 ilhas conhecidas, com nomes traduzidos e mapa mais perto.
+- Quiz de canais refeito: 44 canais conhecidos, e canais do Canadá voltaram a ser perguntados.
+- Inglês e espanhol usam o nome comum dos países ("Syria", "Corea del Sur"); o oficial ainda vale no modo digitar.
+- Tela inicial: Ajuda, Buscar e Ajustes dentro do cabeçalho, legíveis no computador e sem corte no celular.
+- Continentes e sub-regiões do modo estudo e dos mapas das Américas traduzidos nos 18 idiomas além do português.
+- Desafio diário: seta de voltar dentro do cabeçalho também no computador, e título longo sem ficar por baixo dela.
+- "Mais quizzes" em duas ou três colunas em tela larga; botão Jogar na largura dos modos.
+- Mapas de continente abrem centrados no desenho: o sul da Europa não fica mais embaixo da barra da pergunta.
+- Versão 0.94.0: rodadas 161 a 170. Nos quizzes de tocar no mapa, o mapa usa a largura do app em tela larga.
+- Modo estudo: o mapa da região cabe na tela do computador, com espaço até os botões.
+- Quizzes de lagos, ilhas, penínsulas, golfos e cordilheiras: o mapa chega mais perto dos lugares pequenos.
+- Revisão de cidades: mostra o país e as notas de disputa, e as cidades de "regiões pequenas" voltam com o estado certo.
+- Modo domínio: os quizzes de estados, capitais e cidades mostram as notas de território em disputa do país.
+- Quizzes de tocar no mapa (membros e fronteiras) e "Ordem por população": lista dos erros no fim.
+- Pesquisa: o nome de uma capital também acha os quizzes do país dela.
+- Contraste: botões verdes, botões bloqueados e linha da versão mais legíveis no tema claro.
+- Oceania abre o quiz direto, e o botão do continente inteiro diz isso e aparece no idioma escolhido.
+- Revisão do dia vazia explica como os itens chegam até ela, nos 19 idiomas.
+- Versão 0.95.0: a pesquisa acha também "Bandeiras", "Capitais" e, com o Modo complexo ligado, os quizzes de "Mais quizzes".
+- Com "Cores para daltonismo" ligado, os textos que explicam as cores citam as cores que aparecem no mapa, nos 19 idiomas.
+- Mapa do Modo estudo com legenda de bolinhas coloridas (novo, aprendendo, dominado), sempre visível.
+- Com texto grande em tela estreita, as respostas ficam uma por linha e a barra de escala comporta "2000 km".
+- Quizzes de opções respondem às teclas 1 a 9, com o número visível em computadores.
+- Quiz de bandeiras de estados não pergunta mais as 27 bandeiras que trazem o próprio nome escrito.
+- "Capital → país" deixa por último as capitais que já dizem o país, como Cidade do México.
+- "Mais quizzes": saíram as perguntas que ainda entregavam a resposta, como Tailândia → Pad thai e África do Sul → África.
+- A pesquisa oferece a chave do Modo complexo quando só um quiz dele tem o texto digitado.
+- "Treinar só os erros" também no fim dos quizzes de bandeiras, capitais e "Mais quizzes".
+- Versão 0.96.0 (versionCode 125): "Treinar só os erros" também no modo digitar do mapa.
+- A vibração ao errar funciona mesmo com o som desligado; o modo digitar do mapa também dá som e vibra.
+- Contraste medido nos temas claro e escuro, com alto contraste e com modo daltônico; cores fracas corrigidas, e o lugar perguntado fica laranja no modo daltônico.
+- A pesquisa mostra, embaixo de cada quiz, o país, o estado ou a capital que fez o quiz aparecer.
+- "Qual tem mais habitantes?", "Qual tem maior área?" e "Qual fica mais ao norte?" não repetem país na mesma rodada.
+- "Ordem por população" usa 40 países diferentes nas 10 rodadas da partida.
+- Um erro numa tela mostra "Tentar de novo" em vez de deixar o app em branco; as estatísticas abrem mesmo com um quiz que a versão não conhece.
+- O app abre mesmo com o progresso guardado estragado: ignora o registro ruim e mantém os outros.
+- Quiz novo "Ordem por área" em "Mais quizzes", nos 19 idiomas.
+- "Treinar só os erros" embaralha de novo as opções das perguntas repetidas.
+- Versão 0.97.0: Estatísticas em ordem alfabética.
+- Nota de disputa das regiões da Ucrânia usa os mesmos nomes do mapa.
+- Pesquisa por capital que também é nome de estado acha o país da capital; nomes com apóstrofo valem sem ele na pesquisa e no modo digitar.
+- Modo digitar e pesquisa aceitam "&" no lugar do "e" e "St." no lugar de "Saint".
+- Modo digitar aceita o estado sem o tipo ("Adana" para "Adana ili") em todos os idiomas, não só em português, inglês e espanhol.
+- Quiz novo "Densidade de população" em "Mais quizzes", nos 19 idiomas.
+- Histórico de resultados, progresso do domínio e ajustes ignoram dados salvos estragados, sem perder o que está certo.
+- Nomes de cordilheiras, desertos e penínsulas não aparecem mais em maiúsculas em espanhol, alemão, polonês, húngaro e indonésio.
+- "Países que deixaram de existir": o nome mais comprido não entrega mais a resposta.
+- Nomes de estados e capitais sem letra russa escondida (não dava para digitar) e sem o país colado, em todos os idiomas.
+- Versão 0.98.0 (versionCode 127). Nomes de estados e capitais com inicial maiúscula e sem preposição solta em todos os idiomas.
+- Quizzes de cidades dos estados sem bairros e distritos no meio das cidades, e sem nomes estragados na fonte.
+- Modo digitar das cidades aceita cada forma do nome composto ("Biel" ou "Bienne") e não trava mais nas regiões pequenas de São Cristóvão e Névis.
+- Quizzes de cidades sem dois pontos no mesmo lugar do mapa, e cidades dos EUA com o nome de uso ("Nashville", "Louisville").
+- Nomes de cidades sem restos da fonte (", Syria", "[historical]", tudo em maiúsculas), e sem lugar repetido no quiz das regiões pequenas.
+- Mapas de estados e cidades de 42 países sem litoral sem as faixas azuis de "mar" nas fronteiras.
+- Abas de Mapas e botões do modo domínio sem palavra cortada no meio no celular, nos 19 idiomas.
+- Calendário do Desafio diário no idioma certo em azerbaijano, uzbeque, hauçá e iorubá, e sem passar da tela em suaíli.
+- Números com a pontuação certa em azerbaijano, uzbeque, hauçá e iorubá.
+- "Treinar só os erros" também no Desafio diário, na revisão do dia e no Desafio rápido do estudo.
+- Versão 0.99.0: os erros do Desafio diário ficam guardados e podem ser revistos e treinados mais tarde no mesmo dia.
+- Títulos de quiz com palavra muito longa cabem na faixa azul do celular, sem empurrar a tela para o lado.
+- Revisão de cidades aceita todos os estados que têm uma cidade com o nome perguntado.

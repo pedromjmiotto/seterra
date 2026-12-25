@@ -1,0 +1,114 @@
+# Progresso antigo, parte 5
+
+- Digitar o país da bandeira: Chade e Romênia, e Mônaco e Indonésia, valem um pelo outro.
+- Revisão de cidades guarda cada resposta na hora, com som e as marcas de certo e errado.
+- Quiz de rios com 116 rios conhecidos (eram 48), com Paraná e Paraguai, e Columbia e Snake, separados.
+- Atlântico e Pacífico aparecem inteiros no quiz de oceanos e mares, e oceano só disputa com oceano; a "Cordilheira Branca" errada saiu dos quizzes.
+- Quiz de ilhas do Caribe com 31 ilhas (eram 7), e as ilhas vizinhas que são territórios aparecem no mapa em verde escuro.
+- Quiz de ilhas do Pacífico só com as 36 mais conhecidas, como Taiti, Guam e Ilha de Páscoa.
+- Quiz de penínsulas com a Ibérica, a Anatólia, a Jutlândia e a Bretanha, e sem o Cabo Chelyuskin.
+- Versão 0.100.0: reúne as rodadas 221 a 230, com os quizzes de rios, oceanos, ilhas, penínsulas e cordilheiras revistos.
+- A revisão de cidades termina com o placar, a lista do que foi errado e o botão "Treinar só os erros".
+- Os quizzes de cidades perderam 83 lugares que não são cidades, como "Museum", "Solti Hotel" e "Maqin County".
+- "Ordem por população" e "Ordem por área" têm o botão "Treinar só os erros" no fim.
+- A revisão de cidades guarda o palpite errado na hora, mesmo que o jogador saia antes de acertar.
+- Quando uma tela quebra, o aviso com "Tentar de novo" mostra também a mensagem do erro.
+- Mais 43 registros que não são cidade saíram dos quizzes, como centros de detenção e uma loja de empilhadeiras, e 56 nomes foram arrumados, quase todos por começarem com minúscula.
+- A pesquisa acha cidades de 300 mil habitantes ou mais ("Campinas", "Osaka") e leva ao quiz das cidades do país.
+- Montes Transantárticos e Gates Ocidentais aparecem inteiros, e os lugares da Antártida são mostrados num mapa visto do polo.
+- Os lugares do Ártico aparecem sem achatamento nos quizzes de mapa, e os oceanos e mares não têm mais riscos no meio.
+- Versão 0.101.0: a pesquisa mostra cada estado uma vez só, no idioma do jogo.
+- Terceira limpeza dos nomes de cidade: saíram restos do cadastro, como "Inspección de Policía" e "city", e registros que não são cidades.
+- Na pesquisa, os resultados aparecem logo abaixo do campo assim que se digita.
+- O modo de jogo escolhido (Clicar, Digitar, Contrarrelógio) fica amarelo, como na pesquisa, e a frase que explicava a marca saiu.
+- No celular, os mapas abrem com todos os países do quiz na largura da tela (a Rússia, na Europa, só em parte), e arrastar move uma imagem pronta em vez de redesenhar.
+- O toque em ilhota é calculado na hora, sem os 1.497 círculos invisíveis do mapa-múndi, e vale também no mundo arrastado para o lado.
+- Nos quizzes de regiões, Galápagos (Equador) e as Ilhas Exteriores (Seicheles) ficam num quadro sobre o mar, e o resto do país abre em bom tamanho.
+- Mapas abrem em cerca de metade a dois terços do tempo no celular: cada país é medido uma vez só, e o contorno detalhado entra conforme o zoom na tela.
+- Na tela inicial, o app já prepara o mapa dos países e as telas pesadas: Modo estudo e Mais quizzes abrem quase na hora no celular.
+- Nos quizzes de regiões, Annobón (Guiné Equatorial) e Yap (Micronésia) também ficam num quadro sobre o mar.
+- Mais quizzes: os mapas desenham só o que está perto do lugar perguntado e abrem em cerca de metade do tempo (0.102.0).
+- Mais quizzes: mapas bem abertos usam o contorno leve, e tocar na resposta não refaz o mapa.
+- No celular, o placar do quiz de clicar cabe numa linha, e a nota de disputa não cobre o mini-mapa.
+- Modo estudo: o mapa abre na região estudada, com todos os países em volta em verde escuro.
+- Mapas de continente e de país: os países de fundo distantes usam o contorno leve, e o mapa abre mais rápido.
+- Países de ilhas minúsculas (Kiribati, Micronésia, Tonga) aparecem como pontos na cor do país, em vez de sumir no mar.
+- Fundo dos mapas de continente mais leve ao abrir (Oceania e Europa), sem frestas entre os países de fundo.
+- Portugal 1,5 vez maior no quiz dos distritos: Açores e Madeira em quadros menores, perto do litoral.
+- Ilhas minúsculas visíveis também nos quizzes de estados (Maldivas, Micronésia, Tonga).
+- Países de ilhas (Vanuatu, Ilhas Marshall, Maldivas, Fiji) abrem inteiros no quiz de estados.
+- 0.103.0: mini-mapa muda de canto quando cobre uma região do quiz (Misiones, na Argentina, ficava escondida).
+- 9 nomes de estados com erro de digitação na fonte corrigidos (Charlotte, Marlborough, Shiselweni e outros).
+- Mapa do Mundo abre em cerca de 1,1 s no teste com processador lento (antes, 1,9 s): cada país é medido uma vez só.
+- América Central e Ásia do Sul: nenhuma ilha do quiz abre escondida embaixo dos botões de zoom.
+- Quizzes de estados: corrigido o erro da 0.103.0 que fazia Chile, Japão, Costa Rica, Reino Unido e África do Sul abrirem pequenos por causa de ilhas distantes.
+- Tela deitada (navegador e computador; o app instalado fica em pé): nos quizzes de clicar, o mapa abre abaixo da barra do topo, sem esconder o norte dos países.
+- Virar a tela ou mudar a largura da janela no meio do quiz refaz o enquadramento do mapa (navegador e computador).
+- Modo digitar: com o teclado do celular aberto, o mapa se ajusta e mostra o quiz inteiro.
+- Botão "+" do mapa: o primeiro toque aproxima os países do quiz, e não o meio da tela. Versão 0.104.0.
+- Desafio diário: a legenda "Dia feito" só aparece com algum dia feito, e o botão de começar cabe no celular pequeno.
+- Modo estudo: os botões de zoom ficam embaixo do mapa e não cobrem mais países pequenos do Caribe.
+- Rodada 274: a atualização do app baixa vários arquivos ao mesmo tempo (63 s para 23 s na simulação).
+- Modo digitar no celular: os botões de zoom ficam no alto, ao lado do mini-mapa, e não cobrem mais Hokkaido.
+- O app avisa na tela enquanto baixa uma versão nova (a frase nos outros idiomas precisa de revisão).
+- Nova Zelândia: ilhas distantes em quadros, país cerca de 45% maior. No modo digitar, países altos não abrem mais embaixo dos botões.
+- Fim do quiz no celular: o mapa encolhe e aparece inteiro acima do resultado; a nota de disputa de um país fica no painel.
+- Taiwan: Kinmen num quadro, mapa cerca de um terço maior. Medidos os 195 mapas de estados.
+- Quizzes de um país no celular: botões de zoom no canto livre quando o mapa está baixo. Versão 0.105.0.
+- Mapas de estados abrem mais rápido (Rússia: de 2,3 s para 1,4 s num celular simulado).
+- Modo Estados sem telas vazias: Kiribati, Mônaco e Saara Ocidental (uma região só) saem da lista e da porcentagem do continente.
+- Régua de distância embaixo dos mapas pequenos: no Domínio Europa ela cobria Portugal e o sul da Espanha.
+- Quizzes de cidades abrem com todas as cidades na tela: em 166 estados com ilhas ou partes separadas alguma ficava de fora (Kiribati era impossível de completar).
+- Quizzes de cidades dos EUA: o estado ocupa a largura da tela (a Califórnia usava um terço).
+- Rodada 286: Kiribati, Saara Ocidental e Mônaco com um nome só na região e no país; limite de tempo dos testes em 30 s.
+- Rodada 287: no Modo domínio, país de uma região só (Kiribati, Mônaco, Saara Ocidental) abre direto na quantidade de cidades.
+- Rodada 288: quizzes de estados e cidades abrem uns 20% mais rápido (mini-mapa desenhado depois, em pedaços, e guardado).
+- Rodada 289: listas de países com mapa respondem na hora ao filtro, ao aviso de bloqueio e ao voltar (o mapa não é mais recalculado).
+- Rodada 290 (0.106.0): menos contas ao abrir mapas de continente; APK e exe gerados, sem publicar.
+- Rodada 291: Samoa ampliada nos mapas da Oceania e do mundo (Fiji contava como se desse a volta no mundo).
+- Rodada 292: América do Sul maior nos quizzes de fronteira com o Brasil e de membros do Mercosul.
+- Rodada 293: mapa da OPEP quase duas vezes maior no celular; nos quizzes de membros e fronteiras, o mapa não pula mais depois da primeira resposta.
+- Rodada 294: nos quizzes de ordem, o número aparece no botão e os botões não descem mais a cada acerto.
+- Rodada 295: nas perguntas, o botão "Próxima" cabe na tela em celular de 360 × 640, sem encolher mapa nem bandeira.
+- Rodada 296: com letra grande, perguntas com mapa ou bandeira usam duas colunas, e as quatro respostas cabem na tela.
+- Rodada 297: a tela do quiz aparece na hora do toque (de 0,6–1,0 s para menos de 0,1 s na simulação), e o mapa entra em seguida.
+- Rodada 298: com letra grande em celular baixo, a bandeira fica menor e o botão "Próxima" cabe na tela. Abrir as telas de escolha antes do mapa foi testado e desfeito, porque atrasava o mapa.
+- Rodada 299: mapas de estados e cidades na proporção certa; Rússia, Canadá e países nórdicos não aparecem mais achatados.
+- Rodada 300 (versão 0.107.0): proporção certa também nos 8 países com ilhas em quadros, e o quadro de Kermadec saiu de trás do mini-mapa.
+- Rodada 301: o mini-mapa volta a descer quando cobre uma região do quiz (erro da rodada 297). Proporção certa nos continentes foi testada e desfeita, porque diminuía os países.
+- Rodada 302: Maurício e Palau abrem grandes no quiz de regiões, com as ilhas distantes em quadros (posição dos quadros para revisar).
+- Rodada 303: Antígua e Barbuda abre grande no quiz de regiões, com Barbuda e Redonda em quadros (posição para revisar). Teste de nomes de lugares não depende mais de sorte.
+- Rodada 304: no modo digitar, erro e acerto não fazem mais o painel subir sobre o mapa; o aviso de erro some ao voltar a digitar.
+- Rodada 305: no computador, o resultado do quiz de clicar fica ao lado do mapa, sem cobrir os países.
+- Rodada 306: nos quizzes de vizinhos e de membros, o mapa usa a tela até o fim e os botões de zoom não cobrem mais países no celular.
+- Rodada 307: enquadramento medido nos 193 países e nos 17 quizzes de continente, sem regiões escondidas. A nota de disputa dos quizzes de vizinhos fica sobre o mapa.
+- Rodada 308: aproximar o mapa com dois dedos trava menos (508–835 ms para 178–400 ms em simulação lenta, na Noruega e no Chile).
+- Rodada 309: nos quizzes de cidades, os pontos ainda sem resposta ficaram escuros com borda branca, fáceis de ver.
+- Rodada 310 (versão 0.108.0): o nome da cidade ou região errada não sai mais cortado na borda. O exe desta versão corrige o mini-mapa da 0.107.0.
+- Rodada 311: nos quizzes de cidades, o toque marca a cidade mais perto do dedo, mesmo com pontos colados.
+- Rodada 312: no fim dos quizzes de um país, no celular em pé, os botões de zoom não cobrem mais o sul do mapa.
+- Rodada 313: Tuvalu contava duas vezes; o modo digitar da Oceania e do mundo inteiro não terminava.
+- Rodada 314: faltantes em ordem alfabética no modo digitar; testes novos conferem que todo quiz de países, estados e cidades pode ser terminado.
+- Rodada 315: no Modo estudo, o desafio rápido estava vazio em 14 das 22 regiões e a Austrália abria cortada; os dois foram corrigidos, e as telas ganharam o cabeçalho padrão.
+- Rodada 316: o desafio rápido do Modo estudo tem uma seta de voltar só e o botão "Nova rodada" no fim.
+- Rodada 317: as telas de estados e cidades usam o cabeçalho padrão, e o espaço entre o cabeçalho e as grades de botões, perdido na 315, voltou.
+- Rodada 318 (versão 0.109.0): o código "FPS" libera a opção "Mostrar FPS"; 660 nomes de animais e pratos traduzidos, 27 nomes de estados corrigidos e textos revisados em português, inglês e espanhol.
+- Rodada 319: o mapa do quiz é calculado durante a escolha do modo; na simulação, Europa e mundo abrem de 2 a 4 vezes mais rápido.
+- Rodada 320 (versão 0.109.1): o mapa de estados é calculado já na tela do país; na simulação, Brasil e Canadá abrem de 3 a 5 vezes mais rápido.
+- Rodada 321: com texto grande em celular baixo, o botão "Próxima" dos quizzes com mapinha não sai mais cortado.
+- Rodada 322: os quizzes de capitais de estados e de cidades também abrem com o mapa pronto; na simulação, de 3 a 6 vezes mais rápido.
+- Rodada 323: no mini-mapa, país pequeno demais para se ver ganha um anel em volta.
+- Rodada 324: em "Domínio Europa", o quadro do mapa tem a forma da Europa; os países abrem cerca de 1,4 vez maiores.
+- Rodada 325: nome mais largo que o mapa (Reino Unido, Timor-Leste) diminui até caber.
+- Rodada 326: no fim do modo Clicar, os botões vêm antes da lista de erros, que ficou lado a lado.
+- Rodada 327: o mapa das perguntas de "Mais quizzes" cresce em tablet e monitor grande.
+- Rodada 328: aproximar o mapa logo ao abrir não espera mais os contornos detalhados (mapa-múndi: pior parada de cerca de 0,45 para 0,22 s).
+- Rodada 329: em "Domínio Europa", o vão entre os parágrafos acima do mapa caiu pela metade.
+- Rodada 330 (versão 0.109.2): no Modo estudo, as abas ficam lado a lado e o mapa sobe 56 px no celular.
+- Rodada 331: o contorno detalhado só entra depois do gesto de zoom (pior parada com o dedo na tela: de cerca de 0,2 para 0,05 s na simulação); nas perguntas com mapa, "Próxima" cabe em celular de 640 px de altura.
+- Rodada 332: a primeira abertura de Ajuda, Modo estudo, Desafio diário e Mais quizzes não espera mais 0,3 s com "Carregando" (na simulação, de 0,36–0,47 s para 0,05–0,16 s).
+- Rodada 333: nas perguntas com mapa (rios, lagos, mares, desertos…), a troca de pergunta caiu de cerca de 0,2 para 0,03 s na simulação; o mapa da próxima é preparado enquanto a pessoa lê.
+- Rodada 334: na tela Buscar, a letra aparece na hora e a procura ficou mais leve (na simulação, pior letra de 187 para 74 ms), com os mesmos resultados.
+- Rodada 335: nos quizzes de membros e fronteiras, o mapa vai até o fim da tela, e a faixa de mar abaixo da Antártida sumiu no Mercosul e na fronteira com o Brasil.
+- Rodada 336: nos quizzes de rios, lagos, mares e outros, a pergunta aparece antes do mapa (na simulação, mediana de 223 para 69 ms). O enquadramento das 19 regiões foi conferido no modo clicar.
+- Rodada 337: em "Nomear no mapa", 15 países (França, Holanda, Portugal…) deixaram de sair pequenos; no fim dos quizzes com mapa, cada erro mostra onde fica o lugar; Rios abre mais rápido.

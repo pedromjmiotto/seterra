@@ -1,0 +1,19 @@
+# Desempenho
+
+Meça antes e depois, com o processador 6 vezes mais lento. O computador esconde o problema.
+
+- **Tela primeiro, mapa depois:** `usePintou` segura o que é pesado até a tela aparecer.
+- **Preparar nas folgas:** `adiantarMapa` calcula o mapa enquanto a pessoa escolhe o modo.
+- **Dedo na tela:** durante o gesto, contorno leve; o detalhado entra depois.
+- Arrastar já roda a 60 quadros por segundo na simulação.
+
+## Medidas de 2026-12-25 (rodada 375, 6 vezes mais lento)
+| Toque | Responde em | Maior pausa depois |
+|---|---|---|
+| Menus | 24 a 190 ms | cerca de 20 ms |
+| Domínio Europa ou América | 31 a 65 ms | 461 a 525 ms |
+| Mundo inteiro | cerca de 30 ms | 199 a 227 ms |
+| Região do estudo | cerca de 100 ms | 325 a 437 ms |
+
+- Letra no Digitar: 9 ms. "Mapa realista": 2,6 a 5 s para o relevo aparecer, com uma pausa de cerca de 400 ms.
+- **Cuidado com o medidor:** `toques.mjs` às vezes conta o mapa que entra depois como se fosse a resposta. Na dúvida, repita e compare.

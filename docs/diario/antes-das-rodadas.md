@@ -1,0 +1,33 @@
+# Diário: antes das rodadas
+
+# Diário de mudanças do PeTerra
+
+Este arquivo guarda **todas** as mudanças feitas no projeto, em linguagem simples.
+Cada entrada diz: o que mudou, por quê, em quais arquivos e se foi verificado.
+Para você me perguntar depois, use o número da rodada (por exemplo, "o que foi a rodada 7?").
+
+**Como ler cada entrada**
+- **O que mudou:** o efeito para quem joga ou para quem mexe no projeto.
+- **Por quê:** o problema que a mudança resolve.
+- **Arquivos:** onde mexi.
+- **Verificação:** `npm run check` passou (lint, testes, validações e build) ou não.
+- **Commit:** o código do commit no branch `melhorias-noite`.
+
+Regras que valem para todas as rodadas: dados só de fonte aberta registrada em `DATA_SOURCES.md`; nada de CDN; sem publicar versão, sem gerar APK, sem push no `main`.
+
+---
+
+## Antes do loop (19/12/2026)
+
+### Base: commit `b0096b8`
+- **O que mudou:** interface em 16 idiomas novos (fr, de, it, nl, pl, ro, cs, sv, hu, id, sw, ha, yo, az, uz, fil); capitais, nomes de estados e notas de disputa traduzidos; fontes Noto Sans para escritas não latinas; dados brutos em `data/fontes/`; scripts em `scripts/dados`, `scripts/validacao`, `scripts/release`; planos em `docs/`.
+- **Por quê:** abrir o app para mais idiomas e deixar o repositório organizado e reproduzível.
+- **Verificação:** `npm run check` passou (40 arquivos de teste, 150 testes, build ok).
+- **Cópia de segurança:** `C:\Users\User\Seterra-copia-2026-12-19` (estado antes do commit).
+
+---
+
+## Rodadas do loop (branch `melhorias-noite`)
+
+_As rodadas aparecem abaixo, da mais antiga para a mais nova._
+

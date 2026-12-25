@@ -1,0 +1,35 @@
+# Robôs de foto e medida
+
+Ficam em `ferramentas/`. Cada um serve a pasta `dist`, abre um Edge invisível imitando celular e fecha tudo no fim. Rode `npm run build` antes, e chame da raiz do projeto, no Git Bash.
+
+| Robô | Para quê |
+|---|---|
+| `enquadramento.mjs` | foto e lista de países escondidos |
+| `cobertura.mjs` | regiões com mais de 25% cobertas por botão, pergunta ou caixa |
+| `mar-falso.mjs` | fotos ao abrir e arrastando para cima e para baixo |
+| `teclado.mjs` | Digitar com o teclado aberto |
+| `toques.mjs` | "ms até responder / maior travada", 6 vezes mais lento |
+| `perfil.mjs` | igual, com as funções que mais gastam |
+| `digitacao.mjs` | letra, resposta e teclado |
+| `resultado.mjs` | cartão do fim em vários idiomas |
+| `placar.mjs` | placar em idiomas, letras e larguras |
+| `folha.mjs` | junta fotos numa imagem só |
+| `abre-exe.mjs` | abre o exe, joga e fotografa |
+
+```bash
+# mapas: lista de [nome, caminho de botões] e telas [largura, altura, celular?]
+node ferramentas/enquadramento.mjs '[["europa",["Começar","Europa","Europa · continente inteiro","Clicar","Jogar"]]]' '[[360,740,1],[768,1024,1]]'
+node ferramentas/teclado.mjs '[["suecia",["Modo treino","Mapas","Estados","Domínio Europa","Suécia","Digitar"]]]' '[[360,440,1]]'
+# toques e perfil: lista de caminhos
+node ferramentas/toques.mjs '[["Começar","Mundo inteiro"]]'
+# digitação: [nome, caminho, palavras certas]
+node ferramentas/digitacao.mjs '[["suecia",["Modo treino","Mapas","Estados","Domínio Europa","Suécia","Digitar"],["Dalarna"]]]'
+node ferramentas/resultado.mjs pt,de,hu
+node ferramentas/folha.mjs capturas/robo capturas/robo/folha.png europa-360 europa-768
+```
+- Fotos em `capturas/robo/` (fora do git). `DIR` troca a pasta em `enquadramento`, `mar-falso` e `teclado`.
+- `SITE=outra/pasta` testa outro build: guarde uma cópia de `dist` antes de mudar, para comparar.
+- `LIMITE=90` dá mais tempo (padrão 55 s). `CFG='{"modoComplexo":true,"realista":true}'` troca os ajustes.
+- No máximo dois ao mesmo tempo.
+- No quiz de clicar estados, o último botão do caminho é `"Quiz d"`.
+- Antes de confiar num robô novo, prove que ele acha um defeito conhecido.

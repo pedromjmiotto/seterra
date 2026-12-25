@@ -1,0 +1,16 @@
+# Mapa: o que não pode quebrar
+
+1. **Sem mar falso.** Nada além dos polos, em celular, tablet e computador, ao abrir, afastando e arrastando. É o defeito que mais voltou: confira toda vez que mexer em zoom, altura ou enquadramento (`ferramentas/mar-falso.mjs`).
+2. **Países do quiz inteiros ao abrir**, fora de baixo da barra, da pergunta, dos botões de zoom, do mini-mapa e da caixa de escrever (`enquadramento.mjs`, `cobertura.mjs`).
+3. **Zoom inicial é o mínimo.**
+4. **Vizinhos em verde escuro**, passados como `contexto`.
+5. **Nome e seta da resposta** aparecem na cópia do mundo que está na tela.
+6. **O lugar pedido vale** se estiver a até 4 pixels do dedo; ilhotas aceitam 16. Toque num amontoado aproxima, em vez de contar erro.
+7. Quem conserta um mapa confere os outros: o mesmo código desenha todos.
+
+## Aceitos ou ainda abertos
+- Rússia passa da borda na Europa (combinado).
+- Em tela larga, os cantos arredondados mostram mar falso dos lados: espera decisão (diário, rodada 359).
+- Ásia e OPEP, no celular, mostram fundo liso abaixo da Antártida.
+- No Digitar, países compridos (Suécia) abrem menores. No tablet em pé, a ponta de Hokkaido fica sob os botões.
+- Em celular baixo, um pedaço da Grécia fica sob os botões na "fronteira com a Alemanha".

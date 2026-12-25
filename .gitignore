@@ -30,7 +30,7 @@ dist-ssr
 coverage
 
 # Saída do empacotamento
-release
+/release
 
 # Build do Electron
 dist-electron

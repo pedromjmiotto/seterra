@@ -1,0 +1,34 @@
+# Decisões do usuário
+
+Não reabrir sem ele pedir. As exceções sobre dados estão no `CLAUDE.md`.
+
+## Trabalho
+- Só polir, sem quiz, lista ou pergunta nova (2026-12-23).
+- Fazer o máximo de melhorias com qualidade em cada rodada (2026-12-24).
+- APK e exe a cada 10 rodadas (160, 170… 380) e mandar na conversa (2026-12-22).
+- 1 minuto entre os ciclos; com 99% do limite de 5 horas, voltar 5 minutos depois de ele zerar (2026-12-24).
+- Publicar pede um sim novo na conversa, a cada vez.
+- Não corrigir o commit `5a40f81` com force push por enquanto.
+- Não sugerir trocar o nome da pasta do projeto.
+
+## Mapas
+- Nenhum mapa mostra mar além dos polos, ao abrir, afastando ou arrastando (2026-12-24). Reclamou que "sempre volta".
+- O zoom inicial é o mínimo. Continentes abrem de polo a polo, com todos os países do quiz inteiros na tela.
+- Vizinhos sempre visíveis, em verde escuro, em todo quiz de mapa.
+- Mapa-múndi centrado no Pacífico.
+- Quiz dos 50 estados fica pequeno por causa do Alasca; Rússia passando da borda na Europa: aceitos.
+- App instalado no celular só em pé.
+
+## Jogo
+- Branco: acertou de primeira. Amarelo: de segunda. Vermelho: revelado.
+- Fronteiras visíveis valem 50% dos pontos. Dicas foram retiradas.
+- Modo Digitar exige o nome completo e exato.
+- "Estados" e "Mais quizzes" só aparecem com "Modo complexo" ligado.
+- Título do Desafio diário centralizado.
+
+## Textos
+- Tudo traduzido nos idiomas do app, menos nomes de cidades.
+- Depois de pergunta sobre país em disputa, aparece a nota da disputa.
+
+## Guardado para depois
+- Caixa de sugestões: script do Google na conta do usuário, um documento por dia no Drive. Ele pediu para ser lembrado (2026-12-13).

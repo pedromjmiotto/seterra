@@ -1,0 +1,22 @@
+# Para o usuário revisar
+
+**No celular**
+- A 0.109.8: sem mar além dos polos, Digitar com teclado, velocidade.
+
+**Textos nos outros idiomas (de preferência, por quem fala)**
+- 660 traduções de animais e pratos; "Mostrar FPS"; avisos do Digitar; "Baixando a versão nova: deixe o app aberto".
+- Frases de "Ordem por área" e "Densidade de população"; traduções de governo, religião e "Antártida".
+- Três frases do quiz do mar em suaíli, hauçá e iorubá; a explicação da revisão do dia; nomes das cores.
+
+**Mapas**
+- Quadros de ilhas: Nova Zelândia (5), Kinmen em Taiwan, Maurício e Palau (4), Antígua e Barbuda (2).
+- Ilhas do Caribe escolhidas à mão e as do Pacífico retiradas.
+
+**Dados**
+- 27 bandeiras de estados fora das perguntas (Califórnia).
+- 15 nomes de canais em português e 14 de ferrovias; 10 nomes de estados em português; formas brasileiras; "Grande Leste" e "Marcas".
+- Exceções de fama: Eyre, Kakhovka e os 13 lugares da rodada 159.
+- Países fora das perguntas de contagem de idiomas, fusos e forma de governo; correções da Noruega e da Jamaica.
+- Pratos e animais trocados em 24 países; animais símbolo da Costa Rica e de San Marino.
+- Listas do conhecimento do modelo: moedas e nomes antigos, países que surgiram de outro e extintos, esportes, instrumentos, danças, 99 pontos turísticos e sítios, datas de independência.
+- 5 estados com item da Wikidata escolhido à mão.
