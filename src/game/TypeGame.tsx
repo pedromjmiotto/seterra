@@ -137,7 +137,7 @@ export function TypeGame(props: TypeGameProps) {
       </div>
 
       <GeoMap telaCheia features={features} enquadramento={enquadramento} centro={centro} faixaLat={faixaLat} pontos={pontos} contorno={contorno} contexto={contexto} dificuldade={dificuldade} estados={estados} mostrarNome={achado} />
-      {!pais && ultimo && <DisputaNoMapa key={ultimo} alpha2={ultimo} nome={nomes.get(ultimo)!} />}
+      {!pais && !acabou && ultimo && <DisputaNoMapa key={ultimo} alpha2={ultimo} nome={nomes.get(ultimo)!} />}
 
       {/* Fora do painel: dentro dele, cada erro o fazia crescer e cobrir o sul do mapa. */}
       {!acabou && mensagem && <p className="digitar-msg">{mensagem}</p>}
@@ -184,7 +184,7 @@ export function TypeGame(props: TypeGameProps) {
         )}
 
         {/* Quiz de um país: a nota é sempre a mesma e, sobre o mapa, cobria as regiões. */}
-        {acabou && pais && <DisputaNoMapa {...pais} />}
+        {acabou && (pais ? <DisputaNoMapa {...pais} /> : ultimo && <DisputaNoMapa key={ultimo} alpha2={ultimo} nome={nomes.get(ultimo)!} />)}
 
         {estado.desistiu && (
           <>

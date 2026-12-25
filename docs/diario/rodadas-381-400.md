@@ -96,3 +96,13 @@
 - **Arquivos:** `src/components/GeoMap.tsx` (`noFim`), `src/components/mapaGeometria.ts` (`caberNaFaixa`) e o teste.
 - **Verificação:** todas as etapas do `npm run check` passaram (472 testes). Cinco continentes jogados até o fim em 360 × 740, 768 × 1024, 1366 × 768 e deitado (740 × 360), e o Digitar em 360 × 740. O cartão não cobre nenhum país que antes aparecia, fora ilhas distantes da África do Sul. Não testado num celular de verdade.
 - **Commit:** "Fim do quiz: o mapa se aproxima dos países".
+
+### Rodada 392 — No fim do quiz, a nota de fronteira sai de cima do mapa
+
+- **O que mudou:** no fim dos quizzes de continente e de sub-região, a nota do último país (por exemplo, "Kosovo") continuava flutuando sobre o mapa: cobria a Islândia e tirava altura do enquadramento novo. Agora ela vai para dentro do cartão do resultado, no Clicar e no Digitar, como já era nos quizzes de um país. Durante o jogo, nada muda.
+- **Efeito:** com a nota na tela, a Europa Ocidental no celular terminava com zoom 1,88 e agora termina com 2,13 (13% maior).
+- **Alarme falso da rodada 391:** o nome "Iêmen" cortado na borda era do robô, que acabava o quiz antes de o nome do erro sumir. O jogo já empurra os nomes para dentro da tela. Saiu das pendências.
+- **Conferido sem mudar:** o fim de seis quizzes de divisões (Brasil, Chile, Portugal, Noruega, Japão e Estados Unidos) e do mundo. As divisões já enchem o espaço.
+- **Arquivos:** `src/game/ClickGame.tsx`, `src/game/TypeGame.tsx`, `src/game/JogoTela.css`, `src/components/GeoMap.tsx`.
+- **Verificação:** todas as etapas do `npm run check` passaram (472 testes). Seis sub-regiões jogadas até o fim em 360 × 740; parte delas também em 1366 × 768 e deitado (740 × 360). Digitar conferido em 360 × 740. Não testado num celular de verdade.
+- **Commit:** "Fim do quiz: nota de fronteira dentro do cartão".

@@ -747,11 +747,9 @@ const travarVertical = useRef(false)
       const graus = l && faixaDaRegiao(features)
       if (!graus || !faixaV?.lados) return undefined
       const { width, height, top } = l.svg
-      // Os botões de zoom deitados e a nota de disputa ficam no alto.
-      for (const e of jogo!.querySelectorAll('.geomap-zoom, .disputa-mapa')) {
-        const q = e.getBoundingClientRect()
-        if (q.width > q.height) l.topo = Math.max(l.topo, q.bottom - top)
-      }
+      // Botões de zoom deitados: ficam no alto.
+      const q = jogo!.querySelector('.geomap-zoom')?.getBoundingClientRect()
+      if (q && q.width > q.height) l.topo = Math.max(l.topo, q.bottom - top)
       const [oeste, leste] = faixaV.lados
       const lon = -(projecao as { rotate(): number[] }).rotate()[0]
       const [sul, norte] = graus.map((g) => projecao([lon, g])![1])

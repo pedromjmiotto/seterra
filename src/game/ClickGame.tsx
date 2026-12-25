@@ -192,7 +192,7 @@ export function ClickGame(props: ClickGameProps) {
         onClique={clicarMapa}
         onDuplo={desfazerMapa}
       />
-      {!pais && ultimo && <DisputaNoMapa key={ultimo} alpha2={ultimo} nome={nomes.get(ultimo)!} />}
+      {!pais && !terminou && ultimo && <DisputaNoMapa key={ultimo} alpha2={ultimo} nome={nomes.get(ultimo)!} />}
 
       {!terminou && alvo && (
         <div className={`clicar-alvo ${(nomes.get(alvo)?.length ?? 0) > 18 ? 'longo' : ''}`} aria-live="polite">
@@ -232,7 +232,7 @@ export function ClickGame(props: ClickGameProps) {
               </ul>
             </>
           )}
-          {pais && <DisputaNoMapa {...pais} />}
+          {pais ? <DisputaNoMapa {...pais} /> : ultimo && <DisputaNoMapa key={ultimo} alpha2={ultimo} nome={nomes.get(ultimo)!} />}
         </div>
       )}
     </section>

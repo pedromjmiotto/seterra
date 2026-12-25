@@ -288,8 +288,10 @@
   font-size: var(--texto-s);
 }
 
-/* Quiz de um país: a nota vem no painel do resultado, fora do mapa. */
-.ajustada .disputa-mapa {
+/* No fim (e no quiz de um país), a nota vem no painel do resultado, fora do mapa. */
+.ajustada .disputa-mapa,
+.clicar-resumo .disputa-mapa,
+.digitar-painel .disputa-mapa {
   position: static;
   max-width: none;
   max-height: none;
