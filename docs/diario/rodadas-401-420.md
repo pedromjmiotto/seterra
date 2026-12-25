@@ -137,3 +137,14 @@
 - **Arquivos:** `src/index.css`, `src/diario/Diario.css`, `src/estudo/Estudo.tsx`.
 - **Verificação:** sete telas medidas nos 19 idiomas, em 320 × 568 e em 360 × 740 com letra larga e grande: de 9 textos cortados para 0 (em 320, os ajustes finais foram remedidos em suaíli, iorubá, alemão, francês e português). Todas as etapas do `npm run check` (487 testes). Não testado num celular de verdade.
 - **Commit:** "Telas novas conferidas nos 19 idiomas".
+
+### Rodada 414 — Contorno do continente em todas as listas
+
+- **O que mudou:**
+  - Mapas, Mundo, listas de sub-regiões, Bandeiras, Capitais, escolha do modo e Estatísticas mostram o contorno do continente. Antes, era o mesmo globo para todos ou nenhum ícone.
+  - Em sub-região, só a parte do quiz fica acesa: "África (do centro ao norte)" se entende sem ler.
+  - Os nomes dessas listas começam na mesma coluna, em vez de centralizados.
+- **Por quê:** o usuário pediu os contornos no Modo estudo; as outras listas de continentes ficaram diferentes dele.
+- **Arquivos:** `src/components/icones.ts`, `src/perguntas/GruposRegiao.tsx`, `src/App.tsx`, `src/index.css`, `src/estatisticas/`, `scripts/dados/build-icones-continentes.mjs`, `src/data/iconesContinentes.json`.
+- **Verificação:** fotos em 411 × 820 (claro e escuro) e em 320 × 568 com letra grande. O arquivo principal cresceu 0,1% (732,3 para 733,0 KB compactado). Teste novo: todo quiz de continente e sub-região tem contorno. Todas as etapas do `npm run check` (488 testes). Não testado num celular de verdade.
+- **Commit:** "Contorno do continente em todas as listas".

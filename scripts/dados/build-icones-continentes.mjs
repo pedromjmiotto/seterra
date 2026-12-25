@@ -42,6 +42,15 @@ const enxugar = (d) => (d ?? '').split('Z').filter(Boolean).map((r) => r.slice(1
   .filter((r) => r.length > 2).map((r) => `M${r.map((p) => p.join(',')).join('L')}Z`).join('')
 
 const subs = readdirSync('src/data/study').map((a) => JSON.parse(readFileSync(`src/data/study/${a}`, 'utf8')))
+// Quizzes que não seguem a divisão do estudo: sub-regiões do mapa do mundo e grupos das Américas.
+const mundo = JSON.parse(readFileSync('src/data/world.json', 'utf8'))
+const grupos = JSON.parse(readFileSync('src/data/gruposRegiao.json', 'utf8'))
+const doGrupo = (...g) => Object.keys(grupos).filter((a) => g.includes(grupos[a]))
+const quizzes = (cont) => [
+  ...mundo.filter((c) => c.continente.replace('Américas', 'América') === cont && c.subregioes.length > 1).flatMap((c) => c.subregioes.map((s) => [`sub:${s.nome}`, s.paises.map((p) => p.alpha2)])),
+  ...(cont === 'América' ? [['grupo:norte-central', doGrupo(1)], ['grupo:sul-caribe', doGrupo(2, 3)], ['grupo:2', doGrupo(2)], ['grupo:3', doGrupo(3)]] : []),
+]
+
 const saida = {}
 for (const [cont, rotacao] of Object.entries(VISTA)) {
   const doCont = subs.filter((s) => s.continente === cont)
@@ -65,9 +74,8 @@ for (const [cont, rotacao] of Object.entries(VISTA)) {
   saida[cont] = {
     terra: enxugar(desenhar([tudo])(tudo)),
     ...(cont === 'Oceania' && { fundo: enxugar(caminho(tudo)) }),
-    subs: Object.fromEntries(doCont.map((s) => {
-      const lista = s.paises.map((p) => p.alpha2)
-      return [s.subregiao, enxugar(caminho(juntar(lista))) + (semForma(lista).length ? caminho(pontos(lista)) : '')]
+    subs: Object.fromEntries([...doCont.map((s) => [s.subregiao, s.paises.map((p) => p.alpha2)]), ...quizzes(cont)].map(([nome, lista]) => {
+      return [nome, enxugar(caminho(juntar(lista))) + (semForma(lista).length ? caminho(pontos(lista)) : '')]
     })),
   }
   for (const [n, d] of [[cont, saida[cont].terra], ...Object.entries(saida[cont].subs)]) {

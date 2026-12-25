@@ -11,3 +11,4 @@
 - Velocidade: a tela responde em cerca de 0,1 s no celular simulado lento. Já foi tentado, sem ganho: adiar mais o mapa e montar só os cartões visíveis.
 - **Ícones (rodada 412):** `src/components/IconeContinente.tsx` com `src/data/iconesContinentes.json`; na sub-região, só ela fica acesa.
 - **Revisão do dia (rodada 412):** vem primeiro na lista quando há itens; separada em Bandeiras, Capitais e Cidades; 10 por vez (`POR_VEZ`), as mais atrasadas antes.
+- **Contorno em todas as listas (rodada 414):** `iconeQuiz(id)` em `src/components/icones.ts` devolve o contorno para `cont:`, `sub:` e `grupo:`. Sub-região nova em `world.json`: rodar `scripts/dados/build-icones-continentes.mjs`.

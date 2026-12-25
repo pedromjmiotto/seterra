@@ -500,7 +500,7 @@ function Jogo() {
 
       {tela.tipo === 'mapas' && (
         <>
-          <CabecalhoTela titulo={TEXTOS.treinoMapas} onVoltar={() => setTela({ tipo: 'treino' })} />
+          <CabecalhoTela titulo={TEXTOS.treinoMapas} icone={iconeQuiz('mundo')} onVoltar={() => setTela({ tipo: 'treino' })} />
           <div className="seletor-modo">
             {(config.modoComplexo ? MODOS_MAPAS : MODOS_MAPAS.slice(0, 1)).map((m) => (
               <button key={m} type="button" aria-pressed={modoMapas === m} className={modoMapas === m ? 'ativo' : ''} onClick={() => setModoMapas(m)}>
@@ -605,12 +605,12 @@ function Jogo() {
 
       {tela.tipo === 'mundo' && (
         <>
-          <CabecalhoTela titulo={TEXTOS.mundo} onVoltar={() => setTela({ tipo: 'mapas' })} />
+          <CabecalhoTela titulo={TEXTOS.mundo} icone={iconeQuiz('mundo')} onVoltar={() => setTela({ tipo: 'mapas' })} />
           <p>{TEXTOS.escolhaContinente}</p>
           <div className="lista-botoes">
-            {botao(TEXTOS.mundoInteiro, () => abrir(QUIZ_MUNDO.id, tela))}
+            {botao(TEXTOS.mundoInteiro, () => abrir(QUIZ_MUNDO.id, tela), iconeQuiz('mundo'))}
             {/* Continente de uma sub-região só (Oceania): não há o que escolher. */}
-            {CONTINENTES.map((c) => botao(nomeRegiao(c.nome), () => (c.subregioes.length > 1 ? setTela({ tipo: 'continente', nome: c.nome }) : abrir(c.quiz.id, tela))))}
+            {CONTINENTES.map((c) => botao(nomeRegiao(c.nome), () => (c.subregioes.length > 1 ? setTela({ tipo: 'continente', nome: c.nome }) : abrir(c.quiz.id, tela)), iconeQuiz(c.quiz.id)))}
           </div>
         </>
       )}
@@ -620,11 +620,11 @@ function Jogo() {
         const eu: Tela = tela
         return (
           <>
-            <CabecalhoTela titulo={nomeRegiao(c.nome)} onVoltar={() => setTela({ tipo: 'mundo' })} />
+            <CabecalhoTela titulo={nomeRegiao(c.nome)} icone={iconeQuiz(c.quiz.id)} onVoltar={() => setTela({ tipo: 'mundo' })} />
             <p>{TEXTOS.escolhaSubregiao}</p>
             <div className="lista-botoes">
-              {botao(infoQuiz(c.quiz.id).titulo, () => abrir(c.quiz.id, eu))}
-              {c.subregioes.map((s) => botao(nomeRegiao(s.titulo), () => abrir(s.id, eu)))}
+              {botao(infoQuiz(c.quiz.id).titulo, () => abrir(c.quiz.id, eu), iconeQuiz(c.quiz.id))}
+              {c.subregioes.map((s) => botao(nomeRegiao(s.titulo), () => abrir(s.id, eu), iconeQuiz(s.id)))}
             </div>
           </>
         )
@@ -636,7 +636,7 @@ function Jogo() {
         const escolhido: Modo | 'relogio' = tela.escolhido ?? 'clicar'
         return (
         <>
-          <CabecalhoTela titulo={infoQuiz(tela.quizId).titulo} icone={iconeQuiz(tela.quizId === 'cont:Europa' ? 'europa' : tela.quizId === 'cont:Américas' ? 'america' : tela.quizId)} onVoltar={() => setTela(tela.pai)} />
+          <CabecalhoTela titulo={infoQuiz(tela.quizId).titulo} icone={iconeQuiz(tela.quizId)} onVoltar={() => setTela(tela.pai)} />
           {usuarios.lista.length > 1 && (
             <button type="button" className="jogando-como" onClick={() => { trocarUsuario((usuarios.atual + 1) % usuarios.lista.length); atualizarUsuarios() }}>
               {TEXTOS.jogandoComo}: {usuarios.lista[usuarios.atual]}

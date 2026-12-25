@@ -236,3 +236,8 @@ button.conquista {
 .conquista-caixa small {
   color: var(--cor-texto-suave);
 }
+
+.linha-quiz .icone-continente {
+  width: 30px;
+  height: 30px;
+}

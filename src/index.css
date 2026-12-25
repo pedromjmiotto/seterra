@@ -988,7 +988,8 @@ button {
   stroke-width: 0.5;
 }
 
-.hero .icone-continente {
+.hero .icone-continente,
+.linha-quiz .icone-continente {
   fill: var(--cor-destaque);
   stroke: var(--cor-destaque);
 }
@@ -1021,6 +1022,19 @@ button {
 .bandeiras-estados img {
   width: 40px;
   border: 1px solid var(--cor-borda);
+}
+
+/* Todo ícone de lista ocupa a mesma largura: os nomes começam na mesma coluna. */
+.lista-botoes .icone-tile {
+  display: grid;
+  place-items: center;
+  flex: none;
+  min-width: 36px;
+}
+
+.lista-botoes .icone-tile .icone-continente {
+  width: 34px;
+  height: 34px;
 }
 
 /* Foguinho dos dias seguidos: apagado enquanto não há sequência. */
