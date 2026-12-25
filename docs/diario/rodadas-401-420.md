@@ -50,3 +50,13 @@
 - **Arquivos:** `src/extras/Extras.tsx`, `src/extras/mapaEmFatias.test.ts` (novo), `ferramentas/passeio.mjs`.
 - **Verificação:** todas as etapas do `npm run check` passaram (481 testes). 130 mapas de 13 quizzes comparados com os de antes: idênticos. Não testado num celular de verdade. Fora do site.
 - **Commit:** "Quizzes com mapinha: Próxima sem travada".
+
+### Rodada 406 — Quizzes com mapinha abrem sem travada
+
+- **O que mudou:** o primeiro mapa desses quizzes também é desenhado em pedaços. Maior travada ao abrir (celular simulado, 6 vezes mais lento): Ilhas do Pacífico 0,18 → 0,03 s; Golfos 0,16 → 0,03 s; Rios 0,11 → 0,04 s; Penínsulas 0,11 → 0,04 s; Oceanos 0,07 → 0,02 s. O mapa aparece entre 0,1 e 0,4 s depois do toque, na mesma simulação; esse tempo não foi comparado com o de antes.
+- **Tentado e trocado:** fatias curtas também para o mapa da próxima pergunta. "Próxima" piorou de 0,02 para 0,12 s nos oceanos; voltou a usar o tempo livre do navegador.
+- **Robô novo:** `jogos.mjs` mede cada jogo de "Mais quizzes".
+- **Medido:** os 26 últimos jogos da lista, que faltavam: nenhum passou de 0,08 s. Os de "fronteira com…" pausam até 0,18 s uma vez, ao abrir; é o mapa grande, já tratado na rodada 398.
+- **Arquivos:** `src/extras/Extras.tsx`, `ferramentas/jogos.mjs`.
+- **Verificação:** todas as etapas do `npm run check` passaram (481 testes). Em Rios, Ilhas do Pacífico e Nomear no mapa, nenhuma pergunta ficou sem mapa, mesmo tocando rápido, nem ao jogar de novo. Não testado num celular de verdade. Fora do site.
+- **Commit:** "Quizzes com mapinha abrem sem travada".

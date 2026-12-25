@@ -668,16 +668,29 @@ function Escolhas({ tipo, formas }: { tipo: TipoEscolha; formas: Map<string, Ite
   const [escolhido, setEscolhido] = useState<string | null>(null)
 
   const pintou = usePintou()
-  // Enquanto a pessoa lê, o mapa da próxima pergunta vai sendo desenhado.
-  const seguinte = rodada[i + 1]
+  // O mapa que abre o quiz sai em fatias curtas, para a tela não travar.
+  const [atual, seguinte] = [rodada[i], rodada[i + 1]]
+  const [pronta, setPronta] = useState<Pergunta>()
   useEffect(() => {
-    if (!seguinte || !window.requestIdleCallback) return
+    if (!pintou || !atual) return
+    let espera = 0
+    const fatia = () => {
+      const fim = performance.now() + 12
+      if (prepararMapa(atual, formas, () => performance.now() < fim)) setPronta(atual)
+      else espera = window.setTimeout(fatia)
+    }
+    fatia()
+    return () => clearTimeout(espera)
+  }, [pintou, atual, formas])
+  // Enquanto a pessoa lê, o mapa da próxima pergunta vai sendo desenhado.
+  useEffect(() => {
+    if (pronta !== atual || !seguinte || !window.requestIdleCallback) return
     const adiantar = (folga: IdleDeadline) => {
       if (!prepararMapa(seguinte, formas, () => folga.timeRemaining() > 0)) id = window.requestIdleCallback(adiantar)
     }
     let id = window.requestIdleCallback(adiantar)
     return () => window.cancelIdleCallback(id)
-  }, [seguinte, formas])
+  }, [pronta, atual, seguinte, formas])
 
   const jogar = (r: Pergunta[]) => { setRodada(r); setI(0); setAcertos(0); setErros([]) }
 
@@ -703,7 +716,7 @@ function Escolhas({ tipo, formas }: { tipo: TipoEscolha; formas: Map<string, Ite
       </div>
       <h2 key={i} ref={focar} tabIndex={-1}>{p.texto}</h2>
       {/* Na abertura, a pergunta aparece antes do mapa, que ainda leva um instante. */}
-      {pintou ? mapaDaPergunta(p, formas) : (p.marcado || p.lugar) && <svg viewBox="0 0 300 220" style={ESTILO_MAPA} aria-hidden="true" />}
+      {i > 0 || pronta === p ? mapaDaPergunta(p, formas) : (p.marcado || p.lugar) && <svg viewBox="0 0 300 220" style={ESTILO_MAPA} aria-hidden="true" />}
       {p.imagem && <img className="perg-bandeira-grande" src={p.imagem} alt="" />}
       <div className="perg-opcoes">
         {p.opcoes.map(({ id, rotulo }) => (
