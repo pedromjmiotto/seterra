@@ -1,23 +1,19 @@
-import { geoCentroid, geoMercator, type GeoProjection } from 'd3-geo'
+import type { GeoProjection } from 'd3-geo'
 import { expect, it } from 'vitest'
-import { pertoDoQuadro, poligonos } from '../components/mapaGeometria'
+import { partePrincipal, pertoDoQuadro, poligonos } from '../components/mapaGeometria'
 import CARIBE from '../data/ilhasCaribe.json'
 import GREGAS from '../data/ilhasGregas.json'
 import PACIFICO from '../data/ilhasPacifico.json'
+import FISICA from '../data/fisica.json'
 import LUGARES from '../data/lugares.json'
+import RIOS from '../data/rios.json'
 import { carregarPaises, type Item } from '../data/geo'
-import { projecaoDoLugar } from './Extras'
+import { projecaoDoLugar, projecaoDoPais } from './Extras'
 
 it('o que fica fora do desenho não aparecia mesmo no quadro', async () => {
   const paises = await carregarPaises('pt')
-  const lugares = [...Object.values(LUGARES).flat(), ...CARIBE, ...GREGAS, ...PACIFICO].map((x) => ({ type: 'Feature', id: x.id, properties: { name: x.id }, geometry: x.geometry }) as unknown as Item)
-  // O mapa de "Nomear no mapa".
-  const doPais = (f: Item) => {
-    const [lon, lat] = geoCentroid(f)
-    const p = geoMercator().rotate([-lon, 0]).center([0, lat]).fitExtent([[100, 70], [200, 150]], f)
-    return p.scale(Math.min(p.scale(), 900)).translate([150, 110]).center([0, lat])
-  }
-  const mapas: [string, GeoProjection][] = [...lugares.map((l) => [String(l.id), projecaoDoLugar(l)] as [string, GeoProjection]), ...paises.map((p) => [String(p.id), doPais(p)] as [string, GeoProjection])]
+  const lugares = [...Object.values(LUGARES).flat(), ...Object.values(FISICA).flat(), ...RIOS, ...CARIBE, ...GREGAS, ...PACIFICO].map((x) => ({ type: 'Feature', id: x.id, properties: { name: x.id }, geometry: x.geometry }) as unknown as Item)
+  const mapas: [string, GeoProjection][] = [...lugares.map((l) => [String(l.id), projecaoDoLugar(l)] as [string, GeoProjection]), ...paises.map((p) => [String(p.id), projecaoDoPais(partePrincipal(p))] as [string, GeoProjection])]
   const sumiram: string[] = []
   let fora = 0
   for (const [nome, projecao] of mapas) {
@@ -33,6 +29,13 @@ it('o que fica fora do desenho não aparecia mesmo no quadro', async () => {
       }))) sumiram.push(`${nome}: ${f.id}`)
     }
   }
+  // Mar falso: ponto do quadro (e dos lados, que aparecem no celular baixo) que não existe no planeta. A Antártida não é perguntada.
+  const falsos = mapas.filter(([nome, p]) => nome !== 'AQ' && (nome.startsWith('o-') ? [0, 75, 150, 225, 300] : [-60, 0, 75, 150, 225, 300, 360]).some((x) => [0, 55, 110, 165, 220].some((y) => {
+    const c = p.invert!([x, y])
+    const q = c && Math.abs(c[1]) <= 90 ? p(c) : null
+    return !q || !(Math.hypot(q[0] - x, q[1] - y) < 1)
+  })))
+  expect(falsos.map(([nome, p]) => `${nome} ${Math.round(p.scale())}`)).toEqual([])
   expect(sumiram).toEqual([])
   expect(fora / (mapas.length * paises.length)).toBeGreaterThan(0.6)
 }, 60000)

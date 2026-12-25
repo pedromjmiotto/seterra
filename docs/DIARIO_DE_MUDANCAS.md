@@ -3293,3 +3293,16 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/perguntas/Perguntas.css`, `src/perguntas/Perguntas.tsx`, `src/extras/Extras.tsx`.
 - **Verificação:** depois do ajuste final, 14 quizzes foram refeitos com a letra grande e larga, sem palavra partida. Todas as etapas do `npm run check` passaram (462 testes). Nada foi testado num celular de verdade.
 - **Commit:** "Palavras inteiras nas respostas com letra grande".
+
+### Rodada 364 — Mapinhas das perguntas sem mar falso
+
+- **O que mudou:**
+  - Em "Nomear no mapa", a Rússia aparecia minúscula, com o mundo inteiro no meio do quadro e 32% dele de mar que não existe. Agora ela enche o quadro. Canadá e Estados Unidos também abrem um pouco maiores.
+  - Em "Ilhas do Pacífico", o mapa das ilhas Chatham, de Páscoa e Rapa Iti para no polo Sul. Nas Chatham, 22% do quadro era mar falso.
+  - Oceanos e a Cordilheira dos Andes têm um tamanho mínimo, para o mundo cobrir o quadro. O Atlântico e o Pacífico perdem uma ponta no norte.
+- **Como foi achado:** uma conta em cada mapa vê se algum ponto do quadro fica fora do planeta. Na primeira medição, de 889 mapas, 6 dos que caem no quiz tinham sobra.
+- **O teste agora é permanente:** cobre todos os países, ilhas do Pacífico, do Caribe e da Grécia, lagos, cordilheiras, penínsulas, golfos, montanhas, desertos, mares, oceanos e rios.
+- **Ainda sobra:** em celular baixo, onde o quadro fica mais largo, os oceanos podem mostrar um pouco de mar falso nos cantos. O mapa final do Oceano Antártico não foi fotografado.
+- **Arquivos:** `src/extras/Extras.tsx`, `src/extras/pertoDoQuadro.test.ts`.
+- **Verificação:** fotos de antes e depois e 10 perguntas do quiz de verdade. Todas as etapas do `npm run check` passaram (462 testes). Nada foi testado num celular de verdade.
+- **Commit:** "Mapinhas das perguntas sem mar falso".

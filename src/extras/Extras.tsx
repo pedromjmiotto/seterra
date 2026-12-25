@@ -539,7 +539,24 @@ export function projecaoDoLugar(lugar: Item) {
   // No Pacífico, com 600 só se via mar: 140 abre até aparecer a Oceania, a Ásia ou a América.
   // As ilhas gregas são próximas umas das outras: 1800 mostra o contorno e ainda deixa ver a Grécia ou a Turquia.
   const maximo = String(lugar.id).startsWith('pac-') ? 140 : String(lugar.id).startsWith('grecia-') ? 1800 : Math.min(1000, Math.max(600, projecao.scale() / 4))
-  return projecao.scale(Math.min(projecao.scale(), maximo)).translate([150, 110])
+  // Com menos de 125 (Andes), o mundo não chegava aos cantos do quadro mais largo. Oceano precisa aparecer inteiro: 95 ainda cobre o quadro normal.
+  projecao.scale(Math.max(String(lugar.id).startsWith('o-') ? 95 : 125, Math.min(projecao.scale(), maximo))).translate([150, 110])
+  // Ilha do sul (Chatham, Páscoa): o quadro desce só até o polo, senão sobrava mar que não existe.
+  if (Math.abs(lat) <= 60) {
+    const sobe = 220 - projecao([lon, -90])![1]
+    const desce = -projecao([lon, 90])![1]
+    projecao.translate([150, 110 + Math.max(0, sobe) + Math.min(0, desce)])
+  }
+  return projecao
+}
+
+// Projeção do mapa em volta de um país (sem os territórios distantes), num quadro de 300 x 220.
+export function projecaoDoPais(f: Item) {
+  const [lon, lat] = geoCentroid(f)
+  const projecao = geoMercator().rotate([-lon, 0]).center([0, lat]).fitExtent([[100, 70], [200, 150]], f)
+  // Microestado não pode ser ampliado sem limite, senão some a vizinhança.
+  // País enorme (Rússia, Canadá): com menos de 70, a volta ao mundo não enchia o quadro mais largo e sobrava mar falso dos lados.
+  return projecao.scale(Math.max(70, Math.min(projecao.scale(), 900))).translate([150, 110]).center([0, lat])
 }
 
 // O desenho para pouco além do quadro de 300 x 220: o Canadá inteiro para mostrar um lago deixava cada pergunta lenta.
@@ -574,11 +591,7 @@ function mapaDoLugar(lugar: Item, formas: Map<string, Item>) {
 function mapaDoMarcado(alvo: string, formas: Map<string, Item>) {
   // Território distante não conta: com a Guiana Francesa e o Caribe holandês, a França e a Holanda saíam minúsculas.
   const f = partePrincipal(formas.get(alvo)!)
-  const [lon, lat] = geoCentroid(f)
-  const projecao = geoMercator().rotate([-lon, 0]).center([0, lat]).fitExtent([[100, 70], [200, 150]], f)
-  // Microestado não pode ser ampliado sem limite, senão some a vizinhança.
-  projecao.scale(Math.min(projecao.scale(), 900)).translate([150, 110])
-  projecao.center([0, lat])
+  const projecao = projecaoDoPais(f)
   const perto = pertoDoQuadro(projecao, 300, 220)
   const caminho = geoPath(projecao)
   // Marcador só quando nem a maior parte do país dá para ver; envolve todas as ilhas dele.

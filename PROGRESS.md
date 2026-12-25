@@ -787,3 +787,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Rodada 361: o cartão de fim de jogo cabe inteiro em celular pequeno, sem a frase repetida "Nenhum erro.".
 - Rodada 362: em celular pequeno, as respostas cabem nos botões e o "Próxima" não sai da tela.
 - Rodada 363: com letra grande e fonte para dislexia, os nomes não partem mais no meio nas respostas; abertura e resposta dos quizzes medidas (até 0,7 s e 50 ms).
+- Rodada 364: os mapinhas das perguntas (Nomear no mapa, ilhas, oceanos) não mostram mais mar fora do planeta, com teste permanente.
