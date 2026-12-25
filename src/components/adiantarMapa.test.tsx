@@ -3,7 +3,7 @@ import { renderToString } from 'react-dom/server'
 import { expect, test, vi } from 'vitest'
 import type { Item } from '../data/geo'
 import { adiantarMapa, GeoMap } from './GeoMap'
-import { enquadrarMapa } from './mapaGeometria'
+import { enquadrarMapa, medidasAdiantadas } from './mapaGeometria'
 
 vi.mock('./mapaGeometria', async (original) => {
   const m = await original<typeof import('./mapaGeometria')>()
@@ -29,4 +29,15 @@ test('o mapa adiantado na escolha do modo é o mesmo que o quiz usa', async () =
   // Outra forma com o mesmo id: calcula de novo.
   renderToString(<GeoMap features={[quadrado('A', 0)]} enquadramento="continente" contexto={[b]} />)
   expect(enquadrarMapa).toHaveBeenCalledTimes(2)
+})
+
+test('medir aos poucos antes não muda o enquadramento', () => {
+  const novos = () => [quadrado('A', 0), quadrado('B', 35)]
+  const direto = enquadrarMapa(novos(), 'continente')
+  const lista = novos()
+  medidasAdiantadas(lista, []).forEach((medir) => medir())
+  const adiantado = enquadrarMapa(lista, 'continente')
+  expect([...adiantado.partes!.values()]).toEqual([...direto.partes!.values()])
+  // Outro centro não aproveita as medidas do anterior.
+  expect(enquadrarMapa(lista, 'continente', [], [100, 0]).partes!.get(lista[0])).toEqual(enquadrarMapa(novos(), 'continente', [], [100, 0]).partes!.values().next().value)
 })

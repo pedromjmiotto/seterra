@@ -3409,3 +3409,15 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/game/JogoTela.css`.
 - **Verificação:** todas as etapas do `npm run check` passaram (463 testes). O teclado foi imitado encolhendo a tela; a pinça não foi testada de novo nesta rodada, e nada foi testado num celular de verdade.
 - **Commit:** "Botões de zoom saem com o teclado aberto".
+
+### Rodada 375 — Modo domínio responde na hora; versão 0.109.8
+
+- **O que mudou:** ao tocar em "Domínio Europa" ou "Domínio América", o título aparece na hora, e o mapa e a lista entram em seguida. Ao escolher "Mundo inteiro", o mapa é medido em pedaços pequenos, nos intervalos livres.
+- **Por quê:** o mapa era calculado antes de a tela responder, e o toque parecia não ter valido. No mundo, o cálculo inteiro prendia a tela enquanto a pessoa escolhia o modo.
+- **Medida (celular simulado, 6 vezes mais lento):** o domínio responde em 31 a 65 ms, contra 600 a 673; o mapa e a lista ainda levam cerca de meio segundo para aparecer. No mundo, a maior pausa caiu de 382 a 513 ms para 199 a 227, em quatro medidas de cada lado.
+- **Já estava bom:** no modo Digitar, cada letra leva 9 ms e cada resposta certa no mundo, cerca de 90 ms.
+- **O desenho não mudou:** as medidas de Mundo, Ásia, Oceania e Domínio Europa são iguais às de antes.
+- **Arquivos:** `src/components/mapaGeometria.ts`, `src/components/GeoMap.tsx`, `src/components/adiantarMapa.test.tsx`, `src/dominio/DominioAmerica.tsx` e os arquivos com o número da versão.
+- **Verificação:** todas as etapas do `npm run check` passaram (464 testes, um novo). Nada foi testado num celular de verdade.
+- **Publicação:** autorizada pelo usuário em 2026-12-25. O APK e o exe continuam na 0.109.7.
+- **Commit:** "Versão 0.109.8: domínio responde na hora".

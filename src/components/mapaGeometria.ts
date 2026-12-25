@@ -1,6 +1,6 @@
 // Cálculo do enquadramento do mapa, sem React: a mesma regra serve ao componente e aos testes.
 import { geoAlbers, geoArea, geoBounds, geoCentroid, geoConicEqualArea, geoDistance, geoNaturalEarth1, geoPath, geoProjection, type GeoProjection, type GeoRawProjection } from 'd3-geo'
-import type { FeatureCollection } from 'geojson'
+import type { FeatureCollection, Position } from 'geojson'
 import type { Item } from '../data/geo'
 import type { Enquadramento } from './GeoMap'
 
@@ -371,17 +371,37 @@ function enquadrarPais(itens: Item[], centro?: [number, number], pontos: Lugar[]
   return { projecao, vbW, vbH, periodo: 0, limites: [[0, 0], [vbW, vbH]], partes }
 }
 
+// Caixa de cada parte de país na escala padrão, guardada para o último centro usado: o mapa adiantado mede aos poucos e o cálculo só junta.
+let medidasDoCentro = { lon: NaN, caixas: new WeakMap<object, Caixa>() }
+function medidorDoCentro(lon: number) {
+  if (medidasDoCentro.lon !== lon) medidasDoCentro = { lon, caixas: new WeakMap() }
+  const { caixas } = medidasDoCentro
+  const projecao = geoNaturalEarth1().rotate([-lon, 0]).translate([0, 0])
+  const caminho = geoPath(projecao)
+  const medir = (coordinates: Position[][]): Caixa => {
+    let caixa = caixas.get(coordinates)
+    if (!caixa) caixas.set(coordinates, (caixa = caminho.bounds({ type: 'Polygon', coordinates })))
+    return caixa
+  }
+  return { projecao, medir }
+}
+// Sem centro definido (quiz de continente), o mapa abre no meio dos países: cada país pesa igual.
+const lonDoCentro = (features: Item[], centro?: [number, number]) => (centro ?? geoCentroid({ type: 'MultiPoint', coordinates: features.map((ft) => geoCentroid(ft)) }))[0]
+
+// As medidas do mapa do mundo ou de um continente, uma a uma, para fazer nas folgas do celular.
+export function medidasAdiantadas(features: Item[], contorno: Item[], centro?: [number, number]): (() => unknown)[] {
+  const { medir } = medidorDoCentro(lonDoCentro(features, centro))
+  return [...features, ...contorno].flatMap((f) => poligonos(f).map((c) => () => medir(c)))
+}
+
 export function enquadrarMapa(features: Item[], enquadramento: Enquadramento, contorno: Item[] = [], centro?: [number, number], pontos: Lugar[] = []): Enquadrado {
   if (enquadramento === 'eua') return enquadrarEua([...features, ...contorno], pontos)
   const longe = features.filter((f) => f.id in LUGAR_DAS_ILHAS)
   if (longe.length && longe.length < features.length) return enquadrarComQuadros(features.filter((f) => !(f.id in LUGAR_DAS_ILHAS)), longe, contorno)
   if (enquadramento === 'pais') return enquadrarPais([...features, ...contorno], centro, pontos)
-  // Sem centro definido (quiz de continente), o mapa abre no meio dos países: cada país pesa igual.
-  const centroMapa = centro ?? geoCentroid({ type: 'MultiPoint', coordinates: features.map((ft) => geoCentroid(ft)) })
-  const projecao = geoNaturalEarth1().rotate([-centroMapa[0], 0]).translate([0, 0])
+  const { projecao, medir } = medidorDoCentro(lonDoCentro(features, centro))
   // Cada parte de cada país é medida uma vez só, na escala padrão; o resto é conta. Projetar tudo três vezes era quase metade da espera ao abrir o mundo.
-  const caminho = geoPath(projecao)
-  const medidas = new Map([...features, ...contorno].map((f) => [f, poligonos(f).map((coordinates) => caminho.bounds({ type: 'Polygon', coordinates }))] as const))
+  const medidas = new Map([...features, ...contorno].map((f) => [f, poligonos(f).map(medir)] as const))
   // Polo Norte entra no enquadramento do mundo e dos continentes (só para medir a tela, não é desenhado).
   const polo = projecao([0, 90])!
   const [[x0, y0], [x1, y1]] = unirCaixas([...[...medidas.values()].flat(), [polo, polo]])

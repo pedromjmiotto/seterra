@@ -7,6 +7,7 @@ import { geometriasSimples } from '../components/simplificar'
 import { useEffect, useState } from 'react'
 import { CabecalhoTela } from '../components/Cabecalho'
 import { adiantarMapa, GeoMap, type Ponto } from '../components/GeoMap'
+import { usePintou } from '../components/usePintou'
 import { podeSair, useVoltaAndroid } from '../components/voltaAndroid'
 import NOMES_CIDADES from '../data/nomesCidades.json'
 import NOMES_PAISES from '../data/estadosAmericaPaises.json'
@@ -206,6 +207,7 @@ function mapaDasCidades(paises: Item[], pais: string, id: string, pedido: number
 
 export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: DominioAmericaProps) {
   const soCidades = alcance === 'cidades'
+  const pintou = usePintou()
   // Kiribati, Mônaco e Saara Ocidental têm uma região só: no modo Estados a tela deles abria sem nenhum quiz.
   const daRegiao = Object.keys(PAISES).filter((a) => CONTINENTE.get(a) === regiao && (soCidades || temQuizEstados(a)))
   const [tela, setTela] = useState<Tela>(inicial ?? { t: 'paises' })
@@ -260,6 +262,13 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
     </p>
   )
 
+  // O mapa e a lista levam mais de meio segundo em celular lento: o título aparece antes, e o toque responde na hora.
+  if (tela.t === 'paises' && !pintou)
+    return (
+      <section className="dominio">
+        <CabecalhoTela titulo={TELAS[regiao].titulo()} icone={TELAS[regiao].icone} onVoltar={onVoltar} />
+      </section>
+    )
   if (tela.t === 'paises') {
     const clicaveis = paises.filter((f) => daRegiao.includes(f.id))
     const cores: Record<string, string> = {}
