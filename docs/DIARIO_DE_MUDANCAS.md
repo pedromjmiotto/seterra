@@ -3365,3 +3365,13 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `package.json`, `package-lock.json`, `README.md`, `android/app/build.gradle` (versionCode 145).
 - **Verificação:** todas as etapas do `npm run check` passaram (463 testes). O APK abre o site, que continua na 0.109.5 até ser publicado.
 - **Commit:** "Versão 0.109.7".
+
+### Rodada 371 — Conferência do resultado com erros e dos mapas em tablet
+
+- **O que mudou:** nada no app. Foi uma rodada de conferência, e nenhum defeito para corrigir apareceu.
+- **Resultado com erros:** no quiz da América do Sul, em tela de 360 × 640, os três botões do cartão cabem nos 19 idiomas, com a letra comum e com letra grande mais fonte para dislexia.
+- **Tablet (768 × 1024 e 1024 × 768):** Europa (Clicar e Digitar), África, Ásia e América do Sul abrem com todos os países na tela, menos a Rússia, que passa da borda na Europa como combinado. Os estados de Canadá, Chile, Suécia, Grécia, Japão, Indonésia, Tailândia e Dinamarca também aparecem todos. A Oceania só foi medida em pé. O mundo enche a altura da tela e o resto aparece arrastando para o lado.
+- **Tentativa desfeita:** numa foto, a nota de disputa cobria parte do nome "Venezuela" no fim do jogo. A correção mexia no nome da resposta revelada, que não estava na tela em nenhum dos 24 finais de jogo medidos na versão antiga. Pelo código, o nome da foto deve ser o do erro, que some sozinho. A mudança foi retirada.
+- **Arquivos:** só este diário e `PROGRESS.md`.
+- **Verificação:** todas as etapas do `npm run check` passaram (463 testes). Nada foi testado num tablet de verdade.
+- **Commit:** "Conferência do resultado e dos mapas em tablet".
