@@ -23,7 +23,7 @@ export const yo = {
   jogandoAgora: 'ń ṣeré báyìí',
   limiteUsuarios: 'Ààlà àwọn olùmúlò 5 ti dé.',
   adicionarUsuario: 'Fi olùmúlò kún un',
-  ultimosRecordes: 'Àbájáde 10 tó kẹ́yìn',
+  melhoresResultados: 'Àbájáde 10 tó dára jù',
   modoHistorico: { clicar: 'Tẹ̀', digitar: 'Kọ̀wé', relogio: 'Ka-sẹ́yìn' },
   todos: 'Gbogbo',
   semHistorico: 'Kò tí ì sí àbájáde nínú ipò yìí.',

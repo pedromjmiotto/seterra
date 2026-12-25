@@ -23,7 +23,7 @@ export const pl = {
   jogandoAgora: 'gra teraz',
   limiteUsuarios: 'Osiągnięto limit 5 użytkowników.',
   adicionarUsuario: 'Dodaj użytkownika',
-  ultimosRecordes: 'Ostatnie 10 wyników',
+  melhoresResultados: '10 najlepszych wyników',
   modoHistorico: { clicar: 'Klikanie', digitar: 'Pisanie', relogio: 'Odliczanie' },
   todos: 'Wszystkie',
   semHistorico: 'Brak wyników w tym trybie.',

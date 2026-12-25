@@ -24,7 +24,7 @@ export const es: Textos = {
   jogandoAgora: 'jugando ahora',
   limiteUsuarios: 'Límite de 5 usuarios alcanzado.',
   adicionarUsuario: 'Añadir usuario',
-  ultimosRecordes: 'Últimos 10 resultados',
+  melhoresResultados: 'Los 10 mejores resultados',
   modoHistorico: { clicar: 'Clic', digitar: 'Escribir', relogio: 'Cuenta atrás' },
   todos: 'Todos',
   semHistorico: 'Todavía sin resultados en este modo.',

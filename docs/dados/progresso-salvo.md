@@ -6,7 +6,7 @@ Fica no `localStorage`; não há servidor nem conta. **Mudar uma chave ou o form
 |---|---|---|
 | `seterra:config` | ajustes | `src/config.ts` |
 | `seterra:usuarios` | até 5 nomes e quem está jogando | `src/game/usuarios.ts` |
-| `seterra:hist:<quiz>:<modo>:<dificuldade>` | últimos 10 resultados | `usuarios.ts` |
+| `seterra:hist:<quiz>:<modo>:<dificuldade>` | 10 melhores resultados de cada pessoa: `valor` (tempo) e `fracao` (acerto de 0 a 1; falta nos anteriores à rodada 434) | `usuarios.ts` |
 | `seterra:recorde:…`, `seterra:recordes`, `seterra:relogio:…` | recordes | `src/game/recordes.ts` |
 | `seterra:estatisticas` | partidas por quiz | `src/game/estatisticas.ts` |
 | `seterra:dominio:<lugar>:<nível>` | acertos em estados e cidades | `src/game/dominio.ts` |

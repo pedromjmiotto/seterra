@@ -23,7 +23,7 @@ export const sw = {
   jogandoAgora: 'anacheza sasa',
   limiteUsuarios: 'Kikomo cha watumiaji 5 kimefikiwa.',
   adicionarUsuario: 'Ongeza mtumiaji',
-  ultimosRecordes: 'Matokeo 10 ya mwisho',
+  melhoresResultados: 'Matokeo 10 bora',
   modoHistorico: { clicar: 'Bofya', digitar: 'Andika', relogio: 'Kuhesabu nyuma' },
   todos: 'Yote',
   semHistorico: 'Bado hakuna matokeo katika hali hii.',

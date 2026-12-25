@@ -23,7 +23,7 @@ export const it = {
   jogandoAgora: 'sta giocando',
   limiteUsuarios: 'Limite di 5 utenti raggiunto.',
   adicionarUsuario: 'Aggiungi utente',
-  ultimosRecordes: 'Ultimi 10 risultati',
+  melhoresResultados: 'I 10 migliori risultati',
   modoHistorico: { clicar: 'Clic', digitar: 'Scrivi', relogio: 'Conto alla rovescia' },
   todos: 'Tutti',
   semHistorico: 'Nessun risultato in questa modalità.',

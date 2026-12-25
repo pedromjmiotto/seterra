@@ -23,7 +23,7 @@ export const az = {
   jogandoAgora: 'indi oynayır',
   limiteUsuarios: '5 istifadəçi limiti dolub.',
   adicionarUsuario: 'İstifadəçi əlavə et',
-  ultimosRecordes: 'Son 10 nəticə',
+  melhoresResultados: 'Ən yaxşı 10 nəticə',
   modoHistorico: { clicar: 'Klik', digitar: 'Yazı', relogio: 'Geri sayım' },
   todos: 'Hamısı',
   semHistorico: 'Bu rejimdə hələ nəticə yoxdur.',

@@ -141,3 +141,14 @@
 - **Arquivos:** `docs/testes/robos.md`, `docs/estado-atual.md`.
 - **Verificação:** todas as etapas do `npm run check` (496 testes).
 - **Commit:** "Tempo do toque medido com um robô por vez".
+
+### Rodada 434 — Ranking com a porcentagem de acerto
+
+- **O que mudou:** a lista "Últimos 10 resultados" virou "10 melhores resultados". Cada linha começa com a porcentagem de acerto, a mesma do cartão do fim; mais acerto fica em cima, e o tempo só desempata. Vale nos 19 idiomas.
+- **Por quê:** pedido do usuário: a porcentagem vale mais que o tempo.
+- **Também mudou:** partida com lugar revelado agora entra no ranking (antes ficava de fora, pelo tempo), e desistir no Digitar entra se houve algum acerto. O limite da contagem regressiva não mudou. São guardados 10 por pessoa.
+- **Resultados antigos:** não tinham porcentagem guardada; continuam na lista, só com o tempo, depois dos novos.
+- **FPS baixo nos prints do usuário (Ásia Digitar, 10; Europa contagem regressiva, 6):** o celular usa a versão do site, 0.110.0, sem as rodadas 417 a 421. Maior tarefa da placa de vídeo em seis gestos, tema escuro (acima de 40 ms trava): Ásia 118 na 0.110.0 e 28 agora; Europa 136 e 16. No tema claro, Américas 109 e 12. Outros seis quizzes na versão nova: até 25, menos a Rússia, que marcou 41 uma vez e no máximo 13 em duas repetições.
+- **Arquivos:** `src/game/usuarios.ts` e teste, `src/usuarios/Usuarios.tsx`, `src/App.tsx`, `src/i18n/*.ts`, docs.
+- **Verificação:** todas as etapas do `npm run check` (497 testes); ranking e desistência vistos na tela em 360 × 740. Não testado num celular de verdade. Título traduzido pelo modelo, a revisar.
+- **Commit:** "Ranking com a porcentagem de acerto".

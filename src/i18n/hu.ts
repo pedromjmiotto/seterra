@@ -23,7 +23,7 @@ export const hu = {
   jogandoAgora: 'éppen játszik',
   limiteUsuarios: 'Elértük az 5 felhasználó korlátját.',
   adicionarUsuario: 'Felhasználó hozzáadása',
-  ultimosRecordes: 'Az utolsó 10 eredmény',
+  melhoresResultados: 'A 10 legjobb eredmény',
   modoHistorico: { clicar: 'Kattintás', digitar: 'Gépelés', relogio: 'Visszaszámlálás' },
   todos: 'Mind',
   semHistorico: 'Ebben a módban még nincs eredmény.',

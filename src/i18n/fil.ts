@@ -23,7 +23,7 @@ export const fil = {
   jogandoAgora: 'naglalaro ngayon',
   limiteUsuarios: 'Naabot na ang limitasyon na 5 user.',
   adicionarUsuario: 'Magdagdag ng user',
-  ultimosRecordes: 'Huling 10 resulta',
+  melhoresResultados: '10 pinakamagandang resulta',
   modoHistorico: { clicar: 'Mag-click', digitar: 'Mag-type', relogio: 'Countdown' },
   todos: 'Lahat',
   semHistorico: 'Wala pang resulta sa mode na ito.',

@@ -23,7 +23,7 @@ export const sv = {
   jogandoAgora: 'spelar just nu',
   limiteUsuarios: 'Gränsen på 5 användare är nådd.',
   adicionarUsuario: 'Lägg till användare',
-  ultimosRecordes: 'Senaste 10 resultaten',
+  melhoresResultados: 'De 10 bästa resultaten',
   modoHistorico: { clicar: 'Klicka', digitar: 'Skriv', relogio: 'Nedräkning' },
   todos: 'Alla',
   semHistorico: 'Inga resultat i det här läget ännu.',

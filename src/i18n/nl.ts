@@ -23,7 +23,7 @@ export const nl = {
   jogandoAgora: 'speelt nu',
   limiteUsuarios: 'Limiet van 5 gebruikers bereikt.',
   adicionarUsuario: 'Gebruiker toevoegen',
-  ultimosRecordes: 'Laatste 10 resultaten',
+  melhoresResultados: 'Beste 10 resultaten',
   modoHistorico: { clicar: 'Klikken', digitar: 'Typen', relogio: 'Aftellen' },
   todos: 'Alles',
   semHistorico: 'Nog geen resultaten in deze modus.',

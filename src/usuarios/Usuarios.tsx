@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { adicionarUsuario, lerHistorico, nomeValido, trocarUsuario, type Usuarios, MAX_USUARIOS } from '../game/usuarios'
+import { adicionarUsuario, lerHistorico, nomeValido, trocarUsuario, type Usuarios, MAX_HISTORICO, MAX_USUARIOS } from '../game/usuarios'
+import { porcento } from '../game/dominio'
 import { formatarTempo } from '../game/tempo'
 import { CabecalhoTela } from '../components/Cabecalho'
 import { IDIOMA, TEXTOS } from '../textos'
@@ -66,17 +67,17 @@ export function TelaUsuarios({ usuarios, onMudar, onVoltar }: { usuarios: Usuari
 const MODOS_HISTORICO = ['clicar', 'digitar', 'relogio'] as const
 type ModoHistorico = (typeof MODOS_HISTORICO)[number]
 
-// Os 10 últimos resultados do quiz aberto, com o nome de quem jogou. O filtro mostra só uma pessoa.
+// Os 10 melhores resultados do quiz aberto (mais acerto; depois, menos tempo), com o nome de quem jogou. O filtro mostra só uma pessoa.
 // modoFixo: quando a tela de modo já escolheu um, o histórico segue essa escolha e some o seletor próprio.
 export function Historico({ quizId, dificuldade, usuarios, modoFixo }: { quizId: string; dificuldade: string; usuarios: Usuarios; modoFixo?: ModoHistorico }) {
   const [modoLocal, setModo] = useState<ModoHistorico>('clicar')
   const modo = modoFixo ?? modoLocal
   const [quem, setQuem] = useState('')
-  const lista = lerHistorico(quizId, modo, dificuldade).filter((r) => !quem || r.usuario === quem)
+  const lista = lerHistorico(quizId, modo, dificuldade).filter((r) => !quem || r.usuario === quem).slice(0, MAX_HISTORICO)
   const texto = (valor: number) => (modo === 'relogio' ? String(valor) : formatarTempo(valor))
   return (
     <section className="historico">
-      <h2>{TEXTOS.ultimosRecordes}</h2>
+      <h2>{TEXTOS.melhoresResultados}</h2>
       {!modoFixo && <div className="lista-botoes">
         {MODOS_HISTORICO.map((m) => (
           <button key={m} type="button" aria-pressed={m === modo} className={m === modo ? 'ativo' : ''} onClick={() => setModo(m)}>
@@ -98,7 +99,7 @@ export function Historico({ quizId, dificuldade, usuarios, modoFixo }: { quizId:
         <ol>
           {lista.map((r) => (
             <li key={r.data}>
-              <strong>{texto(r.valor)}</strong> · {r.usuario || TEXTOS.semNome} · <small>{new Date(r.data).toLocaleDateString(IDIOMA)}</small>
+              <strong>{r.fracao === undefined ? texto(r.valor) : porcento(r.fracao)}</strong>{r.fracao !== undefined && ` · ${texto(r.valor)}`} · {r.usuario || TEXTOS.semNome} · <small>{new Date(r.data).toLocaleDateString(IDIOMA)}</small>
             </li>
           ))}
         </ol>

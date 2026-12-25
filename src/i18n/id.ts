@@ -23,7 +23,7 @@ export const id = {
   jogandoAgora: 'sedang bermain',
   limiteUsuarios: 'Batas 5 pengguna sudah tercapai.',
   adicionarUsuario: 'Tambah pengguna',
-  ultimosRecordes: '10 hasil terakhir',
+  melhoresResultados: '10 hasil terbaik',
   modoHistorico: { clicar: 'Klik', digitar: 'Ketik', relogio: 'Hitung mundur' },
   todos: 'Semua',
   semHistorico: 'Belum ada hasil di mode ini.',

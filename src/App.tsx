@@ -43,7 +43,7 @@ import { nomeRegiao } from './data/nomesRegioes'
 import NOMES_AMERICA from './data/estadosAmericaPaises.json'
 import CIDADES_GRANDES from './data/cidadesGrandes.json'
 import { divisao } from './dominio/divisoes'
-import { dominioRegiao, paisLiberado, porcento, temQuizEstados } from './game/dominio'
+import { dominioRegiao, fracao, paisLiberado, porcento, temQuizEstados } from './game/dominio'
 import { podeSair } from './components/voltaAndroid'
 import { registrarPartida } from './game/estatisticas'
 import { CabecalhoTela } from './components/Cabecalho'
@@ -677,17 +677,16 @@ function Jogo() {
         const aoItem = info.estados ? undefined : (id: string, acertou: boolean) => {
           if (acertou || tela.modo !== 'digitar') registrarResposta(`pais:${id}`, acertou)
         }
-        const aoFim = (ms: number, acertos: number, completo: boolean, valeTempo = true) => {
+        const aoFim = (ms: number, acertos: number, completo: boolean, valeTempo = true, depois = 0) => {
           if (tela.modo === 'relogio') {
             // Terminar dentro do recorde também melhora o recorde de tempo.
             if (completo && valeTempo) registrarRecorde(tela.quizId, 'clicar', ms, dificuldade)
             setVersaoRecordes((v) => v + 1)
             return
           }
-          if (completo && valeTempo) {
-            registrarRecorde(tela.quizId, tela.modo, ms, dificuldade)
-            registrarHistorico(tela.quizId, tela.modo, dificuldade, ms)
-          }
+          if (completo && valeTempo) registrarRecorde(tela.quizId, tela.modo, ms, dificuldade)
+          // A porcentagem vem antes do tempo, então o ranking aceita partida com revelados ou com desistência no digitar.
+          if (completo || acertos > 0) registrarHistorico(tela.quizId, tela.modo, dificuldade, ms, fracao({ acertos, depois, total }))
           registrarPartida(tela.quizId, tela.modo, { tempoMs: ms, acertos, total, completo, valeTempo })
           setVersaoRecordes((v) => v + 1)
         }

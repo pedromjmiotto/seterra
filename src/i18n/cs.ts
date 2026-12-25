@@ -23,7 +23,7 @@ export const cs = {
   jogandoAgora: 'hraje právě teď',
   limiteUsuarios: 'Dosažen limit 5 uživatelů.',
   adicionarUsuario: 'Přidat uživatele',
-  ultimosRecordes: 'Posledních 10 výsledků',
+  melhoresResultados: '10 nejlepších výsledků',
   modoHistorico: { clicar: 'Klikání', digitar: 'Psaní', relogio: 'Odpočet' },
   todos: 'Všechny',
   semHistorico: 'V tomto režimu zatím nejsou žádné výsledky.',

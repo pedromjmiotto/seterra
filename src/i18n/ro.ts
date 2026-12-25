@@ -23,7 +23,7 @@ export const ro = {
   jogandoAgora: 'joacă acum',
   limiteUsuarios: 'Ai atins limita de 5 utilizatori.',
   adicionarUsuario: 'Adaugă utilizator',
-  ultimosRecordes: 'Ultimele 10 rezultate',
+  melhoresResultados: 'Cele mai bune 10 rezultate',
   modoHistorico: { clicar: 'Click', digitar: 'Scriere', relogio: 'Numărătoare inversă' },
   todos: 'Toate',
   semHistorico: 'Încă nu există rezultate în acest mod.',

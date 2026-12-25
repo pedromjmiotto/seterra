@@ -23,7 +23,7 @@ export const uz = {
   jogandoAgora: 'hozir o‘ynamoqda',
   limiteUsuarios: '5 foydalanuvchi chegarasiga yetildi.',
   adicionarUsuario: 'Foydalanuvchi qo‘shish',
-  ultimosRecordes: 'Oxirgi 10 natija',
+  melhoresResultados: 'Eng yaxshi 10 natija',
   modoHistorico: { clicar: 'Bosish', digitar: 'Yozish', relogio: 'Teskari hisob' },
   todos: 'Barchasi',
   semHistorico: 'Bu rejimda hali natija yo‘q.',

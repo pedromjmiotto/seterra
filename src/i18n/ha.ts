@@ -23,7 +23,7 @@ export const ha = {
   jogandoAgora: 'yana wasa yanzu',
   limiteUsuarios: 'An kai iyakar masu amfani 5.',
   adicionarUsuario: 'Ƙara mai amfani',
-  ultimosRecordes: 'Sakamako 10 na ƙarshe',
+  melhoresResultados: 'Sakamako 10 mafi kyau',
   modoHistorico: { clicar: 'Danna', digitar: 'Rubuta', relogio: 'Ƙidaya baya' },
   todos: 'Duka',
   semHistorico: 'Babu sakamako a wannan yanayi tukuna.',
