@@ -19,7 +19,7 @@ Ficam em `ferramentas/`. Cada um serve a pasta `dist`, abre um Edge invisível i
 | `digitacao.mjs` | letra, resposta e teclado |
 | `resultado.mjs` | cartão do fim em vários idiomas |
 | `gestos.mjs` | arrastar, pinça e gestos seguidos: quadros e pintura (`SEMGPU=1` mostra a pintura; `CSS='…'` testa um estilo) |
-| `placa.mjs` | trabalho da placa de vídeo em cada gesto (quantas tarefas, soma e a maior, em ms); foi o que reproduziu o FPS baixo do celular. Mesma lista de caminhos do `gestos`; aceita `CSS` |
+| `placa.mjs` | trabalho da placa de vídeo em cada gesto (quantas tarefas, soma e a maior, em ms); foi o que reproduziu o FPS baixo do celular. Mesma lista de caminhos do `gestos`; aceita `CSS`, e `SO=arrasta,afasta` faz só esses gestos (uns 7 s por mapa) |
 | `placar.mjs` | placar em idiomas, letras e larguras |
 | `folha.mjs` | junta fotos numa imagem só |
 | `abre-exe.mjs` | abre o exe, joga e fotografa |

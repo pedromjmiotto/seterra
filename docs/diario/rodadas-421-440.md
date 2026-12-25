@@ -17,3 +17,11 @@
 - **Arquivos:** `src/components/GeoMap.tsx`, `ferramentas/placa.mjs`.
 - **Verificação:** todas as etapas do `npm run check` (490 testes); fotos com rios nas Américas e no Brasil. Não testado num celular de verdade. Entrou depois do APK e do exe da 0.111.0.
 - **Commit:** "Lentidão reproduzida e rios em desenhos separados".
+
+### Rodada 422 — Nenhum outro mapa pesado para a placa de vídeo
+
+- **O que mudou:** nada no app. O robô `placa.mjs` ganhou `SO`, para medir só alguns gestos.
+- **Medição (maior tarefa ao arrastar e ao afastar, a partir da abertura):** estados de 18 países, entre eles os de contorno mais recortado: 17 ms na China, 13 no Canadá e na Rússia, 10 ou menos nos outros. Capitais do Brasil e dos EUA, um grupo de estados, cidades e o Digitar (Europa, mundo e Brasil): 14 ou menos. Para comparar, a África na versão do site chegava a 114.
+- **Ainda existe:** no mapa-múndi, a primeira aproximação faz uma pausa única de uns 60 ms (celular 6 vezes mais lento), na troca pelo contorno detalhado. Pequena demais para justificar mais código.
+- **Verificação:** build e lint. Os testes não foram repetidos, porque o app é o mesmo da rodada 421.
+- **Commit:** "Varredura da placa de vídeo nos outros mapas".
