@@ -10,6 +10,7 @@ Ficam em `ferramentas/`. Cada um serve a pasta `dist`, abre um Edge invisível i
 | `mar-falso.mjs` | fotos ao abrir e arrastando para cima e para baixo |
 | `teclado.mjs` | Digitar com o teclado aberto |
 | `toques.mjs` | "ms até responder / maior travada", 6 vezes mais lento |
+| `pressa.mjs` | abre o app já lento e joga sem esperar; mostra cada passo e as travadas |
 | `passeio.mjs` | aperta os botões sozinho e lista os toques lentos; serve para achar o que ninguém mediu |
 | `perfil.mjs` | igual, com as funções que mais gastam |
 | `digitacao.mjs` | letra, resposta e teclado |

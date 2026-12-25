@@ -175,3 +175,16 @@
 - **Arquivos:** `src/extras/Extras.tsx`, `src/components/GeoMap.tsx`.
 - **Verificação:** todas as etapas do `npm run check` passaram (474 testes). Não testado num celular de verdade. Fora do site: a 0.109.11 saiu antes.
 - **Commit:** "Membros e fronteiras: mapas prontos na lista".
+
+### Rodada 399 — O app abre um pouco mais rápido
+
+- **O que mudou:**
+  - A tela inicial responde antes: cerca de 0,65 s, contra 0,75 s (celular simulado, 6 vezes mais lento, 10 aberturas de cada). O desenho do globo já vem pronto no app.
+  - Depois do botão "Começar", a lista de mapas aparece em 0,23 a 0,25 s, contra 0,31 a 0,33 s. A conta que confere os contornos leves ficou mais simples.
+  - Contornos leves: quando uma ilhota se deforma, só ela fica com o desenho original. Antes, o país ou estado inteiro perdia a versão leve (62 casos).
+  - Samoa e San Marino, aumentados para dar para tocar, tinham o contorno mais fino que o dos vizinhos. Agora é igual.
+- **Não melhorou:** o tempo entre "Jogar" e o mapa aparecer, de 0,3 a 0,5 s para quem não espera nada.
+- **Tentado e desfeito:** gravar os dados grandes como texto; não abriu mais rápido.
+- **Arquivos:** `src/components/GloboDecorativo.tsx`, `src/data/globo.json`, `scripts/dados/build-globo.mjs`, `src/components/simplificar.ts` e o teste, `src/components/GeoMap.tsx`, `ferramentas/pressa.mjs`.
+- **Verificação:** todas as etapas do `npm run check` passaram (476 testes). O teste novo confere mais de 3.000 contornos de países e estados. Fotos da tela inicial, do mundo e da Europa. A travada de 2 a 3 s do usuário não apareceu. Não testado num celular de verdade.
+- **Commit:** "App abre mais rápido: globo pronto e contornos leves".

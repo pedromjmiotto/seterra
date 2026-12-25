@@ -1138,7 +1138,7 @@ const travarVertical = useRef(false)
               ))}
               {regioes.map((r) => r.ilhota && <path key={`f-${r.id}`} d={detalhe & (1 << i) ? r.d : r.dLeve} style={r.tf} className="ilhota-borda" />)}
               {regioes.map((r, n) => (
-                <path key={r.id} {...teclado(r.id, n, j === 0)} data-id={r.id} d={detalhe & (1 << i) ? r.d : r.dLeve} style={cores?.[r.id] ? { ...r.tf, fill: cores[r.id], stroke: r.ilhota ? cores[r.id] : undefined } : r.tf} className={`regiao ${r.ilhota ? 'ilhota' : r.miudo ? 'miudo' : ''} ${r.ilhota || r.miudo || quadros.some((q) => q.id === r.id) ? 'sem-relevo' : ''} ${tons[r.id] ? `tom-${tons[r.id]}` : ''} ${classe(r.id)}`} onClick={() => clicar(r.id)} />
+                <path key={r.id} {...teclado(r.id, n, j === 0)} data-id={r.id} d={detalhe & (1 << i) ? r.d : r.dLeve} style={cores?.[r.id] ? { ...r.tf, fill: cores[r.id], stroke: r.ilhota ? cores[r.id] : undefined } : r.tf} className={`regiao ${r.ilhota ? 'ilhota' : r.miudo && !r.ampliado ? 'miudo' : ''} ${r.ilhota || r.miudo || quadros.some((q) => q.id === r.id) ? 'sem-relevo' : ''} ${tons[r.id] ? `tom-${tons[r.id]}` : ''} ${classe(r.id)}`} onClick={() => clicar(r.id)} />
               ))}
               {contornoPath.map((c) => (
                 <path key={`c-${c.id}`} d={c.d} className="contorno" />

@@ -25,4 +25,6 @@ Meça antes e depois, com o processador 6 vezes mais lento. O computador esconde
 - Letra no Digitar: 9 ms. "Mapa realista" (rodada 393): 1,5 a 2,2 s para o relevo aparecer, com pausa de até 90 ms. Ligado ou não, arrastar e aproximar são iguais.
 - Responder, terminar e recomeçar um quiz (rodada 393): 16 a 78 ms.
 - **Já tentado (rodada 380):** calcular o mapa do domínio em fatias antes de mostrá-lo. A travada cai para 265 ms, mas o mapa aparece até 0,4 s depois. Desfeito.
+- Abrir o app (rodada 399, celular 6 vezes mais lento): a tela inicial responde em cerca de 0,65 s, contra 0,75 s. O globo de enfeite vem pronto de `src/data/globo.json`, e a versão leve dos países confere a área com uma conta plana.
+- **Já tentado (rodada 399):** gravar os dados grandes como texto (`json.stringify` no Vite). Não abriu mais rápido. Desfeito.
 - **Cuidado com o medidor:** `toques.mjs` às vezes conta o mapa que entra depois como se fosse a resposta. Na dúvida, repita e compare.

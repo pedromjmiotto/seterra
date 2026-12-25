@@ -6,6 +6,7 @@ Todo dado do jogo vem de arquivo de fonte aberta guardado no projeto. Esta lista
 
 | Dado | Pacote / arquivo usado | Versão | Licença | Obtido em | Uso |
 |---|---|---|---|---|---|
+| Globo de enfeite da tela inicial | `world-atlas/land-110m.json` (derivado de Natural Earth) | 2.0.2 | ISC (pacote); dados Natural Earth em domínio público | 2026-12-11 | `src/data/globo.json`, gerado por `scripts/dados/build-globo.mjs` |
 | Contornos de países | `world-atlas/countries-50m.json` (derivado de Natural Earth) | 2.0.2 | ISC (pacote); dados Natural Earth em domínio público | 2026-12-11 | `src/data/geo.ts` |
 | Contornos de estados dos EUA | `us-atlas/states-albers-10m.json` | 3.0.1 | ISC | 2026-12-11 | `src/data/geo.ts` |
 | Nomes ISO 3166 em português | `i18n-iso-countries/langs/pt.json` | 7.14.0 | MIT | 2026-12-11 | nomes de países em `geo.ts` |
