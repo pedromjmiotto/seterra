@@ -26,6 +26,17 @@ for (const [nome, cam] of JSON.parse(process.argv[2])) try {
   const ok = new Promise((r) => (ouvir['Tracing.tracingComplete'] = r))
   await c('Tracing.end')
   await ok
+  // PERDIDOS=1: o que acontecia em cada quadro perdido, em qualquer processo do navegador.
+  if (process.env.PERDIDOS) {
+    const raf = E.filter((e) => e.name === 'FireAnimationFrame').map((e) => e.ts).sort((a, b) => a - b)
+    const pagina = E.find((e) => e.name === 'FireAnimationFrame')
+    raf.forEach((b, i) => {
+      const a = raf[i - 1]
+      if (!i || b - a < 25000) return
+      const dentro = E.filter((e) => e.dur > 1500 && (e.pid === pagina.pid || !process.env.SOPAGINA) && e.ts < b && e.ts + e.dur > a && !/RunTask|Scheduler/.test(e.name)).sort((x, y) => y.dur - x.dur).slice(0, 6)
+      console.log('   ', `${Math.round((b - a) / 1000)} ms aos ${((a - raf[0]) / 1e6).toFixed(1)} s:`, dentro.map((e) => `${e.name}${e.args?.data?.type ? ' ' + e.args.data.type : ''}${e.args?.elementCount ? ' ' + e.args.elementCount : ''}${e.tid === pagina.tid ? '' : e.pid === pagina.pid ? ' (fora)' : ' (outro processo)'} ${Math.round(e.dur / 1000)}`).join(', ') || 'nada')
+    })
+  }
   const g = E.filter((e) => e.name === 'GPUTask' && e.dur).map((e) => e.dur / 1000)
   const longos = (l, n) => l.filter((d) => d > n).length
   console.log(nome.padEnd(12), `placa: soma ${Math.round(g.reduce((a, b) => a + b, 0))} maior ${Math.round(Math.max(...g))} acima de 8 ms ${longos(g, 8)} | quadros ${q.length}, maior ${Math.round(Math.max(...q))} ms, perdidos ${longos(q, 25)}`)

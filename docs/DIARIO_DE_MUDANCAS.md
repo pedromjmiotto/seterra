@@ -44,3 +44,4 @@ Versão nova também ganha uma linha no fim de `docs/historico/versoes.md`.
 - [rodadas 381 a 400](diario/rodadas-381-400.md)
 - [rodadas 401 a 420](diario/rodadas-401-420.md)
 - [rodadas 421 a 440](diario/rodadas-421-440.md)
+- [rodadas 441 a 460](diario/rodadas-441-460.md)

@@ -646,7 +646,16 @@ const travarVertical = useRef(false)
       const acertarFormas = () => {
         acertarRef.current = undefined
         formasRef.current?.setAttribute('transform', lugar)
-        no.querySelectorAll<SVGElement>('.com-medidas:not(.soltas)').forEach(medir)
+        // Com o WebGL, só as ilhas aumentadas usam uma medida: mudar o grupo refazia o estilo das 800 formas (41 ms num celular lento).
+        const lupas = glRef.current || lupaPorForma ? [...no.querySelectorAll<SVGElement>('.com-medidas:not(.soltas) [style*="--lupa"]')] : []
+        if (glRef.current) {
+          lupaPorForma = true
+          for (const el of lupas) el.style.setProperty('--lupa', String(medidas[1][1]))
+        } else {
+          for (const el of lupas) el.style.removeProperty('--lupa')
+          lupaPorForma = false
+          no.querySelectorAll<SVGElement>('.com-medidas:not(.soltas)').forEach(medir)
+        }
         copiasRef.current.forEach((el, i) => { if (el) el.style.display = visiveis & (1 << i) ? '' : 'none' })
       }
       const detalhar = () => trocar && setDetalhe(detalhadosRef.current ? detalheRef.current : 0)
@@ -705,6 +714,7 @@ const travarVertical = useRef(false)
     }
     // Reposicionar os nomes mede cada rótulo na tela (força o navegador a recalcular o layout): faz só quando o gesto para.
     let rotulosTimer = 0
+    let lupaPorForma = false
     const agendarRotulos = () => {
       clearTimeout(rotulosTimer)
       rotulosTimer = window.setTimeout(() => svgRef.current && arrumarRotulos(svgRef.current, regiaoNaTela()), 120)
@@ -993,76 +1003,85 @@ const travarVertical = useRef(false)
   }, [enquadramento, limites, vbW, vbH, faixaV, foco, caixaPontos, pontosXY, faixa, periodo, quadros, area, caixasQuiz, caixasNaTela, projecao, features])
 
   useEffect(() => {
-    const [canvas, svg] = [canvasRef.current, svgRef.current]
-    if (!canvas || !svg) return
-    const amostra = (nome: string) => () => svg.querySelector<SVGElement>(`.amostras .${nome}`)
-    // O que está com o dedo, o mouse ou o foco tem visual próprio, e pode ser de qualquer cópia do mundo.
-    const soltos = new Map<string, SVGElement>()
-    let porId = new Map<string, SVGElement>()
-    const daRegiao = (r: (typeof regioes)[number], borda = false): PecaGl => ({ id: borda ? undefined : r.id, get d() { return r.d }, get dLeve() { return r.dLeve }, lupa: r.lupa, comRelevo: !quadros.some((q) => q.id === r.id), elemento: borda ? amostra('ilhota-borda') : () => soltos.get(r.id) ?? porId.get(r.id) })
-    const fixa = (c: { readonly d: string; readonly dLeve?: string }, nome: string, comRelevo = false): PecaGl => ({ comRelevo, get d() { return c.d }, get dLeve() { return c.dLeve ?? c.d }, elemento: amostra(nome) })
-    const comBorda = (l: typeof regioes): PecaGl[] => [...l.filter((r) => r.ilhota).map((r) => daRegiao(r, true)), ...l.map((r) => daRegiao(r))]
-    const camadas: PecaGl[][] = [
-      contextoPath.lista.map((c) => fixa(c, 'contexto', true)),
-      quadros.map((q) => ({ ...fixa({ d: retangulo(q.caixa) }, 'quadro'), d: retangulo(q.caixa), dLeve: retangulo(q.caixa), id: regioes.some((r) => r.id === q.id) ? q.id : undefined })),
-      comBorda(regioes.filter((r) => !r.ampliado)),
-      contornoPath.map((c) => fixa(c, 'contorno', true)),
-      comBorda(regioes.filter((r) => r.ampliado)),
-      (riosD ?? []).map((d) => ({ d, dLeve: d, elemento: amostra('rio'), unica: true })),
-    ]
-    let montado = true
-    let piscar = 0
-    let quadro = 0
-    const pintar = () => {
-      quadro = 0
-      soltos.clear()
-      for (const el of svg.querySelectorAll<SVGElement>('path.regiao:is(:hover, :active, :focus-visible)')) soltos.set(el.dataset.id!, el)
-      gl.pintar(new Set(soltos.values()))
-      const pisca = !!svg.querySelector('path.estado-piscar')
-      if (pisca && !piscar) piscar = window.setInterval(() => gl.pintar(), 150)
-      if (!pisca && piscar) {
+    const ligar = () => {
+      const [canvas, svg] = [canvasRef.current, svgRef.current]
+      if (!canvas || !svg) return
+      const amostra = (nome: string) => () => svg.querySelector<SVGElement>(`.amostras .${nome}`)
+      // O que está com o dedo, o mouse ou o foco tem visual próprio, e pode ser de qualquer cópia do mundo.
+      const soltos = new Map<string, SVGElement>()
+      let porId = new Map<string, SVGElement>()
+      const daRegiao = (r: (typeof regioes)[number], borda = false): PecaGl => ({ id: borda ? undefined : r.id, get d() { return r.d }, get dLeve() { return r.dLeve }, lupa: r.lupa, comRelevo: !quadros.some((q) => q.id === r.id), elemento: borda ? amostra('ilhota-borda') : () => soltos.get(r.id) ?? porId.get(r.id) })
+      const fixa = (c: { readonly d: string; readonly dLeve?: string }, nome: string, comRelevo = false): PecaGl => ({ comRelevo, get d() { return c.d }, get dLeve() { return c.dLeve ?? c.d }, elemento: amostra(nome) })
+      const comBorda = (l: typeof regioes): PecaGl[] => [...l.filter((r) => r.ilhota).map((r) => daRegiao(r, true)), ...l.map((r) => daRegiao(r))]
+      const camadas: PecaGl[][] = [
+        contextoPath.lista.map((c) => fixa(c, 'contexto', true)),
+        quadros.map((q) => ({ ...fixa({ d: retangulo(q.caixa) }, 'quadro'), d: retangulo(q.caixa), dLeve: retangulo(q.caixa), id: regioes.some((r) => r.id === q.id) ? q.id : undefined })),
+        comBorda(regioes.filter((r) => !r.ampliado)),
+        contornoPath.map((c) => fixa(c, 'contorno', true)),
+        comBorda(regioes.filter((r) => r.ampliado)),
+        (riosD ?? []).map((d) => ({ d, dLeve: d, elemento: amostra('rio'), unica: true })),
+      ]
+      let montado = true
+      let piscar = 0
+      let quadro = 0
+      const pintar = () => {
+        quadro = 0
+        soltos.clear()
+        for (const el of svg.querySelectorAll<SVGElement>('path.regiao:is(:hover, :active, :focus-visible)')) soltos.set(el.dataset.id!, el)
+        gl.pintar(new Set(soltos.values()))
+        const pisca = !!svg.querySelector('path.estado-piscar')
+        if (pisca && !piscar) piscar = window.setInterval(() => gl.pintar(), 150)
+        if (!pisca && piscar) {
+          window.clearInterval(piscar)
+          piscar = 0
+        }
+      }
+      const agendar = () => { quadro ||= requestAnimationFrame(pintar) }
+      const criado = criarMapaGl(canvas, camadas, periodo > 0 ? COPIAS.map((j) => j * periodo) : [0], async () => {
+        // Quando a placa volta, o relevo já existia.
+        if (relevoRef.current) await gl.porRelevo(relevoRef.current, amostra('relevo')).catch(() => {})
+        if (!montado) return
+        glRef.current = gl
+        porId = new Map([...svg.querySelectorAll<SVGElement>('path.regiao[data-id]')].map((el) => [el.dataset.id!, el]))
+        pintar()
+        redesenharGl.current()
+        setComGl(true)
+      }, () => {
+        glRef.current = undefined
+        acertarRef.current?.()
+        setComGl(false)
+      })
+      // O celular tira a placa de vídeo do app em segundo plano: quando ela volta, o mapa é montado de novo.
+      const voltou = () => setPlacaVoltou((v) => v + 1)
+      canvas.addEventListener('webglcontextrestored', voltou)
+      if (!criado) return () => canvas.removeEventListener('webglcontextrestored', voltou)
+      const gl = criado
+      pintarRef.current = agendar
+      const comMouse = ['pointerdown', 'pointerup', 'pointercancel', 'pointerover', 'pointerout'] as const
+      // Sem mouse, o dedo não muda a cor de nada: só o foco do teclado conta.
+      const avisos = matchMedia('(hover: hover)').matches ? ([...comMouse, 'focusin', 'focusout'] as const) : (['focusin', 'focusout'] as const)
+      for (const a of avisos) svg.addEventListener(a, agendar)
+      const tema = matchMedia('(prefers-color-scheme: dark)')
+      tema.addEventListener('change', agendar)
+      return () => {
+        for (const a of avisos) svg.removeEventListener(a, agendar)
+        tema.removeEventListener('change', agendar)
         window.clearInterval(piscar)
-        piscar = 0
+        cancelAnimationFrame(quadro)
+        montado = false
+        canvas.removeEventListener('webglcontextrestored', voltou)
+        gl.destruir()
+        glRef.current = undefined
+        pintarRef.current = () => {}
+        setComGl(false)
       }
     }
-    const agendar = () => { quadro ||= requestAnimationFrame(pintar) }
-    const criado = criarMapaGl(canvas, camadas, periodo > 0 ? COPIAS.map((j) => j * periodo) : [0], async () => {
-      // Quando a placa volta, o relevo já existia.
-      if (relevoRef.current) await gl.porRelevo(relevoRef.current, amostra('relevo')).catch(() => {})
-      if (!montado) return
-      glRef.current = gl
-      porId = new Map([...svg.querySelectorAll<SVGElement>('path.regiao[data-id]')].map((el) => [el.dataset.id!, el]))
-      pintar()
-      redesenharGl.current()
-      setComGl(true)
-    }, () => {
-      glRef.current = undefined
-      acertarRef.current?.()
-      setComGl(false)
-    })
-    // O celular tira a placa de vídeo do app em segundo plano: quando ela volta, o mapa é montado de novo.
-    const voltou = () => setPlacaVoltou((v) => v + 1)
-    canvas.addEventListener('webglcontextrestored', voltou)
-    if (!criado) return () => canvas.removeEventListener('webglcontextrestored', voltou)
-    const gl = criado
-    pintarRef.current = agendar
-    const comMouse = ['pointerdown', 'pointerup', 'pointercancel', 'pointerover', 'pointerout'] as const
-    // Sem mouse, o dedo não muda a cor de nada: só o foco do teclado conta.
-    const avisos = matchMedia('(hover: hover)').matches ? ([...comMouse, 'focusin', 'focusout'] as const) : (['focusin', 'focusout'] as const)
-    for (const a of avisos) svg.addEventListener(a, agendar)
-    const tema = matchMedia('(prefers-color-scheme: dark)')
-    tema.addEventListener('change', agendar)
+    // Numa tarefa à parte: ligar a placa junto com a primeira medida da tela dava uma pausa só, de 0,1 s num celular lento.
+    let desligar: ReturnType<typeof ligar>
+    const espera = window.setTimeout(() => { desligar = ligar() })
     return () => {
-      for (const a of avisos) svg.removeEventListener(a, agendar)
-      tema.removeEventListener('change', agendar)
-      window.clearInterval(piscar)
-      cancelAnimationFrame(quadro)
-      montado = false
-      canvas.removeEventListener('webglcontextrestored', voltou)
-      gl.destruir()
-      glRef.current = undefined
-      pintarRef.current = () => {}
-      setComGl(false)
+      clearTimeout(espera)
+      desligar?.()
     }
   }, [regioes, contextoPath, contornoPath, quadros, riosD, periodo, placaVoltou])
 

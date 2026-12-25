@@ -265,11 +265,17 @@ export function criarMapaGl(canvas: HTMLCanvasElement, camadas: Peca[][], copias
       }
     }
     const [vx, vy] = [w / 2 / k, h / 2 / k]
+    const [esquerda, direita, cima, baixo] = [meio[0] - vx, meio[0] + vx, meio[1] - vy, meio[1] + vy]
+    // Roda milhares de vezes por quadro: nada de criar listas aqui, a limpeza da memória trava o gesto.
     const naTela = (b: Bloco, i: number, dx: number, r = 1) => {
       const q = i * CAMPOS_PECA
-      const [x0, y0, x1, y1] = [b.pecas[q + 4], b.pecas[q + 5], b.pecas[q + 6], b.pecas[q + 7]]
-      const [mx, my] = [((x1 - x0) * (r - 1)) / 2 + 6 / k, ((y1 - y0) * (r - 1)) / 2 + 6 / k]
-      return x1 + dx + mx > meio[0] - vx && x0 + dx - mx < meio[0] + vx && y1 + my > meio[1] - vy && y0 - my < meio[1] + vy
+      const x0 = b.pecas[q + 4]
+      const y0 = b.pecas[q + 5]
+      const x1 = b.pecas[q + 6]
+      const y1 = b.pecas[q + 7]
+      const mx = ((x1 - x0) * (r - 1)) / 2 + 6 / k
+      const my = ((y1 - y0) * (r - 1)) / 2 + 6 / k
+      return x1 + dx + mx > esquerda && x0 + dx - mx < direita && y1 + my > cima && y0 - my < baixo
     }
     for (const p of [area, traco, terra]) {
       gl.useProgram(p!.p)
@@ -285,7 +291,8 @@ export function criarMapaGl(canvas: HTMLCanvasElement, camadas: Peca[][], copias
     gl.bindTexture(gl.TEXTURE_2D, textura)
     // Trechos seguidos do mesmo bloco viram uma chamada só.
     const lote = (tipo: 'relevo' | 'area' | 'traco', b: Bloco, de: number, ate: number) => {
-      const [p, q] = [de * CAMPOS_PECA, ate * CAMPOS_PECA]
+      const p = de * CAMPOS_PECA
+      const q = ate * CAMPOS_PECA
       if (tipo !== 'traco') {
         const n = b.pecas[q + 2] + b.pecas[q + 3] - b.pecas[p + 2]
         if (!n) return

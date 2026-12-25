@@ -6,6 +6,7 @@ Meça antes e depois, com o processador 6 vezes mais lento. O computador esconde
 - **Mapa em WebGL (rodada 439):** `mapaGl.ts` desenha a cada quadro; `malha.ts` faz os triângulos fora da linha principal. O limite é 16 ms por quadro no celular: na simulação, a placa deve ficar perto de 1 ms (`quadros.mjs`).
 - **Durante o gesto, não mexa no SVG das regiões:** são até 800 formas, e mudar uma medida CSS ou `pointer-events` nelas custa 15 a 35 ms. O toque usa `regiaoEm`. Elas ficam em `formasRef`, meio segundo atrasadas: quem precisa da posição na hora usa a malha.
 - **Nada de `clientWidth` ou `getBoundingClientRect` a cada quadro (rodada 440):** meça uma vez por gesto. Confira com `CPU=8 node ferramentas/quadros.mjs`: nenhum quadro perdido.
+- **Nada de criar listas em código que roda por país a cada quadro, ou por ponto de fronteira (rodada 441):** nem `const [a, b] = [x, y]`. O lixo se acumula, e a limpeza do navegador trava o mapa por até 0,1 s, segundos depois.
 - **`d` das regiões é calculado só quando lido:** espalhar (`{...r}`) ou filtrar por ele calcula todos os contornos detalhados de uma vez.
 - **Preparar nas folgas:** `adiantarMapa` calcula o mapa enquanto a pessoa escolhe o modo.
 - **Sem corte (rodada 397):** `semCorte` pula a procura do meridiano de corte do D3 em quem não o cruza. O desenho sai igual (`semCorte.test.ts`). Todo contorno ou medida nova deve passar por ele.

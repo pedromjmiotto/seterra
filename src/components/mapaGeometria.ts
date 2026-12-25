@@ -149,17 +149,20 @@ function projetarDireto(caminho: GeoPath, coordinates: Position[][]): number[][]
   const aneis: number[][] = []
   for (const anel of coordinates) {
     const xy: number[] = []
-    let [l0, f0] = [NaN, NaN]
-    for (const [lon, lat] of anel) {
-      let l = lon * RAD + giro
+    let l0 = NaN
+    let f0 = NaN
+    // São centenas de milhares de pontos: uma lista por ponto virava 20 MB de lixo, e a limpeza travava o mapa segundos depois.
+    for (let i = 0; i < anel.length; i++) {
+      let l = anel[i][0] * RAD + giro
       if (Math.abs(l) > Math.PI) l -= Math.round(l / (2 * Math.PI)) * 2 * Math.PI
-      const f = lat * RAD
+      const f = anel[i][1] * RAD
       if (Math.abs(l - l0) > PASSO_CURTO || Math.abs(f - f0) > PASSO_CURTO) return undefined
       if (l < oeste) oeste = l
       if (l > leste) leste = l
-      const [x, y] = geoNaturalEarth1Raw(l, f)
-      xy.push(tx + k * x, ty - k * y)
-      ;[l0, f0] = [l, f]
+      const q = geoNaturalEarth1Raw(l, f)
+      xy.push(tx + k * q[0], ty - k * q[1])
+      l0 = l
+      f0 = f
     }
     aneis.push(xy)
   }
