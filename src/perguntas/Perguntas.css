@@ -100,6 +100,13 @@
   }
 }
 
+/* Tablet em pé: mapa da largura dos botões; em metade da altura da tela, ficava mais estreito que eles e sobrava um terço vazio. */
+@media (min-width: 600px) and (min-height: 900px) and (orientation: portrait) {
+  .perg > svg {
+    max-width: none !important;
+  }
+}
+
 .perg-opcoes {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

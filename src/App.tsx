@@ -274,8 +274,8 @@ function Jogo() {
     if (quizEscolhido && dados.paises && (dados.estadosLonLat || !infoQuiz(quizEscolhido).estados)) return adiantarMapa(mapaDoQuiz(quizEscolhido, dados))
   }, [quizEscolhido, dados])
 
-  // Na lista de continentes do Modo domínio, os mapas deles também.
-  const listaDominio = tela.tipo === 'mapas' && config.modoComplexo && modoMapas !== 'paises' ? modoMapas : undefined
+  // Na lista de continentes do Modo domínio, os mapas deles também. Já na aba dos países: começando só na lista, quem tocava logo pegava 0,2 s de trava.
+  const listaDominio = tela.tipo === 'mapas' && config.modoComplexo ? (modoMapas === 'estados' ? 'estados' : 'dominio') : undefined
   useEffect(() => {
     const { paises } = dados
     if (listaDominio && paises) return adiantarMapas(REGIOES.map((r) => () => mapaDoDominio(r, listaDominio === 'dominio', paises)))

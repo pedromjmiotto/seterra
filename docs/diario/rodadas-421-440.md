@@ -89,3 +89,15 @@
 - **Arquivos:** `src/perguntas/Perguntas.css`, `src/extras/referencia.test.ts`, `docs/telas/perguntas.md`.
 - **Verificação:** todas as etapas do `npm run check` (495 testes, um novo) e fotos em 360 × 740, 390 × 844, 412 × 915, 360 × 680 e 320 × 568, com letra normal e grande nas telas altas: o botão "Próxima" coube em todas. Não testado num celular de verdade.
 - **Commit:** "Mapa das perguntas maior no celular".
+
+### Rodada 429 — Modo domínio abre mais rápido, e mapa maior no tablet
+
+- **O que mudou:**
+  - Os mapas dos continentes do Modo domínio começam a ser preparados uma tela antes, na aba dos países. Quem abria logo pegava uma travada.
+  - No tablet em pé, o mapa das perguntas passa a ter a largura dos botões: de 512 × 375 para 640 × 469 em 768 × 1024.
+- **Medição (maior travada ao abrir, celular 6 vezes mais lento, 0,7 s em cada tela):** Américas 54–65 → 62–76 ms; Europa 90–182 → 53–66; África 145–182 → 50–74; Ásia 273 → 76–86, com uma de quatro em 170; Oceania até 77 (sem medida de antes). Com 0,25 s em cada tela, as Américas caem de 112–152 para 56–78, e Europa, África e Ásia seguem perto de 0,2 s.
+- **Tentado e desfeito:** preparar a Ásia primeiro. Ela melhorava, mas as Américas subiam para cerca de 310 ms.
+- **Sem efeito colateral:** tocar num continente na aba dos países pinta em 20–47 ms; antes, 22–44.
+- **Arquivos:** `src/App.tsx`, `src/perguntas/Perguntas.css`, `docs/telas/`, `docs/pendencias/fazer.md`.
+- **Verificação:** todas as etapas do `npm run check` (495 testes) e fotos em 768 × 1024 e 820 × 1180. Não testado num aparelho de verdade.
+- **Commit:** "Modo domínio abre mais rápido".
