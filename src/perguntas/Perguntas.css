@@ -75,6 +75,31 @@
   }
 }
 
+/* Celular alto em pé: o mapa usa o espaço que sobrava embaixo, até ficar quadrado. Cresce inteiro e perde só as laterais do quadro, onde o lugar em destaque não chega (referencia.test.ts); da Rússia some só a ponta leste.
+   Os 440px são o resto da tela, com o botão "Próxima". Oceano fica de fora: ocupa o quadro todo. */
+@media (max-width: 420px) and (min-height: 701px) {
+  .perg:has(> svg) {
+    --altura-mapa: clamp((100vw - 24px) * 0.7333, 100vh - 440px, 100vw - 24px);
+    /* A folga de 4px guarda o contorno de foco dos botões. */
+    margin-inline: -4px;
+    padding-inline: 4px;
+    overflow-x: clip;
+  }
+
+  html[data-texto='grande'] .perg:has(> svg) {
+    --altura-mapa: clamp((100vw - 24px) * 0.7333, 100vh - 520px, 100vw - 24px);
+  }
+
+  .perg > svg:not(.mapa-oceano) {
+    width: calc(var(--altura-mapa) * 1.3636) !important;
+    max-width: none !important;
+    height: var(--altura-mapa);
+    margin-inline: calc((100% - var(--altura-mapa) * 1.3636) / 2);
+    /* Mesma largura dos botões, sem a folga de cima. */
+    clip-path: inset(0 calc((var(--altura-mapa) * 1.3636 - 100vw + 24px) / 2));
+  }
+}
+
 .perg-opcoes {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

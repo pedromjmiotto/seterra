@@ -79,3 +79,13 @@
 - **Arquivos:** `src/components/rotulos.ts`, `src/components/rotulos.test.ts`, `ferramentas/nomes.mjs`.
 - **Verificação:** todas as etapas do `npm run check` (494 testes, dois novos) e fotos. Não testado num celular de verdade.
 - **Commit:** "Nomes de cidades fora da régua".
+
+### Rodada 428 — Mapa das perguntas maior no celular em pé
+
+- **O que mudou:** nas perguntas com mapa de "Mais quizzes" ("Que rio é esse?", "Qual é o país marcado?" e outras), o mapa cresce para usar o espaço que sobrava embaixo. Em 360 × 740 passa de 246 para 300 px de altura; em 412 × 915, de 285 para 388, quase quadrado. O lugar em destaque cresce junto.
+- **Por quê:** um quarto da tela ou mais ficava vazio, com o mapa pequeno em cima.
+- **O que se perde:** as laterais do fundo. Dos 773 lugares e países, só a Rússia perde uma ponta, a leste, e só com o mapa quadrado. A Antártida já ocupava o quadro todo. O Oceano Pacífico não usa a regra nova.
+- **Conferido sem defeito:** nomes do mapa depois da rodada 427 em 320 × 568, 740 × 360, 768 × 1024 e 1366 × 768 (Estados Unidos e Texas); fim do quiz no Digitar (Europa, Oceania e Brasil); fluidez de doze quizzes de "Mais quizzes" (maior tarefa da placa de vídeo: 35 ms, em Oceanos).
+- **Arquivos:** `src/perguntas/Perguntas.css`, `src/extras/referencia.test.ts`, `docs/telas/perguntas.md`.
+- **Verificação:** todas as etapas do `npm run check` (495 testes, um novo) e fotos em 360 × 740, 390 × 844, 412 × 915, 360 × 680 e 320 × 568, com letra normal e grande nas telas altas: o botão "Próxima" coube em todas. Não testado num celular de verdade.
+- **Commit:** "Mapa das perguntas maior no celular".
