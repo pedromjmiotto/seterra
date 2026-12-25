@@ -203,3 +203,11 @@
 - **Arquivos:** `src/components/GeoMap.tsx`, `nomeLocal.test.tsx`.
 - **Verificação:** todas as etapas do `npm run check` (490 testes); fotos da África (comum e realista), Noruega e Europa. Não testado num celular de verdade.
 - **Commit:** "Quiz abre rápido de novo, sem perder a leveza dos gestos".
+
+### Rodada 420 — Versão 0.111.0, APK e exe
+
+- **O que mudou:** a versão 0.111.0 junta as rodadas 417 a 419: mapa leve ao aproximar e arrastar, gestos seguidos sem espera e nome na língua do país desligado de início. O gerador do APK desmarca sozinho as pastas que o OneDrive deixa como somente leitura; elas pararam a montagem da 0.110.0.
+- **Por quê:** APK e exe saem a cada 10 rodadas.
+- **Arquivos:** `scripts/release/gerar-apk.sh`, números de versão.
+- **Verificação:** todas as etapas do `npm run check` (490 testes). O APK tem a versão 0.111.0 (código 154) e a assinatura certa; o exe abriu e entrou num quiz. O APK não foi instalado num celular. Fora do site.
+- **Commit:** "Versão 0.111.0, APK e exe".

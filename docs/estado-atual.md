@@ -1,8 +1,8 @@
 # Estado atual (2026-12-25)
 
-- **Versão:** 0.110.0 no site (conferida no ar em 2026-12-25), com APK e exe. As rodadas 417 a 419 ainda não foram publicadas.
+- **Versão:** 0.110.0 no site (conferida no ar em 2026-12-25), e 0.111.0 só no computador, com APK e exe (rodadas 417 a 420).
 - **Branch de trabalho:** `melhorias-noite`. O `main` é o que está no site.
-- **Ciclos:** retomados pelo usuário em 2026-12-25. Última rodada: 419. APK e exe na 420.
+- **Ciclos:** retomados pelo usuário em 2026-12-25. Última rodada: 420. APK e exe na 430.
 - **Direção:** só polir; nada de conteúdo novo. Primeiro o enquadramento dos mapas e a fluidez no celular.
 - **Pronto:** todos os modos de jogo, 19 idiomas, site instalável, Android e Windows.
 - **Ainda não publicado:** rodada 410 em diante.

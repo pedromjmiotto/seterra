@@ -6,6 +6,8 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 : "${GRADLE:?}" "${SETERRA_STORE_PASS:?}" "${SETERRA_KEY_PASS:?}"
 versao=$(node -p "require('./package.json').version")
+# O OneDrive marca as pastas da montagem como somente leitura, e o Gradle não consegue trocá-las.
+if command -v attrib >/dev/null && [ -d android/app/build ]; then attrib -R "$(cygpath -w "$PWD/android/app/build")\\*" //S //D; fi
 (cd android && "$GRADLE" assembleRelease -q)
 mkdir -p ../Seterra-APK
 cp android/app/build/outputs/apk/release/app-release.apk "../Seterra-APK/PeTerra-$versao.apk"
