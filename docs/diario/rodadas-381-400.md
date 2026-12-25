@@ -126,3 +126,13 @@
 - **Arquivos:** `src/components/mapaGeometria.ts` (`ilhasMinusculas`) e o teste; `src/assets/relevo.jpg`; script novo `scripts/dados/estender-terra-relevo.mjs`.
 - **Verificação:** todas as etapas do `npm run check` passaram (472 testes). Fotos em 360 × 740 do mundo, Filipinas, Vanuatu, Fiji, Grécia, Japão e Noruega. Não testado num celular de verdade.
 - **Commit:** "Ilhas nítidas no mapa-múndi e no Mapa realista".
+
+### Rodada 395 — Afastar o mapa com dois dedos, com pausa menor
+
+- **O que mudou:** depois de aproximar bastante e afastar de uma vez, o mapa parava um instante ao soltar os dedos. O contorno detalhado continuava sendo pintado durante todo o gesto. Agora o contorno leve entra assim que o mapa encolhe.
+- **Pausa ao soltar (celular simulado, 6 vezes mais lento):** Ásia, de cerca de 145 para 60 ms; Noruega, de 110 para 41; mundo, de 61 para 46; África, de 55 para 46. Europa igual.
+- **Durante o gesto:** só a Ásia melhorou (maior pausa de cerca de 214 para 170 ms). Nos outros, igual.
+- **Tentativa desfeita:** forçar a troca no mesmo quadro; o ganho se confundiu com a variação da medida.
+- **Arquivos:** `src/components/GeoMap.tsx`.
+- **Verificação:** todas as etapas do `npm run check` passaram (472 testes). O contorno detalhado volta ao aproximar de novo. Não testado num celular de verdade.
+- **Commit:** "Afastar o mapa: contorno leve entra no meio do gesto".

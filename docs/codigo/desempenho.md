@@ -4,7 +4,8 @@ Meça antes e depois, com o processador 6 vezes mais lento. O computador esconde
 
 - **Tela primeiro, mapa depois:** `usePintou` segura o que é pesado até a tela aparecer.
 - **Preparar nas folgas:** `adiantarMapa` calcula o mapa enquanto a pessoa escolhe o modo.
-- **Dedo na tela:** durante o gesto, contorno leve; o detalhado entra depois.
+- **Dedo na tela:** durante o gesto, contorno leve; o detalhado entra depois. Afastando, o leve entra no meio do gesto (rodada 395).
+- **Já tentado (rodada 395):** forçar essa troca no mesmo quadro (`flushSync`). O ganho se confundiu com a variação da medida. Desfeito.
 - Arrastar já roda a 60 quadros por segundo na simulação.
 
 ## Medidas de 2026-12-25 (rodada 375, 6 vezes mais lento)

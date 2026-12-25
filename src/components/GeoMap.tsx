@@ -535,8 +535,8 @@ const travarVertical = useRef(false)
       // Em tela estreita o desenho aparece menor: o detalhe só faz diferença com mais zoom (a Europa abria com 430 mil pontos no celular).
       const kTela = k * Math.min(1, no.clientWidth / vbWRef.current || 1)
       const deveLeve = temLeveRef.current && (kTela < 3 || (kTela < 3.5 && leveRef.current))
-      // Trocar o contorno de todos os países custa caro: espera o dedo sair da tela.
-      const trocar = !emGesto
+      // Trocar o contorno de todos os países custa caro: espera o dedo sair da tela. Afastando, o leve entra já, porque redesenhar com o detalhado custa mais.
+      const trocar = !emGesto || (deveLeve && !leveRef.current)
       if (trocar) leveRef.current = deveLeve
       // Mede a tela antes de mexer no desenho: medir depois faz o navegador recalcular o estilo de todos os países.
       const tela = no.getBoundingClientRect()
