@@ -28,6 +28,9 @@ export interface Vista {
   escala: number
   ex: number
   ey: number
+  // Tamanho do canvas, em px do CSS: perguntar ao navegador a cada quadro refaz o layout.
+  largura: number
+  altura: number
   lupa: number
   deLonge: boolean
   // Desenho abaixo do polo Sul: só o fundo da página.
@@ -242,7 +245,7 @@ export function criarMapaGl(canvas: HTMLCanvasElement, camadas: Peca[][], copias
     ultima = v
     if (!vivo || !v || !longe) return
     const px = Math.min(window.devicePixelRatio || 1, 3)
-    const [w, h] = [Math.round(canvas.clientWidth * px), Math.round(canvas.clientHeight * px)]
+    const [w, h] = [Math.round(v.largura * px), Math.round(v.altura * px)]
     if (!w || !h) return
     if (canvas.width !== w || canvas.height !== h) [canvas.width, canvas.height] = [w, h]
     gl.viewport(0, 0, w, h)

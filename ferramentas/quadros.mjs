@@ -1,5 +1,7 @@
 // Fluidez de verdade: aproxima do inicial até bem perto e volta, com puxões rápidos no meio, e mede a placa de vídeo e os quadros. Meta: nenhuma tarefa acima de 16 ms, com folga.
 // node ferramentas/quadros.mjs '[["norte",["Começar","Américas","…","Clicar","Jogar"]]]'
+// Perdido: acima de 25 ms (dois tempos de tela são 33; de 20 a 22 é oscilação da medida).
+// ESPERA=300 começa a mexer logo depois de abrir, como quem joga com pressa (padrão 3000 ms).
 import { c, ev, fim, ouvir, URL_SITE, z } from './robo.mjs'
 const T = (type, p) => c('Input.dispatchTouchEvent', { type, touchPoints: p.map(([x, y], id) => ({ x, y, id })) })
 await c('Emulation.setDeviceMetricsOverride', { width: 411, height: 870, deviceScaleFactor: 2.625, mobile: true })
@@ -9,7 +11,7 @@ const puxa = async (d) => { await T('touchStart', [[205 - 120 * d, 420 - 90 * d]
 for (const [nome, cam] of JSON.parse(process.argv[2])) try {
   await c('Page.navigate', { url: URL_SITE })
   await z(700)
-  await ev(`for(const p of ${JSON.stringify(cam)}){for(let i=0;i<80&&!b(p);i++)await z(40);if(!b(p))throw Error('sem '+p);b(p).click();await z(220)}await z(3000)`)
+  await ev(`for(const p of ${JSON.stringify(cam)}){for(let i=0;i<80&&!b(p);i++)await z(40);if(!b(p))throw Error('sem '+p);b(p).click();await z(220)}await z(${process.env.ESPERA ?? 3000})`)
   await c('Emulation.setCPUThrottlingRate', { rate: Number(process.env.CPU ?? 4) })
   const E = []
   ouvir['Tracing.dataCollected'] = (q) => E.push(...q.value)
@@ -26,7 +28,7 @@ for (const [nome, cam] of JSON.parse(process.argv[2])) try {
   await ok
   const g = E.filter((e) => e.name === 'GPUTask' && e.dur).map((e) => e.dur / 1000)
   const longos = (l, n) => l.filter((d) => d > n).length
-  console.log(nome.padEnd(12), `placa: soma ${Math.round(g.reduce((a, b) => a + b, 0))} maior ${Math.round(Math.max(...g))} acima de 8 ms ${longos(g, 8)} | quadros ${q.length}, maior ${Math.round(Math.max(...q))} ms, acima de 20 ms ${longos(q, 20)}`)
+  console.log(nome.padEnd(12), `placa: soma ${Math.round(g.reduce((a, b) => a + b, 0))} maior ${Math.round(Math.max(...g))} acima de 8 ms ${longos(g, 8)} | quadros ${q.length}, maior ${Math.round(Math.max(...q))} ms, perdidos ${longos(q, 25)}`)
   // DETALHE=5: tudo o que passou de 5 ms, por nome.
   if (process.env.DETALHE) {
     const conta = {}

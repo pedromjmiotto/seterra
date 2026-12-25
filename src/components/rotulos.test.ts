@@ -114,6 +114,9 @@ it('país com o meio fora da tela: o nome do erro vai para a parte que se vê', 
   document.elementsFromPoint = () => []
   arrumarRotulos(svg)
   expect(nome.style.translate).toBe('')
+  // Com o WebGL no celular, o navegador não acha a forma: vale a malha.
+  arrumarRotulos(svg, (x) => (x > 280 ? 'US' : undefined))
+  expect(nome.style.translate).toBe('-124px -20px')
 })
 
 it('nome de cidade não entra embaixo da régua', () => {

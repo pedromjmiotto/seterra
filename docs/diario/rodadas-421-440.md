@@ -218,3 +218,16 @@
 - **Arquivos:** `src/components/mapaGl.ts`, `malha.ts`, `malha.worker.ts`, `malha.test.ts`, `GeoMap.tsx`, `GeoMap.css`, `nomeLocal.test.tsx`, robôs, docs.
 - **Verificação:** respostas iguais às da versão antiga em 12 mapas (celular, computador com mouse, tema escuro, realista) e fotos lado a lado; perda e volta da placa de vídeo; todas as etapas do `npm run check` (502 testes). **Não testado num celular de verdade, nem no exe.**
 - **Commit:** "Mapa desenhado pela placa de vídeo".
+
+### Rodada 440 — Mapa sem quadro perdido em celular lento; versão 0.112.1
+
+- **O que mudou:** mexer no mapa não perde mais quadros nem num celular 8 vezes mais lento que o computador de teste. Duas causas: o mapa perguntava o tamanho da tela a cada quadro, e reposicionava as 800 formas invisíveis junto com os nomes. Agora mede uma vez por gesto, e as formas ficam num grupo à parte, que se acerta depois.
+- **Defeitos da rodada 439, corrigidos antes de publicar:** no celular aproximado, o nome de um lugar com o meio fora da tela ficava cortado na borda (Renânia-Palatinado). E o "Mapa realista" sem placa de vídeo recortava as ilhas aumentadas no tamanho errado.
+- **Medição (8x mais lento, FPS na tela, 10 s de gestos, cerca de 630 quadros; perdido = mais de 25 ms):** mundo 11 → 0, América do Norte 1 → 0, Rússia 0, Américas e África 1, Canadá 2, Europa 3, Europa no Digitar 4. O maior foi 178 ms, no Digitar, uma vez.
+- **Telas sem mapa (4x mais lento):** rolar "Mais quizzes", Ajustes, estudo, listas do domínio e Buscar não perde quadro. Abrir uma tela ainda tem uma pausa: nenhuma nos menus, 55 a 64 ms em Ajustes e Buscar, 65 a 130 ms no domínio e no estudo.
+- **Correção de uma medida da 439:** abrir o mundo não ficou mais lento. Em 3 vezes, a maior pausa foi de 74 a 115 ms, contra 82 a 139 antes; na Rússia caiu de cerca de 100 para 50.
+- **Já tentado:** não pôr o contorno detalhado nas formas invisíveis do celular. Nem os quadros nem a memória melhoraram. Desfeito.
+- **Robôs:** `telas.mjs` (rolagem das telas sem mapa); `quadros.mjs` conta quadros perdidos e aceita `ESPERA`; `nomes.mjs` aceita `SEMENTE`.
+- **Arquivos:** `src/components/GeoMap.tsx`, `mapaGl.ts`, `rotulos.ts`, `rotulos.test.ts`, robôs, docs, versão.
+- **Verificação:** respostas iguais às da versão antiga em 9 mapas, com o mesmo sorteio; nomes tampados iguais no México e na Alemanha; todas as etapas do `npm run check`. Não testado num celular de verdade. O APK abre o site: a melhoria só chega ao Android depois de publicar.
+- **Commit:** "Versão 0.112.1, APK e exe".

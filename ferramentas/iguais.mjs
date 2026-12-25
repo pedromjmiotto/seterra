@@ -21,7 +21,7 @@ for (const [nome, cam, mais = 0] of JSON.parse(process.argv[2])) try {
     if (alvo) [x, y] = alvo
     if (celular) { await c('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] }); await c('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }) }
     else for (const type of ['mouseMoved', 'mousePressed', 'mouseReleased']) await c('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount: 1 })
-    await z(420)
+    await z(process.env.PRESSA ? 420 : 750)
   }
   await z(700)
   console.log(nome, await ev(`return [...new Set([...document.querySelectorAll('.regiao[data-id]')].map(e=>e.dataset.id+' '+(e.getAttribute('class').match(/estado-(?!neutro)\\S+/)?.[0]??'')).filter(t=>t.includes('estado')))].sort().join(', ')+' | '+(document.querySelector('.clicar-alvo')?.textContent??'')`))

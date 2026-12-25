@@ -25,6 +25,7 @@ Ficam em `ferramentas/`. Cada um serve a pasta `dist`, abre um Edge invisível i
 | `placar.mjs` | placar em idiomas, letras e larguras |
 | `folha.mjs` | junta fotos numa imagem só |
 | `quadros.mjs` | fluidez em zoom fundo e puxões: placa de vídeo e quadros acima de 20 ms. `DETALHE=5` mostra o que pesou, `VOLTAS=4` alonga, `CPU` muda a lentidão |
+| `telas.mjs` | fluidez ao rolar telas sem mapa; confira se "posições" é maior que 1 (senão a página não rolou) |
 | `iguais.mjs` | mesmos toques em dois builds: as respostas têm de sair iguais. `SITE`, `PRE`, `MOUSE=1`, `ESCURO=1` |
 | `responder.mjs` | quadros ao tocar na resposta |
 | `abre-exe.mjs` | abre o exe, joga e fotografa |

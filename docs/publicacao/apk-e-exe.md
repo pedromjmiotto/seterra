@@ -1,6 +1,6 @@
 # Gerar APK e exe
 
-A cada 10 rodadas (próxima: 440), ou quando o usuário pedir.
+A cada 10 rodadas (próxima: 450), ou quando o usuário pedir.
 
 1. Suba a versão (`npm run versao -- X.Y.Z`), rode o check e salve.
 2. `npm run apk`, com as variáveis descritas em `scripts/release/gerar-apk.sh`. As senhas ficam fora do projeto e nunca aparecem na conversa nem em arquivo daqui. Sai em `../Seterra-APK/`.

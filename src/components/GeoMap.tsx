@@ -460,6 +460,12 @@ function GeoMapBase({ features: itens, enquadramento, centro, faixaLat, pontos =
   const pintarRef = useRef<() => void>(() => {})
   const redesenharGl = useRef<() => void>(() => {})
   // Formas invisíveis do svg (mouse, teclado e leitor de tela) ainda por acertar com o zoom atual.
+  // O país num ponto da tela, pela malha; sem WebGL, quem chama pergunta ao navegador.
+  const regiaoNaTela = useCallback(() => {
+    const [gl, canto] = [glRef.current, canvasRef.current?.getBoundingClientRect()]
+    return gl && canto && ((x: number, y: number) => gl.regiaoEm(x - canto.left, y - canto.top)?.id)
+  }, [])
+  const formasRef = useRef<SVGGElement>(null)
   const acertarRef = useRef<(() => void) | undefined>(undefined)
   const [comGl, setComGl] = useState(false)
   const [placaVoltou, setPlacaVoltou] = useState(0)
@@ -546,6 +552,7 @@ const travarVertical = useRef(false)
     const ctmOriginal = no.getScreenCTM.bind(no)
     // O d3 mede o toque pelo CTM do svg: enquanto ele está ampliado, vale o de antes da ampliação.
     no.getScreenCTM = () => ctmParado ?? ctmOriginal()
+    let canto = { ox: 0, oy: 0 }
     const ampliarImagem = (t: { k: number; x: number; y: number }) => {
       const d = desenhado
       if (!d) return false
@@ -556,26 +563,30 @@ const travarVertical = useRef(false)
       const L = vbWRef.current
       const F = L * FOLGA_ARRASTE
       if (periodoRef.current > 0 && (-t.x / t.k < (-d.x - F) / d.k || (L - t.x) / t.k > (L + F - d.x) / d.k)) return false
-      const m = (ctmParado ??= ctmOriginal())
-      if (!m) return false
-      const caixa = no.getBoundingClientRect()
-      const escala = m.a
-      // Canto do viewBox dentro do svg, em px, sem a ampliação em curso.
-      const vb = no.viewBox.baseVal
-      const ox = (no.clientWidth || caixa.width) / 2 - (vb.width * escala) / 2
-      const oy = (no.clientHeight || caixa.height) / 2 - (vb.height * escala) / 2
-      // Camada própria na placa de vídeo só durante o gesto: fixa, gastaria memória.
-      no.style.willChange = 'transform'
-      no.style.transformOrigin = '0 0'
+      // Medido uma vez por gesto: a cada quadro, a pergunta obrigava o navegador a refazer o layout.
+      if (!ctmParado) {
+        ctmParado = ctmOriginal()
+        if (!ctmParado) return false
+        const caixa = no.getBoundingClientRect()
+        const vb = no.viewBox.baseVal
+        // Canto do viewBox dentro do svg, em px, sem a ampliação em curso.
+        canto = { ox: (no.clientWidth || caixa.width) / 2 - (vb.width * ctmParado.a) / 2, oy: (no.clientHeight || caixa.height) / 2 - (vb.height * ctmParado.a) / 2 }
+        // Camada própria na placa de vídeo só durante o gesto: fixa, gastaria memória.
+        no.style.willChange = 'transform'
+        no.style.transformOrigin = '0 0'
+      }
+      const { ox, oy } = canto
+      const escala = ctmParado.a
       no.style.transform = `translate(${(1 - r) * ox + escala * (t.x - r * d.x)}px, ${(1 - r) * oy + escala * (t.y - r * d.y)}px) scale(${r})`
       return true
     }
     // Do desenho para a tela, medido com o svg parado: durante o gesto ele está ampliado.
-    let base: { escala: number; ex: number; ey: number } | null = null
+    let base: { escala: number; ex: number; ey: number; largura: number; altura: number } | null = null
+    let encolhe = 1
     let formasTimer = 0
     const desenharGl = (t: { k: number; x: number; y: number }) => {
       if (!base || !glRef.current) return
-      const kTela = t.k * Math.min(1, no.clientWidth / vbWRef.current || 1)
+      const kTela = t.k * encolhe
       glRef.current.desenhar({ k: t.k, x: ajustarVolta(t.x, periodoRef.current, t.k), y: t.y, ...base, lupa: Math.sqrt(inicialRef.current.k / t.k), deLonge: temLeveRef.current && kTela < 3, polo: poloRef.current })
     }
     redesenharGl.current = () => pendente && desenharGl(pendente)
@@ -597,7 +608,8 @@ const travarVertical = useRef(false)
       // Histerese: entra no contorno leve abaixo de 3x e volta ao detalhado acima de 3,5x, sem piscar na fronteira.
       // Com os dedos afastando, o leve entra já em 7x: os vizinhos detalhados pesavam na placa de vídeo. Ao soltar, vale a regra de sempre.
       // Em tela estreita o desenho aparece menor: o detalhe só faz diferença com mais zoom (a Europa abria com 430 mil pontos no celular).
-      const kTela = k * Math.min(1, no.clientWidth / vbWRef.current || 1)
+      encolhe = Math.min(1, no.clientWidth / vbWRef.current || 1)
+      const kTela = k * encolhe
       const deveLeve = temLeveRef.current && (kTela < 3 || (kTela < 3.5 && leveRef.current) || (emGesto && kTela < 7 && (leveRef.current || t.k < desenhadoAntes)))
       // Trocar o contorno de todos os países custa caro: espera o dedo sair da tela. Afastando, o leve entra já, porque redesenhar com o detalhado custa mais.
       const trocar = !emGesto || (deveLeve && !leveRef.current)
@@ -608,11 +620,12 @@ const travarVertical = useRef(false)
       const vb = no.viewBox.baseVal
       const escala = vb ? Math.min(tela.width / vb.width, tela.height / vb.height) : 0
       const quadroCaixa = no.parentElement!.getBoundingClientRect()
-      base = { escala, ex: tela.left - quadroCaixa.left + (tela.width - vb.width * escala) / 2, ey: tela.top - quadroCaixa.top + (tela.height - vb.height * escala) / 2 }
+      base = { escala, ex: tela.left - quadroCaixa.left + (tela.width - vb.width * escala) / 2, ey: tela.top - quadroCaixa.top + (tela.height - vb.height * escala) / 2, largura: quadroCaixa.width, altura: quadroCaixa.height }
       desenharGl(t)
       // Com o mapa repetido, a posição horizontal volta para uma volta: o desenho é igual.
       const x = ajustarVolta(t.x, periodoRef.current, k)
-      gRef.current?.setAttribute('transform', `translate(${x} ${t.y}) scale(${k})`)
+      const lugar = `translate(${x} ${t.y}) scale(${k})`
+      gRef.current?.setAttribute('transform', lugar)
       // Só nos grupos que usam as medidas: no mapa inteiro, o navegador recalculava o estilo de todos os vizinhos.
       const medidas: [string, number][] = [['--k', k], ['--lupa', Math.sqrt(inicialRef.current.k / k)]]
       // Unidades do desenho que valem 1 px da tela: pontos e nomes têm o mesmo tamanho em qualquer aparelho.
@@ -632,7 +645,8 @@ const travarVertical = useRef(false)
       if (trocar) detalheRef.current = deveLeve ? 0 : temLeveRef.current ? detalheRef.current | visiveis : -1
       const acertarFormas = () => {
         acertarRef.current = undefined
-        no.querySelectorAll<SVGElement>('.copia > .com-medidas').forEach(medir)
+        formasRef.current?.setAttribute('transform', lugar)
+        no.querySelectorAll<SVGElement>('.com-medidas:not(.soltas)').forEach(medir)
         copiasRef.current.forEach((el, i) => { if (el) el.style.display = visiveis & (1 << i) ? '' : 'none' })
       }
       const detalhar = () => trocar && setDetalhe(detalhadosRef.current ? detalheRef.current : 0)
@@ -693,7 +707,7 @@ const travarVertical = useRef(false)
     let rotulosTimer = 0
     const agendarRotulos = () => {
       clearTimeout(rotulosTimer)
-      rotulosTimer = window.setTimeout(() => svgRef.current && arrumarRotulos(svgRef.current), 120)
+      rotulosTimer = window.setTimeout(() => svgRef.current && arrumarRotulos(svgRef.current, regiaoNaTela()), 120)
     }
     const svg = select(svgRef.current)
     const comportamento = zoom<SVGSVGElement, unknown>()
@@ -809,7 +823,7 @@ const travarVertical = useRef(false)
       no.getScreenCTM = ctmOriginal
       window.clearTimeout(segurar)
     }
-  }, [porNaCopia])
+  }, [porNaCopia, regiaoNaTela])
 
   // Limite de arraste: no mundo é infinito na horizontal; no continente, fica na área dos países do quiz.
   useEffect(() => {
@@ -1080,8 +1094,8 @@ const travarVertical = useRef(false)
 
   useEffect(() => {
     porNaCopia()
-    if (svgRef.current) arrumarRotulos(svgRef.current)
-  }, [estados, rotulo, errado, pontosXY, tocado, nomes, posicao, porNaCopia])
+    if (svgRef.current) arrumarRotulos(svgRef.current, regiaoNaTela())
+  }, [estados, rotulo, errado, pontosXY, tocado, nomes, posicao, porNaCopia, regiaoNaTela])
 
   // Alvo revelado fora da tela (mapa aproximado): leva o mapa até ele.
   useEffect(() => {
@@ -1292,7 +1306,7 @@ const travarVertical = useRef(false)
           </clipPath>
         )}
         <g className="amostras">{AMOSTRAS.map((a) => <path key={a} className={a} />)}</g>
-        <g ref={gRef}>
+        <g ref={formasRef}>
         {/* Abaixo do polo Sul não há mar: o que sobra na tela é fundo. */}
         {(enquadramento === 'mundo' || enquadramento === 'continente') && !quadros.length && <rect x={-vbW * 20} y={projecao([0, -90])![1]} width={vbW * 41} height={vbH * 20} className="fora-do-mapa" />}
           {/* Mapa-múndi e continentes: cópias lado a lado para o que cruza a linha de data aparecer inteiro. */}
@@ -1315,6 +1329,8 @@ const travarVertical = useRef(false)
               </g>
             </g>
           ))}
+        </g>
+        <g ref={gRef}>
           <g className="com-medidas soltas">
           {!comGl && riosD?.map((d, n) => <path key={`rio-${n}`} d={d} className="rio" />)}
           {/* O alvo que pisca é desenhado por último, por cima dos vizinhos. */}

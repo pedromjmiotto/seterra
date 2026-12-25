@@ -5,6 +5,8 @@ const CFG = process.env.CFG ?? '{"modoComplexo":true}', [L, A] = (process.env.TE
 await c('Emulation.setDeviceMetricsOverride', { width: L, height: A, deviceScaleFactor: 2, mobile: true })
 await c('Page.enable')
 await c('Page.addScriptToEvaluateOnNewDocument', { source: `localStorage.setItem('seterra:config',${JSON.stringify(CFG)})` })
+// SEMENTE fixa o sorteio, para comparar dois builds.
+if (process.env.SEMENTE) await c('Page.addScriptToEvaluateOnNewDocument', { source: `{let s=${Number(process.env.SEMENTE)};Math.random=()=>(s=(s*16807)%2147483647)/2147483647}` })
 for (const [nome, cam] of JSON.parse(process.argv[2])) {
   try {
     await c('Page.navigate', { url: URL_SITE })
@@ -15,9 +17,10 @@ for (const [nome, cam] of JSON.parse(process.argv[2])) {
       for(const id of ids){
         const p=[...D.querySelectorAll('path.regiao,circle.ponto')].filter(p=>p.dataset.id===id).map(p=>[p,p.getBoundingClientRect()]).find(([,r])=>{const x=r.x+r.width/2,y=r.y+r.height/2;return x>0&&x<innerWidth&&y>0&&y<innerHeight})
         if(!p)continue
-        const r=p[1];p[0].dispatchEvent(new MouseEvent('click',{bubbles:true,clientX:r.x+r.width/2,clientY:r.y+r.height/2}));await z(60)
+        const r=p[1];p[0].dispatchEvent(new MouseEvent('click',{bubbles:true,clientX:r.x+r.width/2,clientY:r.y+r.height/2}));await z(60);var folga=z(620)
         for(const t of D.querySelectorAll('.rotulo-errado,.rotulo-revelado,.rotulo-cidade')){const q=t.getBoundingClientRect(),n=t.textContent;if(!q.width||t.style.visibility==='hidden')continue;const antes=vistos.size;vistos.add(n);if(vistos.size===antes)continue
           const ver=()=>{const q=t.getBoundingClientRect(),sob=['.escala-mapa','.geomap-zoom','.mini-mapa','.jogo-voltar','.clicar-barra','.clicar-alvo'].filter(s=>{const e=D.querySelector(s)?.getBoundingClientRect();return e&&e.width&&q.left<e.right-1&&e.left<q.right-1&&q.top<e.bottom-1&&e.top<q.bottom-1});if(q.left<1||q.right>innerWidth-1)sob.push('borda');return sob};let sob=ver();if(sob.length){await z(500);sob=t.isConnected?ver():[]}const w=t.getBoundingClientRect();if(sob.length)ruins.push(n+' '+sob.join('+')+' ['+Math.round(w.left)+','+Math.round(w.top)+' '+Math.round(w.width)+'x'+Math.round(w.height)+(t.style.translate?' andou':' parado')+']')}
+        await folga // as formas do svg se acertam meio segundo depois de o mapa andar
         if(D.querySelector('.fim-jogo,.resultado'))break
       }
       return vistos.size+' nomes; tampados: '+(ruins.join(' | ')||'nenhum')`)

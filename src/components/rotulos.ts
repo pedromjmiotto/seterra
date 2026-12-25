@@ -59,18 +59,21 @@ export function desviar(nome: Caixa, tampas: Caixa[], mapa: Caixa): [number, num
   return passos.filter((p) => cabe(p) && livre(p)).sort((a, b) => Math.hypot(...a) - Math.hypot(...b))[0] ?? [0, 0]
 }
 
+type RegiaoEm = (x: number, y: number) => string | undefined
 // Ponto do lugar que está na tela, o mais perto do meio dele. Procura numa grade de 8 x 12.
-function parteVisivel(id: string | undefined, meio: { x: number; y: number }, mapa: Caixa) {
+function parteVisivel(id: string | undefined, meio: { x: number; y: number }, mapa: Caixa, regiaoEm?: RegiaoEm) {
   if (!id) return undefined
   const pontos = Array.from({ length: 96 }, (_, i) => ({ x: mapa.x + (((i % 8) + 0.5) * mapa.w) / 8, y: mapa.y + ((Math.floor(i / 8) + 0.5) * mapa.h) / 12 }))
   return pontos
     .sort((a, b) => Math.hypot(a.x - meio.x, a.y - meio.y) - Math.hypot(b.x - meio.x, b.y - meio.y))
-    .find((p) => document.elementsFromPoint(p.x, p.y).some((e) => e.classList.contains('regiao') && (e as SVGElement).dataset.id === id))
+    .find((p) => regiaoEm ? regiaoEm(p.x, p.y) === id : document.elementsFromPoint(p.x, p.y).some((e) => e.classList.contains('regiao') && (e as SVGElement).dataset.id === id))
 }
 
 // Aplica no SVG já desenhado. --px (unidades do desenho por px da tela) é definido pelo GeoMap.
-export function arrumarRotulos(svg: SVGSVGElement) {
-  const g = svg.querySelector<SVGElement>('.com-medidas')
+// regiaoEm: o país num ponto da tela, pela malha do WebGL (no celular, as formas do svg não respondem ao toque).
+export function arrumarRotulos(svg: SVGSVGElement, regiaoEm?: RegiaoEm) {
+  // O grupo dos nomes: o das formas se acerta só depois do gesto.
+  const g = svg.querySelector<SVGElement>('.com-medidas.soltas')
   const px = Number(g?.style.getPropertyValue('--px')) || 1
   // No celular, o mapa aparece até o fim da tela, abaixo da caixa do svg.
   const r = (svg.closest('.jogo-tela .geomap') ?? svg).getBoundingClientRect()
@@ -98,7 +101,7 @@ export function arrumarRotulos(svg: SVGSVGElement) {
     let dy = 0
     const meio = { x: c.left + c.width / 2, y: c.top + c.height / 2 }
     // Tocou na ponta de um país com o meio fora da tela: o nome vai para a parte que se vê.
-    const visto = naTela(meio.x, meio.y) ? meio : parteVisivel(nome.dataset.id, meio, mapa)
+    const visto = naTela(meio.x, meio.y) ? meio : parteVisivel(nome.dataset.id, meio, mapa, regiaoEm)
     if (visto) {
       c = new DOMRect(c.left + visto.x - meio.x, c.top + visto.y - meio.y, c.width, c.height)
       dx = Math.max(0, mapa.x + 4 - c.left) - Math.max(0, c.right + 4 - mapa.x - mapa.w)
