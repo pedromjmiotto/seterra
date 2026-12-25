@@ -1,4 +1,4 @@
-import { startTransition, useMemo, useState, type ReactNode } from 'react'
+import { startTransition, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { divisao } from '../dominio/divisoes'
 import { CabecalhoTela } from '../components/Cabecalho'
 import { IconeInicio } from '../components/IconesInicio'
@@ -27,6 +27,8 @@ interface Props {
   resultados: ResultadoBusca[]
   // Aparece quando só quizzes do Modo complexo têm o texto.
   chaveComplexo: ReactNode
+  // Prepara os mapas dos resultados mais prováveis enquanto a pessoa lê a lista. Devolve como cancelar.
+  adiantar?: (ids: string[]) => () => void
   onVoltar: () => void
 }
 
@@ -43,7 +45,7 @@ function Escolha<T extends string>({ titulo, opcoes, valor, onEscolher }: { titu
   )
 }
 
-export function Pesquisa({ filtros: aplicados, onFiltros, dificuldade, onDificuldade, resultados, chaveComplexo, onVoltar }: Props) {
+export function Pesquisa({ filtros: aplicados, onFiltros, dificuldade, onDificuldade, resultados, chaveComplexo, adiantar, onVoltar }: Props) {
   const { modo, lugar, resposta, texto } = aplicados
   // A letra aparece na hora; a procura, que pode demorar em celular lento, vem logo depois.
   const [digitado, setDigitado] = useState(texto)
@@ -51,6 +53,13 @@ export function Pesquisa({ filtros: aplicados, onFiltros, dificuldade, onDificul
   const T = TEXTOS.busca
   const todos = useMemo(() => buscar(resultados, texto), [resultados, texto])
   const achados = todos.filter((r) => !r.complexo)
+  const ids = achados.map((r) => r.id).join()
+  useEffect(() => {
+    let parar: (() => void) | undefined
+    // Espera a pessoa parar de escrever: preparar um mapa segura a tela por um instante.
+    const timer = window.setTimeout(() => { parar = adiantar?.(ids.split(',')) }, 600)
+    return () => { clearTimeout(timer); parar?.() }
+  }, [adiantar, ids])
   // Capitais, bandeiras e contorno só existem para países; bandeira não se digita.
   const mudarModo = (m: ModoBusca) => onFiltros({ ...filtros, modo: m, lugar: m === 'mapa' ? lugar : 'pais', resposta: m === 'pais-bandeira' ? 'clicar' : resposta })
   const escolhas = (

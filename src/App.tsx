@@ -1,5 +1,5 @@
 import { zerarQuiz } from './game/zerar'
-import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useState, type ReactNode } from 'react'
 import { MedidorFps } from './components/MedidorFps'
 import { telaAdiada } from './components/telaAdiada'
 import { useNumeros } from './components/useNumeros'
@@ -274,6 +274,13 @@ function Jogo() {
     if (listaDominio && paises) return adiantarMapas(REGIOES.map((r) => () => mapaDoDominio(r, listaDominio === 'dominio', paises)))
   }, [listaDominio, dados])
 
+  // Em Buscar, dali o quiz abre direto, sem a escolha do modo: prepara os mais prováveis, o mundo e os continentes na frente. Só 6 ficam guardados.
+  const adiantarBusca = useCallback((ids: string[]) => {
+    const doMundo = dados.paises && filtros.modo === 'mapa' ? ids.filter((id) => QUIZZES_MUNDO.some((q) => q.id === id)) : []
+    const inteiro = (id: string) => Number(id === 'mundo' || id.startsWith('cont:'))
+    return adiantarMapas(doMundo.sort((a, b) => inteiro(b) - inteiro(a)).slice(0, 6).map((id) => () => mapaDoQuiz(id, dados)))
+  }, [dados, filtros.modo])
+
   // Recarregar é o que refaz um import que falhou (o navegador guarda a falha).
   if (erro)
     return (
@@ -526,7 +533,7 @@ function Jogo() {
       )}
 
       {tela.tipo === 'pesquisa' && (
-        <Pesquisa filtros={filtros} onFiltros={setFiltros} dificuldade={dificuldade} onDificuldade={(d) => mudarConfig({ ...config, dificuldade: d })} resultados={resultadosBusca()} chaveComplexo={chaveComplexo} onVoltar={() => setTela({ tipo: 'inicio' })} />
+        <Pesquisa filtros={filtros} onFiltros={setFiltros} dificuldade={dificuldade} onDificuldade={(d) => mudarConfig({ ...config, dificuldade: d })} resultados={resultadosBusca()} chaveComplexo={chaveComplexo} adiantar={adiantarBusca} onVoltar={() => setTela({ tipo: 'inicio' })} />
       )}
 
       {tela.tipo === 'perguntaDireta' && (

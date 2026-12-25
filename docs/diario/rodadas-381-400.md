@@ -136,3 +136,15 @@
 - **Arquivos:** `src/components/GeoMap.tsx`.
 - **Verificação:** todas as etapas do `npm run check` passaram (472 testes). O contorno detalhado volta ao aproximar de novo. Não testado num celular de verdade.
 - **Commit:** "Afastar o mapa: contorno leve entra no meio do gesto".
+
+### Rodada 396 — Quiz aberto pela busca aparece quase na hora
+
+- **O que mudou:** em Buscar, tocar num resultado abre o quiz direto, e o mapa era calculado só nessa hora. Agora o mundo e os continentes ficam prontos enquanto a pessoa lê a lista; com texto digitado, ficam prontos até 6 dos resultados.
+- **Tempo até o mapa aparecer (celular simulado, 6 vezes mais lento):** mundo, de 0,55 para 0,06 s; África, de 0,41 para 0,06 s; América do Norte buscada por "cana", de 0,39 para 0,06 s.
+- **Limite:** vale para quem fica alguns segundos na lista. Quem toca em 0,8 s espera quase como antes (0,33 s). Sub-regiões sem texto digitado não são preparadas: só 6 mapas ficam guardados.
+- **Custo:** uma pausa de 0,1 a 0,2 s durante a leitura, só depois de 0,6 s sem escrever. Digitar continua sem pausa.
+- **Robô novo:** `passeio.mjs` aperta os botões sozinho e lista os lentos. Em cerca de 215 toques, passaram de 0,2 s: resultado de Buscar, "Ponto de vista do mapa", Caribe no estudo, Mundo inteiro e, numa das vezes, abrir o Modo estudo.
+- **Conferido e deixado como está:** Digitar no tablet em pé, em 49 países da Ásia. Ficam sob os botões de zoom a ponta de Hokkaido e 42% de uma província da Coreia do Norte; 13% de uma divisão do Bahrein abre fora da tela. Mudar os botões de lugar encolheria todos os países altos.
+- **Arquivos:** `src/App.tsx`, `src/pesquisa/Pesquisa.tsx`, teste novo `src/pesquisa/adiantar.test.tsx`, `ferramentas/passeio.mjs`.
+- **Verificação:** todas as etapas do `npm run check` passaram (473 testes). Não testado num celular de verdade.
+- **Commit:** "Buscar: mapas prontos enquanto a pessoa lê a lista".

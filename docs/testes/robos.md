@@ -10,6 +10,7 @@ Ficam em `ferramentas/`. Cada um serve a pasta `dist`, abre um Edge invisível i
 | `mar-falso.mjs` | fotos ao abrir e arrastando para cima e para baixo |
 | `teclado.mjs` | Digitar com o teclado aberto |
 | `toques.mjs` | "ms até responder / maior travada", 6 vezes mais lento |
+| `passeio.mjs` | aperta os botões sozinho e lista os toques lentos; serve para achar o que ninguém mediu |
 | `perfil.mjs` | igual, com as funções que mais gastam |
 | `digitacao.mjs` | letra, resposta e teclado |
 | `resultado.mjs` | cartão do fim em vários idiomas |
@@ -31,6 +32,8 @@ node ferramentas/varredura.mjs 'Europa/Grécia' Clicar
 node ferramentas/toques.mjs '[["Começar","Mundo inteiro"]]'
 # gestos: lista de [nome, caminho]
 node ferramentas/gestos.mjs '[["mundo",["Começar","Mundo inteiro","Clicar","Jogar"]]]'
+# passeio: semente e, se quiser, onde começar (sementes diferentes, caminhos diferentes)
+LIMITE=75 node ferramentas/passeio.mjs 3 '["Modo treino"]'
 # digitação: [nome, caminho, palavras certas]
 node ferramentas/digitacao.mjs '[["suecia",["Modo treino","Mapas","Estados","Domínio Europa","Suécia","Digitar"],["Dalarna"]]]'
 node ferramentas/resultado.mjs pt,de,hu
