@@ -35,5 +35,5 @@ it('país pequeno tem contorno que se reconhece, com a mesma posição do mapa',
     expect(geoDistance(geoCentroid(f), geoCentroid(antes)), f.id).toBeLessThan(0.02)
     expect(geoArea(f), f.id).toBeLessThan(geoArea(antes) * 3)
   }
-  for (const id of ['BB', 'MT', 'SG', 'LC', 'AD']) expect(pontos(contornos.find((f) => f.id === id)!), id).toBeGreaterThan(30)
+  for (const id of ['BB', 'MT', 'SG', 'LC', 'AD']) expect(pontos((contornos.find((f) => f.id === id) ?? paises.find((f) => f.id === id))!), id).toBeGreaterThan(30)
 })

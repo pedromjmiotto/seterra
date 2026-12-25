@@ -90,3 +90,11 @@
 - **Arquivos:** `scripts/dados/build-contornos.mjs`, `src/data/contornos.json`, `src/data/geo.ts`, `src/App.tsx`, `src/perguntas/contorno.test.tsx`.
 - **Verificação:** todas as etapas do `npm run check`; teste novo compara posição e tamanho com o mapa (pegou a Austrália trocada pelas Ilhas Ashmore, corrigido). Não testado num celular de verdade.
 - **Commit:** "Países pequenos com contorno de verdade".
+
+### Rodada 410 — Ilhas com contorno detalhado nos mapas
+
+- **O que mudou:** ao aproximar o mapa, 52 países e territórios que são ilhas mostram a costa de verdade. Antes, Barbados, Malta e Santa Lúcia eram figuras de poucos lados. De longe, o mapa é o mesmo de antes.
+- **Arquivos:** `scripts/dados/build-contornos.mjs`, `src/data/contornosIlhas.json`, `src/data/contornos.json`, `src/data/geo.ts`, `src/perguntas/contorno.test.tsx`.
+- **Verificação:** todas as etapas do `npm run check` (485 testes). Fotos antes e depois de Barbados, Santa Lúcia, Antígua, Jamaica e Malta. Pinça e arrasto no celular simulado lento: mesma velocidade. Enquadramento de Mundo, Oceania, Ásia e África igual. Não testado num celular de verdade.
+- **Versão:** 0.109.14, com APK e exe. Fora do site.
+- **Commit:** "Ilhas com contorno detalhado nos mapas".

@@ -128,7 +128,7 @@ async function aplicarPontoDeVista(porId: Map<string, Item>) {
 // vista: fora de 'controle' (quem controla, o padrão do world-atlas), Saara Ocidental inteiro e Crimeia na Ucrânia.
 // Pelos arquivos do Natural Earth, Brasil, Espanha e EUA desenham igual, então 'idioma' coincide com 'onu'.
 export async function carregarPaises(idioma: Idioma, vista: 'onu' | 'controle' | 'idioma' = 'onu'): Promise<Item[]> {
-  const [topo, arcs] = (await Promise.all([import('world-atlas/countries-50m.json'), import('./paisesLeves.json')])).map((m) => m.default) as unknown as [Topology, Topology['arcs']]
+  const [topo, arcs, contornosIlhas] = (await Promise.all([import('world-atlas/countries-50m.json'), import('./paisesLeves.json'), import('./contornosIlhas.json')])).map((m) => m.default) as unknown as [Topology, Topology['arcs'], Record<string, Geometry>]
   const fc = feature(topo, topo.objects.countries as GeometryCollection) as FeatureCollection<Geometry, { name: string }>
   const porId = new Map<string, Item>()
   // Contorno leve já simplificado (scripts/dados/build-paises-leves.mjs): fazer isso a cada abertura segurava o celular.
@@ -161,11 +161,16 @@ export async function carregarPaises(idioma: Idioma, vista: 'onu' | 'controle' |
       g && (g.type === 'Polygon' || g.type === 'MultiPolygon') ? { type: 'MultiPolygon', coordinates: [...(g.type === 'Polygon' ? [g.coordinates] : g.coordinates), ...ilhas.coordinates] } : g
     porId.set(id, { ...item, geometry: junta(item.geometry)!, leve: junta(item.leve) })
   }
+  // País-ilha com o contorno detalhado inteiro, só de perto: no 50m, Barbados tinha 9 pontos. O mapa afastado segue com o leve.
+  for (const [id, geometry] of Object.entries(contornosIlhas)) {
+    const item = porId.get(id)
+    if (item) porId.set(id, { ...item, geometry })
+  }
   if (vista !== 'controle') await aplicarPontoDeVista(porId)
   return [...porId.values()]
 }
 
-// Países pequenos com o contorno detalhado, só para o quiz do contorno (scripts/dados/build-contornos.mjs).
+// Países pequenos com vizinho de terra, com o contorno detalhado, só para o quiz do contorno (scripts/dados/build-contornos.mjs).
 export async function carregarContornos(): Promise<Item[]> {
   const contornos = (await import('./contornos.json')).default as unknown as Record<string, Geometry>
   return Object.entries(contornos).map(([id, geometry]) => ({ type: 'Feature', id, geometry, properties: { name: id } }))
