@@ -737,6 +737,9 @@ const travarVertical = useRef(false)
           // O país abre o maior possível: com a folga fixa em volta, o Chile usava metade da largura do celular.
           const { width, height } = l.svg
           const escala = Math.min(width / vbW, height / vbH)
+          const b = svgRef.current.closest('.geomap')?.querySelector('.geomap-zoom')?.getBoundingClientRect()
+          // Celular em pé, modo digitar: botões deitados no alto, ao lado do mini-mapa. O país abre abaixo dos dois.
+          if (b && b.width > b.height && b.top - l.svg.top < height / 2) l.topo = b.bottom - l.svg.top
           const alto = Math.min(l.base, height) - l.topo
           const folga = enquadramento === 'pais' ? FOLGA_DO_PAIS : 0
           let k = Math.max(1, Math.min(width / (vbW - 2 * folga), alto / (vbH - 2 * folga)) * 0.94 / escala)
@@ -751,7 +754,6 @@ const travarVertical = useRef(false)
           const meio = l.topo + alto / 2
           const medidos = caixaPontos ? pontosXY.map((p): Caixa => [[p.cx, p.cy], [p.cx, p.cy]]) : caixasQuiz
           const caixas = (acima: number) => medidos.map((c) => c.map(([x, y]) => [width / 2 + (x - cx) * escala * k, meio - acima + (y - cy) * escala * k]) as typeof c)
-          const b = svgRef.current.closest('.geomap')?.querySelector('.geomap-zoom')?.getBoundingClientRect()
           const desviar = (acima: number, topo = l.topo + 8) => (b ? subirDosBotoes(caixas(acima), [[b.left - l.svg.left, b.top - l.svg.top], [b.right - l.svg.left, b.bottom - l.svg.top]], height, topo) : 0)
           let subir = desviar(0)
           // Sem espaço para subir (Filipinas), abre um pouco menor.

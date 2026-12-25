@@ -3375,3 +3375,16 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** só este diário e `PROGRESS.md`.
 - **Verificação:** todas as etapas do `npm run check` passaram (463 testes). Nada foi testado num tablet de verdade.
 - **Commit:** "Conferência do resultado e dos mapas em tablet".
+
+### Rodada 372 — No modo Digitar, o país abre abaixo dos botões
+
+- **O que mudou:** no celular em pé, os quizzes de estados e de cidades do modo Digitar abrem com o país abaixo dos botões de zoom e do mini-mapa.
+- **Por quê:** o cálculo da área livre ignorava os botões, que ficam no alto da tela nesse modo. O norte da Suécia, da Noruega (Svalbard), da Finlândia e da Tailândia abria embaixo deles.
+- **Medida:** em oito países (Suécia, Noruega, Finlândia, Grécia, Japão, Canadá, Tailândia e Dinamarca), quatro tinham região sob os botões em 360 × 740 e todos em 360 × 560. Agora nenhum tem.
+- **O preço:** o país abre menor quando é a altura que manda. A Suécia ocupa cerca de 25% menos área em 360 × 740 e 35% menos em 360 × 560. Dá para aproximar.
+- **Também conferido:** França, Portugal, Chile, Vietnã e cidades da Califórnia abrem fora dos botões; nas Filipinas, só uma ilhota do norte encosta neles. A tela depois de Desistir continua certa.
+- **Placar:** o espaço mínimo entre os itens passou de 8 para 6 pixels em telas de até 420 de largura. O indonésio com letra grande passava 1 pixel em 320; agora os 19 idiomas cabem em 320, 360 e 390, com as quatro combinações de letra.
+- **O que falta:** no tablet em pé, a pontinha nordeste de Hokkaido (Japão) ainda fica sob os botões.
+- **Arquivos:** `src/components/GeoMap.tsx`, `src/game/JogoTela.css`.
+- **Verificação:** todas as etapas do `npm run check` passaram (463 testes). Nada foi testado num celular de verdade.
+- **Commit:** "País abre abaixo dos botões no modo Digitar".

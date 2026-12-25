@@ -176,7 +176,7 @@
 /* Celular: o placar não quebra linha; com letra larga, vazava para baixo do botão de voltar e para fora da tela. */
 @media (max-width: 420px) {
   .jogo-tela .clicar-barra {
-    gap: 8px;
+    gap: 6px;
     justify-content: space-evenly;
     padding-inline: 60px 4px;
   }
