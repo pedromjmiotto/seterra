@@ -194,3 +194,12 @@
 - **Arquivos:** `src/components/GeoMap.tsx`, `GeoMap.css`, `ferramentas/gestos.mjs`.
 - **Verificação:** todas as etapas do `npm run check` (490 testes). Toque 20 ms depois de um gesto: 16 de 16 no país certo, nas Américas e no mundo. Sem mar falso nas fotos dos dois. Não testado num celular de verdade.
 - **Commit:** "Gestos seguidos sem redesenhar o mapa a cada um".
+
+### Rodada 419 — Quiz abre rápido de novo, sem perder a leveza dos gestos
+
+- **O que mudou:** os vizinhos ficam juntos por quadrado do mapa, em vez de um desenho por país. A rodada 417 tinha deixado a abertura do quiz mais lenta, sem ninguém notar; a versão do site não chegou a ter esse atraso.
+- **Medição (maior travada ao tocar em Jogar, celular 6 vezes mais lento, mediana de 6):** Américas 67 ms no site, 103 na 418, 71 agora; Europa 65, 99 e 66. Desenhos no mapa das Américas: 172, 984 e 340. A pintura dos gestos ficou quase igual à da 418.
+- **Resposta ao toque:** cerca de 20 ms nas duas versões; não piorou. Guardar os vizinhos prontos entre respostas não deu ganho e foi desfeito.
+- **Arquivos:** `src/components/GeoMap.tsx`, `nomeLocal.test.tsx`.
+- **Verificação:** todas as etapas do `npm run check` (490 testes); fotos da África (comum e realista), Noruega e Europa. Não testado num celular de verdade.
+- **Commit:** "Quiz abre rápido de novo, sem perder a leveza dos gestos".

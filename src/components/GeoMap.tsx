@@ -166,19 +166,29 @@ function calcularMapa(features: Item[], enquadramento: Enquadramento, centro: [n
   const caixaPontos = features.length === 0 && xy.length > 1
     ? [Math.min(...xy.map((p) => p.cx)), Math.min(...xy.map((p) => p.cy)), Math.max(...xy.map((p) => p.cx)), Math.max(...xy.map((p) => p.cy))]
     : undefined
-  const juntar = (lista: { d: string; dLeve: string }[]) => {
-    let d: string | undefined
-    let dLeve: string | undefined
-    return {
-      // Um por um, para o recorte do relevo: o navegador erra ao unir um desenho só muito complexo.
-      lista,
-      get d() {
-        return (d ??= lista.map((c) => c.d).join(''))
-      },
-      get dLeve() {
-        return (dLeve ??= lista.map((c) => c.dLeve).join(''))
-      },
-    }
+  // Vizinhos juntos por quadrado do mapa. Num desenho só, o mundo inteiro era repintado a cada movimento; um por país são centenas, e o quiz demorava a abrir.
+  const juntarPorArea = (lista: { d: string; dLeve: string }[], caixas: Caixa[]) => {
+    const lado = vbW / 6
+    const areas = new Map<string, { d: string; dLeve: string }[]>()
+    lista.forEach((c, i) => {
+      const [[x0, y0], [x1, y1]] = caixas[i]
+      const onde = `${Math.floor((x0 + x1) / 2 / lado)},${Math.floor((y0 + y1) / 2 / lado)}`
+      areas.set(onde, [...(areas.get(onde) ?? []), c])
+    })
+    const grupos = [...areas.values()].map((paises) => {
+      let d: string | undefined
+      let dLeve: string | undefined
+      return {
+        get d() {
+          return (d ??= paises.map((c) => c.d).join(''))
+        },
+        get dLeve() {
+          return (dLeve ??= paises.map((c) => c.dLeve).join(''))
+        },
+      }
+    })
+    // Um por um, para o recorte do relevo: o navegador erra ao unir um desenho só muito complexo.
+    return { lista, grupos }
   }
   // Zoom inicial de continente: com faixa de latitude, abre mostrando só essa faixa (ex.: Europa).
   // Faixa de latitude: o zoom inicial mostra essa altura na tela (medida no efeito de zoom).
@@ -258,7 +268,7 @@ function calcularMapa(features: Item[], enquadramento: Enquadramento, centro: [n
     pontosXY: xy,
     contornoPath: contorno.map((f) => ({ id: f.id, d: desenho(f.id)(f) ?? '' })),
     // Vizinhos num desenho só: eram centenas de elementos, vezes as quatro cópias do mundo.
-    contextoPath: juntar(contexto.map((f) => caminhosDe(f, desenho(f.id)))),
+    contextoPath: juntarPorArea(contexto.map((f) => caminhosDe(f, desenho(f.id))), contexto.map(caixaDe)),
     desenho,
     quadros,
     caixaPontos,
@@ -1136,8 +1146,7 @@ const travarVertical = useRef(false)
             <g key={j} ref={(el) => { copiasRef.current[i] = el }} transform={`translate(${j * periodo} 0)`}>
               {/* Por baixo das regiões, que ficam transparentes. */}
               {relevo && <image {...relevo} preserveAspectRatio="none" clipPath={`url(#${recorte})`} className="relevo" />}
-              {/* Um desenho por vizinho: num só, o contorno do mundo inteiro era repintado a cada movimento (95% da pintura), mesmo fora da tela. */}
-              {contextoPath.lista.map((c, n) => <path key={`v-${n}`} d={detalhe & (1 << i) ? c.d : c.dLeve} className="contexto" />)}
+              {contextoPath.grupos.map((c, n) => <path key={`v-${n}`} d={detalhe & (1 << i) ? c.d : c.dLeve} className="contexto" />)}
               <g className="com-medidas">
               {quadros.map((q) => (
                 <rect key={q.id} x={q.caixa[0]} y={q.caixa[1]} width={q.caixa[2]} height={q.caixa[3]} className="quadro" onClick={regioes.some((r) => r.id === q.id) ? () => clicar(q.id) : undefined} />
