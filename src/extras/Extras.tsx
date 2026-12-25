@@ -536,7 +536,8 @@ const SEM_REFERENCIA = new Set(['lago-10', 'lago-13', 'lago-14', 'lago-19', 'lag
 export function projecaoDoLugar(lugar: Item) {
   const [lon, lat] = geoCentroid(lugar)
   // Perto do polo sul, o mapa comum achata a Antártida num risco: ali ele é visto do polo, com o continente inteiro e a ponta da América do Sul.
-  const projecao = lat < -65 ? geoAzimuthalEqualArea().rotate([0, 90]).scale(150)
+  // O Oceano Antártico (o-2) dá a volta nele: no mapa comum era só um risco no pé.
+  const projecao = lat < -65 || lugar.id === 'o-2' ? geoAzimuthalEqualArea().rotate([0, 90]).scale(150)
     // No Ártico, o achatamento some com o mapa centrado no próprio lugar.
     : (lat > 60 ? geoAzimuthalEqualArea().rotate([-lon, -lat]) : geoEqualEarth().rotate([-lon, 0]).center([0, lat])).fitExtent([[60, 40], [240, 180]], lugar)
   // Lugar pequeno não pode ampliar até sumir a referência dos países: de 600 a 1000, até ele ter uns 40 de largura (um quarto do que encheria o quadro).
@@ -596,16 +597,21 @@ function* mapaDoLugar(lugar: Item, formas: Map<string, Item>): EmFatias {
   const ilhas = yield* juntar(ILHAS, (x) => perto(x) && caminho(x))
   const paises = yield* juntar(formas, ([id, x]) => perto(x) && caminho(leves?.get(id) ?? x))
   const lagos = yield* juntar(LAGOS, (x) => perto(x) && (!leves || altura(x) > 2) && caminho(x))
+  // Mar e golfo vão por baixo da terra: o contorno deles na fonte é grosseiro e cobria a costa (o Oceano Antártico tapava metade da Antártida).
+  const id = String(lugar.id)
+  const mar = id.startsWith('o-') || id.startsWith('gol-')
+  // Rio é linha: sem preenchimento e mais grosso. Oceano e mar (id "o-…") vão sem contorno, que riscava as emendas dos 180° e do equador.
+  const destaque = <path d={caminho(lugar) ?? ''} fill={lugar.geometry.type === 'MultiLineString' ? 'none' : 'var(--mapa-piscar)'} fillOpacity="0.7" stroke="var(--mapa-piscar)" strokeWidth={lugar.geometry.type === 'MultiLineString' ? 2.5 : id.startsWith('o-') ? 0 : 1} />
   return (
     <svg className={projecao.scale() < 125 ? 'mapa-oceano' : undefined} viewBox="0 0 300 220" style={ESTILO_MAPA} aria-hidden="true">
+      {mar && destaque}
       <path d={ilhas} fill="var(--mapa-contexto)" />
       {/* Um desenho só para todos os países: com um por país, o celular montava até 239 peças a cada pergunta. */}
       <path d={paises} fill="var(--mapa-contexto)" stroke="#fff" strokeWidth="0.5" />
       <path d={lagos} fill="var(--mar)" />
       {/* Lugar minúsculo (Santorini, na Grécia) não se vê sozinho: ganha um círculo em volta. */}
-      {Math.max(x1 - x0, y1 - y0) < 8 && <circle cx={(x0 + x1) / 2} cy={(y0 + y1) / 2} r="9" fill="none" stroke="var(--mapa-piscar)" strokeWidth="2" />}
-      {/* Rio é linha: sem preenchimento e mais grosso. Oceano e mar (id "o-…") vão sem contorno, que riscava as emendas dos 180° e do equador. */}
-      <path d={caminho(lugar) ?? ''} fill={lugar.geometry.type === 'MultiLineString' ? 'none' : 'var(--mapa-piscar)'} fillOpacity="0.7" stroke="var(--mapa-piscar)" strokeWidth={lugar.geometry.type === 'MultiLineString' ? 2.5 : String(lugar.id).startsWith('o-') ? 0 : 1} />
+      {Math.max(x1 - x0, y1 - y0) < 10 && <circle cx={(x0 + x1) / 2} cy={(y0 + y1) / 2} r="9" fill="none" stroke="var(--mapa-piscar)" strokeWidth="2" />}
+      {!mar && destaque}
     </svg>
   )
 }

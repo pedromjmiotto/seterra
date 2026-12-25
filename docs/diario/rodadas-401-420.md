@@ -71,3 +71,14 @@
 - **Arquivos:** `src/extras/Extras.tsx`, `src/extras/referencia.test.ts` (novo).
 - **Verificação:** todas as etapas do `npm run check` passaram (482 testes). Fotos de antes e depois. Lagos, rios e cordilheiras continuam sem travar. Não testado num celular de verdade. Fora do site.
 - **Commit:** "Mapinhas mostram onde o lugar fica".
+
+### Rodada 408 — Mares e golfos com a costa certa
+
+- **O que mudou:**
+  - Mares e golfos são desenhados por baixo da terra. O contorno deles na fonte é grosseiro e cobria pedaços da costa e ilhas.
+  - Oceano Antártico: era um risco no pé do mapa do mundo; agora é visto do polo, em volta da Antártida.
+  - O círculo de destaque vale também para lugares um pouco maiores (até 10 px, antes 8), como Mar Morto, Lago Chade, Dominica e Terra do Rei Eduardo VII.
+- **Conferido em fotos, sem precisar mudar:** os países de "Nomear no mapa", as ilhas gregas, do Caribe, do Pacífico e da Indonésia, os lagos e as penínsulas. No Havaí, as ilhas coladas nunca saem juntas nas alternativas.
+- **Arquivos:** `src/extras/Extras.tsx`.
+- **Verificação:** todas as etapas do `npm run check` passaram (482 testes). Fotos de todos os mares e golfos antes e depois. Não testado num celular de verdade. Fora do site.
+- **Commit:** "Mares e golfos com a costa certa".
