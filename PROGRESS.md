@@ -796,3 +796,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Rodada 370: versão 0.109.7 (APK e exe).
 - Rodada 371: conferência do resultado com erros em 19 idiomas e dos mapas em tablet; nenhum defeito para corrigir.
 - Rodada 372: no celular em pé, o modo Digitar abre o país abaixo dos botões de zoom e do mini-mapa; placar em indonésio cabe em 320 px.
+- Rodada 373: no celular, o mapa do modo Digitar termina onde a caixa de escrever começa (ilhas em quadros e o sul dos EUA abriam cortados).

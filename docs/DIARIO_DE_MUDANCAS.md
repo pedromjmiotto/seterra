@@ -3388,3 +3388,14 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/GeoMap.tsx`, `src/game/JogoTela.css`.
 - **Verificação:** todas as etapas do `npm run check` passaram (463 testes). Nada foi testado num celular de verdade.
 - **Commit:** "País abre abaixo dos botões no modo Digitar".
+
+### Rodada 373 — O mapa do modo Digitar termina onde a caixa começa
+
+- **O que mudou:** no celular, o mapa do modo Digitar não entra mais por baixo da caixa de escrever.
+- **Por quê:** a caixa tem de 175 a 179 pixels de altura, e o mapa só reservava 155. Em celulares baixos, a moldura da Madeira (Portugal), dois quadros de ilhas da Nova Zelândia e o sul dos Estados Unidos abriam cortados.
+- **Medida:** em 360 × 740 e 360 × 560, com letra grande e fonte para dislexia, o mapa acaba no mesmo ponto em que a caixa começa, e Portugal, Estados Unidos e Nova Zelândia aparecem inteiros.
+- **Mar falso:** fotos de Europa, Mundo e América do Sul no modo Digitar, ao abrir e depois de arrastar para os dois lados, não mostram mar além dos polos.
+- **Também conferido, sem defeito:** em dez países no modo Clicar (celular e tablet em pé) e nos continentes, América Central e Caribe nos dois modos (celular), nada abre com mais de 25% coberto por botões, pergunta ou mini-mapa. O medidor não enxerga lugares menores que 4 pixels.
+- **Arquivos:** `src/game/JogoTela.css`.
+- **Verificação:** todas as etapas do `npm run check` passaram (463 testes). Nada foi testado num celular de verdade.
+- **Commit:** "Mapa do modo Digitar não entra sob a caixa".

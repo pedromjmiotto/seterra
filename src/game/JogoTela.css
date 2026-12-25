@@ -234,7 +234,7 @@
 /* Celular: os botões descem para outra linha, e o painel com a lista de citados é mais alto. */
 @media (max-width: 600px) and (min-height: 521px) {
   .jogo-tela > .digitar .geomap.tela-cheia .geomap-svg {
-    height: calc(100% - 199px);
+    height: calc(100% - 223px);
   }
 }
 
@@ -318,7 +318,7 @@
   /* País alto (Chile, Nova Zelândia): o mapa começa abaixo dos botões e do mini-mapa, senão eles cobriam o norte. */
   .jogo-tela.ajustada > .digitar:not(:has(.digitar-faltantes)) .geomap.tela-cheia .geomap-svg {
     margin-top: 108px;
-    height: calc(100% - 263px);
+    height: calc(100% - 287px);
   }
 }
 
