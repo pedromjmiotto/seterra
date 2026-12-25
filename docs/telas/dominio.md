@@ -9,3 +9,4 @@
 - País com uma região só fica fora de Estados (`temQuizEstados`).
 
 Caminhos: Modo treino > Mapas > Estados > Domínio Europa > Suécia > Digitar. Modo treino > Mapas > Modo domínio > Domínio América > Estados Unidos > Califórnia > Top 20 > Clicar.
+- O mapa de países de cada continente abre na faixa de latitude dele (`mapaDoDominio.ts`); só a América abre inteira.

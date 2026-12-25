@@ -43,3 +43,11 @@
 - **Arquivos:** `src/perguntas/Contorno.tsx`, `src/perguntas/contorno.test.tsx`.
 - **Verificação:** todas as etapas do `npm run check` passaram (470 testes). Os contornos de 198 países foram vistos antes e depois; foto da tela em 360 × 640. Não testado num celular de verdade.
 - **Commit:** "Contorno dos países com as ilhas próximas".
+
+### Rodada 386 — Mapas do Modo domínio enchem o quadro
+
+- **O que mudou:** nas listas de países do Modo domínio e de "Estados", os mapas da África, da Ásia e da Oceania abriam do polo Norte ao Sul, e o continente ocupava só uma parte. Agora abrem na faixa do próprio continente, como a Europa já fazia. A América continua inteira, para não cortar o norte do Canadá.
+- **Por dentro:** a conta da faixa, que era só do estudo, foi para `mapaGeometria.ts` e serve aos dois.
+- **Arquivos:** `src/dominio/mapaDoDominio.ts`, `src/dominio/DominioAmerica.tsx`, `src/components/mapaGeometria.ts`, `src/estudo/Estudo.tsx`, `src/estudo/faixaDaRegiao.test.ts`.
+- **Verificação:** todas as etapas do `npm run check` passaram (470 testes). Em 320, 360 e 768 de largura, nenhum país das quatro listas abre fora do quadro. Os mapas do estudo da América foram vistos em 320 e estavam bons. Tempo de abertura igual ao da rodada 384. Não testado num celular de verdade.
+- **Commit:** "Mapas do Modo domínio enchem o quadro".

@@ -1,9 +1,9 @@
 import { expect, it } from 'vitest'
 import { carregarPaises } from '../data/geo'
 import { CONTINENTES_ESTUDO } from '../data/study'
-import { enquadrarMapa, larguraDoQuiz } from '../components/mapaGeometria'
+import { enquadrarMapa, faixaDaRegiao, larguraDoQuiz } from '../components/mapaGeometria'
 import { montarRodada } from '../game/perguntas'
-import { faixaDaRegiao, paisesDaSub } from './Estudo'
+import { paisesDaSub } from './Estudo'
 
 it('o mapa do estudo abre na região, sem ir até territórios distantes', async () => {
   const paises = await carregarPaises('pt')

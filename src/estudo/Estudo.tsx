@@ -25,7 +25,7 @@ import { IconeInicio } from '../components/IconesInicio'
 import { APELIDOS_EUA } from '../data/siglasEua'
 import { useVoltaAndroid, useVoltaNivel } from '../components/voltaAndroid'
 import { adiantarMapas, GeoMap, type EstadoRegiao } from '../components/GeoMap'
-import { caixaEmGraus, maiorParte, unirCaixas } from '../components/mapaGeometria'
+import { faixaDaRegiao } from '../components/mapaGeometria'
 import { lerRegistros, registrarResposta, statusItem, vencidos, type Status } from '../game/leitner'
 import { montarRodada, opcoesEscolha, type Pergunta } from '../game/perguntas'
 import { estadosDaCidade, separarVencidos, fipsECidade } from '../game/revisao'
@@ -89,13 +89,6 @@ function contagem(sub: SubEstudo, regs: ReturnType<typeof lerRegistros>) {
   const c = { novo: 0, aprendendo: 0, dominado: 0 }
   for (const p of sub.paises) c[statusPais(p.alpha2, regs)]++
   return c
-}
-
-// Latitudes da região, com folga, pela maior parte de cada país (a Guiana Francesa não puxa a Europa Ocidental para o equador).
-export function faixaDaRegiao(paises: Item[]): [number, number] | undefined {
-  if (paises.length === 0) return undefined
-  const [[, sul], [, norte]] = unirCaixas(paises.map((f) => caixaEmGraus(maiorParte(f))))
-  return [Math.max(-90, sul - 4), Math.min(90, norte + 4)]
 }
 
 function mapaDaSub(sub: SubEstudo, paises: Item[]) {

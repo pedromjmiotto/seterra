@@ -47,6 +47,13 @@ export function maiorParte(f: Item): Item {
   return partePrincipal(f, 0)
 }
 
+// Latitudes da região, com folga, pela maior parte de cada país (a Guiana Francesa não puxa a Europa Ocidental para o equador).
+export function faixaDaRegiao(paises: Item[]): [number, number] | undefined {
+  if (paises.length === 0) return undefined
+  const [[, sul], [, norte]] = unirCaixas(paises.map((f) => caixaEmGraus(maiorParte(f))))
+  return [Math.max(-90, sul - 4), Math.min(90, norte + 4)]
+}
+
 // O que precisa caber na tela: arquipélago sem ilha dominante (Tafea, Railik) conta inteiro; nos outros, a ilhota distante não encolhe o mapa.
 export function partePrincipal(f: Item, minimo = 0.6): Item {
   if (f.geometry.type !== 'MultiPolygon') return f

@@ -4,7 +4,7 @@ import { geoCentroid } from 'd3-geo'
 import { feature } from 'topojson-client'
 import type { GeometryCollection, Topology } from 'topojson-specification'
 import { geometriasSimples } from '../components/simplificar'
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { CabecalhoTela } from '../components/Cabecalho'
 import { adiantarMapa, GeoMap, type Ponto } from '../components/GeoMap'
 import { usePintou } from '../components/usePintou'
@@ -199,6 +199,8 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
   const soCidades = alcance === 'cidades'
   const pintou = usePintou()
   const daRegiao = paisesDaRegiao(regiao, soCidades)
+  // Guardado: uma faixa nova a cada mudança da tela reposicionaria o mapa.
+  const mapaPaises = useMemo(() => mapaDoDominio(regiao, soCidades, paises), [regiao, soCidades, paises])
   const [tela, setTela] = useState<Tela>(inicial ?? { t: 'paises' })
   useVoltaAndroid(tela, setTela)
   // Muda a cada partida para reler o progresso gravado.
@@ -259,8 +261,7 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
       </section>
     )
   if (tela.t === 'paises') {
-    const mapa = mapaDoDominio(regiao, soCidades, paises)
-    const clicaveis = mapa.features
+    const clicaveis = mapaPaises.features
     const cores: Record<string, string> = {}
     for (const f of clicaveis) cores[f.id] = corDominio(fracaoPais(f.id, soCidades))
     // No modo cidades, país sem nenhuma cidade liberada fica bloqueado: não abre e vai para o fim da lista.
@@ -275,7 +276,7 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
         <CabecalhoTela titulo={TELAS[regiao].titulo()} icone={TELAS[regiao].icone} onVoltar={onVoltar} />
         <p>{textoComCores(TEXTOS.dominioInstrucaoPais)}</p>
         {regiao === 'Europa' && <p className="dominio-aviso">{TEXTOS.avisoTerritorios}</p>}
-        <GeoMap {...mapa} cores={cores} onClique={(a) => (liberado(a) ? abrir(a) : bloqueio.tocar(a, TEXTOS.bloqueadoPais(nomePais(a)), irQuizEstados(a)))} />
+        <GeoMap {...mapaPaises} cores={cores} onClique={(a) => (liberado(a) ? abrir(a) : bloqueio.tocar(a, TEXTOS.bloqueadoPais(nomePais(a)), irQuizEstados(a)))} />
         {bloqueio.aviso && <AvisoBloqueio texto={bloqueio.aviso} acao={bloqueio.acao} onFechar={bloqueio.fechar} />}
         {ultimo && daRegiao.includes(ultimo) && liberado(ultimo) && (
           <button type="button" onClick={() => abrir(ultimo)}>
