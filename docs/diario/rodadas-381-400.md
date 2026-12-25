@@ -34,3 +34,12 @@
 - **Arquivos:** `src/dominio/mapaDoDominio.ts` (novo), `src/dominio/DominioAmerica.tsx`, `src/App.tsx`, `src/components/GeoMap.tsx`, `src/components/mapaGeometria.ts`, `src/estudo/Estudo.tsx`, `src/telas.test.tsx`.
 - **Verificação:** todas as etapas do `npm run check` passaram (469 testes). As fotos de América, Europa e Oceania ficaram idênticas às de antes. Não testado num celular de verdade.
 - **Commit:** "Mapas do domínio adiantados na lista de continentes".
+
+### Rodada 385 — O contorno dos países mostra as ilhas próximas
+
+- **O que mudou:** no quiz "Contorno do país", toda parte com menos de 10% da maior sumia. Agora as partes próximas aparecem: Tasmânia, Sardenha, Creta, Shikoku, Irlanda do Norte, Naquichevão, as ilhas do norte do Canadá, e muito mais ilhas na Indonésia, nas Maldivas e em Kiribati. As distantes continuam fora (Guiana Francesa, Svalbard, Alasca, Havaí).
+- **Limite:** Bioko (Guiné Equatorial) e Tobago ficam longe da parte maior e continuam fora.
+- **Fluidez:** desenhar o Canadá passou de 12 para 25 ms no computador. Em troca, o contorno é desenhado uma vez só por pergunta; antes, tocar na resposta desenhava de novo.
+- **Arquivos:** `src/perguntas/Contorno.tsx`, `src/perguntas/contorno.test.tsx`.
+- **Verificação:** todas as etapas do `npm run check` passaram (470 testes). Os contornos de 188 países foram vistos antes e depois; foto da tela em 360 × 640. Não testado num celular de verdade.
+- **Commit:** "Contorno dos países com as ilhas próximas".
