@@ -386,6 +386,7 @@ export const ha = {
   vista: 'Kallon taswira',
   vistas: { onu: 'MDD', controle: 'Wane ne ke iko', idioma: 'Ƙasar harshe' },
   mapaLimpo: 'Taswira mai tsabta ba sunaye',
+  nomeLocal: 'Sunan ƙasa har da harshenta',
   minhaPosicao: 'Matsayina',
   posicaoIndisponivel: 'Ba a iya nuna matsayinka ba.',
   novo: 'sabo',

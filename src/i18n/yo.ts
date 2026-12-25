@@ -386,6 +386,7 @@ export const yo = {
   vista: 'Ojú-ìwòye maapu',
   vistas: { onu: 'UN', controle: 'Ta ló ń ṣàkóso', idioma: 'Orílẹ̀-èdè èdè' },
   mapaLimpo: 'Maapu mímọ́ láìsí orúkọ',
+  nomeLocal: 'Orúkọ orílẹ̀-èdè ní èdè tirẹ̀ pẹ̀lú',
   minhaPosicao: 'Ipò mi',
   posicaoIndisponivel: 'A kò lè fi ipò rẹ hàn.',
   novo: 'tuntun',

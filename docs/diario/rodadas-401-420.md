@@ -167,3 +167,21 @@
 - **Por quê:** o usuário pediu para lançar a versão nova (2026-12-25).
 - **Verificação:** todas as etapas do `npm run check` (488 testes). Não testado num celular de verdade.
 - **Commit:** "Versão 0.110.0".
+
+### Rodada 417 — Mapa que não trava ao aproximar e nome local desligado
+
+- **O que mudou:** aproximar e arrastar os mapas com vizinhos (continentes e estados) pede bem menos trabalho do celular. O nome na língua do país só aparece com a opção nova de Ajustes. O APK volta a ser gerado: o comentário das cores do tema escuro tinha "--" e parava a montagem.
+- **Por quê:** o usuário relatou de 5 a 27 FPS no quiz das Américas, com fotos, e disse que nomes como "Paraguai · República del Paraguay" ocupam espaço demais.
+- **Causa:** os vizinhos eram um desenho único do tamanho do mundo; o navegador repintava o traço de tudo a cada movimento, mesmo fora da tela. Agora é um desenho por vizinho. O piscar do país revelado foi testado e não pesa.
+- **Medição (pintura por gesto, em ms, sem placa de vídeo, tela de 1080 px):**
+
+| Mapa | Pinça | Arraste | Afastar |
+|---|---|---|---|
+| Américas | 319 → 13 | 364 → 19 | 614 → 51 |
+| Europa | 307 → 54 | 350 → 77 | 697 → 341 |
+| Estados da Noruega | 310 → 55 | 358 → 82 | 679 → 318 |
+| Américas, mapa realista | 316 → 26 | 388 → 35 | 622 → 113 |
+
+- **Arquivos:** `src/components/GeoMap.tsx`, `rotulos.ts`, `nomeLocal.test.tsx`, `src/config.ts`, `src/App.tsx`, `src/i18n/`, `android/app/src/main/res/values-night/colors.xml`.
+- **Verificação:** todas as etapas do `npm run check` (490 testes); fotos antes e depois iguais em três mapas. O FPS baixo não se repete no computador: falta o usuário confirmar no celular. As 17 traduções da opção, fora pt e en, estão por revisar.
+- **Commit:** "Mapa que não trava ao aproximar e nome local desligado".

@@ -386,6 +386,7 @@ export const sw = {
   vista: 'Mtazamo wa ramani',
   vistas: { onu: 'UN', controle: 'Nani anadhibiti', idioma: 'Nchi ya lugha' },
   mapaLimpo: 'Ramani safi bila majina',
+  nomeLocal: 'Jina la nchi pia kwa lugha yake',
   minhaPosicao: 'Mahali nilipo',
   posicaoIndisponivel: 'Haikuweza kuonyesha mahali ulipo.',
   novo: 'mpya',

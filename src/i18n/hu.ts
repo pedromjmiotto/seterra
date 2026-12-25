@@ -386,6 +386,7 @@ export const hu = {
   vista: 'A térkép nézőpontja',
   vistas: { onu: 'ENSZ', controle: 'Ki irányítja', idioma: 'A nyelv országa' },
   mapaLimpo: 'Tiszta térkép, nevek nélkül',
+  nomeLocal: 'Az ország neve a saját nyelvén is',
   minhaPosicao: 'Az én helyzetem',
   posicaoIndisponivel: 'A helyzetedet nem sikerült megjeleníteni.',
   novo: 'új',

@@ -386,6 +386,7 @@ export const fil = {
   vista: 'Tanaw ng mapa',
   vistas: { onu: 'UN', controle: 'Sino ang may kontrol', idioma: 'Bansa ng wika' },
   mapaLimpo: 'Malinis na mapa, walang pangalan',
+  nomeLocal: 'Pangalan ng bansa pati sa sarili nitong wika',
   minhaPosicao: 'Ang kinaroroonan ko',
   posicaoIndisponivel: 'Hindi maipakita ang iyong posisyon.',
   novo: 'bago',

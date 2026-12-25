@@ -384,6 +384,7 @@ export const es: Textos = {
   vista: 'Punto de vista del mapa',
   vistas: { onu: 'ONU', controle: 'Quién controla', idioma: 'País del idioma' },
   mapaLimpo: 'Mapa limpio, sin nombres',
+  nomeLocal: 'Nombre del país también en su idioma',
   minhaPosicao: 'Mi posición',
   posicaoIndisponivel: 'No se pudo obtener tu posición.',
   novo: 'nuevo',

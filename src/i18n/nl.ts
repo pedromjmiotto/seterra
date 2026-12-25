@@ -398,6 +398,7 @@ export const nl = {
   vista: 'Gezichtspunt van de kaart',
   vistas: { onu: 'VN', controle: 'Wie heeft de macht', idioma: 'Land van de taal' },
   mapaLimpo: 'Schone kaart zonder namen',
+  nomeLocal: 'Landnaam ook in de eigen taal',
   minhaPosicao: 'Mijn positie',
   posicaoIndisponivel: 'Je positie kon niet worden getoond.',
   novo: 'nieuw',

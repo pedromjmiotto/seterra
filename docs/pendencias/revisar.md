@@ -4,7 +4,7 @@
 - A 0.109.8: sem mar além dos polos, Digitar com teclado, velocidade.
 
 **Textos nos outros idiomas (de preferência, por quem fala)**
-- 660 traduções de animais e pratos; "Mostrar FPS"; avisos do Digitar; "Baixando a versão nova: deixe o app aberto".
+- 660 traduções de animais e pratos; "Mostrar FPS"; "Nome do país também na língua dele"; avisos do Digitar; "Baixando a versão nova: deixe o app aberto".
 - Frases de "Ordem por área" e "Densidade de população"; traduções de governo, religião e "Antártida".
 - Três frases do quiz do mar em suaíli, hauçá e iorubá; a explicação da revisão do dia; nomes das cores.
 

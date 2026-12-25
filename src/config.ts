@@ -22,6 +22,8 @@ export interface Config {
   vista: 'onu' | 'controle' | 'idioma'
   // Mapa sem nenhum nome escrito.
   mapaLimpo: boolean
+  // Nome revelado também na língua do país: "Paraguai · República del Paraguay".
+  nomeLocal: boolean
   idioma: Idioma
   som: boolean
   dificuldade: Dificuldade
@@ -33,7 +35,7 @@ export interface Config {
 }
 
 const CHAVE = 'seterra:config'
-const PADRAO: Config = { tema: 'automatico', daltonico: false, realista: false, lupa: true, tamanhoTexto: 'normal', mapaEscuro: false, vibracao: true, reduzirMovimento: false, contraste: false, corMapa: 'padrao', fonteDislexia: false, mostrarRios: false, marcador: 'medio', vista: 'onu', mapaLimpo: false, idioma: 'pt', som: false, dificuldade: 'fronteiras', modoComplexo: false, fpsLiberado: false, mostrarFps: false }
+const PADRAO: Config = { tema: 'automatico', daltonico: false, realista: false, lupa: true, tamanhoTexto: 'normal', mapaEscuro: false, vibracao: true, reduzirMovimento: false, contraste: false, corMapa: 'padrao', fonteDislexia: false, mostrarRios: false, marcador: 'medio', vista: 'onu', mapaLimpo: false, nomeLocal: false, idioma: 'pt', som: false, dificuldade: 'fronteiras', modoComplexo: false, fpsLiberado: false, mostrarFps: false }
 
 export function lerConfig(): Config {
   try {
@@ -71,6 +73,8 @@ export function aplicarConfig(c: Config): void {
   el.style.setProperty('--marcador', String({ pequeno: 0.75, medio: 1, grande: 1.5 }[c.marcador] ?? 1))
   if (c.mapaLimpo) el.dataset.mapaLimpo = 'sim'
   else delete el.dataset.mapaLimpo
+  if (c.nomeLocal) el.dataset.nomeLocal = 'sim'
+  else delete el.dataset.nomeLocal
   if (c.mostrarRios) el.dataset.rios = 'sim'
   else delete el.dataset.rios
   if (c.fonteDislexia) el.dataset.fonte = 'dislexia'

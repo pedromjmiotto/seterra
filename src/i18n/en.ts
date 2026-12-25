@@ -384,6 +384,7 @@ export const en: Textos = {
   vista: 'Map point of view',
   vistas: { onu: 'UN', controle: 'Who controls it', idioma: 'Country of the language' },
   mapaLimpo: 'Clean map, no names',
+  nomeLocal: 'Country name also in its own language',
   minhaPosicao: 'My location',
   posicaoIndisponivel: 'Could not get your location.',
   novo: 'new',

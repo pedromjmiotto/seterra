@@ -386,6 +386,7 @@ export const az = {
   vista: 'Xəritənin görünüşü',
   vistas: { onu: 'BMT', controle: 'Kim idarə edir', idioma: 'Dil ölkəsi' },
   mapaLimpo: 'Adsız təmiz xəritə',
+  nomeLocal: 'Ölkənin adı həm də öz dilində',
   minhaPosicao: 'Mənim yerim',
   posicaoIndisponivel: 'Yeriniz göstərilə bilmədi.',
   novo: 'yeni',

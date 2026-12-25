@@ -8,7 +8,8 @@
 4. **Vizinhos em verde escuro**, passados como `contexto`.
 5. **Nome e seta da resposta** aparecem na cópia do mundo que está na tela.
 6. **O lugar pedido vale** se estiver a até 4 pixels do dedo; ilhotas aceitam 16. Toque num amontoado aproxima, em vez de contar erro.
-7. Quem conserta um mapa confere os outros: o mesmo código desenha todos.
+7. **Um desenho por vizinho.** Juntos num só, o contorno do mundo inteiro é repintado a cada movimento (era 95% da pintura e travava o celular). Medidas `--px`, `--k` e `--lupa` só nos grupos `.com-medidas`, nunca no mapa inteiro.
+8. Quem conserta um mapa confere os outros: o mesmo código desenha todos.
 
 ## Aceitos ou ainda abertos
 - Em 320 x 568, cerca de dez países têm uma divisão em parte sob um botão (rodada 378).

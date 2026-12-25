@@ -386,6 +386,7 @@ export const uz = {
   vista: 'Xarita ko‘rinishi',
   vistas: { onu: 'BMT', controle: 'Kim nazorat qiladi', idioma: 'Til davlati' },
   mapaLimpo: 'Nomlarsiz toza xarita',
+  nomeLocal: 'Davlat nomi o‘z tilida ham',
   minhaPosicao: 'Mening joylashuvim',
   posicaoIndisponivel: 'Joylashuvingizni ko‘rsatib bo‘lmadi.',
   novo: 'yangi',

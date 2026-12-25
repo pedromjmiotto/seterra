@@ -390,6 +390,7 @@ export const pt = {
   vista: 'Ponto de vista do mapa',
   vistas: { onu: 'ONU', controle: 'Quem controla', idioma: 'País do idioma' },
   mapaLimpo: 'Mapa limpo, sem nomes',
+  nomeLocal: 'Nome do país também na língua dele',
   minhaPosicao: 'Minha posição',
   posicaoIndisponivel: 'Não foi possível ver sua posição.',
   novo: 'novo',

@@ -386,6 +386,7 @@ export const pl = {
   vista: 'Punkt widzenia mapy',
   vistas: { onu: 'ONZ', controle: 'Kto kontroluje', idioma: 'Państwo języka' },
   mapaLimpo: 'Czysta mapa, bez nazw',
+  nomeLocal: 'Nazwa państwa także w jego języku',
   minhaPosicao: 'Moja pozycja',
   posicaoIndisponivel: 'Nie udało się pokazać twojej pozycji.',
   novo: 'nowe',

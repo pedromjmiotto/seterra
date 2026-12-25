@@ -386,6 +386,7 @@ export const ro = {
   vista: 'Punctul de vedere al hărții',
   vistas: { onu: 'ONU', controle: 'Cine controlează', idioma: 'Țara limbii' },
   mapaLimpo: 'Hartă curată, fără nume',
+  nomeLocal: 'Numele țării și în limba ei',
   minhaPosicao: 'Poziția mea',
   posicaoIndisponivel: 'Nu s-a putut afișa poziția ta.',
   novo: 'nou',

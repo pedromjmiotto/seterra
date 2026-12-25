@@ -386,6 +386,7 @@ export const id = {
   vista: 'Sudut pandang peta',
   vistas: { onu: 'PBB', controle: 'Siapa yang menguasai', idioma: 'Negara bahasa' },
   mapaLimpo: 'Peta bersih, tanpa nama',
+  nomeLocal: 'Nama negara juga dalam bahasanya sendiri',
   minhaPosicao: 'Posisi saya',
   posicaoIndisponivel: 'Posisi Anda tidak dapat ditampilkan.',
   novo: 'baru',

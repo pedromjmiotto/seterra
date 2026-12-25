@@ -386,6 +386,7 @@ export const sv = {
   vista: 'Kartans vy',
   vistas: { onu: 'FN', controle: 'Vem kontrollerar', idioma: 'Språkets land' },
   mapaLimpo: 'Ren karta, utan namn',
+  nomeLocal: 'Landets namn även på dess eget språk',
   minhaPosicao: 'Min position',
   posicaoIndisponivel: 'Det gick inte att visa din position.',
   novo: 'ny',

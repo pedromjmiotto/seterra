@@ -1,4 +1,4 @@
-import { memo, useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type ComponentProps } from 'react'
+import { memo, useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ComponentProps } from 'react'
 import { geoDistance, geoPath } from 'd3-geo'
 import { pointer, select } from 'd3-selection'
 import { zoom, zoomIdentity, zoomTransform, type ZoomBehavior } from 'd3-zoom'
@@ -466,7 +466,7 @@ const travarVertical = useRef(false)
         const [x, y] = desenho(regiao.id).centroid(parte)
         const [[x0, y0], [x1, y1]] = desenho(regiao.id).bounds(parte)
         const local = regiao.properties.local
-        const nome = local && local !== regiao.properties.name ? `${regiao.properties.name} · ${local}` : regiao.properties.name
+        const nome = document.documentElement.dataset.nomeLocal === 'sim' && local && local !== regiao.properties.name ? `${regiao.properties.name} · ${local}` : regiao.properties.name
         if (Number.isFinite(x))
           return { x, y, nome, minusculo: Math.max(x1 - x0, y1 - y0) < TAMANHO_PEQUENO * escala }
       }
@@ -562,10 +562,11 @@ const travarVertical = useRef(false)
       // Com o mapa repetido, a posição horizontal volta para uma volta: o desenho é igual.
       const x = ajustarVolta(t.x, periodoRef.current, k)
       gRef.current?.setAttribute('transform', `translate(${x} ${t.y}) scale(${k})`)
-      gRef.current?.style.setProperty('--k', String(k))
-      no.style.setProperty('--lupa', String(Math.sqrt(inicialRef.current.k / k)))
+      // Só nos grupos que usam as medidas: no mapa inteiro, o navegador recalculava o estilo de todos os vizinhos.
+      const medidas: [string, number][] = [['--k', k], ['--lupa', Math.sqrt(inicialRef.current.k / k)]]
       // Unidades do desenho que valem 1 px da tela: pontos e nomes têm o mesmo tamanho em qualquer aparelho.
-      if (escala > 0) gRef.current?.style.setProperty('--px', String(1 / (escala * k)))
+      if (escala > 0) medidas.push(['--px', 1 / (escala * k)])
+      for (const g of no.querySelectorAll<SVGElement>('.com-medidas')) for (const [nome, valor] of medidas) g.style.setProperty(nome, String(valor))
       // Cópia do mundo só é desenhada se cai na tela: fora dela, some do DOM de desenho.
       const [a, b] = faixaRef.current
       const folga = vbWRef.current * FOLGA_ARRASTE
@@ -998,7 +999,7 @@ const travarVertical = useRef(false)
     const dedo = (e.detail && dedoRef.current) || e
     dedoRef.current = null
     const podeAbrir = !arrastou.current && !Object.values(estados).includes('piscar')
-    const raio = RAIO_TOQUE * (parseFloat(gRef.current.style.getPropertyValue('--px')) || 1)
+    const raio = RAIO_TOQUE * (parseFloat(gRef.current.querySelector<SVGElement>('.com-medidas')!.style.getPropertyValue('--px')) || 1)
     // Quiz de cidades: vale a mais perto do dedo, mesmo tocando ao lado dela ou onde duas se cobrem.
     if (features.length === 0) {
       const cidade = alvoPerto(pontosXY, pointer(dedo, gRef.current), raio, 0)
@@ -1111,7 +1112,7 @@ const travarVertical = useRef(false)
         <rect x={-vbW * 20} y={-vbH * 20} width={vbW * 41} height={vbH * 41} className="mar-mapa" />
         {relevo && (
           // Recorte pela terra: o mar continua liso.
-          <clipPath id={recorte}>
+          <clipPath id={recorte} className="com-medidas">
             {contextoPath.lista.map((c, i) => (
               <path key={`k-${i}`} d={c.d} />
             ))}
@@ -1123,7 +1124,7 @@ const travarVertical = useRef(false)
             ))}
           </clipPath>
         )}
-        <g ref={gRef} style={{ '--k': 1 } as CSSProperties}>
+        <g ref={gRef}>
         {/* Abaixo do polo Sul não há mar: o que sobra na tela é fundo. */}
         {(enquadramento === 'mundo' || enquadramento === 'continente') && !quadros.length && <rect x={-vbW * 20} y={projecao([0, -90])![1]} width={vbW * 41} height={vbH * 20} className="fora-do-mapa" />}
           {/* Mapa-múndi e continentes: cópias lado a lado para o que cruza a linha de data aparecer inteiro. */}
@@ -1131,7 +1132,9 @@ const travarVertical = useRef(false)
             <g key={j} ref={(el) => { copiasRef.current[i] = el }} transform={`translate(${j * periodo} 0)`}>
               {/* Por baixo das regiões, que ficam transparentes. */}
               {relevo && <image {...relevo} preserveAspectRatio="none" clipPath={`url(#${recorte})`} className="relevo" />}
-              {fundo.length > 0 && <path d={detalhe & (1 << i) ? contextoPath.d : contextoPath.dLeve} className="contexto" />}
+              {/* Um desenho por vizinho: num só, o contorno do mundo inteiro era repintado a cada movimento (95% da pintura), mesmo fora da tela. */}
+              {contextoPath.lista.map((c, n) => <path key={`v-${n}`} d={detalhe & (1 << i) ? c.d : c.dLeve} className="contexto" />)}
+              <g className="com-medidas">
               {quadros.map((q) => (
                 <rect key={q.id} x={q.caixa[0]} y={q.caixa[1]} width={q.caixa[2]} height={q.caixa[3]} className="quadro" onClick={regioes.some((r) => r.id === q.id) ? () => clicar(q.id) : undefined} />
               ))}
@@ -1142,8 +1145,10 @@ const travarVertical = useRef(false)
               {contornoPath.map((c) => (
                 <path key={`c-${c.id}`} d={c.d} className="contorno" />
               ))}
+              </g>
             </g>
           ))}
+          <g className="com-medidas">
           {riosPath && <path d={riosPath} className="rio" />}
           {/* O alvo que pisca é desenhado por último, por cima dos vizinhos. */}
           {pontosXY
@@ -1191,6 +1196,7 @@ const travarVertical = useRef(false)
               </text>
             </g>
           )}
+          </g>
         </g>
       </svg>
       </div>

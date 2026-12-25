@@ -386,6 +386,7 @@ export const cs = {
   vista: 'Pohled na mapu',
   vistas: { onu: 'OSN', controle: 'Kdo ovládá', idioma: 'Země jazyka' },
   mapaLimpo: 'Čistá mapa bez názvů',
+  nomeLocal: 'Název země i v jejím jazyce',
   minhaPosicao: 'Moje poloha',
   posicaoIndisponivel: 'Vaši polohu se nepodařilo zobrazit.',
   novo: 'nové',

@@ -45,7 +45,7 @@ export function areaLivre(svg: SVGSVGElement): Caixa {
 
 // Aplica no SVG já desenhado. --px (unidades do desenho por px da tela) é definido pelo GeoMap.
 export function arrumarRotulos(svg: SVGSVGElement) {
-  const g = svg.querySelector('g')
+  const g = svg.querySelector<SVGElement>('.com-medidas')
   const px = Number(g?.style.getPropertyValue('--px')) || 1
   const r = svg.getBoundingClientRect()
   const mapa = areaLivre(svg)
