@@ -202,4 +202,5 @@
 - **Medidor consertado:** os robôs ligavam uma opção que fazia o navegador ler o app inteiro de novo.
 - **Arquivos:** `src/main.tsx`, `src/fontes/`, `src/data/geo.ts`, `src/data/paisesLeves.json`, `scripts/dados/build-paises-leves.mjs`, `src/components/simplificar.ts` e o teste, `ferramentas/robo.mjs`, `ferramentas/pressa.mjs`.
 - **Verificação:** todas as etapas do `npm run check` passaram (478 testes). Oito escritas conferidas: as letras continuam carregando. Um teste compara os contornos guardados com a conta. Não testado num celular de verdade. Fora do site.
+- **APK e exe:** gerados e conferidos (versão, assinatura e um quiz aberto no exe).
 - **Commit:** "Versão 0.109.12: o app abre mais rápido".
