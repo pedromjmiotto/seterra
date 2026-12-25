@@ -959,6 +959,12 @@ button {
   align-items: flex-start;
   gap: 2px;
   text-align: left;
+  /* O texto não encosta na borda; "Tagesherausforderung" em letra grande quebra em vez de sair do botão. */
+  min-width: 0;
+  max-width: 100%;
+  padding-block: 6px;
+  hyphens: auto;
+  overflow-wrap: anywhere;
 }
 .botao-texto small {
   font-size: 1rem;
@@ -1007,6 +1013,7 @@ button {
 
 .bandeiras-estados button {
   display: flex;
+  text-align: left;
   align-items: center;
   gap: var(--espaco-3);
 }

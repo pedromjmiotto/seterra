@@ -57,7 +57,9 @@
 /* Suaíli e iorubá não têm forma curta dos dias: letra menor para caber na coluna do celular. */
 @media (max-width: 480px) {
   .cal-dia-semana.longo {
-    font-size: 0.58rem;
+    /* 2.6vw: em 320 px, "Jumamosi" passava da coluna. Letra comum: na larga, um dia ficava por cima do outro. */
+    font-size: min(0.58rem, 2.6vw);
+    font-family: 'Atkinson Hyperlegible', var(--fonte-escritas), system-ui, sans-serif;
     align-self: center;
   }
 }

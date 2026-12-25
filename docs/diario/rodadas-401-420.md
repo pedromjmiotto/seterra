@@ -125,3 +125,15 @@
 - **Arquivos:** `src/diario/`, `src/estudo/`, `src/extras/Extras.tsx`, `src/App.tsx`, `src/dominio/DominioAmerica.tsx`, `src/components/IconeContinente.tsx`, `src/components/IconesInicio.tsx`, `src/game/leitner.ts`, `src/index.css`, `src/i18n/`, `scripts/dados/build-icones-continentes.mjs`.
 - **Verificação:** todas as etapas do `npm run check` (487 testes); fotos em 411 px, claro e escuro; uma revisão de 14 itens jogada: 10 respondidos, sobraram os 4 mais novos. Não testado num celular de verdade nem visto nos outros idiomas.
 - **Commit:** "Foguinho, ícones dos continentes, revisão e bandeiras de estados".
+
+### Rodada 413 — Telas novas conferidas nos 19 idiomas
+
+- **O que mudou:**
+  - Tela inicial: o texto não encosta mais na borda dos botões; em alemão com letra larga e grande, "Tagesherausforderung" quebra em vez de sair do botão (382 px num espaço de 334).
+  - Desafio diário: em suaíli e iorubá, os dias da semana não ficam mais um por cima do outro com a letra larga, nem passam da coluna em 320 px.
+  - Modo estudo: o número não se separa da palavra na quebra de linha ("0 / maîtrisé").
+  - Bandeiras > Estados: nome de país em duas linhas alinhado à esquerda, como os outros.
+- **Por quê:** a rodada 412 só tinha sido vista em português.
+- **Arquivos:** `src/index.css`, `src/diario/Diario.css`, `src/estudo/Estudo.tsx`.
+- **Verificação:** sete telas medidas nos 19 idiomas, em 320 × 568 e em 360 × 740 com letra larga e grande: de 9 textos cortados para 0 (em 320, os ajustes finais foram remedidos em suaíli, iorubá, alemão, francês e português). Todas as etapas do `npm run check` (487 testes). Não testado num celular de verdade.
+- **Commit:** "Telas novas conferidas nos 19 idiomas".

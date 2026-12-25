@@ -53,7 +53,8 @@ function CartaoEstudo({ icone, nome, c, onClick }: { icone: ReactNode; nome: str
       <span className="estudo-nome">
         {nome}
         <small>
-          {c.aprendendo} {TEXTOS.aprendendo} · {c.dominado} {TEXTOS.dominado}
+          {/* O número não se separa da palavra na quebra de linha. */}
+          {c.aprendendo}{'\u00a0'}{TEXTOS.aprendendo} · {c.dominado}{'\u00a0'}{TEXTOS.dominado}
         </small>
         <span className="estudo-barra" aria-hidden="true">
           <i style={{ width: `${(100 * c.dominado) / total}%`, background: COR_STATUS.dominado }} />
