@@ -130,3 +130,14 @@
 - **Arquivos:** `src/components/GeoMap.tsx`, `src/components/rotulos.ts` e teste, `ferramentas/revelado.mjs`, `docs/mapas/regras.md`, `docs/testes/robos.md`.
 - **Verificação:** todas as etapas do `npm run check` (496 testes, um novo) e fotos. Não testado num celular de verdade.
 - **Commit:** "Resposta revelada aparece inteira".
+
+### Rodada 433 — Toque e Digitar medidos com um robô de cada vez (sem mudança no jogo)
+
+- **O que mudou:** nada no jogo.
+- **Medição (celular 6 vezes mais lento, um robô por vez, tempo até a tela mostrar):** toque nos estados do Canadá, 11 a 81 ms; Indonésia, 11 a 31. Digitar a resposta: Europa, 17 a 66 ms; mundo, 26 a 92, com a Rússia no topo.
+- **Correção da rodada 432:** o pico de 136 ms no Canadá, e um de 186 visto nesta, foram medidos com dois robôs ao mesmo tempo. Sozinha, a mesma versão deu até 81.
+- **Tentado e desfeito:** guardar a maior parte de cada país para não refazer a conta. Ela leva 0,7 ms no pior país.
+- **Resposta revelada (rodada 432) conferida em mais seis mapas:** Oceania, Rússia, Brasil, Fiji, China e Chile, 33 respostas. Duas com menos de 85% à vista, por ilhas distantes deixadas fora de propósito (Páscoa e oeste de Fiji).
+- **Arquivos:** `docs/testes/robos.md`, `docs/estado-atual.md`.
+- **Verificação:** todas as etapas do `npm run check` (496 testes).
+- **Commit:** "Tempo do toque medido com um robô por vez".
