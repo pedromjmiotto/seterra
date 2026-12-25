@@ -319,6 +319,7 @@ html[data-tema='claro'] .regiao:not(.ponto, [class*='estado-']) {
   stroke-opacity: 0.5;
 }
 
+/* Sem relevo: ilhas de traço grosso e países ampliados, que mostrariam buracos e o relevo do mar em volta. */
 .realista .regiao:not(.ponto, .sem-relevo, [class*='estado-']) {
   fill: transparent;
   stroke: #33413a;

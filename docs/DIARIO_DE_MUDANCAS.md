@@ -3335,3 +3335,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/game/ClickGame.css`, `src/index.css`, `src/components/GeoMap.css`.
 - **Verificação:** América do Sul jogada até o fim, sem erros, com o cartão medido em 320 x 568, 360 x 640, 412 x 915 e 740 x 360. Ajustes medidos em 19 idiomas, em 360 de largura. O cartão só foi visto em português e sem erros na partida. Todas as etapas do `npm run check` passaram (462 testes). Nada foi testado num celular de verdade.
 - **Commit:** "Resultado e ajustes cabem com a fonte para dislexia".
+
+### Rodada 368 — Ilhas certas no mapa realista, e fluidez medida com cada opção
+
+- **O que mudou:** no mapa realista, as Filipinas apareciam como um traço verde grosso com buracos, e Samoa aparecia azul, com o relevo do mar por dentro. Agora as ilhas de traço grosso e os países ampliados ficam de cor única, sem relevo. Os outros países continuam com o relevo.
+- **Fluidez medida:** no quiz do mundo inteiro, com o processador 6 vezes mais lento, o arrasto ficou em 60 quadros por segundo nas 4 combinações testadas: mapa comum, realista, com rios, e realista com rios e sem fronteiras. O pior quadro levou 34 ms. O travamento de 2 a 3 segundos relatado não apareceu.
+- **Ainda sobra:** no mapa realista, Trinidad e Tobago fica quase da cor do mar no quiz do Caribe.
+- **Arquivos:** `src/components/GeoMap.tsx`, `src/components/GeoMap.css`.
+- **Verificação:** fotos do mapa realista no mundo inteiro, na Europa, na Oceania e no Caribe. Não vi os mapas de estados com ele. Todas as etapas do `npm run check` passaram (462 testes). Nada foi testado num celular de verdade.
+- **Commit:** "Ilhas certas no mapa realista".
