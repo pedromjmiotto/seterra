@@ -293,7 +293,8 @@ function mapaPronto(...chave: Parameters<typeof calcularMapa>) {
   if (pronto) return pronto.mapa
   const mapa = calcularMapa(...chave)
   PRONTOS.unshift({ chave, mapa })
-  PRONTOS.length = Math.min(PRONTOS.length, 6)
+  // 8: os quizzes de membros e fronteiras.
+  PRONTOS.length = Math.min(PRONTOS.length, 8)
   return mapa
 }
 

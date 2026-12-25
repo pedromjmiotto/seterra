@@ -21,7 +21,7 @@ Meça antes e depois, com o processador 6 vezes mais lento. O computador esconde
 
 - **Buscar (rodada 396):** o mundo e os continentes ficam prontos em cerca de 6 s; o quiz abre em 0,05 a 0,07 s, contra 0,35 a 0,55 s. Aberto antes disso, demora como antes. O preparo causa uma pausa de 0,1 a 0,2 s, só depois de 0,6 s sem escrever.
 - **Ainda lento:** "Ponto de vista do mapa", nos Ajustes (0,17 a 0,29 s: relê todos os países), e o Caribe no estudo, se aberto logo (até 0,3 s).
-- **"Países com fronteira com a China" e "Membros da OPEP" (rodada 397):** pausa de 0,30 a 0,36 s, contra 0,48 s. São os mais lentos que restam: o mapa só começa a ser calculado no toque.
+- **"Países com fronteira com a China" e "Membros da OPEP" (rodada 397):** pausa de 0,30 a 0,36 s, contra 0,48 s. Desde a rodada 398, os oito mapas de membros e fronteiras são preparados na lista, em cerca de 4 s: abrem em 0,06 s. Antes desse tempo, demoram como na 397.
 - Letra no Digitar: 9 ms. "Mapa realista" (rodada 393): 1,5 a 2,2 s para o relevo aparecer, com pausa de até 90 ms. Ligado ou não, arrastar e aproximar são iguais.
 - Responder, terminar e recomeçar um quiz (rodada 393): 16 a 78 ms.
 - **Já tentado (rodada 380):** calcular o mapa do domínio em fatias antes de mostrá-lo. A travada cai para 265 ms, mas o mapa aparece até 0,4 s depois. Desfeito.

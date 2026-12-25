@@ -164,3 +164,14 @@
 - **Arquivos:** os que guardam o número da versão e `docs/`.
 - **Verificação:** todas as etapas do `npm run check` passaram (474 testes). Não testado num celular de verdade.
 - **Commit:** "Versão 0.109.11".
+
+### Rodada 398 — Quizzes de membros e de fronteiras abrem quase na hora
+
+- **O que mudou:** em "Mais quizzes", os oito mapas de "Membros da…" e "Países com fronteira com…" ficam prontos enquanto a pessoa lê a lista. Eram os que mais travavam ao abrir.
+- **Tempo até o mapa aparecer (celular simulado, 6 vezes mais lento):** China, de 0,32 para 0,06 s; OPEP, de 0,40 para 0,07 s.
+- **Limite:** leva cerca de 4 s para preparar todos. Com 2 s na lista, a China ainda leva 0,28 s.
+- **Custo:** enquanto prepara, a lista tem até cinco pausas de 0,06 a 0,12 s.
+- **Memória:** o jogo guarda os últimos 8 mapas prontos; antes eram 6.
+- **Arquivos:** `src/extras/Extras.tsx`, `src/components/GeoMap.tsx`.
+- **Verificação:** todas as etapas do `npm run check` passaram (474 testes). Não testado num celular de verdade. Fora do site: a 0.109.11 saiu antes.
+- **Commit:** "Membros e fronteiras: mapas prontos na lista".

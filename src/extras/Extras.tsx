@@ -5,7 +5,7 @@ import { useEffect, useRef, useState, type ReactElement } from 'react'
 import { usePintou } from '../components/usePintou'
 import { useVoltaNivel } from '../components/voltaAndroid'
 import { CabecalhoTela } from '../components/Cabecalho'
-import { GeoMap, type EstadoRegiao } from '../components/GeoMap'
+import { adiantarMapas, GeoMap, type EstadoRegiao } from '../components/GeoMap'
 import BANDEIRAS_ESTADOS from '../data/bandeirasEstados.json'
 import BANDEIRAS_REG from '../data/bandeirasRegioes.json'
 import { DisputaNoMapa, NotasDisputa } from '../components/NotasDisputa'
@@ -881,17 +881,22 @@ export function BandeirasEstados() {
   return <Escolhas tipo='bandeirasEstados' formas={new Map()} />
 }
 
+const ORG = { membroUE: 'ue', membroMercosul: 'mercosul', membroOPEP: 'opep' } as const
+// Países a achar nos quizzes de mapa (membros e fronteiras); nos outros, nada.
+const certosNoMapa = (tipo: Tipo): string[] | undefined =>
+  tipo in ORG ? QUIZ_PAISES.filter((p) => p.orgs.includes(ORG[tipo as keyof typeof ORG])).map((p) => p.cca2)
+  : tipo in ALVO_FRONTEIRA ? VIZINHOS_ALVO[ALVO_FRONTEIRA[tipo as keyof typeof ALVO_FRONTEIRA]]
+  : undefined
+
 function Partida({ tipo, formas }: { tipo: Tipo; formas: Map<string, Item> }) {
   if (tipo === 'rota') return <Rota />
   if (tipo === 'ordem') return <Ordem valores={POPULACOES} instrucao={TEXTOS.extras.ordemInstrucao} unidade="" minimo={1.1} />
   if (tipo === 'ordemArea') return <Ordem valores={AREAS} instrucao={TEXTOS.extras.ordemAreaInstrucao} unidade=" km²" minimo={1.15} />
   if (tipo === 'membroUE' || tipo === 'membroMercosul' || tipo === 'membroOPEP') {
-    const org = tipo.slice(6).toLowerCase() as 'ue' | 'mercosul' | 'opep'
-    return <Membros titulo={TEXTOS.extras.quizPaises.mapa(TEXTOS.extras.quizPaises.orgMapa[org])} certos={QUIZ_PAISES.filter((p) => p.orgs.includes(org)).map((p) => p.cca2)} formas={formas} />
+    return <Membros titulo={TEXTOS.extras.quizPaises.mapa(TEXTOS.extras.quizPaises.orgMapa[ORG[tipo]])} certos={certosNoMapa(tipo)!} formas={formas} />
   }
   if (tipo === 'fronteiraBR' || tipo === 'fronteiraCN' || tipo === 'fronteiraRU' || tipo === 'fronteiraIN' || tipo === 'fronteiraDE') {
-    const alvo = ALVO_FRONTEIRA[tipo]
-    return <Membros titulo={TEXTOS.extras.quizPaises.mapaFronteira(nome(alvo))} certos={VIZINHOS_ALVO[alvo]} formas={formas} />
+    return <Membros titulo={TEXTOS.extras.quizPaises.mapaFronteira(nome(ALVO_FRONTEIRA[tipo]))} certos={certosNoMapa(tipo)!} formas={formas} />
   }
   return <Escolhas tipo={tipo} formas={formas} />
 }
@@ -902,6 +907,10 @@ export function Extras({ paises, direto, onVoltar }: { paises: Item[]; direto?: 
   const [formas] = useState(() => new Map(paises.filter((f) => POR_CODIGO.has(f.id) || f.id === 'AQ').map((f) => [f.id, f])))
   const sair = direto ? onVoltar : () => setTipo(null)
   useVoltaNivel(tipo !== null && !direto, sair)
+  // Na lista, os mapas de membros e de fronteiras já vão sendo calculados: eram os que mais travavam ao abrir.
+  useEffect(() => {
+    if (!tipo) return adiantarMapas(TIPOS.flatMap((t) => { const certos = certosNoMapa(t); return certos ? [() => mapaDosMembros(certos, [...formas.values()])] : [] }))
+  }, [tipo, formas])
   if (tipo)
     return (
       <section>
