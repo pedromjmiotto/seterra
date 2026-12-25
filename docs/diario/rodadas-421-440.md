@@ -68,3 +68,14 @@
 - **Arquivos:** `src/components/rotulos.ts`, `src/components/GeoMap.tsx`, `src/components/rotulos.test.ts`, `ferramentas/nomes.mjs`.
 - **Verificação:** todas as etapas do `npm run check` (492 testes, um novo) e fotos de cinco mapas. Não testado num celular de verdade.
 - **Commit:** "Nomes do mapa sempre à vista".
+
+### Rodada 427 — Nomes de cidades fora da régua, e desvio de tudo de uma vez
+
+- **O que mudou:**
+  - Nos quizzes de cidades, o nome não entra mais embaixo da régua, dos botões ou do mini-mapa. No Texas, Fort Worth, Frisco, Plano e outras ficavam sob a régua.
+  - O desvio agora olha todos os obstáculos juntos, incluindo o outro nome que está na tela. Na rodada 426, a régua e o botão de voltar jogavam o nome um para o outro.
+- **Medição, com o robô `nomes.mjs`:** Estados Unidos, África e Américas em 320 × 568, 740 × 360, 768 × 1024 e 1366 × 768 (antes desta mudança, já sem defeito); depois da mudança, Texas em 8 partidas, Estados Unidos em 2, e Romênia, África e Europa. Só restaram nomes de lugares que saíram da tela com o mapa.
+- **Fluidez das cidades (placa de vídeo, maior tarefa):** Texas 12 ms, Califórnia 5, Havaí 3, Nova Iorque 25. Sem defeito.
+- **Arquivos:** `src/components/rotulos.ts`, `src/components/rotulos.test.ts`, `ferramentas/nomes.mjs`.
+- **Verificação:** todas as etapas do `npm run check` (494 testes, dois novos) e fotos. Não testado num celular de verdade.
+- **Commit:** "Nomes de cidades fora da régua".

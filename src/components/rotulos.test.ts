@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { expect, it } from 'vitest'
-import { areaLivre, arrumarRotulos, copiaMaisPerto, lugarDoRotulo, quantoAndar } from './rotulos'
+import { areaLivre, arrumarRotulos, copiaMaisPerto, desviar, lugarDoRotulo, quantoAndar } from './rotulos'
 
 const mapa = { x: 0, y: 0, w: 300, h: 300 }
 
@@ -114,4 +114,24 @@ it('país com o meio fora da tela: o nome do erro vai para a parte que se vê', 
   document.elementsFromPoint = () => []
   arrumarRotulos(svg)
   expect(nome.style.translate).toBe('')
+})
+
+it('nome de cidade não entra embaixo da régua', () => {
+  document.body.innerHTML = '<div class="geomap"><svg><g><circle class="ponto" data-id="a"></circle><text class="rotulo-cidade" data-id="a"></text></g></svg><div class="escala-mapa"></div></div>'
+  const svg = document.querySelector('svg')!
+  const caixa = (seletor: string, r: DOMRect) => { document.querySelector(seletor)!.getBoundingClientRect = () => r }
+  caixa('svg', new DOMRect(0, 0, 300, 700))
+  caixa('.ponto', new DOMRect(80, 40, 10, 10))
+  caixa('text', new DOMRect(85, 30, 60, 14))
+  caixa('.escala-mapa', new DOMRect(8, 14, 120, 14))
+  arrumarRotulos(svg)
+  // Em cima, a régua: vai para baixo do ponto.
+  expect(parseFloat(svg.querySelector('text')!.style.translate.split(' ')[1])).toBeGreaterThan(0)
+})
+
+it('entre o botão de voltar e a régua, o nome passa dos dois', () => {
+  const [voltar, regua] = [{ x: 10, y: 10, w: 44, h: 44 }, { x: 8, y: 72, w: 100, h: 14 }]
+  // Colado na régua: para cima bateria no botão, então desce.
+  expect(desviar({ x: 5, y: 60, w: 70, h: 17 }, [voltar, regua], { x: 0, y: 40, w: 360, h: 600 })).toEqual([0, 30])
+  expect(desviar({ x: 5, y: 300, w: 70, h: 17 }, [voltar, regua], { x: 0, y: 40, w: 360, h: 600 })).toEqual([0, 0])
 })

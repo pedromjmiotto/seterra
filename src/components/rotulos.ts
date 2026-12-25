@@ -43,12 +43,15 @@ export function areaLivre(svg: SVGSVGElement): Caixa {
   return base > topo ? { x: r.left, y: topo, w: r.width, h: base - topo } : { x: r.left, y: r.top, w: r.width, h: r.height }
 }
 
-// Menor passo que tira o nome de baixo do obstáculo sem sair do mapa. Sem saída: fica onde está.
-export function desviar(nome: Caixa, o: Caixa, mapa: Caixa): [number, number] {
-  if (!cruza(nome, o)) return [0, 0]
-  const passos: [number, number][] = [[o.x - 4 - nome.w - nome.x, 0], [o.x + o.w + 4 - nome.x, 0], [0, o.y - 4 - nome.h - nome.y], [0, o.y + o.h + 4 - nome.y]]
+// Menor passo que tira o nome de baixo de tudo o que o cobre, sem sair do mapa. Olha todos juntos: um por vez, a régua e o botão de voltar jogavam o nome um para o outro.
+export function desviar(nome: Caixa, tampas: Caixa[], mapa: Caixa): [number, number] {
+  const livre = ([x, y]: [number, number]) => !tampas.some((o) => cruza({ ...nome, x: nome.x + x, y: nome.y + y }, o))
   const cabe = ([x, y]: [number, number]) => nome.x + x >= mapa.x && nome.x + x + nome.w <= mapa.x + mapa.w && nome.y + y >= mapa.y && nome.y + y + nome.h <= mapa.y + mapa.h
-  return passos.filter(cabe).sort((a, b) => Math.hypot(...a) - Math.hypot(...b))[0] ?? [0, 0]
+  if (livre([0, 0])) return [0, 0]
+  const lados = [0, ...tampas.flatMap((o) => [o.x - 4 - nome.w - nome.x, o.x + o.w + 4 - nome.x])]
+  const alturas = [0, ...tampas.flatMap((o) => [o.y - 4 - nome.h - nome.y, o.y + o.h + 4 - nome.y])]
+  const passos = lados.flatMap((x) => alturas.map((y): [number, number] => [x, y]))
+  return passos.filter((p) => cabe(p) && livre(p)).sort((a, b) => Math.hypot(...a) - Math.hypot(...b))[0] ?? [0, 0]
 }
 
 // Ponto do lugar que está na tela, o mais perto do meio dele. Procura numa grade de 8 x 12.
@@ -95,20 +98,19 @@ export function arrumarRotulos(svg: SVGSVGElement) {
       c = new DOMRect(c.left + visto.x - meio.x, c.top + visto.y - meio.y, c.width, c.height)
       dx = Math.max(0, mapa.x + 4 - c.left) - Math.max(0, c.right + 4 - mapa.x - mapa.w)
       dy = Math.max(0, mapa.y - c.top) - Math.max(0, c.bottom - mapa.y - mapa.h)
-      for (const o of tampas) {
-        const [ax, ay] = desviar({ x: c.left + dx, y: c.top + dy, w: c.width, h: c.height }, o, mapa)
-        dx += ax
-        dy += ay
-      }
-      // O nome do erro sai de cima do nome certo: logo abaixo dele.
-      const certo = ocupadas.find((o) => cruza(o, { x: c.left + dx, y: c.top + dy, w: c.width, h: c.height }))
-      if (certo) dy = certo.y + certo.h - c.top
+      // O nome do erro também sai de cima do nome certo.
+      const [fx, fy] = desviar({ x: c.left + dx, y: c.top + dy, w: c.width, h: c.height }, [...tampas, ...ocupadas], mapa)
+      dx += fx
+      dy += fy
       const subida = nome.classList.contains('com-seta') ? -54 : nome.classList.contains('rotulo-errado') ? -10 : -14
       const [ax, ay] = [dx + visto.x - meio.x, dy + visto.y - meio.y]
       if (ax || ay) nome.style.translate = `${ax * px}px ${(ay + subida) * px}px`
     }
     ocupadas.push({ x: c.left + dx, y: c.top + dy, w: c.width, h: c.height })
   }
+
+  // Cidades e ilhas também não entram embaixo da régua, dos botões e do mini-mapa.
+  ocupadas.push(...tampas)
 
   // Nome de ilha: com o meio na tela, entra inteiro; com o meio fora dela, some em vez de aparecer cortado.
   for (const nome of svg.querySelectorAll<SVGTextElement>('.rotulo-ilha')) {

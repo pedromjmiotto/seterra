@@ -10,13 +10,13 @@ for (const [nome, cam] of JSON.parse(process.argv[2])) {
     await c('Page.navigate', { url: URL_SITE })
     await z(500)
     const r = await ev(`const D=document;for(const p of ${JSON.stringify(cam)}){for(let i=0;i<60&&!b(p);i++)await z(40);if(!b(p))throw Error('sem '+p);b(p).click();await z(200)}
-      for(let i=0;i<60&&!document.querySelector('path.regiao');i++)await z(50);await z(700);for(let i=0;i<${Number(process.env.ZOOM ?? 0)};i++){D.querySelector('.geomap-zoom button').click();await z(350)}await z(300)
-      const ruins=[],vistos=new Set(),ids=[...new Set([...D.querySelectorAll('path.regiao')].map(p=>p.dataset.id))]
+      for(let i=0;i<60&&!document.querySelector('path.regiao,circle.ponto');i++)await z(50);await z(700);for(let i=0;i<${Number(process.env.ZOOM ?? 0)};i++){D.querySelector('.geomap-zoom button').click();await z(350)}await z(300)
+      const ruins=[],vistos=new Set(),ids=[...new Set([...D.querySelectorAll('path.regiao,circle.ponto')].map(p=>p.dataset.id))]
       for(const id of ids){
-        const p=[...D.querySelectorAll('path.regiao')].filter(p=>p.dataset.id===id).map(p=>[p,p.getBoundingClientRect()]).find(([,r])=>{const x=r.x+r.width/2,y=r.y+r.height/2;return x>0&&x<innerWidth&&y>0&&y<innerHeight})
+        const p=[...D.querySelectorAll('path.regiao,circle.ponto')].filter(p=>p.dataset.id===id).map(p=>[p,p.getBoundingClientRect()]).find(([,r])=>{const x=r.x+r.width/2,y=r.y+r.height/2;return x>0&&x<innerWidth&&y>0&&y<innerHeight})
         if(!p)continue
         const r=p[1];p[0].dispatchEvent(new MouseEvent('click',{bubbles:true,clientX:r.x+r.width/2,clientY:r.y+r.height/2}));await z(60)
-        for(const t of D.querySelectorAll('.rotulo-errado,.rotulo-revelado')){const q=t.getBoundingClientRect(),n=t.textContent;if(!q.width)continue;const antes=vistos.size;vistos.add(n);if(vistos.size===antes)continue
+        for(const t of D.querySelectorAll('.rotulo-errado,.rotulo-revelado,.rotulo-cidade')){const q=t.getBoundingClientRect(),n=t.textContent;if(!q.width||t.style.visibility==='hidden')continue;const antes=vistos.size;vistos.add(n);if(vistos.size===antes)continue
           const ver=()=>{const q=t.getBoundingClientRect(),sob=['.escala-mapa','.geomap-zoom','.mini-mapa','.jogo-voltar','.clicar-barra','.clicar-alvo'].filter(s=>{const e=D.querySelector(s)?.getBoundingClientRect();return e&&e.width&&q.left<e.right-1&&e.left<q.right-1&&q.top<e.bottom-1&&e.top<q.bottom-1});if(q.left<1||q.right>innerWidth-1)sob.push('borda');return sob};let sob=ver();if(sob.length){await z(500);sob=t.isConnected?ver():[]}const w=t.getBoundingClientRect();if(sob.length)ruins.push(n+' '+sob.join('+')+' ['+Math.round(w.left)+','+Math.round(w.top)+' '+Math.round(w.width)+'x'+Math.round(w.height)+(t.style.translate?' andou':' parado')+']')}
         if(D.querySelector('.fim-jogo,.resultado'))break
       }
