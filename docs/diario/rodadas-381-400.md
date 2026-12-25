@@ -79,3 +79,11 @@
 - **Arquivos:** `src/game/JogoTela.css`.
 - **Verificação:** todas as etapas do `npm run check` passaram (471 testes). Fotos em 320 × 320, 360 × 400, 412 × 450 e deitado (740 × 360), e em dois quizzes de um país (Portugal e Suécia). O teclado foi simulado encolhendo a tela; não testado num celular de verdade.
 - **Commit:** "Digitar com o teclado aberto: mapa mais alto".
+
+### Rodada 390 — Versão 0.109.10, APK e exe
+
+- **O que mudou:** a versão 0.109.10 junta as rodadas 381 a 389: ilhas próximas nos contornos, mapas do domínio maiores, mapa de continente que não roda o mundo, página que rola com o dedo sobre o mapa e mais mapa com o teclado aberto.
+- **Arquivos:** os que guardam o número da versão e `docs/`.
+- **Verificação:** todas as etapas do `npm run check` passaram (471 testes). O APK tem a versão 0.109.10 (código 148) e a assinatura certa; o exe abriu e entrou num quiz. O APK não foi instalado num celular.
+- **Publicação:** o site continua na 0.109.8. O APK é uma janela para o site: as melhorias só chegam ao celular quando o site for publicado.
+- **Commit:** "Versão 0.109.10, APK e exe".
