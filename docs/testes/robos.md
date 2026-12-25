@@ -19,7 +19,7 @@ Ficam em `ferramentas/`. Cada um serve a pasta `dist`, abre um Edge invisível i
 | `digitacao.mjs` | letra, resposta e teclado |
 | `resultado.mjs` | cartão do fim em vários idiomas |
 | `gestos.mjs` | arrastar, pinça e gestos seguidos: quadros e pintura (`SEMGPU=1` mostra a pintura; `CSS='…'` testa um estilo) |
-| `placa.mjs` | trabalho da placa de vídeo em cada gesto (quantas tarefas, soma e a maior, em ms); foi o que reproduziu o FPS baixo do celular. Mesma lista de caminhos do `gestos`; aceita `CSS`, e `SO=arrasta,afasta` faz só esses gestos (uns 7 s por mapa) |
+| `placa.mjs` | trabalho da placa de vídeo em cada gesto (quantas tarefas, soma e a maior, em ms); foi o que reproduziu o FPS baixo do celular. Mesma lista de caminhos do `gestos`; aceita `CSS`, e `SO=arrasta,afasta` faz só esses gestos; `rapido` e `vaivem` são puxões curtos e pinça sem parar, como no defeito relatado em 2026-12-25 (uns 7 s por mapa) |
 | `nomes.mjs` | erra de propósito em cada lugar ou cidade e lista os nomes tampados por régua, botões, mini-mapa ou borda; `ZOOM=2` aperta o + antes, `CFG` e `TELA=320x568` valem. "borda … parado" longe da tela é normal: o mapa andou até a resposta |
 | `revelado.mjs` | aproxima o mapa, erra três vezes e mede quanto da resposta revelada aparece; lista as que ficam abaixo de 85%. `ZOOM`, `TELA` e `SEG` (segundos por mapa) valem |
 | `placar.mjs` | placar em idiomas, letras e larguras |

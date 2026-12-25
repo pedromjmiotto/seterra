@@ -163,3 +163,13 @@
 - **Arquivos:** `src/components/GeoMap.tsx`, `src/App.tsx`, `src/game/usuarios.ts`, `src/usuarios/Usuarios.tsx` e `.css`, docs.
 - **Verificação:** todas as etapas do `npm run check` (497 testes); partida de contagem regressiva jogada pelo robô (26,6% entrou na lista). Não testado num celular de verdade.
 - **Commit:** "Contagem regressiva no ranking e estados mais leves ao afastar".
+
+### Rodada 436 — Sem pausa ao soltar os dedos nos estados
+
+- **O que mudou:** depois de aproximar o mapa de estados da Rússia ou do Canadá, o jogo parava um instante ao soltar os dedos. O texto dos contornos detalhados era juntado nessa hora; agora fica pronto antes, nas folgas (`preparar`, no `GeoMap`).
+- **Medição (maior pausa em cinco pinças, celular 6 vezes mais lento, duas vezes):** Rússia 110 e 130 → 54 e 50 ms; Canadá 53 e 56 → nenhuma acima de 50. Noruega e Ásia já não tinham. Abrir: Canadá 192 e 190 → 166 e 168; Rússia, Noruega e Ásia, iguais ou pouco menos.
+- **Gesto rápido, agora no `placa.mjs`:** puxões curtos e pinça sem parar em 11 mapas ainda não medidos assim (estudo, Caribe, estados de quatro países, três jogos extras, domínio). Maior tarefa da placa: 26 ms; trava acima de 40. O Domínio Europa ficou sem medir (acabou o tempo do robô).
+- **Ainda aberto:** abrir os estados da Rússia e do Canadá tem uma trava de cerca de 0,1 s.
+- **Arquivos:** `src/components/GeoMap.tsx`, `ferramentas/placa.mjs`, docs.
+- **Verificação:** todas as etapas do `npm run check` (497 testes) e fotos de Rússia e Canadá aproximados. Não testado num celular de verdade.
+- **Commit:** "Sem pausa ao soltar os dedos nos estados".

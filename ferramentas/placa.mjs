@@ -11,7 +11,10 @@ const SO=process.env.SO?.split(",");for(const [nome,cam] of JSON.parse(process.a
   const s=n=>{const l=E.filter(e=>e.name===n&&e.dur).map(e=>e.dur/1000);return n+' '+l.length+'x '+Math.round(l.reduce((a,b)=>a+b,0))+' max '+Math.round(Math.max(0,...l))};return s('GPUTask').slice(8)}
  const pin=(a,b)=>async()=>{const [X,Y]=[205,430];await T('touchStart',[[X-a,Y]]);await T('touchStart',[[X-a,Y],[X+a,Y]]);for(let i=1;i<=14;i++){const q=a+(b-a)*i/14;await T('touchMove',[[X-q,Y],[X+q,Y]]);await z(14)}await T('touchEnd',[])}
  const arr=async()=>{await T('touchStart',[[205,420]]);for(let i=1;i<=30;i++){await T('touchMove',[[205+150*Math.sin(i/30*6.28),420+130*Math.sin(i/30*12.56)]]);await z(14)}await T('touchEnd',[])}
- const o=[];for(const [n,f] of [['pinça',pin(20,85)],['pinça2',pin(20,80)],['arrasta',arr],['afasta',pin(85,20)]])if(!SO||SO.includes(n))o.push(n+' '+await med(f))
+ // O gesto de quem mexe rápido: puxões curtos e pinça abrindo e fechando sem parar.
+ const rap=async()=>{for(let k=0;k<4;k++){const d=k%2?-1:1;await T('touchStart',[[205-120*d,420-90*d]]);for(let i=1;i<=6;i++){await T('touchMove',[[205-120*d+40*d*i,420-90*d+30*d*i]]);await z(8)}await T('touchEnd',[]);await z(60)}}
+ const vai=async()=>{for(let k=0;k<3;k++){await pin(20,90)();await z(30);await pin(90,20)();await z(30)}}
+ const o=[];for(const [n,f] of [['pinça',pin(20,85)],['pinça2',pin(20,80)],['arrasta',arr],['afasta',pin(85,20)],['rapido',rap],['vaivem',vai]])if(!SO||SO.includes(n))o.push(n+' '+await med(f))
  console.log(nome.padEnd(10),o.join(' | '))
 }catch(e){console.log(nome,String(e).slice(0,150))}}
 await fim()

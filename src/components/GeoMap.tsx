@@ -307,6 +307,9 @@ function mapaPronto(...chave: Parameters<typeof calcularMapa>) {
   return mapa
 }
 
+// O texto do contorno nasce em milhares de pedaços, e o navegador só os junta ao usar: ler uma letra junta já, fora do gesto.
+const preparar = (d?: string) => void d?.charCodeAt(0)
+
 const abreLeve = (features: Item[], enquadramento: Enquadramento) => enquadramento === 'mundo' || features.some((f) => f.leve)
 
 // Calcula o mapa na folga, enquanto a pessoa escolhe o modo: o quiz abre com ele pronto. Devolve como cancelar.
@@ -321,12 +324,12 @@ export function adiantarMapa({ features, enquadramento, centro, faixaLat, pontos
       return
     }
     const { regioes, contextoPath } = mapaPronto(features, enquadramento, centro, faixaLat, pontos, contorno, contexto, document.documentElement.dataset.lupa === 'sim')
-    const fila = [...contextoPath.lista, ...regioes]
+    const fila = [...contextoPath.grupos, ...contextoPath.lista, ...regioes]
     const leve = abreLeve(features, enquadramento)
     id = window.requestIdleCallback(function contornos(prazo) {
       do {
         const r = fila.pop()
-        void (leve ? r?.dLeve : r?.d)
+        preparar(leve ? r?.dLeve : r?.d)
       } while (fila.length && prazo.timeRemaining() > 5)
       if (fila.length) id = window.requestIdleCallback(contornos)
       else {
@@ -928,12 +931,12 @@ const travarVertical = useRef(false)
   // Contornos detalhados calculados um a um com a tela parada: todos de uma vez, ao aproximar, travavam a Noruega por meio segundo.
   useEffect(() => {
     if (!temLeve || !window.requestIdleCallback) return
-    const fila = [...contextoPath.lista, ...regioes]
+    const fila = [...contextoPath.grupos, ...contextoPath.lista, ...regioes]
     detalhadosRef.current = false
     let id = window.requestIdleCallback(function adiantar(prazo) {
       // Durante um gesto o prazo nunca passa de um quadro (16 ms): mais que isso, a tela está parada.
       // Já aproximado, o detalhe faz falta: anda mesmo com uma animação na tela, que nunca deixa 20 ms livres.
-      while (fila.length && prazo.timeRemaining() > (leveRef.current ? 20 : 5)) void fila.pop()?.d
+      while (fila.length && prazo.timeRemaining() > (leveRef.current ? 20 : 5)) preparar(fila.pop()?.d)
       if (fila.length) id = window.requestIdleCallback(adiantar)
       else {
         detalhadosRef.current = true
