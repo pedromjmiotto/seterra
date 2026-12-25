@@ -465,6 +465,18 @@ const travarVertical = useRef(false)
     let emGesto = false
     let ctmParado: DOMMatrix | null = null
     const no = svgRef.current
+    // Mapa dentro de uma página (domínio, estudo), no tamanho em que abriu: o dedo para cima ou para baixo rola a página.
+    const naPagina = !no.closest('.jogo-tela')
+    const rolaPagina = () => naPagina && zoomTransform(no).k <= inicialRef.current.k * 1.001
+    let dedo: { x: number; y: number; vertical?: boolean } | null = null
+    const rolar = (e: TouchEvent) => {
+      const [{ clientX: x, clientY: y }] = e.touches
+      if (e.type === 'touchstart') dedo = e.touches.length === 1 && rolaPagina() ? { x, y } : null
+      // O d3 cancela o rolar da página em todo movimento: o vertical não chega a ele.
+      else if (dedo && (dedo.vertical ??= Math.abs(y - dedo.y) > Math.abs(x - dedo.x))) e.stopImmediatePropagation()
+    }
+    no.addEventListener('touchstart', rolar, { capture: true, passive: true })
+    no.addEventListener('touchmove', rolar, { capture: true, passive: true })
     const ctmOriginal = no.getScreenCTM.bind(no)
     // O d3 mede o toque pelo CTM do svg: enquanto ele está ampliado, vale o de antes da ampliação.
     no.getScreenCTM = () => ctmParado ?? ctmOriginal()
@@ -503,6 +515,7 @@ const travarVertical = useRef(false)
         ctmParado = null
       }
       desenhado = { k: t.k, x: t.x, y: t.y }
+      if (naPagina) no.style.touchAction = rolaPagina() ? 'pan-y' : ''
       const k = t.k
       // Histerese: entra no contorno leve abaixo de 3x e volta ao detalhado acima de 3,5x, sem piscar na fronteira.
       // Em tela estreita o desenho aparece menor: o detalhe só faz diferença com mais zoom (a Europa abria com 430 mil pontos no celular).
@@ -650,6 +663,8 @@ const travarVertical = useRef(false)
         window.clearTimeout(segurar)
       }
     })
+    // A página começou a rolar: segurar o dedo não aproxima mais.
+    svg.on('pointercancel.gesto', () => window.clearTimeout(segurar))
     svg.on('pointerup.gesto', (e: PointerEvent) => {
       window.clearTimeout(segurar)
       if (movido || arrastou.current) return
@@ -688,6 +703,8 @@ const travarVertical = useRef(false)
       clearTimeout(rotulosTimer)
       svg.on('.zoom', null)
       svg.on('.gesto', null)
+      no.removeEventListener('touchstart', rolar, true)
+      no.removeEventListener('touchmove', rolar, true)
       no.getScreenCTM = ctmOriginal
       window.clearTimeout(segurar)
     }

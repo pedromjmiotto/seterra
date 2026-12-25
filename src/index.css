@@ -144,6 +144,11 @@
   }
 }
 
+/* Puxar a tela para baixo recarregava o app no Chrome e perdia o quiz. */
+html {
+  overscroll-behavior-y: contain;
+}
+
 body {
   margin: 0;
   font-family: var(--fonte);

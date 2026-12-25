@@ -60,3 +60,13 @@
 - **Arquivos:** `src/components/GeoMap.tsx`, `mapaGeometria.ts`, `mapaGeometria.test.ts` e `rotulos.ts` (todos em `src/components/`), `docs/usuario/decisoes.md`, `docs/mapas/regras.md`.
 - **Verificação:** todas as etapas do `npm run check` passaram (471 testes). No domínio (360 × 740), América, Ásia e Oceania ficam paradas, a África anda um pouco e a Europa vai até a Rússia. Em cinco quizzes, no celular e no computador, todo país continua ao alcance; os mais largos que a tela ou com território distante (Rússia, França, Holanda, Estados Unidos) não cabem inteiros. As 18 regiões do estudo fora da América foram vistas em 320 de largura. O robô de mar falso parou no limite de tempo antes da Europa no computador. Não testado num celular de verdade.
 - **Commit:** "Mapa de continente não roda até os outros continentes".
+
+### Rodada 388 — O dedo sobre o mapa rola a página
+
+- **O que mudou:** no Modo domínio e no estudo, deslizar o dedo para cima ou para baixo sobre o mapa não fazia nada, e ele ocupa cerca de 60% da tela do celular. Agora a página rola até a lista. Com o mapa aproximado, o dedo volta a mover o mapa. Para os lados, pinça, segurar e toque continuam como antes.
+- **Também:** puxar a tela para baixo no topo não recarrega mais o app (`overscroll-behavior-y`, em `index.css`).
+- **Arquivos:** `src/components/GeoMap.tsx`, `src/index.css`.
+- **Verificação:** todas as etapas do `npm run check` passaram (471 testes). Com o dedo simulado em 360 × 640, a página passou de 0 para 185 a 382 pixels na África, na América e na Europa Ocidental. Pinça, arraste lateral, segurar, toque num país e quiz de membros testados. O "puxar para recarregar" não dá para simular, e nada foi testado num celular de verdade.
+- **Pendência da 387:** mar falso na Europa no computador conferido, nenhum.
+- **Pausa ao abrir:** com 1,5 s na lista e o celular 6 vezes mais lento, Ásia 371 e Oceania 256 milésimos de segundo. Não mexi: diminui quando a pessoa demora mais para escolher.
+- **Commit:** "O dedo sobre o mapa rola a página".
