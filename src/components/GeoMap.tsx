@@ -405,7 +405,8 @@ function GeoMapBase({ features: itens, enquadramento, centro, faixaLat, pontos =
       vivo = false
     }
   }, [mostrarRios])
-  const riosPath = useMemo(() => (riosDados ? riosDados.map((r) => desenho('')({ type: 'Feature', geometry: r.geometry, properties: {} }) ?? '').join('') : ''), [riosDados, desenho])
+  // Um desenho por rio: todos num só, o mundo inteiro era repintado a cada movimento.
+  const rios = useMemo(() => riosDados?.map((r, n) => <path key={`rio-${n}`} d={desenho('')({ type: 'Feature', geometry: r.geometry, properties: {} }) ?? ''} className="rio" />), [riosDados, desenho])
   // Só nos mapas de estados (ids FIPS ou com traço): nos de países o mar e os vizinhos já separam.
   const tons = useMemo(() => (enquadramento === 'eua' || features.every((f) => String(f.id).includes('-')) ? tonsVizinhos(features) : {}), [features, enquadramento])
   const recorte = useId()
@@ -1162,7 +1163,7 @@ const travarVertical = useRef(false)
             </g>
           ))}
           <g className="com-medidas">
-          {riosPath && <path d={riosPath} className="rio" />}
+          {rios}
           {/* O alvo que pisca é desenhado por último, por cima dos vizinhos. */}
           {pontosXY
             .map((p, n) => [p, n] as const)

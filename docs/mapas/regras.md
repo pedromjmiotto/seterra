@@ -8,7 +8,7 @@
 4. **Vizinhos em verde escuro**, passados como `contexto`.
 5. **Nome e seta da resposta** aparecem na cópia do mundo que está na tela.
 6. **O lugar pedido vale** se estiver a até 4 pixels do dedo; ilhotas aceitam 16. Toque num amontoado aproxima, em vez de contar erro.
-7. **Vizinhos juntos por quadrado do mapa** (`juntarPorArea`). Num desenho só, o mundo inteiro é repintado a cada movimento (era 95% da pintura e travava o celular); um por país, o quiz demora a abrir. Medidas `--px`, `--k` e `--lupa` só nos grupos `.com-medidas`, nunca no mapa inteiro.
+7. **Vizinhos juntos por quadrado do mapa** (`juntarPorArea`). Num desenho só, o mundo inteiro é repintado a cada movimento (era 95% da pintura e travava o celular); um por país, o quiz demora a abrir. Vale para qualquer desenho grande: os rios tinham o mesmo defeito. Confira com `ferramentas/placa.mjs`: tarefa acima de 40 ms é travada certa no celular. Medidas `--px`, `--k` e `--lupa` só nos grupos `.com-medidas`, nunca no mapa inteiro.
 8. Quem conserta um mapa confere os outros: o mesmo código desenha todos.
 
 ## Aceitos ou ainda abertos
