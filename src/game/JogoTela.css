@@ -397,6 +397,13 @@
   white-space: normal;
 }
 
+/* Teclado aberto no celular: sobra pouco mapa, e os botões cobriam países inteiros. A pinça aproxima; ao fechar o teclado, eles voltam. */
+@media (max-width: 600px) and (max-height: 520px) and (pointer: coarse) {
+  .jogo-tela > .digitar:not(:has(.digitar-faltantes)) .geomap-zoom {
+    display: none;
+  }
+}
+
 /* Teclado do celular aberto: a lista de citados sai, para sobrar mapa. */
 @media (max-height: 520px) {
   .jogo-tela > .digitar:not(:has(.digitar-botoes)) .digitar-painel details {

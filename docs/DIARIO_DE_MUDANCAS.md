@@ -3399,3 +3399,13 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/game/JogoTela.css`.
 - **Verificação:** todas as etapas do `npm run check` passaram (463 testes). Nada foi testado num celular de verdade.
 - **Commit:** "Mapa do modo Digitar não entra sob a caixa".
+
+### Rodada 374 — Com o teclado aberto, os botões de zoom não cobrem mais o mapa
+
+- **O que mudou:** no modo Digitar, com o teclado do celular aberto, os botões de zoom saem da tela. Quando o teclado fecha, eles voltam. Com ele aberto, a pinça continua aproximando o mapa.
+- **Por quê:** com o teclado sobra pouco mapa, e os botões cobriam lugares inteiros: Flórida, Luisiana e parte de Geórgia, Alabama e Mississippi em 360 × 440, e quase toda a América do Sul, no mapa-múndi, em 360 × 340.
+- **Onde vale:** só em tela de toque com até 600 pixels de largura e 520 de altura. No computador os botões continuam.
+- **Medida:** em Suécia, Grécia, Portugal, Estados Unidos, Europa, Mundo e Caribe, nos dois tamanhos, nenhum lugar abre com mais de 25% coberto, e os botões voltam ao fechar o teclado.
+- **Arquivos:** `src/game/JogoTela.css`.
+- **Verificação:** todas as etapas do `npm run check` passaram (463 testes). O teclado foi imitado encolhendo a tela; a pinça não foi testada de novo nesta rodada, e nada foi testado num celular de verdade.
+- **Commit:** "Botões de zoom saem com o teclado aberto".
