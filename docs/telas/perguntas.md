@@ -9,5 +9,6 @@
 - Quizzes de membros e fronteiras (`.membros-mapa`): no celular em pé, os botões de zoom ficam embaixo do mapa, nunca por cima.
 - "Nomear no mapa" (`projecaoDoPais`): nação de ilhas da Oceania abre até mostrar uma terra grande; um teste confere.
 - Quiz "Contorno do país" (`Contorno.tsx`, só pela Busca): guarda as ilhas próximas; território distante fica fora.
+- **Enquadramento do mapinha (rodada 407):** todo lugar precisa mostrar costa ou fronteira (`referencia.test.ts`). Os do meio de um país enorme abrem mais longe (`SEM_REFERENCIA`); Maurício e Islândia também (`LONGE`). País minúsculo tem contorno vermelho, porque o branco escondia as ilhotas.
 - **Mapa da pergunta (rodada 405):** o da próxima é preparado em fatias, um país por vez, enquanto a pessoa lê (`prepararMapa` em `Extras.tsx`). De uma vez só, travava até 0,28 s. O primeiro mapa do quiz (rodada 406) sai em fatias de 12 ms; o da próxima usa o tempo livre do navegador, porque fatia curta demorava e pesava em "Próxima".
 - **Lista de erros (rodada 404):** nome comprido quebra ao lado do mapinha, que é menor em tela de até 340 px.

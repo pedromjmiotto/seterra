@@ -60,3 +60,14 @@
 - **Arquivos:** `src/extras/Extras.tsx`, `ferramentas/jogos.mjs`.
 - **Verificação:** todas as etapas do `npm run check` passaram (481 testes). Em Rios, Ilhas do Pacífico e Nomear no mapa, nenhuma pergunta ficou sem mapa, mesmo tocando rápido, nem ao jogar de novo. Não testado num celular de verdade. Fora do site.
 - **Commit:** "Quizzes com mapinha abrem sem travada".
+
+### Rodada 407 — Mapinhas mostram onde o lugar fica
+
+- **O que mudou:**
+  - 19 lugares no meio de um país enorme apareciam num quadrado verde quase liso, sem costa nem fronteira: não dava para saber onde ficavam. Agora abrem mais longe. São os lagos Yellowstone, Grande Salgado, Tahoe, Powell, Eyre, Torrens, Reindeer, Manitoba, Winnipegosis, Chingai, Poyang e Bosten; Black Hills, Montanhas Azuis, Deserto de Gibson, Golfo de Mannar e os rios São Francisco, Tunguska Inferior e Vilyuy.
+  - "Nomear no mapa": Maurício mostra Madagascar, e a Islândia, a Groenlândia, a Escócia e a Noruega.
+  - Maldivas, Seicheles e outros países de ilhotas pareciam um círculo vazio, porque o contorno branco as cobria. Agora as ilhas aparecem em vermelho.
+- **Como foi achado:** medido o mapinha de todos os rios, lagos, serras, mares, ilhas e países (926). Nenhum lugar sai cortado, fora os oceanos.
+- **Arquivos:** `src/extras/Extras.tsx`, `src/extras/referencia.test.ts` (novo).
+- **Verificação:** todas as etapas do `npm run check` passaram (482 testes). Fotos de antes e depois. Lagos, rios e cordilheiras continuam sem travar. Não testado num celular de verdade. Fora do site.
+- **Commit:** "Mapinhas mostram onde o lugar fica".

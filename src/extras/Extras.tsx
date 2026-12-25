@@ -528,6 +528,10 @@ const ILHAS = [...ILHAS_CARIBE, ...ILHAS_PACIFICO].map((x) => ({ type: 'Feature'
 // Altura de um lago em graus: no mapa muito aberto, um de 2 graus tem uns 5 pixels.
 const altura = (x: Item) => caixaEmGraus(x)[1][1] - caixaEmGraus(x)[0][1]
 
+// No meio de um país enorme, o mapa de perto era um quadrado verde liso, sem costa nem fronteira para se localizar (Yellowstone, Eyre): estes abrem mais longe.
+// Um teste (referencia.test.ts) diz quando falta alguém aqui.
+const SEM_REFERENCIA = new Set(['lago-10', 'lago-13', 'lago-14', 'lago-19', 'lago-36', 'lago-84', 'lago-85', 'lago-110', 'lago-117', 'lago-121', 'lago-123', 'lago-134', 'cord-24', 'cord-76', 'd-14', 'gol-31', 'Q142148', 'Q26428', 'Q26433'])
+
 // Projeção do mapa de um lugar, num quadro de 300 x 220.
 export function projecaoDoLugar(lugar: Item) {
   const [lon, lat] = geoCentroid(lugar)
@@ -538,7 +542,7 @@ export function projecaoDoLugar(lugar: Item) {
   // Lugar pequeno não pode ampliar até sumir a referência dos países: de 600 a 1000, até ele ter uns 40 de largura (um quarto do que encheria o quadro).
   // No Pacífico, com 600 só se via mar: 140 abre até aparecer a Oceania, a Ásia ou a América.
   // As ilhas gregas são próximas umas das outras: 1800 mostra o contorno e ainda deixa ver a Grécia ou a Turquia.
-  const maximo = String(lugar.id).startsWith('pac-') ? 140 : String(lugar.id).startsWith('grecia-') ? 1800 : Math.min(1000, Math.max(600, projecao.scale() / 4))
+  const maximo = String(lugar.id).startsWith('pac-') ? 140 : String(lugar.id).startsWith('grecia-') ? 1800 : SEM_REFERENCIA.has(String(lugar.id)) ? 450 : Math.min(1000, Math.max(600, projecao.scale() / 4))
   // Com menos de 125 (Andes), o mundo não chegava aos cantos do quadro mais largo. Oceano precisa aparecer inteiro: 95 ainda cobre o quadro normal.
   projecao.scale(Math.max(String(lugar.id).startsWith('o-') ? 95 : 125, Math.min(projecao.scale(), maximo))).translate([150, 110])
   // Ilha do sul (Chatham, Páscoa): o quadro desce só até o polo, senão sobrava mar que não existe.
@@ -550,6 +554,9 @@ export function projecaoDoLugar(lugar: Item) {
   return projecao
 }
 
+// Ilhas sozinhas no mar: mais aberto, Maurício mostra Madagascar e a África, e a Islândia, a Groenlândia e a Europa.
+const LONGE: Record<string, number> = { MU: 450, IS: 280 }
+
 // Projeção do mapa em volta de um país (sem os territórios distantes), num quadro de 300 x 220.
 export function projecaoDoPais(f: Item) {
   const [lon, lat] = geoCentroid(f)
@@ -558,7 +565,7 @@ export function projecaoDoPais(f: Item) {
   const ilhas = POR_CODIGO.get(String(f.id))?.continente === 'Oceania' && geoArea(maiorParte(f)) < 0.001
   // Microestado não pode ser ampliado sem limite, senão some a vizinhança.
   // País enorme (Rússia, Canadá): com menos de 70, a volta ao mundo não enchia o quadro mais largo e sobrava mar falso dos lados.
-  return projecao.scale(Math.max(70, Math.min(projecao.scale(), ilhas ? 180 : 900))).translate([150, 110]).center([0, lat])
+  return projecao.scale(Math.max(70, Math.min(projecao.scale(), ilhas ? 180 : LONGE[f.id] ?? 900))).translate([150, 110]).center([0, lat])
 }
 
 // O desenho para pouco além do quadro de 300 x 220: o Canadá inteiro para mostrar um lago deixava cada pergunta lenta.
@@ -630,7 +637,8 @@ function* mapaDoMarcado(alvo: string, formas: Map<string, Item>): EmFatias {
   return (
     <svg viewBox="0 0 300 220" style={ESTILO_MAPA} aria-hidden="true">
       <path d={vizinhos} fill="var(--mapa-contexto)" stroke="#fff" strokeWidth="0.5" />
-      <path d={caminho(formas.get(alvo)!) ?? ''} fill="var(--mapa-piscar)" stroke="#fff" strokeWidth="0.5" />
+      {/* Ilhota menor que um pixel (Maldivas): o contorno branco a cobria e o círculo parecia vazio. */}
+      <path d={caminho(formas.get(alvo)!) ?? ''} fill="var(--mapa-piscar)" stroke={minusculo ? 'var(--mapa-piscar)' : '#fff'} strokeWidth={minusculo ? 1 : 0.5} />
       {minusculo && (
         <circle cx={(x0 + x1) / 2} cy={(y0 + y1) / 2} style={{ r: `calc(${Math.max(12, Math.hypot(x1 - x0, y1 - y0) / 2 + 4)}px * var(--marcador, 1))` }} fill="none" stroke="var(--mapa-piscar)" strokeWidth="2" strokeDasharray="2 4" strokeLinecap="round" />
       )}
