@@ -40,3 +40,13 @@
 - **Arquivos:** `src/perguntas/Perguntas.css`, `ferramentas/sobras.mjs`.
 - **Verificação:** todas as etapas do `npm run check` passaram (480 testes). Alemão com letra grande em 320 e 360 px, com fotos; passeios em holandês e português depois do conserto. Uma palavra muito longa ("nordamerikanischen") ainda parte em duas linhas em 320 px. Não testado num celular de verdade. Fora do site.
 - **Commit:** "Lista de erros cabe na tela com nomes compridos".
+
+### Rodada 405 — "Próxima" sem travada nos quizzes com mapinha
+
+- **O que mudou:** nos quizzes de rios, lagos, mares, golfos e outros com mapinha, o mapa da pergunta seguinte era preparado de uma vez enquanto a pessoa lia, e segurava a tela. Agora é feito em fatias, um país por vez, e o toque passa entre elas. Se a pessoa for mais rápida, o app só termina o que falta.
+- **Maior pausa ao tocar em "Próxima"** (celular simulado, 6 vezes mais lento): penínsulas 0,23 → 0,04 s; oceanos 0,19 → 0,05 s; golfos 0,15 → 0,06 s; rios 0,14 → 0,04 s; cordilheiras 0,09 → 0,07 s.
+- **Robô `passeio.mjs`:** agora também responde perguntas e mede cada resposta.
+- **Medido antes de mudar:** 46 dos 70 jogos de "Mais quizzes". Ainda pesa o primeiro mapa de cada quiz, até 0,17 s (em `fazer.md`).
+- **Arquivos:** `src/extras/Extras.tsx`, `src/extras/mapaEmFatias.test.ts` (novo), `ferramentas/passeio.mjs`.
+- **Verificação:** todas as etapas do `npm run check` passaram (481 testes). 130 mapas de 13 quizzes comparados com os de antes: idênticos. Não testado num celular de verdade. Fora do site.
+- **Commit:** "Quizzes com mapinha: Próxima sem travada".

@@ -565,8 +565,19 @@ export function projecaoDoPais(f: Item) {
 // A folga cobre o quadro mais largo do celular baixo, que mostra um pouco dos lados.
 const CORTE: [[number, number], [number, number]] = [[-60, -60], [360, 280]]
 
+// Mapa feito em fatias, um país por vez: entre uma e outra o celular pode atender um toque.
+type EmFatias = Generator<void, ReactElement>
+function* juntar<T>(itens: Iterable<T>, desenhar: (x: T) => string | null | false): Generator<void, string> {
+  let d = ''
+  for (const x of itens) {
+    d += desenhar(x) || ''
+    yield
+  }
+  return d
+}
+
 // Mapa com o mundo ao fundo e a montanha, o deserto ou o mar em destaque.
-function mapaDoLugar(lugar: Item, formas: Map<string, Item>) {
+function* mapaDoLugar(lugar: Item, formas: Map<string, Item>): EmFatias {
   const projecao = projecaoDoLugar(lugar)
   const perto = pertoDoQuadro(projecao, 300, 220)
   const caminho = geoPath(projecao)
@@ -574,12 +585,16 @@ function mapaDoLugar(lugar: Item, formas: Map<string, Item>) {
   const leves = projecao.scale() < 200 ? geometriasLeves() : undefined
   const [[x0, y0], [x1, y1]] = caminho.bounds(lugar)
   projecao.clipExtent(CORTE)
+  yield
+  const ilhas = yield* juntar(ILHAS, (x) => perto(x) && caminho(x))
+  const paises = yield* juntar(formas, ([id, x]) => perto(x) && caminho(leves?.get(id) ?? x))
+  const lagos = yield* juntar(LAGOS, (x) => perto(x) && (!leves || altura(x) > 2) && caminho(x))
   return (
     <svg className={projecao.scale() < 125 ? 'mapa-oceano' : undefined} viewBox="0 0 300 220" style={ESTILO_MAPA} aria-hidden="true">
-      <path d={ILHAS.filter(perto).map((x) => caminho(x) ?? '').join('')} fill="var(--mapa-contexto)" />
+      <path d={ilhas} fill="var(--mapa-contexto)" />
       {/* Um desenho só para todos os países: com um por país, o celular montava até 239 peças a cada pergunta. */}
-      <path d={[...formas].filter(([, x]) => perto(x)).map(([id, x]) => caminho(leves?.get(id) ?? x) ?? '').join('')} fill="var(--mapa-contexto)" stroke="#fff" strokeWidth="0.5" />
-      <path d={LAGOS.filter((x) => perto(x) && (!leves || altura(x) > 2)).map((x) => caminho(x) ?? '').join('')} fill="var(--mar)" />
+      <path d={paises} fill="var(--mapa-contexto)" stroke="#fff" strokeWidth="0.5" />
+      <path d={lagos} fill="var(--mar)" />
       {/* Lugar minúsculo (Santorini, na Grécia) não se vê sozinho: ganha um círculo em volta. */}
       {Math.max(x1 - x0, y1 - y0) < 8 && <circle cx={(x0 + x1) / 2} cy={(y0 + y1) / 2} r="9" fill="none" stroke="var(--mapa-piscar)" strokeWidth="2" />}
       {/* Rio é linha: sem preenchimento e mais grosso. Oceano e mar (id "o-…") vão sem contorno, que riscava as emendas dos 180° e do equador. */}
@@ -596,7 +611,7 @@ function semIlhotas(f: Item): Item {
 }
 
 // Mapa em volta do país marcado: os demais ficam ao fundo.
-function mapaDoMarcado(alvo: string, formas: Map<string, Item>) {
+function* mapaDoMarcado(alvo: string, formas: Map<string, Item>): EmFatias {
   // Território distante não conta: com a Guiana Francesa e o Caribe holandês, a França e a Holanda saíam minúsculas.
   // A Nova Zelândia são duas ilhas grandes: as ilhotas dela perto do polo e do equador a deixavam com 12 pixels.
   const f = alvo === 'NZ' ? semIlhotas(formas.get(alvo)!) : partePrincipal(formas.get(alvo)!)
@@ -610,9 +625,11 @@ function mapaDoMarcado(alvo: string, formas: Map<string, Item>) {
   // Mapa aberto: o contorno detalhado dos vizinhos não se vê e atrasava a pergunta.
   const leves = projecao.scale() < 200 ? geometriasLeves() : undefined
   projecao.clipExtent(CORTE)
+  yield
+  const vizinhos = yield* juntar(formas, ([id, x]) => id !== alvo && perto(x) && caminho(leves?.get(id) ?? x))
   return (
     <svg viewBox="0 0 300 220" style={ESTILO_MAPA} aria-hidden="true">
-      <path d={[...formas].filter(([id, x]) => id !== alvo && perto(x)).map(([id, x]) => caminho(leves?.get(id) ?? x) ?? '').join('')} fill="var(--mapa-contexto)" stroke="#fff" strokeWidth="0.5" />
+      <path d={vizinhos} fill="var(--mapa-contexto)" stroke="#fff" strokeWidth="0.5" />
       <path d={caminho(formas.get(alvo)!) ?? ''} fill="var(--mapa-piscar)" stroke="#fff" strokeWidth="0.5" />
       {minusculo && (
         <circle cx={(x0 + x1) / 2} cy={(y0 + y1) / 2} style={{ r: `calc(${Math.max(12, Math.hypot(x1 - x0, y1 - y0) / 2 + 4)}px * var(--marcador, 1))` }} fill="none" stroke="var(--mapa-piscar)" strokeWidth="2" strokeDasharray="2 4" strokeLinecap="round" />
@@ -623,10 +640,24 @@ function mapaDoMarcado(alvo: string, formas: Map<string, Item>) {
 
 // Mapa de cada pergunta, desenhado uma vez só: tocar na resposta não o refaz, e o da próxima pergunta já fica pronto.
 const mapasProntos = new WeakMap<Pergunta, ReactElement>()
-function mapaDaPergunta(p: Pergunta, formas: Map<string, Item>) {
-  const mapa = mapasProntos.get(p) ?? (p.marcado ? mapaDoMarcado(p.marcado, formas) : p.lugar && mapaDoLugar(p.lugar, formas))
-  if (mapa) mapasProntos.set(p, mapa)
-  return mapa
+const emPreparo = new WeakMap<Pergunta, EmFatias>()
+// Adianta o mapa enquanto houver tempo; diz se ele ficou pronto.
+export function prepararMapa(p: Pergunta, formas: Map<string, Item>, temTempo: () => boolean): boolean {
+  if (mapasProntos.has(p) || !(p.marcado || p.lugar)) return true
+  const fatias = emPreparo.get(p) ?? (p.marcado ? mapaDoMarcado(p.marcado, formas) : mapaDoLugar(p.lugar!, formas))
+  emPreparo.set(p, fatias)
+  do {
+    const { done, value } = fatias.next()
+    if (done) {
+      mapasProntos.set(p, value)
+      return true
+    }
+  } while (temTempo())
+  return false
+}
+export function mapaDaPergunta(p: Pergunta, formas: Map<string, Item>) {
+  prepararMapa(p, formas, () => true)
+  return mapasProntos.get(p)
 }
 
 function Escolhas({ tipo, formas }: { tipo: TipoEscolha; formas: Map<string, Item> }) {
@@ -641,7 +672,10 @@ function Escolhas({ tipo, formas }: { tipo: TipoEscolha; formas: Map<string, Ite
   const seguinte = rodada[i + 1]
   useEffect(() => {
     if (!seguinte || !window.requestIdleCallback) return
-    const id = window.requestIdleCallback(() => mapaDaPergunta(seguinte, formas))
+    const adiantar = (folga: IdleDeadline) => {
+      if (!prepararMapa(seguinte, formas, () => folga.timeRemaining() > 0)) id = window.requestIdleCallback(adiantar)
+    }
+    let id = window.requestIdleCallback(adiantar)
     return () => window.cancelIdleCallback(id)
   }, [seguinte, formas])
 
