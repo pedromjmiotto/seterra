@@ -14,3 +14,4 @@
 - 32 idiomas e escrita da direita para a esquerda.
 - Capitais de Madagascar, mais perguntas em Estreitos, bandeiras das províncias da China (item 205).
 - Caixa de sugestões: lembrar o usuário.
+- No fim do quiz, o nome do último país respondido pode ficar cortado na borda da tela (Iêmen, na Ásia, em 360 px; visto na rodada 391).

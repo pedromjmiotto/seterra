@@ -2,7 +2,7 @@
 
 1. **Sem mar falso.** Nada além dos polos, em celular, tablet e computador, ao abrir, afastando e arrastando. É o defeito que mais voltou: confira toda vez que mexer em zoom, altura ou enquadramento (`ferramentas/mar-falso.mjs`).
 2. **Países do quiz inteiros ao abrir**, fora de baixo da barra, da pergunta, dos botões de zoom, do mini-mapa e da caixa de escrever (`enquadramento.mjs`, `cobertura.mjs`).
-3. **Zoom inicial é o mínimo.**
+3. **Zoom inicial é o mínimo.** No fim do quiz de continente, o mapa se aproxima dos países (`noFim`, no `GeoMap`); afastar volta aos polos.
    Nos continentes, o mapa só anda para os lados até o país do quiz que ficou fora da tela (`alcanceLateral`).
    Mapa dentro de página (domínio, estudo): no tamanho inicial, o dedo na vertical rola a página (`rolaPagina`, no `GeoMap`).
 4. **Vizinhos em verde escuro**, passados como `contexto`.

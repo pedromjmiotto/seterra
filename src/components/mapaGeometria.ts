@@ -495,4 +495,10 @@ export function ilhasMinusculas(partes: Caixa[], escala: number): boolean {
   return lados.length > 0 && lados[lados.length >> 1] < TAMANHO_ILHOTA * escala && lados[lados.length - 1] < 2.5 * TAMANHO_ILHOTA * escala
 }
 
-
+// Zoom que põe a caixa (no desenho) inteira e no meio da faixa livre da tela (alto e baixo, em pixels), sem passar do zoom mínimo.
+export function caberNaFaixa([[x0, y0], [x1, y1]]: Caixa, [vbW, vbH]: [number, number], [w, h]: [number, number], [topo, base]: [number, number], minimo: number) {
+  const escala = Math.min(w / vbW, h / vbH)
+  const k = Math.max(minimo, (Math.min(w / (x1 - x0), (base - topo) / (y1 - y0)) * 0.94) / escala)
+  const meio = vbH / 2 + ((topo + base) / 2 - h / 2) / escala
+  return { x: vbW / 2 - ((x0 + x1) / 2) * k, y: meio - ((y0 + y1) / 2) * k, k }
+}

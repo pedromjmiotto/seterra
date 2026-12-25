@@ -20,7 +20,7 @@ import es from '../data/estadosAmerica/ES.json'
 import ki from '../data/estadosAmerica/KI.json'
 import pt from '../data/estadosAmerica/PT.json'
 import sc from '../data/estadosAmerica/SC.json'
-import { ajustarVolta, alcanceLateral, alvoPerto, alvosSob, caixaComPontos, caixaEmGraus, cobrirPolos, enquadrarMapa, prenderNoQuiz, larguraDoQuiz, meioDoQuiz, prenderNosPolos, quemFoiTocado, subirDosBotoes, vizinhaColada, unirCaixas } from './mapaGeometria'
+import { caberNaFaixa, ajustarVolta, alcanceLateral, alvoPerto, alvosSob, caixaComPontos, caixaEmGraus, cobrirPolos, enquadrarMapa, prenderNoQuiz, larguraDoQuiz, meioDoQuiz, prenderNosPolos, quemFoiTocado, subirDosBotoes, vizinhaColada, unirCaixas } from './mapaGeometria'
 
 let paises: Item[]
 let estados: Item[]
@@ -316,4 +316,22 @@ it('quiz de cidades: o mapa abre com todas as cidades na tela, mesmo em ilhas di
   expect(comCidade.projecao([unalaska.lon, unalaska.lat])![0]).toBeGreaterThan(0)
   // Cidades já dentro da caixa: nada muda.
   expect(caixaComPontos([[0, 0], [10, 10]], [[[0, 0], [10, 10]], [[50, 0], [51, 1]]], [[5, 5]])).toEqual([[0, 0], [10, 10]])
+})
+
+it('no fim do quiz, a caixa cabe inteira e no meio da faixa livre, sem afastar além do mínimo', () => {
+  const tela: [number, number] = [360, 740]
+  const vb: [number, number] = [980, 640]
+  const escala = Math.min(tela[0] / vb[0], tela[1] / vb[1])
+  const naTela = (v: number, i: 0 | 1) => (v - vb[i] / 2) * escala + tela[i] / 2
+  const { x, y, k } = caberNaFaixa([[400, 100], [600, 500]], vb, tela, [90, 360], 1)
+  const [oeste, leste] = [400, 600].map((v) => naTela(v * k + x, 0))
+  const [norte, sul] = [100, 500].map((v) => naTela(v * k + y, 1))
+  expect(oeste).toBeGreaterThan(0)
+  expect(leste).toBeLessThan(360)
+  expect(norte).toBeGreaterThan(90)
+  expect(sul).toBeLessThan(360)
+  expect((oeste + leste) / 2).toBeCloseTo(180)
+  expect((norte + sul) / 2).toBeCloseTo(225)
+  expect(sul - norte).toBeCloseTo(270 * 0.94)
+  expect(caberNaFaixa([[400, 100], [600, 500]], vb, tela, [90, 360], 5).k).toBe(5)
 })

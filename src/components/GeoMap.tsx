@@ -4,7 +4,7 @@ import { pointer, select } from 'd3-selection'
 import { zoom, zoomIdentity, zoomTransform, type ZoomBehavior } from 'd3-zoom'
 import type { Item } from '../data/geo'
 import { LOCALE_NUMEROS, TEXTOS } from '../textos'
-import { ajustarVolta, alcanceLateral, alvoPerto, alvosSob, ALTURA, caixaEmGraus, cobrirPolos, FOLGA_DO_PAIS, prenderNoQuiz, prenderNosPolos, enquadrarMapa, fazFronteira, FIPS_HAVAI, ilhasMinusculas, LARGURA, larguraDoQuiz, MARGEM, MARGEM_CONTINENTE, meioDoQuiz, subirDosBotoes, LUPA_MAXIMA, maiorParte, medidasAdiantadas, poligonos, TAMANHO_AMPLIADO, TAMANHO_PEQUENO, unirCaixas, type Caixa, quemFoiTocado, vizinhaColada } from './mapaGeometria'
+import { ajustarVolta, alcanceLateral, alvoPerto, alvosSob, ALTURA, caixaEmGraus, caberNaFaixa, cobrirPolos, faixaDaRegiao, FOLGA_DO_PAIS, prenderNoQuiz, prenderNosPolos, enquadrarMapa, fazFronteira, FIPS_HAVAI, ilhasMinusculas, LARGURA, larguraDoQuiz, MARGEM, MARGEM_CONTINENTE, meioDoQuiz, subirDosBotoes, LUPA_MAXIMA, maiorParte, medidasAdiantadas, poligonos, TAMANHO_AMPLIADO, TAMANHO_PEQUENO, unirCaixas, type Caixa, quemFoiTocado, vizinhaColada } from './mapaGeometria'
 import { fundoLeve, geometriasLeves } from './mapaLeve'
 import { gerarRelevo, type Relevo } from './relevo'
 import { areaLivre, arrumarRotulos, copiaMaisPerto, pontosSob, quantoAndar } from './rotulos'
@@ -343,6 +343,7 @@ function GeoMapBase({ features: itens, enquadramento, centro, faixaLat, pontos =
   const zoomRef = useRef<ZoomBehavior<SVGSVGElement, unknown> | null>(null)
   const arrastou = useRef(false)
   const abriuGrupo = useRef(0)
+  const fimRef = useRef(false)
   const dedoRef = useRef<{ clientX: number; clientY: number } | null>(null)
   const onDuploRef = useRef(onDuplo)
   useEffect(() => {
@@ -739,6 +740,26 @@ const travarVertical = useRef(false)
           // Continente: o arraste fica na área do desenho (e do mar em volta), sem ir além dela.
           : [[Math.min(0, area[0][0]) - 20, Math.min(0, area[0][1]) - 20], [Math.max(vbW, area[1][0]) + 20, Math.max(vbH, area[1][1]) + 20]],
     )
+    // Fim do quiz: o mapa fica com metade da tela, e de polo a polo os erros quase sumiam. Abre nos países do quiz; afastar continua indo até os polos.
+    const noFim = () => {
+      const jogo = svgRef.current!.closest('.jogo-tela')
+      const l = jogo?.querySelector('.clicar-resumo, .digitar-faltantes') && livre()
+      const graus = l && faixaDaRegiao(features)
+      if (!graus || !faixaV?.lados) return undefined
+      const { width, height, top } = l.svg
+      // Os botões de zoom deitados e a nota de disputa ficam no alto.
+      for (const e of jogo!.querySelectorAll('.geomap-zoom, .disputa-mapa')) {
+        const q = e.getBoundingClientRect()
+        if (q.width > q.height) l.topo = Math.max(l.topo, q.bottom - top)
+      }
+      const [oeste, leste] = faixaV.lados
+      const lon = -(projecao as { rotate(): number[] }).rotate()[0]
+      const [sul, norte] = graus.map((g) => projecao([lon, g])![1])
+      const { x, y, k } = caberNaFaixa([[oeste, norte], [leste, sul]], [vbW, vbH], [width, height], [l.topo, Math.min(l.base, height)], inicialRef.current.k)
+      const t = zoomIdentity.translate(x, y).scale(k)
+      const z = zoomRef.current!
+      return z.constrain()(t, z.extent().call(svgRef.current!, undefined), z.translateExtent())
+    }
     const enquadrar = (medidaNova?: { virou: boolean }) => {
       if (!zoomRef.current || !svgRef.current) return
       const antes = inicialRef.current
@@ -849,12 +870,15 @@ const travarVertical = useRef(false)
       zoomRef.current.scaleExtent([inicialRef.current.k, 1000])
       // Teclado aberto ou fechado: quem já aproximou o mapa fica onde está. Celular virado: enquadra sempre.
       const aproximado = zoomTransform(svgRef.current).k > Math.max(antes.k, inicialRef.current.k) * 1.001
-      if (medidaNova && !medidaNova.virou && (aproximado || String(antes) === String(inicialRef.current))) return
-      select(svgRef.current).call(zoomRef.current.transform, inicialRef.current)
+      const final = enquadramento === 'continente' ? noFim() : undefined
+      const mudouFase = !!final !== fimRef.current
+      fimRef.current = !!final
+      if (medidaNova && !medidaNova.virou && !mudouFase && (aproximado || String(antes) === String(inicialRef.current))) return
+      select(svgRef.current).call(zoomRef.current.transform, final ?? inicialRef.current)
     }
     enquadrarRef.current = enquadrar
     enquadrar()
-  }, [enquadramento, limites, vbW, vbH, faixaV, foco, caixaPontos, pontosXY, faixa, periodo, quadros, area, caixasQuiz, caixasNaTela, projecao])
+  }, [enquadramento, limites, vbW, vbH, faixaV, foco, caixaPontos, pontosXY, faixa, periodo, quadros, area, caixasQuiz, caixasNaTela, projecao, features])
 
   // Contornos detalhados calculados um a um com a tela parada: todos de uma vez, ao aproximar, travavam a Noruega por meio segundo.
   useEffect(() => {

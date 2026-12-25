@@ -87,3 +87,12 @@
 - **Verificação:** todas as etapas do `npm run check` passaram (471 testes). O APK tem a versão 0.109.10 (código 148) e a assinatura certa; o exe abriu e entrou num quiz. O APK não foi instalado num celular.
 - **Publicação:** o site continua na 0.109.8. O APK é uma janela para o site: as melhorias só chegam ao celular quando o site for publicado.
 - **Commit:** "Versão 0.109.10, APK e exe".
+
+### Rodada 391 — No fim do quiz, o mapa se aproxima dos países
+
+- **O que mudou:** nos quizzes de continente, o cartão do fim (ou a lista de faltantes, no Digitar) ocupava metade da tela e o mapa encolhia para mostrar de polo a polo: os erros marcados quase sumiam. Agora ele se aproxima dos países do quiz. No celular, a Oceania ficou 1,8 vez maior e a África, 1,3; no computador, 2,3 e 1,7. A Ásia e a Europa mudam pouco, porque já enchiam a largura.
+- **O que não muda:** a abertura e o jogo continuam de polo a polo; "Jogar de novo" volta ao enquadramento exato da abertura; no fim, afastar ainda vai até os polos.
+- **Medido sem mudar nada:** arrastar e aproximar com dois dedos, num celular simulado 6 vezes mais lento, fica em 60 quadros por segundo na Europa, na Ásia e no mundo. A maior pausa foi de 0,2 s, ao afastar a Ásia de uma vez.
+- **Arquivos:** `src/components/GeoMap.tsx` (`noFim`), `src/components/mapaGeometria.ts` (`caberNaFaixa`) e o teste.
+- **Verificação:** todas as etapas do `npm run check` passaram (472 testes). Cinco continentes jogados até o fim em 360 × 740, 768 × 1024, 1366 × 768 e deitado (740 × 360), e o Digitar em 360 × 740. O cartão não cobre nenhum país que antes aparecia, fora ilhas distantes da África do Sul. Não testado num celular de verdade.
+- **Commit:** "Fim do quiz: o mapa se aproxima dos países".
