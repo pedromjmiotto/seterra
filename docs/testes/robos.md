@@ -18,7 +18,7 @@ Ficam em `ferramentas/`. Cada um serve a pasta `dist`, abre um Edge invisível i
 | `perfil.mjs` | igual, com as funções que mais gastam |
 | `digitacao.mjs` | letra, resposta e teclado |
 | `resultado.mjs` | cartão do fim em vários idiomas |
-| `gestos.mjs` | arrastar e pinça: quadros e pintura (`SEMGPU=1` mostra a pintura) |
+| `gestos.mjs` | arrastar, pinça e gestos seguidos: quadros e pintura (`SEMGPU=1` mostra a pintura; `CSS='…'` testa um estilo) |
 | `placar.mjs` | placar em idiomas, letras e larguras |
 | `folha.mjs` | junta fotos numa imagem só |
 | `abre-exe.mjs` | abre o exe, joga e fotografa |

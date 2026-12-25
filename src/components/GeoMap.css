@@ -172,7 +172,8 @@
   stroke: var(--mapa-contexto);
   /* Largo o bastante para fechar as frestas entre um vizinho detalhado e um distante de contorno leve. */
   stroke-width: 1.75px;
-  stroke-linejoin: round;
+  /* Ponta reta: a redonda custa um terço da pintura e, nesta largura, não se vê. */
+  stroke-linejoin: bevel;
   vector-effect: non-scaling-stroke;
   pointer-events: none;
 }

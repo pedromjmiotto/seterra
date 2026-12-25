@@ -185,3 +185,12 @@
 - **Arquivos:** `src/components/GeoMap.tsx`, `rotulos.ts`, `nomeLocal.test.tsx`, `src/config.ts`, `src/App.tsx`, `src/i18n/`, `android/app/src/main/res/values-night/colors.xml`.
 - **Verificação:** todas as etapas do `npm run check` (490 testes); fotos antes e depois iguais em três mapas. O FPS baixo não se repete no computador: falta o usuário confirmar no celular. As 17 traduções da opção, fora pt e en, estão por revisar.
 - **Commit:** "Mapa que não trava ao aproximar e nome local desligado".
+
+### Rodada 418 — Gestos seguidos sem redesenhar o mapa a cada um
+
+- **O que mudou:** quem aproxima e arrasta várias vezes seguidas não espera mais o mapa ser redesenhado entre um gesto e outro. O redesenho vem 150 ms depois do último; num toque simples, vem na hora. O traço dos vizinhos tem ponta reta, e não redonda, o que pinta mais rápido.
+- **Por quê:** o usuário relatou travadas em zoom rápido (2026-12-25).
+- **Medição (pintura em ms, sem placa de vídeo):** oito gestos seguidos, 299 → 45 na Europa e 308 → 55 na África; afastar, 273 → 166 e 364 → 225.
+- **Arquivos:** `src/components/GeoMap.tsx`, `GeoMap.css`, `ferramentas/gestos.mjs`.
+- **Verificação:** todas as etapas do `npm run check` (490 testes). Toque 20 ms depois de um gesto: 16 de 16 no país certo, nas Américas e no mundo. Sem mar falso nas fotos dos dois. Não testado num celular de verdade.
+- **Commit:** "Gestos seguidos sem redesenhar o mapa a cada um".

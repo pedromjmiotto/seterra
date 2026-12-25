@@ -489,6 +489,7 @@ const travarVertical = useRef(false)
     if (!svgRef.current) return
     let pendente: { k: number; x: number; y: number } | null = null
     let agendado = false
+    let redesenhar = 0
     // Redesenhar o mapa a cada quadro do gesto derruba o FPS (medido: 9 no mundo). Durante o gesto só a
     // imagem pronta é movida e ampliada (CSS, feito pela placa de vídeo); o mapa é redesenhado quando o dedo solta.
     let desenhado: { k: number; x: number; y: number } | null = null
@@ -539,6 +540,7 @@ const travarVertical = useRef(false)
       const t = pendente
       if (!t) return
       if (emGesto && ampliarImagem(t)) return
+      clearTimeout(redesenhar)
       if (ctmParado) {
         no.style.transform = ''
         no.style.willChange = ''
@@ -638,16 +640,17 @@ const travarVertical = useRef(false)
       ])
       .on('start', (e) => {
         arrastou.current = false
-        if (e.sourceEvent) emGesto = true
+        if (!e.sourceEvent) return
+        emGesto = true
+        clearTimeout(redesenhar)
       })
       .on('end', () => {
         if (!emGesto) return
         emGesto = false
-        // Toque sem arraste: a imagem não saiu do lugar, nada a redesenhar.
-        if (!agendado && (ctmParado || arrastou.current)) {
-          agendado = true
-          requestAnimationFrame(aplicar)
-        }
+        // Gestos seguidos: redesenhar a cada vez que o dedo sai atrasava o gesto seguinte. Espera um instante.
+        if (arrastou.current) redesenhar = window.setTimeout(aplicar, 150)
+        // Toque logo depois de um gesto: redesenha já, porque a resposta é medida no mapa desenhado.
+        else if (ctmParado) aplicar()
       })
       .on('zoom', (e) => {
         if (travarVertical.current && e.transform.k <= inicialRef.current.k + 1e-9 && e.transform.y !== inicialRef.current.y) {
@@ -732,6 +735,7 @@ const travarVertical = useRef(false)
     return () => {
       observador.disconnect()
       clearTimeout(rotulosTimer)
+      clearTimeout(redesenhar)
       svg.on('.zoom', null)
       svg.on('.gesto', null)
       no.removeEventListener('touchstart', rolar, true)
