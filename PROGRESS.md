@@ -793,3 +793,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Rodada 367: cartão de resultado, ajustes e régua do mapa cabem na tela com letra grande e fonte para dislexia.
 - Rodada 368: no mapa realista, Filipinas, Samoa e outras ilhas sem buracos nem relevo do mar; fluidez medida com realista e rios (60 quadros por segundo).
 - Rodada 369: relevo do mapa realista sem quadradinhos, mais rápido e com pausas menores ao abrir.
+- Rodada 370: versão 0.109.7 (APK e exe).

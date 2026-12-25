@@ -3357,3 +3357,11 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/relevo.ts`, `src/components/relevo.test.ts`, `src/components/GeoMap.tsx`, `src/components/GeoMap.css`.
 - **Verificação:** fotos do mundo inteiro, Europa, África, Caribe e dos estados do Brasil, Grécia, Japão e Indonésia, em parte no tema escuro. As fotos do Caribe, África, Brasil e Indonésia são de antes da mudança no cálculo. Todas as etapas do `npm run check` passaram (463 testes, 1 novo). Não testei no exe nem num celular de verdade.
 - **Commit:** "Relevo do mapa realista liso e mais rápido".
+
+### Rodada 370 — Versão 0.109.7
+
+- **O que mudou:** número da versão, para o APK e o exe com as melhorias das rodadas 361 a 369.
+- **Por quê:** o APK e o exe saem a cada 10 rodadas.
+- **Arquivos:** `package.json`, `package-lock.json`, `README.md`, `android/app/build.gradle` (versionCode 145).
+- **Verificação:** todas as etapas do `npm run check` passaram (463 testes). O APK abre o site, que continua na 0.109.5 até ser publicado.
+- **Commit:** "Versão 0.109.7".
