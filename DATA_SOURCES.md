@@ -38,7 +38,7 @@ Todo dado do jogo vem de arquivo de fonte aberta guardado no projeto. Esta lista
 ## Problemas conhecidos (não afetam os quizzes atuais)
 
 - O `i18n-iso-countries` (pt) traz nomes errados para o Congo: `CG` (República do Congo) sai como "República Democrática do Congo", e `CD` sai como "República Popular do Congo". Ambos ficam fora dos três quizzes desta parte. Antes de usar esses itens, o nome precisa de fonte confiável.
-- Entidades sem id no `world-atlas` que não são quizzes (Somalilândia, Chipre do Norte, Glaciar Siachen, Território Britânico do Oceano Índico) são descartadas por `geo.ts`.
+- Entidades sem id no `world-atlas`: Somalilândia e Chipre do Norte entram no contorno da Somália e do Chipre, como na visão da ONU, e o Glaciar Siachen no da Índia, que o controla (`comPedacos`, em `mapaLeve.ts`). Antes eram descartadas e apareciam como mar. O Território Britânico do Oceano Índico continua de fora.
 - Ilha Ashmore e Cartier tem o mesmo id da Austrália no `world-atlas`; `geo.ts` mantém a geometria de maior área.
 
 ## Dados do mundo (Parte 6, em revisão)

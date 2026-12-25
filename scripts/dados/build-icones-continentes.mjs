@@ -8,6 +8,8 @@ import { feature, merge } from 'topojson-client'
 const ler = (r) => JSON.parse(readFileSync(`node_modules/world-atlas/countries-${r}.json`, 'utf8'))
 const topo = ler('110m')
 const alpha = (g) => countries.numericToAlpha2(String(g.id).padStart(3, '0'))
+// Pedaços sem código na fonte, juntados ao país como em src/components/mapaLeve.ts.
+const PEDACOS = { Somaliland: 'SO', 'N. Cyprus': 'CY' }
 const formas = topo.objects.countries.geometries
 const topo50 = ler('50m')
 const finos = new Map(feature(topo50, topo50.objects.countries).features.map((f) => [alpha(f), f.geometry]))
@@ -55,7 +57,7 @@ const saida = {}
 for (const [cont, rotacao] of Object.entries(VISTA)) {
   const doCont = subs.filter((s) => s.continente === cont)
   const juntar = (ids) => {
-    const g = merge(topo, formas.filter((f) => ids.includes(alpha(f)) && alpha(f) !== 'RU'))
+    const g = merge(topo, formas.filter((f) => ids.includes(PEDACOS[f.properties.name] ?? alpha(f)) && alpha(f) !== 'RU'))
     const coordinates = g.coordinates.filter((p) => naVista(cont, p))
     if (ids.includes('RU')) coordinates.push(...cortar(feature(topo, formas.find((f) => alpha(f) === 'RU')).geometry, cont === 'Europa').coordinates)
     return { type: 'MultiPolygon', coordinates }

@@ -5,7 +5,7 @@ import { geoArea, geoContains } from 'd3-geo'
 import type { Feature, FeatureCollection, Geometry } from 'geojson'
 import type { GeometryCollection, Topology } from 'topojson-specification'
 import { geometriasSimples } from '../components/simplificar'
-import { SEM_LEVE } from '../components/mapaLeve'
+import { comPedacos, SEM_LEVE } from '../components/mapaLeve'
 import estadosEn from './estadosEua.json'
 import MUNDO from './world.json'
 import { countries } from './nomesPaises'
@@ -19,6 +19,8 @@ export interface Item extends Feature<Geometry, { name: string; local?: string }
   leve?: Geometry
   // Contorno trocado pelo ponto de vista: o mapa leve 110m não vale para ele.
   proprio?: boolean
+  // Pedaço juntado ao país (Somalilândia): o quiz de estados não tem divisões ali e o mostra como vizinho.
+  pedaco?: Geometry
 }
 
 // Entidades sem código numérico ISO no world-atlas, casadas pelo nome presente no dado.
@@ -133,6 +135,7 @@ export async function carregarPaises(idioma: Idioma, vista: 'onu' | 'controle' |
   const porId = new Map<string, Item>()
   // Contorno leve já simplificado (scripts/dados/build-paises-leves.mjs): fazer isso a cada abertura segurava o celular.
   const leves = feature({ ...topo, arcs }, topo.objects.countries as GeometryCollection).features
+  const [juntos, juntosLeves] = [comPedacos(topo), comPedacos({ ...topo, arcs })]
   for (const [i, f] of fc.features.entries()) {
     const nome = f.properties?.name ?? ''
     const id =
@@ -141,8 +144,9 @@ export async function carregarPaises(idioma: Idioma, vista: 'onu' | 'controle' |
     const item: Item = {
       type: 'Feature',
       id,
-      geometry: f.geometry,
-      leve: SEM_LEVE.has(id) ? undefined : leves[i].geometry ?? undefined,
+      geometry: juntos.get(id)?.inteiro ?? f.geometry,
+      leve: SEM_LEVE.has(id) ? undefined : (juntosLeves.get(id)?.inteiro ?? leves[i].geometry ?? undefined),
+      pedaco: juntos.get(id)?.pedaco,
       properties: { name: (idioma === 'pt' ? NOMES_BR.get(id) : countries.getName(id, idioma)) ?? countries.getName(id, 'pt') ?? nome, local: (nomesLocais as Record<string, { nome: string }>)[id]?.nome },
     }
     const atual = porId.get(id)

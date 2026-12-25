@@ -191,3 +191,15 @@
 - **O que mudou:** a versão 0.112.0 junta as rodadas 417 a 437: mapas mais leves ao mexer rápido, ranking pela porcentagem de acerto, nome na língua local desligado de início e a fronteira EUA–Canadá sem fenda.
 - **Por quê:** pedido do usuário em 2026-12-25 ("Lança a versão mais recente").
 - **Commit:** "Versão 0.112.0".
+
+### Rodada 438 — Somalilândia e norte do Chipre deixam de ser mar
+
+- **Terra que faltava:** em todos os mapas do jogo, a Somalilândia e o norte do Chipre apareciam como mar, e havia um furo no Himalaia (Siachen). A fonte traz esses pedaços sem código de país, e o app os descartava. Agora entram na Somália, no Chipre e na Índia, de perto e de longe, e nos ícones da África e da Ásia. No quiz de estados da Somália, que não tem divisões ali na fonte, a Somalilândia aparece em verde escuro. A lista de países não mudou.
+- **Fendas na fronteira dos estados:** aproximando o mapa, apareciam lascas de mar entre o país e os vizinhos, porque os dois têm detalhe diferente. Uma fita na fronteira de terra (`fitaDaFronteira`), por baixo de tudo, tapa o vão. No Marrocos ela inclui a fronteira do Saara Ocidental.
+- **Medição (pontos de fenda, aproximado, sem e com a fita):** Croácia 1998 → 649, Guatemala 790 → 277, Portugal 450 → 159, Nigéria 1035 → 136, Alemanha 771 → 573. O resto conferido (Alemanha, Argentina) é baía e boca de rio.
+- **Fluidez:** a primeira versão da fita pesava 20 a 30% a mais na Rússia. Ela saiu do contorno leve e da Rússia, onde não fechava nada.
+- **Ainda aberto:** Ucrânia, cujo contorno vem de outra fonte e não casa com o dos vizinhos (887 pontos); e, em zoom médio, antes de o detalhe entrar, sobra um pouco de fenda.
+- **Robô novo:** `ferramentas/fendas.mjs` conta as fendas e pinta onde estão.
+- **Arquivos:** `src/components/mapaLeve.ts`, `mapaGeometria.ts`, `GeoMap.tsx`, `src/data/geo.ts`, `iconesContinentes.json`, `src/dominio/DominioAmerica.tsx`, dois testes, `scripts/dados/build-icones-continentes.mjs`, docs.
+- **Verificação:** varredura de 193 países com o robô; fotos de Etiópia, Somália, Djibuti, Turquia, Índia e África; todas as etapas do `npm run check` (500 testes). Não testado num celular de verdade.
+- **Commit:** "Somalilândia e norte do Chipre deixam de ser mar".

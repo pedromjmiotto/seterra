@@ -18,6 +18,7 @@ import { APELIDOS_EUA } from '../data/siglasEua'
 import { nomeDoPais } from '../data/nomesPaises'
 import { nomeEstadoAmerica } from '../data/nomesEstadosAmerica'
 import { ClickGame } from '../game/ClickGame'
+import { fitaDaFronteira } from '../components/mapaGeometria'
 import { aliasesCidades, aliasesSemTipo, semRepetidos, corDominio, dominioEstado, lerProgresso, fracao, opcoesNivel, porcento, registrarProgresso, faltamParaLiberar, medalha, chaveModo, chaveGrupo, gruposDe, cidadesLiberadas, fracaoGrupo, fracaoNoGrupo, progressoEstados, fracaoPais, paisLiberado, fracaoEstados, fracaoCidades, totalEstados } from '../game/dominio'
 import { registrarResposta } from '../game/leitner'
 import { apagarDadosPais } from '../game/apagarPais'
@@ -172,11 +173,26 @@ function progressoTexto(id: string, nivel: number): string {
 
 // Nos EUA o mapa leva o Alasca e o Havaí em quadros, só com Canadá e México em volta.
 const mapaDe = (pais: string) => (pais === 'US' ? { enquadramento: 'eua' as const } : { enquadramento: 'pais' as const })
+const FITAS = new WeakMap<Item['geometry'], Item[]>()
 function vizinhosDe(paises: Item[], pais: string): Item[] {
   // Os vizinhos têm menos detalhe que os estados, e no vão entre os dois aparecia o azul do mar. Em país sem litoral, a forma
-  // simples dele fica por baixo e tapa o vão; com litoral (o do Cáspio também), ela passaria da costa.
+  // simples dele fica por baixo e tapa o vão; com litoral (o do Cáspio também), ela passaria da costa, e vai só uma fita na fronteira.
   const semSaida = QUIZ_PAISES.some((p) => p.cca2 === pais && p.semSaida) && !['AZ', 'KZ', 'TM'].includes(pais)
-  return paises.filter((f) => (pais === 'US' ? f.id === 'CA' || f.id === 'MX' : f.id !== pais || semSaida))
+  if (pais === 'US') return paises.filter((f) => f.id === 'CA' || f.id === 'MX')
+  if (semSaida) return paises
+  const dono = paises.find((f) => f.id === pais)
+  const vizinhos = paises.filter((f) => f.id !== pais)
+  if (!dono) return vizinhos
+  if (dono.pedaco) vizinhos.push({ ...dono, id: `${pais}-pedaco`, geometry: dono.pedaco, leve: undefined })
+  // Guardada: uma fita nova a cada tela faria o mapa inteiro ser calculado de novo.
+  // Na Rússia a fita não fechava nada a mais (medido) e pesava ao afastar.
+  if (pais === 'RU') return vizinhos
+  if (!FITAS.has(dono.geometry)) {
+    // As regiões do Marrocos, na fonte, incluem o Saara Ocidental: a fronteira de fora também é a dele.
+    const donos = pais === 'MA' ? [dono, ...paises.filter((f) => f.id === 'EH')] : [dono]
+    FITAS.set(dono.geometry, fitaDaFronteira(donos, vizinhos, 0.1))
+  }
+  return [...FITAS.get(dono.geometry)!, ...vizinhos]
 }
 // Em volta do quiz de estados: os vizinhos e, no quiz de um grupo, os outros estados do país.
 const contextoDe = (paises: Item[], pais: string, itens: Item[]) => [...vizinhosDe(paises, pais), ...POR_PAIS.get(pais)!.filter((e) => !itens.some((i) => i.id === e.estado.id)).map((e) => e.item)]

@@ -614,9 +614,52 @@ export const TAMANHO_ILHOTA = 8
 // Cada ponto vira um número (grade de 0,00001 grau, 1 metro), guardado por país: comparar textos pesava na abertura do mundo.
 const PONTOS = new WeakMap<object, Set<number>>()
 const numeroDo = ([lon, lat]: Position) => Math.round((lon + 180) * 1e5) * 2e7 + Math.round((lat + 90) * 1e5)
-export function fazFronteira(a: Item, b: Item): boolean {
+function pontosDe(a: Item): Set<number> {
   let pontos = PONTOS.get(a.geometry)
   if (!pontos) PONTOS.set(a.geometry, (pontos = new Set(poligonos(a).flat(2).map(numeroDo))))
+  return pontos
+}
+
+// De longe, o traço da borda já tapa o vão: a fita some do contorno leve, porque pesava ao afastar a Rússia.
+export const SEM_DESENHO: Item['geometry'] = { type: 'GeometryCollection', geometries: [] }
+
+// Fita ao longo das fronteiras de terra do país, com 'largura' em graus: fica por baixo dos estados e dos vizinhos e tapa o vão entre os dois,
+// que têm detalhe diferente. Segue só os trechos que a fonte dá aos dois países, e acaba no litoral.
+export function fitaDaFronteira(donos: Item[], vizinhos: Item[], largura: number): Item[] {
+  const trechos: Position[][][] = []
+  for (const dono of donos) for (const anel of poligonos(dono).flat()) {
+    const comum = anel.map((p) => { const n = numeroDo(p); return vizinhos.some((v) => v !== dono && pontosDe(v).has(n)) })
+    for (let i = 0; i < anel.length; i++) {
+      if (!comum[i]) continue
+      const inicio = i
+      while (comum[i + 1]) i++
+      // Pontos a menos de meia fita um do outro não mudam o desenho e pesavam na Rússia.
+      const linha = [anel[inicio]]
+      for (let k = inicio + 1; k <= i; k++) {
+        const [a, b] = [linha[linha.length - 1], anel[k]]
+        const perto = Math.hypot((b[0] - a[0]) * Math.cos((b[1] * Math.PI) / 180), b[1] - a[1]) < largura / 2
+        if (!perto) linha.push(b)
+        else if (k === i && linha.length > 1) linha[linha.length - 1] = b
+      }
+      if (linha.length < 2) continue
+      const [um, outro]: Position[][] = [[], []]
+      linha.forEach(([x, y], k) => {
+        const [a, b] = [linha[Math.max(0, k - 1)], linha[Math.min(linha.length - 1, k + 1)]]
+        const cos = Math.cos((y * Math.PI) / 180)
+        const [dx, dy] = [(b[0] - a[0]) * cos, b[1] - a[1]]
+        const lado = largura / 2 / (Math.hypot(dx, dy) || 1)
+        um.push([x - (dy * lado) / cos, y + dx * lado])
+        outro.push([x + (dy * lado) / cos, y - dx * lado])
+      })
+      // Em trechos: um desenho do tamanho da Rússia era repintado inteiro a cada movimento.
+      for (let k = 0; k < linha.length - 1; k += 12) trechos.push([[...um.slice(k, k + 13), ...outro.slice(k, k + 13).reverse(), um[k]]])
+    }
+  }
+  return trechos.map((coordinates, k) => ({ type: 'Feature', id: `${donos[0].id}-fita-${k}`, properties: { name: '' }, geometry: { type: 'Polygon', coordinates }, leve: SEM_DESENHO }))
+}
+
+export function fazFronteira(a: Item, b: Item): boolean {
+  const pontos = pontosDe(a)
   return poligonos(b).some((p) => p.some((anel) => anel.some((x) => pontos.has(numeroDo(x)))))
 }
 

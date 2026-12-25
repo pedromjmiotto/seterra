@@ -1,7 +1,7 @@
 import { geoNaturalEarth1, geoPath } from 'd3-geo'
 import { expect, it } from 'vitest'
 import { carregarPaises } from '../data/geo'
-import { caixaDaParte, comPassosCurtos, contornoDe, enquadrarMapa, fazFronteira, meioDaArea, poligonos, semCorte } from './mapaGeometria'
+import { caixaDaParte, comPassosCurtos, contornoDe, enquadrarMapa, fazFronteira, fitaDaFronteira, meioDaArea, poligonos, semCorte } from './mapaGeometria'
 
 it('pular o corte dá o mesmo desenho e a mesma caixa, em qualquer centro, e quem cruza o corte continua cortado', async () => {
   const paises = await carregarPaises('pt')
@@ -58,4 +58,16 @@ it('fronteira no paralelo 49 é reta na latitude, em qualquer projeção: o arco
   expect([anel[0], anel.at(-1)]).toEqual([[-123, 49], [-123, 49]])
   // Sem trecho longo, é o mesmo polígono, sem cópia; a borda do mapa (Antártida) não muda.
   for (const p of [[[[0, 0], [1, 0], [1, 1], [0, 0]]], [[[-180, -90], [180, -90], [-180, -90]]]]) expect(comPassosCurtos(p)).toBe(p)
+})
+
+it('fita da fronteira cobre só a divisa de terra: a de Portugal passa por Badajoz e não chega a Lisboa', async () => {
+  const paises = await carregarPaises('pt')
+  const de = (...ids: string[]) => paises.filter((f) => ids.includes(f.id))
+  const fita = fitaDaFronteira(de('PT'), paises.filter((f) => f.id !== 'PT'), 0.1)
+  const pontos = fita.flatMap(poligonos).flat(2)
+  expect(pontos.length).toBeGreaterThan(50)
+  expect(Math.min(...pontos.map(([lon, lat]) => Math.hypot(lon + 7.02, lat - 38.87)))).toBeLessThan(0.3)
+  expect(Math.min(...pontos.map(([lon, lat]) => Math.hypot(lon + 9.14, lat - 38.71)))).toBeGreaterThan(1)
+  // Ilha não tem divisa de terra.
+  expect(fitaDaFronteira(de('IS'), paises.filter((f) => f.id !== 'IS'), 0.1)).toEqual([])
 })
