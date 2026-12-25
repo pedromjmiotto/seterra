@@ -1,5 +1,5 @@
 // Cálculo do enquadramento do mapa, sem React: a mesma regra serve ao componente e aos testes.
-import { geoAlbers, geoArea, geoBounds, geoCentroid, geoConicEqualArea, geoDistance, geoNaturalEarth1, geoPath, geoProjection, type GeoProjection, type GeoRawProjection } from 'd3-geo'
+import { geoAlbers, geoArea, geoBounds, geoCentroid, geoConicEqualArea, geoDistance, geoNaturalEarth1, geoPath, geoProjection, type GeoPath, type GeoProjection, type GeoRawProjection } from 'd3-geo'
 import type { FeatureCollection, Position } from 'geojson'
 import type { Item } from '../data/geo'
 import type { Enquadramento } from './GeoMap'
@@ -101,13 +101,41 @@ export function quemFoiTocado(alvos: Parameters<typeof alvoPerto>[0], dedo: [num
   return [alvoPerto(alvos, dedo, raio / 3, periodo) ?? direto, [perto, direto]]
 }
 
-export const poligonos = ({ geometry: g }: Item) => (g.type === 'MultiPolygon' ? g.coordinates : g.type === 'Polygon' ? [g.coordinates] : [])
+export const poligonos = ({ geometry: g }: Pick<Item, 'geometry'>) => (g.type === 'MultiPolygon' ? g.coordinates : g.type === 'Polygon' ? [g.coordinates] : [])
 
 export type Caixa = [[number, number], [number, number]]
 export const unirCaixas = (l: Caixa[]): Caixa => [
   [Math.min(...l.map((c) => c[0][0])), Math.min(...l.map((c) => c[0][1]))],
   [Math.max(...l.map((c) => c[1][0])), Math.max(...l.map((c) => c[1][1]))],
 ]
+
+// Desenha ou mede sem procurar o corte do mapa (o meridiano oposto ao centro), que é a conta mais cara do D3 e só muda quem o cruza.
+// Quem cruza tem pontos nas duas pontas: mais de meia volta de largura. Esse segue pelo caminho completo.
+export function semCorte<T>(caminho: GeoPath, g: Item['geometry'], fazer: () => T): T {
+  const p = caminho.projection() as GeoProjection
+  const [giro, inclina] = p.rotate()
+  let [a, b] = [Infinity, -Infinity]
+  for (const poligono of poligonos({ geometry: g }))
+    for (const [lon] of poligono[0]) {
+      const l = lon + giro
+      const x = l - 360 * Math.round(l / 360)
+      if (x < a) a = x
+      if (x > b) b = x
+    }
+  if (inclina || !(b - a < 179)) return fazer()
+  const corte = p.preclip()
+  p.preclip((s) => s)
+  try {
+    return fazer()
+  } finally {
+    p.preclip(corte)
+  }
+}
+
+export function caixaDaParte(caminho: GeoPath, coordinates: Position[][]): Caixa {
+  const parte = { type: 'Polygon' as const, coordinates }
+  return semCorte(caminho, parte, () => caminho.bounds(parte))
+}
 
 // Caixa em graus, guardada por país. Quem cruza a linha de data (Rússia) começa no leste e termina no oeste: [19, -169].
 // O geoBounds é lento e só faz falta para quem dá a volta no polo (Antártida).
@@ -168,7 +196,7 @@ export function larguraDoQuiz(features: Item[], projecao: GeoProjection, medidas
     if (partes.length > 1)
       for (const i of [...partes.keys()].sort((a, b) => daCaixa[b] - daCaixa[a])) {
         if (daCaixa[i] < maior * 0.2) break
-        areas[i] = caminho.area(partes[i])
+        areas[i] = semCorte(caminho, partes[i], () => caminho.area(partes[i]))
         maior = Math.max(maior, areas[i])
       }
     const xs = caixas.filter((_, i) => areas[i] >= maior * 0.2).flatMap((c) => c.map((p) => p[0])).filter(Number.isFinite)
@@ -360,7 +388,7 @@ function enquadrarPais(itens: Item[], centro?: [number, number], pontos: Lugar[]
   const projecao = projecaoDoPais(meio[1]).rotate([-lon, 0]).translate([0, 0])
   // Cada parte de cada estado é medida uma vez só, na escala padrão; o resto é conta (como no mapa de continente).
   const caminho = geoPath(projecao)
-  const medidas = new Map(itens.map((f) => [f, poligonos(f).map((coordinates) => ({ coordinates, caixa: caminho.bounds({ type: 'Polygon', coordinates }) }))] as const))
+  const medidas = new Map(itens.map((f) => [f, poligonos(f).map((coordinates) => ({ coordinates, caixa: caixaDaParte(caminho, coordinates) }))] as const))
   const [[x0, y0], [x1, y1]] = caixaComPontos(
     unirCaixas(itens.flatMap((f, i) => {
       const daTela = new Set(poligonos(principais[i]))
@@ -394,14 +422,14 @@ function medidorDoCentro(lon: number) {
   const caminho = geoPath(projecao)
   const medir = (coordinates: Position[][]): Caixa => {
     let caixa = caixas.get(coordinates)
-    if (!caixa) caixas.set(coordinates, (caixa = caminho.bounds({ type: 'Polygon', coordinates })))
+    if (!caixa) caixas.set(coordinates, (caixa = caixaDaParte(caminho, coordinates)))
     return caixa
   }
   return { projecao, medir }
 }
 // O centro de um país não muda: calculado a cada mapa, era um terço do preparo da lista de continentes.
 const CENTROS = new WeakMap<object, [number, number]>()
-function centroDe(f: Item): [number, number] {
+export function centroDe(f: Item): [number, number] {
   let c = CENTROS.get(f.geometry)
   if (!c) CENTROS.set(f.geometry, (c = geoCentroid(f)))
   return c

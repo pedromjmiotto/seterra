@@ -50,7 +50,7 @@ import { GruposRegiao, paisesDoGrupo } from './perguntas/GruposRegiao'
 import { GloboDecorativo } from './components/GloboDecorativo'
 import { IconeInicio } from './components/IconesInicio'
 import { iconeQuiz } from './components/icones'
-import { adiantarMapa, adiantarMapas, type Dificuldade, type Enquadramento } from './components/GeoMap'
+import { adiantarMapa, adiantarMapas, adiantarPaises, type Dificuldade, type Enquadramento } from './components/GeoMap'
 import { TEXTOS } from './textos'
 import { aplicarConfig, lerConfig, salvarConfig, type Config, type Tema } from './config'
 import { aliasesDe } from './data/aliases'
@@ -260,6 +260,8 @@ function Jogo() {
       id = 0
     }
   }, [idioma, config.vista])
+
+  useEffect(() => { if (dados.paises) return adiantarPaises(dados.paises) }, [dados.paises])
 
   // Na escolha do modo, o mapa do quiz já vai sendo calculado.
   const quizEscolhido = tela.tipo === 'modo' ? tela.quizId : undefined

@@ -9,6 +9,7 @@ import { Protecao } from './components/Protecao'
 vi.mock('./components/GeoMap', () => ({
   adiantarMapa: () => () => {},
   adiantarMapas: () => () => {},
+  adiantarPaises: () => () => {},
   GeoMap: ({ features, pontos = [], onClique, onDuplo }: { features: { id: string; properties: { name: string } }[]; pontos?: { id: string; nome: string }[]; onClique?: (id: string) => void; onDuplo?: () => void }) => (
     <div className="mapa-falso" onDoubleClick={onDuplo}>
       {[...features.map((f) => [f.id, f.properties.name]), ...pontos.map((p) => [p.id, p.nome])].map(([id, nome]) => (

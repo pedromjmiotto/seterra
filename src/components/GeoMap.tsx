@@ -4,7 +4,7 @@ import { pointer, select } from 'd3-selection'
 import { zoom, zoomIdentity, zoomTransform, type ZoomBehavior } from 'd3-zoom'
 import type { Item } from '../data/geo'
 import { LOCALE_NUMEROS, TEXTOS } from '../textos'
-import { ajustarVolta, alcanceLateral, alvoPerto, alvosSob, ALTURA, caixaEmGraus, caberNaFaixa, cobrirPolos, faixaDaRegiao, FOLGA_DO_PAIS, prenderNoQuiz, prenderNosPolos, enquadrarMapa, fazFronteira, FIPS_HAVAI, ilhasMinusculas, LARGURA, larguraDoQuiz, MARGEM, MARGEM_CONTINENTE, meioDoQuiz, subirDosBotoes, LUPA_MAXIMA, maiorParte, medidasAdiantadas, poligonos, TAMANHO_AMPLIADO, TAMANHO_PEQUENO, unirCaixas, type Caixa, quemFoiTocado, vizinhaColada } from './mapaGeometria'
+import { ajustarVolta, alcanceLateral, alvoPerto, alvosSob, ALTURA, caixaDaParte, caixaEmGraus, caberNaFaixa, centroDe, cobrirPolos, faixaDaRegiao, FOLGA_DO_PAIS, prenderNoQuiz, prenderNosPolos, enquadrarMapa, semCorte, fazFronteira, FIPS_HAVAI, ilhasMinusculas, LARGURA, larguraDoQuiz, MARGEM, MARGEM_CONTINENTE, meioDoQuiz, subirDosBotoes, LUPA_MAXIMA, maiorParte, medidasAdiantadas, poligonos, TAMANHO_AMPLIADO, TAMANHO_PEQUENO, unirCaixas, type Caixa, quemFoiTocado, vizinhaColada } from './mapaGeometria'
 import { fundoLeve, geometriasLeves } from './mapaLeve'
 import { carregarFonte, gerarRelevo, type Relevo } from './relevo'
 import { areaLivre, arrumarRotulos, copiaMaisPerto, pontosSob, quantoAndar } from './rotulos'
@@ -117,7 +117,7 @@ function calcularMapa(features: Item[], enquadramento: Enquadramento, centro: [n
   const partes = (f: Item) => {
     let l = partesDe.get(f)
     if (!l) {
-      l = poligonos(f).map(medir ?? ((coordinates) => caminho.bounds({ type: 'Polygon', coordinates })))
+      l = poligonos(f).map(medir ?? ((coordinates) => caixaDaParte(caminho, coordinates)))
       partesDe.set(f, l)
     }
     return l
@@ -128,13 +128,14 @@ function calcularMapa(features: Item[], enquadramento: Enquadramento, centro: [n
     const leve = (enquadramento === 'mundo' && !f.proprio ? geometriasLeves().get(f.id) : undefined) ?? f.leve
     let d: string | undefined
     let dLeve: string | undefined
-    const detalhado = () => (d ??= caminhoDe(f) ?? '')
+    const contornoDe = (g: Item) => semCorte(caminhoDe, g.geometry, () => caminhoDe(g))
+    const detalhado = () => (d ??= contornoDe(f) ?? '')
     return {
       get d() {
         return detalhado()
       },
       get dLeve() {
-        return (dLeve ??= leve ? (caminhoDe({ ...f, geometry: leve }) ?? detalhado()) : detalhado())
+        return (dLeve ??= leve ? (contornoDe({ ...f, geometry: leve }) ?? detalhado()) : detalhado())
       },
     }
   }
@@ -324,6 +325,21 @@ export function adiantarMapa({ features, enquadramento, centro, faixaLat, pontos
         depois?.()
       }
     })
+  })
+  return () => window.cancelIdleCallback(id)
+}
+
+// O que não muda de um mapa para outro (limites e centro de cada país), país por país, nas folgas. Devolve como cancelar.
+export function adiantarPaises(paises: Item[]): () => void {
+  if (!window.requestIdleCallback) return () => {}
+  const fila = [...paises]
+  let id = window.requestIdleCallback(function medir(prazo) {
+    while (fila.length && prazo.timeRemaining() > 5) {
+      const f = fila.pop()!
+      caixaEmGraus(f)
+      centroDe(f)
+    }
+    if (fila.length) id = window.requestIdleCallback(medir)
   })
   return () => window.cancelIdleCallback(id)
 }

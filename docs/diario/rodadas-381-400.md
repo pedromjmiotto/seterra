@@ -148,3 +148,12 @@
 - **Arquivos:** `src/App.tsx`, `src/pesquisa/Pesquisa.tsx`, teste novo `src/pesquisa/adiantar.test.tsx`, `ferramentas/passeio.mjs`.
 - **Verificação:** todas as etapas do `npm run check` passaram (473 testes). Não testado num celular de verdade.
 - **Commit:** "Buscar: mapas prontos enquanto a pessoa lê a lista".
+
+### Rodada 397 — Mapas abrem com pausa menor
+
+- **O que mudou:** ao desenhar cada país, o jogo procurava se ele cruza a emenda do mapa (onde o desenho dá a volta no globo). É uma conta cara, e quase nenhum país cruza. Agora ela é pulada nesses casos. Além disso, os limites e o centro de cada país são medidos aos poucos, com o jogo parado.
+- **Maior pausa ao abrir (celular simulado, 6 vezes mais lento):** "Países com fronteira com a China", de cerca de 0,49 para 0,37 s; "Membros da OPEP", de 0,48 para 0,30 s; África pela busca, de 0,29 para 0,19 s; estados da Suíça, de 0,18 para 0,13 s; Malásia, de 0,15 para 0,11 s. Mundo inteiro igual (cerca de 0,17 s). Modo estudo, sem ganho claro.
+- **O desenho não mudou:** teste novo compara todos os países em cinco centros, letra por letra. Em 10 mapas abertos no navegador, os contornos, o tamanho e o zoom de abertura saíram idênticos aos de antes.
+- **Arquivos:** `src/components/mapaGeometria.ts` (`semCorte`, `caixaDaParte`), `src/components/GeoMap.tsx` (`adiantarPaises`), `src/App.tsx`, teste novo `src/components/semCorte.test.ts`.
+- **Verificação:** todas as etapas do `npm run check` passaram (474 testes). Não testado num celular de verdade.
+- **Commit:** "Mapas abrem mais rápido: sem procurar o corte à toa".
