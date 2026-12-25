@@ -3,7 +3,7 @@ import { Erros, type Erro } from '../perguntas/Erros'
 import ILHAS from '../data/ilhasOceania.json'
 import { CabecalhoTela } from '../components/Cabecalho'
 import { VoltarTopo } from '../components/VoltarTopo'
-import { useMemo, useState, type FormEvent } from 'react'
+import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { BANDEIRAS, PAISES, type Pais } from '../data/paises'
 import { nomeEstado, type Item } from '../data/geo'
 import { nomeDoPais, nomesCapitais } from '../data/nomesPaises'
@@ -24,7 +24,7 @@ import { useEsc } from '../components/useEsc'
 import { IconeInicio } from '../components/IconesInicio'
 import { APELIDOS_EUA } from '../data/siglasEua'
 import { useVoltaAndroid, useVoltaNivel } from '../components/voltaAndroid'
-import { GeoMap, type EstadoRegiao } from '../components/GeoMap'
+import { adiantarMapa, GeoMap, type EstadoRegiao } from '../components/GeoMap'
 import { caixaEmGraus, maiorParte, unirCaixas } from '../components/mapaGeometria'
 import { lerRegistros, registrarResposta, statusItem, vencidos, type Status } from '../game/leitner'
 import { montarRodada, opcoesEscolha, type Pergunta } from '../game/perguntas'
@@ -98,20 +98,21 @@ export function faixaDaRegiao(paises: Item[]): [number, number] | undefined {
   return [Math.max(-90, sul - 4), Math.min(90, norte + 4)]
 }
 
+function mapaDaSub(sub: SubEstudo, paises: Item[]) {
+  const ids = new Set(sub.paises.map((p) => p.alpha2))
+  // Nome do país em português no mapa (o do arquivo de geometria vem em inglês).
+  const features = paises.filter((f) => ids.has(f.id)).map((f) => ({ ...f, properties: { ...f.properties, name: nomeDoPais(f.id, PAISES.find((p) => p.alpha2 === f.id)?.nome ?? f.properties.name) } }))
+  // Todos os outros países em verde escuro, como nos quizzes de continente: escolhidos pelo centro, faltavam a Rússia e a China em volta da Ásia Central.
+  return { features, contexto: paises.filter((f) => !ids.has(f.id)), faixaLat: faixaDaRegiao(features), enquadramento: 'continente' as const }
+}
+
 function Mapa({ sub, paises, regs, selecionado, onSelecionar }: { sub: SubEstudo; paises: Item[]; regs: ReturnType<typeof lerRegistros>; selecionado: string | null; onSelecionar: (id: string) => void }) {
   // Posição só quando a pessoa pede: o navegador pergunta a permissão na hora.
   const [posicao, setPosicao] = useState<[number, number]>()
   const [semPosicao, setSemPosicao] = useState(false)
   const pedirPosicao = () => navigator.geolocation.getCurrentPosition((p) => setPosicao([p.coords.longitude, p.coords.latitude]), () => setSemPosicao(true))
   const ids = useMemo(() => new Set(sub.paises.map((p) => p.alpha2)), [sub])
-  // Nome do país em português no mapa (o do arquivo de geometria vem em inglês).
-  const features = useMemo(
-    () => paises.filter((f) => ids.has(f.id)).map((f) => ({ ...f, properties: { ...f.properties, name: nomeDoPais(f.id, PAISES.find((p) => p.alpha2 === f.id)?.nome ?? f.properties.name) } })),
-    [paises, ids],
-  )
-  // Todos os outros países em verde escuro, como nos quizzes de continente: escolhidos pelo centro, faltavam a Rússia e a China em volta da Ásia Central.
-  const contexto = useMemo(() => paises.filter((f) => !ids.has(f.id)), [ids, paises])
-  const faixa = useMemo(() => faixaDaRegiao(features), [features])
+  const mapa = useMemo(() => mapaDaSub(sub, paises), [sub, paises])
   // Austrália e Nova Zelândia só aparecem juntas nas regiões da Oceania.
   const oceania = ids.has('AU') || ids.has('FJ') || ids.has('PG')
   const cores: Record<string, string> = {}
@@ -124,10 +125,7 @@ function Mapa({ sub, paises, regs, selecionado, onSelecionar }: { sub: SubEstudo
       <div className="estudo-mapa">
       <GeoMap
         telaCheia
-        features={features}
-        contexto={contexto}
-        faixaLat={faixa}
-        enquadramento="continente"
+        {...mapa}
         cores={cores}
         estados={estados}
         mostrarNome={selecionado ?? undefined}
@@ -426,6 +424,18 @@ export function Estudo({ paises, onVoltar }: EstudoProps) {
   const [agora] = useState(() => Date.now())
   const regs = lerRegistros()
   const vencidosAgora = separarVencidos(vencidos(regs, agora))
+
+  // Na lista de regiões, os mapas delas já vão sendo calculados nas folgas, um de cada vez.
+  const continente = tela.t === 'continente' ? tela.nome : undefined
+  useEffect(() => {
+    const subs = CONTINENTES_ESTUDO.find((c) => c.nome === continente)?.subregioes ?? []
+    let parar = () => {}
+    const adiantar = (i: number) => {
+      if (subs[i]) parar = adiantarMapa(mapaDaSub(subs[i], paises), () => adiantar(i + 1))
+    }
+    adiantar(0)
+    return () => parar()
+  }, [continente, paises])
 
   if (tela.t === 'revisao') {
     if (rodadaRevisao) {

@@ -41,3 +41,12 @@ test('medir aos poucos antes não muda o enquadramento', () => {
   // Outro centro não aproveita as medidas do anterior.
   expect(enquadrarMapa(lista, 'continente', [], [100, 0]).partes!.get(lista[0])).toEqual(enquadrarMapa(novos(), 'continente', [], [100, 0]).partes!.values().next().value)
 })
+
+test('avisa quando o mapa adiantado termina, para o próximo começar; cancelado, não avisa', async () => {
+  const depois = vi.fn()
+  const cancelado = vi.fn()
+  adiantarMapa({ features: [quadrado('C', 0)], enquadramento: 'continente' }, cancelado)()
+  adiantarMapa({ features: [quadrado('D', 0)], enquadramento: 'continente' }, depois)
+  await vi.waitFor(() => expect(depois).toHaveBeenCalledTimes(1))
+  expect(cancelado).not.toHaveBeenCalled()
+})

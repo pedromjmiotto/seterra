@@ -293,14 +293,14 @@ function mapaPronto(...chave: Parameters<typeof calcularMapa>) {
   if (pronto) return pronto.mapa
   const mapa = calcularMapa(...chave)
   PRONTOS.unshift({ chave, mapa })
-  PRONTOS.length = Math.min(PRONTOS.length, 4)
+  PRONTOS.length = Math.min(PRONTOS.length, 6)
   return mapa
 }
 
 const abreLeve = (features: Item[], enquadramento: Enquadramento) => enquadramento === 'mundo' || features.some((f) => f.leve)
 
 // Calcula o mapa na folga, enquanto a pessoa escolhe o modo: o quiz abre com ele pronto. Devolve como cancelar.
-export function adiantarMapa({ features, enquadramento, centro, faixaLat, pontos = SEM_PONTOS, contorno = SEM_ITENS, contexto = SEM_ITENS }: GeoMapProps): () => void {
+export function adiantarMapa({ features, enquadramento, centro, faixaLat, pontos = SEM_PONTOS, contorno = SEM_ITENS, contexto = SEM_ITENS }: GeoMapProps, depois?: () => void): () => void {
   if (!window.requestIdleCallback) return () => {}
   let medidas: (() => unknown)[] | undefined
   let id = window.requestIdleCallback(function medir(prazo) {
@@ -319,6 +319,7 @@ export function adiantarMapa({ features, enquadramento, centro, faixaLat, pontos
         void (leve ? r?.dLeve : r?.d)
       } while (fila.length && prazo.timeRemaining() > 5)
       if (fila.length) id = window.requestIdleCallback(contornos)
+      else depois?.()
     })
   })
   return () => window.cancelIdleCallback(id)

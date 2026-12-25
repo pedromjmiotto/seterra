@@ -13,7 +13,7 @@ Meça antes e depois, com o processador 6 vezes mais lento. O computador esconde
 | Menus | 24 a 190 ms | cerca de 20 ms |
 | Domínio Europa ou América | 31 a 65 ms | 461 a 525 ms |
 | Mundo inteiro | cerca de 30 ms | 199 a 227 ms |
-| Região do estudo | cerca de 100 ms | 325 a 437 ms |
+| Região do estudo (rodada 383) | 92 a 236 ms | 70 a 115 ms |
 
 - Letra no Digitar: 9 ms. "Mapa realista": 2,6 a 5 s para o relevo aparecer, com uma pausa de cerca de 400 ms.
 - **Já tentado (rodada 380):** calcular o mapa do domínio em fatias antes de mostrá-lo. A travada cai para 265 ms, mas o mapa aparece até 0,4 s depois. Desfeito.

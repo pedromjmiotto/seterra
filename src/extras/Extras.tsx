@@ -1,6 +1,6 @@
 import { geometriasLeves } from '../components/mapaLeve'
 import { caixaEmGraus, maiorParte, partePrincipal, pertoDoQuadro } from '../components/mapaGeometria'
-import { geoArea, geoAzimuthalEqualArea, geoBounds, geoCentroid, geoDistance, geoEqualEarth, geoMercator, geoPath, type GeoPermissibleObjects } from 'd3-geo'
+import { geoArea, geoAzimuthalEqualArea, geoBounds, geoCentroid, geoDistance, geoEqualEarth, geoMercator, geoPath } from 'd3-geo'
 import { useEffect, useRef, useState, type ReactElement } from 'react'
 import { usePintou } from '../components/usePintou'
 import { useVoltaNivel } from '../components/voltaAndroid'
@@ -523,7 +523,7 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
 const LAGOS = LUGARES_NE.lagos.map((x) => ({ type: 'Feature', id: x.id, properties: { name: '' }, geometry: x.geometry }) as Item)
 
 // Porto Rico, Guadalupe e Guam são territórios e não vêm no mapa de países: as vizinhas de uma ilha sumiam do fundo.
-const ILHAS = { type: 'GeometryCollection', geometries: [...ILHAS_CARIBE, ...ILHAS_PACIFICO].map((x) => x.geometry) } as unknown as GeoPermissibleObjects
+const ILHAS = [...ILHAS_CARIBE, ...ILHAS_PACIFICO].map((x) => ({ type: 'Feature', id: x.id, properties: { name: '' }, geometry: x.geometry }) as unknown as Item)
 
 // Altura de um lago em graus: no mapa muito aberto, um de 2 graus tem uns 5 pixels.
 const altura = (x: Item) => caixaEmGraus(x)[1][1] - caixaEmGraus(x)[0][1]
@@ -576,10 +576,9 @@ function mapaDoLugar(lugar: Item, formas: Map<string, Item>) {
   projecao.clipExtent(CORTE)
   return (
     <svg className={projecao.scale() < 125 ? 'mapa-oceano' : undefined} viewBox="0 0 300 220" style={ESTILO_MAPA} aria-hidden="true">
-      <path d={caminho(ILHAS) ?? ''} fill="var(--mapa-contexto)" />
-      {[...formas].filter(([, x]) => perto(x)).map(([id, x]) => (
-        <path key={id} d={caminho(leves?.get(id) ?? x) ?? ''} fill="var(--mapa-contexto)" stroke="#fff" strokeWidth="0.5" />
-      ))}
+      <path d={ILHAS.filter(perto).map((x) => caminho(x) ?? '').join('')} fill="var(--mapa-contexto)" />
+      {/* Um desenho só para todos os países: com um por país, o celular montava até 239 peças a cada pergunta. */}
+      <path d={[...formas].filter(([, x]) => perto(x)).map(([id, x]) => caminho(leves?.get(id) ?? x) ?? '').join('')} fill="var(--mapa-contexto)" stroke="#fff" strokeWidth="0.5" />
       <path d={LAGOS.filter((x) => perto(x) && (!leves || altura(x) > 2)).map((x) => caminho(x) ?? '').join('')} fill="var(--mar)" />
       {/* Lugar minúsculo (Santorini, na Grécia) não se vê sozinho: ganha um círculo em volta. */}
       {Math.max(x1 - x0, y1 - y0) < 8 && <circle cx={(x0 + x1) / 2} cy={(y0 + y1) / 2} r="9" fill="none" stroke="var(--mapa-piscar)" strokeWidth="2" />}
@@ -613,9 +612,8 @@ function mapaDoMarcado(alvo: string, formas: Map<string, Item>) {
   projecao.clipExtent(CORTE)
   return (
     <svg viewBox="0 0 300 220" style={ESTILO_MAPA} aria-hidden="true">
-      {[...formas].filter(([, x]) => perto(x)).map(([id, x]) => (
-        <path key={id} d={caminho((id !== alvo && leves?.get(id)) || x) ?? ''} fill={id === alvo ? 'var(--mapa-piscar)' : 'var(--mapa-contexto)'} stroke="#fff" strokeWidth="0.5" />
-      ))}
+      <path d={[...formas].filter(([id, x]) => id !== alvo && perto(x)).map(([id, x]) => caminho(leves?.get(id) ?? x) ?? '').join('')} fill="var(--mapa-contexto)" stroke="#fff" strokeWidth="0.5" />
+      <path d={caminho(formas.get(alvo)!) ?? ''} fill="var(--mapa-piscar)" stroke="#fff" strokeWidth="0.5" />
       {minusculo && (
         <circle cx={(x0 + x1) / 2} cy={(y0 + y1) / 2} style={{ r: `calc(${Math.max(12, Math.hypot(x1 - x0, y1 - y0) / 2 + 4)}px * var(--marcador, 1))` }} fill="none" stroke="var(--mapa-piscar)" strokeWidth="2" strokeDasharray="2 4" strokeLinecap="round" />
       )}

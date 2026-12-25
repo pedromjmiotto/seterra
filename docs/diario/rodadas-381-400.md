@@ -16,3 +16,12 @@
 - **Arquivos:** `src/extras/Extras.tsx`, `src/extras/pertoDoQuadro.test.ts`.
 - **Verificação:** todas as etapas do `npm run check` passaram (468 testes, um novo). Desenhos comparados antes e depois. Não testado num celular de verdade.
 - **Commit:** "Ilhas da Oceania com vizinhança no Nomear no mapa".
+
+### Rodada 383 — O mapa do estudo abre com menos travada
+
+- **O que mudou:** no modo estudo, a lista de regiões de um continente já vai calculando os mapas delas, um de cada vez. A travada ao abrir a região caiu de 362 a 418 ms para 70 a 115 ms (6 vezes mais lento). Em troca, há uma de 155 a 200 ms na lista, enquanto a pessoa lê.
+- **Mapinhas das perguntas:** os países do fundo são um desenho só (eram até 239 peças), e as ilhas do Caribe e do Pacífico só entram quando estão perto. O ganho medido é pequeno e varia com a pergunta sorteada.
+- **Deixado como estava:** o mapa da pergunta seguinte leva até uns 150 ms para ser preparado, mas isso acontece durante a leitura; o toque responde em cerca de 20 ms.
+- **Arquivos:** `src/estudo/Estudo.tsx`, `src/components/GeoMap.tsx`, `src/components/adiantarMapa.test.tsx`, `src/extras/Extras.tsx`.
+- **Verificação:** todas as etapas do `npm run check` passaram; com o teste novo, são 469. Fotos em 360 × 740. Não testado num celular de verdade.
+- **Commit:** "Mapa do estudo adiantado na lista de regiões".
