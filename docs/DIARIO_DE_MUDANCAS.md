@@ -3253,3 +3253,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/GeoMap.tsx`.
 - **Verificação:** todas as etapas do `npm run check` passaram (462 testes). Nada foi testado num celular de verdade.
 - **Commit:** "Fim de jogo com o continente inteiro à vista".
+
+### Rodada 360 — Versão 0.109.6
+
+- **O que mudou:** só o número da versão, para o APK e o exe com as rodadas 353 a 359.
+- **Engasgos da Ásia, comparados com a 0.109.5 (processador 6 vezes mais lento):** o de 50 ms por arraste já existia. O primeiro arraste ficou um pouco pior: um atraso único de até 84 ms no começo do gesto, contra até 50 ms antes. No resto, um quadro a cada 17 ms nas duas versões.
+- **Por que ficou assim:** não há trabalho longo do código nesses momentos. A explicação mais provável é o preparo da imagem do mapa, que agora abre maior. Diminuir pediria um mapa menor ou borrado.
+- **Arquivos:** `package.json`, `package-lock.json`, `README.md`, `android/app/build.gradle`.
+- **Verificação:** todas as etapas do `npm run check` passaram (462 testes). Nada foi testado num celular de verdade.
+- **Commit:** "Versão 0.109.6".
