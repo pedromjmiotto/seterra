@@ -35,3 +35,13 @@
 - **Domínio:** da lista até a tela, a maior pausa foi de 207 ms na Ásia, 121 na África, 111 na Europa e 86 na Oceania. A pendência foi atualizada.
 - **Verificação:** só documentos mudaram, então o `npm run check` não foi repetido; o app é o mesmo da rodada 421.
 - **Commit:** "Mapas do Modo estudo conferidos".
+
+### Rodada 424 — Desafio diário abre mais rápido
+
+- **O que mudou:** a tela do Desafio diário aparece em cerca de 0,10 s depois do toque; antes, de 0,13 a 0,16 s (celular 6 vezes mais lento, 4 aberturas depois e 4 antes).
+- **Por quê:** a primeira data por extenso faz o navegador carregar os nomes do idioma, uns 60 ms. Agora isso acontece com o app parado na tela inicial. As datas seguintes custam 1 ms.
+- **Tentativa desfeita:** reaproveitar um formatador para os sete dias da semana não mudou nada, porque só o primeiro é caro.
+- **Também medido:** Ajustes, Buscar, Ajuda, Mais quizzes, Bandeiras, Capitais e Modo estudo respondem em até 0,18 s; nas 79 perguntas respondidas pelo robô `passeio.mjs`, nenhuma resposta passou de 0,15 s.
+- **Arquivos:** `src/App.tsx`.
+- **Verificação:** todas as etapas do `npm run check` (490 testes) e foto da tela. Não testado num celular de verdade.
+- **Commit:** "Desafio diário abre mais rápido".

@@ -244,6 +244,8 @@ function Jogo() {
       () => CARGA.paises(idioma, config.vista).then((v) => id && setDados((d) => (d.paises ? d : { ...d, paises: v }))),
       Perguntas.trazer,
       Diario.trazer,
+      // A primeira data por extenso carrega os nomes do idioma: era metade da espera ao abrir o Desafio diário.
+      async () => new Date().toLocaleDateString(idioma, { weekday: 'short' }),
       Ajuda.trazer,
       Estudo.trazer,
       Extras.trazer,
