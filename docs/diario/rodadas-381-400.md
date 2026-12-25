@@ -41,5 +41,5 @@
 - **Limite:** Bioko (Guiné Equatorial) e Tobago ficam longe da parte maior e continuam fora.
 - **Fluidez:** desenhar o Canadá passou de 12 para 25 ms no computador. Em troca, o contorno é desenhado uma vez só por pergunta; antes, tocar na resposta desenhava de novo.
 - **Arquivos:** `src/perguntas/Contorno.tsx`, `src/perguntas/contorno.test.tsx`.
-- **Verificação:** todas as etapas do `npm run check` passaram (470 testes). Os contornos de 188 países foram vistos antes e depois; foto da tela em 360 × 640. Não testado num celular de verdade.
+- **Verificação:** todas as etapas do `npm run check` passaram (470 testes). Os contornos de 198 países foram vistos antes e depois; foto da tela em 360 × 640. Não testado num celular de verdade.
 - **Commit:** "Contorno dos países com as ilhas próximas".
