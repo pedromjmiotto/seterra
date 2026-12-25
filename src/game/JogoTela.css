@@ -409,4 +409,18 @@
   .jogo-tela > .digitar:not(:has(.digitar-botoes)) .digitar-painel details {
     display: none;
   }
+
+  .jogo-tela > .digitar:not(:has(.digitar-botoes)) .geomap.tela-cheia .geomap-svg {
+    height: calc(100% - 106px);
+  }
+
+  /* A caixa e os dois botões numa linha só: em duas, tiravam 53 px do mapa. Se o idioma não deixar caber, quebra. */
+  .jogo-tela .digitar-form input {
+    flex-basis: 120px;
+    min-width: 0;
+  }
+
+  .jogo-tela .digitar-form button {
+    padding-inline: 8px;
+  }
 }

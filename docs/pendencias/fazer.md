@@ -4,7 +4,6 @@
 - Domínio da Ásia e da Oceania: ainda até 0,4 s de pausa se a pessoa abrir logo que chega na lista.
 - Tablet em pé, Digitar: ponta de Hokkaido e uma ilhota das Filipinas sob os botões.
 - Seicheles: distritos da ilha principal pequenos. Contorno dos rios: conferir se algum está incompleto.
-- Aproximar com dois dedos com o teclado aberto: testar.
 
 **Depende de sim, fonte ou aparelho**
 - Página de downloads do GitHub. "Cordilheira Lesser Khingan" e outros lugares sem tradução na fonte.

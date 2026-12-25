@@ -70,3 +70,12 @@
 - **Pendência da 387:** mar falso na Europa no computador conferido, nenhum.
 - **Pausa ao abrir:** com 1,5 s na lista e o celular 6 vezes mais lento, Ásia 371 e Oceania 256 milésimos de segundo. Não mexi: diminui quando a pessoa demora mais para escolher.
 - **Commit:** "O dedo sobre o mapa rola a página".
+
+### Rodada 389 — Digitar com o teclado aberto: mapa 20% mais alto
+
+- **O que mudou:** no modo Digitar, com o teclado do celular aberto, a caixa de escrever e os botões "Enviar" e "Desistir" ficavam em duas linhas. Agora cabem numa só, e a área do mapa passou de cerca de 243 para 295 pixels de altura (tela de 360 × 400). Com o teclado fechado, nada muda.
+- **Pendência resolvida:** aproximar com dois dedos com o teclado aberto funciona. O mapa aproxima, arrasta, vai até o país escrito, mantém o lugar ao fechar o teclado e volta ao tamanho inicial.
+- **Limite:** a caixa ficou mais estreita (181 pixels em português, 135 com os botões em francês). Um nome comprido rola dentro dela.
+- **Arquivos:** `src/game/JogoTela.css`.
+- **Verificação:** todas as etapas do `npm run check` passaram (471 testes). Fotos em 320 × 320, 360 × 400, 412 × 450 e deitado (740 × 360), e em dois quizzes de um país (Portugal e Suécia). O teclado foi simulado encolhendo a tela; não testado num celular de verdade.
+- **Commit:** "Digitar com o teclado aberto: mapa mais alto".

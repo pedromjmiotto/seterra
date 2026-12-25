@@ -9,4 +9,4 @@
 - É o modo com mais problema de espaço. Confira com `ferramentas/teclado.mjs`, em 440 px de altura ou menos.
 - Letra, resposta e teclado já foram medidos e são rápidos (`digitacao.mjs`).
 
-Ainda não testado: aproximar com dois dedos com o teclado aberto.
+- Com o teclado aberto (até 520 px de altura), a caixa e os dois botões ficam numa linha só, para sobrar mapa. A pinça funciona (rodada 389).
