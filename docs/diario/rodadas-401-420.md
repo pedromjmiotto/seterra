@@ -159,3 +159,11 @@
 - **Arquivos:** `src/perguntas/Perguntas.tsx`, `src/extras/Extras.tsx`, `src/estudo/Estudo.tsx`, `src/App.tsx`, `src/index.css`.
 - **Verificação:** revisão de duas cidades jogada até o fim em 320 × 568, com um acerto e um erro: placar certo em cada passo. `sobras.mjs`, 181 jogadas, 0 achados. Todas as etapas do `npm run check` (488 testes). Não testado num celular de verdade.
 - **Commit:** "Botão Próxima e revisão de cidades".
+
+### Rodada 416 — Versão 0.110.0 e medição dos mapas de estados
+
+- **O que mudou:** nada nos mapas. A versão 0.110.0 junta as rodadas 410 a 415: ilhas detalhadas, foguinho, ícones dos continentes, revisão por partes, bandeiras de estados por país e botão "Próxima".
+- **Medição:** mapas de estados de 193 países em 360 × 740. Quase todos usam pelo menos 88% da largura ou da altura livre; os que passam da borda têm ilhas distantes (Svalbard, Páscoa, Coco, Príncipe Eduardo). Não havia o que corrigir.
+- **Por quê:** o usuário pediu para lançar a versão nova (2026-12-25).
+- **Verificação:** todas as etapas do `npm run check` (488 testes). Não testado num celular de verdade.
+- **Commit:** "Versão 0.110.0".
