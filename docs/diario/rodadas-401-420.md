@@ -82,3 +82,11 @@
 - **Arquivos:** `src/extras/Extras.tsx`.
 - **Verificação:** todas as etapas do `npm run check` passaram (482 testes). Fotos de todos os mares e golfos antes e depois. Não testado num celular de verdade. Fora do site.
 - **Commit:** "Mares e golfos com a costa certa".
+
+### Rodada 409 — Países pequenos com contorno de verdade
+
+- **O que mudou:** no quiz "Contorno do país", 50 países pequenos ganharam o desenho detalhado. Antes eram figuras de poucos lados: Barbados tinha 9 pontos e agora tem mais de 30; Malta, Singapura, Santa Lúcia e Andorra também melhoraram. Mônaco, Nauru e Vaticano continuam simples, porque a fonte não traz mais detalhe.
+- **Conferido, sem precisar mudar:** os mapas dos 22 grupos do Modo estudo em 360 px. Só pontinhas de Kiribati e Palau encostam na borda.
+- **Arquivos:** `scripts/dados/build-contornos.mjs`, `src/data/contornos.json`, `src/data/geo.ts`, `src/App.tsx`, `src/perguntas/contorno.test.tsx`.
+- **Verificação:** todas as etapas do `npm run check`; teste novo compara posição e tamanho com o mapa (pegou a Austrália trocada pelas Ilhas Ashmore, corrigido). Não testado num celular de verdade.
+- **Commit:** "Países pequenos com contorno de verdade".

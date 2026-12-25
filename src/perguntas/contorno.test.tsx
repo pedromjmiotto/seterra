@@ -1,6 +1,7 @@
+import { geoArea, geoCentroid, geoDistance } from 'd3-geo'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { expect, it } from 'vitest'
-import { carregarPaises } from '../data/geo'
+import { carregarContornos, carregarPaises } from '../data/geo'
 import { Contorno } from './Contorno'
 
 // Cada parte do país começa com um "M" no desenho.
@@ -24,4 +25,15 @@ it('o país continua grande no quadro: nem Svalbard nem o Havaí encolhem o dese
     expect(lado(0), id).toBeGreaterThan(largura)
     expect(lado(1), id).toBeGreaterThan(altura)
   }
+})
+
+it('país pequeno tem contorno que se reconhece, com a mesma posição do mapa', async () => {
+  const [paises, contornos] = await Promise.all([carregarPaises('pt'), carregarContornos()])
+  const pontos = (f: (typeof paises)[number]) => (f.geometry as { coordinates: number[][][][] }).coordinates.flat(f.geometry.type === 'Polygon' ? 1 : 2).length
+  for (const f of contornos) {
+    const antes = paises.find((p) => p.id === f.id)!
+    expect(geoDistance(geoCentroid(f), geoCentroid(antes)), f.id).toBeLessThan(0.02)
+    expect(geoArea(f), f.id).toBeLessThan(geoArea(antes) * 3)
+  }
+  for (const id of ['BB', 'MT', 'SG', 'LC', 'AD']) expect(pontos(contornos.find((f) => f.id === id)!), id).toBeGreaterThan(30)
 })

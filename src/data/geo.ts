@@ -165,6 +165,12 @@ export async function carregarPaises(idioma: Idioma, vista: 'onu' | 'controle' |
   return [...porId.values()]
 }
 
+// Países pequenos com o contorno detalhado, só para o quiz do contorno (scripts/dados/build-contornos.mjs).
+export async function carregarContornos(): Promise<Item[]> {
+  const contornos = (await import('./contornos.json')).default as unknown as Record<string, Geometry>
+  return Object.entries(contornos).map(([id, geometry]) => ({ type: 'Feature', id, geometry, properties: { name: id } }))
+}
+
 // Estados dos EUA em longitude/latitude, sem DC. Id FIPS de 2 dígitos.
 export async function carregarEstadosLonLat(idioma: Idioma): Promise<Item[]> {
   const topo = (await import('us-atlas/states-10m.json')).default as unknown as Topology

@@ -5,7 +5,7 @@ import { telaAdiada } from './components/telaAdiada'
 import { useNumeros } from './components/useNumeros'
 import { useVoltaAndroid } from './components/voltaAndroid'
 import { AvisoBloqueio, useBloqueio } from './components/Bloqueado'
-import { carregarEstadosLonLat, carregarPaises, type Item } from './data/geo'
+import { carregarContornos, carregarEstadosLonLat, carregarPaises, type Item } from './data/geo'
 import { QUIZZES } from './data/quizzes'
 import { CONTINENTES, FAIXA_LAT_EUROPA, QUIZ_MUNDO, QUIZZES_AMERICAS, type QuizMundo } from './data/quizzesMundo'
 // Ferramenta de desenvolvimento: não entra no app publicado.
@@ -113,14 +113,16 @@ const modos = (): { modo: Modo; rotulo: string }[] => [
 ]
 
 // Dados geográficos por tela: cada um vem do pacote local só quando a tela precisa.
-type Dados = { paises?: Item[]; estadosLonLat?: Item[] }
+type Dados = { paises?: Item[]; estadosLonLat?: Item[]; contornos?: Item[] }
 const CARGA: Record<keyof Dados, (idioma: Idioma, vista: Config['vista']) => Promise<Item[]>> = {
   paises: carregarPaises,
   estadosLonLat: carregarEstadosLonLat,
+  contornos: carregarContornos,
 }
 
 function necessarios(t: Tela): (keyof Dados)[] {
   if (t.tipo === 'jogo') return infoQuiz(t.quizId).estados ? ['estadosLonLat', 'paises'] : ['paises']
+  if (t.tipo === 'perguntaDireta' && t.modo === 'contorno') return ['paises', 'contornos']
   if (['mundo', 'continente', 'modo', 'estudo', 'dominioAmerica', 'perguntaDireta', 'extras'].includes(t.tipo)) return ['paises']
   return []
 }
@@ -545,7 +547,7 @@ function Jogo() {
             tipo: tela.modo,
             resposta: tela.resposta,
             alvos: PAISES.filter((p) => tela.alvos.includes(p.alpha2) && (tela.modo !== 'contorno' || dados.paises?.some((f) => f.id === p.alpha2))),
-            formas: tela.modo === 'contorno' ? new Map(dados.paises?.map((f) => [f.id, f])) : undefined,
+            formas: tela.modo === 'contorno' ? new Map([...(dados.paises ?? []), ...(dados.contornos ?? [])].map((f) => [f.id, f])) : undefined,
           }}
         />
       )}
