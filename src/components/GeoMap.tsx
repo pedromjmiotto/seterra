@@ -4,7 +4,7 @@ import { pointer, select } from 'd3-selection'
 import { zoom, zoomIdentity, zoomTransform, type ZoomBehavior } from 'd3-zoom'
 import type { Item } from '../data/geo'
 import { LOCALE_NUMEROS, TEXTOS } from '../textos'
-import { SEM_DESENHO, ajustarVolta, alcanceLateral, alvoPerto, alvosSob, ALTURA, caixaDaParte, caixaEmGraus, caberNaFaixa, centroDe, cobrirPolos, faixaDaRegiao, FOLGA_DO_PAIS, prenderNoQuiz, prenderNosPolos, enquadrarMapa, contornoDe, meioDaArea, fazFronteira, FIPS_HAVAI, ilhasMinusculas, LARGURA, larguraDoQuiz, MARGEM, MARGEM_CONTINENTE, meioDoQuiz, subirDosBotoes, LUPA_MAXIMA, maiorParte, partePrincipal, medidasAdiantadas, poligonos, TAMANHO_AMPLIADO, TAMANHO_PEQUENO, unirCaixas, type Caixa, quemFoiTocado, vizinhaColada } from './mapaGeometria'
+import { SEM_DESENHO, semCorte, ajustarVolta, alcanceLateral, alvoPerto, alvosSob, ALTURA, caixaDaParte, caixaEmGraus, caberNaFaixa, centroDe, cobrirPolos, faixaDaRegiao, FOLGA_DO_PAIS, prenderNoQuiz, prenderNosPolos, enquadrarMapa, contornoDe, meioDaArea, fazFronteira, FIPS_HAVAI, ilhasMinusculas, LARGURA, larguraDoQuiz, MARGEM, MARGEM_CONTINENTE, meioDoQuiz, subirDosBotoes, LUPA_MAXIMA, maiorParte, partePrincipal, medidasAdiantadas, poligonos, TAMANHO_AMPLIADO, TAMANHO_PEQUENO, unirCaixas, type Caixa, quemFoiTocado, vizinhaColada } from './mapaGeometria'
 import { fundoLeve, geometriasLeves } from './mapaLeve'
 import { carregarFonte, gerarRelevo, type Relevo } from './relevo'
 import { areaLivre, arrumarRotulos, copiaMaisPerto, pontosSob, quantoAndar, quantoCaber } from './rotulos'
@@ -466,6 +466,7 @@ function GeoMapBase({ features: itens, enquadramento, centro, faixaLat, pontos =
     return gl && canto && ((x: number, y: number) => gl.regiaoEm(x - canto.left, y - canto.top)?.id)
   }, [])
   const formasRef = useRef<SVGGElement>(null)
+  const mexendoRef = useRef(false)
   const acertarRef = useRef<(() => void) | undefined>(undefined)
   const [comGl, setComGl] = useState(false)
   const [placaVoltou, setPlacaVoltou] = useState(0)
@@ -497,23 +498,47 @@ const travarVertical = useRef(false)
     enquadramentoRef.current = enquadramento
     temLeveRef.current = temLeve
   }, [enquadramento, temLeve])
+  // Onde vai o nome de cada lugar. Guardado: são todos os pontos da fronteira, três vezes, e na Rússia o toque travava 0,05 s.
+  const lugarDoNome = useMemo(() => {
+    const prontos = new Map<Item, { x: number; y: number; parte: Caixa; caixa: Caixa }>()
+    return (f: Item) => {
+      let lugar = prontos.get(f)
+      if (!lugar) {
+        const caminhoDe = desenho(f.id)
+        const medir = (g: Item['geometry']) => semCorte(caminhoDe, g, () => caminhoDe.bounds(g)) as Caixa
+        const maior = maiorParte(f).geometry
+        const principal = partePrincipal(f).geometry
+        const [x, y] = semCorte(caminhoDe, maior, () => caminhoDe.centroid(maior))
+        const parte = medir(maior)
+        prontos.set(f, (lugar = { x, y, parte, caixa: principal === maior || principal.type === 'Polygon' ? parte : medir(principal) }))
+      }
+      return lugar
+    }
+  }, [desenho])
+  useEffect(() => {
+    if (!window.requestIdleCallback) return
+    const fila = [...features]
+    let id = window.requestIdleCallback(function medir(prazo) {
+      while (fila.length && !mexendoRef.current && prazo.timeRemaining() > 8) lugarDoNome(fila.pop()!)
+      if (fila.length) id = window.requestIdleCallback(medir)
+    })
+    return () => window.cancelIdleCallback(id)
+  }, [features, lugarDoNome])
   // Nome revelado: só recalcula o ponto do rótulo, não as formas dos países.
   const nomeNoMapa = useCallback(
     (id?: string) => {
       const regiao = features.find((f) => f.id === id)
       if (regiao) {
-        const parte = maiorParte(regiao)
-        const [x, y] = desenho(regiao.id).centroid(parte)
-        const [[x0, y0], [x1, y1]] = desenho(regiao.id).bounds(parte)
+        const { x, y, parte: [[x0, y0], [x1, y1]], caixa } = lugarDoNome(regiao)
         const local = regiao.properties.local
         const nome = document.documentElement.dataset.nomeLocal === 'sim' && local && local !== regiao.properties.name ? `${regiao.properties.name} · ${local}` : regiao.properties.name
         if (Number.isFinite(x))
-          return { x, y, nome, caixa: () => desenho(regiao.id).bounds(partePrincipal(regiao)) as Caixa, minusculo: Math.max(x1 - x0, y1 - y0) < TAMANHO_PEQUENO * escala }
+          return { x, y, nome, caixa: () => caixa, minusculo: Math.max(x1 - x0, y1 - y0) < TAMANHO_PEQUENO * escala }
       }
       const ponto = pontosXY.find((p) => p.id === id)
       return ponto ? { x: ponto.cx, y: ponto.cy, nome: ponto.nome, caixa: (): Caixa => [[ponto.cx, ponto.cy], [ponto.cx, ponto.cy]], minusculo: false } : undefined
     },
-    [features, pontosXY, desenho, escala],
+    [features, pontosXY, lugarDoNome, escala],
   )
   const rotulo = useMemo(() => nomeNoMapa(mostrarNome), [nomeNoMapa, mostrarNome])
   const errado = useMemo(() => nomeNoMapa(mostrarErro), [nomeNoMapa, mostrarErro])
@@ -730,12 +755,12 @@ const travarVertical = useRef(false)
       .on('start', (e) => {
         arrastou.current = false
         if (!e.sourceEvent) return
-        emGesto = true
+        emGesto = mexendoRef.current = true
         clearTimeout(redesenhar)
       })
       .on('end', () => {
         if (!emGesto) return
-        emGesto = false
+        emGesto = mexendoRef.current = false
         // Gestos seguidos: redesenhar a cada vez que o dedo sai atrasava o gesto seguinte. Espera um instante.
         if (arrastou.current) redesenhar = window.setTimeout(aplicar, 150)
         // Toque logo depois de um gesto: redesenha já, porque a resposta é medida no mapa desenhado.

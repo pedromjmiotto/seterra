@@ -15,3 +15,16 @@
 - **Arquivos:** `src/components/mapaGl.ts`, `GeoMap.tsx`, `mapaGeometria.ts`, `ferramentas/quadros.mjs`, docs.
 - **Verificação:** todas as etapas do `npm run check`; mesmas respostas da versão antiga na Europa, no Caribe, no mundo e na América do Norte com "Mapa realista", e no Domínio Europa no computador. Não testado num celular de verdade.
 - **Commit:** "Menos lixo na memória ao mexer e ao abrir mapas".
+
+### Rodada 442 — Américas sem quadro perdido, e o toque na Rússia
+
+- **O que mudou:**
+  - Projetar as fronteiras não cria mais um par de números por ponto, e as listas já nascem do tamanho certo. O desenho é o mesmo do D3, ponto a ponto (`semCorte.test.ts`).
+  - O lugar do nome revelado era calculado na hora do toque, com a fronteira inteira, três vezes. Agora é calculado nas folgas e guardado.
+- **Memória pedida do app aberto até 6 s de mapa:** mundo 75,5 → 50,6 MB; Américas 73,9 → 62,9 MB.
+- **Quadros perdidos mexendo (8x mais lento, mais de 25 ms):** Américas 2 → 0, em duas vezes. Mundo de 0 a 2, com o maior em 32 ms, igual à 441.
+- **Quadros perdidos respondendo (4x mais lento, 16 toques):** Rússia 2 (59 ms) → 0; Caribe e Brasil 0. No mundo, na França e na Noruega sobra 1 (26 a 63 ms): é a limpeza de memória do navegador, uma vez por mapa.
+- **Já tentado:** no mundo, o navegador reorganiza as formas invisíveis a cada quadro (até 10 ms, 8x mais lento). Tirar delas o aumento das ilhas não ajuda. Só escondê-las resolve, mas o leitor de tela deixaria de achá-las. Desfeito.
+- **Arquivos:** `src/components/mapaGeometria.ts`, `GeoMap.tsx`, docs.
+- **Verificação:** todas as etapas do `npm run check`; mesmas respostas e fotos da versão antiga na Rússia, na Alemanha com zoom e nas Américas; 86 nomes revelados iguais na Rússia, na Indonésia e na Noruega, com o mesmo sorteio. Não testado num celular de verdade.
+- **Commit:** "Américas e Rússia sem quadro perdido".

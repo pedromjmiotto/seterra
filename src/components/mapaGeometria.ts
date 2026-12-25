@@ -1,5 +1,5 @@
 // Cálculo do enquadramento do mapa, sem React: a mesma regra serve ao componente e aos testes.
-import { geoAlbers, geoArea, geoBounds, geoCentroid, geoConicEqualArea, geoDistance, geoNaturalEarth1, geoNaturalEarth1Raw, geoPath, geoProjection, type GeoPath, type GeoProjection, type GeoRawProjection } from 'd3-geo'
+import { geoAlbers, geoArea, geoBounds, geoCentroid, geoConicEqualArea, geoDistance, geoNaturalEarth1, geoPath, geoProjection, type GeoPath, type GeoProjection, type GeoRawProjection } from 'd3-geo'
 import type { FeatureCollection, Position } from 'geojson'
 import type { Item } from '../data/geo'
 import type { Enquadramento } from './GeoMap'
@@ -139,16 +139,16 @@ const RAD = Math.PI / 180
 const PASSO_CURTO = 3 * RAD
 
 // Pontos de um polígono já no desenho, sem as buscas do D3. undefined: tem trecho longo ou cruza o corte do mapa, e aí o D3 é preciso.
-function projetarDireto(caminho: GeoPath, coordinates: Position[][]): number[][] | undefined {
+function projetarDireto(caminho: GeoPath, coordinates: Position[][]): Float64Array[] | undefined {
   const p = caminho.projection() as GeoProjection
   if (!DIRETAS.has(p)) return undefined
   const giro = p.rotate()[0] * RAD
   const k = p.scale()
   const [tx, ty] = p.translate()
   let [oeste, leste] = [Infinity, -Infinity]
-  const aneis: number[][] = []
+  const aneis: Float64Array[] = []
   for (const anel of coordinates) {
-    const xy: number[] = []
+    const xy = new Float64Array(anel.length * 2)
     let l0 = NaN
     let f0 = NaN
     // São centenas de milhares de pontos: uma lista por ponto virava 20 MB de lixo, e a limpeza travava o mapa segundos depois.
@@ -159,8 +159,11 @@ function projetarDireto(caminho: GeoPath, coordinates: Position[][]): number[][]
       if (Math.abs(l - l0) > PASSO_CURTO || Math.abs(f - f0) > PASSO_CURTO) return undefined
       if (l < oeste) oeste = l
       if (l > leste) leste = l
-      const q = geoNaturalEarth1Raw(l, f)
-      xy.push(tx + k * q[0], ty - k * q[1])
+      // A conta do geoNaturalEarth1Raw do D3, sem criar um par por ponto (semCorte.test.ts confere que o desenho é o mesmo).
+      const f2 = f * f
+      const f4 = f2 * f2
+      xy[2 * i] = tx + k * l * (0.8707 - 0.131979 * f2 + f4 * (-0.013791 + f4 * (0.003971 * f2 - 0.001529 * f4)))
+      xy[2 * i + 1] = ty - k * f * (1.007226 + f2 * (0.015085 + f4 * (-0.044475 + 0.028874 * f2 - 0.005916 * f4)))
       l0 = l
       f0 = f
     }
@@ -211,7 +214,10 @@ export function meioDaArea(caminho: GeoPath, g: Item['geometry']): [number, numb
     if (!aneis) return caminho.centroid(g)
     for (const xy of aneis)
       for (let i = 2; i < xy.length; i += 2) {
-        const [x0, y0, x, y] = [xy[i - 2], xy[i - 1], xy[i], xy[i + 1]]
+        const x0 = xy[i - 2]
+        const y0 = xy[i - 1]
+        const x = xy[i]
+        const y = xy[i + 1]
         const z = y0 * x - x0 * y
         sx += z * (x0 + x)
         sy += z * (y0 + y)
