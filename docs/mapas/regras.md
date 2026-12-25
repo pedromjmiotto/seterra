@@ -9,6 +9,7 @@
 7. Quem conserta um mapa confere os outros: o mesmo código desenha todos.
 
 ## Aceitos ou ainda abertos
+- Em 320 x 568, cerca de dez países têm uma divisão em parte sob um botão (rodada 378).
 - Bornholm (Dinamarca) e um pedaço do Bahrein abrem fora da tela no celular; o resto da divisão aparece.
 - Rússia passa da borda na Europa (combinado).
 - Em tela larga, os cantos arredondados mostram mar falso dos lados: espera decisão (diário, rodada 359).

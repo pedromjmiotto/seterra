@@ -179,3 +179,18 @@
 - **Arquivos:** `src/components/mapaGeometria.ts`, `src/components/rotulos.ts`, os testes dos dois, `src/components/enquadrarPais.test.ts`, `ferramentas/varredura.mjs` e `docs/`.
 - **Verificação:** todas as etapas do `npm run check` passaram. Fotos de Fiji em celular, tablet e computador. Nada foi testado num celular de verdade.
 - **Commit:** "Fiji abre inteiro e nomes de ilhas sem corte".
+
+### Rodada 378 — Mapas de estados inteiros também no celular pequeno
+
+- **O que mudou:**
+  - Países com ilhas em quadros (Nova Zelândia, Palau, Portugal, Espanha, Estados Unidos e outros) agora abrem no espaço livre da tela, desviando da barra e dos botões, como os demais.
+  - Em tela baixa, o país pode abrir um pouco menor para nenhuma parte ficar escondida.
+  - O mini-mapa some quando cobriria uma região inteira nos dois cantos, e passou a enxergar regiões pequenas.
+  - Ao abrir o quiz, a régua some se cobre o meio de uma região. Ela volta ao aproximar.
+- **Por quê:** em 320 × 568, duas divisões da Nova Zelândia, uma de Palau e uma da Austrália abriam totalmente ou quase cobertas; nas Bahamas e em Granada, uma ilha ficava sob a régua ou o mini-mapa. No Congo, Ponta Negra ficava sob o mini-mapa também no tablet.
+- **Medida:** quiz de estados de todos os países em 320 × 568, 768 × 1024 e 1366 × 768 (Clicar) e em 360 × 740, 320 × 568 e 768 × 1024 (Digitar). Nenhuma divisão abre com mais da metade coberta, fora Coyah (Guiné), com 52% sob os botões em 320 × 568, e uma das ilhas de San Andrés (Colômbia), sob a régua; a outra aparece.
+- **O que sobra:** em 320 × 568, cerca de dez países têm uma divisão com 25% a 52% sob um botão ou o mini-mapa.
+- **Também conferido:** cidades da Califórnia, Alasca, Açores e Creta; Nova Zelândia, Peru e Fiji depois de arrastar.
+- **Arquivos:** `src/components/GeoMap.tsx`, `src/components/MiniMapa.tsx`, `src/components/mapaGeometria.ts`, `ferramentas/varredura.mjs` e `docs/`.
+- **Verificação:** todas as etapas do `npm run check` passaram (466 testes). Nada foi testado num celular de verdade.
+- **Commit:** "Mapas de estados inteiros no celular pequeno".

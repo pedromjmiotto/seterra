@@ -27,15 +27,13 @@ export function desenharTerra(paises: Item[], pronto: (d: string) => void) {
 // Quantos pontos do retângulo caem em cima de uma região do quiz. Esconder o meio de uma região (um condado inteiro da Suécia) pesa mais que cobrir a beirada de várias.
 function regioesEmbaixo({ left, top, width, height }: DOMRect): number {
   let n = 0
-  const cobertas = new Set<Element>()
   for (let i = 0; i <= 6; i++)
     for (let j = 0; j <= 4; j++) {
       const regiao = document.elementFromPoint?.(left + (width * i) / 6, top + (height * j) / 4)?.closest('.regiao, .quadro')
-      if (!regiao) continue
-      n++
-      cobertas.add(regiao)
+      if (regiao) n++
     }
-  for (const regiao of cobertas) {
+  // As pequenas passam entre os pontos da grade (Ponta Negra, no Congo): entram todas na conta do meio.
+  for (const regiao of document.querySelectorAll('.clicar .regiao, .clicar .quadro')) {
     const r = regiao.getBoundingClientRect()
     const [x, y] = [r.left + r.width / 2, r.top + r.height / 2]
     if (x > left && x < left + width && y > top && y < top + height) n += 100
@@ -65,7 +63,10 @@ export const MiniMapa = memo(function MiniMapa({ paises, pais }: { paises: Item[
       const emCima = regioesEmbaixo(mini.getBoundingClientRect())
       if (emCima === 0) return
       mini.classList.add('embaixo')
-      if (regioesEmbaixo(mini.getBoundingClientRect()) >= emCima) mini.classList.remove('embaixo')
+      const embaixo = regioesEmbaixo(mini.getBoundingClientRect())
+      if (embaixo >= emCima) mini.classList.remove('embaixo')
+      // Nos dois cantos há uma região inteira: melhor sem mini-mapa do que com ela escondida.
+      if (Math.min(emCima, embaixo) >= 100) mini.style.visibility = 'hidden'
     }
     // O mapa entra depois da tela (GeoMap): antes disso não há região para medir. Com ele na tela, mais dois quadros: o GeoMap desenha o zoom inicial no próximo.
     const esperar = () => {

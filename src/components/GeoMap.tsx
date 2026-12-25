@@ -4,7 +4,7 @@ import { pointer, select } from 'd3-selection'
 import { zoom, zoomIdentity, zoomTransform, type ZoomBehavior } from 'd3-zoom'
 import type { Item } from '../data/geo'
 import { LOCALE_NUMEROS, TEXTOS } from '../textos'
-import { ajustarVolta, alvoPerto, alvosSob, ALTURA, caixaEmGraus, cobrirPolos, FOLGA_DO_PAIS, prenderNosPolos, enquadrarMapa, fazFronteira, FIPS_HAVAI, ilhasMinusculas, LARGURA, larguraDoQuiz, meioDoQuiz, subirDosBotoes, LUPA_MAXIMA, maiorParte, medidasAdiantadas, poligonos, TAMANHO_AMPLIADO, TAMANHO_PEQUENO, unirCaixas, type Caixa, quemFoiTocado, vizinhaColada } from './mapaGeometria'
+import { ajustarVolta, alvoPerto, alvosSob, ALTURA, caixaEmGraus, cobrirPolos, FOLGA_DO_PAIS, prenderNosPolos, enquadrarMapa, fazFronteira, FIPS_HAVAI, ilhasMinusculas, LARGURA, larguraDoQuiz, MARGEM, MARGEM_CONTINENTE, meioDoQuiz, subirDosBotoes, LUPA_MAXIMA, maiorParte, medidasAdiantadas, poligonos, TAMANHO_AMPLIADO, TAMANHO_PEQUENO, unirCaixas, type Caixa, quemFoiTocado, vizinhaColada } from './mapaGeometria'
 import { fundoLeve, geometriasLeves } from './mapaLeve'
 import { gerarRelevo, type Relevo } from './relevo'
 import { areaLivre, arrumarRotulos, copiaMaisPerto, pontosSob, quantoAndar } from './rotulos'
@@ -208,8 +208,19 @@ function calcularMapa(features: Item[], enquadramento: Enquadramento, centro: [n
   const [[fx0], [fx1]] = unirCaixas([...features, ...contexto].flatMap(partes))
   const todosItens = [...features, ...contexto, ...contorno]
   const area = unirCaixas(todosItens.flatMap(partes))
+  // Onde cada parte do quiz aparece: a ilha com quadro conta no quadro dela.
+  const caixasNaTela = quadros.length ? features.flatMap((f) => (caminhos.has(f.id) ? [caixaDe(f)] : partes(f))) : caixasQuiz
+  const area2 = ([[a, b], [c, d]]: Caixa) => (c - a) * (d - b)
+  const centros = features.flatMap((f): [number, number][] => {
+    const l = caminhos.has(f.id) ? [caixaDe(f)] : partes(f)
+    if (!l.length) return []
+    const [[a, b], [c, d]] = l.reduce((m, x) => (area2(x) > area2(m) ? x : m))
+    return [[(a + c) / 2, (b + d) / 2]]
+  })
   return {
     caixasQuiz,
+    caixasNaTela,
+    centros,
     meioY: meioDoQuiz(features.map(partes)),
     escala,
     projecao,
@@ -330,12 +341,13 @@ function GeoMapBase({ features: itens, enquadramento, centro, faixaLat, pontos =
   const periodoRef = useRef(0)
   const copiasRef = useRef<(SVGGElement | null)[]>([])
   const faixaRef = useRef<[number, number]>([0, 0])
+  const centrosRef = useRef<[number, number][]>([])
   const vbWRef = useRef(LARGURA)
 
   // Lido ao montar, como o mapa realista.
   const lupa = document.documentElement.dataset.lupa === 'sim'
   // Caminhos calculados uma vez por dado; o zoom não recalcula nada.
-  const { faixa, regioes, alvos, pontosXY, faixaV, foco, contornoPath, contextoPath, desenho, quadros, caixaPontos, periodo, limites, vbW, vbH, projecao, area, escala, caixasQuiz, meioY } = useMemo(
+  const { faixa, regioes, alvos, pontosXY, faixaV, foco, contornoPath, contextoPath, desenho, quadros, caixaPontos, periodo, limites, vbW, vbH, projecao, area, escala, caixasQuiz, caixasNaTela, centros, meioY } = useMemo(
     () => mapaPronto(features, enquadramento, centro, faixaLat, pontos, contorno, fundo, lupa),
     [features, enquadramento, centro, faixaLat, pontos, contorno, fundo, lupa],
   )
@@ -428,9 +440,10 @@ const travarVertical = useRef(false)
   useEffect(() => {
     periodoRef.current = periodo
     faixaRef.current = faixa
+    centrosRef.current = centros
     vbWRef.current = vbW
     projecaoRef.current = projecao
-  }, [periodo, faixa, vbW, projecao])
+  }, [periodo, faixa, vbW, projecao, centros])
 
   useEffect(() => {
     if (!svgRef.current) return
@@ -541,6 +554,15 @@ const travarVertical = useRef(false)
           const km = (maximo >= 5 * base ? 5 : maximo >= 2 * base ? 2 : 1) * base
           barra.style.width = `${km / kmPorPx}px`
           barra.textContent = `${Number(km.toPrecision(1))} km`
+          // Ao abrir, a régua sai se cobre o meio de uma região (San Andrés, na Colômbia); aproximando, ela volta.
+          if (barra.closest('.jogo-tela') && k <= inicialRef.current.k * 1.001) {
+            const b = barra.getBoundingClientRect()
+            barra.hidden = centrosRef.current.some(([cx, cy]) => {
+              const px = tela.left + tela.width / 2 + (x + cx * k - vb.width / 2) * escala
+              const py = tela.top + tela.height / 2 + (t.y + cy * k - vb.height / 2) * escala
+              return px > b.left && px < b.right && py > b.top && py < b.bottom
+            })
+          }
         }
       }
     }
@@ -739,7 +761,7 @@ const travarVertical = useRef(false)
         inicialRef.current = zoomIdentity.translate(c.x, c.y).scale(c.k)
       } else {
         inicialRef.current = zoomIdentity
-        const l = caixaPontos || (enquadramento === 'pais' && !quadros.length) ? livre() : undefined
+        const l = livre()
         if (l) {
           // O país abre o maior possível: com a folga fixa em volta, o Chile usava metade da largura do celular.
           const { width, height } = l.svg
@@ -748,8 +770,8 @@ const travarVertical = useRef(false)
           // Celular em pé, modo digitar: botões deitados no alto, ao lado do mini-mapa. O país abre abaixo dos dois.
           if (b && b.width > b.height && b.top - l.svg.top < height / 2) l.topo = b.bottom - l.svg.top
           const alto = Math.min(l.base, height) - l.topo
-          const folga = enquadramento === 'pais' ? FOLGA_DO_PAIS : 0
-          let k = Math.max(1, Math.min(width / (vbW - 2 * folga), alto / (vbH - 2 * folga)) * 0.94 / escala)
+          const folga = enquadramento === 'pais' ? (quadros.length ? MARGEM_CONTINENTE : FOLGA_DO_PAIS) : quadros.length ? MARGEM : 0
+          let k = Math.min(width / (vbW - 2 * folga), alto / (vbH - 2 * folga)) * 0.94 / escala
           let [x0, y0, x1, y1] = [folga, folga, vbW - folga, vbH - folga]
           // Cidades juntas num canto do estado (São Paulo): abre nelas. Os 38% de folga mostram o contorno em volta, para dar noção de lugar.
           if (caixaPontos) {
@@ -759,13 +781,18 @@ const travarVertical = useRef(false)
           }
           const [cx, cy] = [(x0 + x1) / 2, (y0 + y1) / 2]
           const meio = l.topo + alto / 2
-          const medidos = caixaPontos ? pontosXY.map((p): Caixa => [[p.cx, p.cy], [p.cx, p.cy]]) : caixasQuiz
+          const medidos = caixaPontos ? pontosXY.map((p): Caixa => [[p.cx, p.cy], [p.cx, p.cy]]) : caixasNaTela
           const caixas = (acima: number) => medidos.map((c) => c.map(([x, y]) => [width / 2 + (x - cx) * escala * k, meio - acima + (y - cy) * escala * k]) as typeof c)
           const desviar = (acima: number, topo = l.topo + 8) => (b ? subirDosBotoes(caixas(acima), [[b.left - l.svg.left, b.top - l.svg.top], [b.right - l.svg.left, b.bottom - l.svg.top]], height, topo) : 0)
           let subir = desviar(0)
-          // Sem espaço para subir (Filipinas), abre um pouco menor.
-          while (k > 1 && desviar(subir, -Infinity) > 0) {
-            k = Math.max(1, k * 0.95)
+          // Sem espaço para subir (Filipinas), abre um pouco menor; se nem assim, fica do tamanho que cabia.
+          const cheio = { k, subir }
+          while (desviar(subir, -Infinity) > 0) {
+            k *= 0.95
+            if (k < cheio.k * 0.75) {
+              ;({ k, subir } = cheio)
+              break
+            }
             subir = desviar(0)
           }
           // Botões no alto (modo digitar): desce para o norte aparecer, se sobra espaço embaixo.
@@ -783,7 +810,7 @@ const travarVertical = useRef(false)
     }
     enquadrarRef.current = enquadrar
     enquadrar()
-  }, [enquadramento, limites, vbW, vbH, faixaV, foco, caixaPontos, pontosXY, faixa, periodo, quadros, area, caixasQuiz, projecao])
+  }, [enquadramento, limites, vbW, vbH, faixaV, foco, caixaPontos, pontosXY, faixa, periodo, quadros, area, caixasQuiz, caixasNaTela, projecao])
 
   // Contornos detalhados calculados um a um com a tela parada: todos de uma vez, ao aproximar, travavam a Noruega por meio segundo.
   useEffect(() => {

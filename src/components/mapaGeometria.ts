@@ -6,9 +6,9 @@ import type { Enquadramento } from './GeoMap'
 
 export const LARGURA = 960
 export const ALTURA = 600
-const MARGEM = 20
+export const MARGEM = 20
 // Folga em volta dos continentes: com 10, o Amapá e outros extremos ficavam colados na borda.
-const MARGEM_CONTINENTE = 40
+export const MARGEM_CONTINENTE = 40
 
 export interface Quadro {
   id: string
