@@ -249,10 +249,21 @@ section:has(> .perg > .membros-mapa) {
   padding: 10px 0;
   border-top: 1px solid var(--cor-borda);
 }
+/* Nome comprido ("Jablonowygebirge") quebra ao lado do mapa em vez de empurrar a tela para o lado. */
+.perg-erros li > span {
+  min-width: 0;
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
 .perg-erros-mapa {
   flex: none;
   width: 150px;
   line-height: 0;
+}
+@media (max-width: 340px) {
+  .perg-erros-mapa {
+    width: 116px;
+  }
 }
 .perg-erros img {
   width: 48px;

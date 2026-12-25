@@ -30,3 +30,13 @@
 - **Arquivos:** `src/estudo/Estudo.css`, `ferramentas/sobras.mjs`.
 - **Verificação:** todas as etapas do `npm run check` passaram (480 testes). Os 22 grupos do Modo estudo cabem na tela, em português, alemão e húngaro; as 198 fichas, com a letra para dislexia grande. Não testado num celular de verdade. Fora do site.
 - **Commit:** "Modo estudo cabe na tela com a letra para dislexia".
+
+### Rodada 404 — Lista de erros cabe na tela com nomes compridos
+
+- **O que mudou:** no fim da rodada de perguntas, a lista do que a pessoa errou não quebrava palavra comprida. Em alemão, com letra grande, em tela de 320 px, a página chegava a 365 px e os nomes ficavam cortados ("Transantarktisches Gebirge"). Agora cabe. Em tela de até 340 px, o mapinha ao lado ficou menor, para o nome ter espaço.
+- **Robô `sobras.mjs`:** agora joga as rodadas de perguntas até o resultado, mede o contraste das letras e o tamanho dos botões, e responde "não" às perguntas de confirmação. Provado com defeitos plantados.
+- **Também conferido, sem defeito:** contraste e botões nos temas claro, escuro, alto contraste e daltonismo.
+- **"Ponto de vista do mapa":** medido de novo, responde em 0,02 s, com travada de no máximo 0,2 s em três toques seguidos (celular simulado, 6 vezes mais lento). Saiu da lista de pendências.
+- **Arquivos:** `src/perguntas/Perguntas.css`, `ferramentas/sobras.mjs`.
+- **Verificação:** todas as etapas do `npm run check` passaram (480 testes). Alemão com letra grande em 320 e 360 px, com fotos; passeios em holandês e português depois do conserto. Uma palavra muito longa ("nordamerikanischen") ainda parte em duas linhas em 320 px. Não testado num celular de verdade. Fora do site.
+- **Commit:** "Lista de erros cabe na tela com nomes compridos".

@@ -3,7 +3,6 @@
 **Pequeno, pode entrar num ciclo**
 - Domínio da Ásia e da Oceania: ainda cerca de 0,3 s de pausa se a pessoa abrir logo que chega na lista.
 - Tablet em pé, Digitar: ponta de Hokkaido, uma ilhota das Filipinas e 42% de uma província da Coreia do Norte sob os botões.
-- "Ponto de vista do mapa", nos Ajustes: pausa de até 0,3 s ao trocar.
 - Seicheles: distritos da ilha principal pequenos. Contorno dos rios: conferir se algum está incompleto.
 
 **Depende de sim, fonte ou aparelho**
