@@ -1,7 +1,7 @@
 # Ainda por fazer
 
 **Pequeno, pode entrar num ciclo**
-- Domínio da Ásia e da Oceania: ainda cerca de 0,3 s de pausa se a pessoa abrir logo que chega na lista.
+- Domínio da Ásia: cerca de 0,2 s de pausa se a pessoa abrir logo que chega na lista (medido na rodada 423, celular 6 vezes mais lento).
 - Tablet em pé, Digitar: ponta de Hokkaido, uma ilhota das Filipinas e 42% de uma província da Coreia do Norte sob os botões.
 - Seicheles: distritos da ilha principal pequenos. Contorno dos rios: conferir se algum está incompleto.
 

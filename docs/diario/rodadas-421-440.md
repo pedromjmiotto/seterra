@@ -25,3 +25,13 @@
 - **Ainda existe:** no mapa-múndi, a primeira aproximação faz uma pausa única de uns 60 ms (celular 6 vezes mais lento), na troca pelo contorno detalhado. Pequena demais para justificar mais código.
 - **Verificação:** build e lint. Os testes não foram repetidos, porque o app é o mesmo da rodada 421.
 - **Commit:** "Varredura da placa de vídeo nos outros mapas".
+
+### Rodada 423 — Mapas do Modo estudo conferidos
+
+- **O que mudou:** nada no app.
+- **Correção da rodada 421:** lá o estudo foi dado como medido, mas o caminho parava na lista de sub-regiões, que não tem mapa. O quadro perdido visto ali era o navegador começando a rolar a página, sem código do app envolvido.
+- **Medição do mapa de verdade (placa de vídeo, maior tarefa por gesto):** Europa Meridional 12 ms, Europa Oriental 21 ms. Sem defeito.
+- **Enquadramento:** fotos das 22 sub-regiões em 360 × 740; nenhum país da sub-região cortado.
+- **Domínio:** da lista até a tela, a maior pausa foi de 207 ms na Ásia, 121 na África, 111 na Europa e 86 na Oceania. A pendência foi atualizada.
+- **Verificação:** só documentos mudaram, então o `npm run check` não foi repetido; o app é o mesmo da rodada 421.
+- **Commit:** "Mapas do Modo estudo conferidos".

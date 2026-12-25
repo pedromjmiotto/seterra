@@ -50,3 +50,5 @@ node ferramentas/folha.mjs capturas/robo capturas/robo/folha.png europa-360 euro
 - No máximo dois ao mesmo tempo.
 - No quiz de clicar estados, o último botão do caminho é `"Quiz d"`.
 - Antes de confiar num robô novo, prove que ele acha um defeito conhecido.
+
+Mapa do Modo estudo: o caminho precisa da sub-região, `["Modo estudo","Europa","Europa Meridional"]`. Só com o continente, a tela é uma lista, e o robô mede a página rolando sem avisar.
