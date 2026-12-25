@@ -77,3 +77,20 @@ it('o nome revelado não fica atrás da barra de cima do jogo', () => {
   // 30 px para baixo, menos os 14 que o nome já sobe no CSS.
   expect(svg.querySelector('text')!.style.translate).toBe('0px 16px')
 })
+
+it('o nome revelado sai de baixo da régua e dos botões de zoom, e não encosta na borda', () => {
+  document.body.innerHTML = '<div class="geomap"><svg><g><text class="rotulo-revelado"></text></g></svg><div class="escala-mapa"></div><div class="geomap-zoom"></div></div>'
+  const svg = document.querySelector('svg')!
+  const caixa = (seletor: string, r: DOMRect) => { document.querySelector(seletor)!.getBoundingClientRect = () => r }
+  const nome = svg.querySelector('text')!
+  caixa('svg', new DOMRect(0, 0, 300, 700))
+  caixa('.escala-mapa', new DOMRect(8, 10, 60, 14))
+  caixa('.geomap-zoom', new DOMRect(250, 500, 40, 120))
+  // -20 encosta na borda (24 para entrar) e cai na régua: desce até 26, 14 px acima no CSS.
+  caixa('text', new DOMRect(-20, 12, 100, 16))
+  arrumarRotulos(svg)
+  expect(nome.style.translate).toBe('24px')
+  caixa('text', new DOMRect(190, 550, 80, 16))
+  arrumarRotulos(svg)
+  expect(nome.style.translate).toBe('-24px -14px')
+})

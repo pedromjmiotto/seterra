@@ -51,6 +51,9 @@ export function arrumarRotulos(svg: SVGSVGElement) {
   const mapa = areaLivre(svg)
   const naTela = (x: number, y: number) => x >= r.left && x <= r.right && y >= r.top && y <= r.bottom
   const ocupadas: Caixa[] = []
+  const geomap = svg.closest('.geomap')
+  const regua = geomap?.querySelector('.escala-mapa')?.getBoundingClientRect()
+  const zoom = geomap?.querySelector('.geomap-zoom')?.getBoundingClientRect()
 
   // O alvo revelado e o erro (nomes centralizados) têm prioridade e só são empurrados para dentro do mapa.
   for (const nome of [...svg.querySelectorAll<SVGTextElement>('.rotulo-revelado'), ...svg.querySelectorAll<SVGTextElement>('.rotulo-errado')]) {
@@ -65,8 +68,12 @@ export function arrumarRotulos(svg: SVGSVGElement) {
     let dx = 0
     let dy = 0
     if (naTela(c.left + c.width / 2, c.top + c.height / 2)) {
-      dx = Math.max(0, mapa.x - c.left) - Math.max(0, c.right - mapa.x - mapa.w)
+      dx = Math.max(0, mapa.x + 4 - c.left) - Math.max(0, c.right + 4 - mapa.x - mapa.w)
       dy = Math.max(0, mapa.y - c.top) - Math.max(0, c.bottom - mapa.y - mapa.h)
+      const bate = (o?: DOMRect) => !!o && cruza({ x: o.x, y: o.y, w: o.width, h: o.height }, { x: c.left + dx, y: c.top + dy, w: c.width, h: c.height })
+      // A régua e os botões de zoom ficam por cima do mapa e cobriam o nome: ele passa para o lado de dentro da régua e à esquerda dos botões.
+      if (bate(zoom) && zoom!.left - 4 - c.width >= mapa.x) dx = zoom!.left - 4 - c.right
+      if (bate(regua)) dy = regua!.top < mapa.y + mapa.h / 2 ? regua!.bottom + 2 - c.top : regua!.top - 2 - c.bottom
       // O nome do erro sai de cima do nome certo: logo abaixo dele.
       const certo = ocupadas.find((o) => cruza(o, { x: c.left + dx, y: c.top + dy, w: c.width, h: c.height }))
       if (certo) dy = certo.y + certo.h - c.top

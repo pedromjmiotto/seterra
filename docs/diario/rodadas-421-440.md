@@ -45,3 +45,13 @@
 - **Arquivos:** `src/App.tsx`.
 - **Verificação:** todas as etapas do `npm run check` (490 testes) e foto da tela. Não testado num celular de verdade.
 - **Commit:** "Desafio diário abre mais rápido".
+
+### Rodada 425 — Nome revelado fora da régua e da borda
+
+- **O que mudou:** o nome que aparece no país (resposta ou erro) não fica mais embaixo da régua de km nem dos botões de zoom, e mantém 4 px da borda da tela. Antes, com letra grande, "França" ficava escondido pela régua.
+- **Por quê:** achado nas fotos da comparação abaixo; o defeito já existia na versão do site.
+- **Versão do site contra a nova, pixel a pixel (antes desta correção):** abrir, aproximar e tocar, na Europa com 12 opções de aparência, na Oceania com 5 e na Noruega com 4. Diferença de até 0,23% ao abrir e 0,03% ou menos depois. O país respondido foi comparado na Europa (8 opções) e na Noruega. As mudanças das rodadas 417 a 421 não quebraram a aparência.
+- **Enquadramento:** seis mapas inteiros e 12 sub-regiões, em Clicar e Digitar, em 320 × 568 e 768 × 1024 (os inteiros também em 1366 × 768): nenhum país escondido além dos combinados (Rússia na borda da Europa, mapa-múndi de polo a polo).
+- **Arquivos:** `src/components/rotulos.ts`, `src/components/rotulos.test.ts`.
+- **Verificação:** todas as etapas do `npm run check` (491 testes, um novo) e fotos com letra normal e grande. O desvio dos botões de zoom só foi conferido no teste. Não testado num celular de verdade.
+- **Commit:** "Nome revelado fora da régua e da borda".
