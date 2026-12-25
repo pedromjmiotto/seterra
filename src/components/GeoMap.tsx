@@ -109,7 +109,7 @@ function faixaDosItens(features: Item[]): [number, number] | undefined {
 
 function calcularMapa(features: Item[], enquadramento: Enquadramento, centro: [number, number] | undefined, faixaLat: [number, number] | undefined, pontos: Ponto[], contorno: Item[], fundo: Item[], lupa: boolean) {
   const contexto = enquadramento === 'continente' || enquadramento === 'pais' ? fundoLeve(features.length ? features : contorno, fundo) : fundo
-  const { projecao, quadros = [], vbW, vbH, periodo, limites, partes: medidas } = enquadrarMapa(features, enquadramento, contorno, centro, pontos)
+  const { projecao, quadros = [], vbW, vbH, periodo, limites, partes: medidas, medir } = enquadrarMapa(features, enquadramento, contorno, centro, pontos)
   const caminho = geoPath(projecao)
   const caminhos = new Map(quadros.map((q) => [q.id, geoPath(q.projecao)]))
   const desenho = (id: string) => caminhos.get(id) ?? caminho
@@ -118,7 +118,7 @@ function calcularMapa(features: Item[], enquadramento: Enquadramento, centro: [n
   const partes = (f: Item) => {
     let l = partesDe.get(f)
     if (!l) {
-      l = poligonos(f).map((coordinates) => caminho.bounds({ type: 'Polygon', coordinates }))
+      l = poligonos(f).map(medir ?? ((coordinates) => caminho.bounds({ type: 'Polygon', coordinates })))
       partesDe.set(f, l)
     }
     return l
@@ -304,7 +304,7 @@ export function adiantarMapa({ features, enquadramento, centro, faixaLat, pontos
   if (!window.requestIdleCallback) return () => {}
   let medidas: (() => unknown)[] | undefined
   let id = window.requestIdleCallback(function medir(prazo) {
-    medidas ??= enquadramento === 'mundo' || enquadramento === 'continente' ? medidasAdiantadas(features, contorno, centro) : []
+    medidas ??= enquadramento === 'mundo' || enquadramento === 'continente' ? medidasAdiantadas(features, [...contorno, ...(enquadramento === 'mundo' ? contexto : fundoLeve(features.length ? features : contorno, contexto))], centro) : []
     while (medidas.length && prazo.timeRemaining() > 5) medidas.pop()!()
     if (medidas.length) {
       id = window.requestIdleCallback(medir)
@@ -323,6 +323,16 @@ export function adiantarMapa({ features, enquadramento, centro, faixaLat, pontos
     })
   })
   return () => window.cancelIdleCallback(id)
+}
+
+// Vários mapas, um de cada vez: na lista que leva a eles, ainda não se sabe qual a pessoa vai abrir.
+export function adiantarMapas(mapas: (() => GeoMapProps)[]): () => void {
+  let parar = () => {}
+  const proximo = (i: number) => {
+    if (mapas[i]) parar = adiantarMapa(mapas[i](), () => proximo(i + 1))
+  }
+  proximo(0)
+  return () => parar()
 }
 
 function GeoMapBase({ features: itens, enquadramento, centro, faixaLat, pontos = SEM_PONTOS, contorno: borda = SEM_ITENS, contexto: volta = SEM_ITENS, estados = {}, cores, dificuldade = 'fronteiras', telaCheia = false, mostrarNome, mostrarErro, onClique, onDuplo, coordenadas, nomes, posicao }: GeoMapProps) {

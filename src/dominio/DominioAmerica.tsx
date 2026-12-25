@@ -10,15 +10,14 @@ import { adiantarMapa, GeoMap, type Ponto } from '../components/GeoMap'
 import { usePintou } from '../components/usePintou'
 import { podeSair, useVoltaAndroid } from '../components/voltaAndroid'
 import NOMES_CIDADES from '../data/nomesCidades.json'
-import NOMES_PAISES from '../data/estadosAmericaPaises.json'
-import MUNDO from '../data/world.json'
+import { mapaDoDominio, PAISES, paisesDaRegiao, type Regiao } from './mapaDoDominio'
 import QUIZ_PAISES from '../data/quizPaises.json'
 import { carregarEstadosLonLat, nomeEstado, type Item } from '../data/geo'
 import { APELIDOS_EUA } from '../data/siglasEua'
 import { nomeDoPais } from '../data/nomesPaises'
 import { nomeEstadoAmerica } from '../data/nomesEstadosAmerica'
 import { ClickGame } from '../game/ClickGame'
-import { aliasesCidades, aliasesSemTipo, semRepetidos, corDominio, dominioEstado, lerProgresso, fracao, opcoesNivel, porcento, registrarProgresso, faltamParaLiberar, medalha, chaveModo, chaveGrupo, gruposDe, cidadesLiberadas, fracaoGrupo, fracaoNoGrupo, progressoEstados, fracaoPais, paisLiberado, fracaoEstados, fracaoCidades, temQuizEstados, totalEstados } from '../game/dominio'
+import { aliasesCidades, aliasesSemTipo, semRepetidos, corDominio, dominioEstado, lerProgresso, fracao, opcoesNivel, porcento, registrarProgresso, faltamParaLiberar, medalha, chaveModo, chaveGrupo, gruposDe, cidadesLiberadas, fracaoGrupo, fracaoNoGrupo, progressoEstados, fracaoPais, paisLiberado, fracaoEstados, fracaoCidades, totalEstados } from '../game/dominio'
 import { registrarResposta } from '../game/leitner'
 import { apagarDadosPais } from '../game/apagarPais'
 import { ApagarDados } from './ApagarDados'
@@ -54,18 +53,10 @@ interface EstadoAm {
   leve?: Item['geometry']
 }
 // Os EUA têm os dados em outros arquivos (us-atlas e Census), com o FIPS como id.
-const PAISES: Record<string, string> = { ...NOMES_PAISES, US: 'Estados Unidos' }
 let anoCidadesEua = 0
 // Um arquivo por país, carregado só quando o país é aberto.
 // No build, o contorno vem em 'topo' (ver vite.config.ts); no desenvolvimento, em 'geo'.
 const ARQUIVOS = import.meta.glob<{ estados: EstadoAm[]; topo?: Topology }>('../data/estadosAmerica/*.json', { import: 'default' })
-
-// O mapa 'continente' abre com zoom; com a faixa de latitude inteira ele abre mostrando tudo.
-// Constante de módulo: um array novo a cada render reposicionaria o mapa.
-const MAPA_INTEIRO: [number, number] = [-90, 90]
-// Europa: abre no continente, sem a Sibéria e as ilhas árticas esticarem o mapa.
-const FAIXA_EUROPA: [number, number] = [34, 71]
-const CONTINENTE = new Map(MUNDO.flatMap((c) => c.subregioes.flatMap((s) => s.paises.map((p) => [p.alpha2, c.continente] as const))))
 
 interface Carregado {
   estado: EstadoAm
@@ -143,7 +134,6 @@ type Tela =
   | { t: 'jogo'; pais: string; id: string; pedido: number; modo: Modo }
 
 // Continentes como em world.json.
-export type Regiao = 'Américas' | 'Europa' | 'Ásia' | 'África' | 'Oceania'
 const TELAS = {
   Américas: { titulo: () => TEXTOS.dominioAmerica, icone: '🌎' },
   Europa: { titulo: () => TEXTOS.dominioEuropa, icone: '🌍' },
@@ -208,8 +198,7 @@ function mapaDasCidades(paises: Item[], pais: string, id: string, pedido: number
 export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: DominioAmericaProps) {
   const soCidades = alcance === 'cidades'
   const pintou = usePintou()
-  // Kiribati, Mônaco e Saara Ocidental têm uma região só: no modo Estados a tela deles abria sem nenhum quiz.
-  const daRegiao = Object.keys(PAISES).filter((a) => CONTINENTE.get(a) === regiao && (soCidades || temQuizEstados(a)))
+  const daRegiao = paisesDaRegiao(regiao, soCidades)
   const [tela, setTela] = useState<Tela>(inicial ?? { t: 'paises' })
   useVoltaAndroid(tela, setTela)
   // Muda a cada partida para reler o progresso gravado.
@@ -270,7 +259,8 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
       </section>
     )
   if (tela.t === 'paises') {
-    const clicaveis = paises.filter((f) => daRegiao.includes(f.id))
+    const mapa = mapaDoDominio(regiao, soCidades, paises)
+    const clicaveis = mapa.features
     const cores: Record<string, string> = {}
     for (const f of clicaveis) cores[f.id] = corDominio(fracaoPais(f.id, soCidades))
     // No modo cidades, país sem nenhuma cidade liberada fica bloqueado: não abre e vai para o fim da lista.
@@ -285,7 +275,7 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
         <CabecalhoTela titulo={TELAS[regiao].titulo()} icone={TELAS[regiao].icone} onVoltar={onVoltar} />
         <p>{textoComCores(TEXTOS.dominioInstrucaoPais)}</p>
         {regiao === 'Europa' && <p className="dominio-aviso">{TEXTOS.avisoTerritorios}</p>}
-        <GeoMap features={clicaveis} contexto={paises.filter((f) => !clicaveis.includes(f))} enquadramento="continente" faixaLat={regiao === 'Europa' ? FAIXA_EUROPA : MAPA_INTEIRO} cores={cores} onClique={(a) => (liberado(a) ? abrir(a) : bloqueio.tocar(a, TEXTOS.bloqueadoPais(nomePais(a)), irQuizEstados(a)))} />
+        <GeoMap {...mapa} cores={cores} onClique={(a) => (liberado(a) ? abrir(a) : bloqueio.tocar(a, TEXTOS.bloqueadoPais(nomePais(a)), irQuizEstados(a)))} />
         {bloqueio.aviso && <AvisoBloqueio texto={bloqueio.aviso} acao={bloqueio.acao} onFechar={bloqueio.fechar} />}
         {ultimo && daRegiao.includes(ultimo) && liberado(ultimo) && (
           <button type="button" onClick={() => abrir(ultimo)}>

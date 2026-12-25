@@ -29,6 +29,8 @@ export interface Enquadrado {
   limites: [[number, number], [number, number]]
   // Caixa de cada parte de cada país, quando o enquadramento já precisou medir.
   partes?: Map<Item, Caixa[]>
+  // Mede outra parte (país de fundo) na mesma conta, aproveitando o que já foi medido nas folgas.
+  medir?: (coordinates: Position[][]) => Caixa
 }
 
 const FIPS_ALASCA = '02'
@@ -390,8 +392,15 @@ function medidorDoCentro(lon: number) {
   }
   return { projecao, medir }
 }
+// O centro de um país não muda: calculado a cada mapa, era um terço do preparo da lista de continentes.
+const CENTROS = new WeakMap<object, [number, number]>()
+function centroDe(f: Item): [number, number] {
+  let c = CENTROS.get(f.geometry)
+  if (!c) CENTROS.set(f.geometry, (c = geoCentroid(f)))
+  return c
+}
 // Sem centro definido (quiz de continente), o mapa abre no meio dos países: cada país pesa igual.
-const lonDoCentro = (features: Item[], centro?: [number, number]) => (centro ?? geoCentroid({ type: 'MultiPoint', coordinates: features.map((ft) => geoCentroid(ft)) }))[0]
+const lonDoCentro = (features: Item[], centro?: [number, number]) => (centro ?? geoCentroid({ type: 'MultiPoint', coordinates: features.map(centroDe) }))[0]
 
 // As medidas do mapa do mundo ou de um continente, uma a uma, para fazer nas folgas do celular.
 export function medidasAdiantadas(features: Item[], contorno: Item[], centro?: [number, number]): (() => unknown)[] {
@@ -417,7 +426,8 @@ export function enquadrarMapa(features: Item[], enquadramento: Enquadramento, co
   const tx = MARGEM_CONTINENTE - x0 * k
   const ty = MARGEM_CONTINENTE - y0 * k
   projecao.scale(projecao.scale() * k).translate([tx, ty])
-  const partes = new Map([...medidas].map(([f, l]) => [f, l.map(([[a, b], [c, d]]): Caixa => [[a * k + tx, b * k + ty], [c * k + tx, d * k + ty]])] as const))
+  const noDesenho = ([[a, b], [c, d]]: Caixa): Caixa => [[a * k + tx, b * k + ty], [c * k + tx, d * k + ty]]
+  const partes = new Map([...medidas].map(([f, l]) => [f, l.map(noDesenho)] as const))
   const semGiro = geoNaturalEarth1().scale(projecao.scale())
   const periodo = Math.abs(semGiro([180, 0])![0] - semGiro([-180, 0])![0])
   return {
@@ -427,6 +437,7 @@ export function enquadrarMapa(features: Item[], enquadramento: Enquadramento, co
     periodo,
     limites: [[0, 0], [vbW, vbH]],
     partes,
+    medir: (c) => noDesenho(medir(c)),
   }
 }
 

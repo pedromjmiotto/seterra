@@ -25,3 +25,12 @@
 - **Arquivos:** `src/estudo/Estudo.tsx`, `src/components/GeoMap.tsx`, `src/components/adiantarMapa.test.tsx`, `src/extras/Extras.tsx`.
 - **Verificação:** todas as etapas do `npm run check` passaram; com o teste novo, são 469. Fotos em 360 × 740. Não testado num celular de verdade.
 - **Commit:** "Mapa do estudo adiantado na lista de regiões".
+
+### Rodada 384 — Modo domínio abre com menos travada
+
+- **O que mudou:** a lista de continentes do Modo domínio (e de "Estados") já vai calculando os mapas deles, um de cada vez. Com o celular 6 vezes mais lento e cerca de 1,5 s na lista, a travada ao abrir caiu de 514 para 128 ms na América e de 408 para 83 ms na Europa. Oceania foi de 369 para 259 e Ásia, de 543 para 387, porque são as últimas da fila.
+- **Cálculo mais barato:** o centro de cada país fica guardado, e os países do fundo são medidos aos poucos. O pedaço grande do cálculo caiu de 750 para 231 ms, somando os cinco mapas. Nos quizzes, a travada depois de escolher o continente caiu de 256 para 91 ms (Ásia) e de 176 para 73 (Europa).
+- **Custo:** a lista de continentes tem agora travadas curtas, de até 125 ms, enquanto a pessoa lê.
+- **Arquivos:** `src/dominio/mapaDoDominio.ts` (novo), `src/dominio/DominioAmerica.tsx`, `src/App.tsx`, `src/components/GeoMap.tsx`, `src/components/mapaGeometria.ts`, `src/estudo/Estudo.tsx`, `src/telas.test.tsx`.
+- **Verificação:** todas as etapas do `npm run check` passaram (469 testes). As fotos de América, Europa e Oceania ficaram idênticas às de antes. Não testado num celular de verdade.
+- **Commit:** "Mapas do domínio adiantados na lista de continentes".

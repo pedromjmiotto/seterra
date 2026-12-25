@@ -11,7 +11,7 @@ import { CONTINENTES, FAIXA_LAT_EUROPA, QUIZ_MUNDO, QUIZZES_AMERICAS, type QuizM
 // Ferramenta de desenvolvimento: não entra no app publicado.
 const PaginaDev = import.meta.env.DEV ? lazy(() => import('./dev/PaginaDev')) : null
 // Telas pesadas (dados de cidades e de estudo) carregam só quando abertas.
-import type { Regiao } from './dominio/DominioAmerica'
+import { mapaDoDominio, REGIOES, type Regiao } from './dominio/mapaDoDominio'
 const DominioAmerica = telaAdiada(() => import('./dominio/DominioAmerica').then((m) => m.DominioAmerica))
 const Perguntas = telaAdiada(() => import('./perguntas/Perguntas').then((m) => m.Perguntas))
 const Extras = telaAdiada(() => import('./extras/Extras').then((m) => m.Extras))
@@ -50,7 +50,7 @@ import { GruposRegiao, paisesDoGrupo } from './perguntas/GruposRegiao'
 import { GloboDecorativo } from './components/GloboDecorativo'
 import { IconeInicio } from './components/IconesInicio'
 import { iconeQuiz } from './components/icones'
-import { adiantarMapa, type Dificuldade, type Enquadramento } from './components/GeoMap'
+import { adiantarMapa, adiantarMapas, type Dificuldade, type Enquadramento } from './components/GeoMap'
 import { TEXTOS } from './textos'
 import { aplicarConfig, lerConfig, salvarConfig, type Config, type Tema } from './config'
 import { aliasesDe } from './data/aliases'
@@ -266,6 +266,13 @@ function Jogo() {
   useEffect(() => {
     if (quizEscolhido && dados.paises && (dados.estadosLonLat || !infoQuiz(quizEscolhido).estados)) return adiantarMapa(mapaDoQuiz(quizEscolhido, dados))
   }, [quizEscolhido, dados])
+
+  // Na lista de continentes do Modo domínio, os mapas deles também.
+  const listaDominio = tela.tipo === 'mapas' && config.modoComplexo && modoMapas !== 'paises' ? modoMapas : undefined
+  useEffect(() => {
+    const { paises } = dados
+    if (listaDominio && paises) return adiantarMapas(REGIOES.map((r) => () => mapaDoDominio(r, listaDominio === 'dominio', paises)))
+  }, [listaDominio, dados])
 
   // Recarregar é o que refaz um import que falhou (o navegador guarda a falha).
   if (erro)

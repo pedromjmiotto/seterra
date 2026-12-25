@@ -24,7 +24,7 @@ import { useEsc } from '../components/useEsc'
 import { IconeInicio } from '../components/IconesInicio'
 import { APELIDOS_EUA } from '../data/siglasEua'
 import { useVoltaAndroid, useVoltaNivel } from '../components/voltaAndroid'
-import { adiantarMapa, GeoMap, type EstadoRegiao } from '../components/GeoMap'
+import { adiantarMapas, GeoMap, type EstadoRegiao } from '../components/GeoMap'
 import { caixaEmGraus, maiorParte, unirCaixas } from '../components/mapaGeometria'
 import { lerRegistros, registrarResposta, statusItem, vencidos, type Status } from '../game/leitner'
 import { montarRodada, opcoesEscolha, type Pergunta } from '../game/perguntas'
@@ -429,12 +429,7 @@ export function Estudo({ paises, onVoltar }: EstudoProps) {
   const continente = tela.t === 'continente' ? tela.nome : undefined
   useEffect(() => {
     const subs = CONTINENTES_ESTUDO.find((c) => c.nome === continente)?.subregioes ?? []
-    let parar = () => {}
-    const adiantar = (i: number) => {
-      if (subs[i]) parar = adiantarMapa(mapaDaSub(subs[i], paises), () => adiantar(i + 1))
-    }
-    adiantar(0)
-    return () => parar()
+    return adiantarMapas(subs.map((s) => () => mapaDaSub(s, paises)))
   }, [continente, paises])
 
   if (tela.t === 'revisao') {
