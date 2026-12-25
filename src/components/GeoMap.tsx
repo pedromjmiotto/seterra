@@ -4,7 +4,7 @@ import { pointer, select } from 'd3-selection'
 import { zoom, zoomIdentity, zoomTransform, type ZoomBehavior } from 'd3-zoom'
 import type { Item } from '../data/geo'
 import { LOCALE_NUMEROS, TEXTOS } from '../textos'
-import { ajustarVolta, alcanceLateral, alvoPerto, alvosSob, ALTURA, caixaDaParte, caixaEmGraus, caberNaFaixa, centroDe, cobrirPolos, faixaDaRegiao, FOLGA_DO_PAIS, prenderNoQuiz, prenderNosPolos, enquadrarMapa, semCorte, fazFronteira, FIPS_HAVAI, ilhasMinusculas, LARGURA, larguraDoQuiz, MARGEM, MARGEM_CONTINENTE, meioDoQuiz, subirDosBotoes, LUPA_MAXIMA, maiorParte, medidasAdiantadas, poligonos, TAMANHO_AMPLIADO, TAMANHO_PEQUENO, unirCaixas, type Caixa, quemFoiTocado, vizinhaColada } from './mapaGeometria'
+import { ajustarVolta, alcanceLateral, alvoPerto, alvosSob, ALTURA, caixaDaParte, caixaEmGraus, caberNaFaixa, centroDe, cobrirPolos, faixaDaRegiao, FOLGA_DO_PAIS, prenderNoQuiz, prenderNosPolos, enquadrarMapa, contornoDe, meioDaArea, fazFronteira, FIPS_HAVAI, ilhasMinusculas, LARGURA, larguraDoQuiz, MARGEM, MARGEM_CONTINENTE, meioDoQuiz, subirDosBotoes, LUPA_MAXIMA, maiorParte, medidasAdiantadas, poligonos, TAMANHO_AMPLIADO, TAMANHO_PEQUENO, unirCaixas, type Caixa, quemFoiTocado, vizinhaColada } from './mapaGeometria'
 import { fundoLeve, geometriasLeves } from './mapaLeve'
 import { carregarFonte, gerarRelevo, type Relevo } from './relevo'
 import { areaLivre, arrumarRotulos, copiaMaisPerto, pontosSob, quantoAndar } from './rotulos'
@@ -128,14 +128,13 @@ function calcularMapa(features: Item[], enquadramento: Enquadramento, centro: [n
     const leve = (enquadramento === 'mundo' && !f.proprio ? geometriasLeves().get(f.id) : undefined) ?? f.leve
     let d: string | undefined
     let dLeve: string | undefined
-    const contornoDe = (g: Item) => semCorte(caminhoDe, g.geometry, () => caminhoDe(g))
-    const detalhado = () => (d ??= contornoDe(f) ?? '')
+    const detalhado = () => (d ??= contornoDe(caminhoDe, f.geometry) ?? '')
     return {
       get d() {
         return detalhado()
       },
       get dLeve() {
-        return (dLeve ??= leve ? (contornoDe({ ...f, geometry: leve }) ?? detalhado()) : detalhado())
+        return (dLeve ??= leve ? (contornoDe(caminhoDe, leve) ?? detalhado()) : detalhado())
       },
     }
   }
@@ -147,7 +146,7 @@ function calcularMapa(features: Item[], enquadramento: Enquadramento, centro: [n
     const ponto = (cx: number, cy: number) => (Number.isFinite(cx) && Number.isFinite(cy) ? [{ id: f.id, cx, cy }] : [])
     const [[x0, y0], [x1, y1]] = caixaDe(f)
     if (pequeno([[x0, y0], [x1, y1]])) {
-      const c = d.centroid(f)
+      const c = meioDaArea(d, f.geometry)
       return ponto(Number.isFinite(c[0]) ? c[0] : (x0 + x1) / 2, Number.isFinite(c[1]) ? c[1] : (y0 + y1) / 2)
     }
     // País de várias ilhas espalhadas (ex.: Kiribati): cada ilha pequena ganha o seu alvo.

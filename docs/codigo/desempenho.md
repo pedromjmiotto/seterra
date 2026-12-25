@@ -28,6 +28,7 @@ Meça antes e depois, com o processador 6 vezes mais lento. O computador esconde
 - Abrir o app (rodada 400, celular 6 vezes mais lento): "Começar" responde em 0,13 a 0,27 s (28 aberturas), contra 0,31 a 0,46 s na 398. A lista de mapas aparece em 0,11 s, contra 0,28 a 0,33 s.
   - Vem pronto no app, sem conta na abertura: o globo (`globo.json`) e os contornos leves dos países (`paisesLeves.json`).
   - As tabelas das outras escritas (337 KB) entram 1,5 s depois, em partes: `src/fontes/escritas.ts`. Não volte a importá-las no `main.tsx`.
+- Tocar em "Jogar" sem esperar nada (rodada 401): o mundo aparece em 0,32 a 0,41 s, contra 0,45 a 0,64 s; domínio da Ásia, pausa de cerca de 0,3 s, contra 0,43 s. No mundo e nos continentes, `projetarDireto` (`mapaGeometria.ts`) projeta ponto a ponto; o D3 só entra em trecho longo ou que cruza o corte. `semCorte.test.ts` exige o mesmo resultado do D3.
 - **Já tentado (rodada 399):** gravar os dados grandes como texto (`json.stringify` no Vite). Não abriu mais rápido. Desfeito.
 - **Cuidado com o medidor:** até a rodada 399, os robôs ligavam `Runtime.enable`, e o navegador lia o app inteiro de novo. A abertura parecia 0,3 a 0,4 s mais lenta. Medidas de abertura anteriores não se comparam com as novas.
 - **Cuidado com o medidor:** `toques.mjs` às vezes conta o mapa que entra depois como se fosse a resposta. Na dúvida, repita e compare.

@@ -1,5 +1,5 @@
 // Cálculo do enquadramento do mapa, sem React: a mesma regra serve ao componente e aos testes.
-import { geoAlbers, geoArea, geoBounds, geoCentroid, geoConicEqualArea, geoDistance, geoNaturalEarth1, geoPath, geoProjection, type GeoPath, type GeoProjection, type GeoRawProjection } from 'd3-geo'
+import { geoAlbers, geoArea, geoBounds, geoCentroid, geoConicEqualArea, geoDistance, geoNaturalEarth1, geoNaturalEarth1Raw, geoPath, geoProjection, type GeoPath, type GeoProjection, type GeoRawProjection } from 'd3-geo'
 import type { FeatureCollection, Position } from 'geojson'
 import type { Item } from '../data/geo'
 import type { Enquadramento } from './GeoMap'
@@ -132,7 +132,86 @@ export function semCorte<T>(caminho: GeoPath, g: Item['geometry'], fazer: () => 
   }
 }
 
+// Projeções do mundo e dos continentes (Natural Earth, sem inclinar): nelas vale a conta direta.
+const DIRETAS = new WeakSet<object>()
+const RAD = Math.PI / 180
+// Entre pontos a até 3 graus um do outro o D3 nunca acrescenta curva: basta projetar cada ponto.
+const PASSO_CURTO = 3 * RAD
+
+// Pontos de um polígono já no desenho, sem as buscas do D3. undefined: tem trecho longo ou cruza o corte do mapa, e aí o D3 é preciso.
+function projetarDireto(caminho: GeoPath, coordinates: Position[][]): number[][] | undefined {
+  const p = caminho.projection() as GeoProjection
+  if (!DIRETAS.has(p)) return undefined
+  const giro = p.rotate()[0] * RAD
+  const k = p.scale()
+  const [tx, ty] = p.translate()
+  let [oeste, leste] = [Infinity, -Infinity]
+  const aneis: number[][] = []
+  for (const anel of coordinates) {
+    const xy: number[] = []
+    let [l0, f0] = [NaN, NaN]
+    for (const [lon, lat] of anel) {
+      let l = lon * RAD + giro
+      if (Math.abs(l) > Math.PI) l -= Math.round(l / (2 * Math.PI)) * 2 * Math.PI
+      const f = lat * RAD
+      if (Math.abs(l - l0) > PASSO_CURTO || Math.abs(f - f0) > PASSO_CURTO) return undefined
+      if (l < oeste) oeste = l
+      if (l > leste) leste = l
+      const [x, y] = geoNaturalEarth1Raw(l, f)
+      xy.push(tx + k * x, ty - k * y)
+      ;[l0, f0] = [l, f]
+    }
+    aneis.push(xy)
+  }
+  return leste - oeste < 179 * RAD ? aneis : undefined
+}
+
+// O mesmo texto que o D3 daria (três casas; o ponto que fecha o anel vira Z).
+const milesimo = (n: number) => Math.round(n * 1e3) / 1e3
+export function contornoDe(caminho: GeoPath, g: Item['geometry']): string | null {
+  let d = ''
+  for (const poligono of poligonos({ geometry: g })) {
+    const aneis = projetarDireto(caminho, poligono)
+    if (!aneis) return semCorte(caminho, g, () => caminho(g))
+    for (const xy of aneis) {
+      for (let i = 0; i < xy.length - 2; i += 2) d += `${i ? 'L' : 'M'}${milesimo(xy[i])},${milesimo(xy[i + 1])}`
+      d += 'Z'
+    }
+  }
+  return d || null
+}
+
+// Centro da área no desenho, como o do D3.
+export function meioDaArea(caminho: GeoPath, g: Item['geometry']): [number, number] {
+  let [sx, sy, sz] = [0, 0, 0]
+  for (const poligono of poligonos({ geometry: g })) {
+    const aneis = projetarDireto(caminho, poligono)
+    if (!aneis) return caminho.centroid(g)
+    for (const xy of aneis)
+      for (let i = 2; i < xy.length; i += 2) {
+        const [x0, y0, x, y] = [xy[i - 2], xy[i - 1], xy[i], xy[i + 1]]
+        const z = y0 * x - x0 * y
+        sx += z * (x0 + x)
+        sy += z * (y0 + y)
+        sz += z * 3
+      }
+  }
+  return sz ? [sx / sz, sy / sz] : caminho.centroid(g)
+}
+
 export function caixaDaParte(caminho: GeoPath, coordinates: Position[][]): Caixa {
+  const direto = projetarDireto(caminho, coordinates)
+  if (direto) {
+    const c: Caixa = [[Infinity, Infinity], [-Infinity, -Infinity]]
+    for (const xy of direto)
+      for (let i = 0; i < xy.length; i += 2) {
+        if (xy[i] < c[0][0]) c[0][0] = xy[i]
+        if (xy[i] > c[1][0]) c[1][0] = xy[i]
+        if (xy[i + 1] < c[0][1]) c[0][1] = xy[i + 1]
+        if (xy[i + 1] > c[1][1]) c[1][1] = xy[i + 1]
+      }
+    return c
+  }
   const parte = { type: 'Polygon' as const, coordinates }
   return semCorte(caminho, parte, () => caminho.bounds(parte))
 }
@@ -419,6 +498,7 @@ function medidorDoCentro(lon: number) {
   if (medidasDoCentro.lon !== lon) medidasDoCentro = { lon, caixas: new WeakMap() }
   const { caixas } = medidasDoCentro
   const projecao = geoNaturalEarth1().rotate([-lon, 0]).translate([0, 0])
+  DIRETAS.add(projecao)
   const caminho = geoPath(projecao)
   const medir = (coordinates: Position[][]): Caixa => {
     let caixa = caixas.get(coordinates)
@@ -512,9 +592,13 @@ export const TAMANHO_AMPLIADO = 22
 export const LUPA_MAXIMA = 14
 export const TAMANHO_ILHOTA = 8
 // Países que se encostam têm pontos iguais na fronteira (a fonte guarda a linha uma vez só).
+// Cada ponto vira um número (grade de 0,00001 grau, 1 metro), guardado por país: comparar textos pesava na abertura do mundo.
+const PONTOS = new WeakMap<object, Set<number>>()
+const numeroDo = ([lon, lat]: Position) => Math.round((lon + 180) * 1e5) * 2e7 + Math.round((lat + 90) * 1e5)
 export function fazFronteira(a: Item, b: Item): boolean {
-  const pontos = new Set(poligonos(a).flat(2).map(String))
-  return poligonos(b).some((p) => p.some((anel) => anel.some((x) => pontos.has(String(x)))))
+  let pontos = PONTOS.get(a.geometry)
+  if (!pontos) PONTOS.set(a.geometry, (pontos = new Set(poligonos(a).flat(2).map(numeroDo))))
+  return poligonos(b).some((p) => p.some((anel) => anel.some((x) => pontos.has(numeroDo(x)))))
 }
 
 // País de ilhas minúsculas (Kiribati, Maldivas): a ilha típica não chega a TAMANHO_ILHOTA e a maior passa pouco disso. Ganha traço grosso, senão some no mar.

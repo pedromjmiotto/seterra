@@ -1,7 +1,7 @@
 import { geoNaturalEarth1, geoPath } from 'd3-geo'
 import { expect, it } from 'vitest'
 import { carregarPaises } from '../data/geo'
-import { semCorte } from './mapaGeometria'
+import { caixaDaParte, contornoDe, enquadrarMapa, fazFronteira, meioDaArea, poligonos, semCorte } from './mapaGeometria'
 
 it('pular o corte dá o mesmo desenho e a mesma caixa, em qualquer centro, e quem cruza o corte continua cortado', async () => {
   const paises = await carregarPaises('pt')
@@ -23,3 +23,29 @@ it('pular o corte dá o mesmo desenho e a mesma caixa, em qualquer centro, e que
   // Se quase ninguém pular, o ganho sumiu.
   expect(pulados).toBeGreaterThan(paises.length * 5 * 0.9)
 })
+
+it('a conta direta dá o mesmo contorno e a mesma caixa e o mesmo centro que o D3, no mundo e em mapas aproximados', async () => {
+  const paises = await carregarPaises('pt')
+  const quizzes = [paises, paises.filter((f) => ['FR', 'IT', 'GB', 'NO', 'GR'].includes(f.id)), paises.filter((f) => ['FJ', 'NZ', 'KI', 'AU'].includes(f.id)), paises.filter((f) => ['CA', 'US', 'MX'].includes(f.id))]
+  for (const quiz of quizzes) {
+    const { projecao } = enquadrarMapa(quiz, quiz === paises ? 'mundo' : 'continente')
+    const caminho = geoPath(projecao)
+    const normal = geoPath(geoNaturalEarth1().rotate(projecao.rotate()).scale(projecao.scale()).translate(projecao.translate()))
+    for (const f of paises) {
+      for (const g of [f.geometry, f.leve]) if (g) expect(contornoDe(caminho, g), f.id).toBe(normal(g))
+      const meio = normal.centroid(f)
+      if (Number.isFinite(meio[0])) meioDaArea(caminho, f.geometry).forEach((v, i) => expect(v, f.id).toBeCloseTo(meio[i], 4))
+      for (const coordinates of poligonos(f)) {
+        const [certa, direta] = [normal.bounds({ type: 'Polygon', coordinates }).flat(), caixaDaParte(caminho, coordinates).flat()]
+        direta.forEach((v, i) => (Number.isFinite(certa[i]) ? expect(v, f.id).toBeCloseTo(certa[i], 6) : expect(v).toBe(certa[i])))
+      }
+    }
+  }
+}, 30000)
+
+it('fronteira por número acha os mesmos vizinhos que comparar ponto por ponto', async () => {
+  const paises = await carregarPaises('pt')
+  const textos = new Map(paises.map((f) => [f, new Set(poligonos(f).flat(2).map(String))]))
+  const erradas = paises.flatMap((a) => paises.filter((b) => a !== b && fazFronteira(a, b) !== [...textos.get(b)!].some((x) => textos.get(a)!.has(x))).map((b) => a.id + b.id))
+  expect(erradas).toEqual([])
+}, 30000)
