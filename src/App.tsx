@@ -737,7 +737,7 @@ function Ajuste({ rotulo, valor, onClick, children }: { rotulo: string; valor?: 
       <span className="ajuste-rotulo">{rotulo}</span>
       <span className="ajuste-valor">
         {valor}
-        {onClick && <span aria-hidden="true"> ›</span>}
+        {(onClick || (children && !valor)) && <span aria-hidden="true"> ›</span>}
         {children}
       </span>
     </>

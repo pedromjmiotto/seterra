@@ -751,7 +751,7 @@ function Escolhas({ tipo, formas, so }: { tipo: TipoEscolha; formas: Map<string,
       {escolhido !== null && (
         <>
           {p.detalhe && <p>{p.detalhe}</p>}
-          <button ref={focar} type="button" onClick={() => { setEscolhido(null); setI(i + 1) }}>
+          <button ref={focar} type="button" className="botao-principal proxima" onClick={() => { setEscolhido(null); setI(i + 1) }}>
             {TEXTOS.proxima}
           </button>
           <NotasDisputa paises={p.sobre ?? [p.certo]} />
@@ -872,7 +872,7 @@ function Ordem({ valores, instrucao, unidade, minimo }: { valores: Map<string, n
         <>
           <p className="perg-msg certo">{errou ? TEXTOS.certoSemPonto : TEXTOS.extras.ordemCerta}</p>
           <p>{gabarito(grupo)}</p>
-          <button ref={focar} type="button" onClick={() => abrir({ ...rodadas, rodada: rodadas.rodada + 1 })}>{TEXTOS.proxima}</button>
+          <button ref={focar} type="button" className="botao-principal proxima" onClick={() => abrir({ ...rodadas, rodada: rodadas.rodada + 1 })}>{TEXTOS.proxima}</button>
           {/* Depois do botão: quatro países juntam muitas notas. */}
           <NotasDisputa paises={grupo.map((p) => p.alpha2)} />
         </>

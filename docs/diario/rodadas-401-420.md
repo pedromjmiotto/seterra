@@ -148,3 +148,14 @@
 - **Arquivos:** `src/components/icones.ts`, `src/perguntas/GruposRegiao.tsx`, `src/App.tsx`, `src/index.css`, `src/estatisticas/`, `scripts/dados/build-icones-continentes.mjs`, `src/data/iconesContinentes.json`.
 - **Verificação:** fotos em 411 × 820 (claro e escuro) e em 320 × 568 com letra grande. O arquivo principal cresceu 0,1% (732,3 para 733,0 KB compactado). Teste novo: todo quiz de continente e sub-região tem contorno. Todas as etapas do `npm run check` (488 testes). Não testado num celular de verdade.
 - **Commit:** "Contorno do continente em todas as listas".
+
+### Rodada 415 — Botão "Próxima" e revisão de cidades
+
+- **O que mudou:**
+  - "Próxima" virou um botão verde na largura da tela, em bandeiras, capitais, "Mais quizzes" e revisão. Era pequeno e com a mesma cara dos outros, sendo o único passo depois de responder.
+  - Revisão de cidades: mesma cara das outras perguntas (centralizada, com placar de acertos e dica no campo). Era a única tela alinhada à esquerda e sem placar.
+  - Configurações: "Importar progresso" ganhou a seta que as linhas vizinhas já tinham.
+- **Por quê:** 14 telas fotografadas em 411 × 820, à procura de defeitos como os do print do usuário.
+- **Arquivos:** `src/perguntas/Perguntas.tsx`, `src/extras/Extras.tsx`, `src/estudo/Estudo.tsx`, `src/App.tsx`, `src/index.css`.
+- **Verificação:** revisão de duas cidades jogada até o fim em 320 × 568, com um acerto e um erro: placar certo em cada passo. `sobras.mjs`, 181 jogadas, 0 achados. Todas as etapas do `npm run check` (488 testes). Não testado num celular de verdade.
+- **Commit:** "Botão Próxima e revisão de cidades".

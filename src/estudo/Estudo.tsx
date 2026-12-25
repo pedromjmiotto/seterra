@@ -393,16 +393,17 @@ function RevisaoCidades({ ids: vencidas, onFim }: { ids: string[]; onFim: () => 
   }
 
   return (
-    <div className="estudo-revisao">
-      <VoltarTopo onClick={onFim} />
-      <p>
-        {i + 1}/{ids.length}
-        {pais && ` · ${nomeDoPais(pais, PAISES.find((p) => p.alpha2 === pais)?.nome ?? '')}`}
-      </p>
+    <section className="perg">
+      <div className="perg-barra">
+        <VoltarTopo onClick={onFim} />
+        <span>{i + 1}/{ids.length}</span>
+        <span>{TEXTOS.acertos}: {i - erros.length + (concluido(e) && !errou ? 1 : 0)}</span>
+      </div>
+      {pais && <p>{nomeDoPais(pais, PAISES.find((p) => p.alpha2 === pais)?.nome ?? '')}</p>}
       <h2>{TEXTOS.emQualEstadoFica(nome)}</h2>
       {!acabou && (
         <form className="digitar-form" onSubmit={enviar}>
-          <input type="text" value={texto} onChange={(ev) => setTexto(ev.target.value)} autoFocus autoComplete="off" aria-label={TEXTOS.campoNome} />
+          <input type="text" value={texto} onChange={(ev) => setTexto(ev.target.value)} placeholder={TEXTOS.dicaCampo} autoFocus autoComplete="off" aria-label={TEXTOS.campoNome} />
           <button type="submit">{TEXTOS.enviar}</button>
           <button type="button" onClick={() => {
             setEstado(desistir(e))
@@ -417,13 +418,13 @@ function RevisaoCidades({ ids: vencidas, onFim }: { ids: string[]; onFim: () => 
       {acabou && (
         <>
           <p className={`perg-msg ${concluido(e) ? 'certo' : 'errado'}`}>{concluido(e) ? `✓ ${errou ? TEXTOS.certoSemPonto : TEXTOS.certo}` : `✗ ${TEXTOS.errado} ${TEXTOS.resposta(resposta)}`}</p>
-          {pais && <NotasDisputa paises={[pais]} />}
-          <button ref={focar} type="button" onClick={proxima}>
+          <button ref={focar} type="button" className="botao-principal proxima" onClick={proxima}>
             {TEXTOS.proxima}
           </button>
+          {pais && <NotasDisputa paises={[pais]} />}
         </>
       )}
-    </div>
+    </section>
   )
 }
 
