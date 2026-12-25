@@ -13,6 +13,6 @@ const ev=async e=>{const r=await c('Runtime.evaluate',{expression:`(async()=>{co
 await ev(`localStorage.setItem('seterra:usuarios','{"lista":["Teste"],"atual":0}');localStorage.setItem('seterra:config','{"realista":true}');setTimeout(()=>location.reload(),50)`);await w(4000)
 console.log(await ev(`const f=[];for(const p of ['Começar','Américas','América do Sul','Clicar','Jogar']){let b;for(let i=0;i<40&&!b;i++){b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim().startsWith(p));await w(80)}f.push(p+':'+!!b);b?.click();await w(400)}for(let i=0;i<100&&!document.querySelector('.geomap.realista');i++)await w(100);await w(500);return f.join(' ')+' relevo:'+!!document.querySelector('image.relevo')+' | '+document.body.innerText.replace(/\\s+/g,' ').slice(0,120)`))
 const s=await c('Page.captureScreenshot',{format:'png'});writeFileSync(process.argv[2]??'capturas/robo/exe.png',Buffer.from(s.data,'base64'))
-await c('Browser.close').catch(()=>{})}catch(e){console.log('FALHA',e.message)}
+void c('Browser.close')}catch(e){console.log('FALHA',e.message)}
 await w(1500);try{execSync('taskkill /PID '+p.pid+' /T /F',{stdio:'ignore'})}catch{}
 process.exit(0)

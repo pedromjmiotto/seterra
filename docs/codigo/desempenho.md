@@ -16,4 +16,5 @@ Meça antes e depois, com o processador 6 vezes mais lento. O computador esconde
 | Região do estudo | cerca de 100 ms | 325 a 437 ms |
 
 - Letra no Digitar: 9 ms. "Mapa realista": 2,6 a 5 s para o relevo aparecer, com uma pausa de cerca de 400 ms.
+- **Já tentado (rodada 380):** calcular o mapa do domínio em fatias antes de mostrá-lo. A travada cai para 265 ms, mas o mapa aparece até 0,4 s depois. Desfeito.
 - **Cuidado com o medidor:** `toques.mjs` às vezes conta o mapa que entra depois como se fosse a resposta. Na dúvida, repita e compare.

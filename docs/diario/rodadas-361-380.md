@@ -205,3 +205,12 @@
 - **Arquivos:** `src/components/GeoMap.tsx`, `src/components/mapaGeometria.ts`, `src/components/mapaGeometria.test.ts`, `ferramentas/varredura.mjs` e `docs/`.
 - **Verificação:** todas as etapas do `npm run check` passaram (467 testes, um novo). Nada foi testado num celular de verdade.
 - **Commit:** "Arrastar não perde mais o país de vista".
+
+### Rodada 380 — Versão 0.109.9, APK e exe
+
+- **O que mudou:** a versão 0.109.9 junta as rodadas 377 a 379: Fiji inteiro, mapas de estados no celular pequeno, arraste que não perde o país e nomes de ilhas sem corte.
+- **Tentativa desfeita:** calcular o mapa do Modo domínio aos poucos. A maior travada caía de cerca de 450 para 265 ms, mas o mapa levava de 0,1 a 0,4 s a mais para aparecer e o toque respondia mais tarde. Nas folgas do celular, em vez de fatias, demorava mais que o dobro.
+- **Arquivos:** os que guardam o número da versão e `docs/`.
+- **Verificação:** todas as etapas do `npm run check` passaram (467 testes). O APK tem a versão 0.109.9 (código 147) e a assinatura certa; o exe abriu e entrou num quiz. O APK não foi instalado num celular.
+- **Publicação:** o site continua na 0.109.8. O APK é uma janela para o site: as melhorias só chegam ao celular quando o site for publicado.
+- **Commit:** "Versão 0.109.9, APK e exe".
