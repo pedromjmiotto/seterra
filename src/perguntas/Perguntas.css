@@ -52,6 +52,13 @@
     height: 35vh;
   }
 
+  @media (max-height: 600px) {
+    .perg > svg {
+      /* Nunca mais largo que 2:1, a forma do desenho: sobrava mar falso dos lados. */
+      height: max(28vh, 50vw);
+    }
+  }
+
   html[data-texto='grande'] .perg-bandeira-grande {
     width: auto;
     height: 15vh;
@@ -80,6 +87,10 @@
 
 .perg-opcoes button {
   min-height: 56px;
+  padding-inline: 8px;
+  /* Palavra maior que o botão ("semipresidencialista") quebra em vez de vazar. */
+  hyphens: auto;
+  overflow-wrap: anywhere;
   line-height: 1.25;
   display: flex;
   align-items: center;
@@ -94,7 +105,7 @@
 
   .perg-opcoes button {
     position: relative;
-    padding-inline: 28px;
+    padding-inline: 24px;
     counter-increment: opcao;
   }
 

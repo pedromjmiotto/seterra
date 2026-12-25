@@ -3271,3 +3271,14 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/game/ClickGame.tsx`, `src/game/ClickGame.css`, `src/telas.test.tsx` e a frase apagada nos arquivos de idioma em `src/i18n/`.
 - **Verificação:** todas as etapas do `npm run check` passaram (462 testes). Nada foi testado num celular de verdade; os outros idiomas não foram fotografados.
 - **Commit:** "Cartão de resultado cabe em celular pequeno".
+
+### Rodada 362 — Respostas cabem nos botões em celular pequeno
+
+- **O que mudou:**
+  - "República semipresidencialista" não vaza mais do botão: quebra em "semi-presidencialista". Qualquer outra palavra maior que o botão também quebra em vez de vazar.
+  - Em celular baixo (até 600 de altura), o mapa da pergunta ficou um pouco menor, e o botão "Próxima" aparece inteiro.
+  - O "✓" e o "✗" ficam sempre junto da palavra. Com mouse, em janela estreita, ficavam sozinhos na linha de cima.
+- **Como foi achado:** um robô abriu 70 quizzes de "Mais quizzes" em tela de 320 × 568, respondeu a uma pergunta em cada e procurou texto cortado, botões sobrepostos e botões fora da tela. Os menus (em português, alemão e polonês) não tinham defeito.
+- **Verificação:** depois da correção, 52 dos 70 quizzes foram abertos de novo, e em nenhum o "Próxima" saiu da tela. Sete deles, em 320 × 568 e 360 × 600, foram refeitos com o ajuste final do mapa, sem mar falso dos lados. Todas as etapas do `npm run check` passaram (462 testes). Nada foi testado num celular de verdade.
+- **Arquivos:** `src/perguntas/Perguntas.css`, `src/perguntas/Perguntas.tsx`, `src/extras/Extras.tsx`, `src/i18n/pt.ts`, `src/i18n/es.ts`.
+- **Commit:** "Respostas cabem nos botões em celular pequeno".

@@ -68,7 +68,7 @@ function PerguntaEscolha({ p, forma, onResposta, onProxima }: { p: Pergunta & { 
               onResposta(o.alpha2 === certo)
             }}>
               {p.tipo === 'pais-bandeira' && <img className="perg-bandeira-opcao" src={BANDEIRAS[o.alpha2]} alt={respondeu ? '' : TEXTOS.bandeiraDe} />}
-              {classe === 'certa' ? '✓ ' : classe === 'errada' ? '✗ ' : ''}
+              {classe === 'certa' ? '✓\u00a0' : classe === 'errada' ? '✗\u00a0' : ''}
               {/* Depois da resposta, cada bandeira ganha o nome: quem errou vê de quem era a que escolheu. */}
               {p.tipo === 'pais-bandeira' ? respondeu && nomeP(o) : p.tipo === 'pais-capital' ? nomesCapitais(o).join(', ') : nomeP(o)}
             </button>

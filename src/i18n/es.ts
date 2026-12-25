@@ -127,7 +127,7 @@ export const es: Textos = {
       nao: "No",
       org: {"ue":"Unión Europea","mercosul":"Mercosur","opep":"OPEP", otan: 'OTAN', asean: 'ASEAN', liga: 'Liga Árabe', ua: 'Unión Africana', commonwealth: 'Mancomunidad de Naciones'},
       governo: (n: string) => `¿Cuál es la forma de gobierno de ${n}?`,
-      governos: { constitucional: 'Monarquía constitucional', absoluta: 'Monarquía absoluta', presidencialista: 'República presidencialista', semipresidencialista: 'República semipresidencialista', parlamentarista: 'República parlamentaria' },
+      governos: { constitucional: 'Monarquía constitucional', absoluta: 'Monarquía absoluta', presidencialista: 'República presidencialista', semipresidencialista: 'República semi\u00adpresidencialista', parlamentarista: 'República parlamentaria' },
       ano: (n: string) => `¿En qué año se creó ${n}?`,
       anoInd: (n: string) => `¿En qué año se independizó ${n}?`,
       dominio: (n: string) => `¿Cuál es el dominio de internet de ${n}?`,
