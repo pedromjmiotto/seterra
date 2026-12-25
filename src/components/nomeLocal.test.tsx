@@ -16,5 +16,5 @@ it('nome na língua do país só com a opção ligada', () => {
 })
 
 it('vizinhos distantes ficam em desenhos separados: num só, arrastar repintava o mundo inteiro', () => {
-  expect(desenhar({}).match(/class="contexto"/g)).toHaveLength(2)
+  expect(desenhar({}).match(/<path d="[^"]*" class="contexto"/g)).toHaveLength(2)
 })

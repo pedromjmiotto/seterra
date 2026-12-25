@@ -8,6 +8,7 @@
 
 /* Corta aqui, e não no svg: arrastando, o svg se move inteiro e mostra o que estava fora da tela. */
 .geomap-quadro {
+  position: relative;
   height: 100%;
   overflow: hidden;
   border-radius: var(--raio);
@@ -17,6 +18,26 @@
   border-radius: 0;
 }
 
+/* O mapa desenhado pela placa de vídeo, por baixo do svg. */
+.mapa-gl {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.com-gl .geomap-svg {
+  position: relative;
+  /* A tela do jogo pinta o mar no svg: aqui ele taparia o mapa. */
+  background: transparent !important;
+}
+.com-gl .copia,
+.amostras {
+  opacity: 0;
+}
+.com-gl .regiao {
+  transition: none;
+}
 .mar-mapa {
   fill: var(--mar);
 }
@@ -464,4 +485,15 @@ html[data-fonte='dislexia'] .escala-mapa {
 
 .geomap.tela-cheia .geomap-svg {
   outline: none;
+}
+
+.com-gl .mar-mapa,
+.com-gl .fora-do-mapa {
+  fill: transparent;
+}
+
+@media (hover: none) {
+  .com-gl .copia {
+    pointer-events: none;
+  }
 }

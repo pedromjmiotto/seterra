@@ -9,6 +9,7 @@ import { fundoLeve, geometriasLeves } from './mapaLeve'
 import { carregarFonte, gerarRelevo, type Relevo } from './relevo'
 import { areaLivre, arrumarRotulos, copiaMaisPerto, pontosSob, quantoAndar, quantoCaber } from './rotulos'
 import { tonsVizinhos } from './tons'
+import { criarMapaGl, type MapaGl, type Peca as PecaGl } from './mapaGl'
 import { usePintou } from './usePintou'
 import './GeoMap.css'
 
@@ -75,6 +76,9 @@ export const GeoMap = memo(function GeoMap(props: ComponentProps<typeof GeoMapBa
 const SEM_PONTOS: Ponto[] = []
 const SEM_ITENS: Item[] = []
 const COPIAS = [-1, 0, 1, 2]
+// Um elemento de cada, sem desenho: o WebGL lê deles as cores do CSS.
+const AMOSTRAS = ['relevo', 'contexto', 'contorno', 'quadro', 'ilhota-borda', 'rio']
+const retangulo = ([x, y, w, h]: readonly [number, number, number, number]) => `M${x},${y}L${x + w},${y}L${x + w},${y + h}L${x},${y + h}Z`
 // Quanto do mundo repetido fica pronto além de cada lado da tela, em larguras do desenho: aparece ao arrastar, antes de redesenhar.
 const FOLGA_ARRASTE = 0.5
 // Distância, em pixels da tela, em que o dedo ainda acerta uma ilhota ou cidade. Folga maior atrapalharia o toque duplo que aproxima.
@@ -257,10 +261,10 @@ function calcularMapa(features: Item[], enquadramento: Enquadramento, centro: [n
         // O aumento diminui conforme a pessoa aproxima (--lupa): fixo, a Jamaica cobria o Haiti. O Vaticano, que nem com o máximo fica visível, continua no máximo.
         const tf = { transform: `translate(${cx}px, ${cy}px) scale(max(1, min(${fator.toFixed(3)}, ${cheio.toFixed(3)} * var(--lupa, 1)))) translate(${-cx}px, ${-cy}px)` }
         const d = caminhoDe(f) ?? ''
-        return { id: f.id, d, dLeve: d, tf, miudo, ampliado: true, ilhota: ilhota(fator) }
+        return { id: f.id, d, dLeve: d, tf, lupa: { cx, cy, fator, cheio }, miudo, ampliado: true, ilhota: ilhota(fator) }
       }
       // assign, e não espalhar: espalhar calcularia os dois contornos já.
-      return Object.assign(caminhosDe(f, caminhoDe), { id: f.id, tf: undefined, miudo, ampliado: false, ilhota: ilhota(1) })
+      return Object.assign(caminhosDe(f, caminhoDe), { id: f.id, tf: undefined, lupa: undefined, miudo, ampliado: false, ilhota: ilhota(1) })
     }).sort((a, b) => Number(a.ampliado) - Number(b.ampliado)),
     alvos,
     faixaV,
@@ -409,11 +413,13 @@ function GeoMapBase({ features: itens, enquadramento, centro, faixaLat, pontos =
     }
   }, [mostrarRios])
   // Um desenho por rio: todos num só, o mundo inteiro era repintado a cada movimento.
-  const rios = useMemo(() => riosDados?.map((r, n) => <path key={`rio-${n}`} d={desenho('')({ type: 'Feature', geometry: r.geometry, properties: {} }) ?? ''} className="rio" />), [riosDados, desenho])
+  const riosD = useMemo(() => riosDados?.map((r) => desenho('')({ type: 'Feature', geometry: r.geometry, properties: {} }) ?? ''), [riosDados, desenho])
   // Só nos mapas de estados (ids FIPS ou com traço): nos de países o mar e os vizinhos já separam.
   const tons = useMemo(() => (enquadramento === 'eua' || features.every((f) => String(f.id).includes('-')) ? tonsVizinhos(features) : {}), [features, enquadramento])
   const recorte = useId()
   const [relevo, setRelevo] = useState<Relevo>()
+  // Posto antes de qualquer espera: quem chegar por último, o relevo ou a placa de vídeo, vê o outro.
+  const relevoRef = useRef<Relevo>(undefined)
   useEffect(() => {
     const [[x0, y0], [x1, y1]] = area
     if (!realista || !(x1 > x0 && y1 > y0)) return
@@ -435,15 +441,29 @@ function GeoMapBase({ features: itens, enquadramento, centro, faixaLat, pontos =
         await new Promise((ok) => setTimeout(ok))
         inicio = performance.now()
       }
+      if (vivo) relevoRef.current = r
+      if (vivo) await glRef.current?.porRelevo(r, () => svgRef.current?.querySelector('.amostras .relevo') ?? null)
       if (vivo) setRelevo(r)
       else URL.revokeObjectURL(href)
-    }, () => {})
+    }).catch(() => {})
     return () => {
       vivo = false
+      relevoRef.current = undefined
+      setRelevo(undefined)
       if (href) URL.revokeObjectURL(href)
     }
   }, [realista, projecao, area, contextoPath, regioes, contornoPath])
   const inicialRef = useRef(zoomIdentity)
+  // Mapa desenhado pela placa de vídeo. Enquanto não fica pronto, ou se o aparelho não tem WebGL, vale o SVG.
+  const canvasRef = useRef<HTMLCanvasElement>(null)
+  const glRef = useRef<MapaGl | undefined>(undefined)
+  const pintarRef = useRef<() => void>(() => {})
+  const redesenharGl = useRef<() => void>(() => {})
+  // Formas invisíveis do svg (mouse, teclado e leitor de tela) ainda por acertar com o zoom atual.
+  const acertarRef = useRef<(() => void) | undefined>(undefined)
+  const [comGl, setComGl] = useState(false)
+  const [placaVoltou, setPlacaVoltou] = useState(0)
+  const poloRef = useRef<number | undefined>(undefined)
 // Continente no zoom mínimo: só arrasta na horizontal (o mar em cima e embaixo não aparece).
 const travarVertical = useRef(false)
   // Bolinha já respondida que foi tocada: o nome dela aparece mesmo com o mapa cheio.
@@ -497,7 +517,8 @@ const travarVertical = useRef(false)
     centrosRef.current = centros
     vbWRef.current = vbW
     projecaoRef.current = projecao
-  }, [periodo, faixa, vbW, projecao, centros])
+    poloRef.current = (enquadramento === 'mundo' || enquadramento === 'continente') && !quadros.length ? projecao([0, -90])![1] : undefined
+  }, [enquadramento, quadros, periodo, faixa, vbW, projecao, centros])
 
   useEffect(() => {
     if (!svgRef.current) return
@@ -549,11 +570,20 @@ const travarVertical = useRef(false)
       no.style.transform = `translate(${(1 - r) * ox + escala * (t.x - r * d.x)}px, ${(1 - r) * oy + escala * (t.y - r * d.y)}px) scale(${r})`
       return true
     }
+    // Do desenho para a tela, medido com o svg parado: durante o gesto ele está ampliado.
+    let base: { escala: number; ex: number; ey: number } | null = null
+    let formasTimer = 0
+    const desenharGl = (t: { k: number; x: number; y: number }) => {
+      if (!base || !glRef.current) return
+      const kTela = t.k * Math.min(1, no.clientWidth / vbWRef.current || 1)
+      glRef.current.desenhar({ k: t.k, x: ajustarVolta(t.x, periodoRef.current, t.k), y: t.y, ...base, lupa: Math.sqrt(inicialRef.current.k / t.k), deLonge: temLeveRef.current && kTela < 3, polo: poloRef.current })
+    }
+    redesenharGl.current = () => pendente && desenharGl(pendente)
     const aplicar = () => {
       agendado = false
       const t = pendente
       if (!t) return
-      if (emGesto && ampliarImagem(t)) return
+      if (emGesto && ampliarImagem(t)) return desenharGl(t)
       clearTimeout(redesenhar)
       if (ctmParado) {
         no.style.transform = ''
@@ -577,6 +607,9 @@ const travarVertical = useRef(false)
       const janela = no.parentElement!.getBoundingClientRect()
       const vb = no.viewBox.baseVal
       const escala = vb ? Math.min(tela.width / vb.width, tela.height / vb.height) : 0
+      const quadroCaixa = no.parentElement!.getBoundingClientRect()
+      base = { escala, ex: tela.left - quadroCaixa.left + (tela.width - vb.width * escala) / 2, ey: tela.top - quadroCaixa.top + (tela.height - vb.height * escala) / 2 }
+      desenharGl(t)
       // Com o mapa repetido, a posição horizontal volta para uma volta: o desenho é igual.
       const x = ajustarVolta(t.x, periodoRef.current, k)
       gRef.current?.setAttribute('transform', `translate(${x} ${t.y}) scale(${k})`)
@@ -584,7 +617,8 @@ const travarVertical = useRef(false)
       const medidas: [string, number][] = [['--k', k], ['--lupa', Math.sqrt(inicialRef.current.k / k)]]
       // Unidades do desenho que valem 1 px da tela: pontos e nomes têm o mesmo tamanho em qualquer aparelho.
       if (escala > 0) medidas.push(['--px', 1 / (escala * k)])
-      for (const g of no.querySelectorAll<SVGElement>('.com-medidas')) for (const [nome, valor] of medidas) g.style.setProperty(nome, String(valor))
+      const medir = (g: SVGElement) => { for (const [nome, valor] of medidas) g.style.setProperty(nome, String(valor)) }
+      medir(no.querySelector<SVGElement>('.com-medidas.soltas')!)
       // Cópia do mundo só é desenhada se cai na tela: fora dela, some do DOM de desenho.
       const [a, b] = faixaRef.current
       const folga = vbWRef.current * FOLGA_ARRASTE
@@ -594,15 +628,30 @@ const travarVertical = useRef(false)
       const dir = (Math.max(vbWRef.current, naJanela(janela.right)) + folga - x) / k
       const P = periodoRef.current
       let visiveis = 0
-      COPIAS.forEach((j, i) => {
-        const visivel = P === 0 || (b + j * P >= esq && a + j * P <= dir)
-        if (visivel) visiveis |= 1 << i
-        const el = copiasRef.current[i]
-        if (el) el.style.display = visivel ? '' : 'none'
-      })
-      if (trocar) {
-        detalheRef.current = deveLeve ? 0 : temLeveRef.current ? detalheRef.current | visiveis : -1
-        setDetalhe(detalhadosRef.current ? detalheRef.current : 0)
+      COPIAS.forEach((j, i) => { if (P === 0 || (b + j * P >= esq && a + j * P <= dir)) visiveis |= 1 << i })
+      if (trocar) detalheRef.current = deveLeve ? 0 : temLeveRef.current ? detalheRef.current | visiveis : -1
+      const acertarFormas = () => {
+        acertarRef.current = undefined
+        no.querySelectorAll<SVGElement>('.copia > .com-medidas').forEach(medir)
+        copiasRef.current.forEach((el, i) => { if (el) el.style.display = visiveis & (1 << i) ? '' : 'none' })
+      }
+      const detalhar = () => trocar && setDetalhe(detalhadosRef.current ? detalheRef.current : 0)
+      clearTimeout(formasTimer)
+      // Com o WebGL, as formas do svg só servem ao mouse, ao teclado e ao leitor de tela: mudar as 800 a cada quadro derrubava o FPS. Acertam com a tela parada.
+      if (glRef.current) {
+        acertarRef.current = acertarFormas
+        const comTelaParada = () => {
+          if (emGesto) {
+            formasTimer = window.setTimeout(comTelaParada, 500)
+            return
+          }
+          acertarRef.current?.()
+          detalhar()
+        }
+        formasTimer = window.setTimeout(comTelaParada, 500)
+      } else {
+        acertarFormas()
+        detalhar()
       }
       meioRef.current = (vbWRef.current / 2 - x) / k
       porNaCopia()
@@ -752,6 +801,7 @@ const travarVertical = useRef(false)
       observador.disconnect()
       clearTimeout(rotulosTimer)
       clearTimeout(redesenhar)
+      clearTimeout(formasTimer)
       svg.on('.zoom', null)
       svg.on('.gesto', null)
       no.removeEventListener('touchstart', rolar, true)
@@ -928,6 +978,85 @@ const travarVertical = useRef(false)
     enquadrar()
   }, [enquadramento, limites, vbW, vbH, faixaV, foco, caixaPontos, pontosXY, faixa, periodo, quadros, area, caixasQuiz, caixasNaTela, projecao, features])
 
+  useEffect(() => {
+    const [canvas, svg] = [canvasRef.current, svgRef.current]
+    if (!canvas || !svg) return
+    const amostra = (nome: string) => () => svg.querySelector<SVGElement>(`.amostras .${nome}`)
+    // O que está com o dedo, o mouse ou o foco tem visual próprio, e pode ser de qualquer cópia do mundo.
+    const soltos = new Map<string, SVGElement>()
+    let porId = new Map<string, SVGElement>()
+    const daRegiao = (r: (typeof regioes)[number], borda = false): PecaGl => ({ id: borda ? undefined : r.id, get d() { return r.d }, get dLeve() { return r.dLeve }, lupa: r.lupa, comRelevo: !quadros.some((q) => q.id === r.id), elemento: borda ? amostra('ilhota-borda') : () => soltos.get(r.id) ?? porId.get(r.id) })
+    const fixa = (c: { readonly d: string; readonly dLeve?: string }, nome: string, comRelevo = false): PecaGl => ({ comRelevo, get d() { return c.d }, get dLeve() { return c.dLeve ?? c.d }, elemento: amostra(nome) })
+    const comBorda = (l: typeof regioes): PecaGl[] => [...l.filter((r) => r.ilhota).map((r) => daRegiao(r, true)), ...l.map((r) => daRegiao(r))]
+    const camadas: PecaGl[][] = [
+      contextoPath.lista.map((c) => fixa(c, 'contexto', true)),
+      quadros.map((q) => ({ ...fixa({ d: retangulo(q.caixa) }, 'quadro'), d: retangulo(q.caixa), dLeve: retangulo(q.caixa), id: regioes.some((r) => r.id === q.id) ? q.id : undefined })),
+      comBorda(regioes.filter((r) => !r.ampliado)),
+      contornoPath.map((c) => fixa(c, 'contorno', true)),
+      comBorda(regioes.filter((r) => r.ampliado)),
+      (riosD ?? []).map((d) => ({ d, dLeve: d, elemento: amostra('rio'), unica: true })),
+    ]
+    let montado = true
+    let piscar = 0
+    let quadro = 0
+    const pintar = () => {
+      quadro = 0
+      soltos.clear()
+      for (const el of svg.querySelectorAll<SVGElement>('path.regiao:is(:hover, :active, :focus-visible)')) soltos.set(el.dataset.id!, el)
+      gl.pintar(new Set(soltos.values()))
+      const pisca = !!svg.querySelector('path.estado-piscar')
+      if (pisca && !piscar) piscar = window.setInterval(() => gl.pintar(), 150)
+      if (!pisca && piscar) {
+        window.clearInterval(piscar)
+        piscar = 0
+      }
+    }
+    const agendar = () => { quadro ||= requestAnimationFrame(pintar) }
+    const criado = criarMapaGl(canvas, camadas, periodo > 0 ? COPIAS.map((j) => j * periodo) : [0], async () => {
+      // Quando a placa volta, o relevo já existia.
+      if (relevoRef.current) await gl.porRelevo(relevoRef.current, amostra('relevo')).catch(() => {})
+      if (!montado) return
+      glRef.current = gl
+      porId = new Map([...svg.querySelectorAll<SVGElement>('path.regiao[data-id]')].map((el) => [el.dataset.id!, el]))
+      pintar()
+      redesenharGl.current()
+      setComGl(true)
+    }, () => {
+      glRef.current = undefined
+      acertarRef.current?.()
+      setComGl(false)
+    })
+    // O celular tira a placa de vídeo do app em segundo plano: quando ela volta, o mapa é montado de novo.
+    const voltou = () => setPlacaVoltou((v) => v + 1)
+    canvas.addEventListener('webglcontextrestored', voltou)
+    if (!criado) return () => canvas.removeEventListener('webglcontextrestored', voltou)
+    const gl = criado
+    pintarRef.current = agendar
+    const comMouse = ['pointerdown', 'pointerup', 'pointercancel', 'pointerover', 'pointerout'] as const
+    // Sem mouse, o dedo não muda a cor de nada: só o foco do teclado conta.
+    const avisos = matchMedia('(hover: hover)').matches ? ([...comMouse, 'focusin', 'focusout'] as const) : (['focusin', 'focusout'] as const)
+    for (const a of avisos) svg.addEventListener(a, agendar)
+    const tema = matchMedia('(prefers-color-scheme: dark)')
+    tema.addEventListener('change', agendar)
+    return () => {
+      for (const a of avisos) svg.removeEventListener(a, agendar)
+      tema.removeEventListener('change', agendar)
+      window.clearInterval(piscar)
+      cancelAnimationFrame(quadro)
+      montado = false
+      canvas.removeEventListener('webglcontextrestored', voltou)
+      gl.destruir()
+      glRef.current = undefined
+      pintarRef.current = () => {}
+      setComGl(false)
+    }
+  }, [regioes, contextoPath, contornoPath, quadros, riosD, periodo, placaVoltou])
+
+  // Resposta nova, cor nova: o visual sai das classes que o React acabou de pôr.
+  useEffect(() => {
+    pintarRef.current()
+  })
+
   // Contornos detalhados calculados um a um com a tela parada: todos de uma vez, ao aproximar, travavam a Noruega por meio segundo.
   useEffect(() => {
     if (!temLeve || !window.requestIdleCallback) return
@@ -1009,14 +1138,21 @@ const travarVertical = useRef(false)
     const volta = Array.from({ length: 8 }, (_, i) => [Math.cos((i * Math.PI) / 4), Math.sin((i * Math.PI) / 4)])
     // O anel do meio pega o país estreito que cabia entre o dedo e a volta.
     const pontos = [[0, 0], ...volta.map(([x, y]) => [x / 2, y / 2]), ...volta]
-    return pontos.flatMap(([x, y]) => document.elementFromPoint(clientX + PONTA_DO_DEDO * x, clientY + PONTA_DO_DEDO * y)?.closest<SVGElement>('path.regiao[data-id]') ?? [])
+    // Com o WebGL, a conta é na malha dele: perguntar ao navegador recalculava o estilo das 800 formas.
+    const [gl, canto] = [glRef.current, canvasRef.current?.getBoundingClientRect()]
+    return pontos.flatMap(([a, b]) => {
+      const [x, y] = [clientX + PONTA_DO_DEDO * a, clientY + PONTA_DO_DEDO * b]
+      if (gl && canto) return gl.regiaoEm(x - canto.left, y - canto.top) ?? []
+      const el = document.elementFromPoint(x, y)?.closest<SVGElement>('path.regiao[data-id]')
+      const r = el?.getBoundingClientRect()
+      return el && r ? { id: el.dataset.id!, tamanho: Math.max(r.width, r.height) } : []
+    })
   }
 
   // Três ou mais países debaixo da ponta do dedo, e o tocado é miúdo: a resposta seria um sorteio.
-  function dedoCobreVarios(regioes: SVGElement[], perto?: string) {
-    const r = regioes[0]?.getBoundingClientRect()
-    if (r && Math.max(r.width, r.height) > PAIS_MIUDO) return false
-    const ids = new Set(regioes.map((p) => p.dataset.id!))
+  function dedoCobreVarios(regioes: { id: string; tamanho: number }[], perto?: string) {
+    if (regioes[0]?.tamanho > PAIS_MIUDO) return false
+    const ids = new Set(regioes.map((p) => p.id))
     if (perto) ids.add(perto)
     return ids.size > 2 && [...ids].some(semResposta)
   }
@@ -1029,7 +1165,7 @@ const travarVertical = useRef(false)
     const dedo = (e.detail && dedoRef.current) || e
     dedoRef.current = null
     const podeAbrir = !arrastou.current && !Object.values(estados).includes('piscar')
-    const raio = RAIO_TOQUE * (parseFloat(gRef.current.querySelector<SVGElement>('.com-medidas')!.style.getPropertyValue('--px')) || 1)
+    const raio = RAIO_TOQUE * (parseFloat(gRef.current.querySelector<SVGElement>('.com-medidas.soltas')!.style.getPropertyValue('--px')) || 1)
     // Quiz de cidades: vale a mais perto do dedo, mesmo tocando ao lado dela ou onde duas se cobrem.
     if (features.length === 0) {
       const cidade = alvoPerto(pontosXY, pointer(dedo, gRef.current), raio, 0)
@@ -1050,7 +1186,7 @@ const travarVertical = useRef(false)
     // O ajuste "Marcador de país pequeno" também muda o alcance do toque.
     const marcador = parseFloat(getComputedStyle(gRef.current).getPropertyValue('--marcador')) || 1
     const debaixo = sobODedo(dedo)
-    const direto = debaixo[0]?.dataset.id
+    const direto = debaixo[0]?.id
     const toque = quemFoiTocado(alvos, pointer(dedo, gRef.current), raio * marcador, periodo, direto) ?? (direto ? [direto] as [string] : undefined)
     if (podeAbrir && dedoCobreVarios(debaixo, toque?.[0])) {
       abrirGrupo(e, pointer(dedo, gRef.current), 4)
@@ -1060,7 +1196,7 @@ const travarVertical = useRef(false)
     e.stopPropagation()
     marcarPonto(e)
     // Tudo o que está sob a ponta do dedo vale: na divisa, o toque caía no vizinho, e num vizinho já respondido não fazia nada.
-    clicar(toque[0], [...(toque[1] ?? []), ...alvosSob(alvos, pointer(dedo, gRef.current), (raio * marcador) / 3, periodo), ...debaixo.map((p) => p.dataset.id!)])
+    clicar(toque[0], [...(toque[1] ?? []), ...alvosSob(alvos, pointer(dedo, gRef.current), (raio * marcador) / 3, periodo), ...debaixo.map((p) => p.id)])
   }
 
   function tocarPonto(circulo: SVGCircleElement) {
@@ -1133,14 +1269,15 @@ const travarVertical = useRef(false)
   return (
     // Altura limitada pela tela: no computador, um continente alto não ocupa a página inteira.
     <div
-      className={`geomap ${dificuldade === 'fronteiras' ? '' : dificuldade} ${telaCheia ? 'tela-cheia' : ''} ${relevo ? 'realista' : ''}`}
+      className={`geomap ${comGl ? 'com-gl' : ''} ${dificuldade === 'fronteiras' ? '' : dificuldade} ${telaCheia ? 'tela-cheia' : ''} ${relevo ? 'realista' : ''}`}
       style={telaCheia ? undefined : { maxWidth: `min(100%, ${(proporcao * 72).toFixed(1)}vh)` }}
     >
       <div className="geomap-quadro">
+      <canvas ref={canvasRef} className="mapa-gl" aria-hidden="true" />
       <svg ref={svgRef} className="geomap-svg" style={telaCheia ? undefined : { aspectRatio: proporcao }} viewBox={`0 0 ${vbW} ${vbH}`} role="img" aria-label={TEXTOS.mapaInterativo} tabIndex={0} onKeyDown={teclaSetas} onClickCapture={tocarPerto} onClick={marcarPonto}>
         {/* O mar é maior que o desenho, para cobrir a tela durante o gesto. Quem corta o que passa do quadro é a caixa .geomap-quadro. */}
         <rect x={-vbW * 20} y={-vbH * 20} width={vbW * 41} height={vbH * 41} className="mar-mapa" />
-        {relevo && (
+        {relevo && !comGl && (
           // Recorte pela terra: o mar continua liso.
           <clipPath id={recorte} className="com-medidas">
             {contextoPath.lista.map((c, i) => (
@@ -1154,31 +1291,32 @@ const travarVertical = useRef(false)
             ))}
           </clipPath>
         )}
+        <g className="amostras">{AMOSTRAS.map((a) => <path key={a} className={a} />)}</g>
         <g ref={gRef}>
         {/* Abaixo do polo Sul não há mar: o que sobra na tela é fundo. */}
         {(enquadramento === 'mundo' || enquadramento === 'continente') && !quadros.length && <rect x={-vbW * 20} y={projecao([0, -90])![1]} width={vbW * 41} height={vbH * 20} className="fora-do-mapa" />}
           {/* Mapa-múndi e continentes: cópias lado a lado para o que cruza a linha de data aparecer inteiro. */}
           {(periodo > 0 ? COPIAS : [0]).map((j, i) => (
-            <g key={j} ref={(el) => { copiasRef.current[i] = el }} transform={`translate(${j * periodo} 0)`}>
+            <g key={j} ref={(el) => { copiasRef.current[i] = el }} className="copia" transform={`translate(${j * periodo} 0)`}>
               {/* Por baixo das regiões, que ficam transparentes. */}
-              {relevo && <image {...relevo} preserveAspectRatio="none" clipPath={`url(#${recorte})`} className="relevo" />}
-              {contextoPath.grupos.map((c, n) => <path key={`v-${n}`} d={detalhe & (1 << i) ? c.d : c.dLeve} className="contexto" />)}
+              {relevo && !comGl && <image {...relevo} preserveAspectRatio="none" clipPath={`url(#${recorte})`} className="relevo" />}
+              {!comGl && contextoPath.grupos.map((c, n) => <path key={`v-${n}`} d={detalhe & (1 << i) ? c.d : c.dLeve} className="contexto" />)}
               <g className="com-medidas">
               {quadros.map((q) => (
                 <rect key={q.id} x={q.caixa[0]} y={q.caixa[1]} width={q.caixa[2]} height={q.caixa[3]} className="quadro" onClick={regioes.some((r) => r.id === q.id) ? () => clicar(q.id) : undefined} />
               ))}
-              {regioes.map((r) => r.ilhota && <path key={`f-${r.id}`} d={detalhe & (1 << i) ? r.d : r.dLeve} style={r.tf} className="ilhota-borda" />)}
+              {!comGl && regioes.map((r) => r.ilhota && <path key={`f-${r.id}`} d={detalhe & (1 << i) ? r.d : r.dLeve} style={r.tf} className="ilhota-borda" />)}
               {regioes.map((r, n) => (
                 <path key={r.id} {...teclado(r.id, n, j === 0)} data-id={r.id} d={detalhe & (1 << i) ? r.d : r.dLeve} style={cores?.[r.id] ? { ...r.tf, fill: cores[r.id], stroke: r.ilhota ? cores[r.id] : undefined } : r.tf} className={`regiao ${r.ilhota ? 'ilhota' : r.miudo && !r.ampliado ? 'miudo' : ''} ${r.ilhota || r.miudo || quadros.some((q) => q.id === r.id) ? 'sem-relevo' : ''} ${tons[r.id] ? `tom-${tons[r.id]}` : ''} ${classe(r.id)}`} onClick={() => clicar(r.id)} />
               ))}
-              {contornoPath.map((c) => (
+              {!comGl && contornoPath.map((c) => (
                 <path key={`c-${c.id}`} d={c.d} className="contorno" />
               ))}
               </g>
             </g>
           ))}
-          <g className="com-medidas">
-          {rios}
+          <g className="com-medidas soltas">
+          {!comGl && riosD?.map((d, n) => <path key={`rio-${n}`} d={d} className="rio" />)}
           {/* O alvo que pisca é desenhado por último, por cima dos vizinhos. */}
           {pontosXY
             .map((p, n) => [p, n] as const)

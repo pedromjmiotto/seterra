@@ -203,3 +203,18 @@
 - **Arquivos:** `src/components/mapaLeve.ts`, `mapaGeometria.ts`, `GeoMap.tsx`, `src/data/geo.ts`, `iconesContinentes.json`, `src/dominio/DominioAmerica.tsx`, dois testes, `scripts/dados/build-icones-continentes.mjs`, docs.
 - **Verificação:** varredura de 193 países com o robô; fotos de Etiópia, Somália, Djibuti, Turquia, Índia e África; todas as etapas do `npm run check` (500 testes). Não testado num celular de verdade.
 - **Commit:** "Somalilândia e norte do Chipre deixam de ser mar".
+
+### Rodada 439 — O mapa desenhado pela placa de vídeo
+
+- **Por quê:** o usuário mandou duas fotos com 16 e 35 FPS na América do Norte aproximada, e decidiu que o app só é lançado com 60 FPS constantes.
+- **Causa:** o SVG repintava o mapa inteiro a cada zoom grande e a cada dedo solto. No computador de teste era uma tarefa de 11 a 16 ms; no celular, várias vezes mais.
+- **O que mudou:** o mapa agora é desenhado em WebGL, por baixo do SVG, que ficou só com nomes, cidades, seta, foco e leitor de tela. Vale em todos os mapas que se movem (países, estados, capitais, Digitar, estudo, membros e fronteiras), com rios e com o "Mapa realista". As cores continuam vindo do CSS. Sem WebGL, ou se a placa falhar, volta o desenho antigo.
+- **Toque:** a região debaixo do dedo é calculada na malha, e não perguntada ao navegador. As formas invisíveis do SVG se acertam meio segundo depois do gesto.
+- **Medição (processador 4x mais lento, 10 s de gestos, cerca de 630 quadros):** maior tarefa da placa de 11 (América do Norte 12, realista 16) para 1 ms; soma na América do Norte de 349 para 79, no realista de 271 para 83. Quadros acima de 20 ms: América do Norte 4 → 1, mundo 12 → 2; nos outros, de 0 a 5.
+- **Ainda aberto:** uma pausa de 20 a 70 ms, uma ou duas vezes, quando o navegador limpa a memória depois de abrir o mapa. Em 40 s de gestos continuaram 3 quadros lentos em cerca de 2.400. Abrir o mundo custa até 0,05 s a mais na maior pausa (6x mais lento).
+- **Fora desta rodada:** nas perguntas com figura parada (Rios, Ilhas do Pacífico), a pinça amplia a página inteira, pelo navegador, e pula quadros.
+- **Biblioteca nova:** `earcut` (ISC, sem dependências), que divide os países em triângulos. Conferida em 3.121 estados: a área bate em todos, menos num atol das Maldivas (0,9%).
+- **Robôs novos:** `quadros.mjs` (fluidez), `iguais.mjs` (mesmos toques em dois builds) e `responder.mjs` (quadros ao responder).
+- **Arquivos:** `src/components/mapaGl.ts`, `malha.ts`, `malha.worker.ts`, `malha.test.ts`, `GeoMap.tsx`, `GeoMap.css`, `nomeLocal.test.tsx`, robôs, docs.
+- **Verificação:** respostas iguais às da versão antiga em 12 mapas (celular, computador com mouse, tema escuro, realista) e fotos lado a lado; perda e volta da placa de vídeo; todas as etapas do `npm run check` (502 testes). **Não testado num celular de verdade, nem no exe.**
+- **Commit:** "Mapa desenhado pela placa de vídeo".

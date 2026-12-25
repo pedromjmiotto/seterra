@@ -1,0 +1,41 @@
+// Fluidez de verdade: aproxima do inicial até bem perto e volta, com puxões rápidos no meio, e mede a placa de vídeo e os quadros. Meta: nenhuma tarefa acima de 16 ms, com folga.
+// node ferramentas/quadros.mjs '[["norte",["Começar","Américas","…","Clicar","Jogar"]]]'
+import { c, ev, fim, ouvir, URL_SITE, z } from './robo.mjs'
+const T = (type, p) => c('Input.dispatchTouchEvent', { type, touchPoints: p.map(([x, y], id) => ({ x, y, id })) })
+await c('Emulation.setDeviceMetricsOverride', { width: 411, height: 870, deviceScaleFactor: 2.625, mobile: true })
+await c('Emulation.setCPUThrottlingRate', { rate: 1 })
+const pinca = async (a, b) => { const [X, Y] = [205, 330]; await T('touchStart', [[X - a, Y]]); await T('touchStart', [[X - a, Y], [X + a, Y]]); for (let i = 1; i <= 10; i++) { const q = a * (b / a) ** (i / 10); await T('touchMove', [[X - q, Y], [X + q, Y]]); await z(12) } await T('touchEnd', []); await z(40) }
+const puxa = async (d) => { await T('touchStart', [[205 - 120 * d, 420 - 90 * d]]); for (let i = 1; i <= 8; i++) { await T('touchMove', [[205 - 120 * d + 30 * d * i, 420 - 90 * d + 22 * d * i]]); await z(10) } await T('touchEnd', []); await z(40) }
+for (const [nome, cam] of JSON.parse(process.argv[2])) try {
+  await c('Page.navigate', { url: URL_SITE })
+  await z(700)
+  await ev(`for(const p of ${JSON.stringify(cam)}){for(let i=0;i<80&&!b(p);i++)await z(40);if(!b(p))throw Error('sem '+p);b(p).click();await z(220)}await z(3000)`)
+  await c('Emulation.setCPUThrottlingRate', { rate: Number(process.env.CPU ?? 4) })
+  const E = []
+  ouvir['Tracing.dataCollected'] = (q) => E.push(...q.value)
+  await c('Tracing.start', { transferMode: 'ReportEvents', traceConfig: { includedCategories: ['devtools.timeline', 'disabled-by-default-devtools.timeline', 'gpu'] } })
+  await ev(`window.Q=[];window.V=1;let a=performance.now();const f=()=>{const n=performance.now();Q.push(n-a);a=n;if(V)requestAnimationFrame(f)};requestAnimationFrame(f)`)
+  for (let v = 0; v < Number(process.env.VOLTAS ?? 1); v++) {
+    for (let i = 0; i < 4; i++) { await pinca(20, 100); await puxa(1); await puxa(-1) }
+    for (let i = 0; i < 4; i++) { await pinca(100, 20); await puxa(1) }
+  }
+  await z(400)
+  const q = await ev(`V=0;return Q.slice(2)`)
+  const ok = new Promise((r) => (ouvir['Tracing.tracingComplete'] = r))
+  await c('Tracing.end')
+  await ok
+  const g = E.filter((e) => e.name === 'GPUTask' && e.dur).map((e) => e.dur / 1000)
+  const longos = (l, n) => l.filter((d) => d > n).length
+  console.log(nome.padEnd(12), `placa: soma ${Math.round(g.reduce((a, b) => a + b, 0))} maior ${Math.round(Math.max(...g))} acima de 8 ms ${longos(g, 8)} | quadros ${q.length}, maior ${Math.round(Math.max(...q))} ms, acima de 20 ms ${longos(q, 20)}`)
+  // DETALHE=5: tudo o que passou de 5 ms, por nome.
+  if (process.env.DETALHE) {
+    const conta = {}
+    for (const e of E.filter((e) => e.dur > Number(process.env.DETALHE) * 1000 && !/GPU|Swap|Scheduler/.test(e.name))) {
+      const k = `${e.name} ${e.args?.data?.functionName ?? e.args?.data?.type ?? ''} ${e.args?.data?.url?.split('/').pop() ?? ''}:${e.args?.data?.lineNumber ?? ''}:${e.args?.data?.columnNumber ?? ''} ${e.args?.elementCount ? e.args.elementCount + ' elementos' : ''}`
+      ;(conta[k] ??= []).push(Math.round(e.dur / 1000))
+    }
+    for (const [k, l] of Object.entries(conta).sort((a, b) => Math.max(...b[1]) - Math.max(...a[1])).slice(0, 14)) console.log('   ', k, l.sort((a, b) => b - a).slice(0, 8).join(' '))
+  }
+  await c('Emulation.setCPUThrottlingRate', { rate: 1 })
+} catch (e) { console.log(nome, String(e).slice(0, 150)) }
+await fim()

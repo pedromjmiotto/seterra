@@ -1,0 +1,88 @@
+// Contorno em texto (o mesmo do SVG) virando pontos e triângulos para a placa de vídeo.
+import earcut from 'earcut'
+
+export interface Malha {
+  // Por ponto: x, y, distância desde o começo do anel (para os tracejados) e o número da peça.
+  pontos: Float32Array<ArrayBuffer>
+  triangulos: Uint32Array<ArrayBuffer>
+  // Por peça: começo e quantidade de pontos, começo e quantidade de índices, e a caixa (x0, y0, x1, y1).
+  pecas: Float64Array<ArrayBuffer>
+}
+
+export const CAMPOS_PECA = 8
+
+function lerAneis(d: string): { xy: number[]; fechado: boolean }[] {
+  const aneis: { xy: number[]; fechado: boolean }[] = []
+  let atual: number[] = []
+  let i = 0
+  const n = d.length
+  while (i < n) {
+    const c = d.charCodeAt(i)
+    if (c === 77 /* M */) aneis.push({ xy: (atual = []), fechado: false })
+    else if (c === 90 /* Z */) aneis[aneis.length - 1].fechado = true
+    if (c === 45 || c === 46 || (c >= 48 && c <= 57)) {
+      const inicio = i++
+      while (i < n) {
+        const q = d.charCodeAt(i)
+        if (q === 44 || q === 76 || q === 77 || q === 90 || (q === 45 && d.charCodeAt(i - 1) !== 101)) break
+        i++
+      }
+      atual.push(+d.slice(inicio, i))
+    } else i++
+  }
+  return aneis
+}
+
+export const areaDoAnel = (xy: number[]) => {
+  let s = 0
+  for (let i = 0, j = xy.length - 2; i < xy.length; j = i, i += 2) s += (xy[j] - xy[i]) * (xy[j + 1] + xy[i + 1])
+  return s / 2
+}
+
+export function malhar(ds: string[], primeira = 0): Malha {
+  const pontos: number[] = []
+  const triangulos: number[] = []
+  const pecas = new Float64Array(ds.length * CAMPOS_PECA)
+  ds.forEach((d, n) => {
+    const [p0, t0] = [pontos.length / 4, triangulos.length]
+    let [x0, y0, x1, y1] = [Infinity, Infinity, -Infinity, -Infinity]
+    const aneis = lerAneis(d)
+    // Polígono e seus furos: o furo vem depois do contorno e gira ao contrário.
+    let grupo: number[] = []
+    let furos: number[] = []
+    let mapa: number[] = []
+    let sentido = 0
+    const fechar = () => {
+      if (grupo.length >= 6) for (const t of earcut(grupo, furos)) triangulos.push(mapa[t])
+      ;[grupo, furos, mapa] = [[], [], []]
+    }
+    for (const { xy, fechado } of aneis) {
+      const base = pontos.length / 4
+      let l = 0
+      for (let i = 0; i < xy.length; i += 2) {
+        const [x, y] = [xy[i], xy[i + 1]]
+        if (i) l += Math.hypot(x - xy[i - 2], y - xy[i - 1])
+        pontos.push(x, y, l, primeira + n)
+        if (x < x0) x0 = x
+        if (x > x1) x1 = x
+        if (y < y0) y0 = y
+        if (y > y1) y1 = y
+      }
+      if (!fechado) continue
+      if (xy.length > 2) pontos.push(xy[0], xy[1], l + Math.hypot(xy[0] - xy[xy.length - 2], xy[1] - xy[xy.length - 1]), primeira + n)
+      const s = Math.sign(areaDoAnel(xy))
+      if (grupo.length && s === -sentido) furos.push(grupo.length / 2)
+      else {
+        fechar()
+        sentido = s
+      }
+      for (let i = 0; i < xy.length; i += 2) {
+        grupo.push(xy[i], xy[i + 1])
+        mapa.push(base + i / 2)
+      }
+    }
+    fechar()
+    pecas.set([p0, pontos.length / 4 - p0, t0, triangulos.length - t0, x0, y0, x1, y1], n * CAMPOS_PECA)
+  })
+  return { pontos: new Float32Array(pontos), triangulos: new Uint32Array(triangulos), pecas }
+}
