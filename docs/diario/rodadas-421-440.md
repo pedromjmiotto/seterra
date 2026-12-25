@@ -229,5 +229,5 @@
 - **Já tentado:** não pôr o contorno detalhado nas formas invisíveis do celular. Nem os quadros nem a memória melhoraram. Desfeito.
 - **Robôs:** `telas.mjs` (rolagem das telas sem mapa); `quadros.mjs` conta quadros perdidos e aceita `ESPERA`; `nomes.mjs` aceita `SEMENTE`.
 - **Arquivos:** `src/components/GeoMap.tsx`, `mapaGl.ts`, `rotulos.ts`, `rotulos.test.ts`, robôs, docs, versão.
-- **Verificação:** respostas iguais às da versão antiga em 9 mapas, com o mesmo sorteio; nomes tampados iguais no México e na Alemanha; todas as etapas do `npm run check`. Não testado num celular de verdade. O APK abre o site: a melhoria só chega ao Android depois de publicar.
+- **Verificação:** respostas iguais às da versão antiga em 9 mapas, com o mesmo sorteio; nomes tampados iguais no México e na Alemanha; todas as etapas do `npm run check`. APK com versão (código 157) e assinatura certas; o exe abriu e jogou com a placa de vídeo e o relevo. Não testado num celular de verdade. O APK abre o site: a melhoria só chega ao Android depois de publicar.
 - **Commit:** "Versão 0.112.1, APK e exe".
