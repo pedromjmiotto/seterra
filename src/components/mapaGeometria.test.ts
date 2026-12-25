@@ -20,7 +20,7 @@ import es from '../data/estadosAmerica/ES.json'
 import ki from '../data/estadosAmerica/KI.json'
 import pt from '../data/estadosAmerica/PT.json'
 import sc from '../data/estadosAmerica/SC.json'
-import { ajustarVolta, alvoPerto, alvosSob, caixaComPontos, caixaEmGraus, cobrirPolos, enquadrarMapa, larguraDoQuiz, meioDoQuiz, prenderNosPolos, quemFoiTocado, subirDosBotoes, vizinhaColada, unirCaixas } from './mapaGeometria'
+import { ajustarVolta, alvoPerto, alvosSob, caixaComPontos, caixaEmGraus, cobrirPolos, enquadrarMapa, prenderNoQuiz, larguraDoQuiz, meioDoQuiz, prenderNosPolos, quemFoiTocado, subirDosBotoes, vizinhaColada, unirCaixas } from './mapaGeometria'
 
 let paises: Item[]
 let estados: Item[]
@@ -252,6 +252,13 @@ it('quadros das ilhas: sobre o mar, sem cobrir uns aos outros, na direção verd
     }
   }
 }, 30000)
+
+it('arraste: o meio da tela não sai da caixa do quiz', () => {
+  // Caixa de 100 a 300, tela com o meio em 200, zoom 2: o deslocamento vai de -400 a 0.
+  expect(prenderNoQuiz(500, 2, 200, [100, 300])).toBe(0)
+  expect(prenderNoQuiz(-900, 2, 200, [100, 300])).toBe(-400)
+  expect(prenderNoQuiz(-150, 2, 200, [100, 300])).toBe(-150)
+})
 
 it('as medidas feitas na escala padrão batem com o desenho final', () => {
   const e = enquadrarMapa(paises, 'mundo')

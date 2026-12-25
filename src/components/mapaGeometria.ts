@@ -445,6 +445,9 @@ export function cobrirPolos(vb: [number, number], svg: [number, number], visivel
 export const prenderNosPolos = (y: number, k: number, [topo, base]: [number, number], polos: [number, number]) =>
   Math.min(topo - polos[0] * k, Math.max(y, base - polos[1] * k))
 
+// O meio da tela fica sempre sobre a caixa do quiz: arrastando, o país nunca some. Vale para um eixo; `meio` é o da tela, no desenho.
+export const prenderNoQuiz = (t: number, k: number, meio: number, [min, max]: [number, number]) => Math.min(meio - min * k, Math.max(meio - max * k, t))
+
 // Posição horizontal dentro de uma volta: o desenho repetido fica igual a cada volta.
 export function ajustarVolta(x: number, periodo: number, k: number): number {
   const volta = periodo * k

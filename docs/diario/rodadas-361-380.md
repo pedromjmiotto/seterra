@@ -194,3 +194,14 @@
 - **Arquivos:** `src/components/GeoMap.tsx`, `src/components/MiniMapa.tsx`, `src/components/mapaGeometria.ts`, `ferramentas/varredura.mjs` e `docs/`.
 - **Verificação:** todas as etapas do `npm run check` passaram (466 testes). Nada foi testado num celular de verdade.
 - **Commit:** "Mapas de estados inteiros no celular pequeno".
+
+### Rodada 379 — Arrastar não perde mais o país de vista
+
+- **O que mudou:** nos quizzes de estados e de cidades, o meio da tela fica sempre sobre o país ou estado do quiz. Antes, arrastar levava o mapa para longe e a tela ficava só com mar.
+- **Régua:** depois de arrastar, o mapa dos Estados Unidos chegava a marcar "2e-13 km"; agora a régua some quando a conta não vale. Ela também some ao abrir se cobre uma cidade.
+- **Botão de voltar:** se cobre o meio de uma cidade ou região, o mapa desce uns poucos pixels (Atsikí, no Egeu Setentrional). A primeira tentativa, descer sempre, piorou Madagascar e outros em tela pequena e foi desfeita.
+- **Medida:** cidades dos Estados Unidos (Clicar e Digitar), Canadá, Espanha, Portugal, Grécia e Indonésia, e de metade da Índia, em 320 × 568 e 360 × 740, quase todas também em 768 × 1024: nenhuma cidade abre coberta ou fora da tela. O quiz de estados de todos os países repete o resultado da rodada 378.
+- **Mar falso:** Mundo e Europa, ao abrir e arrastando, continuam sem mar além dos polos.
+- **Arquivos:** `src/components/GeoMap.tsx`, `src/components/mapaGeometria.ts`, `src/components/mapaGeometria.test.ts`, `ferramentas/varredura.mjs` e `docs/`.
+- **Verificação:** todas as etapas do `npm run check` passaram (467 testes, um novo). Nada foi testado num celular de verdade.
+- **Commit:** "Arrastar não perde mais o país de vista".

@@ -7,6 +7,7 @@
 | Preparar o mapa enquanto a pessoa escolhe o modo | `GeoMap.tsx`: `adiantarMapa`; `mapaGeometria.ts`: `medidasAdiantadas` |
 | Projeção e tamanho | `src/components/mapaGeometria.ts`: `enquadrarMapa`, `enquadrarPais`, `enquadrarEua` |
 | Polos e zoom mínimo | `mapaGeometria.ts`: `cobrirPolos`, `prenderNosPolos` |
+| Limite do arraste em estados e cidades | `mapaGeometria.ts`: `prenderNoQuiz` |
 | Ilhas em quadros à parte | `mapaGeometria.ts`: `LUGAR_DAS_ILHAS`, `enquadrarComQuadros` |
 | Qual lugar foi tocado | `mapaGeometria.ts`: `alvoPerto`, `alvosSob`, `quemFoiTocado` |
 | Nomes e setas | `src/components/rotulos.ts` |

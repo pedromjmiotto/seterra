@@ -4,7 +4,7 @@ import { pointer, select } from 'd3-selection'
 import { zoom, zoomIdentity, zoomTransform, type ZoomBehavior } from 'd3-zoom'
 import type { Item } from '../data/geo'
 import { LOCALE_NUMEROS, TEXTOS } from '../textos'
-import { ajustarVolta, alvoPerto, alvosSob, ALTURA, caixaEmGraus, cobrirPolos, FOLGA_DO_PAIS, prenderNosPolos, enquadrarMapa, fazFronteira, FIPS_HAVAI, ilhasMinusculas, LARGURA, larguraDoQuiz, MARGEM, MARGEM_CONTINENTE, meioDoQuiz, subirDosBotoes, LUPA_MAXIMA, maiorParte, medidasAdiantadas, poligonos, TAMANHO_AMPLIADO, TAMANHO_PEQUENO, unirCaixas, type Caixa, quemFoiTocado, vizinhaColada } from './mapaGeometria'
+import { ajustarVolta, alvoPerto, alvosSob, ALTURA, caixaEmGraus, cobrirPolos, FOLGA_DO_PAIS, prenderNoQuiz, prenderNosPolos, enquadrarMapa, fazFronteira, FIPS_HAVAI, ilhasMinusculas, LARGURA, larguraDoQuiz, MARGEM, MARGEM_CONTINENTE, meioDoQuiz, subirDosBotoes, LUPA_MAXIMA, maiorParte, medidasAdiantadas, poligonos, TAMANHO_AMPLIADO, TAMANHO_PEQUENO, unirCaixas, type Caixa, quemFoiTocado, vizinhaColada } from './mapaGeometria'
 import { fundoLeve, geometriasLeves } from './mapaLeve'
 import { gerarRelevo, type Relevo } from './relevo'
 import { areaLivre, arrumarRotulos, copiaMaisPerto, pontosSob, quantoAndar } from './rotulos'
@@ -216,7 +216,7 @@ function calcularMapa(features: Item[], enquadramento: Enquadramento, centro: [n
     if (!l.length) return []
     const [[a, b], [c, d]] = l.reduce((m, x) => (area2(x) > area2(m) ? x : m))
     return [[(a + c) / 2, (b + d) / 2]]
-  })
+  }).concat(xy.map((p) => [p.cx, p.cy]))
   return {
     caixasQuiz,
     caixasNaTela,
@@ -543,12 +543,14 @@ const travarVertical = useRef(false)
         const a = projecaoRef.current.invert?.([cx - 50, cy])
         const b = projecaoRef.current.invert?.([cx + 50, cy])
         const kmPorPx = a && b ? (geoDistance(a, b) * 6371) / 100 / (escala * k) : 0
-        barra.hidden = !(kmPorPx > 0)
+        // Perto do polo, no mapa dos Estados Unidos, a conta dava "2e-13 km".
+        const vale = kmPorPx > 1e-6
+        barra.hidden = !vale
         // Fundo que sobra abaixo do polo Sul: nos quizzes de membros, a régua fica na borda do mapa, e não solta no vazio.
         const fimDoMapa = projecaoRef.current([0, -90])?.[1]
         const sobra = travarVertical.current && fimDoMapa !== undefined ? tela.height / 2 - (t.y + fimDoMapa * k - vb.height / 2) * escala : 0
         barra.style.setProperty('--sobra', `${Math.max(0, sobra)}px`)
-        if (kmPorPx > 0) {
+        if (vale) {
           const maximo = kmPorPx * 120
           const base = 10 ** Math.floor(Math.log10(maximo))
           const km = (maximo >= 5 * base ? 5 : maximo >= 2 * base ? 2 : 1) * base
@@ -798,6 +800,16 @@ const travarVertical = useRef(false)
           // Botões no alto (modo digitar): desce para o norte aparecer, se sobra espaço embaixo.
           const metade = ((y1 - y0) * escala * k) / 2
           if (b && b.top - l.svg.top < height / 2) subir = -Math.max(0, Math.min(b.bottom - l.svg.top + 8 - meio + metade, alto / 2 - metade - 8))
+          // O botão de voltar passa da barra: se cobre o meio de algo (Atsikí, no Egeu Setentrional), o mapa desce esse pouco.
+          const v = svgRef.current.closest('.jogo-tela')?.querySelector('.jogo-voltar')?.getBoundingClientRect()
+          if (v) {
+            const atras = caixas(subir).map(([[a, b], [c, d]]) => [(a + c) / 2 + l.svg.left, (b + d) / 2 + l.svg.top]).filter(([x, y]) => x > v.left && x < v.right && y > l.topo + l.svg.top && y < v.bottom)
+            if (atras.length) subir -= v.bottom + 6 - Math.min(...atras.map((q) => q[1]))
+          }
+          // Ilhas e cidades fora da caixa (Ilha de Páscoa) continuam ao alcance do arraste.
+          const [[a, c], [b2, d]] = unirCaixas([[[x0, y0], [x1, y1]], [[folga, folga], [vbW - folga, vbH - folga]], ...caixasNaTela.filter((q) => Number.isFinite(q[0][0])), ...pontosXY.map((p): Caixa => [[p.cx, p.cy], [p.cx, p.cy]])])
+          const meioTela = vbH / 2 + (meio - height / 2) / escala
+          zoomRef.current.constrain((t) => zoomIdentity.translate(prenderNoQuiz(t.x, t.k, vbW / 2, [a, b2]), prenderNoQuiz(t.y, t.k, meioTela, [c, d])).scale(t.k))
           inicialRef.current = zoomIdentity.translate(vbW / 2, vbH / 2 + (meio - subir - height / 2) / escala).scale(k).translate(-cx, -cy)
         }
       }

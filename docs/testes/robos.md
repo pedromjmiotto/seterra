@@ -24,6 +24,8 @@ node ferramentas/teclado.mjs '[["suecia",["Modo treino","Mapas","Estados","Domí
 # varredura: continente, modo, tela, parte (1/2 e 2/2 ao mesmo tempo; Europa, Ásia e África em duas partes)
 LIMITE=72 node ferramentas/varredura.mjs Ásia Clicar '[360,740,1]' 1/2
 # várias telas numa visita só: '[[320,568,1],[768,1024,1],[1366,768]]'
+# cidades de cada estado de um país
+node ferramentas/varredura.mjs 'Europa/Grécia' Clicar
 # toques e perfil: lista de caminhos
 node ferramentas/toques.mjs '[["Começar","Mundo inteiro"]]'
 # digitação: [nome, caminho, palavras certas]

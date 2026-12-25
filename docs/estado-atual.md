@@ -2,7 +2,7 @@
 
 - **Versão:** 0.109.8, publicada no site. APK e exe entregues: 0.109.7.
 - **Branch de trabalho:** `melhorias-noite`. O `main` é o que está no site.
-- **Ciclos:** retomados pelo usuário em 2026-12-25. Última rodada: 378. APK e exe na 380.
+- **Ciclos:** retomados pelo usuário em 2026-12-25. Última rodada: 379. APK e exe na 380.
 - **Direção:** só polir; nada de conteúdo novo. Primeiro o enquadramento dos mapas e a fluidez no celular.
 - **Pronto:** todos os modos de jogo, 19 idiomas, site instalável, Android e Windows.
 - **Ainda não publicado:** o que veio depois da 0.109.8 (rodadas 376 em diante).
