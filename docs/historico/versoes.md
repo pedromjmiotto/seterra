@@ -175,3 +175,4 @@ Tiradas dos títulos dos commits (`git log`). Uma linha por versão; o detalhe e
 | 0.109.7 | 2026-12-24 | `d2d2d9e` | Versão 0.109.7 |
 | 0.109.8 | 2026-12-25 | `d2b7e39` | Versão 0.109.8: domínio responde na hora |
 | 0.109.11 | 2026-12-25 | `2b32f0e` | Versão 0.109.11 |
+| 0.112.0 | 2026-12-25 | `c0244ed` | Versão 0.112.0: mapas mais leves e ranking por acerto |
