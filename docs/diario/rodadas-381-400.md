@@ -51,3 +51,12 @@
 - **Arquivos:** `src/dominio/mapaDoDominio.ts`, `src/dominio/DominioAmerica.tsx`, `src/components/mapaGeometria.ts`, `src/estudo/Estudo.tsx`, `src/estudo/faixaDaRegiao.test.ts`.
 - **Verificação:** todas as etapas do `npm run check` passaram (470 testes). Em 320, 360 e 768 de largura, nenhum país das quatro listas abre fora do quadro. Os mapas do estudo da América foram vistos em 320 e estavam bons. Tempo de abertura igual ao da rodada 384. Não testado num celular de verdade.
 - **Commit:** "Mapas do Modo domínio enchem o quadro".
+
+### Rodada 387 — Mapa de continente não roda mais até os outros continentes
+
+- **O que mudou:** nos mapas de continente (domínio, estudo e quizzes), arrastar para o lado levava até a outra ponta do mundo. Agora o mapa fica parado se tudo coube na tela; se um país do quiz ficou fora, anda só até ele. Aproximando, dá para mover à vontade dentro desse limite.
+- **Por quê:** pedido do usuário de 2026-12-16 que não estava sendo cumprido. Ele e o pedido dos polos (2026-12-15) foram para `decisoes.md`.
+- **Também:** no estudo, o nome de uma ilha colado em outro ("Yos Sudarso" e "Nova Guiné") some e volta ao aproximar.
+- **Arquivos:** `src/components/GeoMap.tsx`, `mapaGeometria.ts`, `mapaGeometria.test.ts` e `rotulos.ts` (todos em `src/components/`), `docs/usuario/decisoes.md`, `docs/mapas/regras.md`.
+- **Verificação:** todas as etapas do `npm run check` passaram (471 testes). No domínio (360 × 740), América, Ásia e Oceania ficam paradas, a África anda um pouco e a Europa vai até a Rússia. Em cinco quizzes, no celular e no computador, todo país continua ao alcance; os mais largos que a tela ou com território distante (Rússia, França, Holanda, Estados Unidos) não cabem inteiros. As 18 regiões do estudo fora da América foram vistas em 320 de largura. O robô de mar falso parou no limite de tempo antes da Europa no computador. Não testado num celular de verdade.
+- **Commit:** "Mapa de continente não roda até os outros continentes".

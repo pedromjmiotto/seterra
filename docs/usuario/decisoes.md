@@ -16,6 +16,8 @@ Não reabrir sem ele pedir. As exceções sobre dados estão no `CLAUDE.md`.
 - O zoom inicial é o mínimo. Continentes abrem de polo a polo, com todos os países do quiz inteiros na tela.
 - Vizinhos sempre visíveis, em verde escuro, em todo quiz de mapa.
 - Mapa-múndi centrado no Pacífico.
+- Quizzes de mapa abrem do polo Norte à Antártida, e esse é o zoom mínimo (2026-12-15).
+- Mapa que já mostra tudo não anda para os lados: só aproxima. Vale para o domínio e para os quizzes (2026-12-16).
 - Quiz dos 50 estados fica pequeno por causa do Alasca; Rússia passando da borda na Europa: aceitos.
 - App instalado no celular só em pé.
 

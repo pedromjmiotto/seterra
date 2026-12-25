@@ -20,7 +20,7 @@ import es from '../data/estadosAmerica/ES.json'
 import ki from '../data/estadosAmerica/KI.json'
 import pt from '../data/estadosAmerica/PT.json'
 import sc from '../data/estadosAmerica/SC.json'
-import { ajustarVolta, alvoPerto, alvosSob, caixaComPontos, caixaEmGraus, cobrirPolos, enquadrarMapa, prenderNoQuiz, larguraDoQuiz, meioDoQuiz, prenderNosPolos, quemFoiTocado, subirDosBotoes, vizinhaColada, unirCaixas } from './mapaGeometria'
+import { ajustarVolta, alcanceLateral, alvoPerto, alvosSob, caixaComPontos, caixaEmGraus, cobrirPolos, enquadrarMapa, prenderNoQuiz, larguraDoQuiz, meioDoQuiz, prenderNosPolos, quemFoiTocado, subirDosBotoes, vizinhaColada, unirCaixas } from './mapaGeometria'
 
 let paises: Item[]
 let estados: Item[]
@@ -252,6 +252,17 @@ it('quadros das ilhas: sobre o mar, sem cobrir uns aos outros, na direção verd
     }
   }
 }, 30000)
+
+it('arraste para os lados: parado se o quiz coube na tela, e só até o país que ficou fora', () => {
+  const tela: [number, number] = [0, 200]
+  // Zoom 2 com o desenho de 100 a 200 na tela: o deslocamento é -200.
+  const parado = alcanceLateral([100, 200], [110, 190])
+  expect([500, -200, -900].map((x) => prenderNosPolos(x, 2, tela, parado))).toEqual([-200, -200, -200])
+  // Um país vai até 250: anda para o leste até ele (com 4% de respiro), e nada para o oeste.
+  const leste = alcanceLateral([100, 200], [110, 250])
+  expect(prenderNosPolos(500, 2, tela, leste)).toBe(-200)
+  expect(prenderNosPolos(-900, 2, tela, leste)).toBe(200 - 254 * 2)
+})
 
 it('arraste: o meio da tela não sai da caixa do quiz', () => {
   // Caixa de 100 a 300, tela com o meio em 200, zoom 2: o deslocamento vai de -400 a 0.

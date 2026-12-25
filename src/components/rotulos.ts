@@ -86,8 +86,8 @@ export function arrumarRotulos(svg: SVGSVGElement) {
     const dx = Math.max(0, mapa.x - c.left) - Math.max(0, c.right - mapa.x - mapa.w)
     const dy = Math.max(0, mapa.y - c.top) - Math.max(0, c.bottom - mapa.y - mapa.h)
     const caixa = { x: c.left + dx, y: c.top + dy, w: c.width, h: c.height }
-    // "Buru" e "Ceram" saíam um por cima do outro: fica o primeiro, e o outro volta ao aproximar.
-    if (ocupadas.some((o) => cruza(o, caixa))) nome.style.visibility = 'hidden'
+    // "Buru" e "Ceram" saíam um por cima do outro, e "Yos Sudarso" colado em "Nova Guiné": fica o primeiro, e o outro volta ao aproximar.
+    if (ocupadas.some((o) => cruza(o, { x: caixa.x - 4, y: caixa.y - 4, w: caixa.w + 8, h: caixa.h + 8 }))) nome.style.visibility = 'hidden'
     else ocupadas.push(caixa)
     if (dx || dy) nome.style.translate = `${dx * px}px ${dy * px}px`
   }

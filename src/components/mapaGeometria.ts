@@ -463,6 +463,12 @@ export function cobrirPolos(vb: [number, number], svg: [number, number], visivel
 export const prenderNosPolos = (y: number, k: number, [topo, base]: [number, number], polos: [number, number]) =>
   Math.min(topo - polos[0] * k, Math.max(y, base - polos[1] * k))
 
+// Até onde o mapa anda para os lados: o que aparece ao abrir, mais o país do quiz que ficou fora (com um respiro).
+export function alcanceLateral([a, b]: [number, number], [oeste, leste]: [number, number]): [number, number] {
+  const folga = (b - a) * 0.04
+  return [oeste < a ? oeste - folga : a, leste > b ? leste + folga : b]
+}
+
 // O meio da tela fica sempre sobre a caixa do quiz: arrastando, o país nunca some. Vale para um eixo; `meio` é o da tela, no desenho.
 export const prenderNoQuiz = (t: number, k: number, meio: number, [min, max]: [number, number]) => Math.min(meio - min * k, Math.max(meio - max * k, t))
 

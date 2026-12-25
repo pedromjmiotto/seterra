@@ -4,7 +4,7 @@ import { pointer, select } from 'd3-selection'
 import { zoom, zoomIdentity, zoomTransform, type ZoomBehavior } from 'd3-zoom'
 import type { Item } from '../data/geo'
 import { LOCALE_NUMEROS, TEXTOS } from '../textos'
-import { ajustarVolta, alvoPerto, alvosSob, ALTURA, caixaEmGraus, cobrirPolos, FOLGA_DO_PAIS, prenderNoQuiz, prenderNosPolos, enquadrarMapa, fazFronteira, FIPS_HAVAI, ilhasMinusculas, LARGURA, larguraDoQuiz, MARGEM, MARGEM_CONTINENTE, meioDoQuiz, subirDosBotoes, LUPA_MAXIMA, maiorParte, medidasAdiantadas, poligonos, TAMANHO_AMPLIADO, TAMANHO_PEQUENO, unirCaixas, type Caixa, quemFoiTocado, vizinhaColada } from './mapaGeometria'
+import { ajustarVolta, alcanceLateral, alvoPerto, alvosSob, ALTURA, caixaEmGraus, cobrirPolos, FOLGA_DO_PAIS, prenderNoQuiz, prenderNosPolos, enquadrarMapa, fazFronteira, FIPS_HAVAI, ilhasMinusculas, LARGURA, larguraDoQuiz, MARGEM, MARGEM_CONTINENTE, meioDoQuiz, subirDosBotoes, LUPA_MAXIMA, maiorParte, medidasAdiantadas, poligonos, TAMANHO_AMPLIADO, TAMANHO_PEQUENO, unirCaixas, type Caixa, quemFoiTocado, vizinhaColada } from './mapaGeometria'
 import { fundoLeve, geometriasLeves } from './mapaLeve'
 import { gerarRelevo, type Relevo } from './relevo'
 import { areaLivre, arrumarRotulos, copiaMaisPerto, pontosSob, quantoAndar } from './rotulos'
@@ -74,7 +74,6 @@ export const GeoMap = memo(function GeoMap(props: ComponentProps<typeof GeoMapBa
 // Listas padrão fixas: um [] novo a cada render refaria toda a geometria do mapa a cada tique do cronômetro.
 const SEM_PONTOS: Ponto[] = []
 const SEM_ITENS: Item[] = []
-const limitarPadrao = zoom<SVGSVGElement, unknown>().constrain()
 const COPIAS = [-1, 0, 1, 2]
 // Quanto do mundo repetido fica pronto além de cada lado da tela, em larguras do desenho: aparece ao arrastar, antes de redesenhar.
 const FOLGA_ARRASTE = 0.5
@@ -761,9 +760,14 @@ const travarVertical = useRef(false)
         if (c) {
           const [[, topo], [, base]] = c.janela
           y = prenderNosPolos(y, k, [topo, base], polos)
+          // Para os lados, só até o país do quiz que ficou fora da tela: o mapa não roda até os outros continentes.
+          const r = svgRef.current.getBoundingClientRect()
+          const meia = r.width / Math.min(r.width / vbW, r.height / vbH) / 2
+          const bordas: [number, number] = [vbW / 2 - meia, vbW / 2 + meia]
+          const lados = alcanceLateral(bordas.map((b) => focoX + (b - vbW / 2) / k) as [number, number], [unirCaixas(caixasQuiz)[0][0], unirCaixas(caixasQuiz)[1][0]])
           // O d3 só conhece o viewBox; a tela em pé mostra bem mais, e arrastar passava dos polos.
-          zoomRef.current.extent([[0, topo], [vbW, base]]).constrain((t, tela, limite) =>
-            zoomIdentity.translate(limitarPadrao(t, tela, limite).x, prenderNosPolos(t.y, t.k, [topo, base], polos)).scale(t.k))
+          zoomRef.current.extent([[0, topo], [vbW, base]]).constrain((t) =>
+            zoomIdentity.translate(prenderNosPolos(t.x, t.k, bordas, lados), prenderNosPolos(t.y, t.k, [topo, base], polos)).scale(t.k))
         }
         inicialRef.current = zoomIdentity.translate(vbW / 2 - focoX * k, y).scale(k)
       } else if (enquadramento === 'mundo') {

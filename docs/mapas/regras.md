@@ -3,6 +3,7 @@
 1. **Sem mar falso.** Nada além dos polos, em celular, tablet e computador, ao abrir, afastando e arrastando. É o defeito que mais voltou: confira toda vez que mexer em zoom, altura ou enquadramento (`ferramentas/mar-falso.mjs`).
 2. **Países do quiz inteiros ao abrir**, fora de baixo da barra, da pergunta, dos botões de zoom, do mini-mapa e da caixa de escrever (`enquadramento.mjs`, `cobertura.mjs`).
 3. **Zoom inicial é o mínimo.**
+   Nos continentes, o mapa só anda para os lados até o país do quiz que ficou fora da tela (`alcanceLateral`).
 4. **Vizinhos em verde escuro**, passados como `contexto`.
 5. **Nome e seta da resposta** aparecem na cópia do mundo que está na tela.
 6. **O lugar pedido vale** se estiver a até 4 pixels do dedo; ilhotas aceitam 16. Toque num amontoado aproxima, em vez de contar erro.
