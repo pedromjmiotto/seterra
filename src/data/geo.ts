@@ -128,10 +128,11 @@ async function aplicarPontoDeVista(porId: Map<string, Item>) {
 // vista: fora de 'controle' (quem controla, o padrão do world-atlas), Saara Ocidental inteiro e Crimeia na Ucrânia.
 // Pelos arquivos do Natural Earth, Brasil, Espanha e EUA desenham igual, então 'idioma' coincide com 'onu'.
 export async function carregarPaises(idioma: Idioma, vista: 'onu' | 'controle' | 'idioma' = 'onu'): Promise<Item[]> {
-  const topo = (await import('world-atlas/countries-50m.json')).default as unknown as Topology
+  const [topo, arcs] = (await Promise.all([import('world-atlas/countries-50m.json'), import('./paisesLeves.json')])).map((m) => m.default) as unknown as [Topology, Topology['arcs']]
   const fc = feature(topo, topo.objects.countries as GeometryCollection) as FeatureCollection<Geometry, { name: string }>
   const porId = new Map<string, Item>()
-  const leves = geometriasSimples(topo, 'countries', 0.05)
+  // Contorno leve já simplificado (scripts/dados/build-paises-leves.mjs): fazer isso a cada abertura segurava o celular.
+  const leves = feature({ ...topo, arcs }, topo.objects.countries as GeometryCollection).features
   for (const [i, f] of fc.features.entries()) {
     const nome = f.properties?.name ?? ''
     const id =
@@ -141,7 +142,7 @@ export async function carregarPaises(idioma: Idioma, vista: 'onu' | 'controle' |
       type: 'Feature',
       id,
       geometry: f.geometry,
-      leve: SEM_LEVE.has(id) ? undefined : leves[i] ?? undefined,
+      leve: SEM_LEVE.has(id) ? undefined : leves[i].geometry ?? undefined,
       properties: { name: (idioma === 'pt' ? NOMES_BR.get(id) : countries.getName(id, idioma)) ?? countries.getName(id, 'pt') ?? nome, local: (nomesLocais as Record<string, { nome: string }>)[id]?.nome },
     }
     const atual = porId.get(id)

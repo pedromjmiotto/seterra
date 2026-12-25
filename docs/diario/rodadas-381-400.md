@@ -184,7 +184,22 @@
   - Contornos leves: quando uma ilhota se deforma, só ela fica com o desenho original. Antes, o país ou estado inteiro perdia a versão leve (62 casos).
   - Samoa e San Marino, aumentados para dar para tocar, tinham o contorno mais fino que o dos vizinhos. Agora é igual.
 - **Não melhorou:** o tempo entre "Jogar" e o mapa aparecer, de 0,3 a 0,5 s para quem não espera nada.
+- **Correção (rodada 400):** os tempos de abertura acima estão uns 0,4 s altos, por defeito do medidor. A diferença entre antes e depois se confirmou.
 - **Tentado e desfeito:** gravar os dados grandes como texto; não abriu mais rápido.
 - **Arquivos:** `src/components/GloboDecorativo.tsx`, `src/data/globo.json`, `scripts/dados/build-globo.mjs`, `src/components/simplificar.ts` e o teste, `src/components/GeoMap.tsx`, `ferramentas/pressa.mjs`.
 - **Verificação:** todas as etapas do `npm run check` passaram (476 testes). O teste novo confere mais de 3.000 contornos de países e estados. Fotos da tela inicial, do mundo e da Europa. A travada de 2 a 3 s do usuário não apareceu. Não testado num celular de verdade.
 - **Commit:** "App abre mais rápido: globo pronto e contornos leves".
+
+### Rodada 400 — O app abre em cerca da metade do tempo (versão 0.109.12)
+
+- **O que mudou (celular simulado, 6 vezes mais lento, contra a rodada 398):**
+  - "Começar" responde em 0,13 a 0,27 s; antes, de 0,31 a 0,46 s.
+  - A lista de mapas aparece em 0,11 s; antes, de 0,28 a 0,33 s.
+  - Do toque no ícone até o mapa-múndi, para quem não espera nada: cerca de 1,05 s; antes, de 1,25 a 1,43 s. Domínio da Ásia: 1,5 s; antes, 2,0 s.
+- **Como:**
+  - As letras de outros alfabetos (337 KB de tabelas) eram lidas antes da primeira imagem. Agora entram 1,5 s depois, em partes.
+  - Os contornos leves dos países vêm prontos no app. Antes, o celular os calculava a cada abertura.
+- **Medidor consertado:** os robôs ligavam uma opção que fazia o navegador ler o app inteiro de novo.
+- **Arquivos:** `src/main.tsx`, `src/fontes/`, `src/data/geo.ts`, `src/data/paisesLeves.json`, `scripts/dados/build-paises-leves.mjs`, `src/components/simplificar.ts` e o teste, `ferramentas/robo.mjs`, `ferramentas/pressa.mjs`.
+- **Verificação:** todas as etapas do `npm run check` passaram (478 testes). Oito escritas conferidas: as letras continuam carregando. Um teste compara os contornos guardados com a conta. Não testado num celular de verdade. Fora do site.
+- **Commit:** "Versão 0.109.12: o app abre mais rápido".

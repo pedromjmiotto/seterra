@@ -4,25 +4,7 @@ import { createRoot } from 'react-dom/client'
 import '@fontsource-variable/fraunces'
 import '@fontsource/atkinson-hyperlegible/400.css'
 import '@fontsource/atkinson-hyperlegible/700.css'
-// Escritas dos idiomas médios e muito difíceis; o navegador baixa só os trechos de caracteres usados.
 import '@fontsource/noto-sans/400.css'
-import '@fontsource/noto-sans-arabic/400.css'
-import '@fontsource/noto-sans-hebrew/400.css'
-import '@fontsource/noto-sans-devanagari/400.css'
-import '@fontsource/noto-sans-bengali/400.css'
-import '@fontsource/noto-sans-gurmukhi/400.css'
-import '@fontsource/noto-sans-gujarati/400.css'
-import '@fontsource/noto-sans-telugu/400.css'
-import '@fontsource/noto-sans-tamil/400.css'
-import '@fontsource/noto-sans-kannada/400.css'
-import '@fontsource/noto-sans-malayalam/400.css'
-import '@fontsource/noto-sans-oriya/400.css'
-import '@fontsource/noto-sans-thai/400.css'
-import '@fontsource/noto-sans-ethiopic/400.css'
-import '@fontsource/noto-sans-myanmar/400.css'
-import '@fontsource/noto-sans-sc/400.css'
-import '@fontsource/noto-sans-jp/400.css'
-import '@fontsource/noto-sans-kr/400.css'
 import './index.css'
 import './game/JogoTela.css'
 import { aplicarConfig, lerConfig } from './config'
@@ -75,6 +57,9 @@ document.addEventListener('visibilitychange', () => {
   // Sem internet a procura falha: tenta de novo na próxima volta.
   void navigator.serviceWorker?.getRegistration().then((r) => r?.update()).catch(() => {})
 })
+
+// Outras escritas (nome local dos países): 337 KB de tabelas que atrasavam a primeira imagem. Entram uma por vez, com o app já aberto.
+setTimeout(() => void import('./fontes/escritas').then((m) => m.carregarEscritas()), 1500)
 
 // Pronto para usar: some a tela de carregamento.
 requestAnimationFrame(() => {

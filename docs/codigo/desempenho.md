@@ -25,6 +25,9 @@ Meça antes e depois, com o processador 6 vezes mais lento. O computador esconde
 - Letra no Digitar: 9 ms. "Mapa realista" (rodada 393): 1,5 a 2,2 s para o relevo aparecer, com pausa de até 90 ms. Ligado ou não, arrastar e aproximar são iguais.
 - Responder, terminar e recomeçar um quiz (rodada 393): 16 a 78 ms.
 - **Já tentado (rodada 380):** calcular o mapa do domínio em fatias antes de mostrá-lo. A travada cai para 265 ms, mas o mapa aparece até 0,4 s depois. Desfeito.
-- Abrir o app (rodada 399, celular 6 vezes mais lento): a tela inicial responde em cerca de 0,65 s, contra 0,75 s. O globo de enfeite vem pronto de `src/data/globo.json`, e a versão leve dos países confere a área com uma conta plana.
+- Abrir o app (rodada 400, celular 6 vezes mais lento): "Começar" responde em 0,13 a 0,27 s (28 aberturas), contra 0,31 a 0,46 s na 398. A lista de mapas aparece em 0,11 s, contra 0,28 a 0,33 s.
+  - Vem pronto no app, sem conta na abertura: o globo (`globo.json`) e os contornos leves dos países (`paisesLeves.json`).
+  - As tabelas das outras escritas (337 KB) entram 1,5 s depois, em partes: `src/fontes/escritas.ts`. Não volte a importá-las no `main.tsx`.
 - **Já tentado (rodada 399):** gravar os dados grandes como texto (`json.stringify` no Vite). Não abriu mais rápido. Desfeito.
+- **Cuidado com o medidor:** até a rodada 399, os robôs ligavam `Runtime.enable`, e o navegador lia o app inteiro de novo. A abertura parecia 0,3 a 0,4 s mais lenta. Medidas de abertura anteriores não se comparam com as novas.
 - **Cuidado com o medidor:** `toques.mjs` às vezes conta o mapa que entra depois como se fosse a resposta. Na dúvida, repita e compare.

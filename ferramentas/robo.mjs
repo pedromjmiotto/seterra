@@ -62,7 +62,8 @@ export async function fim(codigo = 0) {
 setTimeout(() => { console.log(`parou: passou de ${LIMITE / 1000} s (LIMITE=segundos aumenta)`); void fim(1) }, LIMITE)
 process.on('uncaughtException', (e) => { console.log('ERRO', e.message); void fim(1) })
 
-await c('Page.enable'); await c('Runtime.enable'); await c('Network.enable')
+await c('Page.enable'); // Sem Runtime.enable: com ele, o navegador lê o app inteiro de novo e a abertura parece 0,4 s mais lenta.
+await c('Network.enable')
 await c('Network.setBypassServiceWorker', { bypass: true }); await c('Network.setCacheDisabled', { cacheDisabled: true })
 await c('Emulation.setDeviceMetricsOverride', { width: 360, height: 740, deviceScaleFactor: 2, mobile: true })
 await c('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 })

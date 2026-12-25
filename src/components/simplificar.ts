@@ -2,7 +2,7 @@
 // a divisa continua igual dos dois lados, sem buraco entre eles.
 import { feature } from 'topojson-client'
 import type { Geometry } from 'geojson'
-import type { GeometryCollection, Topology } from 'topojson-specification'
+import type { GeometryCollection, GeometryObject, Topology } from 'topojson-specification'
 
 type P = number[]
 
@@ -56,10 +56,10 @@ function areaDoAnel(anel: P[]): number {
   }
   return soma
 }
-const poligonos = (g: Geometry): P[][][] => (g.type === 'Polygon' ? [g.coordinates] : g.type === 'MultiPolygon' ? g.coordinates : [])
+const aneis = (g: Geometry | GeometryObject): unknown[] => ('arcs' in g ? g.arcs : 'coordinates' in g ? g.coordinates : []).flat(g.type === 'MultiPolygon' ? 1 : 0)
 
-// Uma geometria leve por item do objeto, na mesma ordem. null: item sem forma.
-export function geometriasSimples(topo: Topology, objeto: string, tolerancia: number): (Geometry | null)[] {
+// Arcos do TopoJSON já simplificados, em graus.
+export function arcosLeves(topo: Topology, objeto: string, tolerancia: number): P[][] {
   const originais = arcos(topo)
   // Ilha que sumiria (menos de 4 pontos num anel fechado) fica como está.
   const leves = originais.map((a) => {
@@ -67,20 +67,25 @@ export function geometriasSimples(topo: Topology, objeto: string, tolerancia: nu
     const fechado = a[0][0] === a[a.length - 1][0] && a[0][1] === a[a.length - 1][1]
     return (fechado && s.length < 4) || s.length < 2 ? a : s
   })
-  const de = (lista: P[][]) => {
-    const t = { type: 'Topology', arcs: lista, objects: topo.objects } as Topology
-    const f = feature(t, t.objects[objeto] as GeometryCollection)
-    return f.features
-  }
-  const antes = de(originais)
-  return de(leves).map((f, i) => {
-    if (!f.geometry) return null
-    const certos = poligonos(antes[i].geometry)
-    // Anel que mudou muito de área fica com o contorno original: uma ilhota estreita vira do avesso ao simplificar e cobriria o globo.
-    const coordinates = poligonos(f.geometry).map((poligono, j) => poligono.map((anel, k) => {
-      const certa = areaDoAnel(certos[j][k])
-      return Math.abs(areaDoAnel(anel) - certa) <= Math.abs(certa) * 0.2 ? anel : certos[j][k]
-    }))
-    return f.geometry.type === 'Polygon' ? { type: 'Polygon', coordinates: coordinates[0] } : { type: 'MultiPolygon', coordinates }
+  const antes = formas(topo, objeto, originais)
+  const depois = formas(topo, objeto, leves)
+  // Anel que mudou muito de área volta ao contorno original: uma ilhota estreita vira do avesso ao simplificar e cobriria o globo.
+  ;(topo.objects[objeto] as GeometryCollection).geometries.forEach((g, i) => {
+    if (!antes[i].geometry) return
+    const certos = aneis(antes[i].geometry) as P[][]
+    const novos = aneis(depois[i].geometry) as P[][]
+    ;(aneis(g) as number[][]).forEach((anel, k) => {
+      const certa = areaDoAnel(certos[k])
+      if (!(Math.abs(areaDoAnel(novos[k]) - certa) <= Math.abs(certa) * 0.2)) for (const j of anel) leves[j < 0 ? ~j : j] = originais[j < 0 ? ~j : j]
+    })
   })
+  return leves
+}
+
+const formas = (topo: Topology, objeto: string, arcs: P[][]) =>
+  feature({ type: 'Topology', arcs, objects: topo.objects } as Topology, topo.objects[objeto] as GeometryCollection).features
+
+// Uma geometria leve por item do objeto, na mesma ordem. null: item sem forma.
+export function geometriasSimples(topo: Topology, objeto: string, tolerancia: number): (Geometry | null)[] {
+  return formas(topo, objeto, arcosLeves(topo, objeto, tolerancia)).map((f) => f.geometry)
 }

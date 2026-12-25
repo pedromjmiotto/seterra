@@ -4,6 +4,7 @@ import type { GeometryCollection, Topology } from 'topojson-specification'
 import eua from 'us-atlas/states-10m.json'
 import { expect, test } from 'vitest'
 import mundo from 'world-atlas/countries-50m.json'
+import paisesLeves from '../data/paisesLeves.json'
 // @ts-expect-error: o pacote não traz tipos
 import { topology } from 'topojson-server'
 import { geometriasSimples } from './simplificar'
@@ -46,3 +47,9 @@ test('nenhum contorno leve vira do avesso, e todos existem: países e estados de
   expect(total).toBeGreaterThan(3000)
   expect(faltam).toBe(0)
 }, 30000)
+
+test('os contornos leves guardados são os mesmos que a conta dá', () => {
+  const topo = mundo as unknown as Topology
+  const guardados = feature({ ...topo, arcs: paisesLeves }, topo.objects.countries as GeometryCollection).features
+  expect(guardados.map((f) => f.geometry)).toEqual(geometriasSimples(topo, 'countries', 0.05))
+})
