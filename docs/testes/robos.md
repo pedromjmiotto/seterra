@@ -20,6 +20,7 @@ Ficam em `ferramentas/`. Cada um serve a pasta `dist`, abre um Edge invisível i
 | `resultado.mjs` | cartão do fim em vários idiomas |
 | `gestos.mjs` | arrastar, pinça e gestos seguidos: quadros e pintura (`SEMGPU=1` mostra a pintura; `CSS='…'` testa um estilo) |
 | `placa.mjs` | trabalho da placa de vídeo em cada gesto (quantas tarefas, soma e a maior, em ms); foi o que reproduziu o FPS baixo do celular. Mesma lista de caminhos do `gestos`; aceita `CSS`, e `SO=arrasta,afasta` faz só esses gestos (uns 7 s por mapa) |
+| `nomes.mjs` | erra de propósito em cada lugar e lista os nomes tampados por régua, botões, mini-mapa ou borda; `ZOOM=2` aperta o + antes, `CFG` e `TELA=320x568` valem. "borda … parado" longe da tela é normal: o mapa andou até a resposta |
 | `placar.mjs` | placar em idiomas, letras e larguras |
 | `folha.mjs` | junta fotos numa imagem só |
 | `abre-exe.mjs` | abre o exe, joga e fotografa |

@@ -55,3 +55,16 @@
 - **Arquivos:** `src/components/rotulos.ts`, `src/components/rotulos.test.ts`.
 - **Verificação:** todas as etapas do `npm run check` (491 testes, um novo) e fotos com letra normal e grande. O desvio dos botões de zoom só foi conferido no teste. Não testado num celular de verdade.
 - **Commit:** "Nome revelado fora da régua e da borda".
+
+### Rodada 426 — Nomes do mapa sempre à vista
+
+- **O que mudou, com o mapa aproximado:**
+  - O nome de um país na parte de baixo da tela não fica mais atrás da pergunta. O código tomava a caixa do desenho (656 px) pela tela inteira (740 px) e ignorava esses nomes.
+  - O nome não fica mais embaixo do mini-mapa nem do botão de voltar. Na costa nordeste dos Estados Unidos, oito estados perdiam o nome.
+  - Tocou na ponta visível de um país com o meio fora da tela: o nome aparece na parte que se vê. Antes, não aparecia.
+- **Por quê:** a rodada 425 achou um nome tampado por acaso; o robô novo `nomes.mjs` procurou os outros.
+- **Medição:** em cinco mapas aproximados, com letra normal e grande, os nomes tampados que sobraram são quase todos de países que saíram da tela quando o mapa andou até a resposta. Botoșani apareceu uma vez sob o mini-mapa e não se repetiu em 8 partidas seguintes na Romênia.
+- **Custo:** a busca da parte visível leva cerca de 18 ms (celular 6 vezes mais lento), só com o dedo solto e o país errado fora da tela.
+- **Arquivos:** `src/components/rotulos.ts`, `src/components/GeoMap.tsx`, `src/components/rotulos.test.ts`, `ferramentas/nomes.mjs`.
+- **Verificação:** todas as etapas do `npm run check` (492 testes, um novo) e fotos de cinco mapas. Não testado num celular de verdade.
+- **Commit:** "Nomes do mapa sempre à vista".

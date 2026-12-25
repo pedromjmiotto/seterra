@@ -43,17 +43,38 @@ export function areaLivre(svg: SVGSVGElement): Caixa {
   return base > topo ? { x: r.left, y: topo, w: r.width, h: base - topo } : { x: r.left, y: r.top, w: r.width, h: r.height }
 }
 
+// Menor passo que tira o nome de baixo do obstáculo sem sair do mapa. Sem saída: fica onde está.
+export function desviar(nome: Caixa, o: Caixa, mapa: Caixa): [number, number] {
+  if (!cruza(nome, o)) return [0, 0]
+  const passos: [number, number][] = [[o.x - 4 - nome.w - nome.x, 0], [o.x + o.w + 4 - nome.x, 0], [0, o.y - 4 - nome.h - nome.y], [0, o.y + o.h + 4 - nome.y]]
+  const cabe = ([x, y]: [number, number]) => nome.x + x >= mapa.x && nome.x + x + nome.w <= mapa.x + mapa.w && nome.y + y >= mapa.y && nome.y + y + nome.h <= mapa.y + mapa.h
+  return passos.filter(cabe).sort((a, b) => Math.hypot(...a) - Math.hypot(...b))[0] ?? [0, 0]
+}
+
+// Ponto do lugar que está na tela, o mais perto do meio dele. Procura numa grade de 8 x 12.
+function parteVisivel(id: string | undefined, meio: { x: number; y: number }, mapa: Caixa) {
+  if (!id) return undefined
+  const pontos = Array.from({ length: 96 }, (_, i) => ({ x: mapa.x + (((i % 8) + 0.5) * mapa.w) / 8, y: mapa.y + ((Math.floor(i / 8) + 0.5) * mapa.h) / 12 }))
+  return pontos
+    .sort((a, b) => Math.hypot(a.x - meio.x, a.y - meio.y) - Math.hypot(b.x - meio.x, b.y - meio.y))
+    .find((p) => document.elementsFromPoint(p.x, p.y).some((e) => e.classList.contains('regiao') && (e as SVGElement).dataset.id === id))
+}
+
 // Aplica no SVG já desenhado. --px (unidades do desenho por px da tela) é definido pelo GeoMap.
 export function arrumarRotulos(svg: SVGSVGElement) {
   const g = svg.querySelector<SVGElement>('.com-medidas')
   const px = Number(g?.style.getPropertyValue('--px')) || 1
-  const r = svg.getBoundingClientRect()
+  // No celular, o mapa aparece até o fim da tela, abaixo da caixa do svg.
+  const r = (svg.closest('.jogo-tela .geomap') ?? svg).getBoundingClientRect()
   const mapa = areaLivre(svg)
   const naTela = (x: number, y: number) => x >= r.left && x <= r.right && y >= r.top && y <= r.bottom
   const ocupadas: Caixa[] = []
-  const geomap = svg.closest('.geomap')
-  const regua = geomap?.querySelector('.escala-mapa')?.getBoundingClientRect()
-  const zoom = geomap?.querySelector('.geomap-zoom')?.getBoundingClientRect()
+  const tela = svg.closest('.jogo-tela') ?? svg.closest('.geomap')
+  // Ficam por cima do mapa e cobriam o nome.
+  const tampas = ['.geomap-zoom', '.mini-mapa', '.escala-mapa', '.jogo-voltar'].flatMap((q) => {
+    const o = tela?.querySelector(q)?.getBoundingClientRect()
+    return o?.width ? [{ x: o.x, y: o.y, w: o.width, h: o.height }] : []
+  })
 
   // O alvo revelado e o erro (nomes centralizados) têm prioridade e só são empurrados para dentro do mapa.
   for (const nome of [...svg.querySelectorAll<SVGTextElement>('.rotulo-revelado'), ...svg.querySelectorAll<SVGTextElement>('.rotulo-errado')]) {
@@ -67,18 +88,24 @@ export function arrumarRotulos(svg: SVGSVGElement) {
     }
     let dx = 0
     let dy = 0
-    if (naTela(c.left + c.width / 2, c.top + c.height / 2)) {
+    const meio = { x: c.left + c.width / 2, y: c.top + c.height / 2 }
+    // Tocou na ponta de um país com o meio fora da tela: o nome vai para a parte que se vê.
+    const visto = naTela(meio.x, meio.y) ? meio : parteVisivel(nome.dataset.id, meio, mapa)
+    if (visto) {
+      c = new DOMRect(c.left + visto.x - meio.x, c.top + visto.y - meio.y, c.width, c.height)
       dx = Math.max(0, mapa.x + 4 - c.left) - Math.max(0, c.right + 4 - mapa.x - mapa.w)
       dy = Math.max(0, mapa.y - c.top) - Math.max(0, c.bottom - mapa.y - mapa.h)
-      const bate = (o?: DOMRect) => !!o && cruza({ x: o.x, y: o.y, w: o.width, h: o.height }, { x: c.left + dx, y: c.top + dy, w: c.width, h: c.height })
-      // A régua e os botões de zoom ficam por cima do mapa e cobriam o nome: ele passa para o lado de dentro da régua e à esquerda dos botões.
-      if (bate(zoom) && zoom!.left - 4 - c.width >= mapa.x) dx = zoom!.left - 4 - c.right
-      if (bate(regua)) dy = regua!.top < mapa.y + mapa.h / 2 ? regua!.bottom + 2 - c.top : regua!.top - 2 - c.bottom
+      for (const o of tampas) {
+        const [ax, ay] = desviar({ x: c.left + dx, y: c.top + dy, w: c.width, h: c.height }, o, mapa)
+        dx += ax
+        dy += ay
+      }
       // O nome do erro sai de cima do nome certo: logo abaixo dele.
       const certo = ocupadas.find((o) => cruza(o, { x: c.left + dx, y: c.top + dy, w: c.width, h: c.height }))
       if (certo) dy = certo.y + certo.h - c.top
       const subida = nome.classList.contains('com-seta') ? -54 : nome.classList.contains('rotulo-errado') ? -10 : -14
-      if (dx || dy) nome.style.translate = `${dx * px}px ${(dy + subida) * px}px`
+      const [ax, ay] = [dx + visto.x - meio.x, dy + visto.y - meio.y]
+      if (ax || ay) nome.style.translate = `${ax * px}px ${(ay + subida) * px}px`
     }
     ocupadas.push({ x: c.left + dx, y: c.top + dy, w: c.width, h: c.height })
   }

@@ -1191,7 +1191,7 @@ const travarVertical = useRef(false)
           })}
           {errado && (
             <g className="na-copia" data-x={errado.x}>
-              <text x={errado.x} y={errado.y} className="rotulo-mapa rotulo-errado" textAnchor="middle">
+              <text x={errado.x} y={errado.y} data-id={mostrarErro} className="rotulo-mapa rotulo-errado" textAnchor="middle">
                 {errado.nome}
               </text>
             </g>

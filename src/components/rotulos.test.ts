@@ -79,18 +79,39 @@ it('o nome revelado não fica atrás da barra de cima do jogo', () => {
 })
 
 it('o nome revelado sai de baixo da régua e dos botões de zoom, e não encosta na borda', () => {
-  document.body.innerHTML = '<div class="geomap"><svg><g><text class="rotulo-revelado"></text></g></svg><div class="escala-mapa"></div><div class="geomap-zoom"></div></div>'
+  document.body.innerHTML = '<div class="geomap"><svg><g><text class="rotulo-revelado"></text></g></svg><div class="escala-mapa"></div><div class="geomap-zoom"></div><div class="mini-mapa"></div></div>'
   const svg = document.querySelector('svg')!
   const caixa = (seletor: string, r: DOMRect) => { document.querySelector(seletor)!.getBoundingClientRect = () => r }
   const nome = svg.querySelector('text')!
   caixa('svg', new DOMRect(0, 0, 300, 700))
   caixa('.escala-mapa', new DOMRect(8, 10, 60, 14))
   caixa('.geomap-zoom', new DOMRect(250, 500, 40, 120))
-  // -20 encosta na borda (24 para entrar) e cai na régua: desce até 26, 14 px acima no CSS.
+  // -20 encosta na borda (24 para entrar) e cai na régua: desce 16, menos os 14 px que já sobe no CSS.
   caixa('text', new DOMRect(-20, 12, 100, 16))
   arrumarRotulos(svg)
-  expect(nome.style.translate).toBe('24px')
+  expect(nome.style.translate).toBe('24px 2px')
   caixa('text', new DOMRect(190, 550, 80, 16))
   arrumarRotulos(svg)
   expect(nome.style.translate).toBe('-24px -14px')
+  // Sob o mini-mapa, desce: o passo para a esquerda é maior.
+  caixa('.mini-mapa', new DOMRect(190, 20, 100, 50))
+  caixa('text', new DOMRect(200, 50, 90, 16))
+  arrumarRotulos(svg)
+  expect(nome.style.translate).toBe('0px 10px')
+})
+
+it('país com o meio fora da tela: o nome do erro vai para a parte que se vê', () => {
+  document.body.innerHTML = '<svg><g><path class="regiao" data-id="US"></path><text class="rotulo-errado" data-id="US"></text></g></svg>'
+  const svg = document.querySelector('svg')!
+  const nome = svg.querySelector('text')!
+  svg.getBoundingClientRect = () => new DOMRect(0, 0, 320, 480)
+  nome.getBoundingClientRect = () => new DOMRect(360, 100, 80, 20)
+  // Só a faixa da direita (x > 280) é do país.
+  document.elementsFromPoint = (x: number) => (x > 280 ? [svg.querySelector('path')!] : [])
+  arrumarRotulos(svg)
+  // Encosta na direita, com 4 px de folga: 440 vira 316.
+  expect(nome.style.translate).toBe('-124px -20px')
+  document.elementsFromPoint = () => []
+  arrumarRotulos(svg)
+  expect(nome.style.translate).toBe('')
 })
