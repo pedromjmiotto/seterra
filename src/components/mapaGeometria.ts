@@ -230,15 +230,15 @@ export function meioDaArea(caminho: GeoPath, g: Item['geometry']): [number, numb
 export function caixaDaParte(caminho: GeoPath, coordinates: Position[][]): Caixa {
   const direto = projetarDireto(caminho, coordinates)
   if (direto) {
-    const c: Caixa = [[Infinity, Infinity], [-Infinity, -Infinity]]
+    let [x0, y0, x1, y1] = [Infinity, Infinity, -Infinity, -Infinity]
     for (const xy of direto)
       for (let i = 0; i < xy.length; i += 2) {
-        if (xy[i] < c[0][0]) c[0][0] = xy[i]
-        if (xy[i] > c[1][0]) c[1][0] = xy[i]
-        if (xy[i + 1] < c[0][1]) c[0][1] = xy[i + 1]
-        if (xy[i + 1] > c[1][1]) c[1][1] = xy[i + 1]
+        if (xy[i] < x0) x0 = xy[i]
+        if (xy[i] > x1) x1 = xy[i]
+        if (xy[i + 1] < y0) y0 = xy[i + 1]
+        if (xy[i + 1] > y1) y1 = xy[i + 1]
       }
-    return c
+    return [[x0, y0], [x1, y1]]
   }
   const parte = { type: 'Polygon' as const, coordinates }
   return semCorte(caminho, parte, () => caminho.bounds(parte))
@@ -250,18 +250,21 @@ const caixasEmGraus = new WeakMap<Item['geometry'], Caixa>()
 export function caixaEmGraus(f: Item): Caixa {
   let c = caixasEmGraus.get(f.geometry)
   if (!c) {
-    c = [[Infinity, Infinity], [-Infinity, -Infinity]]
+    let [oeste, sul, leste, norte] = [Infinity, Infinity, -Infinity, -Infinity]
     let menorLeste = Infinity
     let maiorOeste = -Infinity
     for (const poligono of poligonos(f))
-      for (const [lon, lat] of poligono[0]) {
+      for (const p of poligono[0]) {
+        const lon = p[0]
+        const lat = p[1]
         if (lon >= 0 && lon < menorLeste) menorLeste = lon
         if (lon < 0 && lon > maiorOeste) maiorOeste = lon
-        if (lon < c[0][0]) c[0][0] = lon
-        if (lat < c[0][1]) c[0][1] = lat
-        if (lon > c[1][0]) c[1][0] = lon
-        if (lat > c[1][1]) c[1][1] = lat
+        if (lon < oeste) oeste = lon
+        if (lat < sul) sul = lat
+        if (lon > leste) leste = lon
+        if (lat > norte) norte = lat
       }
+    c = [[oeste, sul], [leste, norte]]
     if (!(c[1][0] - c[0][0] < 180)) c = menorLeste - maiorOeste > 10 && Number.isFinite(maiorOeste) ? [[menorLeste, c[0][1]], [maiorOeste, c[1][1]]] : geoBounds(f)
     caixasEmGraus.set(f.geometry, c)
   }
@@ -535,11 +538,43 @@ function medidorDoCentro(lon: number) {
   }
   return { projecao, medir }
 }
+// O geoCentroid do D3 (média dos lados na esfera, com o peso da área), sem criar números na memória a cada ponto: eram 20 MB ao abrir o jogo.
+function centroNaEsfera(g: Item['geometry']): [number, number] | undefined {
+  let [sx, sy, sz] = [0, 0, 0]
+  for (const poligono of poligonos({ geometry: g }))
+    for (const anel of poligono) {
+      let [x0, y0, z0] = [0, 0, 0]
+      // O último ponto repete o primeiro: fecha o anel.
+      for (let i = 0; i < anel.length; i++) {
+        const f = anel[i][1] * RAD
+        const l = anel[i][0] * RAD
+        const cos = Math.cos(f)
+        const x = cos * Math.cos(l)
+        const y = cos * Math.sin(l)
+        const z = Math.sin(f)
+        if (i) {
+          const cx = y0 * z - z0 * y
+          const cy = z0 * x - x0 * z
+          const cz = x0 * y - y0 * x
+          const m = Math.sqrt(cx * cx + cy * cy + cz * cz)
+          const v = m && -Math.asin(m) / m
+          sx += v * cx
+          sy += v * cy
+          sz += v * cz
+        }
+        x0 = x
+        y0 = y
+        z0 = z
+      }
+    }
+  const m = Math.hypot(sx, sy, sz)
+  return m > 1e-6 ? [Math.atan2(sy, sx) / RAD, Math.asin(sz / m) / RAD] : undefined
+}
 // O centro de um país não muda: calculado a cada mapa, era um terço do preparo da lista de continentes.
 const CENTROS = new WeakMap<object, [number, number]>()
 export function centroDe(f: Item): [number, number] {
   let c = CENTROS.get(f.geometry)
-  if (!c) CENTROS.set(f.geometry, (c = geoCentroid(f)))
+  if (!c) CENTROS.set(f.geometry, (c = centroNaEsfera(f.geometry) ?? geoCentroid(f)))
   return c
 }
 // Sem centro definido (quiz de continente), o mapa abre no meio dos países: cada país pesa igual.
@@ -625,7 +660,11 @@ const PONTOS = new WeakMap<object, Set<number>>()
 const numeroDo = ([lon, lat]: Position) => Math.round((lon + 180) * 1e5) * 2e7 + Math.round((lat + 90) * 1e5)
 function pontosDe(a: Item): Set<number> {
   let pontos = PONTOS.get(a.geometry)
-  if (!pontos) PONTOS.set(a.geometry, (pontos = new Set(poligonos(a).flat(2).map(numeroDo))))
+  if (!pontos) {
+    pontos = new Set()
+    for (const p of poligonos(a)) for (const anel of p) for (const x of anel) pontos.add(numeroDo(x))
+    PONTOS.set(a.geometry, pontos)
+  }
   return pontos
 }
 

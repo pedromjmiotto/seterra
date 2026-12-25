@@ -248,8 +248,6 @@ function Jogo() {
       async () => new Date().toLocaleDateString(idioma, { weekday: 'short' }),
       Ajuda.trazer,
       Estudo.trazer,
-      Extras.trazer,
-      BandeirasEstados.trazer,
       DominioAmerica.trazer,
       Estatisticas.trazer,
       Sobre.trazer,
@@ -265,6 +263,14 @@ function Jogo() {
       id = 0
     }
   }, [idioma, config.vista])
+
+  // O "Mais quizzes" é um terço da memória do jogo: só vem quando a pessoa chega perto dele.
+  const pertoDosExtras = tela.tipo === 'treino' || tela.tipo === 'pesquisa'
+  useEffect(() => {
+    if (!pertoDosExtras || !window.requestIdleCallback) return
+    const id = window.requestIdleCallback(() => void Promise.all([Extras.trazer(), BandeirasEstados.trazer()]).catch(() => {}))
+    return () => window.cancelIdleCallback(id)
+  }, [pertoDosExtras])
 
   useEffect(() => { if (dados.paises) return adiantarPaises(dados.paises) }, [dados.paises])
 

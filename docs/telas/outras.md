@@ -12,5 +12,5 @@
 | Códigos ("FPS" libera "Mostrar FPS") | `src/components/Codigos.tsx` |
 | Botão Voltar do Android | `src/components/voltaAndroid.ts` |
 
-- As telas grandes são carregadas depois (`telaAdiada`), nas folgas, para abrir sem "Carregando".
+- As telas grandes são carregadas depois (`telaAdiada`), nas folgas, para abrir sem "Carregando". O "Mais quizzes" só vem no Modo treino ou na Busca.
 - Tela nova precisa do Voltar do Android funcionando.

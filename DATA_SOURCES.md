@@ -18,7 +18,7 @@ Todo dado do jogo vem de arquivo de fonte aberta guardado no projeto. Esta lista
 
 | Arquivo | Origem | Licença | Baixado em | Uso |
 |---|---|---|---|---|
-| `src/data/fontes/countries.json` | https://raw.githubusercontent.com/mledoze/countries/master/countries.json (projeto mledoze/countries) | ODbL 1.0 (ver LICENSE do repositório) | 2026-12-11 | Membro dos quizzes de países: campos `region`, `subregion`, `independent`, `cca2`. Usado para gerar `src/data/quizzes.ts`. |
+| `src/data/fontes/countries.json` | https://raw.githubusercontent.com/mledoze/countries/master/countries.json (projeto mledoze/countries) | ODbL 1.0 (ver LICENSE do repositório). O app leva só `src/data/paisesFonte.json`, com 7 campos tirados dela por `scripts/dados/build-paises-fonte.mjs` | 2026-12-11 | Membro dos quizzes de países: campos `region`, `subregion`, `independent`, `cca2`. Usado para gerar `src/data/quizzes.ts`. |
 | `src/data/fontes/us-states-wikidata.json` e `us-states-pt.rq` | Wikidata SPARQL (https://query.wikidata.org), consulta: estados (Q35657) com P300 `US-XX` e rótulos pt/en | CC0 (dados estruturados do Wikidata) | 2026-12-11 | Nomes em português dos 50 estados (`ESTADOS_PT` em `geo.ts`). 49 rótulos pt vieram do Wikidata. |
 
 ## Entradas manuais (com justificativa)

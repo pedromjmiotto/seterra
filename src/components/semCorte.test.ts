@@ -1,7 +1,7 @@
-import { geoNaturalEarth1, geoPath } from 'd3-geo'
+import { geoCentroid, geoNaturalEarth1, geoPath } from 'd3-geo'
 import { expect, it } from 'vitest'
 import { carregarPaises } from '../data/geo'
-import { caixaDaParte, comPassosCurtos, contornoDe, enquadrarMapa, fazFronteira, fitaDaFronteira, meioDaArea, poligonos, semCorte } from './mapaGeometria'
+import { caixaDaParte, centroDe, comPassosCurtos, contornoDe, enquadrarMapa, fazFronteira, fitaDaFronteira, meioDaArea, poligonos, semCorte } from './mapaGeometria'
 
 it('pular o corte dá o mesmo desenho e a mesma caixa, em qualquer centro, e quem cruza o corte continua cortado', async () => {
   const paises = await carregarPaises('pt')
@@ -22,6 +22,13 @@ it('pular o corte dá o mesmo desenho e a mesma caixa, em qualquer centro, e que
   }
   // Se quase ninguém pular, o ganho sumiu.
   expect(pulados).toBeGreaterThan(paises.length * 5 * 0.9)
+})
+
+it('o centro de cada país é o mesmo do D3', async () => {
+  for (const f of await carregarPaises('pt')) {
+    const [a, b] = [centroDe(f), geoCentroid(f)]
+    expect(Math.hypot(a[0] - b[0], a[1] - b[1]), f.id).toBeLessThan(1e-6)
+  }
 })
 
 it('a conta direta dá o mesmo contorno e a mesma caixa e o mesmo centro que o D3, no mundo e em mapas aproximados', async () => {

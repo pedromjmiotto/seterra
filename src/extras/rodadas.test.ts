@@ -8,6 +8,7 @@ import MEMORIA from '../data/lote3Memoria.json'
 import NOMES_VULCOES from '../data/nomesVulcoes.json'
 import VULCOES from '../data/vulcoes.json'
 import PAISES_FONTE from '../data/fontes/countries.json'
+import PAISES_APP from '../data/paisesFonte.json'
 import { definirIdioma, IDIOMAS } from '../i18n/idiomas'
 import { BANDEIRA_COM_NOME, montar, TIPOS } from './Extras'
 import { PAISES } from '../data/paises'
@@ -324,6 +325,16 @@ describe('quizzes de vulcões', () => {
       const certos = new Set(rodadas.map((p) => p.certo))
       for (const p of rodadas) for (const o of p.opcoes) expect(certos.has(o.id) || VULCOES.some((v) => v.pais === o.id), `${tipo}: ${p.texto}: ${o.rotulo}`).toBe(true)
     }
+  })
+})
+
+it('o arquivo enxuto dos países tem os mesmos valores da fonte', () => {
+  expect(PAISES_APP).toHaveLength(PAISES_FONTE.length)
+  PAISES_FONTE.forEach((p, i) => {
+    const { currencies, demonyms, ...iguais } = PAISES_APP[i]
+    expect(p).toMatchObject(iguais)
+    expect(Object.keys(currencies)).toEqual(Object.keys(p.currencies))
+    expect(demonyms.eng?.m).toBe((p.demonyms as { eng?: { m: string } }).eng?.m)
   })
 })
 

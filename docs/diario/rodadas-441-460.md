@@ -28,3 +28,18 @@
 - **Arquivos:** `src/components/mapaGeometria.ts`, `GeoMap.tsx`, docs.
 - **Verificação:** todas as etapas do `npm run check`; mesmas respostas e fotos da versão antiga na Rússia, na Alemanha com zoom e nas Américas; 86 nomes revelados iguais na Rússia, na Indonésia e na Noruega, com o mesmo sorteio. Não testado num celular de verdade.
 - **Commit:** "Américas e Rússia sem quadro perdido".
+
+### Rodada 443 — Menos memória parada
+
+- **O que mudou:**
+  - "Mais quizzes" só entra na memória quando a pessoa chega ao Modo treino ou à Busca. Antes vinha sempre, e era um terço de tudo o que o jogo guardava.
+  - O app levava a lista de países da fonte inteira (1,4 MB, com nomes em dezenas de línguas) para usar sete campos. Agora leva `paisesFonte.json`, com 44 KB, gerado por script.
+  - O centro e as caixas dos países são calculados sem criar números na memória a cada ponto.
+- **Medição da memória na Europa:** o que fica, 29,1 → 18,6 MB; o que é pedido até 6 s de mapa, 138,9 → 105,5 MB. A tela "Mais quizzes" ficou 0,6 MB menor para baixar.
+- **Limpeza do navegador (8x mais lento, contra a 441, uma medida de cada):** Indonésia 132 → 85 ms; capitais do Brasil 147 → 118 ms. Ainda custa 1 quadro perdido por mapa.
+- **"Mais quizzes" continua abrindo na hora:** 17 ms (4x mais lento), mesmo tocando 0,3 s depois de entrar no Modo treino.
+- **Medidos pela primeira vez com o mapa novo (8x):** Ásia com rios 0 perdidos; mapa realista na América do Norte 0 e no mundo 1; OPEP 2; estudo 3.
+- **Quadros "sem motivo":** nos 14 conferidos no Domínio Ásia e na Europa, 13 aconteceram com o mapa parado, no limite do zoom. Nada muda na tela, e o navegador pula o quadro: não se vê.
+- **Arquivos:** `src/App.tsx`, `src/components/mapaGeometria.ts`, `src/extras/Extras.tsx`, `src/data/paisesFonte.json`, `scripts/dados/build-paises-fonte.mjs`, testes, `DATA_SOURCES.md`, docs.
+- **Verificação:** todas as etapas do `npm run check`; dois testes novos (arquivo enxuto igual à fonte, centro igual ao do D3); mesmas respostas da 441 na Europa, África, Ásia e Indonésia; sete jogos de "Mais quizzes" abertos e respondidos. Não testado num celular de verdade.
+- **Commit:** "Menos memória parada".
