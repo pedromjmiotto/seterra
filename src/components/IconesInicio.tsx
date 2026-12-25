@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react'
 
 // Ícones de traço do app: desenhados aqui, sem arquivos externos (funciona offline).
-export type NomeIcone = 'lupa' | 'comecar' | 'treino' | 'estudo' | 'diario' | 'globo' | 'mapa' | 'bandeira' | 'predio' | 'grafico' | 'quebraCabeca'
+export type NomeIcone = 'lupa' | 'comecar' | 'treino' | 'estudo' | 'diario' | 'globo' | 'mapa' | 'bandeira' | 'predio' | 'grafico' | 'quebraCabeca' | 'fogo' | 'revisao'
 
 const CAMINHOS: Record<NomeIcone, string> = {
   lupa: 'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5 21 21',
@@ -14,6 +14,8 @@ const CAMINHOS: Record<NomeIcone, string> = {
   bandeira: 'M5 21V4M5 4h12l-2 4 2 4H5',
   predio: 'M3 10 12 4l9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18',
   grafico: 'M4 20h16M7 16v-5M12 16V7M17 16v-9',
+  fogo: 'M12 3c.6 3.4 5.5 5.6 5.5 11a5.5 5.5 0 0 1-11 0c0-2.2 1-3.7 2.2-4.7.3 1.4 1 2 1.7 2.2C10.2 8.5 10.3 5.5 12 3z',
+  revisao: 'M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5',
   quebraCabeca: 'M4 7h5a3 3 0 0 1 6 0h5v4a3 3 0 0 1 0 6v4H4v-4a3 3 0 0 0 0-6z',
 }
 

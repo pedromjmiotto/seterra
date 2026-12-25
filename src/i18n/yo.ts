@@ -378,8 +378,6 @@ export const yo = {
   nenhumVencido: 'Kò sí ohun láti tún wò lónìí.',
   comoFuncionaRevisao: 'Àwọn orílẹ̀-èdè, olú-ìlú àti ìlú tí o dáhùn nínú àwọn ìdánwò yóò padà síbí fún àtúnyẹ̀wò, lẹ́yìn ọjọ́ 1 sí 30.',
   itensVencidos: (n: number) => (n === 1 ? 'Nǹkan 1 láti tún wò.' : `Àwọn nǹkan ${n} láti tún wò.`),
-  paisesECapitaisRevisao: (n: number) => `Àwọn orílẹ̀-èdè àti olú-ìlú (${n})`,
-  cidadesRevisao: (n: number) => `Àwọn ìlú (${n})`,
   emQualEstadoFica: (cidade: string) => `${cidade} wà ní ìpínlẹ̀ wo?`,
   marcador: 'Àmì àwọn orílẹ̀-èdè kékeré',
   marcadores: { pequeno: 'Kékeré', medio: 'Àárín', grande: 'Tóbi' },

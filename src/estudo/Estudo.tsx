@@ -3,7 +3,7 @@ import { Erros, type Erro } from '../perguntas/Erros'
 import ILHAS from '../data/ilhasOceania.json'
 import { CabecalhoTela } from '../components/Cabecalho'
 import { VoltarTopo } from '../components/VoltarTopo'
-import { useEffect, useMemo, useState, type FormEvent } from 'react'
+import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react'
 import { BANDEIRAS, PAISES, type Pais } from '../data/paises'
 import { nomeEstado, type Item } from '../data/geo'
 import { nomeDoPais, nomesCapitais } from '../data/nomesPaises'
@@ -21,7 +21,8 @@ import DISPUTAS from '../data/disputas.json'
 import NOMES_SIMBOLOS from '../data/nomesSimbolos.json'
 import SIMBOLOS_JSON from '../data/simbolosPaises.json'
 import { useEsc } from '../components/useEsc'
-import { IconeInicio } from '../components/IconesInicio'
+import { IconeContinente } from '../components/IconeContinente'
+import { IconeInicio, type NomeIcone } from '../components/IconesInicio'
 import { APELIDOS_EUA } from '../data/siglasEua'
 import { useVoltaAndroid, useVoltaNivel } from '../components/voltaAndroid'
 import { adiantarMapas, GeoMap, type EstadoRegiao } from '../components/GeoMap'
@@ -43,23 +44,41 @@ const COR_STATUS: Record<Status, string> = { novo: 'var(--dominio-nenhum)', apre
 
 type Tela = { t: 'lista' } | { t: 'continente'; nome: string } | { t: 'sub'; nome: string; etapa: Etapa } | { t: 'revisao' }
 
-// Emoji de cada continente, usado nos cartões (mesmo estilo do modo treino).
-const EMOJI_CONTINENTE: Record<string, string> = { 'América': '🌎', 'Europa': '🏰', 'África': '🦁', 'Ásia': '🏯', 'Oceania': '🏝️' }
-
-// Cartão do modo estudo: emoji à esquerda, nome centralizado, contagens em números.
-function CartaoEstudo({ emoji, nome, c, onClick }: { emoji: string; nome: string; c: ReturnType<typeof somar>; onClick: () => void }) {
+// Cartão do modo estudo: ícone à esquerda, nome, contagens e a barra do que já foi visto (verde: dominado; amarelo: aprendendo).
+function CartaoEstudo({ icone, nome, c, onClick }: { icone: ReactNode; nome: string; c: ReturnType<typeof somar>; onClick: () => void }) {
+  const total = c.novo + c.aprendendo + c.dominado
   return (
     <button type="button" className="estudo-card" onClick={onClick}>
-      <span className="icone-tile" aria-hidden="true">{emoji}</span>
+      {icone}
       <span className="estudo-nome">
         {nome}
         <small>
           {c.aprendendo} {TEXTOS.aprendendo} · {c.dominado} {TEXTOS.dominado}
         </small>
+        <span className="estudo-barra" aria-hidden="true">
+          <i style={{ width: `${(100 * c.dominado) / total}%`, background: COR_STATUS.dominado }} />
+          <i style={{ width: `${(100 * c.aprendendo) / total}%`, background: COR_STATUS.aprendendo }} />
+        </span>
       </span>
     </button>
   )
 }
+
+// Cartão da revisão: ícone, nome e quantos itens esperam.
+function CartaoRevisao({ icone, nome, n, onClick }: { icone: NomeIcone; nome: string; n: number; onClick: () => void }) {
+  return (
+    <button type="button" className="estudo-card" onClick={onClick}>
+      <IconeInicio nome={icone} />
+      <span className="estudo-nome">
+        {nome}
+        <small>{n ? TEXTOS.itensVencidos(n) : TEXTOS.nenhumVencido}</small>
+      </span>
+    </button>
+  )
+}
+
+// A revisão vai de 10 em 10, começando pelo que espera há mais tempo: uma fila de 80 perguntas ninguém termina.
+const POR_VEZ = 10
 
 // Soma das contagens de vários grupos (usado no cartão de continente).
 function somar(grupos: SubEstudo[], regs: ReturnType<typeof lerRegistros>) {
@@ -417,6 +436,9 @@ export function Estudo({ paises, onVoltar }: EstudoProps) {
   const [agora] = useState(() => Date.now())
   const regs = lerRegistros()
   const vencidosAgora = separarVencidos(vencidos(regs, agora))
+  const capitais = vencidosAgora.paisesECapitais.filter((id) => id.startsWith('capital:'))
+  const bandeiras = vencidosAgora.paisesECapitais.filter((id) => !id.startsWith('capital:'))
+  const total = vencidosAgora.paisesECapitais.length + vencidosAgora.cidades.length
 
   // Na lista de regiões, os mapas delas já vão sendo calculados nas folgas, um de cada vez.
   const continente = tela.t === 'continente' ? tela.nome : undefined
@@ -430,26 +452,19 @@ export function Estudo({ paises, onVoltar }: EstudoProps) {
       return <Perguntas onVoltar={() => setRodadaRevisao(null)} rodadaFixa={rodadaRevisao} />
     }
     if (revisandoCidades) {
-      return <RevisaoCidades ids={vencidosAgora.cidades} onFim={() => setRevisandoCidades(false)} />
+      return <RevisaoCidades ids={vencidosAgora.cidades.slice(0, POR_VEZ)} onFim={() => setRevisandoCidades(false)} />
     }
-    const total = vencidosAgora.paisesECapitais.length + vencidosAgora.cidades.length
+    const revisar = (ids: string[]) => () => setRodadaRevisao(rodadaDe(ids.slice(0, POR_VEZ)))
     return (
       <section className="estudo">
-        <CabecalhoTela titulo={TEXTOS.revisaoDoDia} icone={<IconeInicio nome="estudo" />} onVoltar={() => setTela({ t: 'lista' })} />
-        <p>{total === 0 ? TEXTOS.nenhumVencido : TEXTOS.itensVencidos(total)}</p>
-        {total === 0 && <p>{TEXTOS.comoFuncionaRevisao}</p>}
-        <div className="lista-botoes">
-          {vencidosAgora.paisesECapitais.length > 0 && (
-            <button type="button" onClick={() => setRodadaRevisao(rodadaDe(vencidosAgora.paisesECapitais))}>
-              {TEXTOS.paisesECapitaisRevisao(vencidosAgora.paisesECapitais.length)}
-            </button>
-          )}
-          {vencidosAgora.cidades.length > 0 && (
-            <button type="button" onClick={() => setRevisandoCidades(true)}>
-              {TEXTOS.cidadesRevisao(vencidosAgora.cidades.length)}
-            </button>
-          )}
+        <CabecalhoTela titulo={TEXTOS.revisaoDoDia} icone={<IconeInicio nome="revisao" />} onVoltar={() => setTela({ t: 'lista' })} />
+        {total === 0 && <p className="estudo-vazio"><strong>{TEXTOS.nenhumVencido}</strong></p>}
+        <div className="lista-botoes grade-inicio">
+          {bandeiras.length > 0 && <CartaoRevisao icone="bandeira" nome={TEXTOS.treinoBandeiras} n={bandeiras.length} onClick={revisar(bandeiras)} />}
+          {capitais.length > 0 && <CartaoRevisao icone="predio" nome={TEXTOS.treinoCapitais} n={capitais.length} onClick={revisar(capitais)} />}
+          {vencidosAgora.cidades.length > 0 && <CartaoRevisao icone="mapa" nome={TEXTOS.cidadesRotulo} n={vencidosAgora.cidades.length} onClick={() => setRevisandoCidades(true)} />}
         </div>
+        <p className="estudo-vazio">{TEXTOS.comoFuncionaRevisao}</p>
       </section>
     )
   }
@@ -458,12 +473,12 @@ export function Estudo({ paises, onVoltar }: EstudoProps) {
     const cont = CONTINENTES_ESTUDO.find((c) => c.nome === tela.nome)!
     return (
       <section className="estudo">
-        <CabecalhoTela titulo={nomeRegiao(cont.nome)} icone={EMOJI_CONTINENTE[cont.nome]} onVoltar={() => setTela({ t: 'lista' })} />
+        <CabecalhoTela titulo={nomeRegiao(cont.nome)} icone={<IconeContinente nome={cont.nome} />} onVoltar={() => setTela({ t: 'lista' })} />
         <div className="lista-botoes grade-inicio">
           {cont.subregioes.map((s) => (
             <CartaoEstudo
               key={s.subregiao}
-              emoji={EMOJI_CONTINENTE[cont.nome]}
+              icone={<IconeContinente nome={cont.nome} sub={s.subregiao} />}
               nome={nomeRegiao(s.subregiao)}
               c={somar([s], regs)}
               onClick={() => setTela({ t: 'sub', nome: s.subregiao, etapa: 'identidades' })}
@@ -478,7 +493,7 @@ export function Estudo({ paises, onVoltar }: EstudoProps) {
     const sub = SUBREGIOES_ESTUDO.find((s) => s.subregiao === tela.nome)!
     return (
       <section className="estudo">
-        <CabecalhoTela titulo={nomeRegiao(sub.subregiao)} icone={EMOJI_CONTINENTE[sub.continente]} onVoltar={() => setTela({ t: 'continente', nome: sub.continente })} />
+        <CabecalhoTela titulo={nomeRegiao(sub.subregiao)} icone={<IconeContinente nome={sub.continente} sub={sub.subregiao} />} onVoltar={() => setTela({ t: 'continente', nome: sub.continente })} />
         <div className="lista-botoes estudo-etapas">
           {ETAPAS.filter((e) => temConteudo(sub, e)).map((e) => (
             <button key={e} type="button" className={e === tela.etapa ? 'ativo' : ''} onClick={() => setTela({ ...tela, etapa: e })}>
@@ -499,22 +514,23 @@ export function Estudo({ paises, onVoltar }: EstudoProps) {
     )
   }
 
+  // Com algo esperando, a revisão vem primeiro; vazia, fica no fim.
+  const revisao = <CartaoRevisao icone="revisao" nome={TEXTOS.revisaoDoDia} n={total} onClick={() => setTela({ t: 'revisao' })} />
   return (
     <section className="estudo">
       <CabecalhoTela titulo={TEXTOS.modoEstudoTitulo} icone={<IconeInicio nome="estudo" />} onVoltar={onVoltar} />
       <div className="lista-botoes grade-inicio">
+        {total > 0 && revisao}
         {CONTINENTES_ESTUDO.map((cont) => (
           <CartaoEstudo
             key={cont.nome}
-            emoji={EMOJI_CONTINENTE[cont.nome]}
+            icone={<IconeContinente nome={cont.nome} />}
             nome={nomeRegiao(cont.nome)}
             c={somar(cont.subregioes, regs)}
             onClick={() => setTela({ t: 'continente', nome: cont.nome })}
           />
         ))}
-        <button type="button" onClick={() => setTela({ t: 'revisao' })}>
-          {TEXTOS.revisaoDoDia} ({vencidosAgora.paisesECapitais.length + vencidosAgora.cidades.length})
-        </button>
+        {total === 0 && revisao}
       </div>
     </section>
   )

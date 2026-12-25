@@ -378,8 +378,6 @@ export const uz = {
   nenhumVencido: 'Bugun takrorlanadigan narsa yo‘q.',
   comoFuncionaRevisao: 'Viktorinalarda javob bergan davlatlar, poytaxtlar va shaharlar 1–30 kundan keyin takrorlash uchun shu yerga qaytadi.',
   itensVencidos: (n: number) => `Takrorlanadigan ${n} ta element.`,
-  paisesECapitaisRevisao: (n: number) => `Davlatlar va poytaxtlar (${n})`,
-  cidadesRevisao: (n: number) => `Shaharlar (${n})`,
   emQualEstadoFica: (cidade: string) => `${cidade} qaysi shtatda joylashgan?`,
   marcador: 'Kichik davlat belgisi',
   marcadores: { pequeno: 'Kichik', medio: 'O‘rta', grande: 'Katta' },

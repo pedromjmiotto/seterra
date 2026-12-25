@@ -1,5 +1,6 @@
 import { zerarQuiz } from './game/zerar'
 import { lazy, Suspense, useCallback, useEffect, useState, type ReactNode } from 'react'
+import { IconeContinente } from './components/IconeContinente'
 import { MedidorFps } from './components/MedidorFps'
 import { telaAdiada } from './components/telaAdiada'
 import { useNumeros } from './components/useNumeros'
@@ -93,7 +94,7 @@ type Tela =
   | { tipo: 'zerar' }
   | { tipo: 'usuarios' }
   | { tipo: 'bandeiras' | 'capitais'; grupo?: number }
-  | { tipo: 'bandeirasEstados' }
+  | { tipo: 'bandeirasEstados'; pais?: string }
   | { tipo: 'estudo' }
   | { tipo: 'diario' }
   | { tipo: 'estatisticas' }
@@ -415,7 +416,7 @@ function Jogo() {
             {botao(TEXTOS.modoTreino, () => setTela({ tipo: 'treino' }), <IconeInicio nome="treino" />, TEXTOS.descTreino)}
             {botao(TEXTOS.modoEstudo, () => setTela({ tipo: 'estudo' }), <IconeInicio nome="estudo" />, TEXTOS.descEstudo)}
             {botao(TEXTOS.desafioDiario, () => setTela({ tipo: 'diario' }), <IconeInicio nome="diario" />, TEXTOS.descDiario)}
-            {sequenciaAtual(diasFeitos()) > 0 && <p className="versao">🔥 {TEXTOS.sequencia(sequenciaAtual(diasFeitos()))}</p>}
+            {sequenciaAtual(diasFeitos()) > 0 && <p className="sequencia"><IconeInicio nome="fogo" />{TEXTOS.sequencia(sequenciaAtual(diasFeitos()))}</p>}
           </div>
         </>
       )}
@@ -461,7 +462,7 @@ function Jogo() {
               </label>
               <Ajuste rotulo={TEXTOS.marcador} valor={TEXTOS.marcadores[config.marcador]} onClick={() => mudarConfig({ ...config, marcador: ({ pequeno: 'medio', medio: 'grande', grande: 'pequeno' } as const)[config.marcador] })} />
               <Ajuste rotulo={TEXTOS.vista} valor={TEXTOS.vistas[config.vista]} onClick={() => mudarConfig({ ...config, vista: ({ onu: 'controle', controle: 'idioma', idioma: 'onu' } as const)[config.vista] })} />
-              <Ajuste rotulo={TEXTOS.tema} valor={nomeTema[config.tema]} onClick={() => mudarConfig({ ...config, tema: PROXIMO_TEMA[config.tema] })} />
+              <Ajuste rotulo={TEXTOS.tema} valor={nomeTema[config.tema].charAt(0).toUpperCase() + nomeTema[config.tema].slice(1)} onClick={() => mudarConfig({ ...config, tema: PROXIMO_TEMA[config.tema] })} />
               <Ajuste rotulo={TEXTOS.tamanhoTexto} valor={config.tamanhoTexto === 'grande' ? TEXTOS.textoGrande : TEXTOS.textoNormal} onClick={() => mudarConfig({ ...config, tamanhoTexto: config.tamanhoTexto === 'grande' ? 'normal' : 'grande' })} />
               <Chave rotulo={TEXTOS.daltonismo} marcado={config.daltonico} onChange={(v) => mudarConfig({ ...config, daltonico: v })} />
               <Chave rotulo={TEXTOS.mapaEscuro} marcado={config.mapaEscuro} onChange={(v) => mudarConfig({ ...config, mapaEscuro: v })} />
@@ -516,20 +517,20 @@ function Jogo() {
             </div>
           ) : modoMapas === 'estados' ? (
             <div className="lista-botoes">
-              {botao(comDominio(TEXTOS.dominioAmerica, 'Américas', false), () => setTela({ tipo: 'dominioAmerica', regiao: 'Américas', modo: 'estados' }), '🌎')}
-              {botao(comDominio(TEXTOS.dominioEuropa, 'Europa', false), () => setTela({ tipo: 'dominioAmerica', regiao: 'Europa', modo: 'estados' }), '🌍')}
-              {botao(comDominio(TEXTOS.dominioAfrica, 'África', false), () => setTela({ tipo: 'dominioAmerica', regiao: 'África', modo: 'estados' }), '🌍')}
-              {botao(comDominio(TEXTOS.dominioAsia, 'Ásia', false), () => setTela({ tipo: 'dominioAmerica', regiao: 'Ásia', modo: 'estados' }), '🌏')}
-              {botao(comDominio(TEXTOS.dominioOceania, 'Oceania', false), () => setTela({ tipo: 'dominioAmerica', regiao: 'Oceania', modo: 'estados' }), '🌏')}
+              {botao(comDominio(TEXTOS.dominioAmerica, 'Américas', false), () => setTela({ tipo: 'dominioAmerica', regiao: 'Américas', modo: 'estados' }), <IconeContinente nome="Américas" />)}
+              {botao(comDominio(TEXTOS.dominioEuropa, 'Europa', false), () => setTela({ tipo: 'dominioAmerica', regiao: 'Europa', modo: 'estados' }), <IconeContinente nome="Europa" />)}
+              {botao(comDominio(TEXTOS.dominioAfrica, 'África', false), () => setTela({ tipo: 'dominioAmerica', regiao: 'África', modo: 'estados' }), <IconeContinente nome="África" />)}
+              {botao(comDominio(TEXTOS.dominioAsia, 'Ásia', false), () => setTela({ tipo: 'dominioAmerica', regiao: 'Ásia', modo: 'estados' }), <IconeContinente nome="Ásia" />)}
+              {botao(comDominio(TEXTOS.dominioOceania, 'Oceania', false), () => setTela({ tipo: 'dominioAmerica', regiao: 'Oceania', modo: 'estados' }), <IconeContinente nome="Oceania" />)}
             </div>
           ) : (
             <div className="lista-botoes">
               {/* Continente bloqueado enquanto nenhum país dele tiver cidades liberadas. */}
-              {botao(comDominio(TEXTOS.dominioAmerica, 'Américas', true), () => setTela({ tipo: 'dominioAmerica', regiao: 'Américas', modo: 'cidades' }), '🌎', undefined, motivoContinente('Américas'))}
-              {botao(comDominio(TEXTOS.dominioEuropa, 'Europa', true), () => setTela({ tipo: 'dominioAmerica', regiao: 'Europa', modo: 'cidades' }), '🌍', undefined, motivoContinente('Europa'))}
-              {botao(comDominio(TEXTOS.dominioAfrica, 'África', true), () => setTela({ tipo: 'dominioAmerica', regiao: 'África', modo: 'cidades' }), '🌍', undefined, motivoContinente('África'))}
-              {botao(comDominio(TEXTOS.dominioAsia, 'Ásia', true), () => setTela({ tipo: 'dominioAmerica', regiao: 'Ásia', modo: 'cidades' }), '🌏', undefined, motivoContinente('Ásia'))}
-              {botao(comDominio(TEXTOS.dominioOceania, 'Oceania', true), () => setTela({ tipo: 'dominioAmerica', regiao: 'Oceania', modo: 'cidades' }), '🌏', undefined, motivoContinente('Oceania'))}
+              {botao(comDominio(TEXTOS.dominioAmerica, 'Américas', true), () => setTela({ tipo: 'dominioAmerica', regiao: 'Américas', modo: 'cidades' }), <IconeContinente nome="Américas" />, undefined, motivoContinente('Américas'))}
+              {botao(comDominio(TEXTOS.dominioEuropa, 'Europa', true), () => setTela({ tipo: 'dominioAmerica', regiao: 'Europa', modo: 'cidades' }), <IconeContinente nome="Europa" />, undefined, motivoContinente('Europa'))}
+              {botao(comDominio(TEXTOS.dominioAfrica, 'África', true), () => setTela({ tipo: 'dominioAmerica', regiao: 'África', modo: 'cidades' }), <IconeContinente nome="África" />, undefined, motivoContinente('África'))}
+              {botao(comDominio(TEXTOS.dominioAsia, 'Ásia', true), () => setTela({ tipo: 'dominioAmerica', regiao: 'Ásia', modo: 'cidades' }), <IconeContinente nome="Ásia" />, undefined, motivoContinente('Ásia'))}
+              {botao(comDominio(TEXTOS.dominioOceania, 'Oceania', true), () => setTela({ tipo: 'dominioAmerica', regiao: 'Oceania', modo: 'cidades' }), <IconeContinente nome="Oceania" />, undefined, motivoContinente('Oceania'))}
             </div>
           )}
           {avisos.aviso && <AvisoBloqueio texto={avisos.aviso} onFechar={avisos.fechar} />}
@@ -563,9 +564,13 @@ function Jogo() {
       )}
       {tela.tipo === 'bandeirasEstados' && (
         <>
-          <CabecalhoTela titulo={TEXTOS.treinoBandeiras} onVoltar={() => setTela({ tipo: 'treino' })} />
-          {seletorBandeiras('estados', setTela)}
-          <BandeirasEstados />
+          <CabecalhoTela
+            titulo={tela.pais ? `${TEXTOS.treinoBandeiras} · ${nomeDoPais(tela.pais, PAISES.find((p) => p.alpha2 === tela.pais)?.nome ?? '', idioma)}` : TEXTOS.treinoBandeiras}
+            icone={<IconeInicio nome="bandeira" />}
+            onVoltar={() => setTela(tela.pais ? { tipo: 'bandeirasEstados' } : { tipo: 'treino' })}
+          />
+          {!tela.pais && seletorBandeiras('estados', setTela)}
+          <BandeirasEstados pais={tela.pais} onEscolher={(pais) => setTela({ tipo: 'bandeirasEstados', pais })} />
         </>
       )}
       {(tela.tipo === 'bandeiras' || tela.tipo === 'capitais') && tela.grupo !== undefined && (

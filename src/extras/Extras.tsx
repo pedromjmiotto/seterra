@@ -10,6 +10,7 @@ import BANDEIRAS_ESTADOS from '../data/bandeirasEstados.json'
 import BANDEIRAS_REG from '../data/bandeirasRegioes.json'
 import { DisputaNoMapa, NotasDisputa } from '../components/NotasDisputa'
 import { focar } from '../components/focar'
+import { IconeContinente } from '../components/IconeContinente'
 import { IconeInicio } from '../components/IconesInicio'
 import FICHAS from '../data/fichasPaises.json'
 import FISICA from '../data/fisica.json'
@@ -40,7 +41,8 @@ import MEMORIA from '../data/lote3Memoria.json'
 import PAISES_FONTE from '../data/fontes/countries.json'
 import type { Item } from '../data/geo'
 import { nomeDoPais } from '../data/nomesPaises'
-import { PAISES, type Pais } from '../data/paises'
+import { nomeRegiao } from '../data/nomesRegioes'
+import { BANDEIRAS, PAISES, type Pais } from '../data/paises'
 import { embaralhar, repetir } from '../game/perguntas'
 import { tocar } from '../game/som'
 import { IDIOMA, LOCALE_NUMEROS, TEXTOS, textoDe, textoDeItem } from '../textos'
@@ -224,7 +226,8 @@ function quemTemMais(lista: { a: string; n: number }[], minimo: number, texto: s
   })
 }
 
-export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[] {
+// `so`: código do país, nas bandeiras de estados.
+export function montar(tipo: TipoEscolha, formas: Map<string, Item>, so?: string): Pergunta[] {
   const T = TEXTOS.extras
   if (tipo in LUGARES) {
     // Ilhas e lagos ficam perto uns dos outros, mas não se sobrepõem: ali todos servem. No mapa aberto do Pacífico, ilhas coladas viram o mesmo ponto.
@@ -499,7 +502,7 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>): Pergunta[]
       ...Object.entries(ESTADOS).filter(([id]) => !TERRITORIOS_EUA.includes(id)).map(([id, e]) => ({ id, pais: id.slice(0, 2), rotulo: textoDe(e), imagem: IMAGENS[`../assets/bandeiras-estados/${id}.png`] })),
       ...BANDEIRAS_REG.map((x) => ({ id: x.id, pais: x.pais, rotulo: textoDeItem(x), imagem: IMAGENS_REG[`../assets/bandeiras-regioes/${x.id}.png`] })),
     ]
-    return embaralhar(todos.filter((e) => !BANDEIRA_COM_NOME.includes(e.id))).slice(0, RODADA).map((e) => ({ texto: T.qualEstado, opcoes: quatro(e, todos.filter((x) => x.pais === e.pais)), certo: e.id, imagem: e.imagem, detalhe: nome(e.pais) }))
+    return embaralhar(todos.filter((e) => !BANDEIRA_COM_NOME.includes(e.id) && (!so || e.pais === so))).slice(0, RODADA).map((e) => ({ texto: T.qualEstado, opcoes: quatro(e, todos.filter((x) => x.pais === e.pais)), certo: e.id, imagem: e.imagem, detalhe: nome(e.pais) }))
   }
   const elegiveis = PAISES.filter((p) => (tipo === 'vizinhos' ? VIZINHOS[p.alpha2].length : tipo === 'maior' ? ficha[p.alpha2]?.populacao : formas.has(p.alpha2)))
   const alvos = embaralhar(elegiveis).slice(0, RODADA)
@@ -674,8 +677,8 @@ export function mapaDaPergunta(p: Pergunta, formas: Map<string, Item>) {
   return mapasProntos.get(p)
 }
 
-function Escolhas({ tipo, formas }: { tipo: TipoEscolha; formas: Map<string, Item> }) {
-  const [rodada, setRodada] = useState(() => montar(tipo, formas))
+function Escolhas({ tipo, formas, so }: { tipo: TipoEscolha; formas: Map<string, Item>; so?: string }) {
+  const [rodada, setRodada] = useState(() => montar(tipo, formas, so))
   const [i, setI] = useState(0)
   const [acertos, setAcertos] = useState(0)
   const [erros, setErros] = useState<Pergunta[]>([])
@@ -715,7 +718,7 @@ function Escolhas({ tipo, formas }: { tipo: TipoEscolha; formas: Map<string, Ite
         <p>{TEXTOS.resultadoPerguntas(acertos, rodada.length)}</p>
         <div className="lista-botoes">
           {erros.length > 0 && <button type="button" onClick={() => jogar(repetir(erros))}>{TEXTOS.treinarErros}</button>}
-          <button type="button" onClick={() => jogar(montar(tipo, formas))}>{TEXTOS.jogarDeNovoPerguntas}</button>
+          <button type="button" onClick={() => jogar(montar(tipo, formas, so))}>{TEXTOS.jogarDeNovoPerguntas}</button>
         </div>
         <Erros erros={erros.map((e) => ({ pergunta: e.lugar || e.marcado ? '' : e.texto, mapa: mapaDaPergunta(e, formas), resposta: e.opcoes.find((o) => o.id === e.certo)!.rotulo, imagem: e.imagem }))} />
       </section>
@@ -937,9 +940,30 @@ function Membros({ titulo, certos, formas }: { titulo: string; certos: string[];
   )
 }
 
-// Quiz de bandeiras de estados e regiões: a aba de bandeiras abre aqui.
-export function BandeirasEstados() {
-  return <Escolhas tipo='bandeirasEstados' formas={new Map()} />
+// Países que têm bandeiras de estados no jogo, por continente.
+const PAISES_COM_BANDEIRAS = [...new Set([...Object.keys(ESTADOS).map((id) => id.slice(0, 2)), ...BANDEIRAS_REG.map((x) => x.pais)])].map((a) => POR_CODIGO.get(a)!)
+const SEM_FORMAS = new Map<string, Item>()
+
+// Bandeiras de estados e regiões: primeiro o país, separado por continente; depois o quiz só dele.
+export function BandeirasEstados({ pais: so, onEscolher }: { pais?: string; onEscolher: (pais: string) => void }) {
+  if (so) return <Escolhas tipo='bandeirasEstados' formas={SEM_FORMAS} so={so} />
+  return (
+    <section className="bandeiras-estados">
+      {[...new Set(PAISES_COM_BANDEIRAS.map((p) => p.continente))].map((c) => (
+        <div key={c}>
+          <h2><IconeContinente nome={c} />{nomeRegiao(c)}</h2>
+          <div className="lista-botoes">
+            {PAISES_COM_BANDEIRAS.filter((p) => p.continente === c).sort((a, b) => nome(a.alpha2).localeCompare(nome(b.alpha2), IDIOMA)).map((p) => (
+              <button key={p.alpha2} type="button" onClick={() => onEscolher(p.alpha2)}>
+                <img src={BANDEIRAS[p.alpha2]} alt="" />
+                {nome(p.alpha2)}
+              </button>
+            ))}
+          </div>
+        </div>
+      ))}
+    </section>
+  )
 }
 
 const ORG = { membroUE: 'ue', membroMercosul: 'mercosul', membroOPEP: 'opep' } as const

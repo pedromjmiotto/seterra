@@ -833,7 +833,7 @@ input.chave:checked {
   width: 100%;
   min-height: 52px;
   margin: 0;
-  padding: 0 var(--espaco-4);
+  padding: 6px var(--espaco-4);
   font: inherit;
   font-size: 16px;
   text-align: left;
@@ -856,6 +856,21 @@ input.chave:checked {
   gap: var(--espaco-1);
   color: var(--cor-texto-suave);
   text-align: right;
+}
+
+/* Idioma: o seletor do navegador vinha numa caixa cinza de letra miúda; aqui é um valor igual aos outros. */
+select.ajuste-valor {
+  max-width: 60%;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+}
+
+select.ajuste-valor option {
+  color: var(--cor-texto);
+  background: var(--cor-fundo);
 }
 
 .ajuste-arquivo {
@@ -955,6 +970,75 @@ button {
   margin: 1rem 0 0.35rem;
   font-size: 1rem;
   text-align: left;
+}
+
+/* Contorno do continente nos cartões e no cabeçalho. O traço fino fecha as emendas entre as partes. */
+.icone-continente {
+  display: block;
+  width: 40px;
+  height: 40px;
+  fill: var(--cor-acento);
+  stroke: var(--cor-acento);
+  stroke-width: 0.5;
+}
+
+.hero .icone-continente {
+  fill: var(--cor-destaque);
+  stroke: var(--cor-destaque);
+}
+
+.icone-continente .apagado {
+  opacity: 0.3;
+}
+
+/* Bandeiras de estados: título do continente e botões com a bandeira do país. */
+.bandeiras-estados h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-2);
+  margin: var(--espaco-4) 0 var(--espaco-2);
+  font-size: 1.1rem;
+}
+
+.bandeiras-estados h2 .icone-continente {
+  width: 32px;
+  height: 32px;
+}
+
+.bandeiras-estados button {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-3);
+}
+
+.bandeiras-estados img {
+  width: 40px;
+  border: 1px solid var(--cor-borda);
+}
+
+/* Foguinho dos dias seguidos: apagado enquanto não há sequência. */
+.sequencia {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espaco-2);
+  margin: 0;
+}
+
+.sequencia .icone-inicio {
+  color: #f97316;
+}
+
+.sequencia .icone-inicio path {
+  fill: #fbbf24;
+}
+
+.sequencia.apagada .icone-inicio {
+  color: var(--cor-texto-suave);
+}
+
+.sequencia.apagada .icone-inicio path {
+  fill: none;
 }
 
 .icone-inicio {

@@ -376,8 +376,6 @@ export const es: Textos = {
   nenhumVencido: 'No hay elementos pendientes hoy.',
   comoFuncionaRevisao: 'Los países, las capitales y las ciudades que respondes en los quizzes vuelven aquí para repasarlos, de 1 a 30 días después.',
   itensVencidos: (n: number) => (n === 1 ? '1 elemento pendiente.' : `${n} elementos pendientes.`),
-  paisesECapitaisRevisao: (n: number) => `Países y capitales (${n})`,
-  cidadesRevisao: (n: number) => `Ciudades (${n})`,
   emQualEstadoFica: (cidade: string) => `¿En qué estado está ${cidade}?`,
   marcador: 'Marcador de país pequeño',
   marcadores: { pequeno: 'Pequeño', medio: 'Mediano', grande: 'Grande' },

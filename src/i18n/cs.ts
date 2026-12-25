@@ -378,8 +378,6 @@ export const cs = {
   nenhumVencido: 'Dnes není nic k opakování.',
   comoFuncionaRevisao: 'Země, hlavní města a města, na která odpovídáte v kvízech, se sem vrátí k opakování za 1 až 30 dní.',
   itensVencidos: (n: number) => (n === 1 ? '1 položka k opakování.' : n >= 2 && n <= 4 ? `${n} položky k opakování.` : `${n} položek k opakování.`),
-  paisesECapitaisRevisao: (n: number) => `Země a hlavní města (${n})`,
-  cidadesRevisao: (n: number) => `Města (${n})`,
   emQualEstadoFica: (cidade: string) => `V jakém státě leží ${cidade}?`,
   marcador: 'Značka malých zemí',
   marcadores: { pequeno: 'Malý', medio: 'Střední', grande: 'Velký' },

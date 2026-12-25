@@ -378,8 +378,6 @@ export const de = {
   nenhumVencido: 'Heute ist nichts zur Wiederholung fällig.',
   comoFuncionaRevisao: 'Länder, Hauptstädte und Städte, die du in den Quizzen beantwortest, erscheinen hier 1 bis 30 Tage später zur Wiederholung.',
   itensVencidos: (n: number) => (n === 1 ? '1 Eintrag zur Wiederholung.' : `${n} Einträge zur Wiederholung.`),
-  paisesECapitaisRevisao: (n: number) => `Länder und Hauptstädte (${n})`,
-  cidadesRevisao: (n: number) => `Städte (${n})`,
   emQualEstadoFica: (cidade: string) => `In welchem Bundesland liegt ${cidade}?`,
   marcador: 'Markierung kleiner Länder',
   marcadores: { pequeno: 'Klein', medio: 'Mittel', grande: 'Groß' },

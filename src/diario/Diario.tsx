@@ -2,13 +2,14 @@ import { useState } from 'react'
 import nomesDatas from '../data/nomesDatas.json'
 import { PAISES } from '../data/paises'
 import { BotaoCompartilhar } from '../components/Compartilhar'
-import { chaveDia, completoNoDia, desafioDoDia, lerDiario, registrarDiario, type ResultadoDiario } from '../game/diario'
+import { chaveDia, completoNoDia, desafioDoDia, lerDiario, registrarDiario, diasFeitos, sequenciaAtual, type ResultadoDiario } from '../game/diario'
 import { repetir, type Pergunta } from '../game/perguntas'
 import { useVoltaNivel } from '../components/voltaAndroid'
 import { Erros } from '../perguntas/Erros'
 import { erroDe, Perguntas } from '../perguntas/Perguntas'
 import { IDIOMA, TEXTOS } from '../textos'
 import { CabecalhoTela } from '../components/Cabecalho'
+import { IconeInicio } from '../components/IconesInicio'
 import './Diario.css'
 
 // Desafio do dia: as mesmas 10 perguntas mistas para todo mundo naquele dia. Uma tentativa por dia.
@@ -54,6 +55,7 @@ export function Diario({ onVoltar }: { onVoltar: () => void }) {
 
   // Calendário do mês mostrado: dias feitos ficam verdes, o de hoje tem borda.
   const feitos = lerDiario()
+  const sequencia = sequenciaAtual(diasFeitos(), hoje)
   const mes = new Date(hoje.getFullYear(), hoje.getMonth() + mesOffset, 1)
   const dias = new Date(mes.getFullYear(), mes.getMonth() + 1, 0).getDate()
   const celulas: (number | null)[] = [...Array<null>(mes.getDay()).fill(null), ...Array.from({ length: dias }, (_, i) => i + 1)]
@@ -71,6 +73,10 @@ export function Diario({ onVoltar }: { onVoltar: () => void }) {
     <>
       <CabecalhoTela titulo={TEXTOS.desafioDiario} onVoltar={onVoltar} />
       <section className="lista-botoes diario">
+        <p className={sequencia ? 'sequencia' : 'sequencia apagada'}>
+          <IconeInicio nome="fogo" />
+          {TEXTOS.sequencia(sequencia)}
+        </p>
         <div className="calendario">
           <div className="cal-topo">
             <button type="button" onClick={() => setMesOffset(mesOffset - 1)} aria-label={TEXTOS.mesAnterior}>
@@ -99,13 +105,6 @@ export function Diario({ onVoltar }: { onVoltar: () => void }) {
               )
             })}
           </div>
-          {/* Sem nenhum dia feito no mês, a legenda parecia dizer que o desafio de hoje já estava feito. */}
-          {celulas.some(estaFeito) && (
-            <p className="cal-legenda">
-              <span className="cal-marca" aria-hidden="true">✓</span>
-              {TEXTOS.diaFeito}
-            </p>
-          )}
         </div>
         <p className="cal-data">{TEXTOS.desafioDoDia(diaBr)}</p>
         {resultado && terminado ? (

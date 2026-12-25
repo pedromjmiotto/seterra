@@ -287,6 +287,10 @@ describe('telas', { timeout: 30_000 }, () => {
 
   it('abre as bandeiras de estados pelo seletor da aba Bandeiras', async () => {
     for (const t of ['Modo treino', 'Bandeiras', 'Estados']) await tocar(t)
+    // Primeiro escolhe o país; nada de quiz aleatório.
+    await vi.waitFor(() => expect(tela.textContent).toContain('Canadá'), 10_000)
+    expect(tela.querySelector('.perg-bandeira-grande')).toBeNull()
+    await tocar('Brasil')
     await vi.waitFor(() => expect(tela.querySelector('.perg-bandeira-grande')).toBeTruthy(), 10_000)
   })
 

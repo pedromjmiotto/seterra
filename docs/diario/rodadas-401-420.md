@@ -111,3 +111,17 @@
 - **Arquivos:** `src/index.css`, `src/config.ts`, `index.html`, `src/diario/Diario.tsx`, `src/diario/Diario.css`, `android/app/src/main/res/values-night/colors.xml`.
 - **Verificação:** todas as etapas do `npm run check` (485 testes); fotos em 320, 360 e 411 px; `sobras.mjs`, 350 jogadas, 0 achados. A barra de baixo e a busca do Google não foram conferidas num celular de verdade.
 - **Commit:** "Desafio diário: toque não abre a busca, barra do topo e calendário".
+
+### Rodada 412 — Foguinho, ícones dos continentes, revisão e bandeiras de estados
+
+- **O que mudou:**
+  - Desafio diário: no lugar da legenda "Dia feito", um foguinho com os dias seguidos. Sem sequência, ele fica apagado, com 0. O da tela inicial é o mesmo desenho.
+  - Continentes com o contorno deles no lugar de castelo, leão e palmeira, no Modo estudo e no Modo domínio. Nas sub-regiões, só a parte estudada fica acesa.
+  - Modo estudo: cada cartão tem uma barra do progresso (verde dominado, amarelo aprendendo). A Revisão do dia vem primeiro quando há o que revisar.
+  - Revisão do dia: separada em Bandeiras, Capitais e Cidades, de 10 em 10, as mais atrasadas primeiro. Antes, era uma fila única de países e capitais misturados (81 itens no celular do usuário).
+  - Bandeiras > Estados: lista de países por continente, e o quiz só com as bandeiras do país. Antes, abria um quiz aleatório.
+  - Configurações: o idioma deixou de ser uma caixa cinza de letra miúda, a linha de duas linhas ganhou respiro e o tema começa com maiúscula.
+- **Por quê:** pedidos e prints do usuário, em 2026-12-25.
+- **Arquivos:** `src/diario/`, `src/estudo/`, `src/extras/Extras.tsx`, `src/App.tsx`, `src/dominio/DominioAmerica.tsx`, `src/components/IconeContinente.tsx`, `src/components/IconesInicio.tsx`, `src/game/leitner.ts`, `src/index.css`, `src/i18n/`, `scripts/dados/build-icones-continentes.mjs`.
+- **Verificação:** todas as etapas do `npm run check` (487 testes); fotos em 411 px, claro e escuro; uma revisão de 14 itens jogada: 10 respondidos, sobraram os 4 mais novos. Não testado num celular de verdade nem visto nos outros idiomas.
+- **Commit:** "Foguinho, ícones dos continentes, revisão e bandeiras de estados".

@@ -378,8 +378,6 @@ export const fr = {
   nenhumVencido: 'Aucun élément à revoir aujourd’hui.',
   comoFuncionaRevisao: 'Les pays, les capitales et les villes auxquels vous répondez dans les quiz reviennent ici pour révision, 1 à 30 jours plus tard.',
   itensVencidos: (n: number) => (n === 1 ? '1 élément à revoir.' : `${n} éléments à revoir.`),
-  paisesECapitaisRevisao: (n: number) => `Pays et capitales (${n})`,
-  cidadesRevisao: (n: number) => `Villes (${n})`,
   emQualEstadoFica: (cidade: string) => `Dans quel État se trouve ${cidade} ?`,
   marcador: 'Repère des petits pays',
   marcadores: { pequeno: 'Petit', medio: 'Moyen', grande: 'Grand' },

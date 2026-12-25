@@ -378,8 +378,6 @@ export const fil = {
   nenhumVencido: 'Walang kailangang rebyuhin ngayon.',
   comoFuncionaRevisao: 'Ang mga bansa, kabisera at lungsod na sinasagot mo sa mga quiz ay bumabalik dito para rebyuhin, 1 hanggang 30 araw pagkatapos.',
   itensVencidos: (n: number) => `${n} aytem ang kailangang rebyuhin.`,
-  paisesECapitaisRevisao: (n: number) => `Mga bansa at kabisera (${n})`,
-  cidadesRevisao: (n: number) => `Mga lungsod (${n})`,
   emQualEstadoFica: (cidade: string) => `Sa aling estado ang ${cidade}?`,
   marcador: 'Marka ng maliliit na bansa',
   marcadores: { pequeno: 'Maliit', medio: 'Katamtaman', grande: 'Malaki' },

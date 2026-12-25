@@ -21,8 +21,9 @@ export function statusItem(reg: Registro | undefined): Status {
   return reg.caixa >= 5 ? 'dominado' : 'aprendendo'
 }
 
+// Os que venceram há mais tempo vêm primeiro.
 export function vencidos(registros: Record<string, Registro>, agora: number): string[] {
-  return Object.keys(registros).filter((id) => registros[id].proxima <= agora)
+  return Object.keys(registros).filter((id) => registros[id].proxima <= agora).sort((a, b) => registros[a].proxima - registros[b].proxima)
 }
 
 // Armazenamento: uma chave com todos os registros. Falha de armazenamento não quebra o jogo.

@@ -27,6 +27,9 @@ Não reabrir sem ele pedir. As exceções sobre dados estão no `CLAUDE.md`.
 - Modo Digitar exige o nome completo e exato.
 - "Estados" e "Mais quizzes" só aparecem com "Modo complexo" ligado.
 - Título do Desafio diário centralizado.
+- 2026-12-25: no Desafio diário, foguinho com os dias seguidos no lugar da legenda "Dia feito".
+- 2026-12-25: ícone de continente é o contorno do próprio continente, no estilo do app; nada de emoji do sistema.
+- 2026-12-25: bandeiras de estados mostram a lista por continente e país; nunca um quiz aleatório.
 
 ## Textos
 - Tudo traduzido nos idiomas do app, menos nomes de cidades.

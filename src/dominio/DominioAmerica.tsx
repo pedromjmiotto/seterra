@@ -5,6 +5,7 @@ import { feature } from 'topojson-client'
 import type { GeometryCollection, Topology } from 'topojson-specification'
 import { geometriasSimples } from '../components/simplificar'
 import { useEffect, useMemo, useState } from 'react'
+import { IconeContinente } from '../components/IconeContinente'
 import { CabecalhoTela } from '../components/Cabecalho'
 import { adiantarMapa, GeoMap, type Ponto } from '../components/GeoMap'
 import { usePintou } from '../components/usePintou'
@@ -135,11 +136,11 @@ type Tela =
 
 // Continentes como em world.json.
 const TELAS = {
-  Américas: { titulo: () => TEXTOS.dominioAmerica, icone: '🌎' },
-  Europa: { titulo: () => TEXTOS.dominioEuropa, icone: '🌍' },
-  Ásia: { titulo: () => TEXTOS.dominioAsia, icone: '🌏' },
-  África: { titulo: () => TEXTOS.dominioAfrica, icone: '🌍' },
-  Oceania: { titulo: () => TEXTOS.dominioOceania, icone: '🌏' },
+  Américas: { titulo: () => TEXTOS.dominioAmerica },
+  Europa: { titulo: () => TEXTOS.dominioEuropa },
+  Ásia: { titulo: () => TEXTOS.dominioAsia },
+  África: { titulo: () => TEXTOS.dominioAfrica },
+  Oceania: { titulo: () => TEXTOS.dominioOceania },
 }
 
 interface DominioAmericaProps {
@@ -257,7 +258,7 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
   if (tela.t === 'paises' && !pintou)
     return (
       <section className="dominio">
-        <CabecalhoTela titulo={TELAS[regiao].titulo()} icone={TELAS[regiao].icone} onVoltar={onVoltar} />
+        <CabecalhoTela titulo={TELAS[regiao].titulo()} icone={<IconeContinente nome={regiao} />} onVoltar={onVoltar} />
       </section>
     )
   if (tela.t === 'paises') {
@@ -273,7 +274,7 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
     const ultimo = localStorage.getItem(chaveUltimo)
     return (
       <section className="dominio">
-        <CabecalhoTela titulo={TELAS[regiao].titulo()} icone={TELAS[regiao].icone} onVoltar={onVoltar} />
+        <CabecalhoTela titulo={TELAS[regiao].titulo()} icone={<IconeContinente nome={regiao} />} onVoltar={onVoltar} />
         <p>{textoComCores(TEXTOS.dominioInstrucaoPais)}</p>
         {regiao === 'Europa' && <p className="dominio-aviso">{TEXTOS.avisoTerritorios}</p>}
         <GeoMap {...mapaPaises} cores={cores} onClique={(a) => (liberado(a) ? abrir(a) : bloqueio.tocar(a, TEXTOS.bloqueadoPais(nomePais(a)), irQuizEstados(a)))} />
@@ -311,7 +312,7 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
   if (!POR_PAIS.has(tela.pais))
     return (
       <section className="dominio">
-        <CabecalhoTela titulo={nomePais(tela.pais)} icone={TELAS[regiao].icone} onVoltar={() => { setFalhou(false); setTela({ t: 'paises' }) }} />
+        <CabecalhoTela titulo={nomePais(tela.pais)} icone={<IconeContinente nome={regiao} />} onVoltar={() => { setFalhou(false); setTela({ t: 'paises' }) }} />
         <p>{falhou ? TEXTOS.erroDados : TEXTOS.carregando}</p>
         {falhou && <button type="button" onClick={() => location.reload()}>{TEXTOS.tentarDeNovo}</button>}
       </section>
@@ -336,7 +337,7 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
       <section className="dominio">
         <CabecalhoTela
           titulo={nomePais(pais) + (grupo === undefined ? '' : ` · ${TEXTOS.grupo(grupo + 1)}`)}
-          icone={TELAS[regiao].icone}
+          icone={<IconeContinente nome={regiao} />}
           onVoltar={() => setTela(grupo === undefined ? { t: 'paises' } : { t: 'pais', pais })}
         />
         {grupo !== undefined && <p className="dominio-aviso">{doGrupo.map((e) => nomeDe(e.estado.id)).join(', ')}</p>}
@@ -429,7 +430,7 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
     const semCidades = doPais.filter((e) => e.estado.cidades.length === 0).map((e) => nomeDe(e.estado.id))
     return (
       <section className="dominio">
-        <CabecalhoTela titulo={TEXTOS.quizCidades} icone={TELAS[regiao].icone} onVoltar={() => setTela(soCidades ? { t: 'paises' } : { t: 'pais', pais })} />
+        <CabecalhoTela titulo={TEXTOS.quizCidades} icone={<IconeContinente nome={regiao} />} onVoltar={() => setTela(soCidades ? { t: 'paises' } : { t: 'pais', pais })} />
         {!abertas.size && (
           <p className="dominio-aviso">
             {TEXTOS.desbloqueioCidades(termo)} {TEXTOS.faltamAcertos(faltamParaLiberar(progressoEstados(pais), doPais.length))}
@@ -469,7 +470,7 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
     if (juntas.length && disponiveis > 50) opcoes.push({ pedido: disponiveis, efetivo: disponiveis })
     return (
       <section className="dominio">
-        <CabecalhoTela titulo={unica ? nomePais(pais) : `${nomeDe(id)} (${nomePais(pais)})`} icone={TELAS[regiao].icone} onVoltar={() => setTela(unica ? { t: 'paises' } : { t: 'cidades', pais })} />
+        <CabecalhoTela titulo={unica ? nomePais(pais) : `${nomeDe(id)} (${nomePais(pais)})`} icone={<IconeContinente nome={regiao} />} onVoltar={() => setTela(unica ? { t: 'paises' } : { t: 'cidades', pais })} />
         {juntas.length > 0 && <p className="dominio-aviso">{juntas.map((i) => nomeDe(i)).join(', ')}</p>}
         <div className="lista-botoes">
           {opcoes.map((o) => (
@@ -490,7 +491,7 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
       <section className="dominio">
         <CabecalhoTela
           titulo={`${nomeDe(id)} · ${rotuloNivel(estado.cidades, Math.min(pedido, estado.cidades.length))}`}
-          icone={TELAS[regiao].icone}
+          icone={<IconeContinente nome={regiao} />}
           onVoltar={() => setTela(unica ? { t: 'cidades', pais } : { t: 'niveis', pais, id })}
         />
         <p>{TEXTOS.escolhaModo}</p>

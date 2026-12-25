@@ -378,8 +378,6 @@ export const sv = {
   nenhumVencido: 'Inget att repetera i dag.',
   comoFuncionaRevisao: 'Länder, huvudstäder och städer som du svarar på i quizen kommer tillbaka hit för repetition 1 till 30 dagar senare.',
   itensVencidos: (n: number) => (n === 1 ? '1 post att repetera.' : `${n} poster att repetera.`),
-  paisesECapitaisRevisao: (n: number) => `Länder och huvudstäder (${n})`,
-  cidadesRevisao: (n: number) => `Städer (${n})`,
   emQualEstadoFica: (cidade: string) => `I vilken delstat ligger ${cidade}?`,
   marcador: 'Markör för små länder',
   marcadores: { pequeno: 'Liten', medio: 'Medel', grande: 'Stor' },

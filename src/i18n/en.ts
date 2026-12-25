@@ -376,8 +376,6 @@ export const en: Textos = {
   nenhumVencido: 'No items due today.',
   comoFuncionaRevisao: 'The countries, capitals and cities you answer in the quizzes come back here for review, 1 to 30 days later.',
   itensVencidos: (n: number) => (n === 1 ? '1 item due.' : `${n} items due.`),
-  paisesECapitaisRevisao: (n: number) => `Countries and capitals (${n})`,
-  cidadesRevisao: (n: number) => `Cities (${n})`,
   emQualEstadoFica: (cidade: string) => `Which state is ${cidade} in?`,
   marcador: 'Small country marker',
   marcadores: { pequeno: 'Small', medio: 'Medium', grande: 'Large' },

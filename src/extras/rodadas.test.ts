@@ -72,6 +72,9 @@ it('bandeiras de estados: nenhuma pergunta mostra bandeira com o nome escrito', 
     expect(BANDEIRA_COM_NOME).not.toContain(p.certo)
     for (const o of p.opcoes) opcoes.add(o.id)
   }
+  // Com o país escolhido, só entram bandeiras e opções dele.
+  for (const p of montar('bandeirasEstados', new Map(), 'CA')) for (const o of p.opcoes) expect(o.id).toMatch(/^Q/)
+  for (const p of montar('bandeirasEstados', new Map(), 'US')) for (const o of p.opcoes) expect(o.id).toMatch(/^US-/)
   // Todo código da lista existe: aparece como opção errada.
   for (const id of BANDEIRA_COM_NOME) expect(opcoes, id).toContain(id)
 })

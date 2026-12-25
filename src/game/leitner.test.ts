@@ -31,8 +31,8 @@ describe('statusItem', () => {
 })
 
 describe('vencidos', () => {
-  it('lista só os itens cuja revisão já chegou', () => {
-    const regs = { a: { caixa: 1, proxima: agora - 1 }, b: { caixa: 2, proxima: agora + 1 }, c: { caixa: 1, proxima: agora } }
-    expect(vencidos(regs, agora).sort()).toEqual(['a', 'c'])
+  it('lista só os itens cuja revisão já chegou, o mais atrasado primeiro', () => {
+    const regs = { a: { caixa: 1, proxima: agora }, b: { caixa: 2, proxima: agora + 1 }, c: { caixa: 1, proxima: agora - 1 } }
+    expect(vencidos(regs, agora)).toEqual(['c', 'a'])
   })
 })

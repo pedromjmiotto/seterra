@@ -378,8 +378,6 @@ export const ha = {
   nenhumVencido: 'Babu abin da za a sake nazari yau.',
   comoFuncionaRevisao: 'Ƙasashe, manyan birane da biranen da ka amsa a cikin tambayoyi suna dawowa nan don sake nazari, bayan kwana 1 zuwa 30.',
   itensVencidos: (n: number) => (n === 1 ? 'Abu 1 da za a sake nazari.' : `Abubuwa ${n} da za a sake nazari.`),
-  paisesECapitaisRevisao: (n: number) => `Ƙasashe da manyan birane (${n})`,
-  cidadesRevisao: (n: number) => `Birane (${n})`,
   emQualEstadoFica: (cidade: string) => `${cidade} tana cikin wace jiha?`,
   marcador: 'Alamar ƙananan ƙasashe',
   marcadores: { pequeno: 'Ƙarami', medio: 'Matsakaici', grande: 'Babba' },
