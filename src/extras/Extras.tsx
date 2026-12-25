@@ -1,6 +1,6 @@
 import { geometriasLeves } from '../components/mapaLeve'
 import { caixaEmGraus, maiorParte, partePrincipal, pertoDoQuadro } from '../components/mapaGeometria'
-import { geoAzimuthalEqualArea, geoBounds, geoCentroid, geoDistance, geoEqualEarth, geoMercator, geoPath, type GeoPermissibleObjects } from 'd3-geo'
+import { geoArea, geoAzimuthalEqualArea, geoBounds, geoCentroid, geoDistance, geoEqualEarth, geoMercator, geoPath, type GeoPermissibleObjects } from 'd3-geo'
 import { useEffect, useRef, useState, type ReactElement } from 'react'
 import { usePintou } from '../components/usePintou'
 import { useVoltaNivel } from '../components/voltaAndroid'
@@ -554,9 +554,11 @@ export function projecaoDoLugar(lugar: Item) {
 export function projecaoDoPais(f: Item) {
   const [lon, lat] = geoCentroid(f)
   const projecao = geoMercator().rotate([-lon, 0]).center([0, lat]).fitExtent([[100, 70], [200, 150]], f)
+  // Nação de ilhas da Oceania: de perto só se via mar. Aberto assim, aparecem a Austrália, a Nova Zelândia ou a Ásia.
+  const ilhas = POR_CODIGO.get(String(f.id))?.continente === 'Oceania' && geoArea(maiorParte(f)) < 0.001
   // Microestado não pode ser ampliado sem limite, senão some a vizinhança.
   // País enorme (Rússia, Canadá): com menos de 70, a volta ao mundo não enchia o quadro mais largo e sobrava mar falso dos lados.
-  return projecao.scale(Math.max(70, Math.min(projecao.scale(), 900))).translate([150, 110]).center([0, lat])
+  return projecao.scale(Math.max(70, Math.min(projecao.scale(), ilhas ? 180 : 900))).translate([150, 110]).center([0, lat])
 }
 
 // O desenho para pouco além do quadro de 300 x 220: o Canadá inteiro para mostrar um lago deixava cada pergunta lenta.
@@ -587,10 +589,18 @@ function mapaDoLugar(lugar: Item, formas: Map<string, Item>) {
   )
 }
 
+function semIlhotas(f: Item): Item {
+  if (f.geometry.type !== 'MultiPolygon') return f
+  const area = (coordinates: number[][][]) => geoArea({ type: 'Polygon', coordinates })
+  const maior = Math.max(...f.geometry.coordinates.map(area))
+  return { ...f, geometry: { ...f.geometry, coordinates: f.geometry.coordinates.filter((p) => area(p) > maior / 10) } }
+}
+
 // Mapa em volta do país marcado: os demais ficam ao fundo.
 function mapaDoMarcado(alvo: string, formas: Map<string, Item>) {
   // Território distante não conta: com a Guiana Francesa e o Caribe holandês, a França e a Holanda saíam minúsculas.
-  const f = partePrincipal(formas.get(alvo)!)
+  // A Nova Zelândia são duas ilhas grandes: as ilhotas dela perto do polo e do equador a deixavam com 12 pixels.
+  const f = alvo === 'NZ' ? semIlhotas(formas.get(alvo)!) : partePrincipal(formas.get(alvo)!)
   const projecao = projecaoDoPais(f)
   const perto = pertoDoQuadro(projecao, 300, 220)
   const caminho = geoPath(projecao)
@@ -598,11 +608,13 @@ function mapaDoMarcado(alvo: string, formas: Map<string, Item>) {
   const [[a0, b0], [a1, b1]] = caminho.bounds(maiorParte(f))
   const [[x0, y0], [x1, y1]] = caminho.bounds(f)
   const minusculo = Math.max(a1 - a0, b1 - b0) < 12
+  // Mapa aberto: o contorno detalhado dos vizinhos não se vê e atrasava a pergunta.
+  const leves = projecao.scale() < 200 ? geometriasLeves() : undefined
   projecao.clipExtent(CORTE)
   return (
     <svg viewBox="0 0 300 220" style={ESTILO_MAPA} aria-hidden="true">
       {[...formas].filter(([, x]) => perto(x)).map(([id, x]) => (
-        <path key={id} d={caminho(x) ?? ''} fill={id === alvo ? 'var(--mapa-piscar)' : 'var(--mapa-contexto)'} stroke="#fff" strokeWidth="0.5" />
+        <path key={id} d={caminho((id !== alvo && leves?.get(id)) || x) ?? ''} fill={id === alvo ? 'var(--mapa-piscar)' : 'var(--mapa-contexto)'} stroke="#fff" strokeWidth="0.5" />
       ))}
       {minusculo && (
         <circle cx={(x0 + x1) / 2} cy={(y0 + y1) / 2} style={{ r: `calc(${Math.max(12, Math.hypot(x1 - x0, y1 - y0) / 2 + 4)}px * var(--marcador, 1))` }} fill="none" stroke="var(--mapa-piscar)" strokeWidth="2" strokeDasharray="2 4" strokeLinecap="round" />

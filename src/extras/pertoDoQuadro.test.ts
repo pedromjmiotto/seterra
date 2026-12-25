@@ -39,3 +39,16 @@ it('o que fica fora do desenho não aparecia mesmo no quadro', async () => {
   expect(sumiram).toEqual([])
   expect(fora / (mapas.length * paises.length)).toBeGreaterThan(0.6)
 }, 60000)
+
+it('ilhas da Oceania aparecem com a Austrália, a Nova Guiné ou a Nova Zelândia à vista', async () => {
+  const paises = await carregarPaises('pt')
+  const grandes = paises.filter((p) => ['AU', 'NZ', 'PG'].includes(p.id))
+  for (const id of ['FJ', 'WS', 'TO', 'PW', 'NR', 'TV', 'VU', 'MH', 'SB', 'FM', 'KI']) {
+    const projecao = projecaoDoPais(partePrincipal(paises.find((p) => p.id === id)!))
+    const visiveis = grandes.flatMap((f) => poligonos(f).flatMap((p) => p[0])).filter((c) => {
+      const [x, y] = projecao(c as [number, number])!
+      return x > 0 && x < 300 && y > 0 && y < 220
+    })
+    expect(visiveis.length, id).toBeGreaterThan(100)
+  }
+})
