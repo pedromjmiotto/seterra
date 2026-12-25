@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { expect, it } from 'vitest'
-import { areaLivre, arrumarRotulos, copiaMaisPerto, desviar, lugarDoRotulo, quantoAndar } from './rotulos'
+import { areaLivre, arrumarRotulos, copiaMaisPerto, desviar, lugarDoRotulo, quantoAndar, quantoCaber } from './rotulos'
 
 const mapa = { x: 0, y: 0, w: 300, h: 300 }
 
@@ -134,4 +134,12 @@ it('entre o botão de voltar e a régua, o nome passa dos dois', () => {
   // Colado na régua: para cima bateria no botão, então desce.
   expect(desviar({ x: 5, y: 60, w: 70, h: 17 }, [voltar, regua], { x: 0, y: 40, w: 360, h: 600 })).toEqual([0, 30])
   expect(desviar({ x: 5, y: 300, w: 70, h: 17 }, [voltar, regua], { x: 0, y: 40, w: 360, h: 600 })).toEqual([0, 0])
+})
+
+it('o lugar revelado anda até caber inteiro, e só o necessário', () => {
+  expect(quantoCaber(-50, 40, 0, 360)).toBe(50)
+  expect(quantoCaber(300, 400, 0, 360)).toBe(-40)
+  expect(quantoCaber(10, 100, 0, 360)).toBe(0)
+  // Maior que a tela: não anda por causa dele.
+  expect(quantoCaber(-50, 400, 0, 360)).toBe(0)
 })

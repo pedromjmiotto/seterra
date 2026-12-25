@@ -33,6 +33,11 @@ export function quantoAndar(p: number, tamanho: number, min: number, max: number
   return Math.max(0, min * tamanho - p) - Math.max(0, p - max * tamanho)
 }
 
+// Quanto andar para o trecho [a, b] caber em [min, max]; maior que o espaço, fica como está.
+export function quantoCaber(a: number, b: number, min: number, max: number) {
+  return b - a > max - min ? 0 : Math.max(0, min - a) - Math.max(0, b - max)
+}
+
 // Parte do mapa que se vê: no jogo, a barra de cima e a pergunta ficam por cima dele.
 export function areaLivre(svg: SVGSVGElement): Caixa {
   const r = svg.getBoundingClientRect()

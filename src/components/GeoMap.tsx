@@ -4,10 +4,10 @@ import { pointer, select } from 'd3-selection'
 import { zoom, zoomIdentity, zoomTransform, type ZoomBehavior } from 'd3-zoom'
 import type { Item } from '../data/geo'
 import { LOCALE_NUMEROS, TEXTOS } from '../textos'
-import { ajustarVolta, alcanceLateral, alvoPerto, alvosSob, ALTURA, caixaDaParte, caixaEmGraus, caberNaFaixa, centroDe, cobrirPolos, faixaDaRegiao, FOLGA_DO_PAIS, prenderNoQuiz, prenderNosPolos, enquadrarMapa, contornoDe, meioDaArea, fazFronteira, FIPS_HAVAI, ilhasMinusculas, LARGURA, larguraDoQuiz, MARGEM, MARGEM_CONTINENTE, meioDoQuiz, subirDosBotoes, LUPA_MAXIMA, maiorParte, medidasAdiantadas, poligonos, TAMANHO_AMPLIADO, TAMANHO_PEQUENO, unirCaixas, type Caixa, quemFoiTocado, vizinhaColada } from './mapaGeometria'
+import { ajustarVolta, alcanceLateral, alvoPerto, alvosSob, ALTURA, caixaDaParte, caixaEmGraus, caberNaFaixa, centroDe, cobrirPolos, faixaDaRegiao, FOLGA_DO_PAIS, prenderNoQuiz, prenderNosPolos, enquadrarMapa, contornoDe, meioDaArea, fazFronteira, FIPS_HAVAI, ilhasMinusculas, LARGURA, larguraDoQuiz, MARGEM, MARGEM_CONTINENTE, meioDoQuiz, subirDosBotoes, LUPA_MAXIMA, maiorParte, partePrincipal, medidasAdiantadas, poligonos, TAMANHO_AMPLIADO, TAMANHO_PEQUENO, unirCaixas, type Caixa, quemFoiTocado, vizinhaColada } from './mapaGeometria'
 import { fundoLeve, geometriasLeves } from './mapaLeve'
 import { carregarFonte, gerarRelevo, type Relevo } from './relevo'
-import { areaLivre, arrumarRotulos, copiaMaisPerto, pontosSob, quantoAndar } from './rotulos'
+import { areaLivre, arrumarRotulos, copiaMaisPerto, pontosSob, quantoAndar, quantoCaber } from './rotulos'
 import { tonsVizinhos } from './tons'
 import { usePintou } from './usePintou'
 import './GeoMap.css'
@@ -479,10 +479,10 @@ const travarVertical = useRef(false)
         const local = regiao.properties.local
         const nome = document.documentElement.dataset.nomeLocal === 'sim' && local && local !== regiao.properties.name ? `${regiao.properties.name} · ${local}` : regiao.properties.name
         if (Number.isFinite(x))
-          return { x, y, nome, minusculo: Math.max(x1 - x0, y1 - y0) < TAMANHO_PEQUENO * escala }
+          return { x, y, nome, caixa: () => desenho(regiao.id).bounds(partePrincipal(regiao)) as Caixa, minusculo: Math.max(x1 - x0, y1 - y0) < TAMANHO_PEQUENO * escala }
       }
       const ponto = pontosXY.find((p) => p.id === id)
-      return ponto ? { x: ponto.cx, y: ponto.cy, nome: ponto.nome, minusculo: false } : undefined
+      return ponto ? { x: ponto.cx, y: ponto.cy, nome: ponto.nome, caixa: (): Caixa => [[ponto.cx, ponto.cy], [ponto.cx, ponto.cy]], minusculo: false } : undefined
     },
     [features, pontosXY, desenho, escala],
   )
@@ -953,16 +953,26 @@ const travarVertical = useRef(false)
   useEffect(() => {
     const svg = svgRef.current
     if (!rotulo || !svg || !zoomRef.current) return
-    const t = zoomTransform(svg)
     const tela = svg.getBoundingClientRect()
     const escala = Math.min(tela.width / vbW, tela.height / vbH)
     if (!(escala > 0)) return
+    const livre = areaLivre(svg)
+    // Aproximado demais para a resposta caber (Svalbard, com o mapa em Oslo): afasta até ela aparecer inteira.
+    const [[x0, y0], [x1, y1]] = rotulo.caixa()
+    const cabe = Math.max(inicialRef.current.k, Math.min((livre.w * 0.9) / (x1 - x0), (livre.h * 0.9) / (y1 - y0)) / escala)
+    if (cabe < zoomTransform(svg).k) select(svg).call(zoomRef.current.scaleTo, cabe)
+    const t = zoomTransform(svg)
     const naCopia = rotulo.x + copiaMaisPerto(rotulo.x, (vbW / 2 - t.x) / t.k, periodoRef.current)
     // Anda só o necessário: centralizar Cabo Verde tirava metade da África da tela. Em cima do país ainda cabem o nome e a seta.
-    const livre = areaLivre(svg)
     const topo = livre.y - tela.top
-    const dx = quantoAndar(tela.width / 2 + (naCopia * t.k + t.x - vbW / 2) * escala, tela.width, 0.08, 0.92)
-    const dy = quantoAndar(tela.height / 2 + (rotulo.y * t.k + t.y - vbH / 2) * escala, tela.height, (topo + (rotulo.minusculo ? 80 : 40)) / tela.height, (topo + livre.h - 24) / tela.height)
+    let dx = quantoAndar(tela.width / 2 + (naCopia * t.k + t.x - vbW / 2) * escala, tela.width, 0.08, 0.92)
+    let dy = quantoAndar(tela.height / 2 + (rotulo.y * t.k + t.y - vbH / 2) * escala, tela.height, (topo + (rotulo.minusculo ? 80 : 40)) / tela.height, (topo + livre.h - 24) / tela.height)
+    // O nome já estava na tela, mas o lugar aparecia só por uma ponta (Møre og Romsdal): anda até ele caber.
+    const esquerda = livre.x - tela.left
+    const x = (v: number) => tela.width / 2 + ((v + naCopia - rotulo.x) * t.k + t.x - vbW / 2) * escala + dx
+    const y = (v: number) => tela.height / 2 + (v * t.k + t.y - vbH / 2) * escala + dy
+    dx += quantoCaber(x(x0), x(x1), esquerda, esquerda + livre.w)
+    dy += quantoCaber(y(y0), y(y1), topo, topo + livre.h)
     if (dx || dy) select(svg).call(zoomRef.current.translateBy, dx / escala / t.k, dy / escala / t.k)
   }, [rotulo, vbW, vbH])
 

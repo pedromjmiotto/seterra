@@ -119,3 +119,14 @@
 - **Arquivos:** `src/extras/Extras.tsx`, `src/perguntas/Perguntas.css`, `docs/telas/perguntas.md`.
 - **Verificação:** todas as etapas do `npm run check` (495 testes); medidas em nove telas, com letra normal e grande, e fotos; `sobras.mjs` em 740 × 360 e 1366 × 768. Não testado num aparelho de verdade. Entrou depois do APK e do exe da 0.111.1.
 - **Commit:** "Perguntas com mapa cabem na tela deitada".
+
+### Rodada 432 — A resposta revelada aparece inteira
+
+- **O que mudou:** depois de três erros, o jogo mostra a resposta. Com o mapa aproximado, ela podia aparecer só por uma ponta (Estados Unidos, 15%) ou maior que a tela (Svalbard). Agora o mapa afasta e anda até ela caber inteira, e só o necessário.
+- **Medição (`revelado.mjs`, 360 × 740, mapa aproximado três vezes; respostas com menos de 85% à vista):** Noruega 2 de 10 → 1 de 10; Estados Unidos 2 de 13 → 0 de 13; África 3 de 12 → 0 de 13; mundo 1 de 12 → 1 de 13; Europa 0 de 13 → 1 de 13. As que restam são por ilhas distantes, deixadas fora de propósito (Galápagos, Canárias, leste de Svalbard). Ásia e Américas, 0 de 19; Noruega e Canadá em 768 × 1024, 0 de 12.
+- **Demora do toque, medida pela primeira vez (celular 6 vezes mais lento):** 24 a 64 ms em Américas, África, Noruega, Texas e Chile; até 136 no Canadá. O arraste começa em cerca de 60 ms. Picos de até 1 s apareceram ao tocar em outro lugar com a resposta piscando: ali nada muda na tela, e a medida espera a próxima piscada.
+- **Tentado e desfeito:** adiar os contornos detalhados ao aproximar. O toque já respondia em 48 ms, e não mudou.
+- **Correção:** a primeira versão do robô não via nenhuma revelação e dizia "nenhum cortado"; foi refeita antes destas medidas.
+- **Arquivos:** `src/components/GeoMap.tsx`, `src/components/rotulos.ts` e teste, `ferramentas/revelado.mjs`, `docs/mapas/regras.md`, `docs/testes/robos.md`.
+- **Verificação:** todas as etapas do `npm run check` (496 testes, um novo) e fotos. Não testado num celular de verdade.
+- **Commit:** "Resposta revelada aparece inteira".

@@ -7,6 +7,7 @@
    Mapa dentro de página (domínio, estudo): no tamanho inicial, o dedo na vertical rola a página (`rolaPagina`, no `GeoMap`).
 4. **Vizinhos em verde escuro**, passados como `contexto`.
 5. **Nome e seta da resposta** aparecem na cópia do mundo que está na tela, fora da régua, dos botões e do mini-mapa (`desviar`, em `rotulos.ts`; confira com `ferramentas/nomes.mjs`).
+   A resposta revelada aparece inteira: o mapa afasta e anda só o que for preciso (rodada 432). Ilhas muito distantes, como Galápagos, ficam fora da conta.
 6. **O lugar pedido vale** se estiver a até 4 pixels do dedo; ilhotas aceitam 16. Toque num amontoado aproxima, em vez de contar erro.
 7. **Vizinhos juntos por quadrado do mapa** (`juntarPorArea`). Num desenho só, o mundo inteiro é repintado a cada movimento (era 95% da pintura e travava o celular); um por país, o quiz demora a abrir. Vale para qualquer desenho grande: os rios tinham o mesmo defeito. Confira com `ferramentas/placa.mjs`: tarefa acima de 40 ms é travada certa no celular. Medidas `--px`, `--k` e `--lupa` só nos grupos `.com-medidas`, nunca no mapa inteiro.
 8. Quem conserta um mapa confere os outros: o mesmo código desenha todos.
