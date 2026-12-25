@@ -354,7 +354,6 @@ export const sv = {
   tempo: 'Tid',
   encontrados: 'Hittade',
   fimDeJogo: 'Spelets slut',
-  nenhumErro: 'Inga fel.',
   itensComErro: 'Poster med fel:',
   jogarDeNovo: 'Spela igen',
   desistir: 'Ge upp',

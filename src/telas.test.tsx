@@ -75,7 +75,7 @@ describe('telas', { timeout: 30_000 }, () => {
       await act(async () => b.click())
     }
     await ver('Fim de jogo')
-    await ver('Nenhum erro.')
+    await ver('Erros: 0')
   })
 
   it('o erro que era o começo de um toque duplo (zoom) é desfeito', async () => {

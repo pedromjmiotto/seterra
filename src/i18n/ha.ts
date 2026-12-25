@@ -354,7 +354,6 @@ export const ha = {
   tempo: 'Lokaci',
   encontrados: 'An samu',
   fimDeJogo: 'Ƙarshen wasa',
-  nenhumErro: 'Babu kurakurai.',
   itensComErro: 'Abubuwan da suka yi kuskure:',
   jogarDeNovo: 'Sake yin wasa',
   desistir: 'Janye',

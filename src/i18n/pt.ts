@@ -358,7 +358,6 @@ export const pt = {
   tempo: 'Tempo',
   encontrados: 'Encontrados',
   fimDeJogo: 'Fim de jogo',
-  nenhumErro: 'Nenhum erro.',
   itensComErro: 'Itens com erro:',
   jogarDeNovo: 'Jogar de novo',
   desistir: 'Desistir',

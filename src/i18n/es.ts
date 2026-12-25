@@ -353,7 +353,6 @@ export const es: Textos = {
   tempo: 'Tiempo',
   encontrados: 'Encontrados',
   fimDeJogo: 'Fin del juego',
-  nenhumErro: 'Ningún error.',
   itensComErro: 'Elementos con error:',
   jogarDeNovo: 'Jugar de nuevo',
   desistir: 'Rendirse',

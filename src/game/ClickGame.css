@@ -90,3 +90,10 @@
 .clicar-resumo > button {
   margin: 3px;
 }
+
+/* Celular estreito: os botões cabem na mesma linha, senão o último ficava cortado. */
+@media (max-width: 359px) {
+  .clicar-resumo > button {
+    padding: 0 var(--espaco-2);
+  }
+}

@@ -354,7 +354,6 @@ export const ro = {
   tempo: 'Timp',
   encontrados: 'Găsite',
   fimDeJogo: 'Sfârșitul jocului',
-  nenhumErro: 'Nicio greșeală.',
   itensComErro: 'Elemente cu greșeli:',
   jogarDeNovo: 'Joacă din nou',
   desistir: 'Renunță',

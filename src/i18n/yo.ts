@@ -354,7 +354,6 @@ export const yo = {
   tempo: 'Àkókò',
   encontrados: 'Tí a rí',
   fimDeJogo: 'Ìparí eré',
-  nenhumErro: 'Kò sí àṣìṣe.',
   itensComErro: 'Àwọn nǹkan tí àṣìṣe wà:',
   jogarDeNovo: 'Ṣeré lẹ́ẹ̀kan sí i',
   desistir: 'Juwọ́ sílẹ̀',

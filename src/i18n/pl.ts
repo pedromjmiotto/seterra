@@ -354,7 +354,6 @@ export const pl = {
   tempo: 'Czas',
   encontrados: 'Znalezione',
   fimDeJogo: 'Koniec gry',
-  nenhumErro: 'Brak błędów.',
   itensComErro: 'Pozycje z błędem:',
   jogarDeNovo: 'Zagraj ponownie',
   desistir: 'Poddaj się',

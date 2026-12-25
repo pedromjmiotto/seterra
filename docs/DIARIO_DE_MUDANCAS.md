@@ -3262,3 +3262,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `package.json`, `package-lock.json`, `README.md`, `android/app/build.gradle`.
 - **Verificação:** todas as etapas do `npm run check` passaram (462 testes). Nada foi testado num celular de verdade.
 - **Commit:** "Versão 0.109.6".
+
+### Rodada 361 — Cartão de resultado cabe em celular pequeno
+
+- **O que mudou:** saiu do cartão de fim de jogo a frase "Nenhum erro.", que repetia o "Erros: 0" de cima. Em tela com menos de 360 de largura, os botões ficaram um pouco mais estreitos e cabem lado a lado.
+- **Por quê:** em celular pequeno (320 × 568), o botão "Compartilhar" aparecia cortado. O mapa também ganhou espaço, porque o cartão ficou mais baixo.
+- **Medição:** América do Sul e Tailândia em quatro telas (320 × 568, 360 × 640, 412 × 915 e 740 × 360): nenhum botão cortado. Com erros na partida (América do Sul), os três botões também aparecem inteiros; a lista de erros continua rolando dentro do cartão.
+- **Arquivos:** `src/game/ClickGame.tsx`, `src/game/ClickGame.css`, `src/telas.test.tsx` e a frase apagada nos arquivos de idioma em `src/i18n/`.
+- **Verificação:** todas as etapas do `npm run check` passaram (462 testes). Nada foi testado num celular de verdade; os outros idiomas não foram fotografados.
+- **Commit:** "Cartão de resultado cabe em celular pequeno".

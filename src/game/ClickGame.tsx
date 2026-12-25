@@ -209,7 +209,6 @@ export function ClickGame(props: ClickGameProps) {
           </p>
           <p>{textoPontos(contar(estado).primeira, dificuldade)}</p>
           {limiteMs !== undefined && <p>{concluido(estado) ? TEXTOS.contrarrelogioVenceu : TEXTOS.contrarrelogioPerdeu}</p>}
-          {errados.length === 0 && <p>{TEXTOS.nenhumErro}</p>}
           {errados.length > 0 && (
             <button type="button" onClick={() => jogarDeNovo(errados)}>
               {TEXTOS.treinarErros}

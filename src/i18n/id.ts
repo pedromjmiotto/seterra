@@ -354,7 +354,6 @@ export const id = {
   tempo: 'Waktu',
   encontrados: 'Ditemukan',
   fimDeJogo: 'Akhir permainan',
-  nenhumErro: 'Tidak ada kesalahan.',
   itensComErro: 'Item yang salah:',
   jogarDeNovo: 'Main lagi',
   desistir: 'Menyerah',

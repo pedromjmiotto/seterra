@@ -366,7 +366,6 @@ export const nl = {
   tempo: 'Tijd',
   encontrados: 'Gevonden',
   fimDeJogo: 'Einde spel',
-  nenhumErro: 'Geen fouten.',
   itensComErro: 'Items met fout:',
   jogarDeNovo: 'Opnieuw spelen',
   desistir: 'Opgeven',

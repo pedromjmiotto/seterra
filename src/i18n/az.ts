@@ -354,7 +354,6 @@ export const az = {
   tempo: 'Vaxt',
   encontrados: 'Tapılanlar',
   fimDeJogo: 'Oyun bitdi',
-  nenhumErro: 'Səhv yoxdur.',
   itensComErro: 'Səhv olan elementlər:',
   jogarDeNovo: 'Yenidən oyna',
   desistir: 'Təslim ol',

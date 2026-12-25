@@ -354,7 +354,6 @@ export const uz = {
   tempo: 'Vaqt',
   encontrados: 'Topilganlar',
   fimDeJogo: 'O‘yin tugadi',
-  nenhumErro: 'Xato yo‘q.',
   itensComErro: 'Xato qilingan elementlar:',
   jogarDeNovo: 'Qayta o‘ynash',
   desistir: 'Taslim bo‘lish',

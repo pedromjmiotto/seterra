@@ -354,7 +354,6 @@ export const sw = {
   tempo: 'Muda',
   encontrados: 'Yaliyopatikana',
   fimDeJogo: 'Mwisho wa mchezo',
-  nenhumErro: 'Hakuna makosa.',
   itensComErro: 'Vipengee vyenye makosa:',
   jogarDeNovo: 'Cheza tena',
   desistir: 'Kata tamaa',

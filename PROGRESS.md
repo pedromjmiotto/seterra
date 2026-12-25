@@ -784,3 +784,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Rodada 358: quizzes de cidades abrem mais perto quando as cidades ocupam só um pedaço do estado (São Paulo quase dobrou).
 - Rodada 359: no fim do jogo, o mapa do continente cabe acima do resultado. Pendente de decisão: projeção sem cantos arredondados, para tirar o mar falso dos lados.
 - Rodada 360: versão 0.109.6, com as rodadas 353 a 359.
+- Rodada 361: o cartão de fim de jogo cabe inteiro em celular pequeno, sem a frase repetida "Nenhum erro.".

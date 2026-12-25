@@ -354,7 +354,6 @@ export const fil = {
   tempo: 'Oras',
   encontrados: 'Nahanap',
   fimDeJogo: 'Tapos ang laro',
-  nenhumErro: 'Walang mali.',
   itensComErro: 'Mga aytem na may mali:',
   jogarDeNovo: 'Maglaro ulit',
   desistir: 'Sumuko',

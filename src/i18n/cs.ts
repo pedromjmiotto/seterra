@@ -354,7 +354,6 @@ export const cs = {
   tempo: 'Čas',
   encontrados: 'Nalezeno',
   fimDeJogo: 'Konec hry',
-  nenhumErro: 'Žádné chyby.',
   itensComErro: 'Položky s chybou:',
   jogarDeNovo: 'Hrát znovu',
   desistir: 'Vzdát se',

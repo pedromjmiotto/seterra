@@ -354,7 +354,6 @@ export const de = {
   tempo: 'Zeit',
   encontrados: 'Gefunden',
   fimDeJogo: 'Spielende',
-  nenhumErro: 'Keine Fehler.',
   itensComErro: 'Fehlerhafte Einträge:',
   jogarDeNovo: 'Nochmal spielen',
   desistir: 'Aufgeben',

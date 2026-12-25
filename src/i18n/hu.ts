@@ -354,7 +354,6 @@ export const hu = {
   tempo: 'Idő',
   encontrados: 'Megtalálva',
   fimDeJogo: 'Játék vége',
-  nenhumErro: 'Nincs hiba.',
   itensComErro: 'Hibás elemek:',
   jogarDeNovo: 'Újra játszom',
   desistir: 'Feladom',

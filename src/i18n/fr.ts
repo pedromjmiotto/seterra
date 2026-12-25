@@ -354,7 +354,6 @@ export const fr = {
   tempo: 'Temps',
   encontrados: 'Trouvés',
   fimDeJogo: 'Fin de partie',
-  nenhumErro: 'Aucune erreur.',
   itensComErro: 'Éléments avec erreur :',
   jogarDeNovo: 'Rejouer',
   desistir: 'Abandonner',
