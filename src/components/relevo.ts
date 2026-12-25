@@ -56,7 +56,8 @@ async function lerFonte(): Promise<Fonte> {
   return { data, width, height }
 }
 
-function carregarFonte(): Promise<Fonte> {
+// Exportada para adiantar a leitura enquanto a pessoa escolhe o modo.
+export function carregarFonte(): Promise<Fonte> {
   fonte ??= lerFonte().catch((e) => {
     fonte = undefined
     throw e

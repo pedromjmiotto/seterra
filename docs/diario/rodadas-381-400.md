@@ -106,3 +106,13 @@
 - **Arquivos:** `src/game/ClickGame.tsx`, `src/game/TypeGame.tsx`, `src/game/JogoTela.css`, `src/components/GeoMap.tsx`.
 - **Verificação:** todas as etapas do `npm run check` passaram (472 testes). Seis sub-regiões jogadas até o fim em 360 × 740; parte delas também em 1366 × 768 e deitado (740 × 360). Digitar conferido em 360 × 740. Não testado num celular de verdade.
 - **Commit:** "Fim do quiz: nota de fronteira dentro do cartão".
+
+### Rodada 393 — "Mapa realista" entra mais cedo e sem travar
+
+- **O que mudou:** com o "Mapa realista" ligado, o mapa parava por até 0,4 s no momento em que o relevo aparecia. Agora a maior pausa é de 0,09 s. O relevo também aparece antes: de 2,2 a 2,7 s para 1,5 a 2,2 s (celular simulado, 6 vezes mais lento).
+- **Como:** a imagem da Terra é lida enquanto a pessoa escolhe o modo, e os contornos que recortam o relevo são calculados aos poucos. Com o ajuste desligado, nada muda.
+- **Suspeita descartada:** o relevo não pesa ao arrastar nem ao aproximar. Quadros e pintura ficam quase iguais com ele ligado ou desligado, na Europa e no mundo.
+- **Conferido sem mudar:** acertar, errar, terminar e recomeçar respondem em 16 a 78 ms na Europa, na Ásia e na Noruega.
+- **Arquivos:** `src/components/GeoMap.tsx`, `src/components/relevo.ts`, robô novo `ferramentas/gestos.mjs`.
+- **Verificação:** todas as etapas do `npm run check` passaram (472 testes). Fotos do relevo no mundo, na Ásia e na Noruega em 360 × 740. Não testado num celular de verdade.
+- **Commit:** "Mapa realista: relevo entra mais cedo e sem travar".

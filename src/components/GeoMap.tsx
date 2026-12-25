@@ -6,7 +6,7 @@ import type { Item } from '../data/geo'
 import { LOCALE_NUMEROS, TEXTOS } from '../textos'
 import { ajustarVolta, alcanceLateral, alvoPerto, alvosSob, ALTURA, caixaEmGraus, caberNaFaixa, cobrirPolos, faixaDaRegiao, FOLGA_DO_PAIS, prenderNoQuiz, prenderNosPolos, enquadrarMapa, fazFronteira, FIPS_HAVAI, ilhasMinusculas, LARGURA, larguraDoQuiz, MARGEM, MARGEM_CONTINENTE, meioDoQuiz, subirDosBotoes, LUPA_MAXIMA, maiorParte, medidasAdiantadas, poligonos, TAMANHO_AMPLIADO, TAMANHO_PEQUENO, unirCaixas, type Caixa, quemFoiTocado, vizinhaColada } from './mapaGeometria'
 import { fundoLeve, geometriasLeves } from './mapaLeve'
-import { gerarRelevo, type Relevo } from './relevo'
+import { carregarFonte, gerarRelevo, type Relevo } from './relevo'
 import { areaLivre, arrumarRotulos, copiaMaisPerto, pontosSob, quantoAndar } from './rotulos'
 import { tonsVizinhos } from './tons'
 import { usePintou } from './usePintou'
@@ -318,7 +318,11 @@ export function adiantarMapa({ features, enquadramento, centro, faixaLat, pontos
         void (leve ? r?.dLeve : r?.d)
       } while (fila.length && prazo.timeRemaining() > 5)
       if (fila.length) id = window.requestIdleCallback(contornos)
-      else depois?.()
+      else {
+        // Mapa realista: ler a imagem da Terra era metade da espera pelo relevo.
+        if (document.documentElement.dataset.realista === 'sim') carregarFonte().catch(() => {})
+        depois?.()
+      }
     })
   })
   return () => window.cancelIdleCallback(id)
@@ -390,16 +394,25 @@ function GeoMapBase({ features: itens, enquadramento, centro, faixaLat, pontos =
     ]
     // Se a imagem falhar, o mapa continua no desenho normal.
     let href = ''
-    gerarRelevo(projecao, caixa).then((r) => {
-      if (!vivo) return URL.revokeObjectURL(r.href)
+    gerarRelevo(projecao, caixa).then(async (r) => {
       href = r.href
-      setRelevo(r)
+      // O recorte usa os contornos detalhados: calculados todos juntos, o mapa parava quando o relevo entrava.
+      let inicio = performance.now()
+      for (const c of [...contextoPath.lista, ...regioes, ...contornoPath]) {
+        if (!vivo) break
+        void c.d
+        if (performance.now() - inicio < 8) continue
+        await new Promise((ok) => setTimeout(ok))
+        inicio = performance.now()
+      }
+      if (vivo) setRelevo(r)
+      else URL.revokeObjectURL(href)
     }, () => {})
     return () => {
       vivo = false
       if (href) URL.revokeObjectURL(href)
     }
-  }, [realista, projecao, area])
+  }, [realista, projecao, area, contextoPath, regioes, contornoPath])
   const inicialRef = useRef(zoomIdentity)
 // Continente no zoom mínimo: só arrasta na horizontal (o mar em cima e embaixo não aparece).
 const travarVertical = useRef(false)

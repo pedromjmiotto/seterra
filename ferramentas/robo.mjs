@@ -41,7 +41,9 @@ const ws = new WebSocket(alvo.webSocketDebuggerUrl)
 await new Promise((r) => (ws.onopen = r))
 let id = 0
 const espera = new Map()
-ws.onmessage = (m) => { const d = JSON.parse(m.data); if (d.id) { espera.get(d.id)?.(d); espera.delete(d.id) } }
+// Avisos do navegador: ouvir['Tracing.dataCollected'] = (params) => {}
+export const ouvir = {}
+ws.onmessage = (m) => { const d = JSON.parse(m.data); if (d.id) { espera.get(d.id)?.(d); espera.delete(d.id) } else ouvir[d.method]?.(d.params) }
 // Comando do navegador (protocolo do Chrome) e código dentro da página.
 export const c = (method, params = {}) => new Promise((r) => { espera.set(++id, r); ws.send(JSON.stringify({ id, method, params })) })
 export const ev = async (e) => {

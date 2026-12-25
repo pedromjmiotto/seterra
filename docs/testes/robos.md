@@ -13,6 +13,7 @@ Ficam em `ferramentas/`. Cada um serve a pasta `dist`, abre um Edge invisível i
 | `perfil.mjs` | igual, com as funções que mais gastam |
 | `digitacao.mjs` | letra, resposta e teclado |
 | `resultado.mjs` | cartão do fim em vários idiomas |
+| `gestos.mjs` | arrastar e pinça: quadros e pintura (`SEMGPU=1` mostra a pintura) |
 | `placar.mjs` | placar em idiomas, letras e larguras |
 | `folha.mjs` | junta fotos numa imagem só |
 | `abre-exe.mjs` | abre o exe, joga e fotografa |
@@ -28,6 +29,8 @@ LIMITE=72 node ferramentas/varredura.mjs Ásia Clicar '[360,740,1]' 1/2
 node ferramentas/varredura.mjs 'Europa/Grécia' Clicar
 # toques e perfil: lista de caminhos
 node ferramentas/toques.mjs '[["Começar","Mundo inteiro"]]'
+# gestos: lista de [nome, caminho]
+node ferramentas/gestos.mjs '[["mundo",["Começar","Mundo inteiro","Clicar","Jogar"]]]'
 # digitação: [nome, caminho, palavras certas]
 node ferramentas/digitacao.mjs '[["suecia",["Modo treino","Mapas","Estados","Domínio Europa","Suécia","Digitar"],["Dalarna"]]]'
 node ferramentas/resultado.mjs pt,de,hu
