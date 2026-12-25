@@ -359,9 +359,15 @@ function GeoMapBase({ features: itens, enquadramento, centro, faixaLat, pontos =
       [Math.min(x1, 2 * LARGURA), Math.min(y1, 2 * ALTURA)],
     ]
     // Se a imagem falhar, o mapa continua no desenho normal.
-    gerarRelevo(projecao, caixa).then((r) => vivo && setRelevo(r), () => {})
+    let href = ''
+    gerarRelevo(projecao, caixa).then((r) => {
+      if (!vivo) return URL.revokeObjectURL(r.href)
+      href = r.href
+      setRelevo(r)
+    }, () => {})
     return () => {
       vivo = false
+      if (href) URL.revokeObjectURL(href)
     }
   }, [realista, projecao, area])
   const inicialRef = useRef(zoomIdentity)
@@ -1000,7 +1006,7 @@ const travarVertical = useRef(false)
               ))}
               {regioes.map((r) => r.ilhota && <path key={`f-${r.id}`} d={detalhe & (1 << i) ? r.d : r.dLeve} style={r.tf} className="ilhota-borda" />)}
               {regioes.map((r, n) => (
-                <path key={r.id} {...teclado(r.id, n, j === 0)} data-id={r.id} d={detalhe & (1 << i) ? r.d : r.dLeve} style={cores?.[r.id] ? { ...r.tf, fill: cores[r.id], stroke: r.ilhota ? cores[r.id] : undefined } : r.tf} className={`regiao ${r.ilhota ? 'ilhota' : r.miudo ? 'miudo' : ''} ${r.ilhota || r.ampliado || quadros.some((q) => q.id === r.id) ? 'sem-relevo' : ''} ${tons[r.id] ? `tom-${tons[r.id]}` : ''} ${classe(r.id)}`} onClick={() => clicar(r.id)} />
+                <path key={r.id} {...teclado(r.id, n, j === 0)} data-id={r.id} d={detalhe & (1 << i) ? r.d : r.dLeve} style={cores?.[r.id] ? { ...r.tf, fill: cores[r.id], stroke: r.ilhota ? cores[r.id] : undefined } : r.tf} className={`regiao ${r.ilhota ? 'ilhota' : r.miudo ? 'miudo' : ''} ${r.ilhota || r.miudo || quadros.some((q) => q.id === r.id) ? 'sem-relevo' : ''} ${tons[r.id] ? `tom-${tons[r.id]}` : ''} ${classe(r.id)}`} onClick={() => clicar(r.id)} />
               ))}
               {contornoPath.map((c) => (
                 <path key={`c-${c.id}`} d={c.d} className="contorno" />

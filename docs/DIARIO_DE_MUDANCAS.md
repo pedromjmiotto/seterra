@@ -3344,3 +3344,16 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/GeoMap.tsx`, `src/components/GeoMap.css`.
 - **Verificação:** fotos do mapa realista no mundo inteiro, na Europa, na Oceania e no Caribe. Não vi os mapas de estados com ele. Todas as etapas do `npm run check` passaram (462 testes). Nada foi testado num celular de verdade.
 - **Commit:** "Ilhas certas no mapa realista".
+
+### Rodada 369 — Mapa realista liso, com relevo sem quadradinhos
+
+- **O que mudou, só no mapa realista:**
+  - O relevo dos países pequenos (Grécia) não aparece mais em quadradinhos: cada ponto mistura os 4 pontos vizinhos da imagem.
+  - Trinidad e Tobago e os outros países miúdos ficam de cor única. Antes, Trinidad quase sumia no mar.
+  - O relevo demora menos para ser calculado: na Grécia, de 3,4 para 2,6 segundos, e no mundo inteiro, de cerca de 5 para 4 ou 5 segundos (varia muito), com o processador 6 vezes mais lento.
+  - A maior pausa durante o carregamento da imagem caiu de cerca de 400 para 215 ms, no mundo inteiro.
+- **Ainda sobra:** quando o relevo entra na tela há uma pausa única de uns 400 ms, com o processador 6 vezes mais lento. Antes foi de 519 ms na única medição feita. Fora ela e a do carregamento, o arrasto fica em 60 quadros por segundo.
+- **Um palpite errado:** achei que o tempo ia quase todo em converter pontos da tela em coordenadas. Converter 64 vezes menos quase não mudou o total; o que mais pesava era ler as cores da imagem.
+- **Arquivos:** `src/components/relevo.ts`, `src/components/relevo.test.ts`, `src/components/GeoMap.tsx`, `src/components/GeoMap.css`.
+- **Verificação:** fotos do mundo inteiro, Europa, África, Caribe e dos estados do Brasil, Grécia, Japão e Indonésia, em parte no tema escuro. As fotos do Caribe, África, Brasil e Indonésia são de antes da mudança no cálculo. Todas as etapas do `npm run check` passaram (463 testes, 1 novo). Não testei no exe nem num celular de verdade.
+- **Commit:** "Relevo do mapa realista liso e mais rápido".
