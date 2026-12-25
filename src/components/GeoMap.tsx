@@ -266,7 +266,7 @@ function calcularMapa(features: Item[], enquadramento: Enquadramento, centro: [n
     faixaV,
     foco,
     pontosXY: xy,
-    contornoPath: contorno.map((f) => ({ id: f.id, d: desenho(f.id)(f) ?? '' })),
+    contornoPath: contorno.map((f) => ({ id: f.id, d: contornoDe(desenho(f.id), f.geometry) ?? '' })),
     // Vizinhos num desenho só: eram centenas de elementos, vezes as quatro cópias do mundo.
     contextoPath: juntarPorArea(contexto.map((f) => caminhosDe(f, desenho(f.id))), contexto.map(caixaDe)),
     desenho,

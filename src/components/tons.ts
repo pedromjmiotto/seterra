@@ -18,7 +18,8 @@ export function tonsVizinhos(features: Item[]): Record<string, number> {
     }
     d.push(id)
   }
-  for (const f of features) andar((f.geometry as { coordinates?: unknown }).coordinates, String(f.id))
+  // O contorno leve guarda os encontros de fronteira com um quarto do trabalho (conferido nos 195 países: nenhum par de vizinhos com a mesma cor).
+  for (const f of features) andar(((f.leve ?? f.geometry) as { coordinates?: unknown }).coordinates, String(f.id))
   const tons: Record<string, number> = {}
   // Os de mais vizinhos primeiro: sobra menos caso sem tom livre.
   for (const id of [...vizinhos.keys()].sort((a, b) => vizinhos.get(b)!.size - vizinhos.get(a)!.size)) {

@@ -138,9 +138,12 @@ export function aliasesSemTipo(itens: { id: string; nome: string; ingles?: strin
     return [...new Set([...semTipo(i.nome), local, local.replace(/ \(.*/, ''), ...(i.ingles ? [i.ingles, ...semTipo(i.ingles)] : [])])].filter((curto) => curto !== i.nome).map((curto) => ({ id: i.id, curto }))
   })
   // Compara como o jogo compara: dois donos para o mesmo nome travariam o modo digitar.
-  const nomes = [...itens.map((i) => ({ id: i.id, nome: normalizar(i.nome) })), ...curtos.map((c) => ({ id: c.id, nome: normalizar(c.curto) }))]
-  const deOutro = (c: { id: string; curto: string }) => nomes.some((o) => o.id !== c.id && o.nome === normalizar(c.curto))
-  return Object.fromEntries(curtos.filter((c) => !deOutro(c)).map((c) => [c.curto, c.id]))
+  const donos = new Map<string, Set<string>>()
+  const chaves = curtos.map((c) => normalizar(c.curto))
+  const anotar = (nome: string, id: string) => donos.set(nome, (donos.get(nome) ?? new Set()).add(id))
+  itens.forEach((i) => anotar(normalizar(i.nome), i.id))
+  curtos.forEach((c, k) => anotar(chaves[k], c.id))
+  return Object.fromEntries(curtos.filter((_, k) => donos.get(chaves[k])!.size === 1).map((c) => [c.curto, c.id]))
 }
 
 // Tira os itens de nome repetido, comparando como o jogo compara ("Gardez" e "Gardēz" são o mesmo nome).

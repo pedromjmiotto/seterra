@@ -404,7 +404,7 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
           features={itens}
           contexto={contextoDe(paises, pais, itens)}
           {...mapa}
-          aliases={{ ...aliasesSemTipo(itens.map((i) => ({ id: i.id, nome: i.properties.name, ingles: capitais ? capitalDe(i.id, 'en') : nomeDe(i.id, 'en') }))), ...(eua && !capitais ? APELIDOS_EUA : {}) }}
+          aliases={modo === 'clicar' ? undefined : { ...aliasesSemTipo(itens.map((i) => ({ id: i.id, nome: i.properties.name, ingles: capitais ? capitalDe(i.id, 'en') : nomeDe(i.id, 'en') }))), ...(eua && !capitais ? APELIDOS_EUA : {}) }}
           onFim={(tempoMs: number, acertos: number, completo: boolean, valeTempo: boolean = true, depois: number = 0) => {
             registrarProgresso(chaveQuiz, 0, { acertos, depois, total: itens.length, tempoMs, completo: completo && valeTempo })
             registrarPartida(capitais ? `dom:capitais:${pais}` : `dom:estados:${pais}`, modo, { tempoMs, acertos, total: itens.length, completo, valeTempo })

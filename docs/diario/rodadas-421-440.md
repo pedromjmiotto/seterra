@@ -173,3 +173,21 @@
 - **Arquivos:** `src/components/GeoMap.tsx`, `ferramentas/placa.mjs`, docs.
 - **Verificação:** todas as etapas do `npm run check` (497 testes) e fotos de Rússia e Canadá aproximados. Não testado num celular de verdade.
 - **Commit:** "Sem pausa ao soltar os dedos nos estados".
+
+### Rodada 437 — Fronteira EUA–Canadá sem fenda e estados abrindo mais rápido
+
+- **Fenda corrigida:** no quiz de estados dos EUA aparecia uma faixa de mar entre os EUA e o Canadá, do Pacífico aos Grandes Lagos. A fonte guarda essa fronteira com poucos pontos, e o desenho ligava dois pontos distantes por um arco. Agora o trecho longo segue reto em latitude e longitude (`comPassosCurtos`), em todos os mapas. Fronteiras de outros países, como a do Egito, também ficam retas.
+- **Abrir os estados (celular 6 vezes mais lento, duas vezes):** Rússia 193 e 198 → 85 e 108 ms, e as duas travas da abertura sumiram. Canadá 138 e 140 → 83 e 74 ms. EUA 65 → 55 e 59.
+- **Como:** os tons dos vizinhos saem do contorno leve; os apelidos dos nomes só são calculados fora do modo Clicar, e com menos contas.
+- **Cores:** nos 195 países e nos EUA, nenhum par de vizinhos ficou com o mesmo tom. Só o Canadá trocou de tons.
+- **Ainda aberto:** o Canadá tem uma trava de 0,1 s logo depois de aparecer: é o contorno detalhado de Nunavut (38 mil pontos). Dividir por ilhas não resolveu.
+- **Domínio Europa, que faltava medir:** maior tarefa da placa de vídeo, 20 ms (trava acima de 40).
+- **Arquivos:** `src/components/mapaGeometria.ts`, `GeoMap.tsx`, `tons.ts`, `semCorte.test.ts`, `src/dominio/DominioAmerica.tsx`, `src/game/dominio.ts`, docs.
+- **Verificação:** todas as etapas do `npm run check` (498 testes, um novo para a fronteira reta); fotos de EUA, Canadá, Egito, Líbia, África e mundo. Não testado num celular de verdade.
+- **Commit:** "Fronteira EUA–Canadá sem fenda e estados abrindo mais rápido".
+
+### Versão 0.112.0 — APK, exe e site
+
+- **O que mudou:** a versão 0.112.0 junta as rodadas 417 a 437: mapas mais leves ao mexer rápido, ranking pela porcentagem de acerto, nome na língua local desligado de início e a fronteira EUA–Canadá sem fenda.
+- **Por quê:** pedido do usuário em 2026-12-25 ("Lança a versão mais recente").
+- **Commit:** "Versão 0.112.0".

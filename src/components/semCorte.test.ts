@@ -1,7 +1,7 @@
 import { geoNaturalEarth1, geoPath } from 'd3-geo'
 import { expect, it } from 'vitest'
 import { carregarPaises } from '../data/geo'
-import { caixaDaParte, contornoDe, enquadrarMapa, fazFronteira, meioDaArea, poligonos, semCorte } from './mapaGeometria'
+import { caixaDaParte, comPassosCurtos, contornoDe, enquadrarMapa, fazFronteira, meioDaArea, poligonos, semCorte } from './mapaGeometria'
 
 it('pular o corte dá o mesmo desenho e a mesma caixa, em qualquer centro, e quem cruza o corte continua cortado', async () => {
   const paises = await carregarPaises('pt')
@@ -32,7 +32,7 @@ it('a conta direta dá o mesmo contorno e a mesma caixa e o mesmo centro que o D
     const caminho = geoPath(projecao)
     const normal = geoPath(geoNaturalEarth1().rotate(projecao.rotate()).scale(projecao.scale()).translate(projecao.translate()))
     for (const f of paises) {
-      for (const g of [f.geometry, f.leve]) if (g) expect(contornoDe(caminho, g), f.id).toBe(normal(g))
+      for (const g of [f.geometry, f.leve]) if (g) expect(contornoDe(caminho, g), f.id).toBe(normal({ type: 'MultiPolygon', coordinates: poligonos({ geometry: g }).map(comPassosCurtos) }))
       const meio = normal.centroid(f)
       if (Number.isFinite(meio[0])) meioDaArea(caminho, f.geometry).forEach((v, i) => expect(v, f.id).toBeCloseTo(meio[i], 4))
       for (const coordinates of poligonos(f)) {
@@ -49,3 +49,13 @@ it('fronteira por número acha os mesmos vizinhos que comparar ponto por ponto',
   const erradas = paises.flatMap((a) => paises.filter((b) => a !== b && fazFronteira(a, b) !== [...textos.get(b)!].some((x) => textos.get(a)!.has(x))).map((b) => a.id + b.id))
   expect(erradas).toEqual([])
 }, 30000)
+
+it('fronteira no paralelo 49 é reta na latitude, em qualquer projeção: o arco abria uma fenda de mar entre os EUA e o Canadá', () => {
+  const canada = [[[-123, 49], [-95, 49], [-95, 60], [-123, 60], [-123, 49]]]
+  const [anel] = comPassosCurtos(canada)
+  expect(anel.length).toBeGreaterThan(20)
+  expect(anel.filter(([lon]) => lon > -123 && lon < -95).every(([, lat]) => lat === 49 || lat === 60)).toBe(true)
+  expect([anel[0], anel.at(-1)]).toEqual([[-123, 49], [-123, 49]])
+  // Sem trecho longo, é o mesmo polígono, sem cópia; a borda do mapa (Antártida) não muda.
+  for (const p of [[[[0, 0], [1, 0], [1, 1], [0, 0]]], [[[-180, -90], [180, -90], [-180, -90]]]]) expect(comPassosCurtos(p)).toBe(p)
+})

@@ -19,3 +19,4 @@
 - `enquadramento`: `mundo`, `continente` (polo a polo), `pais` (estados e cidades) ou `eua`.
 - Os alvos do toque seguem a ordem das partes em `geometry.coordinates`: trocar por contorno leve desalinha.
 - A altura da caixa de escrever está reservada em `JogoTela.css`. Se a caixa crescer, o mapa abre cortado.
+- Trecho longo de fronteira segue reto em latitude e longitude (`comPassosCurtos`): o arco do D3 abria uma fenda de mar entre os EUA e o Canadá.

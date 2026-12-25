@@ -166,13 +166,32 @@ function projetarDireto(caminho: GeoPath, coordinates: Position[][]): number[][]
   return leste - oeste < 179 * RAD ? aneis : undefined
 }
 
+// Trecho longo ganha pontos no meio, reto em latitude e longitude, como na fonte. O D3 liga os dois pontos por um arco: a fronteira
+// do paralelo 49 subia e abria uma fenda de mar entre os EUA e o Canadá. Meia volta ou mais é a borda do mapa: fica como está.
+export function comPassosCurtos(poligono: Position[][]): Position[][] {
+  const passo = (a: Position, b: Position) => Math.max(Math.abs(b[0] - a[0]), Math.abs(b[1] - a[1]))
+  const longo = (a: Position, b: Position) => passo(a, b) > 2.9 && passo(a, b) < 180
+  if (!poligono.some((anel) => anel.some((p, i) => i > 0 && longo(anel[i - 1], p)))) return poligono
+  return poligono.map((anel) => anel.flatMap((p, i) => {
+    const a = anel[i - 1]
+    if (!a || !longo(a, p)) return [p]
+    const n = Math.ceil(passo(a, p) / 2.9)
+    return Array.from({ length: n }, (_, k) => (k === n - 1 ? p : [a[0] + ((p[0] - a[0]) * (k + 1)) / n, a[1] + ((p[1] - a[1]) * (k + 1)) / n]))
+  }))
+}
+
 // O mesmo texto que o D3 daria (três casas; o ponto que fecha o anel vira Z).
 const milesimo = (n: number) => Math.round(n * 1e3) / 1e3
 export function contornoDe(caminho: GeoPath, g: Item['geometry']): string | null {
   let d = ''
-  for (const poligono of poligonos({ geometry: g })) {
+  for (const poligono of poligonos({ geometry: g }).map(comPassosCurtos)) {
     const aneis = projetarDireto(caminho, poligono)
-    if (!aneis) return semCorte(caminho, g, () => caminho(g))
+    if (!aneis) {
+      // Só este pedaço vai pelo D3: um trecho longo levava junto todas as ilhas do país.
+      const parte = { type: 'Polygon' as const, coordinates: poligono }
+      d += semCorte(caminho, parte, () => caminho(parte)) ?? ''
+      continue
+    }
     for (const xy of aneis) {
       for (let i = 0; i < xy.length - 2; i += 2) d += `${i ? 'L' : 'M'}${milesimo(xy[i])},${milesimo(xy[i + 1])}`
       d += 'Z'
