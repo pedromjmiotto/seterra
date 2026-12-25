@@ -477,6 +477,7 @@ const travarVertical = useRef(false)
       if (trocar) leveRef.current = deveLeve
       // Mede a tela antes de mexer no desenho: medir depois faz o navegador recalcular o estilo de todos os países.
       const tela = no.getBoundingClientRect()
+      const janela = no.parentElement!.getBoundingClientRect()
       const vb = no.viewBox.baseVal
       const escala = vb ? Math.min(tela.width / vb.width, tela.height / vb.height) : 0
       // Com o mapa repetido, a posição horizontal volta para uma volta: o desenho é igual.
@@ -489,8 +490,10 @@ const travarVertical = useRef(false)
       // Cópia do mundo só é desenhada se cai na tela: fora dela, some do DOM de desenho.
       const [a, b] = faixaRef.current
       const folga = vbWRef.current * FOLGA_ARRASTE
-      const esq = (-x - folga) / k
-      const dir = (vbWRef.current + folga - x) / k
+      // O desenho aparece além do svg: em tela larga e ao lado do resultado, faltava o mundo à direita.
+      const naJanela = (px: number) => (escala > 0 ? vbWRef.current / 2 + (px - tela.left - tela.width / 2) / escala : 0)
+      const esq = (Math.min(0, naJanela(janela.left)) - x - folga) / k
+      const dir = (Math.max(vbWRef.current, naJanela(janela.right)) + folga - x) / k
       const P = periodoRef.current
       let visiveis = 0
       COPIAS.forEach((j, i) => {
@@ -647,13 +650,14 @@ const travarVertical = useRef(false)
   useEffect(() => {
     if (!zoomRef.current || !svgRef.current) return
     const polos: [number, number] = [projecao([0, 90])![1], projecao([0, -90])![1]]
-    // A parte do mapa que aparece, entre a barra do jogo e o painel de digitar.
+    // A parte do mapa que aparece, entre a barra do jogo e o painel de digitar ou o resultado (com a tela deitada, ele fica ao lado do mapa).
     const livre = () => {
       const svg = svgRef.current!.getBoundingClientRect()
       const mapa = svgRef.current!.closest('.geomap')!.getBoundingClientRect()
       const jogo = svgRef.current!.closest('.jogo-tela')
       const topo = jogo?.querySelector('.clicar-barra, .digitar-barra')?.getBoundingClientRect().bottom ?? mapa.top
-      const base = jogo?.querySelector('.digitar-painel')?.getBoundingClientRect().top ?? mapa.bottom
+      const embaixo = jogo?.querySelector('.digitar-painel, .clicar-resumo')?.getBoundingClientRect()
+      const base = embaixo && embaixo.left < svg.right ? embaixo.top : mapa.bottom
       return svg.width > 0 && base > topo ? { svg, topo: topo - svg.top, base: base - svg.top } : undefined
     }
     // O enquadramento que cobre essa parte de um polo ao outro.

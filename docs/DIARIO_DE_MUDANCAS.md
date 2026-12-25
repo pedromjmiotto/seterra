@@ -3242,3 +3242,14 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/components/GeoMap.tsx`.
 - **Verificação:** todas as etapas do `npm run check` passaram (462 testes). Nada foi testado num celular de verdade.
 - **Commit:** "Quizzes de cidades abrem mais perto das cidades".
+
+### Rodada 359 — Fim de jogo com o continente inteiro à vista
+
+- **O defeito (criado na rodada 354):** no celular em pé, ao terminar um quiz de continente, o cartão do resultado cobria metade da América do Sul e quase toda a Austrália.
+- **O que mudou:** o mapa agora se ajusta ao espaço acima do cartão. Conferido em foto na América do Sul, na Oceania e na Europa. O Mundo inteiro usa o mesmo código, mas o fim dele não foi fotografado (198 países passam do tempo do teste).
+- **No computador:** com o resultado ao lado, faltava a continuação do mundo à direita do mapa. Agora ela é desenhada.
+- **Fluidez (processador 6 vezes mais lento):** Noruega, Canadá e Vietnã iguais à versão 0.109.5, um quadro a cada 17 ms. O Mundo inteiro também anda a 17 ms. A Ásia teve até 2 engasgos por passada, de 67 a 84 ms; falta comparar com a versão antiga.
+- **Achado, ainda sem correção:** o mapa-múndi usado é arredondado perto dos polos. Em tela larga, nos cantos, sobra mar que não existe (Ásia e Antártida cortadas em curva). As medições das rodadas 353 a 355 só olhavam acima e abaixo dos polos. Corrigir pede outra projeção, que muda o formato de todos os países: decisão do usuário.
+- **Arquivos:** `src/components/GeoMap.tsx`.
+- **Verificação:** todas as etapas do `npm run check` passaram (462 testes). Nada foi testado num celular de verdade.
+- **Commit:** "Fim de jogo com o continente inteiro à vista".

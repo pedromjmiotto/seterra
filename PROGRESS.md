@@ -782,3 +782,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Rodada 356: nos quizzes de membros e fronteiras, no celular, os botões de zoom ficam embaixo e a régua acompanha a borda do mapa.
 - Rodada 357: mapas de estados abrem no maior tamanho que cabe, sem região escondida; minimapa marca países finos (Chile).
 - Rodada 358: quizzes de cidades abrem mais perto quando as cidades ocupam só um pedaço do estado (São Paulo quase dobrou).
+- Rodada 359: no fim do jogo, o mapa do continente cabe acima do resultado. Pendente de decisão: projeção sem cantos arredondados, para tirar o mar falso dos lados.
