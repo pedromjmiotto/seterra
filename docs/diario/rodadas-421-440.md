@@ -101,3 +101,11 @@
 - **Arquivos:** `src/App.tsx`, `src/perguntas/Perguntas.css`, `docs/telas/`, `docs/pendencias/fazer.md`.
 - **Verificação:** todas as etapas do `npm run check` (495 testes) e fotos em 768 × 1024 e 820 × 1180. Não testado num aparelho de verdade.
 - **Commit:** "Modo domínio abre mais rápido".
+
+### Rodada 430 — Versão 0.111.1, APK e exe
+
+- **O que mudou:** a versão 0.111.1 junta as rodadas 421 a 429: rios leves, nomes fora da régua e dos botões, mapa das perguntas maior, Desafio diário e Modo domínio mais rápidos. Nenhuma mudança nova no jogo.
+- **Conferido antes de empacotar:** fluidez de Américas, África, Europa, Oceania e Noruega (maior tarefa da placa de vídeo: 20 ms); mar falso em Américas, África e Domínio Ásia, 360 × 740 e 768 × 1024, sem defeito; `sobras.mjs` em três telas, com mais de 1.300 jogadas e nenhum texto coberto ou cortado.
+- **Arquivos:** `package.json`, `package-lock.json`, `android/app/build.gradle`, `README.md`, `docs/`.
+- **Verificação:** todas as etapas do `npm run check` (495 testes). O APK tem a versão 0.111.1 (código 155) e a assinatura certa; o exe abriu e entrou num quiz. O APK não foi instalado num celular, e ele abre o site: as melhorias só chegam ao Android depois de publicar.
+- **Commit:** "Versão 0.111.1, APK e exe".
