@@ -109,3 +109,13 @@
 - **Arquivos:** `package.json`, `package-lock.json`, `android/app/build.gradle`, `README.md`, `docs/`.
 - **Verificação:** todas as etapas do `npm run check` (495 testes). O APK tem a versão 0.111.1 (código 155) e a assinatura certa; o exe abriu e entrou num quiz. O APK não foi instalado num celular, e ele abre o site: as melhorias só chegam ao Android depois de publicar.
 - **Commit:** "Versão 0.111.1, APK e exe".
+
+### Rodada 431 — Perguntas com mapa no computador e na tela deitada
+
+- **O que mudou:**
+  - Em tela baixa e deitada (celular deitado no navegador, janela baixa no computador), as respostas ficam ao lado do mapa. Antes ficavam embaixo dele, fora da tela: o "Próxima" terminava em 680 px numa tela de 360 ou de 600; agora termina em 360.
+  - No computador e no tablet deitado, o mapa das perguntas cresceu: de 420 × 308 para 502 × 368 em 1366 × 768, e de 540 × 396 para 640 × 469 em 1920 × 1080. A mesma conta substitui a regra de tablet da rodada 429.
+- **Limite conhecido:** em 640 × 320, ou com letra grande em 740 × 360, ainda é preciso rolar um pouco para ver o "Próxima" inteiro.
+- **Arquivos:** `src/extras/Extras.tsx`, `src/perguntas/Perguntas.css`, `docs/telas/perguntas.md`.
+- **Verificação:** todas as etapas do `npm run check` (495 testes); medidas em nove telas, com letra normal e grande, e fotos; `sobras.mjs` em 740 × 360 e 1366 × 768. Não testado num aparelho de verdade. Entrou depois do APK e do exe da 0.111.1.
+- **Commit:** "Perguntas com mapa cabem na tela deitada".

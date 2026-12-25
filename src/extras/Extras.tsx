@@ -54,8 +54,8 @@ import { mapaDosMembros } from './mapaDosMembros'
 import { distancias, perguntaVizinho, sortearDistintos, sortearRota, type Vizinhos } from './logica'
 
 const RODADA = 10
-// Em tela alta (tablet, monitor grande) o mapa cresce: com 420 px fixos, sobrava meia tela vazia.
-const ESTILO_MAPA = { width: '100%', maxWidth: 'max(420px, 50vh)', background: 'var(--mar)' }
+// O mapa usa a altura que sobra, até a largura dos botões: os 400 px são o resto da tela, com o botão "Próxima", e 1,3636 é a forma do quadro (300 x 220).
+const ESTILO_MAPA = { width: '100%', maxWidth: 'max(420px, (100vh - 400px) * 1.3636)', background: 'var(--mar)' }
 export const TIPOS = ['vizinhos', 'maior', 'maiorArea', 'densidade', 'maisAoNorte', 'continentePais', 'nomear', 'rota', 'ordem', 'ordemArea', 'rios', 'montanhas', 'desertos', 'mares', 'lagos', 'cordilheiras', 'penisulas', 'golfos', 'ilhasCaribe', 'ilhasPacifico', 'ilhasIndonesia', 'ilhasGregas', 'vulcoes', 'vulcoesAtivos', 'fusos', 'governo', 'anoCriacao', 'anoIndependencia', 'dominio', 'codigoTelefone', 'codigoIso', 'numVizinhos', 'orgs', 'membroUE', 'membroMercosul', 'membroOPEP', 'semSaida', 'religiao', 'fronteiras', 'idiomaPor', 'idiomaFra', 'idiomaAra', 'idiomaSpa', 'doisIdiomas', 'maisDeTresIdiomas', 'moedas', 'idiomas', 'pontos', 'fronteiraBR', 'fronteiraCN', 'fronteiraRU', 'fronteiraIN', 'fronteiraDE', 'montanhaAlta', 'picoContinente', 'canalPais', 'pratoTipico', 'animalSimbolo', 'ferrovias', 'estreitos', 'esportes', 'instrumentos', 'dancas', 'moedaAntiga', 'nomesAntigos', 'mudouNome', 'fronteirasMudaram', 'extintos', 'pontosFamosos', 'sitiosPatrimonio'] as const
 export type Tipo = (typeof TIPOS)[number]
 // Quizzes com tela própria, fora da lista de perguntas.

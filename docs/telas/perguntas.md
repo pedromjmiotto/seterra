@@ -16,5 +16,6 @@
 - **Lista de erros (rodada 404):** nome comprido quebra ao lado do mapinha, que é menor em tela de até 340 px.
 - **Bandeiras de estados (rodada 412):** `BandeirasEstados` em `src/extras/Extras.tsx` lista os países por continente (hoje Brasil, Canadá, Estados Unidos e Itália) e o quiz é só do país escolhido.
 - **Mapa maior no celular em pé (rodada 428):** até 420 px de largura e a partir de 701 de altura, o mapa cresce até ficar quadrado e perde só as laterais do quadro (`Perguntas.css`). Um teste garante que o destaque não é cortado (`referencia.test.ts`); `.mapa-oceano` fica de fora.
-- **Tablet em pé (rodada 429):** o mapa da pergunta tem a largura dos botões.
+- **Tablet e computador (rodada 431):** o mapa da pergunta usa a altura que sobra, até a largura dos botões (`ESTILO_MAPA` em `Extras.tsx`).
+- **Tela baixa e deitada (rodada 431):** até 739 px de altura, respostas ao lado do mapa (`Perguntas.css`).
 - "Membros" e "fronteiras": as faixas vazias acima e abaixo do mapa são da regra do polo a polo, e somem ao dar zoom.
