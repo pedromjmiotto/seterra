@@ -3282,3 +3282,14 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Verificação:** depois da correção, 52 dos 70 quizzes foram abertos de novo, e em nenhum o "Próxima" saiu da tela. Sete deles, em 320 × 568 e 360 × 600, foram refeitos com o ajuste final do mapa, sem mar falso dos lados. Todas as etapas do `npm run check` passaram (462 testes). Nada foi testado num celular de verdade.
 - **Arquivos:** `src/perguntas/Perguntas.css`, `src/perguntas/Perguntas.tsx`, `src/extras/Extras.tsx`, `src/i18n/pt.ts`, `src/i18n/es.ts`.
 - **Commit:** "Respostas cabem nos botões em celular pequeno".
+
+### Rodada 363 — Palavras inteiras na letra grande e fluidez dos quizzes medida
+
+- **O que mudou:**
+  - Com letra grande e fonte para dislexia juntas, as respostas das perguntas com mapa usam uma letra um pouco menor. Nomes como "Champlain" partiam no meio.
+  - Desfeita uma parte da rodada 362: o "✓" e o "✗" colados na palavra faziam nomes compridos ("Cordilheira", "Montserrat") partirem. Quando a palavra ocupa o botão todo, a marca volta a ficar na linha de cima.
+- **Textos conferidos por robô (uma pergunta por quiz):** os 18 quizzes que faltavam em 320 × 568; 29 em alemão; 29 com letra grande; 29 com letra grande e fonte para dislexia. Também 56 telas de menus, estudo, bandeiras e capitais com letra grande. Só a última combinação de letra tinha defeito.
+- **Fluidez (processador 6 vezes mais lento, 51 dos 70 quizzes):** a resposta aparece em até 50 ms. A abertura mais lenta foi "Países com fronteira com a Rússia", com 0,7 s. A demora de 2 a 3 segundos contada pelo usuário não apareceu.
+- **Arquivos:** `src/perguntas/Perguntas.css`, `src/perguntas/Perguntas.tsx`, `src/extras/Extras.tsx`.
+- **Verificação:** depois do ajuste final, 14 quizzes foram refeitos com a letra grande e larga, sem palavra partida. Todas as etapas do `npm run check` passaram (462 testes). Nada foi testado num celular de verdade.
+- **Commit:** "Palavras inteiras nas respostas com letra grande".

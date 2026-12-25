@@ -83,6 +83,12 @@
   html[data-texto='grande'] .perg:not(:has(> svg, > img)) > .perg-opcoes:not(.perg-opcoes-bandeira) {
     grid-template-columns: 1fr;
   }
+
+  /* Letra grande e larga com mapa em cima: em duas colunas, "Champlain" partia no meio. */
+  html[data-texto='grande'][data-fonte='dislexia'] .perg:has(> svg, > img) > .perg-opcoes button {
+    padding-inline: 4px;
+    font-size: 0.8em;
+  }
 }
 
 .perg-opcoes button {

@@ -656,7 +656,7 @@ function Escolhas({ tipo, formas }: { tipo: TipoEscolha; formas: Map<string, Ite
             if (id === p.certo) setAcertos(acertos + 1)
             else setErros([...erros, p])
           }}>
-            {escolhido !== null && id === p.certo ? '✓\u00a0' : escolhido === id ? '✗\u00a0' : ''}
+            {escolhido !== null && id === p.certo ? '✓ ' : escolhido === id ? '✗ ' : ''}
             {rotulo}
           </button>
         ))}
