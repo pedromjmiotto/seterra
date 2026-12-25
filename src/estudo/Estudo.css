@@ -73,10 +73,11 @@
   text-align: center;
 }
 
+/* Contorno rente à imagem: a faixa branca da Rússia e da Polônia sumia no fundo branco. */
 .estudo-cartao-pais img {
-  width: 100%;
-  max-height: 64px;
-  object-fit: contain;
+  height: 64px;
+  max-width: 100%;
+  border: 1px solid var(--cor-borda);
 }
 
 .estudo-cartao-pais small {
@@ -132,15 +133,14 @@
 }
 
 .ficha-bandeira img {
-  width: 70%;
-  max-height: 160px;
-  object-fit: contain;
-  transition: width 0.2s;
+  height: 160px;
+  max-width: 100%;
+  border: 1px solid var(--cor-borda);
 }
 
 .ficha-bandeira img.ampliada {
   width: 100%;
-  max-height: none;
+  height: auto;
 }
 
 .ficha-fechar {
@@ -165,6 +165,11 @@
   flex-direction: column;
   align-items: center;
   gap: 2px;
+}
+
+/* Na ficha comprida, o botão da bandeira encolhia e a imagem cobria o nome do país. */
+.ficha-caixa > * {
+  flex-shrink: 0;
 }
 
 /* A ficha rola quando não cabe na tela. */

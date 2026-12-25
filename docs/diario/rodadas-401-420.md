@@ -11,3 +11,13 @@
 - **Arquivos:** `src/components/mapaGeometria.ts`, `src/components/GeoMap.tsx`, `src/components/semCorte.test.ts`.
 - **Verificação:** todas as etapas do `npm run check` passaram (480 testes). Dois testes novos: um compara todos os países com o D3, em quatro mapas; o outro confere todas as fronteiras. Não testado num celular de verdade. Fora do site.
 - **Commit:** "Mapa do mundo e dos continentes abrem mais rápido".
+
+### Rodada 402 — A bandeira não cobre mais o texto na ficha do país
+
+- **O que mudou, no Modo estudo:**
+  - Ao tocar num país, a bandeira ficava por cima do nome, da capital e do começo do texto quando a ficha era comprida. Acontecia em 85 das 198 fichas em 360 × 640, 26 em 360 × 740 e 2 em 412 × 915. Agora, em nenhuma.
+  - Bandeiras com contorno, na ficha e nos cartões. Sem ele, a faixa branca da Rússia e da Polônia sumia no fundo branco.
+- **Também conferido:** o robô `passeio.mjs` apertou 111 botões, e o toque mais lento levou 0,21 s (celular simulado, 6 vezes mais lento).
+- **Arquivos:** `src/estudo/Estudo.css`; robô novo `ferramentas/fichas.mjs`.
+- **Verificação:** todas as etapas do `npm run check` passaram (480 testes). As 198 fichas abertas em 360 × 640 e, com a bandeira ampliada, em 360 × 740; antes do contorno, também em 320 × 568, 412 × 915 e 768 × 1024. Fotos. Não testado num celular de verdade. Fora do site.
+- **Commit:** "Ficha do país: bandeira não cobre mais o texto".
