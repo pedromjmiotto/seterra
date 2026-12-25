@@ -6,3 +6,4 @@
 - O mapa da próxima pergunta é preparado antes; a pergunta aparece antes do mapa.
 - Alternativas não podem ter duas respostas certas: países com dado duvidoso ficam fora da pergunta.
 - Nota de país em disputa: `src/components/NotasDisputa.tsx` e `src/data/disputas.json`.
+- Quizzes de membros e fronteiras (`.membros-mapa`): no celular em pé, os botões de zoom ficam embaixo do mapa, nunca por cima.

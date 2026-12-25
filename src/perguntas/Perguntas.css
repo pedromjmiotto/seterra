@@ -108,8 +108,9 @@
   justify-content: center;
 }
 
-/* Com mouse e teclado, cada opção mostra o número da tecla que a escolhe (useNumeros). */
-@media (hover: hover) and (pointer: fine) {
+/* Com mouse e teclado, cada opção mostra o número da tecla que a escolhe (useNumeros).
+   Em janela estreita não: o espaço do número partia "Mediterrâneo" no meio. */
+@media (hover: hover) and (pointer: fine) and (min-width: 480px) {
   .perg-opcoes {
     counter-reset: opcao;
   }
@@ -215,9 +216,18 @@ section:has(> .perg > .membros-mapa) {
   height: 100%;
 }
 
-/* Celular em pé: botões de zoom deitados embaixo, sobre a Antártida, a África ou o vazio. */
+/* Celular em pé: botões de zoom embaixo, fora do mapa: por cima dele, cobriam Malta e Chipre. */
 @media (max-width: 600px) and (orientation: portrait) {
+  .membros-mapa {
+    flex-basis: 50vh;
+  }
+  .membros-mapa .geomap {
+    bottom: 48px;
+  }
   .membros-mapa .geomap-zoom {
+    top: calc(100% + 8px);
+    right: 0;
+    bottom: auto;
     flex-direction: row;
   }
 }
