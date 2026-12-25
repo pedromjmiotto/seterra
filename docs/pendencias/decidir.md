@@ -17,3 +17,5 @@
 15. Corrigir o "80o" do commit `5a40f81`? Exige force push no `main`. Por enquanto, não.
 16. Atualizar a página de downloads do GitHub (0.92.0)?
 17. Apagar exes antigos de `release/` (3,6 GB, dentro do OneDrive)?
+
+- **Antes de divulgar o jogo (2026-12-25):** o endereço do site e o nome interno do Android (`com.seterra.app`) ainda usam o nome antigo do projeto. Trocar o endereço apaga o progresso guardado no aparelho de quem já joga (dá para exportar e importar) e pede APK novo.
