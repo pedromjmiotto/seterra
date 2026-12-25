@@ -8,7 +8,8 @@ Meça antes e depois, com o processador 6 vezes mais lento. O computador esconde
 - **Nada de `clientWidth` ou `getBoundingClientRect` a cada quadro (rodada 440):** meça uma vez por gesto. Confira com `CPU=8 node ferramentas/quadros.mjs`: nenhum quadro perdido.
 - **Nada de criar listas em código que roda por país a cada quadro, ou por ponto de fronteira (rodada 441):** nem `const [a, b] = [x, y]`. O lixo se acumula, e a limpeza do navegador trava o mapa por até 0,1 s, segundos depois.
 - **Nada de medir fronteira na hora do toque (rodada 442):** `lugarDoNome` mede nas folgas e guarda.
-- **Já tentado (rodada 442):** aliviar as formas invisíveis do mundo (`Layerize`, até 10 ms). Só `display: none` resolve, e o leitor de tela perderia as regiões.
+- **Formas invisíveis numa camada que se move custam até 10 ms por quadro (rodada 444):** sem mouse, somem com `display: none` durante o gesto e voltam em `acertarFormas`. `visibility` não serve: refaz o estilo de cada uma no primeiro quadro.
+- **`touch-action` do mapa só muda com o dedo fora da tela (rodada 444):** trocar refaz o estilo de todas as formas.
 - **Quadro perdido com o mapa parado não conta (rodada 443):** no limite do zoom nada muda, e o navegador pula o quadro.
 - **Memória fixa também trava (rodada 443):** quanto mais o jogo guarda, mais longa é a limpeza. O "Mais quizzes" só vem no Modo treino ou na Busca; da fonte de países, só `paisesFonte.json`.
 - **`d` das regiões é calculado só quando lido:** espalhar (`{...r}`) ou filtrar por ele calcula todos os contornos detalhados de uma vez.

@@ -76,6 +76,7 @@ export const GeoMap = memo(function GeoMap(props: ComponentProps<typeof GeoMapBa
 const SEM_PONTOS: Ponto[] = []
 const SEM_ITENS: Item[] = []
 const COPIAS = [-1, 0, 1, 2]
+const semMouse = () => matchMedia('(hover: none)').matches
 // Um elemento de cada, sem desenho: o WebGL lê deles as cores do CSS.
 const AMOSTRAS = ['relevo', 'contexto', 'contorno', 'quadro', 'ilhota-borda', 'rio']
 const retangulo = ([x, y, w, h]: readonly [number, number, number, number]) => `M${x},${y}L${x + w},${y}L${x + w},${y + h}L${x},${y + h}Z`
@@ -598,6 +599,8 @@ const travarVertical = useRef(false)
         canto = { ox: (no.clientWidth || caixa.width) / 2 - (vb.width * ctmParado.a) / 2, oy: (no.clientHeight || caixa.height) / 2 - (vb.height * ctmParado.a) / 2 }
         // Camada própria na placa de vídeo só durante o gesto: fixa, gastaria memória.
         no.style.willChange = 'transform'
+        // Mesmo invisíveis, as formas custavam até 10 ms por quadro no mundo. Voltam com a tela parada, para o leitor de tela (acertarFormas).
+        if (glRef.current && semMouse()) for (const el of copiasRef.current) if (el) el.style.display = 'none'
         no.style.transformOrigin = '0 0'
       }
       const { ox, oy } = canto
@@ -628,7 +631,8 @@ const travarVertical = useRef(false)
       }
       const desenhadoAntes = desenhado?.k ?? 0
       desenhado = { k: t.k, x: t.x, y: t.y }
-      if (naPagina) no.style.touchAction = rolaPagina() ? 'pan-y' : ''
+      // O navegador só lê isso no próximo toque, e trocar refaz o estilo de todas as formas: espera o dedo sair.
+      if (naPagina && !emGesto) no.style.touchAction = rolaPagina() ? 'pan-y' : ''
       const k = t.k
       // Histerese: entra no contorno leve abaixo de 3x e volta ao detalhado acima de 3,5x, sem piscar na fronteira.
       // Com os dedos afastando, o leve entra já em 7x: os vizinhos detalhados pesavam na placa de vídeo. Ao soltar, vale a regra de sempre.
@@ -1354,7 +1358,8 @@ const travarVertical = useRef(false)
         {/* Abaixo do polo Sul não há mar: o que sobra na tela é fundo. */}
         {(enquadramento === 'mundo' || enquadramento === 'continente') && !quadros.length && <rect x={-vbW * 20} y={projecao([0, -90])![1]} width={vbW * 41} height={vbH * 20} className="fora-do-mapa" />}
           {/* Mapa-múndi e continentes: cópias lado a lado para o que cruza a linha de data aparecer inteiro. */}
-          {(periodo > 0 ? COPIAS : [0]).map((j, i) => (
+          {/* Com o WebGL e sem mouse, o toque usa a malha: fica só a cópia do leitor de tela e do teclado. As outras três pesavam na memória e a cada quadro. */}
+          {(periodo > 0 ? COPIAS : [0]).map((j, i) => (j === 0 || !comGl || !semMouse()) && (
             <g key={j} ref={(el) => { copiasRef.current[i] = el }} className="copia" transform={`translate(${j * periodo} 0)`}>
               {/* Por baixo das regiões, que ficam transparentes. */}
               {relevo && !comGl && <image {...relevo} preserveAspectRatio="none" clipPath={`url(#${recorte})`} className="relevo" />}

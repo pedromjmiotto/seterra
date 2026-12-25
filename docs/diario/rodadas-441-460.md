@@ -43,3 +43,16 @@
 - **Arquivos:** `src/App.tsx`, `src/components/mapaGeometria.ts`, `src/extras/Extras.tsx`, `src/data/paisesFonte.json`, `scripts/dados/build-paises-fonte.mjs`, testes, `DATA_SOURCES.md`, docs.
 - **Verificação:** todas as etapas do `npm run check`; dois testes novos (arquivo enxuto igual à fonte, centro igual ao do D3); mesmas respostas da 441 na Europa, África, Ásia e Indonésia; sete jogos de "Mais quizzes" abertos e respondidos. Não testado num celular de verdade.
 - **Commit:** "Menos memória parada".
+
+### Rodada 444 — O mundo leve a cada quadro
+
+- **O que mudou:**
+  - No celular, as formas invisíveis do mapa somem enquanto o dedo mexe e voltam meio segundo depois, para o leitor de tela e o teclado. Elas custavam até 10 ms por quadro no mundo. É a saída que faltou na 442.
+  - Sem mouse e com a placa de vídeo, fica só uma das quatro cópias do mundo: 792 formas viram 198. O toque usa a malha, que tem todas as cópias.
+  - Nos mapas dentro de uma página (OPEP, estudo), o primeiro movimento trocava a regra de toque e refazia o estilo de 305 formas. Agora espera o dedo sair.
+- **Medição (8x mais lento):** organizar as camadas no mundo, em 8 gestos, 548 → 55 ms no total, e o maior 10 → 2 ms. Quadros mostrados no mundo: cerca de 540 → 631 a 637. Perdidos: OPEP 2 → 0; mundo 0, 1 e 1, só pela limpeza de memória (68 a 135 ms, uma vez).
+- **Sem mudança:** abrir o mundo (maior quadro de 60 a 96 ms, 4x mais lento, antes e depois).
+- **Deixado como está:** a pinça na figura parada das perguntas amplia a página inteira. É a ampliação do navegador, útil para quem enxerga pouco.
+- **Arquivos:** `src/components/GeoMap.tsx`, docs.
+- **Verificação:** todas as etapas do `npm run check`; mesmas respostas da 443 no mundo, na Oceania, na Europa e na Alemanha com zoom; 125 nomes revelados iguais no mundo e no Caribe; rolagem da página no estudo conferida com e sem zoom. Não testado num celular de verdade, nem com leitor de tela ligado.
+- **Commit:** "Mundo leve a cada quadro".
