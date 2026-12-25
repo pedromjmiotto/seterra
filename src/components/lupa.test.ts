@@ -12,6 +12,8 @@ it('traço grosso só em país de ilhas minúsculas', () => {
   expect(ilhasMinusculas([ilha(1), ilha(2), ilha(12)], 1)).toBe(true)
   // Grécia: muitas ilhotas, mas também o continente.
   expect(ilhasMinusculas([ilha(1), ilha(1), ilha(60)], 1)).toBe(false)
+  // Filipinas no mapa-múndi: Luzon tem 18, e o traço grosso juntava as ilhas numa mancha.
+  expect(ilhasMinusculas([ilha(4), ilha(7), ilha(18)], 1)).toBe(false)
   expect(ilhasMinusculas([ilha(15)], 1)).toBe(false)
   expect(ilhasMinusculas([], 1)).toBe(false)
 })

@@ -1,5 +1,6 @@
 # Fundo do mapa realista: Natural Earth I com relevo (NE1_50M_SR_W.tif, dominio publico) reduzido,
 # com as areas urbanas (ne_50m_urban_areas) pintadas em cinza. Imagem equiretangular.
+# Depois dele, rode: node scripts/dados/estender-terra-relevo.mjs
 # Uso: powershell -File scripts/dados/build-relevo.ps1 <caminho do NE1_50M_SR_W.tif>
 param([Parameter(Mandatory)][string]$Tif)
 $ErrorActionPreference = 'Stop'

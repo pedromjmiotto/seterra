@@ -116,3 +116,13 @@
 - **Arquivos:** `src/components/GeoMap.tsx`, `src/components/relevo.ts`, robô novo `ferramentas/gestos.mjs`.
 - **Verificação:** todas as etapas do `npm run check` passaram (472 testes). Fotos do relevo no mundo, na Ásia e na Noruega em 360 × 740. Não testado num celular de verdade.
 - **Commit:** "Mapa realista: relevo entra mais cedo e sem travar".
+
+### Rodada 394 — Ilhas nítidas no mapa-múndi e verdes no "Mapa realista"
+
+- **Filipinas:** no mapa-múndi, elas eram tratadas como país de ilhas minúsculas, e o traço grosso juntava tudo numa mancha verde. Agora as ilhas aparecem separadas. Entre os países do mundo e 13 mapas de estados com ilhas conferidos, só elas e uma província de Vanuatu mudaram.
+- **"Mapa realista":** ilhas pequenas (Vanuatu, Fiji, ilhas gregas) e o litoral saíam azuis, da cor do mar, e quase sumiam. A imagem da Terra tem pontos de 10 km, misturados com água. Agora a cor da terra se estende por baixo do mar, que o app já recorta pelo contorno.
+- **Efeito extra:** a imagem caiu de 1.150 para 639 KB.
+- **Limite:** em ilha menor que 10 km, a cor vem da terra vizinha, não do próprio lugar. Está anotado em `DATA_SOURCES.md`.
+- **Arquivos:** `src/components/mapaGeometria.ts` (`ilhasMinusculas`) e o teste; `src/assets/relevo.jpg`; script novo `scripts/dados/estender-terra-relevo.mjs`.
+- **Verificação:** todas as etapas do `npm run check` passaram (472 testes). Fotos em 360 × 740 do mundo, Filipinas, Vanuatu, Fiji, Grécia, Japão e Noruega. Não testado num celular de verdade.
+- **Commit:** "Ilhas nítidas no mapa-múndi e no Mapa realista".

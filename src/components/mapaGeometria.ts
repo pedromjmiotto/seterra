@@ -492,7 +492,7 @@ export function fazFronteira(a: Item, b: Item): boolean {
 // País de ilhas minúsculas (Kiribati, Maldivas): a ilha típica não chega a TAMANHO_ILHOTA e a maior passa pouco disso. Ganha traço grosso, senão some no mar.
 export function ilhasMinusculas(partes: Caixa[], escala: number): boolean {
   const lados = partes.map(([[x0, y0], [x1, y1]]) => Math.max(x1 - x0, y1 - y0)).sort((a, b) => a - b)
-  return lados.length > 0 && lados[lados.length >> 1] < TAMANHO_ILHOTA * escala && lados[lados.length - 1] < 2.5 * TAMANHO_ILHOTA * escala
+  return lados.length > 0 && lados[lados.length >> 1] < TAMANHO_ILHOTA * escala && lados[lados.length - 1] < 2 * TAMANHO_ILHOTA * escala
 }
 
 // Zoom que põe a caixa (no desenho) inteira e no meio da faixa livre da tela (alto e baixo, em pixels), sem passar do zoom mínimo.

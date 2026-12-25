@@ -201,7 +201,7 @@ Pendências de dados do mundo (ver `docs/planos/REVISAO_MUNDO.md`):
 - Moedas e idiomas: `countries.json` (mledoze/countries, ODbL), nomes do CLDR gravados em arquivo (ver "Nomes dos idiomas e das moedas"). O quiz de moedas só usa países com uma moeda na fonte; as 184 foram conferidas com a Wikidata (P38, CC0) em 2026-12-22.
 - Geração: `scripts/dados/build-extras.mjs` (pontos turísticos e bandeiras) e, desde 2026-12-22, `scripts/dados/build-lugares.mjs` (montanhas, desertos e mares).
 - Rios (0.34.0): Natural Earth `ne_10m_rivers_lake_centerlines` (domínio público, 2026-12-13); nomes pt/en/es da Wikidata (CC0), casados pelo artigo em inglês com conferência de tipo e posição. Geração: `scripts/dados/build-rios.mjs` → `src/data/rios.json`.
-- Mapa realista (0.35.0): Natural Earth I com relevo (`NE1_50M_SR_W`, naciscdn.org, domínio público) e `ne_50m_urban_areas`, baixados em 2026-12-13. O TIFF de 175 MB não fica no projeto; `scripts/dados/build-relevo.ps1` gera `src/assets/relevo.jpg`.
+- Mapa realista (0.35.0): Natural Earth I com relevo (`NE1_50M_SR_W`, naciscdn.org, domínio público) e `ne_50m_urban_areas`, baixados em 2026-12-13. O TIFF de 175 MB não fica no projeto; `scripts/dados/build-relevo.ps1` gera `src/assets/relevo.jpg`. Desde 2026-12-25, `scripts/dados/estender-terra-relevo.mjs` tira o azul do mar dessa imagem e estende a cor da terra mais próxima (acabamento visual: em ilha menor que 10 km, a cor é a da terra vizinha, não a medida no lugar). Nenhum contorno muda.
 - Bandeira do Mississippi (0.35.0): Wikimedia Commons, "Copyrighted free use" (livre para qualquer uso).
 
 ## Cidades da Wikidata (0.36.0)
