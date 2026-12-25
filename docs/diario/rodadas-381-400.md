@@ -157,3 +157,10 @@
 - **Arquivos:** `src/components/mapaGeometria.ts` (`semCorte`, `caixaDaParte`), `src/components/GeoMap.tsx` (`adiantarPaises`), `src/App.tsx`, teste novo `src/components/semCorte.test.ts`.
 - **Verificação:** todas as etapas do `npm run check` passaram (474 testes). Não testado num celular de verdade.
 - **Commit:** "Mapas abrem mais rápido: sem procurar o corte à toa".
+
+### Versão 0.109.11 — publicada no site
+
+- **O que mudou:** leva ao público as rodadas 377 a 397. O usuário autorizou na conversa em 2026-12-25.
+- **Arquivos:** os que guardam o número da versão e `docs/`.
+- **Verificação:** todas as etapas do `npm run check` passaram (474 testes). Não testado num celular de verdade.
+- **Commit:** "Versão 0.109.11".
