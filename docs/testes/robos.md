@@ -12,6 +12,7 @@ Ficam em `ferramentas/`. Cada um serve a pasta `dist`, abre um Edge invisível i
 | `toques.mjs` | "ms até responder / maior travada", 6 vezes mais lento |
 | `pressa.mjs` | abre o app já lento e joga sem esperar; mostra cada passo e as travadas |
 | `fichas.mjs` | abre a ficha de todos os países do Modo estudo e lista as que têm uma parte por cima da outra |
+| `sobras.mjs` | passeia pelo app e lista texto por cima de texto, cortado ou fora da tela; `CFG` troca idioma e letra |
 | `passeio.mjs` | aperta os botões sozinho e lista os toques lentos; serve para achar o que ninguém mediu |
 | `perfil.mjs` | igual, com as funções que mais gastam |
 | `digitacao.mjs` | letra, resposta e teclado |

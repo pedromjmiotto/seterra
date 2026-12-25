@@ -21,3 +21,12 @@
 - **Arquivos:** `src/estudo/Estudo.css`; robô novo `ferramentas/fichas.mjs`.
 - **Verificação:** todas as etapas do `npm run check` passaram (480 testes). As 198 fichas abertas em 360 × 640 e, com a bandeira ampliada, em 360 × 740; antes do contorno, também em 320 × 568, 412 × 915 e 768 × 1024. Fotos. Não testado num celular de verdade. Fora do site.
 - **Commit:** "Ficha do país: bandeira não cobre mais o texto".
+
+### Rodada 403 — Modo estudo cabe na tela com a letra para dislexia
+
+- **O que mudou:** com "Letra para dislexia" ligada, um nome comprido alargava a página do Modo estudo (420 px numa tela de 360). A ficha do país saía pela direita, com o texto e o botão de fechar cortados. Agora os cartões ficam um por linha nessa letra, e tudo cabe.
+- **Robô novo:** `sobras.mjs` passeia sozinho e aponta texto por cima de texto, cortado ou fora da tela. Conferido com um defeito plantado, que ele achou. Passeios em português, alemão, húngaro, filipino e sueco, com letra grande, e em tablet e computador, não mostraram outro defeito.
+- **Alarmes falsos corrigidos no robô:** linhas próximas na Ajuda e a bandeira ampliada atrás do botão de fechar.
+- **Arquivos:** `src/estudo/Estudo.css`, `ferramentas/sobras.mjs`.
+- **Verificação:** todas as etapas do `npm run check` passaram (480 testes). Os 22 grupos do Modo estudo cabem na tela, em português, alemão e húngaro; as 198 fichas, com a letra para dislexia grande. Não testado num celular de verdade. Fora do site.
+- **Commit:** "Modo estudo cabe na tela com a letra para dislexia".

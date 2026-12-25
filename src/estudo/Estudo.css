@@ -59,8 +59,17 @@
   padding: 0;
   margin: var(--espaco-3) 0 0;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  /* minmax(0): um nome comprido em letra grande alargava a página, e a ficha saía da tela. */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--espaco-2);
+  overflow-wrap: anywhere;
+}
+
+/* Letra larga: um país por linha. "Turcomenistão" não cabe em meia tela. */
+@media (max-width: 420px) {
+  html[data-fonte='dislexia'] .estudo-grade {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .estudo-cartao-pais {
