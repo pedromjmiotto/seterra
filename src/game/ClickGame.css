@@ -97,3 +97,19 @@
     padding: 0 var(--espaco-2);
   }
 }
+
+/* Fonte para dislexia em tela pequena: letra larga empurrava "Jogar de novo" e "Compartilhar" para fora do cartão. */
+@media (max-width: 420px), (max-height: 420px) {
+  [data-fonte='dislexia'] .clicar-resumo h2 {
+    font-size: 18px;
+  }
+
+  [data-fonte='dislexia'] .clicar-resumo p:not(.clicar-pontos) {
+    font-size: 14px;
+  }
+
+  [data-fonte='dislexia'] .clicar-resumo > button {
+    padding: 0 6px;
+    font-size: 13px;
+  }
+}

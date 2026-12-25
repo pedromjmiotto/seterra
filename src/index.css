@@ -824,9 +824,10 @@ input.chave:checked {
   cursor: pointer;
 }
 
+/* O rótulo nunca parte uma palavra ("Dificulda-de"): quem quebra em duas linhas é o valor ao lado. */
 .ajuste-rotulo {
   flex: 1;
-  min-width: 0;
+  min-width: min-content;
 }
 
 .ajuste-valor {
@@ -834,7 +835,7 @@ input.chave:checked {
   align-items: center;
   gap: var(--espaco-1);
   color: var(--cor-texto-suave);
-  white-space: nowrap;
+  text-align: right;
 }
 
 .ajuste-arquivo {

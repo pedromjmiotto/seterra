@@ -3324,3 +3324,14 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/game/JogoTela.css`.
 - **Verificação:** placar no pior caso (198/198, 28 erros, 12:34) medido em 19 idiomas, 4 combinações de letra e 3 larguras de tela. Em 360 e 390 não sobrou defeito. Em 320, o indonésio com letra grande ainda passa 1 px da borda. Todas as etapas do `npm run check` passaram (462 testes). Nada foi testado num celular de verdade.
 - **Commit:** "Placar inteiro com a fonte para dislexia".
+
+### Rodada 367 — Resultado, ajustes e régua com a fonte para dislexia
+
+- **O que mudou:**
+  - Cartão de resultado: em tela pequena, com a fonte para dislexia, "Jogar de novo" e "Compartilhar" aparecem inteiros. Os textos e botões do cartão ficam menores do que antes.
+  - Ajustes: "Dificuldade" não quebra mais no meio da palavra. Se faltar espaço, quem ocupa duas linhas é o valor ao lado ("Com fronteiras").
+  - Régua do mapa: "2000 km" cabe na barra com a fonte para dislexia.
+- **Por quê:** com letra grande e fonte para dislexia, um ou os dois botões do resultado ficavam cortados em 3 das 4 telas medidas, e os ajustes partiam palavras em 7 dos 19 idiomas.
+- **Arquivos:** `src/game/ClickGame.css`, `src/index.css`, `src/components/GeoMap.css`.
+- **Verificação:** América do Sul jogada até o fim, sem erros, com o cartão medido em 320 x 568, 360 x 640, 412 x 915 e 740 x 360. Ajustes medidos em 19 idiomas, em 360 de largura. O cartão só foi visto em português e sem erros na partida. Todas as etapas do `npm run check` passaram (462 testes). Nada foi testado num celular de verdade.
+- **Commit:** "Resultado e ajustes cabem com a fonte para dislexia".

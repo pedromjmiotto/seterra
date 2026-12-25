@@ -435,6 +435,13 @@ html[data-tema='claro'] .regiao:not(.ponto, [class*='estado-']) {
 }
 
 
+/* Letra larga: apertada, "2000 km" cabe na barra. */
+html[data-fonte='dislexia'] .escala-mapa {
+  font-size: 10px;
+  letter-spacing: -0.5px;
+  word-spacing: -3px;
+}
+
 /* Fora do jogo a escala fica embaixo do mapa, ao lado dos botões: em cima dele, cobria Portugal e o sul da Espanha. */
 .geomap:not(.tela-cheia) .escala-mapa {
   bottom: 22px;
