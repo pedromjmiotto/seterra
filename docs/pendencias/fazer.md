@@ -1,7 +1,6 @@
 # Ainda por fazer
 
 **Pequeno, pode entrar num ciclo**
-- Modo estudo, Melanésia: Papua-Nova Guiné encostada na borda e nomes das ilhas cortados.
 - Pausa de cerca de 0,5 s quando o mapa do domínio entra, no celular lento.
 - Tablet em pé, Digitar: ponta de Hokkaido e uma ilhota das Filipinas sob os botões.
 - Seicheles: distritos da ilha principal pequenos. Contorno dos rios: conferir se algum está incompleto.

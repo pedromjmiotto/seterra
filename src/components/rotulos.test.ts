@@ -29,6 +29,31 @@ it('nome revelado mais largo que o mapa diminui até caber; o que já cabe fica 
   expect(nome.style.fontSize).toBe('')
 })
 
+it('nome de ilha na borda entra inteiro no mapa; com o meio fora da tela, some', () => {
+  document.body.innerHTML = '<svg><g><text class="rotulo-ilha"></text></g></svg>'
+  const svg = document.querySelector('svg')!
+  const nome = svg.querySelector('text')!
+  let x = -20
+  svg.getBoundingClientRect = () => new DOMRect(0, 0, 300, 300)
+  nome.getBoundingClientRect = () => new DOMRect(x, 100, 60, 12)
+  arrumarRotulos(svg)
+  expect(nome.style.translate).toBe('20px')
+  expect(nome.style.visibility).toBe('')
+  x = -40
+  arrumarRotulos(svg)
+  expect(nome.style.visibility).toBe('hidden')
+})
+
+it('nomes de ilhas vizinhas não ficam um por cima do outro', () => {
+  document.body.innerHTML = '<svg><g><text class="rotulo-ilha"></text><text class="rotulo-ilha"></text></g></svg>'
+  const svg = document.querySelector('svg')!
+  svg.getBoundingClientRect = () => new DOMRect(0, 0, 300, 300)
+  const nomes = [...svg.querySelectorAll('text')]
+  nomes.forEach((n, i) => (n.getBoundingClientRect = () => new DOMRect(100 + 20 * i, 100, 40, 12)))
+  arrumarRotulos(svg)
+  expect(nomes.map((n) => n.style.visibility)).toEqual(['', 'hidden'])
+})
+
 it('o nome vai para a cópia do mundo no meio da tela, e o mapa anda só o que falta', () => {
   expect(copiaMaisPerto(100, 1150, 1000)).toBe(1000)
   expect(copiaMaisPerto(100, 150, 1000)).toBe(0)

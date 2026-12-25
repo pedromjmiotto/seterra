@@ -76,6 +76,22 @@ export function arrumarRotulos(svg: SVGSVGElement) {
     ocupadas.push({ x: c.left + dx, y: c.top + dy, w: c.width, h: c.height })
   }
 
+  // Nome de ilha: com o meio na tela, entra inteiro; com o meio fora dela, some em vez de aparecer cortado.
+  for (const nome of svg.querySelectorAll<SVGTextElement>('.rotulo-ilha')) {
+    nome.style.translate = ''
+    const c = nome.getBoundingClientRect()
+    const dentro = naTela(c.left + c.width / 2, c.top + c.height / 2)
+    nome.style.visibility = dentro ? '' : 'hidden'
+    if (!dentro) continue
+    const dx = Math.max(0, mapa.x - c.left) - Math.max(0, c.right - mapa.x - mapa.w)
+    const dy = Math.max(0, mapa.y - c.top) - Math.max(0, c.bottom - mapa.y - mapa.h)
+    const caixa = { x: c.left + dx, y: c.top + dy, w: c.width, h: c.height }
+    // "Buru" e "Ceram" saíam um por cima do outro: fica o primeiro, e o outro volta ao aproximar.
+    if (ocupadas.some((o) => cruza(o, caixa))) nome.style.visibility = 'hidden'
+    else ocupadas.push(caixa)
+    if (dx || dy) nome.style.translate = `${dx * px}px ${dy * px}px`
+  }
+
   const pontos = new Map([...svg.querySelectorAll<SVGCircleElement>('circle.ponto')].map((c) => [c.dataset.id, c]))
   // O nome que a pessoa tocou é posicionado primeiro e nunca some.
   const textos = [...svg.querySelectorAll<SVGTextElement>('.rotulo-cidade')].sort((a, b) => Number('tocado' in b.dataset) - Number('tocado' in a.dataset))

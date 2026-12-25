@@ -5,5 +5,5 @@
 - Revisão espaçada: `src/game/leitner.ts` (intervalos em `INTERVALOS_DIAS`). Cor do país: o pior entre país e capital.
 - O mapa é quadrado de propósito: alto demais, prendia o dedo e escondia a ficha.
 - `faixaDaRegiao` escolhe as latitudes pela maior parte de cada país.
-- Conferido em 2026-12-25 em 360x740: os 22 mapas abrem com os países inteiros, menos a Rússia. Em Melanésia, os nomes das ilhas saem cortados na borda.
+- Conferido em 2026-12-25 em 360x740: os 22 mapas abrem com os países inteiros, menos a Rússia. Nome de ilha na borda entra inteiro; com o meio fora da tela, ou em cima de outro, some (`arrumarRotulos`).
 - Velocidade: a tela responde em cerca de 0,1 s no celular simulado lento. Já foi tentado, sem ganho: adiar mais o mapa e montar só os cartões visíveis.

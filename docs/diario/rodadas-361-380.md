@@ -169,3 +169,13 @@
 - **Arquivos:** `docs/`, `ferramentas/`, `CLAUDE.md`, `PROGRESS.md`, `.gitignore`, `scripts/release/`.
 - **Verificação:** diário e progresso juntados são iguais aos originais, letra por letra. Arquivos, funções e links citados foram conferidos por programa. Os nove robôs de tela rodaram; o que abre o exe não foi rodado de novo. `npm run versao` foi testado numa cópia. Todas as etapas do `npm run check` passaram.
 - **Commit:** "Memória do projeto em arquivos pequenos".
+
+### Rodada 377 — Fiji abre inteiro e maior; nomes de ilhas sem corte
+
+- **O que mudou em Fiji:** no quiz de estados, Rotuma ganhou um quadro próprio, como as ilhas distantes de outros países, e o resto do país abre maior.
+- **Por quê:** no celular, Rotuma, uma das cinco divisões, abria inteira atrás do botão de voltar. A primeira tentativa, descer o mapa, só a levou para trás da régua, e foi desfeita.
+- **O que mudou no Modo estudo:** na Oceania, nome de ilha na borda do mapa aparece inteiro, ou some quando a ilha está fora da tela. Nomes vizinhos não se cobrem mais ("Buru" e "Ceram", na Austrália); o escondido volta ao aproximar.
+- **Conferência de todos os países:** um robô novo (`varredura.mjs`) abriu o quiz de estados de todos os países, em 360 × 740, nos modos Clicar e Digitar. No site antigo ele acusa Fiji; agora, a única divisão com mais de 25% coberta é Maputo (Moçambique), com 29% sob o mini-mapa. Fora da tela sobram Bornholm (Dinamarca) e parte de uma divisão do Bahrein.
+- **Arquivos:** `src/components/mapaGeometria.ts`, `src/components/rotulos.ts`, os testes dos dois, `src/components/enquadrarPais.test.ts`, `ferramentas/varredura.mjs` e `docs/`.
+- **Verificação:** todas as etapas do `npm run check` passaram. Fotos de Fiji em celular, tablet e computador. Nada foi testado num celular de verdade.
+- **Commit:** "Fiji abre inteiro e nomes de ilhas sem corte".

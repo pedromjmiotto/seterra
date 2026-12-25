@@ -6,6 +6,7 @@ Ficam em `ferramentas/`. Cada um serve a pasta `dist`, abre um Edge invisível i
 |---|---|
 | `enquadramento.mjs` | foto e lista de países escondidos |
 | `cobertura.mjs` | regiões com mais de 25% cobertas por botão, pergunta ou caixa |
+| `varredura.mjs` | quiz de estados de todos os países de um continente: o que abre coberto ou fora da tela |
 | `mar-falso.mjs` | fotos ao abrir e arrastando para cima e para baixo |
 | `teclado.mjs` | Digitar com o teclado aberto |
 | `toques.mjs` | "ms até responder / maior travada", 6 vezes mais lento |
@@ -20,6 +21,8 @@ Ficam em `ferramentas/`. Cada um serve a pasta `dist`, abre um Edge invisível i
 # mapas: lista de [nome, caminho de botões] e telas [largura, altura, celular?]
 node ferramentas/enquadramento.mjs '[["europa",["Começar","Europa","Europa · continente inteiro","Clicar","Jogar"]]]' '[[360,740,1],[768,1024,1]]'
 node ferramentas/teclado.mjs '[["suecia",["Modo treino","Mapas","Estados","Domínio Europa","Suécia","Digitar"]]]' '[[360,440,1]]'
+# varredura: continente, modo, tela, parte (1/2 e 2/2 ao mesmo tempo; Europa, Ásia e África em duas partes)
+LIMITE=72 node ferramentas/varredura.mjs Ásia Clicar '[360,740,1]' 1/2
 # toques e perfil: lista de caminhos
 node ferramentas/toques.mjs '[["Começar","Mundo inteiro"]]'
 # digitação: [nome, caminho, palavras certas]

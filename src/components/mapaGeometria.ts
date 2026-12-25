@@ -35,6 +35,9 @@ const FIPS_ALASCA = '02'
 export const FIPS_HAVAI = '15'
 // Canto do Pacífico onde fica o quadro do Havaí (longitude, latitude do mapa principal).
 const LUGAR_DO_QUADRO: [number, number] = [-128, 26]
+// Fiji, Divisão do Oeste: um recife desabitado, 450 km a sudoeste, encolheria o mapa.
+const SEM_ILHOTA_LONGE = new Set(['FJI-2620'])
+
 const FOLGA_DO_QUADRO = 14
 
 // Só a maior parte: a cauda de ilhas Aleutas não encolhe o mapa inteiro.
@@ -249,6 +252,8 @@ const LUGAR_DAS_ILHAS: Record<string, [number, number]> = {
   'SYC-5197': [55.35, -4.98],
   'GNQ-1467': [8.45, 1.2],
   'FSM-4943': [147.4, 8.2],
+  // Fiji: Rotuma, 450 km ao norte. Sem o quadro, abria atrás do botão de voltar ou da régua.
+  'FJI-2658': [177.65, -16.1],
   // Taiwan: Kinmen, encostada na China.
   'TWN-3415': [119.35, 24.4],
   // Nova Zelândia: Kermadec, Chatham, Antípodas, Campbell e Auckland.
@@ -271,12 +276,12 @@ const LUGAR_DAS_ILHAS: Record<string, [number, number]> = {
 // Açores e Madeira na metade da escala: no tamanho certo, os Açores são mais largos que Portugal e espremiam os distritos.
 // Barbuda também: é quase do tamanho de Antígua.
 // Hatobohei também: os dois recifes, longe um do outro, são mais largos que Palau.
-// Kermadec, Antípodas, Campbell, Sonsorol e Redonda ampliadas: no tamanho certo seriam só um ponto.
-const ESCALA_DAS_ILHAS: Record<string, number> = { 'PRT-735': 0.5, 'PRT-736': 0.5, 'PLW-5247': 0.5, 'PLW-5259': 3, 'ATG-5091': 0.5, 'ATG-5092': 3, 'NZL-5471': 3, 'NZL-5477': 3, 'NZL-5478': 2 }
+// Kermadec, Antípodas, Campbell, Sonsorol, Redonda e Rotuma ampliadas: no tamanho certo seriam só um ponto.
+const ESCALA_DAS_ILHAS: Record<string, number> = { 'PRT-735': 0.5, 'PRT-736': 0.5, 'PLW-5247': 0.5, 'PLW-5259': 3, 'ATG-5091': 0.5, 'ATG-5092': 3, 'NZL-5471': 3, 'NZL-5477': 3, 'NZL-5478': 2, 'FJI-2658': 2 }
 
 // País no lugar; cada arquipélago num quadro sobre o mar, na mesma escala (menos os de ESCALA_DAS_ILHAS).
 function enquadrarComQuadros(perto: Item[], longe: Item[], contorno: Item[]): Enquadrado {
-  const colecao: FeatureCollection = { type: 'FeatureCollection', features: [...perto, ...contorno] }
+  const colecao: FeatureCollection = { type: 'FeatureCollection', features: [...perto.map((f) => (SEM_ILHOTA_LONGE.has(f.id) ? partePrincipal(f) : f)), ...contorno] }
   const centro = geoCentroid({ type: 'MultiPoint', coordinates: perto.map((f) => geoCentroid(f)) })
   const projecao = projecaoDoPais(centro[1])
     .rotate([-centro[0], 0])
