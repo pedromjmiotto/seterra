@@ -789,3 +789,4 @@ As versões 0.5 a 0.14 não foram registradas aqui; o histórico delas está no 
 - Rodada 363: com letra grande e fonte para dislexia, os nomes não partem mais no meio nas respostas; abertura e resposta dos quizzes medidas (até 0,7 s e 50 ms).
 - Rodada 364: os mapinhas das perguntas (Nomear no mapa, ilhas, oceanos) não mostram mais mar fora do planeta, com teste permanente.
 - Rodada 365: mapas dos oceanos sem mar falso também em celular baixo; modo estudo conferido em 10 regiões.
+- Rodada 366: placar dos quizzes de clicar cabe na tela do celular com letra grande e fonte para dislexia.

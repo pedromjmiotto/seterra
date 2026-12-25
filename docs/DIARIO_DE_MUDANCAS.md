@@ -3315,3 +3315,12 @@ _As rodadas aparecem abaixo, da mais antiga para a mais nova._
 - **Arquivos:** `src/extras/Extras.tsx`, `src/perguntas/Perguntas.css`.
 - **Verificação:** fotos do Atlântico, do Pacífico e do Antártico em 360 x 600 e tamanho do quadro medido em mais 4 telas. O Índico só teve o tamanho medido. Todas as etapas do `npm run check` passaram (462 testes). Nada foi testado num celular de verdade.
 - **Commit:** "Oceanos sem mar falso em celular baixo".
+
+### Rodada 366 — Placar inteiro à vista com a fonte para dislexia
+
+- **O que mudou:** nos quizzes de clicar, no celular, o placar do topo (acertos, erros e tempo) não fica mais debaixo do botão de voltar nem encosta na borda direita. Com a fonte para dislexia, a letra do placar acompanha a largura da tela e fica menor do que antes.
+- **Por quê:** o placar não quebra linha. Com letra larga ele vazava pelos dois lados. No pior caso medido (letra grande e fonte para dislexia, tela de 360), isso acontecia em 16 dos 19 idiomas, inclusive português.
+- **Conferido sem mudar nada:** com letra grande e fonte para dislexia, Europa, África, Ásia, Oceania e América do Sul abrem com os países à vista. Só a Rússia passa da borda, como já era combinado.
+- **Arquivos:** `src/game/JogoTela.css`.
+- **Verificação:** placar no pior caso (198/198, 28 erros, 12:34) medido em 19 idiomas, 4 combinações de letra e 3 larguras de tela. Em 360 e 390 não sobrou defeito. Em 320, o indonésio com letra grande ainda passa 1 px da borda. Todas as etapas do `npm run check` passaram (462 testes). Nada foi testado num celular de verdade.
+- **Commit:** "Placar inteiro com a fonte para dislexia".
