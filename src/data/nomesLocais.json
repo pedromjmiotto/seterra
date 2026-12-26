@@ -35,6 +35,10 @@
   "nome": "Republik Österreich",
   "lingua": "de"
  },
+ "AU": {
+  "nome": "Australia",
+  "lingua": "en"
+ },
  "AZ": {
   "nome": "Azərbaycan",
   "lingua": "az"
@@ -55,13 +59,25 @@
   "nome": "Koninkrijk België",
   "lingua": "nl"
  },
+ "BF": {
+  "nome": "Burkina Faso",
+  "lingua": "fr"
+ },
  "BG": {
   "nome": "България",
   "lingua": "bg"
  },
+ "BH": {
+  "nome": "البحرين",
+  "lingua": "ar"
+ },
  "BI": {
   "nome": "Uburundi",
   "lingua": "rn"
+ },
+ "BJ": {
+  "nome": "Bénin",
+  "lingua": "fr"
  },
  "BN": {
   "nome": "Brunei Darussalam",
@@ -77,6 +93,10 @@
  },
  "BS": {
   "nome": "Commonwealth of the Bahamas",
+  "lingua": "en"
+ },
+ "BW": {
+  "nome": "Botswana",
   "lingua": "en"
  },
  "BY": {
@@ -119,6 +139,10 @@
   "nome": "République du Cameroun",
   "lingua": "fr"
  },
+ "CN": {
+  "nome": "中国",
+  "lingua": "zh"
+ },
  "CO": {
   "nome": "Colombia",
   "lingua": "es"
@@ -151,6 +175,10 @@
   "nome": "République de Djibouti",
   "lingua": "fr"
  },
+ "DK": {
+  "nome": "Danmark",
+  "lingua": "da"
+ },
  "DM": {
   "nome": "Commonwealth of Dominica",
   "lingua": "en"
@@ -175,8 +203,12 @@
   "nome": "مصر",
   "lingua": "ar"
  },
+ "EH": {
+  "nome": "الصحراء الغربية",
+  "lingua": "ar"
+ },
  "ER": {
-  "nome": "إرترة",
+  "nome": "إريتريا",
   "lingua": "ar"
  },
  "ES": {
@@ -218,6 +250,10 @@
  "GE": {
   "nome": "საქართველო",
   "lingua": "ka"
+ },
+ "GH": {
+  "nome": "Ghana",
+  "lingua": "en"
  },
  "GM": {
   "nome": "Republic of The Gambia",
@@ -296,8 +332,8 @@
   "lingua": "it"
  },
  "JM": {
-  "nome": "Jumieka",
-  "lingua": "jam"
+  "nome": "Jamaica",
+  "lingua": "en"
  },
  "JO": {
   "nome": "االْمَمْلَكَةُ الْأُرْدُنِيَةُ الْهَاشِمِيَة",
@@ -364,7 +400,7 @@
   "lingua": "de"
  },
  "LK": {
-  "nome": "ශ්රී ලංකා ප්රජාතාන්ත්රික සමාජවාදී ජනරජය",
+  "nome": "ශ්‍රී ලංකාව",
   "lingua": "si"
  },
  "LR": {
@@ -428,7 +464,7 @@
   "lingua": "my"
  },
  "MN": {
-  "nome": "ᠮᠣᠩᠭᠣᠯ ᠤᠯᠤᠰ",
+  "nome": "Монгол",
   "lingua": "mn"
  },
  "MR": {
@@ -470,6 +506,10 @@
  "NE": {
   "nome": "Nijar",
   "lingua": "ha"
+ },
+ "NG": {
+  "nome": "Nigeria",
+  "lingua": "en"
  },
  "NI": {
   "nome": "República de Nicaragua",
@@ -539,6 +579,10 @@
   "nome": "República del Paraguay",
   "lingua": "es"
  },
+ "QA": {
+  "nome": "قطر",
+  "lingua": "ar"
+ },
  "RO": {
   "nome": "România",
   "lingua": "ro"
@@ -592,7 +636,7 @@
   "lingua": "en"
  },
  "SM": {
-  "nome": "San Marco",
+  "nome": "San Marino",
   "lingua": "it"
  },
  "SN": {
@@ -631,6 +675,10 @@
   "nome": "جُمْهُورِيَّة تشاد",
   "lingua": "ar"
  },
+ "TG": {
+  "nome": "Togo",
+  "lingua": "fr"
+ },
  "TH": {
   "nome": "ราชอาณาจักรไทย",
   "lingua": "th"
@@ -663,9 +711,13 @@
   "nome": "Republic of Trinidad and Tobago",
   "lingua": "en"
  },
+ "TV": {
+  "nome": "Tuvalu",
+  "lingua": "en"
+ },
  "TW": {
-  "nome": "taiwan",
-  "lingua": "pwn"
+  "nome": "台灣",
+  "lingua": "zh-Hant"
  },
  "TZ": {
   "nome": "Jamhuri ya Muungano wa Tanzania",
@@ -681,6 +733,10 @@
  },
  "US": {
   "nome": "Estados Unidos de América",
+  "lingua": "es"
+ },
+ "UY": {
+  "nome": "Uruguay",
   "lingua": "es"
  },
  "UZ": {

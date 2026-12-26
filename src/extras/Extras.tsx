@@ -213,8 +213,6 @@ const POSICAO_CAPITAL = new Map(PAISES.flatMap((p) => (p.posicao ? [[p.alpha2, p
 // A pergunta não trata do território do país: a nota das Ilhas Kurilas não ajuda em "Osaka".
 const SEM_NOTAS = new Set<string>(['capitalNorte', 'distanciaCapitais', 'paisDaCidade', 'cidadeMaior', 'paisDoEstado', 'nomeLocal'])
 const nomeCidade = (c: { nomes: object }) => { const n = c.nomes as Partial<Record<typeof IDIOMA, string>>; return n[IDIOMA] ?? n.en! }
-// Patoá da Jamaica não é língua oficial; o mongol na escrita vertical sai deitado e ilegível; o de San Marino veio errado da fonte ("San Marco").
-const NOME_LOCAL_FORA = ['JM', 'MN', 'SM']
 const NOME_LOCAL = NOMES_LOCAIS as Record<string, { nome: string }>
 // Três países para errar: da mesma sub-região e, se faltar, do mesmo continente.
 const paisesPerto = ({ alpha2, subregiao, continente }: Pais) => {
@@ -608,7 +606,7 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>, so?: string
     })
   }
   if (tipo === 'nomeLocal') {
-    return primeiras(PAISES.filter((p) => NOME_LOCAL[p.alpha2] && !NOME_LOCAL_FORA.includes(p.alpha2)), (p) => {
+    return primeiras(PAISES.filter((p) => NOME_LOCAL[p.alpha2]), (p) => {
       const local = NOME_LOCAL[p.alpha2].nome
       return entregaPais(local, p.alpha2) ? null : { texto: Q.nomeLocal(local), opcoes: quatro(pais(p.alpha2), paisesPerto(p)), certo: p.alpha2 }
     })

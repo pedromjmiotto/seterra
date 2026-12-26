@@ -21,3 +21,5 @@
 **Parado**
 - 32 idiomas e escrita da direita para a esquerda.
 - Capitais de Madagascar, mais perguntas em Estreitos, bandeiras das províncias da China (item 205).
+
+- Nomes na língua local em khmer, laosiano, armênio, georgiano, cingalês e taana usam a fonte do aparelho, porque o jogo não traz fonte para essas escritas. Precisa baixar os pacotes Noto (pede um sim do usuário).

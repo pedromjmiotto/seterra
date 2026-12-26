@@ -215,7 +215,8 @@ Pendências de dados do mundo (ver `docs/planos/REVISAO_MUNDO.md`):
 - OpenDyslexic, Regular (`OpenDyslexic-Regular.woff2`, 103 KB), de github.com/antijingoist/opendyslexic (arquivo `compiled/`), baixado em 2026-12-13. Licença: SIL Open Font License 1.1 (`OFL-1.1`, pode usar e redistribuir). Fica em `src/assets/fontes/`.
 
 ## Nomes dos países na língua local (0.44.0)
-- Wikidata (CC0), propriedade P1705 (nome nativo), consultada em 2026-12-13 pelo `scripts/dados/build-nomes-locais.mjs` → `src/data/nomesLocais.json`. Só entra o nome numa língua oficial do país (P37). São nomes **oficiais completos** (ex.: "Bundesrepublik Deutschland"), não os nomes curtos; alguns países não têm entrada. Marcado para revisão.
+- Wikidata (CC0), propriedade P1705 (nome nativo), consultada em 2026-12-13 pelo `scripts/dados/build-nomes-locais.mjs` → `src/data/nomesLocais.json`. Só entra o nome numa língua oficial do país (P37). São nomes **oficiais completos** (ex.: "Bundesrepublik Deutschland"), não os nomes curtos; só o Butão não tem entrada. Marcado para revisão.
+- **Correções (2026-12-26):** 20 países usam o nome do Unicode CLDR (licença Unicode-3.0), pelo `Intl.DisplayNames` do Node 24. Seis estavam errados ou ilegíveis (San Marino, Eritreia, Sri Lanka, Mongólia, Taiwan e Jamaica) e 14 faltavam, como China e Dinamarca. Refazer sem baixar nada: `node scripts/dados/build-nomes-locais.mjs --so-correcoes`.
 
 ## Nomes de regiões em português: consenso (0.45.1)
 - Para os estados da China, Rússia e dos países árabes: nome em português usado quando GeoNames (alternateNamesV2, CC-BY 4.0, baixado em 2026-12-13) e Wikidata (CC0, mesma data) concordam entre si e com nada do nome atual. Aplicado por `scripts/dados/comparar-nomes-regiao.mjs`. Os nomes "Oblast de…" e "Governamento de…" vêm dessas fontes e precisam de revisão de estilo.
@@ -513,4 +514,4 @@ data/fontes/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR de n
   - "Capital mais ao norte" e "Distância entre capitais": coordenadas de `src/data/world.json` (Natural Earth), só de países de uma capital. Distância em linha reta, arredondada.
   - "País da cidade" e "Cidade mais populosa": `src/data/maioresCidades.json` (ONU e Wikidata). Na segunda, as erradas têm no máximo 75% da população da certa. Taiwan fora da primeira.
   - "País do estado": `src/data/estadosDoQuiz.json`, gerado por `scripts/dados/build-estados-do-quiz.mjs` com os nomes do Natural Earth. Fora: país com menos de 10 milhões de habitantes, nome repetido, nome genérico ("Norte") e regiões disputadas (lista no script).
-  - "Nome na língua local": `src/data/nomesLocais.json`. Fora: Jamaica (patoá, que o modelo sabe não ser oficial), Mongólia (escrita vertical) e San Marino (a fonte traz "San Marco", errado).
+  - "Nome na língua local": `src/data/nomesLocais.json`.

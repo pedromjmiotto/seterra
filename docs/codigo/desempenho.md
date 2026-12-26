@@ -59,3 +59,5 @@ Meça antes e depois, com o processador 6 vezes mais lento. O computador esconde
 
 - **Símbolo fora da fonte do jogo para a tela (rodada 517):** o "⟲" do mapa custava uns 20 ms na primeira abertura, porque o navegador procurava outra fonte no aparelho. Símbolo novo: use um desenho de `IconesInicio.tsx`. Ainda há um: 🔑, em Códigos.
 - **Testado e sem ganho (rodada 517):** desenhar 300 formas escondidas antes, para aquecer o navegador (cerca de 10%).
+
+- **Quadro isolado de 42 a 54 ms ao mexer no mapa (rodada 519):** é a limpeza de memória do navegador, sem código do jogo no quadro; a memória cai na mesma hora (71 para 47 MB). Diminui se os contornos ocuparem menos memória (ver "Limpeza de memória" em `docs/pendencias/fazer.md`).
