@@ -32,3 +32,5 @@
 - Frases do fim do quiz (`reacoes`) e `quizFeito` nos 18 idiomas fora o português, traduzidas pelo modelo na rodada 508.
 
 - `paisDoDia`, `jogadosPorUltimo` e a palavra "coração" em `semFavoritos`, nos 18 idiomas fora o português, traduzidos pelo modelo na rodada 510.
+
+- Rodada 512: nomes e perguntas dos sete quizzes novos (`linhaEquador`, `linhaCancer`, `linhaCapricornio`, `linhaGreenwich`, `porVizinhos`, `naoVizinho`, `capitalPerto`, `mapaLinha`), nos 18 idiomas fora o português, traduzidos pelo modelo. Hauçá e iorubá são os mais incertos: os trópicos ficaram com o nome em inglês.

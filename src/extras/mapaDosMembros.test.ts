@@ -2,6 +2,7 @@ import { expect, it } from 'vitest'
 import type { Item } from '../data/geo'
 import { PAISES } from '../data/paises'
 import QUIZ_PAISES from '../data/quizPaises.json'
+import LINHAS from '../data/linhasImaginarias.json'
 import VIZINHOS_ALVO from '../data/vizinhosAlvo.json'
 import { mapaDosMembros } from './mapaDosMembros'
 
@@ -34,4 +35,17 @@ it('todo país certo pode ser tocado, e a Antártida não', () => {
     for (const a of certos.filter((x) => !['HK', 'MO', 'GF'].includes(x))) expect(ids).toContain(a)
     expect(ids).not.toContain('AQ')
   }
+})
+
+it('linhas imaginárias: todo país da lista pode ser tocado, e o discutível fica só de fundo', () => {
+  for (const certos of Object.values(LINHAS)) {
+    const semMarrocos = certos.filter((a) => a !== 'MA')
+    const { features, contexto } = mapaDosMembros(semMarrocos, paises, ['MA', 'ST'])
+    expect(features.map((f) => f.id)).toEqual(expect.arrayContaining(semMarrocos))
+    expect(contexto.map((f) => f.id)).toEqual(expect.arrayContaining(['MA', 'ST']))
+  }
+  // Conferência com o que se sabe de cor: o Equador e Greenwich.
+  expect(LINHAS.equador).toEqual(expect.arrayContaining(['BR', 'CO', 'EC', 'GA', 'CG', 'CD', 'UG', 'KE', 'SO', 'ID']))
+  expect(LINHAS.equador).not.toContain('GQ')
+  expect(LINHAS.greenwich).toHaveLength(8)
 })

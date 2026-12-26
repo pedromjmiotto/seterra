@@ -1,4 +1,4 @@
-import { geoArea } from 'd3-geo'
+import { geoArea, geoDistance } from 'd3-geo'
 import FISICA from '../data/fisica.json'
 import LUGARES from '../data/lugares.json'
 import { describe, expect, it } from 'vitest'
@@ -486,5 +486,36 @@ it('qual tem mais, maior área e mais ao norte: nenhum país aparece duas vezes 
     const ids = montar(tipo, new Map()).flatMap((p) => p.opcoes.map((o) => o.id))
     expect(ids).toHaveLength(20)
     expect(new Set(ids).size, tipo).toBe(20)
+  }
+})
+
+it('país pelos vizinhos: só um país serve, e o que não é vizinho não é mesmo', () => {
+  const vizinhos = (a: string) => (FICHAS as unknown as Record<string, { vizinhos?: string[] }>)[a]?.vizinhos ?? []
+  for (let i = 0; i < 20; i++) {
+    const rodada = montar('porVizinhos', new Map())
+    expect(rodada).toHaveLength(10)
+    for (const p of rodada) {
+      const [certo, ...pistas] = p.sobre!
+      expect(p.opcoes, p.texto).toHaveLength(4)
+      expect(PAISES.filter((x) => pistas.every((v) => vizinhos(v).includes(x.alpha2))).map((x) => x.alpha2)).toEqual([certo])
+    }
+    for (const p of montar('naoVizinho', new Map())) {
+      const a = p.sobre![0]
+      expect(p.opcoes.filter((o) => !vizinhos(a).includes(o.id)).map((o) => o.id), p.texto).toEqual([p.certo])
+      expect(['AF,IN', 'MA,MR']).not.toContain([a, p.certo].sort().join())
+    }
+  }
+})
+
+it('capital mais próxima: rodada cheia, quatro opções e a certa com folga de 15%', () => {
+  const posicao = (a: string) => PAISES.find((p) => p.alpha2 === a)!.posicao!
+  for (let i = 0; i < 20; i++) {
+    const rodada = montar('capitalPerto', new Map())
+    expect(rodada).toHaveLength(10)
+    for (const p of rodada) {
+      expect(p.opcoes, p.texto).toHaveLength(4)
+      const longe = (a: string) => geoDistance(posicao(p.sobre![0]), posicao(a))
+      for (const o of p.opcoes) if (o.id !== p.certo) expect(longe(o.id), p.texto).toBeGreaterThanOrEqual(longe(p.certo) * 1.149)
+    }
   }
 })

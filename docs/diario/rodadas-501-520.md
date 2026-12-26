@@ -117,3 +117,13 @@ Pedido do usuário em 2026-12-26.
 - **Arquivos:** `src/perguntas/Perguntas.css`, `src/components/{PainelLado.tsx,PainelLado.css}`, `src/App.tsx`, docs.
 - **Verificação:** todas as etapas do `npm run check`; robô respondeu 135 perguntas em cinco quizzes, em 1440x810, 1366x768 e 1280x740 com texto grande e letra para dislexia: "Próxima" sempre dentro da tela e o enunciado parado ao responder. O celular não muda: as regras só valem em tela larga.
 - **Commit:** "Telas de pergunta maiores no computador".
+
+### Rodada 512 — Sete quizzes novos (rodada de conteúdo)
+
+- **Novo, de tocar no mapa:** Linha do Equador, Trópico de Câncer, Trópico de Capricórnio e Meridiano de Greenwich: achar os países com terras cortadas pela linha.
+- **Novo, de escolher:** País pelos vizinhos (três vizinhos que só um país tem), Quem não é vizinho e Capital mais próxima (mostra a distância depois da resposta).
+- **Dados:** tudo calculado com fontes que o projeto já tinha; nada foi baixado. Caso discutível fica fora do toque ou do sorteio (`DATA_SOURCES.md`).
+- **Fluidez:** Capital mais próxima parava 136 a 161 ms ao abrir, e País pelos vizinhos, 56 (celular 4 vezes mais lento). Agora só as dez perguntas da rodada são montadas: 22 a 43 e 19 a 21 ms. O mapa do Equador levou 67 ms na primeira abertura e de 27 a 38 nas outras.
+- **Arquivos:** `src/extras/{Extras.tsx,tipos.ts,mapaDosMembros.ts}`, `src/data/{linhasImaginarias.json,paises.ts}`, `scripts/dados/build-linhas-imaginarias.mjs`, `src/i18n/*`, testes, docs.
+- **Verificação:** todas as etapas do `npm run check`, com três testes novos; fotos em 360 px, em 320 px com texto grande em alemão e em 1440 px. Traduções sem revisão. Não testado num celular de verdade.
+- **Commit:** "Sete quizzes novos: linhas imaginárias, vizinhos e capitais próximas".

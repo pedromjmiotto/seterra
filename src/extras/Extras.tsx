@@ -33,6 +33,7 @@ import FUSOS from '../data/fusosPaises.json'
 import MOEDAS_CURTAS from '../data/moedasCurtas.json'
 import RELIGIAO from '../data/religiaoMajoritaria.json'
 import IDIOMAS_PAISES from '../data/paisesIdiomas.json'
+import LINHAS from '../data/linhasImaginarias.json'
 import VIZINHOS_ALVO from '../data/vizinhosAlvo.json'
 import { normalizar } from '../game/typeMode'
 import LOTE3 from '../data/lote3.json'
@@ -44,7 +45,7 @@ import PAISES_FONTE from '../data/paisesFonte.json'
 import type { Item } from '../data/geo'
 import { comForma } from '../data/emTexto'
 import { nomeEstadoAmerica } from '../data/nomesEstadosAmerica'
-import { nomeDoPais } from '../data/nomesPaises'
+import { nomeDoPais, nomesCapitais } from '../data/nomesPaises'
 import { nomeRegiao } from '../data/nomesRegioes'
 import { BANDEIRAS, PAISES, type Pais } from '../data/paises'
 import { embaralhar, repetir } from '../game/perguntas'
@@ -65,10 +66,10 @@ const RODADA = 10
 const ESTILO_MAPA = { width: '100%', maxWidth: 'max(420px, (100vh - 400px) * 1.3636)', background: 'var(--mar)' }
 export { TIPOS, type Tipo }
 // Quizzes com tela própria, fora da lista de perguntas.
-const PROPRIOS = ['rota', 'ordem', 'ordemArea', 'membroUE', 'membroMercosul', 'membroOPEP', 'fronteiraBR', 'fronteiraCN', 'fronteiraRU', 'fronteiraIN', 'fronteiraDE'] as const
+const PROPRIOS = ['rota', 'ordem', 'ordemArea', 'membroUE', 'membroMercosul', 'membroOPEP', 'fronteiraBR', 'fronteiraCN', 'fronteiraRU', 'fronteiraIN', 'fronteiraDE', 'linhaEquador', 'linhaCancer', 'linhaCapricornio', 'linhaGreenwich'] as const
 // Agrupa os quizzes da lista por assunto (ver src/extras/grupos.test.ts).
 export const GRUPOS = {
-  mapas: ['vizinhos', 'nomear', 'rota', 'fronteiras', 'semSaida', 'fronteiraBR', 'fronteiraCN', 'fronteiraRU', 'fronteiraIN', 'fronteiraDE', 'membroUE', 'membroMercosul', 'membroOPEP'],
+  mapas: ['vizinhos', 'porVizinhos', 'naoVizinho', 'capitalPerto', 'nomear', 'rota', 'linhaEquador', 'linhaCancer', 'linhaCapricornio', 'linhaGreenwich', 'fronteiras', 'semSaida', 'fronteiraBR', 'fronteiraCN', 'fronteiraRU', 'fronteiraIN', 'fronteiraDE', 'membroUE', 'membroMercosul', 'membroOPEP'],
   fisica: ['rios', 'montanhas', 'cordilheiras', 'montanhaAlta', 'picoContinente', 'desertos', 'mares', 'lagos', 'penisulas', 'golfos', 'ilhasCaribe', 'ilhasPacifico', 'ilhasIndonesia', 'ilhasGregas', 'vulcoes', 'vulcoesAtivos', 'canalPais', 'estreitos', 'ferrovias', 'fusos'],
   paises: ['maior', 'maiorArea', 'densidade', 'maisAoNorte', 'continentePais', 'ordem', 'ordemArea', 'governo', 'anoCriacao', 'anoIndependencia', 'dominio', 'codigoTelefone', 'codigoIso', 'numVizinhos', 'orgs', 'moedas', 'idiomas', 'idiomaPor', 'idiomaFra', 'idiomaAra', 'idiomaSpa', 'doisIdiomas', 'maisDeTresIdiomas', 'religiao'],
   cultura: ['pontos', 'pontosFamosos', 'sitiosPatrimonio', 'pratoTipico', 'animalSimbolo', 'esportes', 'instrumentos', 'dancas'],
@@ -76,6 +77,10 @@ export const GRUPOS = {
 } as const satisfies Record<string, readonly Tipo[]>
 
 const ALVO_FRONTEIRA: Record<string, 'BR' | 'CN' | 'RU' | 'IN' | 'DE'> = { fronteiraBR: 'BR', fronteiraCN: 'CN', fronteiraRU: 'RU', fronteiraIN: 'IN', fronteiraDE: 'DE' }
+
+const LINHA_DE = { linhaEquador: 'equador', linhaCancer: 'cancer', linhaCapricornio: 'capricornio', linhaGreenwich: 'greenwich' } as const
+// Fora do toque: a linha só passa entre as ilhas (Kiribati, Maldivas), num ilhéu que a fonte não traz (São Tomé) ou em terra disputada (Marrocos).
+const LINHA_DISCUTIVEL: Partial<Record<Tipo, string[]>> = { linhaEquador: ['KI', 'MV', 'ST'], linhaCancer: ['MA'] }
 
 const POR_CODIGO = new Map(PAISES.map((p) => [p.alpha2, p]))
 const ficha = FICHAS as unknown as Record<string, { vizinhos?: string[]; populacao?: number | null }>
@@ -195,6 +200,10 @@ function caixasCruzam([a0, a1]: [[number, number], [number, number]], [b0, b1]: 
 const LUGARES = { rios: comNomes(RIOS), montanhas: FISICA.montanhas, desertos: FISICA.desertos, mares: FISICA.mares, ...LUGARES_NE, ilhasCaribe: ILHAS_CARIBE, ilhasPacifico: ILHAS_PACIFICO, ilhasGregas: ILHAS_GREGAS } as unknown as Record<string, { id: string; pt: string; en: string; es: string; raro?: true; geometry: Item['geometry'] }[]>
 for (const lista of Object.values(LUGARES)) comForma(lista)
 
+// Pares que fazem fronteira ou não, conforme quem conta a terra disputada (Caxemira e Saara Ocidental).
+const FRONTEIRA_DISPUTADA = new Set(['AF,IN', 'MA,MR'])
+const POSICAO_CAPITAL = new Map(PAISES.flatMap((p) => (p.posicao ? [[p.alpha2, p.posicao] as const] : [])))
+
 // Jerusalém é disputada: um lugar de um dos dois nunca traz o outro como opção errada.
 const JERUSALEM = ['IL', 'PS']
 
@@ -205,6 +214,17 @@ function simOuNao<T extends { cca2: string }>(lista: T[], eSim: (x: T) => boolea
   const sins = embaralhar(lista.filter(eSim)).slice(0, 4 + Math.floor(Math.random() * 3))
   const naos = embaralhar(lista.filter((x) => !eSim(x))).slice(0, RODADA - sins.length)
   return embaralhar([...sins, ...naos]).map((x) => ({ texto: texto(x), sobre: [x.cca2], opcoes, ordemFixa: true as const, certo: eSim(x) ? 'sim' : 'nao' }))
+}
+
+// Sorteia países e monta só as perguntas da rodada: montar as de todos parava o celular por mais de 0,1 s.
+function primeiras(lista: Pais[], fazer: (p: Pais) => Pergunta | null): Pergunta[] {
+  const prontas: Pergunta[] = []
+  for (const p of embaralhar(lista)) {
+    if (prontas.length === RODADA) break
+    const pergunta = fazer(p)
+    if (pergunta) prontas.push(pergunta)
+  }
+  return prontas
 }
 
 // Um dos 12 primeiros da lista que ainda não apareceu na rodada; se todos já apareceram, repete.
@@ -480,6 +500,40 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>, so?: string
     // Fora: China (a hora de Urumqi não é oficial), Ucrânia (a Crimeia usa a hora de Moscou) e os países cuja conta muda com territórios de fora da Europa.
     const fora = ['CN', 'UA', 'FR', 'GB', 'DK', 'NL']
     return quemTemMais(FUSOS.filter((p) => POR_CODIGO.has(p.cca2) && !fora.includes(p.cca2)).map((p) => ({ a: p.cca2, n: p.fusos })), 2, T.quizPaises.maisFusos)
+  }
+  if (tipo === 'porVizinhos') {
+    // Três vizinhos que juntos só servem a um país. Erradas: de preferência quem também faz fronteira com algum deles.
+    return primeiras(PAISES.filter((p) => VIZINHOS[p.alpha2].length >= 3), ({ alpha2: a, continente }) => {
+      const pistas = embaralhar(VIZINHOS[a]).slice(0, 3)
+      const quantas = (x: string) => pistas.filter((v) => VIZINHOS[v].includes(x)).length
+      if (PAISES.filter((p) => quantas(p.alpha2) === 3).length !== 1) return null
+      const erradas = embaralhar(PAISES.filter((p) => p.alpha2 !== a && !pistas.includes(p.alpha2) && (quantas(p.alpha2) > 0 || p.continente === continente))).sort((x, y) => quantas(y.alpha2) - quantas(x.alpha2)).slice(0, 5)
+      return { texto: Q.porVizinhos(pistas.map(nome).join(', ')), sobre: [a, ...pistas], opcoes: quatro(pais(a), erradas.map((p) => pais(p.alpha2))), certo: a }
+    })
+  }
+  if (tipo === 'naoVizinho') {
+    // O que não faz fronteira fica logo depois de um vizinho: longe, entregava a resposta.
+    return primeiras(PAISES.filter((p) => VIZINHOS[p.alpha2].length >= 3), ({ alpha2: a }) => {
+      const perto = [...distancias(VIZINHOS, a)].filter(([x, n]) => n === 2 && !FRONTEIRA_DISPUTADA.has([a, x].sort().join())).map(([x]) => x)
+      if (!perto.length) return null
+      const certo = embaralhar(perto)[0]
+      return { texto: Q.naoVizinho(nome(a)), sobre: [a, certo], opcoes: embaralhar([certo, ...embaralhar(VIZINHOS[a]).slice(0, 3)]).map(pais), certo }
+    })
+  }
+  if (tipo === 'capitalPerto') {
+    // Só país de uma capital. A segunda mais perto fica pelo menos 15% mais longe, para a resposta não depender do ponto medido.
+    const validos = PAISES.filter((p) => p.capitais.length === 1 && POSICAO_CAPITAL.has(p.alpha2))
+    const capital = (a: string) => nomesCapitais(POR_CODIGO.get(a)!)[0]
+    // Mônaco e Singapura: a capital tem o nome do país.
+    const rotulo = (a: string) => (capital(a) === nome(a) ? nome(a) : `${capital(a)} (${nome(a)})`)
+    return primeiras(validos, ({ alpha2: a }) => {
+      const longe = validos.filter((p) => p.alpha2 !== a).map((p) => ({ a: p.alpha2, km: geoDistance(POSICAO_CAPITAL.get(a)!, POSICAO_CAPITAL.get(p.alpha2)!) * 6371 })).sort((x, y) => x.km - y.km)
+      const [certa, ...outras] = longe
+      const erradas = embaralhar(outras.filter((o) => o.km >= certa.km * 1.15).slice(0, 6)).slice(0, 3)
+      if (outras[0].km < certa.km * 1.15) return null
+      const km = (n: number) => `${(Math.round(n / 10) * 10).toLocaleString(LOCALE_NUMEROS)} km`
+      return { texto: Q.capitalPerto(rotulo(a)), sobre: [a, certa.a], opcoes: embaralhar([certa, ...erradas]).map((o) => ({ id: o.a, rotulo: rotulo(o.a) })), certo: certa.a, detalhe: `${capital(certa.a)}: ${km(certa.km)}` }
+    })
   }
   if (tipo === 'religiao') {
     const rotulos: Record<string, string> = T.quizPaises.religioes
@@ -927,7 +981,7 @@ function Membros({ tipo, titulo, certos, formas }: { tipo: Tipo; titulo: string;
   const [tentativas, setTentativas] = useState(0)
   const [ultimo, setUltimo] = useState<string | null>(null)
   const [errados, setErrados] = useState<string[]>([])
-  const [mapa] = useState(() => mapaDosMembros(certos, [...formas.values()]))
+  const [mapa] = useState(() => mapaDosMembros(certos, [...formas.values()], LINHA_DISCUTIVEL[tipo]))
   const total = Math.min(RODADA, certos.filter((a) => formas.has(a)).length)
   const acabou = achados.length >= total
   const tempo = useAndamento(!acabou, tentativas > 0)
@@ -1018,6 +1072,7 @@ const ORG = { membroUE: 'ue', membroMercosul: 'mercosul', membroOPEP: 'opep' } a
 const certosNoMapa = (tipo: Tipo): string[] | undefined =>
   tipo in ORG ? QUIZ_PAISES.filter((p) => p.orgs.includes(ORG[tipo as keyof typeof ORG])).map((p) => p.cca2)
   : tipo in ALVO_FRONTEIRA ? VIZINHOS_ALVO[ALVO_FRONTEIRA[tipo as keyof typeof ALVO_FRONTEIRA]]
+  : tipo in LINHA_DE ? LINHAS[LINHA_DE[tipo as keyof typeof LINHA_DE]].filter((a) => !LINHA_DISCUTIVEL[tipo]?.includes(a))
   : undefined
 
 function Partida({ tipo, formas }: { tipo: Tipo; formas: Map<string, Item> }) {
@@ -1030,6 +1085,9 @@ function Partida({ tipo, formas }: { tipo: Tipo; formas: Map<string, Item> }) {
   if (tipo === 'fronteiraBR' || tipo === 'fronteiraCN' || tipo === 'fronteiraRU' || tipo === 'fronteiraIN' || tipo === 'fronteiraDE') {
     return <Membros tipo={tipo} titulo={TEXTOS.extras.quizPaises.mapaFronteira(nome(ALVO_FRONTEIRA[tipo]))} certos={certosNoMapa(tipo)!} formas={formas} />
   }
+  if (tipo === 'linhaEquador' || tipo === 'linhaCancer' || tipo === 'linhaCapricornio' || tipo === 'linhaGreenwich') {
+    return <Membros tipo={tipo} titulo={TEXTOS.extras.quizPaises.mapaLinha(TEXTOS.extras.tipos[tipo])} certos={certosNoMapa(tipo)!} formas={formas} />
+  }
   return <Escolhas tipo={tipo} formas={formas} />
 }
 
@@ -1041,7 +1099,7 @@ export function Extras({ paises, direto, onVoltar }: { paises: Item[]; direto?: 
   useVoltaNivel(tipo !== null && !direto, sair)
   // Na lista, os mapas de membros e de fronteiras já vão sendo calculados: eram os que mais travavam ao abrir.
   useEffect(() => {
-    if (!tipo) return adiantarMapas(TIPOS.flatMap((t) => { const certos = certosNoMapa(t); return certos ? [() => mapaDosMembros(certos, [...formas.values()])] : [] }))
+    if (!tipo) return adiantarMapas(TIPOS.flatMap((t) => { const certos = certosNoMapa(t); return certos ? [() => mapaDosMembros(certos, [...formas.values()], LINHA_DISCUTIVEL[t])] : [] }))
   }, [tipo, formas])
   if (tipo)
     return (
