@@ -137,3 +137,16 @@ Pedido do usuário em 2026-12-26.
 - **Arquivos:** `src/extras/{Extras.tsx,rodadas.test.ts}`, `src/data/centrosLugares.json`, `scripts/dados/build-centros-lugares.mjs`, `src/App.tsx`, docs.
 - **Verificação:** todas as etapas do `npm run check`, com um teste novo; a Busca dá os mesmos resultados de antes em seis textos; fotos em 360 px. Não testado num celular de verdade.
 - **Commit:** "Rios, mares e lagos abrem sem parada no toque".
+
+### Rodada 514 — Quizzes de estados abrem sem travar
+
+- **Medido** (celular 4 vezes mais lento, três aberturas de cada, pior quadro), pela Busca:
+  - Estados da Rússia: 203 a 251 ms antes; 39 a 42 depois, com uma abertura de 82 logo ao ligar o navegador.
+  - Estados do Brasil: 95 a 160 antes; 36 a 48 depois.
+  - Cidades do Brasil: 98 a 101 antes; 35 a 40 depois.
+- **Como:** ler o arquivo, simplificar os contornos, preparar os vizinhos e medir o país vão em pedaços, com a tela livre entre eles.
+- **Mundo inteiro:** 51 a 60 ms antes; 39 a 43 depois. Os tons dos países eram calculados de novo no toque em "Jogar", mesmo já prontos. Continentes: diferença pequena.
+- **Tentado e desfeito:** esconder as formas até a placa de vídeo assumir (não ajudou).
+- **Arquivos:** `src/components/{GeoMap.tsx,mapaGeometria.ts,simplificar.ts,folga.ts,enquadrarPais.test.ts}`, `src/dominio/DominioAmerica.tsx`, docs.
+- **Verificação:** todas as etapas do `npm run check`, com um teste novo; o desenho de nove países é o mesmo de antes (diferença menor que 0,000001 pixel), e o mapa aparece quase no mesmo tempo (de 82 ms antes a 67 ms depois); fotos em 360 px. Não testado num celular de verdade.
+- **Commit:** "Quizzes de estados abrem sem travar".

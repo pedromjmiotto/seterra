@@ -5,7 +5,7 @@ import { zoom, zoomIdentity, zoomTransform, type ZoomBehavior } from 'd3-zoom'
 import type { Item } from '../data/geo'
 import { comForma } from '../data/emTexto'
 import { LOCALE_NUMEROS, TEXTOS } from '../textos'
-import { ajustarVolta, alcanceLateral, alvoPerto, alvosSob, ALTURA, caixaDaParte, caixaEmGraus, caberNaFaixa, centroDe, cobrirPolos, faixaDaRegiao, FOLGA_DO_PAIS, prenderNoQuiz, prenderNosPolos, enquadrarMapa, contornoDe, meioDaArea, fazFronteira, FIPS_HAVAI, ilhasMinusculas, LARGURA, larguraDoQuiz, MARGEM, MARGEM_CONTINENTE, meioDoQuiz, subirDosBotoes, LUPA_MAXIMA, maiorParte, partePrincipal, medidasAdiantadas, poligonos, TAMANHO_AMPLIADO, TAMANHO_PEQUENO, unirCaixas, type Caixa, quemFoiTocado, vizinhaColada } from './mapaGeometria'
+import { ajustarVolta, alcanceLateral, alvoPerto, alvosSob, ALTURA, caixaDaParte, caixaEmGraus, caberNaFaixa, centroDe, cobrirPolos, faixaDaRegiao, FOLGA_DO_PAIS, prenderNoQuiz, prenderNosPolos, enquadrarMapa, contornoDe, meioDaArea, fazFronteira, FIPS_HAVAI, ilhasMinusculas, LARGURA, larguraDoQuiz, MARGEM, MARGEM_CONTINENTE, meioDoQuiz, subirDosBotoes, LUPA_MAXIMA, maiorParte, partePrincipal, medidasAdiantadas, medidasDoPaisAdiantadas, poligonos, TAMANHO_AMPLIADO, TAMANHO_PEQUENO, unirCaixas, type Caixa, quemFoiTocado, vizinhaColada } from './mapaGeometria'
 import { fundoLeve } from './mapaLeve'
 import { carregarFonte, gerarRelevo, pintarRelevo, type Relevo, type Trecho } from './relevo'
 import { lugarEm } from './relevoContas'
@@ -336,7 +336,7 @@ const abreLeve = (features: Item[], enquadramento: Enquadramento) => enquadramen
 export function adiantarMapa({ features, enquadramento, centro, faixaLat, pontos = SEM_PONTOS, contorno = SEM_ITENS, contexto = SEM_ITENS }: GeoMapProps, depois?: () => void, quando: typeof umPorQuadro = comTelaParada): () => void {
   let medidas: (() => unknown)[] | undefined
   let cancelar = quando(function medir(prazo) {
-    medidas ??= enquadramento === 'mundo' || enquadramento === 'continente' ? medidasAdiantadas(features, [...contorno, ...(enquadramento === 'mundo' ? contexto : fundoLeve(features.length ? features : contorno, contexto))], centro) : []
+    medidas ??= enquadramento === 'mundo' || enquadramento === 'continente' ? medidasAdiantadas(features, [...contorno, ...(enquadramento === 'mundo' ? contexto : fundoLeve(features.length ? features : contorno, contexto))], centro) : enquadramento === 'pais' ? medidasDoPaisAdiantadas([...features, ...contorno], fundoLeve(features.length ? features : contorno, contexto), centro) : []
     while (medidas.length && prazo.timeRemaining() > FOLGA_PARADA) medidas.pop()!()
     if (medidas.length) {
       cancelar = quando(medir)
@@ -354,7 +354,8 @@ export function adiantarMapa({ features, enquadramento, centro, faixaLat, pontos
       if (fila.length) cancelar = quando(contornos)
       else {
         COMPLETOS.add(mapa)
-        tonsVizinhos(features)
+        // A mesma lista que o mapa vai usar ao abrir: com outra, igual por dentro, a conta era refeita no toque em "Jogar".
+        tonsVizinhos(mesmaLista(features))
         // Mapa realista: ler a imagem da Terra era metade da espera pelo relevo.
         if (document.documentElement.dataset.realista === 'sim') carregarFonte().catch(() => {})
         depois?.()

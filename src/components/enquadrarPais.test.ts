@@ -1,7 +1,7 @@
 import { geoPath } from 'd3-geo'
 import { expect, it } from 'vitest'
-import type { Item } from '../data/geo'
-import { enquadrarMapa, maiorParte, partePrincipal } from './mapaGeometria'
+import { carregarPaises, type Item } from '../data/geo'
+import { caixaDaParte, enquadrarMapa, maiorParte, medidasDoPaisAdiantadas, partePrincipal, poligonos } from './mapaGeometria'
 
 const ARQUIVOS = import.meta.glob<{ estados: { id: string; nome: string; geo: { geometry: Item['geometry'] } }[] }>('../data/estadosAmerica/*.json', { eager: true, import: 'default' })
 
@@ -46,3 +46,19 @@ it('Chile e Japão abrem grandes: a Ilha de Páscoa e as ilhas de Tóquio não e
     expect((y1 - y0) / vbH, sigla).toBeGreaterThan(minimo)
   }
 })
+
+it('vizinho medido nas folgas tem a mesma caixa que medido no mapa pronto', async () => {
+  const paises = await carregarPaises('pt')
+  for (const id of ['RU', 'BR', 'NZ', 'FJ', 'AT', 'CL', 'NO']) {
+    const [itens, resto] = [paises.filter((f) => f.id === id), paises.filter((f) => f.id !== id)]
+    const fila = medidasDoPaisAdiantadas(itens, resto)
+    while (fila.length) fila.pop()!()
+    const { projecao, medir } = enquadrarMapa(itens, 'pais')
+    const caminho = geoPath(projecao)
+    for (const f of resto)
+      for (const parte of poligonos(f)) {
+        const certa = caixaDaParte(caminho, parte).flat()
+        medir!(parte).flat().forEach((v, i) => (Number.isFinite(certa[i]) ? expect(v, `${id} ${f.id}`).toBeCloseTo(certa[i], 4) : expect(v, `${id} ${f.id}`).toBe(certa[i])))
+      }
+  }
+}, 30000)

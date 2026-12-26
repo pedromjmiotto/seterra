@@ -294,9 +294,11 @@ export function caixaDaParte(caminho: GeoPath, coordinates: Position[][]): Caixa
 
 // Caixa em graus, guardada por país. Quem cruza a linha de data (Rússia) começa no leste e termina no oeste: [19, -169].
 // O geoBounds é lento e só faz falta para quem dá a volta no polo (Antártida).
-const caixasEmGraus = new WeakMap<Item['geometry'], Caixa>()
+// Pelas coordenadas, e não pela geometria: a parte principal de um país é um objeto novo a cada chamada.
+const chaveDe = ({ geometry: g }: Item): object => ('coordinates' in g ? g.coordinates : g)
+const caixasEmGraus = new WeakMap<object, Caixa>()
 export function caixaEmGraus(f: Item): Caixa {
-  let c = caixasEmGraus.get(f.geometry)
+  let c = caixasEmGraus.get(chaveDe(f))
   if (!c) {
     let [oeste, sul, leste, norte] = [Infinity, Infinity, -Infinity, -Infinity]
     let menorLeste = Infinity
@@ -315,7 +317,7 @@ export function caixaEmGraus(f: Item): Caixa {
       }
     c = [[oeste, sul], [leste, norte]]
     if (!(c[1][0] - c[0][0] < 180)) c = menorLeste - maiorOeste > 10 && Number.isFinite(maiorOeste) ? [[menorLeste, c[0][1]], [maiorOeste, c[1][1]]] : geoBounds(f)
-    caixasEmGraus.set(f.geometry, c)
+    caixasEmGraus.set(chaveDe(f), c)
   }
   return c
 }
@@ -495,7 +497,7 @@ const ESCALA_DAS_ILHAS: Record<string, number> = { 'JPN-3502': 0.5, 'NOR-901': 0
 // País no lugar; cada arquipélago num quadro sobre o mar, na mesma escala (menos os de ESCALA_DAS_ILHAS).
 function enquadrarComQuadros(perto: Item[], longe: Item[], contorno: Item[]): Enquadrado {
   const colecao: FeatureCollection = { type: 'FeatureCollection', features: [...perto.map((f) => (SEM_ILHOTA_LONGE.has(f.id) ? partePrincipal(f) : f)), ...contorno] }
-  const centro = geoCentroid({ type: 'MultiPoint', coordinates: perto.map((f) => geoCentroid(f)) })
+  const centro = geoCentroid({ type: 'MultiPoint', coordinates: perto.map(centroDe) })
   const projecao = projecaoDoPais(centro[1])
     .rotate([-centro[0], 0])
     .fitExtent(
@@ -563,13 +565,9 @@ function projecaoDoPais(lat: number): GeoProjection {
 
 // Estados de um país: a tela é o próprio país, não o mundo de polo a polo (a Áustria abria na África).
 function enquadrarPais(itens: Item[], centro?: [number, number], pontos: Lugar[] = []): Enquadrado {
-  const principais = itens.map((f) => (itens.length > 1 ? partePrincipal(f) : maiorParte(f)))
-  const meio = geoCentroid({ type: 'MultiPoint', coordinates: principais.map((f) => geoCentroid(f)) })
-  const [lon] = centro ?? meio
-  const projecao = projecaoDoPais(meio[1]).rotate([-lon, 0]).translate([0, 0])
+  const { projecao, principais, medir } = medidorDoPais(itens, centro)
   // Cada parte de cada estado é medida uma vez só, na escala padrão; o resto é conta (como no mapa de continente).
-  const caminho = geoPath(projecao)
-  const medidas = new Map(itens.map((f) => [f, poligonos(f).map((coordinates) => ({ coordinates, caixa: caixaDaParte(caminho, coordinates) }))] as const))
+  const medidas = new Map(itens.map((f) => [f, poligonos(f).map((coordinates) => ({ coordinates, caixa: medir(coordinates) }))] as const))
   const [[x0, y0], [x1, y1]] = caixaComPontos(
     unirCaixas(itens.flatMap((f, i) => {
       const daTela = new Set(poligonos(principais[i]))
@@ -586,12 +584,61 @@ function enquadrarPais(itens: Item[], centro?: [number, number], pontos: Lugar[]
   // Nesta escala o resto do mundo ficaria enorme: desenha só o que está perto.
   const [e0, e1, e2, e3] = [-2 * LARGURA, -2 * ALTURA, vbW + 2 * LARGURA, vbH + 2 * ALTURA]
   projecao.clipExtent([[e0, e1], [e2, e3]])
-  const partes = new Map(itens.map((f) => [f, medidas.get(f)!.map(({ caixa: [[a, b], [c, d]] }): Caixa => {
-    const caixa: Caixa = [[Math.max(e0, a * k + tx), Math.max(e1, b * k + ty)], [Math.min(e2, c * k + tx), Math.min(e3, d * k + ty)]]
+  const noDesenho = ([[a, b], [c, d]]: Caixa): Caixa => [[a * k + tx, b * k + ty], [c * k + tx, d * k + ty]]
+  const partes = new Map(itens.map((f) => [f, medidas.get(f)!.map((m): Caixa => {
+    const [[a, b], [c, d]] = noDesenho(m.caixa)
+    const caixa: Caixa = [[Math.max(e0, a), Math.max(e1, b)], [Math.min(e2, c), Math.min(e3, d)]]
     // Ilha toda fora do desenho (Kiribati): caixa vazia, como a do geoPath, para não alargar o arraste.
     return caixa[0][0] > caixa[1][0] || caixa[0][1] > caixa[1][1] ? [[Infinity, Infinity], [-Infinity, -Infinity]] : caixa
   })] as const))
-  return { projecao, vbW, vbH, periodo: 0, limites: [[0, 0], [vbW, vbH]], partes }
+  const caminho = geoPath(projecao)
+  return {
+    projecao,
+    vbW,
+    vbH,
+    periodo: 0,
+    limites: [[0, 0], [vbW, vbH]],
+    partes,
+    // Vizinho: inteiro dentro do desenho, vale a medida das folgas. Cortado pela borda, só medindo o pedaço que sobra.
+    medir: (coordinates) => {
+      const caixa = noDesenho(medir(coordinates))
+      const [[a, b], [c, d]] = caixa
+      return a > e0 && b > e1 && c < e2 && d < e3 ? caixa : caixaDaParte(caminho, coordinates)
+    },
+  }
+}
+
+// Como medidorDoCentro, para o mapa de um país: a projeção depende também da latitude dele.
+let medidasDoPais = { chave: '', caixas: new WeakMap<object, Caixa>() }
+function medidorDoPais(itens: Item[], centro?: [number, number]) {
+  const principais = itens.map((f) => (itens.length > 1 ? partePrincipal(f) : maiorParte(f)))
+  const meio = geoCentroid({ type: 'MultiPoint', coordinates: principais.map(centroDe) })
+  const [lon] = centro ?? meio
+  const chave = `${meio[1]} ${lon}`
+  if (medidasDoPais.chave !== chave) medidasDoPais = { chave, caixas: new WeakMap() }
+  const { caixas } = medidasDoPais
+  const projecao = projecaoDoPais(meio[1]).rotate([-lon, 0]).translate([0, 0])
+  // Outra igual para medir: a do mapa muda de escala e ganha corte.
+  const caminho = geoPath(projecaoDoPais(meio[1]).rotate([-lon, 0]).translate([0, 0]))
+  const medir = (coordinates: Position[][]): Caixa => {
+    let caixa = caixas.get(coordinates)
+    if (!caixa) caixas.set(coordinates, (caixa = caixaDaParte(caminho, coordinates)))
+    return caixa
+  }
+  return { projecao, principais, medir }
+}
+
+// As contas do mapa de um país, uma a uma, para as folgas: a Rússia inteira de uma vez parava a tela por 0,2 s num celular lento.
+export function medidasDoPaisAdiantadas(itens: Item[], contexto: Item[], centro?: [number, number]): (() => unknown)[] {
+  // Tira do fim: primeiro o centro e a caixa de cada região; depois, com o centro do mapa sabido, cada parte.
+  const fila: (() => unknown)[] = []
+  if (!itens.some((f) => f.id in LUGAR_DAS_ILHAS))
+    fila.push(() => {
+      const { medir } = medidorDoPais(itens, centro)
+      fila.push(...[...itens, ...contexto].flatMap((f) => poligonos(f).map((c) => () => medir(c))))
+    })
+  fila.push(...contexto.map((f) => () => caixaEmGraus(f)), ...itens.map((f) => () => { centroDe(itens.length > 1 ? partePrincipal(f) : maiorParte(f)); caixaEmGraus(f) }))
+  return fila
 }
 
 // Caixa de cada parte de país na escala padrão, guardada para o último centro usado: o mapa adiantado mede aos poucos e o cálculo só junta.
@@ -644,8 +691,8 @@ function centroNaEsfera(g: Item['geometry']): [number, number] | undefined {
 // O centro de um país não muda: calculado a cada mapa, era um terço do preparo da lista de continentes.
 const CENTROS = new WeakMap<object, [number, number]>()
 export function centroDe(f: Item): [number, number] {
-  let c = CENTROS.get(f.geometry)
-  if (!c) CENTROS.set(f.geometry, (c = centroNaEsfera(f.geometry) ?? geoCentroid(f)))
+  let c = CENTROS.get(chaveDe(f))
+  if (!c) CENTROS.set(chaveDe(f), (c = centroNaEsfera(f.geometry) ?? geoCentroid(f)))
   return c
 }
 // Sem centro definido (quiz de continente), o mapa abre no meio dos países: cada país pesa igual.
@@ -730,7 +777,7 @@ export const TAMANHO_ILHOTA = 8
 // Em ordem e numa lista de números só: num Set, cada ponto era um objeto na memória.
 const PONTOS = new WeakMap<object, Float64Array>()
 const numeroDo = ([lon, lat]: Position) => Math.round((lon + 180) * 1e5) * 2e7 + Math.round((lat + 90) * 1e5)
-function pontosDe(a: Item): Float64Array {
+export function pontosDe(a: Item): Float64Array {
   let pontos = PONTOS.get(a.geometry)
   if (!pontos) {
     pontos = Float64Array.from(poligonos(a).flat(2), numeroDo).sort()

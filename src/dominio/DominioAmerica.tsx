@@ -3,12 +3,13 @@ import { salvar } from '../game/salvar'
 import { geoCentroid } from 'd3-geo'
 import { feature } from 'topojson-client'
 import type { GeometryCollection, Topology } from 'topojson-specification'
-import { geometriasSimples, tamanhoEmGraus } from '../components/simplificar'
+import { formas, simplificarAosPoucos, tamanhoEmGraus } from '../components/simplificar'
 import { useEffect, useMemo, useState } from 'react'
 import { IconeContinente } from '../components/IconeContinente'
 import { CabecalhoTela } from '../components/Cabecalho'
 import { adiantarMapa, ComMapaPronto, GeoMap, type Ponto } from '../components/GeoMap'
 import { ListaItens } from '../components/ListaItens'
+import { emFatias } from '../components/folga'
 import { AosPoucos } from '../components/AosPoucos'
 import { usePintou } from '../components/usePintou'
 import { anotarDominio } from '../game/guardada'
@@ -21,7 +22,7 @@ import { APELIDOS_EUA } from '../data/siglasEua'
 import { nomeDoPais } from '../data/nomesPaises'
 import { nomeEstadoAmerica } from '../data/nomesEstadosAmerica'
 import { ClickGame } from '../game/ClickGame'
-import { aoAlcance, fitaDaFronteira, LUGAR_DAS_ILHAS, poligonos } from '../components/mapaGeometria'
+import { aoAlcance, fitaDaFronteira, LUGAR_DAS_ILHAS, poligonos, pontosDe } from '../components/mapaGeometria'
 import { aliasesCidades, aliasesSemTipo, semRepetidos, corDominio, dominioEstado, lerProgresso, fracao, opcoesNivel, porcento, registrarProgresso, faltamParaLiberar, medalha, chaveModo, chaveGrupo, gruposDe, cidadesLiberadas, fracaoGrupo, fracaoNoGrupo, progressoEstados, fracaoPais, paisLiberado, fracaoEstados, fracaoCidades, totalEstados } from '../game/dominio'
 import { registrarResposta } from '../game/leitner'
 import { apagarDadosPais } from '../game/apagarPais'
@@ -96,11 +97,17 @@ async function estadosEua(): Promise<EstadoAm[]> {
 async function lerArquivo(alpha2: string): Promise<EstadoAm[]> {
   const { estados, topo: texto } = await ARQUIVOS[`../data/estadosAmerica/${alpha2}.json`]()
   if (!texto) return estados
+  return emFatias(montarEstados(estados, texto))
+}
+function* montarEstados(estados: EstadoAm[], texto: string): Generator<void, EstadoAm[]> {
   const topo = deTexto<Topology>(texto)
-  const objeto = topo.objects.e as GeometryCollection
-  const formas = feature(topo, objeto).features
-  const leves = geometriasSimples(topo, 'e', tamanhoEmGraus(estados.flatMap((e, i) => (e.id in LUGAR_DAS_ILHAS ? [] : [formas[i].geometry]))) / 1500)
-  return estados.map((e, i) => ({ ...e, geo: { type: 'Feature', geometry: formas[i].geometry as Item['geometry'] }, leve: (leves[i] ?? undefined) as Item['geometry'] | undefined }))
+  yield
+  const detalhadas = feature(topo, topo.objects.e as GeometryCollection).features
+  yield
+  const tamanho = tamanhoEmGraus(estados.flatMap((e, i) => (e.id in LUGAR_DAS_ILHAS ? [] : [detalhadas[i].geometry])))
+  yield
+  const leves = formas(topo, 'e', yield* simplificarAosPoucos(topo, 'e', tamanho / 1500))
+  return estados.map((e, i) => ({ ...e, geo: { type: 'Feature', geometry: detalhadas[i].geometry as Item['geometry'] }, leve: (leves[i].geometry ?? undefined) as Item['geometry'] | undefined }))
 }
 
 // No build, os vizinhos também vêm em TopoJSON, em texto.
@@ -205,6 +212,19 @@ function emVolta(paises: Item[], pais: string): Item[] {
   return guardados.get(pais)!
 }
 
+// Deixa prontos os vizinhos do país, para a tela dele não parar ao aparecer.
+function* prepararVizinhos(paises: Item[], pais: string): Generator<void, void> {
+  const volta = emVolta(paises, pais)
+  yield
+  if (pais !== 'US' && pais !== 'RU')
+    for (const f of volta) {
+      if (f.id !== pais) pontosDe(f)
+      yield
+    }
+  vizinhosDe(paises, pais)
+  yield
+}
+
 function vizinhosDe(doMundo: Item[], pais: string): Item[] {
   const paises = emVolta(doMundo, pais)
   // Em graus. Com o contorno detalhado o vão é menor, e a fita larga passava da costa (Brunei).
@@ -283,8 +303,8 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
     </label>
   )
   useEffect(() => {
-    if (paisAberto && !POR_PAIS.has(paisAberto)) carregarPais(paisAberto).then(() => setVersao((v) => v + 1), () => setFalhou(true))
-  }, [paisAberto])
+    if (paisAberto && !POR_PAIS.has(paisAberto)) carregarPais(paisAberto).then(() => emFatias(prepararVizinhos(paises, paisAberto))).then(() => setVersao((v) => v + 1), () => setFalhou(true))
+  }, [paisAberto, paises])
 
   // Na tela do país, o mapa do quiz de estados já vai sendo calculado.
   const naTelaDe = tela.t === 'pais' && POR_PAIS.has(tela.pais) ? tela.pais : undefined

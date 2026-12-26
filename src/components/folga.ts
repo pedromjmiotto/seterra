@@ -13,6 +13,17 @@ export function umPorQuadro(f: (prazo: Pick<IdleDeadline, 'timeRemaining'>) => v
   return () => { cancelAnimationFrame(quadro); clearTimeout(timer) }
 }
 
+// Roda uma conta longa em pedaços de uns 8 ms, para o navegador desenhar entre eles.
+export async function emFatias<T>(passos: Generator<void, T>): Promise<T> {
+  for (;;) {
+    const fim = performance.now() + 8
+    let passo = passos.next()
+    while (!passo.done && performance.now() < fim) passo = passos.next()
+    if (passo.done) return passo.value
+    await new Promise((r) => setTimeout(r))
+  }
+}
+
 // Chama `f` quando a tela para. Preparar um país grande no meio da rolagem parava a lista por 90 ms num celular lento.
 // Depois de 4 s de espera, vai na folga que houver. Devolve como cancelar.
 export function comTelaParada(f: (prazo: IdleDeadline) => void): () => void {

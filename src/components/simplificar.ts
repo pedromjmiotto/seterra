@@ -60,29 +60,41 @@ const aneis = (g: Geometry | GeometryObject): unknown[] => ('arcs' in g ? g.arcs
 
 // Arcos do TopoJSON já simplificados, em graus.
 export function arcosLeves(topo: Topology, objeto: string, tolerancia: number): P[][] {
+  const passos = simplificarAosPoucos(topo, objeto, tolerancia)
+  let passo = passos.next()
+  while (!passo.done) passo = passos.next()
+  return passo.value
+}
+// Cada `yield` é um lugar onde dá para parar: num celular lento, os contornos da Rússia levam 0,04 s.
+export function* simplificarAosPoucos(topo: Topology, objeto: string, tolerancia: number): Generator<void, P[][]> {
   const originais = arcos(topo)
+  yield
   // Ilha que sumiria (menos de 4 pontos num anel fechado) fica como está.
-  const leves = originais.map((a) => {
+  const leves: P[][] = []
+  for (const a of originais) {
     const s = simplificarArco(a, tolerancia)
     const fechado = a[0][0] === a[a.length - 1][0] && a[0][1] === a[a.length - 1][1]
-    return (fechado && s.length < 4) || s.length < 2 ? a : s
-  })
+    leves.push((fechado && s.length < 4) || s.length < 2 ? a : s)
+    yield
+  }
   const antes = formas(topo, objeto, originais)
+  yield
   const depois = formas(topo, objeto, leves)
   // Anel que mudou muito de área volta ao contorno original: uma ilhota estreita vira do avesso ao simplificar e cobriria o globo.
-  ;(topo.objects[objeto] as GeometryCollection).geometries.forEach((g, i) => {
-    if (!antes[i].geometry) return
+  for (const [i, g] of (topo.objects[objeto] as GeometryCollection).geometries.entries()) {
+    yield
+    if (!antes[i].geometry) continue
     const certos = aneis(antes[i].geometry) as P[][]
     const novos = aneis(depois[i].geometry) as P[][]
     ;(aneis(g) as number[][]).forEach((anel, k) => {
       const certa = areaDoAnel(certos[k])
       if (!(Math.abs(areaDoAnel(novos[k]) - certa) <= Math.abs(certa) * 0.2)) for (const j of anel) leves[j < 0 ? ~j : j] = originais[j < 0 ? ~j : j]
     })
-  })
+  }
   return leves
 }
 
-const formas = (topo: Topology, objeto: string, arcs: P[][]) =>
+export const formas = (topo: Topology, objeto: string, arcs: P[][]) =>
   feature({ type: 'Topology', arcs, objects: topo.objects } as Topology, topo.objects[objeto] as GeometryCollection).features
 
 // Uma geometria leve por item do objeto, na mesma ordem. null: item sem forma.

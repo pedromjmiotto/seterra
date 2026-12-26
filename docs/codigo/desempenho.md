@@ -46,3 +46,8 @@ Meça antes e depois, com o processador 6 vezes mais lento. O computador esconde
 - **Cuidado com o medidor:** `toques.mjs` às vezes conta o mapa que entra depois como se fosse a resposta. Na dúvida, repita e compare.
 
 - **Centro dos lugares pronto em arquivo (rodada 513):** `centrosLugares.json`, de `scripts/dados/build-centros-lugares.mjs`. Medir todos os rios ou lagos ao abrir o quiz parava de 41 a 60 ms no próprio toque (4x mais lento). Um teste avisa se um lugar mudar sem refazer o arquivo.
+
+- **Mapa de um país em fatias (rodada 514):** ler o arquivo, simplificar os contornos, achar a fronteira dos vizinhos e medir cada parte vão em pedaços de uns 8 a 15 ms (`emFatias`, em `folga.ts`; `medidasDoPaisAdiantadas`). De uma vez, a Rússia parava a tela por 203 a 251 ms (4x mais lento); agora, 39 a 42.
+- **O que se guarda por país vai pela lista de coordenadas (rodada 514):** `partePrincipal` devolve um objeto novo a cada chamada, e guardar pela geometria não servia para nada.
+- **Já tentado (rodada 514):** esconder as formas do SVG até a placa de vídeo assumir o mapa. A parada ficou igual, e o mapa apareceu até 0,07 s depois. Desfeito.
+- **Ainda lento:** montar as formas do mapa ao abrir (40 a 50 ms no mundo e no domínio); metade é o navegador medindo as formas novas. A primeira abertura depois de ligar o navegador leva o dobro.
