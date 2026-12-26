@@ -355,7 +355,7 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
               {soCidades ? (
                 <small>{liberado(a) ? `${TEXTOS.cidadesRotulo} — ${porcento(fracaoCidades(a))}` : TEXTOS.liberaCom(faltamParaLiberar(progressoEstados(a), totalEstados(a)))}</small>
               ) : (
-                <small>—&nbsp;{porcento(fracaoPais(a, false))}</small>
+                <small>{porcento(fracaoPais(a, false))}</small>
               )}
               {soCidades && (
                 <span className={liberado(a) ? "barra-desbloqueio sem-marca" : "barra-desbloqueio"} aria-hidden="true">
@@ -513,7 +513,7 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
               onClick={() => (aberta(id) ? setTela({ t: 'niveis', pais, id }) : bloqueio.tocar(id, `${TEXTOS.desbloqueioCidades(termo)} ${TEXTOS.faltamAcertos(faltamParaLiberar(progressoEstados(pais), doPais.length))}`, irQuizEstados(pais)))}
             >
               {aberta(id) ? '' : '🔒 '}
-              <NomeBotao nome={nomeDe(id)} /> <small>—&nbsp;{porcento(dominioEstado(id))}</small>
+              <NomeBotao nome={nomeDe(id)} /> <small>{porcento(dominioEstado(id))}</small>
             </button>
           ))}
           </AosPoucos>

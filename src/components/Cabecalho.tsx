@@ -18,8 +18,10 @@ function Estrela({ id }: { id: string }) {
 // Cabeçalho de tela: faixa azul-marinho com ícone, título e, se houver, o botão de voltar.
 // botao: o que vai no lugar da seta (menu de pausa).
 export function CabecalhoTela({ titulo, icone, favorito, onVoltar, botao }: { titulo: string; favorito?: string; icone?: ReactNode; onVoltar?: () => void; botao?: ReactNode }) {
+  // Com a estrela sobra menos espaço: "independência" (13 letras) quebrava no meio.
+  const longo = favorito ? /[^\s-]{11}/ : /[^\s-]{14}/
   return (
-    <header className={/[^\s-]{14}/.test(titulo) ? 'hero hero-compacto titulo-longo' : 'hero hero-compacto'}>
+    <header className={longo.test(titulo) ? 'hero hero-compacto titulo-longo' : 'hero hero-compacto'}>
       {botao}
       {onVoltar && (
         <button type="button" className="botao-voltar" onClick={onVoltar} aria-label={TEXTOS.voltar}>

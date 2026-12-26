@@ -64,16 +64,16 @@ Pedido do usuário em 2026-12-26: achar o que foi feito há mais tempo e nunca m
 | 53 | 13/12 | Mapa: nomes das cidades | `src/components/GeoMap.css` | 504: vistos, sem mudança |
 | 54 | 13/12 | Mapa: nome da resposta revelada | `src/components/GeoMap.css` | 504: o nome do país errado cobria o país certo quando ele era pequeno |
 | 55 | 13/12 | Mapa: botões de zoom | `src/components/GeoMap.css` | 503: vistos, sem mudança |
-| 56 | 13/12 | Mapa: quadros das ilhas distantes | `src/components/GeoMap.css` |  |
+| 56 | 13/12 | Mapa: quadros das ilhas distantes | `src/components/GeoMap.css` | 504: vistos no mapa dos EUA, sem mudança |
 | 57 | 13/12 | Mapa: dificuldade sem pistas | `src/components/GeoMap.css` | 503: vista, sem mudança |
 | 58 | 13/12 | Mapa: dificuldade sem fronteiras | `src/components/GeoMap.css` | 503: vista, sem mudança |
 | 59 | 13/12 | Botão voltar do Android dentro da tela | `src/components/voltaAndroid.ts` | 502: fecha também a ficha e o aviso de bloqueado |
 | 60 | 13/12 | Tecla Esc no computador | `src/components/useEsc.ts` | 502: fecha também o aviso de bloqueado |
 | 61 | 13/12 | Recordes de tempo | `src/game/recordes.ts` | 503: regra lida, sem mudança |
 | 62 | 13/12 | Exportar o progresso | `src/game/backup.ts` | 503: a cópia não voltava para quem abriu país no Domínio; ver 74 |
-| 63 | 13/12 | Arquivo do progresso baixado | `src/App.tsx` |  |
-| 64 | 13/12 | Arquivo das estatísticas baixado | `src/App.tsx` |  |
-| 65 | 13/12 | Botão de escolher arquivo | `src/index.css` |  |
+| 63 | 13/12 | Arquivo do progresso baixado | `src/App.tsx` | 505: o nome do arquivo leva a data |
+| 64 | 13/12 | Arquivo das estatísticas baixado | `src/App.tsx` | 505: o nome do arquivo leva a data |
+| 65 | 13/12 | Botão de escolher arquivo | `src/index.css` | 505: lido, sem mudança |
 | 66 | 13/12 | Sequência de dias seguidos | `src/game/diario.ts` | 503: regra lida, sem mudança |
 | 67 | 13/12 | Busca: caixa de escrever | `src/index.css` | 503: vista, sem mudança |
 | 68 | 13/12 | Busca: filtros | `src/pesquisa/Pesquisa.tsx` | 503: vistos, sem mudança |
@@ -81,7 +81,7 @@ Pedido do usuário em 2026-12-26: achar o que foi feito há mais tempo e nunca m
 | 70 | 13/12 | Rota entre países: sorteio | `src/extras/logica.ts` | 503: regra lida, sem mudança |
 | 71 | 13/12 | Zerar um quiz | `src/game/zerar.ts` | 503: regra lida, sem mudança |
 | 72 | 13/12 | Nomes de cidades amontoadas | `src/components/rotulos.ts` | 504: regra lida, sem mudança |
-| 73 | 14/12 | Botão voltar do Android entre telas | `src/components/voltaAndroid.ts` |  |
+| 73 | 14/12 | Botão voltar do Android entre telas | `src/components/voltaAndroid.ts` | 502: regra lida, sem mudança |
 | 74 | 14/12 | Importar o progresso | `src/game/backup.ts` | 503: aceita o último país do Domínio (a cópia inteira era recusada) e desfaz tudo se o aparelho encher no meio |
 | 75 | 14/12 | Domínio: níveis de cidades | `src/dominio/DominioAmerica.tsx` | 504: porcentagem e tempo em linha própria; quebravam no meio da frase |
 | 76 | 14/12 | Domínio: cor do progresso no mapa | `src/game/dominio.ts` | 504: vista, sem mudança |
@@ -94,18 +94,18 @@ Pedido do usuário em 2026-12-26: achar o que foi feito há mais tempo e nunca m
 | 83 | 14/12 | Domínio: divisão dos estados em grupos | `src/game/grupos.ts` | 504: regra lida, sem mudança |
 | 84 | 14/12 | Usuários: criar | `src/game/usuarios.ts` | 504: regra lida, sem mudança |
 | 85 | 14/12 | Usuários: trocar | `src/game/usuarios.ts` | 504: regra lida, sem mudança |
-| 86 | 14/12 | Pergunta do nome na primeira vez | `src/usuarios/Usuarios.tsx` |  |
-| 87 | 14/12 | Ícones da tela inicial | `src/components/IconesInicio.tsx` |  |
-| 88 | 15/12 | Bandeiras: países ou estados | `src/App.tsx` |  |
+| 86 | 14/12 | Pergunta do nome na primeira vez | `src/usuarios/Usuarios.tsx` | 499: refeita com o tutorial |
+| 87 | 14/12 | Ícones da tela inicial | `src/components/IconesInicio.tsx` | 503: vistos, sem mudança |
+| 88 | 15/12 | Bandeiras: países ou estados | `src/App.tsx` | 505: vista, sem mudança |
 | 89 | 17/12 | Aviso do cadeado | `src/components/Bloqueado.tsx` | 502: fecha com o voltar do Android e com Esc |
 | 90 | 17/12 | Domínio: liberar as cidades | `src/game/dominio.ts` | 504: regra lida, sem mudança |
-| 91 | 19/12 | Nome da divisão de cada país | `src/dominio/divisoes.ts` |  |
+| 91 | 19/12 | Nome da divisão de cada país | `src/dominio/divisoes.ts` | 505: em 15 idiomas saía em inglês; traduzido |
 | 92 | 19/12 | Estudo: conteúdo da ficha | `src/estudo/Estudo.tsx` | 502: vista |
-| 93 | 22/12 | Quiz de forma de governo | `src/extras/governo.ts` |  |
+| 93 | 22/12 | Quiz de forma de governo | `src/extras/governo.ts` | 505: visto, sem mudança |
 | 94 | 22/12 | Notas de países em disputa | `src/components/NotasDisputa.tsx` | 502: nota da Antártida sem repetição |
 | 95 | 22/12 | Conta dos pontos | `src/game/pontos.ts` | 504: regra lida, sem mudança |
 | 96 | 22/12 | Tela Sobre e fontes | `src/components/Sobre.tsx` | 504: um crédito tinha texto em português em todos os idiomas |
 | 97 | 22/12 | Estudo: cartão de nomes | `src/estudo/Estudo.tsx` | 502: sem siglas soltas de moeda |
-| 98 | 22/12 | Perguntas: enunciado | `src/perguntas/Perguntas.tsx` |  |
-| 99 | 22/12 | Quizzes de ano: opções | `src/extras/Extras.tsx` |  |
-| 100 | 22/12 | Perguntas: lista de erros | `src/perguntas/Perguntas.css` |  |
+| 98 | 22/12 | Perguntas: enunciado | `src/perguntas/Perguntas.tsx` | 505: visto; o título longo com estrela não quebra mais a palavra |
+| 99 | 22/12 | Quizzes de ano: opções | `src/extras/Extras.tsx` | 505: vistas, sem mudança |
+| 100 | 22/12 | Perguntas: lista de erros | `src/perguntas/Perguntas.css` | 505: a pergunta igual em todas as linhas aparece uma vez só |

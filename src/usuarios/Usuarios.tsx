@@ -55,7 +55,7 @@ export function TelaUsuarios({ usuarios, onMudar, onVoltar }: { usuarios: Usuari
         <p>{TEXTOS.limiteUsuarios}</p>
       ) : (
         <form className="adicionar-usuario" onSubmit={(e) => { e.preventDefault(); adicionar() }}>
-          <input type="text" maxLength={30} value={nome} placeholder={TEXTOS.adicionarUsuario} aria-label={TEXTOS.adicionarUsuario} onChange={(e) => { setNome(e.target.value); setErro('') }} />
+          <input type="text" maxLength={30} value={nome} placeholder={TEXTOS.qualNome} aria-label={TEXTOS.adicionarUsuario} onChange={(e) => { setNome(e.target.value); setErro('') }} />
           <button type="submit">{TEXTOS.adicionarUsuario}</button>
           {erro && <p role="alert" className="erro-nome">{erro}</p>}
         </form>

@@ -27,8 +27,30 @@ const TERMOS: Record<string, Partial<Record<Idioma, Termo>>> = {
   Voivodeship: { pt: t('voivodia', 'voivodias', true), en: t('voivodeship', 'voivodeships'), es: t('voivodato', 'voivodatos'), fr: t('voïvodie', 'voïvodies') },
   Atoll: { pt: t('atol', 'atóis'), en: t('atoll', 'atolls'), es: t('atolón', 'atolones'), fr: t('atoll', 'atolls') },
 }
-const PADRAO = TERMOS.Region
+// Nos outros idiomas os textos só usam o plural. Sem isto, saía em inglês no meio da frase ("Quiz: states").
+const ORDEM = ['State', 'Province', 'Region', 'District', 'Department', 'County', 'Prefecture', 'Governorate', 'Parish', 'Municipality', 'Canton', 'Division', 'Emirate', 'Voivodeship', 'Atoll']
+const PLURAIS: Partial<Record<Idioma, string>> = {
+  az: 'ştatlar, əyalətlər, regionlar, rayonlar, departamentlər, qraflıqlar, prefekturalar, mühafəzələr, icmalar, bələdiyyələr, kantonlar, dairələr, əmirliklər, voyevodluqlar, atollar',
+  cs: 'státy, provincie, regiony, distrikty, departementy, hrabství, prefektury, guvernoráty, farnosti, obce, kantony, oblasti, emiráty, vojvodství, atoly',
+  de: 'Bundesstaaten, Provinzen, Regionen, Distrikte, Departements, Grafschaften, Präfekturen, Gouvernements, Gemeinden, Gemeinden, Kantone, Divisionen, Emirate, Woiwodschaften, Atolle',
+  fil: 'mga estado, mga lalawigan, mga rehiyon, mga distrito, mga departamento, mga kondado, mga prepektura, mga gobernorado, mga parokya, mga munisipalidad, mga kanton, mga dibisyon, mga emirato, mga boybodato, mga atol',
+  ha: 'jihohi, larduna, yankuna, gundumomi, sassa, ƙananan hukumomi, larduna, larduna, gundumomi, ƙananan hukumomi, yankuna, sassa, masarautu, larduna, tsibirai',
+  hu: 'államok, tartományok, régiók, körzetek, megyék, megyék, prefektúrák, kormányzóságok, egyházközségek, községek, kantonok, kerületek, emírségek, vajdaságok, atollok',
+  id: 'negara bagian, provinsi, wilayah, distrik, departemen, kabupaten, prefektur, kegubernuran, paroki, kotamadya, kanton, divisi, emirat, provinsi, atol',
+  it: 'stati, province, regioni, distretti, dipartimenti, contee, prefetture, governatorati, parrocchie, comuni, cantoni, divisioni, emirati, voivodati, atolli',
+  nl: "staten, provincies, regio's, districten, departementen, graafschappen, prefecturen, gouvernementen, parochies, gemeenten, kantons, divisies, emiraten, woiwodschappen, atollen",
+  pl: 'stany, prowincje, regiony, dystrykty, departamenty, hrabstwa, prefektury, gubernatorstwa, parafie, gminy, kantony, okręgi, emiraty, województwa, atole',
+  ro: 'state, provincii, regiuni, districte, departamente, comitate, prefecturi, guvernorate, parohii, municipalități, cantoane, diviziuni, emirate, voievodate, atoli',
+  sv: 'delstater, provinser, regioner, distrikt, departement, län, prefekturer, guvernement, socknar, kommuner, kantoner, divisioner, emirat, vojvodskap, atoller',
+  sw: 'majimbo, mikoa, mikoa, wilaya, idara, kaunti, wilaya, mikoa, parokia, manispaa, majimbo, tarafa, falme, mikoa, atoli',
+  uz: 'shtatlar, viloyatlar, mintaqalar, tumanlar, departamentlar, okruglar, prefekturalar, muhofazalar, okruglar, munitsipalitetlar, kantonlar, okruglar, amirliklar, voyevodaliklar, atollar',
+  yo: 'ìpínlẹ̀, ìgbèríko, ẹkùn, àgbègbè, ẹ̀ka, ìjọba ìbílẹ̀, ẹkùn, ìgbèríko, àgbègbè, ìjọba ìbílẹ̀, ẹkùn, ẹkùn, ẹ́míréètì, ìgbèríko, erékùṣù',
+}
+const IGUAIS: Record<string, string> = { 'Administrative State': 'State', 'Autonomous Province': 'Province', 'Regional Council': 'Region', 'Urban county': 'County' }
 
 export function divisao(pais: string, idioma: Idioma): Termo {
-  return porIdioma(TERMOS[pais === 'US' ? 'State' : (TIPOS as Record<string, string>)[pais]] ?? PADRAO, idioma) ?? PADRAO.en!
+  const lido = pais === 'US' ? 'State' : (TIPOS as Record<string, string>)[pais]
+  const tipo = lido in TERMOS ? (IGUAIS[lido] ?? lido) : 'Region'
+  const plural = PLURAIS[idioma]?.split(', ')[ORDEM.indexOf(tipo)]
+  return plural ? t(plural, plural) : porIdioma(TERMOS[tipo], idioma)!
 }

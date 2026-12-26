@@ -36,7 +36,7 @@ import { lerUsuarios, registrarHistorico, trocarUsuario, type Usuarios } from '.
 import { Historico, TelaUsuarios } from './usuarios/Usuarios'
 import { BoasVindas } from './usuarios/BoasVindas'
 import { registrarResposta } from './game/leitner'
-import { diasFeitos, sequenciaAtual } from './game/diario'
+import { chaveDia, diasFeitos, sequenciaAtual } from './game/diario'
 import { exportarProgresso, importarProgresso } from './game/backup'
 import { ESTADOS_EN, nomeEstado } from './data/geo'
 import { APELIDOS_EUA } from './data/siglasEua'
@@ -194,7 +194,7 @@ const CORES_MAPA: Config['corMapa'][] = ['padrao', 'bege', 'cinza']
 function baixarEstatisticas() {
   const a = document.createElement('a')
   a.href = URL.createObjectURL(new Blob([localStorage.getItem('seterra:estatisticas') ?? '{}'], { type: 'application/json' }))
-  a.download = 'peterra-estatisticas.json'
+  a.download = `peterra-estatisticas-${chaveDia()}.json`
   a.click()
   setTimeout(() => URL.revokeObjectURL(a.href), 10_000)
 }
@@ -202,7 +202,7 @@ function baixarEstatisticas() {
 function baixarProgresso() {
   const a = document.createElement('a')
   a.href = URL.createObjectURL(new Blob([exportarProgresso()], { type: 'application/json' }))
-  a.download = 'peterra-progresso.json'
+  a.download = `peterra-progresso-${chaveDia()}.json`
   a.click()
   setTimeout(() => URL.revokeObjectURL(a.href), 10_000)
 }

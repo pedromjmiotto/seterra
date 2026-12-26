@@ -42,3 +42,15 @@
 - **Arquivos:** `src/components/{rotulos.ts,Abas.css,Sobre.tsx}`, `src/game/zerar.ts`, `src/App.tsx`, `src/dominio/DominioAmerica.tsx`, `src/maiores/MaioresCidades.tsx`, `src/index.css`, testes, docs.
 - **Verificação:** todas as etapas do `npm run check` (557 testes, um novo); fotos em 360 e 320 px, claro e escuro. Não testado num celular de verdade.
 - **Commit:** "O nome do país errado não cobre mais o país certo".
+
+### Rodada 505 — Fim da lista das 100 coisas mais antigas
+
+- **Nome da divisão:** em 15 idiomas, "estados", "províncias" e os outros saíam em inglês no meio da frase ("Quiz: states" em alemão). Traduzidos; em suaíli, a frase mudou para concordar com qualquer um deles.
+- **Lista de erros:** quando a pergunta é igual em todas as linhas ("Qual é o país desta bandeira?"), aparece uma vez só, no alto. Cabem nove erros na tela, eram oito.
+- **Título longo:** "Ano de independência do país" quebrava como "independênc-ia". Com a estrela ao lado, o ícone dá lugar à palavra.
+- **Usuários:** o campo pergunta o nome, em vez de repetir o texto do botão.
+- **Domínio:** a porcentagem sem o traço, que ficava solto no começo da linha.
+- **Arquivos baixados:** o nome leva a data, para não confundir uma cópia com outra.
+- **Arquivos:** `src/dominio/divisoes.ts` (+teste), `src/i18n/sw.ts`, `src/perguntas/Erros.tsx`, `src/components/Cabecalho.tsx`, `src/usuarios/`, `src/dominio/DominioAmerica.tsx`, `src/App.tsx`, docs.
+- **Verificação:** todas as etapas do `npm run check` (558 testes, um novo); fotos em 360 e 320 px, claro e escuro. As traduções não foram revisadas por quem fala os idiomas.
+- **Commit:** "Nome da divisão dos países em todos os idiomas e fim da lista das mais antigas".

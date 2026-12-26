@@ -33,8 +33,10 @@
   margin-top: 12px;
 }
 
-.adicionar-usuario input {
-  flex: 1 1 160px;
+.adicionar-usuario input,
+.adicionar-usuario button {
+  /* No celular, um embaixo do outro: lado a lado, a pergunta do nome saía cortada. */
+  flex: 1 1 220px;
 }
 
 .erro-nome {

@@ -80,7 +80,7 @@ export const sw = {
   quizCapitais: (d: D) => `Jaribio la miji mikuu · ${d.varios}`,
   quizEstados: (d: D) => `Jaribio: ${d.varios}`,
   quizCidades: 'Jaribio la miji',
-  desbloqueioCidades: (d: D) => `Pata angalau 80% kwenye jaribio la ${d.varios} za nchi ili kufungua miji. Jaribio hili pekee ndilo linalohesabiwa; jaribio la miji mikuu halifungui chochote.`,
+  desbloqueioCidades: (d: D) => `Pata angalau 80% kwenye jaribio la nchi: ${d.varios}, ili kufungua miji. Jaribio hili pekee ndilo linalohesabiwa; jaribio la miji mikuu halifungui chochote.`,
   faltamAcertos: (n: number) => (n === 1 ? 'Bado jibu sahihi 1.' : `Bado majibu sahihi ${n}.`),
   bloqueadoPais: (pais: string) => `${pais} imefungwa. Pata angalau 80% kwenye jaribio la majimbo ya nchi hii ili kufungua miji yake.`,
   bloqueadoContinente: 'Bado hakuna nchi katika bara hili yenye miji iliyofunguliwa. Pata angalau 80% kwenye jaribio la majimbo ya nchi moja.',
