@@ -6,6 +6,7 @@ Ficam em `ferramentas/`. Cada um serve a pasta `dist`, abre um Edge invisível i
 |---|---|
 | `enquadramento.mjs` | foto e lista de países escondidos |
 | `cobertura.mjs` | regiões com mais de 25% cobertas por botão, pergunta ou caixa |
+| `tapado.mjs` | quizzes de estados de todos os países, no celular: estados com 20% ou mais escondidos por botão, mini-mapa, resposta ou fora da tela |
 | `varredura.mjs` | quiz de estados de todos os países de um continente: o que abre coberto ou fora da tela |
 | `mar-falso.mjs` | fotos ao abrir e arrastando para cima e para baixo |
 | `teclado.mjs` | Digitar com o teclado aberto |

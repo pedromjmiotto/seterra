@@ -23,3 +23,5 @@
 - Capitais de Madagascar, mais perguntas em Estreitos, bandeiras das províncias da China (item 205).
 
 - Nomes na língua local em khmer, laosiano, armênio, georgiano, cingalês e taana usam a fonte do aparelho, porque o jogo não traz fonte para essas escritas. Precisa baixar os pacotes Noto (pede um sim do usuário).
+
+- Quizzes de estados com algo ainda 20% ou mais escondido ao abrir (rodada 521): Dinamarca (Bornholm fica fora da tela, nos dois tamanhos) e, só em 320 x 568, Guiné Equatorial (40% de uma província sob os botões), Reino Unido e EUA (20% de um estado sob a régua).

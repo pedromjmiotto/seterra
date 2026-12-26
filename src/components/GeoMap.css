@@ -550,6 +550,11 @@ html:not([data-tons='nao']) .geomap:not(.sem-fronteiras, .sem-pistas, .realista)
   fill: transparent;
 }
 
+/* A conta do que os botões cobrem olha através deles. */
+.medindo .geomap-zoom {
+  pointer-events: none;
+}
+
 @media (hover: none) {
   .com-gl:not(.medindo) .copia {
     pointer-events: none;

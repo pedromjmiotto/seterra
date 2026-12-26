@@ -204,6 +204,12 @@
   bottom: 92px;
 }
 
+/* País que chega ao canto da direita e deixa o da esquerda livre (Peru): quem decide é o MiniMapa. No fim do quiz, voltam para a direita. */
+.jogo-tela > .clicar:not(:has(.clicar-resumo)) .geomap-zoom.a-esquerda {
+  right: auto;
+  left: 8px;
+}
+
 /* No celular, a barra quebra em duas linhas com letra larga ou em alguns idiomas (espanhol, francês). */
 @media (max-width: 600px) {
   .jogo-tela {

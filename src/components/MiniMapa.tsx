@@ -35,11 +35,12 @@ function regioesEmbaixo({ left, top, width, height }: DOMRect): number {
       const regiao = document.elementFromPoint?.(left + (width * i) / 6, top + (height * j) / 4)?.closest('.regiao, .quadro')
       if (regiao) n++
     }
-  // As pequenas passam entre os pontos da grade (Ponta Negra, no Congo): entram todas na conta do meio.
+  // As pequenas passam entre os pontos da grade (Ponta Negra, no Congo): entram todas na conta do meio, ou de 40% cobertos (Maurício).
   for (const regiao of document.querySelectorAll('.clicar .regiao, .clicar .quadro')) {
     const r = regiao.getBoundingClientRect()
     const [x, y] = [r.left + r.width / 2, r.top + r.height / 2]
-    if (x > left && x < left + width && y > top && y < top + height) n += 100
+    const lado = (a: number, b: number, c: number, d: number) => Math.max(0, Math.min(a + b, c + d) - Math.max(a, c)) / b
+    if ((x > left && x < left + width && y > top && y < top + height) || lado(r.left, r.width, left, width) * lado(r.top, r.height, top, height) > 0.4) n += 100
   }
   return n
 }
@@ -52,6 +53,11 @@ export function anelDoPais(pais: Item): [number, number] | undefined {
   return Math.max(x1 - x0, y1 - y0) < 7 || x1 - x0 < 4 || caminho.area(maior) < 12 ? [Math.min(LARGO - 7.5, Math.max(7.5, (x0 + x1) / 2)), Math.max(7.5, (y0 + y1) / 2)] : undefined
 }
 
+// Do preferido ao último: em cima à direita, embaixo à esquerda, em cima à esquerda (sob a régua).
+const CANTOS_DO_MINI = ['', 'embaixo', 'a-esquerda']
+// Pontos da grade de regioesEmbaixo (são 35) a partir dos quais os botões de zoom atrapalham.
+const MUITO_COBERTO = 3
+
 // Só aparece já no canto certo.
 const ESCONDIDO = { visibility: 'hidden' } as const
 
@@ -62,7 +68,7 @@ export const MiniMapa = memo(function MiniMapa({ paises, pais }: { paises: Item[
   useEffect(() => {
     if (!TERRA.has(paises)) desenharTerra(paises, setTerra)
   }, [paises])
-  // O país do quiz tem a vez: se o canto de cima cobre uma região e o de baixo cobre menos, o mini-mapa desce.
+  // O país do quiz tem a vez: o mini-mapa e os botões de zoom vão para os cantos em que cobrem menos regiões.
   useEffect(() => {
     const conferir = () => {
       const mini = ref.current
@@ -78,13 +84,35 @@ export const MiniMapa = memo(function MiniMapa({ paises, pais }: { paises: Item[
       for (const g of escondidas) g.style.display = 'none'
     }
     const escolherCanto = (mini: SVGSVGElement) => {
-      const emCima = regioesEmbaixo(mini.getBoundingClientRect())
-      if (emCima === 0) return
-      mini.classList.add('embaixo')
-      const embaixo = regioesEmbaixo(mini.getBoundingClientRect())
-      if (embaixo >= emCima) mini.classList.remove('embaixo')
-      // Nos dois cantos há uma região inteira: melhor sem mini-mapa do que com ela escondida.
-      if (Math.min(emCima, embaixo) >= 100) mini.style.visibility = 'hidden'
+      const zoom = document.querySelector('.clicar .geomap-zoom')
+      // Canto = classe que leva até ele; '' é o de sempre.
+      const levar = (e: Element | null, canto: string) => {
+        e?.classList.remove('embaixo', 'a-esquerda')
+        if (canto) e?.classList.add(canto)
+      }
+      const cobre = (e: Element | null, canto: string) => {
+        levar(e, canto)
+        return e ? regioesEmbaixo(e.getBoundingClientRect()) : 0
+      }
+      const zoomNoLugar = cobre(zoom, '')
+      // Os botões só trocam de lado quando cobrem bastante: por uma beirada, não vale tirá-los do lugar de sempre.
+      const lados = zoomNoLugar < MUITO_COBERTO ? [''] : ['', 'a-esquerda']
+      const custoDoZoom = lados.map((lado) => (lado ? cobre(zoom, lado) : zoomNoLugar))
+      const custoDoMini: number[] = []
+      for (const canto of CANTOS_DO_MINI) if (!custoDoMini.includes(0) || lados.length > 1) custoDoMini.push(cobre(mini, canto))
+      let melhor = { lado: '', canto: '', custo: Infinity, mini: 0 }
+      lados.forEach((lado, i) =>
+        custoDoMini.forEach((n, j) => {
+          // Embaixo à esquerda só cabe um dos dois.
+          if (lado && CANTOS_DO_MINI[j] === 'embaixo') return
+          const custo = custoDoZoom[i] + n
+          if (custo < melhor.custo) melhor = { lado, canto: CANTOS_DO_MINI[j], custo, mini: n }
+        }),
+      )
+      levar(zoom, melhor.lado)
+      levar(mini, melhor.canto)
+      // Em todo canto há uma região inteira: melhor sem mini-mapa do que com ela escondida.
+      if (melhor.mini >= 100) mini.style.visibility = 'hidden'
     }
     // O mapa entra depois da tela (GeoMap), e as formas que se medem só vão para o lugar com a tela parada: medido antes, o mini-mapa às vezes ficava em cima do país.
     const lugar = (quiz: Element, grupo: string) => quiz.querySelector(grupo)?.getAttribute('transform')

@@ -18,6 +18,12 @@
   left: 8px;
 }
 
+.mini-mapa.a-esquerda {
+  top: calc(var(--topo-mapa, 58px) + 26px + env(safe-area-inset-top, 0px));
+  right: auto;
+  left: 8px;
+}
+
 .mini-terra {
   fill: var(--cor-texto-suave);
 }
