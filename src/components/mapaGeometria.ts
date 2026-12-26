@@ -38,8 +38,8 @@ const FIPS_ALASCA = '02'
 export const FIPS_HAVAI = '15'
 // Canto do Pacífico onde fica o quadro do Havaí (longitude, latitude do mapa principal).
 const LUGAR_DO_QUADRO: [number, number] = [-128, 26]
-// Fiji, Divisão do Oeste: um recife desabitado, 450 km a sudoeste, encolheria o mapa. Tóquio: as ilhas Ogasawara, mil km ao sul. Nordland: Jan Mayen.
-const SEM_ILHOTA_LONGE = new Set(['FJI-2620', 'JPN-1860', 'NOR-75'])
+// Fiji, Divisão do Oeste: um recife desabitado, 450 km a sudoeste, encolheria o mapa. Tóquio: as ilhas Ogasawara, mil km ao sul. Nordland: Jan Mayen. Tongatapu: Ata, desabitada.
+const SEM_ILHOTA_LONGE = new Set(['FJI-2620', 'JPN-1860', 'NOR-75', 'TON-4945'])
 
 const FOLGA_DO_QUADRO = 14
 
@@ -459,6 +459,10 @@ export const LUGAR_DAS_ILHAS: Record<string, [number, number]> = {
   'JPN-3502': [135.4, 30.5],
   // Noruega: Svalbard, ao norte, mais perto do polo que do país.
   'NOR-901': [8, 69],
+  // Tonga: Niuas, 300 km ao norte do resto. Abria atrás da régua e deixava as outras ilhas minúsculas.
+  'TON-4947': [-174.66, -18.2],
+  // Granada: Carriacou, ao norte.
+  'GRD-5069': [-61.68, 12.305],
   // Taiwan: Kinmen, encostada na China.
   'TWN-3415': [119.35, 24.4],
   // Nova Zelândia: Kermadec, Chatham, Antípodas, Campbell e Auckland.
@@ -483,8 +487,8 @@ export const LUGAR_DAS_ILHAS: Record<string, [number, number]> = {
 // Hatobohei também: os dois recifes, longe um do outro, são mais largos que Palau.
 // Kermadec, Antípodas, Campbell, Sonsorol, Redonda e Rotuma ampliadas: no tamanho certo seriam só um ponto.
 // Praslin e La Digue, e as Ilhas Exteriores, num terço: no tamanho certo, empurravam Mahé para um canto.
-// Okinawa e Svalbard na metade: são quase tão compridas quanto a ilha principal do país.
-const ESCALA_DAS_ILHAS: Record<string, number> = { 'JPN-3502': 0.5, 'NOR-901': 0.5, 'SYC-5204': 0.35, 'SYC-5197': 0.25, 'ES-R-Canary Is.': 0.6, 'ECU-1270': 0.55, 'PRT-735': 0.35, 'PRT-736': 0.5, 'PLW-5247': 0.5, 'PLW-5259': 3, 'ATG-5091': 0.5, 'ATG-5092': 3, 'NZL-5471': 3, 'NZL-5477': 3, 'NZL-5478': 2, 'FJI-2658': 2 }
+// Okinawa, Svalbard e Niuas na metade: são quase tão compridas quanto o resto do país.
+const ESCALA_DAS_ILHAS: Record<string, number> = { 'JPN-3502': 0.5, 'NOR-901': 0.5, 'TON-4947': 0.42, 'GRD-5069': 0.8, 'SYC-5204': 0.35, 'SYC-5197': 0.25, 'ES-R-Canary Is.': 0.6, 'ECU-1270': 0.55, 'PRT-735': 0.35, 'PRT-736': 0.5, 'PLW-5247': 0.5, 'PLW-5259': 3, 'ATG-5091': 0.5, 'ATG-5092': 3, 'NZL-5471': 3, 'NZL-5477': 3, 'NZL-5478': 2, 'FJI-2658': 2 }
 
 // País no lugar; cada arquipélago num quadro sobre o mar, na mesma escala (menos os de ESCALA_DAS_ILHAS).
 function enquadrarComQuadros(perto: Item[], longe: Item[], contorno: Item[]): Enquadrado {

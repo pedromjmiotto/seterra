@@ -74,3 +74,11 @@
 - **Arquivos:** `src/components/mapaGeometria.ts`, docs.
 - **Verificação:** todas as etapas do `npm run check` (522 testes); fotos em 360, 411, 768 (Portugal) e 1280 px; toque em cada região dos três países marca a certa, e no mar dos quadros também; Espanha com 0 quadros perdidos com o celular 8x mais lento. Não testado num celular de verdade.
 - **Commit:** "Espanha, Portugal e Equador abrem maiores".
+
+### Rodada 469 — Tonga e Granada maiores e descobertas
+
+- **O que mudou:** em Tonga, as ilhas Niuas (300 km ao norte) abriam atrás da régua num celular alto e deixavam o resto minúsculo; foram para um quadro à parte. Em Granada, Carriacou foi para um quadro, e o mini-mapa não cobre mais a ponta da ilha principal. Os dois países abrem bem maiores (Tonga cerca de 1,5 vez; Granada, 1,7). A ilhota Ata, de Tonga, desabitada, pode abrir fora da tela.
+- **Varredura:** os mapas de estados dos cinco continentes em 360x640 e 411x870. Restam só coberturas parciais em 360x640, com espaço livre para tocar: Mtwara (Tanzânia), um distrito do Peru e Davao (Filipinas) sob os botões, um de Sri Lanka sob a régua, São Tomé e um de Palau sob o mini-mapa. Bornholm (Dinamarca) e as ilhas Hawar (Bahrein) abrem fora da tela por escolha antiga: o resto da região delas está visível. Em 320x568, metade de Vava'u (Tonga) fica sob o mini-mapa.
+- **Arquivos:** `src/components/mapaGeometria.ts`, testes, docs.
+- **Verificação:** todas as etapas do `npm run check` (522 testes); fotos em 360, 411, 768 (Tonga) e 1280 px (Granada); toque em cada região marca a certa. Não testado num celular de verdade.
+- **Commit:** "Tonga e Granada maiores e descobertas".
