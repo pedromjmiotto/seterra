@@ -1,5 +1,5 @@
 // Processo principal do Electron: abre o app offline, a partir dos arquivos locais.
-import { app, BrowserWindow, Menu, session, shell } from 'electron'
+import { app, BrowserWindow, Menu, screen, session, shell } from 'electron'
 import path from 'node:path'
 
 const PASTA_APP = path.join(__dirname, 'app')
@@ -14,11 +14,14 @@ function bloquearRedesExternas() {
 }
 
 function criarJanela() {
+  // Em notebook de 768 px de altura, os 800 passavam da tela e a parte de baixo do quiz ficava escondida.
+  const { width, height } = screen.getPrimaryDisplay().workAreaSize
   const janela = new BrowserWindow({
-    width: 1280,
-    height: 800,
-    minWidth: 900,
-    minHeight: 600,
+    width: Math.min(1280, width),
+    height: Math.min(800, height),
+    // Cabe em metade de uma tela pequena: o app funciona a partir de 320 px.
+    minWidth: 480,
+    minHeight: 480,
     title: 'PeTerra',
     icon: path.join(PASTA_APP, 'icon-512.png'),
     webPreferences: {

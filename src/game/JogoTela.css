@@ -225,6 +225,13 @@
   }
 }
 
+/* Celular de 320 px: "Papúa Nueva Guinea" cabe numa linha. */
+@media (max-width: 340px) {
+  .jogo-tela .clicar-alvo:not(.longo) {
+    font-size: 1.5rem;
+  }
+}
+
 /* Digitar: o mapa fica entre a barra do topo e o campo. */
 .jogo-tela > .digitar .geomap.tela-cheia .geomap-svg {
   margin-top: 44px;

@@ -214,3 +214,13 @@ Pedido do usuário em 2026-12-26.
 - **Arquivos:** `src/usuarios/BoasVindas.tsx`, `src/usuarios/Usuarios.css`, `src/config.ts`, `src/App.tsx`, `src/i18n/*`, testes, docs.
 - **Verificação:** todas as etapas do `npm run check`, com dois testes novos; fotos em 360, 320 e 1280 px. Traduções não revisadas. Não testado num celular de verdade.
 - **Commit:** "Primeira abertura com tutorial, no idioma do aparelho".
+
+### Rodada 500 — Estatísticas, caixa do nome e janela do programa
+
+- **Estatísticas:** o tempo jogado de 100 horas em diante mostra só as horas, para não quebrar o cartão. Em "Seus quizzes", cada quiz fica num cartão.
+- **Caixa do nome no Clicar:** medida com 1.213 nomes de países de todos os idiomas. Em 320 px, nove ocupavam duas linhas altas e cobriam o mapa; agora cabem numa.
+- **Programa do computador:** a janela abria com 800 px de altura e passava da tela em notebook de 768. Agora respeita a tela e pode encolher até 480 px (antes, 900).
+- **Versão 0.120.0** gerada em APK e exe, sem publicar no site.
+- **Arquivos:** `src/game/tempo.ts` (+teste), `src/game/JogoTela.css`, `src/estatisticas/Estatisticas.css`, `electron/main.ts`, docs.
+- **Verificação:** todas as etapas do `npm run check`; fotos em 360, 320 e 1280 px. Não testado num celular de verdade.
+- **Commit:** "Versão 0.120.0: abertura com tutorial, pausa em todos os quizzes e maiores cidades".

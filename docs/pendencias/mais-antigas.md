@@ -18,7 +18,7 @@ Pedido do usuário em 2026-12-26: achar o que foi feito há mais tempo e nunca m
 | 7 | 11/12 | Texto do resultado compartilhado | `src/game/compartilhar.ts` | 497: vista, sem mudança |
 | 8 | 11/12 | Clicar: sorteio da ordem das perguntas | `src/game/clickMode.ts` | 497: vista, sem mudança |
 | 9 | 11/12 | Clicar: passagem para a próxima pergunta | `src/game/clickMode.ts` | 497: vista, sem mudança |
-| 10 | 11/12 | Clicar: caixa com o nome pedido | `src/game/ClickGame.css` |  |
+| 10 | 11/12 | Clicar: caixa com o nome pedido | `src/game/ClickGame.css` | 500: 1.213 nomes longos medidos; em 320 px, nove ocupavam duas linhas altas |
 | 11 | 11/12 | Mapa: piscar da resposta certa | `src/components/GeoMap.css` | 497: com "Reduzir movimento", a resposta não ficava vermelha |
 | 12 | 11/12 | Mapa: cor de lugar destacado | `src/components/GeoMap.css` | 497: retirada, nenhuma tela usava |
 | 13 | 11/12 | Mapa: modo com menos movimento | `src/components/GeoMap.css` | 497: mesmo conserto da 11 |
@@ -29,18 +29,18 @@ Pedido do usuário em 2026-12-26: achar o que foi feito há mais tempo e nunca m
 | 18 | 11/12 | Estudo: marca de aprendido em cada país | `src/estudo/Estudo.tsx` | 497: vista, sem mudança |
 | 19 | 11/12 | Estudo: contagem por região | `src/estudo/Estudo.tsx` | 497: vista, sem mudança |
 | 20 | 11/12 | Estudo: rodada de treino | `src/estudo/Estudo.tsx` | 497: campo de escrever sem corretor e aviso de erro lido em voz alta |
-| 21 | 11/12 | Estatísticas: cartões de número | `src/estatisticas/Estatisticas.css` |  |
-| 22 | 11/12 | Estatísticas: lista de quizzes | `src/estatisticas/Estatisticas.css` |  |
-| 23 | 11/12 | Estatísticas: conquistas | `src/estatisticas/Estatisticas.css` |  |
-| 24 | 11/12 | Estatísticas: barras de progresso | `src/estatisticas/Estatisticas.css` |  |
+| 21 | 11/12 | Estatísticas: cartões de número | `src/estatisticas/Estatisticas.css` | 500: "125 h 00 min" quebrava o cartão; de 100 horas em diante, só as horas |
+| 22 | 11/12 | Estatísticas: lista de quizzes | `src/estatisticas/Estatisticas.css` | 500: os quizzes ganharam cartão; estavam soltos no fundo |
+| 23 | 11/12 | Estatísticas: conquistas | `src/estatisticas/Estatisticas.css` | 500: vista, sem mudança |
+| 24 | 11/12 | Estatísticas: barras de progresso | `src/estatisticas/Estatisticas.css` | 500: vista com dados, sem mudança |
 | 25 | 11/12 | Topo da tela inicial | `src/index.css` | 499: medida em 3 tamanhos, claro e escuro; sem mudança |
 | 26 | 11/12 | Topo compacto das outras telas | `src/index.css` | 499: medida em 3 tamanhos, claro e escuro; sem mudança |
 | 27 | 11/12 | Listas de botões dos menus | `src/index.css` | 499: medida em 3 tamanhos, claro e escuro; sem mudança |
 | 28 | 11/12 | Botão verde principal | `src/index.css` | 499: medida em 3 tamanhos, claro e escuro; sem mudança |
 | 29 | 11/12 | Botão de voltar | `src/index.css` | 499: medida em 3 tamanhos, claro e escuro; sem mudança |
-| 30 | 11/12 | Cabeçalho do jogo | `src/index.css` |  |
+| 30 | 11/12 | Cabeçalho do jogo | `src/index.css` | 500: vista, sem mudança |
 | 31 | 11/12 | Botões da tela inicial | `src/index.css` | 499: medida em 3 tamanhos, claro e escuro; sem mudança |
-| 32 | 11/12 | Botões de resposta | `src/index.css` |  |
+| 32 | 11/12 | Botões de resposta | `src/index.css` | 500: vista (foto da 498), sem mudança |
 | 33 | 11/12 | Sinal de certo e errado | `src/index.css` |  |
 | 34 | 11/12 | Animação de entrada das telas | `src/index.css` |  |
 | 35 | 11/12 | Contorno de quem usa teclado | `src/index.css` |  |
@@ -48,7 +48,7 @@ Pedido do usuário em 2026-12-26: achar o que foi feito há mais tempo e nunca m
 | 37 | 11/12 | Títulos grandes | `src/index.css` | 499: medida em 3 tamanhos, claro e escuro; sem mudança |
 | 38 | 11/12 | Títulos menores | `src/index.css` | 499: medida em 3 tamanhos, claro e escuro; sem mudança |
 | 39 | 11/12 | Computador: programa sem internet | `electron/main.ts` |  |
-| 40 | 12/12 | Computador: janela do programa | `electron/main.ts` |  |
+| 40 | 12/12 | Computador: janela do programa | `electron/main.ts` | 500: a janela cabe em notebook de 768 px de altura e encolhe até 480 px |
 | 41 | 12/12 | Desafio diário: topo do calendário | `src/diario/Diario.css` |  |
 | 42 | 12/12 | Desafio diário: dia feito | `src/diario/Diario.css` |  |
 | 43 | 12/12 | Maior sequência de dias | `src/game/estatisticas.ts` |  |

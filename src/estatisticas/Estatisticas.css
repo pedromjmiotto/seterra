@@ -82,8 +82,9 @@
   gap: var(--espaco-3);
   align-items: center;
   padding: var(--espaco-3);
+  border: 1px solid var(--cor-borda);
   border-radius: 16px;
-  background: var(--cor-fundo);
+  background: var(--cor-botao);
 }
 
 .icone {
