@@ -508,3 +508,9 @@ data/fontes/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR de n
 - **Quiz "Capital mais próxima" (2026-12-26):** distância em linha reta entre as coordenadas de `src/data/world.json` (Natural Earth), só entre países de uma capital. A segunda mais perto fica pelo menos 15% mais longe.
 
 - `src/data/centrosLugares.json` (2026-12-26): centro de cada rio, serra, deserto, mar, lago e ilha, calculado por `scripts/dados/build-centros-lugares.mjs` a partir dos arquivos de lugares já registrados aqui. Nenhuma fonte nova.
+
+- **Seis quizzes da rodada 518 (2026-12-26):** nada foi baixado; usam fontes já registradas acima.
+  - "Capital mais ao norte" e "Distância entre capitais": coordenadas de `src/data/world.json` (Natural Earth), só de países de uma capital. Distância em linha reta, arredondada.
+  - "País da cidade" e "Cidade mais populosa": `src/data/maioresCidades.json` (ONU e Wikidata). Na segunda, as erradas têm no máximo 75% da população da certa. Taiwan fora da primeira.
+  - "País do estado": `src/data/estadosDoQuiz.json`, gerado por `scripts/dados/build-estados-do-quiz.mjs` com os nomes do Natural Earth. Fora: país com menos de 10 milhões de habitantes, nome repetido, nome genérico ("Norte") e regiões disputadas (lista no script).
+  - "Nome na língua local": `src/data/nomesLocais.json`. Fora: Jamaica (patoá, que o modelo sabe não ser oficial), Mongólia (escrita vertical) e San Marino (a fonte traz "San Marco", errado).

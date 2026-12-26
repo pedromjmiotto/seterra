@@ -1,4 +1,5 @@
 import { geoArea, geoCentroid, geoDistance } from 'd3-geo'
+import MAIORES from '../data/maioresCidades.json'
 import FISICA from '../data/fisica.json'
 import LUGARES from '../data/lugares.json'
 import { describe, expect, it } from 'vitest'
@@ -523,4 +524,34 @@ it('capital mais próxima: rodada cheia, quatro opções e a certa com folga de 
 // Falhou depois de mudar um lugar? Rode scripts/dados/build-centros-lugares.mjs.
 it('centros dos lugares prontos em arquivo iguais aos do D3', () => {
   for (const [tipo, lista] of Object.entries(LUGARES_QUIZ)) for (const x of lista) expect(geoDistance(centroDoLugar(tipo, x.id), geoCentroid(x.geometry as never)), `${tipo} ${x.id}`).toBeLessThan(0.001)
+})
+
+it('quizzes da rodada 518: rodada cheia, quatro opções diferentes, uma certa, sem o nome do país na pergunta', () => {
+  const nome = (a: string) => PAISES.find((p) => p.alpha2 === a)!.nome
+  for (let i = 0; i < 20; i++) {
+    for (const tipo of ['capitalNorte', 'distanciaCapitais', 'paisDaCidade', 'cidadeMaior', 'paisDoEstado', 'nomeLocal'] as const) {
+      const rodada = montar(tipo, new Map())
+      expect(rodada, tipo).toHaveLength(10)
+      for (const p of rodada) {
+        expect(new Set(p.opcoes.map((o) => o.rotulo)).size, `${tipo}: ${p.texto}`).toBe(4)
+        expect(p.opcoes.filter((o) => o.id === p.certo), p.texto).toHaveLength(1)
+        if (tipo === 'paisDaCidade' || tipo === 'paisDoEstado' || tipo === 'nomeLocal') expect(p.texto).not.toContain(nome(p.certo))
+      }
+    }
+  }
+})
+
+it('capital mais ao norte, distância e cidade maior: a certa é a certa, com folga', () => {
+  const posicao = (a: string) => PAISES.find((p) => p.alpha2 === a)!.posicao!
+  const pop = (id: string) => MAIORES.find((c) => c.id === id)!.pop
+  for (let i = 0; i < 20; i++) {
+    for (const p of montar('capitalNorte', new Map())) for (const o of p.opcoes) if (o.id !== p.certo) expect(posicao(o.id)[1], p.texto).toBeLessThanOrEqual(posicao(p.certo)[1] - 3)
+    for (const p of montar('cidadeMaior', new Map())) for (const o of p.opcoes) if (o.id !== p.certo) expect(pop(o.id), p.texto).toBeLessThanOrEqual(pop(p.certo) * 0.75)
+    for (const p of montar('distanciaCapitais', new Map())) {
+      const km = geoDistance(posicao(p.sobre![0]), posicao(p.sobre![1])) * 6371
+      const erro = (r: string) => Math.abs(Number(r.replace(/\D/g, '')) - km)
+      expect([...p.opcoes].sort((a, b) => erro(a.rotulo) - erro(b.rotulo))[0].id, p.texto).toBe(p.certo)
+      for (const o of p.opcoes) expect(Number(o.rotulo.replace(/\D/g, ''))).toBeLessThanOrEqual(20050)
+    }
+  }
 })

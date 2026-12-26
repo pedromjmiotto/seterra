@@ -189,3 +189,13 @@ Pedido do usuário em 2026-12-26.
 - **Arquivos:** `src/components/{IconesInicio.tsx,GeoMap.tsx,GeoMap.css,NotasDisputa.tsx}`, `src/App.tsx`, `src/index.css`, `src/dominio/DominioAmerica.tsx`, `src/estudo/Estudo.tsx`, `src/extras/Extras.tsx`, `src/perguntas/Perguntas.tsx`, docs.
 - **Verificação:** todas as etapas do `npm run check`; fotos em 360 px no tema claro e no escuro. Não testado num celular de verdade.
 - **Commit:** "A primeira abertura do mapa para menos".
+
+### Rodada 518 — Seis quizzes novos (rodada de conteúdo)
+
+- **Novo, em "Mais quizzes":** Capital mais ao norte, Distância entre capitais, País da cidade (as 100 maiores do mundo), Cidade mais populosa (mostra a população depois da resposta), País do estado (1.628 estados de 91 países) e Nome na língua local ("Magyarország" é a Hungria).
+- **Dados:** só fontes que o projeto já tinha; nada foi baixado. Regiões disputadas ficam fora (`DATA_SOURCES.md`).
+- **Corrigido antes de salvar:** na distância, a certa quase sempre era a maior opção; as notas de disputa apareciam sem relação com a pergunta; "País do estado" abria em 38 a 41 ms.
+- **Fluidez** (celular 4 vezes mais lento, pior quadro ao abrir): os seis ficam entre 18 e 28 ms.
+- **Arquivos:** `src/extras/{Extras.tsx,tipos.ts,rodadas.test.ts}`, `src/data/estadosDoQuiz.json`, `scripts/dados/build-estados-do-quiz.mjs`, `src/i18n/*`, docs.
+- **Verificação:** todas as etapas do `npm run check`, com dois testes novos; fotos em 360 px e, em alemão com texto grande, em 320 px. Traduções sem revisão. Não testado num celular de verdade.
+- **Commit:** "Seis quizzes novos: capitais, cidades, estados e nomes locais".
