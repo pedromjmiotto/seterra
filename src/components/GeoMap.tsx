@@ -17,7 +17,7 @@ import { usePintou } from './usePintou'
 import './GeoMap.css'
 
 // 'parcial': acertou depois de errar. 'piscar': alvo revelado após 3 erros, pisca até ser clicado.
-export type EstadoRegiao = 'neutro' | 'destacado' | 'correto' | 'parcial' | 'errado' | 'revelado' | 'piscar'
+export type EstadoRegiao = 'neutro' | 'correto' | 'parcial' | 'errado' | 'revelado' | 'piscar'
 
 // 'eua': Albers a partir de longitude/latitude; Alasca no lugar verdadeiro e Havaí num quadro.
 // 'mundo': mapa-múndi com rolagem horizontal infinita. 'continente': mesmo mapa, mas o arraste fica limitado aos países do quiz. 'pais': abre ajustado aos estados de um país.
@@ -86,7 +86,7 @@ const COPIAS = [-1, 0, 1, 2]
 // Os testes montam o mapa fora do navegador, sem matchMedia.
 const semMouse = () => typeof matchMedia !== 'undefined' && matchMedia('(hover: none)').matches
 // Um elemento de cada, sem desenho: o WebGL lê deles as cores do CSS.
-const AMOSTRAS = ['relevo', 'vao', 'contexto', 'contorno', 'quadro', 'ilhota-borda', 'rio']
+const AMOSTRAS = ['relevo', 'vao', 'contexto', 'contexto tom-1', 'contexto tom-2', 'contexto tom-3', 'contorno', 'quadro', 'ilhota-borda', 'rio']
 const retangulo = ([x, y, w, h]: readonly [number, number, number, number]) => `M${x},${y}L${x + w},${y}L${x + w},${y + h}L${x},${y + h}Z`
 // Quanto do mundo repetido fica pronto além de cada lado da tela, em larguras do desenho: aparece ao arrastar, antes de redesenhar.
 const FOLGA_ARRASTE = 0.5
@@ -454,6 +454,12 @@ function GeoMapBase({ features: itens, enquadramento, centro, faixaLat, pontos =
   const riosD = useMemo(() => riosDados?.map((r) => desenho('')({ type: 'Feature', geometry: r.geometry, properties: {} }) ?? ''), [riosDados, desenho])
   // Só nos mapas de estados (ids FIPS ou com traço): nos de países o mar e os vizinhos já separam.
   const tons = useMemo(() => tonsVizinhos(features), [features])
+  // Mundo só com cidades: o fundo ganha os tons. A placa de vídeo desenha país por país; sem ela, vão juntos, numa cor só.
+  const tomDoFundo = useMemo(() => {
+    if (features.length || enquadramento !== 'mundo' || !fundo.length) return undefined
+    const t = tonsVizinhos(fundo)
+    return fundo.filter((f) => !f.vao).map((f) => t[f.id])
+  }, [features, enquadramento, fundo])
   const recorte = useId()
   const [relevo, setRelevo] = useState<Relevo & { chao: Record<string, string> }>()
   // Posto antes de qualquer espera: quem chegar por último, o relevo ou a placa de vídeo, vê o outro.
@@ -1166,7 +1172,7 @@ const travarVertical = useRef(false)
       const chao = (r: (typeof regioes)[number]): PecaGl => ({ lupa: r.lupa, tracoDeTerra: true, get d() { return r.d }, get dLeve() { return r.dLeve }, elemento: () => svg.querySelector<SVGElement>(`.amostras [data-chao="${r.id}"]`) })
       const camadas: PecaGl[][] = [
         [...ilhotas.map((r) => daRegiao(r, true)), ...ilhotas.map(chao)],
-        contextoPath.lista.map((c) => fixa(c, 'contexto', true)),
+        contextoPath.lista.map((c, n) => fixa(c, tomDoFundo?.[n] ? `contexto.tom-${tomDoFundo[n]}` : 'contexto', true)),
         vaos.map((c) => fixa(c, 'vao', true, true)),
         quadros.map((q) => ({ ...fixa({ d: retangulo(q.caixa) }, 'quadro'), d: retangulo(q.caixa), dLeve: retangulo(q.caixa), id: soDele(q) })),
         regioes.filter((r) => r.ilhota && noQuadro(r)).flatMap((r) => [daRegiao(r, true), chao(r)]),

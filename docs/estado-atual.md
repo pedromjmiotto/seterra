@@ -2,10 +2,10 @@
 
 - **Versão:** 0.119.0 no site desde 2026-12-26; APK e exe 0.118.0 (rodadas até a 489). **Endereço novo desde 2026-12-25:** https://pedromjmiotto.github.io/peterra/. O antigo (`/seterra/`) saiu do ar, e APK até o 0.112.2 abre o antigo.
 - **Branch de trabalho:** `melhorias-noite`. O `main` é o que está no site.
-- **Ciclos:** retomados pelo usuário em 2026-12-25. Última rodada: 496. APK e exe na 490.
+- **Ciclos:** retomados pelo usuário em 2026-12-25. Última rodada: 497. APK e exe na 490.
 - **Direção:** só polir; nada de conteúdo novo. Primeiro o enquadramento dos mapas e a fluidez no celular. Desde 2026-12-26, também as 100 coisas mais antigas, em ordem ([lista](pendencias/mais-antigas.md)).
 - **Pronto:** todos os modos de jogo, 19 idiomas, site instalável, Android e Windows.
-- **Ainda não publicado:** a rodada 496 (quiz das maiores cidades, tons de verde em todos os países e fim de jogo do Digitar).
+- **Ainda não publicado:** as rodadas 496 e 497 (quiz das maiores cidades, tons de verde em todos os países e fim de jogo do Digitar).
 - **Depende do usuário:** [pendencias/decidir.md](pendencias/decidir.md). O principal é criar a conta na Cloudflare para a caixa de sugestões ([plano](planos/CAIXA_DE_SUGESTOES.md)).
 - **Sem resposta:** o jogo travou no celular do usuário (2 a 3 segundos) e isso nunca foi reproduzido. Falta saber se "Mapa realista" estava ligado.
 - **Nunca testado:** celular ou tablet de verdade. Todas as medidas são de celular simulado.

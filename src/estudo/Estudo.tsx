@@ -33,7 +33,7 @@ import { montarRodada, opcoesEscolha, type Pergunta } from '../game/perguntas'
 import { estadosDaCidade, separarVencidos, fipsECidade } from '../game/revisao'
 import { aliasesSemTipo } from '../game/dominio'
 import { tocar } from '../game/som'
-import { desistir, concluido, iniciarDigitar, tentar, type EstadoDigitar } from '../game/typeMode'
+import { CAMPO_DE_NOME, desistir, concluido, iniciarDigitar, tentar, type EstadoDigitar } from '../game/typeMode'
 import { Perguntas } from '../perguntas/Perguntas'
 import { IDIOMA, LOCALE_NUMEROS, TEXTOS, textoDe } from '../textos'
 import { campoDisputa, NotasDisputa } from '../components/NotasDisputa'
@@ -406,7 +406,7 @@ function RevisaoCidades({ ids: vencidas, onFim }: { ids: string[]; onFim: () => 
       <h2>{TEXTOS.emQualEstadoFica(nome)}</h2>
       {!acabou && (
         <form className="digitar-form" onSubmit={enviar}>
-          <input type="text" value={texto} onChange={(ev) => setTexto(ev.target.value)} placeholder={TEXTOS.dicaCampo} autoFocus autoComplete="off" aria-label={TEXTOS.campoNome} />
+          <input {...CAMPO_DE_NOME} value={texto} onChange={(ev) => setTexto(ev.target.value)} placeholder={TEXTOS.dicaCampo} autoFocus aria-label={TEXTOS.campoNome} />
           <button type="submit">{TEXTOS.enviar}</button>
           <button type="button" onClick={() => {
             setEstado(desistir(e))
@@ -417,7 +417,7 @@ function RevisaoCidades({ ids: vencidas, onFim }: { ids: string[]; onFim: () => 
           </button>
         </form>
       )}
-      {!acabou && mensagem && <p className="perg-msg">{mensagem}</p>}
+      {!acabou && mensagem && <p className="perg-msg" role="alert">{mensagem}</p>}
       {acabou && (
         <>
           <p className={`perg-msg ${concluido(e) ? 'certo' : 'errado'}`}>{concluido(e) ? `✓ ${errou ? TEXTOS.certoSemPonto : TEXTOS.certo}` : `✗ ${TEXTOS.errado} ${TEXTOS.resposta(resposta)}`}</p>

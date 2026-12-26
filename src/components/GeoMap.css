@@ -146,12 +146,10 @@ html[data-daltonico='sim'] :is(.estado-errado, .estado-revelado) {
   stroke-dasharray: 6 3;
 }
 
-.estado-destacado {
-  fill: #93c5fd;
-}
-
 /* Pisca entre branco e vermelho, em passos de 200 ms, até a pessoa clicar no país (sem animação com reduced motion). */
 .estado-piscar {
+  /* Sem a animação (Reduzir movimento), fica parado no vermelho: sem isto, a resposta tinha a cor dos outros países. */
+  fill: var(--mapa-piscar);
   animation: piscar 900ms steps(1) infinite;
   stroke: var(--mapa-traco);
   stroke-width: 2px;
@@ -170,7 +168,6 @@ html[data-daltonico='sim'] :is(.estado-errado, .estado-revelado) {
 @media (prefers-reduced-motion: reduce) {
   .estado-piscar {
     animation: none;
-    fill: var(--mapa-piscar);
   }
 }
 
@@ -383,11 +380,28 @@ html[data-tema='claro'] .geomap {
   stroke: none;
 }
 
+/* Os mesmos tons dos quizzes de países, quando os países são só o fundo das cidades. */
+html:not([data-tons='nao']) .so-cidades:not(.sem-fronteiras, .sem-pistas, .realista) .contexto.tom-1 {
+  fill: color-mix(in srgb, var(--mapa-neutro) 82%, white);
+}
+
+html:not([data-tons='nao']) .so-cidades:not(.sem-fronteiras, .sem-pistas, .realista) .contexto.tom-2 {
+  fill: color-mix(in srgb, var(--mapa-neutro) 82%, black);
+}
+
+html:not([data-tons='nao']) .so-cidades:not(.sem-fronteiras, .sem-pistas, .realista) .contexto.tom-3 {
+  fill: color-mix(in srgb, var(--mapa-neutro) 68%, #e8d98a);
+}
+
 /* Cidades do mundo inteiro: os países são o terreno do quiz, com a cor e as fronteiras do quiz de cidades de um estado. */
 .so-cidades .contexto {
   fill: var(--mapa-neutro);
   stroke: var(--contorno);
   stroke-width: 0.5px;
+}
+
+.so-cidades.sem-fronteiras .contexto {
+  stroke: var(--mapa-neutro);
 }
 .realista.mundo.so-cidades .contexto {
   fill: transparent;
@@ -451,10 +465,6 @@ html[data-tema='claro'] .geomap {
 
 .geomap .geomap-svg .regiao.ilhota:is(.estado-errado, .estado-revelado) {
   stroke: var(--mapa-vermelho);
-}
-
-.geomap .geomap-svg .regiao.ilhota.estado-destacado {
-  stroke: #93c5fd;
 }
 
 .geomap .geomap-svg .regiao.ilhota.estado-piscar {

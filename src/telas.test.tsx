@@ -294,6 +294,17 @@ describe('telas', { timeout: 30_000 }, () => {
     await ver('2/10')
   })
 
+  it('desafio do dia: com o app aberto de um dia para o outro, a volta mostra o dia de hoje', async () => {
+    await tocar('Desafio diário')
+    vi.useFakeTimers({ now: new Date(2031, 4, 9, 8), toFake: ['Date'] })
+    try {
+      await act(async () => document.dispatchEvent(new Event('visibilitychange')))
+      expect(tela.textContent).toContain('09/05/2031')
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
   it('desafio do dia: treina só os erros sem mudar a nota do dia', async () => {
     const responder = async () => {
       await act(async () => (tela.querySelector<HTMLButtonElement>('.perg-opcoes button') ?? botao('Desistir')!).click())

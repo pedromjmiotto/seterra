@@ -2,6 +2,9 @@
 import { ALIASES } from '../data/aliases'
 import { normalizar, variantes } from './normalizar'
 
+// Campo em que se escreve um nome: o corretor do celular não troca a resposta, e o teclado mostra "enviar".
+export const CAMPO_DE_NOME = { type: 'text', autoComplete: 'off', autoCorrect: 'off', spellCheck: false, enterKeyHint: 'send' } as const
+
 export interface ItemDigitar {
   id: string
   nome: string

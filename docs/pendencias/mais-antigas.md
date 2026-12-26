@@ -9,26 +9,26 @@ Pedido do usuário em 2026-12-26: achar o que foi feito há mais tempo e nunca m
 
 | Nº | Parada desde | O que é | Arquivo | Situação |
 |---|---|---|---|---|
-| 1 | 11/12 | Digitar: como a resposta é conferida | `src/game/typeMode.ts` |  |
+| 1 | 11/12 | Digitar: como a resposta é conferida | `src/game/typeMode.ts` | 497: vista, sem mudança: aceita sem acento, sem hífen e com "St." |
 | 2 | 11/12 | Digitar: avisos de erro e de repetido | `src/game/TypeGame.tsx` | 496: o leitor de tela agora lê o aviso |
 | 3 | 11/12 | Digitar: caixa de escrever | `src/game/TypeGame.css` | 496: o celular não corrige mais o nome escrito |
 | 4 | 11/12 | Digitar: fim de jogo e lista do que faltou | `src/game/TypeGame.css` | 496: porcentagem, tempo e pontos, mesmo desistindo |
-| 5 | 11/12 | Digitar: barra de encontrados e tempo | `src/game/TypeGame.css` |  |
-| 6 | 11/12 | Botão de compartilhar o resultado | `src/components/Compartilhar.tsx` |  |
-| 7 | 11/12 | Texto do resultado compartilhado | `src/game/compartilhar.ts` |  |
-| 8 | 11/12 | Clicar: sorteio da ordem das perguntas | `src/game/clickMode.ts` |  |
-| 9 | 11/12 | Clicar: passagem para a próxima pergunta | `src/game/clickMode.ts` |  |
+| 5 | 11/12 | Digitar: barra de encontrados e tempo | `src/game/TypeGame.css` | 497: cabe numa linha em 320 px com texto grande |
+| 6 | 11/12 | Botão de compartilhar o resultado | `src/components/Compartilhar.tsx` | 497: o aviso "copiado" some e volta no segundo toque |
+| 7 | 11/12 | Texto do resultado compartilhado | `src/game/compartilhar.ts` | 497: vista, sem mudança |
+| 8 | 11/12 | Clicar: sorteio da ordem das perguntas | `src/game/clickMode.ts` | 497: vista, sem mudança |
+| 9 | 11/12 | Clicar: passagem para a próxima pergunta | `src/game/clickMode.ts` | 497: vista, sem mudança |
 | 10 | 11/12 | Clicar: caixa com o nome pedido | `src/game/ClickGame.css` |  |
-| 11 | 11/12 | Mapa: piscar da resposta certa | `src/components/GeoMap.css` |  |
-| 12 | 11/12 | Mapa: cor de lugar destacado | `src/components/GeoMap.css` |  |
-| 13 | 11/12 | Mapa: modo com menos movimento | `src/components/GeoMap.css` |  |
-| 14 | 11/12 | Desafio diário: virada do dia | `src/game/diario.ts` |  |
-| 15 | 11/12 | Desafio diário: sorteio igual para todos | `src/game/diario.ts` |  |
-| 16 | 11/12 | Revisão: quando cada item volta | `src/game/leitner.ts` |  |
-| 17 | 11/12 | Perguntas: de onde saem as opções erradas | `src/game/perguntas.ts` |  |
-| 18 | 11/12 | Estudo: marca de aprendido em cada país | `src/estudo/Estudo.tsx` |  |
-| 19 | 11/12 | Estudo: contagem por região | `src/estudo/Estudo.tsx` |  |
-| 20 | 11/12 | Estudo: rodada de treino | `src/estudo/Estudo.tsx` |  |
+| 11 | 11/12 | Mapa: piscar da resposta certa | `src/components/GeoMap.css` | 497: com "Reduzir movimento", a resposta não ficava vermelha |
+| 12 | 11/12 | Mapa: cor de lugar destacado | `src/components/GeoMap.css` | 497: retirada, nenhuma tela usava |
+| 13 | 11/12 | Mapa: modo com menos movimento | `src/components/GeoMap.css` | 497: mesmo conserto da 11 |
+| 14 | 11/12 | Desafio diário: virada do dia | `src/game/diario.ts` | 497: com o app aberto de um dia para o outro, mostra o dia de hoje |
+| 15 | 11/12 | Desafio diário: sorteio igual para todos | `src/game/diario.ts` | 497: vista, sem mudança |
+| 16 | 11/12 | Revisão: quando cada item volta | `src/game/leitner.ts` | 497: vista; espera decisão (decidir.md) |
+| 17 | 11/12 | Perguntas: de onde saem as opções erradas | `src/game/perguntas.ts` | 497: vista, sem mudança |
+| 18 | 11/12 | Estudo: marca de aprendido em cada país | `src/estudo/Estudo.tsx` | 497: vista, sem mudança |
+| 19 | 11/12 | Estudo: contagem por região | `src/estudo/Estudo.tsx` | 497: vista, sem mudança |
+| 20 | 11/12 | Estudo: rodada de treino | `src/estudo/Estudo.tsx` | 497: campo de escrever sem corretor e aviso de erro lido em voz alta |
 | 21 | 11/12 | Estatísticas: cartões de número | `src/estatisticas/Estatisticas.css` |  |
 | 22 | 11/12 | Estatísticas: lista de quizzes | `src/estatisticas/Estatisticas.css` |  |
 | 23 | 11/12 | Estatísticas: conquistas | `src/estatisticas/Estatisticas.css` |  |

@@ -175,3 +175,18 @@ Três pedidos do usuário em 2026-12-26.
 - **Arquivos:** `src/maiores/`, `src/data/maioresCidades.json`, `scripts/dados/build-maiores-cidades.mjs`, `src/components/{GeoMap.tsx,GeoMap.css,tons.ts,Sobre.tsx,icones.ts}`, `src/config.ts`, `src/App.tsx`, `src/game/{TypeGame.tsx,TypeGame.css,JogoTela.css,catalogo.ts}`, `src/dominio/`, 19 idiomas, docs.
 - **Verificação:** todas as etapas do `npm run check`, com testes novos dos nomes e da ordem das cidades. Traduções escritas pelo modelo, sem revisão de falante. Não testado num celular de verdade.
 - **Commit:** "Maiores cidades do mundo, tons de verde em todos os países e fim de jogo do Digitar".
+
+### Rodada 497 — As mais antigas, de 1 a 20
+
+- **Corrigido (nº 11 e 13):** com "Reduzir movimento" ligado nas configurações, o país da resposta revelada ficava verde como os outros, e o quiz só anda quando a pessoa toca nele. Agora fica vermelho, parado.
+- **Corrigido (nº 14):** com o app aberto de um dia para o outro, o Desafio diário continuava no dia anterior. Na volta, mostra o de hoje; quem está no meio de um desafio termina antes.
+- **Digitar (nº 5):** a barra do alto cabe numa linha em 320 px com texto grande.
+- **Campos de escrever (nº 3 e 20):** sem o corretor do celular também nas Perguntas e na revisão de cidades, e o aviso de erro é lido em voz alta.
+- **Compartilhar (nº 6):** o aviso de "copiado" some em 4 segundos.
+- **Maiores cidades:** os países do fundo têm os mesmos tons de verde, e a dificuldade sem fronteiras não mostra mais as linhas.
+- **Retirado (nº 12):** uma cor de mapa que nenhuma tela usava.
+- **Vistas, sem mudança:** nº 1, 7, 8, 9, 15, 17, 18 e 19. A 16 virou pergunta em `pendencias/decidir.md`.
+- **Medido:** quiz das 100 cidades arrastando e aproximando, zero quadros perdidos.
+- **Arquivos:** `src/components/{GeoMap.tsx,GeoMap.css,Compartilhar.tsx}`, `src/diario/Diario.tsx`, `src/game/{typeMode.ts,TypeGame.tsx}`, `src/estudo/Estudo.tsx`, `src/perguntas/Perguntas.tsx`, `src/telas.test.tsx`, docs.
+- **Verificação:** todas as etapas do `npm run check`, com teste novo da virada do dia; a cor da resposta medida antes e depois com o robô. Não testado num celular de verdade.
+- **Commit:** "Resposta visível com menos movimento, Desafio que vira o dia e barra do Digitar numa linha".

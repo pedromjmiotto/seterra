@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import nomesDatas from '../data/nomesDatas.json'
 import { PAISES } from '../data/paises'
 import { BotaoCompartilhar } from '../components/Compartilhar'
@@ -12,10 +12,15 @@ import { CabecalhoTela } from '../components/Cabecalho'
 import { IconeInicio } from '../components/IconesInicio'
 import './Diario.css'
 
-// Desafio do dia: as mesmas 10 perguntas mistas para todo mundo naquele dia. Uma tentativa por dia.
+// O app fica aberto no celular de um dia para o outro: na volta, a tela é a do dia de hoje.
 export function Diario({ onVoltar }: { onVoltar: () => void }) {
+  const [dia, setDia] = useState(() => chaveDia())
+  return <DesafioDoDia key={dia} dia={dia} onVoltar={onVoltar} conferirDia={() => setDia(chaveDia())} />
+}
+
+// Desafio do dia: as mesmas 10 perguntas mistas para todo mundo naquele dia. Uma tentativa por dia.
+function DesafioDoDia({ dia, onVoltar, conferirDia }: { dia: string; onVoltar: () => void; conferirDia: () => void }) {
   const LOCALE = ({ pt: 'pt-BR', es: 'es-ES' } as Record<string, string>)[IDIOMA] ?? IDIOMA
-  const [dia] = useState(() => chaveDia())
   const [resultado, setResultado] = useState<ResultadoDiario | undefined>(() => lerDiario()[dia])
   const [jogando, setJogando] = useState(false)
   // Treino dos erros: rodada à parte, não muda a nota do dia.
@@ -25,6 +30,13 @@ export function Diario({ onVoltar }: { onVoltar: () => void }) {
   const [hoje] = useState(() => new Date())
 
   const terminado = resultado !== undefined && completoNoDia(resultado)
+  // Quem começou antes da meia-noite termina o desafio em que estava.
+  const parado = !treino && (!jogando || terminado)
+  useEffect(() => {
+    if (!parado) return
+    document.addEventListener('visibilitychange', conferirDia)
+    return () => document.removeEventListener('visibilitychange', conferirDia)
+  }, [parado, conferirDia])
   // Desafio guardado por versão antiga não traz os erros, ou só parte deles: aí não mostra a lista.
   const erradas = resultado?.erradas?.length === (resultado?.total ?? 0) - (resultado?.acertos ?? 0) ? resultado!.erradas!.map((i) => rodada[i]) : []
   // Relê o que já foi respondido: "Continuar" retoma na pergunta certa.

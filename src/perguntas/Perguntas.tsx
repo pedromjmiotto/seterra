@@ -10,7 +10,7 @@ import { aliasesBandeira, montarRodada, repetir, rodadaDe, TIPOS_PERGUNTA, type 
 import type { Item } from '../data/geo'
 import { Contorno } from './Contorno'
 import { registrarResposta } from '../game/leitner'
-import { desistir, concluido, iniciarDigitar, tentar, type EstadoDigitar } from '../game/typeMode'
+import { CAMPO_DE_NOME, desistir, concluido, iniciarDigitar, tentar, type EstadoDigitar } from '../game/typeMode'
 import { TEXTOS, IDIOMA } from '../textos'
 import { outrosNomesCapitais, nomeDoPais, nomesCapitais } from '../data/nomesPaises'
 import { aliasesDe } from '../data/aliases'
@@ -123,7 +123,7 @@ function PerguntaDigitar({ p, forma, onResposta, onProxima }: { p: Pergunta; for
       {forma && <Contorno forma={forma} />}
       {!acabou && (
         <form className="digitar-form" onSubmit={enviar}>
-          <input type="text" value={texto} onChange={(e) => setTexto(e.target.value)} placeholder={TEXTOS.dicaCampo} autoFocus autoComplete="off" aria-label={TEXTOS.campoNome} />
+          <input {...CAMPO_DE_NOME} value={texto} onChange={(e) => setTexto(e.target.value)} placeholder={TEXTOS.dicaCampo} autoFocus aria-label={TEXTOS.campoNome} />
           <button type="submit">{TEXTOS.enviar}</button>
           <button type="button" onClick={() => {
             setEstado(desistir(estado))
@@ -134,7 +134,7 @@ function PerguntaDigitar({ p, forma, onResposta, onProxima }: { p: Pergunta; for
           </button>
         </form>
       )}
-      {!acabou && mensagem && <p className="perg-msg">{mensagem}</p>}
+      {!acabou && mensagem && <p className="perg-msg" role="alert">{mensagem}</p>}
       {acabou && (
         <>
           <p className={`perg-msg ${concluido(estado) ? 'certo' : 'errado'}`}>{concluido(estado) ? `✓ ${errou ? TEXTOS.certoSemPonto : TEXTOS.certo}${bandeira?.igual ? ` ${TEXTOS.resposta(resposta)}` : ''}` : `✗ ${TEXTOS.errado} ${TEXTOS.resposta(resposta)}`}</p>

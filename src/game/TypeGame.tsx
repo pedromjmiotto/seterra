@@ -3,7 +3,7 @@ import { GeoMap, type Dificuldade, type Enquadramento, type EstadoRegiao, type P
 import { DisputaNoMapa } from '../components/NotasDisputa'
 import type { Item } from '../data/geo'
 import { IDIOMA, TEXTOS } from '../textos'
-import { desistir, concluido, faltantes, iniciarDigitar, tentar, type EstadoDigitar } from './typeMode'
+import { CAMPO_DE_NOME, desistir, concluido, faltantes, iniciarDigitar, tentar, type EstadoDigitar } from './typeMode'
 import { porcento } from './dominio'
 import { formatarTempo } from './tempo'
 import { textoPontos } from './pontos'
@@ -141,7 +141,7 @@ export function TypeGame(props: TypeGameProps) {
       <MenuPausa pausa={pausa} onSair={onSair} />
       <div className="digitar-barra">
         <span>
-          {TEXTOS.encontrados}: {estado.encontrados.length}/{estado.ids.length}
+          <span className="clicar-rotulo">{TEXTOS.encontrados}: </span>{estado.encontrados.length}/{estado.ids.length}
         </span>
         <span>
           {TEXTOS.tempo}: {formatarTempo(tempo)}
@@ -158,7 +158,7 @@ export function TypeGame(props: TypeGameProps) {
           <form className="digitar-form" onSubmit={enviar}>
             <input
               ref={campo}
-              type="text"
+              {...CAMPO_DE_NOME}
               value={texto}
               onChange={(e) => {
                 setTexto(e.target.value)
@@ -166,10 +166,6 @@ export function TypeGame(props: TypeGameProps) {
               }}
               placeholder={dica}
               autoFocus
-              autoComplete="off"
-              autoCorrect="off"
-              spellCheck={false}
-              enterKeyHint="send"
               aria-label={TEXTOS.campoNome}
             />
             <button type="submit">{TEXTOS.enviar}</button>
