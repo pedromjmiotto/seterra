@@ -120,14 +120,16 @@ export function criarMapaGl(canvas: HTMLCanvasElement, camadas: Peca[][], copias
       gl.attachShader(p, s)
     }
     gl.linkProgram(p)
+    return p
+  }
+  const lugares = (p: WebGLProgram) => {
     if (!gl.getProgramParameter(p, gl.LINK_STATUS)) return undefined
     const u = (nome: string) => gl.getUniformLocation(p, nome)
     return { p, meio: u('u_meio'), tela: u('u_tela'), k: u('u_k'), lupa: u('u_lupa'), copia: u('u_copia'), cores: u('u_cores'), px: u('u_px'), caixa: u('u_caixa'), relevo: u('u_relevo'), forca: u('u_forca') }
   }
-  const area = programa(VS_AREA, FS_COR)
-  const traco = programa(VS_TRACO, FS_TRACO)
-  const terra = programa(VS_RELEVO, FS_RELEVO)
-  if (!area || !traco || !terra) return undefined
+  // Compilados enquanto o trabalhador faz os contornos: perguntar o resultado logo depois de pedir parava a página à espera da placa.
+  const programas = [programa(VS_AREA, FS_COR), programa(VS_TRACO, FS_TRACO), programa(VS_RELEVO, FS_RELEVO)]
+  let [area, traco, terra]: (ReturnType<typeof lugares> | undefined)[] = []
   const comRelevo = camadas.some((l) => l.some((p) => p.comRelevo))
   let relevo: { textura: WebGLTexture; caixa: Relevo; elemento: () => Element | null; forca: number } | undefined
 
@@ -183,6 +185,8 @@ export function criarMapaGl(canvas: HTMLCanvasElement, camadas: Peca[][], copias
       if (ultima && !ultima.deLonge) desenhar()
       return
     }
+    ;[area, traco, terra] = programas.map(lugares)
+    if (!area || !traco || !terra) return aoPerder()
     longe = guardar(malha)
     aoFicarPronto()
     adiantarPerto()
@@ -398,15 +402,12 @@ export function criarMapaGl(canvas: HTMLCanvasElement, camadas: Peca[][], copias
     regiaoEm,
     // A imagem entra na placa antes de as regiões ficarem transparentes: sem isso, piscava a cor do mar.
     async porRelevo(r: Relevo, elemento: () => Element | null) {
-      const img = new Image()
-      img.src = r.href
-      await img.decode()
-      const imagem = await createImageBitmap(img)
+      const imagem = await createImageBitmap(r.blob)
       if (!vivo) return
       const t = relevo?.textura ?? gl.createTexture()
       gl.activeTexture(gl.TEXTURE1)
       gl.bindTexture(gl.TEXTURE_2D, t)
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, imagem)
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, imagem)
       gl.generateMipmap(gl.TEXTURE_2D)
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR)
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE)
@@ -428,9 +429,7 @@ export function criarMapaGl(canvas: HTMLCanvasElement, camadas: Peca[][], copias
       }
       gl.deleteTexture(textura)
       if (relevo) gl.deleteTexture(relevo.textura)
-      gl.deleteProgram(terra.p)
-      gl.deleteProgram(area.p)
-      gl.deleteProgram(traco.p)
+      for (const p of programas) gl.deleteProgram(p)
       // Só ao sair da tela: o navegador guarda poucos contextos ao mesmo tempo.
       if (!canvas.isConnected) gl.getExtension('WEBGL_lose_context')?.loseContext()
     },

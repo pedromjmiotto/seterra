@@ -7,7 +7,8 @@ import { comForma } from '../data/emTexto'
 import { LOCALE_NUMEROS, TEXTOS } from '../textos'
 import { ajustarVolta, alcanceLateral, alvoPerto, alvosSob, ALTURA, caixaDaParte, caixaEmGraus, caberNaFaixa, centroDe, cobrirPolos, faixaDaRegiao, FOLGA_DO_PAIS, prenderNoQuiz, prenderNosPolos, enquadrarMapa, contornoDe, meioDaArea, fazFronteira, FIPS_HAVAI, ilhasMinusculas, LARGURA, larguraDoQuiz, MARGEM, MARGEM_CONTINENTE, meioDoQuiz, subirDosBotoes, LUPA_MAXIMA, maiorParte, partePrincipal, medidasAdiantadas, poligonos, TAMANHO_AMPLIADO, TAMANHO_PEQUENO, unirCaixas, type Caixa, quemFoiTocado, vizinhaColada } from './mapaGeometria'
 import { fundoLeve } from './mapaLeve'
-import { carregarFonte, corDaFonte, gerarRelevo, lugarEm, type Relevo } from './relevo'
+import { carregarFonte, gerarRelevo, type Relevo } from './relevo'
+import { lugarEm } from './relevoContas'
 import { areaLivre, arrumarRotulos, copiaMaisPerto, pontosSob, quantoAndar, quantoCaber } from './rotulos'
 import { tonsVizinhos } from './tons'
 import { criarMapaGl, type MapaGl, type Peca as PecaGl } from './mapaGl'
@@ -436,7 +437,9 @@ function GeoMapBase({ features: itens, enquadramento, centro, faixaLat, pontos =
     ]
     // Se a imagem falhar, o mapa continua no desenho normal.
     let href = ''
-    gerarRelevo(projecao, caixa, quadros).then(async (r) => {
+    // Cor do terreno no meio de cada ilhota, para o ponto que marca o lugar dela de longe.
+    const ilhotas = regioes.filter((p) => p.ilhota)
+    gerarRelevo(projecao, caixa, quadros, ilhotas.map((p) => lugarEm(projecao, quadros, p.meio)!)).then(async ({ relevo: r, cores }) => {
       href = r.href
       // O recorte usa os contornos detalhados: calculados todos juntos, o mapa parava quando o relevo entrava.
       let inicio = performance.now()
@@ -449,13 +452,7 @@ function GeoMapBase({ features: itens, enquadramento, centro, faixaLat, pontos =
       }
       if (vivo) relevoRef.current = r
       if (vivo) await glRef.current?.porRelevo(r, () => svgRef.current?.querySelector('.amostras .relevo') ?? null)
-      const fonte = await carregarFonte()
-      // Cor do terreno no meio de cada ilhota, para o ponto que marca o lugar dela de longe.
-      const chao = Object.fromEntries(regioes.filter((p) => p.ilhota).map((p) => {
-        const cor = new Uint8ClampedArray(4)
-        corDaFonte(...lugarEm(projecao, quadros, p.meio)!, fonte, cor, 0)
-        return [p.id, `rgb(${cor[0]} ${cor[1]} ${cor[2]})`]
-      }))
+      const chao = Object.fromEntries(ilhotas.map((p, i) => [p.id, `rgb(${cores[4 * i]} ${cores[4 * i + 1]} ${cores[4 * i + 2]})`]))
       if (vivo) setRelevo({ ...r, chao })
       else URL.revokeObjectURL(href)
     }).catch(() => {})
@@ -1350,6 +1347,7 @@ const travarVertical = useRef(false)
   // Fora da tela cheia, o mapa que abre só numa parte do desenho (Europa) tem a forma dessa parte: com a do desenho inteiro, abria baixinho, com mar sobrando dos lados.
   const proporcao = faixaV?.lados && faixaV.span < vbH ? (faixaV.lados[1] - faixaV.lados[0]) / 0.94 / (faixaV.span / 0.9) : vbW / vbH
 
+  const imagemDoRelevo = (clip: string) => relevo && !comGl && <image href={relevo.href} x={relevo.x} y={relevo.y} width={relevo.width} height={relevo.height} preserveAspectRatio="none" clipPath={`url(#${clip})`} className="relevo" />
   return (
     // Altura limitada pela tela: no computador, um continente alto não ocupa a página inteira.
     <div
@@ -1362,11 +1360,14 @@ const travarVertical = useRef(false)
         {/* O mar é maior que o desenho, para cobrir a tela durante o gesto. Quem corta o que passa do quadro é a caixa .geomap-quadro. */}
         <rect x={-vbW * 20} y={-vbH * 20} width={vbW * 41} height={vbH * 41} className="mar-mapa" />
         {relevo && !comGl && (
-          // Recorte pela terra: o mar continua liso.
+          // Recorte pela terra: o mar continua liso. Dois, como na placa: a fita dos vãos escurecia Berlim e Bremen, que ficam dentro de outro estado.
+          <>
           <clipPath id={recorte} className="com-medidas">
             {[...vaos, ...contextoPath.lista].map((c, i) => (
               <path key={`k-${i}`} d={c.d} />
             ))}
+          </clipPath>
+          <clipPath id={`${recorte}-quiz`} className="com-medidas">
             {regioes.filter((r) => !quadros.some((q) => q.id === r.id)).map((r) => (
               <path key={`r-${r.id}`} d={r.d} style={r.tf} />
             ))}
@@ -1374,6 +1375,7 @@ const travarVertical = useRef(false)
               <path key={`c-${c.id}`} d={c.d} />
             ))}
           </clipPath>
+          </>
         )}
         <g className="amostras">{AMOSTRAS.map((a) => <path key={a} className={a} />)}{regioes.map((r) => r.ilhota && <path key={r.id} data-chao={r.id} className="ilhota-chao" style={{ stroke: relevo?.chao[r.id] }} />)}</g>
         <g ref={formasRef} className="mapa-formas">
@@ -1385,9 +1387,10 @@ const travarVertical = useRef(false)
             <g key={j} ref={(el) => { copiasRef.current[i] = el }} className="copia" transform={`translate(${j * periodo} 0)`}>
               {!comGl && ['ilhota-borda', 'ilhota-chao'].map((nome) => <g key={nome} className="com-medidas">{regioes.map((r) => r.ilhota && <path key={r.id} d={detalhe & (1 << i) ? r.d : r.dLeve} style={{ ...r.tf, stroke: nome === 'ilhota-chao' ? relevo?.chao[r.id] : undefined }} className={nome} />)}</g>)}
               {/* Por baixo das regiões, que ficam transparentes. */}
-              {relevo && !comGl && <image {...relevo} preserveAspectRatio="none" clipPath={`url(#${recorte})`} className="relevo" />}
+              {imagemDoRelevo(recorte)}
               {!comGl && vaos.map((c, n) => <path key={`f-${n}`} d={detalhe & (1 << i) ? c.d : c.dLeve} className="vao" />)}
               {!comGl && contextoPath.grupos.map((c, n) => <path key={`v-${n}`} d={detalhe & (1 << i) ? c.d : c.dLeve} className="contexto" />)}
+              {imagemDoRelevo(`${recorte}-quiz`)}
               <g className="com-medidas">
               {quadros.map((q) => (
                 <rect key={q.id} x={q.caixa[0]} y={q.caixa[1]} width={q.caixa[2]} height={q.caixa[3]} className="quadro" onClick={regioes.some((r) => r.id === q.id) ? () => clicar(q.id) : undefined} />

@@ -9,3 +9,14 @@
 - **Arquivos:** `src/components/malha.ts`, `malha.worker.ts`, `mapaGl.ts`, `GeoMap.tsx`, `malha.test.ts`, `ferramentas/lixo.mjs` (`GESTO=1`), docs.
 - **Verificação:** todas as etapas do `npm run check` (520 testes, um novo); a emenda ampliada quatro vezes; os 20 mapas de região em 1264x655, com as fronteiras inteiras. Não testado num celular de verdade.
 - **Commit:** "Sem o risco na emenda do mapa em tela larga".
+
+### Rodada 462 — O mapa realista abre sem tropeços
+
+- **O que mudou:** no "Mapa realista", depois de abrir, o mapa ainda engasgava por até 1,4 s num celular lento, com duas paradas de 60 a 100 ms. O relevo era calculado, pintado e gravado na mesma linha de trabalho que cuida do toque. Agora isso roda num trabalhador à parte. A placa de vídeo também deixou de parar a página enquanto compila os programas de desenho.
+- **Medido (4x mais lento), do toque até o último quadro longo:** Alemanha, de 1,4 s para 0,45 s; mundo, de 1,1 s para 0,6 s; Europa, de 0,9 s para 0,35 s. As duas paradas do fim sumiram; sobra uma de uns 28 a 50 ms quando a imagem vai para a placa.
+- **Ainda há:** no mundo, uma parada de uns 120 ms logo ao tocar em Jogar, que é a montagem da tela.
+- **Aparelhos sem placa de vídeo:** no realista, Berlim e Bremen apareciam em verde escuro, como vizinhos. A fita que tapa os vãos passava por cima deles; agora o relevo dos estados vem por cima, como na placa.
+- **Olhado e sem defeito:** os 193 países em tela larga (1264x655), no realista. Responder nos mapas: quase todos os toques em 18 ms por quadro.
+- **Arquivos:** `src/components/relevo.ts`, `relevoContas.ts` (as contas, novo), `relevo.worker.ts` (novo), `mapaGl.ts`, `GeoMap.tsx`, `relevo.test.ts`, `ferramentas/abertura.mjs` (novo), docs.
+- **Verificação:** todas as etapas do `npm run check` (521 testes, um novo: a imagem do trabalhador é igual à da conta direta); 112 fotos no realista iguais às de antes, ponto por ponto; Electron aberto com o relevo; quatro mapas sem placa de vídeo; movimento: mundo 1 quadro perdido, Alemanha 0. Não testado num celular de verdade.
+- **Commit:** "Mapa realista abre sem tropeços".
