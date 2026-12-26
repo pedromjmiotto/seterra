@@ -196,5 +196,5 @@
 - **Toque (nota da rodada 455):** repetido, a versão nova perdeu 0 quadro nas duas medições, e a 449 perdeu 0 e 11. A diferença anotada não se confirmou.
 - **Medição (realista, 8x mais lento):** Timor-Leste, Bélgica e Belize sem quadro perdido.
 - **Arquivos:** `scripts/dados/build-vizinhos-perto.mjs`, `src/data/vizinhosPerto/`, `src/data/vizinhosPerto.test.ts`, `src/dominio/DominioAmerica.tsx`, `ferramentas/album.mjs`, `DATA_SOURCES.md`, docs.
-- **Verificação:** todas as etapas do `npm run check` (515 testes); fotos de 20 dos 34 países. Não testado num celular de verdade.
+- **Verificação:** todas as etapas do `npm run check` (515 testes); fotos de 19 dos 34 países. Não testado num celular de verdade.
 - **Commit:** "Vizinhos dos países pequenos com a costa de verdade".
