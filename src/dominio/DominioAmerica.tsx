@@ -181,10 +181,13 @@ function vizinhosDe(paises: Item[], pais: string): Item[] {
   // simples dele fica por baixo e tapa o vão; com litoral (o do Cáspio também), ela passaria da costa, e vai só uma fita na fronteira.
   const semSaida = QUIZ_PAISES.some((p) => p.cca2 === pais && p.semSaida) && !['AZ', 'KZ', 'TM'].includes(pais)
   if (pais === 'US') return paises.filter((f) => f.id === 'CA' || f.id === 'MX')
-  if (semSaida) return paises
   const dono = paises.find((f) => f.id === pais)
   const vizinhos = paises.filter((f) => f.id !== pais)
   if (!dono) return vizinhos
+  if (semSaida) {
+    if (!FITAS.has(dono.geometry)) FITAS.set(dono.geometry, [{ ...dono, vao: true }, ...fitaDaFronteira([dono], vizinhos, 0.1)])
+    return [...FITAS.get(dono.geometry)!, ...vizinhos]
+  }
   if (dono.pedaco) vizinhos.push({ ...dono, id: `${pais}-pedaco`, geometry: dono.pedaco, leve: undefined })
   // Guardada: uma fita nova a cada tela faria o mapa inteiro ser calculado de novo.
   // Na Rússia a fita não fechava nada a mais (medido) e pesava ao afastar.

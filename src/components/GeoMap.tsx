@@ -5,7 +5,7 @@ import { zoom, zoomIdentity, zoomTransform, type ZoomBehavior } from 'd3-zoom'
 import type { Item } from '../data/geo'
 import { comForma } from '../data/emTexto'
 import { LOCALE_NUMEROS, TEXTOS } from '../textos'
-import { SEM_DESENHO, ajustarVolta, alcanceLateral, alvoPerto, alvosSob, ALTURA, caixaDaParte, caixaEmGraus, caberNaFaixa, centroDe, cobrirPolos, faixaDaRegiao, FOLGA_DO_PAIS, prenderNoQuiz, prenderNosPolos, enquadrarMapa, contornoDe, meioDaArea, fazFronteira, FIPS_HAVAI, ilhasMinusculas, LARGURA, larguraDoQuiz, MARGEM, MARGEM_CONTINENTE, meioDoQuiz, subirDosBotoes, LUPA_MAXIMA, maiorParte, partePrincipal, medidasAdiantadas, poligonos, TAMANHO_AMPLIADO, TAMANHO_PEQUENO, unirCaixas, type Caixa, quemFoiTocado, vizinhaColada } from './mapaGeometria'
+import { ajustarVolta, alcanceLateral, alvoPerto, alvosSob, ALTURA, caixaDaParte, caixaEmGraus, caberNaFaixa, centroDe, cobrirPolos, faixaDaRegiao, FOLGA_DO_PAIS, prenderNoQuiz, prenderNosPolos, enquadrarMapa, contornoDe, meioDaArea, fazFronteira, FIPS_HAVAI, ilhasMinusculas, LARGURA, larguraDoQuiz, MARGEM, MARGEM_CONTINENTE, meioDoQuiz, subirDosBotoes, LUPA_MAXIMA, maiorParte, partePrincipal, medidasAdiantadas, poligonos, TAMANHO_AMPLIADO, TAMANHO_PEQUENO, unirCaixas, type Caixa, quemFoiTocado, vizinhaColada } from './mapaGeometria'
 import { fundoLeve } from './mapaLeve'
 import { carregarFonte, corDaFonte, gerarRelevo, type Relevo } from './relevo'
 import { areaLivre, arrumarRotulos, copiaMaisPerto, pontosSob, quantoAndar, quantoCaber } from './rotulos'
@@ -79,7 +79,7 @@ const SEM_ITENS: Item[] = []
 const COPIAS = [-1, 0, 1, 2]
 const semMouse = () => matchMedia('(hover: none)').matches
 // Um elemento de cada, sem desenho: o WebGL lê deles as cores do CSS.
-const AMOSTRAS = ['relevo', 'contexto', 'contorno', 'quadro', 'ilhota-borda', 'rio']
+const AMOSTRAS = ['relevo', 'vao', 'contexto', 'contorno', 'quadro', 'ilhota-borda', 'rio']
 const retangulo = ([x, y, w, h]: readonly [number, number, number, number]) => `M${x},${y}L${x + w},${y}L${x + w},${y + h}L${x},${y + h}Z`
 // Quanto do mundo repetido fica pronto além de cada lado da tela, em larguras do desenho: aparece ao arrastar, antes de redesenhar.
 const FOLGA_ARRASTE = 0.5
@@ -140,7 +140,7 @@ function calcularMapa(features: Item[], enquadramento: Enquadramento, centro: [n
         return detalhado()
       },
       get dLeve() {
-        return (dLeve ??= leve === SEM_DESENHO ? '' : leve ? (contornoDe(caminhoDe, leve) ?? detalhado()) : detalhado())
+        return (dLeve ??= leve ? (contornoDe(caminhoDe, leve) ?? detalhado()) : detalhado())
       },
     }
   }
@@ -221,6 +221,7 @@ function calcularMapa(features: Item[], enquadramento: Enquadramento, centro: [n
   const escala = faixaV && Number.isFinite(faixaV.span) ? Math.min(1.4, faixaV.span / 600) : 1
   // Faixa horizontal ocupada por uma volta do desenho: as cópias fora da tela não são mostradas.
   const [[fx0], [fx1]] = unirCaixas([...features, ...contexto].flatMap(partes))
+  const vizinhos = contexto.filter((f) => !f.vao)
   const todosItens = [...features, ...contexto, ...contorno]
   const area = unirCaixas(todosItens.flatMap(partes))
   // Onde cada parte do quiz aparece: a ilha com quadro conta no quadro dela.
@@ -275,7 +276,8 @@ function calcularMapa(features: Item[], enquadramento: Enquadramento, centro: [n
     pontosXY: xy,
     contornoPath: contorno.map((f) => ({ id: f.id, d: contornoDe(desenho(f.id), f.geometry) ?? '' })),
     // Vizinhos num desenho só: eram centenas de elementos, vezes as quatro cópias do mundo.
-    contextoPath: juntarPorArea(contexto.map((f) => caminhosDe(f, desenho(f.id))), contexto.map(caixaDe)),
+    contextoPath: juntarPorArea(vizinhos.map((f) => caminhosDe(f, desenho(f.id))), vizinhos.map(caixaDe)),
+    vaos: contexto.filter((f) => f.vao).map((f) => caminhosDe(f, desenho(f.id))),
     desenho,
     quadros,
     caixaPontos,
@@ -330,8 +332,8 @@ export function adiantarMapa({ features, enquadramento, centro, faixaLat, pontos
       id = window.requestIdleCallback(medir)
       return
     }
-    const { regioes, contextoPath } = mapaPronto(features, enquadramento, centro, faixaLat, pontos, contorno, contexto, document.documentElement.dataset.lupa === 'sim')
-    const fila = [...contextoPath.grupos, ...contextoPath.lista, ...regioes]
+    const { regioes, contextoPath, vaos } = mapaPronto(features, enquadramento, centro, faixaLat, pontos, contorno, contexto, document.documentElement.dataset.lupa === 'sim')
+    const fila = [...vaos, ...contextoPath.grupos, ...contextoPath.lista, ...regioes]
     const leve = abreLeve(features, enquadramento)
     id = window.requestIdleCallback(function contornos(prazo) {
       do {
@@ -398,7 +400,7 @@ function GeoMapBase({ features: itens, enquadramento, centro, faixaLat, pontos =
   // Lido ao montar, como o mapa realista.
   const lupa = document.documentElement.dataset.lupa === 'sim'
   // Caminhos calculados uma vez por dado; o zoom não recalcula nada.
-  const { faixa, regioes, alvos, pontosXY, faixaV, foco, contornoPath, contextoPath, desenho, quadros, caixaPontos, periodo, limites, vbW, vbH, projecao, area, escala, caixasQuiz, caixasNaTela, centros, meioY } = useMemo(
+  const { faixa, regioes, alvos, pontosXY, faixaV, foco, contornoPath, contextoPath, vaos, desenho, quadros, caixaPontos, periodo, limites, vbW, vbH, projecao, area, escala, caixasQuiz, caixasNaTela, centros, meioY } = useMemo(
     () => mapaPronto(features, enquadramento, centro, faixaLat, pontos, contorno, fundo, lupa),
     [features, enquadramento, centro, faixaLat, pontos, contorno, fundo, lupa],
   )
@@ -437,7 +439,7 @@ function GeoMapBase({ features: itens, enquadramento, centro, faixaLat, pontos =
       href = r.href
       // O recorte usa os contornos detalhados: calculados todos juntos, o mapa parava quando o relevo entrava.
       let inicio = performance.now()
-      for (const c of [...contextoPath.lista, ...regioes, ...contornoPath]) {
+      for (const c of [...vaos, ...contextoPath.lista, ...regioes, ...contornoPath]) {
         if (!vivo) break
         void c.d
         if (performance.now() - inicio < 8) continue
@@ -462,7 +464,7 @@ function GeoMapBase({ features: itens, enquadramento, centro, faixaLat, pontos =
       setRelevo(undefined)
       if (href) URL.revokeObjectURL(href)
     }
-  }, [realista, projecao, area, contextoPath, regioes, contornoPath])
+  }, [realista, projecao, area, vaos, contextoPath, regioes, contornoPath])
   const inicialRef = useRef(zoomIdentity)
   // Mapa desenhado pela placa de vídeo. Enquanto não fica pronto, ou se o aparelho não tem WebGL, vale o SVG.
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -1057,6 +1059,7 @@ const travarVertical = useRef(false)
       const camadas: PecaGl[][] = [
         [...ilhotas.map((r) => daRegiao(r, true)), ...ilhotas.map(chao)],
         contextoPath.lista.map((c) => fixa(c, 'contexto', true)),
+        vaos.map((c) => fixa(c, 'vao', true)),
         quadros.map((q) => ({ ...fixa({ d: retangulo(q.caixa) }, 'quadro'), d: retangulo(q.caixa), dLeve: retangulo(q.caixa), id: regioes.some((r) => r.id === q.id) ? q.id : undefined })),
         regioes.filter((r) => r.ilhota && noQuadro(r)).map((r) => daRegiao(r, true)),
         regioes.filter((r) => !r.ampliado).map((r) => daRegiao(r)),
@@ -1127,7 +1130,7 @@ const travarVertical = useRef(false)
       clearTimeout(espera)
       desligar?.()
     }
-  }, [regioes, contextoPath, contornoPath, quadros, riosD, periodo, placaVoltou])
+  }, [regioes, vaos, contextoPath, contornoPath, quadros, riosD, periodo, placaVoltou])
 
   // Resposta nova, cor nova: o visual sai das classes que o React acabou de pôr.
   useEffect(() => {
@@ -1137,7 +1140,7 @@ const travarVertical = useRef(false)
   // Contornos detalhados calculados um a um com a tela parada: todos de uma vez, ao aproximar, travavam a Noruega por meio segundo.
   useEffect(() => {
     if (!temLeve || !window.requestIdleCallback) return
-    const fila = [...contextoPath.grupos, ...contextoPath.lista, ...regioes]
+    const fila = [...vaos, ...contextoPath.grupos, ...contextoPath.lista, ...regioes]
     detalhadosRef.current = false
     let id = window.requestIdleCallback(function adiantar(prazo) {
       // Durante um gesto o prazo nunca passa de um quadro (16 ms): mais que isso, a tela está parada.
@@ -1153,7 +1156,7 @@ const travarVertical = useRef(false)
       window.cancelIdleCallback(id)
       detalhadosRef.current = true
     }
-  }, [temLeve, contextoPath, regioes])
+  }, [temLeve, vaos, contextoPath, regioes])
 
   useEffect(() => {
     porNaCopia()
@@ -1357,7 +1360,7 @@ const travarVertical = useRef(false)
         {relevo && !comGl && (
           // Recorte pela terra: o mar continua liso.
           <clipPath id={recorte} className="com-medidas">
-            {contextoPath.lista.map((c, i) => (
+            {[...vaos, ...contextoPath.lista].map((c, i) => (
               <path key={`k-${i}`} d={c.d} />
             ))}
             {regioes.filter((r) => !quadros.some((q) => q.id === r.id)).map((r) => (
@@ -1379,6 +1382,7 @@ const travarVertical = useRef(false)
               {!comGl && ['ilhota-borda', 'ilhota-chao'].map((nome) => <g key={nome} className="com-medidas">{regioes.map((r) => r.ilhota && <path key={r.id} d={detalhe & (1 << i) ? r.d : r.dLeve} style={{ ...r.tf, stroke: nome === 'ilhota-chao' ? relevo?.chao[r.id] : undefined }} className={nome} />)}</g>)}
               {/* Por baixo das regiões, que ficam transparentes. */}
               {relevo && !comGl && <image {...relevo} preserveAspectRatio="none" clipPath={`url(#${recorte})`} className="relevo" />}
+              {!comGl && vaos.map((c, n) => <path key={`f-${n}`} d={detalhe & (1 << i) ? c.d : c.dLeve} className="vao" />)}
               {!comGl && contextoPath.grupos.map((c, n) => <path key={`v-${n}`} d={detalhe & (1 << i) ? c.d : c.dLeve} className="contexto" />)}
               <g className="com-medidas">
               {quadros.map((q) => (

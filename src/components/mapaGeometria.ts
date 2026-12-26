@@ -720,7 +720,6 @@ function contem(pontos: Float64Array, n: number): boolean {
 }
 
 // De longe, o traço da borda já tapa o vão: a fita some do contorno leve, porque pesava ao afastar a Rússia.
-export const SEM_DESENHO: Item['geometry'] = { type: 'GeometryCollection', geometries: [] }
 
 // Fita ao longo das fronteiras de terra do país, com 'largura' em graus: fica por baixo dos estados e dos vizinhos e tapa o vão entre os dois,
 // que têm detalhe diferente. Segue só os trechos que a fonte dá aos dois países, e acaba no litoral.
@@ -754,7 +753,7 @@ export function fitaDaFronteira(donos: Item[], vizinhos: Item[], largura: number
       for (let k = 0; k < linha.length - 1; k += 12) trechos.push([[...um.slice(k, k + 13), ...outro.slice(k, k + 13).reverse(), um[k]]])
     }
   }
-  return trechos.map((coordinates, k) => ({ type: 'Feature', id: `${donos[0].id}-fita-${k}`, properties: { name: '' }, geometry: { type: 'Polygon', coordinates }, leve: SEM_DESENHO }))
+  return trechos.map((coordinates, k) => ({ type: 'Feature', id: `${donos[0].id}-fita-${k}`, properties: { name: '' }, geometry: { type: 'Polygon', coordinates }, vao: true }))
 }
 
 export function fazFronteira(a: Item, b: Item): boolean {

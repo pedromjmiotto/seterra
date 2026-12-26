@@ -138,3 +138,13 @@
 - **Arquivos:** `src/components/` (`mapaGeometria.ts`, `GeoMap.tsx`, `GeoMap.css`, `mapaGl.ts`, `mapaLeve.ts`, `MiniMapa`), `src/data/geo.ts`, `src/extras/Extras.tsx`, `src/App.tsx`, `ferramentas/foto.mjs`, docs.
 - **Verificação:** todas as etapas do `npm run check` (510 testes; um novo exige a fronteira única em 11 pares); fotos do mundo, Europa, Ásia, Oceania, Brasil, Alemanha e EUA. Sem mar falso em 360, 768 e 1440 px. Não testado num celular de verdade.
 - **Commit:** "Mapa-múndi de cantos retos, fronteiras iguais e relevo em todos os países".
+
+### Rodada 451 — Quiz de estados sem frestas e com uma linha só na fronteira do país
+
+- **Frestas claras:** entre os estados e o país vizinho (Alemanha, Saxônia, Baviera) aparecia o azul do mar. A fita que tapa esse vão só era desenhada de perto; agora é sempre.
+- **Realista:** na fronteira do país havia duas linhas quase juntas, a do estado e a do vizinho, que vêm de fontes diferentes; de perto, a fita aparecia como uma linha preta grossa. Agora o relevo é pintado por camada (vizinhos, fita, estados), e sobra a linha do estado.
+- **Medição (8x mais lento, normal e realista, contra a 449):** Alemanha 0 e 1 quadro perdido, contra 0 e 1. Brasil sozinho: 0.
+- **Quadros perdidos:** a parada de 77 a 125 ms no Brasil era o navegador limpando a página anterior do robô. Os do mundo (33 ms) não têm nada rodando no processador nem na placa: o navegador pula um tempo de tela. Não achei o que o jogo possa mudar.
+- **Arquivos:** `src/components/GeoMap.tsx`, `GeoMap.css`, `mapaGl.ts`, `mapaGeometria.ts`, `src/dominio/DominioAmerica.tsx`, `src/data/geo.ts`, docs.
+- **Verificação:** todas as etapas do `npm run check` (510 testes); fotos de perto da Alemanha e da Bolívia no realista, e das duas, da Noruega e do mundo. Não testado num celular de verdade.
+- **Commit:** "Quiz de estados sem frestas e com uma linha só na fronteira".

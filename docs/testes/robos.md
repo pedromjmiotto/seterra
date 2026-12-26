@@ -24,7 +24,7 @@ Ficam em `ferramentas/`. Cada um serve a pasta `dist`, abre um Edge invisível i
 | `revelado.mjs` | aproxima o mapa, erra três vezes e mede quanto da resposta revelada aparece; lista as que ficam abaixo de 85%. `ZOOM`, `TELA` e `SEG` (segundos por mapa) valem |
 | `placar.mjs` | placar em idiomas, letras e larguras |
 | `folha.mjs` | junta fotos numa imagem só |
-| `quadros.mjs` | fluidez em zoom fundo e puxões: placa de vídeo e quadros acima de 20 ms. `PERDIDOS=1` diz o que acontecia em cada quadro perdido, `DETALHE=5` mostra o que pesou, `VOLTAS=4` alonga, `CPU` muda a lentidão |
+| `quadros.mjs` | fluidez em zoom fundo e puxões: placa de vídeo e quadros acima de 20 ms. `PERDIDOS=1` diz o que acontecia em cada quadro perdido, `DETALHE=5` mostra o que pesou, `VOLTAS=4` alonga, `CPU` muda a lentidão. Um mapa por visita: do segundo em diante entra a limpeza da página anterior |
 | `telas.mjs` | fluidez ao rolar telas sem mapa; confira se "posições" é maior que 1 (senão a página não rolou) |
 | `iguais.mjs` | mesmos toques em dois builds: as respostas e as cores da foto têm de sair iguais; olhe também a foto. `SITE`, `PRE`, `MOUSE=1`, `ESCURO=1` |
 | `memoria.mjs` | de quem são os objetos na memória com um quiz aberto; build sem minificar; `NIVEIS=3` abre cada dono |

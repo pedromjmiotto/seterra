@@ -349,9 +349,9 @@ export function criarMapaGl(canvas: HTMLCanvasElement, camadas: Peca[][], copias
       gl.uniform4f(terra!.caixa, x, y, width, height)
       gl.uniform1i(terra!.relevo, 1)
       gl.uniform1f(terra!.forca, relevo.forca)
-      camadas.forEach((_, c) => passar(c, ['relevo']))
     }
-    camadas.forEach((_, c) => c && passar(c, ['area', 'traco']))
+    // O relevo de cada camada cobre a de baixo: a linha do vizinho não aparece ao lado da linha do estado, que vem de outra fonte.
+    camadas.forEach((l, c) => c && passar(c, relevo && l.some((p) => p.comRelevo) ? ['relevo', 'area', 'traco'] : ['area', 'traco']))
     gl.bindVertexArray(null)
   }
 

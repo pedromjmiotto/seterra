@@ -188,6 +188,17 @@ html[data-daltonico='sim'] :is(.estado-errado, .estado-revelado) {
   stroke: var(--mapa-neutro);
 }
 
+/* Tapa o vão entre os estados e o vizinho: no realista, também cobre a linha do vizinho, para sobrar só a do estado. */
+.vao {
+  fill: var(--mapa-contexto);
+  stroke: none;
+  pointer-events: none;
+}
+
+.realista .vao {
+  fill-opacity: 0.55;
+}
+
 .contexto {
   fill: var(--mapa-contexto);
   stroke: var(--mapa-contexto);

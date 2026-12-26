@@ -20,6 +20,8 @@ export interface Item extends Feature<Geometry, { name: string; local?: string }
   leve?: Geometry
   // Pedaço juntado ao país (Somalilândia): o quiz de estados não tem divisões ali e o mostra como vizinho.
   pedaco?: Geometry
+  // Só tapa o vão entre os estados e o país vizinho, que vêm de fontes diferentes.
+  vao?: boolean
 }
 
 // Entidades sem código numérico ISO no world-atlas, casadas pelo nome presente no dado.
