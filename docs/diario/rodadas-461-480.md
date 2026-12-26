@@ -123,3 +123,15 @@ Tudo medido 4x mais lento, pior quadro ao abrir.
 - **Arquivos:** `src/components/GeoMap.tsx`, `src/estudo/Estudo.tsx`, `ferramentas/paradas.mjs`, docs.
 - **Verificação:** todas as etapas do `npm run check` (524 testes); fotos de África Meridional, América Central e um quiz do Buscar, com e sem placa de vídeo, iguais às de antes, fora 238 pontos quase da mesma cor na emenda dos vizinhos (Buscar, sem placa). Não testado num celular de verdade.
 - **Commit:** "Buscar e estudo abrem com paradas menores".
+
+### Rodada 474 — Oceanos e rios abrem com paradas menores
+
+Tudo medido 4x mais lento, pior quadro.
+
+- **Quizzes de lugares (oceanos, rios, lagos, penínsulas...):** as opções das dez perguntas eram escolhidas todas no toque que abre o quiz, medindo cada rio e mar. Agora as de cada pergunta são escolhidas só quando ela vem, e as da seguinte são preparadas na folga, com o mapa. Os botões entram um quadro depois do título. Oceanos: de 101 para 51–59 ms; Rios: de 64 para 39.
+- **Fim de jogo medido pela primeira vez:** Alemanha, América do Sul e África (55 países) não perdem nenhum quadro na última resposta. Nada a corrigir.
+- **"Mais quizzes" medido:** abrir cada tela, em parte da lista (o robô parou no limite de tempo). Acima de 45 ms: oceanos, rios, lagos, penínsulas e as fronteiras com Brasil (68), China (54) e Rússia (48).
+- **Robô novo:** `fimdejogo.mjs` responde o quiz todo e mede a última resposta.
+- **Arquivos:** `src/extras/Extras.tsx`, `ferramentas/fimdejogo.mjs`, docs.
+- **Verificação:** todas as etapas do `npm run check`; Oceanos, Rios e Lagos jogados até o fim, com quatro opções diferentes e a certa entre elas em toda pergunta, e "Treinar erros" funcionando; "Próxima" no mesmo nível de antes; primeira tela idêntica à anterior nos três. Não testado num celular de verdade.
+- **Commit:** "Oceanos e rios abrem com paradas menores".

@@ -261,7 +261,11 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>, so?: string
       }
       return achados
     }
-    return embaralhar(itens).slice(0, RODADA).map((x) => ({ texto: T.qualLugar[tipo as keyof typeof T.qualLugar], opcoes: quatro(x, rivais(x)), certo: x.id, lugar: x.lugar }))
+    return embaralhar(itens).slice(0, RODADA).map((x) => {
+      // As opções de cada pergunta só quando ela aparece: medir os rios e mares das dez de uma vez parava a tela por 0,1 s num celular lento.
+      let opcoes: Opcao[] | undefined
+      return { texto: T.qualLugar[tipo as keyof typeof T.qualLugar], get opcoes() { return (opcoes ??= quatro(x, rivais(x))) }, certo: x.id, lugar: x.lugar }
+    })
   }
   if (tipo === 'moedas' || tipo === 'idiomas') {
     // "Metical moçambicano" entregava o país: a moeda de um país só aparece sem o gentílico ("Metical").
@@ -714,6 +718,8 @@ function Escolhas({ tipo, formas, so }: { tipo: TipoEscolha; formas: Map<string,
     if (pronta !== atual || !seguinte || !window.requestIdleCallback) return
     const adiantar = (folga: IdleDeadline) => {
       if (!prepararMapa(seguinte, formas, () => folga.timeRemaining() > 0)) id = window.requestIdleCallback(adiantar)
+      // As opções também, senão a conta ficava para o toque em "Próxima".
+      else id = window.requestIdleCallback(() => void seguinte.opcoes)
     }
     let id = window.requestIdleCallback(adiantar)
     return () => window.cancelIdleCallback(id)
@@ -746,7 +752,7 @@ function Escolhas({ tipo, formas, so }: { tipo: TipoEscolha; formas: Map<string,
       {i > 0 || pronta === p ? mapaDaPergunta(p, formas) : (p.marcado || p.lugar) && <svg viewBox="0 0 300 220" style={ESTILO_MAPA} aria-hidden="true" />}
       {p.imagem && <img className="perg-bandeira-grande" src={p.imagem} alt="" />}
       <div className="perg-opcoes">
-        {p.opcoes.map(({ id, rotulo }) => (
+        {pintou && p.opcoes.map(({ id, rotulo }) => (
           <button key={id} type="button" disabled={escolhido !== null} className={escolhido === null ? '' : id === p.certo ? 'certa' : id === escolhido ? 'errada' : ''} onClick={() => {
             setEscolhido(id)
             tocar(id === p.certo ? 'acerto' : 'erro')
