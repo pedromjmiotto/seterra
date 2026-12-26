@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react'
 
 // Ícones de traço do app: desenhados aqui, sem arquivos externos (funciona offline).
-export type NomeIcone = 'lupa' | 'comecar' | 'treino' | 'estudo' | 'diario' | 'globo' | 'mapa' | 'bandeira' | 'predio' | 'grafico' | 'quebraCabeca' | 'fogo' | 'revisao'
+export type NomeIcone = 'lupa' | 'comecar' | 'treino' | 'estudo' | 'diario' | 'globo' | 'mapa' | 'bandeira' | 'predio' | 'grafico' | 'quebraCabeca' | 'fogo' | 'revisao' | 'marcador' | 'trofeu' | 'controle' | 'tela' | 'som' | 'dados'
 
 const CAMINHOS: Record<NomeIcone, string> = {
   lupa: 'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5 21 21',
@@ -16,6 +16,12 @@ const CAMINHOS: Record<NomeIcone, string> = {
   grafico: 'M4 20h16M7 16v-5M12 16V7M17 16v-9',
   fogo: 'M12 3c.6 3.4 5.5 5.6 5.5 11a5.5 5.5 0 0 1-11 0c0-2.2 1-3.7 2.2-4.7.3 1.4 1 2 1.7 2.2C10.2 8.5 10.3 5.5 12 3z',
   revisao: 'M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5',
+  marcador: 'M12 21s7-6.5 7-11.5a7 7 0 0 0-14 0C5 14.5 12 21 12 21zM12 7.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',
+  trofeu: 'M8 4h8v6a4 4 0 0 1-8 0zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 14v4M8 20h8',
+  controle: 'M7 7h10a5 5 0 0 1 5 6l-.7 3a2.5 2.5 0 0 1-4.5.8L15.5 15h-7l-1.3 1.8a2.5 2.5 0 0 1-4.5-.8L2 13a5 5 0 0 1 5-6zM8 9.5v3M6.5 11h3M16 11h.01',
+  tela: 'M3 5h18v12H3zM9 21h6M12 17v4',
+  som: 'M4 9h4l5-4v14l-5-4H4zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11',
+  dados: 'M4 4h16v5H4zM4 9v11h16V9M9.5 13h5',
   quebraCabeca: 'M4 7h5a3 3 0 0 1 6 0h5v4a3 3 0 0 1 0 6v4H4v-4a3 3 0 0 0 0-6z',
 }
 

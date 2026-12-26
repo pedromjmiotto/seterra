@@ -1,7 +1,9 @@
 import { CabecalhoTela } from '../components/Cabecalho'
+import { ListaItens } from '../components/ListaItens'
 import { IconeInicio } from '../components/IconesInicio'
 import { VoltarTopo } from '../components/VoltarTopo'
 import { useState, type FormEvent } from 'react'
+import { useTempoDeJogo } from '../game/rodada'
 import { useVoltaNivel } from '../components/voltaAndroid'
 import { BANDEIRAS, PAISES, type Pais } from '../data/paises'
 import { aliasesBandeira, montarRodada, repetir, rodadaDe, TIPOS_PERGUNTA, type Pergunta, type TipoPergunta, type TipoSessao } from '../game/perguntas'
@@ -152,7 +154,8 @@ interface PerguntasProps {
   // Rodada pronta (desafio do estudo ou revisão do dia): pula o menu e só oferece outra se houver novaRodada.
   rodadaFixa?: Pergunta[]
   novaRodada?: () => Pergunta[]
-  aoFim?: (acertos: number, total: number) => void
+  // treino: só os erros da rodada anterior.
+  aoFim?: (acertos: number, total: number, tempoMs: number, treino: boolean) => void
   aoResposta?: (acertos: number, respondidas: number, total: number) => void
   // Retoma uma rodada pela metade.
   inicio?: { i: number; acertos: number }
@@ -169,7 +172,9 @@ export function Perguntas({ onVoltar, rodadaFixa, novaRodada, aoFim, aoResposta,
   const novaDireta = (): Fase => ({ t: 'jogo', tipo: direto!.tipo, rodada: rodadaDe(direto!.alvos, PAISES, direto!.tipo, RODADA), i: 0, acertos: 0, erros: [] })
   const [fase, setFase] = useState<Fase>(() => (direto ? novaDireta() : rodadaFixa ? { t: 'jogo', tipo: 'misto', rodada: rodadaFixa, i: inicio?.i ?? 0, acertos: inicio?.acertos ?? 0, erros: [] } : { t: 'menu' }))
 
-  const iniciar = (tipo: TipoSessao) => setFase(direto ? novaDireta() : { t: 'jogo', tipo, rodada: novaRodada?.() ?? montarRodada(alvos ?? PAISES, tipo, RODADA), i: 0, acertos: 0, erros: [] })
+  const tempo = useTempoDeJogo()
+  const [treino, setTreino] = useState(false)
+  const iniciar = (tipo: TipoSessao) => { tempo.zerar(); setTreino(false); setFase(direto ? novaDireta() : { t: 'jogo', tipo, rodada: novaRodada?.() ?? montarRodada(alvos ?? PAISES, tipo, RODADA), i: 0, acertos: 0, erros: [] }) }
 
   useVoltaNivel(!rodadaFixa && !direto && fase.t !== 'menu', () => setFase({ t: 'menu' }))
   const sair = () => (rodadaFixa || direto ? onVoltar?.() : setFase({ t: 'menu' }))
@@ -178,6 +183,7 @@ export function Perguntas({ onVoltar, rodadaFixa, novaRodada, aoFim, aoResposta,
     return (
       <section className="perg">
         <CabecalhoTela titulo={titulo ?? TEXTOS.perguntasTitulo} icone={<IconeInicio nome={tipos?.every((t) => t.includes('capital')) ? 'predio' : 'bandeira'} />} onVoltar={onVoltar} />
+        {alvos && <ListaItens nomes={alvos.map(nomeP)} />}
         <div className="lista-botoes">
           {(tipos ?? MENU).map((t) => (
             <button key={t} type="button" onClick={() => iniciar(t)}>
@@ -197,7 +203,7 @@ export function Perguntas({ onVoltar, rodadaFixa, novaRodada, aoFim, aoResposta,
         <p>{TEXTOS.resultadoPerguntas(fase.acertos, fase.rodada.length)}</p>
         <div className="lista-botoes">
           {errosDe(fase).length > 0 && (
-            <button type="button" onClick={() => setFase({ t: 'jogo', tipo: fase.tipo, rodada: repetir(fase.erros), i: 0, acertos: 0, erros: [] })}>
+            <button type="button" onClick={() => { tempo.zerar(); setTreino(true); setFase({ t: 'jogo', tipo: fase.tipo, rodada: repetir(fase.erros), i: 0, acertos: 0, erros: [] }) }}>
               {TEXTOS.treinarErros}
             </button>
           )}
@@ -225,7 +231,7 @@ export function Perguntas({ onVoltar, rodadaFixa, novaRodada, aoFim, aoResposta,
       setFase({ ...fase, i: fase.i + 1 })
     } else {
       setFase({ t: 'fim', tipo: fase.tipo, rodada: fase.rodada, acertos: fase.acertos, erros: fase.erros })
-      aoFim?.(fase.acertos, fase.rodada.length)
+      aoFim?.(fase.acertos, fase.rodada.length, tempo.ler(), treino)
     }
   }
 

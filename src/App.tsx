@@ -8,7 +8,7 @@ import { useVoltaAndroid } from './components/voltaAndroid'
 import { AvisoBloqueio, useBloqueio } from './components/Bloqueado'
 import { carregarContornos, carregarEstadosLonLat, carregarPaises, type Item } from './data/geo'
 import { QUIZZES } from './data/quizzes'
-import { CONTINENTES, FAIXA_LAT_EUROPA, QUIZ_MUNDO, QUIZZES_AMERICAS, type QuizMundo } from './data/quizzesMundo'
+import { CONTINENTES, FAIXA_LAT_EUROPA, QUIZ_MUNDO, QUIZZES_AMERICAS, QUIZZES_MUNDO } from './data/quizzesMundo'
 // Ferramenta de desenvolvimento: não entra no app publicado.
 const PaginaDev = import.meta.env.DEV ? lazy(() => import('./dev/PaginaDev')) : null
 // Telas pesadas (dados de cidades e de estudo) carregam só quando abertas.
@@ -46,6 +46,9 @@ import { divisao } from './dominio/divisoes'
 import { dominioRegiao, fracao, paisLiberado, porcento, temQuizEstados } from './game/dominio'
 import { Chave } from './components/Chave'
 import { Ajustes } from './components/usePausa'
+import { Abas } from './components/Abas'
+import { ListaItens } from './components/ListaItens'
+import { registrarRodada } from './game/rodada'
 import { anotarTela, telaGuardada } from './game/guardada'
 import { registrarPartida } from './game/estatisticas'
 import { CabecalhoTela } from './components/Cabecalho'
@@ -134,8 +137,6 @@ function necessarios(t: Tela): (keyof Dados)[] {
   return []
 }
 
-// 'sub:Oceania' é igual a 'cont:Oceania' e não aparece nas telas: fica aqui para as estatísticas já guardadas com ele.
-const QUIZZES_MUNDO: QuizMundo[] = [QUIZ_MUNDO, ...CONTINENTES.flatMap((c) => [c.quiz, ...c.subregioes]), ...QUIZZES_AMERICAS]
 
 // Dados de um quiz, do quiz base (estados/países da Parte 1) ou de um quiz do mundo.
 function infoQuiz(quizId: string): { titulo: string; itens: string[]; estados: boolean; centro?: [number, number]; faixaLat?: [number, number] } {
@@ -150,8 +151,12 @@ function infoQuiz(quizId: string): { titulo: string; itens: string[]; estados: b
 // Nome nas estatísticas: os modos Domínio usam ids "dom:<tipo>:<lugar>".
 function tituloEstatistica(id: string, idioma: Idioma, nomes?: NomesEstados): string {
   // Progresso importado de outra versão pode trazer um quiz que esta não tem: fica o nome guardado no id.
+  const [familia, qual, grupo] = id.split(':')
+  if (familia === 'extra') return (TEXTOS.extras.tipos as Record<string, string>)[qual] ?? qual
+  if (familia === 'bandeiras') return `${TEXTOS.treinoBandeiras} · ${nomeDoPais(qual, PAISES.find((p) => p.alpha2 === qual)?.nome ?? qual, idioma)}`
+  if (familia === 'perg') return `${qual === 'bandeiras' ? TEXTOS.treinoBandeiras : TEXTOS.treinoCapitais} · ${TEXTOS.gruposRegiao[Number(grupo) - 1] ?? grupo}`
   if (!id.startsWith('dom:')) return [...QUIZZES, ...QUIZZES_MUNDO].some((q) => q.id === id) ? infoQuiz(id).titulo : nomeRegiao(id.slice(id.indexOf(':') + 1))
-  const [, tipo, lugar] = id.split(':')
+  const [, tipo, lugar, g] = id.split(':')
   if (tipo === 'eua') return `${TEXTOS.dominioEua} · ${lugar in ESTADOS_EN ? nomeEstado(lugar, idioma) : lugar}`
   if (tipo === 'am') {
     if (!nomes) return TEXTOS.modoDominio
@@ -161,7 +166,7 @@ function tituloEstatistica(id: string, idioma: Idioma, nomes?: NomesEstados): st
     return pais ? `${nomeDoPais(a2, pais, idioma)} · ${estado}` : `${TEXTOS.modoDominio} · ${estado}`
   }
   const d = divisao(lugar, idioma)
-  return `${tipo === 'capitais' ? TEXTOS.quizCapitais(d) : TEXTOS.quizEstados(d)} · ${nomeDoPais(lugar, lugar === 'US' ? 'Estados Unidos' : ((NOMES_AMERICA as Record<string, string>)[lugar] ?? lugar), idioma)}`
+  return `${tipo === 'capitais' ? TEXTOS.quizCapitais(d) : TEXTOS.quizEstados(d)} · ${nomeDoPais(lugar, lugar === 'US' ? 'Estados Unidos' : ((NOMES_AMERICA as Record<string, string>)[lugar] ?? lugar), idioma)}${g ? ` · ${TEXTOS.grupo(Number(g.slice(1)))}` : ''}`
 }
 
 const paisesDoContinente = (continente: string): string[] =>
@@ -234,6 +239,8 @@ function Jogo() {
   const idioma = config.idioma
   const dificuldade = config.dificuldade
   // Seletor da tela de mapas; guardado aqui para o "voltar" retornar ao mesmo modo.
+  // Fica aqui, e não na tela, para voltar de Estatísticas ou Sobre na mesma aba.
+  const [abaAjustes, setAbaAjustes] = useState<'jogo' | 'tela' | 'mapa' | 'audio' | 'dados'>('jogo')
   const [modoMapas, setModoMapas] = useState<(typeof MODOS_MAPAS)[number]>('paises')
   const [filtros, setFiltros] = useState<Filtros>(FILTROS_INICIAIS)
   // Força nova leitura dos recordes depois de uma partida.
@@ -472,62 +479,81 @@ function Jogo() {
       {tela.tipo === 'configuracoes' && (
         <>
           <CabecalhoTela titulo={TEXTOS.configuracoes} onVoltar={() => setTela({ tipo: 'inicio' })} />
+          <Abas
+            ativa={abaAjustes}
+            onMudar={setAbaAjustes}
+            abas={[
+              { id: 'jogo', nome: T.grupoJogo, icone: 'controle' },
+              { id: 'tela', nome: T.grupoTela, icone: 'tela' },
+              { id: 'mapa', nome: TEXTOS.treinoMapas, icone: 'mapa' },
+              { id: 'audio', nome: T.grupoAudio, icone: 'som' },
+              { id: 'dados', nome: T.grupoDados, icone: 'dados' },
+            ]}
+          />
           <div className="ajustes">
-            <section className="ajustes-grupo">
-              <h3>{T.grupoJogo}</h3>
-              <Ajuste rotulo={TEXTOS.dificuldade} valor={TEXTOS.dificuldades[dificuldade]} onClick={() => mudarConfig({ ...config, dificuldade: DIFICULDADES[(DIFICULDADES.indexOf(dificuldade) + 1) % DIFICULDADES.length] })} />
-              <Chave rotulo={TEXTOS.efeitoSonoro} marcado={config.som} onChange={(v) => mudarConfig({ ...config, som: v })} />
-              <Chave rotulo={TEXTOS.vibracao} marcado={config.vibracao} onChange={(v) => mudarConfig({ ...config, vibracao: v })} />
-              <Chave rotulo={TEXTOS.reduzirMovimento} marcado={config.reduzirMovimento} onChange={(v) => mudarConfig({ ...config, reduzirMovimento: v })} />
-              <Chave rotulo={TEXTOS.lupa} marcado={config.lupa} onChange={(v) => mudarConfig({ ...config, lupa: v })} />
-              <Chave rotulo={TEXTOS.mapaRealista} marcado={config.realista} onChange={(v) => mudarConfig({ ...config, realista: v })} />
-              {chaveComplexo}
-              {config.fpsLiberado && <Chave rotulo={TEXTOS.mostrarFps} marcado={config.mostrarFps} onChange={(v) => mudarConfig({ ...config, mostrarFps: v })} />}
-            </section>
-            <section className="ajustes-grupo">
-              <h3>{T.grupoAparencia}</h3>
-              <label className="ajuste">
-                <span className="ajuste-rotulo">{T.idioma}</span>
-                <select className="ajuste-valor" value={config.idioma} onChange={(e) => mudarConfig({ ...config, idioma: e.target.value as Idioma })}>
-                  {IDIOMAS.map((i) => (
-                    <option key={i} value={i}>
-                      {NOMES_IDIOMAS[i]}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <Ajuste rotulo={TEXTOS.marcador} valor={TEXTOS.marcadores[config.marcador]} onClick={() => mudarConfig({ ...config, marcador: ({ pequeno: 'medio', medio: 'grande', grande: 'pequeno' } as const)[config.marcador] })} />
-              <Ajuste rotulo={TEXTOS.vista} valor={TEXTOS.vistas[config.vista]} onClick={() => mudarConfig({ ...config, vista: ({ onu: 'controle', controle: 'idioma', idioma: 'onu' } as const)[config.vista] })} />
-              <Ajuste rotulo={TEXTOS.tema} valor={nomeTema[config.tema].charAt(0).toUpperCase() + nomeTema[config.tema].slice(1)} onClick={() => mudarConfig({ ...config, tema: PROXIMO_TEMA[config.tema] })} />
-              <Ajuste rotulo={TEXTOS.tamanhoTexto} valor={config.tamanhoTexto === 'grande' ? TEXTOS.textoGrande : TEXTOS.textoNormal} onClick={() => mudarConfig({ ...config, tamanhoTexto: config.tamanhoTexto === 'grande' ? 'normal' : 'grande' })} />
-              <Chave rotulo={TEXTOS.daltonismo} marcado={config.daltonico} onChange={(v) => mudarConfig({ ...config, daltonico: v })} />
-              <Chave rotulo={TEXTOS.mapaEscuro} marcado={config.mapaEscuro} onChange={(v) => mudarConfig({ ...config, mapaEscuro: v })} />
-              <Ajuste rotulo={TEXTOS.corMapa} valor={TEXTOS.coresMapa[config.corMapa]} onClick={() => mudarConfig({ ...config, corMapa: CORES_MAPA[(CORES_MAPA.indexOf(config.corMapa) + 1) % CORES_MAPA.length] })} />
-              <Chave rotulo={TEXTOS.contraste} marcado={config.contraste} onChange={(v) => mudarConfig({ ...config, contraste: v })} />
-              <Chave rotulo={TEXTOS.mapaLimpo} marcado={config.mapaLimpo} onChange={(v) => mudarConfig({ ...config, mapaLimpo: v })} />
-              <Chave rotulo={TEXTOS.nomeLocal} marcado={config.nomeLocal} onChange={(v) => mudarConfig({ ...config, nomeLocal: v })} />
-              <Chave rotulo={TEXTOS.mostrarRios} marcado={config.mostrarRios} onChange={(v) => mudarConfig({ ...config, mostrarRios: v })} />
-              <Chave rotulo={TEXTOS.fonteDislexia} marcado={config.fonteDislexia} onChange={(v) => mudarConfig({ ...config, fonteDislexia: v })} />
-            </section>
-            <section className="ajustes-grupo">
-              <h3>{T.grupoDados}</h3>
-              <Ajuste rotulo={TEXTOS.estatisticas} onClick={() => setTela({ tipo: 'estatisticas' })} />
-              <Ajuste rotulo={TEXTOS.exportar} onClick={baixarProgresso} />
-              <Ajuste rotulo={TEXTOS.exportarEstatisticas} onClick={baixarEstatisticas} />
-              <Ajuste rotulo={TEXTOS.usuarios} valor={usuarios.lista[usuarios.atual]} onClick={() => setTela({ tipo: 'usuarios' })} />
-              <Ajuste rotulo={TEXTOS.zerarQuiz} onClick={() => setTela({ tipo: 'zerar' })} />
-              <Ajuste rotulo={TEXTOS.importar}>
-                <input type="file" accept="application/json,.json" className="ajuste-arquivo" onChange={(e) => {
-                  void restaurarProgresso(e.target.files?.[0])
-                  e.target.value = ''
-                }} />
-              </Ajuste>
-            </section>
-            <section className="ajustes-grupo">
-              <h3>{T.grupoSobre}</h3>
-              <Ajuste rotulo={TEXTOS.codigos} onClick={() => setTela({ tipo: 'codigos' })} />
-              <Ajuste rotulo={TEXTOS.sobre} onClick={() => setTela({ tipo: 'sobre' })} />
-            </section>
+            {abaAjustes === 'jogo' && (
+              <section className="ajustes-grupo">
+                <Ajuste rotulo={TEXTOS.dificuldade} valor={TEXTOS.dificuldades[dificuldade]} onClick={() => mudarConfig({ ...config, dificuldade: DIFICULDADES[(DIFICULDADES.indexOf(dificuldade) + 1) % DIFICULDADES.length] })} />
+                <label className="ajuste">
+                  <span className="ajuste-rotulo">{T.idioma}</span>
+                  <select className="ajuste-valor" value={config.idioma} onChange={(e) => mudarConfig({ ...config, idioma: e.target.value as Idioma })}>
+                    {IDIOMAS.map((i) => (
+                      <option key={i} value={i}>
+                        {NOMES_IDIOMAS[i]}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                {chaveComplexo}
+                <Chave rotulo={TEXTOS.lupa} marcado={config.lupa} onChange={(v) => mudarConfig({ ...config, lupa: v })} />
+                <Chave rotulo={TEXTOS.nomeLocal} marcado={config.nomeLocal} onChange={(v) => mudarConfig({ ...config, nomeLocal: v })} />
+                <Ajuste rotulo={TEXTOS.usuarios} valor={usuarios.lista[usuarios.atual]} onClick={() => setTela({ tipo: 'usuarios' })} />
+              </section>
+            )}
+            {abaAjustes === 'tela' && (
+              <section className="ajustes-grupo">
+                <Ajuste rotulo={TEXTOS.tema} valor={nomeTema[config.tema].charAt(0).toUpperCase() + nomeTema[config.tema].slice(1)} onClick={() => mudarConfig({ ...config, tema: PROXIMO_TEMA[config.tema] })} />
+                <Ajuste rotulo={TEXTOS.tamanhoTexto} valor={config.tamanhoTexto === 'grande' ? TEXTOS.textoGrande : TEXTOS.textoNormal} onClick={() => mudarConfig({ ...config, tamanhoTexto: config.tamanhoTexto === 'grande' ? 'normal' : 'grande' })} />
+                <Chave rotulo={TEXTOS.contraste} marcado={config.contraste} onChange={(v) => mudarConfig({ ...config, contraste: v })} />
+                <Chave rotulo={TEXTOS.daltonismo} marcado={config.daltonico} onChange={(v) => mudarConfig({ ...config, daltonico: v })} />
+                <Chave rotulo={TEXTOS.fonteDislexia} marcado={config.fonteDislexia} onChange={(v) => mudarConfig({ ...config, fonteDislexia: v })} />
+                <Chave rotulo={TEXTOS.reduzirMovimento} marcado={config.reduzirMovimento} onChange={(v) => mudarConfig({ ...config, reduzirMovimento: v })} />
+                {config.fpsLiberado && <Chave rotulo={TEXTOS.mostrarFps} marcado={config.mostrarFps} onChange={(v) => mudarConfig({ ...config, mostrarFps: v })} />}
+              </section>
+            )}
+            {abaAjustes === 'mapa' && (
+              <section className="ajustes-grupo">
+                <Chave rotulo={TEXTOS.mapaRealista} marcado={config.realista} onChange={(v) => mudarConfig({ ...config, realista: v })} />
+                <Chave rotulo={TEXTOS.mapaEscuro} marcado={config.mapaEscuro} onChange={(v) => mudarConfig({ ...config, mapaEscuro: v })} />
+                <Ajuste rotulo={TEXTOS.corMapa} valor={TEXTOS.coresMapa[config.corMapa]} onClick={() => mudarConfig({ ...config, corMapa: CORES_MAPA[(CORES_MAPA.indexOf(config.corMapa) + 1) % CORES_MAPA.length] })} />
+                <Chave rotulo={TEXTOS.mapaLimpo} marcado={config.mapaLimpo} onChange={(v) => mudarConfig({ ...config, mapaLimpo: v })} />
+                <Chave rotulo={TEXTOS.mostrarRios} marcado={config.mostrarRios} onChange={(v) => mudarConfig({ ...config, mostrarRios: v })} />
+                <Ajuste rotulo={TEXTOS.marcador} valor={TEXTOS.marcadores[config.marcador]} onClick={() => mudarConfig({ ...config, marcador: ({ pequeno: 'medio', medio: 'grande', grande: 'pequeno' } as const)[config.marcador] })} />
+                <Ajuste rotulo={TEXTOS.vista} valor={TEXTOS.vistas[config.vista]} onClick={() => mudarConfig({ ...config, vista: ({ onu: 'controle', controle: 'idioma', idioma: 'onu' } as const)[config.vista] })} />
+              </section>
+            )}
+            {abaAjustes === 'audio' && (
+              <section className="ajustes-grupo">
+                <Chave rotulo={TEXTOS.efeitoSonoro} marcado={config.som} onChange={(v) => mudarConfig({ ...config, som: v })} />
+                <Chave rotulo={TEXTOS.vibracao} marcado={config.vibracao} onChange={(v) => mudarConfig({ ...config, vibracao: v })} />
+              </section>
+            )}
+            {abaAjustes === 'dados' && (
+              <section className="ajustes-grupo">
+                <Ajuste rotulo={TEXTOS.estatisticas} onClick={() => setTela({ tipo: 'estatisticas' })} />
+                <Ajuste rotulo={TEXTOS.exportar} onClick={baixarProgresso} />
+                <Ajuste rotulo={TEXTOS.exportarEstatisticas} onClick={baixarEstatisticas} />
+                <Ajuste rotulo={TEXTOS.importar}>
+                  <input type="file" accept="application/json,.json" className="ajuste-arquivo" onChange={(e) => {
+                    void restaurarProgresso(e.target.files?.[0])
+                    e.target.value = ''
+                  }} />
+                </Ajuste>
+                <Ajuste rotulo={TEXTOS.zerarQuiz} onClick={() => setTela({ tipo: 'zerar' })} />
+                <Ajuste rotulo={TEXTOS.codigos} onClick={() => setTela({ tipo: 'codigos' })} />
+                <Ajuste rotulo={TEXTOS.sobre} onClick={() => setTela({ tipo: 'sobre' })} />
+              </section>
+            )}
           </div>
           <p className="versao">v{pacote.version}</p>
         </>
@@ -613,6 +639,7 @@ function Jogo() {
       {(tela.tipo === 'bandeiras' || tela.tipo === 'capitais') && tela.grupo !== undefined && (
         <Perguntas
           alvos={paisesDoGrupo(tela.grupo)}
+          aoFim={(acertos, total, ms, treino) => { if (!treino) registrarRodada(`perg:${tela.tipo}:${tela.grupo}`, acertos, total, ms) }}
           tipos={tela.tipo === 'bandeiras' ? TIPOS_BANDEIRA : TIPOS_CAPITAL}
           titulo={`${tela.tipo === 'bandeiras' ? TEXTOS.treinoBandeiras : TEXTOS.treinoCapitais} · ${TEXTOS.gruposRegiao[tela.grupo - 1]}`}
           onVoltar={() => setTela({ tipo: tela.tipo })}
@@ -693,6 +720,7 @@ function Jogo() {
           <button type="button" className="botao-principal jogar" disabled={escolhido === 'relogio' && recordeTempo === null} onClick={() => setTela({ tipo: 'jogo', quizId: tela.quizId, modo: escolhido, pai: tela.pai })}>
             {TEXTOS.jogar}
           </button>
+          {dados.paises && <ListaItens key={tela.quizId} nomes={mapaDoQuiz(tela.quizId, dados).features.map((f) => f.properties.name)} />}
           <Historico quizId={tela.quizId} dificuldade={dificuldade} usuarios={usuarios} modoFixo={escolhido} />
         </>
         )

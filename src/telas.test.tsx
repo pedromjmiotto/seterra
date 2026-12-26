@@ -3,6 +3,7 @@
 import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { TOTAL_QUIZZES } from './game/catalogo'
 import App from './App'
 import { relerGuardada } from './game/guardada'
 import { Protecao } from './components/Protecao'
@@ -253,7 +254,9 @@ describe('telas', { timeout: 30_000 }, () => {
     const e = { partidas: 1, completas: 1, melhorTempo: 1000, acertos: 5, total: 10, perfeitas: 0 }
     localStorage.setItem('seterra:estatisticas', JSON.stringify({ 'mundo:clicar': e, 'cont:Europa:digitar': e, 'cont:África:clicar': e, 'cont:Europa:clicar': e }))
     await act(async () => tela.querySelectorAll<HTMLButtonElement>('.menu-topo button')[2].click())
+    await tocar('Dados')
     await tocar('Estatísticas')
+    await tocar('Seus quizzes')
     await vi.waitFor(() => expect(tela.querySelector('.linha-quiz')).toBeTruthy())
     const titulos = [...tela.querySelectorAll('.linha-quiz .titulo')].map((p) => p.textContent!)
     expect(titulos).toHaveLength(4)
@@ -264,7 +267,9 @@ describe('telas', { timeout: 30_000 }, () => {
   it('estatísticas abrem mesmo com um quiz que esta versão não tem', async () => {
     localStorage.setItem('seterra:estatisticas', JSON.stringify({ 'sub:Europa Central:clicar': { partidas: 1, completas: 1, melhorTempo: 9000, acertos: 5, total: 5, perfeitas: 1 } }))
     await act(async () => tela.querySelectorAll<HTMLButtonElement>('.menu-topo button')[2].click())
+    await tocar('Dados')
     await tocar('Estatísticas')
+    await tocar('Seus quizzes')
     await ver('Europa Central · Clicar')
   })
 
@@ -320,7 +325,9 @@ describe('telas', { timeout: 30_000 }, () => {
 
   it('a opção de FPS só aparece depois do código, e ligada mostra o medidor', async () => {
     await tocar('Ajustes')
+    await tocar('Tela')
     expect(tela.textContent).not.toContain('Mostrar FPS')
+    await tocar('Dados')
     await tocar('Códigos')
     await vi.waitFor(() => expect(tela.querySelector('.codigos input')).toBeTruthy(), 10_000)
     const campo = tela.querySelector<HTMLInputElement>('.codigos input')!
@@ -331,6 +338,7 @@ describe('telas', { timeout: 30_000 }, () => {
     await tocar('Enviar')
     await ver('Mostrar FPS')
     await act(async () => tela.querySelector<HTMLButtonElement>('.botao-voltar')!.click())
+    await tocar('Tela')
     const chave = [...tela.querySelectorAll('label')].find((l) => l.textContent!.includes('Mostrar FPS'))!.querySelector('input')!
     await act(async () => chave.click())
     await ver('FPS 0')
@@ -442,10 +450,43 @@ describe('telas', { timeout: 30_000 }, () => {
     await ver('Los Angeles')
   })
 
+  it('rodada de bandeiras conta nas estatísticas; o treino dos erros, não', async () => {
+    const gravadas = () => (JSON.parse(localStorage.getItem('seterra:estatisticas') ?? '{}') as Record<string, { partidas: number; tempo: number }>)['perg:bandeiras:4:clicar']
+    const rodada = async () => {
+      for (;;) {
+        await vi.waitFor(() => expect(tela.querySelector('.perg-opcoes button')).toBeTruthy(), 10_000)
+        await act(async () => tela.querySelector<HTMLButtonElement>('.perg-opcoes button')!.click())
+        await act(async () => tela.querySelector<HTMLButtonElement>('.proxima')!.click())
+        if (tela.textContent!.includes('Fim de jogo')) return
+      }
+    }
+    for (const t of ['Modo treino', 'Bandeiras', 'Europa', 'Bandeira → país']) await tocar(t)
+    await rodada()
+    expect(gravadas()).toMatchObject({ partidas: 1, completas: 1, total: 10, melhorTempo: null })
+    // Sempre a primeira opção: errar nenhuma das dez é quase impossível, mas pode acontecer.
+    if (!botao('Treinar')) return
+    await tocar('Treinar')
+    await rodada()
+    expect(gravadas().partidas).toBe(1)
+  })
+
+  it('começo do quiz mostra três nomes, e os três pontinhos abrem a lista', async () => {
+    for (const t of ['Começar', 'Américas', 'América do Sul', 'Clicar']) await tocar(t)
+    await vi.waitFor(() => expect(tela.querySelector('.lista-itens')).toBeTruthy(), 10_000)
+    expect(tela.textContent).not.toContain('Uruguai')
+    await act(async () => tela.querySelector<HTMLButtonElement>('.lista-itens')!.click())
+    expect(tela.querySelector('.lista-itens')!.textContent).toMatch(/^Argentina, .*Uruguai, Venezuela$/)
+  })
+
   it('abre configurações, estatísticas e sobre', async () => {
     await act(async () => tela.querySelector<HTMLButtonElement>('.menu-config')!.click())
+    await tocar('Dados')
     await tocar('Estatísticas')
+    await ver(`0 de ${TOTAL_QUIZZES.toLocaleString('pt-BR')}`)
+    await tocar('Seus quizzes')
     await ver('Ainda não há partidas')
+    await tocar('Conquistas')
+    await ver('Primeira partida')
     await act(async () => tela.querySelector<HTMLButtonElement>('.botao-voltar')!.click())
     await tocar('Sobre')
     await ver('GeoNames')

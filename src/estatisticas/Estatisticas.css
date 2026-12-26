@@ -6,7 +6,7 @@
 
 .resumo {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: var(--espaco-3);
   margin-top: var(--espaco-4);
 }
@@ -192,6 +192,7 @@
 
 @media (max-width: 600px) {
   .resumo {
+    grid-template-columns: 1fr 1fr;
     gap: var(--espaco-2);
   }
 
@@ -208,36 +209,81 @@
   }
 }
 
-button.conquista {
+.conquista small {
+  display: block;
+  font-weight: 400;
+  color: var(--cor-texto-suave);
+}
+
+.conquista .corpo {
+  flex: 1;
+}
+
+.conquistas-topo {
+  margin-bottom: var(--espaco-4);
+}
+
+@media (min-width: 700px) {
+  .conquistas.todas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.conquistas.todas .conquista {
+  background: var(--cor-botao);
+}
+
+.cartao-numero.largo {
+  grid-column: 1 / -1;
+}
+
+.painel h2 small {
+  font-weight: 400;
+  color: var(--cor-texto-suave);
+}
+
+.ver-todas {
   width: 100%;
-  border: none;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
+  margin: var(--espaco-3) 0 0;
 }
 
-.conquista-fundo {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
+.categorias {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: grid;
-  place-items: center;
-  padding: var(--espaco-4);
-  background: rgb(0 0 0 / 0.6);
-}
-
-.conquista-caixa {
-  flex-direction: column;
-  text-align: center;
-  width: min(360px, 100%);
   gap: var(--espaco-3);
 }
 
-.conquista-caixa small {
-  color: var(--cor-texto-suave);
+.categorias li {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--espaco-2);
+  font-size: var(--texto-s);
+}
+
+.categorias .icone-inicio {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+}
+
+.categorias b {
+  font-variant-numeric: tabular-nums;
+}
+
+.categorias .barra {
+  grid-column: 1 / -1;
 }
 
 .linha-quiz .icone-continente {
   width: 30px;
   height: 30px;
+}
+
+@media (max-width: 340px) {
+  .cartao-numero .numero {
+    font-size: 22px;
+  }
 }

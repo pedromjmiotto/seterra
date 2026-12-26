@@ -8,6 +8,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { IconeContinente } from '../components/IconeContinente'
 import { CabecalhoTela } from '../components/Cabecalho'
 import { adiantarMapa, ComMapaPronto, GeoMap, type Ponto } from '../components/GeoMap'
+import { ListaItens } from '../components/ListaItens'
 import { AosPoucos } from '../components/AosPoucos'
 import { usePintou } from '../components/usePintou'
 import { anotarDominio } from '../game/guardada'
@@ -407,7 +408,7 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
           icone={<IconeContinente nome={regiao} />}
           onVoltar={() => setTela(grupo === undefined ? { t: 'paises' } : { t: 'pais', pais })}
         />
-        {grupo !== undefined && <p className="dominio-aviso">{doGrupo.map((e) => nomeDe(e.estado.id)).join(', ')}</p>}
+        <ListaItens key={grupo ?? 'todos'} nomes={doGrupo.map((e) => nomeDe(e.estado.id))} />
         <div className="lista-botoes">
           {(doGrupo.length < 2 ? [] : (['clicar', 'digitar'] as const)).map((modo) => (
             <button key={modo} type="button" onClick={() => setTela({ t: 'quizEstados', pais, modo, ...noGrupo })}>
@@ -472,7 +473,8 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
           aliases={modo === 'clicar' ? undefined : { ...aliasesSemTipo(itens.map((i) => ({ id: i.id, nome: i.properties.name, ingles: capitais ? capitalDe(i.id, 'en') : nomeDe(i.id, 'en') }))), ...(eua && !capitais ? APELIDOS_EUA : {}) }}
           onFim={(tempoMs: number, acertos: number, completo: boolean, valeTempo: boolean = true, depois: number = 0) => {
             registrarProgresso(chaveQuiz, 0, { acertos, depois, total: itens.length, tempoMs, completo: completo && valeTempo })
-            registrarPartida(capitais ? `dom:capitais:${pais}` : `dom:estados:${pais}`, modo, { tempoMs, acertos, total: itens.length, completo, valeTempo })
+            // O grupo tem id próprio: fazer um pedaço não conta como o quiz do país.
+            registrarPartida(chaveGrupo(capitais ? `dom:capitais:${pais}` : `dom:estados:${pais}`, grupo), modo, { tempoMs, acertos, total: itens.length, completo, valeTempo })
             setVersao((v) => v + 1)
           }}
         />
@@ -563,6 +565,7 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
           icone={<IconeContinente nome={regiao} />}
           onVoltar={() => setTela(unica ? { t: 'cidades', pais } : { t: 'niveis', pais, id })}
         />
+        <ListaItens nomes={mapaDasCidades(paises, pais, id, pedido).mapa.pontos.map((p) => p.nome)} />
         <p>{TEXTOS.escolhaModo}</p>
         <div className="lista-botoes">
           <button type="button" onClick={() => setTela({ ...tela, t: 'jogo', modo: 'clicar' })}>

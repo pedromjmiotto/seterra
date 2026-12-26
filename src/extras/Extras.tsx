@@ -52,14 +52,15 @@ import '../perguntas/Perguntas.css'
 import { entrega } from './entrega'
 import { GOVERNOS, governoDe } from './governo'
 import { mapaDosMembros } from './mapaDosMembros'
+import { TIPOS, type Tipo } from './tipos'
+import { registrarRodada, useTempoDeJogo } from '../game/rodada'
 import { adiantarRelevo, CORTE, soltarRelevos, Terra } from './Terra'
 import { distancias, perguntaVizinho, sortearDistintos, sortearRota, type Vizinhos } from './logica'
 
 const RODADA = 10
 // O mapa usa a altura que sobra, até a largura dos botões: os 400 px são o resto da tela, com o botão "Próxima", e 1,3636 é a forma do quadro (300 x 220).
 const ESTILO_MAPA = { width: '100%', maxWidth: 'max(420px, (100vh - 400px) * 1.3636)', background: 'var(--mar)' }
-export const TIPOS = ['vizinhos', 'maior', 'maiorArea', 'densidade', 'maisAoNorte', 'continentePais', 'nomear', 'rota', 'ordem', 'ordemArea', 'rios', 'montanhas', 'desertos', 'mares', 'lagos', 'cordilheiras', 'penisulas', 'golfos', 'ilhasCaribe', 'ilhasPacifico', 'ilhasIndonesia', 'ilhasGregas', 'vulcoes', 'vulcoesAtivos', 'fusos', 'governo', 'anoCriacao', 'anoIndependencia', 'dominio', 'codigoTelefone', 'codigoIso', 'numVizinhos', 'orgs', 'membroUE', 'membroMercosul', 'membroOPEP', 'semSaida', 'religiao', 'fronteiras', 'idiomaPor', 'idiomaFra', 'idiomaAra', 'idiomaSpa', 'doisIdiomas', 'maisDeTresIdiomas', 'moedas', 'idiomas', 'pontos', 'fronteiraBR', 'fronteiraCN', 'fronteiraRU', 'fronteiraIN', 'fronteiraDE', 'montanhaAlta', 'picoContinente', 'canalPais', 'pratoTipico', 'animalSimbolo', 'ferrovias', 'estreitos', 'esportes', 'instrumentos', 'dancas', 'moedaAntiga', 'nomesAntigos', 'mudouNome', 'fronteirasMudaram', 'extintos', 'pontosFamosos', 'sitiosPatrimonio'] as const
-export type Tipo = (typeof TIPOS)[number]
+export { TIPOS, type Tipo }
 // Quizzes com tela própria, fora da lista de perguntas.
 const PROPRIOS = ['rota', 'ordem', 'ordemArea', 'membroUE', 'membroMercosul', 'membroOPEP', 'fronteiraBR', 'fronteiraCN', 'fronteiraRU', 'fronteiraIN', 'fronteiraDE'] as const
 // Agrupa os quizzes da lista por assunto (ver src/extras/grupos.test.ts).
@@ -725,7 +726,10 @@ function Escolhas({ tipo, formas, so }: { tipo: TipoEscolha; formas: Map<string,
   }, [pronta, atual, seguinte, formas])
 
   useEffect(() => soltarRelevos, [])
-  const jogar = (r: Pergunta[]) => { soltarRelevos(); setRodada(r); setI(0); setAcertos(0); setErros([]) }
+  const tempo = useTempoDeJogo()
+  // Treino só dos erros: não conta nas estatísticas.
+  const [treino, setTreino] = useState(false)
+  const jogar = (r: Pergunta[], soErros = false) => { soltarRelevos(); setRodada(r); setI(0); setAcertos(0); setErros([]); setTreino(soErros); tempo.zerar() }
 
   if (i >= rodada.length)
     return (
@@ -733,7 +737,7 @@ function Escolhas({ tipo, formas, so }: { tipo: TipoEscolha; formas: Map<string,
         <h2 key="fim" ref={focar} tabIndex={-1}>{TEXTOS.fimDeJogo}</h2>
         <p>{TEXTOS.resultadoPerguntas(acertos, rodada.length)}</p>
         <div className="lista-botoes">
-          {erros.length > 0 && <button type="button" onClick={() => jogar(repetir(erros))}>{TEXTOS.treinarErros}</button>}
+          {erros.length > 0 && <button type="button" onClick={() => jogar(repetir(erros), true)}>{TEXTOS.treinarErros}</button>}
           <button type="button" onClick={() => jogar(montar(tipo, formas, so))}>{TEXTOS.jogarDeNovoPerguntas}</button>
         </div>
         <Erros erros={erros.map((e) => ({ pergunta: e.lugar || e.marcado ? '' : e.texto, mapa: mapaDaPergunta(e, formas), resposta: e.opcoes.find((o) => o.id === e.certo)!.rotulo, imagem: e.imagem }))} />
@@ -767,7 +771,11 @@ function Escolhas({ tipo, formas, so }: { tipo: TipoEscolha; formas: Map<string,
       {escolhido !== null && (
         <>
           {p.detalhe && <p>{p.detalhe}</p>}
-          <button ref={focar} type="button" className="botao-principal proxima" onClick={() => { setEscolhido(null); setI(i + 1) }}>
+          <button ref={focar} type="button" className="botao-principal proxima" onClick={() => {
+            setEscolhido(null)
+            setI(i + 1)
+            if (i + 1 === rodada.length && !treino) registrarRodada(so ? `bandeiras:${so}` : `extra:${tipo}`, acertos, rodada.length, tempo.ler())
+          }}>
             {TEXTOS.proxima}
           </button>
           <NotasDisputa paises={p.sobre ?? [p.certo]} />
@@ -782,6 +790,7 @@ function Rota() {
   const [caminho, setCaminho] = useState<string[]>([])
   const atual = caminho.at(-1) ?? rota.origem
   const chegou = atual === rota.destino
+  const tempo = useTempoDeJogo()
   const passos = [...VIZINHOS[atual]].sort((a, b) => nome(a).localeCompare(nome(b), IDIOMA))
   // Sem caminho até o destino não acontece: fronteira vale nos dois sentidos.
   const faltam = distancias(VIZINHOS, rota.destino).get(atual)
@@ -794,7 +803,7 @@ function Rota() {
       {chegou ? (
         <>
           <p className="perg-msg certo">{TEXTOS.extras.chegou(caminho.length)}</p>
-          <button ref={focar} type="button" onClick={() => { setRota(sortearRota(VIZINHOS)); setCaminho([]) }}>
+          <button ref={focar} type="button" onClick={() => { tempo.zerar(); setRota(sortearRota(VIZINHOS)); setCaminho([]) }}>
             {TEXTOS.jogarDeNovoPerguntas}
           </button>
           {/* Depois do botão: uma rota longa junta muitas notas. */}
@@ -805,7 +814,12 @@ function Rota() {
           <p>{TEXTOS.extras.faltam(faltam!)}</p>
           <div className="perg-opcoes">
             {passos.map((a) => (
-              <button key={a} type="button" onClick={() => { setCaminho([...caminho, a]); if (a === rota.destino) tocar('acerto') }}>
+              <button key={a} type="button" onClick={() => {
+                setCaminho([...caminho, a])
+                if (a !== rota.destino) return
+                tocar('acerto')
+                registrarRodada('extra:rota', rota.minimo, caminho.length + 1, tempo.ler())
+              }}>
                 {nome(a)}
               </button>
             ))}
@@ -822,7 +836,7 @@ function Rota() {
 }
 
 // Quatro países; o jogador toca do maior valor (população ou área) ao menor. `minimo`: diferença entre dois países do grupo.
-function Ordem({ valores, instrucao, unidade, minimo }: { valores: Map<string, number>; instrucao: string; unidade: string; minimo: number }) {
+function Ordem({ tipo, valores, instrucao, unidade, minimo }: { tipo: Tipo; valores: Map<string, number>; instrucao: string; unidade: string; minimo: number }) {
   const valor = (a: string) => valores.get(a)!
   const paises = PAISES.filter((p) => valores.has(p.alpha2))
   // A partida inteira de uma vez: um país que volta já teria o valor revelado.
@@ -855,14 +869,16 @@ function Ordem({ valores, instrucao, unidade, minimo }: { valores: Map<string, n
     else setRodadas({ ...rodadas, acertos: rodadas.acertos + 1 })
   }
   const abrir = (r: typeof rodadas) => { setFeitos([]); setErro(null); setErrou(false); setRodadas(r) }
-  const jogar = (g: Pais[][]) => { setGrupos(g); abrir({ rodada: 1, acertos: 0 }); setErros([]) }
+  const tempo = useTempoDeJogo()
+  const [treino, setTreino] = useState(false)
+  const jogar = (g: Pais[][], soErros = false) => { setGrupos(g); abrir({ rodada: 1, acertos: 0 }); setErros([]); setTreino(soErros); tempo.zerar() }
   if (rodadas.rodada > grupos.length)
     return (
       <section className="perg">
         <h2 key="fim" ref={focar} tabIndex={-1}>{TEXTOS.fimDeJogo}</h2>
         <p>{TEXTOS.resultadoPerguntas(rodadas.acertos, grupos.length)}</p>
         <div className="lista-botoes">
-          {erros.length > 0 && <button type="button" onClick={() => jogar(embaralhar(erros).map((g) => embaralhar(g)))}>{TEXTOS.treinarErros}</button>}
+          {erros.length > 0 && <button type="button" onClick={() => jogar(embaralhar(erros).map((g) => embaralhar(g)), true)}>{TEXTOS.treinarErros}</button>}
           <button type="button" onClick={() => jogar(sortear())}>{TEXTOS.jogarDeNovoPerguntas}</button>
         </div>
         <Erros erros={erros.map((g) => ({ pergunta: '', resposta: gabarito(g) }))} />
@@ -888,7 +904,10 @@ function Ordem({ valores, instrucao, unidade, minimo }: { valores: Map<string, n
         <>
           <p className="perg-msg certo">{errou ? TEXTOS.certoSemPonto : TEXTOS.extras.ordemCerta}</p>
           <p>{gabarito(grupo)}</p>
-          <button ref={focar} type="button" className="botao-principal proxima" onClick={() => abrir({ ...rodadas, rodada: rodadas.rodada + 1 })}>{TEXTOS.proxima}</button>
+          <button ref={focar} type="button" className="botao-principal proxima" onClick={() => {
+            abrir({ ...rodadas, rodada: rodadas.rodada + 1 })
+            if (rodadas.rodada === grupos.length && !treino) registrarRodada(`extra:${tipo}`, rodadas.acertos, grupos.length, tempo.ler())
+          }}>{TEXTOS.proxima}</button>
           {/* Depois do botão: quatro países juntam muitas notas. */}
           <NotasDisputa paises={grupo.map((p) => p.alpha2)} />
         </>
@@ -898,7 +917,7 @@ function Ordem({ valores, instrucao, unidade, minimo }: { valores: Map<string, n
 }
 
 // Quiz no mapa: achar países que são membros da organização (ou vizinhos do país). Cada país vale uma vez e fica marcado.
-function Membros({ titulo, certos, formas }: { titulo: string; certos: string[]; formas: Map<string, Item> }) {
+function Membros({ tipo, titulo, certos, formas }: { tipo: Tipo; titulo: string; certos: string[]; formas: Map<string, Item> }) {
   const [achados, setAchados] = useState<string[]>([])
   const [tentativas, setTentativas] = useState(0)
   const [ultimo, setUltimo] = useState<string | null>(null)
@@ -906,6 +925,7 @@ function Membros({ titulo, certos, formas }: { titulo: string; certos: string[];
   const [mapa] = useState(() => mapaDosMembros(certos, [...formas.values()]))
   const total = Math.min(RODADA, certos.filter((a) => formas.has(a)).length)
   const acabou = achados.length >= total
+  const tempo = useTempoDeJogo()
   const acertou = ultimo !== null && certos.includes(ultimo)
   // Um erro que era o começo de um toque duplo (zoom) é desfeito.
   const antesDoErro = useRef<{ ultimo: string | null; errados: string[]; t: number } | null>(null)
@@ -926,7 +946,10 @@ function Membros({ titulo, certos, formas }: { titulo: string; certos: string[];
     tocar(certo ? 'acerto' : 'erro')
     setTentativas((n) => n + 1)
     setUltimo(a)
-    if (certo) setAchados([...achados, a])
+    if (certo) {
+      setAchados([...achados, a])
+      if (achados.length + 1 === total) registrarRodada(`extra:${tipo}`, total, tentativas + 1, tempo.ler())
+    }
     else if (!errados.includes(a)) setErrados([...errados, a])
   }
   const estados: Record<string, EstadoRegiao> = Object.fromEntries(achados.map((a) => [a, 'correto']))
@@ -944,7 +967,7 @@ function Membros({ titulo, certos, formas }: { titulo: string; certos: string[];
       {acabou && (
         <>
           <p>{TEXTOS.resultadoPerguntas(achados.length, tentativas)}</p>
-          <button type="button" onClick={() => { setAchados([]); setTentativas(0); setUltimo(null); setErrados([]) }}>{TEXTOS.jogarDeNovoPerguntas}</button>
+          <button type="button" onClick={() => { tempo.zerar(); setAchados([]); setTentativas(0); setUltimo(null); setErrados([]) }}>{TEXTOS.jogarDeNovoPerguntas}</button>
         </>
       )}
       <div className="membros-mapa">
@@ -957,7 +980,7 @@ function Membros({ titulo, certos, formas }: { titulo: string; certos: string[];
 }
 
 // Países que têm bandeiras de estados no jogo, por continente.
-const PAISES_COM_BANDEIRAS = [...new Set([...Object.keys(ESTADOS).map((id) => id.slice(0, 2)), ...BANDEIRAS_REG.map((x) => x.pais), ...Object.keys(PACOTES)])].flatMap((a) => POR_CODIGO.get(a) ?? [])
+export const PAISES_COM_BANDEIRAS = [...new Set([...Object.keys(ESTADOS).map((id) => id.slice(0, 2)), ...BANDEIRAS_REG.map((x) => x.pais), ...Object.keys(PACOTES)])].flatMap((a) => POR_CODIGO.get(a) ?? [])
 const SEM_FORMAS = new Map<string, Item>()
 
 // Bandeiras de estados e regiões: primeiro o país, separado por continente; depois o quiz só dele.
@@ -993,13 +1016,13 @@ const certosNoMapa = (tipo: Tipo): string[] | undefined =>
 
 function Partida({ tipo, formas }: { tipo: Tipo; formas: Map<string, Item> }) {
   if (tipo === 'rota') return <Rota />
-  if (tipo === 'ordem') return <Ordem valores={POPULACOES} instrucao={TEXTOS.extras.ordemInstrucao} unidade="" minimo={1.1} />
-  if (tipo === 'ordemArea') return <Ordem valores={AREAS} instrucao={TEXTOS.extras.ordemAreaInstrucao} unidade=" km²" minimo={1.15} />
+  if (tipo === 'ordem') return <Ordem tipo={tipo} valores={POPULACOES} instrucao={TEXTOS.extras.ordemInstrucao} unidade="" minimo={1.1} />
+  if (tipo === 'ordemArea') return <Ordem tipo={tipo} valores={AREAS} instrucao={TEXTOS.extras.ordemAreaInstrucao} unidade=" km²" minimo={1.15} />
   if (tipo === 'membroUE' || tipo === 'membroMercosul' || tipo === 'membroOPEP') {
-    return <Membros titulo={TEXTOS.extras.quizPaises.mapa(TEXTOS.extras.quizPaises.orgMapa[ORG[tipo]])} certos={certosNoMapa(tipo)!} formas={formas} />
+    return <Membros tipo={tipo} titulo={TEXTOS.extras.quizPaises.mapa(TEXTOS.extras.quizPaises.orgMapa[ORG[tipo]])} certos={certosNoMapa(tipo)!} formas={formas} />
   }
   if (tipo === 'fronteiraBR' || tipo === 'fronteiraCN' || tipo === 'fronteiraRU' || tipo === 'fronteiraIN' || tipo === 'fronteiraDE') {
-    return <Membros titulo={TEXTOS.extras.quizPaises.mapaFronteira(nome(ALVO_FRONTEIRA[tipo]))} certos={certosNoMapa(tipo)!} formas={formas} />
+    return <Membros tipo={tipo} titulo={TEXTOS.extras.quizPaises.mapaFronteira(nome(ALVO_FRONTEIRA[tipo]))} certos={certosNoMapa(tipo)!} formas={formas} />
   }
   return <Escolhas tipo={tipo} formas={formas} />
 }

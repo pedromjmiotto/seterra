@@ -106,3 +106,19 @@
 - **Publicação:** só APK e exe. O site continua na 0.117.0, à espera do sim do usuário; como o APK abre o site, a novidade só aparece nele depois disso.
 - **Verificação:** todas as etapas do `npm run check`; versão e certificado do APK conferidos; exe aberto. Não testado num celular de verdade.
 - **Commit:** "Versão 0.118.0: menu de pausa e mapa rápido ao voltar para o app".
+
+### Rodada 491 — Configurações em abas, estatísticas com o total de quizzes e lista de nomes
+
+Pedido do usuário em 2026-12-26, comparando com a descrição do Seterra na loja.
+
+- **Configurações:** cinco abas no alto (Jogo, Tela, Mapas, Áudio, Dados) no lugar da lista comprida. Em 360 x 740, nenhuma aba precisa rolar. Voltar de Estatísticas ou Sobre cai na mesma aba.
+- **Estatísticas:** três abas (Resumo, Seus quizzes, Conquistas). O resumo mostra "0 de 3.504" quizzes feitos, precisão, tempo jogado, partidas, acertos e quanto falta em cada assunto.
+- **Total de quizzes:** sai das mesmas listas que montam as telas (`src/game/catalogo.ts`), então quiz novo entra sozinho. Conta um por assunto e lugar; clicar e digitar são o mesmo quiz, e o quiz de um grupo de estados é treino. São 20 de países, 193 de estados, 174 de capitais, 3.008 de cidades, 39 de bandeiras e 70 de "Mais quizzes".
+- **Passam a contar:** bandeiras, capitais por região e "Mais quizzes", que antes não entravam nas estatísticas. Treinar os erros não conta.
+- **Corrigido:** o quiz de um grupo de estados era gravado como se fosse o do país inteiro.
+- **Tempo jogado:** somado a partir desta versão; o de antes não era guardado.
+- **Conquistas:** de 12 para 62, em lista completa, com barra de quanto falta.
+- **Começo do quiz:** três nomes e "•••"; o toque abre a lista inteira, em letra menor e mais clara. Vale em países, estados, cidades e bandeiras.
+- **Arquivos:** `src/game/{catalogo,rodada,estatisticas,tempo}.ts`, `src/components/{Abas,ListaItens,IconesInicio}.tsx`, `src/estatisticas/`, `src/extras/`, `src/perguntas/Perguntas.tsx`, `src/dominio/DominioAmerica.tsx`, `src/App.tsx`, 19 idiomas.
+- **Verificação:** todas as etapas do `npm run check`, com testes novos da contagem; fotos em 360 e 320 px e no computador, em 5 idiomas, tema escuro e texto grande. Traduções escritas pelo modelo, sem revisão de falante. Não testado num celular de verdade.
+- **Commit:** "Configurações em abas, total de quizzes nas estatísticas e lista de nomes no começo".

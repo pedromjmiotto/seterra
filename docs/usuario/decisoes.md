@@ -46,6 +46,9 @@ Não reabrir sem ele pedir. As exceções sobre dados estão no `CLAUDE.md`.
 - 2026-12-25: o ranking do quiz mostra a porcentagem de acerto, que vale mais que o tempo; o tempo só desempata.
 - 2026-12-25: **o aplicativo só é lançado (divulgado) quando todas as partes do jogo ficarem a 60 FPS o tempo todo no celular**, inclusive mexendo rápido. Não pode cair disso. 16 a 18 FPS na América do Norte e Central, bem aproximada, não é aceitável.
 - 2026-12-26: **quiz com menu de pausa** no lugar do botão de voltar: caixa nas cores e fontes do projeto, com "Voltar ao quiz", "Configurações" e "Sair do quiz" em vermelho. Abre pelo botão do alto e sozinha quando a pessoa sai do app e volta. Nada de aviso do navegador.
+- 2026-12-26: **configurações em abas** no alto, como em jogo grande, para não rolar a tela.
+- 2026-12-26: **estatísticas** mostram "feitos de total", e o total é sempre o verdadeiro, contado das listas do jogo; com precisão, tempo jogado e lista completa de conquistas.
+- 2026-12-26: **começo do quiz** mostra 2 ou 3 nomes e três pontinhos; o toque abre a lista inteira, em letra clara e menor.
 
 ## Textos
 - Tudo traduzido nos idiomas do app, menos nomes de cidades.

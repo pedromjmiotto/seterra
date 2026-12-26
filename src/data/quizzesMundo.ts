@@ -105,3 +105,6 @@ export const QUIZZES_AMERICAS: QuizMundo[] = [
   quiz('grupo:norte-central', 'América do Norte e Central', 'Américas', doGrupos(1)),
   quiz('grupo:sul-caribe', 'América do Sul e Caribe', 'Américas', doGrupos(2, 3)),
 ]
+
+// 'sub:Oceania' é igual a 'cont:Oceania' e não aparece nas telas: fica aqui para as estatísticas já guardadas com ele.
+export const QUIZZES_MUNDO: QuizMundo[] = [QUIZ_MUNDO, ...CONTINENTES.flatMap((c) => [c.quiz, ...c.subregioes]), ...QUIZZES_AMERICAS]

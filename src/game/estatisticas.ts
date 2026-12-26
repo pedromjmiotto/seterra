@@ -1,3 +1,4 @@
+import { CATALOGO, CATEGORIAS, feitosDe, quizzesFeitos } from './catalogo'
 import { lerRegistro, salvar } from './salvar'
 // Estatísticas por quiz e modo, e conquistas. A função `atualizar` é pura; o armazenamento fica embaixo.
 // Precisão: no clicar, acertos de primeira sobre o total; no digitar, itens encontrados sobre o total.
@@ -8,6 +9,8 @@ export interface Estatistica {
   acertos: number
   total: number
   perfeitas: number
+  // Tempo jogado, somado desde a 0.119.0: o de antes não era guardado.
+  tempo?: number
 }
 export type Estatisticas = Record<string, Estatistica>
 
@@ -37,6 +40,7 @@ export function atualizar(stats: Estatisticas, quizId: string, modo: string, r: 
       acertos: e.acertos + r.acertos,
       total: e.total + r.total,
       perfeitas: e.perfeitas + (perfeita ? 1 : 0),
+      tempo: (e.tempo ?? 0) + r.tempoMs,
     },
   }
 }
@@ -83,6 +87,50 @@ export function conquistas(stats: Estatisticas, diarioDias: string[]): Set<Conqu
   if (todas.reduce((s, e) => s + e.partidas, 0) >= 50) ok.add('maratonista')
   if (maiorSequenciaDias(diarioDias) >= 7) ok.add('semana-diaria')
   return ok
+}
+
+// Metas em degraus. O nome de cada uma sai de nomeMeta (Estatisticas.tsx); as de quizzes contam pelo catálogo.
+const METAS = {
+  partidas: [100, 250, 500, 1000],
+  quizzes: [10, 25, 50, 100, 250, 500],
+  perfeitas: [10, 25, 50, 100],
+  acertos: [100, 1000, 5000, 10000],
+  horas: [1, 5, 10, 25, 50],
+  dias: [14, 30, 100],
+  estados: [5, 25, 50, 100],
+  capitais: [5, 25, 50, 100],
+  cidades: [10, 50, 100, 250],
+  bandeiras: [5, 10, 25],
+  extras: [10, 25, CATALOGO.extras.length],
+}
+export type Meta = keyof typeof METAS
+export type ItemConquista =
+  | { tipo: 'classica'; id: Conquista; feita: boolean }
+  | { tipo: 'meta'; id: Meta; meta: number; valor: number; feita: boolean }
+  // Completar um quiz: o do mundo e os dos continentes.
+  | { tipo: 'quiz'; id: string; feita: boolean }
+
+export const tempoJogado = (stats: Estatisticas) => Object.values(stats).reduce((s, e) => s + (e.tempo ?? 0), 0)
+
+// Todas as conquistas, na ordem da tela.
+export function todasAsConquistas(stats: Estatisticas, diarioDias: string[]): ItemConquista[] {
+  const classicas = conquistas(stats, diarioDias)
+  const feitos = quizzesFeitos(stats)
+  const soma = (campo: 'partidas' | 'perfeitas' | 'acertos') => Object.values(stats).reduce((s, e) => s + e[campo], 0)
+  const valores: Record<Meta, number> = {
+    partidas: soma('partidas'),
+    quizzes: CATEGORIAS.reduce((n, c) => n + feitosDe(c, feitos), 0),
+    perfeitas: soma('perfeitas'),
+    acertos: soma('acertos'),
+    horas: Math.floor(tempoJogado(stats) / 3_600_000),
+    dias: maiorSequenciaDias(diarioDias),
+    ...(Object.fromEntries((['estados', 'capitais', 'cidades', 'bandeiras', 'extras'] as const).map((c) => [c, feitosDe(c, feitos)])) as Record<'estados' | 'capitais' | 'cidades' | 'bandeiras' | 'extras', number>),
+  }
+  return [
+    ...CONQUISTAS.map((id) => ({ tipo: 'classica' as const, id, feita: classicas.has(id) })),
+    ...CATALOGO.mapas.filter((id) => id === 'mundo' || id.startsWith('cont:')).map((id) => ({ tipo: 'quiz' as const, id, feita: feitos.has(id) })),
+    ...(Object.keys(METAS) as Meta[]).flatMap((id) => METAS[id].map((meta) => ({ tipo: 'meta' as const, id, meta, valor: valores[id], feita: valores[id] >= meta }))),
+  ]
 }
 
 const CHAVE = 'seterra:estatisticas'

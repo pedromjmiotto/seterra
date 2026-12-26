@@ -1,0 +1,40 @@
+button.lista-itens {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 480px;
+  min-height: 44px;
+  margin: var(--espaco-2) auto var(--espaco-3);
+  padding: 4px 8px;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--cor-texto-suave);
+  font-size: var(--texto-s);
+  font-weight: 400;
+  line-height: 1.45;
+  text-align: left;
+}
+.lista-itens span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lista-itens b {
+  flex: none;
+  padding: 0 10px;
+  border-radius: 99px;
+  background: var(--cor-borda);
+  color: var(--cor-texto);
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+/* A lista do mundo tem 198 nomes: rola dentro do próprio espaço, sem empurrar o botão de jogar para longe. */
+button.lista-itens.aberta {
+  display: block;
+  max-height: 34vh;
+  overflow-y: auto;
+}
