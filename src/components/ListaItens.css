@@ -4,7 +4,7 @@ button.lista-itens {
   gap: 8px;
   box-sizing: border-box;
   width: 100%;
-  max-width: 480px;
+  max-width: 420px;
   min-height: 44px;
   margin: var(--espaco-2) auto var(--espaco-3);
   padding: 4px 8px;
@@ -36,5 +36,7 @@ button.lista-itens {
 button.lista-itens.aberta {
   display: block;
   max-height: 34vh;
+  /* Corta sempre no meio de uma linha: cortada no fim, a lista parecia terminar ali. */
+  max-height: calc(4px + round(down, 34vh, 1lh) + 0.5lh);
   overflow-y: auto;
 }

@@ -183,7 +183,8 @@ function rotuloNivel(cidades: CidadeAm[], n: number): string {
 
 function progressoTexto(id: string, nivel: number): string {
   const p = lerProgresso(id, nivel)
-  if (!p) return TEXTOS.semProgresso
+  // Sem quebra: no texto grande, "Sem" ficava numa linha e "progresso" na outra.
+  if (!p) return TEXTOS.semProgresso.replaceAll(' ', '\u00a0')
   const melhor = p.melhorTempoMs === null ? '' : ` · ${TEXTOS.melhorTempo}: ${formatarTempo(p.melhorTempoMs)}`
   return `${porcento(fracao(p))}${melhor}`
 }
@@ -546,7 +547,7 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
         <div className="lista-botoes">
           {opcoes.map((o) => (
             <button key={o.pedido} type="button" onClick={() => setTela({ t: 'modo', pais, id, pedido: o.pedido })}>
-              {o.efetivo > 50 ? TEXTOS.todasCidades(o.efetivo) : rotuloNivel(estado.cidades, o.efetivo)} <small>— {progressoTexto(id, o.pedido)} {medalha(fracao(lerProgresso(id, o.pedido) ?? { acertos: 0, total: 0 }))}</small>
+              {o.efetivo > 50 ? TEXTOS.todasCidades(o.efetivo) : rotuloNivel(estado.cidades, o.efetivo)} <small>—&nbsp;{progressoTexto(id, o.pedido)} {medalha(fracao(lerProgresso(id, o.pedido) ?? { acertos: 0, total: 0 }))}</small>
             </button>
           ))}
         </div>

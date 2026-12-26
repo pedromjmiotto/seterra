@@ -132,3 +132,13 @@ Pedido do usuário em 2026-12-26, comparando com a descrição do Seterra na loj
 - **Arquivos:** `src/estatisticas/Estatisticas.tsx`, `src/components/ListaItens.tsx`, `src/game/catalogo.ts`, docs.
 - **Verificação:** todas as etapas do `npm run check`. Não testado num celular de verdade.
 - **Commit:** "Estatísticas rápidas com muitos quizzes jogados".
+
+### Rodada 493 — Acertos no começo dos quizzes
+
+- **O que mudou:** a lista aberta com muitos nomes é cortada sempre no meio de uma linha. Com 50 cidades e texto grande, o corte caía no fim de uma linha, e a lista parecia completa.
+- **O que mudou:** "Sem progresso" não quebra mais entre duas linhas nos botões de cidades, com texto grande.
+- **O que mudou:** no computador, a lista de nomes tem a mesma largura dos botões.
+- **Conferido, sem mudança:** países, estados, cidades e capitais em 320 px, escuro e com texto grande, e em 1280 x 720; textos da Ajuda continuam certos com as configurações em abas.
+- **Arquivos:** `src/components/ListaItens.css`, `src/dominio/DominioAmerica.tsx`, docs.
+- **Verificação:** todas as etapas do `npm run check`; fotos antes e depois. Não testado num celular de verdade.
+- **Commit:** "Lista de nomes mostra que continua e botões de cidades sem quebra".
