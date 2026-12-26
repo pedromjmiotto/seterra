@@ -10,3 +10,9 @@
 - "10 melhores resultados" (tela do modo): mais acerto primeiro, depois menos tempo. Entra partida com lugar revelado e, no Digitar, desistência com pelo menos um acerto. A contagem regressiva tem a sua lista, também com o tempo esgotado; 0% não entra. O recorde de tempo, limite da contagem regressiva, continua só com partida completa sem revelados.
 
 Caminho: Começar > Europa > Europa · continente inteiro > Clicar > Jogar.
+
+## Pausa (Clicar e Digitar)
+- `MenuPausa.tsx` (botão ☰ e caixa) e `usePausa.ts` (relógio parado, sair do app, voltar do Android). Com o quiz terminado, o botão vira a seta de voltar.
+- `game/guardada.ts` guarda a partida em `peterra:partida` ao sair do app; se o Android o encerrar, ele reabre nela, em pausa. Vale uma vez e se apaga ao sair do quiz ou terminar.
+- Ajustes mudados na pausa valem na hora: o `GeoMap` vigia `data-realista` e `data-mapa-escuro`.
+- De volta ao app, se a placa de vídeo não foi devolvida em 0,7 s, o `GeoMap` troca o canvas (`telaNova`).

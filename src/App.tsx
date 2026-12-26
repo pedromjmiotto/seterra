@@ -13,6 +13,7 @@ import { CONTINENTES, FAIXA_LAT_EUROPA, QUIZ_MUNDO, QUIZZES_AMERICAS, type QuizM
 const PaginaDev = import.meta.env.DEV ? lazy(() => import('./dev/PaginaDev')) : null
 // Telas pesadas (dados de cidades e de estudo) carregam só quando abertas.
 import { mapaDoDominio, REGIOES, type Regiao } from './dominio/mapaDoDominio'
+import type { Tela as TelaDominio } from './dominio/DominioAmerica'
 const DominioAmerica = telaAdiada(() => import('./dominio/DominioAmerica').then((m) => m.DominioAmerica))
 const Perguntas = telaAdiada(() => import('./perguntas/Perguntas').then((m) => m.Perguntas))
 const Extras = telaAdiada(() => import('./extras/Extras').then((m) => m.Extras))
@@ -43,7 +44,9 @@ import NOMES_AMERICA from './data/estadosAmericaPaises.json'
 import CIDADES_GRANDES from './data/cidadesGrandes.json'
 import { divisao } from './dominio/divisoes'
 import { dominioRegiao, fracao, paisLiberado, porcento, temQuizEstados } from './game/dominio'
-import { podeSair } from './components/voltaAndroid'
+import { Chave } from './components/Chave'
+import { Ajustes } from './components/usePausa'
+import { anotarTela, telaGuardada } from './game/guardada'
 import { registrarPartida } from './game/estatisticas'
 import { CabecalhoTela } from './components/Cabecalho'
 import { GruposRegiao, paisesDoGrupo } from './perguntas/GruposRegiao'
@@ -85,7 +88,7 @@ type Tela =
   | { tipo: 'pesquisa' }
   | { tipo: 'ajuda' }
   | { tipo: 'perguntaDireta'; modo: TipoPergunta; alvos: string[]; resposta: Modo }
-  | { tipo: 'dominioAmerica'; regiao: Regiao; modo: 'estados' | 'cidades'; pai?: Tela; inicial?: { t: 'pais' | 'cidades'; pais: string } | { t: 'quizEstados'; pais: string; modo: Modo } }
+  | { tipo: 'dominioAmerica'; regiao: Regiao; modo: 'estados' | 'cidades'; pai?: Tela; inicial?: TelaDominio }
   | { tipo: 'perguntas' }
   | { tipo: 'mapas' }
   | { tipo: 'treino' }
@@ -223,6 +226,9 @@ function Jogo() {
   const atualizarUsuarios = () => setUsuarios(lerUsuarios())
   const [tela, setTela] = useState<Tela>({ tipo: 'inicio' })
   useVoltaAndroid(tela, setTela)
+  // Depois da tela inicial, e não no lugar dela: assim o voltar do Android tem para onde ir.
+  useEffect(() => { const t = telaGuardada(); if (t) setTela(t as Tela) }, [])
+  useEffect(() => anotarTela(tela), [tela])
   useNumeros()
   const [config, setConfig] = useState<Config>(lerConfig)
   const idioma = config.idioma
@@ -411,6 +417,7 @@ function Jogo() {
   }
 
   return (
+    <Ajustes value={{ config, mudar: mudarConfig }}>
     <main className="app">
       {config.mostrarFps && <MedidorFps />}
       <Suspense fallback={<p>{TEXTOS.carregando}</p>}>
@@ -716,12 +723,10 @@ function Jogo() {
         }
         return (
           <div className="jogo-tela">
-            <button type="button" className="jogo-voltar" aria-label={TEXTOS.voltar} onClick={() => podeSair() && setTela({ tipo: 'modo', quizId: tela.quizId, pai: tela.pai })}>
-              ←
-            </button>
             {tela.modo !== 'digitar' ? (
               <ClickGame
                 key={`c-${tela.quizId}-${tela.modo}`}
+                onSair={() => setTela({ tipo: 'modo', quizId: tela.quizId, pai: tela.pai })}
                 limiteMs={tela.modo === 'relogio' ? lerRecorde(tela.quizId, 'clicar', dificuldade) ?? undefined : undefined}
                 aoItem={aoItem}
                 features={features}
@@ -736,6 +741,7 @@ function Jogo() {
             ) : (
               <TypeGame
                 key={`d-${tela.quizId}`}
+                onSair={() => setTela({ tipo: 'modo', quizId: tela.quizId, pai: tela.pai })}
                 aoItem={aoItem}
                 aliases={info.estados ? APELIDOS_EUA : aliasesDe(idioma)}
                 features={features}
@@ -753,6 +759,7 @@ function Jogo() {
       })()}
       </Suspense>
     </main>
+    </Ajustes>
   )
 }
 
@@ -775,15 +782,6 @@ function Ajuste({ rotulo, valor, onClick, children }: { rotulo: string; valor?: 
   ) : (
     // Sem clique: é o campo de arquivo (Importar), que precisa ser um rótulo para abrir ao tocar.
     <label className="ajuste">{conteudo}</label>
-  )
-}
-
-function Chave({ rotulo, marcado, onChange }: { rotulo: string; marcado: boolean; onChange: (v: boolean) => void }) {
-  return (
-    <label className="ajuste">
-      <span className="ajuste-rotulo">{rotulo}</span>
-      <input type="checkbox" role="switch" className="chave" checked={marcado} onChange={(e) => onChange(e.target.checked)} />
-    </label>
   )
 }
 

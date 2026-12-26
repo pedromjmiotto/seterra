@@ -1,14 +1,16 @@
 import { useEffect, useRef } from 'react'
-import { TEXTOS } from '../textos'
 
-// Partida em andamento: sair pede confirmação.
-let emAndamento = false
-export const podeSair = () => !emAndamento || window.confirm(TEXTOS.confirmarSaida)
-export function useAvisarSaida(ativo: boolean) {
+// Partida em andamento: o voltar do Android chama isto (abre ou fecha a pausa) em vez de sair.
+let segurar: (() => void) | undefined
+export function useAvisarSaida(ativo: boolean, aoVoltar: () => void) {
+  const acao = useRef(aoVoltar)
   useEffect(() => {
-    emAndamento = ativo
+    acao.current = aoVoltar
+  })
+  useEffect(() => {
+    segurar = ativo ? () => acao.current() : undefined
     return () => {
-      emAndamento = false
+      segurar = undefined
     }
   }, [ativo])
 }
@@ -36,8 +38,9 @@ function instalar() {
       ignorar--
       return
     }
-    if (!podeSair()) {
+    if (segurar) {
       history.pushState({ tela: pilha.length }, '')
+      segurar()
       return
     }
     // Pula telas que já foram desmontadas; se não sobrar nenhuma, o navegador segue o histórico normalmente.

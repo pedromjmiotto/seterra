@@ -54,6 +54,7 @@ export default function PaginaDev() {
       {jogando?.modo === 'clicar' && (
         <ClickGame
           key={`c-${jogando.quizId}`}
+          onSair={() => setJogando(null)}
           features={featuresDe(jogando.quizId)}
           enquadramento={jogando.quizId === 'estados-eua' ? 'eua' : 'mundo'}
         />
@@ -61,6 +62,7 @@ export default function PaginaDev() {
       {jogando?.modo === 'digitar' && (
         <TypeGame
           key={`d-${jogando.quizId}`}
+          onSair={() => setJogando(null)}
           features={featuresDe(jogando.quizId)}
           enquadramento={jogando.quizId === 'estados-eua' ? 'eua' : 'mundo'}
         />

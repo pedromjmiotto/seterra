@@ -9,7 +9,9 @@ import { textoPontos } from './pontos'
 import { tocar } from './som'
 import { ALIASES } from '../data/aliases'
 import { BotaoCompartilhar } from '../components/Compartilhar'
-import { useAvisarSaida } from '../components/voltaAndroid'
+import { MenuPausa } from '../components/MenuPausa'
+import { usePausa } from '../components/usePausa'
+import { retomar } from './guardada'
 import { lerConfig } from '../config'
 import './TypeGame.css'
 
@@ -26,6 +28,7 @@ interface TypeGameProps {
   // Resultado por item para a revisão de repetição espaçada.
   aoItem?: (id: string, acertou: boolean) => void
   onFim?: (tempoMs: number, acertos: number, completo: boolean) => void
+  onSair: () => void
   tituloQuiz?: string
   // País dos estados ou cidades do quiz: a nota de disputa é a dele, e só no fim, porque pode citar uma resposta.
   pais?: { alpha2: string; nome: string }
@@ -43,32 +46,39 @@ const mensagens = (): Record<string, string> => ({
 const SEM_PONTOS: Ponto[] = []
 
 export function TypeGame(props: TypeGameProps) {
-  const { aliases = ALIASES, dificuldade = lerConfig().dificuldade, aoItem, onFim, tituloQuiz = '', dica = TEXTOS.dicaCampo, pais } = props
+  const { aliases = ALIASES, dificuldade = lerConfig().dificuldade, aoItem, onFim, onSair, tituloQuiz = '', dica = TEXTOS.dicaCampo, pais } = props
   // Fixados no início: o pai recria essas listas ao gravar o resultado, o que refaria o mapa e o zoom.
   const [{ features, enquadramento, centro, faixaLat, pontos = SEM_PONTOS, contorno, contexto }] = useState(props)
   const itens = [...features.map((f) => ({ id: f.id, nome: f.properties.name })), ...pontos.map((p) => ({ id: p.id, nome: p.nome }))]
   const nomes = new Map(itens.map((i) => [i.id, i.nome]))
 
-  const [estado, setEstado] = useState<EstadoDigitar>(() => iniciarDigitar(itens, aliases))
+  const [volta] = useState(() => retomar<{ encontrados: string[]; treino: boolean }>('digitar', itens.map((i) => i.id), (p) => p.encontrados))
+  const [estado, setEstado] = useState<EstadoDigitar>(() => ({ ...iniciarDigitar(itens, aliases), encontrados: volta?.partida.encontrados ?? [] }))
   const [texto, setTexto] = useState('')
   const [mensagem, setMensagem] = useState('')
-  const [inicio, setInicio] = useState(() => Date.now())
+  const [inicio, setInicio] = useState(() => Date.now() - (volta?.ms ?? 0))
   const [fim, setFim] = useState<number | null>(null)
   const [agora, setAgora] = useState(() => Date.now())
   // Treino só dos que faltaram: não grava resultado nem dá pontos.
-  const [treino, setTreino] = useState(false)
+  const [treino, setTreino] = useState(volta?.partida.treino ?? false)
   const campo = useRef<HTMLInputElement>(null)
 
   const acabou = concluido(estado) || estado.desistiu
 
-  useAvisarSaida(!acabou && estado.encontrados.length > 0)
+  const pausa = usePausa({
+    modo: 'digitar', rodando: !acabou, comecou: estado.encontrados.length > 0, retomada: !!volta, inicio, dados: { encontrados: estado.encontrados, treino },
+    devolver: (ms) => {
+      setInicio(inicio + ms)
+      setAgora(Date.now())
+    },
+  })
 
   // Cronômetro: para no fim exato (fim), não no último tick.
   useEffect(() => {
-    if (acabou) return
+    if (acabou || pausa.pausado) return
     const h = window.setInterval(() => setAgora(Date.now()), 250)
     return () => window.clearInterval(h)
-  }, [acabou])
+  }, [acabou, pausa.pausado])
 
   function enviar(e: FormEvent) {
     e.preventDefault()
@@ -127,6 +137,7 @@ export function TypeGame(props: TypeGameProps) {
 
   return (
     <section className="digitar">
+      <MenuPausa pausa={pausa} onSair={onSair} />
       <div className="digitar-barra">
         <span>
           {TEXTOS.encontrados}: {estado.encontrados.length}/{estado.ids.length}

@@ -7,7 +7,9 @@ import { fracao, porcento } from './dominio'
 import { textoPontos } from './pontos'
 import { TEXTOS } from '../textos'
 import { alvoAtual, clicar, concluido, iniciarClicar, itensErrados, progresso, type EstadoClicar } from './clickMode'
-import { useAvisarSaida } from '../components/voltaAndroid'
+import { MenuPausa } from '../components/MenuPausa'
+import { usePausa } from '../components/usePausa'
+import { retomar } from './guardada'
 import { lerConfig } from '../config'
 import { formatarTempo } from './tempo'
 import { BotaoCompartilhar } from '../components/Compartilhar'
@@ -29,6 +31,7 @@ interface ClickGameProps {
   // valeTempo: falso quando algum item precisou ser revelado (o tempo não vira recorde).
   // acertos: só os de primeira; depois: achados depois de errar (os revelados não entram em nenhum).
   onFim?: (tempoMs: number, acertos: number, completo: boolean, valeTempo?: boolean, depois?: number) => void
+  onSair: () => void
   tituloQuiz?: string
   // País dos estados ou cidades do quiz: a nota de disputa é a dele. Sem isto, cada item é um país.
   pais?: { alpha2: string; nome: string }
@@ -48,14 +51,15 @@ function contar(e: EstadoClicar) {
 }
 
 export function ClickGame(props: ClickGameProps) {
-  const { dificuldade = lerConfig().dificuldade, limiteMs, aoItem, onFim, tituloQuiz = '', pais } = props
+  const { dificuldade = lerConfig().dificuldade, limiteMs, aoItem, onFim, onSair, tituloQuiz = '', pais } = props
   // Fixados no início: o pai recria essas listas ao gravar o resultado, o que refaria o mapa e o zoom.
   const [{ features, enquadramento, centro, faixaLat, pontos = SEM_PONTOS, contorno, contexto }] = useState(props)
   const ids = useMemo(() => [...features.map((f) => f.id), ...pontos.map((p) => p.id)], [features, pontos])
   const nomes = useMemo(() => new Map<string, string>([...features.map((f) => [f.id, f.properties.name] as const), ...pontos.map((p) => [p.id, p.nome] as const)]), [features, pontos])
 
-  const [estado, setEstado] = useState<EstadoClicar>(() => iniciarClicar(ids))
-  const [inicio, setInicio] = useState(() => Date.now())
+  const [volta] = useState(() => retomar<{ estado: EstadoClicar; treino: boolean }>('clicar', ids, (p) => p.estado.ordem))
+  const [estado, setEstado] = useState<EstadoClicar>(() => volta?.partida.estado ?? iniciarClicar(ids))
+  const [inicio, setInicio] = useState(() => Date.now() - (volta?.ms ?? 0))
   const [fim, setFim] = useState<number | null>(null)
   const [agora, setAgora] = useState(() => Date.now())
   const [piscando, setPiscando] = useState<string | null>(null)
@@ -64,10 +68,16 @@ export function ClickGame(props: ClickGameProps) {
   const antesDoErro = useRef<{ estado: EstadoClicar; t: number } | null>(null)
 
   // Treino só dos erros: não grava resultado.
-  const [treino, setTreino] = useState(false)
+  const [treino, setTreino] = useState(volta?.partida.treino ?? false)
   const esgotado = limiteMs !== undefined && !concluido(estado) && agora - inicio >= limiteMs
   const terminou = concluido(estado) || esgotado
-  useAvisarSaida(!terminou && (estado.atual > 0 || estado.erros > 0))
+  const pausa = usePausa({
+    modo: 'clicar', rodando: !terminou, comecou: estado.atual > 0 || estado.erros > 0, retomada: !!volta, inicio, dados: { estado, treino },
+    devolver: (ms) => {
+      setInicio(inicio + ms)
+      setAgora(Date.now())
+    },
+  })
   const fimRef = useRef(onFim)
   useEffect(() => {
     fimRef.current = onFim
@@ -80,10 +90,10 @@ export function ClickGame(props: ClickGameProps) {
 
   // Cronômetro: atualiza só enquanto o jogo está rodando.
   useEffect(() => {
-    if (terminou) return
+    if (terminou || pausa.pausado) return
     const h = window.setInterval(() => setAgora(Date.now()), 250)
     return () => window.clearInterval(h)
-  }, [terminou])
+  }, [terminou, pausa.pausado])
 
   useEffect(() => () => window.clearTimeout(timerPiscar.current), [])
 
@@ -164,6 +174,7 @@ export function ClickGame(props: ClickGameProps) {
 
   return (
     <section className="clicar">
+      <MenuPausa pausa={pausa} onSair={onSair} />
       <div className="clicar-barra">
         <span>
           <span className="clicar-rotulo">{TEXTOS.progresso}: </span>{feitos}/{total}

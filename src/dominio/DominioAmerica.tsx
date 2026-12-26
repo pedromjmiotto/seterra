@@ -10,7 +10,8 @@ import { CabecalhoTela } from '../components/Cabecalho'
 import { adiantarMapa, ComMapaPronto, GeoMap, type Ponto } from '../components/GeoMap'
 import { AosPoucos } from '../components/AosPoucos'
 import { usePintou } from '../components/usePintou'
-import { podeSair, useVoltaAndroid } from '../components/voltaAndroid'
+import { anotarDominio } from '../game/guardada'
+import { useVoltaAndroid } from '../components/voltaAndroid'
 import NOMES_CIDADES from '../data/nomesCidades.json'
 import { mapaDoDominio, PAISES, paisesDaRegiao, type Regiao } from './mapaDoDominio'
 import QUIZ_PAISES from '../data/quizPaises.json'
@@ -140,7 +141,7 @@ function comCapital(lista: Carregado[]): Item[] {
 const chavePais = (alpha2: string) => `estados:${alpha2}`
 const liberadas = (alpha2: string) => cidadesLiberadas(alpha2, POR_PAIS.get(alpha2)!.map((e) => e.estado.id))
 
-type Tela =
+export type Tela =
   | { t: 'paises' }
   // 'grupo': em país grande, um dos grupos de 10 a 15 estados.
   | { t: 'pais'; pais: string; grupo?: number }
@@ -167,7 +168,7 @@ interface DominioAmericaProps {
   paises: Item[]
   onVoltar: () => void
   // Vindo da pesquisa: abre direto numa tela do país.
-  inicial?: { t: 'pais' | 'cidades'; pais: string } | { t: 'quizEstados'; pais: string; modo: Modo }
+  inicial?: Tela
 }
 
 // "Maiores" só quando todas as do nível têm população na fonte.
@@ -263,6 +264,10 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
   // Guardado: uma faixa nova a cada mudança da tela reposicionaria o mapa.
   const mapaPaises = useMemo(() => mapaDoDominio(regiao, soCidades, paises), [regiao, soCidades, paises])
   const [tela, setTela] = useState<Tela>(inicial ?? { t: 'paises' })
+  useEffect(() => {
+    anotarDominio(tela)
+    return () => anotarDominio()
+  }, [tela])
   useVoltaAndroid(tela, setTela)
   // Muda a cada partida para reler o progresso gravado.
   const [, setVersao] = useState(0)
@@ -453,13 +458,11 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
     const titulo = (capitais ? TEXTOS.quizCapitais : TEXTOS.quizEstados)(divisao(pais, IDIOMA))
     return (
       <div className="jogo-tela ajustada">
-        <button type="button" className="jogo-voltar" aria-label={TEXTOS.voltar} onClick={() => podeSair() && setTela({ t: 'pais', pais, ...(grupo === undefined ? {} : { grupo }) })}>
-          ←
-        </button>
         {grupo !== undefined && <p className="dominio-rodape">{TEXTOS.treinoGrupo}</p>}
         <MiniMapa paises={paises} pais={pais} />
         <Jogo
           key={`e-${chaveQuiz}`}
+          onSair={() => setTela({ t: 'pais', pais, ...(grupo === undefined ? {} : { grupo }) })}
           tituloQuiz={`${nomePais(pais)} · ${titulo}`}
           pais={{ alpha2: pais, nome: nomePais(pais) }}
           dica={capitais ? titulo : undefined}
@@ -591,15 +594,13 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
 
   return (
     <div className="jogo-tela ajustada">
-      <button type="button" className="jogo-voltar" aria-label={TEXTOS.voltar} onClick={() => podeSair() && setTela({ t: 'modo', pais, id, pedido })}>
-        ←
-      </button>
         <MiniMapa paises={paises} pais={pais} />
       {modo === 'clicar' ? (
-        <ClickGame key={`c-${id}-${pedido}`} tituloQuiz={titulo} pais={{ alpha2: pais, nome: nomePais(pais) }} {...doJogo} aoItem={aoCidade} onFim={aoFim} />
+        <ClickGame key={`c-${id}-${pedido}`} onSair={() => setTela({ t: 'modo', pais, id, pedido })} tituloQuiz={titulo} pais={{ alpha2: pais, nome: nomePais(pais) }} {...doJogo} aoItem={aoCidade} onFim={aoFim} />
       ) : (
         <TypeGame
           key={`d-${id}-${pedido}`}
+          onSair={() => setTela({ t: 'modo', pais, id, pedido })}
           tituloQuiz={titulo}
           pais={{ alpha2: pais, nome: nomePais(pais) }}
           {...doJogo}

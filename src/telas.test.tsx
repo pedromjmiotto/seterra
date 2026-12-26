@@ -4,6 +4,7 @@ import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import App from './App'
+import { relerGuardada } from './game/guardada'
 import { Protecao } from './components/Protecao'
 
 vi.mock('./components/GeoMap', () => ({
@@ -23,6 +24,8 @@ vi.mock('./components/GeoMap', () => ({
 }))
 
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
+// O jsdom não tem o showModal.
+HTMLDialogElement.prototype.showModal = function () { this.open = true }
 
 let raiz: Root
 let tela: HTMLElement
@@ -338,7 +341,28 @@ describe('telas', { timeout: 30_000 }, () => {
     await ativarComplexo()
     for (const t of ['Modo treino', 'Mapas', 'Estados', 'Domínio América', 'Brasil', 'Quiz dos estados · Clicar']) await tocar(t)
     await ver('0/27')
-    await act(async () => tela.querySelector<HTMLButtonElement>('.jogo-voltar')!.click())
+    // Pausa: abre ao sair do app e pelo voltar do Android, que não sai do quiz; só o botão vermelho sai.
+    const pausa = () => tela.querySelector('.menu-pausa')
+    Object.defineProperty(document, 'hidden', { value: true, configurable: true })
+    await act(async () => document.dispatchEvent(new Event('visibilitychange')))
+    Object.defineProperty(document, 'hidden', { value: false, configurable: true })
+    expect(pausa()).toBeTruthy()
+    // O Android encerrou o app em segundo plano: ele reabre no mesmo quiz, em pausa. A cópia é porque o desmonte do teste apaga a partida.
+    const guardada = localStorage.getItem('peterra:partida')!
+    await act(async () => raiz.unmount())
+    localStorage.setItem('peterra:partida', guardada)
+    relerGuardada()
+    raiz = createRoot(tela)
+    await act(async () => raiz.render(<App />))
+    await ver('0/27')
+    expect(pausa()).toBeTruthy()
+    await tocar('Voltar ao quiz')
+    expect(pausa()).toBeNull()
+    await act(async () => tela.querySelector<HTMLButtonElement>('.mapa-falso button')!.click())
+    await act(async () => window.dispatchEvent(new PopStateEvent('popstate')))
+    expect(pausa()!.textContent).toContain('O andamento será perdido.')
+    await tocar('Sair do quiz')
+    expect(tela.querySelector('.jogo-tela')).toBeNull()
     await ativarComplexo()
     for (const t of ['Modo treino', 'Mapas', 'Modo domínio']) await tocar(t)
     // Sem nenhum país com 80%, a América está bloqueada.

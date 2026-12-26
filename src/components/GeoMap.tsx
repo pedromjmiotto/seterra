@@ -426,6 +426,16 @@ function GeoMapBase({ features: itens, enquadramento, centro, faixaLat, pontos =
   // Tocar no mar do quadro vale pela ilha, quando ela está sozinha nele e é do quiz.
   const soDele = (q: (typeof quadros)[number]) => (q.ids.length === 1 && regioes.some((r) => r.id === q.ids[0]) ? q.ids[0] : undefined)
   // Lido ao montar: a chave fica nas Configurações, fora da tela do mapa.
+  // Ajustes mudados na pausa valem na hora: o mapa relê e se pinta de novo.
+  const [, relerAjustes] = useState(0)
+  useEffect(() => {
+    const vigia = new MutationObserver(() => {
+      relerAjustes((v) => v + 1)
+      pintarRef.current()
+    })
+    vigia.observe(document.documentElement, { attributes: true, attributeFilter: ['data-realista', 'data-mapa-escuro'] })
+    return () => vigia.disconnect()
+  }, [])
   const realista = document.documentElement.dataset.realista === 'sim'
   // Rios e lagos: a chave fica nas Configurações e o arquivo só é carregado quando ela está ligada.
   const mostrarRios = document.documentElement.dataset.rios === 'sim'
@@ -537,6 +547,21 @@ function GeoMapBase({ features: itens, enquadramento, centro, faixaLat, pontos =
   const acertarRef = useRef<(() => void) | undefined>(undefined)
   const [comGl, setComGl] = useState(false)
   const [placaVoltou, setPlacaVoltou] = useState(0)
+  const [telaNova, setTelaNova] = useState(0)
+  // De volta ao app, o celular nem sempre avisa que devolveu a placa de vídeo, e o mapa ficava no desenho lento até o fim do quiz: troca o canvas.
+  useEffect(() => {
+    let espera = 0
+    const voltou = () => {
+      clearTimeout(espera)
+      if (document.hidden) return
+      espera = window.setTimeout(() => { if (canvasRef.current?.getContext('webgl2')?.isContextLost()) setTelaNova((v) => v + 1) }, 700)
+    }
+    document.addEventListener('visibilitychange', voltou)
+    return () => {
+      clearTimeout(espera)
+      document.removeEventListener('visibilitychange', voltou)
+    }
+  }, [])
   const poloRef = useRef<number | undefined>(undefined)
 // Continente no zoom mínimo: só arrasta na horizontal (o mar em cima e embaixo não aparece).
 const travarVertical = useRef(false)
@@ -1208,7 +1233,7 @@ const travarVertical = useRef(false)
       clearTimeout(espera)
       desligar?.()
     }
-  }, [regioes, vaos, contextoPath, contornoPath, quadros, riosD, periodo, projecao, placaVoltou])
+  }, [regioes, vaos, contextoPath, contornoPath, quadros, riosD, periodo, projecao, placaVoltou, telaNova])
 
   // Cópias que entraram depois ainda não têm as medidas do zoom.
   const tinhaTodas = useRef(todasAsCopias)
@@ -1439,7 +1464,7 @@ const travarVertical = useRef(false)
       style={telaCheia ? undefined : { maxWidth: `min(100%, ${(proporcao * 72).toFixed(1)}vh)` }}
     >
       <div className="geomap-quadro">
-      <canvas ref={canvasRef} className="mapa-gl" aria-hidden="true" />
+      <canvas key={telaNova} ref={canvasRef} className="mapa-gl" aria-hidden="true" />
       <svg ref={svgRef} className="geomap-svg" style={telaCheia ? undefined : { aspectRatio: proporcao }} viewBox={`0 0 ${vbW} ${vbH}`} role="img" aria-label={TEXTOS.mapaInterativo} tabIndex={0} onKeyDown={teclaSetas} onClickCapture={tocarPerto} onClick={marcarPonto}>
         {/* O mar é maior que o desenho, para cobrir a tela durante o gesto. Quem corta o que passa do quadro é a caixa .geomap-quadro. */}
         <rect x={-vbW * 20} y={-vbH * 20} width={vbW * 41} height={vbH * 41} className="mar-mapa" />

@@ -67,3 +67,14 @@
 - **Arquivos:** `src/main.tsx`, `src/components/relevoContas.ts`, docs.
 - **Verificação:** todas as etapas do `npm run check`; atualização da 0.116.0 testada antes e depois da correção, e uma versão diferente continua avisando. Não testado num celular de verdade.
 - **Commit:** "Botão de atualizar some depois do toque e menos lixo no relevo".
+
+### Rodada 487 — Menu de pausa no quiz e mapa rápido ao voltar para o app
+
+- **O que mudou:** no lugar da seta e do aviso do navegador, um botão ☰ abre a caixa de pausa, com "Voltar ao quiz", "Configurações" e "Sair do quiz" em vermelho. O relógio para. A caixa também abre sozinha para quem sai do app e volta.
+- **O que mudou:** se o Android encerrar o app em segundo plano, ele reabre no mesmo quiz, com os mesmos acertos, erros e tempo, em pausa. Antes, voltava ao início e perdia tudo.
+- **Por quê:** pedido do usuário, com foto do celular dele marcando 14 FPS depois de voltar para o app.
+- **Causa encontrada:** o celular tira a placa de vídeo do app em segundo plano. Quando não a devolvia, o mapa ficava no desenho lento até o fim do quiz. Agora o mapa pede outra.
+- **Medido (pinça no Mundo, 6x mais lento, depois de perder a placa):** antes, 59 FPS com parada de 62 ms e sem a placa; agora, 60 FPS, pior quadro de 20 ms, com a placa. Os 14 FPS em si não foram reproduzidos.
+- **Arquivos:** `MenuPausa`, `usePausa`, `Chave`, `voltaAndroid`, `GeoMap`, `game/guardada`, `ClickGame`, `TypeGame`, `App`, `DominioAmerica`, os 19 idiomas, docs.
+- **Verificação:** todas as etapas do `npm run check`; fotos em 360 px (claro e escuro) e no computador; robô: relógio parado, relevo ligado na pausa, partida reaberta igual, Esc, voltar e sair. Não testado num celular de verdade.
+- **Commit:** "Menu de pausa no quiz e mapa rápido ao voltar para o app".
