@@ -54,4 +54,5 @@
 
 - **O que mudou:** a pedido do usuário, sai no site, em APK e em exe o que foi feito nas rodadas 481 a 485: terreno novo e nítido em todos os países, de longe e de perto, e cor de terreno nas ilhotas.
 - **Fora da versão:** o experimento da rodada 486 (menos lixo e fatias espaçadas na preparação do relevo), ainda em medição: em sessões de 26 s, trouxe limpezas de memória de 50 a 60 ms que a versão atual não mostrou.
-- **Verificação:** todas as etapas do `npm run check`. Não testado num celular de verdade.
+- **Verificação:** todas as etapas do `npm run check`. Não testado num celular de verdade. Site, versão e certificado do APK conferidos; exe aberto na América do Sul.
+- **Commit:** "Versão 0.117.0: terreno nítido em todos os países, de longe e de perto".
