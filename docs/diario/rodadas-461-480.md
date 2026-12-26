@@ -87,4 +87,5 @@
 
 - **O que mudou:** a ilha do Príncipe, 140 km a nordeste, foi para um quadro à parte. São Tomé abre quase três vezes maior no celular em pé, e o mini-mapa não cobre mais a ilha.
 - **Arquivos:** `src/components/mapaGeometria.ts`, testes, `package.json`, docs.
+- **Verificação:** todas as etapas do `npm run check` (522 testes); fotos de São Tomé em 360, 411 e 1280 px; APK com versão 0.115.0 (código 162) e certificado igual ao do site; exe aberto de verdade, mapa da América do Sul com relevo e placa de vídeo, sem processo sobrando. APK não instalado num celular.
 - **Commit:** "São Tomé e Príncipe maior, versão 0.115.0".
