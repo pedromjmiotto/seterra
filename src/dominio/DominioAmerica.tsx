@@ -18,7 +18,7 @@ import { APELIDOS_EUA } from '../data/siglasEua'
 import { nomeDoPais } from '../data/nomesPaises'
 import { nomeEstadoAmerica } from '../data/nomesEstadosAmerica'
 import { ClickGame } from '../game/ClickGame'
-import { fitaDaFronteira, LUGAR_DAS_ILHAS, poligonos } from '../components/mapaGeometria'
+import { aoAlcance, fitaDaFronteira, LUGAR_DAS_ILHAS, poligonos } from '../components/mapaGeometria'
 import { aliasesCidades, aliasesSemTipo, semRepetidos, corDominio, dominioEstado, lerProgresso, fracao, opcoesNivel, porcento, registrarProgresso, faltamParaLiberar, medalha, chaveModo, chaveGrupo, gruposDe, cidadesLiberadas, fracaoGrupo, fracaoNoGrupo, progressoEstados, fracaoPais, paisLiberado, fracaoEstados, fracaoCidades, totalEstados } from '../game/dominio'
 import { registrarResposta } from '../game/leitner'
 import { apagarDadosPais } from '../game/apagarPais'
@@ -187,21 +187,22 @@ const buracos = (pais: string): Item[] => {
 }
 
 // Guardada: os mesmos vizinhos em toda tela, senão o mapa seria calculado de novo.
-const COM_PERTO = new WeakMap<Item[], Map<string, Item[]>>()
-function comVizinhosPerto(paises: Item[], pais: string): Item[] {
-  const perto = VIZINHOS_PERTO.get(pais)
-  if (!perto) return paises
-  const guardados = COM_PERTO.get(paises) ?? new Map<string, Item[]>()
-  COM_PERTO.set(paises, guardados)
+const EM_VOLTA = new WeakMap<Item[], Map<string, Item[]>>()
+// O país e o que aparece em volta dele, com a costa detalhada nos pequenos.
+function emVolta(paises: Item[], pais: string): Item[] {
+  const guardados = EM_VOLTA.get(paises) ?? new Map<string, Item[]>()
+  EM_VOLTA.set(paises, guardados)
   if (!guardados.has(pais)) {
+    const dono = paises.find((f) => f.id === pais)
+    const perto = VIZINHOS_PERTO.get(pais) ?? {}
     const chao: Item[] = perto.chao ? [{ type: 'Feature', id: `${pais}-chao`, properties: { name: '' }, geometry: perto.chao, vao: true }] : []
-    guardados.set(pais, [...chao, ...paises.map((f) => (perto[f.id] ? { ...f, geometry: perto[f.id], leve: undefined } : f))])
+    guardados.set(pais, [...chao, ...(dono ? aoAlcance(dono, paises) : paises).map((f) => (perto[f.id] ? { ...f, geometry: perto[f.id], leve: undefined } : f))])
   }
   return guardados.get(pais)!
 }
 
 function vizinhosDe(doMundo: Item[], pais: string): Item[] {
-  const paises = comVizinhosPerto(doMundo, pais)
+  const paises = emVolta(doMundo, pais)
   // Em graus. Com o contorno detalhado o vão é menor, e a fita larga passava da costa (Brunei).
   const fita = VIZINHOS_PERTO.has(pais) ? 0.02 : 0.1
   // Os vizinhos têm menos detalhe que os estados, e no vão entre os dois aparecia o azul do mar. Em país sem litoral, a forma

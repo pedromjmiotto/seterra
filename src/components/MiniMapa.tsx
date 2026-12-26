@@ -51,6 +51,9 @@ export function anelDoPais(pais: Item): [number, number] | undefined {
   return Math.max(x1 - x0, y1 - y0) < 7 || x1 - x0 < 4 ? [Math.min(LARGO - 7.5, Math.max(7.5, (x0 + x1) / 2)), Math.max(7.5, (y0 + y1) / 2)] : undefined
 }
 
+// Só aparece já no canto certo.
+const ESCONDIDO = { visibility: 'hidden' } as const
+
 // Mundo em miniatura com o país do quiz em destaque. Só nos quizzes de dentro de um país: não entrega resposta.
 export const MiniMapa = memo(function MiniMapa({ paises, pais }: { paises: Item[]; pais: string }) {
   const ref = useRef<SVGSVGElement>(null)
@@ -63,6 +66,17 @@ export const MiniMapa = memo(function MiniMapa({ paises, pais }: { paises: Item[
     const conferir = () => {
       const mini = ref.current
       if (!mini) return
+      mini.style.visibility = ''
+      // No toque, com a placa de vídeo, as formas que se medem não recebem o dedo (GeoMap.css) e somem no gesto: voltam só durante a conta.
+      const escondidas = [...document.querySelectorAll<SVGElement>('.clicar .mapa-formas > *')].filter((g) => g.style.display === 'none')
+      for (const g of escondidas) g.style.display = ''
+      const mapa = document.querySelector('.clicar .geomap')
+      mapa?.classList.add('medindo')
+      escolherCanto(mini)
+      mapa?.classList.remove('medindo')
+      for (const g of escondidas) g.style.display = 'none'
+    }
+    const escolherCanto = (mini: SVGSVGElement) => {
       const emCima = regioesEmbaixo(mini.getBoundingClientRect())
       if (emCima === 0) return
       mini.classList.add('embaixo')
@@ -71,10 +85,16 @@ export const MiniMapa = memo(function MiniMapa({ paises, pais }: { paises: Item[
       // Nos dois cantos há uma região inteira: melhor sem mini-mapa do que com ela escondida.
       if (Math.min(emCima, embaixo) >= 100) mini.style.visibility = 'hidden'
     }
-    // O mapa entra depois da tela (GeoMap): antes disso não há região para medir. Com ele na tela, mais dois quadros: o GeoMap desenha o zoom inicial no próximo.
+    // O mapa entra depois da tela (GeoMap), e as formas que se medem só vão para o lugar com a tela parada: medido antes, o mini-mapa às vezes ficava em cima do país.
+    const lugar = (quiz: Element, grupo: string) => quiz.querySelector(grupo)?.getAttribute('transform')
+    const assentar = () => {
+      const quiz = ref.current?.closest('.ajustada')?.querySelector('.clicar')
+      if (!quiz || lugar(quiz, '.mapa-formas') === lugar(quiz, '.mapa-vista')) conferir()
+      else quadro = requestAnimationFrame(assentar)
+    }
     const esperar = () => {
       const quiz = ref.current?.closest('.ajustada')?.querySelector('.clicar')
-      if (quiz) quadro = requestAnimationFrame(quiz.querySelector('.regiao') ? () => { quadro = requestAnimationFrame(conferir) } : esperar)
+      if (quiz) quadro = requestAnimationFrame(quiz.querySelector('.regiao') ? () => { quadro = requestAnimationFrame(assentar) } : esperar)
     }
     let quadro = requestAnimationFrame(esperar)
     return () => cancelAnimationFrame(quadro)
@@ -83,7 +103,7 @@ export const MiniMapa = memo(function MiniMapa({ paises, pais }: { paises: Item[
   if (!alvo) return null
   const anel = anelDoPais(alvo)
   return (
-    <svg ref={ref} className="mini-mapa" viewBox={`0 0 ${LARGO} ${ALTO}`} aria-hidden="true">
+    <svg ref={ref} className="mini-mapa" style={ESCONDIDO} viewBox={`0 0 ${LARGO} ${ALTO}`} aria-hidden="true">
       <path className="mini-terra" d={TERRA.get(paises)} />
       <path className="mini-pais" d={caminho(alvo.leve ?? alvo) ?? ''} />
       {anel && <circle className="mini-anel" cx={anel[0]} cy={anel[1]} r={6} />}

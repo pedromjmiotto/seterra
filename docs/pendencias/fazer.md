@@ -16,3 +16,5 @@
 - 32 idiomas e escrita da direita para a esquerda.
 - Capitais de Madagascar, mais perguntas em Estreitos, bandeiras das províncias da China (item 205).
 - Caixa de sugestões: espera o sim (`decidir.md`, item 1).
+- Brasil no realista: 1 quadro perdido em 3 de 4 medições (rodada 458), contra 1 em 3 na 449. Medir mais vezes.
+- Fotografar os mapas de cidades depois da rodada 458 (a lista de vizinhos mudou).

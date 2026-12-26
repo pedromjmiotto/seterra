@@ -175,16 +175,18 @@ patterson.invert = (x, y) => {
 }
 export const projecaoDoMundo = () => geoProjection(patterson)
 
-// Projeções do mundo e dos continentes (Patterson, sem inclinar): nelas vale a conta direta.
-const DIRETAS = new WeakSet<object>()
+// Projeções sem inclinar, em que vale a conta direta: as do mundo e dos continentes (Patterson, valor 0) e as de um país (o valor é o achatamento da longitude).
+const DIRETAS = new WeakMap<object, number>()
 const RAD = Math.PI / 180
 // Entre pontos a até 3 graus um do outro o D3 nunca acrescenta curva: basta projetar cada ponto.
 const PASSO_CURTO = 3 * RAD
 
-// Pontos de um polígono já no desenho, sem as buscas do D3. undefined: tem trecho longo ou cruza o corte do mapa, e aí o D3 é preciso.
+// Pontos de um polígono já no desenho, sem as buscas do D3. undefined: tem trecho longo, cruza o corte do mapa ou sai da área desenhada, e aí o D3 é preciso.
 function projetarDireto(caminho: GeoPath, coordinates: Position[][]): Float64Array[] | undefined {
   const p = caminho.projection() as GeoProjection
-  if (!DIRETAS.has(p)) return undefined
+  const achatado = DIRETAS.get(p)
+  if (achatado === undefined) return undefined
+  const [[x0, y0], [x1, y1]] = p.clipExtent() ?? [[-Infinity, -Infinity], [Infinity, Infinity]]
   const giro = p.rotate()[0] * RAD
   const k = p.scale()
   const [tx, ty] = p.translate()
@@ -203,8 +205,11 @@ function projetarDireto(caminho: GeoPath, coordinates: Position[][]): Float64Arr
       if (l < oeste) oeste = l
       if (l > leste) leste = l
       // A conta da projeção sem criar um par por ponto (semCorte.test.ts confere que o desenho é o mesmo do D3).
-      xy[2 * i] = tx + k * l
-      xy[2 * i + 1] = ty - k * alturaPatterson(f)
+      const x = tx + k * (achatado ? l * achatado : l)
+      const y = ty - k * (achatado ? f : alturaPatterson(f))
+      if (x < x0 || x > x1 || y < y0 || y > y1) return undefined
+      xy[2 * i] = x
+      xy[2 * i + 1] = y
       l0 = l
       f0 = f
     }
@@ -530,7 +535,9 @@ function projecaoDoPais(lat: number): GeoProjection {
   const c = Math.cos((lat * Math.PI) / 180)
   const conta: GeoRawProjection = (x, y) => [x * c, y]
   conta.invert = (x, y) => [x / c, y]
-  return geoProjection(conta)
+  const projecao = geoProjection(conta)
+  DIRETAS.set(projecao, c)
+  return projecao
 }
 
 // Estados de um país: a tela é o próprio país, não o mundo de polo a polo (a Áustria abria na África).
@@ -572,7 +579,7 @@ function medidorDoCentro(lon: number) {
   if (medidasDoCentro.lon !== lon) medidasDoCentro = { lon, caixas: new WeakMap() }
   const { caixas } = medidasDoCentro
   const projecao = projecaoDoMundo().rotate([-lon, 0]).translate([0, 0])
-  DIRETAS.add(projecao)
+  DIRETAS.set(projecao, 0)
   const caminho = geoPath(projecao)
   const medir = (coordinates: Position[][]): Caixa => {
     let caixa = caixas.get(coordinates)
@@ -721,6 +728,21 @@ function contem(pontos: Float64Array, n: number): boolean {
 }
 
 // De longe, o traço da borda já tapa o vão: a fita some do contorno leve, porque pesava ao afastar a Rússia.
+
+// O que dá para ver no quiz de um país, arrastando até o fim: quatro vezes o tamanho dele para cada lado (o desenho vai até duas telas).
+// O resto do mundo era projetado e cortado a cada mapa, sem nunca aparecer.
+export function aoAlcance(dono: Item, itens: Item[]): Item[] {
+  const [[oeste, sul], [leste, norte]] = caixaEmGraus(dono)
+  // Passa da linha de data (Rússia, Fiji): fica tudo.
+  if (oeste > leste) return itens
+  const cos = Math.cos(Math.min(80, Math.max(-sul, norte)) * RAD)
+  const folga = 4 * Math.max((leste - oeste) * cos, norte - sul)
+  return itens.filter((f) => {
+    const [[o, s], [l, n]] = caixaEmGraus(f)
+    if (n < sul - folga || s > norte + folga) return false
+    return [-360, 0, 360].some((volta) => o + volta < leste + folga / cos && (o > l ? l + 360 : l) + volta > oeste - folga / cos)
+  })
+}
 
 // Fita ao longo das fronteiras de terra do país, com 'largura' em graus: fica por baixo dos estados e dos vizinhos e tapa o vão entre os dois,
 // que têm detalhe diferente. Segue só os trechos que a fonte dá aos dois países, e acaba no litoral.

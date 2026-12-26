@@ -208,3 +208,15 @@
 - **Arquivos:** `scripts/dados/build-vizinhos-perto.mjs`, `src/data/vizinhosPerto/`, `src/dominio/DominioAmerica.tsx`, `ferramentas/album.mjs` (`SO=AD,LU` fotografa só esses), docs.
 - **Verificação:** todas as etapas do `npm run check` (515 testes); fotos no realista de 58 dos 59 (Mônaco não está na lista de Estados) e de seis mapas arrastados para o lado. Não testado num celular de verdade.
 - **Commit:** "Costa de verdade em volta de mais 25 países".
+
+### Rodada 458 — Quiz de estados abre mais rápido e o mapinha não cobre mais o país
+
+- **Como foi achado:** medindo o tempo de abrir contra a versão da rodada 449. As rodadas 451 a 457 tinham deixado a abertura uns 100 ms mais lenta (celular 6x mais lento): a fita das fronteiras passou a ser desenhada já ao abrir, e os vizinhos detalhados têm mais pontos.
+- **Só o que se alcança:** o quiz de um país calculava o mundo inteiro. Agora ficam só os países a até quatro vezes o tamanho dele (`aoAlcance`), que é mais do que dá para arrastar.
+- **Conta direta:** os mapas de país passaram a usar o atalho de projeção que o mundo e os continentes já tinham (`projetarDireto`), dentro da área desenhada.
+- **Medição (abrir o quiz, três vezes cada, agora contra a 449):** Singapura 83 a 97 ms contra 274 a 345; Alemanha 224 a 247 contra 394 a 416; Brasil 364 a 437 contra 400 a 437, sem ganho claro.
+- **Mapinha:** em Camarões, Benin e Burundi ele cobria a ponta do país. No toque, as formas do mapa não respondem ao dedo, e ele media "nada embaixo" (erro antigo e intermitente). Agora elas respondem só durante a medida, e o mapinha aparece já no canto certo.
+- **Fluidez (realista, 8x mais lento):** Alemanha e Indonésia 0 perdido. Brasil 1, 0 e 1, contra 0, 0 e 1 na 449: fica anotado.
+- **Arquivos:** `src/components/mapaGeometria.ts`, `MiniMapa.tsx`, `GeoMap.tsx`, `GeoMap.css`, `src/dominio/DominioAmerica.tsx`, testes, `ferramentas/abrir.mjs`, `ferramentas/comparar.mjs`, docs.
+- **Verificação:** todas as etapas do `npm run check` (519 testes); fotos dos 193 países no modo normal, comparadas com as de antes. As únicas diferenças sem relação com as rodadas 454 a 457 são os três mapinhas. Os mapas de cidades, que usam a mesma lista de vizinhos, não foram fotografados. Não testado num celular de verdade.
+- **Commit:** "Quiz de estados abre mais rápido e o mapinha não cobre mais o país".

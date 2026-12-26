@@ -524,7 +524,7 @@ html[data-fonte='dislexia'] .escala-mapa {
 }
 
 @media (hover: none) {
-  .com-gl .copia {
+  .com-gl:not(.medindo) .copia {
     pointer-events: none;
   }
 }

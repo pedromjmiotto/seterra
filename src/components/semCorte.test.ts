@@ -51,6 +51,20 @@ it('a conta direta dá o mesmo contorno e a mesma caixa e o mesmo centro que o D
   }
 }, 30000)
 
+it('nos mapas de um país, a conta direta fica a menos de um pixel do D3 e respeita a área desenhada', async () => {
+  const paises = await carregarPaises('pt')
+  for (const id of ['BR', 'SG', 'NO', 'KZ', 'FJ']) {
+    const { projecao } = enquadrarMapa(paises.filter((f) => f.id === id), 'pais', paises.filter((f) => f.id !== id))
+    // Sem os métodos da projeção, a conta direta não a reconhece e o desenho vai pelo D3.
+    const d3 = geoPath({ stream: projecao.stream })
+    const caminho = geoPath(projecao)
+    for (const f of paises) for (const parte of poligonos(f)) {
+      const certa = d3.bounds({ type: 'Polygon', coordinates: parte }).flat()
+      caixaDaParte(caminho, parte).flat().forEach((v, i) => (Number.isFinite(certa[i]) ? expect(Math.abs(v - certa[i]), `${id} ${f.id}`).toBeLessThan(1) : expect(v, `${id} ${f.id}`).toBe(certa[i])))
+    }
+  }
+}, 30000)
+
 it('fronteira por número acha os mesmos vizinhos que comparar ponto por ponto', async () => {
   const paises = await carregarPaises('pt')
   const textos = new Map(paises.map((f) => [f, new Set(poligonos(f).flat(2).map(String))]))

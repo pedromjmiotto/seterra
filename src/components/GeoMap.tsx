@@ -1373,7 +1373,7 @@ const travarVertical = useRef(false)
           </clipPath>
         )}
         <g className="amostras">{AMOSTRAS.map((a) => <path key={a} className={a} />)}{regioes.map((r) => r.ilhota && <path key={r.id} data-chao={r.id} className="ilhota-chao" style={{ stroke: relevo?.chao[r.id] }} />)}</g>
-        <g ref={formasRef}>
+        <g ref={formasRef} className="mapa-formas">
         {/* Abaixo do polo Sul não há mar: o que sobra na tela é fundo. */}
         {(enquadramento === 'mundo' || enquadramento === 'continente') && !quadros.length && <rect x={-vbW * 20} y={projecao([0, -90])![1]} width={vbW * 41} height={vbH * 20} className="fora-do-mapa" />}
           {/* Mapa-múndi e continentes: cópias lado a lado para o que cruza a linha de data aparecer inteiro. */}
@@ -1399,7 +1399,7 @@ const travarVertical = useRef(false)
             </g>
           ))}
         </g>
-        <g ref={gRef}>
+        <g ref={gRef} className="mapa-vista">
           <g className="com-medidas soltas">
           {!comGl && riosD?.map((d, n) => <path key={`rio-${n}`} d={d} className="rio" />)}
           {/* O alvo que pisca é desenhado por último, por cima dos vizinhos. */}
