@@ -55,9 +55,15 @@ export function coordenadasDoBloco(inverter: (i: number, j: number) => Lugar | n
 
 export type Quadro = { projecao: GeoProjection; caixa: number[] }
 // Longitude e latitude de um ponto do desenho: dentro de um quadro à parte (Havaí), vale a projeção dele.
-export function lugarEm(projecao: GeoProjection, quadros: Quadro[], [x, y]: [number, number]) {
-  const quadro = quadros.find(({ caixa: [qx, qy, l, a] }) => x >= qx && x <= qx + l && y >= qy && y <= qy + a)
-  return (quadro?.projecao ?? projecao).invert!([x, y])
+// Chamada dezenas de milhares de vezes depois de cada gesto: sem criar listas no caminho, que viravam lixo para o navegador limpar.
+export function lugarEm(projecao: GeoProjection, quadros: Quadro[], ponto: [number, number]) {
+  const x = ponto[0]
+  const y = ponto[1]
+  for (let q = 0; q < quadros.length; q++) {
+    const c = quadros[q].caixa
+    if (x >= c[0] && x <= c[0] + c[2] && y >= c[1] && y <= c[1] + c[3]) return quadros[q].projecao.invert!(ponto)
+  }
+  return projecao.invert!(ponto)
 }
 
 // O que o trabalhador precisa: longitude e latitude dos cantos dos blocos e, nos blocos que não são lisos, de cada ponto. `lugares`: pontos de que se quer só a cor.
@@ -73,12 +79,17 @@ export async function prepararPedido(inverter: (i: number, j: number) => Lugar |
   const [bc, bl] = [Math.ceil(colunas / LADO), Math.ceil(linhas / LADO)]
   const cantos = new Float64Array(2 * (bc + 1) * (bl + 1))
   const soltos = new Map<number, Float64Array>()
-  const canto = (x: number, y: number): Lugar => [cantos[2 * (y * (bc + 1) + x)], cantos[2 * (y * (bc + 1) + x) + 1]]
+  const linha = 2 * (bc + 1)
+  // O mesmo que blocoLiso, com os quatro cantos lidos direto da lista: `n` é o de baixo, à direita.
+  const perto = (n: number) => {
+    const [a, b, c, d] = [cantos[n - linha - 2], cantos[n - linha], cantos[n - 2], cantos[n]]
+    return Math.max(a, b, c, d) - Math.min(a, b, c, d) < 20
+  }
   // Em pedaços de ~5 ms, para o toque e o zoom não travarem.
   let inicio = performance.now()
   for (let y = 0; y <= bl; y++) {
     for (let x = 0; x <= bc; x++) {
-      if (performance.now() - inicio > 5) {
+      if (x % 16 === 0 && performance.now() - inicio > 5) {
         await new Promise((ok) => setTimeout(ok))
         inicio = performance.now()
       }
@@ -86,7 +97,7 @@ export async function prepararPedido(inverter: (i: number, j: number) => Lugar |
       const p = inverter(x * LADO, y * LADO)
       cantos[n] = p?.[0] ?? NaN
       cantos[n + 1] = p?.[1] ?? NaN
-      if (!x || !y || blocoLiso(canto(x - 1, y - 1), canto(x, y - 1), canto(x - 1, y), canto(x, y))) continue
+      if (!x || !y || (perto(n) && perto(n + 1))) continue
       const pontos = new Float64Array(2 * LADO * LADO)
       coordenadasDoBloco(inverter, (x - 1) * LADO, (y - 1) * LADO, pontos)
       soltos.set((y - 1) * bc + x - 1, pontos)

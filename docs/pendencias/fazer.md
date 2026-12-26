@@ -7,7 +7,6 @@
 - Mais quizzes: as fronteiras com Brasil, China, Índia e Rússia param de 56 a 74 ms ao abrir (4x mais lento, rodada 475), na montagem do mapa. Os 70 quizzes foram medidos; oceanos, rios e lagos ficam perto de 50.
 - Tablet em pé, Digitar: ponta de Hokkaido, uma ilhota das Filipinas e 42% de uma província da Coreia do Norte sob os botões.
 - Contorno dos rios: conferir se algum está incompleto.
-- **Próximo:** o botão "Nova versão disponível" continua na tela logo depois do toque, já na versão nova (teste: `capturas/robo/temp/_a.mjs`, 0.116.0 para 0.117.0).
 - **Próximo:** caixa de sugestões na Cloudflare: escrever o serviço e religar o ramo local `caixa-de-sugestoes`.
 - Limpeza de memória: os contornos de todos os países ficam abertos (uns 350 mil objetos), mesmo no quiz de um país só. Abrir só ao usar, como rios e ilhas.
 

@@ -56,3 +56,14 @@
 - **Fora da versão:** o experimento da rodada 486 (menos lixo e fatias espaçadas na preparação do relevo), ainda em medição: em sessões de 26 s, trouxe limpezas de memória de 50 a 60 ms que a versão atual não mostrou.
 - **Verificação:** todas as etapas do `npm run check`. Não testado num celular de verdade. Site, versão e certificado do APK conferidos; exe aberto na América do Sul.
 - **Commit:** "Versão 0.117.0: terreno nítido em todos os países, de longe e de perto".
+
+### Rodada 486 — Botão de atualizar que some e menos lixo no relevo
+
+- **O que mudou:** depois de tocar em "Nova versão disponível", o aviso voltava à tela já na versão nova, e o toque parecia não ter funcionado. Agora só aparece se a versão guardada for mesmo outra.
+- **O que mudou:** no realista, a preparação do terreno depois de cada gesto cria menos lixo na memória (de 22,5 para 14,3 MB em 10 s de gestos no Brasil).
+- **Causa das pausas de 40 a 70 ms:** a limpeza de memória do navegador, que cai em momentos variados.
+- **Tentado e desfeito:** não pedir o terreno durante o gesto (`nitidoTimer`) e espaçar as fatias em 8 ms. Em sessões de 30 gestos no Brasil, 6x mais lento, a limpeza grande apareceu em 2 de 4 e em 4 de 4; na versão publicada e na que ficou, em nenhuma de 4. A causa disso não foi achada.
+- **Cuidado ao medir:** sessão curta engana; `_w.mjs` (em `capturas/robo/temp/`) grava a sessão inteira.
+- **Arquivos:** `src/main.tsx`, `src/components/relevoContas.ts`, docs.
+- **Verificação:** todas as etapas do `npm run check`; atualização da 0.116.0 testada antes e depois da correção, e uma versão diferente continua avisando. Não testado num celular de verdade.
+- **Commit:** "Botão de atualizar some depois do toque e menos lixo no relevo".

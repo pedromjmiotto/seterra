@@ -48,7 +48,13 @@ if (navigator.serviceWorker?.controller) {
     baixando()
     r?.addEventListener('updatefound', baixando)
   })
-  navigator.serviceWorker.addEventListener('controllerchange', () => mostrar(TEXTOS.novaVersao, false))
+  navigator.serviceWorker.addEventListener('controllerchange', async () => {
+    // Quem toca antes de a troca terminar recebe este aviso já na versão nova, e o botão parecia não ter funcionado.
+    const meu = document.querySelector<HTMLScriptElement>('script[type="module"][src]')?.src.split('/').pop()
+    const pagina = await fetch('./index.html').then((r) => r.text()).catch(() => '')
+    if (meu && pagina.includes(meu)) aviso.remove()
+    else mostrar(TEXTOS.novaVersao, false)
+  })
 }
 
 // O navegador só procura versão nova ao abrir o app; aqui procura também ao voltar para ele.
