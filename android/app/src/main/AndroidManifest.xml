@@ -17,7 +17,7 @@
 
             <meta-data
                 android:name="android.support.customtabs.trusted.DEFAULT_URL"
-                android:value="https://pedromjmiotto.github.io/seterra/" />
+                android:value="https://pedromjmiotto.github.io/peterra/" />
             <meta-data
                 android:name="android.support.customtabs.trusted.SCREEN_ORIENTATION"
                 android:value="portrait" />
@@ -37,7 +37,7 @@
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="https" android:host="pedromjmiotto.github.io" android:pathPrefix="/seterra" />
+                <data android:scheme="https" android:host="pedromjmiotto.github.io" android:pathPrefix="/peterra" />
             </intent-filter>
         </activity>
     </application>
