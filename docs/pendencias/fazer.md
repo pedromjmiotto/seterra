@@ -2,7 +2,7 @@
 
 **Pequeno, pode entrar num ciclo**
 - Abrir o mundo ainda prende a tela por uns 100 ms (4x mais lento): criar as formas (45 ms) e medi-las (35 ms). Medir com `abertura.mjs`.
-- Domínio da Ásia: cerca de 0,2 s de pausa só para quem passa pelas telas em 0,25 s cada (rodada 429; com 0,7 s, costuma ficar em 0,08 s).
+- Modo domínio: a primeira abertura da sessão no Domínio da Ásia ainda para uns 90 ms, e a lista de cidades da Índia também (4x mais lento, rodada 472).
 - Tablet em pé, Digitar: ponta de Hokkaido, uma ilhota das Filipinas e 42% de uma província da Coreia do Norte sob os botões.
 - Contorno dos rios: conferir se algum está incompleto.
 

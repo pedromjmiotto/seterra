@@ -10,6 +10,7 @@ vi.mock('./components/GeoMap', () => ({
   adiantarMapa: () => () => {},
   adiantarMapas: () => () => {},
   adiantarPaises: () => () => {},
+  ComMapaPronto: ({ children }: { children: unknown }) => children,
   GeoMap: ({ features, pontos = [], onClique, onDuplo }: { features: { id: string; properties: { name: string } }[]; pontos?: { id: string; nome: string }[]; onClique?: (id: string) => void; onDuplo?: () => void }) => (
     <div className="mapa-falso" onDoubleClick={onDuplo}>
       {[...features.map((f) => [f.id, f.properties.name]), ...pontos.map((p) => [p.id, p.nome])].map(([id, nome]) => (
@@ -64,6 +65,16 @@ async function ver(texto: string) {
     await act(async () => {})
     expect(tela.textContent).toContain(texto)
   }, 10_000)
+}
+
+// A lista entra em pedaços, e o mapa falso também escreve os nomes: espera o botão da lista.
+async function naLista(texto: string) {
+  const achar = () => [...tela.querySelectorAll<HTMLButtonElement>('.grade-paises button')].find((b) => b.textContent!.includes(texto))!
+  await vi.waitFor(async () => {
+    await act(async () => {})
+    expect(achar(), texto).toBeTruthy()
+  }, 10_000)
+  return achar()
 }
 
 describe('telas', { timeout: 30_000 }, () => {
@@ -345,11 +356,11 @@ describe('telas', { timeout: 30_000 }, () => {
       expect(tela.querySelector('.grade-paises button')).toBeTruthy()
     }, 10_000)
     expect(tela.querySelector('.grade-paises button')!.textContent).toContain('Estados Unidos')
-    expect([...tela.querySelectorAll<HTMLButtonElement>('.grade-paises button')].find((b) => b.textContent!.includes('Brasil'))!.classList.contains('bloqueado')).toBe(true)
+    expect((await naLista('Brasil')).classList.contains('bloqueado')).toBe(true)
     await tocar('Estados Unidos')
     await ver('Quiz das cidades')
     // Com os EUA liberados, as cidades de todos os estados estão abertas.
-    expect([...tela.querySelectorAll<HTMLButtonElement>('.grade-paises button')].find((b) => b.textContent!.includes('Califórnia'))!.disabled).toBe(false)
+    expect((await naLista('Califórnia')).disabled).toBe(false)
     await act(async () => tela.querySelector<HTMLButtonElement>('.botao-voltar')!.click())
     for (const t of ['Estados Unidos', 'Califórnia', 'Top 5', 'Digitar']) await tocar(t)
     await ver('0/5')

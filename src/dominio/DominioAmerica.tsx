@@ -7,7 +7,8 @@ import { geometriasSimples, tamanhoEmGraus } from '../components/simplificar'
 import { useEffect, useMemo, useState } from 'react'
 import { IconeContinente } from '../components/IconeContinente'
 import { CabecalhoTela } from '../components/Cabecalho'
-import { adiantarMapa, GeoMap, type Ponto } from '../components/GeoMap'
+import { adiantarMapa, ComMapaPronto, GeoMap, type Ponto } from '../components/GeoMap'
+import { AosPoucos } from '../components/AosPoucos'
 import { usePintou } from '../components/usePintou'
 import { podeSair, useVoltaAndroid } from '../components/voltaAndroid'
 import NOMES_CIDADES from '../data/nomesCidades.json'
@@ -337,6 +338,7 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
         )}
         {filtro}
         <div className="grade-opcoes grade-paises">
+          <AosPoucos>
           {ordenados.filter((a) => !soFalta || fracaoPais(a, soCidades) < 1).map((a) => (
             <button key={a} type="button" className={liberado(a) ? undefined : bloqueio.piscando === a ? 'bloqueado piscar' : 'bloqueado'} onClick={() => (liberado(a) ? abrir(a) : bloqueio.tocar(a, TEXTOS.bloqueadoPais(nomePais(a)), irQuizEstados(a)))}>
               {!liberado(a) && '🔒 '}
@@ -353,6 +355,7 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
               )}
             </button>
           ))}
+          </AosPoucos>
         </div>
         {rodape}
         {bloqueio.aviso && <AvisoBloqueio texto={bloqueio.aviso} acao={bloqueio.acao} onFechar={bloqueio.fechar} />}
@@ -488,9 +491,11 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
           </p>
         )}
         {doPais.length > comCidades.length && <p className="dominio-aviso">{TEXTOS.semCidadesNaFonte(semCidades.length)} {semCidades.join(', ')}</p>}
+        <ComMapaPronto key={pais} mapa={{ features: itens, contexto: deFora, ...mapa }}>
         {filtro}
         <GeoMap features={itens} contexto={deFora} {...mapa} cores={cores} onClique={(id) => aberta(alvo(id)) && setTela({ t: 'niveis', pais, id: alvo(id) })} />
         <div className="grade-opcoes grade-paises">
+          <AosPoucos>
           {listadas.filter((id) => !soFalta || dominioEstado(id) < 1).map((id) => (
             <button
               key={id}
@@ -502,9 +507,11 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
               <NomeBotao nome={nomeDe(id)} /> <small>—&nbsp;{porcento(dominioEstado(id))}</small>
             </button>
           ))}
+          </AosPoucos>
         </div>
         {bloqueio.aviso && <AvisoBloqueio texto={bloqueio.aviso} acao={bloqueio.acao} onFechar={bloqueio.fechar} />}
         {rodape}
+        </ComMapaPronto>
       </section>
     )
   }

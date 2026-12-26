@@ -1,4 +1,4 @@
-import { memo, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type ComponentProps } from 'react'
+import { memo, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type ComponentProps, type ReactNode } from 'react'
 import { geoDistance, geoPath } from 'd3-geo'
 import { pointer, select } from 'd3-selection'
 import { zoom, zoomIdentity, zoomTransform, type ZoomBehavior } from 'd3-zoom'
@@ -9,7 +9,7 @@ import { ajustarVolta, alcanceLateral, alvoPerto, alvosSob, ALTURA, caixaDaParte
 import { fundoLeve } from './mapaLeve'
 import { carregarFonte, gerarRelevo, type Relevo } from './relevo'
 import { lugarEm } from './relevoContas'
-import { comTelaParada, FOLGA_PARADA } from './folga'
+import { comTelaParada, FOLGA_PARADA, umPorQuadro } from './folga'
 import { areaLivre, arrumarRotulos, copiaMaisPerto, pontosSob, quantoAndar, quantoCaber } from './rotulos'
 import { tonsVizinhos } from './tons'
 import { criarMapaGl, type MapaGl, type Peca as PecaGl } from './mapaGl'
@@ -309,8 +309,9 @@ type Peca = Partial<Item & Ponto> | number
 const mesmaPeca = (a: Peca, b: Peca) => a === b || (typeof a === 'object' && typeof b === 'object' && a.id === b.id && a.geometry === b.geometry && a.nome === b.nome && a.lon === b.lon && a.lat === b.lat)
 const mesmoDesenho = (a: unknown, b: unknown) => a === b || (Array.isArray(a) && Array.isArray(b) && a.length === b.length && a.every((x, i) => mesmaPeca(x, b[i])))
 const PRONTOS: { chave: unknown[]; mapa: ReturnType<typeof calcularMapa> }[] = []
+const jaPronto = (chave: unknown[]) => PRONTOS.find((p) => p.chave.every((v, i) => mesmoDesenho(v, chave[i])))
 function mapaPronto(...chave: Parameters<typeof calcularMapa>) {
-  const pronto = PRONTOS.find((p) => p.chave.every((v, i) => mesmoDesenho(v, chave[i])))
+  const pronto = jaPronto(chave)
   if (pronto) return pronto.mapa
   const mapa = calcularMapa(...chave)
   PRONTOS.unshift({ chave, mapa })
@@ -325,24 +326,24 @@ const preparar = (d?: string) => void d?.charCodeAt(0)
 const abreLeve = (features: Item[], enquadramento: Enquadramento) => enquadramento === 'mundo' || features.some((f) => f.leve)
 
 // Calcula o mapa na folga, enquanto a pessoa escolhe o modo: o quiz abre com ele pronto. Devolve como cancelar.
-export function adiantarMapa({ features, enquadramento, centro, faixaLat, pontos = SEM_PONTOS, contorno = SEM_ITENS, contexto = SEM_ITENS }: GeoMapProps, depois?: () => void): () => void {
+export function adiantarMapa({ features, enquadramento, centro, faixaLat, pontos = SEM_PONTOS, contorno = SEM_ITENS, contexto = SEM_ITENS }: GeoMapProps, depois?: () => void, quando: typeof umPorQuadro = comTelaParada): () => void {
   let medidas: (() => unknown)[] | undefined
-  let cancelar = comTelaParada(function medir(prazo) {
+  let cancelar = quando(function medir(prazo) {
     medidas ??= enquadramento === 'mundo' || enquadramento === 'continente' ? medidasAdiantadas(features, [...contorno, ...(enquadramento === 'mundo' ? contexto : fundoLeve(features.length ? features : contorno, contexto))], centro) : []
     while (medidas.length && prazo.timeRemaining() > FOLGA_PARADA) medidas.pop()!()
     if (medidas.length) {
-      cancelar = comTelaParada(medir)
+      cancelar = quando(medir)
       return
     }
     const { regioes, contextoPath, vaos } = mapaPronto(features, enquadramento, centro, faixaLat, pontos, contorno, contexto, document.documentElement.dataset.lupa === 'sim')
     const fila = [...vaos, ...contextoPath.grupos, ...contextoPath.lista, ...regioes]
     const leve = abreLeve(features, enquadramento)
-    cancelar = comTelaParada(function contornos(prazo) {
+    cancelar = quando(function contornos(prazo) {
       do {
         const r = fila.pop()
         preparar(leve ? r?.dLeve : r?.d)
       } while (fila.length && prazo.timeRemaining() > FOLGA_PARADA)
-      if (fila.length) cancelar = comTelaParada(contornos)
+      if (fila.length) cancelar = quando(contornos)
       else {
         // Mapa realista: ler a imagem da Terra era metade da espera pelo relevo.
         if (document.documentElement.dataset.realista === 'sim') carregarFonte().catch(() => {})
@@ -351,6 +352,15 @@ export function adiantarMapa({ features, enquadramento, centro, faixaLat, pontos
     })
   })
   return () => cancelar()
+}
+
+// O que vem com o mapa só entra com ele calculado, um pedaço por quadro, e o título aparece antes: na lista de cidades da Espanha, a conta parava a tela por 0,2 s num celular lento.
+export function ComMapaPronto({ mapa, children }: { mapa: GeoMapProps; children: ReactNode }) {
+  const { features, enquadramento, centro, faixaLat, pontos = SEM_PONTOS, contorno = SEM_ITENS, contexto = SEM_ITENS } = mapa
+  const [pronto, setPronto] = useState(() => !window.requestIdleCallback || !!jaPronto([features, enquadramento, centro, faixaLat, pontos, contorno, contexto, document.documentElement.dataset.lupa === 'sim']))
+  const inicial = useRef(mapa)
+  useEffect(() => (pronto ? undefined : adiantarMapa(inicial.current, () => setPronto(true), umPorQuadro)), [pronto])
+  return pronto && children
 }
 
 // O que não muda de um mapa para outro (limites e centro de cada país), país por país, nas folgas. Devolve como cancelar.

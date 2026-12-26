@@ -1,8 +1,10 @@
 // @vitest-environment jsdom
+import { act } from 'react'
+import { createRoot } from 'react-dom/client'
 import { renderToString } from 'react-dom/server'
 import { expect, test, vi } from 'vitest'
 import type { Item } from '../data/geo'
-import { adiantarMapa, GeoMap } from './GeoMap'
+import { adiantarMapa, ComMapaPronto, GeoMap } from './GeoMap'
 import { enquadrarMapa, medidasAdiantadas } from './mapaGeometria'
 
 vi.mock('./mapaGeometria', async (original) => {
@@ -49,4 +51,21 @@ test('avisa quando o mapa adiantado termina, para o próximo começar; cancelado
   adiantarMapa({ features: [quadrado('D', 0)], enquadramento: 'continente' }, depois)
   await vi.waitFor(() => expect(depois).toHaveBeenCalledTimes(1))
   expect(cancelado).not.toHaveBeenCalled()
+})
+
+test('a tela espera o mapa ser calculado, e na segunda vez abre direto', async () => {
+  Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
+  const mapa = () => ({ features: [quadrado('E', 0)], enquadramento: 'continente' as const })
+  const primeiro = mapa()
+  const abrir = (m: ReturnType<typeof mapa>) => {
+    const div = document.createElement('div')
+    act(() => createRoot(div).render(<ComMapaPronto mapa={m}>lista</ComMapaPronto>))
+    return div
+  }
+  const div = abrir(primeiro)
+  expect(div.textContent).toBe('')
+  await act(() => vi.waitFor(() => expect(enquadrarMapa).toHaveBeenLastCalledWith(primeiro.features, 'continente', [], undefined, [])))
+  await act(() => new Promise((r) => setTimeout(r, 200)))
+  expect(div.textContent).toBe('lista')
+  expect(abrir({ ...primeiro, features: [...primeiro.features] }).textContent).toBe('lista')
 })

@@ -98,3 +98,15 @@
 - **Arquivos:** `src/components/GeoMap.tsx`, `ferramentas/varredura.mjs`, docs.
 - **Verificação:** todas as etapas do `npm run check` (522 testes); fotos do Sri Lanka em 360 e 411 px; toque nas duas ilhas de São Tomé e Príncipe (rodada 470) marca a certa. Não testado num celular de verdade.
 - **Commit:** "Régua não cobre o norte do Sri Lanka".
+
+### Rodada 472 — Modo domínio abre sem paradas grandes
+
+Tudo medido 4x mais lento, pior quadro ao abrir.
+
+- **Lista de cidades de um país:** o mapa era calculado de uma vez ao tocar no país. Agora o título aparece antes e a conta vai em pedaços, um por quadro (`ComMapaPronto`, `umPorQuadro`). Espanha: de 169–191 para 57–71 ms; Estados Unidos: de 88–111 para 46–52 ms; Índia: de 274–295 para 90–99 ms. O mapa aparece no mesmo tempo de antes. Na volta, abre direto.
+- **Listas de países e de estados:** os botões entram de 12 em 12, um grupo por quadro (`AosPoucos`). Domínio da Ásia: de 63–72 para 39–49 ms, e a primeira abertura da sessão de 130 para 88 ms. A lista completa chega cerca de 0,1 s depois do que antes.
+- **Tentado e desfeito:** não montar as formas do svg quando a placa de vídeo já funcionou. Ganho de 5 a 10 ms, código demais.
+- **Medir:** um robô que conta quadros com `requestAnimationFrame` não deixa sobrar folga, e o medidor de FPS do jogo também não: `comTelaParada` só anda depois de 4 s nesses casos. Para o que a pessoa já pediu, usar `umPorQuadro`.
+- **Arquivos:** `src/components/AosPoucos.tsx`, `folga.ts`, `GeoMap.tsx`, `src/dominio/DominioAmerica.tsx`, testes, docs.
+- **Verificação:** todas as etapas do `npm run check` (524 testes); fotos do Domínio da Ásia, da Espanha e dos Estados Unidos idênticas às de antes; ida e volta e o filtro "Só o que falta" conferidos. Não testado num celular de verdade.
+- **Commit:** "Modo domínio abre sem paradas grandes".
