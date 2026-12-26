@@ -153,3 +153,11 @@ Pedido do usuário em 2026-12-26, comparando com a descrição do Seterra na loj
 - **Arquivos:** `src/game/favoritos.ts`, `src/components/{Cabecalho,IconesInicio}.tsx`, `src/App.tsx`, `src/dominio/DominioAmerica.tsx`, `src/extras/Extras.tsx`, `src/perguntas/Perguntas.tsx`, `src/game/dominio.ts`, 19 idiomas.
 - **Verificação:** todas as etapas do `npm run check`, com teste novo; robô abriu um favorito de cada tipo e voltou; fotos em 360 e 320 px, escuro e com texto grande. Traduções escritas pelo modelo, sem revisão de falante. Não testado num celular de verdade.
 - **Commit:** "Lista de favoritos com estrela nos quizzes".
+
+### Rodada 495 — Versão 0.119.0 no site
+
+- **O que mudou:** publicada, com o sim do usuário na conversa, a versão com tudo das rodadas 486 a 494: menu de pausa, partida guardada, configurações em abas, estatísticas com o total de quizzes, 62 conquistas, lista de nomes no começo do quiz e favoritos.
+- **Medido (6x mais lento):** favoritos, Começar e a lista de regiões do estudo abrem sem quadro acima de 36 ms. Abrir uma região no Modo estudo ainda para de 100 a 160 ms.
+- **Arquivos:** `package.json`, `package-lock.json`, `README.md`, `android/app/build.gradle`, docs.
+- **Verificação:** todas as etapas do `npm run check`.
+- **Commit:** "Versão 0.119.0: favoritos, configurações em abas e estatísticas completas".
