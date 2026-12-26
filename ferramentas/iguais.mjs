@@ -1,5 +1,5 @@
 // O mapa novo responde e aparece igual ao de outro build? Mesmo sorteio, mesmos toques nos dois; imprime os estados e guarda a foto em capturas/robo/<PRE><nome>.png.
-// SITE=capturas/robo/antes PRE=o node ferramentas/iguais.mjs '[["africa",["Começar","África","África · continente inteiro","Clicar","Jogar"],2]]'  (o número: vezes do +)
+// SITE=capturas/robo/antes PRE=o node ferramentas/iguais.mjs '[["africa",["Modo treino","Mapas","África","África · continente inteiro","Clicar","Jogar"],2]]'  (o número: vezes do +)
 import { writeFileSync } from 'node:fs'
 import { c, ev, fim, URL_SITE, z } from './robo.mjs'
 const [L, A] = (process.env.TELA ?? '360x740').split('x').map(Number)

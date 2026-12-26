@@ -92,3 +92,17 @@
 - **Arquivos:** `src/components/GloboDecorativo.css`, `src/diario/Diario.tsx`, `src/estatisticas/Estatisticas.{tsx,css}`, `src/App.tsx`, docs.
 - **Verificação:** todas as etapas do `npm run check` (561 testes); fotos em 360, 320, 900, 960, 1280 e 1920 px. O fim do Desafio diário foi visto com um resultado colocado pelo robô, não jogando as 10 perguntas. Não visto num celular de verdade.
 - **Commit:** "Tela inicial do computador com o globo ao lado".
+
+### Rodada 510 — Painel do computador, coração nos favoritos e versão 0.121.0
+
+Pedido do usuário em 2026-12-26.
+
+- **Favoritos:** a estrela virou coração, branco com contorno preto; fica vermelho quando o quiz está guardado. A estrela agora só quer dizer "dominado".
+- **Tela inicial:** saiu o botão "Começar", que repetia Modo treino, Mapas. "Modo treino" passou a ser o primeiro, em dourado.
+- **Computador (1100 px ou mais):** painel à direita em todos os menus, com o nível e o caminho até o próximo, a semana do Desafio diário, o **país do dia** (novo; abre a ficha completa), os **últimos quizzes jogados** (novo) e os favoritos. As listas ficam em duas colunas, com cartões maiores. Em monitor de 1700 px ou mais, os menus crescem 28%. Durante os jogos o painel some.
+- **País do dia:** usa a lista e as fichas que o app já tem; passa pelos 198 países antes de repetir.
+- **Últimos quizzes:** guardados em `seterra:recentes`, a partir desta versão.
+- **Fluidez:** abertura de oito telas medida 4 vezes mais lenta, antes (506) e depois (509): sem diferença que passe da variação entre medidas; pior parada entre 18 e 36 ms, contra 18 a 46 ms.
+- **Arquivos:** `src/components/{PainelLado.tsx,PainelLado.css,useLargo.ts,Cabecalho.tsx,IconesInicio.tsx}`, `src/game/{recentes,paisDoDia,favoritos,salvar,estatisticas}.ts`, `src/diario/{semana.ts,Diario.tsx}`, `src/estudo/Estudo.tsx`, `src/App.tsx`, `src/i18n/*`, testes, robôs, docs.
+- **Verificação:** todas as etapas do `npm run check` (563 testes, dois novos); fotos em 1100, 1366 e 1920 px, e em 360 px. Não visto num celular de verdade. Traduções sem revisão.
+- **Commit:** "Versão 0.121.0: níveis, painel do computador e coração nos favoritos".

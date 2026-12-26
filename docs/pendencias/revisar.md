@@ -30,3 +30,5 @@
 - Textos dos níveis (`nivel*` e `niveis`) nos 18 idiomas fora o português, traduzidos pelo modelo na rodada 507.
 
 - Frases do fim do quiz (`reacoes`) e `quizFeito` nos 18 idiomas fora o português, traduzidas pelo modelo na rodada 508.
+
+- `paisDoDia`, `jogadosPorUltimo` e a palavra "coração" em `semFavoritos`, nos 18 idiomas fora o português, traduzidos pelo modelo na rodada 510.

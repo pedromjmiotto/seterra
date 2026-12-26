@@ -1,0 +1,83 @@
+/* Só entra na página em tela larga (useLargo, no App). Nos jogos e nas telas com mapa, some: o mapa usa a largura toda. */
+.painel-lado { display: none; }
+
+.app:has(.hero):has(> .painel-lado):not(:has(.geomap, .perg-barra, .placar-final, .estudo-etapas)) {
+  position: relative;
+  max-width: 1320px;
+  padding-right: 396px;
+}
+
+.app:has(.hero):not(:has(.geomap, .perg-barra, .placar-final, .estudo-etapas)) > .painel-lado {
+  position: absolute;
+  top: 20px;
+  right: var(--espaco-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-3);
+  box-sizing: border-box;
+  width: 360px;
+  padding-bottom: var(--espaco-3);
+}
+
+.painel-cartao {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-2);
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--espaco-3) var(--espaco-4);
+  border: 1px solid var(--cor-borda);
+  border-radius: 16px;
+  background: var(--cor-botao);
+  text-align: left;
+}
+.painel-cartao h2 { display: flex; align-items: center; gap: var(--espaco-2); margin: 0; font-size: var(--texto-m); }
+.painel-cartao small { color: var(--cor-texto-suave); }
+.painel-cartao .painel-acao { color: var(--cor-certo); font-weight: 700; }
+.painel-linha { display: flex; flex-direction: row; align-items: center; gap: var(--espaco-4); }
+.painel-linha > span { display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; }
+.painel-linha b { font-family: var(--fonte-titulo); font-size: var(--texto-g); line-height: 1.2; }
+.painel-linha img { width: 96px; height: 72px; object-fit: cover; border: 1px solid var(--cor-borda); border-radius: 8px; }
+.painel-barra { display: block; height: 8px; margin-block: 4px; overflow: hidden; border-radius: 999px; background: var(--cor-borda); }
+.painel-barra > i { display: block; height: 100%; background: var(--cor-sucesso); }
+.painel-semana { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+.painel-semana > span { display: flex; flex-direction: column; padding: 4px 0; border: 2px solid transparent; border-radius: 10px; }
+.painel-semana .hoje { border-color: var(--cor-destaque); }
+.painel-semana .feito, .painel-semana .feito small { background: var(--cor-sucesso); color: var(--cor-sobre-sucesso); }
+.painel-quiz { display: flex; align-items: center; gap: var(--espaco-3); width: 100%; text-align: left; }
+
+/* Menus ao lado do painel: listas em duas colunas de cartões altos. */
+.app:has(> .painel-lado) .grade-inicio,
+.app:has(> .painel-lado) .lista-botoes:not(.lista-quizzes):has(> button:nth-of-type(3) > .icone-tile):not(:has(> .selos)) {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--espaco-4);
+  max-width: none;
+}
+.app:has(> .painel-lado) .grade-inicio > button,
+.app:has(> .painel-lado) .lista-botoes:not(.lista-quizzes):has(> button:nth-of-type(3) > .icone-tile):not(:has(> .selos)) > button {
+  min-height: 104px;
+  padding-inline: var(--espaco-5, 20px);
+  font-size: var(--texto-g);
+  font-weight: 700;
+}
+
+/* Tela inicial: nível e dias seguidos já estão no painel. */
+.app:has(> .painel-lado) .selos { display: none; }
+.app:has(> .painel-lado) .globo-fundo ~ .lista-botoes { width: min(420px, 50%); }
+.app:has(> .painel-lado) .globo-fundo ~ .lista-botoes > button { min-height: 104px; }
+.app:has(> .painel-lado) > .globo-fundo {
+  position: absolute;
+  right: 396px;
+  width: calc((100% - 408px) / 2 - 24px);
+}
+/* Modo treino: só quatro cartões, então ocupam mais altura. */
+.app:has(> .painel-lado) > .grade-inicio > button { min-height: 200px; }
+.app:has(> .painel-lado) > .grade-inicio .icone-tile { font-size: 40px; }
+/* No Desafio diário, o calendário já está na tela. */
+.app:has(.diario) .painel-dia { display: none; }
+
+/* Monitor grande: os menus crescem em vez de sobrar tela. O mapa fica como está. */
+@media (min-width: 1700px) and (min-height: 900px) {
+  .app:has(.hero):has(> .painel-lado):not(:has(.geomap, .perg-barra, .placar-final, .estudo-etapas)) { zoom: 1.28; }
+}

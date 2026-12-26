@@ -1,5 +1,5 @@
 // Quanto dura a limpeza de memória com o quiz aberto, forçada 15 vezes (a mediana). Um robô por vez.
-// CPU=8 node ferramentas/limpeza.mjs '[["mundo",["Começar","Mundo","Clicar","Jogar"]]]'
+// CPU=8 node ferramentas/limpeza.mjs '[["mundo",["Modo treino","Mapas","Mundo","Clicar","Jogar"]]]'
 process.env.FLAGS = '--js-flags=--expose-gc'
 const { c, ev, fim, URL_SITE, z } = await import('./robo.mjs')
 await c('Emulation.setDeviceMetricsOverride', { width: 411, height: 870, deviceScaleFactor: 2.625, mobile: true })

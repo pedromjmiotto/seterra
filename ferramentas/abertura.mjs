@@ -1,5 +1,5 @@
 // Quadros longos ao abrir o mapa (4x mais lento) e o que rodou em cada bloco; nomes legíveis com o build sem minificar: SITE=capturas/robo/semmin3
-// node ferramentas/abertura.mjs '[["mundo",["Começar","Mundo","Clicar","Jogar"]]]'
+// node ferramentas/abertura.mjs '[["mundo",["Modo treino","Mapas","Mundo","Clicar","Jogar"]]]'
 import { c, ev, fim, URL_SITE, z } from './robo.mjs'
 await c('Emulation.setDeviceMetricsOverride',{width:411,height:870,deviceScaleFactor:2.6,mobile:true})
 for (const [n,cam] of JSON.parse(process.argv[2])) {

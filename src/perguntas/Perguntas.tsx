@@ -152,7 +152,7 @@ function PerguntaDigitar({ p, forma, onResposta, onProxima }: { p: Pergunta; for
 }
 
 interface PerguntasProps {
-  // Id do quiz, para a estrela.
+  // Id do quiz, para o coração.
   favorito?: string
   // Sem onVoltar, não há seta: a tela de fora já tem a dela (desafio do estudo).
   onVoltar?: () => void

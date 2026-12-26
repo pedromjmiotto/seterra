@@ -278,6 +278,12 @@ function Ficha({ pais, item, onFechar }: { pais: Pais; item: ItemEstudo; onFecha
   )
 }
 
+// A mesma ficha, aberta de fora do Modo estudo (país do dia).
+export function FichaDoPais({ alpha2, onFechar }: { alpha2: string; onFechar: () => void }) {
+  const item = SUBREGIOES_ESTUDO.flatMap((s) => s.paises).find((e) => e.alpha2 === alpha2)
+  return item ? <Ficha pais={PAISES.find((p) => p.alpha2 === alpha2)!} item={item} onFechar={onFechar} /> : null
+}
+
 function Identidades({ sub, paises, regs }: { sub: SubEstudo; paises: Item[]; regs: ReturnType<typeof lerRegistros> }) {
   const [selecionado, setSelecionado] = useState<string | null>(null)
   const [ficha, setFicha] = useState<string | null>(null)

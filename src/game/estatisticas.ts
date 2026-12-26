@@ -1,5 +1,6 @@
 import { CATALOGO, CATEGORIAS, feitosDe, quizzesFeitos } from './catalogo'
 import { degrauDe, pontosDeNivel, SUBIU } from './nivel'
+import { anotarRecente } from './recentes'
 import { lerRegistro, salvar } from './salvar'
 // Estatísticas por quiz e modo, e conquistas. A função `atualizar` é pura; o armazenamento fica embaixo.
 // Precisão: no clicar, acertos de primeira sobre o total; no digitar, itens encontrados sobre o total.
@@ -143,6 +144,7 @@ export function registrarPartida(quizId: string, modo: string, r: Resultado): vo
     const antes = lerEstatisticas()
     const depois = atualizar(antes, quizId, modo, r)
     salvar(CHAVE, JSON.stringify(depois))
+    anotarRecente(quizId)
     const degrau = degrauDe(pontosDeNivel(depois))
     if (degrau > degrauDe(pontosDeNivel(antes))) window.dispatchEvent(new CustomEvent(SUBIU, { detail: degrau }))
   } catch {

@@ -227,7 +227,7 @@ describe('telas', { timeout: 30_000 }, () => {
   })
 
   it('no modo digitar, treina só os que faltaram sem gravar resultado', async () => {
-    for (const t of ['Começar', 'América', 'América do Sul', 'Digitar', 'Jogar']) await tocar(t)
+    for (const t of ['Modo treino', 'Mapas', 'América', 'América do Sul', 'Digitar', 'Jogar']) await tocar(t)
     await ver('0/12')
     const campo = tela.querySelector<HTMLInputElement>('.digitar-form input')!
     Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(campo, 'Brasil')
@@ -354,7 +354,7 @@ describe('telas', { timeout: 30_000 }, () => {
       nome.dispatchEvent(new Event('input', { bubbles: true }))
     })
     await tocar('Salvar')
-    await ver('Começar')
+    await ver('Desafio diário')
     expect(JSON.parse(localStorage.getItem('seterra:config')!).idioma).toBe('pt')
   })
 
@@ -566,7 +566,7 @@ describe('telas', { timeout: 30_000 }, () => {
   })
 
   it('começo do quiz mostra três nomes, e os três pontinhos abrem a lista', async () => {
-    for (const t of ['Começar', 'Américas', 'América do Sul', 'Clicar']) await tocar(t)
+    for (const t of ['Modo treino', 'Mapas', 'Américas', 'América do Sul', 'Clicar']) await tocar(t)
     await vi.waitFor(() => expect(tela.querySelector('.lista-itens')).toBeTruthy(), 10_000)
     expect(tela.textContent).not.toContain('Uruguai')
     await act(async () => tela.querySelector<HTMLButtonElement>('.lista-itens')!.click())

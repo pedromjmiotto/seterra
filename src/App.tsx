@@ -26,6 +26,7 @@ const Diario = telaAdiada(() => import('./diario/Diario').then((m) => m.Diario))
 const Sobre = telaAdiada(() => import('./components/Sobre').then((m) => m.Sobre))
 const Ajuda = telaAdiada(() => import('./ajuda/Ajuda').then((m) => m.Ajuda))
 const Codigos = telaAdiada(() => import('./components/Codigos').then((m) => m.Codigos))
+const PainelLado = telaAdiada(() => import('./components/PainelLado').then((m) => m.PainelLado))
 const Estatisticas = telaAdiada(() => import('./estatisticas/Estatisticas').then((m) => m.Estatisticas))
 import { Pesquisa, FILTROS_INICIAIS, type Filtros } from './pesquisa/Pesquisa'
 import { buscar } from './pesquisa/buscar'
@@ -54,6 +55,8 @@ import { TelaComPausa } from './components/TelaComPausa'
 import { Abas } from './components/Abas'
 import { ListaItens } from './components/ListaItens'
 import { lerFavoritos } from './game/favoritos'
+import { lerRecentes } from './game/recentes'
+import { useLargo } from './components/useLargo'
 import { CATALOGO, CATEGORIAS } from './game/catalogo'
 import { paisDaCidade } from './game/dominio'
 import { registrarRodada } from './game/rodada'
@@ -96,7 +99,6 @@ const PROXIMO_TEMA: Record<Tema, Tema> = { automatico: 'claro', claro: 'escuro',
 
 type Tela =
   | { tipo: 'inicio' }
-  | { tipo: 'mundo' }
   | { tipo: 'pesquisa' }
   | { tipo: 'favoritos' }
   | { tipo: 'maiores'; pai: Tela }
@@ -160,6 +162,10 @@ function infoQuiz(quizId: string): { titulo: string; itens: string[]; estados: b
 }
 
 // Nome nas estatísticas: os modos Domínio usam ids "dom:<tipo>:<lugar>".
+const existeQuiz = (id: string) => CATEGORIAS.some((c) => CATALOGO[c].includes(id))
+// Menus que, no computador, têm o painel ao lado. As telas de jogo usam a largura toda.
+const COM_PAINEL = new Set<Tela['tipo']>(['inicio', 'treino', 'mapas', 'continente', 'modo', 'favoritos', 'bandeiras', 'capitais', 'bandeirasEstados', 'extras', 'estudo', 'diario', 'configuracoes', 'ajuda', 'usuarios'])
+
 function tituloEstatistica(id: string, idioma: Idioma, nomes?: NomesEstados): string {
   // Progresso importado de outra versão pode trazer um quiz que esta não tem: fica o nome guardado no id.
   const [familia, qual, grupo] = id.split(':')
@@ -269,7 +275,8 @@ function Jogo() {
     }
   }, [semNome, tela, dados, idioma, config.vista])
   const [nomesEstados, setNomesEstados] = useState<NomesEstados>()
-  const pedeNomes = !nomesEstados && (tela.tipo === 'pesquisa' || tela.tipo === 'estatisticas' || tela.tipo === 'favoritos')
+  const comPainel = useLargo() && COM_PAINEL.has(tela.tipo) && !('direto' in tela && tela.direto) && !('grupo' in tela && tela.grupo) && !('pais' in tela && tela.pais)
+  const pedeNomes = !nomesEstados && (tela.tipo === 'pesquisa' || tela.tipo === 'estatisticas' || tela.tipo === 'favoritos' || (comPainel && [...lerRecentes(), ...lerFavoritos()].some((id) => id.startsWith('dom:am'))))
   useEffect(() => { if (pedeNomes) trazerNomesEstados().then(setNomesEstados, () => setErro(true)) }, [pedeNomes])
 
   // Com o app parado, já prepara os países e traz as telas pesadas, para abrirem sem espera. Uma etapa por folga, para não travar o toque.
@@ -372,7 +379,7 @@ function Jogo() {
   )
 
   // Lista única de "Começar" e de Mapas: eram duas telas quase iguais, uma dentro da outra.
-  const marcaDe = tela.tipo === 'mundo' || tela.tipo === 'mapas' || tela.tipo === 'continente' || tela.tipo === 'favoritos' ? marcas() : () => null
+  const marcaDe = tela.tipo === 'mapas' || tela.tipo === 'continente' || tela.tipo === 'favoritos' ? marcas() : () => null
   const botaoQuiz = (rotulo: string, aoClicar: () => void, id: string, ids = [id]) => botao(rotulo, aoClicar, iconeQuiz(id), undefined, undefined, undefined, undefined, marcaDe(ids))
   const idsDoContinente = (c: (typeof CONTINENTES)[number]) => [c.quiz.id, ...(c.subregioes.length > 1 ? c.subregioes.map((s) => s.id) : []), ...(c.nome === 'Américas' ? QUIZZES_AMERICAS.map((s) => s.id) : [])]
   const listaContinentes = (pai: Tela) => (
@@ -448,10 +455,9 @@ function Jogo() {
   }
 
   // Favorito de outra versão, com um quiz que esta não tem, fica fora da lista.
-  const favoritos = tela.tipo === 'favoritos' ? lerFavoritos().filter((id) => CATEGORIAS.some((c) => CATALOGO[c].includes(id))) : []
-  // Abre a tela de começo de um quiz pelo id das estatísticas; o voltar vem para os favoritos.
-  const abrirQuiz = (id: string) => {
-    const pai: Tela = { tipo: 'favoritos' }
+  const favoritos = tela.tipo === 'favoritos' ? lerFavoritos().filter(existeQuiz) : []
+  // Abre a tela de começo de um quiz pelo id das estatísticas; o voltar vem para a tela de onde saiu.
+  const abrirQuiz = (id: string, pai: Tela) => {
     const [familia, qual, lugar] = id.split(':')
     if (id === 'cidades:mundo') return setTela({ tipo: 'maiores', pai })
     if (familia === 'extra') return setTela({ tipo: 'extras', direto: qual as TipoExtra, pai })
@@ -496,11 +502,10 @@ function Jogo() {
             </nav>
           </header>
           <div className="lista-botoes">
-            {botao(TEXTOS.comecar, () => setTela({ tipo: 'mundo' }), <IconeInicio nome="comecar" />, TEXTOS.descComecar, undefined, undefined, 'botao-comecar')}
-            {botao(TEXTOS.modoTreino, () => setTela({ tipo: 'treino' }), <IconeInicio nome="treino" />, TEXTOS.descTreino)}
+            {botao(TEXTOS.modoTreino, () => setTela({ tipo: 'treino' }), <IconeInicio nome="treino" />, TEXTOS.descTreino, undefined, undefined, 'botao-comecar')}
             {botao(TEXTOS.modoEstudo, () => setTela({ tipo: 'estudo' }), <IconeInicio nome="estudo" />, TEXTOS.descEstudo)}
             {botao(TEXTOS.desafioDiario, () => setTela({ tipo: 'diario' }), <IconeInicio nome="diario" />, TEXTOS.descDiario)}
-            {botao(TEXTOS.favoritos, () => setTela({ tipo: 'favoritos' }), <IconeInicio nome="estrela" />)}
+            {botao(TEXTOS.favoritos, () => setTela({ tipo: 'favoritos' }), <IconeInicio nome="coracao" />)}
             <div className="selos">
               {nivelAtual >= 0 && (
                 <button type="button" className="selo-nivel" onClick={() => setTela({ tipo: 'estatisticas', doInicio: true })}>
@@ -516,11 +521,11 @@ function Jogo() {
 
       {tela.tipo === 'favoritos' && (
         <>
-          <CabecalhoTela titulo={TEXTOS.favoritos} icone={<IconeInicio nome="estrela" />} onVoltar={() => setTela({ tipo: 'inicio' })} />
+          <CabecalhoTela titulo={TEXTOS.favoritos} icone={<IconeInicio nome="coracao" />} onVoltar={() => setTela({ tipo: 'inicio' })} />
           {favoritos.length === 0 && <p className="sem-favoritos">{TEXTOS.semFavoritos}</p>}
           <div className="lista-botoes">
             {favoritos.length === 0 && botao(TEXTOS.modoTreino, () => setTela({ tipo: 'treino' }), <IconeInicio nome="treino" />, TEXTOS.descTreino, undefined, undefined, 'botao-comecar')}
-            {favoritos.map((id) => <Fragment key={id}>{botaoQuiz(tituloEstatistica(id, idioma, nomesEstados), () => abrirQuiz(id), id)}</Fragment>)}
+            {favoritos.map((id) => <Fragment key={id}>{botaoQuiz(tituloEstatistica(id, idioma, nomesEstados), () => abrirQuiz(id, { tipo: 'favoritos' }), id)}</Fragment>)}
           </div>
         </>
       )}
@@ -729,7 +734,7 @@ function Jogo() {
 
       {tela.tipo === 'diario' && <Diario onVoltar={() => setTela({ tipo: 'inicio' })} />}
 
-      {tela.tipo === 'estatisticas' && <Estatisticas tituloDe={(id) => tituloEstatistica(id, idioma, nomesEstados)} onVoltar={() => setTela({ tipo: tela.doInicio ? 'inicio' : 'configuracoes' })} onJogar={() => setTela({ tipo: 'mundo' })} />}
+      {tela.tipo === 'estatisticas' && <Estatisticas tituloDe={(id) => tituloEstatistica(id, idioma, nomesEstados)} onVoltar={() => setTela({ tipo: tela.doInicio ? 'inicio' : 'configuracoes' })} onJogar={() => setTela({ tipo: 'mapas' })} />}
 
       {tela.tipo === 'usuarios' && <TelaUsuarios usuarios={usuarios} onMudar={atualizarUsuarios} onVoltar={() => setTela({ tipo: 'configuracoes' })} />}
       {tela.tipo === 'ajuda' && <Ajuda onVoltar={() => setTela({ tipo: 'inicio' })} />}
@@ -737,17 +742,9 @@ function Jogo() {
 
       {tela.tipo === 'codigos' && <Codigos onVoltar={() => setTela({ tipo: 'configuracoes' })} onFps={() => mudarConfig({ ...config, fpsLiberado: true })} />}
 
-      {tela.tipo === 'extras' && <Extras paises={dados.paises ?? []} direto={tela.direto} onVoltar={() => setTela(tela.pai ?? { tipo: tela.direto ? 'pesquisa' : 'treino' })} />}
+      {tela.tipo === 'extras' && <Extras key={tela.direto ?? 'lista'} paises={dados.paises ?? []} direto={tela.direto} onVoltar={() => setTela(tela.pai ?? { tipo: tela.direto ? 'pesquisa' : 'treino' })} />}
 
       {tela.tipo === 'estudo' && <Estudo paises={dados.paises ?? []} onVoltar={() => setTela({ tipo: 'inicio' })} />}
-
-      {tela.tipo === 'mundo' && (
-        <>
-          <CabecalhoTela titulo={TEXTOS.mundo} icone={iconeQuiz('mundo')} onVoltar={() => setTela({ tipo: 'inicio' })} />
-          <p>{TEXTOS.escolhaContinente}</p>
-          {listaContinentes(tela)}
-        </>
-      )}
 
       {tela.tipo === 'continente' && (() => {
         const c = CONTINENTES.find((x) => x.nome === tela.nome)!
@@ -860,6 +857,18 @@ function Jogo() {
         )
       })()}
       </Suspense>
+      {comPainel && (
+        <Suspense fallback={null}>
+          <PainelLado
+            existe={existeQuiz}
+            titulo={(id) => tituloEstatistica(id, idioma, nomesEstados)}
+            icone={iconeQuiz}
+            onQuiz={(id) => abrirQuiz(id, { tipo: 'inicio' })}
+            onNivel={() => setTela({ tipo: 'estatisticas', doInicio: true })}
+            onDiario={() => setTela({ tipo: 'diario' })}
+          />
+        </Suspense>
+      )}
     </main>
     </Ajustes>
   )

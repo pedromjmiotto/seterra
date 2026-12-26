@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import nomesDatas from '../data/nomesDatas.json'
+import { diasDaSemana, localeData, nomesDeData } from './semana'
 import { PAISES } from '../data/paises'
 import { BotaoCompartilhar } from '../components/Compartilhar'
 import { chaveDia, completoNoDia, desafioDoDia, lerDiario, registrarDiario, diasFeitos, sequenciaAtual, type ResultadoDiario } from '../game/diario'
@@ -8,7 +8,7 @@ import { useVoltaNivel } from '../components/voltaAndroid'
 import { Reacao } from '../components/Reacao'
 import { Erros } from '../perguntas/Erros'
 import { erroDe, Perguntas } from '../perguntas/Perguntas'
-import { IDIOMA, TEXTOS } from '../textos'
+import { TEXTOS } from '../textos'
 import { CabecalhoTela } from '../components/Cabecalho'
 import { IconeInicio } from '../components/IconesInicio'
 import './Diario.css'
@@ -21,7 +21,7 @@ export function Diario({ onVoltar }: { onVoltar: () => void }) {
 
 // Desafio do dia: as mesmas 10 perguntas mistas para todo mundo naquele dia. Uma tentativa por dia.
 function DesafioDoDia({ dia, onVoltar, conferirDia }: { dia: string; onVoltar: () => void; conferirDia: () => void }) {
-  const LOCALE = ({ pt: 'pt-BR', es: 'es-ES' } as Record<string, string>)[IDIOMA] ?? IDIOMA
+  const LOCALE = localeData()
   const [resultado, setResultado] = useState<ResultadoDiario | undefined>(() => lerDiario()[dia])
   const [jogando, setJogando] = useState(false)
   // Treino dos erros: rodada à parte, não muda a nota do dia.
@@ -74,9 +74,8 @@ function DesafioDoDia({ dia, onVoltar, conferirDia }: { dia: string; onVoltar: (
   const celulas: (number | null)[] = [...Array<null>(mes.getDay()).fill(null), ...Array.from({ length: dias }, (_, i) => i + 1)]
   const chaveDe = (d: number) => chaveDia(new Date(mes.getFullYear(), mes.getMonth(), d))
   const estaFeito = (d: number | null) => d !== null && !!feitos[chaveDe(d)] && completoNoDia(feitos[chaveDe(d)])
-  // Idiomas que o navegador não traz: nomes do CLDR guardados no projeto.
-  const nomes = (nomesDatas as Record<string, { dias: string[]; meses: string[] }>)[IDIOMA]
-  const semana = nomes?.dias ?? Array.from({ length: 7 }, (_, i) => new Date(2026, 0, 4 + i).toLocaleDateString(LOCALE, { weekday: 'short' }))
+  const nomes = nomesDeData()
+  const semana = diasDaSemana()
   const nomeMes = nomes?.meses[mes.getMonth()] ?? mes.toLocaleDateString(LOCALE, { month: 'long' })
   const tituloMes = `${nomeMes.charAt(0).toUpperCase()}${nomeMes.slice(1)} ${mes.getFullYear()}`
   // Data no formato dia/mês/ano (AAAA-MM-DD vira DD/MM/AAAA).

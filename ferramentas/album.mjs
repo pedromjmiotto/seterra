@@ -16,7 +16,7 @@ const nomes = cont === 'regioes' ? REGIOES.map((r) => r.at(-1).replace(' · ', '
 for (const [i, nome] of nomes.entries()) {
   if (i % total !== p - 1 || (SO && !SO.some((n) => nome.startsWith(n)))) continue
   await c('Page.navigate', { url: URL_SITE }); await z(400)
-  if (cont === 'regioes') await ev(`for(const p of ${JSON.stringify(['Começar', ...REGIOES[i], 'Clicar', 'Jogar'])}){for(let i=0;i<80&&!b(p);i++)await z(40);b(p).click();await z(250)};await z(1500)`)
+  if (cont === 'regioes') await ev(`for(const p of ${JSON.stringify(['Modo treino', 'Mapas', ...REGIOES[i], 'Clicar', 'Jogar'])}){for(let i=0;i<80&&!b(p);i++)await z(40);b(p).click();await z(250)};await z(1500)`)
   else await abrir()
   if (cont !== 'regioes') await ev(`L()[${i}].click();${pais ? "await z(300);[...document.querySelectorAll('button')].filter(x=>x.innerText.includes('—')).at(-1).click();await z(250);" : ''}const q=()=>b('${pais ? 'Clicar' : 'Quiz'}');for(let i=0;i<60&&!q();i++)await z(40);q().click();for(let i=0;i<80&&!document.querySelector('.jogo-tela .geomap-svg :is(path.regiao, circle.ponto)');i++)await z(50);await z(900)`)
   const s = await c('Page.captureScreenshot', { format: 'jpeg', quality: 80 })

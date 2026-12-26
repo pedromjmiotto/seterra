@@ -33,12 +33,12 @@ Ficam em `ferramentas/`. Cada um serve a pasta `dist`, abre um Edge invisível i
 | `inicio.mjs` | pausas da tela inicial ao abrir o app e de onde vem cada uma; `CPU=8`, `VEZES=3` |
 | `lixo.mjs` | quem pede memória da abertura até o quiz parado; build sem minificar; `FUNDO=1` mostra quem chamou |
 | `responder.mjs` | quadros ao tocar na resposta |
-| `foto.mjs` | foto de um trecho: largura, altura, densidade, nome, x, y, l, a, caminho; `CFG='{"realista":true}'` liga opções: `node ferramentas/foto.mjs 1440 760 2 nome 130 150 420 260 '["Começar","Mundo","Clicar","Jogar"]'` |
+| `foto.mjs` | foto de um trecho: largura, altura, densidade, nome, x, y, l, a, caminho; `CFG='{"realista":true}'` liga opções: `node ferramentas/foto.mjs 1440 760 2 nome 130 150 420 260 '["Modo treino","Mapas","Mundo","Clicar","Jogar"]'` |
 | `abre-exe.mjs` | abre o exe, joga e fotografa |
 
 ```bash
 # mapas: lista de [nome, caminho de botões] e telas [largura, altura, celular?]
-node ferramentas/enquadramento.mjs '[["europa",["Começar","Europa","Europa · continente inteiro","Clicar","Jogar"]]]' '[[360,740,1],[768,1024,1]]'
+node ferramentas/enquadramento.mjs '[["europa",["Modo treino","Mapas","Europa","Europa · continente inteiro","Clicar","Jogar"]]]' '[[360,740,1],[768,1024,1]]'
 node ferramentas/teclado.mjs '[["suecia",["Modo treino","Mapas","Estados","Domínio Europa","Suécia","Digitar"]]]' '[[360,440,1]]'
 # varredura: continente, modo, tela, parte (1/2 e 2/2 ao mesmo tempo; Europa, Ásia e África em duas partes)
 LIMITE=72 node ferramentas/varredura.mjs Ásia Clicar '[360,740,1]' 1/2
@@ -46,9 +46,9 @@ LIMITE=72 node ferramentas/varredura.mjs Ásia Clicar '[360,740,1]' 1/2
 # cidades de cada estado de um país
 node ferramentas/varredura.mjs 'Europa/Grécia' Clicar
 # toques e perfil: lista de caminhos
-node ferramentas/toques.mjs '[["Começar","Mundo inteiro"]]'
+node ferramentas/toques.mjs '[["Modo treino","Mapas","Mundo inteiro"]]'
 # gestos: lista de [nome, caminho]
-node ferramentas/gestos.mjs '[["mundo",["Começar","Mundo inteiro","Clicar","Jogar"]]]'
+node ferramentas/gestos.mjs '[["mundo",["Modo treino","Mapas","Mundo inteiro","Clicar","Jogar"]]]'
 # passeio: semente e, se quiser, onde começar (sementes diferentes, caminhos diferentes)
 LIMITE=75 node ferramentas/passeio.mjs 3 '["Modo treino"]'
 # digitação: [nome, caminho, palavras certas]

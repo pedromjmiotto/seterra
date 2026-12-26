@@ -1,4 +1,4 @@
-// Pressa: abre o app já com o celular lento e joga sem esperar nada. Mostra cada passo e as travadas. Com um botão só, mede apenas a abertura. Uso: node ferramentas/pressa.mjs '[["Começar","Mundo inteiro","Clicar","Jogar"]]' [lentidão]
+// Pressa: abre o app já com o celular lento e joga sem esperar nada. Mostra cada passo e as travadas. Com um botão só, mede apenas a abertura. Uso: node ferramentas/pressa.mjs '[["Modo treino","Mapas","Mundo inteiro","Clicar","Jogar"]]' [lentidão]
 import { c, ev, fim, URL_SITE, z } from './robo.mjs'
 const lento = Number(process.argv[3] ?? 6)
 await c('Emulation.setDeviceMetricsOverride', { width: 360, height: 740, deviceScaleFactor: 3, mobile: true })

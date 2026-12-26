@@ -1,5 +1,5 @@
 // Quem pede memória da abertura do app até o quiz parado: esse lixo faz a faxina do navegador, uns 8 s depois. Build sem minificar.
-// SITE=capturas/robo/semmin node ferramentas/lixo.mjs '["Começar","Mundo","Clicar","Jogar"]'   (FUNDO=1: a pilha de cada um; GESTO=1: só durante o movimento)
+// SITE=capturas/robo/semmin node ferramentas/lixo.mjs '["Modo treino","Mapas","Mundo","Clicar","Jogar"]'   (FUNDO=1: a pilha de cada um; GESTO=1: só durante o movimento)
 import { c, ev, fim, URL_SITE, z } from './robo.mjs'
 await c('Emulation.setDeviceMetricsOverride', { width: 411, height: 870, deviceScaleFactor: 2.625, mobile: true })
 await c('HeapProfiler.enable')

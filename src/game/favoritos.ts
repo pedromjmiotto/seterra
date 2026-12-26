@@ -1,11 +1,11 @@
 import { salvar } from './salvar'
 
-// Quizzes marcados com a estrela, pelo id das estatísticas, do mais novo para o mais antigo.
+// Quizzes marcados com o coração, pelo id das estatísticas, do mais novo para o mais antigo.
 const CHAVE = 'seterra:favoritos'
 
-export function lerFavoritos(): string[] {
+export function lerFavoritos(chave = CHAVE): string[] {
   try {
-    const f = JSON.parse(localStorage.getItem(CHAVE) ?? '[]') as unknown
+    const f = JSON.parse(localStorage.getItem(chave) ?? '[]') as unknown
     return Array.isArray(f) ? [...new Set(f.filter((id): id is string => typeof id === 'string'))] : []
   } catch {
     return []

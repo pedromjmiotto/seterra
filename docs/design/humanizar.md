@@ -25,3 +25,7 @@ Análise da rodada 507, por fotos em 360 px (claro e escuro) e 1280 px.
 - Estatísticas de quem nunca jogou: convite com o botão "Começar".
 
 A lista da análise acabou. Próximas ideias vão para `docs/pendencias/fazer.md`.
+
+## Feito na 510 (pedido do usuário)
+- Favoritos com coração. Tela inicial sem "Começar": "Modo treino" é o primeiro, em dourado.
+- Computador: painel ao lado dos menus (nível, semana do Desafio diário, país do dia, últimos quizzes e favoritos), listas em duas colunas e menus maiores em monitor grande.

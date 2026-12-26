@@ -315,8 +315,28 @@ button:hover {
   text-align: center;
 }
 
-.botao-favorito[aria-pressed='true'] {
-  color: #fbbf3c;
+/* Coração branco de contorno preto; vermelho quando o quiz está guardado. */
+.botao-favorito svg {
+  width: 30px;
+  height: 30px;
+}
+
+.botao-favorito path {
+  fill: #fff;
+  stroke: #111;
+  transition: fill var(--transicao);
+}
+
+.botao-favorito[aria-pressed='true'] path {
+  fill: #e5383b;
+}
+
+.botao-favorito[aria-pressed='true'] svg {
+  animation: coracao-bate 320ms cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+@keyframes coracao-bate {
+  40% { transform: scale(1.3); }
 }
 
 .icone-cabecalho {

@@ -1,5 +1,5 @@
 // De quem são os objetos na memória: é o número deles que faz a pausa de limpeza do navegador. Use um build sem minificar.
-// SITE=capturas/robo/semmin node ferramentas/memoria.mjs '["Começar","Mundo","Clicar","Jogar"]'   (NIVEIS=3: abre cada dono)
+// SITE=capturas/robo/semmin node ferramentas/memoria.mjs '["Modo treino","Mapas","Mundo","Clicar","Jogar"]'   (NIVEIS=3: abre cada dono)
 import { c, ev, fim, ouvir, URL_SITE, z } from './robo.mjs'
 await c('Emulation.setDeviceMetricsOverride', { width: 411, height: 870, deviceScaleFactor: 2.625, mobile: true })
 await c('Page.navigate', { url: URL_SITE }); await z(700)

@@ -61,6 +61,9 @@ Não reabrir sem ele pedir. As exceções sobre dados estão no `CLAUDE.md`.
 - 2026-12-26: **conteúdo novo volta, com medida**: a cada 5 rodadas de correção e melhora, uma rodada só de conteúdo novo (a primeira é a 512, depois 518, 524...). Substitui o "só polir" de 2026-12-23.
 - 2026-12-26: **visual mais bonito, mais responsivo e ainda mais humanizado** (ele já acha humanizado), com pequenas animações ao tocar nos botões, para dar vontade de usar.
 - 2026-12-26: **níveis de habilidade** pelos quizzes feitos e dominados (bronze, prata... platina), cada um com divisões.
+- 2026-12-26: **favorito é um coração**, branco com contorno preto, que fica vermelho quando a pessoa guarda o quiz. A estrela é só para quiz dominado.
+- 2026-12-26: **sem o botão "Começar"** na tela inicial: o que ele abria já está em Modo treino, Mapas.
+- 2026-12-26: **no computador a tela não pode ficar vazia**: ao lado dos menus vai o que já existe em outras telas e também coisas novas. No celular está bom como está.
 
 ## Textos
 - Tudo traduzido nos idiomas do app, menos nomes de cidades.

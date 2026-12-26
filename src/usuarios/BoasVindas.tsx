@@ -73,7 +73,7 @@ export function BoasVindas({ idioma, onIdioma, paises, onFeito }: { idioma: Idio
         <>
           <h1 ref={focar} tabIndex={-1}>{t.oQueTem}</h1>
           <ul>
-            {([['comecar', TEXTOS.comecar, TEXTOS.descComecar], ['treino', TEXTOS.modoTreino, TEXTOS.descTreino], ['estudo', TEXTOS.modoEstudo, TEXTOS.descEstudo], ['diario', TEXTOS.desafioDiario, TEXTOS.descDiario]] as const).map(([icone, nome, descricao]) => (
+            {([['treino', TEXTOS.modoTreino, TEXTOS.descTreino], ['estudo', TEXTOS.modoEstudo, TEXTOS.descEstudo], ['diario', TEXTOS.desafioDiario, TEXTOS.descDiario]] as const).map(([icone, nome, descricao]) => (
               <li key={icone}>
                 <IconeInicio nome={icone} />
                 <span><strong>{nome}</strong><small>{descricao}</small></span>

@@ -9,7 +9,7 @@
 - O placar muda de tamanho para caber: confira com `ferramentas/placar.mjs`. O cartão do fim, com `resultado.mjs`.
 - "10 melhores resultados" (tela do modo): mais acerto primeiro, depois menos tempo. Entra partida com lugar revelado e, no Digitar, desistência com pelo menos um acerto. A contagem regressiva tem a sua lista, também com o tempo esgotado; 0% não entra. O recorde de tempo, limite da contagem regressiva, continua só com partida completa sem revelados.
 
-Caminho: Começar > Europa > Europa · continente inteiro > Clicar > Jogar.
+Caminho: Modo treino > Mapas > Europa > Europa · continente inteiro > Clicar > Jogar.
 
 ## Pausa (Clicar e Digitar)
 - `MenuPausa.tsx` (botão ☰ e caixa) e `usePausa.ts` (relógio parado, sair do app, voltar do Android). Com o quiz terminado, o botão vira a seta de voltar.

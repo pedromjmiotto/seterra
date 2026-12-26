@@ -1,7 +1,7 @@
 // Mede a grossura da linha de fronteira em cada ponto dela, numa foto do mapa em 3x: a menor travessia da cor da linha em quatro direções.
 // Mostra quanto da linha tem 1, 2, 3... pontos e onde ficam os trechos de 4 ou mais (ao menos 6 pontos juntos). A normal tem 1 a 3.
 // Ilha minúscula e canto fechado também aparecem: confira os lugares na foto. Compare sempre com uma versão antiga.
-// node ferramentas/grossura.mjs '[["europa",["Começar","Europa","Europa ·","Clicar","Jogar"]]]'   (CFG com "realista" muda a cor procurada)
+// node ferramentas/grossura.mjs '[["europa",["Modo treino","Mapas","Europa","Europa ·","Clicar","Jogar"]]]'   (CFG com "realista" muda a cor procurada)
 // node ferramentas/grossura.mjs Europa 1/2   (todos os mapas de estados do continente, só os que passam de 1% de linha grossa; com LIMITE=110)
 import { writeFileSync } from 'node:fs'
 import { Resvg } from '@resvg/resvg-js'
