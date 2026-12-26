@@ -12,7 +12,7 @@ async function ler(foto: ImageBitmap | Blob): Promise<Fonte> {
   return ctx.getImageData(0, 0, width, height)
 }
 
-onmessage = async (e: MessageEvent<ImageBitmap | Blob | (Pedido & { n: number })>) => {
+onmessage = async (e: MessageEvent<ImageBitmap | Blob | (Pedido & { n: number; perto: [number, ImageBitmap | Blob | string][] })>) => {
   const p = e.data
   if (p instanceof ImageBitmap || p instanceof Blob) {
     fonte = ler(p)
@@ -23,7 +23,11 @@ onmessage = async (e: MessageEvent<ImageBitmap | Blob | (Pedido & { n: number })
   try {
     const ctx = tela(p.colunas, p.linhas)
     const saida = ctx.createImageData(p.colunas, p.linhas)
-    const cores = colorir(p, await fonte!, saida.data)
+    const { data, width, height } = await fonte!
+    // Um que falhe não leva o relevo junto: ali vale a imagem do mundo.
+    const lidos = await Promise.all(p.perto.map(async ([q, foto]) => [q, await (typeof foto === 'string' ? fetch(foto).then((r) => r.blob()) : Promise.resolve(foto)).then(ler).catch(() => undefined)] as const))
+    const perto = new Map(lidos.filter((l): l is [number, Fonte] => !!l[1]))
+    const cores = colorir(p, { data, width, height, perto }, saida.data)
     ctx.putImageData(saida, 0, 0)
     postMessage({ n: p.n, blob: await ctx.canvas.convertToBlob({ type: 'image/jpeg', quality: 0.85 }), cores })
   } catch {

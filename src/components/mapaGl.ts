@@ -124,6 +124,9 @@ interface Bloco {
   pecas: Float64Array
 }
 
+// Linhas do relevo mandadas à placa de cada vez.
+const FAIXA = 256
+
 // Camadas de baixo para cima; a primeira fica embaixo até do relevo. Em cada uma, primeiro as áreas e depois os traços.
 export function criarMapaGl(canvas: HTMLCanvasElement, camadas: Peca[][], copias: number[], emendas: number[], aoFicarPronto: () => void, aoPerder: () => void) {
   const contexto = canvas.getContext('webgl2', { alpha: false, antialias: true, depth: false, stencil: true, powerPreference: 'high-performance' })
@@ -437,10 +440,26 @@ export function criarMapaGl(canvas: HTMLCanvasElement, camadas: Peca[][], copias
     async porRelevo(r: Relevo, elemento: () => Element | null) {
       const imagem = await createImageBitmap(r.blob)
       if (!vivo) return
-      const t = relevo?.textura ?? gl.createTexture()
+      const t = gl.createTexture()
+      const { width, height } = imagem
       gl.activeTexture(gl.TEXTURE1)
       gl.bindTexture(gl.TEXTURE_2D, t)
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, imagem)
+      gl.texStorage2D(gl.TEXTURE_2D, 1 + Math.floor(Math.log2(Math.max(width, height))), gl.RGBA8, width, height)
+      // Em faixas, com um respiro entre elas: a imagem inteira de uma vez parava a tela por 35 ms num celular lento.
+      for (let y = 0; y < height; y += FAIXA) {
+        gl.activeTexture(gl.TEXTURE1)
+        gl.bindTexture(gl.TEXTURE_2D, t)
+        gl.pixelStorei(gl.UNPACK_SKIP_ROWS, y)
+        gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, y, width, Math.min(FAIXA, height - y), gl.RGBA, gl.UNSIGNED_BYTE, imagem)
+        // O desenho e as outras texturas contam com o estado de sempre.
+        gl.pixelStorei(gl.UNPACK_SKIP_ROWS, 0)
+        gl.bindTexture(gl.TEXTURE_2D, relevo?.textura ?? null)
+        gl.activeTexture(gl.TEXTURE0)
+        await new Promise((ok) => setTimeout(ok))
+        if (!vivo) return
+      }
+      gl.activeTexture(gl.TEXTURE1)
+      gl.bindTexture(gl.TEXTURE_2D, t)
       gl.generateMipmap(gl.TEXTURE_2D)
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR)
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE)
@@ -455,6 +474,7 @@ export function criarMapaGl(canvas: HTMLCanvasElement, camadas: Peca[][], copias
         if (!vivo) return
         tracoTerra = lugares(p)
       }
+      if (relevo) gl.deleteTexture(relevo.textura)
       relevo = { textura: t, caixa: r, elemento, forca: 1 }
     },
     destruir() {

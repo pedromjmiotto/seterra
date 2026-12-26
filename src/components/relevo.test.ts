@@ -1,6 +1,6 @@
 import { geoDistance, geoEqualEarth, geoMercator } from 'd3-geo'
 import { expect, it } from 'vitest'
-import { colorir, coordenadasDoBloco, corDaFonte, LADO, lugarEm, prepararPedido } from './relevoContas'
+import { colorir, coordenadasDoBloco, corDaFonte, LADO, lugarEm, prepararPedido, quadradoDe, quadradosDe } from './relevoContas'
 
 it('cor da fonte mistura os vizinhos, dá a volta no 180° e não sai da imagem nos polos', () => {
   // 4 x 2 pixels, 90° cada um: vermelho 0, 100, 200 e 40 em cima; 10 a mais embaixo.
@@ -70,4 +70,29 @@ it('os cantos calculados na tela dão no trabalhador a mesma imagem que a conta 
   const cor = new Uint8ClampedArray(4)
   corDaFonte(10, 20, fonte, cor, 0)
   expect(cores).toEqual(cor)
+})
+
+it('o país pequeno usa os quadrados nítidos em volta dele; o mapa grande, só a imagem do mundo', async () => {
+  const mapa = (escala: number, centro: [number, number]) => {
+    const projecao = geoMercator().rotate([-centro[0], 0]).center([0, centro[1]]).scale(escala).translate([300, 300])
+    return prepararPedido((i, j) => projecao.invert!([i, j]) as [number, number], 600, 600)
+  }
+  // Jamaica: o quadrado dela vem primeiro.
+  const jamaica = quadradosDe(await mapa(8000, [-77.3, 18.1]), () => true)
+  expect(jamaica[0]).toBe(7 * 36 + 10)
+  expect(quadradosDe(await mapa(8000, [-77.3, 18.1]), (q) => q !== jamaica[0])).not.toContain(jamaica[0])
+  expect(quadradosDe(await mapa(100, [0, 0]), () => true)).toEqual([])
+  expect(quadradosDe(await mapa(1000, [0, 40]), () => true).length).toBeLessThanOrEqual(12)
+  // 180° dos dois lados é o mesmo quadrado, e o polo não sai da lista.
+  expect(quadradoDe(180, 0)).toBe(quadradoDe(-180, 0))
+  expect(quadradoDe(179.9, -90)).toBe(36 * 18 - 1)
+  // Metade oeste vermelha, metade leste preta; fora do quadrado vale a imagem do mundo (azul).
+  const data = new Uint8ClampedArray([200, 0, 0, 255, 0, 0, 0, 255])
+  const fonte = { data: new Uint8ClampedArray([0, 0, 90, 255]), width: 1, height: 1, perto: new Map([[quadradoDe(-75, 15), { data, width: 2, height: 1 }]]) }
+  const cor = (lon: number, lat: number) => {
+    const para = new Uint8ClampedArray(4)
+    corDaFonte(lon, lat, fonte, para, 0)
+    return [...para]
+  }
+  expect([cor(-79.9, 15), cor(-75, 15), cor(-70.1, 15), cor(-69.9, 15)]).toEqual([[200, 0, 0, 255], [100, 0, 0, 255], [0, 0, 0, 255], [0, 0, 90, 255]])
 })

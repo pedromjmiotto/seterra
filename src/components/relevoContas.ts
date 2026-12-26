@@ -1,19 +1,26 @@
 // As contas do mapa realista, sem tela: valem na linha principal e no trabalhador.
 import type { GeoProjection } from 'd3-geo'
 
-export type Fonte = Pick<ImageData, 'data' | 'width' | 'height'>
+type Imagem = Pick<ImageData, 'data' | 'width' | 'height'>
+// `perto`: quadrados de GRAUS x GRAUS com o terreno mais nítido, por número (veja quadradoDe).
+export type Fonte = Imagem & { perto?: Map<number, Imagem> }
+export const GRAUS = 10
+// Contados a partir de 180° oeste e 90° norte, como os arquivos de assets/relevo (coluna-linha).
+export const quadradoDe = (lon: number, lat: number) => Math.min(180 / GRAUS - 1, Math.max(0, Math.floor((90 - lat) / GRAUS))) * (360 / GRAUS) + Math.floor(((lon + 540) % 360) / GRAUS)
 
 // Cor da fonte numa longitude/latitude, escrita em `para[n]`: mistura os 4 pixels em volta, senão um país pequeno (Grécia) aparece em quadradinhos.
-export function corDaFonte(lon: number, lat: number, { data, width, height }: Pick<ImageData, 'data' | 'width' | 'height'>, para: Uint8ClampedArray, n: number) {
-  const x = (((lon + 540) % 360) / 360) * width - 0.5
-  const y = Math.min(height - 1, Math.max(0, ((90 - lat) / 180) * height - 0.5))
+export function corDaFonte(lon: number, lat: number, fonte: Fonte, para: Uint8ClampedArray, n: number) {
+  const quadrado = fonte.perto?.get(quadradoDe(lon, lat))
+  const { data, width, height } = quadrado ?? fonte
+  const x = quadrado ? Math.min(width - 1, Math.max(0, ((((lon + 540) % 360) % GRAUS) / GRAUS) * width - 0.5)) : (((lon + 540) % 360) / 360) * width - 0.5
+  const y = Math.min(height - 1, Math.max(0, (quadrado ? ((90 - lat) % GRAUS) / GRAUS : (90 - lat) / 180) * height - 0.5))
   const xi = Math.floor(x)
   const yi = Math.floor(y)
   const fx = x - xi
   const fy = y - yi
   // A imagem dá a volta no meridiano de 180°.
   const oeste = (xi + width) % width
-  const leste = (xi + 1) % width
+  const leste = quadrado ? Math.min(width - 1, xi + 1) : (xi + 1) % width
   const cima = yi * width
   const baixo = Math.min(height - 1, yi + 1) * width
   for (let c = 0; c < 3; c++) {
@@ -86,6 +93,25 @@ export async function prepararPedido(inverter: (i: number, j: number) => Lugar |
     }
   }
   return { colunas, linhas, cantos, soltos, lugares }
+}
+
+// Os quadrados nítidos que o mapa pede, do meio da tela para fora: nenhum se a imagem do mundo já basta, e no máximo MAXIMO, que ocupam uns 17 MB.
+const MAXIMO = 12
+export function quadradosDe({ colunas, linhas, cantos }: Pedido, existe: (q: number) => boolean): number[] {
+  const [bc, bl] = [Math.ceil(colunas / LADO), Math.ceil(linhas / LADO)]
+  const longe = new Map<number, number>()
+  const meio = 2 * ((bl >> 1) * (bc + 1) + (bc >> 1))
+  // A imagem do mundo tem 11 pontos por grau.
+  const porGrau = LADO / Math.abs(cantos[meio + 1] - cantos[meio + 1 + 2 * (bc + 1)])
+  if (!(porGrau > 14)) return []
+  for (let y = 0; y <= bl; y++)
+    for (let x = 0; x <= bc; x++) {
+      const n = 2 * (y * (bc + 1) + x)
+      if (!Number.isFinite(cantos[n]) || !Number.isFinite(cantos[n + 1])) continue
+      const q = quadradoDe(cantos[n], cantos[n + 1])
+      longe.set(q, Math.min(longe.get(q) ?? Infinity, Math.hypot(x - bc / 2, y - bl / 2)))
+    }
+  return [...longe].filter(([q]) => existe(q)).sort((a, b) => a[1] - b[1]).slice(0, MAXIMO).map(([q]) => q)
 }
 
 // Pinta a imagem inteira em `para` e devolve as cores de `lugares`, quatro números cada.

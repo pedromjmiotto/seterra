@@ -2,11 +2,14 @@
 // só com os pontos de terra (a ilha menor que um ponto da imagem final guarda o terreno dela) e com as áreas urbanas em cinza.
 // O app recorta o mar pelos contornos; por baixo dele fica a cor da terra mais próxima, senão o litoral saía azul.
 // Uso: node scripts/dados/build-relevo.mjs <caminho do NE1_HR_LC_SR_W.tif>
-import { closeSync, openSync, readFileSync, readSync, writeFileSync } from 'node:fs'
+import { closeSync, mkdirSync, openSync, readFileSync, readSync, writeFileSync } from 'node:fs'
 import { Resvg } from '@resvg/resvg-js'
 import { c, ev, fim, z } from '../../ferramentas/robo.mjs'
 
 const DESTINO = 'src/assets/relevo.jpg'
+// Quadrados de 10 graus na nitidez da fonte (60 pontos por grau), só os que têm terra: o mapa de um país pequeno usa os dele. Nome: coluna-linha, a partir de 180° oeste e 90° norte.
+const PASTA = 'src/assets/relevo'
+const LADO = 600
 const [W, H] = [4096, 2048]
 
 // TIFF sem compressão, 8 bits, RGB: basta achar onde começa cada faixa de linhas.
@@ -33,24 +36,31 @@ if (compressao !== 1 || canais !== 3) throw Error(`TIFF inesperado: compressão 
 const [s, k, d] = [1.8, 1.15, -0.12 * 255]
 const [cr, cv, ca] = [0.3086 * (1 - s), 0.6094 * (1 - s), 0.082 * (1 - s)]
 const MAR = [76, 178, 248]
+// Cor (já sem a parte de mar) e peso de terra de um ponto da fonte.
+const cor = [0, 0, 0]
+function pesoDaTerra(linha, i) {
+  const [r, g, b] = [linha[i], linha[i + 1], linha[i + 2]]
+  const cinza = cr * r + cv * g + ca * b
+  for (let q = 0; q < 3; q++) cor[q] = Math.min(255, Math.max(0, (cinza + s * linha[i + q]) * k + d))
+  // Só vale o que é quase todo terra: nos misturados, a conta dava turquesa e preto.
+  const a = Math.min(1, Math.max(0, 1 - (cor[2] - cor[0] - 45) / 125))
+  const p = Math.max(0, (a - 0.92) / 0.08) ** 2
+  if (p) for (let q = 0; q < 3; q++) cor[q] = Math.min(255, Math.max(0, (cor[q] - (1 - a) * MAR[q]) / a))
+  return p
+}
+const lerLinha = (y) => ler(faixas[Math.floor(y / porFaixa)] + (y % porFaixa) * L * 3, L * 3)
 const base = new Float32Array(W * H * 4)
 for (let y = 0; y < A; y++) {
-  const linha = ler(faixas[Math.floor(y / porFaixa)] + (y % porFaixa) * L * 3, L * 3)
+  const linha = lerLinha(y)
   const j = Math.floor((y * H) / A)
   for (let x = 0; x < L; x++) {
-    const [r, g, b] = [linha[3 * x], linha[3 * x + 1], linha[3 * x + 2]]
-    const cinza = cr * r + cv * g + ca * b
-    const cor = [(cinza + s * r) * k + d, (cinza + s * g) * k + d, (cinza + s * b) * k + d].map((v) => Math.min(255, Math.max(0, v)))
-    // Quanto do ponto é terra. Só vale o que é quase todo terra: nos misturados, a conta dava turquesa e preto.
-    const a = Math.min(1, Math.max(0, 1 - (cor[2] - cor[0] - 45) / 125))
-    const p = Math.max(0, (a - 0.92) / 0.08) ** 2
+    const p = pesoDaTerra(linha, 3 * x)
     if (!p) continue
     const o = (j * W + Math.floor((x * W) / L)) * 4
-    for (let q = 0; q < 3; q++) base[o + q] += Math.min(255, Math.max(0, (cor[q] - (1 - a) * MAR[q]) / a)) * p
+    for (let q = 0; q < 3; q++) base[o + q] += cor[q] * p
     base[o + 3] += p
   }
 }
-closeSync(arquivo)
 // Um ponto inteiro de terra na imagem grande já basta para o terreno ser o do lugar.
 for (let i = 0; i < base.length; i += 4) if (base[i + 3] > 1) { const m = base[i + 3]; for (let q = 0; q < 4; q++) base[i + q] /= m }
 
@@ -92,25 +102,64 @@ for (let t = niveis.length - 2; t >= 0; t--) {
 const urbano = JSON.parse(readFileSync('data/fontes/ne_50m_urban_areas.geojson', 'utf8'))
 const cidades = urbano.features.flatMap((f) => (f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates))
   .map((p) => p.map((anel) => 'M' + anel.map(([x, y]) => `${(((x + 180) / 360) * W).toFixed(2)},${(((90 - y) / 180) * H).toFixed(2)}`).join('L') + 'Z').join('')).join('')
-const cinza = new Resvg(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><path d="${cidades}" fill="#fff" fill-opacity="${210 / 255}" fill-rule="evenodd"/></svg>`).render().pixels
-const rgb = Buffer.alloc(W * H * 3)
-for (let i = 0; i < W * H; i++) {
-  const a = cinza[4 * i + 3] / 255
-  for (let q = 0; q < 3; q++) rgb[3 * i + q] = Math.round((base[4 * i + q] / (base[4 * i + 3] || 1)) * (1 - a) + [112, 112, 120][q] * a)
+const pintarCidades = (rgb, w, h, vista, forca) => {
+  const px = new Resvg(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="${vista}"><path d="${cidades}" fill="#fff" fill-opacity="${forca}" fill-rule="evenodd"/></svg>`).render().pixels
+  for (let i = 0; i < w * h; i++) {
+    const a = px[4 * i + 3] / 255
+    if (a) for (let q = 0; q < 3; q++) rgb[3 * i + q] = Math.round(rgb[3 * i + q] * (1 - a) + [112, 112, 120][q] * a)
+  }
 }
 
-// O navegador do robô grava o JPEG.
-const texto = rgb.toString('base64')
+// O navegador do robô grava as imagens.
 await c('Page.navigate', { url: 'about:blank' })
 await z(300)
-await ev(`window.partes=[]`)
-for (let i = 0; i < texto.length; i += 1e6) await ev(`partes.push('${texto.slice(i, i + 1e6)}')`)
-const saida = await ev(`
-const b = Uint8Array.from(atob(partes.join('')), (l) => l.charCodeAt(0)), id = new ImageData(${W}, ${H})
-for (let i = 0; i < ${W * H}; i++) { id.data.set(b.subarray(3 * i, 3 * i + 3), 4 * i); id.data[4 * i + 3] = 255 }
-const tela = document.createElement('canvas'); tela.width = ${W}; tela.height = ${H}
+async function gravar(rgb, w, h, tipo, qualidade, destino) {
+  const texto = rgb.toString('base64')
+  await ev(`window.partes=[]`)
+  for (let i = 0; i < texto.length; i += 1e6) await ev(`partes.push('${texto.slice(i, i + 1e6)}')`)
+  const saida = await ev(`
+const b = Uint8Array.from(atob(partes.join('')), (l) => l.charCodeAt(0)), id = new ImageData(${w}, ${h})
+for (let i = 0; i < ${w * h}; i++) { id.data.set(b.subarray(3 * i, 3 * i + 3), 4 * i); id.data[4 * i + 3] = 255 }
+const tela = document.createElement('canvas'); tela.width = ${w}; tela.height = ${h}
 tela.getContext('2d').putImageData(id, 0, 0)
-return tela.toDataURL('image/jpeg', 0.8).split(',')[1]`)
-writeFileSync(DESTINO, Buffer.from(saida, 'base64'))
-console.log(DESTINO, Math.round((saida.length * 0.75) / 1024), 'KB')
+return tela.toDataURL('${tipo}', ${qualidade}).split(',')[1]`)
+  const dados = Buffer.from(saida, 'base64')
+  writeFileSync(destino, dados)
+  return dados.length
+}
+
+const corDaBase = (x, y, q) => {
+  const [xi, yi] = [Math.floor(x), Math.max(0, Math.min(H - 2, Math.floor(y)))]
+  const [fx, fy] = [x - xi, Math.min(1, Math.max(0, y - yi))]
+  const v = (i, j) => base[(j * W + ((i + W) % W)) * 4 + q]
+  return (v(xi, yi) * (1 - fx) + v(xi + 1, yi) * fx) * (1 - fy) + (v(xi, yi + 1) * (1 - fx) + v(xi + 1, yi + 1) * fx) * fy
+}
+mkdirSync(PASTA, { recursive: true })
+let [quantos, bytes] = [0, 0]
+// Sem a Antártida: nenhum mapa de perto chega lá.
+for (let lin = 0; lin < 15; lin++) {
+  const linhas = Array.from({ length: LADO }, (_, j) => lerLinha(lin * LADO + j))
+  for (let col = 0; col < L / LADO; col++) {
+    const rgb = Buffer.alloc(LADO * LADO * 3)
+    let terra = 0
+    for (let j = 0; j < LADO; j++) for (let i = 0; i < LADO; i++) {
+      const x = col * LADO + i
+      const p = pesoDaTerra(linhas[j], 3 * x)
+      if (p > 0.5) terra++
+      for (let q = 0; q < 3; q++) rgb[3 * (j * LADO + i) + q] = Math.round(cor[q] * p + (p < 1 ? corDaBase(((x + 0.5) * W) / L - 0.5, ((lin * LADO + j + 0.5) * H) / A - 0.5, q) * (1 - p) : 0))
+    }
+    if (terra < 4) continue
+    // Mais leves de perto: no cinza cheio, Singapura inteira era uma mancha.
+    pintarCidades(rgb, LADO, LADO, `${(col * LADO * W) / L} ${(lin * LADO * H) / A} ${(LADO * W) / L} ${(LADO * H) / A}`, 0.4)
+    bytes += await gravar(rgb, LADO, LADO, 'image/webp', 0.6, `${PASTA}/${col}-${lin}.webp`)
+    quantos++
+  }
+}
+closeSync(arquivo)
+console.log(PASTA, quantos, 'quadrados', Math.round(bytes / 1024), 'KB')
+
+const rgb = Buffer.alloc(W * H * 3)
+for (let i = 0; i < W * H; i++) for (let q = 0; q < 3; q++) rgb[3 * i + q] = Math.round(base[4 * i + q] / (base[4 * i + 3] || 1))
+pintarCidades(rgb, W, H, `0 0 ${W} ${H}`, 210 / 255)
+console.log(DESTINO, Math.round((await gravar(rgb, W, H, 'image/jpeg', 0.8, DESTINO)) / 1024), 'KB')
 await fim()

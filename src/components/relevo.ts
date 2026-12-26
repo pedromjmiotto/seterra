@@ -2,7 +2,7 @@
 import type { GeoProjection } from 'd3-geo'
 import urlRelevo from '../assets/relevo.jpg?url'
 import RelevoWorker from './relevo.worker?worker&inline'
-import { lugarEm, prepararPedido, type Lugar, type Quadro } from './relevoContas'
+import { GRAUS, lugarEm, prepararPedido, quadradosDe, type Lugar, type Quadro } from './relevoContas'
 
 export interface Relevo {
   href: string
@@ -13,20 +13,29 @@ export interface Relevo {
   height: number
 }
 
+// Terreno nítido, em quadrados de 10 graus: na imagem do mundo, a Jamaica inteira tinha 25 pontos de largura, e o relevo dela era um borrão.
+const PERTO = new Map(Object.entries(import.meta.glob<string>('../assets/relevo/*.webp', { eager: true, query: '?url&no-inline', import: 'default' })).map(([nome, url]) => {
+  const [coluna, linha] = nome.match(/\d+/g)!.map(Number)
+  return [linha * (360 / GRAUS) + coluna, url]
+}))
+
 type Resposta = { n: number; blob?: Blob; cores: Uint8ClampedArray }
 let trabalhador: Promise<Worker> | undefined
 const esperando = new Map<number, (r: Resposta | undefined) => void>()
 let pedidos = 0
 
-// As contas da imagem ficam fora da linha principal: nela, pintar e gravar o relevo parava o mapa por 80 ms num celular lento.
-async function iniciar(): Promise<Worker> {
-  // O arquivo vai fechado, e o trabalhador o abre: aqui, abrir parava a tela por 90 ms. No exe não dá para ler o arquivo assim, e ele vai aberto.
-  const foto = await fetch(urlRelevo).then((r) => (r.ok ? r.blob() : Promise.reject(new Error('relevo')))).catch(async () => {
+// O arquivo vai fechado, e o trabalhador o abre: aqui, abrir parava a tela por 90 ms. No exe não dá para ler o arquivo assim, e ele vai aberto.
+const lerFoto = (url: string): Promise<Blob | ImageBitmap> =>
+  fetch(url).then((r) => (r.ok ? r.blob() : Promise.reject(new Error('relevo')))).catch(async () => {
     const img = new Image()
-    img.src = urlRelevo
+    img.src = url
     await img.decode()
     return createImageBitmap(img)
   })
+
+// As contas da imagem ficam fora da linha principal: nela, pintar e gravar o relevo parava o mapa por 80 ms num celular lento.
+async function iniciar(): Promise<Worker> {
+  const foto = await lerFoto(urlRelevo)
   const w = new RelevoWorker()
   w.onmessage = (e: MessageEvent<Resposta>) => {
     esperando.get(e.data.n)?.(e.data)
@@ -58,10 +67,15 @@ export async function gerarRelevo(projecao: GeoProjection, [[x0, y0], [x1, y1]]:
   // shortcut: resolução fixa, fica borrado no zoom alto; para nitidez, redesenhar o trecho visível.
   const s = Math.min(nitidez, 1800 / Math.max(width, height))
   const pedido = await prepararPedido((i, j) => lugarEm(projecao, quadros, [x0 + (i + 0.5) / s, y0 + (j + 0.5) / s]), Math.ceil(width * s), Math.ceil(height * s), lugares)
+  // O trabalhador busca os quadrados: buscar aqui engrossava uma parada de 40 para 58 ms. No exe só esta página lê os arquivos.
+  const perto = await Promise.all(quadradosDe(pedido, (q) => PERTO.has(q)).map(async (q) => {
+    const url = new URL(PERTO.get(q)!, document.baseURI).href
+    return [q, url.startsWith('file:') ? await lerFoto(url).catch(() => url) : url] as const
+  }))
   const r = await new Promise<Resposta | undefined>((ok) => {
     const n = ++pedidos
     esperando.set(n, ok)
-    w.postMessage({ ...pedido, n }, [pedido.cantos.buffer])
+    w.postMessage({ ...pedido, n, perto }, [pedido.cantos.buffer])
   })
   if (!r?.blob) throw new Error('relevo')
   // Quem usa libera o endereço.

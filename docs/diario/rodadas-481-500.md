@@ -22,3 +22,12 @@
 - **Arquivos:** só `docs/`.
 - **Verificação:** no ramo separado, 87 testes ligados à mudança passaram; sem internet, o aviso aparece e o texto continua no campo. No `melhorias-noite`, o código é idêntico ao da rodada 481, já conferido; a conferência inteira não foi repetida.
 - **Commit:** "Registra a parada da caixa de sugestões".
+
+### Rodada 483 — Montanhas nítidas nos países pequenos e médios
+
+- **O que mudou:** no modo realista, o mapa de um país pequeno ou médio (Jamaica, Fiji, Grécia, Dinamarca, Japão) mostra o relevo na nitidez da fonte, umas cinco vezes maior; antes era um borrão. As cidades ficam num cinza leve de perto, para não virarem mancha. O relevo passou a ir para a placa de vídeo em faixas.
+- **Como:** 360 quadrados de 10 graus em `src/assets/relevo/` (6 MB); cada mapa lê no máximo 12, os mais perto do meio da tela, e só se a imagem do mundo não bastar.
+- **Arquivos:** `relevoContas.ts` (`quadradosDe`, `corDaFonte`), `relevo.ts`, `relevo.worker.ts`, `mapaGl.ts` (`porRelevo`), `vite.config.ts`, `scripts/dados/build-relevo.mjs`, `DATA_SOURCES.md`.
+- **Verificação:** todas as etapas do `npm run check`; teste novo; fotos de 12 países. Celular simulado 4x mais lento, Grécia e França: pior parada ao abrir de 44 para 32 ms (média de quatro); em troca, o relevo entra de 0,15 a 0,2 s depois (0,3 para 0,5 s). O pacote offline cresce de uns 52 para 58 MB. A versão de computador (sem empacotar) abriu a Jamaica com o relevo nítido. Não testado num celular de verdade.
+- **Tentado e desfeito:** trocar os contornos invisíveis do mundo por caixas depois que a placa assume; abertura, gestos, resposta e memória ficaram iguais.
+- **Commit:** "Relevo nítido nos países pequenos e médios".
