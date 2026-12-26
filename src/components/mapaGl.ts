@@ -63,6 +63,8 @@ precision highp float; in vec2 v_uv; uniform sampler2D u_relevo; uniform float u
 void main() { cor = vec4(texture(u_relevo, v_uv).rgb * u_forca, u_forca); }`
 const VS_TRACO = `${VERTICE_COMUM}
 layout(location=0) in vec4 a; layout(location=1) in vec4 b; uniform float u_px;
+// O relevo tem outro nome aqui: o mesmo, com precisão diferente da do outro programa, não compila.
+uniform vec4 u_caixa; uniform sampler2D u_terreno; uniform float u_forca;
 flat out vec4 v_cor; flat out vec2 v_traco; out float v_l;
 void main() {
   int n = int(a.w);
@@ -73,7 +75,9 @@ void main() {
   float q = m.x < 40.0 ? fract(a.w) : 0.0;
   if (q > 0.0) {
     vec4 terra = texelFetch(u_cores, ivec2(n, 0), 0);
-    if (terra.a == 0.0) terra = vec4(c.rgb, c.a * 0.4);
+    // No realista, a cor do terreno do lugar por baixo da do país: só a do país saía num verde escuro liso.
+    if (u_forca > 0.0) terra = vec4(mix(textureLod(u_terreno, (a.xy - u_caixa.xy) / u_caixa.zw, 0.0).rgb, terra.rgb, terra.a), 1.0);
+    else if (terra.a == 0.0) terra = vec4(c.rgb, c.a * 0.4);
     c = mix(terra, c, smoothstep(3.0, 5.0, q / (0.99 - q) * u_k * u_lupa.z / u_px));
   }
   float larga = m.x / 20.0 * u_px;
@@ -94,7 +98,7 @@ precision highp float; flat in vec4 v_cor; flat in vec2 v_traco; in float v_l; o
 void main() { if (v_traco.y > 0.0 && mod(v_l, v_traco.x + v_traco.y) > v_traco.x) discard; cor = v_cor; }`
 
 // O traço das ilhas minúsculas com o terreno de cada trecho: Andros e Samoa saíam numa cor só.
-const VS_TRACO_TERRA = VS_TRACO.replace('out float v_l;', 'out float v_l; uniform vec4 u_caixa; out vec2 v_uv;').replace(/gl_Position = paraClip\(p\);\n}$/, 'v_uv = (mix(a.xy, b.xy, fim) - u_caixa.xy) / u_caixa.zw;\n  gl_Position = paraClip(p);\n}')
+const VS_TRACO_TERRA = VS_TRACO.replace('out float v_l;', 'out float v_l; out vec2 v_uv;').replace(/gl_Position = paraClip\(p\);\n}$/, 'v_uv = (mix(a.xy, b.xy, fim) - u_caixa.xy) / u_caixa.zw;\n  gl_Position = paraClip(p);\n}')
 
 const tinta = typeof document === 'undefined' ? null : document.createElement('canvas').getContext('2d', { willReadFrequently: true })
 const lidas = new Map<string, [number, number, number, number]>()
@@ -140,7 +144,7 @@ export function criarMapaGl(canvas: HTMLCanvasElement, camadas: Peca[][], copias
   const lugares = (p: WebGLProgram) => {
     if (!gl.getProgramParameter(p, gl.LINK_STATUS)) return undefined
     const u = (nome: string) => gl.getUniformLocation(p, nome)
-    return { p, meio: u('u_meio'), tela: u('u_tela'), k: u('u_k'), lupa: u('u_lupa'), copia: u('u_copia'), cores: u('u_cores'), px: u('u_px'), caixa: u('u_caixa'), relevo: u('u_relevo'), forca: u('u_forca') }
+    return { p, meio: u('u_meio'), tela: u('u_tela'), k: u('u_k'), lupa: u('u_lupa'), copia: u('u_copia'), cores: u('u_cores'), px: u('u_px'), caixa: u('u_caixa'), relevo: u('u_relevo'), terreno: u('u_terreno'), forca: u('u_forca') }
   }
   // Compilados enquanto o trabalhador faz os contornos: perguntar o resultado logo depois de pedir parava a página à espera da placa.
   const programas = [programa(VS_AREA, FS_COR), programa(VS_TRACO, FS_TRACO), programa(VS_RELEVO, FS_RELEVO)]
@@ -380,11 +384,12 @@ export function criarMapaGl(canvas: HTMLCanvasElement, camadas: Peca[][], copias
     }
     if (relevo) {
       const { x, y, width, height } = relevo.caixa
-      for (const p of [comRelevo && terra, tracoTerra]) {
+      for (const p of [comRelevo && terra, traco, tracoTerra]) {
         if (!p) continue
         gl.useProgram(p.p)
         gl.uniform4f(p.caixa, x, y, width, height)
         gl.uniform1i(p.relevo, 1)
+        gl.uniform1i(p.terreno, 1)
         gl.uniform1f(p.forca, relevo.forca)
       }
     }
