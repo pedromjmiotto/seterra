@@ -57,3 +57,12 @@
 - **Verificação:** todas as etapas do `npm run check` (522 testes); fotos em 360, 411, 768 e 1280 px, comum e realista; toque em cada distrito marca o certo; 60 FPS com o celular 8x mais lento; os outros dez países com quadros fotografados, idênticos. Não testado num celular de verdade.
 - **Também medido:** responder em Rios, Vizinhos, Nomear no mapa e Lagos (6x mais lento) não trava; só a primeira resposta tem um quadro de 27 a 48 ms.
 - **Commit:** "Seicheles com a ilha principal grande".
+
+### Rodada 467 — Japão e Noruega abrem maiores
+
+- **O que mudou:** no mapa do Japão, Okinawa (longe, ao sul) foi para um quadro à parte e as ilhas Ogasawara, de Tóquio, não contam mais no tamanho: as províncias abrem cerca de 1,4 vez maiores. Na Noruega, Svalbard foi para um quadro e Jan Mayen não conta mais: o país abre cerca de 1,2 vez maior no celular em pé. Os dois quadros ficam na metade da escala; as ilhas que saíram da abertura continuam no mapa, é só arrastar.
+- **Mini-mapa:** a Noruega ganhou o círculo laranja. Era o destaque de menor área entre os países sem círculo e quase não se via.
+- **Como foram achados:** medido, em todos os países, o tamanho das regiões na tela e quanto o mapa cresceria sem as três regiões mais distantes. Olhados e deixados como estão: Chile e Austrália (o país já enche a tela), Cabo Verde e Bahamas (as ilhas são espalhadas por igual).
+- **Arquivos:** `src/components/mapaGeometria.ts`, `MiniMapa.tsx`, testes, docs.
+- **Verificação:** todas as etapas do `npm run check` (522 testes); fotos em 411 e 1280 px, comum e realista; toque em cada província: Japão, 47 de 47; Noruega, todas (Akershus e Oslo são vizinhas de 8 px, e o toque ao lado de Oslo vale quando ela é a pergunta, como antes). Não testado num celular de verdade.
+- **Commit:** "Japão e Noruega abrem maiores".

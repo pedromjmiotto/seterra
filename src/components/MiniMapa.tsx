@@ -46,9 +46,10 @@ function regioesEmbaixo({ left, top, width, height }: DOMRect): number {
 
 // País pequeno demais para se ver no mini-mapa (Portugal tem 2 px): o centro do anel que mostra onde ele fica.
 export function anelDoPais(pais: Item): [number, number] | undefined {
-  const [[x0, y0], [x1, y1]] = caminho.bounds(maiorParte(pais))
-  // Fino como o Chile também some, mesmo comprido. Perto da borda (Fiji, Noruega), o anel fica inteiro dentro do quadro.
-  return Math.max(x1 - x0, y1 - y0) < 7 || x1 - x0 < 4 ? [Math.min(LARGO - 7.5, Math.max(7.5, (x0 + x1) / 2)), Math.max(7.5, (y0 + y1) / 2)] : undefined
+  const maior = maiorParte(pais)
+  const [[x0, y0], [x1, y1]] = caminho.bounds(maior)
+  // Fino como o Chile ou a Noruega (na diagonal, a caixa é larga, mas a área é pouca) também some, mesmo comprido. Perto da borda (Fiji, Noruega), o anel fica inteiro dentro do quadro.
+  return Math.max(x1 - x0, y1 - y0) < 7 || x1 - x0 < 4 || caminho.area(maior) < 12 ? [Math.min(LARGO - 7.5, Math.max(7.5, (x0 + x1) / 2)), Math.max(7.5, (y0 + y1) / 2)] : undefined
 }
 
 // Só aparece já no canto certo.
