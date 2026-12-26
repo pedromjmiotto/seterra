@@ -173,3 +173,11 @@ Pedido do usuário: país e ilha em verde liso no realista e fronteiras de gross
 - **Arquivos:** `scripts/dados/build-vizinhos-perto.mjs`, `src/data/vizinhosPerto/` (35 novos), `src/dominio/DominioAmerica.tsx` (comentários), docs.
 - **Verificação:** todas as etapas do `npm run check`; `fendas.mjs` em 19 países, nenhuma fresta de mar antes nem depois; abertura (Espanha, Malásia, Chade, 4x mais lento) e gestos (Malásia) no mesmo ritmo; fotos de 11 países, quatro deles no realista. Não testado num celular de verdade.
 - **Commit:** "Costa fiel nos vizinhos dos países médios".
+
+### Rodada 479 — Costa fiel nos vizinhos dos países grandes
+
+- **O que mudou:** a costa detalhada dos vizinhos passou a valer em mais 56 países, os de até 60 graus (Brasil, México, Suécia, Tailândia, Japão, Turquia...) e os que encostam em território disputado. Antes, a Finlândia vista da Suécia e as ilhas de Mianmar vistas da Tailândia eram linhas retas. Os países de território disputado (`FORA`, no gerador) seguem com o desenho de sempre. Ficam sem o detalhe: Estados Unidos, Canadá, Rússia, China e Índia, os outros de `FORA` e os que cruzam a linha de data.
+- **Tamanho:** no build, `vizinhosPerto/` vira TopoJSON em texto, com cada fronteira guardada uma vez. A pasta do app foi de 49,8 para 52,8 MB.
+- **Arquivos:** `scripts/dados/build-vizinhos-perto.mjs`, `src/data/vizinhosPerto/` (56 novos), `src/dominio/DominioAmerica.tsx`, `vite.config.ts`, docs.
+- **Verificação:** todas as etapas do `npm run check`; `fendas.mjs` em 49 países novos, nenhuma fresta de mar; abertura (Brasil, Cazaquistão, Alemanha, Noruega, 4x mais lento) e gestos (Brasil) no mesmo ritmo; fotos de 8 países, quatro no realista. Não testado num celular de verdade.
+- **Commit:** "Costa fiel nos vizinhos dos países grandes".

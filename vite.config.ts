@@ -26,6 +26,18 @@ const estadosCompactos: Plugin = {
   },
 }
 
+// Vizinhos detalhados (src/data/vizinhosPerto): mesma ideia, com o arquivo inteiro em texto.
+const vizinhosCompactos: Plugin = {
+  name: 'seterra-vizinhos-compactos',
+  apply: 'build',
+  enforce: 'pre',
+  transform(codigo, id) {
+    if (!/vizinhosPerto[\\/]\w+\.json$/.test(id)) return
+    const features = Object.entries(JSON.parse(codigo) as Record<string, Feature['geometry']>).map(([pais, geometry]) => ({ type: 'Feature', id: pais, properties: {}, geometry }))
+    return { code: JSON.stringify(JSON.stringify(topology({ v: { type: 'FeatureCollection', features } }, 1e6))), map: null }
+  },
+}
+
 // Dados grandes chegam ao app em texto e só viram objeto quando alguém usa (src/data/emTexto.ts): a limpeza de memória do navegador
 // percorre objeto por objeto, e isso perdia quadros. Cada linha: quais arquivos e o que neles vira texto.
 const EM_TEXTO: [RegExp, (dado: object) => unknown][] = [
@@ -85,6 +97,7 @@ export default defineConfig(({ mode }) => {
     plugins: [
       react(),
       estadosCompactos,
+      vizinhosCompactos,
       emTexto,
       soLetrasUsadas(),
       // PWA instalável e offline: tudo do build (dados, bandeiras, telas) fica no cache do navegador.

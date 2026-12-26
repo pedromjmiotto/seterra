@@ -62,8 +62,8 @@ let anoCidadesEua = 0
 // No build, o contorno vem em 'topo' (ver vite.config.ts); no desenvolvimento, em 'geo'.
 const ARQUIVOS = import.meta.glob<{ estados: EstadoAm[]; topo?: string }>('../data/estadosAmerica/*.json', { import: 'default' })
 
-// Vizinhos com a costa detalhada, só nos países pequenos e médios (scripts/dados/build-vizinhos-perto.mjs).
-const PERTO = import.meta.glob<Record<string, Item['geometry']>>('../data/vizinhosPerto/*.json', { import: 'default' })
+// Vizinhos com a costa detalhada, menos nos maiores (scripts/dados/build-vizinhos-perto.mjs).
+const PERTO = import.meta.glob<Record<string, Item['geometry']> | string>('../data/vizinhosPerto/*.json', { import: 'default' })
 const VIZINHOS_PERTO = new Map<string, Record<string, Item['geometry']>>()
 
 interface Carregado {
@@ -101,8 +101,16 @@ async function lerArquivo(alpha2: string): Promise<EstadoAm[]> {
   return estados.map((e, i) => ({ ...e, geo: { type: 'Feature', geometry: formas[i].geometry as Item['geometry'] }, leve: (leves[i] ?? undefined) as Item['geometry'] | undefined }))
 }
 
+// No build, os vizinhos também vêm em TopoJSON, em texto.
+async function lerPerto(alpha2: string): Promise<Record<string, Item['geometry']> | undefined> {
+  const perto = await PERTO[`../data/vizinhosPerto/${alpha2}.json`]?.()
+  if (typeof perto !== 'string') return perto
+  const topo = JSON.parse(perto) as Topology
+  return Object.fromEntries(feature(topo, topo.objects.v as GeometryCollection).features.map((f) => [f.id, f.geometry]))
+}
+
 async function carregarPais(alpha2: string): Promise<void> {
-  const [estados, perto] = await Promise.all([alpha2 === 'US' ? estadosEua() : lerArquivo(alpha2), PERTO[`../data/vizinhosPerto/${alpha2}.json`]?.()])
+  const [estados, perto] = await Promise.all([alpha2 === 'US' ? estadosEua() : lerArquivo(alpha2), lerPerto(alpha2)])
   if (perto) VIZINHOS_PERTO.set(alpha2, perto)
   const lista = estados.map((estado) => ({ estado, item: { type: 'Feature', id: estado.id, properties: { name: estado.nome }, geometry: estado.geo.geometry, leve: estado.leve } as Item }))
   POR_PAIS.set(alpha2, lista)
@@ -189,7 +197,7 @@ const buracos = (pais: string): Item[] => {
 
 // Guardada: os mesmos vizinhos em toda tela, senão o mapa seria calculado de novo.
 const EM_VOLTA = new WeakMap<Item[], Map<string, Item[]>>()
-// O país e o que aparece em volta dele, com a costa detalhada nos pequenos e médios.
+// O país e o que aparece em volta dele, com a costa detalhada.
 function emVolta(paises: Item[], pais: string): Item[] {
   const guardados = EM_VOLTA.get(paises) ?? new Map<string, Item[]>()
   EM_VOLTA.set(paises, guardados)
