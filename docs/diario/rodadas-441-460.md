@@ -198,3 +198,13 @@
 - **Arquivos:** `scripts/dados/build-vizinhos-perto.mjs`, `src/data/vizinhosPerto/`, `src/data/vizinhosPerto.test.ts`, `src/dominio/DominioAmerica.tsx`, `ferramentas/album.mjs`, `DATA_SOURCES.md`, docs.
 - **Verificação:** todas as etapas do `npm run check` (515 testes); fotos de 19 dos 34 países. Não testado num celular de verdade.
 - **Commit:** "Vizinhos dos países pequenos com a costa de verdade".
+
+### Rodada 457 — Costa de verdade em volta de mais 25 países
+
+- **O que mudou:** os vizinhos detalhados da rodada 456 passaram de 34 para 59 países, até 6 graus de tamanho (antes, 4). Entraram Gâmbia, Guiné-Bissau, Guiné Equatorial, Eslovênia, Bósnia, Suíça, Albânia, Irlanda, Camboja, Emirados, Kuwait, Uruguai e outros. As fozes dos rios e as ilhas em volta aparecem com a forma certa.
+- **Por que tinham ficado de fora:** bastava um país com território disputado aparecer longe, ao arrastar. Agora só fica de fora quem está perto de um deles (meio país de distância). Os disputados seguem com o desenho de sempre, e uma terra sem linha (`chao`) fica por baixo para a divisa não abrir fresta.
+- **Peso:** 2,1 MB de dados; a pasta do app foi de 42,5 para 43,9 MB. Cada arquivo só carrega com o país dele.
+- **Medição (realista, 8x mais lento):** Suíça, Camboja e Bósnia, 0 quadro perdido em duas medições cada, igual à 449.
+- **Arquivos:** `scripts/dados/build-vizinhos-perto.mjs`, `src/data/vizinhosPerto/`, `src/dominio/DominioAmerica.tsx`, `ferramentas/album.mjs` (`SO=AD,LU` fotografa só esses), docs.
+- **Verificação:** todas as etapas do `npm run check` (515 testes); fotos no realista de 58 dos 59 (Mônaco não está na lista de Estados) e de seis mapas arrastados para o lado. Não testado num celular de verdade.
+- **Commit:** "Costa de verdade em volta de mais 25 países".

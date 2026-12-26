@@ -193,7 +193,10 @@ function comVizinhosPerto(paises: Item[], pais: string): Item[] {
   if (!perto) return paises
   const guardados = COM_PERTO.get(paises) ?? new Map<string, Item[]>()
   COM_PERTO.set(paises, guardados)
-  if (!guardados.has(pais)) guardados.set(pais, paises.map((f) => (perto[f.id] ? { ...f, geometry: perto[f.id], leve: undefined } : f)))
+  if (!guardados.has(pais)) {
+    const chao: Item[] = perto.chao ? [{ type: 'Feature', id: `${pais}-chao`, properties: { name: '' }, geometry: perto.chao, vao: true }] : []
+    guardados.set(pais, [...chao, ...paises.map((f) => (perto[f.id] ? { ...f, geometry: perto[f.id], leve: undefined } : f))])
+  }
   return guardados.get(pais)!
 }
 

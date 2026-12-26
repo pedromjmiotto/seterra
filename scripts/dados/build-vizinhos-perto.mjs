@@ -1,16 +1,17 @@
 // Vizinhos dos países pequenos com a costa detalhada: no 50m, a Malásia em volta de Singapura era uma linha reta.
 // Fonte: world-atlas/countries-10m.json (Natural Earth 10m). Gera src/data/vizinhosPerto/XX.json: { país: geometria }, com o próprio país junto.
+// `chao`: terra sem linha, por baixo dos países de FORA que só aparecem ao arrastar; a divisa deles, do 50m, não casa com a do 10m e deixaria frestas de mar.
 // O detalhe cai com a distância do país do quiz. Os arcos são os da fonte, divididos entre os vizinhos: a fronteira continua igual dos dois lados.
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { geoArea } from 'd3-geo'
 import countries from 'i18n-iso-countries'
 import { feature, merge } from 'topojson-client'
 
-// O desenho destes segue uma escolha sobre território disputado (docs/dados): perto deles vale o mapa de sempre.
+// O desenho destes segue uma escolha sobre território disputado (docs/dados): eles continuam os do mapa de sempre, e quem está perto deles também.
 const FORA = ['CY', 'PS', 'IL', 'SY', 'EH', 'MA', 'UA', 'RU', 'IN', 'PK', 'CN']
 const NOMES = { Kosovo: 'XK', Somaliland: 'SO' }
 // Até este tamanho, em graus, a costa do 50m aparece reta na tela.
-const MAIOR = 4
+const MAIOR = 6
 const topo = JSON.parse(readFileSync('node_modules/world-atlas/countries-10m.json', 'utf8'))
 const [sx, sy] = topo.transform.scale
 const [tx, ty] = topo.transform.translate
@@ -24,6 +25,7 @@ const partes = (g) => (g.type === 'Polygon' ? [g.coordinates] : g.coordinates)
 const caixa = (pontos) => pontos.reduce((c, [x, y]) => [Math.min(c[0], x), Math.min(c[1], y), Math.max(c[2], x), Math.max(c[3], y)], [Infinity, Infinity, -Infinity, -Infinity])
 // Mais de meio mundo de largura: passa da linha de data (Fiji) e pareceria perto de todos.
 const cruza = (a, b) => a[2] - a[0] < 180 && a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1]
+const pontosDeFora = FORA.flatMap((id) => porId.get(id) ?? []).flatMap((g) => g.arcs.flat(Infinity)).flatMap((a) => arcos[a < 0 ? ~a : a])
 const inteiros = new Map([...porId].map(([id, gs]) => [id, partes(gs.length > 1 ? merge(topo, gs) : feature(topo, gs[0]).geometry).map((p) => caixa(p[0]))]))
 
 mkdirSync('src/data/vizinhosPerto', { recursive: true })
@@ -36,7 +38,8 @@ for (const pais of readdirSync('src/data/estadosAmerica').map((f) => f.slice(0, 
   // O que o jogador alcança arrastando fica dentro de três vezes o país, para cada lado.
   const alcance = [c[0] - 3 * lado, c[1] - 3 * lado, c[2] + 3 * lado, c[3] + 3 * lado]
   const perto = [...inteiros].filter(([, l]) => l.some((p) => cruza(p, alcance))).map(([id]) => id)
-  if (perto.length < 2 || perto.some((id) => FORA.includes(id))) continue
+  const aoLado = [c[0] - lado / 2, c[1] - lado / 2, c[2] + lado / 2, c[3] + lado / 2]
+  if (perto.length < 2 || pontosDeFora.some(([x, y]) => x > aoLado[0] && x < aoLado[2] && y > aoLado[1] && y < aoLado[3])) continue
   const tolerancia = ([x, y]) => (lado / 600) * Math.max(1, (4 * Math.hypot(Math.max(c[0] - x, 0, x - c[2]), Math.max(c[1] - y, 0, y - c[3]))) / lado)
   const casas = Math.max(3, Math.ceil(-Math.log10(lado / 1000)))
   const leve = (pontos) => {
@@ -59,14 +62,17 @@ for (const pais of readdirSync('src/data/estadosAmerica').map((f) => f.slice(0, 
   }
   const topoPerto = { ...topo, transform: undefined, arcs: arcos.map(leve) }
   const saida = {}
+  const chao = []
   for (const id of perto) {
     const gs = porId.get(id)
     const coordinates = partes(gs.length > 1 ? merge(topoPerto, gs) : feature(topoPerto, gs[0]).geometry)
       .filter((p) => p[0].length > 3 && cruza(caixa(p[0]), alcance))
       .map((p) => p.filter((r) => r.length > 3))
       .map((p) => (geoArea({ type: 'Polygon', coordinates: p }) > 2 * Math.PI ? p.map((r) => [...r].reverse()) : p))
-    if (coordinates.length) saida[id] = { type: 'MultiPolygon', coordinates }
+    if (FORA.includes(id)) chao.push(...coordinates)
+    else if (coordinates.length) saida[id] = { type: 'MultiPolygon', coordinates }
   }
+  if (chao.length) saida.chao = { type: 'MultiPolygon', coordinates: chao }
   const texto = JSON.stringify(saida)
   total += texto.length
   writeFileSync(`src/data/vizinhosPerto/${pais}.json`, texto + '\n')

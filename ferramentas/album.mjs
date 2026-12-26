@@ -2,6 +2,8 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { c, ev, fim, URL_SITE, z } from './robo.mjs'
 const [cont, l = '411', a = '731', parte = '1/1'] = process.argv.slice(2)
+// SO=AD,LU fotografa só estes países.
+const SO = process.env.SO?.split(',').map((s) => new Intl.DisplayNames('pt-BR', { type: 'region' }).of(s))
 const [p, total] = parte.split('/').map(Number)
 const pasta = `capturas/robo/${process.env.PASTA ?? 'album'}/${cont}`
 mkdirSync(pasta, { recursive: true })
@@ -11,7 +13,7 @@ const REGIOES = [['Mundo'], ...Object.entries({ Américas: ['Américas · ', 'Am
 await c('Page.navigate', { url: URL_SITE }); await z(700)
 const nomes = cont === 'regioes' ? REGIOES.map((r) => r.at(-1).replace(' · ', '')) : await abrir()
 for (const [i, nome] of nomes.entries()) {
-  if (i % total !== p - 1) continue
+  if (i % total !== p - 1 || (SO && !SO.some((n) => nome.startsWith(n)))) continue
   await c('Page.navigate', { url: URL_SITE }); await z(400)
   if (cont === 'regioes') await ev(`for(const p of ${JSON.stringify(['Começar', ...REGIOES[i], 'Clicar', 'Jogar'])}){for(let i=0;i<80&&!b(p);i++)await z(40);b(p).click();await z(250)};await z(1500)`)
   else await abrir()
