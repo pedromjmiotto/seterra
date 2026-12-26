@@ -1,5 +1,9 @@
 # Para o usuário decidir
 
+1. **Caixa de sugestões: para onde mandar?** O ntfy.sh recusa envio de página da web (`planos/CAIXA_DE_SUGESTOES.md`). Opções:
+   a) um pequeno serviço próprio na Cloudflare: quem sugere não precisa de conta e o texto segue trancado, mas o usuário teria de criar a conta uma vez;
+   b) abrir uma página do GitHub já preenchida: o usuário não faz nada, mas quem sugere precisa de conta no GitHub e o texto fica público;
+   c) deixar para depois.
 2. No Digitar, aproximar o mapa só enquanto o teclado estiver aberto? Hoje abre até o polo, e Oriente Médio e Caribe ficam pequenos.
 3. O "Mapa realista" estava ligado quando o jogo travou no celular?
 4. Traduzir por conta própria regiões que a fonte só traz em inglês ("Mid-West", "Eastern Visayas")?

@@ -17,4 +17,4 @@
 **Parado**
 - 32 idiomas e escrita da direita para a esquerda.
 - Capitais de Madagascar, mais perguntas em Estreitos, bandeiras das províncias da China (item 205).
-- **Próxima: caixa de sugestões.** Autorizada em 2026-12-26; desenho em `planos/CAIXA_DE_SUGESTOES.md`.
+- Caixa de sugestões: parada até o usuário escolher o destino (`decidir.md`, item 1). O resto está pronto no ramo local `caixa-de-sugestoes`.
