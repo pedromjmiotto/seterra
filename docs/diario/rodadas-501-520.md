@@ -20,3 +20,14 @@
 - **Arquivos:** `src/estudo/Estudo.tsx` e `.css`, `src/components/{useEsc,focar}.ts`, `src/components/Bloqueado.tsx`, `src/data/disputas.json`, `scripts/dados/{build-disputas,disputas-traducoes}.mjs`, `src/telas.test.tsx`.
 - **Verificação:** todas as etapas do `npm run check` (554 testes, um novo); fotos em 360, 320 e 1280 px, claro e escuro. Não testado num celular de verdade.
 - **Commit:** "Ficha do país: voltar fecha só a ficha, margem no celular e cartões iguais".
+
+### Rodada 503 — Importar o progresso voltou a funcionar
+
+- **Importar o progresso:** quem já tinha aberto um país no Modo domínio recebia "arquivo inválido" com a própria cópia, desde a 0.50.1. O último país aberto é texto simples, e a conferência só aceitava JSON. As cópias já salvas voltam a servir. Se o aparelho encher no meio, tudo volta como estava.
+- **Programa do computador:** abrir duas vezes traz a janela que já existe; antes eram dois jogos gravando no mesmo progresso. Um arquivo solto em cima da janela não abre mais no lugar do jogo.
+- **Tela inicial:** "5 dias seguidos" ganhou fundo; ficava em cima do globo, sem leitura.
+- **Desafio diário:** o dia de hoje, já feito, tem contorno amarelo visível.
+- **Modo domínio:** o texto dos cartões não encosta mais na borda; o rodapé passou de 9,6 para 12 px.
+- **Arquivos:** `src/game/backup.ts` (+teste), `electron/main.ts`, `src/index.css`, `src/diario/Diario.css`, docs.
+- **Verificação:** todas as etapas do `npm run check` (556 testes, dois novos); fotos em 360, 320 e 1280 px, claro e escuro; programa aberto de verdade no computador, duas vezes seguidas. Não testado num celular de verdade.
+- **Commit:** "Importar o progresso aceita a cópia de quem usou o Modo domínio".

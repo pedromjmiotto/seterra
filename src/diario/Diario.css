@@ -91,6 +91,12 @@
   border-color: var(--cor-destaque);
 }
 
+/* No verde do dia feito, a borda fina de hoje sumia. */
+.cal-dia.hoje.feito {
+  outline: 2px solid var(--cor-destaque);
+  outline-offset: 1px;
+}
+
 /* Setas do mês nas pontas do calendário. A do próximo mês apaga no mês atual: não há desafio no futuro. */
 .lista-botoes .cal-topo button {
   flex: none;

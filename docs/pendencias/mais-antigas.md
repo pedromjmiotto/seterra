@@ -42,47 +42,47 @@ Pedido do usuário em 2026-12-26: achar o que foi feito há mais tempo e nunca m
 | 31 | 11/12 | Botões da tela inicial | `src/index.css` | 499: medida em 3 tamanhos, claro e escuro; sem mudança |
 | 32 | 11/12 | Botões de resposta | `src/index.css` | 500: vista (foto da 498), sem mudança |
 | 33 | 11/12 | Sinal de certo e errado | `src/index.css` | 502: vista, sem mudança |
-| 34 | 11/12 | Animação de entrada das telas | `src/index.css` |  |
+| 34 | 11/12 | Animação de entrada das telas | `src/index.css` | 503: vista, sem mudança |
 | 35 | 11/12 | Contorno de quem usa teclado | `src/index.css` | 502: vista; as janelas por cima da tela agora recebem e devolvem o foco |
 | 36 | 11/12 | Cores do tema escuro | `src/index.css` | 499: medida em 3 tamanhos, claro e escuro; sem mudança |
 | 37 | 11/12 | Títulos grandes | `src/index.css` | 499: medida em 3 tamanhos, claro e escuro; sem mudança |
 | 38 | 11/12 | Títulos menores | `src/index.css` | 499: medida em 3 tamanhos, claro e escuro; sem mudança |
-| 39 | 11/12 | Computador: programa sem internet | `electron/main.ts` |  |
+| 39 | 11/12 | Computador: programa sem internet | `electron/main.ts` | 503: abrir duas vezes traz a mesma janela; arquivo solto na janela não troca mais o jogo |
 | 40 | 12/12 | Computador: janela do programa | `electron/main.ts` | 500: a janela cabe em notebook de 768 px de altura e encolhe até 480 px |
 | 41 | 12/12 | Desafio diário: topo do calendário | `src/diario/Diario.css` | 502: vista em 360, 320 e 1280 px, sem mudança |
-| 42 | 12/12 | Desafio diário: dia feito | `src/diario/Diario.css` |  |
-| 43 | 12/12 | Maior sequência de dias | `src/game/estatisticas.ts` |  |
-| 44 | 12/12 | Globo do fundo da tela inicial | `src/components/GloboDecorativo.css` |  |
-| 45 | 12/12 | Botão redondo de voltar | `src/components/VoltarTopo.tsx` |  |
-| 46 | 12/12 | Estudo: progresso do continente | `src/estudo/Estudo.tsx` |  |
-| 47 | 12/12 | Estudo: legenda do mapa | `src/estudo/Estudo.css` |  |
-| 48 | 12/12 | Estudo: ficha do país | `src/estudo/Estudo.css` |  |
-| 49 | 12/12 | Estudo: bandeira na ficha | `src/estudo/Estudo.css` |  |
-| 50 | 12/12 | Estudo: botão de fechar a ficha | `src/estudo/Estudo.css` |  |
-| 51 | 13/12 | Estudo: números da ficha | `src/estudo/Estudo.css` |  |
+| 42 | 12/12 | Desafio diário: dia feito | `src/diario/Diario.css` | 503: o dia de hoje já feito ganhou contorno; a borda sumia no verde |
+| 43 | 12/12 | Maior sequência de dias | `src/game/estatisticas.ts` | 503: regra lida, sem mudança |
+| 44 | 12/12 | Globo do fundo da tela inicial | `src/components/GloboDecorativo.css` | 503: a sequência de dias ganhou fundo; por cima do globo não dava para ler |
+| 45 | 12/12 | Botão redondo de voltar | `src/components/VoltarTopo.tsx` | 503: visto, sem mudança |
+| 46 | 12/12 | Estudo: progresso do continente | `src/estudo/Estudo.tsx` | 502: vista, sem mudança |
+| 47 | 12/12 | Estudo: legenda do mapa | `src/estudo/Estudo.css` | 502: vista, sem mudança |
+| 48 | 12/12 | Estudo: ficha do país | `src/estudo/Estudo.css` | 502: margem no celular e dados alinhados; o voltar do Android fecha só a ficha |
+| 49 | 12/12 | Estudo: bandeira na ficha | `src/estudo/Estudo.css` | 502: menor em 320 px, para o X não cobrir |
+| 50 | 12/12 | Estudo: botão de fechar a ficha | `src/estudo/Estudo.css` | 502: fica no canto quando a ficha rola |
+| 51 | 13/12 | Estudo: números da ficha | `src/estudo/Estudo.css` | 502: sempre alinhados à esquerda |
 | 52 | 13/12 | Mapa: nomes escritos | `src/components/GeoMap.css` |  |
 | 53 | 13/12 | Mapa: nomes das cidades | `src/components/GeoMap.css` |  |
 | 54 | 13/12 | Mapa: nome da resposta revelada | `src/components/GeoMap.css` |  |
-| 55 | 13/12 | Mapa: botões de zoom | `src/components/GeoMap.css` |  |
+| 55 | 13/12 | Mapa: botões de zoom | `src/components/GeoMap.css` | 503: vistos, sem mudança |
 | 56 | 13/12 | Mapa: quadros das ilhas distantes | `src/components/GeoMap.css` |  |
-| 57 | 13/12 | Mapa: dificuldade sem pistas | `src/components/GeoMap.css` |  |
-| 58 | 13/12 | Mapa: dificuldade sem fronteiras | `src/components/GeoMap.css` |  |
-| 59 | 13/12 | Botão voltar do Android dentro da tela | `src/components/voltaAndroid.ts` |  |
-| 60 | 13/12 | Tecla Esc no computador | `src/components/useEsc.ts` |  |
-| 61 | 13/12 | Recordes de tempo | `src/game/recordes.ts` |  |
-| 62 | 13/12 | Exportar o progresso | `src/game/backup.ts` |  |
+| 57 | 13/12 | Mapa: dificuldade sem pistas | `src/components/GeoMap.css` | 503: vista, sem mudança |
+| 58 | 13/12 | Mapa: dificuldade sem fronteiras | `src/components/GeoMap.css` | 503: vista, sem mudança |
+| 59 | 13/12 | Botão voltar do Android dentro da tela | `src/components/voltaAndroid.ts` | 502: fecha também a ficha e o aviso de bloqueado |
+| 60 | 13/12 | Tecla Esc no computador | `src/components/useEsc.ts` | 502: fecha também o aviso de bloqueado |
+| 61 | 13/12 | Recordes de tempo | `src/game/recordes.ts` | 503: regra lida, sem mudança |
+| 62 | 13/12 | Exportar o progresso | `src/game/backup.ts` | 503: a cópia não voltava para quem abriu país no Domínio; ver 74 |
 | 63 | 13/12 | Arquivo do progresso baixado | `src/App.tsx` |  |
 | 64 | 13/12 | Arquivo das estatísticas baixado | `src/App.tsx` |  |
 | 65 | 13/12 | Botão de escolher arquivo | `src/index.css` |  |
-| 66 | 13/12 | Sequência de dias seguidos | `src/game/diario.ts` |  |
-| 67 | 13/12 | Busca: caixa de escrever | `src/index.css` |  |
-| 68 | 13/12 | Busca: filtros | `src/pesquisa/Pesquisa.tsx` |  |
-| 69 | 13/12 | Rota entre países: cálculo do caminho | `src/extras/logica.ts` |  |
-| 70 | 13/12 | Rota entre países: sorteio | `src/extras/logica.ts` |  |
-| 71 | 13/12 | Zerar um quiz | `src/game/zerar.ts` |  |
+| 66 | 13/12 | Sequência de dias seguidos | `src/game/diario.ts` | 503: regra lida, sem mudança |
+| 67 | 13/12 | Busca: caixa de escrever | `src/index.css` | 503: vista, sem mudança |
+| 68 | 13/12 | Busca: filtros | `src/pesquisa/Pesquisa.tsx` | 503: vistos, sem mudança |
+| 69 | 13/12 | Rota entre países: cálculo do caminho | `src/extras/logica.ts` | 503: regra lida, sem mudança |
+| 70 | 13/12 | Rota entre países: sorteio | `src/extras/logica.ts` | 503: regra lida, sem mudança |
+| 71 | 13/12 | Zerar um quiz | `src/game/zerar.ts` | 503: regra lida, sem mudança |
 | 72 | 13/12 | Nomes de cidades amontoadas | `src/components/rotulos.ts` |  |
 | 73 | 14/12 | Botão voltar do Android entre telas | `src/components/voltaAndroid.ts` |  |
-| 74 | 14/12 | Importar o progresso | `src/game/backup.ts` |  |
+| 74 | 14/12 | Importar o progresso | `src/game/backup.ts` | 503: aceita o último país do Domínio (a cópia inteira era recusada) e desfaz tudo se o aparelho encher no meio |
 | 75 | 14/12 | Domínio: níveis de cidades | `src/dominio/DominioAmerica.tsx` |  |
 | 76 | 14/12 | Domínio: cor do progresso no mapa | `src/game/dominio.ts` |  |
 | 77 | 14/12 | Domínio: quanto falta para liberar | `src/game/dominio.ts` |  |

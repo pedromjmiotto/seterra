@@ -1,6 +1,7 @@
 // Processo principal do Electron: abre o app offline, a partir dos arquivos locais.
 import { app, BrowserWindow, Menu, screen, session, shell } from 'electron'
 import path from 'node:path'
+import { pathToFileURL } from 'node:url'
 
 const PASTA_APP = path.join(__dirname, 'app')
 const EXTERNO = /^https?:/
@@ -37,12 +38,21 @@ function criarJanela() {
     return { action: 'deny' }
   })
   janela.webContents.on('will-navigate', (evento, url) => {
-    if (url.startsWith('file:')) return
+    // Só as telas do jogo: um arquivo solto em cima da janela abria no lugar dele, sem jeito de voltar.
+    if (url.startsWith(pathToFileURL(PASTA_APP).href)) return
     evento.preventDefault()
     if (EXTERNO.test(url)) void shell.openExternal(url)
   })
   void janela.loadFile(path.join(PASTA_APP, 'index.html'))
 }
+
+// Dois cliques seguidos no ícone abriam dois jogos gravando no mesmo progresso: o segundo só traz o primeiro para a frente.
+if (!app.requestSingleInstanceLock()) app.exit()
+app.on('second-instance', () => {
+  const [janela] = BrowserWindow.getAllWindows()
+  if (janela?.isMinimized()) janela.restore()
+  janela?.focus()
+})
 
 app.whenReady().then(() => {
   bloquearRedesExternas()
