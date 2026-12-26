@@ -369,16 +369,16 @@
 }
 
 @media (max-width: 600px) and (orientation: portrait) {
-  /* Deitados no canto de baixo do mapa: em coluna, à direita, cobriam ilhas a leste (Baleares). */
+  /* Deitados no canto de baixo do mapa: em coluna, à direita, cobriam ilhas a leste (Baleares). O resultado vai até metade da tela mais 10 px de margem. */
   .jogo-tela.ajustada > :has(.digitar-fim, .clicar-resumo) .geomap-zoom {
     top: auto;
-    bottom: calc(50% + 8px);
+    bottom: calc(50% + 18px);
     flex-direction: row;
   }
 
   /* O mapa termina acima deles: por cima, escondiam cidades do sul e os nomes delas. */
   .jogo-tela.ajustada > :has(.digitar-fim, .clicar-resumo) .geomap.tela-cheia .geomap-svg {
-    height: calc(50% - 96px);
+    height: calc(50% - 106px);
   }
 }
 

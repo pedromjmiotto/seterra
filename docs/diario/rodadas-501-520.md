@@ -208,3 +208,12 @@ Pedido do usuário em 2026-12-26.
 - **Arquivos:** `scripts/dados/build-nomes-locais.mjs`, `src/data/{nomesLocais.json,nomesLocais.test.ts}`, `src/extras/Extras.tsx`, docs.
 - **Verificação:** todas as etapas do `npm run check`, com um teste novo. Sem foto dos nomes novos. Não testado num celular de verdade.
 - **Commit:** "Nomes dos países na língua local corrigidos".
+
+### Rodada 520 — Botões de zoom soltos no fim do quiz e versão 0.122.0
+
+- **O que mudou:** no fim do quiz de um país, no celular em pé, o quadro do resultado cobria 2 px dos botões de zoom. Agora sobram 8 px entre eles, e o mapa encolhe 10 px para não ficar embaixo dos botões.
+- **Conferido:** os nomes locais corrigidos na rodada 519 aparecem certos no mapa (China, Mongólia, Sri Lanka e Taiwan).
+- **Versão:** 0.121.0 → 0.122.0, pelos quizzes novos das rodadas 512 e 518. APK e exe gerados; site não publicado.
+- **Arquivos:** `src/game/JogoTela.css`, `package.json`, `package-lock.json`, `android/app/build.gradle`, `README.md`, docs.
+- **Verificação:** todas as etapas do `npm run check`; medidas e fotos em 360 x 740 (Áustria e Espanha), e medida em 320 x 568 com texto grande. Não testado num celular de verdade.
+- **Commit:** "Versão 0.122.0: botões de zoom soltos no fim do quiz".
