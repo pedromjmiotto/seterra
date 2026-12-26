@@ -729,7 +729,7 @@ function Jogo() {
 
       {tela.tipo === 'diario' && <Diario onVoltar={() => setTela({ tipo: 'inicio' })} />}
 
-      {tela.tipo === 'estatisticas' && <Estatisticas tituloDe={(id) => tituloEstatistica(id, idioma, nomesEstados)} onVoltar={() => setTela({ tipo: tela.doInicio ? 'inicio' : 'configuracoes' })} />}
+      {tela.tipo === 'estatisticas' && <Estatisticas tituloDe={(id) => tituloEstatistica(id, idioma, nomesEstados)} onVoltar={() => setTela({ tipo: tela.doInicio ? 'inicio' : 'configuracoes' })} onJogar={() => setTela({ tipo: 'mundo' })} />}
 
       {tela.tipo === 'usuarios' && <TelaUsuarios usuarios={usuarios} onMudar={atualizarUsuarios} onVoltar={() => setTela({ tipo: 'configuracoes' })} />}
       {tela.tipo === 'ajuda' && <Ajuda onVoltar={() => setTela({ tipo: 'inicio' })} />}

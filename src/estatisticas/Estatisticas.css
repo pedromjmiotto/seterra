@@ -288,3 +288,14 @@
     font-size: 22px;
   }
 }
+
+/* Quem nunca jogou: convite no lugar de um aviso solto. */
+.convite {
+  margin-bottom: var(--espaco-4);
+  text-align: center;
+  font-weight: 700;
+}
+
+.convite .vazio {
+  margin-bottom: 0;
+}

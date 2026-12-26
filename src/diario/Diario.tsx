@@ -5,6 +5,7 @@ import { BotaoCompartilhar } from '../components/Compartilhar'
 import { chaveDia, completoNoDia, desafioDoDia, lerDiario, registrarDiario, diasFeitos, sequenciaAtual, type ResultadoDiario } from '../game/diario'
 import { repetir, type Pergunta } from '../game/perguntas'
 import { useVoltaNivel } from '../components/voltaAndroid'
+import { Reacao } from '../components/Reacao'
 import { Erros } from '../perguntas/Erros'
 import { erroDe, Perguntas } from '../perguntas/Perguntas'
 import { IDIOMA, TEXTOS } from '../textos'
@@ -121,6 +122,7 @@ function DesafioDoDia({ dia, onVoltar, conferirDia }: { dia: string; onVoltar: (
         <p className="cal-data">{TEXTOS.desafioDoDia(diaBr)}</p>
         {resultado && terminado ? (
           <>
+            <Reacao parte={resultado.acertos / resultado.total} />
             <p className="cal-data">{TEXTOS.jaFezHoje(resultado.acertos, resultado.total)}</p>
             <BotaoCompartilhar texto={TEXTOS.textoDesafio(diaBr, resultado.acertos, resultado.total)} />
             {erradas.length > 0 && <button type="button" onClick={() => setTreino(repetir(erradas))}>{TEXTOS.treinarErros}</button>}

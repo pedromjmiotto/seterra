@@ -22,3 +22,27 @@
   stroke-opacity: 0.25;
   stroke-width: 0.6;
 }
+
+/* Computador e tablet deitado: a lista à esquerda e o globo inteiro ao lado, em vez de cortado embaixo. */
+@media (min-width: 900px) and (min-height: 480px) {
+  .globo-fundo {
+    top: 148px;
+    bottom: auto;
+    left: auto;
+    right: max(12px, 50% - 488px);
+    width: min(516px, 100vw - 490px, 100vh - 172px);
+    transform: none;
+  }
+
+  .globo-fundo ~ .lista-botoes:has(> .selos) {
+    margin-inline: 0;
+  }
+
+  .globo-fundo ~ .lista-botoes > .selos {
+    justify-content: flex-start;
+  }
+
+  .globo-fundo ~ .lista-botoes .sequencia {
+    margin-inline: 0;
+  }
+}

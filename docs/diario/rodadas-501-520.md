@@ -83,3 +83,12 @@
 - **Arquivos:** `src/components/{Reacao,Marca}.{tsx,css}`, `src/game/nivel.ts` (+teste), `src/App.tsx`, telas de quiz, `src/i18n/*`, docs.
 - **Verificação:** todas as etapas do `npm run check` (561 testes, um novo); fotos em 360, 320 (escuro, letra grande) e 1280 px (só o fim dos quizzes de mapa). Não visto: o fim do Modo estudo por foto, celular de verdade. Traduções sem revisão de quem fala os idiomas.
 - **Commit:** "O fim do quiz reage ao resultado e as listas mostram o progresso".
+
+### Rodada 509 — Tela inicial do computador com o globo ao lado
+
+- **Computador e tablet deitado:** a tela inicial tem a lista à esquerda e o globo inteiro à direita. Antes a lista ficava no meio, com vazio dos lados e o globo cortado embaixo. No celular não muda.
+- **Desafio diário:** o resultado do dia mostra a mesma frase e o mesmo carimbo dos quizzes.
+- **Estatísticas de quem nunca jogou:** um convite com o botão "Começar", no Resumo e em Seus quizzes.
+- **Arquivos:** `src/components/GloboDecorativo.css`, `src/diario/Diario.tsx`, `src/estatisticas/Estatisticas.{tsx,css}`, `src/App.tsx`, docs.
+- **Verificação:** todas as etapas do `npm run check` (561 testes); fotos em 360, 320, 900, 960, 1280 e 1920 px. O fim do Desafio diário foi visto com um resultado colocado pelo robô, não jogando as 10 perguntas. Não visto num celular de verdade.
+- **Commit:** "Tela inicial do computador com o globo ao lado".

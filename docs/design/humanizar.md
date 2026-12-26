@@ -19,7 +19,9 @@ Análise da rodada 507, por fotos em 360 px (claro e escuro) e 1280 px.
 - Marcas nas listas: ✓ terminado, estrela dominado, "1/3" num continente (`src/components/Marca.tsx`).
 - Favoritos vazio leva ao Modo treino.
 
-## Falta, em ordem
-1. Computador: tela inicial em duas colunas, com o globo ao lado.
-2. Estatísticas de quem nunca jogou: convite com um botão.
-3. Desafio diário: a mesma reação no fim.
+## Feito na 509
+- Computador (900 px ou mais): lista à esquerda e globo inteiro à direita na tela inicial.
+- Desafio diário com a mesma reação dos quizzes.
+- Estatísticas de quem nunca jogou: convite com o botão "Começar".
+
+A lista da análise acabou. Próximas ideias vão para `docs/pendencias/fazer.md`.

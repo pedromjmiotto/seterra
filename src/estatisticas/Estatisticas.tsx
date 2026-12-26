@@ -61,7 +61,7 @@ function LinhaConquista({ c, tituloDe }: { c: ItemConquista; tituloDe: (quizId: 
 }
 
 // tituloDe: nome do quiz no idioma atual (vem do App, que conhece todos os quizzes).
-export function Estatisticas({ tituloDe, onVoltar }: { tituloDe: (quizId: string) => string; onVoltar: () => void }) {
+export function Estatisticas({ tituloDe, onVoltar, onJogar }: { tituloDe: (quizId: string) => string; onVoltar: () => void; onJogar: () => void }) {
   const [aba, setAba] = useState<'resumo' | 'quizzes' | 'conquistas'>('resumo')
   const stats = lerEstatisticas()
   const lista = todasAsConquistas(stats, diasFeitos())
@@ -103,6 +103,13 @@ export function Estatisticas({ tituloDe, onVoltar }: { tituloDe: (quizId: string
           { id: 'conquistas', nome: TEXTOS.conquistas, icone: 'trofeu' },
         ]}
       />
+
+      {linhas.length === 0 && aba !== 'conquistas' && (
+        <div className="lista-botoes convite">
+          <p className="vazio">{TEXTOS.semEstatisticas}</p>
+          <button type="button" className="botao-comecar" onClick={onJogar}>{TEXTOS.comecar}</button>
+        </div>
+      )}
 
       {aba === 'resumo' && (
         <>
@@ -182,9 +189,7 @@ export function Estatisticas({ tituloDe, onVoltar }: { tituloDe: (quizId: string
         </>
       )}
 
-      {aba === 'quizzes' && (linhas.length === 0 ? (
-        <p className="vazio">{TEXTOS.semEstatisticas}</p>
-      ) : (
+      {aba === 'quizzes' && linhas.length > 0 && (
         <ul className="lista-quizzes">
           <AosPoucos>
           {quizzes.map(({ chave, e, quizId, titulo }) => {
@@ -212,7 +217,7 @@ export function Estatisticas({ tituloDe, onVoltar }: { tituloDe: (quizId: string
           })}
           </AosPoucos>
         </ul>
-      ))}
+      )}
 
       {aba === 'conquistas' && (
         <>
