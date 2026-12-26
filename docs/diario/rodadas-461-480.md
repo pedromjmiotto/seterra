@@ -181,3 +181,10 @@ Pedido do usuário: país e ilha em verde liso no realista e fronteiras de gross
 - **Arquivos:** `scripts/dados/build-vizinhos-perto.mjs`, `src/data/vizinhosPerto/` (56 novos), `src/dominio/DominioAmerica.tsx`, `vite.config.ts`, docs.
 - **Verificação:** todas as etapas do `npm run check`; `fendas.mjs` em 49 países novos, nenhuma fresta de mar; abertura (Brasil, Cazaquistão, Alemanha, Noruega, 4x mais lento) e gestos (Brasil) no mesmo ritmo; fotos de 8 países, quatro no realista. Não testado num celular de verdade.
 - **Commit:** "Costa fiel nos vizinhos dos países grandes".
+
+### Rodada 480 — Versão 0.116.0
+
+- **O que mudou:** APK e exe com as rodadas 471 a 479: relevo e linhas finas nos mapas de pergunta, arquipélagos sem borrão preto, ilhotas visíveis, costa fiel em volta de 179 países e telas que abrem com paradas menores.
+- **Arquivos:** `package.json`, `package-lock.json`, `README.md`, `android/app/build.gradle`, docs.
+- **Verificação:** todas as etapas do `npm run check`; Suécia e Cuba (clássico), América do Sul e Oceania (realista) jogados até o fim, 4x mais lento, sem perder quadros; versão e certificado do APK conferidos; exe aberto. Não testado num celular de verdade.
+- **Commit:** "Versão 0.116.0: linhas iguais, ilhas visíveis e costa fiel em volta de 179 países".
