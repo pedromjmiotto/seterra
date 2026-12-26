@@ -82,3 +82,9 @@
 - **Arquivos:** `src/components/mapaGeometria.ts`, testes, docs.
 - **Verificação:** todas as etapas do `npm run check` (522 testes); fotos em 360, 411, 768 (Tonga) e 1280 px (Granada); toque em cada região marca a certa. Não testado num celular de verdade.
 - **Commit:** "Tonga e Granada maiores e descobertas".
+
+### Rodada 470 — São Tomé e Príncipe maior, versão 0.115.0
+
+- **O que mudou:** a ilha do Príncipe, 140 km a nordeste, foi para um quadro à parte. São Tomé abre quase três vezes maior no celular em pé, e o mini-mapa não cobre mais a ilha.
+- **Arquivos:** `src/components/mapaGeometria.ts`, testes, `package.json`, docs.
+- **Commit:** "São Tomé e Príncipe maior, versão 0.115.0".

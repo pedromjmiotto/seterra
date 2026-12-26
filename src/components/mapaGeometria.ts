@@ -463,6 +463,8 @@ export const LUGAR_DAS_ILHAS: Record<string, [number, number]> = {
   'TON-4947': [-174.66, -18.2],
   // Granada: Carriacou, ao norte.
   'GRD-5069': [-61.68, 12.305],
+  // São Tomé e Príncipe: Príncipe, 140 km a nordeste.
+  'STP-4862': [6.6, 0.56],
   // Taiwan: Kinmen, encostada na China.
   'TWN-3415': [119.35, 24.4],
   // Nova Zelândia: Kermadec, Chatham, Antípodas, Campbell e Auckland.
