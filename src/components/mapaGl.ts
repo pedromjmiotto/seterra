@@ -16,6 +16,8 @@ export interface Peca {
   id?: string
   // O relevo do mapa realista aparece por dentro.
   comRelevo?: boolean
+  // Traço pintado com o terreno do lugar, e não com uma cor só (ponto que marca a ilha minúscula).
+  tracoDeTerra?: boolean
   // Na camada dela, cada ponto da tela é pintado uma vez só (vale o da primeira peça).
   umaVez?: boolean
   // Sem cópia ao lado.
@@ -54,7 +56,8 @@ layout(location=0) in vec4 a; flat out vec4 v_cor;
 void main() { vec4 c = texelFetch(u_cores, ivec2(int(a.w), 0), 0); v_cor = vec4(c.rgb * c.a, c.a); gl_Position = c.a == 0.0 ? vec4(2.0) : paraClip(naTela(a.xy)); }`
 const VS_RELEVO = `${VERTICE_COMUM}
 layout(location=0) in vec4 a; uniform vec4 u_caixa; out vec2 v_uv;
-void main() { v_uv = ((a.xy - u_lupa.xy) * u_lupa.z + u_lupa.xy - u_caixa.xy) / u_caixa.zw; gl_Position = paraClip(naTela(a.xy)); }`
+// O terreno é o do lugar verdadeiro, também na ilha aumentada: pelo lugar na tela, ela mostrava a cor lisa do mar em volta.
+void main() { v_uv = (a.xy - u_caixa.xy) / u_caixa.zw; gl_Position = paraClip(naTela(a.xy)); }`
 const FS_RELEVO = `#version 300 es
 precision highp float; in vec2 v_uv; uniform sampler2D u_relevo; uniform float u_forca; out vec4 cor;
 void main() { cor = vec4(texture(u_relevo, v_uv).rgb * u_forca, u_forca); }`
@@ -80,6 +83,9 @@ void main() {
 const FS_TRACO = `#version 300 es
 precision highp float; flat in vec4 v_cor; flat in vec2 v_traco; in float v_l; out vec4 cor;
 void main() { if (v_traco.y > 0.0 && mod(v_l, v_traco.x + v_traco.y) > v_traco.x) discard; cor = v_cor; }`
+
+// O traço das ilhas minúsculas com o terreno de cada trecho: Andros e Samoa saíam numa cor só.
+const VS_TRACO_TERRA = VS_TRACO.replace('out float v_l;', 'out float v_l; uniform vec4 u_caixa; out vec2 v_uv;').replace(/gl_Position = paraClip\(p\);\n}$/, 'v_uv = (mix(a.xy, b.xy, fim) - u_caixa.xy) / u_caixa.zw;\n  gl_Position = paraClip(p);\n}')
 
 const tinta = typeof document === 'undefined' ? null : document.createElement('canvas').getContext('2d', { willReadFrequently: true })
 const lidas = new Map<string, [number, number, number, number]>()
@@ -131,6 +137,8 @@ export function criarMapaGl(canvas: HTMLCanvasElement, camadas: Peca[][], copias
   const programas = [programa(VS_AREA, FS_COR), programa(VS_TRACO, FS_TRACO), programa(VS_RELEVO, FS_RELEVO)]
   let [area, traco, terra]: (ReturnType<typeof lugares> | undefined)[] = []
   const comRelevo = camadas.some((l) => l.some((p) => p.comRelevo))
+  const comTracoDeTerra = camadas.some((l) => l.some((p) => p.tracoDeTerra))
+  let tracoTerra: ReturnType<typeof lugares>
   let relevo: { textura: WebGLTexture; caixa: Relevo; elemento: () => Element | null; forca: number } | undefined
 
   const inicios: number[] = []
@@ -285,7 +293,8 @@ export function criarMapaGl(canvas: HTMLCanvasElement, camadas: Peca[][], copias
       const my = ((y1 - y0) * (r - 1)) / 2 + 6 / k
       return x1 + dx + mx > esquerda && x0 + dx - mx < direita && y1 + my > cima && y0 - my < baixo
     }
-    for (const p of [area, traco, terra]) {
+    for (const p of [area, traco, terra, tracoTerra]) {
+      if (!p) continue
       gl.useProgram(p!.p)
       gl.uniform2f(p!.meio, meio[0], meio[1])
       gl.uniform2f(p!.tela, w, h)
@@ -322,7 +331,7 @@ export function criarMapaGl(canvas: HTMLCanvasElement, camadas: Peca[][], copias
           // As fitas que tapam os vãos passam umas por cima das outras: pintadas duas vezes, viravam manchas escuras no realista.
           if (tipo === 'area' && camada[0]?.umaVez) gl.enable(gl.STENCIL_TEST)
           else gl.disable(gl.STENCIL_TEST)
-          const p = tipo === 'relevo' ? terra! : tipo === 'area' ? area! : traco!
+          let p = tipo === 'relevo' ? terra! : tipo === 'area' ? area! : traco!
           gl.useProgram(p.p)
           gl.uniform1f(p.copia, dx)
           let de = -1
@@ -333,6 +342,13 @@ export function criarMapaGl(canvas: HTMLCanvasElement, camadas: Peca[][], copias
           for (let i = 0; i < camada.length; i++) {
             const n = inicio + i
             const lupa = camada[i].lupa
+            const certo = tipo === 'traco' ? (camada[i].tracoDeTerra && relevo && tracoTerra ? tracoTerra : traco!) : p
+            if (certo !== p) {
+              soltar(n - 1)
+              p = certo
+              gl.useProgram(p.p)
+              gl.uniform1f(p.copia, dx)
+            }
             const r = lupa ? Math.max(1, Math.min(lupa.fator, lupa.cheio * v.lupa)) : 1
             if ((tipo === 'relevo' && !camada[i].comRelevo) || !naTela(longe!, n, dx, r)) {
               soltar(n - 1)
@@ -353,14 +369,17 @@ export function criarMapaGl(canvas: HTMLCanvasElement, camadas: Peca[][], copias
         }
       }
     }
-    passar(0, ['traco'])
-    if (relevo && comRelevo) {
+    if (relevo) {
       const { x, y, width, height } = relevo.caixa
-      gl.useProgram(terra!.p)
-      gl.uniform4f(terra!.caixa, x, y, width, height)
-      gl.uniform1i(terra!.relevo, 1)
-      gl.uniform1f(terra!.forca, relevo.forca)
+      for (const p of [comRelevo && terra, tracoTerra]) {
+        if (!p) continue
+        gl.useProgram(p.p)
+        gl.uniform4f(p.caixa, x, y, width, height)
+        gl.uniform1i(p.relevo, 1)
+        gl.uniform1f(p.forca, relevo.forca)
+      }
     }
+    passar(0, ['traco'])
     // O relevo de cada camada cobre a de baixo: a linha do vizinho não aparece ao lado da linha do estado, que vem de outra fonte.
     camadas.forEach((l, c) => c && passar(c, relevo && l.some((p) => p.comRelevo) ? ['relevo', 'area', 'traco'] : ['area', 'traco']))
     gl.bindVertexArray(null)
@@ -414,6 +433,14 @@ export function criarMapaGl(canvas: HTMLCanvasElement, camadas: Peca[][], copias
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
       gl.activeTexture(gl.TEXTURE0)
       imagem.close()
+      if (comTracoDeTerra && !tracoTerra) {
+        const p = programa(VS_TRACO_TERRA, FS_RELEVO)
+        programas.push(p)
+        // Um instante para a placa compilar: perguntar logo em seguida parava a página.
+        await new Promise((ok) => setTimeout(ok, 50))
+        if (!vivo) return
+        tracoTerra = lugares(p)
+      }
       relevo = { textura: t, caixa: r, elemento, forca: 1 }
     },
     destruir() {

@@ -52,6 +52,7 @@ import '../perguntas/Perguntas.css'
 import { entrega } from './entrega'
 import { GOVERNOS, governoDe } from './governo'
 import { mapaDosMembros } from './mapaDosMembros'
+import { adiantarRelevo, CORTE, soltarRelevos, Terra } from './Terra'
 import { distancias, perguntaVizinho, sortearDistintos, sortearRota, type Vizinhos } from './logica'
 
 const RODADA = 10
@@ -586,10 +587,6 @@ export function projecaoDoPais(f: Item) {
   return projecao.scale(Math.max(70, Math.min(projecao.scale(), ilhas ? 180 : LONGE[f.id] ?? 900))).translate([150, 110]).center([0, lat])
 }
 
-// O desenho para pouco além do quadro de 300 x 220: o Canadá inteiro para mostrar um lago deixava cada pergunta lenta.
-// A folga cobre o quadro mais largo do celular baixo, que mostra um pouco dos lados.
-const CORTE: [[number, number], [number, number]] = [[-60, -60], [360, 280]]
-
 // Mapa feito em fatias, um país por vez: entre uma e outra o celular pode atender um toque.
 type EmFatias = Generator<void, ReactElement>
 function* juntar<T>(itens: Iterable<T>, desenhar: (x: T) => string | null | false): Generator<void, string> {
@@ -619,12 +616,12 @@ function* mapaDoLugar(lugar: Item, formas: Map<string, Item>): EmFatias {
   const mar = id.startsWith('o-') || id.startsWith('gol-')
   // Rio é linha: sem preenchimento e mais grosso. Oceano e mar (id "o-…") vão sem contorno, que riscava as emendas dos 180° e do equador.
   const destaque = <path d={caminho(lugar) ?? ''} fill={lugar.geometry.type === 'MultiLineString' ? 'none' : 'var(--mapa-piscar)'} fillOpacity="0.7" stroke="var(--mapa-piscar)" strokeWidth={lugar.geometry.type === 'MultiLineString' ? 2.5 : id.startsWith('o-') ? 0 : 1} />
+  void adiantarRelevo(projecao)
   return (
     <svg className={projecao.scale() < 125 ? 'mapa-oceano' : undefined} viewBox="0 0 300 220" style={ESTILO_MAPA} aria-hidden="true">
       {mar && destaque}
-      <path d={ilhas} fill="var(--mapa-contexto)" />
       {/* Um desenho só para todos os países: com um por país, o celular montava até 239 peças a cada pergunta. */}
-      <path d={paises} fill="var(--mapa-contexto)" stroke="#fff" strokeWidth="0.5" />
+      <Terra projecao={projecao} d={paises} ilhas={ilhas} />
       <path d={lagos} fill="var(--mar)" />
       {/* Lugar minúsculo (Santorini, na Grécia) não se vê sozinho: ganha um círculo em volta. */}
       {Math.max(x1 - x0, y1 - y0) < 10 && <circle cx={(x0 + x1) / 2} cy={(y0 + y1) / 2} r="9" fill="none" stroke="var(--mapa-piscar)" strokeWidth="2" />}
@@ -657,11 +654,13 @@ function* mapaDoMarcado(alvo: string, formas: Map<string, Item>): EmFatias {
   projecao.clipExtent(CORTE)
   yield
   const vizinhos = yield* juntar(formas, ([id, x]) => id !== alvo && perto(x) && caminho((deLonge && x.leve) || x))
+  void adiantarRelevo(projecao)
   return (
     <svg viewBox="0 0 300 220" style={ESTILO_MAPA} aria-hidden="true">
-      <path d={vizinhos} fill="var(--mapa-contexto)" stroke="#fff" strokeWidth="0.5" />
+      <Terra projecao={projecao} d={vizinhos} />
       {/* Ilhota menor que um pixel (Maldivas): o contorno branco a cobria e o círculo parecia vazio. */}
-      <path d={caminho(formas.get(alvo)!) ?? ''} fill="var(--mapa-piscar)" stroke={minusculo ? 'var(--mapa-piscar)' : '#fff'} strokeWidth={minusculo ? 1 : 0.5} />
+      {/* O mesmo contorno dos vizinhos (leve ou detalhado): misturados, a fronteira saía em duas linhas. */}
+      <path d={caminho((deLonge && formas.get(alvo)!.leve) || formas.get(alvo)!) ?? ''} fill="var(--mapa-piscar)" className={minusculo ? undefined : 'linha-terra marcado'} stroke={minusculo ? 'var(--mapa-piscar)' : undefined} />
       {minusculo && (
         <circle cx={(x0 + x1) / 2} cy={(y0 + y1) / 2} style={{ r: `calc(${Math.max(12, Math.hypot(x1 - x0, y1 - y0) / 2 + 4)}px * var(--marcador, 1))` }} fill="none" stroke="var(--mapa-piscar)" strokeWidth="2" strokeDasharray="2 4" strokeLinecap="round" />
       )}
@@ -725,7 +724,8 @@ function Escolhas({ tipo, formas, so }: { tipo: TipoEscolha; formas: Map<string,
     return () => window.cancelIdleCallback(id)
   }, [pronta, atual, seguinte, formas])
 
-  const jogar = (r: Pergunta[]) => { setRodada(r); setI(0); setAcertos(0); setErros([]) }
+  useEffect(() => soltarRelevos, [])
+  const jogar = (r: Pergunta[]) => { soltarRelevos(); setRodada(r); setI(0); setAcertos(0); setErros([]) }
 
   if (i >= rodada.length)
     return (

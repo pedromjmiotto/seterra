@@ -23,7 +23,7 @@ Não reabrir sem ele pedir. As exceções sobre dados estão no `CLAUDE.md`.
 - Mapa-múndi centrado no Pacífico.
 - 2026-12-25: mapa-múndi de cantos retos autorizado.
 - 2026-12-25: **todas as linhas de fronteira têm a mesma grossura**, em todo mapa. Ele já pediu várias vezes.
-- 2026-12-25: no modo realista, todo país e toda ilha têm relevo; nada de verde liso.
+- 2026-12-25: no modo realista, todo país e toda ilha têm relevo; nada de verde liso. Repetido em 2026-12-26: vale também para os mapas de pergunta dos "Mais quizzes".
 - Quizzes de mapa abrem do polo Norte à Antártida, e esse é o zoom mínimo (2026-12-15).
 - Mapa que já mostra tudo não anda para os lados: só aproxima. Vale para o domínio e para os quizzes (2026-12-16).
 - Quiz dos 50 estados fica pequeno por causa do Alasca; Rússia passando da borda na Europa: aceitos.

@@ -978,6 +978,23 @@ button {
   text-align: left;
 }
 
+/* Fronteiras dos mapas de pergunta: a mesma grossura dos mapas grandes, em qualquer tamanho de tela. */
+.linha-terra {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 0.5px;
+  vector-effect: non-scaling-stroke;
+}
+
+.linha-terra.com-relevo,
+.com-relevo ~ .linha-terra {
+  stroke: #33413a;
+}
+
+.linha-terra.marcado {
+  fill: var(--mapa-piscar);
+}
+
 /* Contorno do continente nos cartões e no cabeçalho. O traço fino fecha as emendas entre as partes. */
 .icone-continente {
   display: block;

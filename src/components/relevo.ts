@@ -52,11 +52,11 @@ export function carregarFonte(): Promise<Worker> {
 }
 
 // limites: retângulo do desenho, em unidades do SVG. `cores`: a do terreno em cada um dos `lugares`.
-export async function gerarRelevo(projecao: GeoProjection, [[x0, y0], [x1, y1]]: [[number, number], [number, number]], quadros: Quadro[], lugares: Lugar[]): Promise<{ relevo: Relevo; cores: Uint8ClampedArray }> {
+export async function gerarRelevo(projecao: GeoProjection, [[x0, y0], [x1, y1]]: [[number, number], [number, number]], quadros: Quadro[], lugares: Lugar[], nitidez = 4): Promise<{ relevo: Relevo; cores: Uint8ClampedArray }> {
   const w = await carregarFonte()
   const [width, height] = [x1 - x0, y1 - y0]
   // shortcut: resolução fixa, fica borrado no zoom alto; para nitidez, redesenhar o trecho visível.
-  const s = Math.min(4, 1800 / Math.max(width, height))
+  const s = Math.min(nitidez, 1800 / Math.max(width, height))
   const pedido = await prepararPedido((i, j) => lugarEm(projecao, quadros, [x0 + (i + 0.5) / s, y0 + (j + 0.5) / s]), Math.ceil(width * s), Math.ceil(height * s), lugares)
   const r = await new Promise<Resposta | undefined>((ok) => {
     const n = ++pedidos

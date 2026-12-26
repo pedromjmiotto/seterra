@@ -1085,7 +1085,7 @@ const travarVertical = useRef(false)
       // Contorno e chão das ilhotas embaixo de tudo: na mesma camada, o contorno aparecia também por dentro da ilha, e a linha ficava dobrada.
       const noQuadro = (r: (typeof regioes)[number]) => quadros.some((q) => q.ids.includes(r.id))
       const ilhotas = regioes.filter((r) => r.ilhota && !noQuadro(r))
-      const chao = (r: (typeof regioes)[number]): PecaGl => ({ lupa: r.lupa, get d() { return r.d }, get dLeve() { return r.dLeve }, elemento: () => svg.querySelector<SVGElement>(`.amostras [data-chao="${r.id}"]`) })
+      const chao = (r: (typeof regioes)[number]): PecaGl => ({ lupa: r.lupa, tracoDeTerra: true, get d() { return r.d }, get dLeve() { return r.dLeve }, elemento: () => svg.querySelector<SVGElement>(`.amostras [data-chao="${r.id}"]`) })
       const camadas: PecaGl[][] = [
         [...ilhotas.map((r) => daRegiao(r, true)), ...ilhotas.map(chao)],
         contextoPath.lista.map((c) => fixa(c, 'contexto', true)),

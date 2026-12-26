@@ -135,3 +135,16 @@ Tudo medido 4x mais lento, pior quadro.
 - **Arquivos:** `src/extras/Extras.tsx`, `ferramentas/fimdejogo.mjs`, docs.
 - **Verificação:** todas as etapas do `npm run check`; Oceanos, Rios e Lagos jogados até o fim, com quatro opções diferentes e a certa entre elas em toda pergunta, e "Treinar erros" funcionando; "Próxima" no mesmo nível de antes; primeira tela idêntica à anterior nos três. Não testado num celular de verdade.
 - **Commit:** "Oceanos e rios abrem com paradas menores".
+
+### Rodada 475 — Relevo nos mapas de pergunta e conferência das linhas
+
+Pedido do usuário: país e ilha em verde liso no realista e fronteiras de grossura diferente, conferindo todas.
+
+- **Mapas de pergunta (rios, montanhas, "Nomear no mapa" e outros de "Mais quizzes"):** no realista eram verde escuro liso com linha branca. Agora têm relevo, com véu verde nos vizinhos e linha escura, como os mapas grandes. O relevo da pergunta seguinte é preparado antes.
+- **Linhas desses mapas:** cresciam com a tela; agora têm sempre 0,5 px. O país marcado usa o mesmo contorno (leve ou detalhado) dos vizinhos.
+- **Ilhas aumentadas:** mostram o terreno do lugar verdadeiro. Antes o relevo saía do ponto do mar em volta e o traço tinha uma cor só. Nas menores que uns 10 km a imagem não tem terreno: seguem quase lisas (pergunta em `decidir.md`).
+- **Conferência das linhas:** robô novo, `grossura.mjs`. Parte da linha com 4 pontos ou mais, em foto 3x: Europa realista 77% na rodada 449, 3% agora; mundo realista 25% e 2%; no clássico, 1 a 2%. O que resta são baías estreitas, ilhas minúsculas e sombras do relevo. Nenhum par de países vizinhos perde a fronteira comum no contorno leve.
+- **Aberturas:** os 70 "Mais quizzes" medidos; 7 passam de 45 ms (4x mais lento).
+- **Arquivos:** `src/extras/` (`Terra.tsx` novo, `Extras.tsx`), `src/components/` (`mapaGl.ts`, `GeoMap.tsx`, `relevo.ts`), `src/index.css`, `ferramentas/grossura.mjs`, docs.
+- **Verificação:** todas as etapas do `npm run check`; "Nomear no mapa" e "Rios" jogados até o fim no realista, com "Próxima" no mesmo nível de antes; abertura da Oceania e do Caribe no realista igual. Sem placa de vídeo, as ilhas aumentadas continuam como antes. Não testado num celular de verdade.
+- **Commit:** "Relevo nos mapas de pergunta e linhas conferidas".

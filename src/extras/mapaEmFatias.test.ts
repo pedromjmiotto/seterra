@@ -1,3 +1,4 @@
+import { renderToStaticMarkup } from 'react-dom/server'
 import { expect, it } from 'vitest'
 import { carregarPaises } from '../data/geo'
 import { mapaDaPergunta, prepararMapa } from './Extras'
@@ -9,7 +10,9 @@ it('mapa interrompido no meio e retomado sai igual ao feito de uma vez', async (
     const [inteiro, partido] = [pergunta(), pergunta()]
     let fatias = 40
     expect(prepararMapa(partido, formas, () => --fatias > 0)).toBe(false)
-    expect(mapaDaPergunta(partido, formas)).toEqual(mapaDaPergunta(inteiro, formas))
+    const desenho = renderToStaticMarkup(mapaDaPergunta(partido, formas))
+    expect(desenho).toContain('linha-terra')
+    expect(desenho).toBe(renderToStaticMarkup(mapaDaPergunta(inteiro, formas)))
   }
   expect(mapaDaPergunta({ texto: '', opcoes: [], certo: '' }, formas)).toBeUndefined()
 })
