@@ -2,6 +2,8 @@ import { CabecalhoTela } from '../components/Cabecalho'
 import { ListaItens } from '../components/ListaItens'
 import { IconeInicio } from '../components/IconesInicio'
 import { VoltarTopo } from '../components/VoltarTopo'
+import { MenuPausa } from '../components/MenuPausa'
+import { usePausaSemRelogio } from '../components/usePausa'
 import { useState, type FormEvent } from 'react'
 import { useTempoDeJogo } from '../game/rodada'
 import { useVoltaNivel } from '../components/voltaAndroid'
@@ -174,7 +176,10 @@ export function Perguntas({ onVoltar, rodadaFixa, novaRodada, aoFim, aoResposta,
   const novaDireta = (): Fase => ({ t: 'jogo', tipo: direto!.tipo, rodada: rodadaDe(direto!.alvos, PAISES, direto!.tipo, RODADA), i: 0, acertos: 0, erros: [] })
   const [fase, setFase] = useState<Fase>(() => (direto ? novaDireta() : rodadaFixa ? { t: 'jogo', tipo: 'misto', rodada: rodadaFixa, i: inicio?.i ?? 0, acertos: inicio?.acertos ?? 0, erros: [] } : { t: 'menu' }))
 
-  const tempo = useTempoDeJogo()
+  // Dentro do estudo, sem seta própria, a tela de fora já tem a dela.
+  // Quem guarda cada resposta (Desafio diário) não perde nada ao sair.
+  const pausa = usePausaSemRelogio(fase.t === 'jogo' && !!onVoltar, fase.t === 'jogo' && !aoResposta && (fase.i > 0 || fase.acertos + fase.erros.length > 0))
+  const tempo = useTempoDeJogo(pausa.pausado)
   const [treino, setTreino] = useState(false)
   const iniciar = (tipo: TipoSessao) => { tempo.zerar(); setTreino(false); setFase(direto ? novaDireta() : { t: 'jogo', tipo, rodada: novaRodada?.() ?? montarRodada(alvos ?? PAISES, tipo, RODADA), i: 0, acertos: 0, erros: [] }) }
 
@@ -240,7 +245,7 @@ export function Perguntas({ onVoltar, rodadaFixa, novaRodada, aoFim, aoResposta,
   return (
     <section className="perg">
       <div className="perg-barra">
-        {onVoltar && <VoltarTopo onClick={sair} />}
+        {onVoltar && <MenuPausa classe="voltar-topo" pausa={pausa} onSair={sair} />}
         <span>
           {fase.i + 1}/{fase.rodada.length}
         </span>

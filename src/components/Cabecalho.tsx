@@ -16,9 +16,11 @@ function Estrela({ id }: { id: string }) {
 
 // favorito: id do quiz, nas telas que têm a estrela.
 // Cabeçalho de tela: faixa azul-marinho com ícone, título e, se houver, o botão de voltar.
-export function CabecalhoTela({ titulo, icone, favorito, onVoltar }: { titulo: string; favorito?: string; icone?: ReactNode; onVoltar?: () => void }) {
+// botao: o que vai no lugar da seta (menu de pausa).
+export function CabecalhoTela({ titulo, icone, favorito, onVoltar, botao }: { titulo: string; favorito?: string; icone?: ReactNode; onVoltar?: () => void; botao?: ReactNode }) {
   return (
     <header className={/[^\s-]{14}/.test(titulo) ? 'hero hero-compacto titulo-longo' : 'hero hero-compacto'}>
+      {botao}
       {onVoltar && (
         <button type="button" className="botao-voltar" onClick={onVoltar} aria-label={TEXTOS.voltar}>
           ←

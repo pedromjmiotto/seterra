@@ -190,3 +190,15 @@ Três pedidos do usuário em 2026-12-26.
 - **Arquivos:** `src/components/{GeoMap.tsx,GeoMap.css,Compartilhar.tsx}`, `src/diario/Diario.tsx`, `src/game/{typeMode.ts,TypeGame.tsx}`, `src/estudo/Estudo.tsx`, `src/perguntas/Perguntas.tsx`, `src/telas.test.tsx`, docs.
 - **Verificação:** todas as etapas do `npm run check`, com teste novo da virada do dia; a cor da resposta medida antes e depois com o robô. Não testado num celular de verdade.
 - **Commit:** "Resposta visível com menos movimento, Desafio que vira o dia e barra do Digitar numa linha".
+
+### Rodada 498 — Menu de pausa em todos os quizzes
+
+Pedido do usuário em 2026-12-26.
+
+- **O que mudou:** Perguntas, Desafio diário, Mais quizzes, bandeiras de estados e a revisão do estudo têm o mesmo menu de pausa dos mapas, no lugar da seta. Ele abre pelo botão, pelo voltar do Android depois da primeira resposta e sozinho quando a pessoa sai do app. No fim, o botão volta a ser a seta.
+- **"O andamento será perdido"** só aparece quando é verdade: no Desafio diário e na revisão, cada resposta já fica guardada.
+- **Tempo jogado:** não conta o tempo em pausa.
+- **Fora:** o Desafio dentro do Modo estudo, que fica numa tela com seta própria. Se o Android encerrar o app no meio de uma rodada de perguntas, ela não reabre sozinha, como nos mapas.
+- **Arquivos:** `src/components/{TelaComPausa,MenuPausa,Cabecalho}.tsx`, `src/components/usePausa.ts`, `src/game/rodada.ts`, `src/perguntas/Perguntas.tsx`, `src/extras/Extras.tsx`, `src/estudo/Estudo.tsx`, `src/App.tsx`, `src/telas.test.tsx`, docs.
+- **Verificação:** todas as etapas do `npm run check`, com teste novo de uma partida inteira com pausa; fotos em 360 e 320 px, no escuro e com texto grande. Não testado num celular de verdade.
+- **Commit:** "Menu de pausa em todos os quizzes".

@@ -5,7 +5,7 @@ import { Ajustes, type usePausa } from './usePausa'
 import './MenuPausa.css'
 
 // Botão do alto do quiz e a caixa que ele abre. Com o quiz terminado não há o que perder: vira a seta de voltar.
-export function MenuPausa({ pausa: { rodando, comecou, pausado, abrir, fechar }, onSair }: { pausa: ReturnType<typeof usePausa>; onSair: () => void }) {
+export function MenuPausa({ pausa: { rodando, comecou, pausado, abrir, fechar }, onSair, classe = 'jogo-voltar' }: { pausa: ReturnType<typeof usePausa>; onSair: () => void; classe?: string }) {
   const caixa = useRef<HTMLDialogElement>(null)
   const ajustes = useContext(Ajustes)
   const [vendoAjustes, setVendoAjustes] = useState(false)
@@ -15,15 +15,15 @@ export function MenuPausa({ pausa: { rodando, comecou, pausado, abrir, fechar },
   }, [pausado])
   if (!rodando)
     return (
-      <button type="button" className="jogo-voltar" aria-label={TEXTOS.voltar} onClick={onSair}>
+      <button type="button" className={classe} aria-label={TEXTOS.voltar} onClick={onSair}>
         ←
       </button>
     )
   const mudar = (parte: Partial<NonNullable<typeof ajustes>['config']>) => ajustes!.mudar({ ...ajustes!.config, ...parte })
   return (
     <>
-      <button type="button" className="jogo-voltar" aria-label={TEXTOS.pausa} onClick={abrir}>
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" aria-hidden="true">
+      <button type="button" className={classe} aria-label={TEXTOS.pausa} onClick={abrir}>
+        <svg className="icone-pausa" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" aria-hidden="true">
           <path d="M3 5h18M3 12h18M3 19h18" />
         </svg>
       </button>

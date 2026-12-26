@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ReactElement } from 'react'
 import { usePintou } from '../components/usePintou'
 import { useVoltaNivel } from '../components/voltaAndroid'
 import { CabecalhoTela } from '../components/Cabecalho'
+import { TelaComPausa, useAndamento } from '../components/TelaComPausa'
 import { adiantarMapas, GeoMap, type EstadoRegiao } from '../components/GeoMap'
 import BANDEIRAS_ESTADOS from '../data/bandeirasEstados.json'
 import BANDEIRAS_REG from '../data/bandeirasRegioes.json'
@@ -53,7 +54,7 @@ import { entrega } from './entrega'
 import { GOVERNOS, governoDe } from './governo'
 import { mapaDosMembros } from './mapaDosMembros'
 import { TIPOS, type Tipo } from './tipos'
-import { registrarRodada, useTempoDeJogo } from '../game/rodada'
+import { registrarRodada } from '../game/rodada'
 import { adiantarRelevo, CORTE, soltarRelevos, Terra } from './Terra'
 import { distancias, perguntaVizinho, sortearDistintos, sortearRota, type Vizinhos } from './logica'
 
@@ -726,7 +727,7 @@ function Escolhas({ tipo, formas, so }: { tipo: TipoEscolha; formas: Map<string,
   }, [pronta, atual, seguinte, formas])
 
   useEffect(() => soltarRelevos, [])
-  const tempo = useTempoDeJogo()
+  const tempo = useAndamento(i < rodada.length, i > 0 || escolhido !== null)
   // Treino só dos erros: não conta nas estatísticas.
   const [treino, setTreino] = useState(false)
   const jogar = (r: Pergunta[], soErros = false) => { soltarRelevos(); setRodada(r); setI(0); setAcertos(0); setErros([]); setTreino(soErros); tempo.zerar() }
@@ -790,7 +791,7 @@ function Rota() {
   const [caminho, setCaminho] = useState<string[]>([])
   const atual = caminho.at(-1) ?? rota.origem
   const chegou = atual === rota.destino
-  const tempo = useTempoDeJogo()
+  const tempo = useAndamento(!chegou, caminho.length > 0)
   const passos = [...VIZINHOS[atual]].sort((a, b) => nome(a).localeCompare(nome(b), IDIOMA))
   // Sem caminho até o destino não acontece: fronteira vale nos dois sentidos.
   const faltam = distancias(VIZINHOS, rota.destino).get(atual)
@@ -869,7 +870,7 @@ function Ordem({ tipo, valores, instrucao, unidade, minimo }: { tipo: Tipo; valo
     else setRodadas({ ...rodadas, acertos: rodadas.acertos + 1 })
   }
   const abrir = (r: typeof rodadas) => { setFeitos([]); setErro(null); setErrou(false); setRodadas(r) }
-  const tempo = useTempoDeJogo()
+  const tempo = useAndamento(rodadas.rodada <= grupos.length, rodadas.rodada > 1 || feitos.length > 0 || errou)
   const [treino, setTreino] = useState(false)
   const jogar = (g: Pais[][], soErros = false) => { setGrupos(g); abrir({ rodada: 1, acertos: 0 }); setErros([]); setTreino(soErros); tempo.zerar() }
   if (rodadas.rodada > grupos.length)
@@ -925,7 +926,7 @@ function Membros({ tipo, titulo, certos, formas }: { tipo: Tipo; titulo: string;
   const [mapa] = useState(() => mapaDosMembros(certos, [...formas.values()]))
   const total = Math.min(RODADA, certos.filter((a) => formas.has(a)).length)
   const acabou = achados.length >= total
-  const tempo = useTempoDeJogo()
+  const tempo = useAndamento(!acabou, tentativas > 0)
   const acertou = ultimo !== null && certos.includes(ultimo)
   // Um erro que era o começo de um toque duplo (zoom) é desfeito.
   const antesDoErro = useRef<{ ultimo: string | null; errados: string[]; t: number } | null>(null)
@@ -1039,10 +1040,9 @@ export function Extras({ paises, direto, onVoltar }: { paises: Item[]; direto?: 
   }, [tipo, formas])
   if (tipo)
     return (
-      <section>
-        <CabecalhoTela favorito={`extra:${tipo}`} titulo={TEXTOS.extras.tipos[tipo]} icone={<IconeInicio nome="quebraCabeca" />} onVoltar={sair} />
+      <TelaComPausa favorito={`extra:${tipo}`} titulo={TEXTOS.extras.tipos[tipo]} icone={<IconeInicio nome="quebraCabeca" />} onVoltar={sair}>
         <Partida tipo={tipo} formas={formas} />
-      </section>
+      </TelaComPausa>
     )
   const grupos = (Object.keys(GRUPOS) as (keyof typeof GRUPOS)[]).map((g) => ({ g, lista: GRUPOS[g].filter((t) => normalizar(TEXTOS.extras.tipos[t]).includes(normalizar(busca))) })).filter(({ lista }) => lista.length > 0)
   return (

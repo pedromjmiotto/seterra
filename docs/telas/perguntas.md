@@ -19,3 +19,5 @@
 - **Tablet e computador (rodada 431):** o mapa da pergunta usa a altura que sobra, até a largura dos botões (`ESTILO_MAPA` em `Extras.tsx`).
 - **Tela baixa e deitada (rodada 431):** até 739 px de altura, respostas ao lado do mapa (`Perguntas.css`).
 - "Membros" e "fronteiras": as faixas vazias acima e abaixo do mapa são da regra do polo a polo, e somem ao dar zoom.
+
+- Menu de pausa (rodada 498): `usePausaSemRelogio`, em `src/components/usePausa.ts`. Mais quizzes e bandeiras de estados usam `TelaComPausa`, que troca a seta do cabeçalho pelo menu, e cada quiz avisa em que ponto está com `useAndamento`. No Desafio do Modo estudo não há menu: a seta é da tela de fora.

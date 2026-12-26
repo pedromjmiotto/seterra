@@ -3,6 +3,8 @@ import { Erros, type Erro } from '../perguntas/Erros'
 import ILHAS from '../data/ilhasOceania.json'
 import { CabecalhoTela } from '../components/Cabecalho'
 import { VoltarTopo } from '../components/VoltarTopo'
+import { MenuPausa } from '../components/MenuPausa'
+import { usePausaSemRelogio } from '../components/usePausa'
 import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react'
 import { BANDEIRAS, PAISES, type Pais } from '../data/paises'
 import { nomeEstado, type Item } from '../data/geo'
@@ -341,6 +343,8 @@ function RevisaoCidades({ ids: vencidas, onFim }: { ids: string[]; onFim: () => 
   const [mensagem, setMensagem] = useState('')
   const [errou, setErrou] = useState(false)
   const [erros, setErros] = useState<(Erro & { id: string })[]>([])
+  // Cada resposta já fica guardada: sair no meio não perde nada.
+  const pausa = usePausaSemRelogio(i < ids.length, false)
 
   if (i >= ids.length)
     return (
@@ -398,7 +402,7 @@ function RevisaoCidades({ ids: vencidas, onFim }: { ids: string[]; onFim: () => 
   return (
     <section className="perg">
       <div className="perg-barra">
-        <VoltarTopo onClick={onFim} />
+        <MenuPausa classe="voltar-topo" pausa={pausa} onSair={onFim} />
         <span>{i + 1}/{ids.length}</span>
         <span>{TEXTOS.acertos}: {i - erros.length + (concluido(e) && !errou ? 1 : 0)}</span>
       </div>

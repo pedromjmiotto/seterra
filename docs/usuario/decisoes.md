@@ -53,6 +53,9 @@ Não reabrir sem ele pedir. As exceções sobre dados estão no `CLAUDE.md`.
 - 2026-12-26: **tom de cor diferente para cada país**, ligado de fábrica, com chave para desligar em Configurações, aba Mapas.
 - 2026-12-26: **melhorar as 100 coisas mais antigas** do projeto, da mais antiga até a 100ª (`docs/pendencias/mais-antigas.md`).
 - 2026-12-26: **quando pedir para lançar junto com outros pedidos**, primeiro terminar o que está em andamento, depois fazer tudo o que foi pedido, e só então lançar uma versão única e completa. Nada de várias versões seguidas.
+- 2026-12-26: **menu de pausa em todos os quizzes**, também em Perguntas, Desafio diário e Mais quizzes.
+- 2026-12-26: a 0.120.0 **espera mais melhorias da lista** das 100 mais antigas antes de ir para o site.
+- 2026-12-26: conta da Cloudflare criada pelo usuário.
 
 ## Textos
 - Tudo traduzido nos idiomas do app, menos nomes de cidades.

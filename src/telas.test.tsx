@@ -280,8 +280,11 @@ describe('telas', { timeout: 30_000 }, () => {
     expect(tela.querySelector<HTMLInputElement>('.digitar-form input')!.placeholder).toBe('Capitais dos estados')
   })
 
-  it('sai das perguntas pela seta, e o desafio do dia continua de onde parou', async () => {
-    const voltar = () => act(async () => tela.querySelector<HTMLButtonElement>('.voltar-topo')!.click())
+  it('sai das perguntas pelo menu de pausa, e o desafio do dia continua de onde parou', async () => {
+    const voltar = async () => {
+      await act(async () => tela.querySelector<HTMLButtonElement>('.voltar-topo')!.click())
+      await tocar('Sair do quiz')
+    }
     for (const t of ['Modo treino', 'Bandeiras', 'Europa', 'Bandeira → país']) await tocar(t)
     await ver('1/10')
     await voltar()
@@ -303,6 +306,37 @@ describe('telas', { timeout: 30_000 }, () => {
     } finally {
       vi.useRealTimers()
     }
+  })
+
+  it('mais quizzes: pausa ao sair do app, continua na mesma pergunta e termina com a seta', async () => {
+    await ativarComplexo()
+    for (const t of ['Modo treino', 'Mais quizzes', 'Moedas']) await tocar(t)
+    await ver('1/10')
+    const pausa = () => tela.querySelector('.menu-pausa')
+    const titulo = tela.querySelector('.perg h2')!.textContent
+    Object.defineProperty(document, 'hidden', { value: true, configurable: true })
+    await act(async () => document.dispatchEvent(new Event('visibilitychange')))
+    Object.defineProperty(document, 'hidden', { value: false, configurable: true })
+    await act(async () => document.dispatchEvent(new Event('visibilitychange')))
+    expect(pausa()).toBeTruthy()
+    // Sem resposta dada, não há o que perder.
+    expect(tela.textContent).not.toContain('O andamento será perdido')
+    await tocar('Voltar ao quiz')
+    expect(tela.querySelector('.perg h2')!.textContent).toBe(titulo)
+    for (let i = 0; i < 10; i++) {
+      await vi.waitFor(() => expect(tela.querySelector('.perg-opcoes button')).toBeTruthy())
+      await act(async () => tela.querySelector<HTMLButtonElement>('.perg-opcoes button')!.click())
+      if (i === 0) {
+        await act(async () => tela.querySelector<HTMLButtonElement>('.botao-voltar')!.click())
+        await ver('O andamento será perdido')
+        await tocar('Voltar ao quiz')
+      }
+      await tocar('Próxima')
+    }
+    await ver('Fim de jogo')
+    await act(async () => tela.querySelector<HTMLButtonElement>('.botao-voltar')!.click())
+    expect(pausa()).toBeFalsy()
+    await ver('Mais quizzes')
   })
 
   it('desafio do dia: treina só os erros sem mudar a nota do dia', async () => {

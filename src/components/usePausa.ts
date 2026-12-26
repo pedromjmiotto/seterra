@@ -6,6 +6,9 @@ import { useAvisarSaida } from './voltaAndroid'
 // Ajustes do app, para o menu de pausa mudar sem sair do quiz.
 export const Ajustes = createContext<{ config: Config; mudar: (c: Config) => void } | null>(null)
 
+// Quiz com cabeçalho: ele avisa a tela em que ponto está (TelaComPausa).
+export const Andamento = createContext<{ pausado: boolean; avisar: (rodando: boolean, comecou: boolean) => void }>({ pausado: false, avisar: () => {} })
+
 interface Partida {
   modo: string
   rodando: boolean
@@ -13,8 +16,8 @@ interface Partida {
   // Reaberta depois de o app ser encerrado: começa em pausa.
   retomada: boolean
   inicio: number
-  // O que guardar para reabrir a partida.
-  dados: unknown
+  // O que guardar para reabrir a partida; sem isto, nada é guardado.
+  dados?: unknown
   // Recebe o tempo parado, que não conta no relógio.
   devolver: (ms: number) => void
 }
@@ -41,7 +44,7 @@ export function usePausa(partida: Partida) {
       if (!document.hidden) return
       const { modo, inicio, dados, desde } = atual.current
       const agora = desde ?? Date.now()
-      guardar(modo, agora - inicio, dados)
+      if (dados) guardar(modo, agora - inicio, dados)
       setDesde(agora)
     }
     document.addEventListener('visibilitychange', saiu)
@@ -52,3 +55,6 @@ export function usePausa(partida: Partida) {
   }, [rodando])
   return { rodando, comecou, pausado, abrir, fechar }
 }
+
+// Quizzes de perguntas: rodada curta, que não reabre sozinha, e sem relógio na tela (o tempo das estatísticas para em useTempoDeJogo).
+export const usePausaSemRelogio = (rodando: boolean, comecou: boolean) => usePausa({ modo: '', rodando, comecou, retomada: false, inicio: 0, devolver: () => {} })

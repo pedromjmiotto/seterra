@@ -47,6 +47,7 @@ import { divisao } from './dominio/divisoes'
 import { dominioRegiao, fracao, paisLiberado, porcento, temQuizEstados } from './game/dominio'
 import { Chave } from './components/Chave'
 import { Ajustes } from './components/usePausa'
+import { TelaComPausa } from './components/TelaComPausa'
 import { Abas } from './components/Abas'
 import { ListaItens } from './components/ListaItens'
 import { lerFavoritos } from './game/favoritos'
@@ -665,16 +666,23 @@ function Jogo() {
         />
       )}
       {tela.tipo === 'bandeirasEstados' && (
-        <>
-          <CabecalhoTela
-            favorito={tela.pais && `bandeiras:${tela.pais}`}
-            titulo={tela.pais ? `${TEXTOS.treinoBandeiras} · ${nomeDoPais(tela.pais, PAISES.find((p) => p.alpha2 === tela.pais)?.nome ?? '', idioma)}` : TEXTOS.treinoBandeiras}
+        tela.pais ? (
+          <TelaComPausa
+            key={tela.pais}
+            favorito={`bandeiras:${tela.pais}`}
+            titulo={`${TEXTOS.treinoBandeiras} · ${nomeDoPais(tela.pais, PAISES.find((p) => p.alpha2 === tela.pais)?.nome ?? '', idioma)}`}
             icone={<IconeInicio nome="bandeira" />}
-            onVoltar={() => setTela(tela.pai ?? (tela.pais ? { tipo: 'bandeirasEstados' } : { tipo: 'treino' }))}
-          />
-          {!tela.pais && seletorBandeiras('estados', setTela)}
-          <BandeirasEstados pais={tela.pais} onEscolher={(pais) => setTela({ tipo: 'bandeirasEstados', pais })} />
-        </>
+            onVoltar={() => setTela(tela.pai ?? { tipo: 'bandeirasEstados' })}
+          >
+            <BandeirasEstados pais={tela.pais} onEscolher={(pais) => setTela({ tipo: 'bandeirasEstados', pais })} />
+          </TelaComPausa>
+        ) : (
+          <>
+            <CabecalhoTela titulo={TEXTOS.treinoBandeiras} icone={<IconeInicio nome="bandeira" />} onVoltar={() => setTela(tela.pai ?? { tipo: 'treino' })} />
+            {seletorBandeiras('estados', setTela)}
+            <BandeirasEstados onEscolher={(pais) => setTela({ tipo: 'bandeirasEstados', pais })} />
+          </>
+        )
       )}
       {(tela.tipo === 'bandeiras' || tela.tipo === 'capitais') && tela.grupo !== undefined && (
         <Perguntas
