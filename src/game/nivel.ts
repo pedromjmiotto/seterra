@@ -8,10 +8,15 @@ const noCatalogo = new Set<string>(Object.values(CATALOGO).flat())
 
 // Quiz terminado vale 1; terminado sem errar, ou digitando todos os nomes, mais 2. Repetir o mesmo quiz não soma: o nível mede o que a pessoa sabe.
 export function pontosDeNivel(stats: Estatisticas): number {
-  const dominados = Object.fromEntries(Object.entries(stats).filter(([k, e]) => e.perfeitas > 0 || (k.endsWith(':digitar') && e.completas > 0)))
-  const contar = (s: Estatisticas) => [...quizzesFeitos(s)].filter((id) => noCatalogo.has(id)).length
-  return contar(stats) + 2 * contar(dominados)
+  const contar = (ids: Set<string>) => [...ids].filter((id) => noCatalogo.has(id)).length
+  return contar(quizzesFeitos(stats)) + 2 * contar(quizzesDominados(stats))
 }
+
+export const quizzesDominados = (stats: Estatisticas): Set<string> =>
+  quizzesFeitos(Object.fromEntries(Object.entries(stats).filter(([k, e]) => e.perfeitas > 0 || (k.endsWith(':digitar') && e.completas > 0))))
+
+// Frase do fim do quiz pela parte certa: 0 perfeito, 1 bom, 2 quase, 3 começando.
+export const reacaoDe = (parte: number): number => (parte >= 1 ? 0 : parte >= 0.7 ? 1 : parte >= 0.4 ? 2 : 3)
 
 // -1 antes do primeiro quiz.
 export const degrauDe = (pontos: number): number => DEGRAUS.filter((n) => pontos >= n).length - 1

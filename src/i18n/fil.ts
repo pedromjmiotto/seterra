@@ -276,6 +276,8 @@ export const fil = {
   favoritar: "Idagdag sa mga paborito",
   semFavoritos: "I-tap ang bituin sa itaas ng quiz para itago ito rito.",
   conquistas: 'Mga tagumpay',
+  reacoes: ["Perpekto!", "Magaling!", "Malapit na!", "Bawat laro ay tumutulong na makaalala."],
+  quizFeito: "tapos",
   nivelSeu: "Ang antas mo",
   nivelNovo: "Bagong antas",
   nivelProximo: "Susunod na antas",

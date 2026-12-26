@@ -1,3 +1,5 @@
+import { Reacao } from '../components/Reacao'
+import { marcas } from '../components/Marca'
 import { caixaEmGraus, maiorParte, partePrincipal, pertoDoQuadro } from '../components/mapaGeometria'
 import { geoArea, geoAzimuthalEqualArea, geoBounds, geoCentroid, geoDistance, geoEqualEarth, geoMercator, geoPath } from 'd3-geo'
 import { useEffect, useRef, useState, type ReactElement } from 'react'
@@ -736,6 +738,7 @@ function Escolhas({ tipo, formas, so }: { tipo: TipoEscolha; formas: Map<string,
     return (
       <section className="perg">
         <h2 key="fim" ref={focar} tabIndex={-1}>{TEXTOS.fimDeJogo}</h2>
+        <Reacao parte={acertos / rodada.length} />
         <p className="placar-final">{TEXTOS.resultadoPerguntas(acertos, rodada.length)}</p>
         <div className="lista-botoes">
           {erros.length > 0 && <button type="button" onClick={() => jogar(repetir(erros), true)}>{TEXTOS.treinarErros}</button>}
@@ -877,6 +880,7 @@ function Ordem({ tipo, valores, instrucao, unidade, minimo }: { tipo: Tipo; valo
     return (
       <section className="perg">
         <h2 key="fim" ref={focar} tabIndex={-1}>{TEXTOS.fimDeJogo}</h2>
+        <Reacao parte={rodadas.acertos / grupos.length} />
         <p className="placar-final">{TEXTOS.resultadoPerguntas(rodadas.acertos, grupos.length)}</p>
         <div className="lista-botoes">
           {erros.length > 0 && <button type="button" onClick={() => jogar(embaralhar(erros).map((g) => embaralhar(g)), true)}>{TEXTOS.treinarErros}</button>}
@@ -967,6 +971,7 @@ function Membros({ tipo, titulo, certos, formas }: { tipo: Tipo; titulo: string;
       <p className={`perg-msg ${acertou ? 'certo' : 'errado'}`} role="status">{ultimo ? `${acertou ? '✓' : '✗'} ${nome(ultimo)}` : '\u00a0'}</p>
       {acabou && (
         <>
+          <Reacao parte={achados.length / tentativas} />
           <p className="placar-final">{TEXTOS.resultadoPerguntas(achados.length, tentativas)}</p>
           <button type="button" onClick={() => { tempo.zerar(); setAchados([]); setTentativas(0); setUltimo(null); setErrados([]) }}>{TEXTOS.jogarDeNovoPerguntas}</button>
         </>
@@ -1045,6 +1050,7 @@ export function Extras({ paises, direto, onVoltar }: { paises: Item[]; direto?: 
       </TelaComPausa>
     )
   const grupos = (Object.keys(GRUPOS) as (keyof typeof GRUPOS)[]).map((g) => ({ g, lista: GRUPOS[g].filter((t) => normalizar(TEXTOS.extras.tipos[t]).includes(normalizar(busca))) })).filter(({ lista }) => lista.length > 0)
+  const marcaDe = marcas()
   return (
     <section>
       <CabecalhoTela titulo={TEXTOS.extras.titulo} icone={<IconeInicio nome="quebraCabeca" />} onVoltar={onVoltar} />
@@ -1059,6 +1065,7 @@ export function Extras({ paises, direto, onVoltar }: { paises: Item[]; direto?: 
             {lista.map((t) => (
               <button key={t} type="button" onClick={() => setTipo(t)}>
                 {TEXTOS.extras.tipos[t]}
+                {marcaDe([`extra:${t}`])}
               </button>
             ))}
           </div>

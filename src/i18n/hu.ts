@@ -276,6 +276,8 @@ export const hu = {
   favoritar: "Hozzáadás a kedvencekhez",
   semFavoritos: "Koppints a csillagra a kvíz tetején, hogy itt megőrizd.",
   conquistas: 'Eredmények',
+  reacoes: ["Tökéletes!", "Szép munka!", "Majdnem!", "Minden játék segít megjegyezni."],
+  quizFeito: "kész",
   nivelSeu: "A szinted",
   nivelNovo: "Új szint",
   nivelProximo: "Következő szint",

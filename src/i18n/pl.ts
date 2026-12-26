@@ -276,6 +276,8 @@ export const pl = {
   favoritar: "Dodaj do ulubionych",
   semFavoritos: "Dotknij gwiazdki u góry quizu, aby zachować go tutaj.",
   conquistas: 'Osiągnięcia',
+  reacoes: ["Idealnie!", "Dobra robota!", "Prawie!", "Każda gra pomaga zapamiętać."],
+  quizFeito: "ukończony",
   nivelSeu: "Twój poziom",
   nivelNovo: "Nowy poziom",
   nivelProximo: "Następny poziom",

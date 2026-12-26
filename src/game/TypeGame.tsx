@@ -1,3 +1,4 @@
+import { Reacao } from '../components/Reacao'
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { GeoMap, type Dificuldade, type Enquadramento, type EstadoRegiao, type Ponto } from '../components/GeoMap'
 import { DisputaNoMapa } from '../components/NotasDisputa'
@@ -178,6 +179,7 @@ export function TypeGame(props: TypeGameProps) {
         {acabou && (
           <div className="digitar-fim">
             <h2>{TEXTOS.fimDeJogo}</h2>
+            <Reacao parte={estado.encontrados.length / estado.ids.length} />
             <p className="clicar-pontos">{porcento(estado.encontrados.length / estado.ids.length)}</p>
             <p>
               {TEXTOS.tempo}: {formatarTempo(tempo)} · {TEXTOS.encontrados}: {estado.encontrados.length}/{estado.ids.length}

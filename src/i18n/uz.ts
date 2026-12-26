@@ -276,6 +276,8 @@ export const uz = {
   favoritar: "Sevimlilarga qo‘shish",
   semFavoritos: "Viktorinani shu yerda saqlash uchun tepadagi yulduzchani bosing.",
   conquistas: 'Yutuqlar',
+  reacoes: ["Mukammal!", "Barakalla!", "Oz qoldi!", "Har bir o‘yin eslab qolishga yordam beradi."],
+  quizFeito: "tugatilgan",
   nivelSeu: "Darajangiz",
   nivelNovo: "Yangi daraja",
   nivelProximo: "Keyingi daraja",

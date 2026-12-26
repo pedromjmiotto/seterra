@@ -276,6 +276,8 @@ export const de = {
   favoritar: "Zu Favoriten hinzufügen",
   semFavoritos: "Tippe oben in einem Quiz auf den Stern, um es hier zu speichern.",
   conquistas: 'Erfolge',
+  reacoes: ["Perfekt!", "Gut gemacht!", "Fast geschafft!", "Mit jeder Runde bleibt mehr hängen."],
+  quizFeito: "geschafft",
   nivelSeu: "Dein Level",
   nivelNovo: "Neues Level",
   nivelProximo: "Nächstes Level",

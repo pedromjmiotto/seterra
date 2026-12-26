@@ -1,3 +1,4 @@
+import { marcas } from '../components/Marca'
 import type { ReactNode } from 'react'
 // Escolha de um dos 7 grupos de região para o treino de bandeiras e capitais (grupos em scripts/dados/build-grupos-regiao.mjs).
 import { CabecalhoTela } from '../components/Cabecalho'
@@ -16,6 +17,7 @@ export function paisesDoGrupo(grupo: number): Pais[] {
 }
 
 export function GruposRegiao({ titulo, icone, onVoltar, onEscolher, topo }: { titulo: string; icone: 'bandeira' | 'predio'; onVoltar: () => void; onEscolher: (grupo: number) => void; topo?: ReactNode }) {
+  const marcaDe = marcas()
   return (
     <section className="perg">
       <CabecalhoTela titulo={titulo} icone={<IconeInicio nome={icone} />} onVoltar={onVoltar} />
@@ -25,6 +27,7 @@ export function GruposRegiao({ titulo, icone, onVoltar, onEscolher, topo }: { ti
           <button key={nome} type="button" onClick={() => onEscolher(i + 1)}>
             <span className="icone-tile" aria-hidden="true">{iconeQuiz(ICONE_DO_GRUPO[i])}</span>
             {nome}
+            {marcaDe([`perg:${icone === 'bandeira' ? 'bandeiras' : 'capitais'}:${i + 1}`])}
           </button>
         ))}
       </div>

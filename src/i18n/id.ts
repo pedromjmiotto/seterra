@@ -276,6 +276,8 @@ export const id = {
   favoritar: "Tambahkan ke favorit",
   semFavoritos: "Ketuk bintang di bagian atas kuis untuk menyimpannya di sini.",
   conquistas: 'Pencapaian',
+  reacoes: ["Sempurna!", "Kerja bagus!", "Hampir!", "Setiap permainan membantumu mengingat."],
+  quizFeito: "selesai",
   nivelSeu: "Tingkatmu",
   nivelNovo: "Tingkat baru",
   nivelProximo: "Tingkat berikutnya",

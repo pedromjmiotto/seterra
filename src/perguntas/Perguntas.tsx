@@ -1,3 +1,4 @@
+import { Reacao } from '../components/Reacao'
 import { CabecalhoTela } from '../components/Cabecalho'
 import { ListaItens } from '../components/ListaItens'
 import { IconeInicio } from '../components/IconesInicio'
@@ -207,6 +208,7 @@ export function Perguntas({ onVoltar, rodadaFixa, novaRodada, aoFim, aoResposta,
       <section className="perg">
         {onVoltar && <VoltarTopo onClick={sair} />}
         <h2 ref={focar} tabIndex={-1}>{TEXTOS.fimDeJogo}</h2>
+        <Reacao parte={fase.acertos / fase.rodada.length} />
         <p className="placar-final">{TEXTOS.resultadoPerguntas(fase.acertos, fase.rodada.length)}</p>
         <div className="lista-botoes">
           {errosDe(fase).length > 0 && (

@@ -276,6 +276,8 @@ export const yo = {
   favoritar: "Fi kún àwọn ayànfẹ́",
   semFavoritos: "Tẹ ìràwọ̀ tó wà lókè quiz láti fi pamọ́ síbí.",
   conquistas: 'Àṣeyọrí',
+  reacoes: ["Ó pé!", "O ṣe dáadáa!", "Ó kù díẹ̀!", "Eré kọ̀ọ̀kan ń ràn ọ́ lọ́wọ́ láti rántí."],
+  quizFeito: "ti parí",
   nivelSeu: "Ìpele rẹ",
   nivelNovo: "Ìpele tuntun",
   nivelProximo: "Ìpele tó kàn",

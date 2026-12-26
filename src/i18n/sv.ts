@@ -276,6 +276,8 @@ export const sv = {
   favoritar: "Lägg till i favoriter",
   semFavoritos: "Tryck på stjärnan högst upp i ett quiz för att spara det här.",
   conquistas: 'Prestationer',
+  reacoes: ["Perfekt!", "Bra jobbat!", "Nästan!", "Varje omgång hjälper dig att minnas."],
+  quizFeito: "klart",
   nivelSeu: "Din nivå",
   nivelNovo: "Ny nivå",
   nivelProximo: "Nästa nivå",

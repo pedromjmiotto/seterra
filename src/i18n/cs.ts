@@ -276,6 +276,8 @@ export const cs = {
   favoritar: "Přidat do oblíbených",
   semFavoritos: "Klepnutím na hvězdičku nahoře v kvízu ho uložíte sem.",
   conquistas: 'Úspěchy',
+  reacoes: ["Perfektní!", "Skvělá práce!", "Už jen kousek!", "Každá hra pomáhá si pamatovat."],
+  quizFeito: "hotovo",
   nivelSeu: "Tvoje úroveň",
   nivelNovo: "Nová úroveň",
   nivelProximo: "Další úroveň",

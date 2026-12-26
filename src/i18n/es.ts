@@ -276,6 +276,8 @@ export const es: Textos = {
   favoritar: "Guardar en favoritos",
   semFavoritos: "Toca la estrella en la parte superior de un quiz para guardarlo aquí.",
   conquistas: 'Logros',
+  reacoes: ["¡Perfecto!", "¡Muy bien!", "¡Casi!", "Cada partida ayuda a recordar."],
+  quizFeito: "hecho",
   nivelSeu: "Tu nivel",
   nivelNovo: "Nuevo nivel",
   nivelProximo: "Próximo nivel",

@@ -1,3 +1,4 @@
+import { Reacao } from '../components/Reacao'
 import { focar } from '../components/focar'
 import { Erros, type Erro } from '../perguntas/Erros'
 import ILHAS from '../data/ilhasOceania.json'
@@ -356,6 +357,7 @@ function RevisaoCidades({ ids: vencidas, onFim }: { ids: string[]; onFim: () => 
       <section className="perg">
         <VoltarTopo onClick={onFim} />
         <h2 ref={focar} tabIndex={-1}>{TEXTOS.fimDeJogo}</h2>
+        <Reacao parte={(ids.length - erros.length) / ids.length} />
         <p className="placar-final">{TEXTOS.resultadoPerguntas(ids.length - erros.length, ids.length)}</p>
         {erros.length > 0 && (
           <button type="button" onClick={() => {

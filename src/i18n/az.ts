@@ -276,6 +276,8 @@ export const az = {
   favoritar: "Seçilmişlərə əlavə et",
   semFavoritos: "Viktorinanı burada saxlamaq üçün yuxarıdakı ulduza toxunun.",
   conquistas: 'Nailiyyətlər',
+  reacoes: ["Mükəmməl!", "Afərin!", "Az qaldı!", "Hər oyun yadda saxlamağa kömək edir."],
+  quizFeito: "bitib",
   nivelSeu: "Səviyyən",
   nivelNovo: "Yeni səviyyə",
   nivelProximo: "Növbəti səviyyə",

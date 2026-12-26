@@ -281,6 +281,8 @@ export const pt = {
   favoritar: "Guardar nos favoritos",
   semFavoritos: "Toque na estrela no alto de um quiz para guardá-lo aqui.",
   conquistas: 'Conquistas',
+  reacoes: ["Perfeito!", "Mandou bem!", "Quase lá!", "Cada partida ajuda a lembrar."],
+  quizFeito: "feito",
   nivelSeu: "Seu nível",
   nivelNovo: "Novo nível",
   nivelProximo: "Próximo nível",

@@ -1,6 +1,7 @@
 import { temProgresso, zerarQuiz } from './game/zerar'
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useState, Fragment, type ReactNode } from 'react'
 import { IconeContinente } from './components/IconeContinente'
+import { marcas } from './components/Marca'
 import { MedidorFps } from './components/MedidorFps'
 import { Medalha, nomeDoNivel, SubiuNivel } from './components/Nivel'
 import { telaAdiada } from './components/telaAdiada'
@@ -356,7 +357,7 @@ function Jogo() {
   const abrir = (quizId: string, pai: Tela) => setTela({ tipo: 'modo', quizId, pai })
   // Com motivo, o botão fica bloqueado: toque mostra o aviso em vez de abrir.
   const nivelAtual = tela.tipo === 'inicio' ? degrauDe(pontosDeNivel(lerEstatisticas())) : -1
-  const botao = (rotulo: string, aoClicar: () => void, icone?: ReactNode, descricao?: string, motivo?: string, aoBloquear?: () => void, classe?: string) => (
+  const botao = (rotulo: string, aoClicar: () => void, icone?: ReactNode, descricao?: string, motivo?: string, aoBloquear?: () => void, classe?: string, marca?: ReactNode) => (
     <button
       key={rotulo}
       type="button"
@@ -366,16 +367,20 @@ function Jogo() {
       {motivo && '🔒 '}
       {icone && <span className="icone-tile" aria-hidden="true">{icone}</span>}
       {descricao ? <span className="botao-texto"><b>{rotulo}</b><small>{descricao}</small></span> : rotulo}
+      {marca}
     </button>
   )
 
   // Lista única de "Começar" e de Mapas: eram duas telas quase iguais, uma dentro da outra.
+  const marcaDe = tela.tipo === 'mundo' || tela.tipo === 'mapas' || tela.tipo === 'continente' || tela.tipo === 'favoritos' ? marcas() : () => null
+  const botaoQuiz = (rotulo: string, aoClicar: () => void, id: string, ids = [id]) => botao(rotulo, aoClicar, iconeQuiz(id), undefined, undefined, undefined, undefined, marcaDe(ids))
+  const idsDoContinente = (c: (typeof CONTINENTES)[number]) => [c.quiz.id, ...(c.subregioes.length > 1 ? c.subregioes.map((s) => s.id) : []), ...(c.nome === 'Américas' ? QUIZZES_AMERICAS.map((s) => s.id) : [])]
   const listaContinentes = (pai: Tela) => (
     <div className="lista-botoes">
-      {botao(TEXTOS.mundoInteiro, () => abrir(QUIZ_MUNDO.id, pai), iconeQuiz('mundo'))}
+      {botaoQuiz(TEXTOS.mundoInteiro, () => abrir(QUIZ_MUNDO.id, pai), 'mundo')}
       {/* Continente de uma sub-região só (Oceania): não há o que escolher. */}
-      {CONTINENTES.map((c) => botao(nomeRegiao(c.nome), () => (c.subregioes.length > 1 ? setTela({ tipo: 'continente', nome: c.nome, pai }) : abrir(c.quiz.id, pai)), iconeQuiz(c.quiz.id)))}
-      {botao(TEXTOS.maioresCidades, () => setTela({ tipo: 'maiores', pai }), iconeQuiz('cidades:mundo'))}
+      {CONTINENTES.map((c) => botaoQuiz(nomeRegiao(c.nome), () => (c.subregioes.length > 1 ? setTela({ tipo: 'continente', nome: c.nome, pai }) : abrir(c.quiz.id, pai)), c.quiz.id, idsDoContinente(c)))}
+      {botaoQuiz(TEXTOS.maioresCidades, () => setTela({ tipo: 'maiores', pai }), 'cidades:mundo')}
     </div>
   )
   // Só no modo complexo: o toque explica e deixa ligar ali mesmo.
@@ -514,7 +519,8 @@ function Jogo() {
           <CabecalhoTela titulo={TEXTOS.favoritos} icone={<IconeInicio nome="estrela" />} onVoltar={() => setTela({ tipo: 'inicio' })} />
           {favoritos.length === 0 && <p className="sem-favoritos">{TEXTOS.semFavoritos}</p>}
           <div className="lista-botoes">
-            {favoritos.map((id) => <Fragment key={id}>{botao(tituloEstatistica(id, idioma, nomesEstados), () => abrirQuiz(id), iconeQuiz(id))}</Fragment>)}
+            {favoritos.length === 0 && botao(TEXTOS.modoTreino, () => setTela({ tipo: 'treino' }), <IconeInicio nome="treino" />, TEXTOS.descTreino, undefined, undefined, 'botao-comecar')}
+            {favoritos.map((id) => <Fragment key={id}>{botaoQuiz(tituloEstatistica(id, idioma, nomesEstados), () => abrirQuiz(id), id)}</Fragment>)}
           </div>
         </>
       )}
@@ -751,8 +757,8 @@ function Jogo() {
             <CabecalhoTela titulo={nomeRegiao(c.nome)} icone={iconeQuiz(c.quiz.id)} onVoltar={() => setTela(tela.pai)} />
             <p>{TEXTOS.escolhaSubregiao}</p>
             <div className="lista-botoes">
-              {botao(infoQuiz(c.quiz.id).titulo, () => abrir(c.quiz.id, eu), iconeQuiz(c.quiz.id))}
-              {[...c.subregioes, ...(c.nome === 'Américas' ? QUIZZES_AMERICAS : [])].map((s) => botao(nomeRegiao(s.titulo), () => abrir(s.id, eu), iconeQuiz(s.id)))}
+              {botaoQuiz(infoQuiz(c.quiz.id).titulo, () => abrir(c.quiz.id, eu), c.quiz.id)}
+              {[...c.subregioes, ...(c.nome === 'Américas' ? QUIZZES_AMERICAS : [])].map((s) => botaoQuiz(nomeRegiao(s.titulo), () => abrir(s.id, eu), s.id))}
             </div>
           </>
         )

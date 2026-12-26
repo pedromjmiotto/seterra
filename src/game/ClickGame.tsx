@@ -1,3 +1,4 @@
+import { Reacao } from '../components/Reacao'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { GeoMap, type Dificuldade, type EstadoRegiao, type Enquadramento, type Ponto } from '../components/GeoMap'
 import { DisputaNoMapa } from '../components/NotasDisputa'
@@ -214,6 +215,7 @@ export function ClickGame(props: ClickGameProps) {
       {terminou && (
         <div className="clicar-resumo">
           <h2>{TEXTOS.fimDeJogo}</h2>
+          <Reacao parte={contar(estado).primeira / ids.length} />
           <p className="clicar-pontos">{porcento(fracao({ ...contar(estado), acertos: contar(estado).primeira, total: ids.length }))}</p>
           <p>
             {TEXTOS.tempo}: {formatarTempo(tempo)} · {TEXTOS.erros}: {estado.erros}

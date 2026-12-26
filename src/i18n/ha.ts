@@ -276,6 +276,8 @@ export const ha = {
   favoritar: "Ƙara cikin waɗanda aka fi so",
   semFavoritos: "Taɓa tauraron da ke saman quiz domin adana shi a nan.",
   conquistas: 'Nasarori',
+  reacoes: ["Cikakke!", "Ka yi kyau!", "Saura kaɗan!", "Kowane wasa yana taimaka maka ka tuna."],
+  quizFeito: "an gama",
   nivelSeu: "Matakinka",
   nivelNovo: "Sabon mataki",
   nivelProximo: "Mataki na gaba",

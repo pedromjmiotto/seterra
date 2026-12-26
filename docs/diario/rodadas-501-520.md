@@ -74,3 +74,12 @@
 - **Arquivos:** `src/game/{nivel.ts,estatisticas.ts}` (+teste), `src/components/Nivel.{tsx,css}`, `src/App.tsx`, `src/estatisticas/Estatisticas.tsx`, `src/index.css`, `src/perguntas/Perguntas.css`, `src/i18n/*`, docs.
 - **Verificação:** todas as etapas do `npm run check` (560 testes, dois novos); fotos em 360, 320 (alemão, letra grande, escuro) e 1280 px. Não visto num celular de verdade; traduções sem revisão de quem fala os idiomas.
 - **Commit:** "Níveis de habilidade, botões que reagem ao toque e tela inicial com destaque".
+
+### Rodada 508 — O fim do quiz reage ao resultado e as listas mostram o progresso
+
+- **Fim do quiz:** a frase muda conforme os acertos ("Perfeito!", "Mandou bem!", "Quase lá!", "Cada partida ajuda a lembrar."). Sem nenhum erro, aparece um carimbo de passaporte. Vale para mapas (clicar e digitar), perguntas, Mais quizzes e Modo estudo.
+- **Listas:** cada quiz mostra ✓ se foi terminado e estrela se foi dominado; o continente mostra quantos foram terminados ("1/3"). Vale em Começar, Mapas, continentes, Bandeiras, Capitais, Mais quizzes e Favoritos.
+- **Favoritos vazio:** ganhou um botão para o Modo treino.
+- **Arquivos:** `src/components/{Reacao,Marca}.{tsx,css}`, `src/game/nivel.ts` (+teste), `src/App.tsx`, telas de quiz, `src/i18n/*`, docs.
+- **Verificação:** todas as etapas do `npm run check` (561 testes, um novo); fotos em 360, 320 (escuro, letra grande) e 1280 px (só o fim dos quizzes de mapa). Não visto: o fim do Modo estudo por foto, celular de verdade. Traduções sem revisão de quem fala os idiomas.
+- **Commit:** "O fim do quiz reage ao resultado e as listas mostram o progresso".

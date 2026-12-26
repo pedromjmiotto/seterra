@@ -276,6 +276,8 @@ export const sw = {
   favoritar: "Ongeza kwenye vipendwa",
   semFavoritos: "Gusa nyota iliyo juu ya swali ili kulihifadhi hapa.",
   conquistas: 'Mafanikio',
+  reacoes: ["Kamili!", "Umefanya vizuri!", "Karibu ufike!", "Kila mchezo hukusaidia kukumbuka."],
+  quizFeito: "imekamilika",
   nivelSeu: "Kiwango chako",
   nivelNovo: "Kiwango kipya",
   nivelProximo: "Kiwango kinachofuata",

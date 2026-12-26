@@ -276,6 +276,8 @@ export const ro = {
   favoritar: "Adaugă la favorite",
   semFavoritos: "Atinge steaua din partea de sus a unui quiz ca să îl păstrezi aici.",
   conquistas: 'Realizări',
+  reacoes: ["Perfect!", "Foarte bine!", "Aproape!", "Fiecare joc te ajută să ții minte."],
+  quizFeito: "terminat",
   nivelSeu: "Nivelul tău",
   nivelNovo: "Nivel nou",
   nivelProximo: "Nivelul următor",

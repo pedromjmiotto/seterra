@@ -288,6 +288,8 @@ export const nl = {
   favoritar: "Toevoegen aan favorieten",
   semFavoritos: "Tik op de ster bovenaan een quiz om hem hier te bewaren.",
   conquistas: 'Prestaties',
+  reacoes: ["Perfect!", "Goed gedaan!", "Bijna!", "Elke ronde helpt je onthouden."],
+  quizFeito: "klaar",
   nivelSeu: "Jouw niveau",
   nivelNovo: "Nieuw niveau",
   nivelProximo: "Volgend niveau",

@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 import { atualizar, type Estatisticas } from './estatisticas'
-import { DEGRAUS, degrauDe, divisaoDe, medalhaDe, pontosDeNivel } from './nivel'
+import { DEGRAUS, degrauDe, divisaoDe, medalhaDe, pontosDeNivel, quizzesDominados, reacaoDe } from './nivel'
 
 const jogar = (s: Estatisticas, quiz: string, modo: string, acertos: number, completo = true) => atualizar(s, quiz, modo, { tempoMs: 1, acertos, total: 10, completo })
 
@@ -25,4 +25,10 @@ it('os degraus vão de nenhum a Mestre I', () => {
   expect([medalhaDe(degrauDe(99999)), divisaoDe(degrauDe(99999))]).toEqual([5, 'I'])
   expect(DEGRAUS).toEqual([...DEGRAUS].sort((a, b) => a - b))
   expect(DEGRAUS).toHaveLength(18)
+})
+
+it('dominado e reação do fim', () => {
+  const s = jogar(jogar({}, 'mundo', 'clicar', 9), 'cont:Europa', 'clicar', 10)
+  expect([...quizzesDominados(s)]).toEqual(['cont:Europa'])
+  expect([1, 0.99, 0.7, 0.69, 0.4, 0.3, 0].map(reacaoDe)).toEqual([0, 1, 1, 2, 2, 3, 3])
 })

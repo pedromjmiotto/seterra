@@ -14,8 +14,12 @@ Análise da rodada 507, por fotos em 360 px (claro e escuro) e 1280 px.
 - Toque, resposta certa, resposta errada e placar final animados.
 - Níveis de habilidade com medalha própria (o globo do jogo).
 
+## Feito na 508
+- Fim de quiz com frase conforme o resultado e carimbo de passaporte quando não há erro (`src/components/Reacao.tsx`).
+- Marcas nas listas: ✓ terminado, estrela dominado, "1/3" num continente (`src/components/Marca.tsx`).
+- Favoritos vazio leva ao Modo treino.
+
 ## Falta, em ordem
-1. Fim de quiz com reação ao resultado: frase diferente para poucos, muitos e todos os acertos; carimbo de passaporte no resultado perfeito.
-2. Progresso nas listas: em cada continente, uma marca do que já foi terminado e dominado.
-3. Computador: tela inicial em duas colunas, com o globo ao lado.
-4. Telas vazias (favoritos, estatísticas de quem nunca jogou) com um convite e um botão.
+1. Computador: tela inicial em duas colunas, com o globo ao lado.
+2. Estatísticas de quem nunca jogou: convite com um botão.
+3. Desafio diário: a mesma reação no fim.

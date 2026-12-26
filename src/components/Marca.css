@@ -1,0 +1,8 @@
+.marca-quiz { flex: none; margin-left: auto; font-size: var(--texto-s); font-weight: 700; color: var(--cor-texto-suave); }
+.marca-quiz svg { display: block; width: 24px; height: 24px; }
+.marca-feito path { fill: none; stroke: var(--cor-certo); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.marca-dominado path { fill: var(--cor-destaque); stroke: #8a6100; stroke-width: 1.2; stroke-linejoin: round; }
+/* Botões de texto centralizado: a marca fica na ponta sem empurrar o nome. */
+.lista-quizzes button { position: relative; }
+.lista-quizzes button:has(> .marca-quiz) { padding-inline: 44px; }
+.lista-quizzes .marca-quiz { position: absolute; right: 12px; top: 50%; translate: 0 -50%; }
