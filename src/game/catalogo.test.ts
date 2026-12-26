@@ -27,6 +27,9 @@ it('quiz feito é o que foi até o fim, em qualquer modo, uma vez só', () => {
   expect(feitosDe('mapas', quizzesFeitos(s))).toBe(0)
   const horas = todasAsConquistas(s, []).filter((c) => c.tipo === 'meta' && c.id === 'horas')
   expect(horas.map((c) => c.feita)).toEqual([true, false, false, false, false])
+  // Quiz de versão passada vale o de hoje, sem contar duas vezes.
+  s = atualizar(atualizar(s, 'estados-eua', 'clicar', r), 'dom:estados:US', 'clicar', r)
+  expect(feitosDe('estados', quizzesFeitos(s))).toBe(2)
 })
 
 it('toda conquista de quizzes dá para alcançar', () => {

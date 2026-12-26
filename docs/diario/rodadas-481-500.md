@@ -122,3 +122,13 @@ Pedido do usuário em 2026-12-26, comparando com a descrição do Seterra na loj
 - **Arquivos:** `src/game/{catalogo,rodada,estatisticas,tempo}.ts`, `src/components/{Abas,ListaItens,IconesInicio}.tsx`, `src/estatisticas/`, `src/extras/`, `src/perguntas/Perguntas.tsx`, `src/dominio/DominioAmerica.tsx`, `src/App.tsx`, 19 idiomas.
 - **Verificação:** todas as etapas do `npm run check`, com testes novos da contagem; fotos em 360 e 320 px e no computador, em 5 idiomas, tema escuro e texto grande. Traduções escritas pelo modelo, sem revisão de falante. Não testado num celular de verdade.
 - **Commit:** "Configurações em abas, total de quizzes nas estatísticas e lista de nomes no começo".
+
+### Rodada 492 — Estatísticas rápidas com muitos quizzes jogados
+
+- **O que mudou:** a aba "Seus quizzes" abre em 0,02 s, contra 0,14 s antes; a de conquistas, em 0,03 s, contra 0,06 s. As listas são montadas aos poucos, e a de quizzes só com a aba aberta.
+- **Medido (4x mais lento, 300 quizzes jogados, 2 vezes):** trocar de aba nas configurações leva 0,01 s; abrir a lista de 198 países, 0,014 s, com um quadro de 45 ms em uma das duas vezes; abrir as estatísticas, 0,06 s.
+- **Conferido:** as 3.008 cidades do total batem com os arquivos dos países, sem sobra nem falta.
+- **Corrigido:** o quiz antigo dos estados dos EUA conta como o de hoje para quem o fez em versão passada.
+- **Arquivos:** `src/estatisticas/Estatisticas.tsx`, `src/components/ListaItens.tsx`, `src/game/catalogo.ts`, docs.
+- **Verificação:** todas as etapas do `npm run check`. Não testado num celular de verdade.
+- **Commit:** "Estatísticas rápidas com muitos quizzes jogados".

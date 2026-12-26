@@ -19,9 +19,12 @@ export type Categoria = keyof typeof CATALOGO
 export const CATEGORIAS = Object.keys(CATALOGO) as Categoria[]
 export const TOTAL_QUIZZES = CATEGORIAS.reduce((n, c) => n + CATALOGO[c].length, 0)
 
+// Ids de versões passadas, com o quiz que hoje está no lugar.
+const ANTIGOS: Record<string, string> = { 'sub:Oceania': 'cont:Oceania', 'estados-eua': 'dom:estados:US' }
+
 // Quizzes já levados até o fim ao menos uma vez, em qualquer modo.
 export function quizzesFeitos(stats: Estatisticas): Set<string> {
   const ids = Object.entries(stats).filter(([, e]) => e.completas > 0).map(([k]) => k.slice(0, k.lastIndexOf(':')))
-  return new Set(ids.map((id) => (id === 'sub:Oceania' ? 'cont:Oceania' : id)))
+  return new Set(ids.map((id) => ANTIGOS[id] ?? id))
 }
 export const feitosDe = (c: Categoria, feitos: Set<string>) => CATALOGO[c].filter((id) => feitos.has(id)).length

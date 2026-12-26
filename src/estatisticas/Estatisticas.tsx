@@ -4,6 +4,7 @@ import { CATALOGO, CATEGORIAS, feitosDe, quizzesFeitos, TOTAL_QUIZZES, type Cate
 import { diasFeitos } from '../game/diario'
 import { formatarDuracao, formatarTempo } from '../game/tempo'
 import { IDIOMA, LOCALE_NUMEROS, TEXTOS } from '../textos'
+import { AosPoucos } from '../components/AosPoucos'
 import { Abas } from '../components/Abas'
 import { CabecalhoTela } from '../components/Cabecalho'
 import { IconeInicio, type NomeIcone } from '../components/IconesInicio'
@@ -70,8 +71,9 @@ export function Estatisticas({ tituloDe, onVoltar }: { tituloDe: (quizId: string
   const totalFeitos = CATEGORIAS.reduce((n, c) => n + feitosDe(c, feitos), 0)
   const nomes = nomesCategorias()
   const linhas = Object.entries(stats).filter(([, e]) => e.partidas > 0)
-  // Em ordem alfabética, para achar um quiz sem ler a lista toda.
-  const quizzes = linhas
+  // Em ordem alfabética, para achar um quiz sem ler a lista toda. Só com a aba aberta: centenas de quizzes atrasavam o toque nas outras.
+  const { compare } = new Intl.Collator(IDIOMA)
+  const quizzes = (aba === 'quizzes' ? linhas : [])
     .map(([chave, e]) => {
       const corte = chave.lastIndexOf(':')
       const quizId = chave.slice(0, corte)
@@ -79,7 +81,7 @@ export function Estatisticas({ tituloDe, onVoltar }: { tituloDe: (quizId: string
       const modo = /^(extra|perg|bandeiras):/.test(quizId) ? '' : ` · ${chave.slice(corte + 1) === 'clicar' ? TEXTOS.modoClicar : TEXTOS.modoDigitar}`
       return { chave, e, quizId, titulo: tituloDe(quizId) + modo }
     })
-    .sort((a, b) => a.titulo.localeCompare(b.titulo, IDIOMA))
+    .sort((a, b) => compare(a.titulo, b.titulo))
   const partidas = linhas.reduce((soma, [, e]) => soma + e.partidas, 0)
   const acertos = linhas.reduce((soma, [, e]) => soma + e.acertos, 0)
   const total = linhas.reduce((soma, [, e]) => soma + e.total, 0)
@@ -155,6 +157,7 @@ export function Estatisticas({ tituloDe, onVoltar }: { tituloDe: (quizId: string
         <p className="vazio">{TEXTOS.semEstatisticas}</p>
       ) : (
         <ul className="lista-quizzes">
+          <AosPoucos>
           {quizzes.map(({ chave, e, quizId, titulo }) => {
             const pct = Math.floor(precisao(e) * 100 + 1e-9)
             return (
@@ -178,6 +181,7 @@ export function Estatisticas({ tituloDe, onVoltar }: { tituloDe: (quizId: string
               </li>
             )
           })}
+          </AosPoucos>
         </ul>
       ))}
 
@@ -188,7 +192,7 @@ export function Estatisticas({ tituloDe, onVoltar }: { tituloDe: (quizId: string
             <Barra nome={TEXTOS.conquistas} parte={ganhas.length / lista.length} />
           </div>
           <ul className="conquistas todas">
-            {[...ganhas, ...lista.filter((c) => !c.feita)].map((c) => <LinhaConquista key={`${c.id}${c.tipo === 'meta' ? c.meta : ''}`} c={c} tituloDe={tituloDe} />)}
+            <AosPoucos>{[...ganhas, ...lista.filter((c) => !c.feita)].map((c) => <LinhaConquista key={`${c.id}${c.tipo === 'meta' ? c.meta : ''}`} c={c} tituloDe={tituloDe} />)}</AosPoucos>
           </ul>
         </>
       )}
