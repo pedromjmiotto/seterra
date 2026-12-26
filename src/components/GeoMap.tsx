@@ -682,6 +682,7 @@ const travarVertical = useRef(false)
     let base: { escala: number; ex: number; ey: number; largura: number; altura: number } | null = null
     let encolhe = 1
     let formasTimer = 0
+    let nitidoTimer = 0
     const desenharGl = (t: { k: number; x: number; y: number }) => {
       if (!base || !glRef.current) return
       const kTela = t.k * encolhe
@@ -792,6 +793,9 @@ const travarVertical = useRef(false)
         copiasRef.current.forEach((el, i) => { if (el) el.style.display = visiveis & (1 << i) ? '' : 'none' })
       }
       const detalhar = () => trocar && setDetalhe(detalhadosRef.current ? detalheNoSvg() : 0)
+      // Antes das formas: o trabalho pesado é fora da página, e esperar por elas deixava o trecho borrado quase o dobro do tempo.
+      clearTimeout(nitidoTimer)
+      nitidoTimer = window.setTimeout(() => { if (!emGesto) nitidoRef.current() }, 120)
       clearTimeout(formasTimer)
       // Com o WebGL, as formas do svg só servem ao mouse, ao teclado e ao leitor de tela: mudar as 800 a cada quadro derrubava o FPS. Acertam com a tela parada.
       if (glRef.current) {
@@ -803,7 +807,6 @@ const travarVertical = useRef(false)
           }
           acertarRef.current?.()
           detalhar()
-          nitidoRef.current()
         }
         formasTimer = window.setTimeout(comTelaParada, 500)
       } else {
@@ -930,6 +933,7 @@ const travarVertical = useRef(false)
       observador.disconnect()
       clearTimeout(rotulosTimer)
       clearTimeout(redesenhar)
+      clearTimeout(nitidoTimer)
       clearTimeout(formasTimer)
       svg.on('.zoom', null)
       svg.on('.gesto', null)

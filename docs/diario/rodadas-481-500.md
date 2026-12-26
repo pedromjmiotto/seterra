@@ -39,3 +39,13 @@
 - **Verificação:** todas as etapas do `npm run check`; fotos de antes e depois da América do Sul, Brasil, França e mundo, sem emendas à vista. Gestos na América do Sul, 6x mais lento: iguais (17 no meio, pior 20); depois de soltar, pior quadro de 18 a 20 ms antes e de 19 a 23 agora, perto da variação do teste. O Brasil não coube no tempo do robô de gestos. Sem placa de vídeo, continua o relevo de antes. Não testado num celular de verdade.
 - **Tentado e desfeito:** faixas menores ao mandar a imagem à placa; não mudou nada.
 - **Commit:** "Relevo nítido ao aproximar".
+
+### Rodada 485 — O terreno nítido aparece mais cedo
+
+- **O que mudou:** no modo realista, depois de aproximar ou arrastar, o trecho da tela fica nítido em 0,5 a 0,9 s, e não mais em 0,9 a 1,3 s (Brasil, celular simulado 4x mais lento).
+- **Como:** `nitidoTimer` (`GeoMap.tsx`) pede o trecho 120 ms depois de o mapa parar; antes esperava os 500 ms das formas invisíveis.
+- **Conferido também (faltava da 484):** gestos no Brasil, 6x mais lento, 17 ms no meio; fotos da Rússia, Fiji, Noruega e Oceania aproximadas, sem emendas; "Ilhas do Caribe" e "Rios" no mesmo ritmo de antes ao trocar de pergunta, com a primeira abertura até 75 ms mais demorada que antes da rodada 483.
+- **Medida:** ao soltar o dedo, versões alternadas, o pior quadro ficou em geral entre 18 e 26 ms nas duas. Um pico de 43 a 49 ms aparece às vezes na primeira pinça, também na versão anterior: fica por investigar.
+- **Tentado e desfeito:** guardar os quadrados abertos e mandar a imagem sem compactar à placa; sem ganho claro sobre a espera menor sozinha.
+- **Verificação:** todas as etapas do `npm run check`. Não testado num celular de verdade.
+- **Commit:** "Terreno nítido aparece mais cedo".
