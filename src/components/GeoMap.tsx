@@ -505,6 +505,8 @@ const travarVertical = useRef(false)
   const leveRef = useRef(temLeve)
   const temLeveRef = useRef(temLeve)
   // Contornos detalhados já calculados? Até lá, aproximar mantém os leves: calcular todos de uma vez parava o mapa-múndi por 0,4 s.
+  // No toque com a placa de vídeo, as formas do svg só servem ao leitor de tela: ficam no contorno leve. Trocá-las parava a Rússia por até 0,2 s, com o dedo no mapa.
+  const detalheNoSvg = () => (detalheRef.current > 0 && glRef.current && semMouse() ? 0 : detalheRef.current)
   const detalhadosRef = useRef(true)
   const enquadramentoRef = useRef(enquadramento)
   useEffect(() => {
@@ -699,7 +701,7 @@ const travarVertical = useRef(false)
         }
         copiasRef.current.forEach((el, i) => { if (el) el.style.display = visiveis & (1 << i) ? '' : 'none' })
       }
-      const detalhar = () => trocar && setDetalhe(detalhadosRef.current ? detalheRef.current : 0)
+      const detalhar = () => trocar && setDetalhe(detalhadosRef.current ? detalheNoSvg() : 0)
       clearTimeout(formasTimer)
       // Com o WebGL, as formas do svg só servem ao mouse, ao teclado e ao leitor de tela: mudar as 800 a cada quadro derrubava o FPS. Acertam com a tela parada.
       if (glRef.current) {
@@ -1098,6 +1100,7 @@ const travarVertical = useRef(false)
         glRef.current = undefined
         acertarRef.current?.()
         setComGl(false)
+        setDetalhe(detalheRef.current)
       })
       // O celular tira a placa de vídeo do app em segundo plano: quando ela volta, o mapa é montado de novo.
       const voltou = () => setPlacaVoltou((v) => v + 1)
@@ -1150,7 +1153,7 @@ const travarVertical = useRef(false)
       if (fila.length) id = window.requestIdleCallback(adiantar)
       else {
         detalhadosRef.current = true
-        setDetalhe(detalheRef.current)
+        setDetalhe(detalheNoSvg())
       }
     })
     return () => {
