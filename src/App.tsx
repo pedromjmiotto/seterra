@@ -1,5 +1,5 @@
 import { zerarQuiz } from './game/zerar'
-import { lazy, Suspense, useCallback, useEffect, useState, type ReactNode } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useState, type ReactNode } from 'react'
 import { IconeContinente } from './components/IconeContinente'
 import { MedidorFps } from './components/MedidorFps'
 import { telaAdiada } from './components/telaAdiada'
@@ -227,7 +227,7 @@ function Jogo() {
   const [tela, setTela] = useState<Tela>({ tipo: 'inicio' })
   useVoltaAndroid(tela, setTela)
   // Depois da tela inicial, e não no lugar dela: assim o voltar do Android tem para onde ir.
-  useEffect(() => { const t = telaGuardada(); if (t) setTela(t as Tela) }, [])
+  useLayoutEffect(() => { const t = telaGuardada(); if (t) setTela(t as Tela) }, [])
   useEffect(() => anotarTela(tela), [tela])
   useNumeros()
   const [config, setConfig] = useState<Config>(lerConfig)

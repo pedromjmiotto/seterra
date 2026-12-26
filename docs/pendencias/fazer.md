@@ -8,7 +8,7 @@
 - Tablet em pé, Digitar: ponta de Hokkaido, uma ilhota das Filipinas e 42% de uma província da Coreia do Norte sob os botões.
 - Contorno dos rios: conferir se algum está incompleto.
 - **Próximo:** caixa de sugestões na Cloudflare: escrever o serviço e religar o ramo local `caixa-de-sugestoes`.
-- Limpeza de memória: os contornos de todos os países ficam abertos (uns 350 mil objetos), mesmo no quiz de um país só. Abrir só ao usar, como rios e ilhas.
+- Limpeza de memória: os contornos de todos os países ficam abertos (uns 350 mil objetos), mesmo no quiz de um país só. Abrir só ao usar, como rios e ilhas. Estudado na 489: no Mundo, todos são usados; nos quizzes de um país, a estimativa é de só uns 20% menos objetos, e `mesmaLista`, `mesmaPeca` e os `WeakMap` comparam a própria `geometry`. Só vale com medida que mostre pausa.
 
 
 **Depende de sim, fonte ou aparelho**

@@ -89,3 +89,13 @@
 - **Arquivos:** `src/components/GeoMap.tsx`, `ferramentas/robo.mjs`, docs.
 - **Verificação:** todas as etapas do `npm run check`; fotos antes e depois iguais no mesmo zoom. Não testado num celular de verdade.
 - **Commit:** "Mapa rápido se recupera sempre que a placa de vídeo se perde".
+
+### Rodada 489 — Reabrir no quiz sem piscar a tela inicial
+
+- **O que mudou:** ao reabrir o app numa partida guardada, a tela inicial piscava por 2 quadros antes do quiz. Agora não aparece.
+- **Medido (Mundo, 4x mais lento):** 2 quadros da tela inicial antes, nenhum depois, em 3 aberturas de cada versão. A pausa aparece em 0,2 a 0,3 s e o mapa em 0,4 a 0,5 s.
+- **Conferido, sem mudança:** sair do app com o dedo no mapa, com e sem o aviso de dedo solto: 60 FPS na volta. Só o `GeoMap` usa a placa de vídeo; globos e mini-mapa são SVG.
+- **Estudado e não feito:** abrir os contornos dos países só ao usar (motivo em `docs/pendencias/fazer.md`).
+- **Arquivos:** `src/App.tsx`, docs.
+- **Verificação:** todas as etapas do `npm run check`; voltar do celular abre a pausa depois de reabrir. Não testado num celular de verdade.
+- **Commit:** "Reabrir no quiz sem piscar a tela inicial".
