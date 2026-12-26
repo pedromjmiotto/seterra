@@ -430,8 +430,9 @@ function GeoMapBase({ features: itens, enquadramento, centro, faixaLat, pontos =
     if (!realista || !(x1 > x0 && y1 > y0)) return
     let vivo = true
     const caixa: [[number, number], [number, number]] = [
-      [Math.max(x0, -LARGURA), Math.max(y0, -ALTURA)],
-      [Math.min(x1, 2 * LARGURA), Math.min(y1, 2 * ALTURA)],
+      // Na altura, mais que na largura: no celular em pé o relevo acabava antes da tela e a última linha virava riscos.
+      [Math.max(x0, -LARGURA), Math.max(y0, -2 * ALTURA)],
+      [Math.min(x1, 2 * LARGURA), Math.min(y1, 3 * ALTURA)],
     ]
     // Se a imagem falhar, o mapa continua no desenho normal.
     let href = ''
@@ -1051,7 +1052,7 @@ const travarVertical = useRef(false)
       const soltos = new Map<string, SVGElement>()
       let porId = new Map<string, SVGElement>()
       const daRegiao = (r: (typeof regioes)[number], borda = false): PecaGl => ({ id: borda ? undefined : r.id, get d() { return r.d }, get dLeve() { return r.dLeve }, lupa: r.lupa, comRelevo: !borda, elemento: borda ? amostra('ilhota-borda') : () => soltos.get(r.id) ?? porId.get(r.id) })
-      const fixa = (c: { readonly d: string; readonly dLeve?: string }, nome: string, comRelevo = false): PecaGl => ({ comRelevo, get d() { return c.d }, get dLeve() { return c.dLeve ?? c.d }, elemento: amostra(nome) })
+      const fixa = (c: { readonly d: string; readonly dLeve?: string }, nome: string, comRelevo = false, umaVez = false): PecaGl => ({ comRelevo, umaVez, get d() { return c.d }, get dLeve() { return c.dLeve ?? c.d }, elemento: amostra(nome) })
       // Contorno e chão das ilhotas embaixo de tudo: na mesma camada, o contorno aparecia também por dentro da ilha, e a linha ficava dobrada.
       const noQuadro = (r: (typeof regioes)[number]) => quadros.some((q) => q.id === r.id)
       const ilhotas = regioes.filter((r) => r.ilhota && !noQuadro(r))
@@ -1059,7 +1060,7 @@ const travarVertical = useRef(false)
       const camadas: PecaGl[][] = [
         [...ilhotas.map((r) => daRegiao(r, true)), ...ilhotas.map(chao)],
         contextoPath.lista.map((c) => fixa(c, 'contexto', true)),
-        vaos.map((c) => fixa(c, 'vao', true)),
+        vaos.map((c) => fixa(c, 'vao', true, true)),
         quadros.map((q) => ({ ...fixa({ d: retangulo(q.caixa) }, 'quadro'), d: retangulo(q.caixa), dLeve: retangulo(q.caixa), id: regioes.some((r) => r.id === q.id) ? q.id : undefined })),
         regioes.filter((r) => r.ilhota && noQuadro(r)).flatMap((r) => [daRegiao(r, true), chao(r)]),
         regioes.filter((r) => !r.ampliado).map((r) => daRegiao(r)),

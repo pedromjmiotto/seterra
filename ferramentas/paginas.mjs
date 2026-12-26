@@ -1,7 +1,7 @@
-// Junta todas as fotos do album.mjs em folhas de 18: node ferramentas/paginas.mjs → capturas/robo/album/folha-N.png
+// Junta todas as fotos do album.mjs em folhas de 18: node ferramentas/paginas.mjs → capturas/robo/album/folha-N.png (PASTA=nome guarda em outra pasta)
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { Resvg } from '@resvg/resvg-js'
-const d = 'capturas/robo/album', W = 220, H = 391, N = 9
+const d = 'capturas/robo/' + (process.env.PASTA ?? 'album'), W = 220, H = 391, N = 9
 const fotos = readdirSync(d, { withFileTypes: true }).filter((p) => p.isDirectory()).flatMap((p) => readdirSync(`${d}/${p.name}`).map((f) => `${p.name}/${f}`))
 for (let k = 0; k * 2 * N < fotos.length; k++) {
   const g = fotos.slice(k * 2 * N, (k + 1) * 2 * N)

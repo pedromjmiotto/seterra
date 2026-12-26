@@ -16,6 +16,8 @@ export interface Peca {
   id?: string
   // O relevo do mapa realista aparece por dentro.
   comRelevo?: boolean
+  // Na camada dela, cada ponto da tela é pintado uma vez só (vale o da primeira peça).
+  umaVez?: boolean
   // Sem cópia ao lado.
   unica?: boolean
 }
@@ -105,7 +107,7 @@ interface Bloco {
 
 // Camadas de baixo para cima; a primeira fica embaixo até do relevo. Em cada uma, primeiro as áreas e depois os traços.
 export function criarMapaGl(canvas: HTMLCanvasElement, camadas: Peca[][], copias: number[], aoFicarPronto: () => void, aoPerder: () => void) {
-  const contexto = canvas.getContext('webgl2', { alpha: false, antialias: true, depth: false, powerPreference: 'high-performance' })
+  const contexto = canvas.getContext('webgl2', { alpha: false, antialias: true, depth: false, stencil: true, powerPreference: 'high-performance' })
   const pecas = camadas.flat()
   if (!contexto || contexto.isContextLost() || pecas.length > (contexto.getParameter(contexto.MAX_TEXTURE_SIZE) as number)) return undefined
   const gl = contexto
@@ -137,6 +139,8 @@ export function criarMapaGl(canvas: HTMLCanvasElement, camadas: Peca[][], copias
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST)
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST)
   gl.enable(gl.BLEND)
+  gl.stencilFunc(gl.EQUAL, 0, 1)
+  gl.stencilOp(gl.KEEP, gl.KEEP, gl.INCR)
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
 
   let vivo = true
@@ -250,7 +254,7 @@ export function criarMapaGl(canvas: HTMLCanvasElement, camadas: Peca[][], copias
     if (canvas.width !== w || canvas.height !== h) [canvas.width, canvas.height] = [w, h]
     gl.viewport(0, 0, w, h)
     gl.clearColor(mar[0], mar[1], mar[2], 1)
-    gl.clear(gl.COLOR_BUFFER_BIT)
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.STENCIL_BUFFER_BIT)
     const k = v.k * v.escala * px
     // Centro da tela em unidades do desenho: contas a partir dele não perdem precisão de perto.
     const meio = [(w / 2 - (v.ex + v.x * v.escala) * px) / k, (h / 2 - (v.ey + v.y * v.escala) * px) / k]
@@ -311,6 +315,9 @@ export function criarMapaGl(canvas: HTMLCanvasElement, camadas: Peca[][], copias
       const inicio = inicios[c]
       for (const dx of camada[0]?.unica ? [0] : copias) {
         for (const tipo of tipos) {
+          // As fitas que tapam os vãos passam umas por cima das outras: pintadas duas vezes, viravam manchas escuras no realista.
+          if (tipo === 'area' && camada[0]?.umaVez) gl.enable(gl.STENCIL_TEST)
+          else gl.disable(gl.STENCIL_TEST)
           const p = tipo === 'relevo' ? terra! : tipo === 'area' ? area! : traco!
           gl.useProgram(p.p)
           gl.uniform1f(p.copia, dx)

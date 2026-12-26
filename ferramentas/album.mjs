@@ -3,7 +3,7 @@ import { mkdirSync, writeFileSync } from 'node:fs'
 import { c, ev, fim, URL_SITE, z } from './robo.mjs'
 const [cont, l = '411', a = '731', parte = '1/1'] = process.argv.slice(2)
 const [p, total] = parte.split('/').map(Number)
-const pasta = 'capturas/robo/album/' + cont
+const pasta = `capturas/robo/${process.env.PASTA ?? 'album'}/${cont}`
 mkdirSync(pasta, { recursive: true })
 await c('Emulation.setDeviceMetricsOverride', { width: +l, height: +a, deviceScaleFactor: 1, mobile: +l < 768 })
 const abrir = () => ev(`for(const p of ${JSON.stringify(['Modo treino', 'Mapas', 'Estados', 'Domínio ' + cont])}){for(let i=0;i<80&&!b(p);i++)await z(40);b(p).click();await z(120)};const L=()=>[...document.querySelectorAll('button')].filter(x=>/\\s—\\s\\d+%/.test(x.innerText));for(let i=0;i<80&&!L().length;i++)await z(50);window.L=L;return L().map(x=>x.innerText.split(/\\s—\\s/)[0].trim())`)

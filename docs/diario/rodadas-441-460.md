@@ -177,3 +177,13 @@
 - **Arquivos:** `src/components/malha.ts`, `malha.test.ts`, `src/dominio/DominioAmerica.tsx`, `ferramentas/album.mjs`, `ferramentas/paginas.mjs`, docs.
 - **Verificação:** todas as etapas do `npm run check` (513 testes); fotos dos cinco mapas da Itália e da África do Sul, da África do Sul, do Cazaquistão, da Palestina e do mundo. Llívia, Nahwa, o Vaticano e o enclave da Armênia não foram vistos de perto. Não testado num celular de verdade.
 - **Commit:** "Itália e África do Sul deixam de ser mar nos mapas dos vizinhos".
+
+### Rodada 455 — Mapa realista sem manchas escuras nem riscos no pé da tela
+
+- **Como foi achado:** fotos do quiz de estados dos 193 países no modo realista, em tela de celular.
+- **Manchas:** em volta dos países pequenos sem litoral (Liechtenstein, Luxemburgo, Andorra, San Marino, Kosovo, Essuatíni) havia pedaços verde-escuros. A peça que tapa as frestas (rodada 451) era pintada duas vezes onde se sobrepõe. Agora cada ponto é pintado uma vez só (estêncil da placa de vídeo, `umaVez`).
+- **Riscos:** na Espanha, no Cazaquistão, na Geórgia e em outros, o relevo acabava antes do pé da tela e a última linha era esticada. A imagem do relevo ficou mais alta.
+- **Medição (realista, 8x mais lento):** Cazaquistão 1, 0 e 0 quadro perdido, contra 0 na 449. Áustria 1 em três medições, contra 0. Pelo rastro da Áustria no modo normal, é o primeiro quadro do toque (25 a 27 ms, contra 23 a 24; o limite é 25), com as mesmas tarefas longas nas duas versões.
+- **Arquivos:** `src/components/mapaGl.ts`, `GeoMap.tsx`, `ferramentas/album.mjs`, `ferramentas/paginas.mjs`, docs.
+- **Verificação:** todas as etapas do `npm run check` (513 testes); fotos de Liechtenstein, San Marino, Luxemburgo, Espanha, Cazaquistão e Geórgia depois da correção. Não testado num celular de verdade.
+- **Commit:** "Mapa realista sem manchas escuras nem riscos no pé da tela".
