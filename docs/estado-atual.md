@@ -1,6 +1,6 @@
 # Estado atual (2026-12-25)
 
-- **Versão:** 0.112.2 no site; APK e exe 0.112.3 (rodadas até a 447). **Endereço novo desde 2026-12-25:** https://pedromjmiotto.github.io/peterra/. O antigo (`/seterra/`) saiu do ar, e APK até o 0.112.2 abre o antigo.
+- **Versão:** 0.112.2 no site; APK e exe 0.113.0 (rodadas até a 450). **Endereço novo desde 2026-12-25:** https://pedromjmiotto.github.io/peterra/. O antigo (`/seterra/`) saiu do ar, e APK até o 0.112.2 abre o antigo.
 - **Branch de trabalho:** `melhorias-noite`. O `main` é o que está no site.
 - **Ciclos:** retomados pelo usuário em 2026-12-25. Última rodada: 450. APK e exe na 460.
 - **Direção:** só polir; nada de conteúdo novo. Primeiro o enquadramento dos mapas e a fluidez no celular.
