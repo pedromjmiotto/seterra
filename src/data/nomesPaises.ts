@@ -5,6 +5,7 @@ import es from 'i18n-iso-countries/langs/es.json'
 import pt from 'i18n-iso-countries/langs/pt.json'
 import { IDIOMA, porIdioma, type Idioma } from '../i18n/idiomas'
 import CAPITAIS_IDIOMAS from './capitaisIdiomas.json'
+import { deTexto } from './emTexto'
 import CLDR from './nomesPaisesCldr.json'
 
 countries.registerLocale(pt)
@@ -25,7 +26,7 @@ export { countries }
 // Capitais no idioma atual, na ordem do dado. Português vem do dado; en e es vêm de capitaisIdiomas.json.
 export function nomesCapitais(p: { alpha2: string; capitais: string[] }, idioma: Idioma = IDIOMA): string[] {
   if (idioma === 'pt') return p.capitais
-  const t = (CAPITAIS_IDIOMAS as Record<string, Partial<Record<Idioma, string[]>>>)[p.alpha2]
+  const t = deTexto<Partial<Record<Idioma, string[]>> | undefined>((CAPITAIS_IDIOMAS as Record<string, unknown>)[p.alpha2])
   return (t && porIdioma(t, idioma)) ?? p.capitais
 }
 

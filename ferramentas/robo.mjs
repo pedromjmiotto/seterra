@@ -27,7 +27,7 @@ export const URL_SITE = `http://localhost:${servidor.address().port}/`
 
 const perfil = mkdtempSync(join(tmpdir(), 'peterra-robo-'))
 export const z = (n) => new Promise((r) => setTimeout(r, n))
-const edge = spawn(EDGE, ['--headless=new', '--remote-debugging-port=0', '--user-data-dir=' + perfil, '--no-first-run', '--hide-scrollbars', ...(process.env.SEMGPU ? ['--disable-gpu', '--num-raster-threads=1'] : []), 'about:blank'], { stdio: 'ignore' })
+const edge = spawn(EDGE, ['--headless=new', '--remote-debugging-port=0', '--user-data-dir=' + perfil, '--no-first-run', '--hide-scrollbars', ...(process.env.SEMGPU ? ['--disable-gpu', '--num-raster-threads=1'] : []), ...(process.env.FLAGS?.split(' ') ?? []), 'about:blank'], { stdio: 'ignore' })
 let porta, alvo
 for (let i = 0; i < 60 && !alvo; i++) {
   await z(200)

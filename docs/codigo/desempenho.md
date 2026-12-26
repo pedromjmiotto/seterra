@@ -11,7 +11,8 @@ Meça antes e depois, com o processador 6 vezes mais lento. O computador esconde
 - **Formas invisíveis numa camada que se move custam até 10 ms por quadro (rodada 444):** sem mouse, somem com `display: none` durante o gesto e voltam em `acertarFormas`. `visibility` não serve: refaz o estilo de cada uma no primeiro quadro.
 - **`touch-action` do mapa só muda com o dedo fora da tela (rodada 444):** trocar refaz o estilo de todas as formas.
 - **Quadro perdido com o mapa parado não conta (rodada 443):** no limite do zoom nada muda, e o navegador pula o quadro.
-- **Conte objetos, não só MB (rodada 445):** a limpeza percorre objeto por objeto. Dado grande vai em texto (`JSON.parse`), forma só vira objeto quando usada (`comForma`), texto longo se monta com lista e `join`, e muitos números vão num `Float64Array`.
+- **Regra de fonte (`@font-face`) pesa na limpeza de memória (rodada 446):** 397 delas eram metade da pausa. O build só leva as que têm letra usada em `src/`; texto vindo de fora de `src/` cairia na fonte do aparelho. Meça com `limpeza.mjs`.
+- **Conte objetos, não só MB (rodada 445):** pesa menos que as fontes, mas alivia o celular; veja com `memoria.mjs`. Dado grande vai em texto (`JSON.parse`), forma só vira objeto quando usada (`comForma`), texto longo se monta com lista e `join`, (`src/data/emTexto.ts`), e muitos números vão num `Float64Array`.
 - **Memória fixa também trava (rodada 443):** quanto mais o jogo guarda, mais longa é a limpeza. O "Mais quizzes" só vem no Modo treino ou na Busca; da fonte de países, só `paisesFonte.json`.
 - **`d` das regiões é calculado só quando lido:** espalhar (`{...r}`) ou filtrar por ele calcula todos os contornos detalhados de uma vez.
 - **Preparar nas folgas:** `adiantarMapa` calcula o mapa enquanto a pessoa escolhe o modo.

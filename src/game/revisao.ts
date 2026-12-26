@@ -1,4 +1,5 @@
 import REPETIDAS from '../data/cidadesRepetidas.json'
+import { deTexto } from '../data/emTexto'
 
 // Quais itens estão vencidos para revisão, separados por tipo. Ids: pais:XX, capital:XX, cidade:FIPS:Nome.
 export function separarVencidos(ids: string[]): { paisesECapitais: string[]; cidades: string[] } {
@@ -16,6 +17,6 @@ export function fipsECidade(id: string): { fips: string; nome: string } {
 
 // Estados do país que têm uma cidade com esse nome, começando pelo da pergunta: "Springfield" vale para todos eles.
 export function estadosDaCidade(pais: string | undefined, fips: string, nome: string): string[] {
-  const donos = (REPETIDAS as Record<string, Record<string, string[]>>)[pais ?? '']?.[nome] ?? []
+  const donos = deTexto<Record<string, string[]> | undefined>((REPETIDAS as Record<string, unknown>)[pais ?? ''])?.[nome] ?? []
   return [fips, ...donos.filter((id) => id !== fips)]
 }

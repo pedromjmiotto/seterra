@@ -27,6 +27,8 @@ Ficam em `ferramentas/`. Cada um serve a pasta `dist`, abre um Edge invisível i
 | `quadros.mjs` | fluidez em zoom fundo e puxões: placa de vídeo e quadros acima de 20 ms. `PERDIDOS=1` diz o que acontecia em cada quadro perdido, `DETALHE=5` mostra o que pesou, `VOLTAS=4` alonga, `CPU` muda a lentidão |
 | `telas.mjs` | fluidez ao rolar telas sem mapa; confira se "posições" é maior que 1 (senão a página não rolou) |
 | `iguais.mjs` | mesmos toques em dois builds: as respostas e as cores da foto têm de sair iguais; olhe também a foto. `SITE`, `PRE`, `MOUSE=1`, `ESCURO=1` |
+| `memoria.mjs` | de quem são os objetos na memória com um quiz aberto; build sem minificar; `NIVEIS=3` abre cada dono |
+| `limpeza.mjs` | quanto dura a limpeza de memória, forçada 15 vezes; `CPU=8`, `SEM='*400-*.css'` bloqueia arquivos |
 | `responder.mjs` | quadros ao tocar na resposta |
 | `abre-exe.mjs` | abre o exe, joga e fotografa |
 

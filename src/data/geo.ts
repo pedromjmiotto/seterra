@@ -12,6 +12,7 @@ import { countries } from './nomesPaises'
 import PAISES_FALTANTES from './paisesFaltantes.json'
 import ILHAS_PEQUENAS from './ilhasPequenas.json'
 import type { Idioma } from '../i18n/idiomas'
+import { deTexto } from './emTexto'
 
 export interface Item extends Feature<Geometry, { name: string; local?: string }> {
   id: string
@@ -127,28 +128,10 @@ async function aplicarPontoDeVista(porId: Map<string, Item>) {
   }
 }
 
-// No app, a forma de rios, lagos e ilhas chega em texto (vite.config.ts) e só vira objeto quando alguém usa: eram meio milhão de objetos parados.
-export function comForma<T extends { geometry: unknown }>(lista: T[]): T[] {
-  for (const x of lista) {
-    const texto = x.geometry
-    if (typeof texto !== 'string') continue
-    Object.defineProperty(x, 'geometry', {
-      configurable: true,
-      enumerable: true,
-      get() {
-        const value = JSON.parse(texto)
-        Object.defineProperty(x, 'geometry', { value })
-        return value
-      },
-    })
-  }
-  return lista
-}
-
 // vista: fora de 'controle' (quem controla, o padrão do world-atlas), Saara Ocidental inteiro e Crimeia na Ucrânia.
 // Pelos arquivos do Natural Earth, Brasil, Espanha e EUA desenham igual, então 'idioma' coincide com 'onu'.
 export async function carregarPaises(idioma: Idioma, vista: 'onu' | 'controle' | 'idioma' = 'onu'): Promise<Item[]> {
-  const [topo, arcs, contornosIlhas] = (await Promise.all([import('world-atlas/countries-50m.json'), import('./paisesLeves.json'), import('./contornosIlhas.json')])).map((m) => m.default) as unknown as [Topology, Topology['arcs'], Record<string, Geometry>]
+  const [topo, arcs, contornosIlhas] = (await Promise.all([import('world-atlas/countries-50m.json'), import('./paisesLeves.json'), import('./contornosIlhas.json')])).map((m) => deTexto(m.default as unknown)) as unknown as [Topology, Topology['arcs'], Record<string, Geometry>]
   const fc = feature(topo, topo.objects.countries as GeometryCollection) as FeatureCollection<Geometry, { name: string }>
   const porId = new Map<string, Item>()
   // Contorno leve já simplificado (scripts/dados/build-paises-leves.mjs): fazer isso a cada abertura segurava o celular.
@@ -200,7 +183,7 @@ export async function carregarContornos(): Promise<Item[]> {
 
 // Estados dos EUA em longitude/latitude, sem DC. Id FIPS de 2 dígitos.
 export async function carregarEstadosLonLat(idioma: Idioma): Promise<Item[]> {
-  const topo = (await import('us-atlas/states-10m.json')).default as unknown as Topology
+  const topo = deTexto<Topology>((await import('us-atlas/states-10m.json')).default)
   const fc = feature(topo, topo.objects.states as GeometryCollection) as FeatureCollection<Geometry, { name: string }>
   const leves = geometriasSimples(topo, 'states', 0.05)
   return fc.features

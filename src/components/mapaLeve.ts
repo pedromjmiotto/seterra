@@ -5,6 +5,7 @@ import type { Geometry } from 'geojson'
 import type { GeometryCollection, MultiPolygon, Polygon, Topology } from 'topojson-specification'
 import topo110 from 'world-atlas/countries-110m.json'
 import type { Item } from '../data/geo'
+import { deTexto } from '../data/emTexto'
 import { countries } from '../data/nomesPaises'
 import { caixaEmGraus, poligonos, type Caixa } from './mapaGeometria'
 
@@ -30,7 +31,7 @@ export function comPedacos(topo: Topology): Map<string, { inteiro: Geometry; ped
 
 export function geometriasLeves(): Map<string, Geometry> {
   if (cache) return cache
-  const topo = topo110 as unknown as Topology
+  const topo = deTexto<Topology>(topo110)
   const fc = feature(topo, topo.objects.countries as GeometryCollection)
   cache = new Map()
   for (const f of fc.features) {

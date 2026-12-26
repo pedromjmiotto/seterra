@@ -4,6 +4,7 @@ import { ESTADOS_EN, nomeEstado } from './geo'
 import { APELIDOS_EUA } from './siglasEua'
 import NOMES from './estadosAmericaNomes.json'
 import PAISES from './estadosAmericaPaises.json'
+import { deTexto } from './emTexto'
 import { nomeDoPais } from './nomesPaises'
 import { porIdioma, type Idioma } from '../i18n/idiomas'
 
@@ -15,7 +16,7 @@ export function nomeEstadoAmerica(id: string, idioma: Idioma): string {
     const a2 = paisDoEstado(id)!
     return nomeDoPais(a2, (PAISES as Record<string, string>)[a2], idioma)
   }
-  const nomes = (NOMES as Record<string, Partial<Record<Idioma, string>>>)[id]
+  const nomes = deTexto<Partial<Record<Idioma, string>> | undefined>((NOMES as Record<string, unknown>)[id])
   return (nomes && porIdioma(nomes, idioma)) ?? ''
 }
 
@@ -33,7 +34,9 @@ export function estadosPorPais(idioma: Idioma): Record<string, [digitado: string
   const r: Record<string, [string, string][]> = { US: [...Object.keys(ESTADOS_EN).map((f) => [nomeEstado(f, idioma), f]), ...Object.entries(APELIDOS_EUA)].map(([digitado, f]) => [digitado, nomeEstado(f, idioma)]) }
   for (const id of Object.keys(NOMES)) {
     const pais = paisDoEstado(id)
-    if (pais) for (const digitado of [nomeEstadoAmerica(id, idioma), nomeEstadoAmerica(id, 'en')]) (r[pais] ??= []).push([digitado, nomeEstadoAmerica(id, idioma)])
+    if (!pais) continue
+    const nome = nomeEstadoAmerica(id, idioma)
+    ;(r[pais] ??= []).push([nome, nome], [nomeEstadoAmerica(id, 'en'), nome])
   }
   return r
 }

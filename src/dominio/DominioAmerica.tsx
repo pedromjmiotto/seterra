@@ -25,6 +25,7 @@ import { apagarDadosPais } from '../game/apagarPais'
 import { ApagarDados } from './ApagarDados'
 import { MiniMapa } from '../components/MiniMapa'
 import CAPITAIS from '../data/capitaisEstados.json'
+import { deTexto } from '../data/emTexto'
 import { divisao } from './divisoes'
 import { juntarPequenas } from '../game/pequenas'
 import type { Modo } from '../game/recordes'
@@ -58,7 +59,7 @@ interface EstadoAm {
 let anoCidadesEua = 0
 // Um arquivo por país, carregado só quando o país é aberto.
 // No build, o contorno vem em 'topo' (ver vite.config.ts); no desenvolvimento, em 'geo'.
-const ARQUIVOS = import.meta.glob<{ estados: EstadoAm[]; topo?: Topology }>('../data/estadosAmerica/*.json', { import: 'default' })
+const ARQUIVOS = import.meta.glob<{ estados: EstadoAm[]; topo?: string }>('../data/estadosAmerica/*.json', { import: 'default' })
 
 interface Carregado {
   estado: EstadoAm
@@ -86,8 +87,9 @@ async function estadosEua(): Promise<EstadoAm[]> {
 
 // Contorno de cada estado e, no build, a versão leve para o mapa afastado.
 async function lerArquivo(alpha2: string): Promise<EstadoAm[]> {
-  const { estados, topo } = await ARQUIVOS[`../data/estadosAmerica/${alpha2}.json`]()
-  if (!topo) return estados
+  const { estados, topo: texto } = await ARQUIVOS[`../data/estadosAmerica/${alpha2}.json`]()
+  if (!texto) return estados
+  const topo = deTexto<Topology>(texto)
   const objeto = topo.objects.e as GeometryCollection
   const formas = feature(topo, objeto).features
   const [x0, y0, x1, y1] = topo.bbox!
@@ -116,7 +118,7 @@ const comNome = (item: Item): Item => ({ ...item, properties: { name: nomeDe(ite
 const porNome = (a: EstadoAm, b: EstadoAm) => nomeDe(a.id).localeCompare(nomeDe(b.id), IDIOMA)
 
 // Sem nome no idioma atual, cai no inglês (porIdioma), como nos demais dados.
-const capitalDe = (id: string, idioma?: Idioma) => porIdioma((CAPITAIS as Record<string, Partial<Record<Idioma, string>>>)[id] ?? {}, idioma)
+const capitalDe = (id: string, idioma?: Idioma) => porIdioma(deTexto<Partial<Record<Idioma, string>> | undefined>((CAPITAIS as Record<string, unknown>)[id]) ?? {}, idioma)
 // Só entram capitais com nome que não se repete no país: digitar um nome repetido seria ambíguo.
 function comCapital(lista: Carregado[]): Item[] {
   return semRepetidos(lista.flatMap((e) => { const name = capitalDe(e.estado.id); return name ? [{ ...e.item, properties: { name } }] : [] }))

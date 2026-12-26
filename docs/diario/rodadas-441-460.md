@@ -73,3 +73,18 @@
 - **Arquivos:** `vite.config.ts`, `src/data/geo.ts`, `src/data/comForma.test.ts`, `src/components/mapaGeometria.ts`, `src/components/MiniMapa.tsx`, `src/components/GeoMap.tsx`, `src/extras/Extras.tsx`, docs.
 - **Verificação:** todas as etapas do `npm run check`; texto e desenho iguais aos da 444 em 4 perguntas de cada um de 11 quizzes de lugares (o das ilhas gregas não foi aberto pelo robô); mesmas respostas no mundo, Europa, Alemanha, Portugal e Indonésia; fotos e cores iguais às da 443 no mundo, Ásia, Oceania e Europa, e também arrastando. Não testado num celular de verdade.
 - **Commit:** "Países de volta ao mapa e metade dos objetos na memória".
+
+### Rodada 446 — App 15 MB menor e limpeza mais curta
+
+- **O que mudou:** nada na tela.
+  - As fontes das outras escritas (japonês, coreano, chinês, árabe...) vinham em 397 pedaços, sempre todos. O build leva só os 118 que têm alguma letra usada no app (`soLetrasUsadas`, no `vite.config.ts`).
+  - Os mapas originais saem da memória depois de montados, e as tabelas de nomes em 20 idiomas são lidas linha por linha, quando preciso (`emTexto` e `src/data/emTexto.ts`).
+- **Medição:** pasta do app 54 → 39 MB. Objetos na memória: mundo 1,00 → 0,62 milhão; capitais do Brasil 1,33 → 0,91 milhão.
+- **Limpeza forçada com o mundo aberto (8x mais lento, mediana de 15):** 55 → 37 ms contra a 445. Bloqueando todas essas fontes ela cai para 26 ms: eram metade da pausa.
+- **Correção do que a 445 dizia:** o número de objetos pesa menos do que parecia. Na limpeza forçada, 443, 445 e esta versão antes das fontes deram quase o mesmo (48 a 60 ms). As fontes pesam mais.
+- **Quadros perdidos (8x, uma medida, contra a 445):** mundo 0 e 0; Ásia 1 e 2; capitais do Brasil 0 e 0; Indonésia 4 → 0. **Na Ásia a pausa continua** (65 → 68 ms) aos 10 s: ainda sem explicação.
+- **Custo:** o arquivo principal, comprimido, 750 → 763 KB. O app aparece no mesmo tempo (cerca de 0,15 s, 4x mais lento), e o mundo abre igual.
+- **Robôs novos:** `memoria.mjs` (de quem são os objetos) e `limpeza.mjs` (quanto dura a limpeza).
+- **Arquivos:** `vite.config.ts`, `src/data/emTexto.ts` e teste, `src/data/geo.ts`, `nomesEstadosAmerica.ts`, `nomesPaises.ts`, `src/game/revisao.ts`, `src/dominio/DominioAmerica.tsx`, `src/components/mapaLeve.ts`, `GeoMap.tsx`, `src/extras/Extras.tsx`, `ferramentas/`, docs.
+- **Verificação:** todas as etapas do `npm run check`. 432 textos com letras de fora do alfabeto latino, fotografados: imagens idênticas às da 445. Contra a 443, mesmas respostas e cores em 12 telas, mais mundo e Ásia no realista, no escuro com daltonismo e no computador; busca igual em alemão e português. 62 telas sem texto cortado. Não testado num celular de verdade.
+- **Commit:** "App 15 MB menor e limpeza mais curta".

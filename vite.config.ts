@@ -1,3 +1,4 @@
+import { readdirSync, readFileSync } from 'node:fs'
 import react from '@vitejs/plugin-react'
 import type { Feature } from 'geojson'
 // @ts-expect-error: o pacote não traz tipos
@@ -21,19 +22,57 @@ const estadosCompactos: Plugin = {
     if (!/estadosAmerica[\\/]\w+\.json$/.test(id)) return
     const { estados } = JSON.parse(codigo) as { estados: { geo: Feature }[] }
     const topo = topology({ e: { type: 'FeatureCollection', features: estados.map((e) => e.geo) } }, 1e6)
-    return { code: JSON.stringify({ estados: estados.map((e) => ({ ...e, geo: undefined })), topo }), map: null }
+    return { code: JSON.stringify({ estados: estados.map((e) => ({ ...e, geo: undefined })), topo: JSON.stringify(topo) }), map: null }
   },
 }
 
-// Formas dos rios, lagos e ilhas como texto: cada uma só vira objeto quando é usada (comForma).
-const formasEmTexto: Plugin = {
-  name: 'seterra-formas-em-texto',
+// Dados grandes chegam ao app em texto e só viram objeto quando alguém usa (src/data/emTexto.ts): a limpeza de memória do navegador
+// percorre objeto por objeto, e isso perdia quadros. Cada linha: quais arquivos e o que neles vira texto.
+const EM_TEXTO: [RegExp, (dado: object) => unknown][] = [
+  // Mapas originais: servem para montar os contornos uma vez, e o arquivo inteiro ficava guardado.
+  [/(world-atlas[\\/]countries-(50|110)m|us-atlas[\\/]states-10m|src[\\/]data[\\/](paisesLeves|contornosIlhas))\.json$/, (d) => JSON.stringify(d)],
+  // Tabelas de nomes: cada linha tem todos os idiomas, e o jogo usa um.
+  [/src[\\/]data[\\/](estadosAmericaNomes|capitaisEstados|cidadesRepetidas|capitaisIdiomas)\.json$/, (d) => Object.fromEntries(Object.entries(d).map(([k, v]) => [k, JSON.stringify(v)]))],
+  // Formas dos rios, lagos e ilhas.
+  [/src[\\/]data[\\/](rios|fisica|lugares|ilhasCaribe|ilhasGregas|ilhasPacifico)\.json$/, (d) => JSON.parse(JSON.stringify(d), (k, v) => (k === 'geometry' ? JSON.stringify(v) : v))],
+]
+const emTexto: Plugin = {
+  name: 'seterra-em-texto',
   apply: 'build',
   enforce: 'pre',
   transform(codigo, id) {
-    if (!/src[\\/]data[\\/](rios|fisica|lugares|ilhasCaribe|ilhasGregas|ilhasPacifico)\.json$/.test(id)) return
-    return { code: JSON.stringify(JSON.parse(codigo), (k, v) => (k === 'geometry' ? JSON.stringify(v) : v)), map: null }
+    const regra = EM_TEXTO.find(([arquivo]) => arquivo.test(id))
+    if (regra) return { code: JSON.stringify(regra[1](JSON.parse(codigo))), map: null }
   },
+}
+
+// Fontes das outras escritas (japonês, coreano, chinês, árabe...): vêm em 397 pedaços, e só os que têm alguma letra usada no app entram.
+// Todos juntos dobravam a pausa da limpeza de memória do navegador.
+const soLetrasUsadas = (): Plugin => {
+  let usadas: number[] | undefined
+  const lerUsadas = () => {
+    const letras = new Set<number>()
+    // src/data/fontes são os arquivos originais, que não entram no app.
+    for (const f of readdirSync('src', { recursive: true, encoding: 'utf8' })) {
+      if (/\.(json|tsx?)$/.test(f) && !/^data[\\/]fontes[\\/]/.test(f)) for (const l of readFileSync(`src/${f}`, 'utf8')) letras.add(l.codePointAt(0)!)
+    }
+    // Abaixo disto é o alfabeto latino, que tem fonte própria.
+    return [...letras].filter((n) => n > 0x2ff)
+  }
+  return {
+    name: 'seterra-so-letras-usadas',
+    apply: 'build',
+    enforce: 'pre',
+    transform(css, id) {
+      if (!/@fontsource[\\/]noto-sans-\w+[\\/]\d+\.css$/.test(id)) return
+      const letras = (usadas ??= lerUsadas())
+      const code = css.replace(/@font-face\s*\{[^}]*\}/g, (bloco) => {
+        const faixas = /unicode-range:([^;}]*)/.exec(bloco)?.[1].split(',').map((r) => r.trim().slice(2).split('-').map((h) => parseInt(h, 16)))
+        return !faixas || faixas.some(([de, ate = de]) => letras.some((n) => n >= de && n <= ate)) ? bloco : ''
+      })
+      return { code, map: null }
+    },
+  }
 }
 
 // https://vite.dev/config/
@@ -46,7 +85,8 @@ export default defineConfig(({ mode }) => {
     plugins: [
       react(),
       estadosCompactos,
-      formasEmTexto,
+      emTexto,
+      soLetrasUsadas(),
       // PWA instalável e offline: tudo do build (dados, bandeiras, telas) fica no cache do navegador.
       electron
         ? scriptClassico
