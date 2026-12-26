@@ -167,3 +167,13 @@
 - **Arquivos:** `src/components/simplificar.ts`, `mapaGeometria.ts`, `src/dominio/DominioAmerica.tsx`, `src/data/estadosAmerica/`, `src/data/linhaDeData.test.ts`, `scripts/dados/`, docs.
 - **Verificação:** todas as etapas do `npm run check` (512 testes); fotos de Fiji, Nova Zelândia, Maurício, Palau, Rússia e Oceania. Os outros países da lista não foram fotografados. Não testado num celular de verdade.
 - **Commit:** "Costa inteira em Fiji, Nova Zelândia e outros países de ilhas".
+
+### Rodada 454 — Itália e África do Sul deixam de ser mar nos mapas dos vizinhos
+
+- **Como foi achado:** fotos do quiz de estados de todos os 193 países, no tamanho de celular, olhadas em folhas (`ferramentas/album.mjs` e `paginas.mjs`).
+- **País inteiro virava mar:** a Itália nos mapas da Áustria, da Suíça e de San Marino, e a África do Sul nos de Essuatíni e do Lesoto. O defeito já está na versão do site. No país cortado pela borda da tela, o D3 escreve o buraco (San Marino) antes do contorno, e `malha.ts` supunha o contrário. Agora cada buraco vai para o contorno que o contém.
+- **Buracos cor de mar:** Baikonur (Cazaquistão), Llívia (França), Nahwa (Omã), o Vaticano e um enclave na Armênia ganharam terra por baixo; a faixa ao lado de Jerusalém, na Cisjordânia, também.
+- **Medição (8x mais lento):** África 0 quadro perdido, como na 449. Áustria, 4 vezes: 1, 1, 0 e 0 (26 a 29 ms), contra 0 nas quatro da 449.
+- **Arquivos:** `src/components/malha.ts`, `malha.test.ts`, `src/dominio/DominioAmerica.tsx`, `ferramentas/album.mjs`, `ferramentas/paginas.mjs`, docs.
+- **Verificação:** todas as etapas do `npm run check` (513 testes); fotos dos cinco mapas da Itália e da África do Sul, da África do Sul, do Cazaquistão, da Palestina e do mundo. Llívia, Nahwa, o Vaticano e o enclave da Armênia não foram vistos de perto. Não testado num celular de verdade.
+- **Commit:** "Itália e África do Sul deixam de ser mar nos mapas dos vizinhos".

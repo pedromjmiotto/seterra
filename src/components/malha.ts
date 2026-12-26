@@ -39,6 +39,13 @@ export const areaDoAnel = (xy: number[]) => {
   return s / 2
 }
 
+function dentroDoAnel(x: number, y: number, xy: number[]) {
+  let dentro = false
+  for (let i = 0, j = xy.length - 2; i < xy.length; j = i, i += 2)
+    if (xy[i + 1] > y !== xy[j + 1] > y && x < ((xy[j] - xy[i]) * (y - xy[i + 1])) / (xy[j + 1] - xy[i + 1]) + xy[i]) dentro = !dentro
+  return dentro
+}
+
 export function malhar(ds: string[], primeira = 0): Malha {
   const pontos: number[] = []
   const triangulos: number[] = []
@@ -47,15 +54,7 @@ export function malhar(ds: string[], primeira = 0): Malha {
     const [p0, t0] = [pontos.length / 4, triangulos.length]
     let [x0, y0, x1, y1] = [Infinity, Infinity, -Infinity, -Infinity]
     const aneis = lerAneis(d)
-    // Polígono e seus furos: o furo vem depois do contorno e gira ao contrário.
-    let grupo: number[] = []
-    let furos: number[] = []
-    let mapa: number[] = []
-    let sentido = 0
-    const fechar = () => {
-      if (grupo.length >= 6) for (const t of earcut(grupo, furos)) triangulos.push(mapa[t])
-      ;[grupo, furos, mapa] = [[], [], []]
-    }
+    const fechados: { xy: number[]; base: number; area: number }[] = []
     for (const { xy, fechado } of aneis) {
       const base = pontos.length / 4
       let l = 0
@@ -70,18 +69,29 @@ export function malhar(ds: string[], primeira = 0): Malha {
       }
       if (!fechado) continue
       if (xy.length > 2) pontos.push(xy[0], xy[1], l + Math.hypot(xy[0] - xy[xy.length - 2], xy[1] - xy[xy.length - 1]), primeira + n)
-      const s = Math.sign(areaDoAnel(xy))
-      if (grupo.length && s === -sentido) furos.push(grupo.length / 2)
-      else {
-        fechar()
-        sentido = s
-      }
-      for (let i = 0; i < xy.length; i += 2) {
-        grupo.push(xy[i], xy[i + 1])
-        mapa.push(base + i / 2)
-      }
+      if (xy.length >= 6) fechados.push({ xy, base, area: areaDoAnel(xy) })
     }
-    fechar()
+    // O furo gira ao contrário do contorno, que é o maior anel. O D3 escreve o furo antes do contorno cortado pela borda da tela:
+    // a Itália, com San Marino dentro, virava mar no mapa da Áustria.
+    const sentido = Math.sign(fechados.reduce((m, { area }) => (Math.abs(area) > Math.abs(m) ? area : m), 0))
+    const contornos = fechados.filter((a) => Math.sign(a.area) === sentido).map((a) => ({ ...a, furos: [] as typeof fechados }))
+    for (const a of fechados) {
+      if (Math.sign(a.area) === sentido) continue
+      const dono = contornos.find((c) => Math.abs(c.area) > Math.abs(a.area) && dentroDoAnel(a.xy[0], a.xy[1], c.xy))
+      if (dono) dono.furos.push(a)
+    }
+    for (const c of contornos) {
+      const partes = [c, ...c.furos]
+      const xy = c.furos.length ? partes.flatMap((a) => a.xy) : c.xy
+      const mapa = partes.flatMap((a) => Array.from({ length: a.xy.length / 2 }, (_, i) => a.base + i))
+      const furos: number[] = []
+      let n = c.xy.length / 2
+      for (const f of c.furos) {
+        furos.push(n)
+        n += f.xy.length / 2
+      }
+      for (const t of earcut(xy, furos)) triangulos.push(mapa[t])
+    }
     pecas.set([p0, pontos.length / 4 - p0, t0, triangulos.length - t0, x0, y0, x1, y1], n * CAMPOS_PECA)
   })
   return { pontos: new Float32Array(pontos), triangulos: new Uint32Array(triangulos), pecas }

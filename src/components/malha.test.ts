@@ -22,6 +22,11 @@ it('furo não é pintado, e a peça seguinte não vira furo', () => {
   expect(malhar(['M0,0L5,5L9,1']).triangulos).toHaveLength(0)
 })
 
+it('furos escritos antes do contorno continuam furos', () => {
+  const m = malhar(['M2,2L2,4L4,4L4,2ZM6,6L6,8L8,8L8,6ZM0,0L10,0L10,10L0,10ZM20,0L30,0L30,10L20,10Z'])
+  expect(areaDosTriangulos(m, 0)).toBeCloseTo(192)
+})
+
 it('os triângulos cobrem exatamente a área de cada país', async () => {
   const paises = await carregarPaises('pt')
   const caminho = geoPath(geoNaturalEarth1())
