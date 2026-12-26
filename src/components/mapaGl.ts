@@ -66,7 +66,16 @@ layout(location=0) in vec4 a; layout(location=1) in vec4 b; uniform float u_px;
 flat out vec4 v_cor; flat out vec2 v_traco; out float v_l;
 void main() {
   int n = int(a.w);
-  vec4 c = texelFetch(u_cores, ivec2(n, 1), 0); vec4 m = texelFetch(u_cores, ivec2(n, 2), 0) * 255.0;
+  vec4 c = texelFetch(u_cores, ivec2(n, 1), 0);
+  vec4 m = texelFetch(u_cores, ivec2(n, 2), 0) * 255.0;
+  // Ilhota de poucos pontos na tela: traço na cor da terra. Escuros e encostados, os de um arquipélago viravam um borrão preto, mais grosso que as fronteiras.
+  // O traço largo dos países de ilhas minúsculas fica como está.
+  float q = m.x < 40.0 ? fract(a.w) : 0.0;
+  if (q > 0.0) {
+    vec4 terra = texelFetch(u_cores, ivec2(n, 0), 0);
+    if (terra.a == 0.0) terra = vec4(c.rgb, c.a * 0.4);
+    c = mix(terra, c, smoothstep(3.0, 5.0, q / (0.99 - q) * u_k * u_lupa.z / u_px));
+  }
   float larga = m.x / 20.0 * u_px;
   // Comprimento menor que o anterior: o ponto b já é de outro anel.
   if (c.a == 0.0 || larga == 0.0 || b.z <= a.z || a.w != b.w) { gl_Position = vec4(2.0); v_l = 0.0; v_cor = vec4(0.0); v_traco = vec2(0.0); return; }

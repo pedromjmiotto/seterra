@@ -46,3 +46,13 @@ it('na emenda do mapa o traço pula, e a área continua a mesma', () => {
   expect(tracos(malhar([quadrado], 0, [0, 40]))).toEqual([[0, 10], [10, 10], [10, 0]])
   expect(areaDosTriangulos(malhar([quadrado], 0, [0, 10]), 0)).toBeCloseTo(100)
 })
+
+it('só a ilhota solta leva o tamanho na fração do número da peça', () => {
+  // Contorno grande com furo e uma ilha de 2 x 2 ao lado.
+  const { pontos } = malhar(['M0,0L10,0L10,10L0,10ZM2,2L2,4L4,4L4,2ZM20,0L22,0L22,2L20,2Z'], 7)
+  const pecas = Array.from({ length: pontos.length / 4 }, (_, i) => pontos[4 * i + 3])
+  expect(pecas.slice(0, 10)).toEqual(Array(10).fill(7))
+  expect(new Set(pecas.slice(10)).size).toBe(1)
+  const q = pecas[10] - 7
+  expect(q / (0.99 - q)).toBeCloseTo(2 * Math.sqrt(4 / Math.PI), 2)
+})

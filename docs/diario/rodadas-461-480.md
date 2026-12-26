@@ -148,3 +148,12 @@ Pedido do usuário: país e ilha em verde liso no realista e fronteiras de gross
 - **Arquivos:** `src/extras/` (`Terra.tsx` novo, `Extras.tsx`), `src/components/` (`mapaGl.ts`, `GeoMap.tsx`, `relevo.ts`), `src/index.css`, `ferramentas/grossura.mjs`, docs.
 - **Verificação:** todas as etapas do `npm run check`; "Nomear no mapa" e "Rios" jogados até o fim no realista, com "Próxima" no mesmo nível de antes; abertura da Oceania e do Caribe no realista igual. Sem placa de vídeo, as ilhas aumentadas continuam como antes. Não testado num celular de verdade.
 - **Commit:** "Relevo nos mapas de pergunta e linhas conferidas".
+
+### Rodada 476 — Arquipélagos sem borrão preto e linhas medidas em todos os estados
+
+- **Medição:** `grossura.mjs` percorre continentes inteiros. Os 193 mapas de estados foram medidos no modo clássico, em 411 px: as fronteiras têm a mesma grossura em todos.
+- **O que parecia linha grossa:** em 12 países com muitas ilhotas (Canadá, Estados Unidos, Chile, Rússia, Noruega, Austrália...), os contornos escuros se encostavam e viravam um borrão preto. Agora a ilhota com menos de uns 5 px na tela tem o traço na cor da terra, e o contorno escuro volta aos poucos ao aproximar. Furos, o maior pedaço de cada região e os países de ilhas minúsculas não mudam.
+- **Números** (parte da linha com 4 pontos ou mais, foto 3x): Canadá 7,8% → 4,2%; Estados Unidos 4,9% → 2,2%; Rússia 4,7% → 1,7%; Austrália 3,5% → 1,9%; Chile 2,5% → 1,7%. O resto são fiordes e baías estreitas do contorno principal.
+- **Arquivos:** `src/components/` (`malha.ts`, `malha.test.ts`, `mapaGl.ts`), `ferramentas/grossura.mjs`, docs.
+- **Verificação:** todas as etapas do `npm run check` (teste novo para a ilhota); fotos antes e depois de Canadá, Rússia, Chile, Oceania, Caribe e Europa realista; gestos no mundo e no Canadá no mesmo ritmo. Sem placa de vídeo, o contorno das ilhotas continua escuro. Não testado num celular de verdade.
+- **Commit:** "Arquipélagos sem borrão preto no mapa".

@@ -67,7 +67,7 @@ Mapa do Modo estudo: o caminho precisa da sub-região, `["Modo estudo","Europa",
 - **Tempo se mede com um robô de cada vez.** Com dois juntos, um toque de 35 ms no Canadá marcou 186 (rodada 433). Para foto e contagem, dois juntos não atrapalham.
 - `abertura.mjs`: quadros longos depois de abrir o mapa e o código que rodou em cada um.
 - `fimdejogo.mjs`: responde um quiz de mapa inteiro e mede os quadros na última resposta. Uso no topo do arquivo.
-- `grossura.mjs`: mede a grossura das fronteiras em cada ponto da linha e lista os trechos grossos. No realista, terreno escuro também conta: confira na foto `g-<nome>.png`.
+- `grossura.mjs`: mede a grossura das fronteiras em cada ponto da linha e lista os trechos grossos; com o nome de um continente, percorre todos os mapas de estados dele. No realista, terreno escuro também conta: confira na foto `g-<nome>.png`.
 - `paradas.mjs`: percorre os botões a partir de uma tela e lista a pior parada ao abrir cada uma. Uso no topo do arquivo.
 - `rolagem.mjs`: rola a página com o dedo e mostra os quadros perdidos e o que rodou neles.
 - `abrir.mjs`: tempo de abrir o quiz de estados e a maior trava. `comparar.mjs`: diferenças entre duas pastas de fotos do `album.mjs`. Uso no topo de cada arquivo.

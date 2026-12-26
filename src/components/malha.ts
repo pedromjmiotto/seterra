@@ -2,7 +2,7 @@
 import earcut from 'earcut'
 
 export interface Malha {
-  // Por ponto: x, y, distância desde o começo do anel (para os tracejados) e o número da peça.
+  // Por ponto: x, y, distância desde o começo do anel (para os tracejados) e o número da peça. Na ilhota (anel que não é o maior da peça), a fração do número guarda o tamanho dela (ver `fracaoDoTamanho`).
   pontos: Float32Array<ArrayBuffer>
   triangulos: Uint32Array<ArrayBuffer>
   // Por peça: começo e quantidade de pontos, começo e quantidade de índices, e a caixa (x0, y0, x1, y1).
@@ -46,6 +46,9 @@ function dentroDoAnel(x: number, y: number, xy: number[]) {
   return dentro
 }
 
+// Tamanho t de uma ilhota (o diâmetro do círculo de mesma área), em unidades do desenho, numa fração de 0,001 a 0,99: a placa desfaz com q / (0.99 - q).
+const fracaoDoTamanho = (t: number) => Math.max(0.001, (0.99 * t) / (1 + t))
+
 // `emendas`: os x em que o mapa é cortado para se repetir. O corte não é fronteira: a distância volta a zero e o traço pula o trecho, como entre dois anéis.
 // Sem isso, um risco atravessava a Rússia, a China e a Antártida na tela larga.
 export function malhar(ds: string[], primeira = 0, emendas: number[] = []): Malha {
@@ -74,6 +77,7 @@ export function malhar(ds: string[], primeira = 0, emendas: number[] = []): Malh
       if (xy.length > 2) pontos.push(xy[0], xy[1], naEmenda(xy[0], xy[xy.length - 2]) ? 0 : l + Math.hypot(xy[0] - xy[xy.length - 2], xy[1] - xy[xy.length - 1]), primeira + n)
       if (xy.length >= 6) fechados.push({ xy, base, area: areaDoAnel(xy) })
     }
+    const maior = Math.max(...fechados.map((a) => Math.abs(a.area)))
     // O furo gira ao contrário do contorno, que é o maior anel. O D3 escreve o furo antes do contorno cortado pela borda da tela:
     // a Itália, com San Marino dentro, virava mar no mapa da Áustria.
     const sentido = Math.sign(fechados.reduce((m, { area }) => (Math.abs(area) > Math.abs(m) ? area : m), 0))
@@ -82,6 +86,12 @@ export function malhar(ds: string[], primeira = 0, emendas: number[] = []): Malh
       if (Math.sign(a.area) === sentido) continue
       const dono = contornos.find((c) => Math.abs(c.area) > Math.abs(a.area) && dentroDoAnel(a.xy[0], a.xy[1], c.xy))
       if (dono) dono.furos.push(a)
+    }
+    // Só ilha solta: o furo e o maior pedaço são fronteira e levam sempre o traço inteiro.
+    for (const { xy, base, area } of contornos) {
+      if (Math.abs(area) === maior) continue
+      const fracao = fracaoDoTamanho(2 * Math.sqrt(Math.abs(area) / Math.PI))
+      for (let i = 0; i <= xy.length / 2; i++) pontos[4 * (base + i) + 3] = primeira + n + fracao
     }
     for (const c of contornos) {
       const partes = [c, ...c.furos]
