@@ -47,3 +47,13 @@
 - **Arquivos:** `src/components/folga.ts` (novo), `folga.test.ts`, `GeoMap.tsx`, `ferramentas/rolagem.mjs` (novo), docs.
 - **Verificação:** todas as etapas do `npm run check` (522 testes); 32 fotos de mapas comparadas com a versão anterior. Não testado num celular de verdade.
 - **Commit:** "Lista de quizzes rola sem parar".
+
+### Rodada 466 — Seicheles com a ilha principal grande
+
+- **O que mudou:** no mapa de Seicheles, 23 dos 26 distritos ficam em Mahé, que ocupava um quarto da largura da tela. Agora Mahé abre com cerca do dobro do tamanho. Praslin, La Digue e as outras ilhas do norte foram para um quadro à parte, menores (um terço da escala de Mahé), e o quadro das Ilhas Exteriores encolheu.
+- **Em Les Mamelles** o jogo não precisa mais aproximar antes de aceitar o toque; em Mont Buxton, o menor, ainda precisa.
+- **Código:** um quadro pode ter várias regiões (`Quadro.ids`); regiões com o mesmo ponto em `LUGAR_DAS_ILHAS` dividem o quadro.
+- **Arquivos:** `src/components/mapaGeometria.ts`, `mapaGeometria.test.ts`, `GeoMap.tsx`, docs.
+- **Verificação:** todas as etapas do `npm run check` (522 testes); fotos em 360, 411, 768 e 1280 px, comum e realista; toque em cada distrito marca o certo; 60 FPS com o celular 8x mais lento; os outros dez países com quadros fotografados, idênticos. Não testado num celular de verdade.
+- **Também medido:** responder em Rios, Vizinhos, Nomear no mapa e Lagos (6x mais lento) não trava; só a primeira resposta tem um quadro de 27 a 48 ms.
+- **Commit:** "Seicheles com a ilha principal grande".

@@ -11,7 +11,8 @@ export const MARGEM = 20
 export const MARGEM_CONTINENTE = 40
 
 export interface Quadro {
-  id: string
+  // Quem fica nele: quase sempre uma região só.
+  ids: string[]
   projecao: GeoProjection
   // Retângulo do quadro [x, y, largura, altura].
   caixa: [number, number, number, number]
@@ -432,19 +433,24 @@ function enquadrarEua(itens: Item[], pontos: Lugar[] = []): Enquadrado {
     p.scale(p.scale() * k).translate([tx * k + dx, ty * k + dy])
   }
   if (quadro) quadro = [quadro[0] * k + dx, quadro[1] * k + dy, quadro[2] * k, quadro[3] * k]
-  const quadros = havai && quadro ? [{ id: FIPS_HAVAI, projecao: havai, caixa: quadro }] : undefined
+  const quadros = havai && quadro ? [{ ids: [FIPS_HAVAI], projecao: havai, caixa: quadro }] : undefined
   return { projecao: base, quadros, vbW, vbH, periodo: 0, limites: [[0, 0], [vbW, vbH]] }
 }
 
 // Ilhas longe do resto do país: sem o quadro, encolheriam o mapa inteiro no quiz das regiões.
 // Cada quadro fica num ponto de mar (longitude, latitude do mapa principal), perto do litoral e na direção
 // verdadeira da ilha: Canárias, Madeira, Ilhas Exteriores (Seicheles) e Annobón a sudoeste, Açores, Galápagos e Yap a oeste. O teste confere que não cobre terra.
+// Regiões com o mesmo ponto dividem um quadro só.
 export const LUGAR_DAS_ILHAS: Record<string, [number, number]> = {
   'ES-R-Canary Is.': [-12, 34.5],
   'PRT-735': [-11.95, 39.6],
   'PRT-736': [-10.8, 37],
   'ECU-1270': [-82.8, 0.1],
-  'SYC-5197': [55.35, -4.98],
+  // Seicheles: Praslin, La Digue e as outras ilhas do norte num quadro só. 23 dos 26 distritos ficam em Mahé, que ocupava um quarto da largura.
+  'SYC-5204': [55.66, -4.5],
+  'SYC-5211': [55.66, -4.5],
+  'SYC-5212': [55.66, -4.5],
+  'SYC-5197': [55.4, -4.775],
   'GNQ-1467': [8.45, 1.2],
   'FSM-4943': [147.4, 8.2],
   // Fiji: Rotuma, 450 km ao norte. Sem o quadro, abria atrás do botão de voltar ou da régua.
@@ -472,7 +478,8 @@ export const LUGAR_DAS_ILHAS: Record<string, [number, number]> = {
 // Barbuda também: é quase do tamanho de Antígua.
 // Hatobohei também: os dois recifes, longe um do outro, são mais largos que Palau.
 // Kermadec, Antípodas, Campbell, Sonsorol, Redonda e Rotuma ampliadas: no tamanho certo seriam só um ponto.
-const ESCALA_DAS_ILHAS: Record<string, number> = { 'PRT-735': 0.5, 'PRT-736': 0.5, 'PLW-5247': 0.5, 'PLW-5259': 3, 'ATG-5091': 0.5, 'ATG-5092': 3, 'NZL-5471': 3, 'NZL-5477': 3, 'NZL-5478': 2, 'FJI-2658': 2 }
+// Praslin e La Digue, e as Ilhas Exteriores, num terço: no tamanho certo, empurravam Mahé para um canto.
+const ESCALA_DAS_ILHAS: Record<string, number> = { 'SYC-5204': 0.35, 'SYC-5197': 0.25, 'PRT-735': 0.5, 'PRT-736': 0.5, 'PLW-5247': 0.5, 'PLW-5259': 3, 'ATG-5091': 0.5, 'ATG-5092': 3, 'NZL-5471': 3, 'NZL-5477': 3, 'NZL-5478': 2, 'FJI-2658': 2 }
 
 // País no lugar; cada arquipélago num quadro sobre o mar, na mesma escala (menos os de ESCALA_DAS_ILHAS).
 function enquadrarComQuadros(perto: Item[], longe: Item[], contorno: Item[]): Enquadrado {
@@ -487,17 +494,20 @@ function enquadrarComQuadros(perto: Item[], longe: Item[], contorno: Item[]): En
       ],
       colecao,
     )
-  const quadros: Quadro[] = longe.map((f) => {
+  const lugares = [...new Set(longe.map((f) => String(LUGAR_DAS_ILHAS[f.id])))]
+  const quadros: Quadro[] = lugares.map((lugar) => {
+    const grupo = longe.filter((f) => String(LUGAR_DAS_ILHAS[f.id]) === lugar)
+    const f = { type: 'FeatureCollection' as const, features: grupo }
     const [lon, lat] = geoCentroid(f)
-    const p = projecaoDoPais(lat).rotate([-lon, 0]).scale(projecao.scale() * (ESCALA_DAS_ILHAS[f.id] ?? 1)).translate([0, 0])
+    const p = projecaoDoPais(lat).rotate([-lon, 0]).scale(projecao.scale() * (grupo.map((g) => ESCALA_DAS_ILHAS[g.id]).find(Boolean) ?? 1)).translate([0, 0])
     // Arquipélago mais largo que o próprio país (Ilhas Exteriores): o quadro mostra só a ilha maior.
     const inteiro = geoPath(p).bounds(f)
-    const [[a, b], [c, d]] = inteiro[1][0] - inteiro[0][0] > LARGURA ? geoPath(p).bounds(maiorParte(f)) : inteiro
-    const [lx, ly] = projecao(LUGAR_DAS_ILHAS[f.id])!
+    const [[a, b], [c, d]] = inteiro[1][0] - inteiro[0][0] > LARGURA ? geoPath(p).bounds(maiorParte(grupo[0])) : inteiro
+    const [lx, ly] = projecao(LUGAR_DAS_ILHAS[grupo[0].id])!
     p.translate([lx - (a + c) / 2, ly - (b + d) / 2])
     const w = c - a + 2 * FOLGA_DO_QUADRO
     const h = d - b + 2 * FOLGA_DO_QUADRO
-    return { id: f.id, projecao: p, caixa: [lx - w / 2, ly - h / 2, w, h] }
+    return { ids: grupo.map((g) => g.id), projecao: p, caixa: [lx - w / 2, ly - h / 2, w, h] }
   })
   const [[x0, y0], [x1, y1]] = geoPath(projecao).bounds(colecao)
   const esq = Math.min(x0, ...quadros.map((q) => q.caixa[0]))

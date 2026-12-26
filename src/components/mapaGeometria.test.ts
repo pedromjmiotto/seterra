@@ -243,19 +243,22 @@ describe('ajustarVolta: o desenho repetido fica igual a cada volta', () => {
 
 it('quadros das ilhas: sobre o mar, sem cobrir uns aos outros, na direção verdadeira', () => {
   const terra = feature(mundo as unknown as Topology, (mundo as unknown as Topology).objects.land as GeometryCollection) as FeatureCollection
-  for (const [pais, ilhas] of [[es, ['ES-R-Canary Is.']], [pt, ['PRT-735', 'PRT-736']], [ec, ['ECU-1270']], [sc, ['SYC-5197']], [gq, ['GNQ-1467']], [fm, ['FSM-4943']], [tw, ['TWN-3415']], [mu, ['MUS-5180', 'MUS-5194']], [pw, ['PLW-5247', 'PLW-5259']], [ag, ['ATG-5091', 'ATG-5092']], [fj, ['FJI-2658']], [nz, ['NZL-5470', 'NZL-5471', 'NZL-5477', 'NZL-5478', 'NZL-5479']]] as const) {
+  for (const [pais, ilhas] of [[es, ['ES-R-Canary Is.']], [pt, ['PRT-735', 'PRT-736']], [ec, ['ECU-1270']], [sc, ['SYC-5197', 'SYC-5204', 'SYC-5211', 'SYC-5212']], [gq, ['GNQ-1467']], [fm, ['FSM-4943']], [tw, ['TWN-3415']], [mu, ['MUS-5180', 'MUS-5194']], [pw, ['PLW-5247', 'PLW-5259']], [ag, ['ATG-5091', 'ATG-5092']], [fj, ['FJI-2658']], [nz, ['NZL-5470', 'NZL-5471', 'NZL-5477', 'NZL-5478', 'NZL-5479']]] as const) {
     const dados = pais as unknown as { estados: { id: string; geo: Item }[] }
     const itens: Item[] = dados.estados.map((e) => ({ type: 'Feature', id: e.id, properties: { name: e.id }, geometry: e.geo.geometry }))
     const e = enquadrarMapa(itens, 'continente')
     const [[x0, y0], [x1, y1]] = geoPath(e.projecao).bounds({ type: 'FeatureCollection', features: itens.filter((f) => !(ilhas as readonly string[]).includes(f.id)) })
     // Os Açores não espremem mais os distritos de Portugal num canto.
     if (pais === pt) expect((x1 - x0) / e.vbW).toBeGreaterThan(0.3)
-    expect(e.quadros!.map((q) => q.id).sort()).toEqual([...ilhas].sort())
+    expect(e.quadros!.flatMap((q) => q.ids).sort()).toEqual([...ilhas].sort())
+    // Mahé, com 23 dos 26 distritos de Seicheles, ocupa boa parte do mapa.
+    if (pais === sc) expect((y1 - y0) / e.vbH).toBeGreaterThan(0.45)
     for (const q of e.quadros!) {
       const [x, y, w, h] = q.caixa
+      const id = q.ids[0]
       // As da Nova Zelândia ficam em volta do país, as de Maurício, ao norte e a nordeste, e Barbuda e Rotuma, ao norte; as outras, a oeste, e as do sul (Canárias, Madeira, Ilhas Exteriores, Annobón) também abaixo do meio dele.
-      if (pais !== nz && pais !== mu && pais !== fj && q.id !== 'ATG-5091') expect(x + w / 2).toBeLessThan(x0 + w / 2)
-      if (!['PRT-735', 'ECU-1270', 'FSM-4943', 'TWN-3415', 'NZL-5470', 'NZL-5471', 'MUS-5180', 'MUS-5194', 'PLW-5247', 'PLW-5259', 'ATG-5091', 'FJI-2658'].includes(q.id)) expect(y + h / 2).toBeGreaterThan((y0 + y1) / 2)
+      if (pais !== nz && pais !== mu && pais !== fj && id !== 'ATG-5091' && id !== 'SYC-5204') expect(x + w / 2).toBeLessThan(x0 + w / 2)
+      if (!['PRT-735', 'ECU-1270', 'FSM-4943', 'TWN-3415', 'NZL-5470', 'NZL-5471', 'MUS-5180', 'MUS-5194', 'PLW-5247', 'PLW-5259', 'ATG-5091', 'FJI-2658', 'SYC-5204'].includes(id)) expect(y + h / 2).toBeGreaterThan((y0 + y1) / 2)
       for (let i = 0; i <= 8; i++)
         for (let k = 0; k <= 8; k++) expect(geoContains(terra, e.projecao.invert!([x + (w * i) / 8, y + (h * k) / 8])!)).toBe(false)
       for (const o of e.quadros!.filter((o) => o !== q)) {
