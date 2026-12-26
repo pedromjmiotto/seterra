@@ -11,8 +11,10 @@ import { feature, merge } from 'topojson-client'
 const FORA = ['CY', 'PS', 'IL', 'SY', 'EH', 'MA', 'UA', 'RU', 'IN', 'PK', 'CN']
 const NOMES = { Kosovo: 'XK', Somaliland: 'SO' }
 // Até este tamanho, em graus, a costa do 50m aparece reta na tela.
-const MAIOR = 10
-const LONGE = ['PT', 'NL']
+const MAIOR = 20
+// Acima deste, metade do detalhe: ainda menos de um ponto na tela do celular ao abrir.
+const MEDIO = 10
+const LONGE = ['PT', 'NL', 'ES', 'FR', 'NO', 'EC', 'CL']
 const topo = JSON.parse(readFileSync('node_modules/world-atlas/countries-10m.json', 'utf8'))
 const [sx, sy] = topo.transform.scale
 const [tx, ty] = topo.transform.translate
@@ -35,7 +37,7 @@ for (const pais of readdirSync('src/data/estadosAmerica').map((f) => f.slice(0, 
   if (!inteiros.has(pais) || FORA.includes(pais)) continue
   const medida = ([a, b, d, e]) => Math.max(d - a, e - b)
   const todo = caixa(inteiros.get(pais).flatMap(([a, b, d, e]) => [[a, b], [d, e]]))
-  // Portugal e Holanda têm ilhas do outro lado do oceano: conta a parte maior.
+  // Portugal, Espanha, França e outros têm ilhas longe: conta a parte maior.
   const c = LONGE.includes(pais) ? inteiros.get(pais).reduce((m, p) => (medida(p) > medida(m) ? p : m)) : todo
   const lado = medida(c)
   if (lado > MAIOR) continue
@@ -43,9 +45,10 @@ for (const pais of readdirSync('src/data/estadosAmerica').map((f) => f.slice(0, 
   const alcance = [c[0] - 3 * lado, c[1] - 3 * lado, c[2] + 3 * lado, c[3] + 3 * lado]
   const perto = [...inteiros].filter(([, l]) => l.some((p) => cruza(p, alcance))).map(([id]) => id)
   const aoLado = [c[0] - lado / 5, c[1] - lado / 5, c[2] + lado / 5, c[3] + lado / 5]
-  if (perto.length < 2 || pontosDeFora.some(([x, y]) => x > aoLado[0] && x < aoLado[2] && y > aoLado[1] && y < aoLado[3])) continue
+  // A Espanha só encosta no Marrocos em Ceuta e Melilla: a costa dele continua a de sempre.
+  if (perto.length < 2 || pais !== 'ES' && pontosDeFora.some(([x, y]) => x > aoLado[0] && x < aoLado[2] && y > aoLado[1] && y < aoLado[3])) continue
   // Os médios guardam o detalhe dos de 6 graus: nos mapas de cidades eles aparecem de perto.
-  const tolerancia = ([x, y]) => (Math.min(lado, 6) / 600) * Math.max(1, (4 * Math.hypot(Math.max(c[0] - x, 0, x - c[2]), Math.max(c[1] - y, 0, y - c[3]))) / lado)
+  const tolerancia = ([x, y]) => ((lado > MEDIO ? 12 : Math.min(lado, 6)) / 600) * Math.max(1, (4 * Math.hypot(Math.max(c[0] - x, 0, x - c[2]), Math.max(c[1] - y, 0, y - c[3]))) / lado)
   const casas = Math.max(3, Math.ceil(-Math.log10(lado / 1000)))
   const leve = (pontos) => {
     const fica = new Set([0, pontos.length - 1])

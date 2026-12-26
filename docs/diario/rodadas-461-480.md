@@ -164,3 +164,12 @@ Pedido do usuário: país e ilha em verde liso no realista e fronteiras de gross
 - **Arquivos:** `src/extras/Terra.tsx`, `src/extras/terra.test.tsx`, `src/index.css`, docs.
 - **Verificação:** todas as etapas do `npm run check` (teste novo da separação das ilhotas); fotos antes e depois do Caribe nos dois modos, e de Rios depois; abertura medida com o processador 4x mais lento contra a versão da rodada 476. Não testado num celular de verdade.
 - **Commit:** "Ilhotas visíveis nos mapas de pergunta".
+
+### Rodada 478 — Costa fiel nos vizinhos dos países médios
+
+- **Medição:** `grossura.mjs` em cinco mapas de cidades, quatro de estudo e cinco de países, no modo clássico: fronteiras com a mesma grossura. A "grossura 3" dos mapas de cidades é a moldura do quadro.
+- **O que mudou:** nos mapas de estados e cidades de mais 35 países (Espanha, França, Itália, Reino Unido, Colômbia, Peru, Malásia, Nigéria...), os vizinhos tinham a costa em linhas retas: a Irlanda, a Córsega, Portugal. Agora têm a costa detalhada, como já acontecia em volta dos países de até 10 graus; o limite passou a 20. Os países perto de território disputado seguem como estavam, menos a Espanha, que fica com o Marrocos de sempre.
+- **Tamanho:** `vizinhosPerto/` foi de 4,6 para 8,7 MB, em arquivos abertos só com o país. Os 88 que já existiam não mudaram.
+- **Arquivos:** `scripts/dados/build-vizinhos-perto.mjs`, `src/data/vizinhosPerto/` (35 novos), `src/dominio/DominioAmerica.tsx` (comentários), docs.
+- **Verificação:** todas as etapas do `npm run check`; `fendas.mjs` em 19 países, nenhuma fresta de mar antes nem depois; abertura (Espanha, Malásia, Chade, 4x mais lento) e gestos (Malásia) no mesmo ritmo; fotos de 11 países, quatro deles no realista. Não testado num celular de verdade.
+- **Commit:** "Costa fiel nos vizinhos dos países médios".

@@ -62,7 +62,7 @@ let anoCidadesEua = 0
 // No build, o contorno vem em 'topo' (ver vite.config.ts); no desenvolvimento, em 'geo'.
 const ARQUIVOS = import.meta.glob<{ estados: EstadoAm[]; topo?: string }>('../data/estadosAmerica/*.json', { import: 'default' })
 
-// Vizinhos com a costa detalhada, só nos países pequenos (scripts/dados/build-vizinhos-perto.mjs).
+// Vizinhos com a costa detalhada, só nos países pequenos e médios (scripts/dados/build-vizinhos-perto.mjs).
 const PERTO = import.meta.glob<Record<string, Item['geometry']>>('../data/vizinhosPerto/*.json', { import: 'default' })
 const VIZINHOS_PERTO = new Map<string, Record<string, Item['geometry']>>()
 
@@ -189,7 +189,7 @@ const buracos = (pais: string): Item[] => {
 
 // Guardada: os mesmos vizinhos em toda tela, senão o mapa seria calculado de novo.
 const EM_VOLTA = new WeakMap<Item[], Map<string, Item[]>>()
-// O país e o que aparece em volta dele, com a costa detalhada nos pequenos.
+// O país e o que aparece em volta dele, com a costa detalhada nos pequenos e médios.
 function emVolta(paises: Item[], pais: string): Item[] {
   const guardados = EM_VOLTA.get(paises) ?? new Map<string, Item[]>()
   EM_VOLTA.set(paises, guardados)
