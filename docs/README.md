@@ -25,6 +25,7 @@ Comece por [estado-atual.md](estado-atual.md) e leia só a pasta do assunto. Nad
 | Robôs que fotografam e medem | [testes/robos.md](testes/robos.md) |
 | Publicar o site | [publicacao/site.md](publicacao/site.md) |
 | Gerar APK e exe | [publicacao/apk-e-exe.md](publicacao/apk-e-exe.md) |
+| Servidor na Cloudflare | [publicacao/servidor.md](publicacao/servidor.md) |
 | Ciclos de melhoria | [ciclos/como-rodar.md](ciclos/como-rodar.md) |
 | Texto para colar no `/loop` | [ciclos/texto-do-loop.md](ciclos/texto-do-loop.md) |
 | O que espera o usuário decidir | [pendencias/decidir.md](pendencias/decidir.md) |
