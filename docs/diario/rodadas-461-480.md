@@ -89,3 +89,12 @@
 - **Arquivos:** `src/components/mapaGeometria.ts`, testes, `package.json`, docs.
 - **Verificação:** todas as etapas do `npm run check` (522 testes); fotos de São Tomé em 360, 411 e 1280 px; APK com versão 0.115.0 (código 162) e certificado igual ao do site; exe aberto de verdade, mapa da América do Sul com relevo e placa de vídeo, sem processo sobrando. APK não instalado num celular.
 - **Commit:** "São Tomé e Príncipe maior, versão 0.115.0".
+
+### Rodada 471 — Conferência em mais telas e régua fora do Sri Lanka
+
+- **O que mudou:** a régua de distância cobria mais de um terço de uma região no norte do Sri Lanka (Yāpanaya) em 360x640; agora ela sai ao abrir e volta ao aproximar. A regra que já existia ganhou 8 px de folga. Em 360x640, ela não some em nenhum outro país além dos dois de antes (Bahamas e Sérvia).
+- **Robô:** `varredura.mjs` com várias telas media antes de o mapa parar de se ajustar e dava alarme falso no tablet e no computador. Agora espera o mapa parar. Ele não enxerga ilhas de 2 px: San Andrés (Colômbia) em 320 px aparece como coberta, mas está visível abaixo da régua.
+- **Varredura (mapas de estados dos cinco continentes):** modo Digitar em 360x640 e 411x870, modo Clicar em 320x568, 768x1024 e 1280x720. No Digitar, só Bornholm (fora da tela por escolha). No tablet e no computador, só Bornholm e Hawar (Bahrein), também por escolha. Em 320x568 restam coberturas parciais em 13 países, quase todas dos botões de zoom, e as ilhas Chatham (Nova Zelândia) somem atrás da pergunta quando o nome pedido ocupa duas linhas.
+- **Arquivos:** `src/components/GeoMap.tsx`, `ferramentas/varredura.mjs`, docs.
+- **Verificação:** todas as etapas do `npm run check` (522 testes); fotos do Sri Lanka em 360 e 411 px; toque nas duas ilhas de São Tomé e Príncipe (rodada 470) marca a certa. Não testado num celular de verdade.
+- **Commit:** "Régua não cobre o norte do Sri Lanka".

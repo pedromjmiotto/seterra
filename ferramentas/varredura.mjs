@@ -29,7 +29,8 @@ for (const [i, nome] of paises.entries()) {
     // O nome exato: "Guiné" também começa "Guiné Equatorial", e "Congo" está dentro de outro.
     await ev(`const a=()=>[...document.querySelectorAll('button')].find(x=>x.innerText.split(/\\s—\\s/)[0].trim()===${JSON.stringify(nome)});for(let i=0;i<80&&!a();i++)await z(50);a().click();await z(120);${pais ? "await z(150);[...document.querySelectorAll('button')].filter(x=>x.innerText.includes('—')).at(-1).click();await z(150);" : ''}await vai(${JSON.stringify(modo === 'Clicar' && !pais ? 'Quiz d' : modo)});for(let i=0;i<80&&!document.querySelector('.jogo-tela .geomap-svg path.regiao, .jogo-tela .geomap-svg circle.ponto');i++)await z(50);await z(450)`)
     for (const [j, t] of telas.entries()) {
-      if (j) { await porTela(t); await z(400) }
+      // O mapa se ajusta com animação: só mede depois que ele para.
+      if (j) { await porTela(t); await z(300); await ev("const o=()=>{const r=[...document.querySelectorAll('path.regiao[data-id]')].map(e=>e.getBoundingClientRect());return r.map(q=>Math.round(q.left)+','+Math.round(q.top)).join()};let a=o(),n=0;for(let i=0;i<40&&n<3;i++){await z(80);const d=o();n=d===a?n+1:0;a=d}") }
       console.log(nome + (telas[1] ? ' ' + t[0] + 'x' + t[1] : '') + ':', await ev(MEDIR))
     }
     if (telas[1]) await porTela(telas[0])

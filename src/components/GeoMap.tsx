@@ -697,7 +697,8 @@ const travarVertical = useRef(false)
             barra.hidden = centrosRef.current.some(([cx, cy]) => {
               const px = tela.left + tela.width / 2 + (x + cx * k - vb.width / 2) * escala
               const py = tela.top + tela.height / 2 + (t.y + cy * k - vb.height / 2) * escala
-              return px > b.left && px < b.right && py > b.top && py < b.bottom
+              // 8 px de folga: em Yāpanaya (Sri Lanka), o centro cai logo abaixo da régua, que cobre mais de um terço dela.
+              return px > b.left - 8 && px < b.right + 8 && py > b.top - 8 && py < b.bottom + 8
             })
           }
         }
