@@ -9,6 +9,7 @@ import { ajustarVolta, alcanceLateral, alvoPerto, alvosSob, ALTURA, caixaDaParte
 import { fundoLeve } from './mapaLeve'
 import { carregarFonte, gerarRelevo, type Relevo } from './relevo'
 import { lugarEm } from './relevoContas'
+import { comTelaParada, FOLGA_PARADA } from './folga'
 import { areaLivre, arrumarRotulos, copiaMaisPerto, pontosSob, quantoAndar, quantoCaber } from './rotulos'
 import { tonsVizinhos } from './tons'
 import { criarMapaGl, type MapaGl, type Peca as PecaGl } from './mapaGl'
@@ -325,24 +326,23 @@ const abreLeve = (features: Item[], enquadramento: Enquadramento) => enquadramen
 
 // Calcula o mapa na folga, enquanto a pessoa escolhe o modo: o quiz abre com ele pronto. Devolve como cancelar.
 export function adiantarMapa({ features, enquadramento, centro, faixaLat, pontos = SEM_PONTOS, contorno = SEM_ITENS, contexto = SEM_ITENS }: GeoMapProps, depois?: () => void): () => void {
-  if (!window.requestIdleCallback) return () => {}
   let medidas: (() => unknown)[] | undefined
-  let id = window.requestIdleCallback(function medir(prazo) {
+  let cancelar = comTelaParada(function medir(prazo) {
     medidas ??= enquadramento === 'mundo' || enquadramento === 'continente' ? medidasAdiantadas(features, [...contorno, ...(enquadramento === 'mundo' ? contexto : fundoLeve(features.length ? features : contorno, contexto))], centro) : []
-    while (medidas.length && prazo.timeRemaining() > 5) medidas.pop()!()
+    while (medidas.length && prazo.timeRemaining() > FOLGA_PARADA) medidas.pop()!()
     if (medidas.length) {
-      id = window.requestIdleCallback(medir)
+      cancelar = comTelaParada(medir)
       return
     }
     const { regioes, contextoPath, vaos } = mapaPronto(features, enquadramento, centro, faixaLat, pontos, contorno, contexto, document.documentElement.dataset.lupa === 'sim')
     const fila = [...vaos, ...contextoPath.grupos, ...contextoPath.lista, ...regioes]
     const leve = abreLeve(features, enquadramento)
-    id = window.requestIdleCallback(function contornos(prazo) {
+    cancelar = comTelaParada(function contornos(prazo) {
       do {
         const r = fila.pop()
         preparar(leve ? r?.dLeve : r?.d)
-      } while (fila.length && prazo.timeRemaining() > 5)
-      if (fila.length) id = window.requestIdleCallback(contornos)
+      } while (fila.length && prazo.timeRemaining() > FOLGA_PARADA)
+      if (fila.length) cancelar = comTelaParada(contornos)
       else {
         // Mapa realista: ler a imagem da Terra era metade da espera pelo relevo.
         if (document.documentElement.dataset.realista === 'sim') carregarFonte().catch(() => {})
@@ -350,22 +350,21 @@ export function adiantarMapa({ features, enquadramento, centro, faixaLat, pontos
       }
     })
   })
-  return () => window.cancelIdleCallback(id)
+  return () => cancelar()
 }
 
 // O que não muda de um mapa para outro (limites e centro de cada país), país por país, nas folgas. Devolve como cancelar.
 export function adiantarPaises(paises: Item[]): () => void {
-  if (!window.requestIdleCallback) return () => {}
   const fila = [...paises]
-  let id = window.requestIdleCallback(function medir(prazo) {
-    while (fila.length && prazo.timeRemaining() > 5) {
+  let cancelar = comTelaParada(function medir(prazo) {
+    while (fila.length && prazo.timeRemaining() > FOLGA_PARADA) {
       const f = fila.pop()!
       caixaEmGraus(f)
       centroDe(f)
     }
-    if (fila.length) id = window.requestIdleCallback(medir)
+    if (fila.length) cancelar = comTelaParada(medir)
   })
-  return () => window.cancelIdleCallback(id)
+  return () => cancelar()
 }
 
 // Vários mapas, um de cada vez: na lista que leva a eles, ainda não se sabe qual a pessoa vai abrir.

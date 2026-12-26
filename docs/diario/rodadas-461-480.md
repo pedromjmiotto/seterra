@@ -37,3 +37,13 @@
 - **Arquivos:** `src/components/relevo.ts`, `relevo.worker.ts`, docs.
 - **Verificação:** todas as etapas do `npm run check` (521 testes); relevo sem internet, no Electron e com a foto falhando de propósito (cai no mapa comum); fotos do realista comparadas com a versão anterior. Não testado num celular de verdade.
 - **Commit:** "Menus sem a parada da foto da Terra".
+
+### Rodada 465 — Lista de quizzes rola sem parar
+
+- **O que mudou:** quem rolava a lista "Mais quizzes" logo depois de abrir via a tela parar até 100 ms num celular lento (8x): o jogo aproveitava uma folga curta entre dois quadros para medir um país grande, e a conta não cabia nela. Agora esse preparo espera a tela parar (folga acima de 20 ms, que não existe durante um gesto) ou, no máximo, 4 segundos.
+- **Medido:** pior quadro causado pelo preparo, antes 56 a 100 ms, depois nenhum. Sobram 2 ou 3 quadros de uns 34 ms por página, quase todos no começo e no fim do gesto, sem código do jogo neles; numa das medições a montagem da página deu um de 67 ms. "Ajustes", "Modo estudo" e "Domínio da África" não tinham essa parada.
+- **Não atrasou o resto:** abertura de cinco telas igual; quem joga com pressa (6x) espera o mesmo.
+- **Tentado e desfeito:** fazer também o preparo das telas (`App.tsx`) esperar a tela parar: não melhorava a rolagem e parecia atrasar uns 0,1 s quem vai direto ao mapa da Rússia.
+- **Arquivos:** `src/components/folga.ts` (novo), `folga.test.ts`, `GeoMap.tsx`, `ferramentas/rolagem.mjs` (novo), docs.
+- **Verificação:** todas as etapas do `npm run check` (522 testes); 32 fotos de mapas comparadas com a versão anterior. Não testado num celular de verdade.
+- **Commit:** "Lista de quizzes rola sem parar".

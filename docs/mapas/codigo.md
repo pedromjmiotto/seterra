@@ -4,7 +4,7 @@
 |---|---|
 | Desenho, zoom, arraste e toque | `src/components/GeoMap.tsx`: `GeoMapBase`; `enquadrar` põe o mapa na tela |
 | Conta pesada, guardada para reuso | `GeoMap.tsx`: `calcularMapa`, `mapaPronto` |
-| Preparar o mapa enquanto a pessoa escolhe o modo | `GeoMap.tsx`: `adiantarMapa`; `mapaGeometria.ts`: `medidasAdiantadas` |
+| Preparar o mapa enquanto a pessoa escolhe o modo | `GeoMap.tsx`: `adiantarMapa` (só com a tela parada: `folga.ts`); `mapaGeometria.ts`: `medidasAdiantadas` |
 | Projeção e tamanho | `src/components/mapaGeometria.ts`: `enquadrarMapa`, `enquadrarPais`, `enquadrarEua` |
 | Polos e zoom mínimo | `mapaGeometria.ts`: `cobrirPolos`, `prenderNosPolos` |
 | Limite do arraste em estados e cidades | `mapaGeometria.ts`: `prenderNoQuiz` |
