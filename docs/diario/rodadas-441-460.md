@@ -233,3 +233,15 @@
 - **Arquivos:** `scripts/dados/build-vizinhos-perto.mjs`, `src/data/vizinhosPerto/`, `ferramentas/album.mjs`, `paginas.mjs`, `arrastar.mjs` (novo), docs.
 - **Verificação:** todas as etapas do `npm run check` (519 testes); os 29 países novos fotografados no modo normal, oito deles também no realista e oito arrastados até a borda, sem fresta. Cidades fotografadas de novo só em Portugal, Grécia e Holanda. Não testado num celular de verdade.
 - **Commit:** "Costa de verdade em volta de mais 29 países".
+
+### Rodada 460 — Rússia sem travar ao aproximar, e um medidor de fluidez mais honesto (0.114.0)
+
+- **O medidor era fácil demais:** `quadros.mjs` esperava a resposta de cada toque, e o mapa só andava em 1 de cada 4 quadros. Um dedo de verdade mexe em todos. Agora manda um toque por quadro (o mapa anda em 430 a 520 quadros de uns 710). Os "0 perdidos" das rodadas anteriores valem para um gesto mais leve que o real.
+- **Mundo a 33 ms, explicado:** os quadros perdidos anotados desde a 450 caíam com o mapa parado no limite do zoom; sem nada mudando na tela, o navegador de teste espaça os quadros sozinho. O medidor agora conta esses à parte ("parado").
+- **Travada de verdade achada e corrigida:** meio segundo depois de aproximar, o jogo trocava o contorno leve pelo detalhado também no desenho invisível, que no toque só serve ao leitor de tela. Na Rússia eram 44 a 52 ms de conta e 22 a 35 de layout, e uma vez 224 ms com o dedo no mapa. Agora ele fica no contorno leve quando a placa de vídeo desenha; se ela cair, o detalhado volta.
+- **Medição (realista, 8x mais lento, 3 vezes cada):** a troca apareceu em 2 de 3 medições na 459 e em nenhuma agora.
+- **O que sobrou:** uma limpeza de memória do navegador (20 a 40 ms) por volta de 1 vez em 10 s de movimento sem parar, no mundo, Ásia e Rússia: 0 a 2 quadros perdidos em uns 480.
+- **APK e exe 0.114.0** gerados. APK: versionCode 161, certificado igual ao do site. Exe: abriu, jogou e a foto está certa.
+- **Arquivos:** `src/components/GeoMap.tsx`, `ferramentas/quadros.mjs`, arquivos da versão, docs.
+- **Verificação:** todas as etapas do `npm run check` (519 testes); os mesmos toques na Rússia e na Noruega aproximadas deram as mesmas respostas e cores nas duas versões. A queda da placa de vídeo não foi simulada. Não testado num celular de verdade.
+- **Commit:** "Versão 0.114.0: Rússia sem travar ao aproximar e costas de verdade em volta de 88 países".

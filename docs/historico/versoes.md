@@ -178,3 +178,4 @@ Tiradas dos títulos dos commits (`git log`). Uma linha por versão; o detalhe e
 | 0.112.0 | 2026-12-25 | `c0244ed` | Versão 0.112.0: mapas mais leves e ranking por acerto |
 | 0.112.1 | 2026-12-25 | `7b2b0c9` e seguinte | Versão 0.112.1: mapa desenhado pela placa de vídeo |
 | 0.113.0 | 2026-12-25 | `66bb3dd` | Versão 0.113.0: mapa de cantos retos, fronteiras iguais e relevo em tudo (APK e exe; falta o site) |
+| 0.114.0 | 2026-12-26 | `4883d8c` | Versão 0.114.0: Rússia sem travar ao aproximar e costas de verdade em volta de 88 países (APK e exe; falta o site) |

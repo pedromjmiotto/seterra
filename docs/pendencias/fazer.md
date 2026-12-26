@@ -5,7 +5,7 @@
 - Tablet em pé, Digitar: ponta de Hokkaido, uma ilhota das Filipinas e 42% de uma província da Coreia do Norte sob os botões.
 - Seicheles: distritos da ilha principal pequenos. Contorno dos rios: conferir se algum está incompleto.
 
-- Mundo: 3 a 5 quadros de 33 ms ao afastar, sem nada ocupando o processador (rodadas 450 e 451): o navegador pula um tempo de tela. Conferir num celular de verdade.
+- Limpeza de memória do navegador (20 a 40 ms, celular 8x mais lento) 1 vez em uns 10 s de movimento no mundo, Ásia e Rússia (rodada 460): ver quem cria lixo com `lixo.mjs`.
 
 **Depende de sim, fonte ou aparelho**
 - "Cordilheira Lesser Khingan" e outros lugares sem tradução na fonte.
