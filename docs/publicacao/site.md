@@ -11,3 +11,4 @@
 
 Diga ao usuário: abrir o app com internet, esperar um pouco, fechar e abrir. Não precisa de APK novo.
 A página de downloads do GitHub está na 0.112.3 (2026-12-25). Atualizar pede um sim: `gh release create vX.Y.Z <apk> <exe> --target <commit que está no main>`; o `gh` fica em `~/ferramentas/gh/bin`.
+APK 0.112.2 ou mais velho abre o endereço antigo, que saiu do ar: não recebe versão nova pelo botão. Precisa instalar uma vez um APK 0.112.3 ou mais novo.

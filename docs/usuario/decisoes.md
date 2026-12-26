@@ -12,6 +12,8 @@ Não reabrir sem ele pedir. As exceções sobre dados estão no `CLAUDE.md`.
 - APK e exe a cada 10 rodadas (160, 170… 380) e mandar na conversa (2026-12-22).
 - 1 minuto entre os ciclos; com 99% do limite de 5 horas, voltar 5 minutos depois de ele zerar (2026-12-24).
 - Publicar pede um sim novo na conversa, a cada vez.
+- 2026-12-26: "lançar a versão" quer dizer publicar no site, para ele atualizar **pelo próprio aplicativo**, no botão "Nova versão disponível". Ele só tem o celular por perto: APK ou exe só no computador não conta como lançamento. Conferir sempre que o botão aparece.
+- 2026-12-26: caixa de sugestões vai para um pequeno serviço na Cloudflare. Ele cria a conta; o resto é com a Claude.
 - Não corrigir o commit `5a40f81` com force push por enquanto.
 - Não sugerir trocar o nome da pasta do projeto.
 - 2026-12-25: autorizou trocar o endereço do site para tirar "seterra", atualizar a página de downloads e tirar os exes antigos de `release/`.

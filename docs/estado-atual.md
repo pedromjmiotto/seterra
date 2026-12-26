@@ -6,7 +6,7 @@
 - **Direção:** só polir; nada de conteúdo novo. Primeiro o enquadramento dos mapas e a fluidez no celular.
 - **Pronto:** todos os modos de jogo, 19 idiomas, site instalável, Android e Windows.
 - **Ainda não publicado:** nada; a rodada 486 está em medição.
-- **Depende do usuário:** [pendencias/decidir.md](pendencias/decidir.md). O principal é o destino da caixa de sugestões: o ntfy.sh não serve ([plano](planos/CAIXA_DE_SUGESTOES.md)).
+- **Depende do usuário:** [pendencias/decidir.md](pendencias/decidir.md). O principal é criar a conta na Cloudflare para a caixa de sugestões ([plano](planos/CAIXA_DE_SUGESTOES.md)).
 - **Sem resposta:** o jogo travou no celular do usuário (2 a 3 segundos) e isso nunca foi reproduzido. Falta saber se "Mapa realista" estava ligado.
 - **Nunca testado:** celular ou tablet de verdade. Todas as medidas são de celular simulado.
 
