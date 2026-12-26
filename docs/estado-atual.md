@@ -2,10 +2,10 @@
 
 - **Versão:** 0.112.2 no site; APK e exe 0.113.0 (rodadas até a 450). **Endereço novo desde 2026-12-25:** https://pedromjmiotto.github.io/peterra/. O antigo (`/seterra/`) saiu do ar, e APK até o 0.112.2 abre o antigo.
 - **Branch de trabalho:** `melhorias-noite`. O `main` é o que está no site.
-- **Ciclos:** retomados pelo usuário em 2026-12-25. Última rodada: 455. APK e exe na 460.
+- **Ciclos:** retomados pelo usuário em 2026-12-25. Última rodada: 456. APK e exe na 460.
 - **Direção:** só polir; nada de conteúdo novo. Primeiro o enquadramento dos mapas e a fluidez no celular.
 - **Pronto:** todos os modos de jogo, 19 idiomas, site instalável, Android e Windows.
-- **Ainda não publicado:** rodadas 447 a 455.
+- **Ainda não publicado:** rodadas 447 a 456.
 - **Depende do usuário:** [pendencias/decidir.md](pendencias/decidir.md). O principal é o envio da caixa de sugestões.
 - **Sem resposta:** o jogo travou no celular do usuário (2 a 3 segundos) e isso nunca foi reproduzido. Falta saber se "Mapa realista" estava ligado.
 - **Nunca testado:** celular ou tablet de verdade. Todas as medidas são de celular simulado.

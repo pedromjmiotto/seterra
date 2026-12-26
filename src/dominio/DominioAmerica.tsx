@@ -61,6 +61,10 @@ let anoCidadesEua = 0
 // No build, o contorno vem em 'topo' (ver vite.config.ts); no desenvolvimento, em 'geo'.
 const ARQUIVOS = import.meta.glob<{ estados: EstadoAm[]; topo?: string }>('../data/estadosAmerica/*.json', { import: 'default' })
 
+// Vizinhos com a costa detalhada, só nos países pequenos (scripts/dados/build-vizinhos-perto.mjs).
+const PERTO = import.meta.glob<Record<string, Item['geometry']>>('../data/vizinhosPerto/*.json', { import: 'default' })
+const VIZINHOS_PERTO = new Map<string, Record<string, Item['geometry']>>()
+
 interface Carregado {
   estado: EstadoAm
   item: Item
@@ -97,7 +101,8 @@ async function lerArquivo(alpha2: string): Promise<EstadoAm[]> {
 }
 
 async function carregarPais(alpha2: string): Promise<void> {
-  const estados = alpha2 === 'US' ? await estadosEua() : await lerArquivo(alpha2)
+  const [estados, perto] = await Promise.all([alpha2 === 'US' ? estadosEua() : lerArquivo(alpha2), PERTO[`../data/vizinhosPerto/${alpha2}.json`]?.()])
+  if (perto) VIZINHOS_PERTO.set(alpha2, perto)
   const lista = estados.map((estado) => ({ estado, item: { type: 'Feature', id: estado.id, properties: { name: estado.nome }, geometry: estado.geo.geometry, leve: estado.leve } as Item }))
   POR_PAIS.set(alpha2, lista)
   for (const e of lista) POR_ID.set(e.estado.id, e)
@@ -181,7 +186,21 @@ const buracos = (pais: string): Item[] => {
   return aneis.length ? [{ type: 'Feature', id: `${pais}-buracos`, properties: { name: '' }, geometry: { type: 'MultiPolygon', coordinates: aneis.map((a) => [[...a].reverse()]) }, vao: true }] : []
 }
 
-function vizinhosDe(paises: Item[], pais: string): Item[] {
+// Guardada: os mesmos vizinhos em toda tela, senão o mapa seria calculado de novo.
+const COM_PERTO = new WeakMap<Item[], Map<string, Item[]>>()
+function comVizinhosPerto(paises: Item[], pais: string): Item[] {
+  const perto = VIZINHOS_PERTO.get(pais)
+  if (!perto) return paises
+  const guardados = COM_PERTO.get(paises) ?? new Map<string, Item[]>()
+  COM_PERTO.set(paises, guardados)
+  if (!guardados.has(pais)) guardados.set(pais, paises.map((f) => (perto[f.id] ? { ...f, geometry: perto[f.id], leve: undefined } : f)))
+  return guardados.get(pais)!
+}
+
+function vizinhosDe(doMundo: Item[], pais: string): Item[] {
+  const paises = comVizinhosPerto(doMundo, pais)
+  // Em graus. Com o contorno detalhado o vão é menor, e a fita larga passava da costa (Brunei).
+  const fita = VIZINHOS_PERTO.has(pais) ? 0.02 : 0.1
   // Os vizinhos têm menos detalhe que os estados, e no vão entre os dois aparecia o azul do mar. Em país sem litoral, a forma
   // simples dele fica por baixo e tapa o vão; com litoral (o do Cáspio também), ela passaria da costa, e vai só uma fita na fronteira.
   const semSaida = QUIZ_PAISES.some((p) => p.cca2 === pais && p.semSaida) && !['AZ', 'KZ', 'TM'].includes(pais)
@@ -190,7 +209,7 @@ function vizinhosDe(paises: Item[], pais: string): Item[] {
   const vizinhos = paises.filter((f) => f.id !== pais)
   if (!dono) return vizinhos
   if (semSaida) {
-    if (!FITAS.has(dono.geometry)) FITAS.set(dono.geometry, [{ ...dono, vao: true }, ...buracos(pais), ...fitaDaFronteira([dono], vizinhos, 0.1)])
+    if (!FITAS.has(dono.geometry)) FITAS.set(dono.geometry, [{ ...dono, vao: true }, ...buracos(pais), ...fitaDaFronteira([dono], vizinhos, fita)])
     return [...FITAS.get(dono.geometry)!, ...vizinhos]
   }
   if (dono.pedaco) vizinhos.push({ ...dono, id: `${pais}-pedaco`, geometry: dono.pedaco, leve: undefined })
@@ -202,7 +221,7 @@ function vizinhosDe(paises: Item[], pais: string): Item[] {
     const donos = pais === 'MA' ? [dono, ...paises.filter((f) => f.id === 'EH')] : [dono]
     // A Cisjordânia, sem litoral, também vai inteira por baixo: a fita não chegava ao lado de Jerusalém.
     const semMar = pais === 'PS' ? [{ ...dono, geometry: { type: 'MultiPolygon' as const, coordinates: poligonos(dono).filter((p) => p[0].some(([lon]) => lon > 34.8)) }, leve: undefined, vao: true }] : []
-    FITAS.set(dono.geometry, [...semMar, ...buracos(pais), ...fitaDaFronteira(donos, vizinhos, 0.1)])
+    FITAS.set(dono.geometry, [...semMar, ...buracos(pais), ...fitaDaFronteira(donos, vizinhos, fita)])
   }
   return [...FITAS.get(dono.geometry)!, ...vizinhos]
 }

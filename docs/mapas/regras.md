@@ -18,6 +18,6 @@
 - Em 320 x 568, cerca de dez países têm uma divisão em parte sob um botão (rodada 378).
 - Bornholm (Dinamarca) e um pedaço do Bahrein abrem fora da tela no celular; o resto da divisão aparece.
 - Rússia passa da borda na Europa (combinado).
-- Ásia e OPEP, no celular, mostram fundo liso abaixo da Antártida.
+- Américas, Ásia e OPEP, no celular, mostram fundo liso abaixo da Antártida.
 - No Digitar, países compridos (Suécia) abrem menores. No tablet em pé, a ponta de Hokkaido fica sob os botões.
 - Em celular baixo, um pedaço da Grécia fica sob os botões na "fronteira com a Alemanha".

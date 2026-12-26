@@ -21,3 +21,4 @@
 - A altura da caixa de escrever está reservada em `JogoTela.css`. Se a caixa crescer, o mapa abre cortado.
 - Trecho longo de fronteira segue reto em latitude e longitude (`comPassosCurtos`): o arco do D3 abria uma fenda de mar entre os EUA e o Canadá.
 - Fendas de mar na fronteira: `node ferramentas/fendas.mjs` (uso no topo do arquivo). A fita que as tapa é a `fitaDaFronteira`.
+- Vizinhos detalhados dos países pequenos: `src/data/vizinhosPerto/`, gerado por `scripts/dados/build-vizinhos-perto.mjs`; quem troca é `comVizinhosPerto`, no `DominioAmerica.tsx`.

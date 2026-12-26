@@ -187,3 +187,14 @@
 - **Arquivos:** `src/components/mapaGl.ts`, `GeoMap.tsx`, `ferramentas/album.mjs`, `ferramentas/paginas.mjs`, docs.
 - **Verificação:** todas as etapas do `npm run check` (513 testes); fotos de Liechtenstein, San Marino, Luxemburgo, Espanha, Cazaquistão e Geórgia depois da correção. Não testado num celular de verdade.
 - **Commit:** "Mapa realista sem manchas escuras nem riscos no pé da tela".
+
+### Rodada 456 — Vizinhos dos países pequenos com a costa de verdade
+
+- **O defeito:** no quiz de estados de países pequenos, os vizinhos vinham do mapa de menos detalhe. A Malásia, em volta de Singapura, era uma linha reta; o mesmo no Catar, em Brunei, no Timor-Leste e em Trinidad e Tobago.
+- **O que mudou:** 34 países pequenos têm os vizinhos em 10m, com menos detalhe longe do país (715 KB no total, cada arquivo só carrega com o país dele). Fora ficam os que têm território disputado por perto, que seguem no mapa de sempre. A fita da fronteira ficou mais fina neles: em Brunei, passava da costa.
+- **Regiões do mundo:** fotos dos 20 mapas de países (mundo, continentes e regiões) nos modos normal e realista, sem defeito novo. O fundo liso abaixo da Antártida nas Américas já existia (igual na 449) e vem da regra de mostrar todos os países inteiros.
+- **Toque (nota da rodada 455):** repetido, a versão nova perdeu 0 quadro nas duas medições, e a 449 perdeu 0 e 11. A diferença anotada não se confirmou.
+- **Medição (realista, 8x mais lento):** Timor-Leste, Bélgica e Belize sem quadro perdido.
+- **Arquivos:** `scripts/dados/build-vizinhos-perto.mjs`, `src/data/vizinhosPerto/`, `src/data/vizinhosPerto.test.ts`, `src/dominio/DominioAmerica.tsx`, `ferramentas/album.mjs`, `DATA_SOURCES.md`, docs.
+- **Verificação:** todas as etapas do `npm run check` (515 testes); fotos de 20 dos 34 países. Não testado num celular de verdade.
+- **Commit:** "Vizinhos dos países pequenos com a costa de verdade".
