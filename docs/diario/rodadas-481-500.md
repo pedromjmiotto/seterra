@@ -99,3 +99,10 @@
 - **Arquivos:** `src/App.tsx`, docs.
 - **Verificação:** todas as etapas do `npm run check`; voltar do celular abre a pausa depois de reabrir. Não testado num celular de verdade.
 - **Commit:** "Reabrir no quiz sem piscar a tela inicial".
+
+### Rodada 490 — Versão 0.118.0: menu de pausa, em APK e exe
+
+- **O que mudou:** a versão junta as rodadas 486 a 489: menu de pausa no quiz, partida que reabre onde parou, mapa rápido de volta ao retornar ao app e botão de atualizar que some depois do toque.
+- **Publicação:** só APK e exe. O site continua na 0.117.0, à espera do sim do usuário; como o APK abre o site, a novidade só aparece nele depois disso.
+- **Verificação:** todas as etapas do `npm run check`; versão e certificado do APK conferidos; exe aberto. Não testado num celular de verdade.
+- **Commit:** "Versão 0.118.0: menu de pausa e mapa rápido ao voltar para o app".
