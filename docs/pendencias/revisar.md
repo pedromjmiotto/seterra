@@ -22,3 +22,5 @@
 - 5 estados com item da Wikidata escolhido à mão.
 
 - Quiz das maiores cidades (rodada 496): nomes em português na forma antiga ou europeia, vindos da fonte (Xiam, Mexede, Gidá, Nagoia, Carachi, Laore, Rangum, Calecute, Chatigão); e o texto "Um tom de cor para cada país" nos 19 idiomas.
+
+- Textos da primeira abertura (`boasVindas`), nos 18 idiomas fora o português (rodada 499).

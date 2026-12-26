@@ -33,7 +33,8 @@ import { ClickGame } from './game/ClickGame'
 import { TypeGame } from './game/TypeGame'
 import { lerRecorde, registrarRecorde, type Modo } from './game/recordes'
 import { lerUsuarios, registrarHistorico, trocarUsuario, type Usuarios } from './game/usuarios'
-import { Historico, PrimeiroNome, TelaUsuarios } from './usuarios/Usuarios'
+import { Historico, TelaUsuarios } from './usuarios/Usuarios'
+import { BoasVindas } from './usuarios/BoasVindas'
 import { registrarResposta } from './game/leitner'
 import { diasFeitos, sequenciaAtual } from './game/diario'
 import { exportarProgresso, importarProgresso } from './game/backup'
@@ -256,11 +257,14 @@ function Jogo() {
   // Força nova leitura dos recordes depois de uma partida.
   const [, setVersaoRecordes] = useState(0)
 
+  const semNome = usuarios.lista.length === 0
   useEffect(() => {
-    for (const k of necessarios(tela)) {
-      if (!dados[k]) CARGA[k](idioma, config.vista).then((v) => setDados((d) => ({ ...d, [k]: v }))).catch(() => setErro(true))
+    // Resposta atrasada do idioma anterior não vale.
+    const vale = () => { const c = lerConfig(); return c.idioma === idioma && c.vista === config.vista }
+    for (const k of semNome ? (['paises'] as const) : necessarios(tela)) {
+      if (!dados[k]) CARGA[k](idioma, config.vista).then((v) => vale() && setDados((d) => ({ ...d, [k]: v }))).catch(() => setErro(true))
     }
-  }, [tela, dados, idioma, config.vista])
+  }, [semNome, tela, dados, idioma, config.vista])
   const [nomesEstados, setNomesEstados] = useState<NomesEstados>()
   const pedeNomes = !nomesEstados && (tela.tipo === 'pesquisa' || tela.tipo === 'estatisticas' || tela.tipo === 'favoritos')
   useEffect(() => { if (pedeNomes) trazerNomesEstados().then(setNomesEstados, () => setErro(true)) }, [pedeNomes])
@@ -333,10 +337,6 @@ function Jogo() {
         <button type="button" onClick={() => location.reload()}>{TEXTOS.tentarDeNovo}</button>
       </div>
     )
-  // Primeira abertura: sem nome salvo, o app pede o nome antes de qualquer tela.
-  if (usuarios.lista.length === 0) return <div className="app"><PrimeiroNome onFeito={atualizarUsuarios} /></div>
-  if (necessarios(tela).some((k) => !dados[k])) return <p className="app">{TEXTOS.carregando}</p>
-
   const mudarConfig = (c: Config) => {
     // Nomes de países vêm do dado no idioma: ao trocar, recarrega.
     if (c.idioma !== config.idioma || c.vista !== config.vista) setDados({})
@@ -344,6 +344,11 @@ function Jogo() {
     salvarConfig(c)
     aplicarConfig(c)
   }
+
+  // Primeira abertura: sem nome salvo, o app se apresenta e pede o nome antes de qualquer tela.
+  // O idioma do aparelho é guardado no fim: com o nome salvo, a próxima abertura já não o adivinha.
+  if (semNome) return <div className="app"><BoasVindas idioma={idioma} onIdioma={(i) => mudarConfig({ ...config, idioma: i })} paises={dados.paises} onFeito={() => { salvarConfig(config); atualizarUsuarios() }} /></div>
+  if (necessarios(tela).some((k) => !dados[k])) return <p className="app">{TEXTOS.carregando}</p>
   const nomeTema: Record<Tema, string> = { automatico: TEXTOS.temaAutomatico, claro: TEXTOS.temaClaro, escuro: TEXTOS.temaEscuro }
 
   const abrir = (quizId: string, pai: Tela) => setTela({ tipo: 'modo', quizId, pai })

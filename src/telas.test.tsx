@@ -308,6 +308,33 @@ describe('telas', { timeout: 30_000 }, () => {
     }
   })
 
+  it('primeira abertura: escolhe o idioma, acha o Brasil no mapa e dá o nome', async () => {
+    await act(async () => raiz.unmount())
+    localStorage.clear()
+    raiz = createRoot(tela)
+    await act(async () => raiz.render(<App />))
+    const idioma = tela.querySelector<HTMLSelectElement>('select')!
+    await act(async () => { idioma.value = 'pt'; idioma.dispatchEvent(new Event('change', { bubbles: true })) })
+    await tocar('Continuar')
+    await ver('Toque neste país: Brasil')
+    await tocar('Argentina')
+    expect(tela.textContent).not.toContain('Certo!')
+    await tocar('Brasil')
+    await ver('Certo!')
+    await tocar('Continuar')
+    await ver('Modo estudo')
+    await tocar('Continuar')
+    await ver('Qual é o seu nome?')
+    const nome = tela.querySelector('input')!
+    await act(async () => {
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(nome, 'Ana')
+      nome.dispatchEvent(new Event('input', { bubbles: true }))
+    })
+    await tocar('Salvar')
+    await ver('Começar')
+    expect(JSON.parse(localStorage.getItem('seterra:config')!).idioma).toBe('pt')
+  })
+
   it('mais quizzes: pausa ao sair do app, continua na mesma pergunta e termina com a seta', async () => {
     await ativarComplexo()
     for (const t of ['Modo treino', 'Mais quizzes', 'Moedas']) await tocar(t)
@@ -538,10 +565,11 @@ describe('telas', { timeout: 30_000 }, () => {
   })
 })
 
-it('primeira abertura pede o nome antes de qualquer tela', async () => {
+it('sem nome salvo, a abertura pode ser pulada, mas pede o nome', async () => {
   localStorage.removeItem('seterra:usuarios')
   await act(async () => raiz.unmount())
   raiz = createRoot(tela)
   await act(async () => raiz.render(<App />))
+  await tocar('Pular')
   expect(tela.textContent).toContain('Qual é o seu nome?')
 })

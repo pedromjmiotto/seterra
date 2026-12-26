@@ -39,8 +39,18 @@ export interface Config {
 const CHAVE = 'seterra:config'
 const PADRAO: Config = { tema: 'automatico', daltonico: false, realista: false, lupa: true, tamanhoTexto: 'normal', mapaEscuro: false, vibracao: true, reduzirMovimento: false, contraste: false, corMapa: 'padrao', fonteDislexia: false, mostrarRios: false, tons: true, marcador: 'medio', vista: 'onu', mapaLimpo: false, nomeLocal: false, idioma: 'pt', som: false, dificuldade: 'fronteiras', modoComplexo: false, fpsLiberado: false, mostrarFps: false }
 
+// Primeira abertura: o idioma do aparelho, se o app tiver; se não, inglês.
+function idiomaDoAparelho(): Idioma {
+  for (const l of navigator.languages ?? []) {
+    const i = l.toLowerCase().split('-')[0].replace(/^tl$/, 'fil') as Idioma
+    if (IDIOMAS.includes(i)) return i
+  }
+  return 'en'
+}
+
 export function lerConfig(): Config {
   try {
+    if (localStorage.getItem(CHAVE) === null && localStorage.getItem('seterra:usuarios') === null) return { ...PADRAO, idioma: idiomaDoAparelho() }
     // Valor de tipo errado ou idioma que não existe volta ao padrão, sem perder o resto.
     const salvos = Object.entries((JSON.parse(localStorage.getItem(CHAVE) ?? '{}') ?? {}) as Partial<Config>)
     const bons = salvos.filter(([k, v]) => typeof v === typeof PADRAO[k as keyof Config] && (k !== 'idioma' || IDIOMAS.includes(v as Idioma)))

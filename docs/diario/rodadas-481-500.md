@@ -202,3 +202,15 @@ Pedido do usuário em 2026-12-26.
 - **Arquivos:** `src/components/{TelaComPausa,MenuPausa,Cabecalho}.tsx`, `src/components/usePausa.ts`, `src/game/rodada.ts`, `src/perguntas/Perguntas.tsx`, `src/extras/Extras.tsx`, `src/estudo/Estudo.tsx`, `src/App.tsx`, `src/telas.test.tsx`, docs.
 - **Verificação:** todas as etapas do `npm run check`, com teste novo de uma partida inteira com pausa; fotos em 360 e 320 px, no escuro e com texto grande. Não testado num celular de verdade.
 - **Commit:** "Menu de pausa em todos os quizzes".
+
+### Rodada 499 — Primeira abertura com tutorial
+
+Pedido do usuário em 2026-12-26.
+
+- **Antes:** o app abria em português para todo mundo e só perguntava o nome. **Agora:** abre no idioma do aparelho, dá as boas-vindas, deixa trocar o idioma, ensina com um toque no Brasil, mostra os quatro modos e pede o nome. Dá para pular. Quem já joga não vê nada disso.
+- **Corrigido:** ao trocar o idioma com o mapa ainda carregando, os nomes do idioma anterior podiam chegar atrasados e ficar. Valia também nas Configurações.
+- **Lista das mais antigas:** nº 25 a 29, 31 e 36 a 38 medidos em 360 px claro, 320 px escuro com texto grande e 1280 px. Contraste mínimo de 4,8 e nenhum botão menor que 44 px; sem mudança.
+- **Login com o Google:** só o plano, em `docs/planos/LOGIN_GOOGLE.md`. O botão não aparece enquanto não funcionar.
+- **Arquivos:** `src/usuarios/BoasVindas.tsx`, `src/usuarios/Usuarios.css`, `src/config.ts`, `src/App.tsx`, `src/i18n/*`, testes, docs.
+- **Verificação:** todas as etapas do `npm run check`, com dois testes novos; fotos em 360, 320 e 1280 px. Traduções não revisadas. Não testado num celular de verdade.
+- **Commit:** "Primeira abertura com tutorial, no idioma do aparelho".

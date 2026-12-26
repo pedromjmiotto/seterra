@@ -33,20 +33,20 @@ Pedido do usuário em 2026-12-26: achar o que foi feito há mais tempo e nunca m
 | 22 | 11/12 | Estatísticas: lista de quizzes | `src/estatisticas/Estatisticas.css` |  |
 | 23 | 11/12 | Estatísticas: conquistas | `src/estatisticas/Estatisticas.css` |  |
 | 24 | 11/12 | Estatísticas: barras de progresso | `src/estatisticas/Estatisticas.css` |  |
-| 25 | 11/12 | Topo da tela inicial | `src/index.css` |  |
-| 26 | 11/12 | Topo compacto das outras telas | `src/index.css` |  |
-| 27 | 11/12 | Listas de botões dos menus | `src/index.css` |  |
-| 28 | 11/12 | Botão verde principal | `src/index.css` |  |
-| 29 | 11/12 | Botão de voltar | `src/index.css` |  |
+| 25 | 11/12 | Topo da tela inicial | `src/index.css` | 499: medida em 3 tamanhos, claro e escuro; sem mudança |
+| 26 | 11/12 | Topo compacto das outras telas | `src/index.css` | 499: medida em 3 tamanhos, claro e escuro; sem mudança |
+| 27 | 11/12 | Listas de botões dos menus | `src/index.css` | 499: medida em 3 tamanhos, claro e escuro; sem mudança |
+| 28 | 11/12 | Botão verde principal | `src/index.css` | 499: medida em 3 tamanhos, claro e escuro; sem mudança |
+| 29 | 11/12 | Botão de voltar | `src/index.css` | 499: medida em 3 tamanhos, claro e escuro; sem mudança |
 | 30 | 11/12 | Cabeçalho do jogo | `src/index.css` |  |
-| 31 | 11/12 | Botões da tela inicial | `src/index.css` |  |
+| 31 | 11/12 | Botões da tela inicial | `src/index.css` | 499: medida em 3 tamanhos, claro e escuro; sem mudança |
 | 32 | 11/12 | Botões de resposta | `src/index.css` |  |
 | 33 | 11/12 | Sinal de certo e errado | `src/index.css` |  |
 | 34 | 11/12 | Animação de entrada das telas | `src/index.css` |  |
 | 35 | 11/12 | Contorno de quem usa teclado | `src/index.css` |  |
-| 36 | 11/12 | Cores do tema escuro | `src/index.css` |  |
-| 37 | 11/12 | Títulos grandes | `src/index.css` |  |
-| 38 | 11/12 | Títulos menores | `src/index.css` |  |
+| 36 | 11/12 | Cores do tema escuro | `src/index.css` | 499: medida em 3 tamanhos, claro e escuro; sem mudança |
+| 37 | 11/12 | Títulos grandes | `src/index.css` | 499: medida em 3 tamanhos, claro e escuro; sem mudança |
+| 38 | 11/12 | Títulos menores | `src/index.css` | 499: medida em 3 tamanhos, claro e escuro; sem mudança |
 | 39 | 11/12 | Computador: programa sem internet | `electron/main.ts` |  |
 | 40 | 12/12 | Computador: janela do programa | `electron/main.ts` |  |
 | 41 | 12/12 | Desafio diário: topo do calendário | `src/diario/Diario.css` |  |

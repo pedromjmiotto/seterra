@@ -7,6 +7,11 @@
   padding: 16px;
 }
 
+.primeiro-nome form {
+  display: grid;
+  gap: 12px;
+}
+
 .primeiro-nome input,
 .adicionar-usuario input {
   font: inherit;
@@ -50,4 +55,77 @@
 
 .historico li {
   margin: 6px 0;
+}
+
+/* Primeira abertura: cada passo cabe na tela, com os botões sempre embaixo. */
+.boas-vindas {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  box-sizing: border-box;
+  max-width: 480px;
+  min-height: calc(100dvh - 40px);
+  margin: 0 auto;
+  text-align: center;
+}
+.boas-vindas > :is(h1, p) {
+  margin: 0;
+}
+.boas-vindas > h1 {
+  font-size: 1.75rem;
+}
+.boas-vindas > h1::after {
+  margin-inline: auto;
+}
+/* A legenda e o "Certo!" ocupam o mesmo lugar: sem isso, o mapa mudava de tamanho no acerto. */
+.boas-vindas > [role='status'] {
+  min-height: 5em;
+}
+.boas-vindas > img {
+  margin-top: auto;
+}
+.boas-vindas .ajuste,
+.boas-vindas ul,
+.boas-vindas-pe {
+  width: 100%;
+  box-sizing: border-box;
+}
+.boas-vindas ul {
+  display: grid;
+  gap: 12px;
+  margin: auto 0;
+  padding: 0;
+  list-style: none;
+  text-align: start;
+}
+.boas-vindas li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.boas-vindas li small {
+  display: block;
+  color: var(--cor-texto-suave);
+}
+.boas-vindas-mapa {
+  position: relative;
+  display: flex;
+  flex: 1 1 200px;
+  width: 100%;
+  min-height: 200px;
+}
+.boas-vindas-pe {
+  display: grid;
+  gap: 8px;
+  margin-top: auto;
+}
+.boas-vindas-pe button {
+  width: 100%;
+  min-height: 48px;
+  margin: 0;
+}
+.boas-vindas-pular {
+  border-color: transparent;
+  background: none;
 }
