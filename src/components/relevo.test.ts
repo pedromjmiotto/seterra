@@ -1,6 +1,6 @@
 import { geoDistance, geoEqualEarth, geoMercator } from 'd3-geo'
 import { expect, it } from 'vitest'
-import { coordenadasDoBloco, corDaFonte, LADO } from './relevo'
+import { coordenadasDoBloco, corDaFonte, LADO, lugarEm } from './relevo'
 
 it('cor da fonte mistura os vizinhos, dá a volta no 180° e não sai da imagem nos polos', () => {
   // 4 x 2 pixels, 90° cada um: vermelho 0, 100, 200 e 40 em cima; 10 a mais embaixo.
@@ -32,4 +32,14 @@ it('a coordenada completada pelos cantos erra menos de meio pixel da imagem', ()
       }
     expect(pior).toBeLessThan(0.044)
   }
+})
+
+it('dentro do quadro à parte, o relevo vem do lugar da ilha', () => {
+  const mapa = geoMercator().scale(500).translate([400, 300])
+  const havai = geoMercator().center([-157, 20]).scale(900).translate([100, 500])
+  const quadros = [{ projecao: havai, caixa: [50, 450, 100, 100] }]
+  const [lon, lat] = lugarEm(mapa, quadros, [100, 500])!
+  expect(lon).toBeCloseTo(-157)
+  expect(lat).toBeCloseTo(20)
+  expect(lugarEm(mapa, quadros, [400, 300])![0]).toBeCloseTo(0)
 })

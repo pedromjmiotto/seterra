@@ -85,8 +85,15 @@ export function coordenadasDoBloco(inverter: (i: number, j: number) => [number, 
   }
 }
 
+type Quadro = { projecao: GeoProjection; caixa: number[] }
+// Longitude e latitude de um ponto do desenho: dentro de um quadro à parte (Havaí), vale a projeção dele.
+export function lugarEm(projecao: GeoProjection, quadros: Quadro[], [x, y]: [number, number]) {
+  const quadro = quadros.find(({ caixa: [qx, qy, l, a] }) => x >= qx && x <= qx + l && y >= qy && y <= qy + a)
+  return (quadro?.projecao ?? projecao).invert!([x, y])
+}
+
 // limites: retângulo do desenho, em unidades do SVG.
-export async function gerarRelevo(projecao: GeoProjection, [[x0, y0], [x1, y1]]: [[number, number], [number, number]]): Promise<Relevo> {
+export async function gerarRelevo(projecao: GeoProjection, [[x0, y0], [x1, y1]]: [[number, number], [number, number]], quadros: Quadro[] = []): Promise<Relevo> {
   const src = await carregarFonte()
   const width = x1 - x0
   const height = y1 - y0
@@ -103,7 +110,7 @@ export async function gerarRelevo(projecao: GeoProjection, [[x0, y0], [x1, y1]]:
   const pontos = new Float64Array(2 * LADO * LADO)
   // Em pedaços de ~8 ms, para o toque e o zoom não travarem enquanto a imagem é feita.
   let inicio = performance.now()
-  const inverter = (i: number, j: number) => projecao.invert!([x0 + (i + 0.5) / s, y0 + (j + 0.5) / s])
+  const inverter = (i: number, j: number) => lugarEm(projecao, quadros, [x0 + (i + 0.5) / s, y0 + (j + 0.5) / s])
   for (let j0 = 0; j0 < linhas; j0 += LADO) {
     for (let i0 = 0; i0 < colunas; i0 += LADO) {
       if (performance.now() - inicio > 8) {

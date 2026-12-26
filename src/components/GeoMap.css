@@ -352,7 +352,7 @@ html[data-tema='claro'] .geomap {
   stroke-opacity: 0.5;
 }
 
-/* Sem relevo: só o que fica nos quadros à parte. */
+/* Sem relevo: só os quadros à parte, e só sem a placa de vídeo. */
 .realista .regiao:not(.ponto, .sem-relevo, [class*='estado-']) {
   fill: transparent;
   stroke: #33413a;

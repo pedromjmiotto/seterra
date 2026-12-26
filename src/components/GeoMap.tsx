@@ -7,7 +7,7 @@ import { comForma } from '../data/emTexto'
 import { LOCALE_NUMEROS, TEXTOS } from '../textos'
 import { ajustarVolta, alcanceLateral, alvoPerto, alvosSob, ALTURA, caixaDaParte, caixaEmGraus, caberNaFaixa, centroDe, cobrirPolos, faixaDaRegiao, FOLGA_DO_PAIS, prenderNoQuiz, prenderNosPolos, enquadrarMapa, contornoDe, meioDaArea, fazFronteira, FIPS_HAVAI, ilhasMinusculas, LARGURA, larguraDoQuiz, MARGEM, MARGEM_CONTINENTE, meioDoQuiz, subirDosBotoes, LUPA_MAXIMA, maiorParte, partePrincipal, medidasAdiantadas, poligonos, TAMANHO_AMPLIADO, TAMANHO_PEQUENO, unirCaixas, type Caixa, quemFoiTocado, vizinhaColada } from './mapaGeometria'
 import { fundoLeve } from './mapaLeve'
-import { carregarFonte, corDaFonte, gerarRelevo, type Relevo } from './relevo'
+import { carregarFonte, corDaFonte, gerarRelevo, lugarEm, type Relevo } from './relevo'
 import { areaLivre, arrumarRotulos, copiaMaisPerto, pontosSob, quantoAndar, quantoCaber } from './rotulos'
 import { tonsVizinhos } from './tons'
 import { criarMapaGl, type MapaGl, type Peca as PecaGl } from './mapaGl'
@@ -435,7 +435,7 @@ function GeoMapBase({ features: itens, enquadramento, centro, faixaLat, pontos =
     ]
     // Se a imagem falhar, o mapa continua no desenho normal.
     let href = ''
-    gerarRelevo(projecao, caixa).then(async (r) => {
+    gerarRelevo(projecao, caixa, quadros).then(async (r) => {
       href = r.href
       // O recorte usa os contornos detalhados: calculados todos juntos, o mapa parava quando o relevo entrava.
       let inicio = performance.now()
@@ -452,7 +452,7 @@ function GeoMapBase({ features: itens, enquadramento, centro, faixaLat, pontos =
       // Cor do terreno no meio de cada ilhota, para o ponto que marca o lugar dela de longe.
       const chao = Object.fromEntries(regioes.filter((p) => p.ilhota).map((p) => {
         const cor = new Uint8ClampedArray(4)
-        corDaFonte(...projecao.invert!(p.meio)!, fonte, cor, 0)
+        corDaFonte(...lugarEm(projecao, quadros, p.meio)!, fonte, cor, 0)
         return [p.id, `rgb(${cor[0]} ${cor[1]} ${cor[2]})`]
       }))
       if (vivo) setRelevo({ ...r, chao })
@@ -464,7 +464,7 @@ function GeoMapBase({ features: itens, enquadramento, centro, faixaLat, pontos =
       setRelevo(undefined)
       if (href) URL.revokeObjectURL(href)
     }
-  }, [realista, projecao, area, vaos, contextoPath, regioes, contornoPath])
+  }, [realista, projecao, quadros, area, vaos, contextoPath, regioes, contornoPath])
   const inicialRef = useRef(zoomIdentity)
   // Mapa desenhado pela placa de vídeo. Enquanto não fica pronto, ou se o aparelho não tem WebGL, vale o SVG.
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -1050,7 +1050,7 @@ const travarVertical = useRef(false)
       // O que está com o dedo, o mouse ou o foco tem visual próprio, e pode ser de qualquer cópia do mundo.
       const soltos = new Map<string, SVGElement>()
       let porId = new Map<string, SVGElement>()
-      const daRegiao = (r: (typeof regioes)[number], borda = false): PecaGl => ({ id: borda ? undefined : r.id, get d() { return r.d }, get dLeve() { return r.dLeve }, lupa: r.lupa, comRelevo: !borda && !quadros.some((q) => q.id === r.id), elemento: borda ? amostra('ilhota-borda') : () => soltos.get(r.id) ?? porId.get(r.id) })
+      const daRegiao = (r: (typeof regioes)[number], borda = false): PecaGl => ({ id: borda ? undefined : r.id, get d() { return r.d }, get dLeve() { return r.dLeve }, lupa: r.lupa, comRelevo: !borda, elemento: borda ? amostra('ilhota-borda') : () => soltos.get(r.id) ?? porId.get(r.id) })
       const fixa = (c: { readonly d: string; readonly dLeve?: string }, nome: string, comRelevo = false): PecaGl => ({ comRelevo, get d() { return c.d }, get dLeve() { return c.dLeve ?? c.d }, elemento: amostra(nome) })
       // Contorno e chão das ilhotas embaixo de tudo: na mesma camada, o contorno aparecia também por dentro da ilha, e a linha ficava dobrada.
       const noQuadro = (r: (typeof regioes)[number]) => quadros.some((q) => q.id === r.id)
@@ -1061,7 +1061,7 @@ const travarVertical = useRef(false)
         contextoPath.lista.map((c) => fixa(c, 'contexto', true)),
         vaos.map((c) => fixa(c, 'vao', true)),
         quadros.map((q) => ({ ...fixa({ d: retangulo(q.caixa) }, 'quadro'), d: retangulo(q.caixa), dLeve: retangulo(q.caixa), id: regioes.some((r) => r.id === q.id) ? q.id : undefined })),
-        regioes.filter((r) => r.ilhota && noQuadro(r)).map((r) => daRegiao(r, true)),
+        regioes.filter((r) => r.ilhota && noQuadro(r)).flatMap((r) => [daRegiao(r, true), chao(r)]),
         regioes.filter((r) => !r.ampliado).map((r) => daRegiao(r)),
         contornoPath.map((c) => fixa(c, 'contorno', true)),
         regioes.filter((r) => r.ampliado).map((r) => daRegiao(r)),
@@ -1389,7 +1389,7 @@ const travarVertical = useRef(false)
                 <rect key={q.id} x={q.caixa[0]} y={q.caixa[1]} width={q.caixa[2]} height={q.caixa[3]} className="quadro" onClick={regioes.some((r) => r.id === q.id) ? () => clicar(q.id) : undefined} />
               ))}
               {regioes.map((r, n) => (
-                <path key={r.id} {...teclado(r.id, n, j === 0)} data-id={r.id} d={detalhe & (1 << i) ? r.d : r.dLeve} style={cores?.[r.id] ? { ...r.tf, fill: cores[r.id], stroke: r.ilhota ? cores[r.id] : undefined } : r.tf} className={`regiao ${r.ilhota ? 'ilhota' : ''} ${quadros.some((q) => q.id === r.id) ? 'sem-relevo' : ''} ${tons[r.id] ? `tom-${tons[r.id]}` : ''} ${classe(r.id)}`} onClick={() => clicar(r.id)} />
+                <path key={r.id} {...teclado(r.id, n, j === 0)} data-id={r.id} d={detalhe & (1 << i) ? r.d : r.dLeve} style={cores?.[r.id] ? { ...r.tf, fill: cores[r.id], stroke: r.ilhota ? cores[r.id] : undefined } : r.tf} className={`regiao ${r.ilhota ? 'ilhota' : ''} ${!comGl && quadros.some((q) => q.id === r.id) ? 'sem-relevo' : ''} ${tons[r.id] ? `tom-${tons[r.id]}` : ''} ${classe(r.id)}`} onClick={() => clicar(r.id)} />
               ))}
               {!comGl && contornoPath.map((c) => (
                 <path key={`c-${c.id}`} d={c.d} className="contorno" />

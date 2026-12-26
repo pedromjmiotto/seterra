@@ -148,3 +148,13 @@
 - **Arquivos:** `src/components/GeoMap.tsx`, `GeoMap.css`, `mapaGl.ts`, `mapaGeometria.ts`, `src/dominio/DominioAmerica.tsx`, `src/data/geo.ts`, docs.
 - **Verificação:** todas as etapas do `npm run check` (510 testes); fotos de perto da Alemanha e da Bolívia no realista, e das duas, da Noruega e do mundo. Não testado num celular de verdade.
 - **Commit:** "Quiz de estados sem frestas e com uma linha só na fronteira".
+
+### Rodada 452 — Relevo nas ilhas dos quadros à parte
+
+- **O que mudou:** no modo realista, as ilhas mostradas num quadro à parte (Havaí, Açores, Madeira, Canárias, Galápagos e as dos outros países com quadro) ficavam em verde liso. Agora têm o relevo do lugar delas.
+- **Por quê:** o relevo era calculado só com a projeção do mapa, e cada quadro tem a sua (`lugarEm`, em `relevo.ts`). Sem a placa de vídeo, elas continuam sem relevo.
+- **Conferido em foto, sem nada a corrigir:** Europa e África no tema escuro, mapa do domínio, modo estudo, Nomear no mapa, Desertos, União Europeia e cidades de um distrito de Portugal (normal e realista).
+- **Medição (Estados Unidos, realista, 8x mais lento, 2 vezes):** 0 quadro perdido, como na 449.
+- **Arquivos:** `src/components/relevo.ts`, `relevo.test.ts`, `GeoMap.tsx`, `GeoMap.css`, docs.
+- **Verificação:** todas as etapas do `npm run check` (511 testes); fotos dos Estados Unidos, Portugal, Espanha e Equador. Os outros países com quadro não foram fotografados. Não testado num celular de verdade.
+- **Commit:** "Relevo nas ilhas dos quadros à parte".
