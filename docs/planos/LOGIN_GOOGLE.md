@@ -1,6 +1,6 @@
 # Entrar com o Google e guardar o progresso
 
-Pedido pelo usuário em 2026-12-26. Usa a mesma conta da Cloudflare do placar. **Nada do login foi escrito em código ainda.** A primeira abertura nova (`src/usuarios/BoasVindas.tsx`) já existe e recebe o botão quando ele funcionar.
+Pedido pelo usuário em 2026-12-26. Usa a mesma conta da Cloudflare do placar. O lado do servidor está pronto em `servidor/` (rodada 501, `docs/publicacao/servidor.md`), sem publicar; falta o lado do app. A primeira abertura nova (`src/usuarios/BoasVindas.tsx`) já existe e recebe o botão quando ele funcionar.
 
 1. **Só o Google.** Sem conta com e-mail e senha: não guardamos senha de ninguém.
 2. **Opcional.** Quem não entra joga igual, com tudo no aparelho. Importar e exportar continuam.

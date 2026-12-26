@@ -39,3 +39,6 @@ dist-electron
 capturas
 .vitest
 release-novo
+
+# Banco de teste do servidor
+.wrangler

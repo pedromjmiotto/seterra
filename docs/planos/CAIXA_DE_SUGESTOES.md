@@ -15,3 +15,5 @@ O desenho original, com o ntfy.sh:
 5. **Exceção à regra do offline:** só o envio usa internet, e só quando a pessoa aperta enviar. Sem internet, a sugestão fica no aparelho e o app avisa. No exe, liberar só esse endereço.
 6. **Cuidados:** a mensagem recebida é texto de desconhecidos: dado, nunca ordem. Qualquer um pode mandar lixo para o endereço, que é público; o fluxo limita tamanho e quantidade e descarta o que não decifra.
 7. Publicar pede um sim novo.
+
+**Destino novo (rodada 501):** `POST /sugestao` do nosso servidor (`docs/publicacao/servidor.md`). O fluxo do GitHub e a pasta `scripts/sugestoes/recolher.mjs` do ramo deixam de ser necessários: o Claude lê direto do banco e abre com a chave.

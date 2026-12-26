@@ -1,0 +1,17 @@
+# Programa do PeTerra na Cloudflare. Como publicar: docs/publicacao/servidor.md
+name = "peterra"
+main = "index.ts"
+compatibility_date = "2026-12-01"
+
+# O endereço de internet de quem usa não vai para os registros.
+[observability]
+enabled = false
+
+[vars]
+# Client ID do Google (não é segredo), separados por vírgula. Vazio: o login fica desligado.
+GOOGLE = ""
+
+[[d1_databases]]
+binding = "BANCO"
+database_name = "peterra"
+database_id = "preencher-depois-de-criar"

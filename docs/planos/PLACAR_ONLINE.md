@@ -1,6 +1,6 @@
 # Placar on-line
 
-Pedido pelo usuário em 2026-12-26: os melhores resultados de cada quiz, entre todos os jogadores. **Espera a conta gratuita da Cloudflare, a mesma da caixa de sugestões.** Nada foi escrito em código ainda.
+Pedido pelo usuário em 2026-12-26: os melhores resultados de cada quiz, entre todos os jogadores. **Espera a conta gratuita da Cloudflare, a mesma da caixa de sugestões.** O programa do servidor está pronto e testado em `servidor/` (rodada 501, `docs/publicacao/servidor.md`), sem publicar. Falta a parte do app e o filtro de palavrões, que precisa baixar uma lista aberta.
 
 1. **Servidor:** um Worker (programa pequeno da Cloudflare) com um banco D1. Conferir limites e preço na página oficial antes de criar. Senha e chave ficam fora do repositório.
 2. **O que é guardado:** apelido, quiz, modo, dificuldade, acerto, tempo e dia. Mais um código sorteado no aparelho, para a pessoa trocar ou apagar o próprio resultado. Sem e-mail, sem local. O endereço de internet não é gravado no banco.
