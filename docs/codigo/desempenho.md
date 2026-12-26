@@ -44,3 +44,5 @@ Meça antes e depois, com o processador 6 vezes mais lento. O computador esconde
 - **Já tentado (rodada 399):** gravar os dados grandes como texto (`json.stringify` no Vite). Não abriu mais rápido. Desfeito.
 - **Cuidado com o medidor:** até a rodada 399, os robôs ligavam `Runtime.enable`, e o navegador lia o app inteiro de novo. A abertura parecia 0,3 a 0,4 s mais lenta. Medidas de abertura anteriores não se comparam com as novas.
 - **Cuidado com o medidor:** `toques.mjs` às vezes conta o mapa que entra depois como se fosse a resposta. Na dúvida, repita e compare.
+
+- **Centro dos lugares pronto em arquivo (rodada 513):** `centrosLugares.json`, de `scripts/dados/build-centros-lugares.mjs`. Medir todos os rios ou lagos ao abrir o quiz parava de 41 a 60 ms no próprio toque (4x mais lento). Um teste avisa se um lugar mudar sem refazer o arquivo.

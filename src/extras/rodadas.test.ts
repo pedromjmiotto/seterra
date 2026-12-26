@@ -1,4 +1,4 @@
-import { geoArea, geoDistance } from 'd3-geo'
+import { geoArea, geoCentroid, geoDistance } from 'd3-geo'
 import FISICA from '../data/fisica.json'
 import LUGARES from '../data/lugares.json'
 import { describe, expect, it } from 'vitest'
@@ -10,7 +10,7 @@ import VULCOES from '../data/vulcoes.json'
 import PAISES_FONTE from '../data/fontes/countries.json'
 import PAISES_APP from '../data/paisesFonte.json'
 import { definirIdioma, IDIOMAS } from '../i18n/idiomas'
-import { BANDEIRA_COM_NOME, montar, TIPOS, trazerBandeiras } from './Extras'
+import { BANDEIRA_COM_NOME, centroDoLugar, LUGARES as LUGARES_QUIZ, montar, TIPOS, trazerBandeiras } from './Extras'
 import { PAISES } from '../data/paises'
 import FICHAS from '../data/fichasPaises.json'
 
@@ -518,4 +518,9 @@ it('capital mais próxima: rodada cheia, quatro opções e a certa com folga de 
       for (const o of p.opcoes) if (o.id !== p.certo) expect(longe(o.id), p.texto).toBeGreaterThanOrEqual(longe(p.certo) * 1.149)
     }
   }
+})
+
+// Falhou depois de mudar um lugar? Rode scripts/dados/build-centros-lugares.mjs.
+it('centros dos lugares prontos em arquivo iguais aos do D3', () => {
+  for (const [tipo, lista] of Object.entries(LUGARES_QUIZ)) for (const x of lista) expect(geoDistance(centroDoLugar(tipo, x.id), geoCentroid(x.geometry as never)), `${tipo} ${x.id}`).toBeLessThan(0.001)
 })

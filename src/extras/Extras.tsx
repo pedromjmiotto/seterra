@@ -33,6 +33,7 @@ import FUSOS from '../data/fusosPaises.json'
 import MOEDAS_CURTAS from '../data/moedasCurtas.json'
 import RELIGIAO from '../data/religiaoMajoritaria.json'
 import IDIOMAS_PAISES from '../data/paisesIdiomas.json'
+import CENTROS from '../data/centrosLugares.json'
 import LINHAS from '../data/linhasImaginarias.json'
 import VIZINHOS_ALVO from '../data/vizinhosAlvo.json'
 import { normalizar } from '../game/typeMode'
@@ -197,8 +198,10 @@ function caixasCruzam([a0, a1]: [[number, number], [number, number]], [b0, b1]: 
 }
 
 // Lugares com forma no mapa: rios e relevo do projeto, e lagos, ilhas etc. do Natural Earth.
-const LUGARES = { rios: comNomes(RIOS), montanhas: FISICA.montanhas, desertos: FISICA.desertos, mares: FISICA.mares, ...LUGARES_NE, ilhasCaribe: ILHAS_CARIBE, ilhasPacifico: ILHAS_PACIFICO, ilhasGregas: ILHAS_GREGAS } as unknown as Record<string, { id: string; pt: string; en: string; es: string; raro?: true; geometry: Item['geometry'] }[]>
+export const LUGARES = { rios: comNomes(RIOS), montanhas: FISICA.montanhas, desertos: FISICA.desertos, mares: FISICA.mares, ...LUGARES_NE, ilhasCaribe: ILHAS_CARIBE, ilhasPacifico: ILHAS_PACIFICO, ilhasGregas: ILHAS_GREGAS } as unknown as Record<string, { id: string; pt: string; en: string; es: string; raro?: true; geometry: Item['geometry'] }[]>
 for (const lista of Object.values(LUGARES)) comForma(lista)
+// Centro de cada lugar, pronto em arquivo (rodadas.test.ts confere com o D3): medir todos ao abrir o quiz parava a tela.
+export const centroDoLugar = (tipo: string, id: string) => (CENTROS as unknown as Record<string, Record<string, [number, number]>>)[tipo][id]
 
 // Pares que fazem fronteira ou não, conforme quem conta a terra disputada (Caxemira e Saara Ocidental).
 const FRONTEIRA_DISPUTADA = new Set(['AF,IN', 'MA,MR'])
@@ -265,7 +268,7 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>, so?: string
   if (tipo in LUGARES) {
     // Ilhas e lagos ficam perto uns dos outros, mas não se sobrepõem: ali todos servem. No mapa aberto do Pacífico, ilhas coladas viram o mesmo ponto.
     const separadas = tipo === 'lagos' || (tipo.startsWith('ilhas') && tipo !== 'ilhasPacifico')
-    const itens = LUGARES[tipo].filter((x) => !x.raro).map((x) => ({ id: x.id, rotulo: textoDeItem(x), oceano: x.en.endsWith(' Ocean'), lugar: { type: 'Feature', id: x.id, properties: { name: textoDeItem(x) }, geometry: x.geometry } as unknown as Item })).map((x) => ({ ...x, centro: geoCentroid(x.lugar) }))
+    const itens = LUGARES[tipo].filter((x) => !x.raro).map((x) => ({ id: x.id, rotulo: textoDeItem(x), oceano: x.en.endsWith(' Ocean'), lugar: { type: 'Feature', id: x.id, properties: { name: textoDeItem(x) }, geometry: x.geometry } as unknown as Item })).map((x) => ({ ...x, centro: centroDoLugar(tipo, x.id) }))
     // Lugar vizinho, contido no certo ou que o contém (Cordilheira Branca nos Andes) não entra como opção errada.
     type Lugar = (typeof itens)[number]
     // A caixa de um rio longo é uma conta demorada: só a dos lugares próximos é feita, uma vez.

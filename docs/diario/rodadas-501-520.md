@@ -127,3 +127,13 @@ Pedido do usuário em 2026-12-26.
 - **Arquivos:** `src/extras/{Extras.tsx,tipos.ts,mapaDosMembros.ts}`, `src/data/{linhasImaginarias.json,paises.ts}`, `scripts/dados/build-linhas-imaginarias.mjs`, `src/i18n/*`, testes, docs.
 - **Verificação:** todas as etapas do `npm run check`, com três testes novos; fotos em 360 px, em 320 px com texto grande em alemão e em 1440 px. Traduções sem revisão. Não testado num celular de verdade.
 - **Commit:** "Sete quizzes novos: linhas imaginárias, vizinhos e capitais próximas".
+
+### Rodada 513 — Rios, mares e lagos abrem sem parada no toque
+
+- **Medido:** 12 aberturas no celular 4 vezes mais lento. As piores: Mundo inteiro (51 a 102 ms), Oceanos, Rios e Lagos (41 a 60 ms) e Busca (34 a 47 ms).
+- **Oceanos, Rios e Lagos:** a parada no quadro do toque sumiu: o centro de cada lugar vem pronto em arquivo. O pior quadro da abertura costuma ficar entre 21 e 34 ms, contra 41 a 60; em 4 de 18 aberturas ainda houve um quadro de 41 a 63 ms, no primeiro mapa. Ilhas do Pacífico: sem diferença.
+- **Busca:** os nomes de todos os estados só são lidos quando a lista precisa deles. A parada no toque (cerca de 35 ms) sumiu; a que vem 0,1 s depois, ao carregar o "Mais quizzes", continua (32 a 48 ms).
+- **Mundo inteiro:** visto no perfil, sem mudança. O que pesa é montar as formas e medi-las.
+- **Arquivos:** `src/extras/{Extras.tsx,rodadas.test.ts}`, `src/data/centrosLugares.json`, `scripts/dados/build-centros-lugares.mjs`, `src/App.tsx`, docs.
+- **Verificação:** todas as etapas do `npm run check`, com um teste novo; a Busca dá os mesmos resultados de antes em seis textos; fotos em 360 px. Não testado num celular de verdade.
+- **Commit:** "Rios, mares e lagos abrem sem parada no toque".

@@ -420,7 +420,8 @@ function Jogo() {
             setTela(modo === 'mapa' ? { tipo: 'jogo', quizId: q.id, modo: resposta, pai: eu } : { tipo: 'perguntaDireta', modo, alvos: q.itens, resposta }),
         }
       })
-    const estados = nomesEstados?.estadosPorPais(idioma) ?? {}
+    // Só quando a lista pede estados ou cidades: ler o nome de todos parava a tela ao abrir a Busca e a cada letra.
+    let estados: Record<string, [string, string][]> | undefined
     const quizzesDe = (lugar: 'estado' | 'cidade') => [...Object.keys(NOMES_AMERICA), 'US']
       .filter((a) => lugar === 'cidade' || temQuizEstados(a))
       .map((a) => ({ a, nome: nomeDoPais(a, a === 'US' ? 'Estados Unidos' : (NOMES_AMERICA as Record<string, string>)[a], idioma) }))
@@ -429,7 +430,7 @@ function Jogo() {
         id: a,
         nome,
         paises: lugar === 'cidade' ? (CIDADES_GRANDES as Record<string, string[]>)[a] : undefined,
-        apelidos: [...(estados[a] ?? []), ...apelidosDe([a])],
+        apelidos: [...((estados ??= nomesEstados?.estadosPorPais(idioma) ?? {})[a] ?? []), ...apelidosDe([a])],
         abrir: () => {
           setTela({ tipo: 'dominioAmerica', regiao: regiaoDe(a), modo: lugar === 'cidade' ? 'cidades' : 'estados', pai: eu, inicial: lugar === 'cidade' ? { t: 'cidades', pais: a } : { t: 'quizEstados', pais: a, modo: resposta } })
         },
