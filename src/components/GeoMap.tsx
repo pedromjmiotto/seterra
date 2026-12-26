@@ -5,7 +5,7 @@ import { zoom, zoomIdentity, zoomTransform, type ZoomBehavior } from 'd3-zoom'
 import type { Item } from '../data/geo'
 import { comForma } from '../data/emTexto'
 import { LOCALE_NUMEROS, TEXTOS } from '../textos'
-import { ajustarVolta, alcanceLateral, alvoPerto, alvosSob, ALTURA, caixaDaParte, caixaEmGraus, caberNaFaixa, centroDe, cobrirPolos, faixaDaRegiao, FOLGA_DO_PAIS, prenderNoQuiz, prenderNosPolos, enquadrarMapa, contornoDe, meioDaArea, fazFronteira, FIPS_HAVAI, ilhasMinusculas, LARGURA, larguraDoQuiz, MARGEM, MARGEM_CONTINENTE, meioDoQuiz, subirDosBotoes, LUPA_MAXIMA, maiorParte, partePrincipal, medidasAdiantadas, medidasDoPaisAdiantadas, poligonos, TAMANHO_AMPLIADO, TAMANHO_PEQUENO, unirCaixas, type Caixa, quemFoiTocado, vizinhaColada } from './mapaGeometria'
+import { ajustarVolta, alcanceLateral, alvoPerto, alvosSob, ALTURA, caixaDaParte, caixaEmGraus, caberNaFaixa, centroDe, cobrirPolos, faixaDaRegiao, FOLGA_DO_PAIS, prenderNoQuiz, prenderNosPolos, enquadrarMapa, contornoDe, meioDaArea, fazFronteira, FIPS_HAVAI, ilhasMinusculas, LARGURA, larguraDoQuiz, MARGEM, MARGEM_CONTINENTE, meioDoQuiz, subirDosBotoes, LUPA_MAXIMA, maiorParte, partePrincipal, medidasAdiantadas, medidasDosEuaAdiantadas, medidasDoPaisAdiantadas, poligonos, TAMANHO_AMPLIADO, TAMANHO_PEQUENO, unirCaixas, type Caixa, quemFoiTocado, vizinhaColada } from './mapaGeometria'
 import { fundoLeve } from './mapaLeve'
 import { carregarFonte, gerarRelevo, pintarRelevo, type Relevo, type Trecho } from './relevo'
 import { lugarEm } from './relevoContas'
@@ -136,7 +136,13 @@ function calcularMapa(features: Item[], enquadramento: Enquadramento, centro: [n
     }
     return l
   }
-  const caixaDe = (f: Item): Caixa => (caminhos.get(f.id)?.bounds(f) ?? unirCaixas(partes(f)))
+  // Guardada: a caixa das ilhas em quadro era medida de novo quatro vezes.
+  const caixas = new Map<Item, Caixa>()
+  const caixaDe = (f: Item): Caixa => {
+    let c = caixas.get(f)
+    if (!c) caixas.set(f, (c = caminhos.get(f.id)?.bounds(f) ?? unirCaixas(partes(f))))
+    return c
+  }
   // Contorno detalhado (d) e leve (dLeve), cada um calculado só quando é usado.
   const caminhosDe = (f: Item, caminhoDe: typeof caminho) => {
     const leve = f.leve
@@ -336,7 +342,7 @@ const abreLeve = (features: Item[], enquadramento: Enquadramento) => enquadramen
 export function adiantarMapa({ features, enquadramento, centro, faixaLat, pontos = SEM_PONTOS, contorno = SEM_ITENS, contexto = SEM_ITENS }: GeoMapProps, depois?: () => void, quando: typeof umPorQuadro = comTelaParada): () => void {
   let medidas: (() => unknown)[] | undefined
   let cancelar = quando(function medir(prazo) {
-    medidas ??= enquadramento === 'mundo' || enquadramento === 'continente' ? medidasAdiantadas(features, [...contorno, ...(enquadramento === 'mundo' ? contexto : fundoLeve(features.length ? features : contorno, contexto))], centro) : enquadramento === 'pais' ? medidasDoPaisAdiantadas(features, contorno, fundoLeve(features.length ? features : contorno, contexto), centro, pontos) : []
+    medidas ??= enquadramento === 'mundo' || enquadramento === 'continente' ? medidasAdiantadas(features, [...contorno, ...(enquadramento === 'mundo' ? contexto : fundoLeve(features.length ? features : contorno, contexto))], centro) : enquadramento === 'pais' ? medidasDoPaisAdiantadas(features, contorno, fundoLeve(features.length ? features : contorno, contexto), centro, pontos) : medidasDosEuaAdiantadas([...features, ...contorno, ...contexto])
     while (medidas.length && prazo.timeRemaining() > FOLGA_PARADA) medidas.pop()!()
     if (medidas.length) {
       cancelar = quando(medir)

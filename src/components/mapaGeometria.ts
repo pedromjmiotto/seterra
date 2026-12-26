@@ -398,10 +398,25 @@ export function meioDoQuiz(partesPorPais: Caixa[][]): number {
 }
 
 // EUA: Alasca no lugar verdadeiro (mesma projeção dos demais); Havaí, na mesma escala, dentro de um quadro mais perto.
+// Cada parte medida uma vez só, na escala de fábrica da projeção: `enquadrarEua` só a multiplica.
+function medidorDosEua() {
+  if (medidasDoPais.chave !== 'eua') medidasDoPais = { chave: 'eua', caixas: new WeakMap() }
+  const { caixas } = medidasDoPais
+  const caminho = geoPath(geoAlbers())
+  return (coordinates: Position[][]): Caixa => {
+    let caixa = caixas.get(coordinates)
+    if (!caixa) caixas.set(coordinates, (caixa = caixaDaParte(caminho, coordinates)))
+    return caixa
+  }
+}
+export const medidasDosEuaAdiantadas = (itens: Item[]): (() => unknown)[] => {
+  const medir = medidorDosEua()
+  return itens.flatMap(poligonos).map((c) => () => medir(c))
+}
 function enquadrarEua(itens: Item[], pontos: Lugar[] = []): Enquadrado {
   const base = geoAlbers()
-  const caminhoBase = geoPath(base)
-  const caixas = itens.filter((f) => f.id !== FIPS_HAVAI).map((f) => caminhoBase.bounds(f.id === FIPS_ALASCA ? maiorParte(f) : f))
+  const medir = medidorDosEua()
+  const caixas = itens.filter((f) => f.id !== FIPS_HAVAI).map((f) => unirCaixas(poligonos(f.id === FIPS_ALASCA ? maiorParte(f) : f).map(medir)))
   const itemHavai = itens.find((f) => f.id === FIPS_HAVAI)
   // Cidades nas ilhas que a caixa do Alasca deixa de fora (Unalaska). As do Havaí ficam no quadro dele.
   if (!itemHavai) for (const p of pontos) { const q = base([p.lon, p.lat]); if (q) caixas.push([q, q]) }
@@ -436,7 +451,18 @@ function enquadrarEua(itens: Item[], pontos: Lugar[] = []): Enquadrado {
   }
   if (quadro) quadro = [quadro[0] * k + dx, quadro[1] * k + dy, quadro[2] * k, quadro[3] * k]
   const quadros = havai && quadro ? [{ ids: [FIPS_HAVAI], projecao: havai, caixa: quadro }] : undefined
-  return { projecao: base, quadros, vbW, vbH, periodo: 0, limites: [[0, 0], [vbW, vbH]] }
+  return {
+    projecao: base,
+    quadros,
+    vbW,
+    vbH,
+    periodo: 0,
+    limites: [[0, 0], [vbW, vbH]],
+    medir: (coordinates) => {
+      const [[a, b], [c, d]] = medir(coordinates)
+      return [[a * k + dx, b * k + dy], [c * k + dx, d * k + dy]]
+    },
+  }
 }
 
 // Ilhas longe do resto do país: sem o quadro, encolheriam o mapa inteiro no quiz das regiões.
@@ -508,10 +534,11 @@ function enquadrarComQuadros(perto: Item[], longe: Item[], contorno: Item[]): En
   const quadros: Quadro[] = lugares.map((lugar) => {
     const grupo = longe.filter((f) => String(LUGAR_DAS_ILHAS[f.id]) === lugar)
     const f = { type: 'FeatureCollection' as const, features: grupo }
-    const [lon, lat] = geoCentroid(f)
+    const [lon, lat] = grupo.length === 1 ? centroDe(grupo[0]) : geoCentroid(f)
     const p = projecaoDoPais(lat).rotate([-lon, 0]).scale(projecao.scale() * (grupo.map((g) => ESCALA_DAS_ILHAS[g.id]).find(Boolean) ?? 1)).translate([0, 0])
     // Arquipélago mais largo que o próprio país (Ilhas Exteriores): o quadro mostra só a ilha maior.
-    const inteiro = geoPath(p).bounds(f)
+    const caminho = geoPath(p)
+    const inteiro = unirCaixas(grupo.flatMap(poligonos).map((c) => caixaDaParte(caminho, c)))
     const [[a, b], [c, d]] = inteiro[1][0] - inteiro[0][0] > LARGURA ? geoPath(p).bounds(maiorParte(grupo[0])) : inteiro
     const [lx, ly] = projecao(LUGAR_DAS_ILHAS[grupo[0].id])!
     p.translate([lx - (a + c) / 2, ly - (b + d) / 2])

@@ -164,3 +164,15 @@ Pedido do usuário em 2026-12-26.
 - **Arquivos:** `src/components/{mapaGeometria.ts,GeoMap.tsx,enquadrarPais.test.ts}`, `src/dominio/DominioAmerica.tsx`, docs.
 - **Verificação:** todas as etapas do `npm run check`, com um teste novo; o desenho de doze países é o mesmo de antes; fotos em 360 px. Não testado num celular de verdade.
 - **Commit:** "Canadá, Japão e outros países grandes abrem sem travar".
+
+### Rodada 516 — Estados Unidos e Noruega abrem mais leves
+
+- **Medido** (celular 4 vezes mais lento, quatro aberturas de cada, pior quadro; entre parênteses, a primeira ao ligar o navegador):
+  - Estados dos Estados Unidos: 58 a 60 ms antes (59); 31 a 44 depois (68).
+  - Cidades dos Estados Unidos: 36 a 38 depois (42). Na rodada 515, outra versão do código deu 57 a 66.
+  - Estados da Noruega: 49 a 57 antes (83); 30 a 37 depois (40).
+- **Como:** cada parte do mapa é medida uma vez só, nas folgas antes do toque em "Jogar".
+- **Jogando:** com o mesmo celular lento, errar (Mundo inteiro, Rússia, Brasil e cidades do Brasil), acertar, terminar e jogar de novo (Áustria e Brasil) ficam em 17 a 20 ms por quadro, o ritmo normal da tela. Três quadros isolados passaram disso: 30, 33 e 42. Nada a mudar.
+- **Arquivos:** `src/components/{mapaGeometria.ts,GeoMap.tsx}`, docs.
+- **Verificação:** todas as etapas do `npm run check`; o desenho de nove mapas é o mesmo de antes; fotos em 360 px. Não medido: acertar no Mundo inteiro (o robô passou do tempo) e num celular de verdade.
+- **Commit:** "Estados Unidos e Noruega abrem mais leves".

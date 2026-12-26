@@ -54,4 +54,5 @@ Meça antes e depois, com o processador 6 vezes mais lento. O computador esconde
 
 - **Fronteira só com quem pode encostar (rodada 515):** `podemSeTocar` compara as caixas antes de procurar ponto por ponto. No Canadá, a busca em todos os vizinhos parava a tela por 270 a 287 ms (4x mais lento).
 - **Países com ilhas em quadros (rodada 515):** `enquadrarComQuadros` faz a conta do `fitExtent` com as medidas das folgas, e os vizinhos cortados pela borda também são medidos nelas.
-- **Ainda lento:** Noruega e Estados Unidos (52 a 61 ms), e a primeira abertura depois de ligar o navegador (até 91 ms).
+- **Estados Unidos e ilhas em quadro (rodada 516):** `medidorDosEua` mede cada parte uma vez, nas folgas; a caixa das ilhas em quadro fica guardada.
+- **Ainda lento:** a primeira abertura depois de ligar o navegador (até 91 ms).
