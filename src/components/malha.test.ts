@@ -36,3 +36,13 @@ it('os triângulos cobrem exatamente a área de cada país', async () => {
     expect(Math.abs(areaDosTriangulos(m, n) - certa), f.id).toBeLessThan(0.01 + certa * 0.002)
   })
 })
+
+it('na emenda do mapa o traço pula, e a área continua a mesma', () => {
+  // Distância que não cresce de um ponto para o outro: o traço não desenha o trecho.
+  const tracos = (m: Malha) => Array.from({ length: m.pontos.length / 4 - 1 }, (_, i) => i).filter((i) => m.pontos[4 * i + 6] > m.pontos[4 * i + 2]).map((i) => [m.pontos[4 * i], m.pontos[4 * i + 4]])
+  const quadrado = 'M0,0L10,0L10,10L0,10Z'
+  expect(tracos(malhar([quadrado]))).toHaveLength(4)
+  expect(tracos(malhar([quadrado], 0, [-30, 10]))).toEqual([[0, 10], [10, 0], [0, 0]])
+  expect(tracos(malhar([quadrado], 0, [0, 40]))).toEqual([[0, 10], [10, 10], [10, 0]])
+  expect(areaDosTriangulos(malhar([quadrado], 0, [0, 10]), 0)).toBeCloseTo(100)
+})

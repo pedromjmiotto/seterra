@@ -46,7 +46,10 @@ function dentroDoAnel(x: number, y: number, xy: number[]) {
   return dentro
 }
 
-export function malhar(ds: string[], primeira = 0): Malha {
+// `emendas`: os x em que o mapa é cortado para se repetir. O corte não é fronteira: a distância volta a zero e o traço pula o trecho, como entre dois anéis.
+// Sem isso, um risco atravessava a Rússia, a China e a Antártida na tela larga.
+export function malhar(ds: string[], primeira = 0, emendas: number[] = []): Malha {
+  const naEmenda = (a: number, b: number) => emendas.some((x) => Math.abs(a - x) < 0.005 && Math.abs(b - x) < 0.005)
   const pontos: number[] = []
   const triangulos: number[] = []
   const pecas = new Float64Array(ds.length * CAMPOS_PECA)
@@ -60,7 +63,7 @@ export function malhar(ds: string[], primeira = 0): Malha {
       let l = 0
       for (let i = 0; i < xy.length; i += 2) {
         const [x, y] = [xy[i], xy[i + 1]]
-        if (i) l += Math.hypot(x - xy[i - 2], y - xy[i - 1])
+        if (i) l = naEmenda(x, xy[i - 2]) ? 0 : l + Math.hypot(x - xy[i - 2], y - xy[i - 1])
         pontos.push(x, y, l, primeira + n)
         if (x < x0) x0 = x
         if (x > x1) x1 = x
@@ -68,7 +71,7 @@ export function malhar(ds: string[], primeira = 0): Malha {
         if (y > y1) y1 = y
       }
       if (!fechado) continue
-      if (xy.length > 2) pontos.push(xy[0], xy[1], l + Math.hypot(xy[0] - xy[xy.length - 2], xy[1] - xy[xy.length - 1]), primeira + n)
+      if (xy.length > 2) pontos.push(xy[0], xy[1], naEmenda(xy[0], xy[xy.length - 2]) ? 0 : l + Math.hypot(xy[0] - xy[xy.length - 2], xy[1] - xy[xy.length - 1]), primeira + n)
       if (xy.length >= 6) fechados.push({ xy, base, area: areaDoAnel(xy) })
     }
     // O furo gira ao contrário do contorno, que é o maior anel. O D3 escreve o furo antes do contorno cortado pela borda da tela:

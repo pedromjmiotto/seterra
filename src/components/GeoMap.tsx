@@ -1086,7 +1086,7 @@ const travarVertical = useRef(false)
         }
       }
       const agendar = () => { quadro ||= requestAnimationFrame(pintar) }
-      const criado = criarMapaGl(canvas, camadas, periodo > 0 ? COPIAS.map((j) => j * periodo) : [0], async () => {
+      const criado = criarMapaGl(canvas, camadas, periodo > 0 ? COPIAS.map((j) => j * periodo) : [0], periodo > 0 ? [-0.5, 0.5].map((v) => projecao.translate()[0] + v * periodo) : [], async () => {
         // Quando a placa volta, o relevo já existia.
         if (relevoRef.current) await gl.porRelevo(relevoRef.current, amostra('relevo')).catch(() => {})
         if (!montado) return
@@ -1134,7 +1134,7 @@ const travarVertical = useRef(false)
       clearTimeout(espera)
       desligar?.()
     }
-  }, [regioes, vaos, contextoPath, contornoPath, quadros, riosD, periodo, placaVoltou])
+  }, [regioes, vaos, contextoPath, contornoPath, quadros, riosD, periodo, projecao, placaVoltou])
 
   // Resposta nova, cor nova: o visual sai das classes que o React acabou de pôr.
   useEffect(() => {

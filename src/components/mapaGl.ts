@@ -106,7 +106,7 @@ interface Bloco {
 }
 
 // Camadas de baixo para cima; a primeira fica embaixo até do relevo. Em cada uma, primeiro as áreas e depois os traços.
-export function criarMapaGl(canvas: HTMLCanvasElement, camadas: Peca[][], copias: number[], aoFicarPronto: () => void, aoPerder: () => void) {
+export function criarMapaGl(canvas: HTMLCanvasElement, camadas: Peca[][], copias: number[], emendas: number[], aoFicarPronto: () => void, aoPerder: () => void) {
   const contexto = canvas.getContext('webgl2', { alpha: false, antialias: true, depth: false, stencil: true, powerPreference: 'high-performance' })
   const pecas = camadas.flat()
   if (!contexto || contexto.isContextLost() || pecas.length > (contexto.getParameter(contexto.MAX_TEXTURE_SIZE) as number)) return undefined
@@ -188,7 +188,7 @@ export function criarMapaGl(canvas: HTMLCanvasElement, camadas: Peca[][], copias
     adiantarPerto()
   }
   trabalhador.onerror = () => vivo && aoPerder()
-  trabalhador.postMessage({ n: -1, ds: pecas.map((p) => p.dLeve), primeira: 0 })
+  trabalhador.postMessage({ n: -1, ds: pecas.map((p) => p.dLeve), primeira: 0, emendas })
 
   // Contornos de perto, um a um, nas folgas.
   let folga = 0
@@ -201,7 +201,7 @@ export function criarMapaGl(canvas: HTMLCanvasElement, camadas: Peca[][], copias
         const p = pecas[n]
         if (p.d !== p.dLeve) {
           faltam++
-          trabalhador.postMessage({ n, ds: [p.d], primeira: n })
+          trabalhador.postMessage({ n, ds: [p.d], primeira: n, emendas })
         }
         n++
       }
