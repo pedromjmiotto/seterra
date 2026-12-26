@@ -14,6 +14,8 @@ import { definirIdioma, IDIOMAS } from '../i18n/idiomas'
 import { BANDEIRA_COM_NOME, centroDoLugar, LUGARES as LUGARES_QUIZ, montar, TIPOS, trazerBandeiras } from './Extras'
 import { PAISES } from '../data/paises'
 import FICHAS from '../data/fichasPaises.json'
+import INDEPENDENCIA from '../data/independencia.json'
+import { paisDoEstado } from '../data/nomesEstadosAmerica'
 
 // Verificação geral: toda rodada de todo quiz extra tem a resposta certa entre as opções, sem opções repetidas.
 describe('rodadas dos quizzes extras', () => {
@@ -552,6 +554,47 @@ it('capital mais ao norte, distância e cidade maior: a certa é a certa, com fo
       const erro = (r: string) => Math.abs(Number(r.replace(/\D/g, '')) - km)
       expect([...p.opcoes].sort((a, b) => erro(a.rotulo) - erro(b.rotulo))[0].id, p.texto).toBe(p.certo)
       for (const o of p.opcoes) expect(Number(o.rotulo.replace(/\D/g, ''))).toBeLessThanOrEqual(20050)
+    }
+  }
+})
+
+it('quizzes da rodada 524: rodada cheia, quatro opções diferentes e uma certa', () => {
+  for (let i = 0; i < 30; i++) {
+    for (const tipo of ['hemisferioCapital', 'fronteirasCaminho', 'lugarIntruso', 'mesmaMoeda', 'vezesCabe', 'independenteAntes'] as const) {
+      const rodada = montar(tipo, new Map())
+      expect(rodada, tipo).toHaveLength(10)
+      for (const p of rodada) {
+        expect(new Set(p.opcoes.map((o) => o.rotulo)).size, `${tipo}: ${p.texto}`).toBe(4)
+        expect(p.opcoes.filter((o) => o.id === p.certo), p.texto).toHaveLength(1)
+      }
+    }
+  }
+})
+
+it('rodada 524: as respostas batem com as fontes', () => {
+  const fichas = FICHAS as unknown as Record<string, { area: number; vizinhos: string[] }>
+  const moedas = (a: string) => Object.keys((PAISES_FONTE as unknown as { cca2: string; currencies: object }[]).find((p) => p.cca2 === a)!.currencies)
+  const ano = (a: string) => Number((INDEPENDENCIA as Record<string, { data: string | null }>)[a].data!.slice(0, 4))
+  const num = (r: string) => Number(r.replace(/\D/g, ''))
+  for (let i = 0; i < 30; i++) {
+    for (const p of montar('hemisferioCapital', new Map())) {
+      const [lon, lat] = PAISES.find((x) => x.alpha2 === p.sobre![0])!.posicao!
+      expect(Number(p.certo), p.texto).toBe((lat < 0 ? 2 : 0) + (lon < 0 ? 1 : 0))
+    }
+    for (const p of montar('mesmaMoeda', new Map())) for (const o of p.opcoes) expect(moedas(o.id).includes(moedas(p.sobre![0])[0]), `${p.texto} ${o.id}`).toBe(o.id === p.certo)
+    for (const p of montar('independenteAntes', new Map())) for (const o of p.opcoes) if (o.id !== p.certo) expect(ano(o.id), o.rotulo).toBeGreaterThanOrEqual(ano(p.certo) + 15)
+    for (const p of montar('lugarIntruso', new Map())) for (const o of p.opcoes) expect(paisDoEstado(o.id) === p.sobre![0], o.rotulo).toBe(o.id !== p.certo)
+    for (const p of montar('vezesCabe', new Map())) {
+      const vezes = fichas[p.sobre![0]].area / fichas[p.sobre![1]].area
+      expect(Math.abs(num(p.opcoes.find((o) => o.id === p.certo)!.rotulo) - vezes), p.texto).toBeLessThanOrEqual(0.5)
+    }
+    for (const p of montar('fronteirasCaminho', new Map())) {
+      // Cada passo do caminho mostrado é uma fronteira de verdade, e o número de passos é a resposta.
+      const passos = p.detalhe!.split(' › ').map((n) => PAISES.find((x) => x.nome === n)!.alpha2)
+      expect(passos.length - 1, p.detalhe).toBe(Number(p.certo))
+      for (let k = 1; k < passos.length; k++) expect(fichas[passos[k - 1]].vizinhos, p.detalhe).toContain(passos[k])
+      // Por mar ou por um pedaço separado do país, não seria caminho por terra.
+      expect(p.detalhe).not.toMatch(/Indonésia|Papua|Polônia › Rússia|Rússia › Polônia|Turquia › Azerbaijão|Azerbaijão › Turquia|Angola › Congo|(?<!do )Congo › Angola/)
     }
   }
 })

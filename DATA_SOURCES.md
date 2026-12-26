@@ -515,3 +515,12 @@ data/fontes/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR de n
   - "País da cidade" e "Cidade mais populosa": `src/data/maioresCidades.json` (ONU e Wikidata). Na segunda, as erradas têm no máximo 75% da população da certa. Taiwan fora da primeira.
   - "País do estado": `src/data/estadosDoQuiz.json`, gerado por `scripts/dados/build-estados-do-quiz.mjs` com os nomes do Natural Earth. Fora: país com menos de 10 milhões de habitantes, nome repetido, nome genérico ("Norte") e regiões disputadas (lista no script).
   - "Nome na língua local": `src/data/nomesLocais.json`.
+
+- **Seis quizzes da rodada 524 (2026-12-26):** nada foi baixado; usam fontes já registradas acima.
+  - "Hemisfério da capital": coordenadas de `src/data/world.json` (Natural Earth). Fora: capital a menos de 1 grau do Equador ou de Greenwich e país com mais de uma capital.
+  - "Fronteiras no caminho": vizinhos de `src/data/fichasPaises.json`. Só entram pares em que a conta é a mesma com e sem as fronteiras discutíveis (Kosovo, Palestina, Saara Ocidental, Caxemira) e as de terra separada do país (Ceuta e Melilla, Kaliningrado, Nakhchivan, Cabinda). Indonésia, Timor-Leste, Papua-Nova Guiné e Brunei ficam fora.
+  - "Lugar intruso": `src/data/estadosDoQuiz.json`.
+  - "Mesma moeda": `src/data/paisesFonte.json`, só países de uma moeda.
+  - "Quantas vezes cabe": áreas de `src/data/fichasPaises.json`; cada opção é o dobro da anterior.
+  - "Independente há mais tempo": `src/data/independencia.json`, só datas sem ressalva, de 1800 em diante, com 15 anos de folga.
+- **Correções da rodada 524:** a cidade de Astana aparecia como "Nur-Sultã" (nome de 2019 a 2022) em 11 idiomas; agora usa o nome de `src/data/capitaisIdiomas.json`. Jerusalém saiu de `src/data/estadosDoQuiz.json`, por disputa.

@@ -111,5 +111,7 @@ const DIGITACAO = {
   'Tocatins': 'Tocantins', 'Saint Paul Capesterre': 'Saint Paul Capisterre', 'Brčkói': 'Brčko', 'Raskai': 'Raška', 'Haifai': 'Haifa', 'Tel-Avivi': 'Tel-Aviv', 'Wouleu-Ntem': 'Woleu-Ntem', 'Gbapolu': 'Gbarpolu', 'Madinat ach Shamal': 'Madinat ash Shamal', 'Miszkolc': 'Miskolc', 'Tadila-Azilal': 'Tadla-Azilal', 'Västmanlan': 'Västmanland', 'Midland': 'Midlands', 'San Vincente': 'San Vicente', 'Žabljaks': 'Žabljak', 'Kolubare': 'Kolubara', 'Khyber Pukhtunkhwa': 'Khyber Pakhtunkhwa', 'Changhus': 'Changhua', 'Ajdabuya': 'Ajdabiya', 'Simiya': 'Simiyu', 'Souss-Massa-Daraâ': 'Souss-Massa-Drâa', 'Ulan Bato': 'Ulan Bator', 'Bluu Nile': 'Blue Nile', 'Umbra': 'Umbria', 'Bhumthang': 'Bumthang', 'Sekkim': 'Sikkim', 'Um Al Quwain': 'Umm Al Quwain',
 }
 for (const lugares of [estados, capitais]) for (const nomes of Object.values(lugares)) for (const [l, n] of Object.entries(nomes)) if (DIGITACAO[n]) nomes[l] = DIGITACAO[n]
+// A Natural Earth traz o nome que a cidade teve de 2019 a 2022: vale o da capital do país, já conferido.
+for (const l of IDIOMAS) estados['KAZ-4830'][l] = lerJson('src/data/capitaisIdiomas.json').KZ[l]?.[0] ?? 'Astana'
 writeFileSync('src/data/estadosAmericaNomes.json', JSON.stringify(estados) + '\n')
 writeFileSync('src/data/capitaisEstados.json', JSON.stringify(capitais, null, 2) + '\n')

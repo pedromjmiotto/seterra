@@ -28,3 +28,14 @@
 - **Arquivos:** `src/dominio/DominioAmerica.tsx`, `ferramentas/primeiro-toque.mjs`, docs.
 - **Verificação:** todas as etapas do `npm run check`; fotos da Oceania e da Ásia em 360 px. Não testado num celular de verdade.
 - **Commit:** "Listas de estados por continente abrem sem travar".
+
+### Rodada 524 — Seis quizzes novos (rodada de conteúdo)
+
+- **Novo, em "Mais quizzes":** Hemisfério da capital, Fronteiras no caminho (mostra o caminho depois da resposta), Lugar intruso (três estados do país e um do vizinho), Mesma moeda, Quantas vezes cabe e Independente há mais tempo.
+- **Dados:** só fontes que o projeto já tinha; nada foi baixado (`DATA_SOURCES.md`).
+- **Corrigido junto:** "Nur-Sultã" virou Astana, também no quiz do Cazaquistão. Jerusalém saiu do "País do estado", que podia dar "Israel" como certa. Em tela de 320 px, o ícone some quando a palavra do título não cabe ao lado dele.
+- **Corrigido antes de salvar:** "Fronteiras no caminho" trazia caminhos que passavam por mar (Malásia, Indonésia, Papua-Nova Guiné) e por terra separada do país (Rússia e Polônia).
+- **Fluidez** (celular 4 vezes mais lento, pior quadro ao abrir): de 18 a 34 ms.
+- **Arquivos:** `src/extras/{Extras.tsx,tipos.ts,rodadas.test.ts}`, `src/components/Cabecalho.tsx`, `src/index.css`, `src/data/{estadosDoQuiz,estadosAmericaNomes}.json`, `scripts/dados/{build-estados-do-quiz,build-nomes-ptbr}.mjs`, `src/i18n/*`, docs.
+- **Verificação:** todas as etapas do `npm run check`, com dois testes novos que conferem as respostas com as fontes; fotos em 360 px e, em alemão, em 320 px. Traduções sem revisão. Não testado num celular de verdade.
+- **Commit:** "Seis quizzes novos: hemisférios, fronteiras, moedas e áreas".

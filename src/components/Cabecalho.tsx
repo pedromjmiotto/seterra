@@ -20,8 +20,10 @@ function Coracao({ id }: { id: string }) {
 export function CabecalhoTela({ titulo, icone, favorito, onVoltar, botao }: { titulo: string; favorito?: string; icone?: ReactNode; onVoltar?: () => void; botao?: ReactNode }) {
   // Com o coração sobra menos espaço: "independência" (13 letras) quebrava no meio.
   const longo = favorito ? /[^\s-]{11}/ : /[^\s-]{14}/
+  // Em tela de 320, "Hauptstadt" (10 letras) já não cabe ao lado do ícone.
+  const medio = favorito && /[^\s-]{10}/.test(titulo)
   return (
-    <header className={longo.test(titulo) ? 'hero hero-compacto titulo-longo' : 'hero hero-compacto'}>
+    <header className={`hero hero-compacto${longo.test(titulo) ? ' titulo-longo' : medio ? ' titulo-medio' : ''}`}>
       {botao}
       {onVoltar && (
         <button type="button" className="botao-voltar" onClick={onVoltar} aria-label={TEXTOS.voltar}>
