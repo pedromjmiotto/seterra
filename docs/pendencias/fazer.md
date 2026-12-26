@@ -1,7 +1,7 @@
 # Ainda por fazer
 
 **Pequeno, pode entrar num ciclo**
-- **Primeiro da 463:** abrir o mundo para por uns 120 ms ao tocar em Jogar (4x mais lento): montagem da tela, 35 ms dela medindo o leiaute. Medir com `abertura.mjs`.
+- Abrir o mundo ainda prende a tela por uns 100 ms (4x mais lento): criar as formas (45 ms) e medi-las (35 ms). Medir com `abertura.mjs`.
 - Domínio da Ásia: cerca de 0,2 s de pausa só para quem passa pelas telas em 0,25 s cada (rodada 429; com 0,7 s, costuma ficar em 0,08 s).
 - Tablet em pé, Digitar: ponta de Hokkaido, uma ilhota das Filipinas e 42% de uma província da Coreia do Norte sob os botões.
 - Seicheles: distritos da ilha principal pequenos. Contorno dos rios: conferir se algum está incompleto.

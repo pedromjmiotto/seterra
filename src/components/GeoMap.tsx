@@ -1,4 +1,4 @@
-import { memo, useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ComponentProps } from 'react'
+import { memo, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type ComponentProps } from 'react'
 import { geoDistance, geoPath } from 'd3-geo'
 import { pointer, select } from 'd3-selection'
 import { zoom, zoomIdentity, zoomTransform, type ZoomBehavior } from 'd3-zoom'
@@ -78,7 +78,8 @@ export const GeoMap = memo(function GeoMap(props: ComponentProps<typeof GeoMapBa
 const SEM_PONTOS: Ponto[] = []
 const SEM_ITENS: Item[] = []
 const COPIAS = [-1, 0, 1, 2]
-const semMouse = () => matchMedia('(hover: none)').matches
+// Os testes montam o mapa fora do navegador, sem matchMedia.
+const semMouse = () => typeof matchMedia !== 'undefined' && matchMedia('(hover: none)').matches
 // Um elemento de cada, sem desenho: o WebGL lê deles as cores do CSS.
 const AMOSTRAS = ['relevo', 'vao', 'contexto', 'contorno', 'quadro', 'ilhota-borda', 'rio']
 const retangulo = ([x, y, w, h]: readonly [number, number, number, number]) => `M${x},${y}L${x + w},${y}L${x + w},${y + h}L${x},${y + h}Z`
@@ -426,6 +427,9 @@ function GeoMapBase({ features: itens, enquadramento, centro, faixaLat, pontos =
   const [relevo, setRelevo] = useState<Relevo & { chao: Record<string, string> }>()
   // Posto antes de qualquer espera: quem chegar por último, o relevo ou a placa de vídeo, vê o outro.
   const relevoRef = useRef<Relevo>(undefined)
+  // No celular em pé, a cópia do meio enche a tela ao abrir, e a placa de vídeo logo desenha as outras: as quatro dobravam a espera. Sem a placa, entram todas.
+  const [todasAsCopias, setTodasAsCopias] = useState(() => !semMouse() || innerWidth > innerHeight)
+  const aplicarRef = useRef(() => {})
   useEffect(() => {
     const [[x0, y0], [x1, y1]] = area
     if (!realista || !(x1 > x0 && y1 > y0)) return
@@ -506,7 +510,7 @@ const travarVertical = useRef(false)
   const detalheNoSvg = () => (detalheRef.current > 0 && glRef.current && semMouse() ? 0 : detalheRef.current)
   const detalhadosRef = useRef(true)
   const enquadramentoRef = useRef(enquadramento)
-  useEffect(() => {
+  useLayoutEffect(() => {
     enquadramentoRef.current = enquadramento
     temLeveRef.current = temLeve
   }, [enquadramento, temLeve])
@@ -554,7 +558,7 @@ const travarVertical = useRef(false)
   )
   const rotulo = useMemo(() => nomeNoMapa(mostrarNome), [nomeNoMapa, mostrarNome])
   const errado = useMemo(() => nomeNoMapa(mostrarErro), [nomeNoMapa, mostrarErro])
-  useEffect(() => {
+  useLayoutEffect(() => {
     periodoRef.current = periodo
     faixaRef.current = faixa
     centrosRef.current = centros
@@ -563,7 +567,7 @@ const travarVertical = useRef(false)
     poloRef.current = (enquadramento === 'mundo' || enquadramento === 'continente') && !quadros.length ? projecao([0, -90])![1] : undefined
   }, [enquadramento, quadros, periodo, faixa, vbW, projecao, centros])
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!svgRef.current) return
     let pendente: { k: number; x: number; y: number } | null = null
     let agendado = false
@@ -629,7 +633,7 @@ const travarVertical = useRef(false)
       glRef.current.desenhar({ k: t.k, x: ajustarVolta(t.x, periodoRef.current, t.k), y: t.y, ...base, lupa: Math.sqrt(inicialRef.current.k / t.k), deLonge: temLeveRef.current && kTela < 3, polo: poloRef.current })
     }
     redesenharGl.current = () => pendente && desenharGl(pendente)
-    const aplicar = () => {
+    const aplicar = aplicarRef.current = () => {
       agendado = false
       const t = pendente
       if (!t) return
@@ -664,6 +668,39 @@ const travarVertical = useRef(false)
       desenharGl(t)
       // Com o mapa repetido, a posição horizontal volta para uma volta: o desenho é igual.
       const x = ajustarVolta(t.x, periodoRef.current, k)
+      // Antes de mexer no mapa: medir a régua depois fazia o navegador refazer o layout de todos os países.
+      // Escala de distância: quantos km cabem em até 120 px no meio da tela, arredondado para 1, 2 ou 5 (a barra fica com 48 px ou mais, e "2000 km" cabe).
+      const barra = escalaRef.current
+      if (barra && vb && escala > 0) {
+        const cx = (vbWRef.current / 2 - x) / k
+        const cy = (vb.height / 2 - t.y) / k
+        const a = projecaoRef.current.invert?.([cx - 50, cy])
+        const b = projecaoRef.current.invert?.([cx + 50, cy])
+        const kmPorPx = a && b ? (geoDistance(a, b) * 6371) / 100 / (escala * k) : 0
+        // Perto do polo, no mapa dos Estados Unidos, a conta dava "2e-13 km".
+        const vale = kmPorPx > 1e-6
+        barra.hidden = !vale
+        // Fundo que sobra abaixo do polo Sul: nos quizzes de membros, a régua fica na borda do mapa, e não solta no vazio.
+        const fimDoMapa = projecaoRef.current([0, -90])?.[1]
+        const sobra = travarVertical.current && fimDoMapa !== undefined ? tela.height / 2 - (t.y + fimDoMapa * k - vb.height / 2) * escala : 0
+        barra.style.setProperty('--sobra', `${Math.max(0, sobra)}px`)
+        if (vale) {
+          const maximo = kmPorPx * 120
+          const base = 10 ** Math.floor(Math.log10(maximo))
+          const km = (maximo >= 5 * base ? 5 : maximo >= 2 * base ? 2 : 1) * base
+          barra.style.width = `${km / kmPorPx}px`
+          barra.textContent = `${Number(km.toPrecision(1))} km`
+          // Ao abrir, a régua sai se cobre o meio de uma região (San Andrés, na Colômbia); aproximando, ela volta.
+          if (barra.closest('.jogo-tela') && k <= inicialRef.current.k * 1.001) {
+            const b = barra.getBoundingClientRect()
+            barra.hidden = centrosRef.current.some(([cx, cy]) => {
+              const px = tela.left + tela.width / 2 + (x + cx * k - vb.width / 2) * escala
+              const py = tela.top + tela.height / 2 + (t.y + cy * k - vb.height / 2) * escala
+              return px > b.left && px < b.right && py > b.top && py < b.bottom
+            })
+          }
+        }
+      }
       const lugar = `translate(${x} ${t.y}) scale(${k})`
       gRef.current?.setAttribute('transform', lugar)
       // Só nos grupos que usam as medidas: no mapa inteiro, o navegador recalculava o estilo de todos os vizinhos.
@@ -719,38 +756,6 @@ const travarVertical = useRef(false)
       meioRef.current = (vbWRef.current / 2 - x) / k
       porNaCopia()
       agendarRotulos()
-      // Escala de distância: quantos km cabem em até 120 px no meio da tela, arredondado para 1, 2 ou 5 (a barra fica com 48 px ou mais, e "2000 km" cabe).
-      const barra = escalaRef.current
-      if (barra && vb && escala > 0) {
-        const cx = (vbWRef.current / 2 - x) / k
-        const cy = (vb.height / 2 - t.y) / k
-        const a = projecaoRef.current.invert?.([cx - 50, cy])
-        const b = projecaoRef.current.invert?.([cx + 50, cy])
-        const kmPorPx = a && b ? (geoDistance(a, b) * 6371) / 100 / (escala * k) : 0
-        // Perto do polo, no mapa dos Estados Unidos, a conta dava "2e-13 km".
-        const vale = kmPorPx > 1e-6
-        barra.hidden = !vale
-        // Fundo que sobra abaixo do polo Sul: nos quizzes de membros, a régua fica na borda do mapa, e não solta no vazio.
-        const fimDoMapa = projecaoRef.current([0, -90])?.[1]
-        const sobra = travarVertical.current && fimDoMapa !== undefined ? tela.height / 2 - (t.y + fimDoMapa * k - vb.height / 2) * escala : 0
-        barra.style.setProperty('--sobra', `${Math.max(0, sobra)}px`)
-        if (vale) {
-          const maximo = kmPorPx * 120
-          const base = 10 ** Math.floor(Math.log10(maximo))
-          const km = (maximo >= 5 * base ? 5 : maximo >= 2 * base ? 2 : 1) * base
-          barra.style.width = `${km / kmPorPx}px`
-          barra.textContent = `${Number(km.toPrecision(1))} km`
-          // Ao abrir, a régua sai se cobre o meio de uma região (San Andrés, na Colômbia); aproximando, ela volta.
-          if (barra.closest('.jogo-tela') && k <= inicialRef.current.k * 1.001) {
-            const b = barra.getBoundingClientRect()
-            barra.hidden = centrosRef.current.some(([cx, cy]) => {
-              const px = tela.left + tela.width / 2 + (x + cx * k - vb.width / 2) * escala
-              const py = tela.top + tela.height / 2 + (t.y + cy * k - vb.height / 2) * escala
-              return px > b.left && px < b.right && py > b.top && py < b.bottom
-            })
-          }
-        }
-      }
     }
     // Reposicionar os nomes mede cada rótulo na tela (força o navegador a recalcular o layout): faz só quando o gesto para.
     let rotulosTimer = 0
@@ -790,7 +795,9 @@ const travarVertical = useRef(false)
         // Enquadramento feito pelo código também gera 'zoom' (sem sourceEvent): não conta como arraste.
         if (e.sourceEvent) arrastou.current = true
         pendente = e.transform
-        if (!agendado) {
+        // O primeiro desenho sai já no enquadramento certo: numa posição provisória antes, o navegador media o mundo inteiro mais duas vezes.
+        if (!desenhado) aplicar()
+        else if (!agendado) {
           agendado = true
           requestAnimationFrame(aplicar)
         }
@@ -848,12 +855,13 @@ const travarVertical = useRef(false)
         ultimo = { t: agora, x, y }
       }
     })
-    // Antes de qualquer gesto, já esconde as cópias que estão fora da tela (sem isso, parado pinta as 4 cópias).
     pendente = { k: 1, x: 0, y: 0 }
-    aplicar()
     let [largura, altura] = [no.clientWidth, no.clientHeight]
+    let avisado = false
     const observador = new ResizeObserver(() => {
-      aplicar()
+      // O primeiro aviso é só o do começo: o mapa já foi desenhado, menos se ainda não tinha tamanho.
+      if (avisado || !desenhado) aplicar()
+      avisado = true
       // Celular virado ou teclado aberto: refaz o enquadramento para o espaço que sobrou.
       const virou = no.clientWidth !== largura
       if (!virou && no.clientHeight === altura) return
@@ -876,7 +884,7 @@ const travarVertical = useRef(false)
   }, [porNaCopia, regiaoNaTela])
 
   // Limite de arraste: no mundo é infinito na horizontal; no continente, fica na área dos países do quiz.
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!zoomRef.current || !svgRef.current) return
     const polos: [number, number] = [projecao([0, 90])![1], projecao([0, -90])![1]]
     // A parte do mapa que aparece, entre a barra do jogo e o painel de digitar ou o resultado (com a tela deitada, ele fica ao lado do mapa).
@@ -1096,12 +1104,14 @@ const travarVertical = useRef(false)
       }, () => {
         glRef.current = undefined
         acertarRef.current?.()
+        setTodasAsCopias(true)
         setComGl(false)
         setDetalhe(detalheRef.current)
       })
       // O celular tira a placa de vídeo do app em segundo plano: quando ela volta, o mapa é montado de novo.
       const voltou = () => setPlacaVoltou((v) => v + 1)
       canvas.addEventListener('webglcontextrestored', voltou)
+      if (!criado) setTodasAsCopias(true)
       if (!criado) return () => canvas.removeEventListener('webglcontextrestored', voltou)
       const gl = criado
       pintarRef.current = agendar
@@ -1132,6 +1142,13 @@ const travarVertical = useRef(false)
       desligar?.()
     }
   }, [regioes, vaos, contextoPath, contornoPath, quadros, riosD, periodo, projecao, placaVoltou])
+
+  // Cópias que entraram depois ainda não têm as medidas do zoom.
+  const tinhaTodas = useRef(todasAsCopias)
+  useEffect(() => {
+    if (tinhaTodas.current !== todasAsCopias) aplicarRef.current()
+    tinhaTodas.current = todasAsCopias
+  }, [todasAsCopias])
 
   // Resposta nova, cor nova: o visual sai das classes que o React acabou de pôr.
   useEffect(() => {
@@ -1383,7 +1400,7 @@ const travarVertical = useRef(false)
         {(enquadramento === 'mundo' || enquadramento === 'continente') && !quadros.length && <rect x={-vbW * 20} y={projecao([0, -90])![1]} width={vbW * 41} height={vbH * 20} className="fora-do-mapa" />}
           {/* Mapa-múndi e continentes: cópias lado a lado para o que cruza a linha de data aparecer inteiro. */}
           {/* Com o WebGL e sem mouse, o toque usa a malha: fica só a cópia do leitor de tela e do teclado. As outras três pesavam na memória e a cada quadro. */}
-          {(periodo > 0 ? COPIAS : [0]).map((j, i) => (j === 0 || !comGl || !semMouse()) && (
+          {(periodo > 0 ? COPIAS : [0]).map((j, i) => (j === 0 || (comGl ? !semMouse() : todasAsCopias)) && (
             <g key={j} ref={(el) => { copiasRef.current[i] = el }} className="copia" transform={`translate(${j * periodo} 0)`}>
               {!comGl && ['ilhota-borda', 'ilhota-chao'].map((nome) => <g key={nome} className="com-medidas">{regioes.map((r) => r.ilhota && <path key={r.id} d={detalhe & (1 << i) ? r.d : r.dLeve} style={{ ...r.tf, stroke: nome === 'ilhota-chao' ? relevo?.chao[r.id] : undefined }} className={nome} />)}</g>)}
               {/* Por baixo das regiões, que ficam transparentes. */}

@@ -20,3 +20,11 @@
 - **Arquivos:** `src/components/relevo.ts`, `relevoContas.ts` (as contas, novo), `relevo.worker.ts` (novo), `mapaGl.ts`, `GeoMap.tsx`, `relevo.test.ts`, `ferramentas/abertura.mjs` (novo), docs.
 - **Verificação:** todas as etapas do `npm run check` (521 testes, um novo: a imagem do trabalhador é igual à da conta direta); 112 fotos no realista iguais às de antes, ponto por ponto; Electron aberto com o relevo; quatro mapas sem placa de vídeo; movimento: mundo 1 quadro perdido, Alemanha 0. Não testado num celular de verdade.
 - **Commit:** "Mapa realista abre sem tropeços".
+
+### Rodada 463 — O mapa do mundo abre com metade da espera
+
+- **O que mudou:** ao tocar em Jogar, o mundo prendia a tela em dois blocos que somavam uns 200 ms num celular lento (4x). Agora é um bloco só, de uns 100 ms. Na Europa, cerca de 40 ms a menos.
+- **Como:** o mapa era desenhado primeiro num lugar provisório, medido de novo e só então enquadrado; agora o primeiro desenho já sai no lugar certo, antes da primeira pintura. A régua de quilômetros é medida antes de mexer no mapa. No celular em pé, abre só a cópia do meio do mundo: as outras três ficavam fora da tela e saíam assim que a placa de vídeo assumia. Sem a placa, ou se ela cai, entram as quatro.
+- **Arquivos:** `src/components/GeoMap.tsx`, docs.
+- **Verificação:** todas as etapas do `npm run check` (521 testes); fotos comparadas com a versão anterior: 152 em pé, iguais (uma foto antiga saiu duplicada, falha de captura; repetida três vezes, igual), 20 deitadas e 20 de computador, só com o nome sorteado diferente; digitar, cidades, estudo e resultado; mesmos toques com dedo e mouse, mesmas respostas; placa derrubada de propósito no meio do jogo, e o mapa seguiu inteiro ao arrastar. Movimento a 8x: mundo e Américas, 0 quadros perdidos. Não testado num celular de verdade.
+- **Commit:** "Mapa do mundo abre com metade da espera".
