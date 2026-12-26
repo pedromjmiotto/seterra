@@ -54,7 +54,9 @@ const chave = (fips: string, nivel: number) => `seterra:dominio:${fips}:${nivel}
 export function lerProgresso(fips: string, nivel: number): Progresso | null {
   try {
     const bruto = localStorage.getItem(chave(fips, nivel))
-    const p = JSON.parse(bruto ?? 'null') as Progresso | null
+    // São milhares de leituras ao abrir a lista de um continente, quase todas de quiz nunca jogado.
+    if (!bruto) return null
+    const p = JSON.parse(bruto) as Progresso | null
     return Number.isFinite(p?.acertos) && Number.isFinite(p?.total) ? p : null
   } catch {
     return null

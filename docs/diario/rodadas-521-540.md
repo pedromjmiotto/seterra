@@ -39,3 +39,16 @@
 - **Arquivos:** `src/extras/{Extras.tsx,tipos.ts,rodadas.test.ts}`, `src/components/Cabecalho.tsx`, `src/index.css`, `src/data/{estadosDoQuiz,estadosAmericaNomes}.json`, `scripts/dados/{build-estados-do-quiz,build-nomes-ptbr}.mjs`, `src/i18n/*`, docs.
 - **Verificação:** todas as etapas do `npm run check`, com dois testes novos que conferem as respostas com as fontes; fotos em 360 px e, em alemão, em 320 px. Traduções sem revisão. Não testado num celular de verdade.
 - **Commit:** "Seis quizzes novos: hemisférios, fronteiras, moedas e áreas".
+
+### Rodada 525 — África no centro, revisão no dia certo e versão 0.123.0
+
+Os dois primeiros itens e a publicação foram pedidos pelo usuário em 2026-12-26.
+
+- **Mundo inteiro:** abre com a África e a Europa no meio; antes, com a Ásia e o Pacífico. A emenda do mapa passou do Atlântico para o estreito de Bering e não aparece ao arrastar.
+- **Modo estudo:** o item só sobe de nível ao acertar no dia da revisão. Antes, quatro acertos no mesmo dia já o davam como dominado; agora são 24 dias. Errar continua voltando ao começo, e o progresso guardado fica como está.
+- **Listas de países por continente:** o progresso das cidades é lido uma vez por desenho, e não três. No perfil, a leitura caiu de 8 para 2 ms; na medida da abertura inteira não houve ganho visível (Ásia: 51 a 68 ms antes, 57 a 67 depois).
+- **Tentado e desfeito:** aquecer a placa de vídeo com as mesmas opções do mapa não mudou o tempo dela (16 a 38 ms).
+- **Versão:** 0.122.0 → 0.123.0, pelos quizzes novos da rodada 524.
+- **Arquivos:** `scripts/dados/build-mapa.mjs`, `src/data/enquadramentos.json`, `src/game/{leitner,leitner.test,dominio}.ts`, `src/dominio/DominioAmerica.tsx`, docs.
+- **Verificação:** todas as etapas do `npm run check`, com dois testes novos da revisão; fotos do mundo em 360 px e 1280 px, normal e realista; arrastar e pinça no mundo com quadro pior de 22 ms (celular 4 vezes mais lento). Não testado num celular de verdade.
+- **Commit:** "Versão 0.123.0: África no centro e revisão no dia certo".

@@ -28,8 +28,8 @@ for (const c of mundo) {
   const [lon, lat] = geoCentroid({ type: 'FeatureCollection', features: pontos })
   enquadramentos[c.continente] = { centro: [Number(lon.toFixed(2)), Number(lat.toFixed(2))], paises: pontos.length }
 }
-// Centro no Pacífico (150°): o antimeridiano cai no Atlântico, então nenhum país é cortado.
-enquadramentos['Mundo inteiro'] = { centro: [150, 0], paises: formas.length }
+// África e Europa no meio, por escolha do usuário (2026-12-26). Com 11°, a emenda cai no estreito de Bering: não corta o continente de ninguém.
+enquadramentos['Mundo inteiro'] = { centro: [11, 0], paises: formas.length }
 writeFileSync('src/data/enquadramentos.json', JSON.stringify(enquadramentos, null, 2) + '\n')
 
 const semForma = paises

@@ -30,6 +30,7 @@ Não reabrir sem ele pedir. As exceções sobre dados estão no `CLAUDE.md`.
 - Mapa que já mostra tudo não anda para os lados: só aproxima. Vale para o domínio e para os quizzes (2026-12-16).
 - Quiz dos 50 estados fica pequeno por causa do Alasca; Rússia passando da borda na Europa: aceitos.
 - App instalado no celular só em pé.
+- 2026-12-26: **Mundo inteiro abre com a África e a Europa no centro**, no lugar do Pacífico.
 
 ## Jogo
 - Branco: acertou de primeira. Amarelo: de segunda. Vermelho: revelado.
@@ -64,6 +65,7 @@ Não reabrir sem ele pedir. As exceções sobre dados estão no `CLAUDE.md`.
 - 2026-12-26: **favorito é um coração**, branco com contorno preto, que fica vermelho quando a pessoa guarda o quiz. A estrela é só para quiz dominado.
 - 2026-12-26: **sem o botão "Começar"** na tela inicial: o que ele abria já está em Modo treino, Mapas.
 - 2026-12-26: **no computador a tela não pode ficar vazia**: ao lado dos menus vai o que já existe em outras telas e também coisas novas. No celular está bom como está.
+- 2026-12-26: **no Modo estudo, o nível só sobe acertando no dia da revisão**; acertar várias vezes no mesmo dia não conta.
 
 ## Textos
 - Tudo traduzido nos idiomas do app, menos nomes de cidades.

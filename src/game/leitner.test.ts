@@ -17,6 +17,19 @@ describe('responder (caixas)', () => {
     expect(r.proxima).toBe(agora + DIA)
   })
 
+  it('acerto antes do dia da revisão não sobe de caixa nem adia a revisão', () => {
+    let r = responder(undefined, true, agora)
+    for (let i = 0; i < 4; i++) r = responder(r, true, agora + i)
+    expect(r).toEqual({ caixa: 2, proxima: agora + 3 * DIA })
+    expect(responder(r, false, agora).caixa).toBe(1)
+  })
+
+  it('acertando em cada revisão, domina em 24 dias', () => {
+    let r = responder(undefined, true, agora)
+    while (r.caixa < 5) r = responder(r, true, r.proxima)
+    expect(r.proxima - 30 * DIA - agora).toBe(24 * DIA)
+  })
+
   it('acerto nunca passa da caixa 5', () => {
     expect(responder({ caixa: 5, proxima: 0 }, true, agora).caixa).toBe(5)
   })

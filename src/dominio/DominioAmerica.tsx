@@ -345,11 +345,13 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
       </section>
     )
   if (tela.t === 'paises') {
-    const clicaveis = mapaPaises.features
     const cores: Record<string, string> = {}
-    for (const f of clicaveis) cores[f.id] = corDominio(fracaoPais(f.id, soCidades))
+    // Lidas uma vez por desenho: cada uma soma o progresso de todas as cidades do país.
+    const feito = new Map(daRegiao.map((a) => [a, fracaoPais(a, soCidades)]))
+    for (const [id, f] of feito) cores[id] = corDominio(f)
     // No modo cidades, país sem nenhuma cidade liberada fica bloqueado: não abre e vai para o fim da lista.
-    const liberado = (a: string) => !soCidades || paisLiberado(a)
+    const livres = new Set(soCidades ? daRegiao.filter(paisLiberado) : daRegiao)
+    const liberado = (a: string) => livres.has(a)
     const abrir = (pais: string) => {
       if (liberado(pais)) setTela(soCidades ? { t: 'cidades', pais } : { t: 'pais', pais })
     }
@@ -372,14 +374,14 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
           {filtro}
           <div className="grade-opcoes grade-paises">
             <AosPoucos>
-            {ordenados.filter((a) => !soFalta || fracaoPais(a, soCidades) < 1).map((a) => (
+            {ordenados.filter((a) => !soFalta || feito.get(a)! < 1).map((a) => (
               <button key={a} type="button" className={liberado(a) ? undefined : bloqueio.piscando === a ? 'bloqueado piscar' : 'bloqueado'} onClick={() => (liberado(a) ? abrir(a) : bloqueio.tocar(a, TEXTOS.bloqueadoPais(nomePais(a)), irQuizEstados(a)))}>
                 {!liberado(a) && <><IconeInicio nome="cadeado" /> </>}
                 <NomeBotao nome={nomePais(a)} />{soCidades ? <br /> : " "}
                 {soCidades ? (
                   <small>{liberado(a) ? `${TEXTOS.cidadesRotulo} — ${porcento(fracaoCidades(a))}` : TEXTOS.liberaCom(faltamParaLiberar(progressoEstados(a), totalEstados(a)))}</small>
                 ) : (
-                  <small>{porcento(fracaoPais(a, false))}</small>
+                  <small>{porcento(feito.get(a)!)}</small>
                 )}
                 {soCidades && (
                   <span className={liberado(a) ? "barra-desbloqueio sem-marca" : "barra-desbloqueio"} aria-hidden="true">

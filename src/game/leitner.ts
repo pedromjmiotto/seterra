@@ -10,8 +10,9 @@ export interface Registro {
 
 export type Status = 'novo' | 'aprendendo' | 'dominado'
 
-// Acerto sobe uma caixa (até a 5); erro volta para a caixa 1.
+// Acerto no dia da revisão sobe uma caixa (até a 5); antes dele, não muda nada: repetir no mesmo dia não prova que ficou na memória. Erro volta para a caixa 1.
 export function responder(reg: Registro | undefined, acertou: boolean, agora: number): Registro {
+  if (acertou && reg && agora < reg.proxima) return reg
   const caixa = acertou ? Math.min(5, (reg?.caixa ?? 1) + 1) : 1 // item novo começa na caixa 1
   return { caixa, proxima: agora + INTERVALOS_DIAS[caixa - 1] * DIA_MS }
 }
