@@ -66,3 +66,4 @@ node ferramentas/folha.mjs capturas/robo capturas/robo/folha.png europa-360 euro
 Mapa do Modo estudo: o caminho precisa da sub-região, `["Modo estudo","Europa","Europa Meridional"]`. Só com o continente, a tela é uma lista, e o robô mede a página rolando sem avisar.
 - **Tempo se mede com um robô de cada vez.** Com dois juntos, um toque de 35 ms no Canadá marcou 186 (rodada 433). Para foto e contagem, dois juntos não atrapalham.
 - `abrir.mjs`: tempo de abrir o quiz de estados e a maior trava. `comparar.mjs`: diferenças entre duas pastas de fotos do `album.mjs`. Uso no topo de cada arquivo.
+- `album.mjs Europa/Portugal`: as cidades de cada estado de um país (só os países que o robô desbloqueia: US, IN, CA, GR, VU, ID, PT, ES, MH, CN, NL). `arrastar.mjs`: quiz de estados com o mapa arrastado até a borda.

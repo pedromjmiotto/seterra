@@ -220,3 +220,16 @@
 - **Arquivos:** `src/components/mapaGeometria.ts`, `MiniMapa.tsx`, `GeoMap.tsx`, `GeoMap.css`, `src/dominio/DominioAmerica.tsx`, testes, `ferramentas/abrir.mjs`, `ferramentas/comparar.mjs`, docs.
 - **Verificação:** todas as etapas do `npm run check` (519 testes); fotos dos 193 países no modo normal, comparadas com as de antes. As únicas diferenças sem relação com as rodadas 454 a 457 são os três mapinhas. Os mapas de cidades, que usam a mesma lista de vizinhos, não foram fotografados. Não testado num celular de verdade.
 - **Commit:** "Quiz de estados abre mais rápido e o mapinha não cobre mais o país".
+
+### Rodada 459 — Costa de verdade em volta de mais 29 países
+
+- **Como foi achado:** fotos de 59 mapas de cidades do Canadá, Grécia, Holanda e Portugal, que faltavam desde a 458. Nenhum vizinho sumiu. Em distritos de fronteira (Viana do Castelo, Groninga, Egeu Setentrional), a costa do país ao lado saía em linhas retas.
+- **O que mudou:** os vizinhos detalhados agora valem para países de até 10 graus (eram 6), com o mesmo detalhe dos pequenos: Alemanha, Áustria, Dinamarca, Tunísia, Quênia e outros. São 88 países (eram 59). Em Portugal e Holanda conta a parte maior, porque as ilhas ficam do outro lado do oceano. A distância mínima até territórios disputados caiu de metade para um quinto do país, e com isso entraram Portugal, Grécia, Croácia, Sérvia e Tchéquia. Os 59 arquivos antigos saíram idênticos.
+- **Limite:** em Viana do Castelo ainda há um trecho reto na costa da Galiza.
+- **Medição (celular 6x mais lento, abrir o quiz, contra a 458):** Alemanha 232 a 268 ms contra 220 a 255; Grécia 211 a 227 contra 208 a 219; Áustria e Senegal iguais. Abrir a tela do país ficou uns 5 a 20 ms mais lento.
+- **Fluidez (realista, 8x mais lento):** Brasil 0 perdido em quatro medições, igual à 449: a dúvida da 458 não se confirmou. Alemanha 2, 0, 0 e 0; Grécia 1, 0, 0 e 0; Senegal 0.
+- **Peso:** a pasta do app foi de 43 para 46 MB.
+- **Conferido sem mudar nada:** a varredura de cidades em Portugal, Grécia, Holanda, Canadá, Espanha e Índia não achou cidade tampada nem fora da tela; o tema escuro em oito mapas está certo.
+- **Arquivos:** `scripts/dados/build-vizinhos-perto.mjs`, `src/data/vizinhosPerto/`, `ferramentas/album.mjs`, `paginas.mjs`, `arrastar.mjs` (novo), docs.
+- **Verificação:** todas as etapas do `npm run check` (519 testes); os 29 países novos fotografados no modo normal, oito deles também no realista e oito arrastados até a borda, sem fresta. Cidades fotografadas de novo só em Portugal, Grécia e Holanda. Não testado num celular de verdade.
+- **Commit:** "Costa de verdade em volta de mais 29 países".
