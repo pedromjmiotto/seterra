@@ -1,4 +1,4 @@
-/* Cada estado tem cor E um traço diferente (sinal além da cor):
+/* Cada estado tem uma cor; no modo para daltônicos, também um traço diferente:
    correto = traço sólido; parcial = pontilhado; errado/revelado = tracejado. */
 .geomap {
   margin: 0 auto;
@@ -120,29 +120,29 @@
 
 .estado-correto {
   fill: var(--mapa-primeira);
-  stroke: var(--mapa-traco);
-  stroke-width: 1.5px;
 }
 
 .estado-parcial {
   fill: var(--mapa-segunda);
+}
+
+.estado-errado,
+.estado-revelado {
+  fill: var(--mapa-vermelho);
+}
+
+/* A linha da fronteira é igual antes e depois da resposta. Só no modo para daltônicos o desenho dela também diz o resultado. */
+html[data-daltonico='sim'] :is(.estado-correto, .estado-parcial, .estado-errado, .estado-revelado) {
   stroke: var(--mapa-traco);
   stroke-width: 2px;
+}
+
+html[data-daltonico='sim'] .estado-parcial {
   stroke-dasharray: 1 3;
   stroke-linecap: round;
 }
 
-.estado-errado {
-  fill: var(--mapa-vermelho);
-  stroke: var(--mapa-traco);
-  stroke-width: 2px;
-  stroke-dasharray: 6 3;
-}
-
-.estado-revelado {
-  fill: var(--mapa-vermelho);
-  stroke: var(--mapa-traco);
-  stroke-width: 2px;
+html[data-daltonico='sim'] :is(.estado-errado, .estado-revelado) {
   stroke-dasharray: 6 3;
 }
 
@@ -326,13 +326,13 @@ html[data-mapa-limpo='sim'] .rotulo-mapa {
 }
 
 /* Traços das fronteiras no tema claro com mais contraste. */
-html[data-tema='claro'] .regiao:not(.ponto, [class*='estado-']) {
-  stroke: #1e293b;
+html[data-tema='claro'] .geomap {
+  --contorno: #1e293b;
 }
 
 @media (prefers-color-scheme: light) {
-  html:not([data-tema='escuro']) .regiao:not(.ponto, [class*='estado-']) {
-    stroke: #1e293b;
+  html:not([data-tema='escuro']) .geomap {
+    --contorno: #1e293b;
   }
 }
 
@@ -341,7 +341,7 @@ html[data-tema='claro'] .regiao:not(.ponto, [class*='estado-']) {
   stroke-opacity: 0.5;
 }
 
-/* Sem relevo: ilhas de traço grosso (ficavam com buracos) e países miúdos (ficavam da cor do mar). */
+/* Sem relevo: só o que fica nos quadros à parte. */
 .realista .regiao:not(.ponto, .sem-relevo, [class*='estado-']) {
   fill: transparent;
   stroke: #33413a;
@@ -349,6 +349,10 @@ html[data-tema='claro'] .regiao:not(.ponto, [class*='estado-']) {
 
 .realista.sem-fronteiras .regiao:not(.ponto, .sem-relevo, [class*='estado-']) {
   stroke: transparent;
+}
+
+.realista .ilhota-borda {
+  stroke: #33413a;
 }
 
 .realista .contorno {
@@ -359,6 +363,13 @@ html[data-tema='claro'] .regiao:not(.ponto, [class*='estado-']) {
 .realista .contexto {
   fill: var(--mapa-contexto);
   fill-opacity: 0.55;
+  stroke: #33413a;
+  stroke-width: 0.5px;
+}
+
+/* No mundo os vizinhos não se encostam, e o traço riscava a emenda do mapa no meio da Antártida. */
+.realista.mundo .contexto {
+  stroke: none;
 }
 
 .rotulo-errado {
@@ -385,12 +396,6 @@ html[data-tema='claro'] .regiao:not(.ponto, [class*='estado-']) {
   stroke: #1e293b;
 }
 
-/* Ilhas miúdas: traço fino, que engrossa com o zoom (até 2 px), para não cobrir a própria ilha. */
-.geomap .regiao.miudo,
-.geomap .regiao.miudo[class*='estado-'] {
-  stroke-width: clamp(0.2px, calc(0.2px / var(--px, 1)), 2px);
-}
-
 /* País de ilhas minúsculas: traço de largura fixa na cor do país, para virar um ponto visível de longe e mostrar a forma de perto. */
 .geomap .geomap-svg .regiao.ilhota {
   stroke: var(--mapa-neutro);
@@ -398,6 +403,20 @@ html[data-tema='claro'] .regiao:not(.ponto, [class*='estado-']) {
   stroke-dasharray: none;
   stroke-linejoin: round;
   stroke-opacity: 1;
+}
+
+/* No realista, o ponto visível de longe fica por baixo do relevo (.ilhota-chao), com a cor do terreno. */
+.realista.geomap .geomap-svg .regiao.ilhota:not(.sem-relevo, [class*='estado-']) {
+  stroke: transparent;
+}
+
+.ilhota-chao {
+  fill: none;
+  stroke: none;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
 }
 
 .geomap .geomap-svg .regiao.ilhota.estado-correto {
@@ -422,8 +441,9 @@ html[data-tema='claro'] .regiao:not(.ponto, [class*='estado-']) {
 
 .ilhota-borda {
   fill: none;
-  stroke: #1e293b;
-  stroke-width: 4.5px;
+  stroke: var(--contorno);
+  /* Sobra meio pixel em volta do traço de 3 px: a mesma grossura das fronteiras. */
+  stroke-width: 4px;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
   pointer-events: none;

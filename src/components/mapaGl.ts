@@ -57,16 +57,16 @@ const FS_RELEVO = `#version 300 es
 precision highp float; in vec2 v_uv; uniform sampler2D u_relevo; uniform float u_forca; out vec4 cor;
 void main() { cor = vec4(texture(u_relevo, v_uv).rgb * u_forca, u_forca); }`
 const VS_TRACO = `${VERTICE_COMUM}
-layout(location=0) in vec4 a; layout(location=1) in vec4 b; uniform float u_px; uniform float u_miudo;
+layout(location=0) in vec4 a; layout(location=1) in vec4 b; uniform float u_px;
 flat out vec4 v_cor; flat out vec2 v_traco; out float v_l;
 void main() {
   int n = int(a.w);
   vec4 c = texelFetch(u_cores, ivec2(n, 1), 0); vec4 m = texelFetch(u_cores, ivec2(n, 2), 0) * 255.0;
-  float larga = (m.w > 0.0 ? u_miudo : m.x / 20.0) * u_px;
+  float larga = m.x / 20.0 * u_px;
   // Comprimento menor que o anterior: o ponto b já é de outro anel.
   if (c.a == 0.0 || larga == 0.0 || b.z <= a.z || a.w != b.w) { gl_Position = vec4(2.0); v_l = 0.0; v_cor = vec4(0.0); v_traco = vec2(0.0); return; }
-  // Traço mais fino que um ponto da tela: um ponto, mais claro.
-  c.a *= min(1.0, larga); larga = max(1.0, larga);
+  // Nunca mais fino que um ponto da tela. Mais claro não: a costa, pintada uma vez, ficava mais fraca que a fronteira, pintada pelos dois países.
+  larga = max(1.0, larga);
   vec2 A = naTela(a.xy), B = naTela(b.xy), r = B - A;
   float l = length(r); r = l > 0.0 ? r / l : vec2(1.0, 0.0);
   float fim = float(gl_VertexID & 1), lado = float(gl_VertexID >> 1) * 2.0 - 1.0;
@@ -103,7 +103,7 @@ interface Bloco {
   pecas: Float64Array
 }
 
-// Camadas de baixo para cima. Em cada uma, primeiro as áreas e depois os traços.
+// Camadas de baixo para cima; a primeira fica embaixo até do relevo. Em cada uma, primeiro as áreas e depois os traços.
 export function criarMapaGl(canvas: HTMLCanvasElement, camadas: Peca[][], copias: number[], aoFicarPronto: () => void, aoPerder: () => void) {
   const contexto = canvas.getContext('webgl2', { alpha: false, antialias: true, depth: false, powerPreference: 'high-performance' })
   const pecas = camadas.flat()
@@ -120,7 +120,7 @@ export function criarMapaGl(canvas: HTMLCanvasElement, camadas: Peca[][], copias
     gl.linkProgram(p)
     if (!gl.getProgramParameter(p, gl.LINK_STATUS)) return undefined
     const u = (nome: string) => gl.getUniformLocation(p, nome)
-    return { p, meio: u('u_meio'), tela: u('u_tela'), k: u('u_k'), lupa: u('u_lupa'), copia: u('u_copia'), cores: u('u_cores'), px: u('u_px'), miudo: u('u_miudo'), caixa: u('u_caixa'), relevo: u('u_relevo'), forca: u('u_forca') }
+    return { p, meio: u('u_meio'), tela: u('u_tela'), k: u('u_k'), lupa: u('u_lupa'), copia: u('u_copia'), cores: u('u_cores'), px: u('u_px'), caixa: u('u_caixa'), relevo: u('u_relevo'), forca: u('u_forca') }
   }
   const area = programa(VS_AREA, FS_COR)
   const traco = programa(VS_TRACO, FS_TRACO)
@@ -234,7 +234,7 @@ export function criarMapaGl(canvas: HTMLCanvasElement, camadas: Peca[][], copias
       let [sim, nao] = e.strokeDasharray === 'none' ? [0, 0] : e.strokeDasharray.split(/[ ,]+/).map(parseFloat)
       // Ponta redonda: o pontinho cresce a largura do traço para os dois lados.
       if (sim && e.strokeLinecap === 'round') [sim, nao] = [(sim + nao) / 2, (sim + nao) / 2]
-      por(2, [parseFloat(e.strokeWidth) * 20, sim * 10, (nao ?? 0) * 10, el.classList.contains('miudo') ? 255 : 0])
+      por(2, [parseFloat(e.strokeWidth) * 20, sim * 10, (nao ?? 0) * 10, 0])
     })
     gl.bindTexture(gl.TEXTURE_2D, textura)
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, N, 3, 0, gl.RGBA, gl.UNSIGNED_BYTE, cores)
@@ -285,8 +285,6 @@ export function criarMapaGl(canvas: HTMLCanvasElement, camadas: Peca[][], copias
       gl.uniform1i(p!.cores, 0)
       gl.uniform4f(p!.lupa, 0, 0, 1, 0)
       if (p!.px) gl.uniform1f(p!.px, px)
-      // Ilha miúda: o traço engrossa com o zoom, até 2 px (a mesma conta do CSS).
-      if (p!.miudo) gl.uniform1f(p!.miudo, Math.max(0.2, Math.min(2, 0.2 * v.k * v.escala)))
     }
     gl.bindTexture(gl.TEXTURE_2D, textura)
     // Trechos seguidos do mesmo bloco viram uma chamada só.
@@ -344,6 +342,7 @@ export function criarMapaGl(canvas: HTMLCanvasElement, camadas: Peca[][], copias
         }
       }
     }
+    passar(0, ['traco'])
     if (relevo && comRelevo) {
       const { x, y, width, height } = relevo.caixa
       gl.useProgram(terra!.p)
@@ -352,7 +351,7 @@ export function criarMapaGl(canvas: HTMLCanvasElement, camadas: Peca[][], copias
       gl.uniform1f(terra!.forca, relevo.forca)
       camadas.forEach((_, c) => passar(c, ['relevo']))
     }
-    camadas.forEach((_, c) => passar(c, ['area', 'traco']))
+    camadas.forEach((_, c) => c && passar(c, ['area', 'traco']))
     gl.bindVertexArray(null)
   }
 

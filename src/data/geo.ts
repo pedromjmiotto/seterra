@@ -1,11 +1,11 @@
 // Carrega as geometrias dos pacotes locais (world-atlas, us-atlas). Nada vem de CDN.
-import { feature } from 'topojson-client'
+import { feature, merge } from 'topojson-client'
 import nomesLocais from './nomesLocais.json'
 import { geoArea, geoContains } from 'd3-geo'
-import type { Feature, FeatureCollection, Geometry } from 'geojson'
-import type { GeometryCollection, Topology } from 'topojson-specification'
+import type { Feature, FeatureCollection, Geometry, MultiPolygon, Polygon, Position } from 'geojson'
+import type { GeometryCollection, MultiPolygon as TopoMultiPolygon, Topology } from 'topojson-specification'
 import { geometriasSimples } from '../components/simplificar'
-import { comPedacos, SEM_LEVE } from '../components/mapaLeve'
+import { comPedacos } from '../components/mapaLeve'
 import estadosEn from './estadosEua.json'
 import MUNDO from './world.json'
 import { countries } from './nomesPaises'
@@ -18,8 +18,6 @@ export interface Item extends Feature<Geometry, { name: string; local?: string }
   id: string
   // Contorno simplificado, para o mapa afastado.
   leve?: Geometry
-  // Contorno trocado pelo ponto de vista: o mapa leve 110m não vale para ele.
-  proprio?: boolean
   // Pedaço juntado ao país (Somalilândia): o quiz de estados não tem divisões ali e o mostra como vizinho.
   pedaco?: Geometry
 }
@@ -120,21 +118,44 @@ function emFatias() {
   }
 }
 
+// Paralelo que separa o Marrocos do Saara Ocidental na visão da ONU (Natural Earth, data/fontes/ne_10m_pontos_de_vista.geojson).
+const DIVISA_DO_SAARA = 27.662
+
+// Um contorno sem ilhas nem buracos em dois, pelo paralelo: norte e sul. O ponto do corte é o mesmo nos dois.
+export function cortarNaLatitude(g: MultiPolygon, lat: number): [MultiPolygon, MultiPolygon] {
+  const lados: [Position[], Position[]] = [[], []]
+  const anel = g.coordinates.flat().reduce((a, b) => (b.length > a.length ? b : a))
+  anel.slice(1).forEach((b, i) => {
+    const a = anel[i]
+    lados[a[1] >= lat ? 0 : 1].push(a)
+    if (a[1] >= lat === b[1] >= lat) return
+    const corte = [a[0] + ((b[0] - a[0]) * (lat - a[1])) / (b[1] - a[1]), lat]
+    for (const l of lados) l.push(corte)
+  })
+  return lados.map((l) => ({ type: 'MultiPolygon', coordinates: [[[...l, l[0]]]] })) as [MultiPolygon, MultiPolygon]
+}
+
 // Países: id ISO alpha-2, nome em português pelo i18n-iso-countries.
 // Em caso de geometrias duplicadas para o mesmo id (ex.: Ilha Ashmore e Cartier e Austrália),
 // fica a de maior área.
-async function aplicarPontoDeVista(porId: Map<string, Item>) {
-  const trocas = (await import('./pontosDeVista.json')).default as unknown as Record<string, Geometry>
-  for (const [id, geometry] of Object.entries(trocas)) {
-    const item = porId.get(id)
-    if (item) porId.set(id, { ...item, geometry, leve: undefined, proprio: true })
+// Junta e corta os contornos da própria malha: os de outro arquivo não casavam com os vizinhos, e a fronteira saía em duas linhas quase juntas, que pareciam uma grossa.
+function aplicarPontoDeVista(porId: Map<string, Item>, topos: { geometry: Topology; leve: Topology }) {
+  const crimeia = (p: Position[][]) => geoContains({ type: 'Polygon', coordinates: p }, [34.2, 45.2])
+  const achar = (topo: Topology, numero: string) => (topo.objects.countries as GeometryCollection).geometries.find((g) => g.id === numero) as TopoMultiPolygon
+  for (const campo of ['geometry', 'leve'] as const) {
+    const topo = topos[campo]
+    const [ucrania, russia, marrocos, saara] = ['804', '643', '504', '732'].map((n) => achar(topo, n))
+    const pedaco = russia.arcs.filter((arcs) => crimeia((feature(topo, { type: 'Polygon', arcs }).geometry as Polygon).coordinates))
+    porId.set('UA', { ...porId.get('UA')!, [campo]: merge(topo, [ucrania, { type: 'MultiPolygon', arcs: pedaco }]) })
+    const [norte, sul] = cortarNaLatitude(merge(topo, [marrocos, saara]), DIVISA_DO_SAARA)
+    porId.set('MA', { ...porId.get('MA')!, [campo]: norte })
+    porId.set('EH', { ...porId.get('EH')!, [campo]: sul })
   }
-  // A Crimeia já vem no contorno da Ucrânia: sai da Rússia.
   const russia = porId.get('RU')
   if (russia?.geometry.type === 'MultiPolygon') {
     const coordinates = russia.geometry.coordinates.filter((p) => !geoContains({ type: 'Polygon', coordinates: p }, [34.2, 45.2]))
     const leve = russia.leve?.type === 'MultiPolygon' ? { ...russia.leve, coordinates: russia.leve.coordinates.filter((p) => !geoContains({ type: 'Polygon', coordinates: p }, [34.2, 45.2])) } : russia.leve
-    porId.set('RU', { ...russia, geometry: { type: 'MultiPolygon', coordinates }, leve, proprio: true })
+    porId.set('RU', { ...russia, geometry: { type: 'MultiPolygon', coordinates }, leve })
   }
 }
 
@@ -166,7 +187,7 @@ export async function carregarPaises(idioma: Idioma, vista: 'onu' | 'controle' |
       type: 'Feature',
       id,
       geometry: juntos.get(id)?.inteiro ?? f.geometry,
-      leve: SEM_LEVE.has(id) ? undefined : (juntosLeves.get(id)?.inteiro ?? (feature(topoLeve, g) as Feature).geometry ?? undefined),
+      leve: juntosLeves.get(id)?.inteiro ?? (feature(topoLeve, g) as Feature).geometry ?? undefined,
       pedaco: juntos.get(id)?.pedaco,
       properties: { name: (idioma === 'pt' ? NOMES_BR.get(id) : countries.getName(id, idioma)) ?? countries.getName(id, 'pt') ?? nome, local: (nomesLocais as Record<string, { nome: string }>)[id]?.nome },
     }
@@ -191,7 +212,7 @@ export async function carregarPaises(idioma: Idioma, vista: 'onu' | 'controle' |
     const item = porId.get(id)
     if (item) porId.set(id, { ...item, geometry })
   }
-  if (vista !== 'controle') await aplicarPontoDeVista(porId)
+  if (vista !== 'controle') aplicarPontoDeVista(porId, { geometry: topo, leve: topoLeve })
   return [...porId.values()]
 }
 

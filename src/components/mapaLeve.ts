@@ -1,17 +1,10 @@
-// Contornos mais leves dos países (world-atlas 110m, mesma fonte Natural Earth do 50m), por id ISO alpha-2.
-// Usados no quiz do mundo com o zoom baixo e nos países de fundo distantes; países fora desta lista ficam no contorno detalhado.
-import { feature, merge } from 'topojson-client'
+// Pedaços sem dono do world-atlas e os vizinhos distantes em contorno leve.
+import { merge } from 'topojson-client'
 import type { Geometry } from 'geojson'
 import type { GeometryCollection, MultiPolygon, Polygon, Topology } from 'topojson-specification'
-import topo110 from 'world-atlas/countries-110m.json'
 import type { Item } from '../data/geo'
-import { deTexto } from '../data/emTexto'
 import { countries } from '../data/nomesPaises'
 import { caixaEmGraus, poligonos, type Caixa } from './mapaGeometria'
-
-let cache: Map<string, Geometry> | undefined
-
-export const SEM_LEVE = new Set(['IN', 'BD'])
 
 // Pedaços que o world-atlas traz separados e sem código, e o dono deles no mapa: sem isto, viravam mar. Somália e Chipre são os da visão da ONU;
 // o Siachen segue a linha de controle, como o resto da Caxemira na fonte.
@@ -27,20 +20,6 @@ export function comPedacos(topo: Topology): Map<string, { inteiro: Geometry; ped
     if (dono) juntos.set(id, { inteiro: merge(topo, [dono, p] as (Polygon | MultiPolygon)[]), pedaco: merge(topo, [p] as (Polygon | MultiPolygon)[]) })
   }
   return juntos
-}
-
-export function geometriasLeves(): Map<string, Geometry> {
-  if (cache) return cache
-  const topo = deTexto<Topology>(topo110)
-  const fc = feature(topo, topo.objects.countries as GeometryCollection)
-  cache = new Map()
-  for (const f of fc.features) {
-    const id = f.id != null ? countries.numericToAlpha2(String(f.id).padStart(3, '0')) : undefined
-    // Índia e Bangladesh: a versão de 110 mil deixa uma fenda de água entre as duas. Usam o desenho detalhado.
-    if (id && f.geometry && !SEM_LEVE.has(id)) cache.set(id, f.geometry)
-  }
-  for (const [id, { inteiro }] of comPedacos(topo)) if (!SEM_LEVE.has(id)) cache.set(id, inteiro)
-  return cache
 }
 
 // Caixa da maior parte do país: a Guiana Francesa não leva a Europa até o equador.
@@ -59,7 +38,7 @@ export function fundoLeve(regiao: Item[], fundo: Item[]): Item[] {
     const [[o, s], [l, n]] = caixaEmGraus(f)
     // o > l: país que cruza a linha de data.
     const perto = caixas.some(([[oeste, sul], [leste, norte]]) => s < norte + 12 && n > sul - 12 && (o > l || (o < leste + 20 && l > oeste - 20)))
-    const leve = perto ? undefined : geometriasLeves().get(f.id)
-    return leve ? { ...f, geometry: leve, leve } : f
+    // Da mesma malha dos detalhados: com outra fonte, sobravam frestas entre dois vizinhos.
+    return perto || !f.leve ? f : { ...f, geometry: f.leve }
   })
 }

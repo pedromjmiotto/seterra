@@ -230,7 +230,7 @@ Pendências de dados do mundo (ver `docs/planos/REVISAO_MUNDO.md`):
 src/data/ilhasOceania.json: nomes e posição das 8 maiores ilhas, gerado por scripts/dados/build-ilhas.mjs a partir de ne_10m_geography_regions_polys (Natural Earth, domínio público, já registrado).
 
 ## Pontos de vista do mapa (baixado em 2026-12-14)
-data/fontes/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR de ne_10m_admin_0_countries_bra.geojson, Natural Earth v5.1.2 (domínio público), https://github.com/nvkelso/natural-earth-vector/tree/v5.1.2/geojson. As versões _esp e _usa trazem as mesmas três feições. Gerado: src/data/pontosDeVista.json (scripts/dados/build-pontos-de-vista.mjs). A opção "ONU" usa esse contorno: o Natural Earth não publica um arquivo próprio da ONU.
+data/fontes/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR de ne_10m_admin_0_countries_bra.geojson, Natural Earth v5.1.2 (domínio público), https://github.com/nvkelso/natural-earth-vector/tree/v5.1.2/geojson. As versões _esp e _usa trazem as mesmas três feições. Desde 2026-12-25 só vem daqui o paralelo que separa o Marrocos do Saara Ocidental (27,662° N, `DIVISA_DO_SAARA` em src/data/geo.ts); os contornos são os do world-atlas 50m, juntados e cortados, para casar com os vizinhos. A opção "ONU" usa esse contorno: o Natural Earth não publica um arquivo próprio da ONU.
 
 ## Países que o world-atlas não traz (2026-12-14)
 - Gibraltar (GI), Ilhas Menores Distantes dos EUA (UM) e Tuvalu (TV): `src/data/paisesFaltantes.json`, gerado por `scripts/dados/build-paises-faltantes.mjs` a partir de `data/fontes/ne_10m_admin_0_countries.geojson` (Natural Earth 10m, v5.1.2, domínio público), baixado de https://github.com/nvkelso/natural-earth-vector em 2026-12-14. Autorizado pela pessoa.

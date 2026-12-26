@@ -122,3 +122,19 @@
 - **Arquivos:** `src/data/geo.ts`, `src/App.tsx`, `ferramentas/inicio.mjs`, docs.
 - **Verificação:** todas as etapas do `npm run check` (508 testes). Não testado num celular de verdade.
 - **Commit:** "Tela inicial sem a parada depois de abrir".
+
+### Rodada 450 — Mapa-múndi de cantos retos, fronteiras iguais e relevo em tudo
+
+- **Mapa-múndi de cantos retos** (projeção de Patterson, autorizado pelo usuário): em tela larga o mapa vai de borda a borda. A Groenlândia e outros territórios, que eram mar no "Mundo inteiro", aparecem em verde escuro.
+- **Fronteiras da mesma grossura.** Eram seis causas:
+  - No mundo, a Rússia, a Índia, a Ucrânia e o Marrocos usavam um desenho e os vizinhos outro: saíam duas linhas quase juntas. Agora todos vêm da mesma malha (`aplicarPontoDeVista`, em `geo.ts`; saiu `pontosDeVista.json`).
+  - Países pequenos (Bélgica, Bósnia) tinham traço próprio, que engrossava ao aproximar.
+  - O contorno das ilhotas saía também por dentro.
+  - No realista, a linha dos vizinhos tinha 1,75 px; agora 0,5 px.
+  - Em monitor comum, a costa saía mais clara que a fronteira entre dois países.
+  - País respondido ganhava traço de 1,5 a 2 px. Agora isso só acontece no modo para daltônicos, onde o traço diz o resultado.
+- **Mapa realista:** países pequenos e ilhas eram verde liso; agora todos têm relevo, e o ponto das ilhotas usa a cor do terreno.
+- **Medição:** fronteiras desencontradas no mundo, na mesma régua: KZ-RU 125, CN-RU 68, MN-RU 67, IN-PK 50, RU-UA 36, EH-MR 31 e DZ-MA 29 graus; todas saíram da lista das maiores. Europa (8x mais lento, 2 vezes): 1 e 0 quadros perdidos, contra 2 e 2 da 449. Mundo: 3 a 5 contra 0 a 3; mudando o ponto do gesto, 1 e 4 contra 0 e 3. Nesses quadros, nada ocupa o processador nem a placa: causa ainda não achada.
+- **Arquivos:** `src/components/` (`mapaGeometria.ts`, `GeoMap.tsx`, `GeoMap.css`, `mapaGl.ts`, `mapaLeve.ts`, `MiniMapa`), `src/data/geo.ts`, `src/extras/Extras.tsx`, `src/App.tsx`, `ferramentas/foto.mjs`, docs.
+- **Verificação:** todas as etapas do `npm run check` (510 testes; um novo exige a fronteira única em 11 pares); fotos do mundo, Europa, Ásia, Oceania, Brasil, Alemanha e EUA. Sem mar falso em 360, 768 e 1440 px. Não testado num celular de verdade.
+- **Commit:** "Mapa-múndi de cantos retos, fronteiras iguais e relevo em todos os países".

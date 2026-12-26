@@ -1,14 +1,14 @@
-import { geoArea, geoCentroid, geoNaturalEarth1, geoPath } from 'd3-geo'
+import { geoArea, geoCentroid, geoPath } from 'd3-geo'
 import { expect, it } from 'vitest'
 import { carregarPaises } from '../data/geo'
-import { areaNaEsfera, caixaDaParte, centroDe, comPassosCurtos, contornoDe, enquadrarMapa, fazFronteira, fitaDaFronteira, meioDaArea, poligonos, semCorte } from './mapaGeometria'
+import { areaNaEsfera, caixaDaParte, centroDe, comPassosCurtos, contornoDe, enquadrarMapa, fazFronteira, fitaDaFronteira, meioDaArea, poligonos, projecaoDoMundo, semCorte } from './mapaGeometria'
 
 it('pular o corte dá o mesmo desenho e a mesma caixa, em qualquer centro, e quem cruza o corte continua cortado', async () => {
   const paises = await carregarPaises('pt')
   let pulados = 0
   for (const lon of [0, 11, 100, 178, -90]) {
-    const projecao = geoNaturalEarth1().rotate([-lon, 0])
-    const [caminho, normal] = [geoPath(projecao), geoPath(geoNaturalEarth1().rotate([-lon, 0]))]
+    const projecao = projecaoDoMundo().rotate([-lon, 0])
+    const [caminho, normal] = [geoPath(projecao), geoPath(projecaoDoMundo().rotate([-lon, 0]))]
     const corte = projecao.preclip()
     for (const f of paises) {
       const d = semCorte(caminho, f.geometry, () => {
@@ -38,7 +38,7 @@ it('a conta direta dá o mesmo contorno e a mesma caixa e o mesmo centro que o D
   for (const quiz of quizzes) {
     const { projecao } = enquadrarMapa(quiz, quiz === paises ? 'mundo' : 'continente')
     const caminho = geoPath(projecao)
-    const normal = geoPath(geoNaturalEarth1().rotate(projecao.rotate()).scale(projecao.scale()).translate(projecao.translate()))
+    const normal = geoPath(projecaoDoMundo().rotate(projecao.rotate()).scale(projecao.scale()).translate(projecao.translate()))
     for (const f of paises) {
       for (const g of [f.geometry, f.leve]) if (g) expect(contornoDe(caminho, g), f.id).toBe(normal({ type: 'MultiPolygon', coordinates: poligonos({ geometry: g }).map(comPassosCurtos) }))
       const meio = normal.centroid(f)

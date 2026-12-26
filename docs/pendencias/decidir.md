@@ -1,6 +1,6 @@
 # Para o usuário decidir
 
-1. Trocar o mapa-múndi por um de cantos retos, para tirar o mar falso dos lados em tela larga?
+1. Caixa de sugestões: pode mandar o texto, trancado, por um serviço público gratuito sem conta (ntfy.sh)? O GitHub recolheria de lá e juntaria por semana. O modo automático barrou a criação da chave e do envio em 2026-12-25; precisa do sim do usuário.
 2. No Digitar, aproximar o mapa só enquanto o teclado estiver aberto? Hoje abre até o polo, e Oriente Médio e Caribe ficam pequenos.
 3. O "Mapa realista" estava ligado quando o jogo travou no celular?
 4. Traduzir por conta própria regiões que a fonte só traz em inglês ("Mid-West", "Eastern Visayas")?

@@ -3,6 +3,9 @@
 Não reabrir sem ele pedir. As exceções sobre dados estão no `CLAUDE.md`.
 
 ## Trabalho
+- 2026-12-25: seguir os ciclos, mas só depois de terminar tudo o que ele pediu; erros visuais primeiro.
+- 2026-12-25: guardar tudo em arquivos separados por assunto; compactar a conversa em vez de abrir outra.
+- 2026-12-25: a primeira peça de divulgação ainda não é para fazer.
 - Só polir, sem quiz, lista ou pergunta nova (2026-12-23), a não ser o que ele pedir.
 - Quer rodadas e respostas mais rápidas, sem perder qualidade (2026-12-25).
 - Fazer o máximo de melhorias com qualidade em cada rodada (2026-12-24).
@@ -18,6 +21,9 @@ Não reabrir sem ele pedir. As exceções sobre dados estão no `CLAUDE.md`.
 - O zoom inicial é o mínimo. Continentes abrem de polo a polo, com todos os países do quiz inteiros na tela.
 - Vizinhos sempre visíveis, em verde escuro, em todo quiz de mapa.
 - Mapa-múndi centrado no Pacífico.
+- 2026-12-25: mapa-múndi de cantos retos autorizado.
+- 2026-12-25: **todas as linhas de fronteira têm a mesma grossura**, em todo mapa. Ele já pediu várias vezes.
+- 2026-12-25: no modo realista, todo país e toda ilha têm relevo; nada de verde liso.
 - Quizzes de mapa abrem do polo Norte à Antártida, e esse é o zoom mínimo (2026-12-15).
 - Mapa que já mostra tudo não anda para os lados: só aproxima. Vale para o domínio e para os quizzes (2026-12-16).
 - Quiz dos 50 estados fica pequeno por causa do Alasca; Rússia passando da borda na Europa: aceitos.
@@ -43,4 +49,4 @@ Não reabrir sem ele pedir. As exceções sobre dados estão no `CLAUDE.md`.
 - Depois de pergunta sobre país em disputa, aparece a nota da disputa.
 
 ## Guardado para depois
-- Caixa de sugestões: script do Google na conta do usuário, um documento por dia no Drive. Ele pediu para ser lembrado (2026-12-13).
+- Caixa de sugestões (2026-12-25): fazer, juntando a semana inteira num arquivo que chegue ao Claude pelo GitHub ou outro lugar. Não usar o Drive nem o e-mail dele; ele não quer participar: o Claude lê, anota e conta. Falta a permissão dele para o caminho de envio (`pendencias/decidir.md`).

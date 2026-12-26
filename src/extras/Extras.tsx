@@ -1,4 +1,3 @@
-import { geometriasLeves } from '../components/mapaLeve'
 import { caixaEmGraus, maiorParte, partePrincipal, pertoDoQuadro } from '../components/mapaGeometria'
 import { geoArea, geoAzimuthalEqualArea, geoBounds, geoCentroid, geoDistance, geoEqualEarth, geoMercator, geoPath } from 'd3-geo'
 import { useEffect, useRef, useState, type ReactElement } from 'react'
@@ -604,13 +603,13 @@ function* mapaDoLugar(lugar: Item, formas: Map<string, Item>): EmFatias {
   const perto = pertoDoQuadro(projecao, 300, 220)
   const caminho = geoPath(projecao)
   // Mapa muito aberto (Pacífico, oceanos): o contorno detalhado não se vê e travava cada pergunta.
-  const leves = projecao.scale() < 200 ? geometriasLeves() : undefined
+  const deLonge = projecao.scale() < 200
   const [[x0, y0], [x1, y1]] = caminho.bounds(lugar)
   projecao.clipExtent(CORTE)
   yield
   const ilhas = yield* juntar(ILHAS, (x) => perto(x) && caminho(x))
-  const paises = yield* juntar(formas, ([id, x]) => perto(x) && caminho(leves?.get(id) ?? x))
-  const lagos = yield* juntar(LAGOS, (x) => perto(x) && (!leves || altura(x) > 2) && caminho(x))
+  const paises = yield* juntar(formas, ([, x]) => perto(x) && caminho((deLonge && x.leve) || x))
+  const lagos = yield* juntar(LAGOS, (x) => perto(x) && (!deLonge || altura(x) > 2) && caminho(x))
   // Mar e golfo vão por baixo da terra: o contorno deles na fonte é grosseiro e cobria a costa (o Oceano Antártico tapava metade da Antártida).
   const id = String(lugar.id)
   const mar = id.startsWith('o-') || id.startsWith('gol-')
@@ -650,10 +649,10 @@ function* mapaDoMarcado(alvo: string, formas: Map<string, Item>): EmFatias {
   const [[x0, y0], [x1, y1]] = caminho.bounds(f)
   const minusculo = Math.max(a1 - a0, b1 - b0) < 12
   // Mapa aberto: o contorno detalhado dos vizinhos não se vê e atrasava a pergunta.
-  const leves = projecao.scale() < 200 ? geometriasLeves() : undefined
+  const deLonge = projecao.scale() < 200
   projecao.clipExtent(CORTE)
   yield
-  const vizinhos = yield* juntar(formas, ([id, x]) => id !== alvo && perto(x) && caminho(leves?.get(id) ?? x))
+  const vizinhos = yield* juntar(formas, ([id, x]) => id !== alvo && perto(x) && caminho((deLonge && x.leve) || x))
   return (
     <svg viewBox="0 0 300 220" style={ESTILO_MAPA} aria-hidden="true">
       <path d={vizinhos} fill="var(--mapa-contexto)" stroke="#fff" strokeWidth="0.5" />

@@ -200,8 +200,8 @@ function mapaDoQuiz(quizId: string, dados: Dados) {
   const info = infoQuiz(quizId)
   const features = ((info.estados ? dados.estadosLonLat : dados.paises) ?? []).filter((f) => info.itens.includes(f.id))
   const enquadramento: Enquadramento = info.estados ? 'eua' : quizId === 'mundo' ? 'mundo' : 'continente'
-  // Continente: países vizinhos. Estados: os outros estados, para mostrar as fronteiras em volta do estado sorteado.
-  const contexto = enquadramento === 'continente' ? (dados.paises ?? []).filter((f) => !info.itens.includes(f.id)) : info.estados ? (dados.paises ?? []).filter((f) => f.id === 'CA' || f.id === 'MX') : (dados.paises ?? []).filter((f) => f.id === 'AQ')
+  // Estados: os países em volta. Continente e mundo: tudo o que não é resposta (no mundo, a Groenlândia era mar).
+  const contexto = (dados.paises ?? []).filter((f) => (info.estados ? f.id === 'CA' || f.id === 'MX' : !info.itens.includes(f.id)))
   return { features, enquadramento, contexto, centro: info.centro, faixaLat: info.faixaLat }
 }
 

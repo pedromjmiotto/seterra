@@ -171,11 +171,24 @@ describe('quiz de continente: tudo dentro da área, arraste limitado a ela', () 
 })
 
 describe('mapa-múndi: repete a cada volta', () => {
+  it('cantos retos: a largura é a mesma em toda latitude, e o caminho de volta acha o lugar', () => {
+    const { projecao } = enquadrarMapa(paises, 'mundo')
+    const lon = -projecao.rotate()[0]
+    const largura = (lat: number) => projecao([lon + 179, lat])![0] - projecao([lon - 179, lat])![0]
+    for (const lat of [-90, -60, 0, 35, 80, 90]) {
+      expect(largura(lat)).toBeCloseTo(largura(0))
+      const volta = projecao.invert!(projecao([lon + 40, lat])!)!
+      expect(Math.hypot(((volta[0] - lon - 40 + 540) % 360) - 180, volta[1] - lat), String(lat)).toBeLessThan(1e-4)
+    }
+  })
+
   it('a volta do globo tem largura positiva', () => {
     const e = enquadrarMapa(paises, 'mundo')
     expect(e.periodo).toBeGreaterThan(0)
-    // A área do mapa é só a faixa do desenho: menor que a caixa de 600 px, sem mar acima e abaixo.
-    expect(e.vbH).toBeLessThan(600)
+    // A área do mapa é só a faixa do desenho: a mesma borda fina nos dois polos, sem mar acima e abaixo.
+    const [norte, sul] = [90, -90].map((lat) => e.projecao([0, lat])![1])
+    expect(norte).toBeLessThan(60)
+    expect(e.vbH - sul).toBeCloseTo(norte)
     expect(e.limites).toEqual([
       [0, 0],
       [e.vbW, e.vbH],

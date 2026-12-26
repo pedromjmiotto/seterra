@@ -1,6 +1,6 @@
 import { geoContains } from 'd3-geo'
+import type { MultiPolygon } from 'geojson'
 import { expect, it } from 'vitest'
-import { geometriasLeves } from '../components/mapaLeve'
 import { carregarPaises } from './geo'
 
 const SAARA_OESTE: [number, number] = [-13.2, 25.5]
@@ -20,9 +20,19 @@ it('nenhum pedaço de terra sem código vira mar: Somalilândia, norte do Chipre
     const paises = await carregarPaises('pt', vista)
     for (const [ponto, id] of [[[44.06, 9.56], 'SO'], [[33.4, 35.28], 'CY'], [[77, 35.5], 'IN']] as [[number, number], string][]) {
       expect(paises.filter((f) => geoContains(f, ponto)).map((f) => f.id)).toEqual([id])
-      const [leve, longe] = [paises.find((f) => f.id === id)!.leve, geometriasLeves().get(id)]
+      const { leve } = paises.find((f) => f.id === id)!
       if (leve) expect(geoContains(leve, ponto), `${id} leve`).toBe(true)
-      if (longe) expect(geoContains(longe, ponto), `${id} longe`).toBe(true)
+    }
+  }
+})
+
+it('a fronteira é uma linha só: os dois países usam os mesmos pontos, de perto e de longe', async () => {
+  const paises = await carregarPaises('pt', 'onu')
+  for (const campo of ['geometry', 'leve'] as const) {
+    const pontos = (id: string) => new Set((paises.find((f) => f.id === id)![campo] as MultiPolygon).coordinates.flat(3).join().match(/[^,]+,[^,]+/g))
+    for (const [a, b] of ['UA-RU', 'UA-BY', 'UA-PL', 'UA-MD', 'MA-DZ', 'MA-EH', 'EH-MR', 'IN-PK', 'IN-CN', 'IN-BD', 'KZ-RU'].map((p) => p.split('-'))) {
+      const doVizinho = pontos(b)
+      expect([...pontos(a)].filter((p) => doVizinho.has(p)).length, `${a}-${b} ${campo}`).toBeGreaterThan(1)
     }
   }
 })

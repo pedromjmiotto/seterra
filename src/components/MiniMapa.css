@@ -3,7 +3,7 @@
   top: calc(var(--topo-mapa, 58px) - 2px + env(safe-area-inset-top, 0px));
   right: 8px;
   z-index: 4;
-  width: 96px;
+  width: 88px;
   background: var(--mar);
   border: 1px solid var(--cor-texto-suave);
   border-radius: 6px;

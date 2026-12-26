@@ -32,6 +32,7 @@ Ficam em `ferramentas/`. Cada um serve a pasta `dist`, abre um Edge invisível i
 | `inicio.mjs` | pausas da tela inicial ao abrir o app e de onde vem cada uma; `CPU=8`, `VEZES=3` |
 | `lixo.mjs` | quem pede memória da abertura até o quiz parado; build sem minificar; `FUNDO=1` mostra quem chamou |
 | `responder.mjs` | quadros ao tocar na resposta |
+| `foto.mjs` | foto de um trecho: largura, altura, densidade, nome, x, y, l, a, caminho; `CFG='{"realista":true}'` liga opções: `node ferramentas/foto.mjs 1440 760 2 nome 130 150 420 260 '["Começar","Mundo","Clicar","Jogar"]'` |
 | `abre-exe.mjs` | abre o exe, joga e fotografa |
 
 ```bash

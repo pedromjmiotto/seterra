@@ -1,5 +1,5 @@
 // Cálculo do enquadramento do mapa, sem React: a mesma regra serve ao componente e aos testes.
-import { geoAlbers, geoBounds, geoCentroid, geoConicEqualArea, geoDistance, geoNaturalEarth1, geoPath, geoProjection, type GeoPath, type GeoProjection, type GeoRawProjection } from 'd3-geo'
+import { geoAlbers, geoBounds, geoCentroid, geoConicEqualArea, geoDistance, geoPath, geoProjection, type GeoPath, type GeoProjection, type GeoRawProjection } from 'd3-geo'
 import type { FeatureCollection, Position } from 'geojson'
 import type { Item } from '../data/geo'
 import type { Enquadramento } from './GeoMap'
@@ -156,7 +156,26 @@ export function semCorte<T>(caminho: GeoPath, g: Item['geometry'], fazer: () => 
   }
 }
 
-// Projeções do mundo e dos continentes (Natural Earth, sem inclinar): nelas vale a conta direta.
+// Projeção Patterson (Patterson, Šavrič e Jenny, 2014): mapa-múndi de cantos retos. O de antes, de cantos arredondados, deixava
+// mar que não existe dos lados. Só a altura depende da latitude.
+const alturaPatterson = (f: number) => {
+  const f2 = f * f
+  return f * (1.0148 + f2 * f2 * (0.23185 + f2 * (-0.14499 + f2 * 0.02406)))
+}
+const patterson: GeoRawProjection = (l, f) => [l, alturaPatterson(f)]
+patterson.invert = (x, y) => {
+  let f = y
+  for (let i = 0; i < 25; i++) {
+    const f2 = f * f
+    const passo = (alturaPatterson(f) - y) / (1.0148 + f2 * f2 * (5 * 0.23185 + f2 * (-7 * 0.14499 + f2 * 9 * 0.02406)))
+    f -= passo
+    if (Math.abs(passo) < 1e-9) break
+  }
+  return [x, f]
+}
+export const projecaoDoMundo = () => geoProjection(patterson)
+
+// Projeções do mundo e dos continentes (Patterson, sem inclinar): nelas vale a conta direta.
 const DIRETAS = new WeakSet<object>()
 const RAD = Math.PI / 180
 // Entre pontos a até 3 graus um do outro o D3 nunca acrescenta curva: basta projetar cada ponto.
@@ -183,11 +202,9 @@ function projetarDireto(caminho: GeoPath, coordinates: Position[][]): Float64Arr
       if (Math.abs(l - l0) > PASSO_CURTO || Math.abs(f - f0) > PASSO_CURTO) return undefined
       if (l < oeste) oeste = l
       if (l > leste) leste = l
-      // A conta do geoNaturalEarth1Raw do D3, sem criar um par por ponto (semCorte.test.ts confere que o desenho é o mesmo).
-      const f2 = f * f
-      const f4 = f2 * f2
-      xy[2 * i] = tx + k * l * (0.8707 - 0.131979 * f2 + f4 * (-0.013791 + f4 * (0.003971 * f2 - 0.001529 * f4)))
-      xy[2 * i + 1] = ty - k * f * (1.007226 + f2 * (0.015085 + f4 * (-0.044475 + 0.028874 * f2 - 0.005916 * f4)))
+      // A conta da projeção sem criar um par por ponto (semCorte.test.ts confere que o desenho é o mesmo do D3).
+      xy[2 * i] = tx + k * l
+      xy[2 * i + 1] = ty - k * alturaPatterson(f)
       l0 = l
       f0 = f
     }
@@ -553,7 +570,7 @@ let medidasDoCentro = { lon: NaN, caixas: new WeakMap<object, Caixa>() }
 function medidorDoCentro(lon: number) {
   if (medidasDoCentro.lon !== lon) medidasDoCentro = { lon, caixas: new WeakMap() }
   const { caixas } = medidasDoCentro
-  const projecao = geoNaturalEarth1().rotate([-lon, 0]).translate([0, 0])
+  const projecao = projecaoDoMundo().rotate([-lon, 0]).translate([0, 0])
   DIRETAS.add(projecao)
   const caminho = geoPath(projecao)
   const medir = (coordinates: Position[][]): Caixa => {
@@ -631,7 +648,7 @@ export function enquadrarMapa(features: Item[], enquadramento: Enquadramento, co
   projecao.scale(projecao.scale() * k).translate([tx, ty])
   const noDesenho = ([[a, b], [c, d]]: Caixa): Caixa => [[a * k + tx, b * k + ty], [c * k + tx, d * k + ty]]
   const partes = new Map([...medidas].map(([f, l]) => [f, l.map(noDesenho)] as const))
-  const semGiro = geoNaturalEarth1().scale(projecao.scale())
+  const semGiro = projecaoDoMundo().scale(projecao.scale())
   const periodo = Math.abs(semGiro([180, 0])![0] - semGiro([-180, 0])![0])
   return {
     projecao,

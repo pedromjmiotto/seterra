@@ -6,8 +6,8 @@ import type { Item } from '../data/geo'
 import { comForma } from '../data/emTexto'
 import { LOCALE_NUMEROS, TEXTOS } from '../textos'
 import { SEM_DESENHO, ajustarVolta, alcanceLateral, alvoPerto, alvosSob, ALTURA, caixaDaParte, caixaEmGraus, caberNaFaixa, centroDe, cobrirPolos, faixaDaRegiao, FOLGA_DO_PAIS, prenderNoQuiz, prenderNosPolos, enquadrarMapa, contornoDe, meioDaArea, fazFronteira, FIPS_HAVAI, ilhasMinusculas, LARGURA, larguraDoQuiz, MARGEM, MARGEM_CONTINENTE, meioDoQuiz, subirDosBotoes, LUPA_MAXIMA, maiorParte, partePrincipal, medidasAdiantadas, poligonos, TAMANHO_AMPLIADO, TAMANHO_PEQUENO, unirCaixas, type Caixa, quemFoiTocado, vizinhaColada } from './mapaGeometria'
-import { fundoLeve, geometriasLeves } from './mapaLeve'
-import { carregarFonte, gerarRelevo, type Relevo } from './relevo'
+import { fundoLeve } from './mapaLeve'
+import { carregarFonte, corDaFonte, gerarRelevo, type Relevo } from './relevo'
 import { areaLivre, arrumarRotulos, copiaMaisPerto, pontosSob, quantoAndar, quantoCaber } from './rotulos'
 import { tonsVizinhos } from './tons'
 import { criarMapaGl, type MapaGl, type Peca as PecaGl } from './mapaGl'
@@ -129,9 +129,9 @@ function calcularMapa(features: Item[], enquadramento: Enquadramento, centro: [n
     return l
   }
   const caixaDe = (f: Item): Caixa => (caminhos.get(f.id)?.bounds(f) ?? unirCaixas(partes(f)))
-  // Contorno detalhado (d) e leve (dLeve), cada um calculado só quando é usado. No mundo, o leve é o mapa 110m.
+  // Contorno detalhado (d) e leve (dLeve), cada um calculado só quando é usado.
   const caminhosDe = (f: Item, caminhoDe: typeof caminho) => {
-    const leve = (enquadramento === 'mundo' && !f.proprio ? geometriasLeves().get(f.id) : undefined) ?? f.leve
+    const leve = f.leve
     let d: string | undefined
     let dLeve: string | undefined
     const detalhado = () => (d ??= contornoDe(caminhoDe, f.geometry) ?? '')
@@ -226,11 +226,12 @@ function calcularMapa(features: Item[], enquadramento: Enquadramento, centro: [n
   // Onde cada parte do quiz aparece: a ilha com quadro conta no quadro dela.
   const caixasNaTela = quadros.length ? features.flatMap((f) => (caminhos.has(f.id) ? [caixaDe(f)] : partes(f))) : caixasQuiz
   const area2 = ([[a, b], [c, d]]: Caixa) => (c - a) * (d - b)
+  const meioDaMaior = (f: Item): [number, number] => {
+    const [[a, b], [c, d]] = (caminhos.has(f.id) ? [caixaDe(f)] : partes(f)).reduce((m, x) => (area2(x) > area2(m) ? x : m))
+    return [(a + c) / 2, (b + d) / 2]
+  }
   const centros = features.flatMap((f): [number, number][] => {
-    const l = caminhos.has(f.id) ? [caixaDe(f)] : partes(f)
-    if (!l.length) return []
-    const [[a, b], [c, d]] = l.reduce((m, x) => (area2(x) > area2(m) ? x : m))
-    return [[(a + c) / 2, (b + d) / 2]]
+    return caminhos.has(f.id) || partes(f).length ? [meioDaMaior(f)] : []
   }).concat(xy.map((p) => [p.cx, p.cy]))
   return {
     caixasQuiz,
@@ -263,10 +264,10 @@ function calcularMapa(features: Item[], enquadramento: Enquadramento, centro: [n
         // O aumento diminui conforme a pessoa aproxima (--lupa): fixo, a Jamaica cobria o Haiti. O Vaticano, que nem com o máximo fica visível, continua no máximo.
         const tf = { transform: `translate(${cx}px, ${cy}px) scale(max(1, min(${fator.toFixed(3)}, ${cheio.toFixed(3)} * var(--lupa, 1)))) translate(${-cx}px, ${-cy}px)` }
         const d = caminhoDe(f) ?? ''
-        return { id: f.id, d, dLeve: d, tf, lupa: { cx, cy, fator, cheio }, miudo, ampliado: true, ilhota: ilhota(fator) }
+        return { id: f.id, d, dLeve: d, tf, lupa: { cx, cy, fator, cheio }, ampliado: true, ilhota: ilhota(fator), meio: [cx, cy] as [number, number] }
       }
       // assign, e não espalhar: espalhar calcularia os dois contornos já.
-      return Object.assign(caminhosDe(f, caminhoDe), { id: f.id, tf: undefined, lupa: undefined, miudo, ampliado: false, ilhota: ilhota(1) })
+      return Object.assign(caminhosDe(f, caminhoDe), { id: f.id, tf: undefined, lupa: undefined, ampliado: false, ilhota: ilhota(1), meio: meioDaMaior(f) })
     }).sort((a, b) => Number(a.ampliado) - Number(b.ampliado)),
     alvos,
     faixaV,
@@ -419,7 +420,7 @@ function GeoMapBase({ features: itens, enquadramento, centro, faixaLat, pontos =
   // Só nos mapas de estados (ids FIPS ou com traço): nos de países o mar e os vizinhos já separam.
   const tons = useMemo(() => (enquadramento === 'eua' || features.every((f) => String(f.id).includes('-')) ? tonsVizinhos(features) : {}), [features, enquadramento])
   const recorte = useId()
-  const [relevo, setRelevo] = useState<Relevo>()
+  const [relevo, setRelevo] = useState<Relevo & { chao: Record<string, string> }>()
   // Posto antes de qualquer espera: quem chegar por último, o relevo ou a placa de vídeo, vê o outro.
   const relevoRef = useRef<Relevo>(undefined)
   useEffect(() => {
@@ -445,7 +446,14 @@ function GeoMapBase({ features: itens, enquadramento, centro, faixaLat, pontos =
       }
       if (vivo) relevoRef.current = r
       if (vivo) await glRef.current?.porRelevo(r, () => svgRef.current?.querySelector('.amostras .relevo') ?? null)
-      if (vivo) setRelevo(r)
+      const fonte = await carregarFonte()
+      // Cor do terreno no meio de cada ilhota, para o ponto que marca o lugar dela de longe.
+      const chao = Object.fromEntries(regioes.filter((p) => p.ilhota).map((p) => {
+        const cor = new Uint8ClampedArray(4)
+        corDaFonte(...projecao.invert!(p.meio)!, fonte, cor, 0)
+        return [p.id, `rgb(${cor[0]} ${cor[1]} ${cor[2]})`]
+      }))
+      if (vivo) setRelevo({ ...r, chao })
       else URL.revokeObjectURL(href)
     }).catch(() => {})
     return () => {
@@ -1040,15 +1048,20 @@ const travarVertical = useRef(false)
       // O que está com o dedo, o mouse ou o foco tem visual próprio, e pode ser de qualquer cópia do mundo.
       const soltos = new Map<string, SVGElement>()
       let porId = new Map<string, SVGElement>()
-      const daRegiao = (r: (typeof regioes)[number], borda = false): PecaGl => ({ id: borda ? undefined : r.id, get d() { return r.d }, get dLeve() { return r.dLeve }, lupa: r.lupa, comRelevo: !quadros.some((q) => q.id === r.id), elemento: borda ? amostra('ilhota-borda') : () => soltos.get(r.id) ?? porId.get(r.id) })
+      const daRegiao = (r: (typeof regioes)[number], borda = false): PecaGl => ({ id: borda ? undefined : r.id, get d() { return r.d }, get dLeve() { return r.dLeve }, lupa: r.lupa, comRelevo: !borda && !quadros.some((q) => q.id === r.id), elemento: borda ? amostra('ilhota-borda') : () => soltos.get(r.id) ?? porId.get(r.id) })
       const fixa = (c: { readonly d: string; readonly dLeve?: string }, nome: string, comRelevo = false): PecaGl => ({ comRelevo, get d() { return c.d }, get dLeve() { return c.dLeve ?? c.d }, elemento: amostra(nome) })
-      const comBorda = (l: typeof regioes): PecaGl[] => [...l.filter((r) => r.ilhota).map((r) => daRegiao(r, true)), ...l.map((r) => daRegiao(r))]
+      // Contorno e chão das ilhotas embaixo de tudo: na mesma camada, o contorno aparecia também por dentro da ilha, e a linha ficava dobrada.
+      const noQuadro = (r: (typeof regioes)[number]) => quadros.some((q) => q.id === r.id)
+      const ilhotas = regioes.filter((r) => r.ilhota && !noQuadro(r))
+      const chao = (r: (typeof regioes)[number]): PecaGl => ({ lupa: r.lupa, get d() { return r.d }, get dLeve() { return r.dLeve }, elemento: () => svg.querySelector<SVGElement>(`.amostras [data-chao="${r.id}"]`) })
       const camadas: PecaGl[][] = [
+        [...ilhotas.map((r) => daRegiao(r, true)), ...ilhotas.map(chao)],
         contextoPath.lista.map((c) => fixa(c, 'contexto', true)),
         quadros.map((q) => ({ ...fixa({ d: retangulo(q.caixa) }, 'quadro'), d: retangulo(q.caixa), dLeve: retangulo(q.caixa), id: regioes.some((r) => r.id === q.id) ? q.id : undefined })),
-        comBorda(regioes.filter((r) => !r.ampliado)),
+        regioes.filter((r) => r.ilhota && noQuadro(r)).map((r) => daRegiao(r, true)),
+        regioes.filter((r) => !r.ampliado).map((r) => daRegiao(r)),
         contornoPath.map((c) => fixa(c, 'contorno', true)),
-        comBorda(regioes.filter((r) => r.ampliado)),
+        regioes.filter((r) => r.ampliado).map((r) => daRegiao(r)),
         (riosD ?? []).map((d) => ({ d, dLeve: d, elemento: amostra('rio'), unica: true })),
       ]
       let montado = true
@@ -1333,7 +1346,7 @@ const travarVertical = useRef(false)
   return (
     // Altura limitada pela tela: no computador, um continente alto não ocupa a página inteira.
     <div
-      className={`geomap ${comGl ? 'com-gl' : ''} ${dificuldade === 'fronteiras' ? '' : dificuldade} ${telaCheia ? 'tela-cheia' : ''} ${relevo ? 'realista' : ''}`}
+      className={`geomap ${comGl ? 'com-gl' : ''} ${dificuldade === 'fronteiras' ? '' : dificuldade} ${telaCheia ? 'tela-cheia' : ''} ${relevo ? 'realista' : ''} ${enquadramento === 'mundo' ? 'mundo' : ''}`}
       style={telaCheia ? undefined : { maxWidth: `min(100%, ${(proporcao * 72).toFixed(1)}vh)` }}
     >
       <div className="geomap-quadro">
@@ -1355,7 +1368,7 @@ const travarVertical = useRef(false)
             ))}
           </clipPath>
         )}
-        <g className="amostras">{AMOSTRAS.map((a) => <path key={a} className={a} />)}</g>
+        <g className="amostras">{AMOSTRAS.map((a) => <path key={a} className={a} />)}{regioes.map((r) => r.ilhota && <path key={r.id} data-chao={r.id} className="ilhota-chao" style={{ stroke: relevo?.chao[r.id] }} />)}</g>
         <g ref={formasRef}>
         {/* Abaixo do polo Sul não há mar: o que sobra na tela é fundo. */}
         {(enquadramento === 'mundo' || enquadramento === 'continente') && !quadros.length && <rect x={-vbW * 20} y={projecao([0, -90])![1]} width={vbW * 41} height={vbH * 20} className="fora-do-mapa" />}
@@ -1363,6 +1376,7 @@ const travarVertical = useRef(false)
           {/* Com o WebGL e sem mouse, o toque usa a malha: fica só a cópia do leitor de tela e do teclado. As outras três pesavam na memória e a cada quadro. */}
           {(periodo > 0 ? COPIAS : [0]).map((j, i) => (j === 0 || !comGl || !semMouse()) && (
             <g key={j} ref={(el) => { copiasRef.current[i] = el }} className="copia" transform={`translate(${j * periodo} 0)`}>
+              {!comGl && ['ilhota-borda', 'ilhota-chao'].map((nome) => <g key={nome} className="com-medidas">{regioes.map((r) => r.ilhota && <path key={r.id} d={detalhe & (1 << i) ? r.d : r.dLeve} style={{ ...r.tf, stroke: nome === 'ilhota-chao' ? relevo?.chao[r.id] : undefined }} className={nome} />)}</g>)}
               {/* Por baixo das regiões, que ficam transparentes. */}
               {relevo && !comGl && <image {...relevo} preserveAspectRatio="none" clipPath={`url(#${recorte})`} className="relevo" />}
               {!comGl && contextoPath.grupos.map((c, n) => <path key={`v-${n}`} d={detalhe & (1 << i) ? c.d : c.dLeve} className="contexto" />)}
@@ -1370,9 +1384,8 @@ const travarVertical = useRef(false)
               {quadros.map((q) => (
                 <rect key={q.id} x={q.caixa[0]} y={q.caixa[1]} width={q.caixa[2]} height={q.caixa[3]} className="quadro" onClick={regioes.some((r) => r.id === q.id) ? () => clicar(q.id) : undefined} />
               ))}
-              {!comGl && regioes.map((r) => r.ilhota && <path key={`f-${r.id}`} d={detalhe & (1 << i) ? r.d : r.dLeve} style={r.tf} className="ilhota-borda" />)}
               {regioes.map((r, n) => (
-                <path key={r.id} {...teclado(r.id, n, j === 0)} data-id={r.id} d={detalhe & (1 << i) ? r.d : r.dLeve} style={cores?.[r.id] ? { ...r.tf, fill: cores[r.id], stroke: r.ilhota ? cores[r.id] : undefined } : r.tf} className={`regiao ${r.ilhota ? 'ilhota' : r.miudo && !r.ampliado ? 'miudo' : ''} ${r.ilhota || r.miudo || quadros.some((q) => q.id === r.id) ? 'sem-relevo' : ''} ${tons[r.id] ? `tom-${tons[r.id]}` : ''} ${classe(r.id)}`} onClick={() => clicar(r.id)} />
+                <path key={r.id} {...teclado(r.id, n, j === 0)} data-id={r.id} d={detalhe & (1 << i) ? r.d : r.dLeve} style={cores?.[r.id] ? { ...r.tf, fill: cores[r.id], stroke: r.ilhota ? cores[r.id] : undefined } : r.tf} className={`regiao ${r.ilhota ? 'ilhota' : ''} ${quadros.some((q) => q.id === r.id) ? 'sem-relevo' : ''} ${tons[r.id] ? `tom-${tons[r.id]}` : ''} ${classe(r.id)}`} onClick={() => clicar(r.id)} />
               ))}
               {!comGl && contornoPath.map((c) => (
                 <path key={`c-${c.id}`} d={c.d} className="contorno" />

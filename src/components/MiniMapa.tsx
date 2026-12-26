@@ -1,10 +1,11 @@
 import { memo, useEffect, useRef, useState } from 'react'
-import { geoNaturalEarth1, geoPath } from 'd3-geo'
+import { geoPath } from 'd3-geo'
 import type { Item } from '../data/geo'
-import { maiorParte } from './mapaGeometria'
+import { maiorParte, projecaoDoMundo } from './mapaGeometria'
 import './MiniMapa.css'
 
-const caminho = geoPath(geoNaturalEarth1().fitSize([120, 62], { type: 'Sphere' })).digits(1)
+const [LARGO, ALTO] = [109, 62]
+const caminho = geoPath(projecaoDoMundo().fitSize([LARGO, ALTO], { type: 'Sphere' })).digits(1)
 
 // O mundo é o mesmo em todo quiz e levava um terço do tempo de abrir cada um. Agora sai em fatias curtas, depois que o quiz já está na tela, e fica guardado.
 const TERRA = new WeakMap<Item[], string>()
@@ -47,7 +48,7 @@ function regioesEmbaixo({ left, top, width, height }: DOMRect): number {
 export function anelDoPais(pais: Item): [number, number] | undefined {
   const [[x0, y0], [x1, y1]] = caminho.bounds(maiorParte(pais))
   // Fino como o Chile também some, mesmo comprido. Perto da borda (Fiji, Noruega), o anel fica inteiro dentro do quadro.
-  return Math.max(x1 - x0, y1 - y0) < 7 || x1 - x0 < 4 ? [Math.min(112.5, Math.max(7.5, (x0 + x1) / 2)), Math.max(7.5, (y0 + y1) / 2)] : undefined
+  return Math.max(x1 - x0, y1 - y0) < 7 || x1 - x0 < 4 ? [Math.min(LARGO - 7.5, Math.max(7.5, (x0 + x1) / 2)), Math.max(7.5, (y0 + y1) / 2)] : undefined
 }
 
 // Mundo em miniatura com o país do quiz em destaque. Só nos quizzes de dentro de um país: não entrega resposta.
@@ -82,7 +83,7 @@ export const MiniMapa = memo(function MiniMapa({ paises, pais }: { paises: Item[
   if (!alvo) return null
   const anel = anelDoPais(alvo)
   return (
-    <svg ref={ref} className="mini-mapa" viewBox="0 0 120 62" aria-hidden="true">
+    <svg ref={ref} className="mini-mapa" viewBox={`0 0 ${LARGO} ${ALTO}`} aria-hidden="true">
       <path className="mini-terra" d={TERRA.get(paises)} />
       <path className="mini-pais" d={caminho(alvo.leve ?? alvo) ?? ''} />
       {anel && <circle className="mini-anel" cx={anel[0]} cy={anel[1]} r={6} />}
