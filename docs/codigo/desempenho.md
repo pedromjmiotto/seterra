@@ -63,3 +63,5 @@ Meça antes e depois, com o processador 6 vezes mais lento. O computador esconde
 - **Quadro isolado de 42 a 54 ms ao mexer no mapa (rodada 519):** é a limpeza de memória do navegador, sem código do jogo no quadro; a memória cai na mesma hora (71 para 47 MB). Diminui se os contornos ocuparem menos memória (ver "Limpeza de memória" em `docs/pendencias/fazer.md`).
 
 - **Contornos da placa de vídeo em fatias (rodada 522):** `criarMapaGl` calculava o `dLeve` de todas as peças de uma vez antes de mandar ao trabalhador, uns 50 ms (4x mais lento) no país que ainda não tinha aberto. Agora são fatias de 6 ms, em `juntar`. O destaque do mini-mapa também saiu da montagem.
+
+- **Medir abertura sem atrapalhar (rodada 523):** um laço de `requestAnimationFrame` ligado entre os toques acaba com as folgas, e o app não se adianta. Ligue-o só durante a medida (`primeiro-toque.mjs`). Tela com mapa montada direto precisa de `ComMapaPronto`: quem toca rápido chega antes de o adiantamento terminar.

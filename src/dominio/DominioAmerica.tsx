@@ -358,38 +358,41 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
     return (
       <section className="dominio">
         <CabecalhoTela titulo={TELAS[regiao].titulo()} icone={<IconeContinente nome={regiao} />} onVoltar={onVoltar} />
-        <p>{textoComCores(TEXTOS.dominioInstrucaoPais)}</p>
-        {regiao === 'Europa' && <p className="dominio-aviso">{TEXTOS.avisoTerritorios}</p>}
-        <GeoMap {...mapaPaises} cores={cores} onClique={(a) => (liberado(a) ? abrir(a) : bloqueio.tocar(a, TEXTOS.bloqueadoPais(nomePais(a)), irQuizEstados(a)))} />
-        {bloqueio.aviso && <AvisoBloqueio texto={bloqueio.aviso} acao={bloqueio.acao} onFechar={bloqueio.fechar} />}
-        {ultimo && daRegiao.includes(ultimo) && liberado(ultimo) && (
-          <button type="button" onClick={() => abrir(ultimo)}>
-            {TEXTOS.continuarPais(nomePais(ultimo))}
-          </button>
-        )}
-        {filtro}
-        <div className="grade-opcoes grade-paises">
-          <AosPoucos>
-          {ordenados.filter((a) => !soFalta || fracaoPais(a, soCidades) < 1).map((a) => (
-            <button key={a} type="button" className={liberado(a) ? undefined : bloqueio.piscando === a ? 'bloqueado piscar' : 'bloqueado'} onClick={() => (liberado(a) ? abrir(a) : bloqueio.tocar(a, TEXTOS.bloqueadoPais(nomePais(a)), irQuizEstados(a)))}>
-              {!liberado(a) && <><IconeInicio nome="cadeado" /> </>}
-              <NomeBotao nome={nomePais(a)} />{soCidades ? <br /> : " "}
-              {soCidades ? (
-                <small>{liberado(a) ? `${TEXTOS.cidadesRotulo} — ${porcento(fracaoCidades(a))}` : TEXTOS.liberaCom(faltamParaLiberar(progressoEstados(a), totalEstados(a)))}</small>
-              ) : (
-                <small>{porcento(fracaoPais(a, false))}</small>
-              )}
-              {soCidades && (
-                <span className={liberado(a) ? "barra-desbloqueio sem-marca" : "barra-desbloqueio"} aria-hidden="true">
-                  <span style={{ width: `${(liberado(a) ? fracaoCidades(a) : fracaoEstados(a)) * 100}%` }} />
-                </span>
-              )}
+        {/* Tocando rápido, o mapa ainda não está calculado: de uma vez, parava a tela por 0,2 s num celular lento. */}
+        <ComMapaPronto mapa={mapaPaises}>
+          <p>{textoComCores(TEXTOS.dominioInstrucaoPais)}</p>
+          {regiao === 'Europa' && <p className="dominio-aviso">{TEXTOS.avisoTerritorios}</p>}
+          <GeoMap {...mapaPaises} cores={cores} onClique={(a) => (liberado(a) ? abrir(a) : bloqueio.tocar(a, TEXTOS.bloqueadoPais(nomePais(a)), irQuizEstados(a)))} />
+          {bloqueio.aviso && <AvisoBloqueio texto={bloqueio.aviso} acao={bloqueio.acao} onFechar={bloqueio.fechar} />}
+          {ultimo && daRegiao.includes(ultimo) && liberado(ultimo) && (
+            <button type="button" onClick={() => abrir(ultimo)}>
+              {TEXTOS.continuarPais(nomePais(ultimo))}
             </button>
-          ))}
-          </AosPoucos>
-        </div>
-        {rodape}
-        {bloqueio.aviso && <AvisoBloqueio texto={bloqueio.aviso} acao={bloqueio.acao} onFechar={bloqueio.fechar} />}
+          )}
+          {filtro}
+          <div className="grade-opcoes grade-paises">
+            <AosPoucos>
+            {ordenados.filter((a) => !soFalta || fracaoPais(a, soCidades) < 1).map((a) => (
+              <button key={a} type="button" className={liberado(a) ? undefined : bloqueio.piscando === a ? 'bloqueado piscar' : 'bloqueado'} onClick={() => (liberado(a) ? abrir(a) : bloqueio.tocar(a, TEXTOS.bloqueadoPais(nomePais(a)), irQuizEstados(a)))}>
+                {!liberado(a) && <><IconeInicio nome="cadeado" /> </>}
+                <NomeBotao nome={nomePais(a)} />{soCidades ? <br /> : " "}
+                {soCidades ? (
+                  <small>{liberado(a) ? `${TEXTOS.cidadesRotulo} — ${porcento(fracaoCidades(a))}` : TEXTOS.liberaCom(faltamParaLiberar(progressoEstados(a), totalEstados(a)))}</small>
+                ) : (
+                  <small>{porcento(fracaoPais(a, false))}</small>
+                )}
+                {soCidades && (
+                  <span className={liberado(a) ? "barra-desbloqueio sem-marca" : "barra-desbloqueio"} aria-hidden="true">
+                    <span style={{ width: `${(liberado(a) ? fracaoCidades(a) : fracaoEstados(a)) * 100}%` }} />
+                  </span>
+                )}
+              </button>
+            ))}
+            </AosPoucos>
+          </div>
+          {rodape}
+          {bloqueio.aviso && <AvisoBloqueio texto={bloqueio.aviso} acao={bloqueio.acao} onFechar={bloqueio.fechar} />}
+        </ComMapaPronto>
       </section>
     )
   }

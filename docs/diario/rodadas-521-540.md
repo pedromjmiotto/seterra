@@ -19,3 +19,12 @@
 - **Arquivos:** `src/components/{mapaGl.ts,MiniMapa.tsx}`, `ferramentas/{cidades,cidadefps}.mjs`, docs.
 - **Verificação:** todas as etapas do `npm run check`. Não testado num celular de verdade.
 - **Commit:** "Quiz de cidades abre sem travar".
+
+### Rodada 523 — Listas de estados por continente abrem sem travar
+
+- **O que mudou:** em Mapas > Estados e no Modo domínio, tocar num continente parava a tela por 146 a 210 ms na primeira vez. Agora para de 33 a 78 (celular 4 vezes mais lento, toque rápido, cinco continentes). O título aparece na hora, e o mapa entra quando está calculado; a lista demora uns 20 ms a mais.
+- **Como:** a tela passou a usar o `ComMapaPronto`, que a lista de cidades já usava.
+- **Varredura:** os 83 botões de "Mais quizzes" ficam em até 64 ms. Capitais, Bandeiras, Maiores cidades e a lista de Cidades ficam em até 41; o Modo estudo, em até 60.
+- **Arquivos:** `src/dominio/DominioAmerica.tsx`, `ferramentas/primeiro-toque.mjs`, docs.
+- **Verificação:** todas as etapas do `npm run check`; fotos da Oceania e da Ásia em 360 px. Não testado num celular de verdade.
+- **Commit:** "Listas de estados por continente abrem sem travar".
