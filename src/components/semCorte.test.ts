@@ -1,7 +1,7 @@
-import { geoCentroid, geoNaturalEarth1, geoPath } from 'd3-geo'
+import { geoArea, geoCentroid, geoNaturalEarth1, geoPath } from 'd3-geo'
 import { expect, it } from 'vitest'
 import { carregarPaises } from '../data/geo'
-import { caixaDaParte, centroDe, comPassosCurtos, contornoDe, enquadrarMapa, fazFronteira, fitaDaFronteira, meioDaArea, poligonos, semCorte } from './mapaGeometria'
+import { areaNaEsfera, caixaDaParte, centroDe, comPassosCurtos, contornoDe, enquadrarMapa, fazFronteira, fitaDaFronteira, meioDaArea, poligonos, semCorte } from './mapaGeometria'
 
 it('pular o corte dá o mesmo desenho e a mesma caixa, em qualquer centro, e quem cruza o corte continua cortado', async () => {
   const paises = await carregarPaises('pt')
@@ -24,8 +24,9 @@ it('pular o corte dá o mesmo desenho e a mesma caixa, em qualquer centro, e que
   expect(pulados).toBeGreaterThan(paises.length * 5 * 0.9)
 })
 
-it('o centro de cada país é o mesmo do D3', async () => {
+it('o centro de cada país e a área de cada parte são os mesmos do D3', async () => {
   for (const f of await carregarPaises('pt')) {
+    for (const coordinates of poligonos(f)) expect(areaNaEsfera(coordinates), f.id).toBeCloseTo(geoArea({ type: 'Polygon', coordinates }), 9)
     const [a, b] = [centroDe(f), geoCentroid(f)]
     expect(Math.hypot(a[0] - b[0], a[1] - b[1]), f.id).toBeLessThan(1e-6)
   }

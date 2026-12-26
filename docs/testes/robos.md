@@ -29,6 +29,7 @@ Ficam em `ferramentas/`. Cada um serve a pasta `dist`, abre um Edge invisível i
 | `iguais.mjs` | mesmos toques em dois builds: as respostas e as cores da foto têm de sair iguais; olhe também a foto. `SITE`, `PRE`, `MOUSE=1`, `ESCURO=1` |
 | `memoria.mjs` | de quem são os objetos na memória com um quiz aberto; build sem minificar; `NIVEIS=3` abre cada dono |
 | `limpeza.mjs` | quanto dura a limpeza de memória, forçada 15 vezes; `CPU=8`, `SEM='*400-*.css'` bloqueia arquivos |
+| `lixo.mjs` | quem pede memória da abertura até o quiz parado; build sem minificar; `FUNDO=1` mostra quem chamou |
 | `responder.mjs` | quadros ao tocar na resposta |
 | `abre-exe.mjs` | abre o exe, joga e fotografa |
 

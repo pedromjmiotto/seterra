@@ -1,5 +1,5 @@
 // Cálculo do enquadramento do mapa, sem React: a mesma regra serve ao componente e aos testes.
-import { geoAlbers, geoArea, geoBounds, geoCentroid, geoConicEqualArea, geoDistance, geoNaturalEarth1, geoPath, geoProjection, type GeoPath, type GeoProjection, type GeoRawProjection } from 'd3-geo'
+import { geoAlbers, geoBounds, geoCentroid, geoConicEqualArea, geoDistance, geoNaturalEarth1, geoPath, geoProjection, type GeoPath, type GeoProjection, type GeoRawProjection } from 'd3-geo'
 import type { FeatureCollection, Position } from 'geojson'
 import type { Item } from '../data/geo'
 import type { Enquadramento } from './GeoMap'
@@ -57,10 +57,34 @@ export function faixaDaRegiao(paises: Item[]): [number, number] | undefined {
 // O que precisa caber na tela: arquipélago sem ilha dominante (Tafea, Railik) conta inteiro; nos outros, a ilhota distante não encolhe o mapa.
 export function partePrincipal(f: Item, minimo = 0.6): Item {
   if (f.geometry.type !== 'MultiPolygon') return f
-  const partes = f.geometry.coordinates.map((coordinates) => ({ type: 'Polygon' as const, coordinates }))
-  const areas = partes.map((p) => geoArea(p))
+  let areas = AREAS.get(f.geometry)
+  if (!areas) AREAS.set(f.geometry, (areas = f.geometry.coordinates.map(areaNaEsfera)))
   const maior = Math.max(...areas)
-  return maior < minimo * areas.reduce((a, b) => a + b, 0) ? f : { ...f, geometry: partes[areas.indexOf(maior)] }
+  return maior < minimo * areas.reduce((a, b) => a + b, 0) ? f : { ...f, geometry: { type: 'Polygon', coordinates: f.geometry.coordinates[areas.indexOf(maior)] } }
+}
+const AREAS = new WeakMap<object, number[]>()
+// O geoArea do D3, sem criar objetos na memória a cada ponto.
+export function areaNaEsfera(poligono: Position[][]): number {
+  let soma = 0
+  for (const anel of poligono) {
+    let l0 = 0
+    let cos0 = 0
+    let sin0 = 0
+    for (let i = 0; i < anel.length; i++) {
+      const l = anel[i][0] * RAD
+      const f = (anel[i][1] * RAD) / 2 + Math.PI / 4
+      const cos = Math.cos(f)
+      const sin = Math.sin(f)
+      if (i) {
+        const k = sin0 * sin
+        soma += Math.atan2(k * Math.sin(l - l0), cos0 * cos + k * Math.cos(l - l0))
+      }
+      l0 = l
+      cos0 = cos
+      sin0 = sin
+    }
+  }
+  return 2 * (soma < 0 ? 2 * Math.PI + soma : soma)
 }
 
 // No mundo repetido, vale a cópia mais perto.
@@ -116,8 +140,8 @@ export function semCorte<T>(caminho: GeoPath, g: Item['geometry'], fazer: () => 
   const [giro, inclina] = p.rotate()
   let [a, b] = [Infinity, -Infinity]
   for (const poligono of poligonos({ geometry: g }))
-    for (const [lon] of poligono[0]) {
-      const l = lon + giro
+    for (let i = 0; i < poligono[0].length; i++) {
+      const l = poligono[0][i][0] + giro
       const x = l - 360 * Math.round(l / 360)
       if (x < a) a = x
       if (x > b) b = x
@@ -212,7 +236,7 @@ export function meioDaArea(caminho: GeoPath, g: Item['geometry']): [number, numb
   let [sx, sy, sz] = [0, 0, 0]
   for (const poligono of poligonos({ geometry: g })) {
     const aneis = projetarDireto(caminho, poligono)
-    if (!aneis) return caminho.centroid(g)
+    if (!aneis) return semCorte(caminho, g, () => caminho.centroid(g))
     for (const xy of aneis)
       for (let i = 2; i < xy.length; i += 2) {
         const x0 = xy[i - 2]

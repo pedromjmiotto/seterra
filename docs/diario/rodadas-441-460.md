@@ -88,3 +88,14 @@
 - **Arquivos:** `vite.config.ts`, `src/data/emTexto.ts` e teste, `src/data/geo.ts`, `nomesEstadosAmerica.ts`, `nomesPaises.ts`, `src/game/revisao.ts`, `src/dominio/DominioAmerica.tsx`, `src/components/mapaLeve.ts`, `GeoMap.tsx`, `src/extras/Extras.tsx`, `ferramentas/`, docs.
 - **Verificação:** todas as etapas do `npm run check`. 432 textos com letras de fora do alfabeto latino, fotografados: imagens idênticas às da 445. Contra a 443, mesmas respostas e cores em 12 telas, mais mundo e Ásia no realista, no escuro com daltonismo e no computador; busca igual em alemão e português. 62 telas sem texto cortado. Não testado num celular de verdade.
 - **Commit:** "App 15 MB menor e limpeza mais curta".
+
+### Rodada 447 — Quase metade do lixo na abertura dos mapas
+
+- **O que mudou:** nada na tela. O lugar de cada nome no mapa era calculado pelo D3 (a biblioteca de mapas), que cria um objeto por ponto da fronteira. Agora usa a conta direta que o contorno já usava, e a área de cada ilha é guardada em vez de refeita.
+- **Medição (memória pedida do app aberto até 4 s de mapa):** mundo 162 → 94 MB. Na Ásia, 96 MB agora; não medi o antes.
+- **Quadros perdidos na Ásia (8x mais lento, duas medidas de cada):** 0 e 0 nas duas versões. Na 446 ela tinha perdido 2.
+- **Não provado:** que a pausa de limpeza ficou mais curta. Ela é rara e muda de hora a cada vez: em cinco aberturas do mundo com cada versão, quase nunca apareceu.
+- **Robô novo:** `lixo.mjs` (quem pede memória na abertura).
+- **Arquivos:** `src/components/mapaGeometria.ts` (`areaNaEsfera`, `semCorte`, `meioDaArea`), `GeoMap.tsx`, `semCorte.test.ts`, `ferramentas/lixo.mjs`, docs.
+- **Verificação:** todas as etapas do `npm run check`; o teste compara a área de cada parte com a do D3. Contra a 446: 170 nomes revelados nos mesmos lugares (mundo, Rússia e Indonésia) e mesmas respostas em 6 mapas; no mundo, só o vermelho do erro ainda aceso na foto mudou. Não testado num celular de verdade.
+- **Commit:** "Quase metade do lixo na abertura dos mapas".

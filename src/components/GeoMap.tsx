@@ -5,7 +5,7 @@ import { zoom, zoomIdentity, zoomTransform, type ZoomBehavior } from 'd3-zoom'
 import type { Item } from '../data/geo'
 import { comForma } from '../data/emTexto'
 import { LOCALE_NUMEROS, TEXTOS } from '../textos'
-import { SEM_DESENHO, semCorte, ajustarVolta, alcanceLateral, alvoPerto, alvosSob, ALTURA, caixaDaParte, caixaEmGraus, caberNaFaixa, centroDe, cobrirPolos, faixaDaRegiao, FOLGA_DO_PAIS, prenderNoQuiz, prenderNosPolos, enquadrarMapa, contornoDe, meioDaArea, fazFronteira, FIPS_HAVAI, ilhasMinusculas, LARGURA, larguraDoQuiz, MARGEM, MARGEM_CONTINENTE, meioDoQuiz, subirDosBotoes, LUPA_MAXIMA, maiorParte, partePrincipal, medidasAdiantadas, poligonos, TAMANHO_AMPLIADO, TAMANHO_PEQUENO, unirCaixas, type Caixa, quemFoiTocado, vizinhaColada } from './mapaGeometria'
+import { SEM_DESENHO, ajustarVolta, alcanceLateral, alvoPerto, alvosSob, ALTURA, caixaDaParte, caixaEmGraus, caberNaFaixa, centroDe, cobrirPolos, faixaDaRegiao, FOLGA_DO_PAIS, prenderNoQuiz, prenderNosPolos, enquadrarMapa, contornoDe, meioDaArea, fazFronteira, FIPS_HAVAI, ilhasMinusculas, LARGURA, larguraDoQuiz, MARGEM, MARGEM_CONTINENTE, meioDoQuiz, subirDosBotoes, LUPA_MAXIMA, maiorParte, partePrincipal, medidasAdiantadas, poligonos, TAMANHO_AMPLIADO, TAMANHO_PEQUENO, unirCaixas, type Caixa, quemFoiTocado, vizinhaColada } from './mapaGeometria'
 import { fundoLeve, geometriasLeves } from './mapaLeve'
 import { carregarFonte, gerarRelevo, type Relevo } from './relevo'
 import { areaLivre, arrumarRotulos, copiaMaisPerto, pontosSob, quantoAndar, quantoCaber } from './rotulos'
@@ -507,12 +507,12 @@ const travarVertical = useRef(false)
       let lugar = prontos.get(f)
       if (!lugar) {
         const caminhoDe = desenho(f.id)
-        const medir = (g: Item['geometry']) => semCorte(caminhoDe, g, () => caminhoDe.bounds(g)) as Caixa
-        const maior = maiorParte(f).geometry
-        const principal = partePrincipal(f).geometry
-        const [x, y] = semCorte(caminhoDe, maior, () => caminhoDe.centroid(maior))
+        const medir = (g: Item) => unirCaixas(poligonos(g).map((c) => caixaDaParte(caminhoDe, c)))
+        const maior = maiorParte(f)
+        const principal = partePrincipal(f)
+        const [x, y] = meioDaArea(caminhoDe, maior.geometry)
         const parte = medir(maior)
-        prontos.set(f, (lugar = { x, y, parte, caixa: principal === maior || principal.type === 'Polygon' ? parte : medir(principal) }))
+        prontos.set(f, (lugar = { x, y, parte, caixa: principal.geometry.type === 'Polygon' ? parte : medir(principal) }))
       }
       return lugar
     }
