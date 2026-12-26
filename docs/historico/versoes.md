@@ -180,3 +180,4 @@ Tiradas dos títulos dos commits (`git log`). Uma linha por versão; o detalhe e
 | 0.113.0 | 2026-12-25 | `66bb3dd` | Versão 0.113.0: mapa de cantos retos, fronteiras iguais e relevo em tudo (APK e exe; falta o site) |
 | 0.114.0 | 2026-12-26 | `4883d8c` | Versão 0.114.0: Rússia sem travar ao aproximar e costas de verdade em volta de 88 países (APK e exe; falta o site) |
 | 0.115.0 | 2026-12-26 | `8425634` | Versão 0.115.0: nove países com ilhas distantes abrem maiores e mapas e menus sem paradas ao abrir (APK e exe; falta o site) |
+| 0.116.0 | 2026-12-26 | `5204020` | Versão 0.116.0: linhas iguais, ilhas visíveis e costa fiel em volta de 179 países (APK e exe; falta o site) |
