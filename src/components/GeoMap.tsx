@@ -2,7 +2,7 @@ import { memo, useCallback, useEffect, useId, useMemo, useRef, useState, type Ke
 import { geoDistance, geoPath } from 'd3-geo'
 import { pointer, select } from 'd3-selection'
 import { zoom, zoomIdentity, zoomTransform, type ZoomBehavior } from 'd3-zoom'
-import type { Item } from '../data/geo'
+import { comForma, type Item } from '../data/geo'
 import { LOCALE_NUMEROS, TEXTOS } from '../textos'
 import { SEM_DESENHO, semCorte, ajustarVolta, alcanceLateral, alvoPerto, alvosSob, ALTURA, caixaDaParte, caixaEmGraus, caberNaFaixa, centroDe, cobrirPolos, faixaDaRegiao, FOLGA_DO_PAIS, prenderNoQuiz, prenderNosPolos, enquadrarMapa, contornoDe, meioDaArea, fazFronteira, FIPS_HAVAI, ilhasMinusculas, LARGURA, larguraDoQuiz, MARGEM, MARGEM_CONTINENTE, meioDoQuiz, subirDosBotoes, LUPA_MAXIMA, maiorParte, partePrincipal, medidasAdiantadas, poligonos, TAMANHO_AMPLIADO, TAMANHO_PEQUENO, unirCaixas, type Caixa, quemFoiTocado, vizinhaColada } from './mapaGeometria'
 import { fundoLeve, geometriasLeves } from './mapaLeve'
@@ -408,7 +408,7 @@ function GeoMapBase({ features: itens, enquadramento, centro, faixaLat, pontos =
   useEffect(() => {
     if (!mostrarRios) return
     let vivo = true
-    import('../data/rios.json').then((m) => vivo && setRiosDados(m.default as unknown as Item[]))
+    import('../data/rios.json').then((m) => vivo && setRiosDados(comForma(m.default as unknown as Item[])))
     return () => {
       vivo = false
     }
@@ -1071,7 +1071,8 @@ const travarVertical = useRef(false)
         if (relevoRef.current) await gl.porRelevo(relevoRef.current, amostra('relevo')).catch(() => {})
         if (!montado) return
         glRef.current = gl
-        porId = new Map([...svg.querySelectorAll<SVGElement>('path.regiao[data-id]')].map((el) => [el.dataset.id!, el]))
+        // Só da cópia que fica: as outras saem no celular, e um elemento fora da página não tem cor (os países sumiam).
+        porId = new Map([...copiasRef.current[periodo > 0 ? COPIAS.indexOf(0) : 0]!.querySelectorAll<SVGElement>('path.regiao[data-id]')].map((el) => [el.dataset.id!, el]))
         pintar()
         redesenharGl.current()
         setComGl(true)

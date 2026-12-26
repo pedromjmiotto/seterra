@@ -50,9 +50,26 @@
   - No celular, as formas invisíveis do mapa somem enquanto o dedo mexe e voltam meio segundo depois, para o leitor de tela e o teclado. Elas custavam até 10 ms por quadro no mundo. É a saída que faltou na 442.
   - Sem mouse e com a placa de vídeo, fica só uma das quatro cópias do mundo: 792 formas viram 198. O toque usa a malha, que tem todas as cópias.
   - Nos mapas dentro de uma página (OPEP, estudo), o primeiro movimento trocava a regra de toque e refazia o estilo de 305 formas. Agora espera o dedo sair.
-- **Medição (8x mais lento):** organizar as camadas no mundo, em 8 gestos, 548 → 55 ms no total, e o maior 10 → 2 ms. Quadros mostrados no mundo: cerca de 540 → 631 a 637. Perdidos: OPEP 2 → 0; mundo 0, 1 e 1, só pela limpeza de memória (68 a 135 ms, uma vez).
+- **Medição (8x mais lento):** organizar as camadas no mundo, em 8 gestos, 548 → 55 ms no total, e o maior 10 → 2 ms. Quadros mostrados no mundo: 540 e 624 antes, 631 a 637 depois (o antes variou muito; o ganho certo é o das camadas). Perdidos: OPEP 2 → 0; mundo 0, 1 e 1, só pela limpeza de memória (68 a 135 ms, uma vez).
 - **Sem mudança:** abrir o mundo (maior quadro de 60 a 96 ms, 4x mais lento, antes e depois).
 - **Deixado como está:** a pinça na figura parada das perguntas amplia a página inteira. É a ampliação do navegador, útil para quem enxerga pouco.
 - **Arquivos:** `src/components/GeoMap.tsx`, docs.
 - **Verificação:** todas as etapas do `npm run check`; mesmas respostas da 443 no mundo, na Oceania, na Europa e na Alemanha com zoom; 125 nomes revelados iguais no mundo e no Caribe; rolagem da página no estudo conferida com e sem zoom. Não testado num celular de verdade, nem com leitor de tela ligado.
+- **Defeito criado aqui e corrigido na 445:** no celular, os países do quiz sumiam do mapa do mundo e dos continentes. As medidas de quadros do mundo desta rodada foram feitas com o mapa assim; valem as da 445.
 - **Commit:** "Mundo leve a cada quadro".
+
+### Rodada 445 — Países de volta ao mapa e metade dos objetos na memória
+
+- **Defeito da 444 corrigido (nunca publicado):** no celular, os países do quiz não eram pintados no mundo e nos continentes, desde a abertura. A placa lia a cor da última cópia do mundo, uma das três que a 444 tirou. Passou porque a comparação só olhava as respostas; agora `iguais.mjs` compara também as cores da foto.
+- **O que mais mudou:** nada na tela. O jogo guarda bem menos coisa, e a limpeza de memória do navegador, que é a última causa de quadro perdido, tem menos a percorrer.
+  - Os dados vão para o app como texto, e não como código (`json` no `vite.config.ts`): em código, o navegador guardava uma segunda cópia deles.
+  - Rios, lagos, ilhas e relevo do "Mais quizzes" só viram objeto quando um quiz usa (`formasEmTexto` e `comForma`).
+  - O contorno dos países e o do mini-mapa nascem num texto só. Somados pedaço a pedaço, ficavam em centenas de milhares de partes.
+  - Os pontos de fronteira ficam numa lista de números, e não um objeto por ponto.
+- **Medição (capitais do Brasil, vindo do Modo treino):** 2,71 → 1,33 milhão de objetos na memória.
+- **Quadros (8x mais lento, uma medida de cada):** limpeza nas capitais do Brasil 148 → 76 ms (numa medida anterior da 444, 167). América do Norte sem quadro perdido nas duas; Indonésia 3 → 0; capitais do Brasil 2 e 2; mundo, já com os países pintados e contra a 443: 1 e 2 → 0 e 0, e 553 e 561 → 640 e 638 quadros mostrados; Ásia 0 → 2 (duas limpezas de 65 ms). A limpeza cai em momento diferente a cada vez: o número de quadros perdidos varia sozinho, o de objetos não.
+- **Custo:** o arquivo principal cresceu 4% (2,60 → 2,71 MB) e o "Mais quizzes" 2%, antes de comprimir. Abrir o mundo igual (cerca de 60 a 70 ms o maior quadro, 4x mais lento); abrir "Lagos" de cerca de 50 para 60 ms.
+- **Descoberto:** `charCodeAt(0)` não junta os pedaços de um texto no navegador atual; `join` junta.
+- **Arquivos:** `vite.config.ts`, `src/data/geo.ts`, `src/data/comForma.test.ts`, `src/components/mapaGeometria.ts`, `src/components/MiniMapa.tsx`, `src/components/GeoMap.tsx`, `src/extras/Extras.tsx`, docs.
+- **Verificação:** todas as etapas do `npm run check`; texto e desenho iguais aos da 444 em 4 perguntas de cada um de 11 quizzes de lugares (o das ilhas gregas não foi aberto pelo robô); mesmas respostas no mundo, Europa, Alemanha, Portugal e Indonésia; fotos e cores iguais às da 443 no mundo, Ásia, Oceania e Europa, e também arrastando. Não testado num celular de verdade.
+- **Commit:** "Países de volta ao mapa e metade dos objetos na memória".

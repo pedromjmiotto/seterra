@@ -25,14 +25,28 @@ const estadosCompactos: Plugin = {
   },
 }
 
+// Formas dos rios, lagos e ilhas como texto: cada uma só vira objeto quando é usada (comForma).
+const formasEmTexto: Plugin = {
+  name: 'seterra-formas-em-texto',
+  apply: 'build',
+  enforce: 'pre',
+  transform(codigo, id) {
+    if (!/src[\\/]data[\\/](rios|fisica|lugares|ilhasCaribe|ilhasGregas|ilhasPacifico)\.json$/.test(id)) return
+    return { code: JSON.stringify(JSON.parse(codigo), (k, v) => (k === 'geometry' ? JSON.stringify(v) : v)), map: null }
+  },
+}
+
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
   const electron = mode === 'electron'
   return {
     base: './',
+    // Dados como texto, e não como código: em código, o navegador guardava cada mapa duas vezes (quase 1 milhão de objetos a mais).
+    json: { stringify: true, namedExports: false },
     plugins: [
       react(),
       estadosCompactos,
+      formasEmTexto,
       // PWA instalável e offline: tudo do build (dados, bandeiras, telas) fica no cache do navegador.
       electron
         ? scriptClassico

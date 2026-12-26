@@ -11,6 +11,7 @@ Meça antes e depois, com o processador 6 vezes mais lento. O computador esconde
 - **Formas invisíveis numa camada que se move custam até 10 ms por quadro (rodada 444):** sem mouse, somem com `display: none` durante o gesto e voltam em `acertarFormas`. `visibility` não serve: refaz o estilo de cada uma no primeiro quadro.
 - **`touch-action` do mapa só muda com o dedo fora da tela (rodada 444):** trocar refaz o estilo de todas as formas.
 - **Quadro perdido com o mapa parado não conta (rodada 443):** no limite do zoom nada muda, e o navegador pula o quadro.
+- **Conte objetos, não só MB (rodada 445):** a limpeza percorre objeto por objeto. Dado grande vai em texto (`JSON.parse`), forma só vira objeto quando usada (`comForma`), texto longo se monta com lista e `join`, e muitos números vão num `Float64Array`.
 - **Memória fixa também trava (rodada 443):** quanto mais o jogo guarda, mais longa é a limpeza. O "Mais quizzes" só vem no Modo treino ou na Busca; da fonte de países, só `paisesFonte.json`.
 - **`d` das regiões é calculado só quando lido:** espalhar (`{...r}`) ou filtrar por ele calcula todos os contornos detalhados de uma vez.
 - **Preparar nas folgas:** `adiantarMapa` calcula o mapa enquanto a pessoa escolhe o modo.

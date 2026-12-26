@@ -127,6 +127,24 @@ async function aplicarPontoDeVista(porId: Map<string, Item>) {
   }
 }
 
+// No app, a forma de rios, lagos e ilhas chega em texto (vite.config.ts) e só vira objeto quando alguém usa: eram meio milhão de objetos parados.
+export function comForma<T extends { geometry: unknown }>(lista: T[]): T[] {
+  for (const x of lista) {
+    const texto = x.geometry
+    if (typeof texto !== 'string') continue
+    Object.defineProperty(x, 'geometry', {
+      configurable: true,
+      enumerable: true,
+      get() {
+        const value = JSON.parse(texto)
+        Object.defineProperty(x, 'geometry', { value })
+        return value
+      },
+    })
+  }
+  return lista
+}
+
 // vista: fora de 'controle' (quem controla, o padrão do world-atlas), Saara Ocidental inteiro e Crimeia na Ucrânia.
 // Pelos arquivos do Natural Earth, Brasil, Espanha e EUA desenham igual, então 'idioma' coincide com 'onu'.
 export async function carregarPaises(idioma: Idioma, vista: 'onu' | 'controle' | 'idioma' = 'onu'): Promise<Item[]> {

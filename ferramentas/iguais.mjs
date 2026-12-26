@@ -26,6 +26,8 @@ for (const [nome, cam, mais = 0] of JSON.parse(process.argv[2])) try {
   await z(700)
   console.log(nome, await ev(`return [...new Set([...document.querySelectorAll('.regiao[data-id]')].map(e=>e.dataset.id+' '+(e.getAttribute('class').match(/estado-(?!neutro)\\S+/)?.[0]??'')).filter(t=>t.includes('estado')))].sort().join(', ')+' | '+(document.querySelector('.clicar-alvo')?.textContent??'')`))
   const f = await c('Page.captureScreenshot', { format: 'png' })
+  // As cores que mais aparecem na foto: a resposta pode estar certa com o mapa sem pintar (rodada 444).
+  console.log('  cores', await ev(`const i=new Image();i.src='data:image/png;base64,${(f.result ?? f).data}';await i.decode();const k=document.createElement('canvas');k.width=i.width;k.height=i.height;const x=k.getContext('2d');x.drawImage(i,0,0);const p=x.getImageData(0,0,k.width,k.height).data,n={};for(let a=0;a<p.length;a+=4){const q=[p[a],p[a+1],p[a+2]].map(v=>v>>4).join('.');n[q]=(n[q]??0)+4/p.length}return Object.entries(n).filter(e=>e[1]>.01).sort((a,b)=>b[1]-a[1]).map(([q,v])=>q+' '+Math.round(v*100)+'%').join(', ')`))
   writeFileSync(`capturas/robo/${process.env.PRE ?? ''}${nome}.png`, Buffer.from((f.result ?? f).data, 'base64'))
 } catch (e) { console.log(nome, String(e).slice(0, 150)) }
 await fim()

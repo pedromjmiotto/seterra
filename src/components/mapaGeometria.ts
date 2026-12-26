@@ -189,21 +189,22 @@ export function comPassosCurtos(poligono: Position[][]): Position[][] {
 // O mesmo texto que o D3 daria (três casas; o ponto que fecha o anel vira Z).
 const milesimo = (n: number) => Math.round(n * 1e3) / 1e3
 export function contornoDe(caminho: GeoPath, g: Item['geometry']): string | null {
-  let d = ''
+  // Somando texto a texto, cada contorno ficava na memória em milhares de pedaços; o join faz um só.
+  const d: string[] = []
   for (const poligono of poligonos({ geometry: g }).map(comPassosCurtos)) {
     const aneis = projetarDireto(caminho, poligono)
     if (!aneis) {
       // Só este pedaço vai pelo D3: um trecho longo levava junto todas as ilhas do país.
       const parte = { type: 'Polygon' as const, coordinates: poligono }
-      d += semCorte(caminho, parte, () => caminho(parte)) ?? ''
+      d.push(semCorte(caminho, parte, () => caminho(parte)) ?? '')
       continue
     }
     for (const xy of aneis) {
-      for (let i = 0; i < xy.length - 2; i += 2) d += `${i ? 'L' : 'M'}${milesimo(xy[i])},${milesimo(xy[i + 1])}`
-      d += 'Z'
+      for (let i = 0; i < xy.length - 2; i += 2) d.push(`${i ? 'L' : 'M'}${milesimo(xy[i])},${milesimo(xy[i + 1])}`)
+      d.push('Z')
     }
   }
-  return d || null
+  return d.join('') || null
 }
 
 // Centro da área no desenho, como o do D3.
@@ -656,16 +657,25 @@ export const LUPA_MAXIMA = 14
 export const TAMANHO_ILHOTA = 8
 // Países que se encostam têm pontos iguais na fronteira (a fonte guarda a linha uma vez só).
 // Cada ponto vira um número (grade de 0,00001 grau, 1 metro), guardado por país: comparar textos pesava na abertura do mundo.
-const PONTOS = new WeakMap<object, Set<number>>()
+// Em ordem e numa lista de números só: num Set, cada ponto era um objeto na memória.
+const PONTOS = new WeakMap<object, Float64Array>()
 const numeroDo = ([lon, lat]: Position) => Math.round((lon + 180) * 1e5) * 2e7 + Math.round((lat + 90) * 1e5)
-function pontosDe(a: Item): Set<number> {
+function pontosDe(a: Item): Float64Array {
   let pontos = PONTOS.get(a.geometry)
   if (!pontos) {
-    pontos = new Set()
-    for (const p of poligonos(a)) for (const anel of p) for (const x of anel) pontos.add(numeroDo(x))
+    pontos = Float64Array.from(poligonos(a).flat(2), numeroDo).sort()
     PONTOS.set(a.geometry, pontos)
   }
   return pontos
+}
+function contem(pontos: Float64Array, n: number): boolean {
+  let [a, b] = [0, pontos.length]
+  while (a < b) {
+    const m = (a + b) >> 1
+    if (pontos[m] < n) a = m + 1
+    else b = m
+  }
+  return pontos[a] === n
 }
 
 // De longe, o traço da borda já tapa o vão: a fita some do contorno leve, porque pesava ao afastar a Rússia.
@@ -676,7 +686,7 @@ export const SEM_DESENHO: Item['geometry'] = { type: 'GeometryCollection', geome
 export function fitaDaFronteira(donos: Item[], vizinhos: Item[], largura: number): Item[] {
   const trechos: Position[][][] = []
   for (const dono of donos) for (const anel of poligonos(dono).flat()) {
-    const comum = anel.map((p) => { const n = numeroDo(p); return vizinhos.some((v) => v !== dono && pontosDe(v).has(n)) })
+    const comum = anel.map((p) => { const n = numeroDo(p); return vizinhos.some((v) => v !== dono && contem(pontosDe(v), n)) })
     for (let i = 0; i < anel.length; i++) {
       if (!comum[i]) continue
       const inicio = i
@@ -708,7 +718,7 @@ export function fitaDaFronteira(donos: Item[], vizinhos: Item[], largura: number
 
 export function fazFronteira(a: Item, b: Item): boolean {
   const pontos = pontosDe(a)
-  return poligonos(b).some((p) => p.some((anel) => anel.some((x) => pontos.has(numeroDo(x)))))
+  return poligonos(b).some((p) => p.some((anel) => anel.some((x) => contem(pontos, numeroDo(x)))))
 }
 
 // País de ilhas minúsculas (Kiribati, Maldivas): a ilha típica não chega a TAMANHO_ILHOTA e a maior passa pouco disso. Ganha traço grosso, senão some no mar.

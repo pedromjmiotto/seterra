@@ -9,15 +9,17 @@ const caminho = geoPath(geoNaturalEarth1().fitSize([120, 62], { type: 'Sphere' }
 // O mundo é o mesmo em todo quiz e levava um terço do tempo de abrir cada um. Agora sai em fatias curtas, depois que o quiz já está na tela, e fica guardado.
 const TERRA = new WeakMap<Item[], string>()
 export function desenharTerra(paises: Item[], pronto: (d: string) => void) {
-  let d = ''
+  // O join junta tudo num texto só; somando, eram 280 mil pedaços na memória.
+  const partes: string[] = []
   let i = 0
   const fatia = () => {
     const fim = performance.now() + 8
     while (i < paises.length && performance.now() < fim) {
       const f = paises[i++]
-      d += caminho(f.leve ?? f) ?? ''
+      partes.push(caminho(f.leve ?? f) ?? '')
     }
     if (i < paises.length) return void setTimeout(fatia)
+    const d = partes.join('')
     TERRA.set(paises, d)
     pronto(d)
   }

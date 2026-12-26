@@ -39,7 +39,7 @@ import NOMES_MOEDAS from '../data/nomesMoedas.json'
 import NOMES_PICOS from '../data/nomesPicos.json'
 import MEMORIA from '../data/lote3Memoria.json'
 import PAISES_FONTE from '../data/paisesFonte.json'
-import type { Item } from '../data/geo'
+import { comForma, type Item } from '../data/geo'
 import { nomeDoPais } from '../data/nomesPaises'
 import { nomeRegiao } from '../data/nomesRegioes'
 import { BANDEIRAS, PAISES, type Pais } from '../data/paises'
@@ -181,6 +181,7 @@ function caixasCruzam([a0, a1]: [[number, number], [number, number]], [b0, b1]: 
 
 // Lugares com forma no mapa: rios e relevo do projeto, e lagos, ilhas etc. do Natural Earth.
 const LUGARES = { rios: comNomes(RIOS), montanhas: FISICA.montanhas, desertos: FISICA.desertos, mares: FISICA.mares, ...LUGARES_NE, ilhasCaribe: ILHAS_CARIBE, ilhasPacifico: ILHAS_PACIFICO, ilhasGregas: ILHAS_GREGAS } as unknown as Record<string, { id: string; pt: string; en: string; es: string; raro?: true; geometry: Item['geometry'] }[]>
+for (const lista of Object.values(LUGARES)) comForma(lista)
 
 // Jerusalém é disputada: um lugar de um dos dois nunca traz o outro como opção errada.
 const JERUSALEM = ['IL', 'PS']
@@ -523,10 +524,11 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>, so?: string
 }
 
 // Os contornos dos países cobrem os lagos: sem isto, os Grandes Lagos em volta do Erie apareciam como terra.
-const LAGOS = LUGARES_NE.lagos.map((x) => ({ type: 'Feature', id: x.id, properties: { name: '' }, geometry: x.geometry }) as Item)
+const semNome = (x: { id: string; geometry: Item['geometry'] }): Item => ({ type: 'Feature', id: x.id, properties: { name: '' }, get geometry() { return x.geometry } })
+const LAGOS = LUGARES.lagos.map(semNome)
 
 // Porto Rico, Guadalupe e Guam são territórios e não vêm no mapa de países: as vizinhas de uma ilha sumiam do fundo.
-const ILHAS = [...ILHAS_CARIBE, ...ILHAS_PACIFICO].map((x) => ({ type: 'Feature', id: x.id, properties: { name: '' }, geometry: x.geometry }) as unknown as Item)
+const ILHAS = [...LUGARES.ilhasCaribe, ...LUGARES.ilhasPacifico].map(semNome)
 
 // Altura de um lago em graus: no mapa muito aberto, um de 2 graus tem uns 5 pixels.
 const altura = (x: Item) => caixaEmGraus(x)[1][1] - caixaEmGraus(x)[0][1]
