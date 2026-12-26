@@ -1,3 +1,4 @@
+import { IconeInicio } from './IconesInicio'
 import { memo, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type ComponentProps, type ReactNode } from 'react'
 import { geoDistance, geoPath } from 'd3-geo'
 import { pointer, select } from 'd3-selection'
@@ -1603,7 +1604,7 @@ const travarVertical = useRef(false)
       <div className="geomap-zoom">
         <button type="button" aria-label={TEXTOS.aproximar} onClick={() => aproximar(1.6)}>+</button>
         <button type="button" aria-label={TEXTOS.afastar} onClick={() => aproximar(1 / 1.6)}>−</button>
-        <button type="button" aria-label={TEXTOS.resetarZoom} onClick={() => aproximar()}>⟲</button>
+        <button type="button" aria-label={TEXTOS.resetarZoom} onClick={() => aproximar()}><IconeInicio nome="recentrar" /></button>
       </div>
     </div>
   )

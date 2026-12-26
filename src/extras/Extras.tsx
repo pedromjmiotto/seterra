@@ -824,7 +824,7 @@ function Escolhas({ tipo, formas, so }: { tipo: TipoEscolha; formas: Map<string,
             if (id === p.certo) setAcertos(acertos + 1)
             else setErros([...erros, p])
           }}>
-            {escolhido !== null && id === p.certo ? '✓ ' : escolhido === id ? '✗ ' : ''}
+            {escolhido !== null && id === p.certo ? '✓ ' : escolhido === id ? '× ' : ''}
             {rotulo}
           </button>
         ))}
@@ -1025,7 +1025,7 @@ function Membros({ tipo, titulo, certos, formas }: { tipo: Tipo; titulo: string;
       </div>
       <h2>{acabou ? TEXTOS.fimDeJogo : titulo}</h2>
       {/* Vazia, a linha guarda o lugar: sem isso, a primeira resposta empurrava o mapa e o toque seguinte errava. */}
-      <p className={`perg-msg ${acertou ? 'certo' : 'errado'}`} role="status">{ultimo ? `${acertou ? '✓' : '✗'} ${nome(ultimo)}` : '\u00a0'}</p>
+      <p className={`perg-msg ${acertou ? 'certo' : 'errado'}`} role="status">{ultimo ? `${acertou ? '✓' : '×'} ${nome(ultimo)}` : '\u00a0'}</p>
       {acabou && (
         <>
           <Reacao parte={achados.length / tentativas} />

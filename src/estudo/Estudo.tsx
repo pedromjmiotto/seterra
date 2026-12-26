@@ -246,7 +246,7 @@ function Ficha({ pais, item, onFechar }: { pais: Pais; item: ItemEstudo; onFecha
     <div className="ficha-fundo" onClick={onFechar} role="presentation">
       <div className="ficha-caixa" role="dialog" aria-modal="true" aria-label={nomeDoPais(pais.alpha2, pais.nome)} onClick={(ev) => ev.stopPropagation()}>
         <button type="button" ref={focarEVoltar} className="ficha-fechar" onClick={onFechar} aria-label={TEXTOS.voltar}>
-          ✕
+          ×
         </button>
         <button type="button" className="ficha-bandeira" onClick={() => setAmpliada(!ampliada)} aria-pressed={ampliada} aria-label={nomeDoPais(pais.alpha2, pais.nome)}>
           <img className={ampliada ? 'ampliada' : ''} src={BANDEIRAS[pais.alpha2]} alt="" />
@@ -437,7 +437,7 @@ function RevisaoCidades({ ids: vencidas, onFim }: { ids: string[]; onFim: () => 
       {!acabou && mensagem && <p className="perg-msg" role="alert">{mensagem}</p>}
       {acabou && (
         <>
-          <p className={`perg-msg ${concluido(e) ? 'certo' : 'errado'}`}>{concluido(e) ? `✓ ${errou ? TEXTOS.certoSemPonto : TEXTOS.certo}` : `✗ ${TEXTOS.errado} ${TEXTOS.resposta(resposta)}`}</p>
+          <p className={`perg-msg ${concluido(e) ? 'certo' : 'errado'}`}>{concluido(e) ? `✓ ${errou ? TEXTOS.certoSemPonto : TEXTOS.certo}` : `× ${TEXTOS.errado} ${TEXTOS.resposta(resposta)}`}</p>
           <button ref={focar} type="button" className="botao-principal proxima" onClick={proxima}>
             {TEXTOS.proxima}
           </button>

@@ -1,3 +1,4 @@
+import { IconeInicio } from './IconesInicio'
 import DISPUTAS from '../data/disputas.json'
 import { IDIOMA } from '../textos'
 
@@ -27,7 +28,7 @@ export function DisputaNoMapa({ alpha2, nome }: { alpha2: string; nome: string }
   if (disputas.length === 0) return null
   return (
     <details className="disputa-mapa">
-      <summary>ℹ {nome}: {disputas.map((d) => campoDisputa(d, 'nome')).join(', ')}</summary>
+      <summary><IconeInicio nome="aviso" /> {nome}: {disputas.map((d) => campoDisputa(d, 'nome')).join(', ')}</summary>
       <NotasDisputa paises={[alpha2]} />
     </details>
   )

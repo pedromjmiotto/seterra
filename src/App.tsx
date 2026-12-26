@@ -371,7 +371,7 @@ function Jogo() {
       className={motivo ? (avisos.piscando === rotulo ? 'bloqueado piscar' : 'bloqueado') : classe}
       onClick={motivo ? (aoBloquear ?? (() => avisos.tocar(rotulo, motivo))) : aoClicar}
     >
-      {motivo && '🔒 '}
+      {motivo && <><IconeInicio nome="cadeado" /> </>}
       {icone && <span className="icone-tile" aria-hidden="true">{icone}</span>}
       {descricao ? <span className="botao-texto"><b>{rotulo}</b><small>{descricao}</small></span> : rotulo}
       {marca}
@@ -639,7 +639,7 @@ function Jogo() {
               const ativo = m === (config.modoComplexo ? modoMapas : 'paises')
               return (
                 <button key={m} type="button" aria-pressed={ativo} className={ativo ? 'ativo' : bloqueado ? (avisos.piscando === m ? 'bloqueado piscar' : 'bloqueado') : ''} onClick={() => (bloqueado ? pedirComplexo(m, () => setModoMapas(m)) : setModoMapas(m))}>
-                  {bloqueado && '🔒 '}
+                  {bloqueado && <><IconeInicio nome="cadeado" /> </>}
                   {m === 'paises' ? TEXTOS.modoPaises : m === 'estados' ? TEXTOS.modoEstados : TEXTOS.modoDominio}
                 </button>
               )

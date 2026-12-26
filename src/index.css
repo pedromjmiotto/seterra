@@ -1194,6 +1194,16 @@ button {
   display: block;
 }
 
+/* No meio de um texto (cadeado, aviso): do tamanho da letra. */
+.bloqueado > .icone-inicio,
+summary > .icone-inicio {
+  display: inline-block;
+  flex: none;
+  width: 1.1em;
+  height: 1.1em;
+  vertical-align: -0.15em;
+}
+
 /* "Próxima" é o único passo depois de responder: verde e na largura toda, fácil de acertar com o polegar. */
 .botao-principal.proxima {
   width: 100%;

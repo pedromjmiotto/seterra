@@ -56,3 +56,6 @@ Meça antes e depois, com o processador 6 vezes mais lento. O computador esconde
 - **Países com ilhas em quadros (rodada 515):** `enquadrarComQuadros` faz a conta do `fitExtent` com as medidas das folgas, e os vizinhos cortados pela borda também são medidos nelas.
 - **Estados Unidos e ilhas em quadro (rodada 516):** `medidorDosEua` mede cada parte uma vez, nas folgas; a caixa das ilhas em quadro fica guardada.
 - **Ainda lento:** a primeira abertura depois de ligar o navegador (até 91 ms).
+
+- **Símbolo fora da fonte do jogo para a tela (rodada 517):** o "⟲" do mapa custava uns 20 ms na primeira abertura, porque o navegador procurava outra fonte no aparelho. Símbolo novo: use um desenho de `IconesInicio.tsx`. Ainda há um: 🔑, em Códigos.
+- **Testado e sem ganho (rodada 517):** desenhar 300 formas escondidas antes, para aquecer o navegador (cerca de 10%).

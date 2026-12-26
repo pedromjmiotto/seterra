@@ -73,7 +73,7 @@ function PerguntaEscolha({ p, forma, onResposta, onProxima }: { p: Pergunta & { 
               onResposta(o.alpha2 === certo)
             }}>
               {p.tipo === 'pais-bandeira' && <img className="perg-bandeira-opcao" src={BANDEIRAS[o.alpha2]} alt={respondeu ? '' : TEXTOS.bandeiraDe} />}
-              {classe === 'certa' ? '✓ ' : classe === 'errada' ? '✗ ' : ''}
+              {classe === 'certa' ? '✓ ' : classe === 'errada' ? '× ' : ''}
               {/* Depois da resposta, cada bandeira ganha o nome: quem errou vê de quem era a que escolheu. */}
               {p.tipo === 'pais-bandeira' ? respondeu && nomeP(o) : p.tipo === 'pais-capital' ? nomesCapitais(o).join(', ') : nomeP(o)}
             </button>
@@ -82,7 +82,7 @@ function PerguntaEscolha({ p, forma, onResposta, onProxima }: { p: Pergunta & { 
       </div>
       {respondeu && (
         <>
-          <p className={`perg-msg ${escolhido === certo ? 'certo' : 'errado'}`}>{escolhido === certo ? `✓ ${TEXTOS.certo}` : `✗ ${TEXTOS.errado} ${p.tipo === 'pais-bandeira' ? '' : TEXTOS.resposta(p.tipo === 'pais-capital' ? nomesCapitais(p.alvo).join(', ') : nomeP(p.alvo))}`}</p>
+          <p className={`perg-msg ${escolhido === certo ? 'certo' : 'errado'}`}>{escolhido === certo ? `✓ ${TEXTOS.certo}` : `× ${TEXTOS.errado} ${p.tipo === 'pais-bandeira' ? '' : TEXTOS.resposta(p.tipo === 'pais-capital' ? nomesCapitais(p.alvo).join(', ') : nomeP(p.alvo))}`}</p>
           <button ref={focar} type="button" className="botao-principal proxima" onClick={onProxima}>
             {TEXTOS.proxima}
           </button>
@@ -140,7 +140,7 @@ function PerguntaDigitar({ p, forma, onResposta, onProxima }: { p: Pergunta; for
       {!acabou && mensagem && <p className="perg-msg" role="alert">{mensagem}</p>}
       {acabou && (
         <>
-          <p className={`perg-msg ${concluido(estado) ? 'certo' : 'errado'}`}>{concluido(estado) ? `✓ ${errou ? TEXTOS.certoSemPonto : TEXTOS.certo}${bandeira?.igual ? ` ${TEXTOS.resposta(resposta)}` : ''}` : `✗ ${TEXTOS.errado} ${TEXTOS.resposta(resposta)}`}</p>
+          <p className={`perg-msg ${concluido(estado) ? 'certo' : 'errado'}`}>{concluido(estado) ? `✓ ${errou ? TEXTOS.certoSemPonto : TEXTOS.certo}${bandeira?.igual ? ` ${TEXTOS.resposta(resposta)}` : ''}` : `× ${TEXTOS.errado} ${TEXTOS.resposta(resposta)}`}</p>
           <button ref={focar} type="button" className="botao-principal proxima" onClick={onProxima}>
             {TEXTOS.proxima}
           </button>

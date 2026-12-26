@@ -176,3 +176,16 @@ Pedido do usuário em 2026-12-26.
 - **Arquivos:** `src/components/{mapaGeometria.ts,GeoMap.tsx}`, docs.
 - **Verificação:** todas as etapas do `npm run check`; o desenho de nove mapas é o mesmo de antes; fotos em 360 px. Não medido: acertar no Mundo inteiro (o robô passou do tempo) e num celular de verdade.
 - **Commit:** "Estados Unidos e Noruega abrem mais leves".
+
+### Rodada 517 — A primeira abertura do mapa para menos
+
+- **O que mudou:** o botão de recentrar o mapa, os cadeados e o aviso de fronteira em disputa agora são desenhos do jogo, iguais em todo aparelho. O "✗" do erro e o "✕" de fechar viraram "×", que a fonte do jogo tem.
+- **Medido** (celular 4 vezes mais lento, navegador recém-ligado a cada vez, três aberturas, pior quadro):
+  - Mundo inteiro: 89 a 100 ms antes; 65 a 75 depois.
+  - Estados do Brasil: 78 a 88 antes; 49 a 59 depois.
+  - Estados do Canadá: 70 a 92 antes; 49 a 69 depois.
+- **Conferido e já liso:** jogar no modo realista (Mundo, Brasil e Rússia; quase sempre 18 a 20, com um 33 e um 41), digitar a resposta (17 a 20, com um 39) e as opções dos Ajustes (18 a 21; "Ponto de vista do mapa", 25 a 26).
+- **Modo realista ao abrir:** Brasil, Rússia, Suíça, Canadá, Estados Unidos e Mundo, 27 a 53 depois da primeira abertura, no nível do modo normal.
+- **Arquivos:** `src/components/{IconesInicio.tsx,GeoMap.tsx,GeoMap.css,NotasDisputa.tsx}`, `src/App.tsx`, `src/index.css`, `src/dominio/DominioAmerica.tsx`, `src/estudo/Estudo.tsx`, `src/extras/Extras.tsx`, `src/perguntas/Perguntas.tsx`, docs.
+- **Verificação:** todas as etapas do `npm run check`; fotos em 360 px no tema claro e no escuro. Não testado num celular de verdade.
+- **Commit:** "A primeira abertura do mapa para menos".

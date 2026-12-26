@@ -1,3 +1,4 @@
+import { IconeInicio } from '../components/IconesInicio'
 import { textoComCores } from '../daltonico'
 import { salvar } from '../game/salvar'
 import { geoCentroid } from 'd3-geo'
@@ -371,7 +372,7 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
           <AosPoucos>
           {ordenados.filter((a) => !soFalta || fracaoPais(a, soCidades) < 1).map((a) => (
             <button key={a} type="button" className={liberado(a) ? undefined : bloqueio.piscando === a ? 'bloqueado piscar' : 'bloqueado'} onClick={() => (liberado(a) ? abrir(a) : bloqueio.tocar(a, TEXTOS.bloqueadoPais(nomePais(a)), irQuizEstados(a)))}>
-              {!liberado(a) && '🔒 '}
+              {!liberado(a) && <><IconeInicio nome="cadeado" /> </>}
               <NomeBotao nome={nomePais(a)} />{soCidades ? <br /> : " "}
               {soCidades ? (
                 <small>{liberado(a) ? `${TEXTOS.cidadesRotulo} — ${porcento(fracaoCidades(a))}` : TEXTOS.liberaCom(faltamParaLiberar(progressoEstados(a), totalEstados(a)))}</small>
@@ -533,7 +534,7 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
               className={aberta(id) ? undefined : bloqueio.piscando === id ? 'bloqueado piscar' : 'bloqueado'}
               onClick={() => (aberta(id) ? setTela({ t: 'niveis', pais, id }) : bloqueio.tocar(id, `${TEXTOS.desbloqueioCidades(termo)} ${TEXTOS.faltamAcertos(faltamParaLiberar(progressoEstados(pais), doPais.length))}`, irQuizEstados(pais)))}
             >
-              {aberta(id) ? '' : '🔒 '}
+              {!aberta(id) && <><IconeInicio nome="cadeado" /> </>}
               <NomeBotao nome={nomeDe(id)} /> <small>{porcento(dominioEstado(id))}</small>
             </button>
           ))}

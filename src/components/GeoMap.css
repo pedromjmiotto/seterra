@@ -255,6 +255,12 @@ html[data-daltonico='sim'] :is(.estado-errado, .estado-revelado) {
   opacity: 0.85;
 }
 
+.geomap-zoom .icone-inicio {
+  width: 20px;
+  height: 20px;
+  margin: auto;
+}
+
 /* Quadro do Havaí: linha fina, mesma espessura em qualquer zoom. */
 .quadro {
   fill: var(--mar);
