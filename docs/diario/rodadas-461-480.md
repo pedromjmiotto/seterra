@@ -66,3 +66,11 @@
 - **Arquivos:** `src/components/mapaGeometria.ts`, `MiniMapa.tsx`, testes, docs.
 - **Verificação:** todas as etapas do `npm run check` (522 testes); fotos em 411 e 1280 px, comum e realista; toque em cada província: Japão, 47 de 47; Noruega, todas (Akershus e Oslo são vizinhas de 8 px, e o toque ao lado de Oslo vale quando ela é a pergunta, como antes). Não testado num celular de verdade.
 - **Commit:** "Japão e Noruega abrem maiores".
+
+### Rodada 468 — Espanha, Portugal e Equador abrem maiores
+
+- **O que mudou:** os quadros das Canárias, dos Açores e de Galápagos ficaram menores e mais perto do país, e o da Madeira subiu um pouco. No celular em pé, os três países abrem cerca de 1,2 vez maiores. As ilhas ficam menores no quadro, mas tocar em qualquer ponto dele, até no mar, vale como tocar na ilha.
+- **O tropeço da Noruega, explicado:** é a limpeza de memória do navegador, uma vez, uns 25 s depois de entrar no mapa. Com o celular 8x mais lento e o mapa parado, dura 33 ms no menu inicial e 78 ms no mapa da Alemanha; mexendo no mapa, 110 a 150 ms. A página não escolhe a hora, e o que dava para cortar saiu nas rodadas 441 a 460. Nada foi mudado.
+- **Arquivos:** `src/components/mapaGeometria.ts`, docs.
+- **Verificação:** todas as etapas do `npm run check` (522 testes); fotos em 360, 411, 768 (Portugal) e 1280 px; toque em cada região dos três países marca a certa, e no mar dos quadros também; Espanha com 0 quadros perdidos com o celular 8x mais lento. Não testado num celular de verdade.
+- **Commit:** "Espanha, Portugal e Equador abrem maiores".

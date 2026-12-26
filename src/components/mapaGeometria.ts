@@ -442,10 +442,10 @@ function enquadrarEua(itens: Item[], pontos: Lugar[] = []): Enquadrado {
 // verdadeira da ilha: Canárias, Madeira, Ilhas Exteriores (Seicheles), Okinawa e Annobón a sudoeste, Svalbard ao norte, Açores, Galápagos e Yap a oeste. O teste confere que não cobre terra.
 // Regiões com o mesmo ponto dividem um quadro só.
 export const LUGAR_DAS_ILHAS: Record<string, [number, number]> = {
-  'ES-R-Canary Is.': [-12, 34.5],
-  'PRT-735': [-11.95, 39.6],
-  'PRT-736': [-10.8, 37],
-  'ECU-1270': [-82.8, 0.1],
+  'ES-R-Canary Is.': [-9.7, 35.35],
+  'PRT-735': [-11.15, 39.6],
+  'PRT-736': [-10.4, 37.75],
+  'ECU-1270': [-81.95, 0.3],
   // Seicheles: Praslin, La Digue e as outras ilhas do norte num quadro só. 23 dos 26 distritos ficam em Mahé, que ocupava um quarto da largura.
   'SYC-5204': [55.66, -4.5],
   'SYC-5211': [55.66, -4.5],
@@ -478,13 +478,13 @@ export const LUGAR_DAS_ILHAS: Record<string, [number, number]> = {
   'ATG-5092': [-61.885, 16.95],
 }
 
-// Açores e Madeira na metade da escala: no tamanho certo, os Açores são mais largos que Portugal e espremiam os distritos.
+// Açores, Madeira, Canárias e Galápagos reduzidas: no tamanho certo, os Açores são mais largos que Portugal, e os quadros espremiam o país. Tocar no mar do quadro vale pela ilha.
 // Barbuda também: é quase do tamanho de Antígua.
 // Hatobohei também: os dois recifes, longe um do outro, são mais largos que Palau.
 // Kermadec, Antípodas, Campbell, Sonsorol, Redonda e Rotuma ampliadas: no tamanho certo seriam só um ponto.
 // Praslin e La Digue, e as Ilhas Exteriores, num terço: no tamanho certo, empurravam Mahé para um canto.
 // Okinawa e Svalbard na metade: são quase tão compridas quanto a ilha principal do país.
-const ESCALA_DAS_ILHAS: Record<string, number> = { 'JPN-3502': 0.5, 'NOR-901': 0.5, 'SYC-5204': 0.35, 'SYC-5197': 0.25, 'PRT-735': 0.5, 'PRT-736': 0.5, 'PLW-5247': 0.5, 'PLW-5259': 3, 'ATG-5091': 0.5, 'ATG-5092': 3, 'NZL-5471': 3, 'NZL-5477': 3, 'NZL-5478': 2, 'FJI-2658': 2 }
+const ESCALA_DAS_ILHAS: Record<string, number> = { 'JPN-3502': 0.5, 'NOR-901': 0.5, 'SYC-5204': 0.35, 'SYC-5197': 0.25, 'ES-R-Canary Is.': 0.6, 'ECU-1270': 0.55, 'PRT-735': 0.35, 'PRT-736': 0.5, 'PLW-5247': 0.5, 'PLW-5259': 3, 'ATG-5091': 0.5, 'ATG-5092': 3, 'NZL-5471': 3, 'NZL-5477': 3, 'NZL-5478': 2, 'FJI-2658': 2 }
 
 // País no lugar; cada arquipélago num quadro sobre o mar, na mesma escala (menos os de ESCALA_DAS_ILHAS).
 function enquadrarComQuadros(perto: Item[], longe: Item[], contorno: Item[]): Enquadrado {
