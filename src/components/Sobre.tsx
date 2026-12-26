@@ -9,6 +9,7 @@ export function Sobre({ onVoltar }: { onVoltar: () => void }) {
     ['Natural Earth', t.mapas, t.dominioPublico],
     ['world-atlas, us-atlas', t.mapas, 'ISC'],
     ['GeoNames', t.cidades, 'CC BY 4.0'],
+    ['United Nations, World Urbanization Prospects 2025', TEXTOS.maioresCidades, 'CC BY 3.0 IGO'],
     ['US Census Bureau', t.cidadesEua, t.dominioPublico],
     ['mledoze/countries', t.paises, 'ODbL'],
     ['lukes/ISO-3166 (UN M49)', t.regioes, t.semLicenca],

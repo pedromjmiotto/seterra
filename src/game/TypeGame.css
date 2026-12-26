@@ -47,3 +47,19 @@
   color: var(--cor-errado);
   font-weight: 600;
 }
+
+/* O mesmo quadro do modo Clicar. */
+.digitar-fim {
+  text-align: center;
+}
+
+.digitar-fim h2,
+.digitar-fim p {
+  margin: 0 0 6px;
+}
+
+.digitar-fim .clicar-pontos {
+  font-size: var(--texto-x);
+  font-weight: 700;
+  line-height: 1.1;
+}

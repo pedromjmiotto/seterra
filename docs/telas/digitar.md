@@ -10,3 +10,5 @@
 - Letra, resposta e teclado já foram medidos e são rápidos (`digitacao.mjs`).
 
 - Com o teclado aberto (até 520 px de altura), a caixa e os dois botões ficam numa linha só, para sobrar mapa. A pinça funciona (rodada 389).
+
+- O fim de jogo é o mesmo quadro do Clicar (porcentagem, tempo, encontrados e pontos), também para quem desiste (rodada 496).

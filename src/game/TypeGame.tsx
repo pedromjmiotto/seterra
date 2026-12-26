@@ -4,6 +4,7 @@ import { DisputaNoMapa } from '../components/NotasDisputa'
 import type { Item } from '../data/geo'
 import { IDIOMA, TEXTOS } from '../textos'
 import { desistir, concluido, faltantes, iniciarDigitar, tentar, type EstadoDigitar } from './typeMode'
+import { porcento } from './dominio'
 import { formatarTempo } from './tempo'
 import { textoPontos } from './pontos'
 import { tocar } from './som'
@@ -151,7 +152,7 @@ export function TypeGame(props: TypeGameProps) {
       {!pais && !acabou && ultimo && <DisputaNoMapa key={ultimo} alpha2={ultimo} nome={nomes.get(ultimo)!} />}
 
       {/* Fora do painel: dentro dele, cada erro o fazia crescer e cobrir o sul do mapa. */}
-      {!acabou && mensagem && <p className="digitar-msg">{mensagem}</p>}
+      {!acabou && mensagem && <p className="digitar-msg" role="alert">{mensagem}</p>}
       <div className="digitar-painel">
         {!acabou && (
           <form className="digitar-form" onSubmit={enviar}>
@@ -166,6 +167,9 @@ export function TypeGame(props: TypeGameProps) {
               placeholder={dica}
               autoFocus
               autoComplete="off"
+              autoCorrect="off"
+              spellCheck={false}
+              enterKeyHint="send"
               aria-label={TEXTOS.campoNome}
             />
             <button type="submit">{TEXTOS.enviar}</button>
@@ -175,10 +179,15 @@ export function TypeGame(props: TypeGameProps) {
           </form>
         )}
 
-        {concluido(estado) && (
-          <p className="digitar-fim">
-            {TEXTOS.concluidoEm} {formatarTempo(tempo)}. {!treino && textoPontos(estado.encontrados.length, dificuldade)}
-          </p>
+        {acabou && (
+          <div className="digitar-fim">
+            <h2>{TEXTOS.fimDeJogo}</h2>
+            <p className="clicar-pontos">{porcento(estado.encontrados.length / estado.ids.length)}</p>
+            <p>
+              {TEXTOS.tempo}: {formatarTempo(tempo)} · {TEXTOS.encontrados}: {estado.encontrados.length}/{estado.ids.length}
+            </p>
+            {!treino && <p>{textoPontos(estado.encontrados.length, dificuldade)}</p>}
+          </div>
         )}
         {acabou && (
           <div className="digitar-botoes">

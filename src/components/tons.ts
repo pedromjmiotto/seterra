@@ -1,7 +1,11 @@
 import type { Item } from '../data/geo'
 
 // Coloração gulosa: estados que dividem algum vértice são vizinhos e recebem tons diferentes (0 a 3).
+// Guardado por quiz: a conta já vem feita da folga em que o mapa é adiantado.
+const PRONTOS = new WeakMap<Item[], Record<string, number>>()
 export function tonsVizinhos(features: Item[]): Record<string, number> {
+  const pronto = PRONTOS.get(features)
+  if (pronto) return pronto
   const donos = new Map<number, string[]>()
   const vizinhos = new Map<string, Set<string>>(features.map((f) => [String(f.id), new Set()]))
   const andar = (c: unknown, id: string) => {
@@ -26,5 +30,6 @@ export function tonsVizinhos(features: Item[]): Record<string, number> {
     const usados = new Set([...vizinhos.get(id)!].map((v) => tons[v]))
     tons[id] = [0, 1, 2, 3].find((n) => !usados.has(n)) ?? 0
   }
+  PRONTOS.set(features, tons)
   return tons
 }

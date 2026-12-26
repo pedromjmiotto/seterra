@@ -15,6 +15,7 @@ const PaginaDev = import.meta.env.DEV ? lazy(() => import('./dev/PaginaDev')) : 
 import { mapaDoDominio, REGIOES, type Regiao } from './dominio/mapaDoDominio'
 import type { Tela as TelaDominio } from './dominio/DominioAmerica'
 const DominioAmerica = telaAdiada(() => import('./dominio/DominioAmerica').then((m) => m.DominioAmerica))
+const MaioresCidades = telaAdiada(() => import('./maiores/MaioresCidades').then((m) => m.MaioresCidades))
 const Perguntas = telaAdiada(() => import('./perguntas/Perguntas').then((m) => m.Perguntas))
 const Extras = telaAdiada(() => import('./extras/Extras').then((m) => m.Extras))
 const BandeirasEstados = telaAdiada(() => import('./extras/Extras').then((m) => m.BandeirasEstados))
@@ -93,6 +94,7 @@ type Tela =
   | { tipo: 'mundo' }
   | { tipo: 'pesquisa' }
   | { tipo: 'favoritos' }
+  | { tipo: 'maiores'; pai: Tela }
   | { tipo: 'ajuda' }
   | { tipo: 'perguntaDireta'; modo: TipoPergunta; alvos: string[]; resposta: Modo }
   | { tipo: 'dominioAmerica'; regiao: Regiao; modo: 'estados' | 'cidades'; pai?: Tela; inicial?: TelaDominio }
@@ -137,7 +139,7 @@ const trazerNomesEstados = () => import('./data/nomesEstadosAmerica')
 function necessarios(t: Tela): (keyof Dados)[] {
   if (t.tipo === 'jogo') return infoQuiz(t.quizId).estados ? ['estadosLonLat', 'paises'] : ['paises']
   if (t.tipo === 'perguntaDireta' && t.modo === 'contorno') return ['paises', 'contornos']
-  if (['mundo', 'continente', 'modo', 'estudo', 'dominioAmerica', 'perguntaDireta', 'extras'].includes(t.tipo)) return ['paises']
+  if (['mundo', 'continente', 'modo', 'estudo', 'dominioAmerica', 'perguntaDireta', 'extras', 'maiores'].includes(t.tipo)) return ['paises']
   return []
 }
 
@@ -156,6 +158,7 @@ function infoQuiz(quizId: string): { titulo: string; itens: string[]; estados: b
 function tituloEstatistica(id: string, idioma: Idioma, nomes?: NomesEstados): string {
   // Progresso importado de outra versão pode trazer um quiz que esta não tem: fica o nome guardado no id.
   const [familia, qual, grupo] = id.split(':')
+  if (id === 'cidades:mundo') return TEXTOS.maioresCidades
   if (familia === 'extra') return (TEXTOS.extras.tipos as Record<string, string>)[qual] ?? qual
   if (familia === 'bandeiras') return `${TEXTOS.treinoBandeiras} · ${nomeDoPais(qual, PAISES.find((p) => p.alpha2 === qual)?.nome ?? qual, idioma)}`
   if (familia === 'perg') return `${qual === 'bandeiras' ? TEXTOS.treinoBandeiras : TEXTOS.treinoCapitais} · ${TEXTOS.gruposRegiao[Number(grupo) - 1] ?? grupo}`
@@ -363,6 +366,7 @@ function Jogo() {
       {botao(TEXTOS.mundoInteiro, () => abrir(QUIZ_MUNDO.id, pai), iconeQuiz('mundo'))}
       {/* Continente de uma sub-região só (Oceania): não há o que escolher. */}
       {CONTINENTES.map((c) => botao(nomeRegiao(c.nome), () => (c.subregioes.length > 1 ? setTela({ tipo: 'continente', nome: c.nome, pai }) : abrir(c.quiz.id, pai)), iconeQuiz(c.quiz.id)))}
+      {botao(TEXTOS.maioresCidades, () => setTela({ tipo: 'maiores', pai }), iconeQuiz('cidades:mundo'))}
     </div>
   )
   // Só no modo complexo: o toque explica e deixa ligar ali mesmo.
@@ -417,6 +421,7 @@ function Jogo() {
       ? [
           { id: 'bandeiras', nome: TEXTOS.treinoBandeiras, abrir: () => setTela({ tipo: 'bandeiras' }) },
           { id: 'capitais', nome: TEXTOS.treinoCapitais, abrir: () => setTela({ tipo: 'capitais' }) },
+          { id: 'maiores', nome: TEXTOS.maioresCidades, abrir: () => setTela({ tipo: 'maiores', pai: eu }) },
           ...(Object.entries(TEXTOS.extras.tipos) as [TipoExtra, string][]).map(([t, nome]) => ({ id: `extra:${t}`, nome, complexo: !config.modoComplexo, abrir: () => setTela({ tipo: 'extras', direto: t }) })),
         ]
       : []
@@ -434,6 +439,7 @@ function Jogo() {
   const abrirQuiz = (id: string) => {
     const pai: Tela = { tipo: 'favoritos' }
     const [familia, qual, lugar] = id.split(':')
+    if (id === 'cidades:mundo') return setTela({ tipo: 'maiores', pai })
     if (familia === 'extra') return setTela({ tipo: 'extras', direto: qual as TipoExtra, pai })
     if (familia === 'perg') return setTela({ tipo: qual as 'bandeiras' | 'capitais', grupo: Number(lugar), pai })
     // O pacote de bandeiras do país vem antes de abrir, como na lista.
@@ -559,6 +565,7 @@ function Jogo() {
                 <Chave rotulo={TEXTOS.mapaEscuro} marcado={config.mapaEscuro} onChange={(v) => mudarConfig({ ...config, mapaEscuro: v })} />
                 <Ajuste rotulo={TEXTOS.corMapa} valor={TEXTOS.coresMapa[config.corMapa]} onClick={() => mudarConfig({ ...config, corMapa: CORES_MAPA[(CORES_MAPA.indexOf(config.corMapa) + 1) % CORES_MAPA.length] })} />
                 <Chave rotulo={TEXTOS.mapaLimpo} marcado={config.mapaLimpo} onChange={(v) => mudarConfig({ ...config, mapaLimpo: v })} />
+                <Chave rotulo={TEXTOS.tonsNoMapa} marcado={config.tons} onChange={(v) => mudarConfig({ ...config, tons: v })} />
                 <Chave rotulo={TEXTOS.mostrarRios} marcado={config.mostrarRios} onChange={(v) => mudarConfig({ ...config, mostrarRios: v })} />
                 <Ajuste rotulo={TEXTOS.marcador} valor={TEXTOS.marcadores[config.marcador]} onClick={() => mudarConfig({ ...config, marcador: ({ pequeno: 'medio', medio: 'grande', grande: 'pequeno' } as const)[config.marcador] })} />
                 <Ajuste rotulo={TEXTOS.vista} valor={TEXTOS.vistas[config.vista]} onClick={() => mudarConfig({ ...config, vista: ({ onu: 'controle', controle: 'idioma', idioma: 'onu' } as const)[config.vista] })} />
@@ -684,6 +691,8 @@ function Jogo() {
       {tela.tipo === 'dominioAmerica' && (
         <DominioAmerica key={`${tela.regiao}-${tela.modo}`} regiao={tela.regiao} alcance={tela.modo} inicial={tela.inicial} paises={dados.paises ?? []} onVoltar={() => setTela(tela.pai ?? { tipo: 'mapas' })} />
       )}
+
+      {tela.tipo === 'maiores' && <MaioresCidades paises={dados.paises ?? []} onVoltar={() => setTela(tela.pai)} />}
 
       {tela.tipo === 'perguntas' && <Perguntas onVoltar={() => setTela({ tipo: 'inicio' })} />}
 

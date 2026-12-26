@@ -131,7 +131,7 @@ describe('telas', { timeout: 30_000 }, () => {
     await ativarComplexo()
     for (const t of ['Modo treino', 'Mapas']) await tocar(t)
     const nomes = [...tela.querySelectorAll('.lista-botoes button')].map((b) => b.lastChild!.textContent)
-    expect(nomes).toEqual(['Mundo inteiro', 'Américas', 'Europa', 'África', 'Ásia', 'Oceania'])
+    expect(nomes).toEqual(['Mundo inteiro', 'Américas', 'Europa', 'África', 'Ásia', 'Oceania', 'Maiores cidades do mundo'])
     // As Américas em dois quizzes ficam dentro de Américas, e voltar leva a Mapas.
     await tocar('Américas')
     await vi.waitFor(() => expect(botao('América do Norte e Central')).toBeTruthy())

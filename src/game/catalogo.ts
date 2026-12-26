@@ -11,7 +11,7 @@ export const CATALOGO = {
   mapas: QUIZZES_MUNDO.map((q) => q.id).filter((id) => id !== 'sub:Oceania'),
   estados: paises.filter(([, p]) => p.estados).map(([a]) => `dom:estados:${a}`),
   capitais: [...grupos.map((g) => `perg:capitais:${g}`), ...paises.filter(([, p]) => p.capitais).map(([a]) => `dom:capitais:${a}`)],
-  cidades: paises.flatMap(([a, p]) => p.cidades.map((c) => `dom:${a === 'US' ? 'eua' : 'am'}:${c}`)),
+  cidades: ['cidades:mundo', ...paises.flatMap(([a, p]) => p.cidades.map((c) => `dom:${a === 'US' ? 'eua' : 'am'}:${c}`))],
   bandeiras: [...grupos.map((g) => `perg:bandeiras:${g}`), ...PAISES_BANDEIRAS.map((a) => `bandeiras:${a}`)],
   extras: TIPOS.map((t) => `extra:${t}`),
 }

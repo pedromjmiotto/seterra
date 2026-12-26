@@ -33,7 +33,7 @@ import { divisao } from './divisoes'
 import { juntarPequenas } from '../game/pequenas'
 import type { Modo } from '../game/recordes'
 import { registrarPartida } from '../game/estatisticas'
-import { formatarTempo } from '../game/tempo'
+import { progressoTexto } from './progressoTexto'
 import { TypeGame } from '../game/TypeGame'
 import { IDIOMA, TEXTOS } from '../textos'
 import { porIdioma, type Idioma } from '../i18n/idiomas'
@@ -179,14 +179,6 @@ const NomeBotao = ({ nome }: { nome: string }) => (/[^\s-]{14}/.test(nome) ? <sp
 function rotuloNivel(cidades: CidadeAm[], n: number): string {
   if (n < 50 && n === cidades.length) return TEXTOS.todasCidades(n)
   return cidades.slice(0, n).every((c) => c.pop > 0) ? TEXTOS.nivelCidades(n) : TEXTOS.nCidades(n)
-}
-
-function progressoTexto(id: string, nivel: number): string {
-  const p = lerProgresso(id, nivel)
-  // Sem quebra: no texto grande, "Sem" ficava numa linha e "progresso" na outra.
-  if (!p) return TEXTOS.semProgresso.replaceAll(' ', '\u00a0')
-  const melhor = p.melhorTempoMs === null ? '' : ` · ${TEXTOS.melhorTempo}: ${formatarTempo(p.melhorTempoMs)}`
-  return `${porcento(fracao(p))}${melhor}`
 }
 
 // Nos EUA o mapa leva o Alasca e o Havaí em quadros, só com Canadá e México em volta.

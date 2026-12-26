@@ -24,6 +24,6 @@ export function iconeQuiz(id: string): ReactNode {
   const nome = CONTINENTE_DE.get(id)
   if (nome) return createElement(IconeContinente, { nome, sub: id.startsWith('cont:') ? undefined : id })
   // Quizzes de perguntas e de capitais, na lista das estatísticas.
-  const outro = /^extra:/.test(id) ? 'quebraCabeca' : /^(perg:)?bandeiras:/.test(id) ? 'bandeira' : /:capitais:/.test(id) ? 'predio' : /^dom:(am|eua):/.test(id) ? 'marcador' : 'mapa'
+  const outro = /^extra:/.test(id) ? 'quebraCabeca' : /^(perg:)?bandeiras:/.test(id) ? 'bandeira' : /:capitais:/.test(id) ? 'predio' : /^(cidades:|dom:(am|eua):)/.test(id) ? 'marcador' : 'mapa'
   return ICONES[id] ?? createElement(IconeInicio, { nome: outro })
 }

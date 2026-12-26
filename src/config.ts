@@ -17,6 +17,8 @@ export interface Config {
   corMapa: 'padrao' | 'bege' | 'cinza'
   fonteDislexia: boolean
   mostrarRios: boolean
+  // Vizinhos em tons diferentes da cor do mapa.
+  tons: boolean
   marcador: 'pequeno' | 'medio' | 'grande'
   // Fronteiras em disputa: visão da ONU, de quem controla ou do país do idioma.
   vista: 'onu' | 'controle' | 'idioma'
@@ -35,7 +37,7 @@ export interface Config {
 }
 
 const CHAVE = 'seterra:config'
-const PADRAO: Config = { tema: 'automatico', daltonico: false, realista: false, lupa: true, tamanhoTexto: 'normal', mapaEscuro: false, vibracao: true, reduzirMovimento: false, contraste: false, corMapa: 'padrao', fonteDislexia: false, mostrarRios: false, marcador: 'medio', vista: 'onu', mapaLimpo: false, nomeLocal: false, idioma: 'pt', som: false, dificuldade: 'fronteiras', modoComplexo: false, fpsLiberado: false, mostrarFps: false }
+const PADRAO: Config = { tema: 'automatico', daltonico: false, realista: false, lupa: true, tamanhoTexto: 'normal', mapaEscuro: false, vibracao: true, reduzirMovimento: false, contraste: false, corMapa: 'padrao', fonteDislexia: false, mostrarRios: false, tons: true, marcador: 'medio', vista: 'onu', mapaLimpo: false, nomeLocal: false, idioma: 'pt', som: false, dificuldade: 'fronteiras', modoComplexo: false, fpsLiberado: false, mostrarFps: false }
 
 export function lerConfig(): Config {
   try {
@@ -77,6 +79,8 @@ export function aplicarConfig(c: Config): void {
   else delete el.dataset.nomeLocal
   if (c.mostrarRios) el.dataset.rios = 'sim'
   else delete el.dataset.rios
+  if (c.tons) delete el.dataset.tons
+  else el.dataset.tons = 'nao'
   if (c.fonteDislexia) el.dataset.fonte = 'dislexia'
   else delete el.dataset.fonte
   if (c.corMapa === 'padrao') delete el.dataset.corMapa

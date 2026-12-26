@@ -7,7 +7,8 @@
 - Mais quizzes: as fronteiras com Brasil, China, Índia e Rússia param de 56 a 74 ms ao abrir (4x mais lento, rodada 475), na montagem do mapa. Os 70 quizzes foram medidos; oceanos, rios e lagos ficam perto de 50.
 - Tablet em pé, Digitar: ponta de Hokkaido, uma ilhota das Filipinas e 42% de uma província da Coreia do Norte sob os botões.
 - Contorno dos rios: conferir se algum está incompleto.
-- **Próximo:** quiz das 25, 50, 75 e 100 maiores cidades do mundo (espera o sim para baixar a lista da ONU).
+- **Próximo:** as 100 coisas mais antigas, da 1ª à 100ª: [mais-antigas.md](mais-antigas.md).
+- Quiz das maiores cidades: os países do fundo ainda têm um verde só, sem os tons.
 - **Próximo:** placar on-line, desenho em `planos/PLACAR_ONLINE.md` (espera a conta da Cloudflare).
 - **Próximo:** caixa de sugestões na Cloudflare: escrever o serviço e religar o ramo local `caixa-de-sugestoes`.
 - Limpeza de memória: os contornos de todos os países ficam abertos (uns 350 mil objetos), mesmo no quiz de um país só. Abrir só ao usar, como rios e ilhas. Estudado na 489: no Mundo, todos são usados; nos quizzes de um país, a estimativa é de só uns 20% menos objetos, e `mesmaLista`, `mesmaPeca` e os `WeakMap` comparam a própria `geometry`. Só vale com medida que mostre pausa.

@@ -50,6 +50,9 @@ Não reabrir sem ele pedir. As exceções sobre dados estão no `CLAUDE.md`.
 - 2026-12-26: **estatísticas** mostram "feitos de total", e o total é sempre o verdadeiro, contado das listas do jogo; com precisão, tempo jogado e lista completa de conquistas.
 - 2026-12-26: **começo do quiz** mostra 2 ou 3 nomes e três pontinhos; o toque abre a lista inteira, em letra clara e menor.
 - 2026-12-26: **fazer o que o Seterra tem e aqui faltava:** lista de favoritos; placar on-line; e quiz das maiores cidades do mundo, escolhendo no alto 25, 50, 75 ou 100, como nos outros quizzes de cidades.
+- 2026-12-26: **tom de cor diferente para cada país**, ligado de fábrica, com chave para desligar em Configurações, aba Mapas.
+- 2026-12-26: **melhorar as 100 coisas mais antigas** do projeto, da mais antiga até a 100ª (`docs/pendencias/mais-antigas.md`).
+- 2026-12-26: **quando pedir para lançar junto com outros pedidos**, primeiro terminar o que está em andamento, depois fazer tudo o que foi pedido, e só então lançar uma versão única e completa. Nada de várias versões seguidas.
 
 ## Textos
 - Tudo traduzido nos idiomas do app, menos nomes de cidades.

@@ -20,3 +20,5 @@
 - Pratos e animais trocados em 24 países; animais símbolo da Costa Rica e de San Marino.
 - Listas do conhecimento do modelo: moedas e nomes antigos, países que surgiram de outro e extintos, esportes, instrumentos, danças, 99 pontos turísticos e sítios, datas de independência.
 - 5 estados com item da Wikidata escolhido à mão.
+
+- Quiz das maiores cidades (rodada 496): nomes em português na forma antiga ou europeia, vindos da fonte (Xiam, Mexede, Gidá, Nagoia, Carachi, Laore, Rangum, Calecute, Chatigão); e o texto "Um tom de cor para cada país" nos 19 idiomas.

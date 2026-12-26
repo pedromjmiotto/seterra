@@ -383,6 +383,17 @@ html[data-tema='claro'] .geomap {
   stroke: none;
 }
 
+/* Cidades do mundo inteiro: os países são o terreno do quiz, com a cor e as fronteiras do quiz de cidades de um estado. */
+.so-cidades .contexto {
+  fill: var(--mapa-neutro);
+  stroke: var(--contorno);
+  stroke-width: 0.5px;
+}
+.realista.mundo.so-cidades .contexto {
+  fill: transparent;
+  stroke: var(--contorno);
+}
+
 .rotulo-errado {
   font-size: calc(14px * var(--px, 1));
   font-weight: 700;
@@ -501,16 +512,16 @@ html[data-fonte='dislexia'] .escala-mapa {
   bottom: 22px;
 }
 
-/* Estados vizinhos em tons diferentes, só com fronteiras visíveis e antes de responder. */
-.geomap:not(.sem-fronteiras, .sem-pistas, .realista) .regiao.tom-1:not([class*='estado-']) {
+/* Vizinhos em tons diferentes (dá para desligar em Configurações), só com fronteiras visíveis e antes de responder. */
+html:not([data-tons='nao']) .geomap:not(.sem-fronteiras, .sem-pistas, .realista) .regiao.tom-1:not([class*='estado-']) {
   fill: color-mix(in srgb, var(--mapa-neutro) 82%, white);
 }
 
-.geomap:not(.sem-fronteiras, .sem-pistas, .realista) .regiao.tom-2:not([class*='estado-']) {
+html:not([data-tons='nao']) .geomap:not(.sem-fronteiras, .sem-pistas, .realista) .regiao.tom-2:not([class*='estado-']) {
   fill: color-mix(in srgb, var(--mapa-neutro) 82%, black);
 }
 
-.geomap:not(.sem-fronteiras, .sem-pistas, .realista) .regiao.tom-3:not([class*='estado-']) {
+html:not([data-tons='nao']) .geomap:not(.sem-fronteiras, .sem-pistas, .realista) .regiao.tom-3:not([class*='estado-']) {
   fill: color-mix(in srgb, var(--mapa-neutro) 68%, #e8d98a);
 }
 

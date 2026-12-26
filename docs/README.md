@@ -30,6 +30,7 @@ Comece por [estado-atual.md](estado-atual.md) e leia só a pasta do assunto. Nad
 | O que espera o usuário decidir | [pendencias/decidir.md](pendencias/decidir.md) |
 | O que o usuário precisa revisar | [pendencias/revisar.md](pendencias/revisar.md) |
 | O que falta fazer | [pendencias/fazer.md](pendencias/fazer.md) |
+| As 100 coisas mais antigas, a melhorar em ordem | [pendencias/mais-antigas.md](pendencias/mais-antigas.md) |
 | "O que mudou na rodada N?" | [DIARIO_DE_MUDANCAS.md](DIARIO_DE_MUDANCAS.md) |
 | "O que mudou na versão X?" | [historico/versoes.md](historico/versoes.md) |
 | Erros já cometidos | [historico/licoes.md](historico/licoes.md) |

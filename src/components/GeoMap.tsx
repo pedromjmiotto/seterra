@@ -121,7 +121,8 @@ function faixaDosItens(features: Item[]): [number, number] | undefined {
 
 function calcularMapa(features: Item[], enquadramento: Enquadramento, centro: [number, number] | undefined, faixaLat: [number, number] | undefined, pontos: Ponto[], contorno: Item[], fundo: Item[], lupa: boolean) {
   const contexto = enquadramento === 'continente' || enquadramento === 'pais' ? fundoLeve(features.length ? features : contorno, fundo) : fundo
-  const { projecao, quadros = [], vbW, vbH, periodo, limites, partes: medidas, medir } = enquadrarMapa(features, enquadramento, contorno, centro, pontos)
+  // Mundo só com cidades: os países são fundo, mas é por eles que o mapa se enquadra.
+  const { projecao, quadros = [], vbW, vbH, periodo, limites, partes: medidas, medir } = enquadrarMapa(features.length || enquadramento !== 'mundo' ? features : fundo, enquadramento, contorno, centro, pontos)
   const caminho = geoPath(projecao)
   const caminhos = new Map(quadros.flatMap((q) => q.ids.map((id) => [id, geoPath(q.projecao)] as const)))
   const desenho = (id: string) => caminhos.get(id) ?? caminho
@@ -353,6 +354,7 @@ export function adiantarMapa({ features, enquadramento, centro, faixaLat, pontos
       if (fila.length) cancelar = quando(contornos)
       else {
         COMPLETOS.add(mapa)
+        tonsVizinhos(features)
         // Mapa realista: ler a imagem da Terra era metade da espera pelo relevo.
         if (document.documentElement.dataset.realista === 'sim') carregarFonte().catch(() => {})
         depois?.()
@@ -451,7 +453,7 @@ function GeoMapBase({ features: itens, enquadramento, centro, faixaLat, pontos =
   // Um desenho por rio: todos num só, o mundo inteiro era repintado a cada movimento.
   const riosD = useMemo(() => riosDados?.map((r) => desenho('')({ type: 'Feature', geometry: r.geometry, properties: {} }) ?? ''), [riosDados, desenho])
   // Só nos mapas de estados (ids FIPS ou com traço): nos de países o mar e os vizinhos já separam.
-  const tons = useMemo(() => (enquadramento === 'eua' || features.every((f) => String(f.id).includes('-')) ? tonsVizinhos(features) : {}), [features, enquadramento])
+  const tons = useMemo(() => tonsVizinhos(features), [features])
   const recorte = useId()
   const [relevo, setRelevo] = useState<Relevo & { chao: Record<string, string> }>()
   // Posto antes de qualquer espera: quem chegar por último, o relevo ou a placa de vídeo, vê o outro.
@@ -1374,11 +1376,11 @@ const travarVertical = useRef(false)
     const raio = RAIO_TOQUE * (parseFloat(gRef.current.querySelector<SVGElement>('.com-medidas.soltas')!.style.getPropertyValue('--px')) || 1)
     // Quiz de cidades: vale a mais perto do dedo, mesmo tocando ao lado dela ou onde duas se cobrem.
     if (features.length === 0) {
-      const cidade = alvoPerto(pontosXY, pointer(dedo, gRef.current), raio, 0)
+      const cidade = alvoPerto(pontosXY, pointer(dedo, gRef.current), raio, periodo)
       const grupo = !podeAbrir ? undefined : vizinhaColada(pontosXY, pontosXY.filter((p) => semResposta(p.id)), cidade, AMONTOADAS * raio / RAIO_TOQUE)
       if (grupo && zoomTransform(e.currentTarget).k < inicialRef.current.k * 100) {
         const { cx, cy } = pontosXY.find((p) => p.id === cidade)!
-        abrirGrupo(e, [cx, cy], grupo.fator)
+        abrirGrupo(e, [cx + copiaMaisPerto(cx, meioRef.current, periodo), cy], grupo.fator)
         return
       }
       const circulo = [...gRef.current.querySelectorAll<SVGCircleElement>('circle.ponto')].find((c) => c.dataset.id === cidade)
@@ -1476,7 +1478,7 @@ const travarVertical = useRef(false)
   return (
     // Altura limitada pela tela: no computador, um continente alto não ocupa a página inteira.
     <div
-      className={`geomap ${comGl ? 'com-gl' : ''} ${dificuldade === 'fronteiras' ? '' : dificuldade} ${telaCheia ? 'tela-cheia' : ''} ${relevo ? 'realista' : ''} ${enquadramento === 'mundo' ? 'mundo' : ''}`}
+      className={`geomap ${comGl ? 'com-gl' : ''} ${dificuldade === 'fronteiras' ? '' : dificuldade} ${telaCheia ? 'tela-cheia' : ''} ${relevo ? 'realista' : ''} ${enquadramento === 'mundo' ? 'mundo' : ''} ${enquadramento === 'mundo' && features.length === 0 ? 'so-cidades' : ''}`}
       style={telaCheia ? undefined : { maxWidth: `min(100%, ${(proporcao * 72).toFixed(1)}vh)` }}
     >
       <div className="geomap-quadro">
@@ -1538,13 +1540,13 @@ const travarVertical = useRef(false)
             .map((p, n) => [p, n] as const)
             .sort(([a], [b]) => Number(estados[a.id] === 'piscar') - Number(estados[b.id] === 'piscar'))
             .map(([p, n]) => (
-            <circle key={`p-${p.id}`} data-id={p.id} {...teclado(p.id, regioes.length + n, true)} cx={p.cx} cy={p.cy} className={`regiao ponto ${classe(p.id)}`} onClick={(e) => tocarPonto(e.currentTarget)} />
+            <circle key={`p-${p.id}`} data-id={p.id} data-x={p.cx} {...teclado(p.id, regioes.length + n, true)} cx={p.cx} cy={p.cy} className={`regiao ponto ${periodo > 0 ? 'na-copia ' : ''}${classe(p.id)}`} onClick={(e) => tocarPonto(e.currentTarget)} />
           ))}
           {/* Nome só depois do acerto (cidades) e no alvo revelado. Nunca no hover, para não entregar a resposta. */}
           {pontosXY
             .filter((p) => dificuldade !== 'sem-pistas' && (estados[p.id] === 'correto' || estados[p.id] === 'parcial'))
             .map((p) => (
-              <text key={`t-${p.id}`} data-id={p.id} data-tocado={p.id === tocado ? '' : undefined} x={p.cx} y={p.cy} className="rotulo-mapa rotulo-cidade">
+              <text key={`t-${p.id}`} data-id={p.id} data-tocado={p.id === tocado ? '' : undefined} x={p.cx} y={p.cy} data-x={p.cx} className={`rotulo-mapa rotulo-cidade${periodo > 0 ? ' na-copia' : ''}`}>
                 {p.nome}
               </text>
             ))}

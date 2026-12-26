@@ -14,3 +14,7 @@
 
 - As telas grandes são carregadas depois (`telaAdiada`), nas folgas, para abrir sem "Carregando". O "Mais quizzes" só vem no Modo treino ou na Busca.
 - Tela nova precisa do Voltar do Android funcionando.
+
+## Maiores cidades do mundo
+
+`src/maiores/MaioresCidades.tsx`, dados em `src/data/maioresCidades.json`. Fica no fim da lista de continentes; escolhe-se 25, 50, 75 ou 100. O mapa é o do mundo sem respostas (`features` vazio): os países são fundo, e as cidades acompanham a cópia do mundo que está na tela. O Digitar aceita o nome em qualquer idioma do jogo.

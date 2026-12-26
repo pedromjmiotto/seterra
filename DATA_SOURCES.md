@@ -493,3 +493,12 @@ data/fontes/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR de n
 - **Ficaram fora:** países com menos de 80% das bandeiras livres; bandeiras quase iguais no mesmo país; as que trazem o próprio nome em letras latinas; Crimeia e Sevastopol.
 - **Refazer:** `node scripts/dados/build-bandeiras-paises.mjs baixar` e `node ferramentas/empacotar-bandeiras.mjs`.
 - **A revisar:** vistas uma a uma em 2026-12-25, sem comparar com uma segunda fonte. Podem estar desatualizadas.
+
+## As 100 maiores cidades do mundo (rodada 496)
+
+- **Arquivos:** `src/data/maioresCidades.json`, gerado por `scripts/dados/build-maiores-cidades.mjs`.
+- **População e ordem:** Nações Unidas, World Urbanization Prospects: The 2025 Revision, arquivo F19 (`data/fontes/onu-wup2025-f19-100-maiores-cidades.xlsx`), de https://population.un.org/wup/. Baixado em 2026-12-26, com o sim do usuário. Conta a área urbana contínua, e não o município: por isso Jacarta vem em primeiro.
+- **Licença:** Creative Commons BY 3.0 IGO, escrita no próprio arquivo: "Copyright © 2025 by United Nations, made available under a Creative Commons license CC BY 3.0 IGO". A tela Sobre dá o crédito.
+- **Nomes:** Wikidata (CC0), pelo código GeoNames de cada cidade, consultado em 2026-12-26 (`data/fontes/wikidata-maiores-cidades.json`). Oito cidades foram ligadas à mão no script. Capital de país com uma só capital usa o nome que o jogo já tinha.
+- **Do conhecimento do modelo, a revisar:** as grafias extras aceitas ao digitar para Nova York e Nova Délhi.
+- **A revisar:** alguns nomes em português saem na forma antiga ou europeia (Xiam, Mexede, Gidá, Nagoia, Carachi, Laore, Rangum, Calecute, Chatigão).

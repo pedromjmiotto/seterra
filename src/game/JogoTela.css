@@ -256,7 +256,7 @@
 }
 
 /* Desistiu: a lista de faltantes ocupa até metade da tela, e o mapa encolhe para a outra metade. */
-.jogo-tela > .digitar:has(.digitar-faltantes) .geomap.tela-cheia .geomap-svg {
+.jogo-tela > .digitar:has(.digitar-fim) .geomap.tela-cheia .geomap-svg {
   height: calc(50% - 44px);
 }
 
@@ -318,18 +318,18 @@
   }
 
   /* País alto (Chile, Nova Zelândia): o mapa começa abaixo dos botões e do mini-mapa, senão eles cobriam o norte. */
-  .jogo-tela.ajustada > .digitar:not(:has(.digitar-faltantes)) .geomap.tela-cheia .geomap-svg {
+  .jogo-tela.ajustada > .digitar:not(:has(.digitar-fim)) .geomap.tela-cheia .geomap-svg {
     margin-top: 108px;
     height: calc(100% - 287px);
   }
 }
 
 /* Mapa baixo (teclado aberto, lista de faltantes ou resultado): o norte do país abre junto do topo, então o mini-mapa sai e os botões ficam no canto. */
-.jogo-tela.ajustada:has(.digitar-faltantes, .clicar-resumo) .mini-mapa {
+.jogo-tela.ajustada:has(.digitar-fim, .clicar-resumo) .mini-mapa {
   display: none;
 }
 
-.jogo-tela.ajustada > :has(.digitar-faltantes, .clicar-resumo) .geomap-zoom {
+.jogo-tela.ajustada > :has(.digitar-fim, .clicar-resumo) .geomap-zoom {
   top: var(--topo-mapa);
   right: 8px;
   flex-direction: column;
@@ -363,14 +363,14 @@
 
 @media (max-width: 600px) and (orientation: portrait) {
   /* Deitados no canto de baixo do mapa: em coluna, à direita, cobriam ilhas a leste (Baleares). */
-  .jogo-tela.ajustada > :has(.digitar-faltantes, .clicar-resumo) .geomap-zoom {
+  .jogo-tela.ajustada > :has(.digitar-fim, .clicar-resumo) .geomap-zoom {
     top: auto;
     bottom: calc(50% + 8px);
     flex-direction: row;
   }
 
   /* O mapa termina acima deles: por cima, escondiam cidades do sul e os nomes delas. */
-  .jogo-tela.ajustada > :has(.digitar-faltantes, .clicar-resumo) .geomap.tela-cheia .geomap-svg {
+  .jogo-tela.ajustada > :has(.digitar-fim, .clicar-resumo) .geomap.tela-cheia .geomap-svg {
     height: calc(50% - 96px);
   }
 }
@@ -401,7 +401,7 @@
 
 /* Teclado aberto no celular: sobra pouco mapa, e os botões cobriam países inteiros. A pinça aproxima; ao fechar o teclado, eles voltam. */
 @media (max-width: 600px) and (max-height: 520px) and (pointer: coarse) {
-  .jogo-tela > .digitar:not(:has(.digitar-faltantes)) .geomap-zoom {
+  .jogo-tela > .digitar:not(:has(.digitar-fim)) .geomap-zoom {
     display: none;
   }
 }

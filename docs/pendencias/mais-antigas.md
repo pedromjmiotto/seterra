@@ -1,0 +1,111 @@
+# As 100 coisas mais antigas
+
+Pedido do usuário em 2026-12-26: achar o que foi feito há mais tempo e nunca mais mudou, e melhorar da 1ª até a 100ª.
+
+- **Data:** o dia da última mudança do trecho de código, pelo histórico do git em 2026-12-26. O projeto começou em 2026-12-11, então o mais antigo tem 15 dias.
+- **Empate no dia:** ordem de importância para quem joga.
+- **Escolha:** o git tem uns 2 mil trechos. Entraram os que a pessoa vê ou sente; listas de dados e pedaços internos ficaram fora.
+- **Como seguir:** a cada rodada, pegar as próximas sem marca. Olhar na tela, melhorar se houver o que melhorar e marcar com o número da rodada. Se já estiver bom, escrever "vista, sem mudança" e o motivo. Não mudar só por mudar.
+
+| Nº | Parada desde | O que é | Arquivo | Situação |
+|---|---|---|---|---|
+| 1 | 11/12 | Digitar: como a resposta é conferida | `src/game/typeMode.ts` |  |
+| 2 | 11/12 | Digitar: avisos de erro e de repetido | `src/game/TypeGame.tsx` | 496: o leitor de tela agora lê o aviso |
+| 3 | 11/12 | Digitar: caixa de escrever | `src/game/TypeGame.css` | 496: o celular não corrige mais o nome escrito |
+| 4 | 11/12 | Digitar: fim de jogo e lista do que faltou | `src/game/TypeGame.css` | 496: porcentagem, tempo e pontos, mesmo desistindo |
+| 5 | 11/12 | Digitar: barra de encontrados e tempo | `src/game/TypeGame.css` |  |
+| 6 | 11/12 | Botão de compartilhar o resultado | `src/components/Compartilhar.tsx` |  |
+| 7 | 11/12 | Texto do resultado compartilhado | `src/game/compartilhar.ts` |  |
+| 8 | 11/12 | Clicar: sorteio da ordem das perguntas | `src/game/clickMode.ts` |  |
+| 9 | 11/12 | Clicar: passagem para a próxima pergunta | `src/game/clickMode.ts` |  |
+| 10 | 11/12 | Clicar: caixa com o nome pedido | `src/game/ClickGame.css` |  |
+| 11 | 11/12 | Mapa: piscar da resposta certa | `src/components/GeoMap.css` |  |
+| 12 | 11/12 | Mapa: cor de lugar destacado | `src/components/GeoMap.css` |  |
+| 13 | 11/12 | Mapa: modo com menos movimento | `src/components/GeoMap.css` |  |
+| 14 | 11/12 | Desafio diário: virada do dia | `src/game/diario.ts` |  |
+| 15 | 11/12 | Desafio diário: sorteio igual para todos | `src/game/diario.ts` |  |
+| 16 | 11/12 | Revisão: quando cada item volta | `src/game/leitner.ts` |  |
+| 17 | 11/12 | Perguntas: de onde saem as opções erradas | `src/game/perguntas.ts` |  |
+| 18 | 11/12 | Estudo: marca de aprendido em cada país | `src/estudo/Estudo.tsx` |  |
+| 19 | 11/12 | Estudo: contagem por região | `src/estudo/Estudo.tsx` |  |
+| 20 | 11/12 | Estudo: rodada de treino | `src/estudo/Estudo.tsx` |  |
+| 21 | 11/12 | Estatísticas: cartões de número | `src/estatisticas/Estatisticas.css` |  |
+| 22 | 11/12 | Estatísticas: lista de quizzes | `src/estatisticas/Estatisticas.css` |  |
+| 23 | 11/12 | Estatísticas: conquistas | `src/estatisticas/Estatisticas.css` |  |
+| 24 | 11/12 | Estatísticas: barras de progresso | `src/estatisticas/Estatisticas.css` |  |
+| 25 | 11/12 | Topo da tela inicial | `src/index.css` |  |
+| 26 | 11/12 | Topo compacto das outras telas | `src/index.css` |  |
+| 27 | 11/12 | Listas de botões dos menus | `src/index.css` |  |
+| 28 | 11/12 | Botão verde principal | `src/index.css` |  |
+| 29 | 11/12 | Botão de voltar | `src/index.css` |  |
+| 30 | 11/12 | Cabeçalho do jogo | `src/index.css` |  |
+| 31 | 11/12 | Botões da tela inicial | `src/index.css` |  |
+| 32 | 11/12 | Botões de resposta | `src/index.css` |  |
+| 33 | 11/12 | Sinal de certo e errado | `src/index.css` |  |
+| 34 | 11/12 | Animação de entrada das telas | `src/index.css` |  |
+| 35 | 11/12 | Contorno de quem usa teclado | `src/index.css` |  |
+| 36 | 11/12 | Cores do tema escuro | `src/index.css` |  |
+| 37 | 11/12 | Títulos grandes | `src/index.css` |  |
+| 38 | 11/12 | Títulos menores | `src/index.css` |  |
+| 39 | 11/12 | Computador: programa sem internet | `electron/main.ts` |  |
+| 40 | 12/12 | Computador: janela do programa | `electron/main.ts` |  |
+| 41 | 12/12 | Desafio diário: topo do calendário | `src/diario/Diario.css` |  |
+| 42 | 12/12 | Desafio diário: dia feito | `src/diario/Diario.css` |  |
+| 43 | 12/12 | Maior sequência de dias | `src/game/estatisticas.ts` |  |
+| 44 | 12/12 | Globo do fundo da tela inicial | `src/components/GloboDecorativo.css` |  |
+| 45 | 12/12 | Botão redondo de voltar | `src/components/VoltarTopo.tsx` |  |
+| 46 | 12/12 | Estudo: progresso do continente | `src/estudo/Estudo.tsx` |  |
+| 47 | 12/12 | Estudo: legenda do mapa | `src/estudo/Estudo.css` |  |
+| 48 | 12/12 | Estudo: ficha do país | `src/estudo/Estudo.css` |  |
+| 49 | 12/12 | Estudo: bandeira na ficha | `src/estudo/Estudo.css` |  |
+| 50 | 12/12 | Estudo: botão de fechar a ficha | `src/estudo/Estudo.css` |  |
+| 51 | 13/12 | Estudo: números da ficha | `src/estudo/Estudo.css` |  |
+| 52 | 13/12 | Mapa: nomes escritos | `src/components/GeoMap.css` |  |
+| 53 | 13/12 | Mapa: nomes das cidades | `src/components/GeoMap.css` |  |
+| 54 | 13/12 | Mapa: nome da resposta revelada | `src/components/GeoMap.css` |  |
+| 55 | 13/12 | Mapa: botões de zoom | `src/components/GeoMap.css` |  |
+| 56 | 13/12 | Mapa: quadros das ilhas distantes | `src/components/GeoMap.css` |  |
+| 57 | 13/12 | Mapa: dificuldade sem pistas | `src/components/GeoMap.css` |  |
+| 58 | 13/12 | Mapa: dificuldade sem fronteiras | `src/components/GeoMap.css` |  |
+| 59 | 13/12 | Botão voltar do Android dentro da tela | `src/components/voltaAndroid.ts` |  |
+| 60 | 13/12 | Tecla Esc no computador | `src/components/useEsc.ts` |  |
+| 61 | 13/12 | Recordes de tempo | `src/game/recordes.ts` |  |
+| 62 | 13/12 | Exportar o progresso | `src/game/backup.ts` |  |
+| 63 | 13/12 | Arquivo do progresso baixado | `src/App.tsx` |  |
+| 64 | 13/12 | Arquivo das estatísticas baixado | `src/App.tsx` |  |
+| 65 | 13/12 | Botão de escolher arquivo | `src/index.css` |  |
+| 66 | 13/12 | Sequência de dias seguidos | `src/game/diario.ts` |  |
+| 67 | 13/12 | Busca: caixa de escrever | `src/index.css` |  |
+| 68 | 13/12 | Busca: filtros | `src/pesquisa/Pesquisa.tsx` |  |
+| 69 | 13/12 | Rota entre países: cálculo do caminho | `src/extras/logica.ts` |  |
+| 70 | 13/12 | Rota entre países: sorteio | `src/extras/logica.ts` |  |
+| 71 | 13/12 | Zerar um quiz | `src/game/zerar.ts` |  |
+| 72 | 13/12 | Nomes de cidades amontoadas | `src/components/rotulos.ts` |  |
+| 73 | 14/12 | Botão voltar do Android entre telas | `src/components/voltaAndroid.ts` |  |
+| 74 | 14/12 | Importar o progresso | `src/game/backup.ts` |  |
+| 75 | 14/12 | Domínio: níveis de cidades | `src/dominio/DominioAmerica.tsx` |  |
+| 76 | 14/12 | Domínio: cor do progresso no mapa | `src/game/dominio.ts` |  |
+| 77 | 14/12 | Domínio: quanto falta para liberar | `src/game/dominio.ts` |  |
+| 78 | 14/12 | Domínio: medalhas | `src/game/dominio.ts` |  |
+| 79 | 14/12 | Domínio: progresso dos estados | `src/game/dominio.ts` |  |
+| 80 | 14/12 | Tela de zerar quizzes | `src/App.tsx` |  |
+| 81 | 14/12 | Zerar a revisão | `src/game/leitner.ts` |  |
+| 82 | 14/12 | Domínio: apagar dados de um país | `src/dominio/ApagarDados.tsx` |  |
+| 83 | 14/12 | Domínio: divisão dos estados em grupos | `src/game/grupos.ts` |  |
+| 84 | 14/12 | Usuários: criar | `src/game/usuarios.ts` |  |
+| 85 | 14/12 | Usuários: trocar | `src/game/usuarios.ts` |  |
+| 86 | 14/12 | Pergunta do nome na primeira vez | `src/usuarios/Usuarios.tsx` |  |
+| 87 | 14/12 | Ícones da tela inicial | `src/components/IconesInicio.tsx` |  |
+| 88 | 15/12 | Bandeiras: países ou estados | `src/App.tsx` |  |
+| 89 | 17/12 | Aviso do cadeado | `src/components/Bloqueado.tsx` |  |
+| 90 | 17/12 | Domínio: liberar as cidades | `src/game/dominio.ts` |  |
+| 91 | 19/12 | Nome da divisão de cada país | `src/dominio/divisoes.ts` |  |
+| 92 | 19/12 | Estudo: conteúdo da ficha | `src/estudo/Estudo.tsx` |  |
+| 93 | 22/12 | Quiz de forma de governo | `src/extras/governo.ts` |  |
+| 94 | 22/12 | Notas de países em disputa | `src/components/NotasDisputa.tsx` |  |
+| 95 | 22/12 | Conta dos pontos | `src/game/pontos.ts` |  |
+| 96 | 22/12 | Tela Sobre e fontes | `src/components/Sobre.tsx` |  |
+| 97 | 22/12 | Estudo: cartão de nomes | `src/estudo/Estudo.tsx` |  |
+| 98 | 22/12 | Perguntas: enunciado | `src/perguntas/Perguntas.tsx` |  |
+| 99 | 22/12 | Quizzes de ano: opções | `src/extras/Extras.tsx` |  |
+| 100 | 22/12 | Perguntas: lista de erros | `src/perguntas/Perguntas.css` |  |

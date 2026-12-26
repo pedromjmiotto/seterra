@@ -161,3 +161,17 @@ Pedido do usuário em 2026-12-26, comparando com a descrição do Seterra na loj
 - **Arquivos:** `package.json`, `package-lock.json`, `README.md`, `android/app/build.gradle`, docs.
 - **Verificação:** todas as etapas do `npm run check`.
 - **Commit:** "Versão 0.119.0: favoritos, configurações em abas e estatísticas completas".
+
+### Rodada 496 — Maiores cidades do mundo, tons de verde e a lista das mais antigas
+
+Três pedidos do usuário em 2026-12-26.
+
+- **Maiores cidades do mundo:** quiz novo no fim da lista de continentes, com 25, 50, 75 ou 100 cidades, clicando ou digitando. Conta nas estatísticas, nos favoritos e na busca. O Digitar aceita o nome em qualquer idioma do jogo.
+- **Tons de verde:** cada país tem um tom diferente do vizinho. Antes só os estados tinham, e não havia opção. Vem ligado; a chave é "Um tom de cor para cada país", em Configurações, aba Mapas. Some no mapa realista e nas dificuldades sem fronteiras e sem pistas, onde entregaria os limites.
+- **As 100 mais antigas:** lista com a data da última mudança de cada coisa (`docs/pendencias/mais-antigas.md`).
+- **Digitar (nº 2, 3 e 4 da lista):** o fim de jogo mostra porcentagem, tempo, encontrados e pontos, como no Clicar. Quem desistia não via nada disso. O corretor do celular não troca mais o que se escreve, e o leitor de tela lê o aviso de erro.
+- **Medido:** zero quadros perdidos arrastando e aproximando o mundo com os tons e o quiz das 100 cidades; a conta dos tons do mundo leva 6 ms no computador e é feita na folga.
+- **Conferido com robô:** partida inteira de 25 cidades com 100% e recorde salvo; sete toques em cidades depois de dar a volta no mundo, todos certos; fim do Digitar em 360, 320 e 1280 px, no escuro e com texto grande.
+- **Arquivos:** `src/maiores/`, `src/data/maioresCidades.json`, `scripts/dados/build-maiores-cidades.mjs`, `src/components/{GeoMap.tsx,GeoMap.css,tons.ts,Sobre.tsx,icones.ts}`, `src/config.ts`, `src/App.tsx`, `src/game/{TypeGame.tsx,TypeGame.css,JogoTela.css,catalogo.ts}`, `src/dominio/`, 19 idiomas, docs.
+- **Verificação:** todas as etapas do `npm run check`, com testes novos dos nomes e da ordem das cidades. Traduções escritas pelo modelo, sem revisão de falante. Não testado num celular de verdade.
+- **Commit:** "Maiores cidades do mundo, tons de verde em todos os países e fim de jogo do Digitar".
