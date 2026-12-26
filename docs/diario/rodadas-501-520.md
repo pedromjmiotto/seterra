@@ -106,3 +106,14 @@ Pedido do usuário em 2026-12-26.
 - **Arquivos:** `src/components/{PainelLado.tsx,PainelLado.css,useLargo.ts,Cabecalho.tsx,IconesInicio.tsx}`, `src/game/{recentes,paisDoDia,favoritos,salvar,estatisticas}.ts`, `src/diario/{semana.ts,Diario.tsx}`, `src/estudo/Estudo.tsx`, `src/App.tsx`, `src/i18n/*`, testes, robôs, docs.
 - **Verificação:** todas as etapas do `npm run check` (563 testes, dois novos); fotos em 1100, 1366 e 1920 px, e em 360 px. Não visto num celular de verdade. Traduções sem revisão.
 - **Commit:** "Versão 0.121.0: níveis, painel do computador e coração nos favoritos".
+
+### Rodada 511 — Telas de pergunta maiores no computador
+
+- **Antes:** no computador, a pergunta e as respostas ficavam pequenas no alto da tela, como no celular. **Agora** (1100 x 740 px ou mais): enunciado e respostas com letra maior, botões mais altos, bandeira da pergunta com o dobro da largura e bandeiras das respostas com 220 px em vez de 120. Pergunta só de texto desce um pouco.
+- **Mapa das perguntas:** mede-se pela altura da tela, para o botão "Próxima" caber sempre.
+- **Bandeiras e Capitais:** a tela de escolher o jeito de jogar também ganhou o painel, com os dois jeitos em cartões lado a lado.
+- **Favoritos:** o painel não repete a lista que já está na tela.
+- **Fluidez do painel:** sete aberturas no computador 4 vezes mais lento, três vezes cada: pior quadro entre 18 e 39 ms.
+- **Arquivos:** `src/perguntas/Perguntas.css`, `src/components/{PainelLado.tsx,PainelLado.css}`, `src/App.tsx`, docs.
+- **Verificação:** todas as etapas do `npm run check`; robô respondeu 135 perguntas em cinco quizzes, em 1440x810, 1366x768 e 1280x740 com texto grande e letra para dislexia: "Próxima" sempre dentro da tela e o enunciado parado ao responder. O celular não muda: as regras só valem em tela larga.
+- **Commit:** "Telas de pergunta maiores no computador".

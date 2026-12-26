@@ -353,3 +353,48 @@ section:has(> .perg > .membros-mapa) {
     width: clamp(640px, (100vh - 330px) * 2, 100%);
   }
 }
+
+/* Computador: a pergunta usa a tela em vez de ficar pequena no alto.
+   Os 445px são o cabeçalho, a pergunta, as respostas e o "Próxima". */
+@media (min-width: 1100px) and (min-height: 740px) {
+  .perg:has(> .perg-barra, > .perg-opcoes, > .digitar-form) {
+    max-width: 820px;
+    gap: 18px;
+  }
+  .perg > h2:has(~ .perg-opcoes, ~ .digitar-form, ~ .proxima) {
+    font-size: var(--texto-x);
+  }
+  /* Só texto: desce um pouco, para não ficar colada no alto. */
+  .perg:not(:has(> svg, > img, > .membros-mapa)) > h2:has(~ .perg-opcoes, ~ .digitar-form, ~ .proxima) {
+    margin-top: 8vh;
+  }
+  .perg-opcoes {
+    gap: 16px;
+  }
+  .perg-opcoes button {
+    min-height: 64px;
+    font-size: var(--texto-g);
+  }
+  .perg:not(:has(> svg)) > .perg-opcoes button {
+    min-height: 104px;
+  }
+  .perg-bandeira-grande {
+    width: auto;
+    height: 32vh;
+    max-width: 480px;
+  }
+  .perg-bandeira-opcao {
+    width: 220px;
+  }
+  .perg > svg:not(.perg-contorno) {
+    width: min(100%, (100vh - 445px) * 1.3636) !important;
+    max-width: none !important;
+  }
+  html[data-texto='grande'] .perg > svg:not(.perg-contorno) {
+    width: min(100%, (100vh - 475px) * 1.3636) !important;
+  }
+  .perg .digitar-form :is(input, button) {
+    min-height: 64px;
+    font-size: var(--texto-g);
+  }
+}

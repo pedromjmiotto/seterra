@@ -29,3 +29,6 @@ A lista da análise acabou. Próximas ideias vão para `docs/pendencias/fazer.md
 ## Feito na 510 (pedido do usuário)
 - Favoritos com coração. Tela inicial sem "Começar": "Modo treino" é o primeiro, em dourado.
 - Computador: painel ao lado dos menus (nível, semana do Desafio diário, país do dia, últimos quizzes e favoritos), listas em duas colunas e menus maiores em monitor grande.
+
+## Feito na 511
+- Computador: perguntas, respostas, bandeiras e mapas maiores; começo de Bandeiras e Capitais com o painel e dois cartões altos.

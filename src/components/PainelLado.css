@@ -31,7 +31,7 @@
   background: var(--cor-botao);
   text-align: left;
 }
-.painel-cartao h2 { display: flex; align-items: center; gap: var(--espaco-2); margin: 0; font-size: var(--texto-m); }
+.painel-cartao h2 { display: flex; align-items: center; gap: var(--espaco-2); margin: 0; font-size: var(--texto-p); }
 .painel-cartao small { color: var(--cor-texto-suave); }
 .painel-cartao .painel-acao { color: var(--cor-certo); font-weight: 700; }
 .painel-linha { display: flex; flex-direction: row; align-items: center; gap: var(--espaco-4); }
@@ -57,7 +57,7 @@
 .app:has(> .painel-lado) .grade-inicio > button,
 .app:has(> .painel-lado) .lista-botoes:not(.lista-quizzes):has(> button:nth-of-type(3) > .icone-tile):not(:has(> .selos)) > button {
   min-height: 104px;
-  padding-inline: var(--espaco-5, 20px);
+  padding-inline: 20px;
   font-size: var(--texto-g);
   font-weight: 700;
 }
@@ -74,6 +74,19 @@
 /* Modo treino: só quatro cartões, então ocupam mais altura. */
 .app:has(> .painel-lado) > .grade-inicio > button { min-height: 200px; }
 .app:has(> .painel-lado) > .grade-inicio .icone-tile { font-size: 40px; }
+/* Começo de Bandeiras e Capitais: os dois jeitos de jogar lado a lado, em cartões altos. */
+.app:has(> .painel-lado) > .perg:not(:has(.perg-barra, .placar-final)) { max-width: none; }
+.app:has(> .painel-lado) > .perg:not(:has(.perg-barra, .placar-final)) > .lista-botoes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--espaco-4);
+  max-width: none;
+}
+.app:has(> .painel-lado) > .perg:not(:has(.perg-barra, .placar-final)) > .lista-botoes > button {
+  min-height: 160px;
+  font-size: var(--texto-g);
+  font-weight: 700;
+}
 /* No Desafio diário, o calendário já está na tela. */
 .app:has(.diario) .painel-dia { display: none; }
 

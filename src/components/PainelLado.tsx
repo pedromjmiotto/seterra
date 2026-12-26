@@ -20,6 +20,7 @@ const FichaDoPais = lazy(() => import('../estudo/Estudo').then((m) => ({ default
 
 interface Props {
   existe: (id: string) => boolean
+  semFavoritos: boolean
   titulo: (id: string) => string
   icone: (id: string) => ReactNode
   onQuiz: (id: string) => void
@@ -28,7 +29,7 @@ interface Props {
 }
 
 // Computador: ocupa o lado direito dos menus com o que já existe em outras telas, mais o país do dia e os últimos quizzes.
-export function PainelLado({ existe, titulo, icone, onQuiz, onNivel, onDiario }: Props) {
+export function PainelLado({ existe, semFavoritos, titulo, icone, onQuiz, onNivel, onDiario }: Props) {
   const [, reler] = useReducer((n: number) => n + 1, 0)
   const [ficha, setFicha] = useState(false)
   useEffect(() => {
@@ -106,7 +107,7 @@ export function PainelLado({ existe, titulo, icone, onQuiz, onNivel, onDiario }:
       </button>
 
       {quizzes(TEXTOS.jogadosPorUltimo, recentes)}
-      {quizzes(TEXTOS.favoritos, favoritos)}
+      {!semFavoritos && quizzes(TEXTOS.favoritos, favoritos)}
       {ficha && <Suspense fallback={null}><FichaDoPais alpha2={pais.alpha2} onFechar={() => setFicha(false)} /></Suspense>}
     </aside>
   )

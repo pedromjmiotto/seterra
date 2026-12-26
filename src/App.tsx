@@ -275,7 +275,7 @@ function Jogo() {
     }
   }, [semNome, tela, dados, idioma, config.vista])
   const [nomesEstados, setNomesEstados] = useState<NomesEstados>()
-  const comPainel = useLargo() && COM_PAINEL.has(tela.tipo) && !('direto' in tela && tela.direto) && !('grupo' in tela && tela.grupo) && !('pais' in tela && tela.pais)
+  const comPainel = useLargo() && COM_PAINEL.has(tela.tipo) && !('direto' in tela && tela.direto) && !('pais' in tela && tela.pais)
   const pedeNomes = !nomesEstados && (tela.tipo === 'pesquisa' || tela.tipo === 'estatisticas' || tela.tipo === 'favoritos' || (comPainel && [...lerRecentes(), ...lerFavoritos()].some((id) => id.startsWith('dom:am'))))
   useEffect(() => { if (pedeNomes) trazerNomesEstados().then(setNomesEstados, () => setErro(true)) }, [pedeNomes])
 
@@ -861,6 +861,7 @@ function Jogo() {
         <Suspense fallback={null}>
           <PainelLado
             existe={existeQuiz}
+            semFavoritos={tela.tipo === 'favoritos'}
             titulo={(id) => tituloEstatistica(id, idioma, nomesEstados)}
             icone={iconeQuiz}
             onQuiz={(id) => abrirQuiz(id, { tipo: 'inicio' })}
