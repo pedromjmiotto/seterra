@@ -51,3 +51,7 @@ Meça antes e depois, com o processador 6 vezes mais lento. O computador esconde
 - **O que se guarda por país vai pela lista de coordenadas (rodada 514):** `partePrincipal` devolve um objeto novo a cada chamada, e guardar pela geometria não servia para nada.
 - **Já tentado (rodada 514):** esconder as formas do SVG até a placa de vídeo assumir o mapa. A parada ficou igual, e o mapa apareceu até 0,07 s depois. Desfeito.
 - **Ainda lento:** montar as formas do mapa ao abrir (40 a 50 ms no mundo e no domínio); metade é o navegador medindo as formas novas. A primeira abertura depois de ligar o navegador leva o dobro.
+
+- **Fronteira só com quem pode encostar (rodada 515):** `podemSeTocar` compara as caixas antes de procurar ponto por ponto. No Canadá, a busca em todos os vizinhos parava a tela por 270 a 287 ms (4x mais lento).
+- **Países com ilhas em quadros (rodada 515):** `enquadrarComQuadros` faz a conta do `fitExtent` com as medidas das folgas, e os vizinhos cortados pela borda também são medidos nelas.
+- **Ainda lento:** Noruega e Estados Unidos (52 a 61 ms), e a primeira abertura depois de ligar o navegador (até 91 ms).

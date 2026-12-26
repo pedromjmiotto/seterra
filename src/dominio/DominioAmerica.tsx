@@ -22,7 +22,7 @@ import { APELIDOS_EUA } from '../data/siglasEua'
 import { nomeDoPais } from '../data/nomesPaises'
 import { nomeEstadoAmerica } from '../data/nomesEstadosAmerica'
 import { ClickGame } from '../game/ClickGame'
-import { aoAlcance, fitaDaFronteira, LUGAR_DAS_ILHAS, poligonos, pontosDe } from '../components/mapaGeometria'
+import { aoAlcance, fitaDaFronteira, LUGAR_DAS_ILHAS, podemSeTocar, poligonos, pontosDe } from '../components/mapaGeometria'
 import { aliasesCidades, aliasesSemTipo, semRepetidos, corDominio, dominioEstado, lerProgresso, fracao, opcoesNivel, porcento, registrarProgresso, faltamParaLiberar, medalha, chaveModo, chaveGrupo, gruposDe, cidadesLiberadas, fracaoGrupo, fracaoNoGrupo, progressoEstados, fracaoPais, paisLiberado, fracaoEstados, fracaoCidades, totalEstados } from '../game/dominio'
 import { registrarResposta } from '../game/leitner'
 import { apagarDadosPais } from '../game/apagarPais'
@@ -216,9 +216,10 @@ function emVolta(paises: Item[], pais: string): Item[] {
 function* prepararVizinhos(paises: Item[], pais: string): Generator<void, void> {
   const volta = emVolta(paises, pais)
   yield
-  if (pais !== 'US' && pais !== 'RU')
+  const dono = volta.find((f) => f.id === pais)
+  if (dono && pais !== 'US' && pais !== 'RU')
     for (const f of volta) {
-      if (f.id !== pais) pontosDe(f)
+      if (f !== dono && podemSeTocar(dono, f)) pontosDe(f)
       yield
     }
   vizinhosDe(paises, pais)

@@ -1,7 +1,7 @@
 import { geoPath } from 'd3-geo'
 import { expect, it } from 'vitest'
 import { carregarPaises, type Item } from '../data/geo'
-import { caixaDaParte, enquadrarMapa, maiorParte, medidasDoPaisAdiantadas, partePrincipal, poligonos } from './mapaGeometria'
+import { caixaDaParte, enquadrarMapa, fazFronteira, maiorParte, medidasDoPaisAdiantadas, partePrincipal, podemSeTocar, poligonos } from './mapaGeometria'
 
 const ARQUIVOS = import.meta.glob<{ estados: { id: string; nome: string; geo: { geometry: Item['geometry'] } }[] }>('../data/estadosAmerica/*.json', { eager: true, import: 'default' })
 
@@ -51,7 +51,7 @@ it('vizinho medido nas folgas tem a mesma caixa que medido no mapa pronto', asyn
   const paises = await carregarPaises('pt')
   for (const id of ['RU', 'BR', 'NZ', 'FJ', 'AT', 'CL', 'NO']) {
     const [itens, resto] = [paises.filter((f) => f.id === id), paises.filter((f) => f.id !== id)]
-    const fila = medidasDoPaisAdiantadas(itens, resto)
+    const fila = medidasDoPaisAdiantadas(itens, [], resto)
     while (fila.length) fila.pop()!()
     const { projecao, medir } = enquadrarMapa(itens, 'pais')
     const caminho = geoPath(projecao)
@@ -62,3 +62,13 @@ it('vizinho medido nas folgas tem a mesma caixa que medido no mapa pronto', asyn
       }
   }
 }, 30000)
+
+it('a fita da fronteira só procura nos vizinhos que podem ter ponto em comum', async () => {
+  const paises = await carregarPaises('pt')
+  const vizinhosDaFita = (id: string) => {
+    const dono = paises.find((f) => f.id === id)!
+    return paises.filter((f) => f !== dono && !podemSeTocar(dono, f)).filter((f) => fazFronteira(dono, f)).map((f) => f.id)
+  }
+  // Rússia e Fiji cruzam a linha de data.
+  for (const id of ['CA', 'RU', 'NO', 'FJ', 'BR', 'ES']) expect(vizinhosDaFita(id), id).toEqual([])
+})

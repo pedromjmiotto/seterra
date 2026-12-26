@@ -1,6 +1,6 @@
 // Cálculo do enquadramento do mapa, sem React: a mesma regra serve ao componente e aos testes.
 import { geoAlbers, geoBounds, geoCentroid, geoConicEqualArea, geoDistance, geoPath, geoProjection, type GeoPath, type GeoProjection, type GeoRawProjection } from 'd3-geo'
-import type { FeatureCollection, Position } from 'geojson'
+import type { Position } from 'geojson'
 import type { Item } from '../data/geo'
 import type { Enquadramento } from './GeoMap'
 
@@ -496,17 +496,14 @@ const ESCALA_DAS_ILHAS: Record<string, number> = { 'JPN-3502': 0.5, 'NOR-901': 0
 
 // País no lugar; cada arquipélago num quadro sobre o mar, na mesma escala (menos os de ESCALA_DAS_ILHAS).
 function enquadrarComQuadros(perto: Item[], longe: Item[], contorno: Item[]): Enquadrado {
-  const colecao: FeatureCollection = { type: 'FeatureCollection', features: [...perto.map((f) => (SEM_ILHOTA_LONGE.has(f.id) ? partePrincipal(f) : f)), ...contorno] }
-  const centro = geoCentroid({ type: 'MultiPoint', coordinates: perto.map(centroDe) })
-  const projecao = projecaoDoPais(centro[1])
-    .rotate([-centro[0], 0])
-    .fitExtent(
-      [
-        [MARGEM, MARGEM],
-        [LARGURA - MARGEM, ALTURA - MARGEM],
-      ],
-      colecao,
-    )
+  const itens = [...perto.map((f) => (SEM_ILHOTA_LONGE.has(f.id) ? partePrincipal(f) : f)), ...contorno]
+  const { projecao, medir } = medidorDosQuadros(perto)
+  // A conta do fitExtent do D3, com cada parte medida uma vez só.
+  const [[a0, b0], [a1, b1]] = unirCaixas(itens.flatMap((f) => poligonos(f).map(medir)))
+  const [largura, altura] = [LARGURA - 2 * MARGEM, ALTURA - 2 * MARGEM]
+  const k = Math.min(largura / (a1 - a0), altura / (b1 - b0))
+  const [kx, ky] = [MARGEM + (largura - k * (a0 + a1)) / 2, MARGEM + (altura - k * (b0 + b1)) / 2]
+  projecao.scale(projecao.scale() * k).translate([kx, ky])
   const lugares = [...new Set(longe.map((f) => String(LUGAR_DAS_ILHAS[f.id])))]
   const quadros: Quadro[] = lugares.map((lugar) => {
     const grupo = longe.filter((f) => String(LUGAR_DAS_ILHAS[f.id]) === lugar)
@@ -522,7 +519,7 @@ function enquadrarComQuadros(perto: Item[], longe: Item[], contorno: Item[]): En
     const h = d - b + 2 * FOLGA_DO_QUADRO
     return { ids: grupo.map((g) => g.id), projecao: p, caixa: [lx - w / 2, ly - h / 2, w, h] }
   })
-  const [[x0, y0], [x1, y1]] = geoPath(projecao).bounds(colecao)
+  const [[x0, y0], [x1, y1]] = [[a0 * k + kx, b0 * k + ky], [a1 * k + kx, b1 * k + ky]]
   const esq = Math.min(x0, ...quadros.map((q) => q.caixa[0]))
   const topo = Math.min(y0, ...quadros.map((q) => q.caixa[1]))
   const vbW = Math.max(x1, ...quadros.map((q) => q.caixa[0] + q.caixa[2])) - esq + 2 * MARGEM_CONTINENTE
@@ -537,7 +534,22 @@ function enquadrarComQuadros(perto: Item[], longe: Item[], contorno: Item[]): En
     const [x, y, w, h] = (q.caixa = [q.caixa[0] + dx, q.caixa[1] + dy, q.caixa[2], q.caixa[3]])
     q.projecao.clipExtent([[x, y], [x + w, y + h]])
   }
-  return { projecao, quadros, vbW, vbH, periodo: 0, limites: [[0, 0], [vbW, vbH]] }
+  return {
+    projecao,
+    quadros,
+    vbW,
+    vbH,
+    periodo: 0,
+    limites: [[0, 0], [vbW, vbH]],
+    medir: (coordinates) => {
+      const [[a, b], [c, d]] = medir(coordinates)
+      return [[a * k + kx + dx, b * k + ky + dy], [c * k + kx + dx, d * k + ky + dy]]
+    },
+  }
+}
+const medidorDosQuadros = (perto: Item[]) => {
+  const [lon, lat] = geoCentroid({ type: 'MultiPoint', coordinates: perto.map(centroDe) })
+  return medidorEm(lat, lon)
 }
 
 // Folga em volta do país: aparece um pouco dos vizinhos, e a barra do topo não cobre o norte.
@@ -565,7 +577,7 @@ function projecaoDoPais(lat: number): GeoProjection {
 
 // Estados de um país: a tela é o próprio país, não o mundo de polo a polo (a Áustria abria na África).
 function enquadrarPais(itens: Item[], centro?: [number, number], pontos: Lugar[] = []): Enquadrado {
-  const { projecao, principais, medir } = medidorDoPais(itens, centro)
+  const { projecao, principais, meio, medir } = medidorDoPais(itens, centro)
   // Cada parte de cada estado é medida uma vez só, na escala padrão; o resto é conta (como no mapa de continente).
   const medidas = new Map(itens.map((f) => [f, poligonos(f).map((coordinates) => ({ coordinates, caixa: medir(coordinates) }))] as const))
   const [[x0, y0], [x1, y1]] = caixaComPontos(
@@ -592,6 +604,9 @@ function enquadrarPais(itens: Item[], centro?: [number, number], pontos: Lugar[]
     return caixa[0][0] > caixa[1][0] || caixa[0][1] > caixa[1][1] ? [[Infinity, Infinity], [-Infinity, -Infinity]] : caixa
   })] as const))
   const caminho = geoPath(projecao)
+  const chave = [k, tx, ty, vbW, vbH, meio[1], ...projecao.rotate()].join(' ')
+  if (cortadasDoPais.chave !== chave) cortadasDoPais = { chave, caixas: new WeakMap() }
+  const cortadas = cortadasDoPais.caixas
   return {
     projecao,
     vbW,
@@ -601,41 +616,64 @@ function enquadrarPais(itens: Item[], centro?: [number, number], pontos: Lugar[]
     partes,
     // Vizinho: inteiro dentro do desenho, vale a medida das folgas. Cortado pela borda, só medindo o pedaço que sobra.
     medir: (coordinates) => {
+      const pronta = cortadas.get(coordinates)
+      if (pronta) return pronta
       const caixa = noDesenho(medir(coordinates))
       const [[a, b], [c, d]] = caixa
-      return a > e0 && b > e1 && c < e2 && d < e3 ? caixa : caixaDaParte(caminho, coordinates)
+      if (a > e0 && b > e1 && c < e2 && d < e3) return caixa
+      const cortada = caixaDaParte(caminho, coordinates)
+      cortadas.set(coordinates, cortada)
+      return cortada
     },
   }
 }
 
 // Como medidorDoCentro, para o mapa de um país: a projeção depende também da latitude dele.
+let cortadasDoPais = { chave: '', caixas: new WeakMap<object, Caixa>() }
 let medidasDoPais = { chave: '', caixas: new WeakMap<object, Caixa>() }
 function medidorDoPais(itens: Item[], centro?: [number, number]) {
   const principais = itens.map((f) => (itens.length > 1 ? partePrincipal(f) : maiorParte(f)))
   const meio = geoCentroid({ type: 'MultiPoint', coordinates: principais.map(centroDe) })
   const [lon] = centro ?? meio
-  const chave = `${meio[1]} ${lon}`
+  return { ...medidorEm(meio[1], lon), principais, meio }
+}
+function medidorEm(lat: number, lon: number) {
+  const chave = `${lat} ${lon}`
   if (medidasDoPais.chave !== chave) medidasDoPais = { chave, caixas: new WeakMap() }
   const { caixas } = medidasDoPais
-  const projecao = projecaoDoPais(meio[1]).rotate([-lon, 0]).translate([0, 0])
+  const projecao = projecaoDoPais(lat).rotate([-lon, 0]).translate([0, 0])
   // Outra igual para medir: a do mapa muda de escala e ganha corte.
-  const caminho = geoPath(projecaoDoPais(meio[1]).rotate([-lon, 0]).translate([0, 0]))
+  const caminho = geoPath(projecaoDoPais(lat).rotate([-lon, 0]).translate([0, 0]))
   const medir = (coordinates: Position[][]): Caixa => {
     let caixa = caixas.get(coordinates)
     if (!caixa) caixas.set(coordinates, (caixa = caixaDaParte(caminho, coordinates)))
     return caixa
   }
-  return { projecao, principais, medir }
+  return { projecao, medir }
 }
 
 // As contas do mapa de um país, uma a uma, para as folgas: a Rússia inteira de uma vez parava a tela por 0,2 s num celular lento.
-export function medidasDoPaisAdiantadas(itens: Item[], contexto: Item[], centro?: [number, number]): (() => unknown)[] {
+export function medidasDoPaisAdiantadas(features: Item[], contorno: Item[], contexto: Item[], centro?: [number, number], pontos: Lugar[] = []): (() => unknown)[] {
   // Tira do fim: primeiro o centro e a caixa de cada região; depois, com o centro do mapa sabido, cada parte.
   const fila: (() => unknown)[] = []
-  if (!itens.some((f) => f.id in LUGAR_DAS_ILHAS))
+  const itens = [...features, ...contorno]
+  const partes = [...itens, ...contexto].flatMap(poligonos)
+  const perto = features.filter((f) => !(f.id in LUGAR_DAS_ILHAS))
+  if (perto.length && perto.length < features.length) {
+    fila.push(() => {
+      const { medir } = medidorDosQuadros(perto)
+      fila.push(...partes.map((c) => () => medir(c)))
+    })
+    fila.push(...perto.map((f) => () => centroDe(f)))
+  } else
     fila.push(() => {
       const { medir } = medidorDoPais(itens, centro)
-      fila.push(...[...itens, ...contexto].flatMap((f) => poligonos(f).map((c) => () => medir(c))))
+      // Por último, com o enquadramento sabido: os vizinhos cortados pela borda do desenho.
+      fila.push(() => {
+        const { medir } = enquadrarPais(itens, centro, pontos)
+        fila.push(...contexto.flatMap((f) => poligonos(f).map((c) => () => medir!(c))))
+      })
+      fila.push(...partes.map((c) => () => medir(c)))
     })
   fila.push(...contexto.map((f) => () => caixaEmGraus(f)), ...itens.map((f) => () => { centroDe(itens.length > 1 ? partePrincipal(f) : maiorParte(f)); caixaEmGraus(f) }))
   return fila
@@ -812,12 +850,24 @@ export function aoAlcance(dono: Item, itens: Item[]): Item[] {
   })
 }
 
+// As caixas se cruzam? Quem não passa aqui não tem ponto em comum, e procurar ponto por ponto em todos os vizinhos parava o Canadá por 0,3 s.
+export function podemSeTocar(a: Item, b: Item): boolean {
+  const [[ao, as], [al, an]] = caixaEmGraus(a)
+  const [[bo, bs], [bl, bn]] = caixaEmGraus(b)
+  const f = 0.001
+  // o > l: cruza a linha de data.
+  return as <= bn + f && bs <= an + f && (ao > al || bo > bl || (ao <= bl + f && bo <= al + f))
+}
+
 // Fita ao longo das fronteiras de terra do país, com 'largura' em graus: fica por baixo dos estados e dos vizinhos e tapa o vão entre os dois,
 // que têm detalhe diferente. Segue só os trechos que a fonte dá aos dois países, e acaba no litoral.
 export function fitaDaFronteira(donos: Item[], vizinhos: Item[], largura: number): Item[] {
   const trechos: Position[][][] = []
   for (const dono of donos) for (const anel of poligonos(dono).flat()) {
-    const comum = anel.map((p) => { const n = numeroDo(p); return vizinhos.some((v) => v !== dono && contem(pontosDe(v), n)) })
+    const doAnel: Item = { ...dono, geometry: { type: 'Polygon', coordinates: [anel] } }
+    const perto = vizinhos.filter((v) => v !== dono && podemSeTocar(doAnel, v)).map(pontosDe)
+    if (!perto.length) continue
+    const comum = anel.map((p) => { const n = numeroDo(p); return perto.some((v) => contem(v, n)) })
     for (let i = 0; i < anel.length; i++) {
       if (!comum[i]) continue
       const inicio = i

@@ -336,7 +336,7 @@ const abreLeve = (features: Item[], enquadramento: Enquadramento) => enquadramen
 export function adiantarMapa({ features, enquadramento, centro, faixaLat, pontos = SEM_PONTOS, contorno = SEM_ITENS, contexto = SEM_ITENS }: GeoMapProps, depois?: () => void, quando: typeof umPorQuadro = comTelaParada): () => void {
   let medidas: (() => unknown)[] | undefined
   let cancelar = quando(function medir(prazo) {
-    medidas ??= enquadramento === 'mundo' || enquadramento === 'continente' ? medidasAdiantadas(features, [...contorno, ...(enquadramento === 'mundo' ? contexto : fundoLeve(features.length ? features : contorno, contexto))], centro) : enquadramento === 'pais' ? medidasDoPaisAdiantadas([...features, ...contorno], fundoLeve(features.length ? features : contorno, contexto), centro) : []
+    medidas ??= enquadramento === 'mundo' || enquadramento === 'continente' ? medidasAdiantadas(features, [...contorno, ...(enquadramento === 'mundo' ? contexto : fundoLeve(features.length ? features : contorno, contexto))], centro) : enquadramento === 'pais' ? medidasDoPaisAdiantadas(features, contorno, fundoLeve(features.length ? features : contorno, contexto), centro, pontos) : []
     while (medidas.length && prazo.timeRemaining() > FOLGA_PARADA) medidas.pop()!()
     if (medidas.length) {
       cancelar = quando(medir)

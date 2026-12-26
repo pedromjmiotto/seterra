@@ -150,3 +150,17 @@ Pedido do usuário em 2026-12-26.
 - **Arquivos:** `src/components/{GeoMap.tsx,mapaGeometria.ts,simplificar.ts,folga.ts,enquadrarPais.test.ts}`, `src/dominio/DominioAmerica.tsx`, docs.
 - **Verificação:** todas as etapas do `npm run check`, com um teste novo; o desenho de nove países é o mesmo de antes (diferença menor que 0,000001 pixel), e o mapa aparece quase no mesmo tempo (de 82 ms antes a 67 ms depois); fotos em 360 px. Não testado num celular de verdade.
 - **Commit:** "Quizzes de estados abrem sem travar".
+
+### Rodada 515 — Canadá, Japão e outros países grandes abrem sem travar
+
+- **Medido** (celular 4 vezes mais lento, três aberturas de cada, pior quadro), quiz de estados pela Busca:
+  - Canadá: 270 a 287 ms antes; 39 a 41 depois, com uma abertura de 91 logo ao ligar o navegador.
+  - Japão: 74 a 75 antes; 32 a 34 depois. Cidades do Japão: 78 a 121 antes; 32 a 38 depois.
+  - Noruega: 99 a 100 antes; 52 a 61 depois.
+  - Chile: 70 a 75 antes; 29 a 40 depois. Indonésia: 64 a 69 antes; 26 a 37 depois.
+  - Estados Unidos: sem mudança (53 a 82).
+- **Como:** a fronteira só é procurada nos vizinhos que podem encostar, e o resto das medidas vai em pedaços.
+- **Mundo inteiro no Pacífico:** conferido; é a pergunta 5 de `docs/pendencias/decidir.md`, à espera do usuário. Nada mudou.
+- **Arquivos:** `src/components/{mapaGeometria.ts,GeoMap.tsx,enquadrarPais.test.ts}`, `src/dominio/DominioAmerica.tsx`, docs.
+- **Verificação:** todas as etapas do `npm run check`, com um teste novo; o desenho de doze países é o mesmo de antes; fotos em 360 px. Não testado num celular de verdade.
+- **Commit:** "Canadá, Japão e outros países grandes abrem sem travar".
