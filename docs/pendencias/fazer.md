@@ -6,7 +6,7 @@
 - Seicheles: distritos da ilha principal pequenos. Contorno dos rios: conferir se algum está incompleto.
 
 **Depende de sim, fonte ou aparelho**
-- Página de downloads do GitHub. "Cordilheira Lesser Khingan" e outros lugares sem tradução na fonte.
+- "Cordilheira Lesser Khingan" e outros lugares sem tradução na fonte.
 - Reproduzir a demora de 2 a 3 segundos do celular do usuário.
 - Testar em celular e tablet de verdade.
 

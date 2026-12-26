@@ -10,4 +10,4 @@
 6. Atualize `docs/estado-atual.md`.
 
 Diga ao usuário: abrir o app com internet, esperar um pouco, fechar e abrir. Não precisa de APK novo.
-A página de downloads do GitHub ainda está na 0.92.0; atualizar também pede um sim.
+A página de downloads do GitHub está na 0.112.2 (2026-12-25). Atualizar pede um sim: `gh release create vX.Y.Z <apk> <exe> --target <commit que está no main>`; o `gh` fica em `~/ferramentas/gh/bin`.

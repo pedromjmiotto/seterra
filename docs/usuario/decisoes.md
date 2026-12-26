@@ -10,6 +10,7 @@ Não reabrir sem ele pedir. As exceções sobre dados estão no `CLAUDE.md`.
 - Publicar pede um sim novo na conversa, a cada vez.
 - Não corrigir o commit `5a40f81` com force push por enquanto.
 - Não sugerir trocar o nome da pasta do projeto.
+- 2026-12-25: autorizou trocar o endereço do site para tirar "seterra", atualizar a página de downloads e tirar os exes antigos de `release/`.
 
 ## Mapas
 - Nenhum mapa mostra mar além dos polos, ao abrir, afastando ou arrastando (2026-12-24). Reclamou que "sempre volta".
