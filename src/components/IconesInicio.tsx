@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react'
 
 // Ícones de traço do app: desenhados aqui, sem arquivos externos (funciona offline).
-export type NomeIcone = 'lupa' | 'comecar' | 'treino' | 'estudo' | 'diario' | 'globo' | 'mapa' | 'bandeira' | 'predio' | 'grafico' | 'quebraCabeca' | 'fogo' | 'revisao' | 'marcador' | 'trofeu' | 'controle' | 'tela' | 'som' | 'dados'
+export type NomeIcone = 'lupa' | 'comecar' | 'treino' | 'estudo' | 'diario' | 'globo' | 'mapa' | 'bandeira' | 'predio' | 'grafico' | 'quebraCabeca' | 'fogo' | 'revisao' | 'marcador' | 'trofeu' | 'controle' | 'tela' | 'som' | 'dados' | 'estrela'
 
 const CAMINHOS: Record<NomeIcone, string> = {
   lupa: 'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5 21 21',
@@ -22,6 +22,7 @@ const CAMINHOS: Record<NomeIcone, string> = {
   tela: 'M3 5h18v12H3zM9 21h6M12 17v4',
   som: 'M4 9h4l5-4v14l-5-4H4zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11',
   dados: 'M4 4h16v5H4zM4 9v11h16V9M9.5 13h5',
+  estrela: 'm12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z',
   quebraCabeca: 'M4 7h5a3 3 0 0 1 6 0h5v4a3 3 0 0 1 0 6v4H4v-4a3 3 0 0 0 0-6z',
 }
 

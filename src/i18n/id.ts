@@ -261,6 +261,9 @@ export const id = {
   diasSeguidos: "Hari berturut-turut tantangan harian",
   completar: "Selesaikan",
   deTotal: (a: string, b: string) => `${a} dari ${b}`,
+  favoritos: "Favorit",
+  favoritar: "Tambahkan ke favorit",
+  semFavoritos: "Ketuk bintang di bagian atas kuis untuk menyimpannya di sini.",
   conquistas: 'Pencapaian',
   conquistasNomes: {
     'primeira-partida': 'Permainan pertama',

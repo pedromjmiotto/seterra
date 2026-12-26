@@ -261,6 +261,9 @@ export const ha = {
   diasSeguidos: "Kwanaki a jere na ƙalubalen yau da kullum",
   completar: "Kammala",
   deTotal: (a: string, b: string) => `${a} cikin ${b}`,
+  favoritos: "Waɗanda aka fi so",
+  favoritar: "Ƙara cikin waɗanda aka fi so",
+  semFavoritos: "Taɓa tauraron da ke saman quiz domin adana shi a nan.",
   conquistas: 'Nasarori',
   conquistasNomes: {
     'primeira-partida': 'Wasa na farko',

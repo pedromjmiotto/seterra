@@ -261,6 +261,9 @@ export const az = {
   diasSeguidos: "Ardıcıl gündəlik çağırış günləri",
   completar: "Tamamla",
   deTotal: (a: string, b: string) => `${a} / ${b}`,
+  favoritos: "Seçilmişlər",
+  favoritar: "Seçilmişlərə əlavə et",
+  semFavoritos: "Viktorinanı burada saxlamaq üçün yuxarıdakı ulduza toxunun.",
   conquistas: 'Nailiyyətlər',
   conquistasNomes: {
     'primeira-partida': 'İlk oyun',

@@ -302,6 +302,23 @@ button:hover {
   background: rgba(255, 255, 255, 0.22);
 }
 
+.botao-favorito {
+  display: grid;
+  place-items: center;
+  flex: none;
+  margin: 0 0 0 auto;
+}
+
+/* Lista de favoritos ainda sem nenhum quiz. */
+.sem-favoritos {
+  margin: var(--espaco-4) 0;
+  text-align: center;
+}
+
+.botao-favorito[aria-pressed='true'] {
+  color: #fbbf3c;
+}
+
 .icone-cabecalho {
   font-size: 30px;
   line-height: 1;
@@ -393,6 +410,8 @@ button:hover {
 /* Ícone e nome na mesma linha: o ícone em SVG é um bloco e empurrava o nome para baixo. */
 .lista-botoes button:has(> .icone-tile) {
   display: flex;
+  /* Nome em duas linhas não encosta na borda. */
+  padding-block: 8px;
   align-items: center;
   gap: var(--espaco-3);
   text-align: left;

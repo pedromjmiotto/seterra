@@ -261,6 +261,9 @@ export const sw = {
   diasSeguidos: "Siku mfululizo za changamoto ya kila siku",
   completar: "Kamilisha",
   deTotal: (a: string, b: string) => `${a} kati ya ${b}`,
+  favoritos: "Vipendwa",
+  favoritar: "Ongeza kwenye vipendwa",
+  semFavoritos: "Gusa nyota iliyo juu ya swali ili kulihifadhi hapa.",
   conquistas: 'Mafanikio',
   conquistasNomes: {
     'primeira-partida': 'Mchezo wa kwanza',

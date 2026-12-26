@@ -266,6 +266,9 @@ export const pt = {
   diasSeguidos: "Dias seguidos de desafio diário",
   completar: "Completar",
   deTotal: (a: string, b: string) => `${a} de ${b}`,
+  favoritos: "Favoritos",
+  favoritar: "Guardar nos favoritos",
+  semFavoritos: "Toque na estrela no alto de um quiz para guardá-lo aqui.",
   conquistas: 'Conquistas',
   conquistasNomes: {
     'primeira-partida': 'Primeira partida',

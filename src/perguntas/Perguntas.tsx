@@ -149,6 +149,8 @@ function PerguntaDigitar({ p, forma, onResposta, onProxima }: { p: Pergunta; for
 }
 
 interface PerguntasProps {
+  // Id do quiz, para a estrela.
+  favorito?: string
   // Sem onVoltar, não há seta: a tela de fora já tem a dela (desafio do estudo).
   onVoltar?: () => void
   // Rodada pronta (desafio do estudo ou revisão do dia): pula o menu e só oferece outra se houver novaRodada.
@@ -168,7 +170,7 @@ interface PerguntasProps {
   direto?: { tipo: TipoPergunta; alvos: Pais[]; resposta: 'clicar' | 'digitar'; formas?: Map<string, Item> }
 }
 
-export function Perguntas({ onVoltar, rodadaFixa, novaRodada, aoFim, aoResposta, inicio, tipos, titulo, alvos, direto }: PerguntasProps) {
+export function Perguntas({ onVoltar, rodadaFixa, novaRodada, aoFim, aoResposta, inicio, favorito, tipos, titulo, alvos, direto }: PerguntasProps) {
   const novaDireta = (): Fase => ({ t: 'jogo', tipo: direto!.tipo, rodada: rodadaDe(direto!.alvos, PAISES, direto!.tipo, RODADA), i: 0, acertos: 0, erros: [] })
   const [fase, setFase] = useState<Fase>(() => (direto ? novaDireta() : rodadaFixa ? { t: 'jogo', tipo: 'misto', rodada: rodadaFixa, i: inicio?.i ?? 0, acertos: inicio?.acertos ?? 0, erros: [] } : { t: 'menu' }))
 
@@ -182,7 +184,7 @@ export function Perguntas({ onVoltar, rodadaFixa, novaRodada, aoFim, aoResposta,
   if (fase.t === 'menu') {
     return (
       <section className="perg">
-        <CabecalhoTela titulo={titulo ?? TEXTOS.perguntasTitulo} icone={<IconeInicio nome={tipos?.every((t) => t.includes('capital')) ? 'predio' : 'bandeira'} />} onVoltar={onVoltar} />
+        <CabecalhoTela favorito={favorito} titulo={titulo ?? TEXTOS.perguntasTitulo} icone={<IconeInicio nome={tipos?.every((t) => t.includes('capital')) ? 'predio' : 'bandeira'} />} onVoltar={onVoltar} />
         {alvos && <ListaItens nomes={alvos.map(nomeP)} />}
         <div className="lista-botoes">
           {(tipos ?? MENU).map((t) => (

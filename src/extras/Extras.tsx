@@ -1040,7 +1040,7 @@ export function Extras({ paises, direto, onVoltar }: { paises: Item[]; direto?: 
   if (tipo)
     return (
       <section>
-        <CabecalhoTela titulo={TEXTOS.extras.tipos[tipo]} icone={<IconeInicio nome="quebraCabeca" />} onVoltar={sair} />
+        <CabecalhoTela favorito={`extra:${tipo}`} titulo={TEXTOS.extras.tipos[tipo]} icone={<IconeInicio nome="quebraCabeca" />} onVoltar={sair} />
         <Partida tipo={tipo} formas={formas} />
       </section>
     )

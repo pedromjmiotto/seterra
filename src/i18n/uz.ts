@@ -261,6 +261,9 @@ export const uz = {
   diasSeguidos: "Ketma-ket kunlik sinov kunlari",
   completar: "Yakunlang",
   deTotal: (a: string, b: string) => `${a} / ${b}`,
+  favoritos: "Sevimlilar",
+  favoritar: "Sevimlilarga qo‘shish",
+  semFavoritos: "Viktorinani shu yerda saqlash uchun tepadagi yulduzchani bosing.",
   conquistas: 'Yutuqlar',
   conquistasNomes: {
     'primeira-partida': 'Birinchi o‘yin',

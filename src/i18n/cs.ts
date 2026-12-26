@@ -261,6 +261,9 @@ export const cs = {
   diasSeguidos: "Dny denní výzvy v řadě",
   completar: "Dokončit",
   deTotal: (a: string, b: string) => `${a} z ${b}`,
+  favoritos: "Oblíbené",
+  favoritar: "Přidat do oblíbených",
+  semFavoritos: "Klepnutím na hvězdičku nahoře v kvízu ho uložíte sem.",
   conquistas: 'Úspěchy',
   conquistasNomes: {
     'primeira-partida': 'První partie',

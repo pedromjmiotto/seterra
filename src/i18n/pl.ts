@@ -261,6 +261,9 @@ export const pl = {
   diasSeguidos: "Dni wyzwania dnia z rzędu",
   completar: "Ukończ",
   deTotal: (a: string, b: string) => `${a} z ${b}`,
+  favoritos: "Ulubione",
+  favoritar: "Dodaj do ulubionych",
+  semFavoritos: "Dotknij gwiazdki u góry quizu, aby zachować go tutaj.",
   conquistas: 'Osiągnięcia',
   conquistasNomes: {
     'primeira-partida': 'Pierwsza partia',

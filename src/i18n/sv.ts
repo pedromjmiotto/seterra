@@ -261,6 +261,9 @@ export const sv = {
   diasSeguidos: "Dagar i rad med dagens utmaning",
   completar: "Klara",
   deTotal: (a: string, b: string) => `${a} av ${b}`,
+  favoritos: "Favoriter",
+  favoritar: "Lägg till i favoriter",
+  semFavoritos: "Tryck på stjärnan högst upp i ett quiz för att spara det här.",
   conquistas: 'Prestationer',
   conquistasNomes: {
     'primeira-partida': 'Första partiet',

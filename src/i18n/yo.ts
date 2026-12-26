@@ -261,6 +261,9 @@ export const yo = {
   diasSeguidos: "Ọjọ́ ìpèníjà ojoojúmọ́ léraléra",
   completar: "Parí",
   deTotal: (a: string, b: string) => `${a} nínú ${b}`,
+  favoritos: "Àwọn ayànfẹ́",
+  favoritar: "Fi kún àwọn ayànfẹ́",
+  semFavoritos: "Tẹ ìràwọ̀ tó wà lókè quiz láti fi pamọ́ síbí.",
   conquistas: 'Àṣeyọrí',
   conquistasNomes: {
     'primeira-partida': 'Eré àkọ́kọ́',

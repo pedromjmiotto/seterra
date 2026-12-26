@@ -1,5 +1,5 @@
 import { zerarQuiz } from './game/zerar'
-import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useState, type ReactNode } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useState, Fragment, type ReactNode } from 'react'
 import { IconeContinente } from './components/IconeContinente'
 import { MedidorFps } from './components/MedidorFps'
 import { telaAdiada } from './components/telaAdiada'
@@ -48,6 +48,9 @@ import { Chave } from './components/Chave'
 import { Ajustes } from './components/usePausa'
 import { Abas } from './components/Abas'
 import { ListaItens } from './components/ListaItens'
+import { lerFavoritos } from './game/favoritos'
+import { CATALOGO, CATEGORIAS } from './game/catalogo'
+import { paisDaCidade } from './game/dominio'
 import { registrarRodada } from './game/rodada'
 import { anotarTela, telaGuardada } from './game/guardada'
 import { registrarPartida } from './game/estatisticas'
@@ -89,6 +92,7 @@ type Tela =
   | { tipo: 'inicio' }
   | { tipo: 'mundo' }
   | { tipo: 'pesquisa' }
+  | { tipo: 'favoritos' }
   | { tipo: 'ajuda' }
   | { tipo: 'perguntaDireta'; modo: TipoPergunta; alvos: string[]; resposta: Modo }
   | { tipo: 'dominioAmerica'; regiao: Regiao; modo: 'estados' | 'cidades'; pai?: Tela; inicial?: TelaDominio }
@@ -98,14 +102,14 @@ type Tela =
   | { tipo: 'configuracoes' }
   | { tipo: 'zerar' }
   | { tipo: 'usuarios' }
-  | { tipo: 'bandeiras' | 'capitais'; grupo?: number }
-  | { tipo: 'bandeirasEstados'; pais?: string }
+  | { tipo: 'bandeiras' | 'capitais'; grupo?: number; pai?: Tela }
+  | { tipo: 'bandeirasEstados'; pais?: string; pai?: Tela }
   | { tipo: 'estudo' }
   | { tipo: 'diario' }
   | { tipo: 'estatisticas' }
   | { tipo: 'sobre' }
   | { tipo: 'codigos' }
-  | { tipo: 'extras'; direto?: TipoExtra } // direto: aberto pela pesquisa, sem passar pela lista
+  | { tipo: 'extras'; direto?: TipoExtra; pai?: Tela } // direto: aberto pela pesquisa, sem passar pela lista
   | { tipo: 'continente'; nome: string; pai: Tela }
   | { tipo: 'modo'; quizId: string; pai: Tela; escolhido?: Modo | 'relogio' }
   | { tipo: 'jogo'; quizId: string; modo: Modo | 'relogio'; pai: Tela }
@@ -178,6 +182,8 @@ const motivoContinente = (continente: string) => (paisesDoContinente(continente)
 function comDominio(nome: string, continente: string, cidades: boolean): string {
   return `${nome} — ${porcento(dominioRegiao(paisesDoContinente(continente), cidades))}`
 }
+
+const regiaoDe = (a: string) => MUNDO.find((c) => c.subregioes.some((s) => s.paises.some((p) => p.alpha2 === a)))!.continente as Regiao
 
 const CORES_MAPA: Config['corMapa'][] = ['padrao', 'bege', 'cinza']
 function baixarEstatisticas() {
@@ -252,7 +258,7 @@ function Jogo() {
     }
   }, [tela, dados, idioma, config.vista])
   const [nomesEstados, setNomesEstados] = useState<NomesEstados>()
-  const pedeNomes = !nomesEstados && (tela.tipo === 'pesquisa' || tela.tipo === 'estatisticas')
+  const pedeNomes = !nomesEstados && (tela.tipo === 'pesquisa' || tela.tipo === 'estatisticas' || tela.tipo === 'favoritos')
   useEffect(() => { if (pedeNomes) trazerNomesEstados().then(setNomesEstados, () => setErro(true)) }, [pedeNomes])
 
   // Com o app parado, já prepara os países e traz as telas pesadas, para abrirem sem espera. Uma etapa por folga, para não travar o toque.
@@ -400,8 +406,7 @@ function Jogo() {
         paises: lugar === 'cidade' ? (CIDADES_GRANDES as Record<string, string[]>)[a] : undefined,
         apelidos: [...(estados[a] ?? []), ...apelidosDe([a])],
         abrir: () => {
-          const regiao = MUNDO.find((c) => c.subregioes.some((s) => s.paises.some((p) => p.alpha2 === a)))!.continente as Regiao
-          setTela({ tipo: 'dominioAmerica', regiao, modo: lugar === 'cidade' ? 'cidades' : 'estados', pai: eu, inicial: lugar === 'cidade' ? { t: 'cidades', pais: a } : { t: 'quizEstados', pais: a, modo: resposta } })
+          setTela({ tipo: 'dominioAmerica', regiao: regiaoDe(a), modo: lugar === 'cidade' ? 'cidades' : 'estados', pai: eu, inicial: lugar === 'cidade' ? { t: 'cidades', pais: a } : { t: 'quizEstados', pais: a, modo: resposta } })
         },
       }))
     if (lugar !== 'pais') return quizzesDe(lugar)
@@ -421,6 +426,22 @@ function Jogo() {
     // Cidade grande ("Campinas"): o quiz das cidades do país. O estado já foi oferecido acima.
     const deCidades = modo === 'mapa' ? quizzesDe('cidade').map((q) => ({ ...q, id: `cidades:${q.id}`, nome: `${q.nome} · ${TEXTOS.quizCidades}`, apelidos: [] })) : []
     return [...quizzesMundo(true), ...deEstados, ...deCidades, ...extras]
+  }
+
+  // Favorito de outra versão, com um quiz que esta não tem, fica fora da lista.
+  const favoritos = tela.tipo === 'favoritos' ? lerFavoritos().filter((id) => CATEGORIAS.some((c) => CATALOGO[c].includes(id))) : []
+  // Abre a tela de começo de um quiz pelo id das estatísticas; o voltar vem para os favoritos.
+  const abrirQuiz = (id: string) => {
+    const pai: Tela = { tipo: 'favoritos' }
+    const [familia, qual, lugar] = id.split(':')
+    if (familia === 'extra') return setTela({ tipo: 'extras', direto: qual as TipoExtra, pai })
+    if (familia === 'perg') return setTela({ tipo: qual as 'bandeiras' | 'capitais', grupo: Number(lugar), pai })
+    // O pacote de bandeiras do país vem antes de abrir, como na lista.
+    if (familia === 'bandeiras') return void import('./extras/Extras').then((m) => m.trazerBandeiras(qual)).then(() => setTela({ tipo: 'bandeirasEstados', pais: qual, pai }), () => setErro(true))
+    if (familia !== 'dom') return setTela({ tipo: 'modo', quizId: id, pai })
+    const cidades = qual === 'am' || qual === 'eua'
+    const pais = qual === 'eua' ? 'US' : cidades ? paisDaCidade(lugar)! : lugar
+    setTela({ tipo: 'dominioAmerica', regiao: regiaoDe(pais), modo: cidades ? 'cidades' : 'estados', pai, inicial: cidades ? { t: 'niveis', pais, id: lugar } : { t: 'pais', pais } })
   }
 
   return (
@@ -458,7 +479,18 @@ function Jogo() {
             {botao(TEXTOS.modoTreino, () => setTela({ tipo: 'treino' }), <IconeInicio nome="treino" />, TEXTOS.descTreino)}
             {botao(TEXTOS.modoEstudo, () => setTela({ tipo: 'estudo' }), <IconeInicio nome="estudo" />, TEXTOS.descEstudo)}
             {botao(TEXTOS.desafioDiario, () => setTela({ tipo: 'diario' }), <IconeInicio nome="diario" />, TEXTOS.descDiario)}
+            {botao(TEXTOS.favoritos, () => setTela({ tipo: 'favoritos' }), <IconeInicio nome="estrela" />)}
             {sequenciaAtual(diasFeitos()) > 0 && <p className="sequencia"><IconeInicio nome="fogo" />{TEXTOS.sequencia(sequenciaAtual(diasFeitos()))}</p>}
+          </div>
+        </>
+      )}
+
+      {tela.tipo === 'favoritos' && (
+        <>
+          <CabecalhoTela titulo={TEXTOS.favoritos} icone={<IconeInicio nome="estrela" />} onVoltar={() => setTela({ tipo: 'inicio' })} />
+          {favoritos.length === 0 && <p className="sem-favoritos">{TEXTOS.semFavoritos}</p>}
+          <div className="lista-botoes">
+            {favoritos.map((id) => <Fragment key={id}>{botao(tituloEstatistica(id, idioma, nomesEstados), () => abrirQuiz(id), iconeQuiz(id))}</Fragment>)}
           </div>
         </>
       )}
@@ -628,9 +660,10 @@ function Jogo() {
       {tela.tipo === 'bandeirasEstados' && (
         <>
           <CabecalhoTela
+            favorito={tela.pais && `bandeiras:${tela.pais}`}
             titulo={tela.pais ? `${TEXTOS.treinoBandeiras} · ${nomeDoPais(tela.pais, PAISES.find((p) => p.alpha2 === tela.pais)?.nome ?? '', idioma)}` : TEXTOS.treinoBandeiras}
             icone={<IconeInicio nome="bandeira" />}
-            onVoltar={() => setTela(tela.pais ? { tipo: 'bandeirasEstados' } : { tipo: 'treino' })}
+            onVoltar={() => setTela(tela.pai ?? (tela.pais ? { tipo: 'bandeirasEstados' } : { tipo: 'treino' }))}
           />
           {!tela.pais && seletorBandeiras('estados', setTela)}
           <BandeirasEstados pais={tela.pais} onEscolher={(pais) => setTela({ tipo: 'bandeirasEstados', pais })} />
@@ -638,11 +671,12 @@ function Jogo() {
       )}
       {(tela.tipo === 'bandeiras' || tela.tipo === 'capitais') && tela.grupo !== undefined && (
         <Perguntas
+          favorito={`perg:${tela.tipo}:${tela.grupo}`}
           alvos={paisesDoGrupo(tela.grupo)}
           aoFim={(acertos, total, ms, treino) => { if (!treino) registrarRodada(`perg:${tela.tipo}:${tela.grupo}`, acertos, total, ms) }}
           tipos={tela.tipo === 'bandeiras' ? TIPOS_BANDEIRA : TIPOS_CAPITAL}
           titulo={`${tela.tipo === 'bandeiras' ? TEXTOS.treinoBandeiras : TEXTOS.treinoCapitais} · ${TEXTOS.gruposRegiao[tela.grupo - 1]}`}
-          onVoltar={() => setTela({ tipo: tela.tipo })}
+          onVoltar={() => setTela(tela.pai ?? { tipo: tela.tipo })}
         />
       )}
 
@@ -663,7 +697,7 @@ function Jogo() {
 
       {tela.tipo === 'codigos' && <Codigos onVoltar={() => setTela({ tipo: 'configuracoes' })} onFps={() => mudarConfig({ ...config, fpsLiberado: true })} />}
 
-      {tela.tipo === 'extras' && <Extras paises={dados.paises ?? []} direto={tela.direto} onVoltar={() => setTela({ tipo: tela.direto ? 'pesquisa' : 'treino' })} />}
+      {tela.tipo === 'extras' && <Extras paises={dados.paises ?? []} direto={tela.direto} onVoltar={() => setTela(tela.pai ?? { tipo: tela.direto ? 'pesquisa' : 'treino' })} />}
 
       {tela.tipo === 'estudo' && <Estudo paises={dados.paises ?? []} onVoltar={() => setTela({ tipo: 'inicio' })} />}
 
@@ -696,7 +730,7 @@ function Jogo() {
         const escolhido: Modo | 'relogio' = tela.escolhido ?? 'clicar'
         return (
         <>
-          <CabecalhoTela titulo={infoQuiz(tela.quizId).titulo} icone={iconeQuiz(tela.quizId)} onVoltar={() => setTela(tela.pai)} />
+          <CabecalhoTela favorito={tela.quizId} titulo={infoQuiz(tela.quizId).titulo} icone={iconeQuiz(tela.quizId)} onVoltar={() => setTela(tela.pai)} />
           {usuarios.lista.length > 1 && (
             <button type="button" className="jogando-como" onClick={() => { trocarUsuario((usuarios.atual + 1) % usuarios.lista.length); atualizarUsuarios() }}>
               {TEXTOS.jogandoComo}: {usuarios.lista[usuarios.atual]}

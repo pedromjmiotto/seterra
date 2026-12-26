@@ -271,6 +271,8 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
     return () => anotarDominio()
   }, [tela])
   useVoltaAndroid(tela, setTela)
+  // Aberto direto nesta tela, pelos favoritos: o voltar sai daqui.
+  const abriuAqui = inicial?.t === tela.t
   // Muda a cada partida para reler o progresso gravado.
   const [, setVersao] = useState(0)
   const paisAberto = tela.t === 'paises' ? null : tela.pais
@@ -405,9 +407,10 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
     return (
       <section className="dominio">
         <CabecalhoTela
+          favorito={grupo === undefined && doPais.length > 1 ? `dom:estados:${pais}` : undefined}
           titulo={nomePais(pais) + (grupo === undefined ? '' : ` · ${TEXTOS.grupo(grupo + 1)}`)}
           icone={<IconeContinente nome={regiao} />}
-          onVoltar={() => setTela(grupo === undefined ? { t: 'paises' } : { t: 'pais', pais })}
+          onVoltar={() => (grupo !== undefined ? setTela({ t: 'pais', pais }) : abriuAqui ? onVoltar() : setTela({ t: 'paises' }))}
         />
         <ListaItens key={grupo ?? 'todos'} nomes={doGrupo.map((e) => nomeDe(e.estado.id))} />
         <div className="lista-botoes">
@@ -542,7 +545,7 @@ export function DominioAmerica({ regiao, alcance, paises, onVoltar, inicial }: D
     if (juntas.length && disponiveis > 50) opcoes.push({ pedido: disponiveis, efetivo: disponiveis })
     return (
       <section className="dominio">
-        <CabecalhoTela titulo={unica ? nomePais(pais) : `${nomeDe(id)} (${nomePais(pais)})`} icone={<IconeContinente nome={regiao} />} onVoltar={() => setTela(unica ? { t: 'paises' } : { t: 'cidades', pais })} />
+        <CabecalhoTela favorito={`dom:${eua ? 'eua' : 'am'}:${id}`} titulo={unica ? nomePais(pais) : `${nomeDe(id)} (${nomePais(pais)})`} icone={<IconeContinente nome={regiao} />} onVoltar={() => (abriuAqui ? onVoltar() : setTela(unica ? { t: 'paises' } : { t: 'cidades', pais }))} />
         {juntas.length > 0 && <p className="dominio-aviso">{juntas.map((i) => nomeDe(i)).join(', ')}</p>}
         <div className="lista-botoes">
           {opcoes.map((o) => (

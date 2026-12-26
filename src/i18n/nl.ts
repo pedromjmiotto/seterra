@@ -273,6 +273,9 @@ export const nl = {
   diasSeguidos: "Dagen op rij dagelijkse uitdaging",
   completar: "Voltooi",
   deTotal: (a: string, b: string) => `${a} van ${b}`,
+  favoritos: "Favorieten",
+  favoritar: "Toevoegen aan favorieten",
+  semFavoritos: "Tik op de ster bovenaan een quiz om hem hier te bewaren.",
   conquistas: 'Prestaties',
   conquistasNomes: {
     'primeira-partida': 'Eerste partij',

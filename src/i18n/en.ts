@@ -261,6 +261,9 @@ export const en: Textos = {
   diasSeguidos: "Daily challenge days in a row",
   completar: "Complete",
   deTotal: (a: string, b: string) => `${a} of ${b}`,
+  favoritos: "Favorites",
+  favoritar: "Add to favorites",
+  semFavoritos: "Tap the star at the top of a quiz to keep it here.",
   conquistas: 'Achievements',
   conquistasNomes: {
     'primeira-partida': 'First game',

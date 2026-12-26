@@ -49,6 +49,7 @@ Não reabrir sem ele pedir. As exceções sobre dados estão no `CLAUDE.md`.
 - 2026-12-26: **configurações em abas** no alto, como em jogo grande, para não rolar a tela.
 - 2026-12-26: **estatísticas** mostram "feitos de total", e o total é sempre o verdadeiro, contado das listas do jogo; com precisão, tempo jogado e lista completa de conquistas.
 - 2026-12-26: **começo do quiz** mostra 2 ou 3 nomes e três pontinhos; o toque abre a lista inteira, em letra clara e menor.
+- 2026-12-26: **fazer o que o Seterra tem e aqui faltava:** lista de favoritos; placar on-line; e quiz das maiores cidades do mundo, escolhendo no alto 25, 50, 75 ou 100, como nos outros quizzes de cidades.
 
 ## Textos
 - Tudo traduzido nos idiomas do app, menos nomes de cidades.

@@ -261,6 +261,9 @@ export const fr = {
   diasSeguidos: "Jours de défi quotidien d’affilée",
   completar: "Terminer",
   deTotal: (a: string, b: string) => `${a} sur ${b}`,
+  favoritos: "Favoris",
+  favoritar: "Ajouter aux favoris",
+  semFavoritos: "Touchez l’étoile en haut d’un quiz pour le garder ici.",
   conquistas: 'Succès',
   conquistasNomes: {
     'primeira-partida': 'Première partie',

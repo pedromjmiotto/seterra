@@ -142,3 +142,14 @@ Pedido do usuário em 2026-12-26, comparando com a descrição do Seterra na loj
 - **Arquivos:** `src/components/ListaItens.css`, `src/dominio/DominioAmerica.tsx`, docs.
 - **Verificação:** todas as etapas do `npm run check`; fotos antes e depois. Não testado num celular de verdade.
 - **Commit:** "Lista de nomes mostra que continua e botões de cidades sem quebra".
+
+### Rodada 494 — Lista de favoritos
+
+- **O que mudou:** a tela de começo dos quizzes ganhou uma estrela no alto. O quiz marcado aparece em "Favoritos", novo botão da tela inicial; dali ele abre direto, e o voltar traz de volta para a lista.
+- **Vale em:** países, continentes, estados de um país, cidades de um estado, bandeiras, capitais por região e "Mais quizzes". O quiz de capitais dos estados abre pela tela do país. Quiz de um grupo de estados não tem estrela.
+- **Vai junto na cópia do progresso.** Lista estragada não derruba o app.
+- **Medido, sem mudança:** o arrasto logo depois da pinça nos mapas de "Membros" perdia um quadro em cada três no robô (51 de 153), mas zero com o limite de quadros do navegador desligado e zero com a gravação ligada. A causa não está provada; parece do robô, não do jogo.
+- **Decidido:** quiz das maiores cidades e placar on-line, que esperam a lista da ONU e a conta da Cloudflare (`planos/PLACAR_ONLINE.md`).
+- **Arquivos:** `src/game/favoritos.ts`, `src/components/{Cabecalho,IconesInicio}.tsx`, `src/App.tsx`, `src/dominio/DominioAmerica.tsx`, `src/extras/Extras.tsx`, `src/perguntas/Perguntas.tsx`, `src/game/dominio.ts`, 19 idiomas.
+- **Verificação:** todas as etapas do `npm run check`, com teste novo; robô abriu um favorito de cada tipo e voltou; fotos em 360 e 320 px, escuro e com texto grande. Traduções escritas pelo modelo, sem revisão de falante. Não testado num celular de verdade.
+- **Commit:** "Lista de favoritos com estrela nos quizzes".

@@ -261,6 +261,9 @@ export const fil = {
   diasSeguidos: "Sunod-sunod na araw ng hamon",
   completar: "Tapusin",
   deTotal: (a: string, b: string) => `${a} sa ${b}`,
+  favoritos: "Mga paborito",
+  favoritar: "Idagdag sa mga paborito",
+  semFavoritos: "I-tap ang bituin sa itaas ng quiz para itago ito rito.",
   conquistas: 'Mga tagumpay',
   conquistasNomes: {
     'primeira-partida': 'Unang laro',

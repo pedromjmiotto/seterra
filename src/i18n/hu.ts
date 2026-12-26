@@ -261,6 +261,9 @@ export const hu = {
   diasSeguidos: "Napi kihívás egymást követő napokon",
   completar: "Teljesítsd",
   deTotal: (a: string, b: string) => `${a} / ${b}`,
+  favoritos: "Kedvencek",
+  favoritar: "Hozzáadás a kedvencekhez",
+  semFavoritos: "Koppints a csillagra a kvíz tetején, hogy itt megőrizd.",
   conquistas: 'Eredmények',
   conquistasNomes: {
     'primeira-partida': 'Első játszma',

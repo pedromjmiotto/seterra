@@ -261,6 +261,9 @@ export const ro = {
   diasSeguidos: "Zile la rând cu provocarea zilnică",
   completar: "Termină",
   deTotal: (a: string, b: string) => `${a} din ${b}`,
+  favoritos: "Favorite",
+  favoritar: "Adaugă la favorite",
+  semFavoritos: "Atinge steaua din partea de sus a unui quiz ca să îl păstrezi aici.",
   conquistas: 'Realizări',
   conquistasNomes: {
     'primeira-partida': 'Prima partidă',
