@@ -19,12 +19,14 @@ const esperando = new Map<number, (r: Resposta | undefined) => void>()
 let pedidos = 0
 
 // As contas da imagem ficam fora da linha principal: nela, pintar e gravar o relevo parava o mapa por 80 ms num celular lento.
-// A foto da Terra é lida aqui e entregue pronta: no exe, o trabalhador não consegue abrir arquivos.
 async function iniciar(): Promise<Worker> {
-  const img = new Image()
-  img.src = urlRelevo
-  await img.decode()
-  const mapa = await createImageBitmap(img)
+  // O arquivo vai fechado, e o trabalhador o abre: aqui, abrir parava a tela por 90 ms. No exe não dá para ler o arquivo assim, e ele vai aberto.
+  const foto = await fetch(urlRelevo).then((r) => (r.ok ? r.blob() : Promise.reject(new Error('relevo')))).catch(async () => {
+    const img = new Image()
+    img.src = urlRelevo
+    await img.decode()
+    return createImageBitmap(img)
+  })
   const w = new RelevoWorker()
   w.onmessage = (e: MessageEvent<Resposta>) => {
     esperando.get(e.data.n)?.(e.data)
@@ -36,7 +38,7 @@ async function iniciar(): Promise<Worker> {
     for (const f of esperando.values()) f(undefined)
     esperando.clear()
   }
-  w.postMessage(mapa, [mapa])
+  w.postMessage(foto, foto instanceof Blob ? [] : [foto])
   return w
 }
 

@@ -28,3 +28,12 @@
 - **Arquivos:** `src/components/GeoMap.tsx`, docs.
 - **Verificação:** todas as etapas do `npm run check` (521 testes); fotos comparadas com a versão anterior: 152 em pé, iguais (uma foto antiga saiu duplicada, falha de captura; repetida três vezes, igual), 20 deitadas e 20 de computador, só com o nome sorteado diferente; digitar, cidades, estudo e resultado; mesmos toques com dedo e mouse, mesmas respostas; placa derrubada de propósito no meio do jogo, e o mapa seguiu inteiro ao arrastar. Movimento a 8x: mundo e Américas, 0 quadros perdidos. Não testado num celular de verdade.
 - **Commit:** "Mapa do mundo abre com metade da espera".
+
+### Rodada 464 — Menus sem a parada da foto da Terra
+
+- **O que mudou:** no "Mapa realista", com a pessoa ainda nos menus ("Mapas", "Modo estudo"), a tela parava uns 100 ms num celular lento (4x): era a foto da Terra sendo aberta para adiantar o relevo. Agora o arquivo vai fechado para o trabalhador, que o abre. Pior quadro em "Mapas": de 103 para 39 ms; em "Modo estudo > Europa": de 115 para 39 ms.
+- **Medido sem achar nada maior a corrigir:** 30 telas (menus, estudo, domínios, estados, cidades, digitar, ajustes, busca, jogos de "Mais quizzes"). Quase todas abrem com o pior quadro abaixo de 80 ms a 4x. A primeira tela pesada da sessão paga mais (110 a 160 ms no estudo e no Domínio da Ásia), porque as letras e as bandeiras ainda não foram lidas; repetida em outra ordem, cai para 60 a 110 ms.
+- **Tentado e desfeito:** não montar os cartões do estudo fora da tela (`content-visibility`): não mudou a medida.
+- **Arquivos:** `src/components/relevo.ts`, `relevo.worker.ts`, docs.
+- **Verificação:** todas as etapas do `npm run check` (521 testes); relevo sem internet, no Electron e com a foto falhando de propósito (cai no mapa comum); fotos do realista comparadas com a versão anterior. Não testado num celular de verdade.
+- **Commit:** "Menus sem a parada da foto da Terra".

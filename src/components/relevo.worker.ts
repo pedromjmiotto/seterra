@@ -1,22 +1,29 @@
 import { colorir, type Fonte, type Pedido } from './relevoContas'
 
-let fonte: Fonte | undefined
+let fonte: Promise<Fonte> | undefined
 const tela = (width: number, height: number) => new OffscreenCanvas(width, height).getContext('2d', { willReadFrequently: true })!
 
-onmessage = async (e: MessageEvent<ImageBitmap | (Pedido & { n: number })>) => {
+async function ler(foto: ImageBitmap | Blob): Promise<Fonte> {
+  const mapa = await createImageBitmap(foto)
+  const { width, height } = mapa
+  const ctx = tela(width, height)
+  ctx.drawImage(mapa, 0, 0)
+  mapa.close()
+  return ctx.getImageData(0, 0, width, height)
+}
+
+onmessage = async (e: MessageEvent<ImageBitmap | Blob | (Pedido & { n: number })>) => {
   const p = e.data
-  if (p instanceof ImageBitmap) {
-    const { width, height } = p
-    const ctx = tela(width, height)
-    ctx.drawImage(p, 0, 0)
-    p.close()
-    fonte = ctx.getImageData(0, 0, width, height)
+  if (p instanceof ImageBitmap || p instanceof Blob) {
+    fonte = ler(p)
+    // Foto ruim: quem pedir o relevo recebe a falha.
+    fonte.catch(() => {})
     return
   }
   try {
     const ctx = tela(p.colunas, p.linhas)
     const saida = ctx.createImageData(p.colunas, p.linhas)
-    const cores = colorir(p, fonte!, saida.data)
+    const cores = colorir(p, await fonte!, saida.data)
     ctx.putImageData(saida, 0, 0)
     postMessage({ n: p.n, blob: await ctx.canvas.convertToBlob({ type: 'image/jpeg', quality: 0.85 }), cores })
   } catch {
