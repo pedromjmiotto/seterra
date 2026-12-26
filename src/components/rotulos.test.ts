@@ -29,6 +29,18 @@ it('nome revelado mais largo que o mapa diminui até caber; o que já cabe fica 
   expect(nome.style.fontSize).toBe('')
 })
 
+it('o nome do país errado não cobre o lugar certo, logo abaixo do nome revelado', () => {
+  document.body.innerHTML = '<svg><g><text class="rotulo-revelado"></text><text class="rotulo-errado"></text></g></svg>'
+  const svg = document.querySelector('svg')!
+  svg.getBoundingClientRect = () => new DOMRect(0, 0, 300, 300)
+  const [certo, errado] = [...svg.querySelectorAll('text')]
+  certo.getBoundingClientRect = () => new DOMRect(130, 100, 40, 16)
+  errado.getBoundingClientRect = () => new DOMRect(50, 120, 200, 16)
+  arrumarRotulos(svg)
+  // A base do nome certo está em 116, e o lugar vai até 146: o errado, com a folga de 4, desce para 150 (30 a mais que os 120, menos os 10 do estilo).
+  expect(errado.style.translate).toBe('0px 20px')
+})
+
 it('nome de ilha na borda entra inteiro no mapa; com o meio fora da tela, some', () => {
   document.body.innerHTML = '<svg><g><text class="rotulo-ilha"></text></g></svg>'
   const svg = document.querySelector('svg')!

@@ -31,3 +31,14 @@
 - **Arquivos:** `src/game/backup.ts` (+teste), `electron/main.ts`, `src/index.css`, `src/diario/Diario.css`, docs.
 - **Verificação:** todas as etapas do `npm run check` (556 testes, dois novos); fotos em 360, 320 e 1280 px, claro e escuro; programa aberto de verdade no computador, duas vezes seguidas. Não testado num celular de verdade.
 - **Commit:** "Importar o progresso aceita a cópia de quem usou o Modo domínio".
+
+### Rodada 504 — O país certo não fica mais escondido
+
+- **Resposta revelada:** depois de três erros, o nome do país errado podia cobrir o país certo. Na África, "República Democrática do Congo" escondia Uganda inteira. Agora o nome do erro desvia do lugar certo.
+- **Zerar progresso de um quiz:** lista só os quizzes que têm progresso; antes vinham todos.
+- **Níveis de cidades:** porcentagem e melhor tempo em linha própria.
+- **Configurações:** o acento de "Áudio" saía cortado na aba.
+- **Sobre:** o crédito dos vulcões tinha um pedaço em português em todos os idiomas.
+- **Arquivos:** `src/components/{rotulos.ts,Abas.css,Sobre.tsx}`, `src/game/zerar.ts`, `src/App.tsx`, `src/dominio/DominioAmerica.tsx`, `src/maiores/MaioresCidades.tsx`, `src/index.css`, testes, docs.
+- **Verificação:** todas as etapas do `npm run check` (557 testes, um novo); fotos em 360 e 320 px, claro e escuro. Não testado num celular de verdade.
+- **Commit:** "O nome do país errado não cobre mais o país certo".

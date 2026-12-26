@@ -88,6 +88,7 @@ export function arrumarRotulos(svg: SVGSVGElement, regiaoEm?: RegiaoEm) {
   })
 
   // O alvo revelado e o erro (nomes centralizados) têm prioridade e só são empurrados para dentro do mapa.
+  const respostas: Caixa[] = []
   for (const nome of [...svg.querySelectorAll<SVGTextElement>('.rotulo-revelado'), ...svg.querySelectorAll<SVGTextElement>('.rotulo-errado')]) {
     nome.style.translate = ''
     nome.style.fontSize = ''
@@ -106,11 +107,14 @@ export function arrumarRotulos(svg: SVGSVGElement, regiaoEm?: RegiaoEm) {
       c = new DOMRect(c.left + visto.x - meio.x, c.top + visto.y - meio.y, c.width, c.height)
       dx = Math.max(0, mapa.x + 4 - c.left) - Math.max(0, c.right + 4 - mapa.x - mapa.w)
       dy = Math.max(0, mapa.y - c.top) - Math.max(0, c.bottom - mapa.y - mapa.h)
-      // O nome do erro também sai de cima do nome certo.
-      const [fx, fy] = desviar({ x: c.left + dx, y: c.top + dy, w: c.width, h: c.height }, [...tampas, ...ocupadas], mapa)
+      const subida = nome.classList.contains('com-seta') ? -54 : nome.classList.contains('rotulo-errado') ? -10 : -14
+      // O lugar certo fica logo abaixo do nome: "República Democrática do Congo", errado, cobria Uganda inteira.
+      if (nome.classList.contains('rotulo-revelado')) respostas.push({ x: c.left + c.width / 2 - 20, y: c.bottom, w: 40, h: 16 - subida })
+      // O nome do erro sai de cima do nome certo e do lugar certo.
+      const cobre = nome.classList.contains('rotulo-errado') ? respostas : []
+      const [fx, fy] = desviar({ x: c.left + dx, y: c.top + dy, w: c.width, h: c.height }, [...tampas, ...ocupadas, ...cobre], mapa)
       dx += fx
       dy += fy
-      const subida = nome.classList.contains('com-seta') ? -54 : nome.classList.contains('rotulo-errado') ? -10 : -14
       const [ax, ay] = [dx + visto.x - meio.x, dy + visto.y - meio.y]
       if (ax || ay) nome.style.translate = `${ax * px}px ${(ay + subida) * px}px`
     }

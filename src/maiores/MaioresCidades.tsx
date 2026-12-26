@@ -47,7 +47,7 @@ export function MaioresCidades({ paises, onVoltar }: { paises: Item[]; onVoltar:
         <div className="lista-botoes">
           {QUANTAS.map((n) => (
             <button key={n} type="button" onClick={() => setTela({ t: 'modo', quantas: n })}>
-              {TEXTOS.nivelCidades(n)} <small>—&nbsp;{progressoTexto(ID_MAIORES, n)} {medalha(fracao(lerProgresso(ID_MAIORES, n) ?? { acertos: 0, total: 0 }))}</small>
+              {TEXTOS.nivelCidades(n)} <small className="nivel-progresso">{progressoTexto(ID_MAIORES, n)} {medalha(fracao(lerProgresso(ID_MAIORES, n) ?? { acertos: 0, total: 0 }))}</small>
             </button>
           ))}
         </div>

@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { zerarQuiz } from './zerar'
+import { temProgresso, zerarQuiz } from './zerar'
 
 function armazem(dados: Record<string, string>): Storage {
   const m = new Map(Object.entries(dados))
@@ -19,7 +19,9 @@ it('zera só o quiz escolhido', () => {
     'seterra:relogio:mundo:fronteiras': '5',
     'seterra:estatisticas': JSON.stringify({ 'mundo:clicar': { x: 1 }, 'europa:clicar': { x: 2 } }),
   })
+  expect(['mundo', 'europa', 'asia'].map((q) => temProgresso(q, s))).toEqual([true, true, false])
   zerarQuiz('mundo', s)
+  expect(['mundo', 'europa'].map((q) => temProgresso(q, s))).toEqual([false, true])
   expect(s.getItem('seterra:recorde:mundo:clicar')).toBeNull()
   expect(s.getItem('seterra:relogio:mundo:fronteiras')).toBeNull()
   expect(s.getItem('seterra:recorde:europa:clicar')).toBe('2000')

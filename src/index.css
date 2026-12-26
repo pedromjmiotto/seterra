@@ -733,6 +733,14 @@ body:has(.jogo-tela) .aviso-versao:disabled {
 .dominio > p + .dominio-aviso {
   margin-top: 0;
 }
+/* Porcentagem e tempo do nível em linha própria: na mesma do nome, o tempo quebrava no meio da frase. */
+.nivel-progresso {
+  display: block;
+  text-wrap: balance;
+}
+.lista-botoes button:has(.nivel-progresso) {
+  padding-block: var(--espaco-2);
+}
 .dominio-rodape {
   margin: var(--espaco-2) 0 0;
   font-size: 0.75rem;

@@ -1,4 +1,4 @@
-import { zerarQuiz } from './game/zerar'
+import { temProgresso, zerarQuiz } from './game/zerar'
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useState, Fragment, type ReactNode } from 'react'
 import { IconeContinente } from './components/IconeContinente'
 import { MedidorFps } from './components/MedidorFps'
@@ -872,13 +872,15 @@ function Ajuste({ rotulo, valor, onClick, children }: { rotulo: string; valor?: 
 // Zera o progresso de um quiz, depois de confirmar: não há como desfazer.
 function TelaZerar({ onVoltar }: { onVoltar: () => void }) {
   const [feito, setFeito] = useState('')
+  const quizzes = [...QUIZZES_MUNDO, { id: 'estados-eua' }].filter((q) => temProgresso(q.id))
   return (
     <>
       <CabecalhoTela titulo={TEXTOS.zerarQuiz} onVoltar={onVoltar} />
       <p>{TEXTOS.zerarExplica}</p>
       {feito && <p className="dominio-aviso">{feito}</p>}
+      {quizzes.length === 0 && !feito && <p className="dominio-aviso">{TEXTOS.semProgresso}</p>}
       <div className="lista-botoes">
-        {[...QUIZZES_MUNDO, { id: 'estados-eua' }].map((q) => {
+        {quizzes.map((q) => {
           const nome = infoQuiz(q.id).titulo
           return (
             <button key={q.id} type="button" onClick={() => window.confirm(TEXTOS.zerarConfirma(nome)) && (zerarQuiz(q.id), setFeito(TEXTOS.zerado(nome)))}>
