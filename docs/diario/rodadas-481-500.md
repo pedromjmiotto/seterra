@@ -78,3 +78,14 @@
 - **Arquivos:** `MenuPausa`, `usePausa`, `Chave`, `voltaAndroid`, `GeoMap`, `game/guardada`, `ClickGame`, `TypeGame`, `App`, `DominioAmerica`, os 19 idiomas, docs.
 - **Verificação:** todas as etapas do `npm run check`; fotos em 360 px (claro e escuro) e no computador; robô: relógio parado, relevo ligado na pausa, partida reaberta igual, Esc, voltar e sair. Não testado num celular de verdade.
 - **Commit:** "Menu de pausa no quiz e mapa rápido ao voltar para o app".
+
+### Rodada 488 — O mapa rápido se recupera sempre
+
+- **O que mudou:** se o celular tirar a placa de vídeo com o jogo aberto, ou se a primeira tentativa de recuperar falhar, o mapa tenta de novo (até 3 vezes). Antes, ficava no desenho lento.
+- **O que mudou:** no realista, depois da recuperação, o relevo volta nítido sozinho. Sem isso, ficava borrado até a pessoa mexer no mapa.
+- **Medido (robô, Mundo):** perda com o jogo aberto, perda fora do app e duas falhas seguidas: recupera nas três. Aparelho sem placa: para na terceira tentativa. A versão da rodada 487 não se recuperava da perda com o jogo aberto.
+- **Conferido também:** quiz de estados reabre em pausa depois de recarregar; pausa em 320 px e com texto grande.
+- **Robôs:** `robo.mjs` abre sem partida guardada.
+- **Arquivos:** `src/components/GeoMap.tsx`, `ferramentas/robo.mjs`, docs.
+- **Verificação:** todas as etapas do `npm run check`; fotos antes e depois iguais no mesmo zoom. Não testado num celular de verdade.
+- **Commit:** "Mapa rápido se recupera sempre que a placa de vídeo se perde".

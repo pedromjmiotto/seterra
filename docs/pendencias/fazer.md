@@ -6,7 +6,6 @@
 - Modo estudo: as regiões ainda param de 45 a 85 ms ao abrir (4x mais lento, rodada 473). O svg pinta os vizinhos e a placa pinta tudo de novo logo depois.
 - Mais quizzes: as fronteiras com Brasil, China, Índia e Rússia param de 56 a 74 ms ao abrir (4x mais lento, rodada 475), na montagem do mapa. Os 70 quizzes foram medidos; oceanos, rios e lagos ficam perto de 50.
 - Tablet em pé, Digitar: ponta de Hokkaido, uma ilhota das Filipinas e 42% de uma província da Coreia do Norte sob os botões.
-- Menu de pausa só existe nos quizzes de mapa (Clicar e Digitar); Perguntas, Desafio diário e Mais quizzes seguem com a seta. Avaliar.
 - Contorno dos rios: conferir se algum está incompleto.
 - **Próximo:** caixa de sugestões na Cloudflare: escrever o serviço e religar o ramo local `caixa-de-sugestoes`.
 - Limpeza de memória: os contornos de todos os países ficam abertos (uns 350 mil objetos), mesmo no quiz de um país só. Abrir só ao usar, como rios e ilhas.

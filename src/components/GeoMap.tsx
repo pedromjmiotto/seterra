@@ -548,13 +548,25 @@ function GeoMapBase({ features: itens, enquadramento, centro, faixaLat, pontos =
   const [comGl, setComGl] = useState(false)
   const [placaVoltou, setPlacaVoltou] = useState(0)
   const [telaNova, setTelaNova] = useState(0)
-  // De volta ao app, o celular nem sempre avisa que devolveu a placa de vídeo, e o mapa ficava no desenho lento até o fim do quiz: troca o canvas.
+  // O celular nem sempre devolve a placa de vídeo que tirou, e o mapa ficava no desenho lento até o fim do quiz: troca o canvas. Até 3 vezes, até a pessoa sair do app e voltar.
+  const jaTevePlaca = useRef(false)
+  const recuperarRef = useRef(() => {})
   useEffect(() => {
     let espera = 0
-    const voltou = () => {
+    let tentativas = 0
+    recuperarRef.current = () => {
       clearTimeout(espera)
-      if (document.hidden) return
-      espera = window.setTimeout(() => { if (canvasRef.current?.getContext('webgl2')?.isContextLost()) setTelaNova((v) => v + 1) }, 700)
+      if (document.hidden || !jaTevePlaca.current || tentativas >= 3) return
+      espera = window.setTimeout(() => {
+        const placa = canvasRef.current?.getContext('webgl2')
+        if (document.hidden || (placa && !placa.isContextLost())) return
+        tentativas++
+        setTelaNova((v) => v + 1)
+      }, 700 * 2 ** tentativas)
+    }
+    const voltou = () => {
+      tentativas = 0
+      recuperarRef.current()
     }
     document.addEventListener('visibilitychange', voltou)
     return () => {
@@ -1183,10 +1195,12 @@ const travarVertical = useRef(false)
         if (!montado) return
         glRef.current = gl
         semPlacaRef.current = false
+        jaTevePlaca.current = true
         // Só da cópia que fica: as outras saem no celular, e um elemento fora da página não tem cor (os países sumiam).
         porId = new Map([...copiasRef.current[periodo > 0 ? COPIAS.indexOf(0) : 0]!.querySelectorAll<SVGElement>('path.regiao[data-id]')].map((el) => [el.dataset.id!, el]))
         pintar()
         redesenharGl.current()
+        nitidoRef.current()
         setComGl(true)
       }, () => {
         glRef.current = undefined
@@ -1195,6 +1209,7 @@ const travarVertical = useRef(false)
         setTodasAsCopias(true)
         setComGl(false)
         setDetalhe(detalheRef.current)
+        recuperarRef.current()
       })
       // O celular tira a placa de vídeo do app em segundo plano: quando ela volta, o mapa é montado de novo.
       const voltou = () => setPlacaVoltou((v) => v + 1)
@@ -1203,6 +1218,7 @@ const travarVertical = useRef(false)
         semPlacaRef.current = true
         setTodasAsCopias(true)
         setDetalhe(detalheRef.current)
+        recuperarRef.current()
       }
       if (!criado) return () => canvas.removeEventListener('webglcontextrestored', voltou)
       const gl = criado

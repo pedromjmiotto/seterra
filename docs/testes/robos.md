@@ -72,3 +72,5 @@ Mapa do Modo estudo: o caminho precisa da sub-região, `["Modo estudo","Europa",
 - `rolagem.mjs`: rola a página com o dedo e mostra os quadros perdidos e o que rodou neles.
 - `abrir.mjs`: tempo de abrir o quiz de estados e a maior trava. `comparar.mjs`: diferenças entre duas pastas de fotos do `album.mjs`. Uso no topo de cada arquivo.
 - `album.mjs Europa/Portugal`: as cidades de cada estado de um país (só os países que o robô desbloqueia: US, IN, CA, GR, VU, ID, PT, ES, MH, CN, NL). `arrastar.mjs`: quiz de estados com o mapa arrastado até a borda.
+
+Cada página abre sem a partida guardada. Para testar a volta ao quiz depois de recarregar, faça antes `sessionStorage.partida = 1`.

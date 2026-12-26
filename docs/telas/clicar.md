@@ -15,4 +15,4 @@ Caminho: Começar > Europa > Europa · continente inteiro > Clicar > Jogar.
 - `MenuPausa.tsx` (botão ☰ e caixa) e `usePausa.ts` (relógio parado, sair do app, voltar do Android). Com o quiz terminado, o botão vira a seta de voltar.
 - `game/guardada.ts` guarda a partida em `peterra:partida` ao sair do app; se o Android o encerrar, ele reabre nela, em pausa. Vale uma vez e se apaga ao sair do quiz ou terminar.
 - Ajustes mudados na pausa valem na hora: o `GeoMap` vigia `data-realista` e `data-mapa-escuro`.
-- De volta ao app, se a placa de vídeo não foi devolvida em 0,7 s, o `GeoMap` troca o canvas (`telaNova`).
+- Se a placa de vídeo se perder e não voltar em 0,7 s, com o app aberto ou na volta a ele, o `GeoMap` troca o canvas (`recuperarRef`, `telaNova`), até 3 vezes; sair do app e voltar zera a conta.
