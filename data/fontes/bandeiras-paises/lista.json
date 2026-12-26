@@ -1,0 +1,3520 @@
+{
+ "AE": [
+  {
+   "id": "ARE-349",
+   "nome": "Abu Dhabi",
+   "arquivo": "Flag of Abu Dhabi.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Flag_of_Abu_Dhabi.svg/330px-Flag_of_Abu_Dhabi.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "ARE-346",
+   "nome": "Ajman",
+   "arquivo": "Flag of Ajman.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Flag_of_Ajman.svg/330px-Flag_of_Ajman.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "ARE-350",
+   "nome": "Dubay",
+   "arquivo": "Flag of Dubai.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Flag_of_Dubai.svg/330px-Flag_of_Dubai.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "ARE-341",
+   "nome": "Fujayrah",
+   "arquivo": "Flag of Fujairah (1952–1961).svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Flag_of_Fujairah_%281952%E2%80%931961%29.svg/330px-Flag_of_Fujairah_%281952%E2%80%931961%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "ARE-338",
+   "nome": "Ras Al Khaymah",
+   "arquivo": "Flag of Sharjah and Ras Al Khaimah.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Flag_of_Sharjah_and_Ras_Al_Khaimah.svg/330px-Flag_of_Sharjah_and_Ras_Al_Khaimah.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "ARE-348",
+   "nome": "Sharjah",
+   "arquivo": "Flag of Sharjah and Ras Al Khaimah.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Flag_of_Sharjah_and_Ras_Al_Khaimah.svg/330px-Flag_of_Sharjah_and_Ras_Al_Khaimah.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "ARE-339",
+   "nome": "Umm Al Qaywayn",
+   "arquivo": "Flag of Umm al-Qaiwain.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Flag_of_Umm_al-Qaiwain.svg/330px-Flag_of_Umm_al-Qaiwain.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  }
+ ],
+ "AL": [
+  {
+   "id": "ALB-1523",
+   "nome": "Berat",
+   "arquivo": "Flag of Berat.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Flag_of_Berat.svg/330px-Flag_of_Berat.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "ALB-1494",
+   "nome": "Durrës",
+   "arquivo": "Flag of Durrës.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Flag_of_Durr%C3%ABs.svg/330px-Flag_of_Durr%C3%ABs.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "ALB-1524",
+   "nome": "Elbasan",
+   "arquivo": "Flag of Elbasan County.png",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Flag_of_Elbasan_County.png/330px-Flag_of_Elbasan_County.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "ALB-1525",
+   "nome": "Gjirokastër",
+   "arquivo": "Flag of Gjirokastër County.png",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Flag_of_Gjirokast%C3%ABr_County.png/330px-Flag_of_Gjirokast%C3%ABr_County.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "ALB-1521",
+   "nome": "Korçë",
+   "arquivo": "Flag of Korçë.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Flag_of_Kor%C3%A7%C3%AB.svg/330px-Flag_of_Kor%C3%A7%C3%AB.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "ALB-1502",
+   "nome": "Kukës",
+   "arquivo": "Flag of Kukës.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Flag_of_Kuk%C3%ABs.svg/330px-Flag_of_Kuk%C3%ABs.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "ALB-1528",
+   "nome": "Lezhë",
+   "arquivo": "Flag of Lezhë County.png",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Flag_of_Lezh%C3%AB_County.png/330px-Flag_of_Lezh%C3%AB_County.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "ALB-1498",
+   "nome": "Shkodër",
+   "arquivo": "Flag of Shkodër County.png",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Flag_of_Shkod%C3%ABr_County.png/330px-Flag_of_Shkod%C3%ABr_County.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "ALB-1529",
+   "nome": "Tiranë",
+   "arquivo": "Flag of Tiranë.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Flag_of_Tiran%C3%AB.svg/330px-Flag_of_Tiran%C3%AB.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "ALB-1504",
+   "nome": "Vlorë",
+   "arquivo": "Flag of Vlorë.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Flag_of_Vlor%C3%AB.svg/330px-Flag_of_Vlor%C3%AB.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  }
+ ],
+ "AT": [
+  {
+   "id": "AUT-2322",
+   "nome": "Burgenland",
+   "arquivo": "Flag of Burgenland.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Flag_of_Burgenland.svg/330px-Flag_of_Burgenland.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "AUT-2325",
+   "nome": "Kärnten",
+   "arquivo": "Flag of Carinthia.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Flag_of_Carinthia.svg/330px-Flag_of_Carinthia.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "AUT-2330",
+   "nome": "Niederösterreich",
+   "arquivo": "Flag of Lower Austria.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Flag_of_Lower_Austria.svg/330px-Flag_of_Lower_Austria.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "AUT-2326",
+   "nome": "Oberösterreich",
+   "arquivo": "Flag of Upper Austria (state).svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Flag_of_Upper_Austria_%28state%29.svg/330px-Flag_of_Upper_Austria_%28state%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "AUT-2327",
+   "nome": "Salzburg",
+   "arquivo": "Flag of Salzburg, Vienna, Vorarlberg.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Flag_of_Salzburg%2C_Vienna%2C_Vorarlberg.svg/330px-Flag_of_Salzburg%2C_Vienna%2C_Vorarlberg.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "AUT-2323",
+   "nome": "Steiermark",
+   "arquivo": "Flag of Styria.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Flag_of_Styria.svg/330px-Flag_of_Styria.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "AUT-2329",
+   "nome": "Tirol",
+   "arquivo": "Flag of Tirol (state).svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Flag_of_Tirol_%28state%29.svg/330px-Flag_of_Tirol_%28state%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "AUT-2320",
+   "nome": "Vorarlberg",
+   "arquivo": "Flag of Salzburg, Vienna, Vorarlberg.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Flag_of_Salzburg%2C_Vienna%2C_Vorarlberg.svg/330px-Flag_of_Salzburg%2C_Vienna%2C_Vorarlberg.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "AUT-2331",
+   "nome": "Wien",
+   "arquivo": "Flag of Salzburg, Vienna, Vorarlberg.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Flag_of_Salzburg%2C_Vienna%2C_Vorarlberg.svg/330px-Flag_of_Salzburg%2C_Vienna%2C_Vorarlberg.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  }
+ ],
+ "AU": [
+  {
+   "id": "AUS-2653",
+   "nome": "Australian Capital Territory",
+   "arquivo": "Flag of the Australian Capital Territory.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Flag_of_the_Australian_Capital_Territory.svg/330px-Flag_of_the_Australian_Capital_Territory.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "AUS-2654",
+   "nome": "New South Wales",
+   "arquivo": "Flag of New South Wales.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Flag_of_New_South_Wales.svg/330px-Flag_of_New_South_Wales.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "AUS-2650",
+   "nome": "Northern Territory",
+   "arquivo": "Flag of the Northern Territory.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Flag_of_the_Northern_Territory.svg/330px-Flag_of_the_Northern_Territory.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "AUS-2657",
+   "nome": "Queensland",
+   "arquivo": "Flag of Queensland.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Flag_of_Queensland.svg/330px-Flag_of_Queensland.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "AUS-2655",
+   "nome": "South Australia",
+   "arquivo": "Flag of South Australia.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Flag_of_South_Australia.svg/330px-Flag_of_South_Australia.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "AUS-2660",
+   "nome": "Tasmania",
+   "arquivo": "Flag of Tasmania.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Flag_of_Tasmania.svg/330px-Flag_of_Tasmania.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "AUS-2656",
+   "nome": "Victoria",
+   "arquivo": "Flag of Victoria (Australia).svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Flag_of_Victoria_%28Australia%29.svg/330px-Flag_of_Victoria_%28Australia%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "AUS-2651",
+   "nome": "Western Australia",
+   "arquivo": "Flag of Western Australia.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Flag_of_Western_Australia.svg/330px-Flag_of_Western_Australia.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  }
+ ],
+ "BE": [
+  {
+   "id": "BEL-3480",
+   "nome": "Antwerp",
+   "arquivo": "Flag of Antwerp.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Flag_of_Antwerp.svg/330px-Flag_of_Antwerp.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "BEL-3474",
+   "nome": "Brussels",
+   "arquivo": "Flag of the Brussels-Capital Region.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Flag_of_the_Brussels-Capital_Region.svg/330px-Flag_of_the_Brussels-Capital_Region.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "BEL-3478",
+   "nome": "East Flanders",
+   "arquivo": "Vlag van Oost-Vlaanderen.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Vlag_van_Oost-Vlaanderen.svg/330px-Vlag_van_Oost-Vlaanderen.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "BEL-3475",
+   "nome": "Flemish Brabant",
+   "arquivo": "Flag of Flemish Brabant.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Flag_of_Flemish_Brabant.svg/330px-Flag_of_Flemish_Brabant.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "BEL-2",
+   "nome": "Hainaut",
+   "arquivo": "Generieke vlag van Henegouwen.svg",
+   "licenca": "CC0",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Generieke_vlag_van_Henegouwen.svg/330px-Generieke_vlag_van_Henegouwen.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "BEL-3",
+   "nome": "Limburg",
+   "arquivo": "Flag of Limburg (Belgium).svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Flag_of_Limburg_%28Belgium%29.svg/330px-Flag_of_Limburg_%28Belgium%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "BEL-3477",
+   "nome": "Luxembourg",
+   "arquivo": "Flag of the Province of Luxembourg (Belgium).svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Flag_of_the_Province_of_Luxembourg_%28Belgium%29.svg/330px-Flag_of_the_Province_of_Luxembourg_%28Belgium%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "BEL-3476",
+   "nome": "Namur",
+   "arquivo": "Flag of Namur Province.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Flag_of_Namur_Province.svg/330px-Flag_of_Namur_Province.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "BEL-3482",
+   "nome": "Walloon Brabant",
+   "arquivo": "Drapeau Province BE Brabant Wallon.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Drapeau_Province_BE_Brabant_Wallon.svg/330px-Drapeau_Province_BE_Brabant_Wallon.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "BEL-3479",
+   "nome": "West Flanders",
+   "arquivo": "Flag of West Flanders.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Flag_of_West_Flanders.svg/330px-Flag_of_West_Flanders.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  }
+ ],
+ "BO": [
+  {
+   "id": "BOL-1292",
+   "nome": "Chuquisaca",
+   "arquivo": "Flag of Sucre and Chuquisaca.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Flag_of_Sucre_and_Chuquisaca.svg/330px-Flag_of_Sucre_and_Chuquisaca.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "BOL-1291",
+   "nome": "Cochabamba",
+   "arquivo": "Flag of Cochabamba.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Flag_of_Cochabamba.svg/330px-Flag_of_Cochabamba.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "BOL-1293",
+   "nome": "El Beni",
+   "arquivo": "Flag of Beni Department, Bolivia.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Flag_of_Beni_Department%2C_Bolivia.svg/330px-Flag_of_Beni_Department%2C_Bolivia.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "BOL-1936",
+   "nome": "La Paz",
+   "arquivo": "Bandera de La Paz.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Bandera_de_La_Paz.svg/330px-Bandera_de_La_Paz.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "BOL-1937",
+   "nome": "Oruro",
+   "arquivo": "Flag of Oruro.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Flag_of_Oruro.svg/330px-Flag_of_Oruro.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "BOL-1938",
+   "nome": "Pando",
+   "arquivo": "Flag of Pando.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Flag_of_Pando.svg/330px-Flag_of_Pando.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "BOL-1939",
+   "nome": "Potosí",
+   "arquivo": "Flag of Potosí.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Flag_of_Potos%C3%AD.svg/330px-Flag_of_Potos%C3%AD.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "BOL-1940",
+   "nome": "Santa Cruz",
+   "arquivo": "Flag of Santa Cruz.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Flag_of_Santa_Cruz.svg/330px-Flag_of_Santa_Cruz.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "BOL-1941",
+   "nome": "Tarija",
+   "arquivo": "Flag of Tarija.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Flag_of_Tarija.svg/330px-Flag_of_Tarija.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  }
+ ],
+ "BY": [
+  {
+   "id": "BLR-2338",
+   "nome": "Brest",
+   "arquivo": "Flag of Brest Voblast, Belarus.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Flag_of_Brest_Voblast%2C_Belarus.svg/330px-Flag_of_Brest_Voblast%2C_Belarus.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "BLR-4825",
+   "nome": "City of Minsk",
+   "arquivo": "Flag of Minsk, Belarus.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Flag_of_Minsk%2C_Belarus.svg/330px-Flag_of_Minsk%2C_Belarus.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "BLR-2339",
+   "nome": "Gomel",
+   "arquivo": "Flag of Homyel Voblast.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Flag_of_Homyel_Voblast.svg/330px-Flag_of_Homyel_Voblast.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "BLR-2344",
+   "nome": "Grodno",
+   "arquivo": "Flag of Hrodna Voblasts.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Flag_of_Hrodna_Voblasts.svg/330px-Flag_of_Hrodna_Voblasts.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "BLR-2345",
+   "nome": "Minsk",
+   "arquivo": "Flag of Minsk Voblast.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Flag_of_Minsk_Voblast.svg/330px-Flag_of_Minsk_Voblast.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "BLR-2340",
+   "nome": "Mogilev",
+   "arquivo": "Flag of Mahilyow Voblast.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Flag_of_Mahilyow_Voblast.svg/330px-Flag_of_Mahilyow_Voblast.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "BLR-2341",
+   "nome": "Vitebsk",
+   "arquivo": "Flag of Vitsebsk region.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Flag_of_Vitsebsk_region.svg/330px-Flag_of_Vitsebsk_region.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  }
+ ],
+ "CH": [
+  {
+   "id": "CHE-162",
+   "nome": "Aargau",
+   "arquivo": "CHE Aargau Flag.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/CHE_Aargau_Flag.svg/330px-CHE_Aargau_Flag.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "CHE-166",
+   "nome": "Appenzell Ausserrhoden",
+   "arquivo": "Flag of Canton of Appenzell Ausserrhoden.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Flag_of_Canton_of_Appenzell_Ausserrhoden.svg/330px-Flag_of_Canton_of_Appenzell_Ausserrhoden.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "CHE-3473",
+   "nome": "Appenzell Innerrhoden",
+   "arquivo": "CHE Appenzell Innerrhoden Flag.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/CHE_Appenzell_Innerrhoden_Flag.svg/330px-CHE_Appenzell_Innerrhoden_Flag.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "CHE-3423",
+   "nome": "Basel-Landschaft",
+   "arquivo": "CHE Basel-Landschaft Flag.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/CHE_Basel-Landschaft_Flag.svg/330px-CHE_Basel-Landschaft_Flag.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "CHE-3425",
+   "nome": "Basel-Stadt",
+   "arquivo": "Flag of Canton of Basel.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Flag_of_Canton_of_Basel.svg/330px-Flag_of_Canton_of_Basel.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "CHE-3424",
+   "nome": "Bern",
+   "arquivo": "CHE Bern BE Flag.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/CHE_Bern_BE_Flag.svg/330px-CHE_Bern_BE_Flag.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "CHE-3421",
+   "nome": "Fribourg",
+   "arquivo": "Flag of Canton of Fribourg.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Flag_of_Canton_of_Fribourg.svg/330px-Flag_of_Canton_of_Fribourg.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "CHE-159",
+   "nome": "Genève",
+   "arquivo": "Flag of Canton of Geneva.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Flag_of_Canton_of_Geneva.svg/330px-Flag_of_Canton_of_Geneva.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "CHE-169",
+   "nome": "Glarus",
+   "arquivo": "CHE Kanton Glarus Flag.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/CHE_Kanton_Glarus_Flag.svg/330px-CHE_Kanton_Glarus_Flag.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "CHE-170",
+   "nome": "Graubünden",
+   "arquivo": "CHE Graubünden Flag.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/CHE_Graub%C3%BCnden_Flag.svg/330px-CHE_Graub%C3%BCnden_Flag.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "CHE-160",
+   "nome": "Jura",
+   "arquivo": "CHE Jura Flag.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/CHE_Jura_Flag.svg/330px-CHE_Jura_Flag.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "CHE-163",
+   "nome": "Lucerne",
+   "arquivo": "CHE Luzern Flag.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/CHE_Luzern_Flag.svg/330px-CHE_Luzern_Flag.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "CHE-161",
+   "nome": "Neuchâtel",
+   "arquivo": "Flag of Canton of Neuchâtel.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Flag_of_Canton_of_Neuch%C3%A2tel.svg/330px-Flag_of_Canton_of_Neuch%C3%A2tel.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "CHE-164",
+   "nome": "Nidwalden",
+   "arquivo": "Flag of Canton of Nidwalden.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Flag_of_Canton_of_Nidwalden.svg/330px-Flag_of_Canton_of_Nidwalden.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "CHE-3427",
+   "nome": "Obwalden",
+   "arquivo": "Flag of Canton of Obwalden.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Flag_of_Canton_of_Obwalden.svg/330px-Flag_of_Canton_of_Obwalden.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "CHE-167",
+   "nome": "Sankt Gallen",
+   "arquivo": "Flag of Canton of Sankt Gallen 2011.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Flag_of_Canton_of_Sankt_Gallen_2011.svg/330px-Flag_of_Canton_of_Sankt_Gallen_2011.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "CHE-171",
+   "nome": "Schaffhausen",
+   "arquivo": "Flag of Canton of Schaffhausen.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Flag_of_Canton_of_Schaffhausen.svg/330px-Flag_of_Canton_of_Schaffhausen.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "CHE-173",
+   "nome": "Schwyz",
+   "arquivo": "Flag of Canton of Schwyz.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Flag_of_Canton_of_Schwyz.svg/330px-Flag_of_Canton_of_Schwyz.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "CHE-3426",
+   "nome": "Solothurn",
+   "arquivo": "CHE Solothurn SO Flag.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/CHE_Solothurn_SO_Flag.svg/330px-CHE_Solothurn_SO_Flag.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "CHE-174",
+   "nome": "Thurgau",
+   "arquivo": "CHE Thurgau Flag.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/CHE_Thurgau_Flag.svg/330px-CHE_Thurgau_Flag.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "CHE-168",
+   "nome": "Ticino",
+   "arquivo": "CHE Ticino Flag.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/CHE_Ticino_Flag.svg/330px-CHE_Ticino_Flag.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "CHE-175",
+   "nome": "Uri",
+   "arquivo": "Flag of Canton of Uri.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Flag_of_Canton_of_Uri.svg/330px-Flag_of_Canton_of_Uri.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "CHE-165",
+   "nome": "Valais",
+   "arquivo": "CHE Valais Flag.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/CHE_Valais_Flag.svg/330px-CHE_Valais_Flag.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "CHE-3422",
+   "nome": "Vaud",
+   "arquivo": "CHE Vaud Flag.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/CHE_Vaud_Flag.svg/330px-CHE_Vaud_Flag.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "CHE-177",
+   "nome": "Zug",
+   "arquivo": "Flag of Canton of Zug.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Flag_of_Canton_of_Zug.svg/330px-Flag_of_Canton_of_Zug.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "CHE-176",
+   "nome": "Zürich",
+   "arquivo": "CHE Zürich Flag.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/CHE_Z%C3%BCrich_Flag.svg/330px-CHE_Z%C3%BCrich_Flag.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  }
+ ],
+ "CZ": [
+  {
+   "id": "CZE-1593",
+   "nome": "Jihočeský",
+   "arquivo": "Flag of South Bohemian Region.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Flag_of_South_Bohemian_Region.svg/330px-Flag_of_South_Bohemian_Region.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "CZE-10370",
+   "nome": "Jihomoravský",
+   "arquivo": "Flag of South Moravian Region.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Flag_of_South_Moravian_Region.svg/330px-Flag_of_South_Moravian_Region.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "CZE-1590",
+   "nome": "Karlovarský",
+   "arquivo": "Flag of Karlovy Vary Region.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Flag_of_Karlovy_Vary_Region.svg/330px-Flag_of_Karlovy_Vary_Region.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "CZE-1598",
+   "nome": "Královéhradecký",
+   "arquivo": "Flag of Hradec Kralove Region.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Flag_of_Hradec_Kralove_Region.svg/330px-Flag_of_Hradec_Kralove_Region.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "CZE-1597",
+   "nome": "Liberecký",
+   "arquivo": "Flag of Liberec Region.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Flag_of_Liberec_Region.svg/330px-Flag_of_Liberec_Region.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "CZE-1612",
+   "nome": "Moravskoslezský",
+   "arquivo": "Flag of Moravian-Silesian Region.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Flag_of_Moravian-Silesian_Region.svg/330px-Flag_of_Moravian-Silesian_Region.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "CZE-10372",
+   "nome": "Olomoucký",
+   "arquivo": "Flag of Olomouc Region.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Flag_of_Olomouc_Region.svg/330px-Flag_of_Olomouc_Region.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "CZE-10373",
+   "nome": "Pardubický",
+   "arquivo": "Flag of Pardubice Region.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Flag_of_Pardubice_Region.svg/330px-Flag_of_Pardubice_Region.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "CZE-1595",
+   "nome": "Prague",
+   "arquivo": "Flag of Prague.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Flag_of_Prague.svg/330px-Flag_of_Prague.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "CZE-1596",
+   "nome": "Středočeský",
+   "arquivo": "Vlajka Středočeského kraje.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Vlajka_St%C5%99edo%C4%8Desk%C3%A9ho_kraje.svg/330px-Vlajka_St%C5%99edo%C4%8Desk%C3%A9ho_kraje.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "CZE-10368",
+   "nome": "Ústecký",
+   "arquivo": "Flag of Usti nad Labem Region.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Flag_of_Usti_nad_Labem_Region.svg/330px-Flag_of_Usti_nad_Labem_Region.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "CZE-1594",
+   "nome": "Vysočina",
+   "arquivo": "Flag of Vysocina Region.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Flag_of_Vysocina_Region.svg/330px-Flag_of_Vysocina_Region.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  }
+ ],
+ "DE": [
+  {
+   "id": "DEU-1573",
+   "nome": "Baden-Württemberg",
+   "arquivo": "Flag of Baden-Württemberg.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Flag_of_Baden-W%C3%BCrttemberg.svg/330px-Flag_of_Baden-W%C3%BCrttemberg.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "DEU-1591",
+   "nome": "Bayern",
+   "arquivo": "Flag of Bavaria (striped).svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Flag_of_Bavaria_%28striped%29.svg/330px-Flag_of_Bavaria_%28striped%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "DEU-1599",
+   "nome": "Berlin",
+   "arquivo": "Flag of Berlin.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Flag_of_Berlin.svg/330px-Flag_of_Berlin.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "DEU-3487",
+   "nome": "Brandenburg",
+   "arquivo": "Flag of Brandenburg.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Flag_of_Brandenburg.svg/330px-Flag_of_Brandenburg.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "DEU-1575",
+   "nome": "Bremen",
+   "arquivo": "Flag of Bremen.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Flag_of_Bremen.svg/330px-Flag_of_Bremen.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "DEU-1578",
+   "nome": "Hamburg",
+   "arquivo": "Flag of Hamburg.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Flag_of_Hamburg.svg/330px-Flag_of_Hamburg.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "DEU-1574",
+   "nome": "Hessen",
+   "arquivo": "Flag of Hesse.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Flag_of_Hesse.svg/330px-Flag_of_Hesse.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "DEU-3488",
+   "nome": "Mecklenburg-Vorpommern",
+   "arquivo": "Flag of Mecklenburg-Western Pomerania.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Flag_of_Mecklenburg-Western_Pomerania.svg/330px-Flag_of_Mecklenburg-Western_Pomerania.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "DEU-1576",
+   "nome": "Niedersachsen",
+   "arquivo": "Flag of Lower Saxony.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Flag_of_Lower_Saxony.svg/330px-Flag_of_Lower_Saxony.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "DEU-1572",
+   "nome": "Nordrhein-Westfalen",
+   "arquivo": "Flag of North Rhine-Westphalia.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Flag_of_North_Rhine-Westphalia.svg/330px-Flag_of_North_Rhine-Westphalia.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "DEU-1580",
+   "nome": "Rheinland-Pfalz",
+   "arquivo": "Flag of Rhineland-Palatinate.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Flag_of_Rhineland-Palatinate.svg/330px-Flag_of_Rhineland-Palatinate.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "DEU-1581",
+   "nome": "Saarland",
+   "arquivo": "Flag of Saarland.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Flag_of_Saarland.svg/330px-Flag_of_Saarland.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "DEU-1601",
+   "nome": "Sachsen",
+   "arquivo": "Flag of Saxony.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Flag_of_Saxony.svg/330px-Flag_of_Saxony.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "DEU-1600",
+   "nome": "Sachsen-Anhalt",
+   "arquivo": "Flag of Saxony-Anhalt (state).svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Flag_of_Saxony-Anhalt_%28state%29.svg/330px-Flag_of_Saxony-Anhalt_%28state%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "DEU-1579",
+   "nome": "Schleswig-Holstein",
+   "arquivo": "Flag of Schleswig-Holstein.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Flag_of_Schleswig-Holstein.svg/330px-Flag_of_Schleswig-Holstein.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "DEU-1577",
+   "nome": "Thüringen",
+   "arquivo": "Flag of Thuringia.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Flag_of_Thuringia.svg/330px-Flag_of_Thuringia.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  }
+ ],
+ "EC": [
+  {
+   "id": "ECU-1266",
+   "nome": "Azuay",
+   "arquivo": "Bandera Provincia Azuay.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Bandera_Provincia_Azuay.svg/330px-Bandera_Provincia_Azuay.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "ECU-1277",
+   "nome": "Bolivar",
+   "arquivo": "Bandera Provincia Bolívar.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Bandera_Provincia_Bol%C3%ADvar.svg/330px-Bandera_Provincia_Bol%C3%ADvar.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "ECU-1278",
+   "nome": "Cañar",
+   "arquivo": "Bandera Provincia Cañar.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Bandera_Provincia_Ca%C3%B1ar.svg/330px-Bandera_Provincia_Ca%C3%B1ar.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "ECU-1409",
+   "nome": "Carchi",
+   "arquivo": "Bandera Provincia Carchi.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Bandera_Provincia_Carchi.svg/330px-Bandera_Provincia_Carchi.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "ECU-1284",
+   "nome": "Chimborazo",
+   "arquivo": "Bandera Provincia Chimborazo.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Bandera_Provincia_Chimborazo.svg/330px-Bandera_Provincia_Chimborazo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "ECU-1279",
+   "nome": "Cotopaxi",
+   "arquivo": "Bandera Provincia Cotopaxi.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Bandera_Provincia_Cotopaxi.svg/330px-Bandera_Provincia_Cotopaxi.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "ECU-1267",
+   "nome": "El Oro",
+   "arquivo": "Bandera Provincia El Oro.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Bandera_Provincia_El_Oro.svg/330px-Bandera_Provincia_El_Oro.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "ECU-1335",
+   "nome": "Esmeraldas",
+   "arquivo": "Bandera Provincia Esmeraldas.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Bandera_Provincia_Esmeraldas.svg/330px-Bandera_Provincia_Esmeraldas.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "ECU-1270",
+   "nome": "Galápagos",
+   "arquivo": "Bandera Provincia Galápagos.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Bandera_Provincia_Gal%C3%A1pagos.svg/330px-Bandera_Provincia_Gal%C3%A1pagos.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "ECU-1280",
+   "nome": "Guayas",
+   "arquivo": "Bandera de Guayaquil.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Bandera_de_Guayaquil.svg/330px-Bandera_de_Guayaquil.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "ECU-1410",
+   "nome": "Imbabura",
+   "arquivo": "Bandera Provincia Imbabura.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Bandera_Provincia_Imbabura.svg/330px-Bandera_Provincia_Imbabura.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "ECU-1268",
+   "nome": "Loja",
+   "arquivo": "Bandera Provincia Loja.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Bandera_Provincia_Loja.svg/330px-Bandera_Provincia_Loja.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "ECU-1285",
+   "nome": "Morona Santiago",
+   "arquivo": "Bandera Provincia Morona Santiago.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Bandera_Provincia_Morona_Santiago.svg/330px-Bandera_Provincia_Morona_Santiago.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "ECU-1289",
+   "nome": "Napo",
+   "arquivo": "Bandera Provincia Napo.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Bandera_Provincia_Napo.svg/330px-Bandera_Provincia_Napo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "ECU-1286",
+   "nome": "Orellana",
+   "arquivo": "Bandera Provincia Orellana.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Bandera_Provincia_Orellana.svg/330px-Bandera_Provincia_Orellana.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "ECU-1288",
+   "nome": "Pastaza",
+   "arquivo": "Bandera Provincia Pastaza.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Bandera_Provincia_Pastaza.svg/330px-Bandera_Provincia_Pastaza.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "ECU-5507",
+   "nome": "Santa Elena",
+   "arquivo": "Bandera Provincia Santa Elena.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Bandera_Provincia_Santa_Elena.svg/330px-Bandera_Provincia_Santa_Elena.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "ECU-1411",
+   "nome": "Sucumbios",
+   "arquivo": "Bandera Provincia Sucumbíos.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Bandera_Provincia_Sucumb%C3%ADos.svg/330px-Bandera_Provincia_Sucumb%C3%ADos.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "ECU-1290",
+   "nome": "Tungurahua",
+   "arquivo": "Bandera Provincia Tungurahua.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Bandera_Provincia_Tungurahua.svg/330px-Bandera_Provincia_Tungurahua.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "ECU-1269",
+   "nome": "Zamora Chinchipe",
+   "arquivo": "Bandera Provincia Zamora Chinchipe.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Bandera_Provincia_Zamora_Chinchipe.svg/330px-Bandera_Provincia_Zamora_Chinchipe.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  }
+ ],
+ "EE": [
+  {
+   "id": "EST-1654",
+   "nome": "Harju",
+   "arquivo": "Flag of et-Harju maakond.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Flag_of_et-Harju_maakond.svg/330px-Flag_of_et-Harju_maakond.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "EST-1660",
+   "nome": "Hiiu",
+   "arquivo": "Hiiumaa lipp.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Hiiumaa_lipp.svg/330px-Hiiumaa_lipp.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "EST-1655",
+   "nome": "Ida-Viru",
+   "arquivo": "Ida-Virumaa lipp.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Ida-Virumaa_lipp.svg/330px-Ida-Virumaa_lipp.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "EST-1656",
+   "nome": "Järva",
+   "arquivo": "Flag of et-Järva maakond.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Flag_of_et-J%C3%A4rva_maakond.svg/330px-Flag_of_et-J%C3%A4rva_maakond.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "EST-1657",
+   "nome": "Jõgeva",
+   "arquivo": "Jõgevamaa lipp.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/J%C3%B5gevamaa_lipp.svg/330px-J%C3%B5gevamaa_lipp.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "EST-1661",
+   "nome": "Lääne",
+   "arquivo": "Läänemaa lipp.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/L%C3%A4%C3%A4nemaa_lipp.svg/330px-L%C3%A4%C3%A4nemaa_lipp.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "EST-1658",
+   "nome": "Lääne-Viru",
+   "arquivo": "Lääne-Virumaa lipp.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/L%C3%A4%C3%A4ne-Virumaa_lipp.svg/330px-L%C3%A4%C3%A4ne-Virumaa_lipp.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "EST-2346",
+   "nome": "Pärnu",
+   "arquivo": "Pärnumaa lipp.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/P%C3%A4rnumaa_lipp.svg/330px-P%C3%A4rnumaa_lipp.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "EST-2347",
+   "nome": "Põlva",
+   "arquivo": "Põlvamaa lipp.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/P%C3%B5lvamaa_lipp.svg/330px-P%C3%B5lvamaa_lipp.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "EST-2348",
+   "nome": "Rapla",
+   "arquivo": "Raplamaa lipp.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Raplamaa_lipp.svg/330px-Raplamaa_lipp.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "EST-2352",
+   "nome": "Saare",
+   "arquivo": "Saaremaa lipp.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Saaremaa_lipp.svg/330px-Saaremaa_lipp.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "EST-1659",
+   "nome": "Tartu",
+   "arquivo": "Tartumaa lipp.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Tartumaa_lipp.svg/330px-Tartumaa_lipp.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "EST-2349",
+   "nome": "Valga",
+   "arquivo": "Valgamaa lipp.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Valgamaa_lipp.svg/330px-Valgamaa_lipp.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "EST-2350",
+   "nome": "Viljandi",
+   "arquivo": "Viljandimaa lipp.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Viljandimaa_lipp.svg/330px-Viljandimaa_lipp.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "EST-2351",
+   "nome": "Võru",
+   "arquivo": "Võrumaa lipp.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/V%C3%B5rumaa_lipp.svg/330px-V%C3%B5rumaa_lipp.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  }
+ ],
+ "ET": [
+  {
+   "id": "ETH-3133",
+   "nome": "Addis Ababa",
+   "arquivo": "Flag of Addis Ababa.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Flag_of_Addis_Ababa.svg/330px-Flag_of_Addis_Ababa.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "ETH-3111",
+   "nome": "Afar",
+   "arquivo": "Flag of the Afar Region.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Flag_of_the_Afar_Region.svg/330px-Flag_of_the_Afar_Region.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "ETH-3109",
+   "nome": "Amhara",
+   "arquivo": "Flag of the Amhara Region.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Flag_of_the_Amhara_Region.svg/330px-Flag_of_the_Amhara_Region.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "ETH-3132",
+   "nome": "Benshangul-Gumaz",
+   "arquivo": "Flag of the Benishangul-Gumuz Region.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Flag_of_the_Benishangul-Gumuz_Region.svg/330px-Flag_of_the_Benishangul-Gumuz_Region.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "ETH-3135",
+   "nome": "Dire Dawa",
+   "arquivo": "Flag of Dire Dawa, Ethiopia.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Flag_of_Dire_Dawa%2C_Ethiopia.svg/330px-Flag_of_Dire_Dawa%2C_Ethiopia.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "ETH-3130",
+   "nome": "Gambela Peoples",
+   "arquivo": "Flag of the Gambella Region.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Flag_of_the_Gambella_Region.svg/330px-Flag_of_the_Gambella_Region.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "ETH-3136",
+   "nome": "Harari People",
+   "arquivo": "Harari Flag.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Harari_Flag.svg/330px-Harari_Flag.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "ETH-3131",
+   "nome": "Oromiya",
+   "arquivo": "Flag of the Oromia Region.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Flag_of_the_Oromia_Region.svg/330px-Flag_of_the_Oromia_Region.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "ETH-3134",
+   "nome": "Somali",
+   "arquivo": "Flag of the Somali Region (1994-2008, 2018-).svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Flag_of_the_Somali_Region_%281994-2008%2C_2018-%29.svg/330px-Flag_of_the_Somali_Region_%281994-2008%2C_2018-%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "ETH-3110",
+   "nome": "Tigray",
+   "arquivo": "Flag of the Tigray Region.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Flag_of_the_Tigray_Region.svg/330px-Flag_of_the_Tigray_Region.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  }
+ ],
+ "ID": [
+  {
+   "id": "IDN-1136",
+   "nome": "Aceh",
+   "arquivo": "Flag of Aceh, Indonesia.svg",
+   "licenca": "CC0",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Flag_of_Aceh%2C_Indonesia.svg/330px-Flag_of_Aceh%2C_Indonesia.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "IDN-1232",
+   "nome": "Bali",
+   "arquivo": "Flag of Bali.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Flag_of_Bali.svg/330px-Flag_of_Bali.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "IDN-1231",
+   "nome": "Bangka-Belitung",
+   "arquivo": "Flag of Bangka-Belitung.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Flag_of_Bangka-Belitung.svg/330px-Flag_of_Bangka-Belitung.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "IDN-1226",
+   "nome": "Banten",
+   "arquivo": "Flag of Banten, Indonesia.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Flag_of_Banten%2C_Indonesia.svg/330px-Flag_of_Banten%2C_Indonesia.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "IDN-1225",
+   "nome": "Bengkulu",
+   "arquivo": "Flag of Bengkulu.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Flag_of_Bengkulu.svg/330px-Flag_of_Bengkulu.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "IDN-1837",
+   "nome": "Gorontalo",
+   "arquivo": "Flag of Gorontalo.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Flag_of_Gorontalo.svg/330px-Flag_of_Gorontalo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "IDN-1227",
+   "nome": "Jakarta Raya",
+   "arquivo": "Flag of Jakarta (vectorised).svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Flag_of_Jakarta_%28vectorised%29.svg/330px-Flag_of_Jakarta_%28vectorised%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "IDN-1930",
+   "nome": "Jambi",
+   "arquivo": "Flag of Jambi.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Flag_of_Jambi.svg/330px-Flag_of_Jambi.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "IDN-1223",
+   "nome": "Jawa Barat",
+   "arquivo": "Flag of West Java (vectorised).svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Flag_of_West_Java_%28vectorised%29.svg/330px-Flag_of_West_Java_%28vectorised%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "IDN-1224",
+   "nome": "Jawa Tengah",
+   "arquivo": "Flag of Central Java.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Flag_of_Central_Java.svg/330px-Flag_of_Central_Java.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "IDN-1233",
+   "nome": "Jawa Timur",
+   "arquivo": "Flag of East Java.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Flag_of_East_Java.svg/330px-Flag_of_East_Java.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "IDN-1228",
+   "nome": "Kalimantan Barat",
+   "arquivo": "Flag of West Kalimantan.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Flag_of_West_Kalimantan.svg/330px-Flag_of_West_Kalimantan.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "IDN-1234",
+   "nome": "Kalimantan Selatan",
+   "arquivo": "Flag of South Kalimantan.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Flag_of_South_Kalimantan.svg/330px-Flag_of_South_Kalimantan.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "IDN-1931",
+   "nome": "Kalimantan Tengah",
+   "arquivo": "Flag of Central Kalimantan.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Flag_of_Central_Kalimantan.svg/330px-Flag_of_Central_Kalimantan.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "IDN-1185",
+   "nome": "Kalimantan Timur",
+   "arquivo": "Flag of East Kalimantan.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Flag_of_East_Kalimantan.svg/330px-Flag_of_East_Kalimantan.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "IDN-1796",
+   "nome": "Kepulauan Riau",
+   "arquivo": "Flag of Riau Islands.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Flag_of_Riau_Islands.svg/330px-Flag_of_Riau_Islands.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "IDN-1229",
+   "nome": "Lampung",
+   "arquivo": "Flag of Lampung.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Flag_of_Lampung.svg/330px-Flag_of_Lampung.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "IDN-554",
+   "nome": "Maluku",
+   "arquivo": "Flag of Maluku.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Flag_of_Maluku.svg/330px-Flag_of_Maluku.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "IDN-538",
+   "nome": "Maluku Utara",
+   "arquivo": "Flag of North Maluku.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Flag_of_North_Maluku.svg/330px-Flag_of_North_Maluku.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "IDN-555",
+   "nome": "Nusa Tenggara Barat",
+   "arquivo": "Flag of West Nusa Tenggara.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Flag_of_West_Nusa_Tenggara.svg/330px-Flag_of_West_Nusa_Tenggara.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "IDN-1235",
+   "nome": "Nusa Tenggara Timur",
+   "arquivo": "Flag of East Nusa Tenggara.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Flag_of_East_Nusa_Tenggara.svg/330px-Flag_of_East_Nusa_Tenggara.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "IDN-558",
+   "nome": "Papua",
+   "arquivo": "Flag of Papua 2.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Flag_of_Papua_2.svg/330px-Flag_of_Papua_2.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "IDN-1933",
+   "nome": "Papua Barat",
+   "arquivo": "Flag of West Papua (vectorised).svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Flag_of_West_Papua_%28vectorised%29.svg/330px-Flag_of_West_Papua_%28vectorised%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "IDN-492",
+   "nome": "Riau",
+   "arquivo": "Flag of Riau.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Flag_of_Riau.svg/330px-Flag_of_Riau.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "IDN-1237",
+   "nome": "Sulawesi Barat",
+   "arquivo": "Flag of West Sulawesi.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Flag_of_West_Sulawesi.svg/330px-Flag_of_West_Sulawesi.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "IDN-1236",
+   "nome": "Sulawesi Selatan",
+   "arquivo": "Flag of South Sulawesi.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Flag_of_South_Sulawesi.svg/330px-Flag_of_South_Sulawesi.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "IDN-557",
+   "nome": "Sulawesi Tengah",
+   "arquivo": "Flag of Central Sulawesi.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Flag_of_Central_Sulawesi.svg/330px-Flag_of_Central_Sulawesi.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "IDN-556",
+   "nome": "Sulawesi Tenggara",
+   "arquivo": "Flag of Southeast Sulawesi.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Flag_of_Southeast_Sulawesi.svg/330px-Flag_of_Southeast_Sulawesi.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "IDN-513",
+   "nome": "Sulawesi Utara",
+   "arquivo": "Flag of North Sulawesi.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Flag_of_North_Sulawesi.svg/330px-Flag_of_North_Sulawesi.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "IDN-539",
+   "nome": "Sumatera Barat",
+   "arquivo": "Flag of West Sumatra.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Flag_of_West_Sumatra.svg/330px-Flag_of_West_Sumatra.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "IDN-1230",
+   "nome": "Sumatera Selatan",
+   "arquivo": "Flag of South Sumatra (vectorised).svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Flag_of_South_Sumatra_%28vectorised%29.svg/330px-Flag_of_South_Sumatra_%28vectorised%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "IDN-381",
+   "nome": "Sumatera Utara",
+   "arquivo": "Flag of North Sumatra.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Flag_of_North_Sumatra.svg/330px-Flag_of_North_Sumatra.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "IDN-540",
+   "nome": "Yogyakarta",
+   "arquivo": "Flag of Yogyakarta.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Flag_of_Yogyakarta.svg/330px-Flag_of_Yogyakarta.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  }
+ ],
+ "JP": [
+  {
+   "id": "JPN-1840",
+   "nome": "Aichi",
+   "arquivo": "Flag of Aichi Prefecture.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Flag_of_Aichi_Prefecture.svg/330px-Flag_of_Aichi_Prefecture.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "JPN-1862",
+   "nome": "Akita",
+   "arquivo": "Flag of Akita Prefecture.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Flag_of_Akita_Prefecture.svg/330px-Flag_of_Akita_Prefecture.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "JPN-1863",
+   "nome": "Aomori",
+   "arquivo": "Flag of Aomori Prefecture.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Flag_of_Aomori_Prefecture.svg/330px-Flag_of_Aomori_Prefecture.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "JPN-1855",
+   "nome": "Chiba",
+   "arquivo": "Flag of Chiba Prefecture.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Flag_of_Chiba_Prefecture.svg/330px-Flag_of_Chiba_Prefecture.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "JPN-1832",
+   "nome": "Ehime",
+   "arquivo": "Flag of Ehime Prefecture.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Flag_of_Ehime_Prefecture.svg/330px-Flag_of_Ehime_Prefecture.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "JPN-1848",
+   "nome": "Fukui",
+   "arquivo": "Flag of Fukui Prefecture.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Flag_of_Fukui_Prefecture.svg/330px-Flag_of_Fukui_Prefecture.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "JPN-1829",
+   "nome": "Fukuoka",
+   "arquivo": "Flag of Fukuoka Prefecture.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Flag_of_Fukuoka_Prefecture.svg/330px-Flag_of_Fukuoka_Prefecture.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "JPN-1864",
+   "nome": "Fukushima",
+   "arquivo": "Flag of Fukushima Prefecture.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Flag_of_Fukushima_Prefecture.svg/330px-Flag_of_Fukushima_Prefecture.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "JPN-1841",
+   "nome": "Gifu",
+   "arquivo": "Flag of Gifu Prefecture.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Flag_of_Gifu_Prefecture.svg/330px-Flag_of_Gifu_Prefecture.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "JPN-3503",
+   "nome": "Gunma",
+   "arquivo": "Flag of Gunma Prefecture.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Flag_of_Gunma_Prefecture.svg/330px-Flag_of_Gunma_Prefecture.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "JPN-1847",
+   "nome": "Hokkaidō",
+   "arquivo": "Flag of Hokkaido Prefecture.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Flag_of_Hokkaido_Prefecture.svg/330px-Flag_of_Hokkaido_Prefecture.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "JPN-1849",
+   "nome": "Hyōgo",
+   "arquivo": "Flag of Hyogo Prefecture.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Flag_of_Hyogo_Prefecture.svg/330px-Flag_of_Hyogo_Prefecture.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "JPN-1856",
+   "nome": "Ibaraki",
+   "arquivo": "Flag of Ibaraki Prefecture.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Flag_of_Ibaraki_Prefecture.svg/330px-Flag_of_Ibaraki_Prefecture.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "JPN-1842",
+   "nome": "Ishikawa",
+   "arquivo": "Flag of Ishikawa Prefecture.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Flag_of_Ishikawa_Prefecture.svg/330px-Flag_of_Ishikawa_Prefecture.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "JPN-1865",
+   "nome": "Iwate",
+   "arquivo": "Flag of Iwate Prefecture.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Flag_of_Iwate_Prefecture.svg/330px-Flag_of_Iwate_Prefecture.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "JPN-3501",
+   "nome": "Kagoshima",
+   "arquivo": "Flag of Kagoshima Prefecture.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Flag_of_Kagoshima_Prefecture.svg/330px-Flag_of_Kagoshima_Prefecture.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "JPN-1857",
+   "nome": "Kanagawa",
+   "arquivo": "Flag of Kanagawa Prefecture.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Flag_of_Kanagawa_Prefecture.svg/330px-Flag_of_Kanagawa_Prefecture.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "JPN-1834",
+   "nome": "Kōchi",
+   "arquivo": "Flag of Kochi Prefecture.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Flag_of_Kochi_Prefecture.svg/330px-Flag_of_Kochi_Prefecture.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "JPN-1830",
+   "nome": "Kumamoto",
+   "arquivo": "Flag of Kumamoto Prefecture.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Flag_of_Kumamoto_Prefecture.svg/330px-Flag_of_Kumamoto_Prefecture.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "JPN-1850",
+   "nome": "Kyōto",
+   "arquivo": "Flag of Kyoto Prefecture.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Flag_of_Kyoto_Prefecture.svg/330px-Flag_of_Kyoto_Prefecture.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "JPN-1843",
+   "nome": "Mie",
+   "arquivo": "Flag of Mie Prefecture.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Flag_of_Mie_Prefecture.svg/330px-Flag_of_Mie_Prefecture.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "JPN-1866",
+   "nome": "Miyagi",
+   "arquivo": "Flag of Miyagi Prefecture.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Flag_of_Miyagi_Prefecture.svg/330px-Flag_of_Miyagi_Prefecture.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "JPN-1831",
+   "nome": "Miyazaki",
+   "arquivo": "Flag of Miyazaki Prefecture.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Flag_of_Miyazaki_Prefecture.svg/330px-Flag_of_Miyazaki_Prefecture.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "JPN-1844",
+   "nome": "Nagano",
+   "arquivo": "Flag of Nagano Prefecture.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Flag_of_Nagano_Prefecture.svg/330px-Flag_of_Nagano_Prefecture.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "JPN-3500",
+   "nome": "Nagasaki",
+   "arquivo": "Flag of Nagasaki Prefecture.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Flag_of_Nagasaki_Prefecture.svg/330px-Flag_of_Nagasaki_Prefecture.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "JPN-1851",
+   "nome": "Nara",
+   "arquivo": "Flag of Nara Prefecture.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Flag_of_Nara_Prefecture.svg/330px-Flag_of_Nara_Prefecture.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "JPN-1867",
+   "nome": "Niigata",
+   "arquivo": "Flag of Niigata Prefecture.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Flag_of_Niigata_Prefecture.svg/330px-Flag_of_Niigata_Prefecture.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "JPN-1835",
+   "nome": "Ōita",
+   "arquivo": "Flag of Oita Prefecture.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Flag_of_Oita_Prefecture.svg/330px-Flag_of_Oita_Prefecture.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "JPN-1822",
+   "nome": "Okayama",
+   "arquivo": "Flag of Okayama Prefecture.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Flag_of_Okayama_Prefecture.svg/330px-Flag_of_Okayama_Prefecture.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "JPN-3502",
+   "nome": "Okinawa",
+   "arquivo": "Flag of Okinawa Prefecture.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Flag_of_Okinawa_Prefecture.svg/330px-Flag_of_Okinawa_Prefecture.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "JPN-1852",
+   "nome": "Ōsaka",
+   "arquivo": "Flag of Osaka Prefecture.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Flag_of_Osaka_Prefecture.svg/330px-Flag_of_Osaka_Prefecture.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "JPN-1827",
+   "nome": "Saga",
+   "arquivo": "Flag of Saga Prefecture.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Flag_of_Saga_Prefecture.svg/330px-Flag_of_Saga_Prefecture.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "JPN-1858",
+   "nome": "Saitama",
+   "arquivo": "Flag of Saitama Prefecture.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Flag_of_Saitama_Prefecture.svg/330px-Flag_of_Saitama_Prefecture.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "JPN-1853",
+   "nome": "Shiga",
+   "arquivo": "Flag of Shiga Prefecture.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Flag_of_Shiga_Prefecture.svg/330px-Flag_of_Shiga_Prefecture.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "JPN-1824",
+   "nome": "Shimane",
+   "arquivo": "Flag of Shimane Prefecture.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Flag_of_Shimane_Prefecture.svg/330px-Flag_of_Shimane_Prefecture.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "JPN-1845",
+   "nome": "Shizuoka",
+   "arquivo": "Flag of Shizuoka Prefecture.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Flag_of_Shizuoka_Prefecture.svg/330px-Flag_of_Shizuoka_Prefecture.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "JPN-1859",
+   "nome": "Tochigi",
+   "arquivo": "Flag of Tochigi Prefecture.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Flag_of_Tochigi_Prefecture.svg/330px-Flag_of_Tochigi_Prefecture.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "JPN-1836",
+   "nome": "Tokushima",
+   "arquivo": "Flag of Tokushima Prefecture.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Flag_of_Tokushima_Prefecture.svg/330px-Flag_of_Tokushima_Prefecture.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "JPN-1860",
+   "nome": "Tokyo",
+   "arquivo": "Flag of Tokyo Metropolis.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Flag_of_Tokyo_Metropolis.svg/330px-Flag_of_Tokyo_Metropolis.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "JPN-1825",
+   "nome": "Tottori",
+   "arquivo": "Flag of Tottori Prefecture.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Flag_of_Tottori_Prefecture.svg/330px-Flag_of_Tottori_Prefecture.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "JPN-1846",
+   "nome": "Toyama",
+   "arquivo": "Flag of Toyama Prefecture.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Flag_of_Toyama_Prefecture.svg/330px-Flag_of_Toyama_Prefecture.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "JPN-1854",
+   "nome": "Wakayama",
+   "arquivo": "Flag of Wakayama Prefecture.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Flag_of_Wakayama_Prefecture.svg/330px-Flag_of_Wakayama_Prefecture.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "JPN-1868",
+   "nome": "Yamagata",
+   "arquivo": "Flag of Yamagata Prefecture.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Flag_of_Yamagata_Prefecture.svg/330px-Flag_of_Yamagata_Prefecture.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "JPN-1826",
+   "nome": "Yamaguchi",
+   "arquivo": "Flag of Yamaguchi Prefecture.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Flag_of_Yamaguchi_Prefecture.svg/330px-Flag_of_Yamaguchi_Prefecture.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "JPN-1861",
+   "nome": "Yamanashi",
+   "arquivo": "Flag of Yamanashi Prefecture.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Flag_of_Yamanashi_Prefecture.svg/330px-Flag_of_Yamanashi_Prefecture.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  }
+ ],
+ "KG": [
+  {
+   "id": "KGZ-1119",
+   "nome": "Batken",
+   "arquivo": "Batken obl flag.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Batken_obl_flag.svg/330px-Batken_obl_flag.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "KGZ-1115",
+   "nome": "Bishkek",
+   "arquivo": "Flag of Bishkek.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Flag_of_Bishkek.svg/330px-Flag_of_Bishkek.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "KGZ-1116",
+   "nome": "Chuy",
+   "arquivo": "Flag of Chuy Province.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Flag_of_Chuy_Province.svg/330px-Flag_of_Chuy_Province.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "KGZ-1120",
+   "nome": "Jalal-Abad",
+   "arquivo": "Flag of Jalal-Abad Region.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Flag_of_Jalal-Abad_Region.svg/330px-Flag_of_Jalal-Abad_Region.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "KGZ-1118",
+   "nome": "Naryn",
+   "arquivo": "Naryn obl flag.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Naryn_obl_flag.svg/330px-Naryn_obl_flag.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "KGZ-1122",
+   "nome": "Osh",
+   "arquivo": "Flag of Osh.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Flag_of_Osh.svg/330px-Flag_of_Osh.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "KGZ-1121",
+   "nome": "Talas",
+   "arquivo": "Flag of Talas Province Kyrgyzstan.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Flag_of_Talas_Province_Kyrgyzstan.svg/330px-Flag_of_Talas_Province_Kyrgyzstan.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "KGZ-1117",
+   "nome": "Ysyk-Köl",
+   "arquivo": "Flag of Issyk-Kul Region.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Flag_of_Issyk-Kul_Region.svg/330px-Flag_of_Issyk-Kul_Region.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  }
+ ],
+ "KR": [
+  {
+   "id": "KOR-2507",
+   "nome": "Busan",
+   "arquivo": "Flag of Busan (2023).svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Flag_of_Busan_%282023%29.svg/330px-Flag_of_Busan_%282023%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "KOR-2504",
+   "nome": "Daegu",
+   "arquivo": "Flag of Daegu.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Flag_of_Daegu.svg/330px-Flag_of_Daegu.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "KOR-2503",
+   "nome": "Daejeon",
+   "arquivo": "Flag of Daejeon.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Flag_of_Daejeon.svg/330px-Flag_of_Daejeon.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "KOR-2496",
+   "nome": "Gangwon",
+   "arquivo": "Flag of Gangwon State.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Flag_of_Gangwon_State.svg/330px-Flag_of_Gangwon_State.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "KOR-2498",
+   "nome": "Gyeonggi",
+   "arquivo": "Flag of Gyeonggi Province.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Flag_of_Gyeonggi_Province.svg/330px-Flag_of_Gyeonggi_Province.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "KOR-2495",
+   "nome": "Incheon",
+   "arquivo": "Flag of Incheon.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Flag_of_Incheon.svg/330px-Flag_of_Incheon.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "KOR-2510",
+   "nome": "Jeju",
+   "arquivo": "Flag of Jeju Province.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Flag_of_Jeju_Province.svg/330px-Flag_of_Jeju_Province.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "KOR-2494",
+   "nome": "North Chungcheong",
+   "arquivo": "Flag of North Chungcheong Province.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Flag_of_North_Chungcheong_Province.svg/330px-Flag_of_North_Chungcheong_Province.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "KOR-2509",
+   "nome": "North Gyeongsang",
+   "arquivo": "Flag of North Gyeongsang Province.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Flag_of_North_Gyeongsang_Province.svg/330px-Flag_of_North_Gyeongsang_Province.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "KOR-2499",
+   "nome": "North Jeolla",
+   "arquivo": "Flag of North Jeolla Province (1997–2009).svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Flag_of_North_Jeolla_Province_%281997%E2%80%932009%29.svg/330px-Flag_of_North_Jeolla_Province_%281997%E2%80%932009%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "KOR-5129",
+   "nome": "Sejong",
+   "arquivo": "Flag of Sejong City.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Flag_of_Sejong_City.svg/330px-Flag_of_Sejong_City.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "KOR-2497",
+   "nome": "Seoul",
+   "arquivo": "Flag of Seoul.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Flag_of_Seoul.svg/330px-Flag_of_Seoul.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "KOR-2502",
+   "nome": "South Chungcheong",
+   "arquivo": "Flag of South Chungcheong Province.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Flag_of_South_Chungcheong_Province.svg/330px-Flag_of_South_Chungcheong_Province.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "KOR-2505",
+   "nome": "South Gyeongsang",
+   "arquivo": "Flag of South Gyeongsang Province.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Flag_of_South_Gyeongsang_Province.svg/330px-Flag_of_South_Gyeongsang_Province.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "KOR-2508",
+   "nome": "Ulsan",
+   "arquivo": "Flag of Ulsan.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Flag_of_Ulsan.svg/330px-Flag_of_Ulsan.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  }
+ ],
+ "LI": [
+  {
+   "id": "LIE-4894",
+   "nome": "Balzers",
+   "arquivo": "Flag of Balzers Liechtenstein-1.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Flag_of_Balzers_Liechtenstein-1.svg/330px-Flag_of_Balzers_Liechtenstein-1.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "LIE-4902",
+   "nome": "Eschen",
+   "arquivo": "Flag of Eschen Liechtenstein-1.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Flag_of_Eschen_Liechtenstein-1.svg/330px-Flag_of_Eschen_Liechtenstein-1.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "LIE-4897",
+   "nome": "Gamprin",
+   "arquivo": "Flag of Gamprin Liechtenstein-1.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Flag_of_Gamprin_Liechtenstein-1.svg/330px-Flag_of_Gamprin_Liechtenstein-1.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "LIE-4900",
+   "nome": "Mauren",
+   "arquivo": "Flag of Mauren Liechtenstein-1.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Flag_of_Mauren_Liechtenstein-1.svg/330px-Flag_of_Mauren_Liechtenstein-1.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "LIE-4901",
+   "nome": "Planken",
+   "arquivo": "Flag of Planken Liechtenstein-1.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Flag_of_Planken_Liechtenstein-1.svg/330px-Flag_of_Planken_Liechtenstein-1.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "LIE-4898",
+   "nome": "Ruggell",
+   "arquivo": "Flag of Ruggell Liechtenstein-1.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Flag_of_Ruggell_Liechtenstein-1.svg/330px-Flag_of_Ruggell_Liechtenstein-1.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "LIE-4896",
+   "nome": "Schaan",
+   "arquivo": "Flag of Schaan Liechtenstein-1.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Flag_of_Schaan_Liechtenstein-1.svg/330px-Flag_of_Schaan_Liechtenstein-1.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "LIE-4899",
+   "nome": "Schellenberg",
+   "arquivo": "Flag of Schellenberg Liechtenstein-1.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Flag_of_Schellenberg_Liechtenstein-1.svg/330px-Flag_of_Schellenberg_Liechtenstein-1.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "LIE-4893",
+   "nome": "Triesen",
+   "arquivo": "Flag of Triesen Liechtenstein-1.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Flag_of_Triesen_Liechtenstein-1.svg/330px-Flag_of_Triesen_Liechtenstein-1.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "LIE-4892",
+   "nome": "Triesenberg",
+   "arquivo": "Flag of Triesenberg Liechtenstein-1.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Flag_of_Triesenberg_Liechtenstein-1.svg/330px-Flag_of_Triesenberg_Liechtenstein-1.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "LIE-4895",
+   "nome": "Vaduz",
+   "arquivo": "Flag of Vaduz Liechtenstein-1.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Flag_of_Vaduz_Liechtenstein-1.svg/330px-Flag_of_Vaduz_Liechtenstein-1.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  }
+ ],
+ "LT": [
+  {
+   "id": "LTU-1067",
+   "nome": "Alytaus",
+   "arquivo": "Alytus County flag.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Alytus_County_flag.svg/330px-Alytus_County_flag.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "LTU-1069",
+   "nome": "Kauno",
+   "arquivo": "LTU Kauno apskritis flag.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/LTU_Kauno_apskritis_flag.svg/330px-LTU_Kauno_apskritis_flag.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "LTU-935",
+   "nome": "Klaipedos",
+   "arquivo": "LTU Klaipėdos apskritis flag.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/LTU_Klaip%C4%97dos_apskritis_flag.svg/330px-LTU_Klaip%C4%97dos_apskritis_flag.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "LTU-1070",
+   "nome": "Marijampoles",
+   "arquivo": "Marijampole County flag.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Marijampole_County_flag.svg/330px-Marijampole_County_flag.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "LTU-1071",
+   "nome": "Panevezio",
+   "arquivo": "Panevezys County flag.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Panevezys_County_flag.svg/330px-Panevezys_County_flag.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "LTU-1072",
+   "nome": "Šiauliai",
+   "arquivo": "Siauliai County flag.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Siauliai_County_flag.svg/330px-Siauliai_County_flag.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "LTU-1073",
+   "nome": "Taurages",
+   "arquivo": "Taurage County flag.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Taurage_County_flag.svg/330px-Taurage_County_flag.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "LTU-936",
+   "nome": "Telšiai",
+   "arquivo": "Telšiai County flag.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Tel%C5%A1iai_County_flag.svg/330px-Tel%C5%A1iai_County_flag.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "LTU-1074",
+   "nome": "Utenos",
+   "arquivo": "Utena County flag.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Utena_County_flag.svg/330px-Utena_County_flag.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "LTU-1075",
+   "nome": "Vilniaus",
+   "arquivo": "Vilnius County flag.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Vilnius_County_flag.svg/330px-Vilnius_County_flag.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  }
+ ],
+ "MM": [
+  {
+   "id": "MMR-3275",
+   "nome": "Ayeyarwady",
+   "arquivo": "Flag of Ayeyarwady Region.svg",
+   "licenca": "CC0",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Flag_of_Ayeyarwady_Region.svg/330px-Flag_of_Ayeyarwady_Region.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "MMR-3268",
+   "nome": "Bago",
+   "arquivo": "Flag of Bago Region.png",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Flag_of_Bago_Region.png/330px-Flag_of_Bago_Region.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "MMR-3274",
+   "nome": "Chin",
+   "arquivo": "Flag of Chin State.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Flag_of_Chin_State.svg/330px-Flag_of_Chin_State.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "MMR-3296",
+   "nome": "Kachin",
+   "arquivo": "Flag of Kachin State.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Flag_of_Kachin_State.svg/330px-Flag_of_Kachin_State.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "MMR-2473",
+   "nome": "Kayah",
+   "arquivo": "Flag of Kayah State.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Flag_of_Kayah_State.svg/330px-Flag_of_Kayah_State.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "MMR-3266",
+   "nome": "Kayin",
+   "arquivo": "Flag of Kayin State.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Flag_of_Kayin_State.svg/330px-Flag_of_Kayin_State.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "MMR-3276",
+   "nome": "Magway",
+   "arquivo": "Flag of Magway Division.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Flag_of_Magway_Division.svg/330px-Flag_of_Magway_Division.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "MMR-3267",
+   "nome": "Mandalay",
+   "arquivo": "Flag of Mandalay Region.svg",
+   "licenca": "CC0",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Flag_of_Mandalay_Region.svg/330px-Flag_of_Mandalay_Region.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "MMR-3270",
+   "nome": "Mon",
+   "arquivo": "Flag of Mon State (2018).svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Flag_of_Mon_State_%282018%29.svg/330px-Flag_of_Mon_State_%282018%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "MMR-3273",
+   "nome": "Rakhine",
+   "arquivo": "Flag of Rakhine.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Flag_of_Rakhine.svg/330px-Flag_of_Rakhine.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "MMR-3279",
+   "nome": "Tanintharyi",
+   "arquivo": "Flag of Tanintharyi Region.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Flag_of_Tanintharyi_Region.svg/330px-Flag_of_Tanintharyi_Region.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "MMR-3269",
+   "nome": "Yangon",
+   "arquivo": "Flag of Yangon Region.svg",
+   "licenca": "CC0",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Flag_of_Yangon_Region.svg/330px-Flag_of_Yangon_Region.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  }
+ ],
+ "NL": [
+  {
+   "id": "NLD-894",
+   "nome": "Drenthe",
+   "arquivo": "Flag of Drenthe.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Flag_of_Drenthe.svg/330px-Flag_of_Drenthe.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "NLD-902",
+   "nome": "Flevoland",
+   "arquivo": "Flag of Flevoland.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Flag_of_Flevoland.svg/330px-Flag_of_Flevoland.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "NLD-895",
+   "nome": "Friesland",
+   "arquivo": "Frisian flag.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Frisian_flag.svg/330px-Frisian_flag.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "NLD-896",
+   "nome": "Gelderland",
+   "arquivo": "Flag of Gelderland.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Flag_of_Gelderland.svg/330px-Flag_of_Gelderland.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "NLD-897",
+   "nome": "Groningen",
+   "arquivo": "Flag of Groningen.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Flag_of_Groningen.svg/330px-Flag_of_Groningen.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "NLD-898",
+   "nome": "Limburg",
+   "arquivo": "Flag of Limburg (Netherlands).svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Flag_of_Limburg_%28Netherlands%29.svg/330px-Flag_of_Limburg_%28Netherlands%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "NLD-3483",
+   "nome": "Noord-Brabant",
+   "arquivo": "North Brabant-Flag.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/North_Brabant-Flag.svg/330px-North_Brabant-Flag.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "NLD-3486",
+   "nome": "Noord-Holland",
+   "arquivo": "Flag of North Holland.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Flag_of_North_Holland.svg/330px-Flag_of_North_Holland.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "NLD-899",
+   "nome": "Overijssel",
+   "arquivo": "Flag of Overijssel.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Flag_of_Overijssel.svg/330px-Flag_of_Overijssel.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "NLD-3484",
+   "nome": "Utrecht",
+   "arquivo": "Utrecht (province)-Flag.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Utrecht_%28province%29-Flag.svg/330px-Utrecht_%28province%29-Flag.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "NLD-903",
+   "nome": "Zeeland",
+   "arquivo": "Flag of Zeeland.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Flag_of_Zeeland.svg/330px-Flag_of_Zeeland.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "NLD-3485",
+   "nome": "Zuid-Holland",
+   "arquivo": "Flag of Zuid-Holland.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Flag_of_Zuid-Holland.svg/330px-Flag_of_Zuid-Holland.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  }
+ ],
+ "PA": [
+  {
+   "id": "PAN-1958",
+   "nome": "Bocas del Toro",
+   "arquivo": "Bandera de la Provincia de Bocas del Toro.svg",
+   "licenca": "CC0",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Bandera_de_la_Provincia_de_Bocas_del_Toro.svg/330px-Bandera_de_la_Provincia_de_Bocas_del_Toro.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "PAN-1332",
+   "nome": "Chiriquí",
+   "arquivo": "Bandera de la Provincia de Chiriquí.svg",
+   "licenca": "CC0",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Bandera_de_la_Provincia_de_Chiriqu%C3%AD.svg/330px-Bandera_de_la_Provincia_de_Chiriqu%C3%AD.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "PAN-1336",
+   "nome": "Coclé",
+   "arquivo": "Bandera de la Provincia de Coclé.svg",
+   "licenca": "CC0",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Bandera_de_la_Provincia_de_Cocl%C3%A9.svg/330px-Bandera_de_la_Provincia_de_Cocl%C3%A9.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "PAN-1337",
+   "nome": "Colón",
+   "arquivo": "Bandera de la Provincia de Colón.svg",
+   "licenca": "CC0",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Bandera_de_la_Provincia_de_Col%C3%B3n.svg/330px-Bandera_de_la_Provincia_de_Col%C3%B3n.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "PAN-1418",
+   "nome": "Darién",
+   "arquivo": "Bandera de la Provincia de Darién.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Bandera_de_la_Provincia_de_Dari%C3%A9n.svg/330px-Bandera_de_la_Provincia_de_Dari%C3%A9n.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "PAN-3455",
+   "nome": "Emberá",
+   "arquivo": "Flag of Chocó.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Flag_of_Choc%C3%B3.svg/330px-Flag_of_Choc%C3%B3.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "PAN-1338",
+   "nome": "Herrera",
+   "arquivo": "Bandera de la Provincia de Herrera.svg",
+   "licenca": "CC0",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Bandera_de_la_Provincia_de_Herrera.svg/330px-Bandera_de_la_Provincia_de_Herrera.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "PAN-1419",
+   "nome": "Kuna Yala",
+   "arquivo": "Bandera de la Comarca Guna Yala.svg",
+   "licenca": "CC0",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Bandera_de_la_Comarca_Guna_Yala.svg/330px-Bandera_de_la_Comarca_Guna_Yala.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "PAN-1339",
+   "nome": "Los Santos",
+   "arquivo": "Bandera de la Provincia de Los Santos.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Bandera_de_la_Provincia_de_Los_Santos.svg/330px-Bandera_de_la_Provincia_de_Los_Santos.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "PAN-3454",
+   "nome": "Ngöbe Buglé",
+   "arquivo": "Bandera de la Comarca Ngäbe-Buglé.svg",
+   "licenca": "CC0",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Bandera_de_la_Comarca_Ng%C3%A4be-Bugl%C3%A9.svg/330px-Bandera_de_la_Comarca_Ng%C3%A4be-Bugl%C3%A9.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "PAN-1341",
+   "nome": "Veraguas",
+   "arquivo": "Bandera de la Provincia de Veraguas.svg",
+   "licenca": "CC0",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Bandera_de_la_Provincia_de_Veraguas.svg/330px-Bandera_de_la_Provincia_de_Veraguas.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  }
+ ],
+ "PG": [
+  {
+   "id": "PNG-1249",
+   "nome": "Central",
+   "arquivo": "Flag of Central Province, Papua New Guinea.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Flag_of_Central_Province%2C_Papua_New_Guinea.svg/330px-Flag_of_Central_Province%2C_Papua_New_Guinea.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "PNG-1242",
+   "nome": "Chimbu",
+   "arquivo": "Flag of Chimbu.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Flag_of_Chimbu.svg/330px-Flag_of_Chimbu.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "PNG-1250",
+   "nome": "East New Britain",
+   "arquivo": "Flag of East New Britain.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Flag_of_East_New_Britain.svg/330px-Flag_of_East_New_Britain.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "PNG-1239",
+   "nome": "East Sepik",
+   "arquivo": "Flag of East Sepik.png",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Flag_of_East_Sepik.png/330px-Flag_of_East_Sepik.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "PNG-1243",
+   "nome": "Eastern Highlands",
+   "arquivo": "Flag of Eastern Highlands.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Flag_of_Eastern_Highlands.svg/330px-Flag_of_Eastern_Highlands.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "PNG-1238",
+   "nome": "Enga",
+   "arquivo": "Flag of Enga.png",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Flag_of_Enga.png/330px-Flag_of_Enga.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "PNG-1244",
+   "nome": "Gulf",
+   "arquivo": "Flag of Gulf Province.png",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Flag_of_Gulf_Province.png/330px-Flag_of_Gulf_Province.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "PNG-1240",
+   "nome": "Madang",
+   "arquivo": "Flag of Madang.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Flag_of_Madang.svg/330px-Flag_of_Madang.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "PNG-1251",
+   "nome": "Manus",
+   "arquivo": "Flag of Manus.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Flag_of_Manus.svg/330px-Flag_of_Manus.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "PNG-1252",
+   "nome": "Milne Bay",
+   "arquivo": "Flag of Milne Bay.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Flag_of_Milne_Bay.svg/330px-Flag_of_Milne_Bay.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "PNG-1253",
+   "nome": "Morobe",
+   "arquivo": "Flag of Morobe.png",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Flag_of_Morobe.png/330px-Flag_of_Morobe.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "PNG-1254",
+   "nome": "National Capital District",
+   "arquivo": "Flag of NCD.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Flag_of_NCD.svg/330px-Flag_of_NCD.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "PNG-1255",
+   "nome": "New Ireland",
+   "arquivo": "Flag of New Ireland.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Flag_of_New_Ireland.svg/330px-Flag_of_New_Ireland.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "PNG-1245",
+   "nome": "North Solomons",
+   "arquivo": "Flag of Bougainville.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Flag_of_Bougainville.svg/330px-Flag_of_Bougainville.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "PNG-1241",
+   "nome": "Sandaun",
+   "arquivo": "Flag of Sandaun.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Flag_of_Sandaun.svg/330px-Flag_of_Sandaun.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "PNG-1246",
+   "nome": "Southern Highlands",
+   "arquivo": "Flag of Southern Highlands Province (Papua New Guinea).svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Flag_of_Southern_Highlands_Province_%28Papua_New_Guinea%29.svg/330px-Flag_of_Southern_Highlands_Province_%28Papua_New_Guinea%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "PNG-1257",
+   "nome": "West New Britain",
+   "arquivo": "Flag of West New Britain.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Flag_of_West_New_Britain.svg/330px-Flag_of_West_New_Britain.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "PNG-1248",
+   "nome": "Western",
+   "arquivo": "Flag of Western Province.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Flag_of_Western_Province.svg/330px-Flag_of_Western_Province.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "PNG-1247",
+   "nome": "Western Highlands",
+   "arquivo": "Flag of Western Highlands.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Flag_of_Western_Highlands.svg/330px-Flag_of_Western_Highlands.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  }
+ ],
+ "PL": [
+  {
+   "id": "POL-3144",
+   "nome": "Greater Poland",
+   "arquivo": "POL województwo wielkopolskie flag.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/POL_wojew%C3%B3dztwo_wielkopolskie_flag.svg/330px-POL_wojew%C3%B3dztwo_wielkopolskie_flag.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "POL-3145",
+   "nome": "Kuyavian-Pomeranian",
+   "arquivo": "POL województwo kujawsko-pomorskie flag.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/POL_wojew%C3%B3dztwo_kujawsko-pomorskie_flag.svg/330px-POL_wojew%C3%B3dztwo_kujawsko-pomorskie_flag.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "POL-3170",
+   "nome": "Lesser Poland",
+   "arquivo": "POL województwo małopolskie flag.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/POL_wojew%C3%B3dztwo_ma%C5%82opolskie_flag.svg/330px-POL_wojew%C3%B3dztwo_ma%C5%82opolskie_flag.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "POL-3147",
+   "nome": "Łódź",
+   "arquivo": "POL województwo łódzkie 1 flag.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/POL_wojew%C3%B3dztwo_%C5%82%C3%B3dzkie_1_flag.svg/330px-POL_wojew%C3%B3dztwo_%C5%82%C3%B3dzkie_1_flag.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "POL-3141",
+   "nome": "Lower Silesian",
+   "arquivo": "POL województwo dolnośląskie flag.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/POL_wojew%C3%B3dztwo_dolno%C5%9Bl%C4%85skie_flag.svg/330px-POL_wojew%C3%B3dztwo_dolno%C5%9Bl%C4%85skie_flag.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "POL-3151",
+   "nome": "Lublin",
+   "arquivo": "POL województwo lubelskie flag.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/POL_wojew%C3%B3dztwo_lubelskie_flag.svg/330px-POL_wojew%C3%B3dztwo_lubelskie_flag.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "POL-3143",
+   "nome": "Lubusz",
+   "arquivo": "POL województwo lubuskie flag.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/POL_wojew%C3%B3dztwo_lubuskie_flag.svg/330px-POL_wojew%C3%B3dztwo_lubuskie_flag.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "POL-3148",
+   "nome": "Masovian",
+   "arquivo": "POL województwo mazowieckie flag.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/POL_wojew%C3%B3dztwo_mazowieckie_flag.svg/330px-POL_wojew%C3%B3dztwo_mazowieckie_flag.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "POL-3167",
+   "nome": "Opole",
+   "arquivo": "POL województwo opolskie flag.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/POL_wojew%C3%B3dztwo_opolskie_flag.svg/330px-POL_wojew%C3%B3dztwo_opolskie_flag.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "POL-3150",
+   "nome": "Podlachian",
+   "arquivo": "POL województwo podlaskie flag.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/POL_wojew%C3%B3dztwo_podlaskie_flag.svg/330px-POL_wojew%C3%B3dztwo_podlaskie_flag.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "POL-3140",
+   "nome": "Pomeranian",
+   "arquivo": "POL województwo pomorskie flag.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/POL_wojew%C3%B3dztwo_pomorskie_flag.svg/330px-POL_wojew%C3%B3dztwo_pomorskie_flag.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "POL-3146",
+   "nome": "Silesian",
+   "arquivo": "POL województwo śląskie flag.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/POL_wojew%C3%B3dztwo_%C5%9Bl%C4%85skie_flag.svg/330px-POL_wojew%C3%B3dztwo_%C5%9Bl%C4%85skie_flag.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "POL-3152",
+   "nome": "Subcarpathian",
+   "arquivo": "POL województwo podkarpackie flag.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/POL_wojew%C3%B3dztwo_podkarpackie_flag.svg/330px-POL_wojew%C3%B3dztwo_podkarpackie_flag.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "POL-3149",
+   "nome": "Świętokrzyskie",
+   "arquivo": "POL województwo świętokrzyskie flag.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/POL_wojew%C3%B3dztwo_%C5%9Bwi%C4%99tokrzyskie_flag.svg/330px-POL_wojew%C3%B3dztwo_%C5%9Bwi%C4%99tokrzyskie_flag.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "POL-3139",
+   "nome": "Warmian-Masurian",
+   "arquivo": "POL województwo warmińsko-mazurskie flag.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/POL_wojew%C3%B3dztwo_warmi%C5%84sko-mazurskie_flag.svg/330px-POL_wojew%C3%B3dztwo_warmi%C5%84sko-mazurskie_flag.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "POL-3142",
+   "nome": "West Pomeranian",
+   "arquivo": "POL województwo zachodniopomorskie flag.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/POL_wojew%C3%B3dztwo_zachodniopomorskie_flag.svg/330px-POL_wojew%C3%B3dztwo_zachodniopomorskie_flag.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  }
+ ],
+ "PW": [
+  {
+   "id": "PLW-5244",
+   "nome": "Aimeliik",
+   "arquivo": "Flag of Aimeliik.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Flag_of_Aimeliik.svg/330px-Flag_of_Aimeliik.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "PLW-5245",
+   "nome": "Airai",
+   "arquivo": "Flag of Airai State.png",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Flag_of_Airai_State.png/330px-Flag_of_Airai_State.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "PLW-5246",
+   "nome": "Angaur",
+   "arquivo": "Flag of Angaur State.png",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Flag_of_Angaur_State.png/330px-Flag_of_Angaur_State.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "PLW-5247",
+   "nome": "Hatobohei",
+   "arquivo": "Flag of Hatohobei.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Flag_of_Hatohobei.svg/330px-Flag_of_Hatohobei.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "PLW-5248",
+   "nome": "Kayangel",
+   "arquivo": "Flag of Kayangel State.png",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Flag_of_Kayangel_State.png/330px-Flag_of_Kayangel_State.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "PLW-5249",
+   "nome": "Koror",
+   "arquivo": "Flag of Koror State.png",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Flag_of_Koror_State.png/330px-Flag_of_Koror_State.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "PLW-5250",
+   "nome": "Melekeok",
+   "arquivo": "Flag of Melekeok.svg",
+   "licenca": "CC0",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Flag_of_Melekeok.svg/330px-Flag_of_Melekeok.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "PLW-5251",
+   "nome": "Ngaraard",
+   "arquivo": "Flag of Ngaraard State.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Flag_of_Ngaraard_State.svg/330px-Flag_of_Ngaraard_State.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "PLW-5253",
+   "nome": "Ngardmau",
+   "arquivo": "Flag of Ngardmau State.png",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Flag_of_Ngardmau_State.png/330px-Flag_of_Ngardmau_State.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "PLW-5254",
+   "nome": "Ngatpang",
+   "arquivo": "Flag of Ngatpang State.png",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Flag_of_Ngatpang_State.png/330px-Flag_of_Ngatpang_State.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "PLW-5255",
+   "nome": "Ngchesar",
+   "arquivo": "Flag of Ngchesar State.png",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Flag_of_Ngchesar_State.png/330px-Flag_of_Ngchesar_State.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "PLW-5256",
+   "nome": "Ngeremlengui",
+   "arquivo": "Flag of Ngeremlengui State.png",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Flag_of_Ngeremlengui_State.png/330px-Flag_of_Ngeremlengui_State.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "PLW-5258",
+   "nome": "Peleliu",
+   "arquivo": "Flag of Peleliu State.png",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Flag_of_Peleliu_State.png/330px-Flag_of_Peleliu_State.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  }
+ ],
+ "RU": [
+  {
+   "id": "RUS-2279",
+   "nome": "Adygey",
+   "arquivo": "Flag of Adygea.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Flag_of_Adygea.svg/330px-Flag_of_Adygea.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-2354",
+   "nome": "Arkhangel'sk",
+   "arquivo": "Flag of Arkhangelsk Oblast.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Flag_of_Arkhangelsk_Oblast.svg/330px-Flag_of_Arkhangelsk_Oblast.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-2388",
+   "nome": "Astrakhan'",
+   "arquivo": "Flag of Astrakhan Oblast.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Flag_of_Astrakhan_Oblast.svg/330px-Flag_of_Astrakhan_Oblast.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-2378",
+   "nome": "Bashkortostan",
+   "arquivo": "Flag of Bashkortostan.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Flag_of_Bashkortostan.svg/330px-Flag_of_Bashkortostan.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-2370",
+   "nome": "Belgorod",
+   "arquivo": "New Flag of Belgorod Oblast.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/New_Flag_of_Belgorod_Oblast.svg/330px-New_Flag_of_Belgorod_Oblast.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-2342",
+   "nome": "Bryansk",
+   "arquivo": "Flag of Bryansk Oblast.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Flag_of_Bryansk_Oblast.svg/330px-Flag_of_Bryansk_Oblast.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-2606",
+   "nome": "Buryat",
+   "arquivo": "Flag of Buryatia.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Flag_of_Buryatia.svg/330px-Flag_of_Buryatia.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-2416",
+   "nome": "Chechnya",
+   "arquivo": "Flag of the Chechen Republic.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Flag_of_the_Chechen_Republic.svg/330px-Flag_of_the_Chechen_Republic.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-2379",
+   "nome": "Chelyabinsk",
+   "arquivo": "Flag of Chelyabinsk Oblast.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Flag_of_Chelyabinsk_Oblast.svg/330px-Flag_of_Chelyabinsk_Oblast.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-2610",
+   "nome": "Chita",
+   "arquivo": "Flag of Zabaykalsky Krai.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Flag_of_Zabaykalsky_Krai.svg/330px-Flag_of_Zabaykalsky_Krai.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-2389",
+   "nome": "Chuvash",
+   "arquivo": "Flag of Chuvashia.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Flag_of_Chuvashia.svg/330px-Flag_of_Chuvashia.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-2337",
+   "nome": "City of St. Petersburg",
+   "arquivo": "Flag of Saint Petersburg (large).svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Flag_of_Saint_Petersburg_%28large%29.svg/330px-Flag_of_Saint_Petersburg_%28large%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-2417",
+   "nome": "Dagestan",
+   "arquivo": "Flag of Dagestan.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Flag_of_Dagestan.svg/330px-Flag_of_Dagestan.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-2400",
+   "nome": "Gorno-Altay",
+   "arquivo": "Flag of Altai Republic.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Flag_of_Altai_Republic.svg/330px-Flag_of_Altai_Republic.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-2303",
+   "nome": "Ingush",
+   "arquivo": "Flag of Ingushetia.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Flag_of_Ingushetia.svg/330px-Flag_of_Ingushetia.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-2602",
+   "nome": "Irkutsk",
+   "arquivo": "Flag of Irkutsk Oblast.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Flag_of_Irkutsk_Oblast.svg/330px-Flag_of_Irkutsk_Oblast.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-2355",
+   "nome": "Ivanovo",
+   "arquivo": "Flag of Ivanovo Oblast.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Flag_of_Ivanovo_Oblast.svg/330px-Flag_of_Ivanovo_Oblast.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-2304",
+   "nome": "Kabardin-Balkar",
+   "arquivo": "Flag of Kabardino-Balkaria.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Flag_of_Kabardino-Balkaria.svg/330px-Flag_of_Kabardino-Balkaria.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-2324",
+   "nome": "Kaliningrad",
+   "arquivo": "Flag of Kaliningrad Oblast.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Flag_of_Kaliningrad_Oblast.svg/330px-Flag_of_Kaliningrad_Oblast.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-2390",
+   "nome": "Kalmyk",
+   "arquivo": "Flag of Kalmykia.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Flag_of_Kalmykia.svg/330px-Flag_of_Kalmykia.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-3468",
+   "nome": "Kamchatka",
+   "arquivo": "Flag of Kamchatka Krai.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Flag_of_Kamchatka_Krai.svg/330px-Flag_of_Kamchatka_Krai.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-2280",
+   "nome": "Karachay-Cherkess",
+   "arquivo": "Flag of Karachay-Cherkessia.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Flag_of_Karachay-Cherkessia.svg/330px-Flag_of_Karachay-Cherkessia.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-2353",
+   "nome": "Karelia",
+   "arquivo": "Flag of Karelia.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Flag_of_Karelia.svg/330px-Flag_of_Karelia.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-2402",
+   "nome": "Khakass",
+   "arquivo": "Flag of Khakassia.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Flag_of_Khakassia.svg/330px-Flag_of_Khakassia.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-2396",
+   "nome": "Khanty-Mansiy",
+   "arquivo": "Flag of Yugra.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Flag_of_Yugra.svg/330px-Flag_of_Yugra.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-2384",
+   "nome": "Kirov",
+   "arquivo": "Flag of Kirov Oblast.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Flag_of_Kirov_Oblast.svg/330px-Flag_of_Kirov_Oblast.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-2356",
+   "nome": "Kostroma",
+   "arquivo": "Flag of Kostroma Oblast.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Flag_of_Kostroma_Oblast.svg/330px-Flag_of_Kostroma_Oblast.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-2371",
+   "nome": "Krasnodar",
+   "arquivo": "Flag of Krasnodar Krai.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Flag_of_Krasnodar_Krai.svg/330px-Flag_of_Krasnodar_Krai.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-2603",
+   "nome": "Krasnoyarsk",
+   "arquivo": "Flag of Krasnoyarsk Krai.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Flag_of_Krasnoyarsk_Krai.svg/330px-Flag_of_Krasnoyarsk_Krai.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-2380",
+   "nome": "Kurgan",
+   "arquivo": "Flag of Kurgan Oblast.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Flag_of_Kurgan_Oblast.svg/330px-Flag_of_Kurgan_Oblast.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-2362",
+   "nome": "Kursk",
+   "arquivo": "Flag of Kursk Oblast (large fix).svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Flag_of_Kursk_Oblast_%28large_fix%29.svg/330px-Flag_of_Kursk_Oblast_%28large_fix%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-2336",
+   "nome": "Leningrad",
+   "arquivo": "Flag of Leningrad Oblast.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Flag_of_Leningrad_Oblast.svg/330px-Flag_of_Leningrad_Oblast.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-2363",
+   "nome": "Lipetsk",
+   "arquivo": "Flag of Lipetsk Oblast.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Flag_of_Lipetsk_Oblast.svg/330px-Flag_of_Lipetsk_Oblast.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-2615",
+   "nome": "Maga Buryatdan",
+   "arquivo": "Flag of Magadan Oblast.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Flag_of_Magadan_Oblast.svg/330px-Flag_of_Magadan_Oblast.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-2385",
+   "nome": "Mariy-El",
+   "arquivo": "Flag of Mari El.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Flag_of_Mari_El.svg/330px-Flag_of_Mari_El.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-2372",
+   "nome": "Mordovia",
+   "arquivo": "Flag of Mordovia.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Flag_of_Mordovia.svg/330px-Flag_of_Mordovia.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-2381",
+   "nome": "Nenets",
+   "arquivo": "Flag of Nenets Autonomous District.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Flag_of_Nenets_Autonomous_District.svg/330px-Flag_of_Nenets_Autonomous_District.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-2357",
+   "nome": "Nizhegorod",
+   "arquivo": "Flag of Nizhny Novgorod Region.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Flag_of_Nizhny_Novgorod_Region.svg/330px-Flag_of_Nizhny_Novgorod_Region.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-2305",
+   "nome": "North Ossetia",
+   "arquivo": "Flag of North Ossetia.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Flag_of_North_Ossetia.svg/330px-Flag_of_North_Ossetia.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-2403",
+   "nome": "Novosibirsk",
+   "arquivo": "Flag of Novosibirsk Oblast.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Flag_of_Novosibirsk_Oblast.svg/330px-Flag_of_Novosibirsk_Oblast.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-2397",
+   "nome": "Omsk",
+   "arquivo": "Flag of Omsk Oblast.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Flag_of_Omsk_Oblast.svg/330px-Flag_of_Omsk_Oblast.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-2366",
+   "nome": "Orel",
+   "arquivo": "Flag of Oryol Oblast.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Flag_of_Oryol_Oblast.svg/330px-Flag_of_Oryol_Oblast.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-2391",
+   "nome": "Orenburg",
+   "arquivo": "Flag of Orenburg Oblast.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Flag_of_Orenburg_Oblast.svg/330px-Flag_of_Orenburg_Oblast.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-3200",
+   "nome": "Perm'",
+   "arquivo": "Flag of Perm Krai.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Flag_of_Perm_Krai.svg/330px-Flag_of_Perm_Krai.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-2611",
+   "nome": "Primor'ye",
+   "arquivo": "Flag of Primorsky Krai (large).svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Flag_of_Primorsky_Krai_%28large%29.svg/330px-Flag_of_Primorsky_Krai_%28large%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-2367",
+   "nome": "Rostov",
+   "arquivo": "Flag of Rostov Oblast.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Flag_of_Rostov_Oblast.svg/330px-Flag_of_Rostov_Oblast.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-2374",
+   "nome": "Ryazan'",
+   "arquivo": "Flag of Ryazan Oblast.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Flag_of_Ryazan_Oblast.svg/330px-Flag_of_Ryazan_Oblast.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-2612",
+   "nome": "Sakha (Yakutia)",
+   "arquivo": "Flag of Sakha.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Flag_of_Sakha.svg/330px-Flag_of_Sakha.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-2616",
+   "nome": "Sakhalin",
+   "arquivo": "Flag of Sakhalin Oblast.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Flag_of_Sakhalin_Oblast.svg/330px-Flag_of_Sakhalin_Oblast.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-2392",
+   "nome": "Samara",
+   "arquivo": "Flag of Samara Oblast.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Flag_of_Samara_Oblast.svg/330px-Flag_of_Samara_Oblast.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-2393",
+   "nome": "Saratov",
+   "arquivo": "Flag of Saratov Oblast.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Flag_of_Saratov_Oblast.svg/330px-Flag_of_Saratov_Oblast.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-2343",
+   "nome": "Smolensk",
+   "arquivo": "Flag of Smolensk Oblast.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Flag_of_Smolensk_Oblast.svg/330px-Flag_of_Smolensk_Oblast.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-2306",
+   "nome": "Stavropol'",
+   "arquivo": "Flag of Stavropol Krai.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Flag_of_Stavropol_Krai.svg/330px-Flag_of_Stavropol_Krai.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-2386",
+   "nome": "Sverdlovsk",
+   "arquivo": "Flag of Sverdlovsk Oblast.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Flag_of_Sverdlovsk_Oblast.svg/330px-Flag_of_Sverdlovsk_Oblast.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-2375",
+   "nome": "Tambov",
+   "arquivo": "Flag of Tambov Oblast.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Flag_of_Tambov_Oblast.svg/330px-Flag_of_Tambov_Oblast.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-2394",
+   "nome": "Tatarstan",
+   "arquivo": "Flag of Tatarstan.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Flag_of_Tatarstan.svg/330px-Flag_of_Tatarstan.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-2167",
+   "nome": "Tomsk",
+   "arquivo": "Flag of Tomsk Oblast.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Flag_of_Tomsk_Oblast.svg/330px-Flag_of_Tomsk_Oblast.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-2368",
+   "nome": "Tula",
+   "arquivo": "Flag of Tula Oblast (design, Dark color).svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Flag_of_Tula_Oblast_%28design%2C_Dark_color%29.svg/330px-Flag_of_Tula_Oblast_%28design%2C_Dark_color%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-2605",
+   "nome": "Tuva",
+   "arquivo": "Flag of Tuva.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Flag_of_Tuva.svg/330px-Flag_of_Tuva.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-2358",
+   "nome": "Tver'",
+   "arquivo": "Flag of Tver Oblast.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Flag_of_Tver_Oblast.svg/330px-Flag_of_Tver_Oblast.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-2398",
+   "nome": "Tyumen'",
+   "arquivo": "Flag of Tyumen Oblast.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Flag_of_Tyumen_Oblast.svg/330px-Flag_of_Tyumen_Oblast.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-2387",
+   "nome": "Udmurt",
+   "arquivo": "Flag of Udmurtia.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Flag_of_Udmurtia.svg/330px-Flag_of_Udmurtia.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-2395",
+   "nome": "Ul'yanovsk",
+   "arquivo": "Flag of Ulyanovsk Oblast.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Flag_of_Ulyanovsk_Oblast.svg/330px-Flag_of_Ulyanovsk_Oblast.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-2376",
+   "nome": "Vladimir",
+   "arquivo": "Flag of Vladimir Oblast.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Flag_of_Vladimir_Oblast.svg/330px-Flag_of_Vladimir_Oblast.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-2369",
+   "nome": "Volgograd",
+   "arquivo": "Flag of Volgograd Oblast.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Flag_of_Volgograd_Oblast.svg/330px-Flag_of_Volgograd_Oblast.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-2359",
+   "nome": "Vologda",
+   "arquivo": "Flag of Vologda oblast.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Flag_of_Vologda_oblast.svg/330px-Flag_of_Vologda_oblast.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-2382",
+   "nome": "Yamal-Nenets",
+   "arquivo": "Flag of Yamal-Nenets Autonomous District.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Flag_of_Yamal-Nenets_Autonomous_District.svg/330px-Flag_of_Yamal-Nenets_Autonomous_District.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-2360",
+   "nome": "Yaroslavl'",
+   "arquivo": "Flag of Yaroslavl Oblast.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Flag_of_Yaroslavl_Oblast.svg/330px-Flag_of_Yaroslavl_Oblast.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "RUS-2613",
+   "nome": "Yevrey",
+   "arquivo": "Flag of the Jewish Autonomous Oblast.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Flag_of_the_Jewish_Autonomous_Oblast.svg/330px-Flag_of_the_Jewish_Autonomous_Oblast.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  }
+ ],
+ "SB": [
+  {
+   "id": "SLB-5130",
+   "nome": "Capital Territory (Honiara)",
+   "arquivo": "Flag of Honiara.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Flag_of_Honiara.svg/330px-Flag_of_Honiara.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "SLB-1262",
+   "nome": "Central",
+   "arquivo": "Flag of Central Province Solomon Islands.png",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Flag_of_Central_Province_Solomon_Islands.png/330px-Flag_of_Central_Province_Solomon_Islands.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "SLB-3508",
+   "nome": "Choiseul",
+   "arquivo": "Flag of Choiseul.png",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Flag_of_Choiseul.png/330px-Flag_of_Choiseul.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "SLB-1263",
+   "nome": "Guadalcanal",
+   "arquivo": "Flag of Guadalcanal.png",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Flag_of_Guadalcanal.png/330px-Flag_of_Guadalcanal.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "SLB-1264",
+   "nome": "Isabel",
+   "arquivo": "Flag of Isabel Province Solomon Islands.png",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Flag_of_Isabel_Province_Solomon_Islands.png/330px-Flag_of_Isabel_Province_Solomon_Islands.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "SLB-3509",
+   "nome": "Makira",
+   "arquivo": "Flag Makira and Ulawa.png",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Flag_Makira_and_Ulawa.png/330px-Flag_Makira_and_Ulawa.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "SLB-1934",
+   "nome": "Temotu",
+   "arquivo": "Temotu province flag.svg",
+   "licenca": "CC0",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Temotu_province_flag.svg/330px-Temotu_province_flag.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "SLB-3507",
+   "nome": "Western",
+   "arquivo": "Flag of Western Province Solomon Islands.png",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Flag_of_Western_Province_Solomon_Islands.png/330px-Flag_of_Western_Province_Solomon_Islands.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  }
+ ],
+ "SS": [
+  {
+   "id": "SDS-865",
+   "nome": "Central Equatoria",
+   "arquivo": "Flag of Central Equatoria.png",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Flag_of_Central_Equatoria.png/330px-Flag_of_Central_Equatoria.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "SDS-892",
+   "nome": "Eastern Equatoria",
+   "arquivo": "Flag of Eastern Equatoria.png",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Flag_of_Eastern_Equatoria.png/330px-Flag_of_Eastern_Equatoria.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "SDS-870",
+   "nome": "Jonglei",
+   "arquivo": "Flag of Jonglei.png",
+   "licenca": "Public domain",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Flag_of_Jonglei.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+  },
+  {
+   "id": "SDS-863",
+   "nome": "Lakes",
+   "arquivo": "Flag of Lakes State.png",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Flag_of_Lakes_State.png/330px-Flag_of_Lakes_State.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "SDS-147",
+   "nome": "Northern Bahr el Ghazal",
+   "arquivo": "Flag of Northern Bahr el Ghazal.png",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Flag_of_Northern_Bahr_el_Ghazal.png/330px-Flag_of_Northern_Bahr_el_Ghazal.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "SDS-871",
+   "nome": "Unity",
+   "arquivo": "Flag of Unity State.png",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Flag_of_Unity_State.png/330px-Flag_of_Unity_State.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "SDS-869",
+   "nome": "Upper Nile",
+   "arquivo": "Flag of Upper Nile State.png",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Flag_of_Upper_Nile_State.png/330px-Flag_of_Upper_Nile_State.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "SDS-872",
+   "nome": "Warrap",
+   "arquivo": "Flag of Warrap State.png",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Flag_of_Warrap_State.png/330px-Flag_of_Warrap_State.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "SDS-873",
+   "nome": "Western Bahr el Ghazal",
+   "arquivo": "Flag of Western Bahr el Ghazal.png",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Flag_of_Western_Bahr_el_Ghazal.png/330px-Flag_of_Western_Bahr_el_Ghazal.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "SDS-864",
+   "nome": "Western Equatoria",
+   "arquivo": "Flag of Western Equatoria.png",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Flag_of_Western_Equatoria.png/330px-Flag_of_Western_Equatoria.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  }
+ ],
+ "TW": [
+  {
+   "id": "TWN-1169",
+   "nome": "Changhua",
+   "arquivo": "Flag of Changhua County.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Flag_of_Changhua_County.svg/330px-Flag_of_Changhua_County.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "TWN-1170",
+   "nome": "Chiayi",
+   "arquivo": "Flag of Chiayi County.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Flag_of_Chiayi_County.svg/330px-Flag_of_Chiayi_County.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "TWN-1171",
+   "nome": "Chiayi City",
+   "arquivo": "Flag of Chiayi City.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Flag_of_Chiayi_City.svg/330px-Flag_of_Chiayi_City.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "TWN-1162",
+   "nome": "Hsinchu",
+   "arquivo": "Flag of Hsinchu County (2010-2019).png",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Flag_of_Hsinchu_County_%282010-2019%29.png/330px-Flag_of_Hsinchu_County_%282010-2019%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "TWN-1172",
+   "nome": "Hualien",
+   "arquivo": "Flag of Hualien County.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Flag_of_Hualien_County.svg/330px-Flag_of_Hualien_County.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "TWN-1156",
+   "nome": "Kaohsiung City",
+   "arquivo": "Flag of Kaohsiung City.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Flag_of_Kaohsiung_City.svg/330px-Flag_of_Kaohsiung_City.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "TWN-1164",
+   "nome": "Keelung City",
+   "arquivo": "Flag of Keelung City.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Flag_of_Keelung_City.svg/330px-Flag_of_Keelung_City.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "TWN-1165",
+   "nome": "Miaoli",
+   "arquivo": "Flag of Miaoli County.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Flag_of_Miaoli_County.svg/330px-Flag_of_Miaoli_County.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "TWN-1167",
+   "nome": "New Taipei City",
+   "arquivo": "Flag of New Taipei City.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Flag_of_New_Taipei_City.svg/330px-Flag_of_New_Taipei_City.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "TWN-3414",
+   "nome": "Penghu",
+   "arquivo": "Flag of Penghu County.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Flag_of_Penghu_County.svg/330px-Flag_of_Penghu_County.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "TWN-1158",
+   "nome": "Pingtung",
+   "arquivo": "Flag of Pingtung County.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Flag_of_Pingtung_County.svg/330px-Flag_of_Pingtung_County.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "TWN-1174",
+   "nome": "Taichung City",
+   "arquivo": "Flag of Taichung City old.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Flag_of_Taichung_City_old.svg/330px-Flag_of_Taichung_City_old.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "TWN-1160",
+   "nome": "Tainan City",
+   "arquivo": "Flag of Tainan City.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Flag_of_Tainan_City.svg/330px-Flag_of_Tainan_City.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "TWN-1166",
+   "nome": "Taipei City",
+   "arquivo": "Flag of Taipei City.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Flag_of_Taipei_City.svg/330px-Flag_of_Taipei_City.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "TWN-1177",
+   "nome": "Taitung",
+   "arquivo": "Flag of Taitung County (2014).svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Flag_of_Taitung_County_%282014%29.svg/330px-Flag_of_Taitung_County_%282014%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "TWN-1168",
+   "nome": "Taoyuan",
+   "arquivo": "Flag of Taoyuan City.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Flag_of_Taoyuan_City.svg/330px-Flag_of_Taoyuan_City.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "TWN-1163",
+   "nome": "Yilan",
+   "arquivo": "Flag of Yilan County.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Flag_of_Yilan_County.svg/330px-Flag_of_Yilan_County.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "TWN-1176",
+   "nome": "Yunlin",
+   "arquivo": "Flag of Yunlin County.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Flag_of_Yunlin_County.svg/330px-Flag_of_Yunlin_County.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  }
+ ],
+ "UA": [
+  {
+   "id": "UKR-319",
+   "nome": "Cherkasy",
+   "arquivo": "Flag of Cherkasy Oblast.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Flag_of_Cherkasy_Oblast.svg/330px-Flag_of_Cherkasy_Oblast.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "UKR-285",
+   "nome": "Chernihiv",
+   "arquivo": "Flag of Chernihiv Oblast.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Flag_of_Chernihiv_Oblast.svg/330px-Flag_of_Chernihiv_Oblast.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "UKR-288",
+   "nome": "Chernivtsi",
+   "arquivo": "Flag of Chernivtsi Oblast.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Flag_of_Chernivtsi_Oblast.svg/330px-Flag_of_Chernivtsi_Oblast.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "UKR-326",
+   "nome": "Dnipropetrovs'k",
+   "arquivo": "Flag of Dnipropetrovsk Oblast.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Flag_of_Dnipropetrovsk_Oblast.svg/330px-Flag_of_Dnipropetrovsk_Oblast.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "UKR-327",
+   "nome": "Donets'k",
+   "arquivo": "Flag of Donetsk Oblast.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Flag_of_Donetsk_Oblast.svg/330px-Flag_of_Donetsk_Oblast.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "UKR-289",
+   "nome": "Ivano-Frankivs'k",
+   "arquivo": "Flag of Ivano-Frankivsk Oblast.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Flag_of_Ivano-Frankivsk_Oblast.svg/330px-Flag_of_Ivano-Frankivsk_Oblast.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "UKR-328",
+   "nome": "Kharkiv",
+   "arquivo": "Flag of Kharkiv Oblast Original.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Flag_of_Kharkiv_Oblast_Original.svg/330px-Flag_of_Kharkiv_Oblast_Original.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "UKR-4827",
+   "nome": "Kherson",
+   "arquivo": "Flag of Kherson Oblast.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Flag_of_Kherson_Oblast.svg/330px-Flag_of_Kherson_Oblast.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "UKR-290",
+   "nome": "Khmel'nyts'kyy",
+   "arquivo": "Flag of Khmelnytskyi Oblast.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Flag_of_Khmelnytskyi_Oblast.svg/330px-Flag_of_Khmelnytskyi_Oblast.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "UKR-321",
+   "nome": "Kiev",
+   "arquivo": "Flag of Kyiv Oblast.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Flag_of_Kyiv_Oblast.svg/330px-Flag_of_Kyiv_Oblast.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "UKR-4826",
+   "nome": "Kiev City",
+   "arquivo": "Flag of Kyiv Kurovskyi.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Flag_of_Kyiv_Kurovskyi.svg/330px-Flag_of_Kyiv_Kurovskyi.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "UKR-320",
+   "nome": "Kirovohrad",
+   "arquivo": "Flag of Kirovohrad Oblast.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Flag_of_Kirovohrad_Oblast.svg/330px-Flag_of_Kirovohrad_Oblast.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "UKR-291",
+   "nome": "L'viv",
+   "arquivo": "Flag of Lviv Oblast (2001).svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Flag_of_Lviv_Oblast_%282001%29.svg/330px-Flag_of_Lviv_Oblast_%282001%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "UKR-329",
+   "nome": "Luhans'k",
+   "arquivo": "Flag of Luhansk Oblast.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Flag_of_Luhansk_Oblast.svg/330px-Flag_of_Luhansk_Oblast.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "UKR-284",
+   "nome": "Mykolayiv",
+   "arquivo": "Flag of Mykolaiv Oblast (2026).svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Flag_of_Mykolaiv_Oblast_%282026%29.svg/330px-Flag_of_Mykolaiv_Oblast_%282026%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "UKR-322",
+   "nome": "Odessa",
+   "arquivo": "Flag of Odesa Oblast.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Flag_of_Odesa_Oblast.svg/330px-Flag_of_Odesa_Oblast.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "UKR-330",
+   "nome": "Poltava",
+   "arquivo": "Flag of Poltava Oblast.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Flag_of_Poltava_Oblast.svg/330px-Flag_of_Poltava_Oblast.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "UKR-286",
+   "nome": "Rivne",
+   "arquivo": "Flag of Rivne Oblast.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Flag_of_Rivne_Oblast.svg/330px-Flag_of_Rivne_Oblast.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "UKR-325",
+   "nome": "Sumy",
+   "arquivo": "Flag of Sumy Oblast.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Flag_of_Sumy_Oblast.svg/330px-Flag_of_Sumy_Oblast.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "UKR-292",
+   "nome": "Ternopil'",
+   "arquivo": "Flag of Ternopil Oblast.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Flag_of_Ternopil_Oblast.svg/330px-Flag_of_Ternopil_Oblast.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "UKR-293",
+   "nome": "Transcarpathia",
+   "arquivo": "Flag of Zakarpattia Oblast.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Flag_of_Zakarpattia_Oblast.svg/330px-Flag_of_Zakarpattia_Oblast.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "UKR-323",
+   "nome": "Vinnytsya",
+   "arquivo": "Prapor Vinnytskoyi oblasti.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Prapor_Vinnytskoyi_oblasti.svg/330px-Prapor_Vinnytskoyi_oblasti.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "UKR-318",
+   "nome": "Volyn",
+   "arquivo": "Flag of Volyn Oblast (3-2).svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Flag_of_Volyn_Oblast_%283-2%29.svg/330px-Flag_of_Volyn_Oblast_%283-2%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "UKR-331",
+   "nome": "Zaporizhzhya",
+   "arquivo": "Flag of Zaporizhia Oblast.svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Flag_of_Zaporizhia_Oblast.svg/330px-Flag_of_Zaporizhia_Oblast.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "UKR-324",
+   "nome": "Zhytomyr",
+   "arquivo": "Flag of Zhytomyr Oblast (2003).svg",
+   "licenca": "Public domain",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Flag_of_Zhytomyr_Oblast_%282003%29.svg/330px-Flag_of_Zhytomyr_Oblast_%282003%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  }
+ ]
+}

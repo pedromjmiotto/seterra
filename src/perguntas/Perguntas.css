@@ -41,8 +41,9 @@
 }
 
 .perg-bandeira-grande {
-  width: 240px;
-  max-width: 80%;
+  /* Bandeira em pé (Liechtenstein) não empurra as respostas para fora da tela. */
+  max-height: 32vh;
+  max-width: min(240px, 80%);
   border: 1px solid var(--cor-borda);
 }
 

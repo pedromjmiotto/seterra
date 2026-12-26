@@ -99,3 +99,14 @@
 - **Arquivos:** `src/components/mapaGeometria.ts` (`areaNaEsfera`, `semCorte`, `meioDaArea`), `GeoMap.tsx`, `semCorte.test.ts`, `ferramentas/lixo.mjs`, docs.
 - **Verificação:** todas as etapas do `npm run check`; o teste compara a área de cada parte com a do D3. Contra a 446: 170 nomes revelados nos mesmos lugares (mundo, Rússia e Indonésia) e mesmas respostas em 6 mapas; no mundo, só o vermelho do erro ainda aceso na foto mudou. Não testado num celular de verdade.
 - **Commit:** "Quase metade do lixo na abertura dos mapas".
+
+### Rodada 448 — O que o usuário apontou nas fotos
+
+- **Opções bloqueadas:** sem o Modo complexo, "Estados", "Modo domínio" e "Mais quizzes" sumiam. Agora aparecem em cinza, com cadeado; o toque explica e tem o botão "Ativar agora".
+- **Mapas e Mundo:** eram duas telas quase iguais, uma dentro da outra. Agora há uma lista só (Mundo inteiro e cinco continentes), usada em "Começar" e em "Mapas". Cada continente abre as suas partes. "América do Norte e Central" e "América do Sul e Caribe" foram para dentro de Américas. Voltar leva à tela de onde se veio.
+- **Bandeiras de estados:** de 4 para 32 países, com 418 bandeiras novas (2,2 MB), trazidas só ao escolher o país. Cada uma foi olhada; saíram as que trazem o próprio nome escrito e as repetidas.
+- **Contador de FPS:** contava o tempo em que o app ficou em segundo plano, e o primeiro número ao voltar saía baixo (3 segundos fora davam perto de 16). Agora recomeça.
+- **Tela inicial (8x mais lento):** no primeiro segundo 3 quadros, no segundo 40 a 42, depois 60. Não reproduzi 16 com ela parada: que a foto do usuário seja esse caso é hipótese.
+- **Arquivos:** `src/App.tsx`, `src/components/MedidorFps.tsx` e teste, `Bloqueado.css`, `src/perguntas/Perguntas.css`, `src/extras/Extras.tsx`, `src/i18n/`, `src/data/bandeirasPaises/`, `scripts/dados/build-bandeiras-paises.mjs`, `ferramentas/empacotar-bandeiras.mjs`, docs.
+- **Verificação:** todas as etapas do `npm run check`; fotos em 360 e 320 px, claro e escuro, em português e alemão. Não testado num celular de verdade.
+- **Commit:** "Opções bloqueadas à vista, uma lista só de continentes e 28 países nas bandeiras".

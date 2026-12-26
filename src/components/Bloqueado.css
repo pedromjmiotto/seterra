@@ -40,3 +40,8 @@
 .bloqueio-caixa p {
   margin: 0;
 }
+
+/* Aba bloqueada (modo complexo desligado): cinza, com cadeado. */
+.seletor-modo .bloqueado {
+  filter: grayscale(1);
+}

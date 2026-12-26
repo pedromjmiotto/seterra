@@ -41,6 +41,7 @@ import MEMORIA from '../data/lote3Memoria.json'
 import PAISES_FONTE from '../data/paisesFonte.json'
 import type { Item } from '../data/geo'
 import { comForma } from '../data/emTexto'
+import { nomeEstadoAmerica } from '../data/nomesEstadosAmerica'
 import { nomeDoPais } from '../data/nomesPaises'
 import { nomeRegiao } from '../data/nomesRegioes'
 import { BANDEIRAS, PAISES, type Pais } from '../data/paises'
@@ -100,6 +101,12 @@ interface Pergunta {
 
 const IMAGENS = import.meta.glob<string>('../assets/bandeiras-estados/*.png', { eager: true, query: '?url', import: 'default' })
 const IMAGENS_REG = import.meta.glob<string>('../assets/bandeiras-regioes/*.png', { eager: true, query: '?url', import: 'default' })
+// Os outros países: um arquivo de bandeiras por país, trazido só quando ele é escolhido (scripts/dados/build-bandeiras-paises.mjs).
+const PACOTES = Object.fromEntries(Object.entries(import.meta.glob<Record<string, string>>('../data/bandeirasPaises/*.json', { import: 'default' })).map(([arquivo, trazer]) => [arquivo.slice(-7, -5), trazer]))
+const bandeirasDe = new Map<string, Record<string, string>>()
+export async function trazerBandeiras(pais: string) {
+  if (pais in PACOTES && !bandeirasDe.has(pais)) bandeirasDe.set(pais, await PACOTES[pais]())
+}
 const ESTADOS = BANDEIRAS_ESTADOS as Record<string, { pt: string; en: string; es: string }>
 // Bandeiras de estados, províncias e regiões: quiz à parte, aberto pela aba de bandeiras.
 // Têm código US-, mas não são estados; a bandeira de US-UM é a própria bandeira dos EUA.
@@ -503,6 +510,7 @@ export function montar(tipo: TipoEscolha, formas: Map<string, Item>, so?: string
     const todos = [
       ...Object.entries(ESTADOS).filter(([id]) => !TERRITORIOS_EUA.includes(id)).map(([id, e]) => ({ id, pais: id.slice(0, 2), rotulo: textoDe(e), imagem: IMAGENS[`../assets/bandeiras-estados/${id}.png`] })),
       ...BANDEIRAS_REG.map((x) => ({ id: x.id, pais: x.pais, rotulo: textoDeItem(x), imagem: IMAGENS_REG[`../assets/bandeiras-regioes/${x.id}.png`] })),
+      ...[...bandeirasDe].flatMap(([pais, imagens]) => Object.entries(imagens).map(([id, imagem]) => ({ id, pais, rotulo: nomeEstadoAmerica(id, IDIOMA), imagem }))),
     ]
     return embaralhar(todos.filter((e) => !BANDEIRA_COM_NOME.includes(e.id) && (!so || e.pais === so))).slice(0, RODADA).map((e) => ({ texto: T.qualEstado, opcoes: quatro(e, todos.filter((x) => x.pais === e.pais)), certo: e.id, imagem: e.imagem, detalhe: nome(e.pais) }))
   }
@@ -944,20 +952,22 @@ function Membros({ titulo, certos, formas }: { titulo: string; certos: string[];
 }
 
 // Países que têm bandeiras de estados no jogo, por continente.
-const PAISES_COM_BANDEIRAS = [...new Set([...Object.keys(ESTADOS).map((id) => id.slice(0, 2)), ...BANDEIRAS_REG.map((x) => x.pais)])].map((a) => POR_CODIGO.get(a)!)
+const PAISES_COM_BANDEIRAS = [...new Set([...Object.keys(ESTADOS).map((id) => id.slice(0, 2)), ...BANDEIRAS_REG.map((x) => x.pais), ...Object.keys(PACOTES)])].flatMap((a) => POR_CODIGO.get(a) ?? [])
 const SEM_FORMAS = new Map<string, Item>()
 
 // Bandeiras de estados e regiões: primeiro o país, separado por continente; depois o quiz só dele.
 export function BandeirasEstados({ pais: so, onEscolher }: { pais?: string; onEscolher: (pais: string) => void }) {
+  const [falhou, setFalhou] = useState(false)
   if (so) return <Escolhas tipo='bandeirasEstados' formas={SEM_FORMAS} so={so} />
   return (
     <section className="bandeiras-estados">
+      {falhou && <p role="alert">{TEXTOS.erroDados}</p>}
       {[...new Set(PAISES_COM_BANDEIRAS.map((p) => p.continente))].map((c) => (
         <div key={c}>
           <h2><IconeContinente nome={c} />{nomeRegiao(c)}</h2>
           <div className="lista-botoes">
             {PAISES_COM_BANDEIRAS.filter((p) => p.continente === c).sort((a, b) => nome(a.alpha2).localeCompare(nome(b.alpha2), IDIOMA)).map((p) => (
-              <button key={p.alpha2} type="button" onClick={() => onEscolher(p.alpha2)}>
+              <button key={p.alpha2} type="button" onClick={() => void trazerBandeiras(p.alpha2).then(() => onEscolher(p.alpha2), () => setFalhou(true))}>
                 <img src={BANDEIRAS[p.alpha2]} alt="" />
                 {nome(p.alpha2)}
               </button>

@@ -116,15 +116,25 @@ describe('telas', { timeout: 30_000 }, () => {
     await ativarComplexo()
     for (const t of ['Modo treino', 'Mapas']) await tocar(t)
     const nomes = [...tela.querySelectorAll('.lista-botoes button')].map((b) => b.lastChild!.textContent)
-    expect(nomes).toEqual(['Mundo · países', 'América do Norte e Central · países', 'América do Sul e Caribe · países', 'Europa · países', 'África · países', 'Ásia · países', 'Oceania · países'])
+    expect(nomes).toEqual(['Mundo inteiro', 'Américas', 'Europa', 'África', 'Ásia', 'Oceania'])
+    // As Américas em dois quizzes ficam dentro de Américas, e voltar leva a Mapas.
+    await tocar('Américas')
+    await vi.waitFor(() => expect(botao('América do Norte e Central')).toBeTruthy())
+    expect(botao('América do Sul e Caribe')).toBeTruthy()
   })
 
-  it('no modo simples, esconde estados, domínio e extras', async () => {
+  it('no modo simples, estados, domínio e extras aparecem bloqueados, e o aviso liga o modo complexo', async () => {
+    const porTexto = (t: string) => [...tela.querySelectorAll('button')].find((b) => b.textContent!.includes(t))!
     await tocar('Modo treino')
-    expect(botao('Extras')).toBeUndefined()
+    expect(porTexto('Mais quizzes').className).toBe('bloqueado')
     await tocar('Mapas')
-    expect(botao('Modo domínio')).toBeUndefined()
-    expect(botao('Estados dos EUA')).toBeUndefined()
+    expect(porTexto('Modo domínio').className).toBe('bloqueado')
+    await act(async () => porTexto('Estados').click())
+    expect(tela.querySelector('[role=dialog]')!.textContent).toContain('Ative o modo complexo nas configurações')
+    expect(botao('Domínio Europa')).toBeUndefined()
+    await tocar('Ativar agora')
+    expect(botao('Domínio Europa')).toBeTruthy()
+    expect(tela.querySelector('.seletor-modo .bloqueado')).toBeNull()
   })
 
   it('pesquisa por capital que também é estado acha o país da capital', async () => {

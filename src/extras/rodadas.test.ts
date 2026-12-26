@@ -10,7 +10,7 @@ import VULCOES from '../data/vulcoes.json'
 import PAISES_FONTE from '../data/fontes/countries.json'
 import PAISES_APP from '../data/paisesFonte.json'
 import { definirIdioma, IDIOMAS } from '../i18n/idiomas'
-import { BANDEIRA_COM_NOME, montar, TIPOS } from './Extras'
+import { BANDEIRA_COM_NOME, montar, TIPOS, trazerBandeiras } from './Extras'
 import { PAISES } from '../data/paises'
 import FICHAS from '../data/fichasPaises.json'
 
@@ -78,6 +78,21 @@ it('bandeiras de estados: nenhuma pergunta mostra bandeira com o nome escrito', 
   for (const p of montar('bandeirasEstados', new Map(), 'US')) for (const o of p.opcoes) expect(o.id).toMatch(/^US-/)
   // Todo código da lista existe: aparece como opção errada.
   for (const id of BANDEIRA_COM_NOME) expect(opcoes, id).toContain(id)
+})
+
+it('bandeiras dos outros países: quatro opções do mesmo país, com nome e imagem', async () => {
+  const paises = Object.keys(import.meta.glob('../data/bandeirasPaises/*.json')).map((a) => a.slice(-7, -5))
+  expect(paises.length).toBeGreaterThan(20)
+  for (const pais of paises) {
+    await trazerBandeiras(pais)
+    const perguntas = montar('bandeirasEstados', new Map(), pais)
+    expect(perguntas.length, pais).toBeGreaterThanOrEqual(5)
+    for (const p of perguntas) {
+      expect(new Set(p.opcoes.map((o) => o.rotulo)).size, pais).toBe(4)
+      for (const o of p.opcoes) expect(o.rotulo && o.rotulo !== o.id, o.id).toBe(true)
+      expect(p.imagem).toMatch(/^data:image\/webp/)
+    }
+  }
 })
 
 it('códigos: as opções começam igual à certa, menos quando há poucas parecidas', () => {

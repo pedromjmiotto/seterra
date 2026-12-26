@@ -481,3 +481,13 @@ data/fontes/ne_10m_pontos_de_vista.geojson: só as feições MAR, SAH e UKR de n
 
 - **Contornos detalhados de países pequenos (2026-12-25):** `src/data/contornosIlhas.json` (52 países e territórios sem vizinho de terra, usados em todos os mapas quando aproximados) e `src/data/contornos.json` (25 com vizinho, só no quiz "Contorno do país"), gerados por `scripts/dados/build-contornos.mjs` a partir de `data/fontes/ne_10m_admin_0_countries.geojson` (Natural Earth 10m, v5.1.2, domínio público, já registrado). Traz os países que têm menos de 110 pontos no arquivo 50m. Ficam de fora Chipre, Palestina, Israel, Saara Ocidental e Kosovo, cujo desenho segue as escolhas do jogo sobre territórios disputados.
 - **Ícones dos continentes (2026-12-25):** `src/data/iconesContinentes.json`, contornos do `world-atlas` 110m (e pontos do 50m para ilhas pequenas), dados Natural Earth em domínio público. Gerado por `scripts/dados/build-icones-continentes.mjs`.
+
+## Bandeiras de estados de mais 28 países (rodada 448)
+
+- **Arquivos:** `src/data/bandeirasPaises/<PAÍS>.json` (418 bandeiras em WebP), gerados de `data/fontes/bandeiras-paises/` (imagens e `lista.json`, com o arquivo e a licença de cada uma) e de `data/fontes/wikidata-consultas/bandeiras_iso.json`.
+- **Fonte:** Wikidata (CC0), propriedades P300 (código ISO 3166-2) e P41 (bandeira); imagens do Wikimedia Commons. Baixados em 2026-12-25.
+- **Licença:** só entrou bandeira que o Commons marca como domínio público ou CC0. O desenho pode ter outras restrições de uso no país de origem (como todo brasão ou bandeira).
+- **Ligação com o mapa:** código ISO e item do Wikidata do Natural Earth; quando os dois existem, têm de apontar a mesma bandeira. Para a Espanha, que acabou fora, o código foi escrito à mão no script.
+- **Ficaram fora:** países com menos de 80% das bandeiras livres; bandeiras quase iguais no mesmo país; as que trazem o próprio nome em letras latinas; Crimeia e Sevastopol.
+- **Refazer:** `node scripts/dados/build-bandeiras-paises.mjs baixar` e `node ferramentas/empacotar-bandeiras.mjs`.
+- **A revisar:** vistas uma a uma em 2026-12-25, sem comparar com uma segunda fonte. Podem estar desatualizadas.

@@ -18,7 +18,10 @@ export function MedidorFps() {
       id = requestAnimationFrame(laco)
     }
     id = requestAnimationFrame(laco)
-    return () => cancelAnimationFrame(id)
+    // Em segundo plano o navegador não desenha: contar esse tempo mostrava "16" ao voltar para o app.
+    const recomecar = () => { quadros = 0; inicio = performance.now() }
+    document.addEventListener('visibilitychange', recomecar)
+    return () => { cancelAnimationFrame(id); document.removeEventListener('visibilitychange', recomecar) }
   }, [])
   return (
     <div aria-hidden="true" style={{ position: 'fixed', bottom: 4, left: 4, zIndex: 999, padding: '2px 6px', borderRadius: 6, background: 'rgba(0,0,0,0.7)', color: '#fff', font: '600 12px monospace', pointerEvents: 'none' }}>

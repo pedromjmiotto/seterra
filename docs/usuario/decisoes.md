@@ -3,7 +3,8 @@
 Não reabrir sem ele pedir. As exceções sobre dados estão no `CLAUDE.md`.
 
 ## Trabalho
-- Só polir, sem quiz, lista ou pergunta nova (2026-12-23).
+- Só polir, sem quiz, lista ou pergunta nova (2026-12-23), a não ser o que ele pedir.
+- Quer rodadas e respostas mais rápidas, sem perder qualidade (2026-12-25).
 - Fazer o máximo de melhorias com qualidade em cada rodada (2026-12-24).
 - APK e exe a cada 10 rodadas (160, 170… 380) e mandar na conversa (2026-12-22).
 - 1 minuto entre os ciclos; com 99% do limite de 5 horas, voltar 5 minutos depois de ele zerar (2026-12-24).
@@ -26,7 +27,9 @@ Não reabrir sem ele pedir. As exceções sobre dados estão no `CLAUDE.md`.
 - Branco: acertou de primeira. Amarelo: de segunda. Vermelho: revelado.
 - Fronteiras visíveis valem 50% dos pontos. Dicas foram retiradas.
 - Modo Digitar exige o nome completo e exato.
-- "Estados" e "Mais quizzes" só aparecem com "Modo complexo" ligado.
+- "Estados", "Modo domínio" e "Mais quizzes" pedem o "Modo complexo". Com ele desligado, aparecem em cinza com cadeado, e o toque explica e deixa ligar (2026-12-25).
+- 2026-12-25: "Mapas" e "Mundo" não podem ser duas telas repetidas: a lista de continentes é uma só, e "América do Norte e Central" e "América do Sul e Caribe" ficam dentro de Américas.
+- 2026-12-25: bandeiras de estados de mais países (só 4 era pouco).
 - Título do Desafio diário centralizado.
 - 2026-12-25: no Desafio diário, foguinho com os dias seguidos no lugar da legenda "Dia feito".
 - 2026-12-25: ícone de continente é o contorno do próprio continente, no estilo do app; nada de emoji do sistema.

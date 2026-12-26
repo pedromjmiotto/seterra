@@ -101,7 +101,7 @@ type Tela =
   | { tipo: 'sobre' }
   | { tipo: 'codigos' }
   | { tipo: 'extras'; direto?: TipoExtra } // direto: aberto pela pesquisa, sem passar pela lista
-  | { tipo: 'continente'; nome: string }
+  | { tipo: 'continente'; nome: string; pai: Tela }
   | { tipo: 'modo'; quizId: string; pai: Tela; escolhido?: Modo | 'relogio' }
   | { tipo: 'jogo'; quizId: string; modo: Modo | 'relogio'; pai: Tela }
 
@@ -317,18 +317,30 @@ function Jogo() {
 
   const abrir = (quizId: string, pai: Tela) => setTela({ tipo: 'modo', quizId, pai })
   // Com motivo, o botão fica bloqueado: toque mostra o aviso em vez de abrir.
-  const botao = (rotulo: string, aoClicar: () => void, icone?: ReactNode, descricao?: string, motivo?: string) => (
+  const botao = (rotulo: string, aoClicar: () => void, icone?: ReactNode, descricao?: string, motivo?: string, aoBloquear?: () => void) => (
     <button
       key={rotulo}
       type="button"
       className={motivo ? (avisos.piscando === rotulo ? 'bloqueado piscar' : 'bloqueado') : undefined}
-      onClick={motivo ? () => avisos.tocar(rotulo, motivo) : aoClicar}
+      onClick={motivo ? (aoBloquear ?? (() => avisos.tocar(rotulo, motivo))) : aoClicar}
     >
       {motivo && '🔒 '}
       {icone && <span className="icone-tile" aria-hidden="true">{icone}</span>}
       {descricao ? <span className="botao-texto">{rotulo}<small>{descricao}</small></span> : rotulo}
     </button>
   )
+
+  // Lista única de "Começar" e de Mapas: eram duas telas quase iguais, uma dentro da outra.
+  const listaContinentes = (pai: Tela) => (
+    <div className="lista-botoes">
+      {botao(TEXTOS.mundoInteiro, () => abrir(QUIZ_MUNDO.id, pai), iconeQuiz('mundo'))}
+      {/* Continente de uma sub-região só (Oceania): não há o que escolher. */}
+      {CONTINENTES.map((c) => botao(nomeRegiao(c.nome), () => (c.subregioes.length > 1 ? setTela({ tipo: 'continente', nome: c.nome, pai }) : abrir(c.quiz.id, pai)), iconeQuiz(c.quiz.id)))}
+    </div>
+  )
+  // Só no modo complexo: o toque explica e deixa ligar ali mesmo.
+  const pedirComplexo = (id: string, depois: () => void) =>
+    avisos.tocar(id, TEXTOS.bloqueadoComplexo, { rotulo: TEXTOS.ativarComplexo, fazer: () => { mudarConfig({ ...config, modoComplexo: true }); depois() } })
 
   const chaveComplexo = <Chave rotulo={TEXTOS.modoComplexo} marcado={config.modoComplexo} onChange={(v) => mudarConfig({ ...config, modoComplexo: v })} />
 
@@ -436,8 +448,9 @@ function Jogo() {
             {botao(TEXTOS.treinoMapas, () => setTela({ tipo: 'mapas' }), iconeQuiz('mundo'))}
             {botao(TEXTOS.treinoBandeiras, () => setTela({ tipo: 'bandeiras' }), iconeQuiz('perguntas'))}
             {botao(TEXTOS.treinoCapitais, () => setTela({ tipo: 'capitais' }), <IconeInicio nome="predio" />)}
-            {config.modoComplexo && botao(TEXTOS.extras.titulo, () => setTela({ tipo: 'extras' }), <IconeInicio nome="quebraCabeca" />)}
+            {botao(TEXTOS.extras.titulo, () => setTela({ tipo: 'extras' }), <IconeInicio nome="quebraCabeca" />, undefined, config.modoComplexo ? undefined : TEXTOS.bloqueadoComplexo, () => pedirComplexo(TEXTOS.extras.titulo, () => setTela({ tipo: 'extras' })))}
           </div>
+          {avisos.aviso && <AvisoBloqueio texto={avisos.aviso} acao={avisos.acao} onFechar={avisos.fechar} />}
         </>
       )}
 
@@ -511,19 +524,19 @@ function Jogo() {
         <>
           <CabecalhoTela titulo={TEXTOS.treinoMapas} icone={iconeQuiz('mundo')} onVoltar={() => setTela({ tipo: 'treino' })} />
           <div className="seletor-modo">
-            {(config.modoComplexo ? MODOS_MAPAS : MODOS_MAPAS.slice(0, 1)).map((m) => (
-              <button key={m} type="button" aria-pressed={modoMapas === m} className={modoMapas === m ? 'ativo' : ''} onClick={() => setModoMapas(m)}>
-                {m === 'paises' ? TEXTOS.modoPaises : m === 'estados' ? TEXTOS.modoEstados : TEXTOS.modoDominio}
-              </button>
-            ))}
+            {MODOS_MAPAS.map((m) => {
+              const bloqueado = m !== 'paises' && !config.modoComplexo
+              const ativo = m === (config.modoComplexo ? modoMapas : 'paises')
+              return (
+                <button key={m} type="button" aria-pressed={ativo} className={ativo ? 'ativo' : bloqueado ? (avisos.piscando === m ? 'bloqueado piscar' : 'bloqueado') : ''} onClick={() => (bloqueado ? pedirComplexo(m, () => setModoMapas(m)) : setModoMapas(m))}>
+                  {bloqueado && '🔒 '}
+                  {m === 'paises' ? TEXTOS.modoPaises : m === 'estados' ? TEXTOS.modoEstados : TEXTOS.modoDominio}
+                </button>
+              )
+            })}
           </div>
           {(config.modoComplexo ? modoMapas : 'paises') === 'paises' ? (
-            <div className="lista-botoes">
-              {/* Ordem pedida: Mundo, Europa, África, Ásia, Oceania; as Américas em dois quizzes. */}
-              {botao(`${TEXTOS.mundo} · ${TEXTOS.rotuloPaises}`, () => setTela({ tipo: 'mundo' }), iconeQuiz('mundo'))}
-              {QUIZZES_AMERICAS.map((q) => botao(`${nomeRegiao(q.titulo)} · ${TEXTOS.rotuloPaises}`, () => abrir(q.id, tela), iconeQuiz(q.id)))}
-              {['Europa', 'África', 'Ásia', 'Oceania'].map((nome) => botao(`${nomeRegiao(nome)} · ${TEXTOS.rotuloPaises}`, () => abrir(`cont:${nome}`, tela), iconeQuiz(`cont:${nome}`)))}
-            </div>
+            listaContinentes(tela)
           ) : modoMapas === 'estados' ? (
             <div className="lista-botoes">
               {botao(comDominio(TEXTOS.dominioAmerica, 'Américas', false), () => setTela({ tipo: 'dominioAmerica', regiao: 'Américas', modo: 'estados' }), <IconeContinente nome="Américas" />)}
@@ -542,7 +555,7 @@ function Jogo() {
               {botao(comDominio(TEXTOS.dominioOceania, 'Oceania', true), () => setTela({ tipo: 'dominioAmerica', regiao: 'Oceania', modo: 'cidades' }), <IconeContinente nome="Oceania" />, undefined, motivoContinente('Oceania'))}
             </div>
           )}
-          {avisos.aviso && <AvisoBloqueio texto={avisos.aviso} onFechar={avisos.fechar} />}
+          {avisos.aviso && <AvisoBloqueio texto={avisos.aviso} acao={avisos.acao} onFechar={avisos.fechar} />}
         </>
       )}
 
@@ -614,13 +627,9 @@ function Jogo() {
 
       {tela.tipo === 'mundo' && (
         <>
-          <CabecalhoTela titulo={TEXTOS.mundo} icone={iconeQuiz('mundo')} onVoltar={() => setTela({ tipo: 'mapas' })} />
+          <CabecalhoTela titulo={TEXTOS.mundo} icone={iconeQuiz('mundo')} onVoltar={() => setTela({ tipo: 'inicio' })} />
           <p>{TEXTOS.escolhaContinente}</p>
-          <div className="lista-botoes">
-            {botao(TEXTOS.mundoInteiro, () => abrir(QUIZ_MUNDO.id, tela), iconeQuiz('mundo'))}
-            {/* Continente de uma sub-região só (Oceania): não há o que escolher. */}
-            {CONTINENTES.map((c) => botao(nomeRegiao(c.nome), () => (c.subregioes.length > 1 ? setTela({ tipo: 'continente', nome: c.nome }) : abrir(c.quiz.id, tela)), iconeQuiz(c.quiz.id)))}
-          </div>
+          {listaContinentes(tela)}
         </>
       )}
 
@@ -629,11 +638,11 @@ function Jogo() {
         const eu: Tela = tela
         return (
           <>
-            <CabecalhoTela titulo={nomeRegiao(c.nome)} icone={iconeQuiz(c.quiz.id)} onVoltar={() => setTela({ tipo: 'mundo' })} />
+            <CabecalhoTela titulo={nomeRegiao(c.nome)} icone={iconeQuiz(c.quiz.id)} onVoltar={() => setTela(tela.pai)} />
             <p>{TEXTOS.escolhaSubregiao}</p>
             <div className="lista-botoes">
               {botao(infoQuiz(c.quiz.id).titulo, () => abrir(c.quiz.id, eu), iconeQuiz(c.quiz.id))}
-              {c.subregioes.map((s) => botao(nomeRegiao(s.titulo), () => abrir(s.id, eu), iconeQuiz(s.id)))}
+              {[...c.subregioes, ...(c.nome === 'Américas' ? QUIZZES_AMERICAS : [])].map((s) => botao(nomeRegiao(s.titulo), () => abrir(s.id, eu), iconeQuiz(s.id)))}
             </div>
           </>
         )
