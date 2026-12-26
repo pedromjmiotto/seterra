@@ -61,3 +61,5 @@ Meça antes e depois, com o processador 6 vezes mais lento. O computador esconde
 - **Testado e sem ganho (rodada 517):** desenhar 300 formas escondidas antes, para aquecer o navegador (cerca de 10%).
 
 - **Quadro isolado de 42 a 54 ms ao mexer no mapa (rodada 519):** é a limpeza de memória do navegador, sem código do jogo no quadro; a memória cai na mesma hora (71 para 47 MB). Diminui se os contornos ocuparem menos memória (ver "Limpeza de memória" em `docs/pendencias/fazer.md`).
+
+- **Contornos da placa de vídeo em fatias (rodada 522):** `criarMapaGl` calculava o `dLeve` de todas as peças de uma vez antes de mandar ao trabalhador, uns 50 ms (4x mais lento) no país que ainda não tinha aberto. Agora são fatias de 6 ms, em `juntar`. O destaque do mini-mapa também saiu da montagem.

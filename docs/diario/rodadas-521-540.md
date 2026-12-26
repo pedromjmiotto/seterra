@@ -9,3 +9,13 @@
 - **Arquivos:** `src/components/{MiniMapa.tsx,MiniMapa.css,GeoMap.css,miniMapaDesce.test.tsx}`, `src/game/JogoTela.css`, `ferramentas/tapado.mjs`, docs.
 - **Verificação:** todas as etapas do `npm run check`, com um teste novo; fotos em 320, 360 e 1366 px. Os quizzes de cidades usam a mesma regra, mas não foram medidos. Não testado num celular de verdade.
 - **Commit:** "Botões de zoom e mini-mapa saem de cima dos estados".
+
+### Rodada 522 — Quiz de cidades abre sem travar
+
+- **O que mudou:** abrir o quiz de cidades parava a tela por 55 a 103 ms; agora para de 25 a 48 (celular 4 vezes mais lento; Portugal, Índia, China e Canadá, duas medidas de cada versão). Os contornos que vão para a placa de vídeo são feitos em fatias, e o destaque do país no mini-mapa entra depois que o quiz já está na tela.
+- **Outros mapas:** Mundo, Europa, Brasil, Canadá, EUA e Peru abrem igual ou um pouco melhor, com o desenho idêntico ponto a ponto.
+- **Durante o jogo de cidades:** arrastar, pinçar, errar e responder ficam em 18 a 21 ms, com um quadro isolado de 47 a 56 em duas das cinco medições.
+- **Cidades escondidas:** medido um estado de cada um de 196 países, 8.628 cidades, em 360 x 740 e 320 x 568. Só uma abre com o botão de zoom em cima (Sinaloa, México, em 360 x 740).
+- **Arquivos:** `src/components/{mapaGl.ts,MiniMapa.tsx}`, `ferramentas/{cidades,cidadefps}.mjs`, docs.
+- **Verificação:** todas as etapas do `npm run check`. Não testado num celular de verdade.
+- **Commit:** "Quiz de cidades abre sem travar".

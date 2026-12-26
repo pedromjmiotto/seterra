@@ -205,6 +205,7 @@ Pedido do usuário em 2026-12-26.
 - **O que mudou:** a opção que mostra o nome também na língua do país, e o quiz "Nome na língua local", trazem San Marino (era "San Marco"), Mongólia em letras legíveis e Eritreia, Sri Lanka, Taiwan e Jamaica corrigidos. Catorze países que não tinham nome local ganharam, como China (中国) e Dinamarca (Danmark). Só falta o Butão.
 - **Como:** os 183 nomes que já existiam foram comparados com o Unicode CLDR, que vem no Node. Em 11 deles, de língua rara, o CLDR não tinha nome para comparar.
 - **Fluidez ao mexer no mapa** (celular 4 vezes mais lento, tela 3x; Mundo, Rússia, Noruega e cidades do Brasil; Mundo e Brasil no realista): arrastar rápido, aproximar e afastar ficam em 18 a 20 ms. Em três das seis medições houve um quadro isolado de 42 a 46 ms em cerca de 550. É a limpeza de memória do navegador.
+- **Correção (rodada 522):** a medida das "cidades do Brasil" foi feita na tela de escolha do estado, porque as cidades estavam trancadas. O quiz de cidades só foi medido na 522.
 - **Arquivos:** `scripts/dados/build-nomes-locais.mjs`, `src/data/{nomesLocais.json,nomesLocais.test.ts}`, `src/extras/Extras.tsx`, docs.
 - **Verificação:** todas as etapas do `npm run check`, com um teste novo. Sem foto dos nomes novos. Não testado num celular de verdade.
 - **Commit:** "Nomes dos países na língua local corrigidos".

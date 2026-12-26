@@ -65,9 +65,17 @@ const ESCONDIDO = { visibility: 'hidden' } as const
 export const MiniMapa = memo(function MiniMapa({ paises, pais }: { paises: Item[]; pais: string }) {
   const ref = useRef<SVGSVGElement>(null)
   const [, setTerra] = useState('')
+  const alvo = paises.find((f) => f.id === pais)
+  const [destaque, setDestaque] = useState<{ alvo: Item; d: string; anel?: [number, number] }>()
   useEffect(() => {
     if (!TERRA.has(paises)) desenharTerra(paises, setTerra)
   }, [paises])
+  // Depois que o quiz já está na tela: o contorno do Canadá pesava na montagem.
+  useEffect(() => {
+    if (!alvo) return
+    const espera = setTimeout(() => setDestaque({ alvo, d: caminho(alvo.leve ?? alvo) ?? '', anel: anelDoPais(alvo) }), 200)
+    return () => clearTimeout(espera)
+  }, [alvo])
   // O país do quiz tem a vez: o mini-mapa e os botões de zoom vão para os cantos em que cobrem menos regiões.
   useEffect(() => {
     const conferir = () => {
@@ -128,13 +136,12 @@ export const MiniMapa = memo(function MiniMapa({ paises, pais }: { paises: Item[
     let quadro = requestAnimationFrame(esperar)
     return () => cancelAnimationFrame(quadro)
   }, [pais])
-  const alvo = paises.find((f) => f.id === pais)
   if (!alvo) return null
-  const anel = anelDoPais(alvo)
+  const { d, anel } = destaque?.alvo === alvo ? destaque : { d: '', anel: undefined }
   return (
     <svg ref={ref} className="mini-mapa" style={ESCONDIDO} viewBox={`0 0 ${LARGO} ${ALTO}`} aria-hidden="true">
       <path className="mini-terra" d={TERRA.get(paises)} />
-      <path className="mini-pais" d={caminho(alvo.leve ?? alvo) ?? ''} />
+      <path className="mini-pais" d={d} />
       {anel && <circle className="mini-anel" cx={anel[0]} cy={anel[1]} r={6} />}
     </svg>
   )

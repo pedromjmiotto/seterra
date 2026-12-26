@@ -231,7 +231,16 @@ export function criarMapaGl(canvas: HTMLCanvasElement, camadas: Peca[][], copias
     adiantarPerto()
   }
   trabalhador.onerror = () => vivo && aoPerder()
-  trabalhador.postMessage({ n: -1, ds: pecas.map((p) => p.dLeve), primeira: 0, emendas })
+  // Em fatias: os contornos de um país que ainda não abriu, todos de uma vez, paravam a tela por 50 ms (4x mais lento).
+  const ds: string[] = []
+  const juntar = () => {
+    if (!vivo) return
+    const fim = performance.now() + 6
+    while (ds.length < pecas.length && performance.now() < fim) ds.push(pecas[ds.length].dLeve)
+    if (ds.length < pecas.length) setTimeout(juntar)
+    else trabalhador.postMessage({ n: -1, ds, primeira: 0, emendas })
+  }
+  setTimeout(juntar)
 
   // Contornos de perto, um a um, nas folgas.
   let folga = 0
