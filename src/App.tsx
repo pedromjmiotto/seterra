@@ -37,7 +37,6 @@ import { diasFeitos, sequenciaAtual } from './game/diario'
 import { exportarProgresso, importarProgresso } from './game/backup'
 import { ESTADOS_EN, nomeEstado } from './data/geo'
 import { APELIDOS_EUA } from './data/siglasEua'
-import { estadosPorPais, nomeEstadoAmerica, paisDoEstado } from './data/nomesEstadosAmerica'
 import { nomeDoPais, nomesCapitais, outrosNomesCapitais } from './data/nomesPaises'
 import { nomeRegiao } from './data/nomesRegioes'
 import NOMES_AMERICA from './data/estadosAmericaPaises.json'
@@ -121,6 +120,10 @@ const CARGA: Record<keyof Dados, (idioma: Idioma, vista: Config['vista']) => Pro
   contornos: carregarContornos,
 }
 
+// Nomes dos estados em 20 idiomas (1,3 MB): só a busca e as estatísticas usam. No arquivo principal, atrasavam a abertura do app.
+type NomesEstados = typeof import('./data/nomesEstadosAmerica')
+const trazerNomesEstados = () => import('./data/nomesEstadosAmerica')
+
 function necessarios(t: Tela): (keyof Dados)[] {
   if (t.tipo === 'jogo') return infoQuiz(t.quizId).estados ? ['estadosLonLat', 'paises'] : ['paises']
   if (t.tipo === 'perguntaDireta' && t.modo === 'contorno') return ['paises', 'contornos']
@@ -142,14 +145,15 @@ function infoQuiz(quizId: string): { titulo: string; itens: string[]; estados: b
 }
 
 // Nome nas estatísticas: os modos Domínio usam ids "dom:<tipo>:<lugar>".
-function tituloEstatistica(id: string, idioma: Idioma): string {
+function tituloEstatistica(id: string, idioma: Idioma, nomes?: NomesEstados): string {
   // Progresso importado de outra versão pode trazer um quiz que esta não tem: fica o nome guardado no id.
   if (!id.startsWith('dom:')) return [...QUIZZES, ...QUIZZES_MUNDO].some((q) => q.id === id) ? infoQuiz(id).titulo : nomeRegiao(id.slice(id.indexOf(':') + 1))
   const [, tipo, lugar] = id.split(':')
   if (tipo === 'eua') return `${TEXTOS.dominioEua} · ${lugar in ESTADOS_EN ? nomeEstado(lugar, idioma) : lugar}`
   if (tipo === 'am') {
-    const a2 = paisDoEstado(lugar)
-    const estado = lugar.endsWith('-pequenas') ? TEXTOS.regioesPequenas : nomeEstadoAmerica(lugar, idioma)
+    if (!nomes) return TEXTOS.modoDominio
+    const a2 = nomes.paisDoEstado(lugar)
+    const estado = lugar.endsWith('-pequenas') ? TEXTOS.regioesPequenas : nomes.nomeEstadoAmerica(lugar, idioma)
     const pais = a2 && (NOMES_AMERICA as Record<string, string>)[a2]
     return pais ? `${nomeDoPais(a2, pais, idioma)} · ${estado}` : `${TEXTOS.modoDominio} · ${estado}`
   }
@@ -234,6 +238,9 @@ function Jogo() {
       if (!dados[k]) CARGA[k](idioma, config.vista).then((v) => setDados((d) => ({ ...d, [k]: v }))).catch(() => setErro(true))
     }
   }, [tela, dados, idioma, config.vista])
+  const [nomesEstados, setNomesEstados] = useState<NomesEstados>()
+  const pedeNomes = !nomesEstados && (tela.tipo === 'pesquisa' || tela.tipo === 'estatisticas')
+  useEffect(() => { if (pedeNomes) trazerNomesEstados().then(setNomesEstados, () => setErro(true)) }, [pedeNomes])
 
   // Com o app parado, já prepara os países e traz as telas pesadas, para abrirem sem espera. Uma etapa por folga, para não travar o toque.
   useEffect(() => {
@@ -243,6 +250,7 @@ function Jogo() {
       () => import('world-atlas/countries-50m.json'),
       () => CARGA.paises(idioma, config.vista).then((v) => id && setDados((d) => (d.paises ? d : { ...d, paises: v }))),
       Perguntas.trazer,
+      () => trazerNomesEstados().then(setNomesEstados),
       Diario.trazer,
       // A primeira data por extenso carrega os nomes do idioma: era metade da espera ao abrir o Desafio diário.
       async () => new Date().toLocaleDateString(idioma, { weekday: 'short' }),
@@ -368,7 +376,7 @@ function Jogo() {
             setTela(modo === 'mapa' ? { tipo: 'jogo', quizId: q.id, modo: resposta, pai: eu } : { tipo: 'perguntaDireta', modo, alvos: q.itens, resposta }),
         }
       })
-    const estados = estadosPorPais(idioma)
+    const estados = nomesEstados?.estadosPorPais(idioma) ?? {}
     const quizzesDe = (lugar: 'estado' | 'cidade') => [...Object.keys(NOMES_AMERICA), 'US']
       .filter((a) => lugar === 'cidade' || temQuizEstados(a))
       .map((a) => ({ a, nome: nomeDoPais(a, a === 'US' ? 'Estados Unidos' : (NOMES_AMERICA as Record<string, string>)[a], idioma) }))
@@ -613,7 +621,7 @@ function Jogo() {
 
       {tela.tipo === 'diario' && <Diario onVoltar={() => setTela({ tipo: 'inicio' })} />}
 
-      {tela.tipo === 'estatisticas' && <Estatisticas tituloDe={(id) => tituloEstatistica(id, idioma)} onVoltar={() => setTela({ tipo: 'configuracoes' })} />}
+      {tela.tipo === 'estatisticas' && <Estatisticas tituloDe={(id) => tituloEstatistica(id, idioma, nomesEstados)} onVoltar={() => setTela({ tipo: 'configuracoes' })} />}
 
       {tela.tipo === 'usuarios' && <TelaUsuarios usuarios={usuarios} onMudar={atualizarUsuarios} onVoltar={() => setTela({ tipo: 'configuracoes' })} />}
       {tela.tipo === 'ajuda' && <Ajuda onVoltar={() => setTela({ tipo: 'inicio' })} />}

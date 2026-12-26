@@ -110,6 +110,16 @@ export const ESTADOS_PT: Record<string, string> = {
   '51': 'Virgínia', '53': 'Washington', '54': 'Virgínia Ocidental', '55': 'Wisconsin', '56': 'Wyoming',
 }
 
+// Deixa a tela desenhar no meio de uma conta longa: de uma vez só, a tela inicial parava 0,13 s num celular fraco.
+function emFatias() {
+  let inicio = performance.now()
+  return async () => {
+    if (performance.now() - inicio < 8) return
+    await new Promise((r) => setTimeout(r))
+    inicio = performance.now()
+  }
+}
+
 // Países: id ISO alpha-2, nome em português pelo i18n-iso-countries.
 // Em caso de geometrias duplicadas para o mesmo id (ex.: Ilha Ashmore e Cartier e Austrália),
 // fica a de maior área.
@@ -131,13 +141,23 @@ async function aplicarPontoDeVista(porId: Map<string, Item>) {
 // vista: fora de 'controle' (quem controla, o padrão do world-atlas), Saara Ocidental inteiro e Crimeia na Ucrânia.
 // Pelos arquivos do Natural Earth, Brasil, Espanha e EUA desenham igual, então 'idioma' coincide com 'onu'.
 export async function carregarPaises(idioma: Idioma, vista: 'onu' | 'controle' | 'idioma' = 'onu'): Promise<Item[]> {
-  const [topo, arcs, contornosIlhas] = (await Promise.all([import('world-atlas/countries-50m.json'), import('./paisesLeves.json'), import('./contornosIlhas.json')])).map((m) => deTexto(m.default as unknown)) as unknown as [Topology, Topology['arcs'], Record<string, Geometry>]
-  const fc = feature(topo, topo.objects.countries as GeometryCollection) as FeatureCollection<Geometry, { name: string }>
+  const respirar = emFatias()
+  const arquivos = await Promise.all([import('world-atlas/countries-50m.json'), import('./paisesLeves.json'), import('./contornosIlhas.json')])
+  await respirar()
+  const topo = deTexto<Topology>(arquivos[0].default)
+  await respirar()
+  const arcs = deTexto<Topology['arcs']>(arquivos[1].default)
+  await respirar()
+  const contornosIlhas = deTexto<Record<string, Geometry>>(arquivos[2].default)
+  await respirar()
+  const geometrias = (topo.objects.countries as GeometryCollection<{ name: string }>).geometries
   const porId = new Map<string, Item>()
   // Contorno leve já simplificado (scripts/dados/build-paises-leves.mjs): fazer isso a cada abertura segurava o celular.
-  const leves = feature({ ...topo, arcs }, topo.objects.countries as GeometryCollection).features
-  const [juntos, juntosLeves] = [comPedacos(topo), comPedacos({ ...topo, arcs })]
-  for (const [i, f] of fc.features.entries()) {
+  const topoLeve = { ...topo, arcs }
+  const [juntos, juntosLeves] = [comPedacos(topo), comPedacos(topoLeve)]
+  for (const g of geometrias) {
+    await respirar()
+    const f = feature(topo, g) as Feature<Geometry, { name: string }>
     const nome = f.properties?.name ?? ''
     const id =
       (f.id != null ? countries.numericToAlpha2(String(f.id).padStart(3, '0')) : undefined) ?? NOME_PARA_ID[nome]
@@ -146,7 +166,7 @@ export async function carregarPaises(idioma: Idioma, vista: 'onu' | 'controle' |
       type: 'Feature',
       id,
       geometry: juntos.get(id)?.inteiro ?? f.geometry,
-      leve: SEM_LEVE.has(id) ? undefined : (juntosLeves.get(id)?.inteiro ?? leves[i].geometry ?? undefined),
+      leve: SEM_LEVE.has(id) ? undefined : (juntosLeves.get(id)?.inteiro ?? (feature(topoLeve, g) as Feature).geometry ?? undefined),
       pedaco: juntos.get(id)?.pedaco,
       properties: { name: (idioma === 'pt' ? NOMES_BR.get(id) : countries.getName(id, idioma)) ?? countries.getName(id, 'pt') ?? nome, local: (nomesLocais as Record<string, { nome: string }>)[id]?.nome },
     }

@@ -110,3 +110,15 @@
 - **Arquivos:** `src/App.tsx`, `src/components/MedidorFps.tsx` e teste, `Bloqueado.css`, `src/perguntas/Perguntas.css`, `src/extras/Extras.tsx`, `src/i18n/`, `src/data/bandeirasPaises/`, `scripts/dados/build-bandeiras-paises.mjs`, `ferramentas/empacotar-bandeiras.mjs`, docs.
 - **Verificação:** todas as etapas do `npm run check`; fotos em 360 e 320 px, claro e escuro, em português e alemão. Não testado num celular de verdade.
 - **Commit:** "Opções bloqueadas à vista, uma lista só de continentes e 28 países nas bandeiras".
+
+### Rodada 449 — Tela inicial sem a parada de meio segundo depois de abrir
+
+- **O que mudou:** a tela inicial trava menos ao abrir o app.
+  - O preparo dos países do mundo rodava de uma vez só; agora solta a tela a cada 8 ms (`emFatias`, em `src/data/geo.ts`).
+  - Os nomes dos estados em 20 idiomas (1,3 MB) saíram do arquivo principal: só a busca e as estatísticas usam, e eles vêm logo depois, numa folga.
+- **Medição (8x mais lento, 3 vezes cada versão, contra a 448):** soma das pausas acima de 34 ms 368, 385 e 435 → 167, 184 e 217 ms. A parada de 117 a 134 ms, meio segundo depois de abrir, sumiu. Arquivo principal 3,09 → 1,90 MB.
+- **Sobra:** cerca de 100 ms ao ler o código, atrás da tela de carregamento.
+- **Robô novo:** `inicio.mjs` (pausas da abertura e de onde vêm).
+- **Arquivos:** `src/data/geo.ts`, `src/App.tsx`, `ferramentas/inicio.mjs`, docs.
+- **Verificação:** todas as etapas do `npm run check` (508 testes). Não testado num celular de verdade.
+- **Commit:** "Tela inicial sem a parada depois de abrir".
