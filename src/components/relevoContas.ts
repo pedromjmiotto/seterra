@@ -97,13 +97,15 @@ export async function prepararPedido(inverter: (i: number, j: number) => Lugar |
 
 // Os quadrados nítidos que o mapa pede, do meio da tela para fora: nenhum se a imagem do mundo já basta, e no máximo MAXIMO, que ocupam uns 17 MB.
 const MAXIMO = 12
-export function quadradosDe({ colunas, linhas, cantos }: Pedido, existe: (q: number) => boolean): number[] {
+export function quadradosDe({ colunas, linhas, cantos }: Pedido, existe: (q: number) => boolean): { quadrados: number[]; lado: number } {
   const [bc, bl] = [Math.ceil(colunas / LADO), Math.ceil(linhas / LADO)]
   const longe = new Map<number, number>()
   const meio = 2 * ((bl >> 1) * (bc + 1) + (bc >> 1))
   // A imagem do mundo tem 11 pontos por grau.
   const porGrau = LADO / Math.abs(cantos[meio + 1] - cantos[meio + 1 + 2 * (bc + 1)])
-  if (!(porGrau > 14)) return []
+  // Pela metade quando sobra: encolhido de uma vez ao pintar, o terreno virava chuvisco.
+  const lado = porGrau < 35 ? 300 : 600
+  if (!(porGrau > 14)) return { quadrados: [], lado }
   for (let y = 0; y <= bl; y++)
     for (let x = 0; x <= bc; x++) {
       const n = 2 * (y * (bc + 1) + x)
@@ -111,7 +113,7 @@ export function quadradosDe({ colunas, linhas, cantos }: Pedido, existe: (q: num
       const q = quadradoDe(cantos[n], cantos[n + 1])
       longe.set(q, Math.min(longe.get(q) ?? Infinity, Math.hypot(x - bc / 2, y - bl / 2)))
     }
-  return [...longe].filter(([q]) => existe(q)).sort((a, b) => a[1] - b[1]).slice(0, MAXIMO).map(([q]) => q)
+  return { quadrados: [...longe].filter(([q]) => existe(q)).sort((a, b) => a[1] - b[1]).slice(0, MAXIMO).map(([q]) => q), lado }
 }
 
 // Pinta a imagem inteira em `para` e devolve as cores de `lugares`, quatro números cada.

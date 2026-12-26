@@ -7,7 +7,7 @@ import { comForma } from '../data/emTexto'
 import { LOCALE_NUMEROS, TEXTOS } from '../textos'
 import { ajustarVolta, alcanceLateral, alvoPerto, alvosSob, ALTURA, caixaDaParte, caixaEmGraus, caberNaFaixa, centroDe, cobrirPolos, faixaDaRegiao, FOLGA_DO_PAIS, prenderNoQuiz, prenderNosPolos, enquadrarMapa, contornoDe, meioDaArea, fazFronteira, FIPS_HAVAI, ilhasMinusculas, LARGURA, larguraDoQuiz, MARGEM, MARGEM_CONTINENTE, meioDoQuiz, subirDosBotoes, LUPA_MAXIMA, maiorParte, partePrincipal, medidasAdiantadas, poligonos, TAMANHO_AMPLIADO, TAMANHO_PEQUENO, unirCaixas, type Caixa, quemFoiTocado, vizinhaColada } from './mapaGeometria'
 import { fundoLeve } from './mapaLeve'
-import { carregarFonte, gerarRelevo, type Relevo } from './relevo'
+import { carregarFonte, gerarRelevo, pintarRelevo, type Relevo, type Trecho } from './relevo'
 import { lugarEm } from './relevoContas'
 import { comTelaParada, FOLGA_PARADA, umPorQuadro } from './folga'
 import { areaLivre, arrumarRotulos, copiaMaisPerto, pontosSob, quantoAndar, quantoCaber } from './rotulos'
@@ -446,6 +446,8 @@ function GeoMapBase({ features: itens, enquadramento, centro, faixaLat, pontos =
   const [relevo, setRelevo] = useState<Relevo & { chao: Record<string, string> }>()
   // Posto antes de qualquer espera: quem chegar por último, o relevo ou a placa de vídeo, vê o outro.
   const relevoRef = useRef<Relevo>(undefined)
+  // Com o mapa parado, pinta de novo o trecho à vista, com o terreno nítido.
+  const nitidoRef = useRef(() => {})
   // No celular em pé, a cópia do meio enche a tela ao abrir, e a placa de vídeo logo desenha as outras: as quatro dobravam a espera. Sem a placa, entram todas.
   const [todasAsCopias, setTodasAsCopias] = useState(() => !semMouse() || innerWidth > innerHeight)
   const aplicarRef = useRef(() => {})
@@ -478,14 +480,46 @@ function GeoMapBase({ features: itens, enquadramento, centro, faixaLat, pontos =
       const chao = Object.fromEntries(ilhotas.map((p, i) => [p.id, `rgb(${cores[4 * i]} ${cores[4 * i + 1]} ${cores[4 * i + 2]})`]))
       if (vivo) setRelevo({ ...r, chao })
       else URL.revokeObjectURL(href)
+      nitidoRef.current()
     }).catch(() => {})
+    let ultimo: (Trecho & { gl: MapaGl }) | undefined
+    let pedidos = 0
+    nitidoRef.current = () => {
+      const [svg, gl, base] = [svgRef.current, glRef.current, relevoRef.current]
+      if (!vivo || !svg || !gl || !base) return
+      const tela = svg.getBoundingClientRect()
+      const escala = Math.min(tela.width / vbW, tela.height / vbH)
+      const t = zoomTransform(svg)
+      // Três quartos dos pontos da tela: a fonte raramente tem mais que isso para mostrar.
+      const pontos = escala * t.k * devicePixelRatio * 0.75
+      if (!(pontos > base.pontos * 1.3)) return
+      // Em qual cópia do mundo o meio da tela está.
+      const meio = (vbW / 2 - t.x) / t.k
+      const copia = periodo > 0 ? Math.round((meio - base.x - base.width / 2) / periodo) * periodo : 0
+      const trecho = (folga: number) => {
+        const [l, a] = [tela.width * folga / escala / t.k, tela.height * folga / escala / t.k]
+        const [x, y] = [meio - copia, (vbH / 2 - t.y) / t.k]
+        return [[Math.max(base.x, x - l), Math.max(base.y, y - a)], [Math.min(base.x + base.width, x + l), Math.min(base.y + base.height, y + a)]] as [[number, number], [number, number]]
+      }
+      const [[x0, y0], [x1, y1]] = trecho(0.5)
+      if (!(x1 > x0 && y1 > y0)) return
+      if (ultimo?.gl === gl && ultimo.pontos > pontos * 0.7 && x0 >= ultimo.x && y0 >= ultimo.y && x1 <= ultimo.x + ultimo.width && y1 <= ultimo.y + ultimo.height) return
+      const n = ++pedidos
+      pintarRelevo(projecao, trecho(0.65), quadros, [], pontos).then(async ({ trecho: novo }) => {
+        if (!vivo || n !== pedidos || glRef.current !== gl) return
+        await gl.porNitido(novo)
+        ultimo = { ...novo, gl }
+        if (vivo) redesenharGl.current()
+      }).catch(() => {})
+    }
     return () => {
       vivo = false
       relevoRef.current = undefined
+      nitidoRef.current = () => {}
       setRelevo(undefined)
       if (href) URL.revokeObjectURL(href)
     }
-  }, [realista, projecao, quadros, area, vaos, contextoPath, regioes, contornoPath])
+  }, [realista, projecao, quadros, area, vaos, contextoPath, regioes, contornoPath, periodo, vbW, vbH])
   const inicialRef = useRef(zoomIdentity)
   // Mapa desenhado pela placa de vídeo. Enquanto não fica pronto, ou se o aparelho não tem WebGL, vale o SVG.
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -769,6 +803,7 @@ const travarVertical = useRef(false)
           }
           acertarRef.current?.()
           detalhar()
+          nitidoRef.current()
         }
         formasTimer = window.setTimeout(comTelaParada, 500)
       } else {

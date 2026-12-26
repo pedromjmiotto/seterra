@@ -78,11 +78,12 @@ it('o país pequeno usa os quadrados nítidos em volta dele; o mapa grande, só 
     return prepararPedido((i, j) => projecao.invert!([i, j]) as [number, number], 600, 600)
   }
   // Jamaica: o quadrado dela vem primeiro.
-  const jamaica = quadradosDe(await mapa(8000, [-77.3, 18.1]), () => true)
+  const { quadrados: jamaica, lado } = quadradosDe(await mapa(8000, [-77.3, 18.1]), () => true)
+  expect(lado).toBe(600)
   expect(jamaica[0]).toBe(7 * 36 + 10)
-  expect(quadradosDe(await mapa(8000, [-77.3, 18.1]), (q) => q !== jamaica[0])).not.toContain(jamaica[0])
-  expect(quadradosDe(await mapa(100, [0, 0]), () => true)).toEqual([])
-  expect(quadradosDe(await mapa(1000, [0, 40]), () => true).length).toBeLessThanOrEqual(12)
+  expect(quadradosDe(await mapa(8000, [-77.3, 18.1]), (q) => q !== jamaica[0]).quadrados).not.toContain(jamaica[0])
+  expect(quadradosDe(await mapa(100, [0, 0]), () => true).quadrados).toEqual([])
+  expect(quadradosDe(await mapa(1000, [0, 40]), () => true).quadrados.length).toBeLessThanOrEqual(12)
   // 180° dos dois lados é o mesmo quadrado, e o polo não sai da lista.
   expect(quadradoDe(180, 0)).toBe(quadradoDe(-180, 0))
   expect(quadradoDe(179.9, -90)).toBe(36 * 18 - 1)

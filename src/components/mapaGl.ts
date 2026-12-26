@@ -1,7 +1,7 @@
 // O mapa desenhado pela placa de vídeo (WebGL). O SVG fica por cima, transparente, só com nomes, cidades, toque e teclado.
 // O SVG repintava o mapa inteiro a cada zoom e a cada dedo solto: 16 quadros por segundo no celular do usuário.
 import { CAMPOS_PECA, type Malha } from './malha'
-import type { Relevo } from './relevo'
+import type { Relevo, Trecho } from './relevo'
 import MalhaWorker from './malha.worker?worker&inline'
 
 export interface Peca {
@@ -60,7 +60,16 @@ layout(location=0) in vec4 a; uniform vec4 u_caixa; out vec2 v_uv;
 void main() { v_uv = (a.xy - u_caixa.xy) / u_caixa.zw; gl_Position = paraClip(naTela(a.xy)); }`
 const FS_RELEVO = `#version 300 es
 precision highp float; in vec2 v_uv; uniform sampler2D u_relevo; uniform float u_forca; out vec4 cor;
-void main() { cor = vec4(texture(u_relevo, v_uv).rgb * u_forca, u_forca); }`
+// Trecho à vista, mais nítido, e onde ele fica no relevo inteiro (largura 0: nenhum). A beirada se mistura.
+uniform sampler2D u_nitido; uniform vec4 u_onde;
+void main() {
+  vec3 c = texture(u_relevo, v_uv).rgb;
+  if (u_onde.z > 0.0) {
+    vec2 q = (v_uv - u_onde.xy) / u_onde.zw, m = min(q, 1.0 - q);
+    c = mix(c, texture(u_nitido, q).rgb, smoothstep(0.0, 0.04, min(m.x, m.y)));
+  }
+  cor = vec4(c * u_forca, u_forca);
+}`
 const VS_TRACO = `${VERTICE_COMUM}
 layout(location=0) in vec4 a; layout(location=1) in vec4 b; uniform float u_px;
 // O relevo tem outro nome aqui: o mesmo, com precisão diferente da do outro programa, não compila.
@@ -147,7 +156,7 @@ export function criarMapaGl(canvas: HTMLCanvasElement, camadas: Peca[][], copias
   const lugares = (p: WebGLProgram) => {
     if (!gl.getProgramParameter(p, gl.LINK_STATUS)) return undefined
     const u = (nome: string) => gl.getUniformLocation(p, nome)
-    return { p, meio: u('u_meio'), tela: u('u_tela'), k: u('u_k'), lupa: u('u_lupa'), copia: u('u_copia'), cores: u('u_cores'), px: u('u_px'), caixa: u('u_caixa'), relevo: u('u_relevo'), terreno: u('u_terreno'), forca: u('u_forca') }
+    return { p, meio: u('u_meio'), tela: u('u_tela'), k: u('u_k'), lupa: u('u_lupa'), copia: u('u_copia'), cores: u('u_cores'), px: u('u_px'), caixa: u('u_caixa'), relevo: u('u_relevo'), terreno: u('u_terreno'), forca: u('u_forca'), nitido: u('u_nitido'), onde: u('u_onde') }
   }
   // Compilados enquanto o trabalhador faz os contornos: perguntar o resultado logo depois de pedir parava a página à espera da placa.
   const programas = [programa(VS_AREA, FS_COR), programa(VS_TRACO, FS_TRACO), programa(VS_RELEVO, FS_RELEVO)]
@@ -156,6 +165,7 @@ export function criarMapaGl(canvas: HTMLCanvasElement, camadas: Peca[][], copias
   const comTracoDeTerra = camadas.some((l) => l.some((p) => p.tracoDeTerra))
   let tracoTerra: ReturnType<typeof lugares>
   let relevo: { textura: WebGLTexture; caixa: Relevo; elemento: () => Element | null; forca: number } | undefined
+  let nitido: { textura: WebGLTexture; caixa: Trecho } | undefined
 
   const inicios: number[] = []
   camadas.reduce((n, c) => (inicios.push(n), n + c.length), 0)
@@ -394,6 +404,9 @@ export function criarMapaGl(canvas: HTMLCanvasElement, camadas: Peca[][], copias
         gl.uniform1i(p.relevo, 1)
         gl.uniform1i(p.terreno, 1)
         gl.uniform1f(p.forca, relevo.forca)
+        gl.uniform1i(p.nitido, 2)
+        const n = nitido?.caixa
+        gl.uniform4f(p.onde, n ? (n.x - x) / width : 0, n ? (n.y - y) / height : 0, n ? n.width / width : 0, n ? n.height / height : 0)
       }
     }
     passar(0, ['traco'])
@@ -432,40 +445,48 @@ export function criarMapaGl(canvas: HTMLCanvasElement, camadas: Peca[][], copias
     if (vivo) aoPerder()
   }
   canvas.addEventListener('webglcontextlost', perdeu)
+  // Manda uma imagem à placa, em faixas, com um respiro entre elas: inteira de uma vez, parava a tela por 35 ms num celular lento. Nada, se o mapa saiu da tela.
+  const mandar = async (unidade: number, blob: Blob, atual: () => WebGLTexture | undefined) => {
+    const imagem = await createImageBitmap(blob)
+    if (!vivo) return
+    const t = gl.createTexture()
+    const { width, height } = imagem
+    const usar = (textura: WebGLTexture | null, fazer: () => void) => {
+      gl.activeTexture(gl.TEXTURE0 + unidade)
+      gl.bindTexture(gl.TEXTURE_2D, t)
+      fazer()
+      // O desenho e as outras texturas contam com o estado de sempre.
+      gl.bindTexture(gl.TEXTURE_2D, textura)
+      gl.activeTexture(gl.TEXTURE0)
+    }
+    usar(atual() ?? null, () => gl.texStorage2D(gl.TEXTURE_2D, 1 + Math.floor(Math.log2(Math.max(width, height))), gl.RGBA8, width, height))
+    for (let y = 0; y < height; y += FAIXA) {
+      usar(atual() ?? null, () => {
+        gl.pixelStorei(gl.UNPACK_SKIP_ROWS, y)
+        gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, y, width, Math.min(FAIXA, height - y), gl.RGBA, gl.UNSIGNED_BYTE, imagem)
+        gl.pixelStorei(gl.UNPACK_SKIP_ROWS, 0)
+      })
+      await new Promise((ok) => setTimeout(ok))
+      if (!vivo) return
+    }
+    imagem.close()
+    usar(t, () => {
+      gl.generateMipmap(gl.TEXTURE_2D)
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR)
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE)
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
+    })
+    return t
+  }
+
   return {
     pintar,
     desenhar,
     regiaoEm,
     // A imagem entra na placa antes de as regiões ficarem transparentes: sem isso, piscava a cor do mar.
     async porRelevo(r: Relevo, elemento: () => Element | null) {
-      const imagem = await createImageBitmap(r.blob)
-      if (!vivo) return
-      const t = gl.createTexture()
-      const { width, height } = imagem
-      gl.activeTexture(gl.TEXTURE1)
-      gl.bindTexture(gl.TEXTURE_2D, t)
-      gl.texStorage2D(gl.TEXTURE_2D, 1 + Math.floor(Math.log2(Math.max(width, height))), gl.RGBA8, width, height)
-      // Em faixas, com um respiro entre elas: a imagem inteira de uma vez parava a tela por 35 ms num celular lento.
-      for (let y = 0; y < height; y += FAIXA) {
-        gl.activeTexture(gl.TEXTURE1)
-        gl.bindTexture(gl.TEXTURE_2D, t)
-        gl.pixelStorei(gl.UNPACK_SKIP_ROWS, y)
-        gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, y, width, Math.min(FAIXA, height - y), gl.RGBA, gl.UNSIGNED_BYTE, imagem)
-        // O desenho e as outras texturas contam com o estado de sempre.
-        gl.pixelStorei(gl.UNPACK_SKIP_ROWS, 0)
-        gl.bindTexture(gl.TEXTURE_2D, relevo?.textura ?? null)
-        gl.activeTexture(gl.TEXTURE0)
-        await new Promise((ok) => setTimeout(ok))
-        if (!vivo) return
-      }
-      gl.activeTexture(gl.TEXTURE1)
-      gl.bindTexture(gl.TEXTURE_2D, t)
-      gl.generateMipmap(gl.TEXTURE_2D)
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR)
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE)
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
-      gl.activeTexture(gl.TEXTURE0)
-      imagem.close()
+      const t = await mandar(1, r.blob, () => relevo?.textura)
+      if (!t) return
       if (comTracoDeTerra && !tracoTerra) {
         const p = programa(VS_TRACO_TERRA, FS_RELEVO)
         programas.push(p)
@@ -476,6 +497,12 @@ export function criarMapaGl(canvas: HTMLCanvasElement, camadas: Peca[][], copias
       }
       if (relevo) gl.deleteTexture(relevo.textura)
       relevo = { textura: t, caixa: r, elemento, forca: 1 }
+    },
+    async porNitido(r: Trecho) {
+      const t = await mandar(2, r.blob, () => nitido?.textura)
+      if (!t) return
+      if (nitido) gl.deleteTexture(nitido.textura)
+      nitido = { textura: t, caixa: r }
     },
     destruir() {
       vivo = false
@@ -490,6 +517,7 @@ export function criarMapaGl(canvas: HTMLCanvasElement, camadas: Peca[][], copias
       }
       gl.deleteTexture(textura)
       if (relevo) gl.deleteTexture(relevo.textura)
+      if (nitido) gl.deleteTexture(nitido.textura)
       for (const p of programas) gl.deleteProgram(p)
       // Só ao sair da tela: o navegador guarda poucos contextos ao mesmo tempo.
       if (!canvas.isConnected) gl.getExtension('WEBGL_lose_context')?.loseContext()

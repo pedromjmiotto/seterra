@@ -31,3 +31,11 @@
 - **Verificação:** todas as etapas do `npm run check`; teste novo; fotos de 12 países. Celular simulado 4x mais lento, Grécia e França: pior parada ao abrir de 44 para 32 ms (média de quatro); em troca, o relevo entra de 0,15 a 0,2 s depois (0,3 para 0,5 s). O pacote offline cresce de uns 52 para 58 MB. A versão de computador (sem empacotar) abriu a Jamaica com o relevo nítido. Não testado num celular de verdade.
 - **Tentado e desfeito:** trocar os contornos invisíveis do mundo por caixas depois que a placa assume; abertura, gestos, resposta e memória ficaram iguais.
 - **Commit:** "Relevo nítido nos países pequenos e médios".
+
+### Rodada 484 — Relevo nítido também ao aproximar os mapas grandes
+
+- **O que mudou:** no modo realista, ao aproximar qualquer mapa (Brasil, América do Sul, França, mundo) e parar, o trecho da tela é pintado de novo com o terreno nítido; antes, quanto mais perto, mais borrado. Os Andes e o cerrado aparecem com detalhe.
+- **Como:** `nitidoRef` (`GeoMap.tsx`) pede o trecho meio segundo depois de o mapa parar; `pintarRelevo` pinta fora da linha principal; `porNitido` (`mapaGl.ts`) põe por cima do relevo inteiro, com a beirada misturada. De longe, os quadrados nítidos são lidos pela metade, para o terreno não virar chuvisco.
+- **Verificação:** todas as etapas do `npm run check`; fotos de antes e depois da América do Sul, Brasil, França e mundo, sem emendas à vista. Gestos na América do Sul, 6x mais lento: iguais (17 no meio, pior 20); depois de soltar, pior quadro de 18 a 20 ms antes e de 19 a 23 agora, perto da variação do teste. O Brasil não coube no tempo do robô de gestos. Sem placa de vídeo, continua o relevo de antes. Não testado num celular de verdade.
+- **Tentado e desfeito:** faixas menores ao mandar a imagem à placa; não mudou nada.
+- **Commit:** "Relevo nítido ao aproximar".

@@ -11,7 +11,7 @@
 | Ilhas em quadros à parte | `mapaGeometria.ts`: `LUGAR_DAS_ILHAS`, `enquadrarComQuadros`; relevo delas: `relevo.ts`, `lugarEm` |
 | Qual lugar foi tocado | `mapaGeometria.ts`: `alvoPerto`, `alvosSob`, `quemFoiTocado` |
 | Nomes e setas | `src/components/rotulos.ts` |
-| Relevo do "Mapa realista" | `src/components/relevo.ts` pede, `relevo.worker.ts` pinta fora da linha principal, `relevoContas.ts` tem as contas; de perto (mais de 14 pontos por grau), até 12 quadrados nítidos de `src/assets/relevo/` (`quadradosDe`) |
+| Relevo do "Mapa realista" | `src/components/relevo.ts` pede, `relevo.worker.ts` pinta fora da linha principal, `relevoContas.ts` tem as contas; de perto (mais de 14 pontos por grau), até 12 quadrados nítidos de `src/assets/relevo/` (`quadradosDe`); ao aproximar, `nitidoRef` (`GeoMap.tsx`) repinta o trecho à vista |
 | Contorno leve durante o gesto | `src/components/mapaLeve.ts`, `simplificar.ts` (tolerância: `tamanhoEmGraus`) |
 | Mini-mapa do canto | `src/components/MiniMapa.tsx` |
 | Altura do mapa nos jogos | `src/game/JogoTela.css` |
