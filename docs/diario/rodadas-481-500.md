@@ -7,3 +7,10 @@
 - **Arquivos:** `src/components/mapaGl.ts`, docs.
 - **Verificação:** todas as etapas do `npm run check`; fotos antes e depois de América do Sul, Ásia, Oceania e Canadá; gestos na Oceania realista no mesmo ritmo. Sem placa de vídeo, continua como antes. Não testado num celular de verdade.
 - **Commit:** "Ilhotas com a cor do terreno no realista".
+
+### Rodada 481, segunda parte — Terreno próprio nas ilhas pequenas
+
+- **O que mudou:** a imagem do relevo passou a sair da versão detalhada da Natural Earth, usando só os pontos de terra. Cabo Verde ganhou relevo e a cor seca dele, Barbados a cor própria, e o litoral da Itália, da Islândia e das ilhas do Pacífico perdeu o turquesa do mar misturado. A imagem do app continua com 4096 x 2048 (o celular não gasta mais memória) e foi de 639 para 583 KB.
+- **Arquivos:** `src/assets/relevo.jpg`, `scripts/dados/build-relevo.mjs` (no lugar de `build-relevo.ps1` e `estender-terra-relevo.mjs`), `DATA_SOURCES.md`, docs.
+- **Verificação:** todas as etapas do `npm run check`; fotos de Maldivas, Malta, Cabo Verde, Barbados, Itália, Islândia, Tonga, Oceania e mundo. Atóis menores que uns 2 km seguem com a cor da terra vizinha. Não testado num celular de verdade.
+- **Commit:** "Terreno próprio nas ilhas pequenas".

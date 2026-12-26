@@ -49,4 +49,4 @@ Não reabrir sem ele pedir. As exceções sobre dados estão no `CLAUDE.md`.
 - Depois de pergunta sobre país em disputa, aparece a nota da disputa.
 
 ## Guardado para depois
-- Caixa de sugestões (2026-12-25): fazer, juntando a semana inteira num arquivo que chegue ao Claude pelo GitHub ou outro lugar. Não usar o Drive nem o e-mail dele; ele não quer participar: o Claude lê, anota e conta. Falta a permissão dele para o caminho de envio (`pendencias/decidir.md`).
+- Caixa de sugestões (2026-12-25): fazer, juntando a semana inteira num arquivo que chegue ao Claude pelo GitHub ou outro lugar. Não usar o Drive nem o e-mail dele; ele não quer participar: o Claude lê, anota e conta. Em 2026-12-26 ele autorizou o envio trancado pelo ntfy.sh (desenho em `planos/CAIXA_DE_SUGESTOES.md`).
