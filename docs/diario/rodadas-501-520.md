@@ -54,3 +54,12 @@
 - **Arquivos:** `src/dominio/divisoes.ts` (+teste), `src/i18n/sw.ts`, `src/perguntas/Erros.tsx`, `src/components/Cabecalho.tsx`, `src/usuarios/`, `src/dominio/DominioAmerica.tsx`, `src/App.tsx`, docs.
 - **Verificação:** todas as etapas do `npm run check` (558 testes, um novo); fotos em 360 e 320 px, claro e escuro. As traduções não foram revisadas por quem fala os idiomas.
 - **Commit:** "Nome da divisão dos países em todos os idiomas e fim da lista das mais antigas".
+
+### Rodada 506 — Regiões do Modo estudo abrem com menos trava
+
+- **Placa de vídeo:** a primeira ligação do WebGL parava a página por até 67 ms (4x mais lento), bem na abertura do primeiro mapa; as seguintes levam 5 ms. Agora ela é feita antes, com a tela parada, no fim de `adiantarPaises`.
+- **Cartões dos países:** entravam no mesmo quadro que o mapa. Agora esperam três quadros e vêm de quatro em quatro (`AosPoucos` ganhou `porVez` e `espera`).
+- **Medido (pior parada, 4 aberturas, 4x mais lento, antes → depois):** América Central 65–119 → 42–76 ms; Sudeste Asiático 50–79 → 26–31 ms; Domínio América 44–53 → 48–56 ms (sem ganho).
+- **Arquivos:** `src/components/{mapaGl.ts,GeoMap.tsx,AosPoucos.tsx}` (+teste), `src/estudo/Estudo.tsx`, docs.
+- **Verificação:** todas as etapas do `npm run check` (558 testes); fotos da região em 360 e 320 px. Não medido num celular de verdade.
+- **Commit:** "Regiões do Modo estudo abrem com menos trava".

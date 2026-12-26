@@ -136,6 +136,11 @@ interface Bloco {
 // Linhas do relevo mandadas à placa de cada vez.
 const FAIXA = 256
 
+// A primeira ligação da placa de vídeo para a página por até 0,07 s; as seguintes, 0,005 s. Feita antes, com a tela parada, o primeiro mapa abre sem ela.
+export function aquecerPlaca() {
+  document.createElement('canvas').getContext('webgl2', { powerPreference: 'high-performance' })?.getExtension('WEBGL_lose_context')?.loseContext()
+}
+
 // Camadas de baixo para cima; a primeira fica embaixo até do relevo. Em cada uma, primeiro as áreas e depois os traços.
 export function criarMapaGl(canvas: HTMLCanvasElement, camadas: Peca[][], copias: number[], emendas: number[], aoFicarPronto: () => void, aoPerder: () => void) {
   const contexto = canvas.getContext('webgl2', { alpha: false, antialias: true, depth: false, stencil: true, powerPreference: 'high-performance' })

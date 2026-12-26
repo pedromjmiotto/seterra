@@ -3,7 +3,7 @@
 **Pequeno, pode entrar num ciclo**
 - Abrir o mundo ainda prende a tela por uns 100 ms (4x mais lento): criar as formas (45 ms) e medi-las (35 ms). Medir com `abertura.mjs`.
 - Modo domínio: a primeira abertura da sessão no Domínio da Ásia ainda para uns 90 ms, e a lista de cidades da Índia também (4x mais lento, rodada 472).
-- Modo estudo: as regiões ainda param de 45 a 85 ms ao abrir (4x mais lento, rodada 473). O svg pinta os vizinhos e a placa pinta tudo de novo logo depois.
+- Modo estudo: abrir uma região ainda para de 26 a 48 ms (4x mais lento, rodada 506; eram 50 a 75). Na América Central, o que sobra vem nos quadros em que os cartões entram; a causa não foi medida.
 - Mais quizzes: as fronteiras com Brasil, China, Índia e Rússia param de 56 a 74 ms ao abrir (4x mais lento, rodada 475), na montagem do mapa. Os 70 quizzes foram medidos; oceanos, rios e lagos ficam perto de 50.
 - Tablet em pé, Digitar: ponta de Hokkaido, uma ilhota das Filipinas e 42% de uma província da Coreia do Norte sob os botões.
 - Contorno dos rios: conferir se algum está incompleto.

@@ -287,7 +287,7 @@ function Identidades({ sub, paises, regs }: { sub: SubEstudo; paises: Item[]; re
     <>
       <Mapa sub={sub} paises={paises} regs={regs} selecionado={selecionado} onSelecionar={setSelecionado} />
       <ul className="estudo-grade">
-        <AosPoucos>
+        <AosPoucos porVez={4} espera={3}>
         {lista.map((p) => (
           <li key={p.alpha2}>
             <button type="button" className="estudo-cartao-pais" onClick={() => setFicha(p.alpha2)}>

@@ -12,7 +12,7 @@ import { lugarEm } from './relevoContas'
 import { comTelaParada, FOLGA_PARADA, umPorQuadro } from './folga'
 import { areaLivre, arrumarRotulos, copiaMaisPerto, pontosSob, quantoAndar, quantoCaber } from './rotulos'
 import { tonsVizinhos } from './tons'
-import { criarMapaGl, type MapaGl, type Peca as PecaGl } from './mapaGl'
+import { aquecerPlaca, criarMapaGl, type MapaGl, type Peca as PecaGl } from './mapaGl'
 import { usePintou } from './usePintou'
 import './GeoMap.css'
 
@@ -373,7 +373,7 @@ export function ComMapaPronto({ mapa, lugar, children }: { mapa: GeoMapProps; lu
   return pronto ? children : lugar
 }
 
-// O que não muda de um mapa para outro (limites e centro de cada país), país por país, nas folgas. Devolve como cancelar.
+// O que não muda de um mapa para outro (limites e centro de cada país), país por país, nas folgas; por fim, a placa de vídeo. Devolve como cancelar.
 export function adiantarPaises(paises: Item[]): () => void {
   const fila = [...paises]
   let cancelar = comTelaParada(function medir(prazo) {
@@ -382,7 +382,7 @@ export function adiantarPaises(paises: Item[]): () => void {
       caixaEmGraus(f)
       centroDe(f)
     }
-    if (fila.length) cancelar = comTelaParada(medir)
+    cancelar = comTelaParada(fila.length ? medir : aquecerPlaca)
   })
   return () => cancelar()
 }
