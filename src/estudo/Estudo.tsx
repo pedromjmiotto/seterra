@@ -25,6 +25,7 @@ import { IconeContinente } from '../components/IconeContinente'
 import { IconeInicio, type NomeIcone } from '../components/IconesInicio'
 import { APELIDOS_EUA } from '../data/siglasEua'
 import { useVoltaAndroid, useVoltaNivel } from '../components/voltaAndroid'
+import { AosPoucos } from '../components/AosPoucos'
 import { adiantarMapas, GeoMap, type EstadoRegiao } from '../components/GeoMap'
 import { faixaDaRegiao } from '../components/mapaGeometria'
 import { lerRegistros, registrarResposta, statusItem, vencidos, type Status } from '../game/leitner'
@@ -279,6 +280,7 @@ function Identidades({ sub, paises, regs }: { sub: SubEstudo; paises: Item[]; re
     <>
       <Mapa sub={sub} paises={paises} regs={regs} selecionado={selecionado} onSelecionar={setSelecionado} />
       <ul className="estudo-grade">
+        <AosPoucos>
         {lista.map((p) => (
           <li key={p.alpha2}>
             <button type="button" className="estudo-cartao-pais" onClick={() => setFicha(p.alpha2)}>
@@ -289,6 +291,7 @@ function Identidades({ sub, paises, regs }: { sub: SubEstudo; paises: Item[]; re
             </button>
           </li>
         ))}
+        </AosPoucos>
       </ul>
       {fichaAtual && paisFicha && <Ficha pais={paisFicha} item={fichaAtual} onFechar={() => setFicha(null)} />}
     </>

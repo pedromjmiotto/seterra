@@ -70,9 +70,13 @@ interface GeoMapProps {
 
 // Só redesenha quando os dados ou o estado das regiões mudam; o cronômetro do jogo não força nova geometria.
 // Desenhar o mapa leva mais de 1 s em celular lento, com a tela anterior parada: o toque parecia não ter valido.
-// Em tela cheia, a tela nova aparece primeiro (o lugar do mapa já com o tamanho certo) e o mapa entra em seguida.
+// Em tela cheia, a tela nova aparece primeiro (o lugar do mapa já com o tamanho certo), o mapa é calculado em pedaços e entra em seguida.
 export const GeoMap = memo(function GeoMap(props: ComponentProps<typeof GeoMapBase>) {
-  return usePintou(!props.telaCheia) ? <GeoMapBase {...props} /> : <div className="geomap tela-cheia" />
+  const pintou = usePintou(!props.telaCheia)
+  const mapa = <GeoMapBase {...props} />
+  if (!props.telaCheia) return mapa
+  const lugar = <div className="geomap tela-cheia" />
+  return pintou ? <ComMapaPronto mapa={props} lugar={lugar}>{mapa}</ComMapaPronto> : lugar
 })
 
 // Listas padrão fixas: um [] novo a cada render refaria toda a geometria do mapa a cada tique do cronômetro.
@@ -309,6 +313,8 @@ type Peca = Partial<Item & Ponto> | number
 const mesmaPeca = (a: Peca, b: Peca) => a === b || (typeof a === 'object' && typeof b === 'object' && a.id === b.id && a.geometry === b.geometry && a.nome === b.nome && a.lon === b.lon && a.lat === b.lat)
 const mesmoDesenho = (a: unknown, b: unknown) => a === b || (Array.isArray(a) && Array.isArray(b) && a.length === b.length && a.every((x, i) => mesmaPeca(x, b[i])))
 const PRONTOS: { chave: unknown[]; mapa: ReturnType<typeof calcularMapa> }[] = []
+// Com os contornos também calculados: só medido, o mapa ainda parava a tela ao abrir.
+const COMPLETOS = new WeakSet<object>()
 const jaPronto = (chave: unknown[]) => PRONTOS.find((p) => p.chave.every((v, i) => mesmoDesenho(v, chave[i])))
 function mapaPronto(...chave: Parameters<typeof calcularMapa>) {
   const pronto = jaPronto(chave)
@@ -335,7 +341,8 @@ export function adiantarMapa({ features, enquadramento, centro, faixaLat, pontos
       cancelar = quando(medir)
       return
     }
-    const { regioes, contextoPath, vaos } = mapaPronto(features, enquadramento, centro, faixaLat, pontos, contorno, contexto, document.documentElement.dataset.lupa === 'sim')
+    const mapa = mapaPronto(features, enquadramento, centro, faixaLat, pontos, contorno, contexto, document.documentElement.dataset.lupa === 'sim')
+    const { regioes, contextoPath, vaos } = mapa
     const fila = [...vaos, ...contextoPath.grupos, ...contextoPath.lista, ...regioes]
     const leve = abreLeve(features, enquadramento)
     cancelar = quando(function contornos(prazo) {
@@ -345,6 +352,7 @@ export function adiantarMapa({ features, enquadramento, centro, faixaLat, pontos
       } while (fila.length && prazo.timeRemaining() > FOLGA_PARADA)
       if (fila.length) cancelar = quando(contornos)
       else {
+        COMPLETOS.add(mapa)
         // Mapa realista: ler a imagem da Terra era metade da espera pelo relevo.
         if (document.documentElement.dataset.realista === 'sim') carregarFonte().catch(() => {})
         depois?.()
@@ -355,12 +363,12 @@ export function adiantarMapa({ features, enquadramento, centro, faixaLat, pontos
 }
 
 // O que vem com o mapa só entra com ele calculado, um pedaço por quadro, e o título aparece antes: na lista de cidades da Espanha, a conta parava a tela por 0,2 s num celular lento.
-export function ComMapaPronto({ mapa, children }: { mapa: GeoMapProps; children: ReactNode }) {
+export function ComMapaPronto({ mapa, lugar, children }: { mapa: GeoMapProps; lugar?: ReactNode; children: ReactNode }) {
   const { features, enquadramento, centro, faixaLat, pontos = SEM_PONTOS, contorno = SEM_ITENS, contexto = SEM_ITENS } = mapa
-  const [pronto, setPronto] = useState(() => !window.requestIdleCallback || !!jaPronto([features, enquadramento, centro, faixaLat, pontos, contorno, contexto, document.documentElement.dataset.lupa === 'sim']))
+  const [pronto, setPronto] = useState(() => COMPLETOS.has(jaPronto([features, enquadramento, centro, faixaLat, pontos, contorno, contexto, document.documentElement.dataset.lupa === 'sim'])?.mapa ?? {}))
   const inicial = useRef(mapa)
   useEffect(() => (pronto ? undefined : adiantarMapa(inicial.current, () => setPronto(true), umPorQuadro)), [pronto])
-  return pronto && children
+  return pronto ? children : lugar
 }
 
 // O que não muda de um mapa para outro (limites e centro de cada país), país por país, nas folgas. Devolve como cancelar.
@@ -518,7 +526,9 @@ const travarVertical = useRef(false)
   const temLeveRef = useRef(temLeve)
   // Contornos detalhados já calculados? Até lá, aproximar mantém os leves: calcular todos de uma vez parava o mapa-múndi por 0,4 s.
   // No toque com a placa de vídeo, as formas do svg só servem ao leitor de tela: ficam no contorno leve. Trocá-las parava a Rússia por até 0,2 s, com o dedo no mapa.
-  const detalheNoSvg = () => (detalheRef.current > 0 && glRef.current && semMouse() ? 0 : detalheRef.current)
+  // Esperando a placa, também: o detalhado de todos os vizinhos entrava por 0,1 s e saía, e a África Meridional parava a tela ao abrir.
+  const semPlacaRef = useRef(false)
+  const detalheNoSvg = () => (detalheRef.current > 0 && !semPlacaRef.current && semMouse() ? 0 : detalheRef.current)
   const detalhadosRef = useRef(true)
   const enquadramentoRef = useRef(enquadramento)
   useLayoutEffect(() => {
@@ -1108,6 +1118,7 @@ const travarVertical = useRef(false)
         if (relevoRef.current) await gl.porRelevo(relevoRef.current, amostra('relevo')).catch(() => {})
         if (!montado) return
         glRef.current = gl
+        semPlacaRef.current = false
         // Só da cópia que fica: as outras saem no celular, e um elemento fora da página não tem cor (os países sumiam).
         porId = new Map([...copiasRef.current[periodo > 0 ? COPIAS.indexOf(0) : 0]!.querySelectorAll<SVGElement>('path.regiao[data-id]')].map((el) => [el.dataset.id!, el]))
         pintar()
@@ -1115,6 +1126,7 @@ const travarVertical = useRef(false)
         setComGl(true)
       }, () => {
         glRef.current = undefined
+        semPlacaRef.current = true
         acertarRef.current?.()
         setTodasAsCopias(true)
         setComGl(false)
@@ -1123,7 +1135,11 @@ const travarVertical = useRef(false)
       // O celular tira a placa de vídeo do app em segundo plano: quando ela volta, o mapa é montado de novo.
       const voltou = () => setPlacaVoltou((v) => v + 1)
       canvas.addEventListener('webglcontextrestored', voltou)
-      if (!criado) setTodasAsCopias(true)
+      if (!criado) {
+        semPlacaRef.current = true
+        setTodasAsCopias(true)
+        setDetalhe(detalheRef.current)
+      }
       if (!criado) return () => canvas.removeEventListener('webglcontextrestored', voltou)
       const gl = criado
       pintarRef.current = agendar

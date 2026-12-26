@@ -3,6 +3,7 @@
 **Pequeno, pode entrar num ciclo**
 - Abrir o mundo ainda prende a tela por uns 100 ms (4x mais lento): criar as formas (45 ms) e medi-las (35 ms). Medir com `abertura.mjs`.
 - Modo domínio: a primeira abertura da sessão no Domínio da Ásia ainda para uns 90 ms, e a lista de cidades da Índia também (4x mais lento, rodada 472).
+- Modo estudo: as regiões ainda param de 45 a 85 ms ao abrir (4x mais lento, rodada 473). O svg pinta os vizinhos e a placa pinta tudo de novo logo depois.
 - Tablet em pé, Digitar: ponta de Hokkaido, uma ilhota das Filipinas e 42% de uma província da Coreia do Norte sob os botões.
 - Contorno dos rios: conferir se algum está incompleto.
 

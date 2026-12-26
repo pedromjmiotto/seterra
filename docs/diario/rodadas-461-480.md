@@ -110,3 +110,16 @@ Tudo medido 4x mais lento, pior quadro ao abrir.
 - **Arquivos:** `src/components/AosPoucos.tsx`, `folga.ts`, `GeoMap.tsx`, `src/dominio/DominioAmerica.tsx`, testes, docs.
 - **Verificação:** todas as etapas do `npm run check` (524 testes); fotos do Domínio da Ásia, da Espanha e dos Estados Unidos idênticas às de antes; ida e volta e o filtro "Só o que falta" conferidos. Não testado num celular de verdade.
 - **Commit:** "Modo domínio abre sem paradas grandes".
+
+### Rodada 473 — Buscar e Modo estudo abrem com paradas menores
+
+Tudo medido 4x mais lento, pior quadro ao abrir.
+
+- **Todo mapa de tela cheia:** se não foi preparado antes, é calculado em pedaços, um por quadro, com a tela nova já aparecendo. Os quizzes abertos pelo Buscar caíram de 86–119 para 46 ms ou menos (o "Mundo inteiro" segue em 73).
+- **Mapas que abrem aproximados:** no toque, as formas do svg ficam no contorno leve enquanto a placa de vídeo não fica pronta; antes entrava o detalhado de todos os vizinhos por cerca de 0,1 s. Se a placa falha, o detalhado volta. África Meridional (estudo): de 99 para 47 ms.
+- **Modo estudo:** os cartões de países entram de 12 em 12. América Central de 101 para 84 ms, Europa Meridional de 116 para 67. As outras mudaram pouco e ficam entre 45 e 85.
+- **Mapa preparado:** só conta como pronto com os contornos calculados, e não só medido.
+- **Robô novo:** `paradas.mjs` percorre os botões sozinho e lista as telas com parada acima de 45 ms.
+- **Arquivos:** `src/components/GeoMap.tsx`, `src/estudo/Estudo.tsx`, `ferramentas/paradas.mjs`, docs.
+- **Verificação:** todas as etapas do `npm run check` (524 testes); fotos de África Meridional, América Central e um quiz do Buscar, com e sem placa de vídeo, iguais às de antes, fora 238 pontos quase da mesma cor na emenda dos vizinhos (Buscar, sem placa). Não testado num celular de verdade.
+- **Commit:** "Buscar e estudo abrem com paradas menores".
