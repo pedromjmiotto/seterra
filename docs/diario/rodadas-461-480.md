@@ -157,3 +157,10 @@ Pedido do usuário: país e ilha em verde liso no realista e fronteiras de gross
 - **Arquivos:** `src/components/` (`malha.ts`, `malha.test.ts`, `mapaGl.ts`), `ferramentas/grossura.mjs`, docs.
 - **Verificação:** todas as etapas do `npm run check` (teste novo para a ilhota); fotos antes e depois de Canadá, Rússia, Chile, Oceania, Caribe e Europa realista; gestos no mundo e no Canadá no mesmo ritmo. Sem placa de vídeo, o contorno das ilhotas continua escuro. Não testado num celular de verdade.
 - **Commit:** "Arquipélagos sem borrão preto no mapa".
+
+### Rodada 477 — Ilhotas visíveis nos mapas de pergunta
+
+- **O que mudou:** em "Ilhas do Caribe", "Rios" e nos outros mapas de pergunta com terra em volta, o contorno branco cobria as ilhas menores e o arquipélago virava riscos claros soltos no mar; no realista, o contorno escuro fazia o mesmo. Agora a ilha com menos de 4 unidades do quadro (300 x 220) aparece inteira, sem contorno, na cor da terra ou no tom do relevo. As fronteiras e as ilhas maiores não mudam.
+- **Arquivos:** `src/extras/Terra.tsx`, `src/extras/terra.test.tsx`, `src/index.css`, docs.
+- **Verificação:** todas as etapas do `npm run check` (teste novo da separação das ilhotas); fotos antes e depois do Caribe nos dois modos, e de Rios depois; abertura medida com o processador 4x mais lento contra a versão da rodada 476. Não testado num celular de verdade.
+- **Commit:** "Ilhotas visíveis nos mapas de pergunta".

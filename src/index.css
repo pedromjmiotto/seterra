@@ -991,6 +991,15 @@ button {
   stroke: #33413a;
 }
 
+.linha-terra.ilhota-terra {
+  stroke: var(--mapa-contexto);
+}
+
+/* O tom médio do relevo escurecido: o verde do contexto parecia uma ilha sem relevo. */
+.linha-terra.ilhota-terra.com-relevo {
+  stroke: #649168;
+}
+
 .linha-terra.marcado {
   fill: var(--mapa-piscar);
 }
