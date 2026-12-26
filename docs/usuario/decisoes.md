@@ -58,6 +58,9 @@ Não reabrir sem ele pedir. As exceções sobre dados estão no `CLAUDE.md`.
 - 2026-12-26: conta da Cloudflare criada pelo usuário. Autorizou baixar o Wrangler (está em `~/ferramentas/wrangler`, fora do projeto).
 - 2026-12-26: **progresso guardado por login com o Google**, oferecido na primeira abertura. Sem conta com e-mail e senha. Importar e exportar continuam. Ele cria contas em outros lugares se for preciso.
 - 2026-12-26: **a primeira abertura explica o app**, com um tutorial curto.
+- 2026-12-26: **conteúdo novo volta, com medida**: a cada 5 rodadas de correção e melhora, uma rodada só de conteúdo novo (a primeira é a 512, depois 518, 524...). Substitui o "só polir" de 2026-12-23.
+- 2026-12-26: **visual mais bonito, mais responsivo e ainda mais humanizado** (ele já acha humanizado), com pequenas animações ao tocar nos botões, para dar vontade de usar.
+- 2026-12-26: **níveis de habilidade** pelos quizzes feitos e dominados (bronze, prata... platina), cada um com divisões.
 
 ## Textos
 - Tudo traduzido nos idiomas do app, menos nomes de cidades.

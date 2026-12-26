@@ -276,6 +276,11 @@ export const es: Textos = {
   favoritar: "Guardar en favoritos",
   semFavoritos: "Toca la estrella en la parte superior de un quiz para guardarlo aquí.",
   conquistas: 'Logros',
+  nivelSeu: "Tu nivel",
+  nivelNovo: "Nuevo nivel",
+  nivelProximo: "Próximo nivel",
+  niveis: ["Bronce", "Plata", "Oro", "Platino", "Diamante", "Maestro"],
+  nivelRegra: "Cada quiz terminado vale 1 punto. Terminar sin errores, o escribiendo todos los nombres, vale 2 más.",
   conquistasNomes: {
     'primeira-partida': 'Primera partida',
     'perfeito': 'Partida perfecta',

@@ -736,7 +736,7 @@ function Escolhas({ tipo, formas, so }: { tipo: TipoEscolha; formas: Map<string,
     return (
       <section className="perg">
         <h2 key="fim" ref={focar} tabIndex={-1}>{TEXTOS.fimDeJogo}</h2>
-        <p>{TEXTOS.resultadoPerguntas(acertos, rodada.length)}</p>
+        <p className="placar-final">{TEXTOS.resultadoPerguntas(acertos, rodada.length)}</p>
         <div className="lista-botoes">
           {erros.length > 0 && <button type="button" onClick={() => jogar(repetir(erros), true)}>{TEXTOS.treinarErros}</button>}
           <button type="button" onClick={() => jogar(montar(tipo, formas, so))}>{TEXTOS.jogarDeNovoPerguntas}</button>
@@ -877,7 +877,7 @@ function Ordem({ tipo, valores, instrucao, unidade, minimo }: { tipo: Tipo; valo
     return (
       <section className="perg">
         <h2 key="fim" ref={focar} tabIndex={-1}>{TEXTOS.fimDeJogo}</h2>
-        <p>{TEXTOS.resultadoPerguntas(rodadas.acertos, grupos.length)}</p>
+        <p className="placar-final">{TEXTOS.resultadoPerguntas(rodadas.acertos, grupos.length)}</p>
         <div className="lista-botoes">
           {erros.length > 0 && <button type="button" onClick={() => jogar(embaralhar(erros).map((g) => embaralhar(g)), true)}>{TEXTOS.treinarErros}</button>}
           <button type="button" onClick={() => jogar(sortear())}>{TEXTOS.jogarDeNovoPerguntas}</button>
@@ -967,7 +967,7 @@ function Membros({ tipo, titulo, certos, formas }: { tipo: Tipo; titulo: string;
       <p className={`perg-msg ${acertou ? 'certo' : 'errado'}`} role="status">{ultimo ? `${acertou ? '✓' : '✗'} ${nome(ultimo)}` : '\u00a0'}</p>
       {acabou && (
         <>
-          <p>{TEXTOS.resultadoPerguntas(achados.length, tentativas)}</p>
+          <p className="placar-final">{TEXTOS.resultadoPerguntas(achados.length, tentativas)}</p>
           <button type="button" onClick={() => { tempo.zerar(); setAchados([]); setTentativas(0); setUltimo(null); setErrados([]) }}>{TEXTOS.jogarDeNovoPerguntas}</button>
         </>
       )}

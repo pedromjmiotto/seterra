@@ -276,6 +276,11 @@ export const cs = {
   favoritar: "Přidat do oblíbených",
   semFavoritos: "Klepnutím na hvězdičku nahoře v kvízu ho uložíte sem.",
   conquistas: 'Úspěchy',
+  nivelSeu: "Tvoje úroveň",
+  nivelNovo: "Nová úroveň",
+  nivelProximo: "Další úroveň",
+  niveis: ["Bronz", "Stříbro", "Zlato", "Platina", "Diamant", "Mistr"],
+  nivelRegra: "Každý dokončený kvíz je za 1 bod. Bez chyby nebo s napsanými všemi názvy získáš 2 navíc.",
   conquistasNomes: {
     'primeira-partida': 'První partie',
     perfeito: 'Dokonalá partie',

@@ -276,6 +276,11 @@ export const sw = {
   favoritar: "Ongeza kwenye vipendwa",
   semFavoritos: "Gusa nyota iliyo juu ya swali ili kulihifadhi hapa.",
   conquistas: 'Mafanikio',
+  nivelSeu: "Kiwango chako",
+  nivelNovo: "Kiwango kipya",
+  nivelProximo: "Kiwango kinachofuata",
+  niveis: ["Shaba", "Fedha", "Dhahabu", "Platinamu", "Almasi", "Bingwa"],
+  nivelRegra: "Kila jaribio ulilomaliza lina pointi 1. Kumaliza bila kosa, au kuandika majina yote, kunaongeza 2.",
   conquistasNomes: {
     'primeira-partida': 'Mchezo wa kwanza',
     perfeito: 'Mchezo kamili',

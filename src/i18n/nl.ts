@@ -288,6 +288,11 @@ export const nl = {
   favoritar: "Toevoegen aan favorieten",
   semFavoritos: "Tik op de ster bovenaan een quiz om hem hier te bewaren.",
   conquistas: 'Prestaties',
+  nivelSeu: "Jouw niveau",
+  nivelNovo: "Nieuw niveau",
+  nivelProximo: "Volgend niveau",
+  niveis: ["Brons", "Zilver", "Goud", "Platina", "Diamant", "Meester"],
+  nivelRegra: "Elke afgeronde quiz is 1 punt waard. Zonder fouten, of met alle namen getypt, krijg je er 2 bij.",
   conquistasNomes: {
     'primeira-partida': 'Eerste partij',
     perfeito: 'Perfecte partij',

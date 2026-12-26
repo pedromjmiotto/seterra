@@ -276,6 +276,11 @@ export const fil = {
   favoritar: "Idagdag sa mga paborito",
   semFavoritos: "I-tap ang bituin sa itaas ng quiz para itago ito rito.",
   conquistas: 'Mga tagumpay',
+  nivelSeu: "Ang antas mo",
+  nivelNovo: "Bagong antas",
+  nivelProximo: "Susunod na antas",
+  niveis: ["Tanso", "Pilak", "Ginto", "Platinum", "Diyamante", "Maestro"],
+  nivelRegra: "Bawat quiz na natapos ay 1 puntos. Kapag walang mali, o na-type ang lahat ng pangalan, may dagdag na 2.",
   conquistasNomes: {
     'primeira-partida': 'Unang laro',
     perfeito: 'Perpektong laro',

@@ -276,6 +276,11 @@ export const az = {
   favoritar: "Seçilmişlərə əlavə et",
   semFavoritos: "Viktorinanı burada saxlamaq üçün yuxarıdakı ulduza toxunun.",
   conquistas: 'Nailiyyətlər',
+  nivelSeu: "Səviyyən",
+  nivelNovo: "Yeni səviyyə",
+  nivelProximo: "Növbəti səviyyə",
+  niveis: ["Bürünc", "Gümüş", "Qızıl", "Platin", "Almaz", "Usta"],
+  nivelRegra: "Bitirdiyin hər viktorina 1 xaldır. Səhvsiz bitirmək və ya bütün adları yazmaq daha 2 xal verir.",
   conquistasNomes: {
     'primeira-partida': 'İlk oyun',
     perfeito: 'Mükəmməl oyun',

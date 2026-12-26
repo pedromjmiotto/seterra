@@ -187,6 +187,30 @@
   border: 3px solid var(--cor-certo);
 }
 
+.perg-opcoes button.certa {
+  animation: acertou 320ms cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.perg-opcoes button.errada {
+  animation: errou 280ms ease-out;
+}
+
+@keyframes acertou {
+  40% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes errou {
+  25%,
+  75% {
+    transform: translateX(-5px);
+  }
+  50% {
+    transform: translateX(5px);
+  }
+}
+
 .perg-opcoes button.errada {
   background: var(--mapa-errado);
   color: #13263a;

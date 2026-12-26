@@ -12,3 +12,7 @@
 - Responder ao toque antes de fazer conta pesada (veja `codigo/desempenho.md`).
 - Funcionar com o teclado do celular aberto, se houver onde escrever.
 - Ter foco visível e respeitar "Reduzir movimento".
+
+## Movimento
+- Botão afunda no toque (`scale` 0,96) e volta com um leve pulo. Só `scale`, `transform` e `opacity`: não pesam no quadro.
+- Animação responde a algo que a pessoa fez: resposta certa pula, errada treme, placar final cresce, nível novo desce com a medalha. Nada anima sozinho.

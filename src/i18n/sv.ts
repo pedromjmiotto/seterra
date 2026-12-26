@@ -276,6 +276,11 @@ export const sv = {
   favoritar: "Lägg till i favoriter",
   semFavoritos: "Tryck på stjärnan högst upp i ett quiz för att spara det här.",
   conquistas: 'Prestationer',
+  nivelSeu: "Din nivå",
+  nivelNovo: "Ny nivå",
+  nivelProximo: "Nästa nivå",
+  niveis: ["Brons", "Silver", "Guld", "Platina", "Diamant", "Mästare"],
+  nivelRegra: "Varje avslutat quiz ger 1 poäng. Utan fel, eller med alla namn skrivna, får du 2 till.",
   conquistasNomes: {
     'primeira-partida': 'Första partiet',
     perfeito: 'Perfekt parti',

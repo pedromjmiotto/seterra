@@ -276,6 +276,11 @@ export const id = {
   favoritar: "Tambahkan ke favorit",
   semFavoritos: "Ketuk bintang di bagian atas kuis untuk menyimpannya di sini.",
   conquistas: 'Pencapaian',
+  nivelSeu: "Tingkatmu",
+  nivelNovo: "Tingkat baru",
+  nivelProximo: "Tingkat berikutnya",
+  niveis: ["Perunggu", "Perak", "Emas", "Platinum", "Berlian", "Master"],
+  nivelRegra: "Setiap kuis yang selesai bernilai 1 poin. Selesai tanpa salah, atau mengetik semua nama, bernilai 2 poin lagi.",
   conquistasNomes: {
     'primeira-partida': 'Permainan pertama',
     perfeito: 'Permainan sempurna',

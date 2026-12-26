@@ -276,6 +276,11 @@ export const ro = {
   favoritar: "Adaugă la favorite",
   semFavoritos: "Atinge steaua din partea de sus a unui quiz ca să îl păstrezi aici.",
   conquistas: 'Realizări',
+  nivelSeu: "Nivelul tău",
+  nivelNovo: "Nivel nou",
+  nivelProximo: "Nivelul următor",
+  niveis: ["Bronz", "Argint", "Aur", "Platină", "Diamant", "Maestru"],
+  nivelRegra: "Fiecare quiz terminat valorează 1 punct. Fără greșeli sau cu toate numele scrise, primești încă 2.",
   conquistasNomes: {
     'primeira-partida': 'Prima partidă',
     perfeito: 'Partidă perfectă',

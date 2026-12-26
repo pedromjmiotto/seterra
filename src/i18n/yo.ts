@@ -276,6 +276,11 @@ export const yo = {
   favoritar: "Fi kún àwọn ayànfẹ́",
   semFavoritos: "Tẹ ìràwọ̀ tó wà lókè quiz láti fi pamọ́ síbí.",
   conquistas: 'Àṣeyọrí',
+  nivelSeu: "Ìpele rẹ",
+  nivelNovo: "Ìpele tuntun",
+  nivelProximo: "Ìpele tó kàn",
+  niveis: ["Idẹ", "Fàdákà", "Wúrà", "Plátínọ́mù", "Dáyámọ́ǹdì", "Ọ̀gá"],
+  nivelRegra: "Ìdánwò kọ̀ọ̀kan tí o parí jẹ́ àmì 1. Píparí láìsí àṣìṣe, tàbí títẹ gbogbo orúkọ, ń fi 2 kún un.",
   conquistasNomes: {
     'primeira-partida': 'Eré àkọ́kọ́',
     perfeito: 'Eré pípé',

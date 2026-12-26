@@ -276,6 +276,11 @@ export const en: Textos = {
   favoritar: "Add to favorites",
   semFavoritos: "Tap the star at the top of a quiz to keep it here.",
   conquistas: 'Achievements',
+  nivelSeu: "Your level",
+  nivelNovo: "New level",
+  nivelProximo: "Next level",
+  niveis: ["Bronze", "Silver", "Gold", "Platinum", "Diamond", "Master"],
+  nivelRegra: "Each quiz you finish is worth 1 point. Finishing with no mistakes, or typing every name, is worth 2 more.",
   conquistasNomes: {
     'primeira-partida': 'First game',
     'perfeito': 'Perfect game',

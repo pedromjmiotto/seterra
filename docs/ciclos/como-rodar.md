@@ -2,6 +2,8 @@
 
 Só começam quando o usuário pede; "para" ou "pausa" quer dizer parar na hora e cancelar o próximo.
 
+**Revezamento (2026-12-26):** cinco rodadas de correção e melhora, uma de conteúdo novo (512, 518, 524...).
+
 1. Confirme o branch `melhorias-noite` e que não há mudança solta. Leia o fim do diário para não repetir.
 2. Escolha: primeiro o que o usuário reclamou, depois defeito, depois o que confunde ou trava, depois aparência.
 3. Comprove com foto ou medida. Se o problema não existir, escolha outro.

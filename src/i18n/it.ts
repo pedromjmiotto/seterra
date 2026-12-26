@@ -276,6 +276,11 @@ export const it = {
   favoritar: "Aggiungi ai preferiti",
   semFavoritos: "Tocca la stella in alto in un quiz per salvarlo qui.",
   conquistas: 'Obiettivi',
+  nivelSeu: "Il tuo livello",
+  nivelNovo: "Nuovo livello",
+  nivelProximo: "Prossimo livello",
+  niveis: ["Bronzo", "Argento", "Oro", "Platino", "Diamante", "Maestro"],
+  nivelRegra: "Ogni quiz finito vale 1 punto. Finirlo senza errori, o scrivendo tutti i nomi, ne vale altri 2.",
   conquistasNomes: {
     'primeira-partida': 'Prima partita',
     perfeito: 'Partita perfetta',

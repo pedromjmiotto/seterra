@@ -63,3 +63,14 @@
 - **Arquivos:** `src/components/{mapaGl.ts,GeoMap.tsx,AosPoucos.tsx}` (+teste), `src/estudo/Estudo.tsx`, docs.
 - **Verificação:** todas as etapas do `npm run check` (558 testes); fotos da região em 360 e 320 px. Não medido num celular de verdade.
 - **Commit:** "Regiões do Modo estudo abrem com menos trava".
+
+### Rodada 507 — Níveis de habilidade, botões que reagem e tela inicial com destaque
+
+- **Pedido do usuário:** app mais bonito e humano, pequenas animações ao tocar, níveis de habilidade com divisões, e uma rodada de conteúdo a cada cinco de melhora (512, 518...).
+- **Níveis:** Bronze, Prata, Ouro, Platina, Diamante e Mestre, cada um com III, II e I. Quiz terminado vale 1 ponto; sem errar, ou digitando tudo, mais 2; repetir não soma. Quem já jogou recebe o nível na hora. Medalha na tela inicial, caminho até o próximo nas Estatísticas e aviso ao subir.
+- **Animações:** botão afunda no toque; resposta certa pula, errada treme; placar final cresce. Param com "Reduzir movimento".
+- **Tela inicial:** "Começar" em dourado, nomes em negrito.
+- **Tentativa desfeita:** cartões do Modo domínio de quatro em quatro não reduziram a pior parada (48 a 57 ms antes, 49 a 55 depois).
+- **Arquivos:** `src/game/{nivel.ts,estatisticas.ts}` (+teste), `src/components/Nivel.{tsx,css}`, `src/App.tsx`, `src/estatisticas/Estatisticas.tsx`, `src/index.css`, `src/perguntas/Perguntas.css`, `src/i18n/*`, docs.
+- **Verificação:** todas as etapas do `npm run check` (560 testes, dois novos); fotos em 360, 320 (alemão, letra grande, escuro) e 1280 px. Não visto num celular de verdade; traduções sem revisão de quem fala os idiomas.
+- **Commit:** "Níveis de habilidade, botões que reagem ao toque e tela inicial com destaque".

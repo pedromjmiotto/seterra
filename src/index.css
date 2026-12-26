@@ -458,6 +458,42 @@ button:hover {
   color: var(--cor-errado);
 }
 
+/* O botão afunda no toque e volta com um leve pulo. `scale` e não `transform`: há botões que já usam transform para se posicionar. */
+button {
+  transition: background-color var(--transicao), border-color var(--transicao), scale 260ms cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+
+button:active:not(:disabled) {
+  scale: 0.96;
+  transition-duration: 150ms, 150ms, 60ms;
+}
+
+/* O primeiro passo da tela inicial se destaca dos outros. */
+.lista-botoes .botao-comecar {
+  background: var(--cor-destaque);
+  border-color: var(--cor-destaque);
+  color: #13263a;
+}
+
+.botao-comecar small {
+  color: inherit;
+}
+
+.placar-final {
+  font-family: var(--fonte-titulo);
+  font-size: 1.6rem;
+  line-height: 1.25;
+  text-align: center;
+  animation: pular 420ms cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+@keyframes pular {
+  from {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+}
+
 /* Animações curtas (até 200 ms). Somem com prefers-reduced-motion. */
 @keyframes surgir {
   from {
@@ -1108,7 +1144,7 @@ button {
 }
 
 /* Na tela inicial ela fica por cima do globo: sem fundo, não dava para ler. */
-.lista-botoes:not(.diario) > .sequencia {
+.selos > .sequencia {
   width: fit-content;
   margin-inline: auto;
   padding: var(--espaco-1) var(--espaco-3);

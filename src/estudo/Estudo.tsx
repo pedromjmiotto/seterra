@@ -356,7 +356,7 @@ function RevisaoCidades({ ids: vencidas, onFim }: { ids: string[]; onFim: () => 
       <section className="perg">
         <VoltarTopo onClick={onFim} />
         <h2 ref={focar} tabIndex={-1}>{TEXTOS.fimDeJogo}</h2>
-        <p>{TEXTOS.resultadoPerguntas(ids.length - erros.length, ids.length)}</p>
+        <p className="placar-final">{TEXTOS.resultadoPerguntas(ids.length - erros.length, ids.length)}</p>
         {erros.length > 0 && (
           <button type="button" onClick={() => {
             setIds(erros.map((x) => x.id))

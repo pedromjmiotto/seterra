@@ -2,6 +2,7 @@ import { temProgresso, zerarQuiz } from './game/zerar'
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useState, Fragment, type ReactNode } from 'react'
 import { IconeContinente } from './components/IconeContinente'
 import { MedidorFps } from './components/MedidorFps'
+import { Medalha, nomeDoNivel, SubiuNivel } from './components/Nivel'
 import { telaAdiada } from './components/telaAdiada'
 import { useNumeros } from './components/useNumeros'
 import { useVoltaAndroid } from './components/voltaAndroid'
@@ -56,7 +57,8 @@ import { CATALOGO, CATEGORIAS } from './game/catalogo'
 import { paisDaCidade } from './game/dominio'
 import { registrarRodada } from './game/rodada'
 import { anotarTela, telaGuardada } from './game/guardada'
-import { registrarPartida } from './game/estatisticas'
+import { lerEstatisticas, registrarPartida } from './game/estatisticas'
+import { degrauDe, pontosDeNivel } from './game/nivel'
 import { CabecalhoTela } from './components/Cabecalho'
 import { GruposRegiao, paisesDoGrupo } from './perguntas/GruposRegiao'
 import { GloboDecorativo } from './components/GloboDecorativo'
@@ -110,7 +112,7 @@ type Tela =
   | { tipo: 'bandeirasEstados'; pais?: string; pai?: Tela }
   | { tipo: 'estudo' }
   | { tipo: 'diario' }
-  | { tipo: 'estatisticas' }
+  | { tipo: 'estatisticas'; doInicio?: boolean }
   | { tipo: 'sobre' }
   | { tipo: 'codigos' }
   | { tipo: 'extras'; direto?: TipoExtra; pai?: Tela } // direto: aberto pela pesquisa, sem passar pela lista
@@ -353,16 +355,17 @@ function Jogo() {
 
   const abrir = (quizId: string, pai: Tela) => setTela({ tipo: 'modo', quizId, pai })
   // Com motivo, o botão fica bloqueado: toque mostra o aviso em vez de abrir.
-  const botao = (rotulo: string, aoClicar: () => void, icone?: ReactNode, descricao?: string, motivo?: string, aoBloquear?: () => void) => (
+  const nivelAtual = tela.tipo === 'inicio' ? degrauDe(pontosDeNivel(lerEstatisticas())) : -1
+  const botao = (rotulo: string, aoClicar: () => void, icone?: ReactNode, descricao?: string, motivo?: string, aoBloquear?: () => void, classe?: string) => (
     <button
       key={rotulo}
       type="button"
-      className={motivo ? (avisos.piscando === rotulo ? 'bloqueado piscar' : 'bloqueado') : undefined}
+      className={motivo ? (avisos.piscando === rotulo ? 'bloqueado piscar' : 'bloqueado') : classe}
       onClick={motivo ? (aoBloquear ?? (() => avisos.tocar(rotulo, motivo))) : aoClicar}
     >
       {motivo && '🔒 '}
       {icone && <span className="icone-tile" aria-hidden="true">{icone}</span>}
-      {descricao ? <span className="botao-texto">{rotulo}<small>{descricao}</small></span> : rotulo}
+      {descricao ? <span className="botao-texto"><b>{rotulo}</b><small>{descricao}</small></span> : rotulo}
     </button>
   )
 
@@ -460,6 +463,7 @@ function Jogo() {
     <Ajustes value={{ config, mudar: mudarConfig }}>
     <main className="app">
       {config.mostrarFps && <MedidorFps />}
+      <SubiuNivel />
       <Suspense fallback={<p>{TEXTOS.carregando}</p>}>
       {tela.tipo === 'inicio' && (
         <>
@@ -487,12 +491,20 @@ function Jogo() {
             </nav>
           </header>
           <div className="lista-botoes">
-            {botao(TEXTOS.comecar, () => setTela({ tipo: 'mundo' }), <IconeInicio nome="comecar" />, TEXTOS.descComecar)}
+            {botao(TEXTOS.comecar, () => setTela({ tipo: 'mundo' }), <IconeInicio nome="comecar" />, TEXTOS.descComecar, undefined, undefined, 'botao-comecar')}
             {botao(TEXTOS.modoTreino, () => setTela({ tipo: 'treino' }), <IconeInicio nome="treino" />, TEXTOS.descTreino)}
             {botao(TEXTOS.modoEstudo, () => setTela({ tipo: 'estudo' }), <IconeInicio nome="estudo" />, TEXTOS.descEstudo)}
             {botao(TEXTOS.desafioDiario, () => setTela({ tipo: 'diario' }), <IconeInicio nome="diario" />, TEXTOS.descDiario)}
             {botao(TEXTOS.favoritos, () => setTela({ tipo: 'favoritos' }), <IconeInicio nome="estrela" />)}
-            {sequenciaAtual(diasFeitos()) > 0 && <p className="sequencia"><IconeInicio nome="fogo" />{TEXTOS.sequencia(sequenciaAtual(diasFeitos()))}</p>}
+            <div className="selos">
+              {nivelAtual >= 0 && (
+                <button type="button" className="selo-nivel" onClick={() => setTela({ tipo: 'estatisticas', doInicio: true })}>
+                  <Medalha degrau={nivelAtual} />
+                  {nomeDoNivel(nivelAtual)}
+                </button>
+              )}
+              {sequenciaAtual(diasFeitos()) > 0 && <p className="sequencia"><IconeInicio nome="fogo" />{TEXTOS.sequencia(sequenciaAtual(diasFeitos()))}</p>}
+            </div>
           </div>
         </>
       )}
@@ -711,7 +723,7 @@ function Jogo() {
 
       {tela.tipo === 'diario' && <Diario onVoltar={() => setTela({ tipo: 'inicio' })} />}
 
-      {tela.tipo === 'estatisticas' && <Estatisticas tituloDe={(id) => tituloEstatistica(id, idioma, nomesEstados)} onVoltar={() => setTela({ tipo: 'configuracoes' })} />}
+      {tela.tipo === 'estatisticas' && <Estatisticas tituloDe={(id) => tituloEstatistica(id, idioma, nomesEstados)} onVoltar={() => setTela({ tipo: tela.doInicio ? 'inicio' : 'configuracoes' })} />}
 
       {tela.tipo === 'usuarios' && <TelaUsuarios usuarios={usuarios} onMudar={atualizarUsuarios} onVoltar={() => setTela({ tipo: 'configuracoes' })} />}
       {tela.tipo === 'ajuda' && <Ajuda onVoltar={() => setTela({ tipo: 'inicio' })} />}

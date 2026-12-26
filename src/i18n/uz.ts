@@ -276,6 +276,11 @@ export const uz = {
   favoritar: "Sevimlilarga qo‘shish",
   semFavoritos: "Viktorinani shu yerda saqlash uchun tepadagi yulduzchani bosing.",
   conquistas: 'Yutuqlar',
+  nivelSeu: "Darajangiz",
+  nivelNovo: "Yangi daraja",
+  nivelProximo: "Keyingi daraja",
+  niveis: ["Bronza", "Kumush", "Oltin", "Platina", "Olmos", "Usta"],
+  nivelRegra: "Tugatilgan har bir viktorina 1 ball. Xatosiz tugatish yoki barcha nomlarni yozish yana 2 ball beradi.",
   conquistasNomes: {
     'primeira-partida': 'Birinchi o‘yin',
     perfeito: 'Mukammal o‘yin',

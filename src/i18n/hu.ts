@@ -276,6 +276,11 @@ export const hu = {
   favoritar: "Hozzáadás a kedvencekhez",
   semFavoritos: "Koppints a csillagra a kvíz tetején, hogy itt megőrizd.",
   conquistas: 'Eredmények',
+  nivelSeu: "A szinted",
+  nivelNovo: "Új szint",
+  nivelProximo: "Következő szint",
+  niveis: ["Bronz", "Ezüst", "Arany", "Platina", "Gyémánt", "Mester"],
+  nivelRegra: "Minden befejezett kvíz 1 pontot ér. Hiba nélkül, vagy minden nevet begépelve, további 2 pont jár.",
   conquistasNomes: {
     'primeira-partida': 'Első játszma',
     perfeito: 'Tökéletes játszma',

@@ -6,6 +6,8 @@ import { formatarDuracao, formatarTempo } from '../game/tempo'
 import { IDIOMA, LOCALE_NUMEROS, TEXTOS } from '../textos'
 import { AosPoucos } from '../components/AosPoucos'
 import { Abas } from '../components/Abas'
+import { Medalha, nomeDoNivel } from '../components/Nivel'
+import { DEGRAUS, degrauDe, medalhaDe, pontosDeNivel } from '../game/nivel'
 import { CabecalhoTela } from '../components/Cabecalho'
 import { IconeInicio, type NomeIcone } from '../components/IconesInicio'
 import { iconeQuiz } from '../components/icones'
@@ -69,6 +71,8 @@ export function Estatisticas({ tituloDe, onVoltar }: { tituloDe: (quizId: string
   const proximas = lista.filter((c) => !c.feita).sort((a, b) => perto(b) - perto(a)).slice(0, 3)
   const feitos = quizzesFeitos(stats)
   const totalFeitos = CATEGORIAS.reduce((n, c) => n + feitosDe(c, feitos), 0)
+  const pontos = pontosDeNivel(stats)
+  const degrau = degrauDe(pontos)
   const nomes = nomesCategorias()
   const linhas = Object.entries(stats).filter(([, e]) => e.partidas > 0)
   // Em ordem alfabética, para achar um quiz sem ler a lista toda. Só com a aba aberta: centenas de quizzes atrasavam o toque nas outras.
@@ -103,6 +107,19 @@ export function Estatisticas({ tituloDe, onVoltar }: { tituloDe: (quizId: string
       {aba === 'resumo' && (
         <>
           <div className="resumo">
+            <div className="cartao-numero largo cartao-nivel">
+              {degrau >= 0 && <Medalha degrau={degrau} />}
+              <div>
+                {degrau >= 0 && <span className="rotulo">{TEXTOS.nivelSeu}</span>}
+                {degrau >= 0 && <span className="numero">{nomeDoNivel(degrau)}</span>}
+                {degrau + 1 < DEGRAUS.length && (
+                  <>
+                    <Barra nome={TEXTOS.nivelProximo} parte={pontos / DEGRAUS[degrau + 1]} />
+                    <span className="rotulo">{TEXTOS.nivelProximo}: {nomeDoNivel(degrau + 1)} · {TEXTOS.deTotal(numero(pontos), numero(DEGRAUS[degrau + 1]))}</span>
+                  </>
+                )}
+              </div>
+            </div>
             <div className="cartao-numero largo">
               <span className="rotulo">{TEXTOS.quizzesFeitos}</span>
               <span className="numero">{TEXTOS.deTotal(numero(totalFeitos), numero(TOTAL_QUIZZES))}</span>
@@ -125,6 +142,18 @@ export function Estatisticas({ tituloDe, onVoltar }: { tituloDe: (quizId: string
               <span className="rotulo">{TEXTOS.acertos}</span>
             </div>
           </div>
+          <section className="painel painel-niveis">
+            <p>{TEXTOS.nivelRegra}</p>
+            <ul className="degraus">
+              {TEXTOS.niveis.map((nome, i) => (
+                <li key={nome} className={i <= medalhaDe(degrau) ? undefined : 'falta'}>
+                  <Medalha degrau={i * 3 + 2} />
+                  <span>{nome}</span>
+                  <small>{numero(DEGRAUS[i * 3])}+</small>
+                </li>
+              ))}
+            </ul>
+          </section>
           <div className="colunas">
             <section className="painel">
               <h2>{TEXTOS.quizzesFeitos}</h2>

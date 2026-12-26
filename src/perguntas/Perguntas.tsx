@@ -207,7 +207,7 @@ export function Perguntas({ onVoltar, rodadaFixa, novaRodada, aoFim, aoResposta,
       <section className="perg">
         {onVoltar && <VoltarTopo onClick={sair} />}
         <h2 ref={focar} tabIndex={-1}>{TEXTOS.fimDeJogo}</h2>
-        <p>{TEXTOS.resultadoPerguntas(fase.acertos, fase.rodada.length)}</p>
+        <p className="placar-final">{TEXTOS.resultadoPerguntas(fase.acertos, fase.rodada.length)}</p>
         <div className="lista-botoes">
           {errosDe(fase).length > 0 && (
             <button type="button" onClick={() => { tempo.zerar(); setTreino(true); setFase({ t: 'jogo', tipo: fase.tipo, rodada: repetir(fase.erros), i: 0, acertos: 0, erros: [] }) }}>

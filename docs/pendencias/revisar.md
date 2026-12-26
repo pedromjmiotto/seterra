@@ -26,3 +26,5 @@
 - Textos da primeira abertura (`boasVindas`), nos 18 idiomas fora o português (rodada 499).
 
 - Nomes das divisões dos países (estado, província, condado...) em 15 idiomas, traduzidos pelo modelo na rodada 505: `src/dominio/divisoes.ts`.
+
+- Textos dos níveis (`nivel*` e `niveis`) nos 18 idiomas fora o português, traduzidos pelo modelo na rodada 507.

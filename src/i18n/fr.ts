@@ -276,6 +276,11 @@ export const fr = {
   favoritar: "Ajouter aux favoris",
   semFavoritos: "Touchez l’étoile en haut d’un quiz pour le garder ici.",
   conquistas: 'Succès',
+  nivelSeu: "Ton niveau",
+  nivelNovo: "Nouveau niveau",
+  nivelProximo: "Prochain niveau",
+  niveis: ["Bronze", "Argent", "Or", "Platine", "Diamant", "Maître"],
+  nivelRegra: "Chaque quiz terminé vaut 1 point. Le finir sans erreur, ou en écrivant tous les noms, en vaut 2 de plus.",
   conquistasNomes: {
     'primeira-partida': 'Première partie',
     perfeito: 'Partie parfaite',

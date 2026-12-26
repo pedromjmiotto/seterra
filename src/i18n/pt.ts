@@ -281,6 +281,11 @@ export const pt = {
   favoritar: "Guardar nos favoritos",
   semFavoritos: "Toque na estrela no alto de um quiz para guardá-lo aqui.",
   conquistas: 'Conquistas',
+  nivelSeu: "Seu nível",
+  nivelNovo: "Novo nível",
+  nivelProximo: "Próximo nível",
+  niveis: ["Bronze", "Prata", "Ouro", "Platina", "Diamante", "Mestre"],
+  nivelRegra: "Cada quiz terminado vale 1 ponto. Terminar sem errar, ou digitando todos os nomes, vale mais 2.",
   conquistasNomes: {
     'primeira-partida': 'Primeira partida',
     'perfeito': 'Partida perfeita',

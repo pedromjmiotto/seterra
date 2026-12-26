@@ -276,6 +276,11 @@ export const ha = {
   favoritar: "Ƙara cikin waɗanda aka fi so",
   semFavoritos: "Taɓa tauraron da ke saman quiz domin adana shi a nan.",
   conquistas: 'Nasarori',
+  nivelSeu: "Matakinka",
+  nivelNovo: "Sabon mataki",
+  nivelProximo: "Mataki na gaba",
+  niveis: ["Tagulla", "Azurfa", "Zinariya", "Platinum", "Lu’ulu’u", "Gwani"],
+  nivelRegra: "Kowane tambayoyi da ka gama yana da maki 1. Gamawa ba kuskure, ko rubuta duk sunaye, yana ƙara 2.",
   conquistasNomes: {
     'primeira-partida': 'Wasa na farko',
     perfeito: 'Wasa cikakke',
