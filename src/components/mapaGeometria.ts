@@ -297,7 +297,8 @@ export function caixaEmGraus(f: Item): Caixa {
     let maiorOeste = -Infinity
     for (const poligono of poligonos(f))
       for (const p of poligono[0]) {
-        const lon = p[0]
+        // Longitude seguida depois da linha de data (190, nos estados da Rússia) volta para -170.
+        const lon = p[0] > 180 ? p[0] - 360 : p[0]
         const lat = p[1]
         if (lon >= 0 && lon < menorLeste) menorLeste = lon
         if (lon < 0 && lon > maiorOeste) maiorOeste = lon
@@ -433,7 +434,7 @@ function enquadrarEua(itens: Item[], pontos: Lugar[] = []): Enquadrado {
 // Ilhas longe do resto do país: sem o quadro, encolheriam o mapa inteiro no quiz das regiões.
 // Cada quadro fica num ponto de mar (longitude, latitude do mapa principal), perto do litoral e na direção
 // verdadeira da ilha: Canárias, Madeira, Ilhas Exteriores (Seicheles) e Annobón a sudoeste, Açores, Galápagos e Yap a oeste. O teste confere que não cobre terra.
-const LUGAR_DAS_ILHAS: Record<string, [number, number]> = {
+export const LUGAR_DAS_ILHAS: Record<string, [number, number]> = {
   'ES-R-Canary Is.': [-12, 34.5],
   'PRT-735': [-11.95, 39.6],
   'PRT-736': [-10.8, 37],

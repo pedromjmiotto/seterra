@@ -158,3 +158,12 @@
 - **Arquivos:** `src/components/relevo.ts`, `relevo.test.ts`, `GeoMap.tsx`, `GeoMap.css`, docs.
 - **Verificação:** todas as etapas do `npm run check` (511 testes); fotos dos Estados Unidos, Portugal, Espanha e Equador. Os outros países com quadro não foram fotografados. Não testado num celular de verdade.
 - **Commit:** "Relevo nas ilhas dos quadros à parte".
+
+### Rodada 453 — Costa inteira em Fiji, Nova Zelândia e outros países de ilhas
+
+- **Costa apagada:** com o mapa afastado, a ilha principal de Fiji tinha uma reta no lugar da costa, e a Nova Zelândia, Maurício e Palau ficavam cheios de pontas retas. A tolerância do contorno leve usa o tamanho do país em graus, e a linha de data (360°) e as ilhas dos quadros à parte entravam na conta. Agora não entram. Também melhora Seicheles, Kiribati, Portugal, Antígua e Barbuda, Equador, Rússia, Guiné Equatorial, Micronésia e Espanha.
+- **Linha falsa:** a fonte corta a terra no meridiano de 180°, e a linha aparecia em Taveuni e outras 2 ilhas de Fiji, em Tchukotka e na ilha de Wrangel. `scripts/dados/linhaDeData.mjs` junta os pedaços, com os pontos da fonte; a área é a mesma. Aplicado aos 4 arquivos (FJ, KI, NZ, RU) sem rodar o script dos estados inteiro.
+- **Medição (realista, 8x mais lento):** Nova Zelândia e Rússia com 0 quadro perdido, como na 449.
+- **Arquivos:** `src/components/simplificar.ts`, `mapaGeometria.ts`, `src/dominio/DominioAmerica.tsx`, `src/data/estadosAmerica/`, `src/data/linhaDeData.test.ts`, `scripts/dados/`, docs.
+- **Verificação:** todas as etapas do `npm run check` (512 testes); fotos de Fiji, Nova Zelândia, Maurício, Palau, Rússia e Oceania. Os outros países da lista não foram fotografados. Não testado num celular de verdade.
+- **Commit:** "Costa inteira em Fiji, Nova Zelândia e outros países de ilhas".

@@ -12,7 +12,7 @@
 | Qual lugar foi tocado | `mapaGeometria.ts`: `alvoPerto`, `alvosSob`, `quemFoiTocado` |
 | Nomes e setas | `src/components/rotulos.ts` |
 | Relevo do "Mapa realista" | `src/components/relevo.ts` |
-| Contorno leve durante o gesto | `src/components/mapaLeve.ts`, `simplificar.ts` |
+| Contorno leve durante o gesto | `src/components/mapaLeve.ts`, `simplificar.ts` (tolerância: `tamanhoEmGraus`) |
 | Mini-mapa do canto | `src/components/MiniMapa.tsx` |
 | Altura do mapa nos jogos | `src/game/JogoTela.css` |
 

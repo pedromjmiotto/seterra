@@ -89,3 +89,18 @@ const formas = (topo: Topology, objeto: string, arcs: P[][]) =>
 export function geometriasSimples(topo: Topology, objeto: string, tolerancia: number): (Geometry | null)[] {
   return formas(topo, objeto, arcosLeves(topo, objeto, tolerancia)).map((f) => f.geometry)
 }
+
+// Lado maior das geometrias, em graus: diz quanto dá para simplificar um país. As ilhas em quadros à parte ficam de fora de quem chama:
+// com elas, Maurício (60 km) contava como tendo 1.100 km e perdia a costa.
+export function tamanhoEmGraus(geometrias: Geometry[]): number {
+  let [x0, y0, x1, y1] = [Infinity, Infinity, -Infinity, -Infinity]
+  for (const g of geometrias)
+    for (const anel of aneis(g) as P[][])
+      for (const [x, y] of anel) {
+        if (x < x0) x0 = x
+        if (x > x1) x1 = x
+        if (y < y0) y0 = y
+        if (y > y1) y1 = y
+      }
+  return Math.max(x1 - x0, y1 - y0)
+}

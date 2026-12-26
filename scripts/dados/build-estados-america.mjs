@@ -8,6 +8,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { geoBounds, geoCentroid, geoContains } from 'd3-geo'
 import { topology } from 'topojson-server'
 import { merge } from 'topojson-client'
+import { costurarNaLinhaDeData } from './linhaDeData.mjs'
 
 const SRC = 'data/fontes'
 // Só dá para digitar nome em alfabeto latino; a coluna ascii do GeoNames cobre os demais.
@@ -123,6 +124,7 @@ for (const p of paises) {
 }
 // Um arquivo por país: o app só carrega o país aberto.
 mkdirSync('src/data/estadosAmerica', { recursive: true })
+for (const p of Object.values(saida.paises)) costurarNaLinhaDeData(p.estados.map((e) => e.geo.geometry))
 for (const [alpha2, p] of Object.entries(saida.paises)) writeFileSync(`src/data/estadosAmerica/${alpha2}.json`, JSON.stringify({ estados: p.estados }) + '\n')
 writeFileSync('src/data/estadosAmericaPaises.json', JSON.stringify(Object.fromEntries(Object.entries(saida.paises).map(([a, p]) => [a, p.nome]))) + '\n')
 const todos = Object.values(saida.paises).flatMap((p) => p.estados)

@@ -3,7 +3,7 @@ import { salvar } from '../game/salvar'
 import { geoCentroid } from 'd3-geo'
 import { feature } from 'topojson-client'
 import type { GeometryCollection, Topology } from 'topojson-specification'
-import { geometriasSimples } from '../components/simplificar'
+import { geometriasSimples, tamanhoEmGraus } from '../components/simplificar'
 import { useEffect, useMemo, useState } from 'react'
 import { IconeContinente } from '../components/IconeContinente'
 import { CabecalhoTela } from '../components/Cabecalho'
@@ -18,7 +18,7 @@ import { APELIDOS_EUA } from '../data/siglasEua'
 import { nomeDoPais } from '../data/nomesPaises'
 import { nomeEstadoAmerica } from '../data/nomesEstadosAmerica'
 import { ClickGame } from '../game/ClickGame'
-import { fitaDaFronteira } from '../components/mapaGeometria'
+import { fitaDaFronteira, LUGAR_DAS_ILHAS } from '../components/mapaGeometria'
 import { aliasesCidades, aliasesSemTipo, semRepetidos, corDominio, dominioEstado, lerProgresso, fracao, opcoesNivel, porcento, registrarProgresso, faltamParaLiberar, medalha, chaveModo, chaveGrupo, gruposDe, cidadesLiberadas, fracaoGrupo, fracaoNoGrupo, progressoEstados, fracaoPais, paisLiberado, fracaoEstados, fracaoCidades, totalEstados } from '../game/dominio'
 import { registrarResposta } from '../game/leitner'
 import { apagarDadosPais } from '../game/apagarPais'
@@ -92,8 +92,7 @@ async function lerArquivo(alpha2: string): Promise<EstadoAm[]> {
   const topo = deTexto<Topology>(texto)
   const objeto = topo.objects.e as GeometryCollection
   const formas = feature(topo, objeto).features
-  const [x0, y0, x1, y1] = topo.bbox!
-  const leves = geometriasSimples(topo, 'e', Math.max(x1 - x0, y1 - y0) / 1500)
+  const leves = geometriasSimples(topo, 'e', tamanhoEmGraus(estados.flatMap((e, i) => (e.id in LUGAR_DAS_ILHAS ? [] : [formas[i].geometry]))) / 1500)
   return estados.map((e, i) => ({ ...e, geo: { type: 'Feature', geometry: formas[i].geometry as Item['geometry'] }, leve: (leves[i] ?? undefined) as Item['geometry'] | undefined }))
 }
 
