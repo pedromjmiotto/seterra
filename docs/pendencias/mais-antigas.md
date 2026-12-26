@@ -41,15 +41,15 @@ Pedido do usuário em 2026-12-26: achar o que foi feito há mais tempo e nunca m
 | 30 | 11/12 | Cabeçalho do jogo | `src/index.css` | 500: vista, sem mudança |
 | 31 | 11/12 | Botões da tela inicial | `src/index.css` | 499: medida em 3 tamanhos, claro e escuro; sem mudança |
 | 32 | 11/12 | Botões de resposta | `src/index.css` | 500: vista (foto da 498), sem mudança |
-| 33 | 11/12 | Sinal de certo e errado | `src/index.css` |  |
+| 33 | 11/12 | Sinal de certo e errado | `src/index.css` | 502: vista, sem mudança |
 | 34 | 11/12 | Animação de entrada das telas | `src/index.css` |  |
-| 35 | 11/12 | Contorno de quem usa teclado | `src/index.css` |  |
+| 35 | 11/12 | Contorno de quem usa teclado | `src/index.css` | 502: vista; as janelas por cima da tela agora recebem e devolvem o foco |
 | 36 | 11/12 | Cores do tema escuro | `src/index.css` | 499: medida em 3 tamanhos, claro e escuro; sem mudança |
 | 37 | 11/12 | Títulos grandes | `src/index.css` | 499: medida em 3 tamanhos, claro e escuro; sem mudança |
 | 38 | 11/12 | Títulos menores | `src/index.css` | 499: medida em 3 tamanhos, claro e escuro; sem mudança |
 | 39 | 11/12 | Computador: programa sem internet | `electron/main.ts` |  |
 | 40 | 12/12 | Computador: janela do programa | `electron/main.ts` | 500: a janela cabe em notebook de 768 px de altura e encolhe até 480 px |
-| 41 | 12/12 | Desafio diário: topo do calendário | `src/diario/Diario.css` |  |
+| 41 | 12/12 | Desafio diário: topo do calendário | `src/diario/Diario.css` | 502: vista em 360, 320 e 1280 px, sem mudança |
 | 42 | 12/12 | Desafio diário: dia feito | `src/diario/Diario.css` |  |
 | 43 | 12/12 | Maior sequência de dias | `src/game/estatisticas.ts` |  |
 | 44 | 12/12 | Globo do fundo da tela inicial | `src/components/GloboDecorativo.css` |  |

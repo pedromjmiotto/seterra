@@ -1,6 +1,9 @@
 import { useEffect, useRef } from 'react'
+import { useAvisarSaida } from './voltaAndroid'
 
+// Janela por cima da tela: a tecla Esc e o voltar do Android fecham a janela, sem sair da tela de baixo.
 export function useEsc(ativo: boolean, fechar: () => void) {
+  useAvisarSaida(ativo, fechar)
   const acao = useRef(fechar)
   useEffect(() => {
     acao.current = fechar

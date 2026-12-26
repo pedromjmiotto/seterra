@@ -22,6 +22,7 @@ import NOMES_MOEDAS_JSON from '../data/nomesMoedas.json'
 import DISPUTAS from '../data/disputas.json'
 import NOMES_SIMBOLOS from '../data/nomesSimbolos.json'
 import SIMBOLOS_JSON from '../data/simbolosPaises.json'
+import { focarEVoltar } from '../components/focar'
 import { useEsc } from '../components/useEsc'
 import { IconeContinente } from '../components/IconeContinente'
 import { IconeInicio, type NomeIcone } from '../components/IconesInicio'
@@ -172,7 +173,11 @@ function CartaoNomes({ pais }: { pais: Pais }) {
   const atual = nomeDoPais(pais.alpha2, pais.nome)
   const nomesMostrados = new Set([atual])
   const linhas = [dado.en, dado.nativo].filter((n) => { if (nomesMostrados.has(n)) return false; nomesMostrados.add(n); return true })
-  const moeda = dado.moedas.map((m) => `${textoDe(NOMES_MOEDAS[m.codigo] ?? {}) || m.codigo} (${m.simbolo || m.codigo})`).join(', ')
+  // Os dólares de Kiribati e de Tuvalu são moedas do dólar australiano, já citado, e não têm nome na fonte: só a sigla aparecia.
+  const moeda = dado.moedas.flatMap((m) => {
+    const nome = textoDe(NOMES_MOEDAS[m.codigo] ?? {})
+    return nome ? `${nome} (${m.simbolo || m.codigo})` : []
+  }).join(', ')
   return (
     <span className="estudo-cartao-nomes">
       {linhas.map((n) => <small key={n}>{n}</small>)}
@@ -239,6 +244,9 @@ function Ficha({ pais, item, onFechar }: { pais: Pais; item: ItemEstudo; onFecha
   return (
     <div className="ficha-fundo" onClick={onFechar} role="presentation">
       <div className="ficha-caixa" role="dialog" aria-modal="true" aria-label={nomeDoPais(pais.alpha2, pais.nome)} onClick={(ev) => ev.stopPropagation()}>
+        <button type="button" ref={focarEVoltar} className="ficha-fechar" onClick={onFechar} aria-label={TEXTOS.voltar}>
+          ✕
+        </button>
         <button type="button" className="ficha-bandeira" onClick={() => setAmpliada(!ampliada)} aria-pressed={ampliada} aria-label={nomeDoPais(pais.alpha2, pais.nome)}>
           <img className={ampliada ? 'ampliada' : ''} src={BANDEIRAS[pais.alpha2]} alt="" />
         </button>
@@ -264,9 +272,6 @@ function Ficha({ pais, item, onFechar }: { pais: Pais; item: ItemEstudo; onFecha
             <p>{curiosidadeDe(item)}</p>
           </>
         )}
-        <button type="button" className="ficha-fechar" onClick={onFechar} aria-label={TEXTOS.voltar}>
-          ✕
-        </button>
       </div>
     </div>
   )

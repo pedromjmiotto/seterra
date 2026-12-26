@@ -30,7 +30,7 @@ Ilha Navassa|US,HT|Em conflito. Os Estados Unidos administram a ilha, e o Haiti 
 Belize e Guatemala|BZ,GT|Em conflito. A Guatemala reivindica parte do território de Belize.
 Ilhas Abu Musa e Tunbs|IR,AE|Em conflito. O Irã controla as ilhas, e os Emirados Árabes Unidos as reivindicam.
 Ilhotas Imia (Kardak)|GR,TR|Em conflito. As ilhotas do mar Egeu são reivindicadas pelos dois países.
-Antártida (reivindicações sobrepostas)|AR,CL,GB,NZ,AU,NO,FR|Reivindicações sobrepostas. O Tratado da Antártida (1959) suspende essas reivindicações.
+Antártida (reivindicações sobrepostas)|AR,CL,GB,NZ,AU,NO,FR|O Tratado da Antártida (1959) suspende essas reivindicações.
 Somalilândia|SO|Em conflito. Região que se declarou independente em 1991, sem reconhecimento de nenhum país; a Somália a reivindica.
 Crimeia e Sebastopol|RU,UA|Em conflito. A Rússia controla o território desde 2014, e a Ucrânia o reivindica.
 Donetsk, Lugansk, Zaporíjia e Kherson|RU,UA|Em conflito. Parte do território é controlada pela Rússia desde 2022, e a Ucrânia o reivindica.

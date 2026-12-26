@@ -127,6 +127,29 @@ describe('telas', { timeout: 30_000 }, () => {
     expect(botao('Curiosidades')).toBeTruthy()
   })
 
+  it('na ficha do país, o voltar do Android e o Esc fecham só a ficha, e o foco volta ao cartão', async () => {
+    for (const t of ['Modo estudo', 'Oceania', 'Micronésia']) await tocar(t)
+    const cartao = await vi.waitFor(async () => {
+      await act(async () => {})
+      const c = [...tela.querySelectorAll<HTMLButtonElement>('.estudo-cartao-pais')].find((b) => b.textContent!.includes('Kiribati'))
+      expect(c).toBeTruthy()
+      return c!
+    })
+    // Sem nome na fonte, a sigla da moeda não aparece.
+    expect(cartao.textContent).toContain('Moeda: Dólar australiano ($)')
+    expect(cartao.textContent).not.toContain('KID')
+    const ficha = () => tela.querySelector('.ficha-caixa')
+    for (const fechar of [new PopStateEvent('popstate'), new KeyboardEvent('keydown', { key: 'Escape' })]) {
+      cartao.focus()
+      await act(async () => cartao.click())
+      expect(document.activeElement).toBe(ficha()!.querySelector('.ficha-fechar'))
+      await act(async () => window.dispatchEvent(fechar))
+      expect(ficha()).toBeNull()
+      expect(cartao.isConnected).toBe(true)
+      expect(document.activeElement).toBe(cartao)
+    }
+  })
+
   it('mostra os quizzes de mapa na ordem pedida', async () => {
     await ativarComplexo()
     for (const t of ['Modo treino', 'Mapas']) await tocar(t)

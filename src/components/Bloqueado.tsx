@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { TEXTOS } from '../textos'
+import { focarEVoltar } from './focar'
+import { useEsc } from './useEsc'
 import './Bloqueado.css'
 
 // Botão do aviso que leva ao quiz que desbloqueia (ex.: quiz de estados do país).
@@ -20,9 +22,10 @@ export function useBloqueio() {
 }
 
 export function AvisoBloqueio({ texto, acao, onFechar }: { texto: string; acao?: Acao; onFechar: () => void }) {
+  useEsc(true, onFechar)
   return (
     <div className="bloqueio-fundo" onClick={onFechar}>
-      <div className="bloqueio-caixa" role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
+      <div className="bloqueio-caixa" role="dialog" aria-modal="true" aria-label={texto} onClick={(e) => e.stopPropagation()}>
         <p>{texto}</p>
         {acao && (
           <button
@@ -35,7 +38,7 @@ export function AvisoBloqueio({ texto, acao, onFechar }: { texto: string; acao?:
             {acao.rotulo}
           </button>
         )}
-        <button type="button" onClick={onFechar}>
+        <button ref={focarEVoltar} type="button" onClick={onFechar}>
           {TEXTOS.entendi}
         </button>
       </div>
